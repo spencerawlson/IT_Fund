@@ -135,9 +135,14 @@ const LabTerminal = forwardRef(function LabTerminal(
         </div>
       ))}
 
+      {/* iOS zooms the page (~1.23x) when an input below 16px takes focus — and
+          the terminal input is autofocused, so the native app re-zoomed on
+          every visit to Practice: the terminal ran off the screen's right edge
+          and the tab bar lost its last tab. The command line (prompt + input)
+          stays at 16px so iOS never zooms; banner and output stay 13px. */}
       {!disabled ? (
         <form onSubmit={submit} className="flex items-center">
-          <span className="whitespace-pre text-terminal-text">{prompt}</span>
+          <span className="whitespace-pre text-[16px] text-terminal-text">{prompt}</span>
           <input
             ref={inputRef}
             value={input}
@@ -149,7 +154,7 @@ const LabTerminal = forwardRef(function LabTerminal(
             autoCapitalize="off"
             autoCorrect="off"
             aria-label="Terminal command"
-            className="ml-1 min-w-0 flex-1 bg-transparent text-terminal-bright caret-terminal-bright outline-none disabled:opacity-60"
+            className="ml-1 min-w-0 flex-1 bg-transparent text-[16px] text-terminal-bright caret-terminal-bright outline-none disabled:opacity-60"
           />
         </form>
       ) : (
