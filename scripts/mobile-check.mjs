@@ -87,6 +87,21 @@ for (const [engine, [type, device]] of Object.entries(PHONES)) {
     }));
     console.log(`  ${path}  overflow=${m.overflow}px acronyms=${m.acronyms} errors=${errors.length}`);
     if (m.overflow > 1) fail(`${engine} ${path}: page scrolls sideways by ${m.overflow}px`);
+    // The Practice terminal input must stay at 16px: iOS zooms the page when
+    // an input below 16px takes focus, and this one is autofocused — the
+    // native app zoomed on every visit (terminal off the screen's right
+    // edge, last tab missing). The labs never load here (/api is stubbed
+    // 401), but the input still renders, so this catches a regression even
+    // with the stub.
+    if (path === '/practice') {
+      const inputSize = await page.evaluate(() => {
+        const input = document.querySelector('[aria-label="Terminal command"]');
+        return input ? parseFloat(getComputedStyle(input).fontSize) : null;
+      });
+      console.log(`  terminal input font-size=${inputSize}px`);
+      if (inputSize === null) fail(`${engine} /practice: no terminal command input found`);
+      else if (inputSize < 16) fail(`${engine} /practice: terminal input is ${inputSize}px — iOS zooms inputs below 16px`);
+    }
     if (errors.length) fail(`${engine} ${path}: page error: ${errors[0]}`);
     if (!m.h1) {
       const seen = await page.evaluate(() => (document.body?.innerText || '').replace(/\s+/g, ' ').slice(0, 160));
