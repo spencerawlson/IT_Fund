@@ -332,16 +332,20 @@ def _aware(value: datetime | None) -> datetime | None:
     return value
 
 
-def _status_dict(row: Subscription) -> dict:
+def _status_dict(row: Subscription, now: datetime | None = None) -> dict:
     """The subscription-status shape the app reads (same fields billing.py
-    returns, plus provider/plan so the UI knows which store to manage in)."""
+    returns, plus provider/plan so the UI knows which store to manage in).
+    `now` is the moment to evaluate against: callers processing a
+    notification or a test transaction pass its time, so a status is never
+    judged against the wall clock by accident."""
     plan = None
     if row.provider == "apple" and row.apple_product_id:
         plan = IAP_PRODUCTS.get(row.apple_product_id)
     end = _aware(row.current_period_end)
+    now = now or datetime.now(timezone.utc)
     return {
         "subscribed": row.status == "active"
-        and (end is None or end > datetime.now(timezone.utc)),
+        and (end is None or end > now),
         "status": row.status,
         "provider": row.provider or "stripe",
         "plan": plan,
@@ -406,7 +410,7 @@ def apply_transaction(
             # transaction that predates the live Stripe subscription).
             # Applying it could only roll the row backwards, so skip it —
             # the next renewal (a later expiry) still applies normally.
-            return {**_status_dict(row), "plan": plan, "environment": txn.get("environment")}
+            return {**_status_dict(row, now), "plan": plan, "environment": txn.get("environment")}
         if row is None:
             row = Subscription(
                 user_id=user_id,
@@ -441,7 +445,7 @@ def apply_transaction(
             if expires is not None:
                 row.current_period_end = expires
         s.commit()
-        status = {**_status_dict(row), "plan": plan, "environment": txn.get("environment")}
+        status = {**_status_dict(row, now), "plan": plan, "environment": txn.get("environment")}
     # Reconcile the seat allocation (same call the Stripe webhook path makes).
     enrollment.sync_user_safely(user_id)
     return status
