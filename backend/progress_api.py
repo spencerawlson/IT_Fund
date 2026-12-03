@@ -14,6 +14,8 @@ from collections import defaultdict, deque
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 
+from sqlalchemy.exc import IntegrityError
+
 import db
 from auth.deps import require_user_id
 from db_models import Progress
@@ -65,8 +67,17 @@ def _read(user_id: str) -> tuple[dict, int]:
         return (row.state, row.version) if row else ({}, 0)
 
 
+def _check_account(request: Request, user_id: str) -> None:
+    # An older tab can keep its own progress cache after another tab changes
+    # the browser's session cookie. Never sync that cache under the new session.
+    expected = request.headers.get("x-progress-account")
+    if expected is not None and expected != user_id:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Progress account changed.")
+
+
 @router.get("/progress")
 def get_progress(request: Request, user_id: str = Depends(require_user_id)) -> dict:
+    _check_account(request, user_id)
     state, version = _read(user_id)
     # PR 3 (compatibility contract §2-§3): a marked (new) client gets the
     # stored state as-is (UUID); an unmarked (old) client gets the dual-keyed
@@ -79,6 +90,7 @@ def get_progress(request: Request, user_id: str = Depends(require_user_id)) -> d
 
 @router.put("/progress")
 async def put_progress(request: Request, response: Response, user_id: str = Depends(require_user_id)) -> dict:
+    _check_account(request, user_id)
     if_match = request.headers.get("if-match")
     if if_match is None:
         raise HTTPException(status_code=status.HTTP_428_PRECONDITION_REQUIRED, detail="If-Match (version) header required.")
@@ -117,12 +129,25 @@ async def put_progress(request: Request, response: Response, user_id: str = Depe
             # Another device wrote first: hand back the current server copy so the client can merge.
             response.status_code = status.HTTP_409_CONFLICT
             return {"state": row.state if row else {}, "version": current}
-        if row is None:
+        inserting = row is None
+        if inserting:
             row = Progress(user_id=user_id, state=state, version=1)
             s.add(row)
         else:
             row.state = state
             row.version = current + 1
         new_version = row.version
-        s.commit()
+        try:
+            s.commit()
+        except IntegrityError:
+            s.rollback()
+            # A first write cannot lock a row that does not exist yet. If
+            # another transaction inserted it, return its committed version.
+            if not inserting:
+                raise
+            winner = s.get(Progress, user_id)
+            if winner is None:
+                raise
+            response.status_code = status.HTTP_409_CONFLICT
+            return {"state": winner.state, "version": winner.version}
     return {"version": new_version}

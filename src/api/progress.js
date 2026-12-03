@@ -8,12 +8,13 @@
 // accordingly (UUID-only for marked clients, dual-keyed for unmarked ones).
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
-async function req(method, body, version) {
+async function req(method, body, version, userId) {
   const res = await fetch(`${API_BASE}/academy/progress`, {
     method,
     headers: {
       'Content-Type': 'application/json',
       'X-Card-Id-Version': '2',
+      ...(userId ? { 'X-Progress-Account': userId } : {}),
       ...(version != null ? { 'If-Match': String(version) } : {}),
     },
     credentials: 'include',
@@ -25,13 +26,13 @@ async function req(method, body, version) {
 }
 
 export const progressApi = {
-  async get() {
-    const { ok, status, data } = await req('GET');
+  async get(userId) {
+    const { ok, status, data } = await req('GET', undefined, undefined, userId);
     if (!ok) throw Object.assign(new Error(`progress get failed (${status})`), { status });
     return data; // { state, version }
   },
-  async put(state, version) {
-    const { ok, status, data } = await req('PUT', { state }, version);
+  async put(state, version, userId) {
+    const { ok, status, data } = await req('PUT', { state }, version, userId);
     if (status === 409) {
       throw Object.assign(new Error('version conflict'), { status: 409, server: data });
     }

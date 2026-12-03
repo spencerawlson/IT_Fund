@@ -22,6 +22,23 @@ beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
 
 describe('serverAdapter', () => {
+  it('ignores an in-flight hydration that finishes after disposal', async () => {
+    const base = memoryAdapter({ xp: 10 });
+    const client = fakeClient();
+    let resolve;
+    client.get.mockImplementation(() => new Promise((done) => { resolve = done; }));
+    const adapter = serverAdapter({ base, client });
+    const hydration = adapter.sync();
+
+    adapter.dispose();
+    resolve({ state: { xp: 20 }, version: 1 });
+    await hydration;
+    await vi.advanceTimersByTimeAsync(60_000);
+
+    expect(base.load()).toEqual({ xp: 10 });
+    expect(client.put).not.toHaveBeenCalled();
+  });
+
   it('debounces save() then pushes with the current version', async () => {
     const client = fakeClient();
     const a = serverAdapter({ base: memoryAdapter({}), client, debounceMs: 2000 });

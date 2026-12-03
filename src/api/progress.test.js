@@ -44,6 +44,14 @@ describe('progressApi — client marker (PR 3)', () => {
     expect(JSON.parse(init.body)).toEqual({ state: { xp: 10 } });
   });
 
+  it('binds account-scoped reads and writes to the expected account', async () => {
+    await progressApi.get('learner-a');
+    await progressApi.put({ xp: 1 }, 0, 'learner-a');
+    for (const [, init] of fetchMock.mock.calls) {
+      expect(init.headers['X-Progress-Account']).toBe('learner-a');
+    }
+  });
+
   it('still surfaces a 409 with the server copy for the merge path', async () => {
     fetchMock.mockResolvedValueOnce({
       status: 409,

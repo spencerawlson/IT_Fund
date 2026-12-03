@@ -1,5 +1,8 @@
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+from uuid import uuid4
 from pathlib import Path
 
 os.environ["COOKIE_INSECURE"] = "1"
@@ -8,13 +11,16 @@ backend_dir = Path(__file__).resolve().parent
 if str(backend_dir) not in sys.path:
     sys.path.insert(0, str(backend_dir))
 
+import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import event
 
 import db
 import main
 import progress_api
 from auth.identity import OAuthIdentity, upsert_identity
 from auth.sessions import COOKIE_NAME, create_session
+from db_models import Progress
 
 client = TestClient(main.app)
 
@@ -58,6 +64,57 @@ def test_stale_version_conflicts_and_returns_server_copy():
     r = client.put("/api/academy/progress", headers={"If-Match": "0"}, json={"state": {"xp": 999}}, cookies=c)
     assert r.status_code == 409
     assert r.json() == {"state": {"xp": 10}, "version": 1}  # server copy, unchanged
+
+
+def test_stale_browser_account_cannot_read_or_write_progress():
+    first = _signed_in()
+    account = client.get("/api/auth/me", cookies=first).json()["id"]
+    second = _signed_in("u2", "u2@example.com")
+    url = "/api/academy/progress"
+    headers = {"X-Progress-Account": account, "If-Match": "0"}
+
+    assert client.get(url, headers=headers, cookies=first).status_code == 200
+    assert client.get(url, headers=headers, cookies=second).status_code == 403
+    assert client.put(url, headers=headers, cookies=second, json={"state": {"xp": 10}}).status_code == 403
+    assert client.get(url, cookies=second).json() == {"state": {}, "version": 0}
+
+
+@pytest.mark.skipif(not os.getenv("PROGRESS_PG_URL"), reason="requires migrated Postgres")
+def test_concurrent_first_writes_conflict_on_postgres():
+    db.configure(os.environ["PROGRESS_PG_URL"])
+    barrier = Barrier(2)
+
+    def before_insert(_mapper, _connection, _target):
+        # Both transactions must see the missing row before either inserts.
+        barrier.wait(timeout=10)
+
+    try:
+        subject = uuid4().hex
+        cookies = _signed_in(subject, f"{subject}@example.com")
+
+        def save(xp):
+            browser = TestClient(main.app)
+            try:
+                return browser.put(
+                    "/api/academy/progress", headers={"If-Match": "0"},
+                    json={"state": {"xp": xp}}, cookies=cookies,
+                )
+            finally:
+                browser.close()
+
+        event.listen(Progress, "before_insert", before_insert)
+        try:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                first, second = pool.map(save, [10, 20])
+        finally:
+            event.remove(Progress, "before_insert", before_insert)
+
+        assert sorted([first.status_code, second.status_code]) == [200, 409]
+        conflict = first if first.status_code == 409 else second
+        assert conflict.json() == client.get("/api/academy/progress", cookies=cookies).json()
+        assert conflict.json()["version"] == 1
+    finally:
+        db.configure("sqlite+pysqlite:///:memory:")
 
 
 def test_missing_if_match_is_428():

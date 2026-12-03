@@ -31,6 +31,7 @@ export function serverAdapter({ key = 'itfund-academy-v1', base, client = progre
   let pending = false;
   let pendingSync = false;
   let retrying = false;
+  let disposed = false;
 
   const notify = () => listeners.forEach((fn) => fn());
 
@@ -70,7 +71,7 @@ export function serverAdapter({ key = 'itfund-academy-v1', base, client = progre
   }
 
   async function attemptRetry() {
-    if (!pending || retrying) return;
+    if (disposed || !pending || retrying) return;
     retrying = true;
     try {
       if (pendingSync) {
@@ -97,21 +98,25 @@ export function serverAdapter({ key = 'itfund-academy-v1', base, client = progre
   }
 
   async function push(state, attempt = 0) {
+    if (disposed) return false;
     try {
       const { version: v } = await client.put(state, version);
+      if (disposed) return false;
       version = v;
       markClean();
       return true;
     } catch (e) {
+      if (disposed) return false;
       if (e.status === 409 && attempt < MAX_RETRIES) {
         // Someone else wrote first. Merge their copy with ours and try again.
         let server;
         try {
           server = e.server || (await client.get());
         } catch {
-          markPending();
+          if (!disposed) markPending();
           return false;
         }
+        if (disposed) return false;
         version = server.version;
         const merged = mergeProgress(local.load() || {}, server.state || {});
         local.save(merged);
@@ -130,17 +135,20 @@ export function serverAdapter({ key = 'itfund-academy-v1', base, client = progre
 
   /** Pull server progress and merge it into local. Call once after sign-in. */
   async function sync() {
+    if (disposed) return;
     let serverState;
     let v;
     try {
       ({ state: serverState, version: v } = await client.get());
     } catch (e) {
+      if (disposed) return;
       // Sync failed: keep the local copy untouched and retry the sync later.
       pending = true;
       pendingSync = true;
       scheduleRetry();
       throw e;
     }
+    if (disposed) return;
     version = v;
     const localState = local.load();
     if (localState && Object.keys(localState).length) {
@@ -164,6 +172,7 @@ export function serverAdapter({ key = 'itfund-academy-v1', base, client = progre
     },
 
     save(state) {
+      if (disposed) return;
       local.save(state); // instant, offline-safe
       pending = true;
       clearTimeout(timer);
@@ -183,9 +192,17 @@ export function serverAdapter({ key = 'itfund-academy-v1', base, client = progre
 
     sync,
 
+    dispose() {
+      disposed = true;
+      clearTimeout(timer);
+      clearRetryTimer();
+      listeners.clear();
+      if (typeof window !== 'undefined') window.removeEventListener?.('online', handleOnline);
+    },
+
     /** Force any pending debounced write immediately (e.g. on tab hide). */
     async flush() {
-      if (!pending) return false;
+      if (disposed || !pending) return false;
       clearTimeout(timer);
       return push(local.load());
     },

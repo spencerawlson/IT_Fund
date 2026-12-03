@@ -6,6 +6,7 @@ import AppleLogo from '@/components/AppleLogo';
 import { DeleteAccountSection } from '@/components/DeleteAccountSection';
 import Seo from '@/components/Seo';
 import { useAuth } from '@/lib/AuthContext';
+import { hasLegacyProgress, importLegacyProgress } from '@/lib/progress/sync';
 import { useSubscription, useLabUsage } from '@/lib/subscription';
 import { useIapProducts, purchaseIap, restoreIap, showManageSubscriptions, isIapPlatform, IAP_PRODUCT_IDS } from '@/lib/iap';
 import LabUsageMeter from '@/components/LabUsageMeter';
@@ -404,6 +405,19 @@ export default function SignIn() {
                   </Button>
                 );
               })}
+            {hasLegacyProgress() && (
+              <button
+                type="button"
+                className="rounded-lg border border-black/10 px-3 py-2 text-small text-ink-1 hover:bg-black/5"
+                onClick={() => {
+                  if (window.confirm('Import older progress from this device into your account? Continue only if the progress is yours.')) {
+                    importLegacyProgress(user.id);
+                  }
+                }}
+              >
+                Import older progress
+              </button>
+            )}
             <Button variant="ghost" icon={LogOut} onClick={signOut}>Sign out</Button>
           </div>
         </Card>

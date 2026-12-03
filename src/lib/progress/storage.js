@@ -7,9 +7,10 @@
 //     onExternalChange(cb): () => void  // another tab/device changed the state
 //   }
 //
-// Today: localStorageAdapter (per browser). Planned: a server adapter that hydrates from an
-// authenticated `/api/academy/progress` endpoint and writes through to it, keeping localStorage
-// as an offline cache. That needs real accounts and a database first (see docs/ACADEMY.md).
+// Guests write to a browser-local store. Signed-in learners use a separate store per account
+// through the server adapter, which synchronizes with /api/academy/progress.
+
+export const GUEST_PROGRESS_KEY = 'itfund-academy-v2:guest';
 
 export function localStorageAdapter(key) {
   return {

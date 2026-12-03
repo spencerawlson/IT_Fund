@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { disableServerSync, enableServerSync, flushServerSync } from '@/lib/progress/sync';
 import { clearNativeToken, initNativeShell, isNative, nativeSignIn } from '@/lib/native';
 
@@ -23,7 +23,6 @@ export const AuthProvider = ({ children, initialAuth }) => {
     initialAuth?.isLoadingAuth ?? true);
   const [authChecked, setAuthChecked] = useState(
     initialAuth?.authChecked ?? false);
-  const syncing = useRef(false);
 
   const loadUser = async () => {
     try {
@@ -60,17 +59,12 @@ export const AuthProvider = ({ children, initialAuth }) => {
 
   const isAuthenticated = !!user;
 
-  // Turn server sync on when signed in, off when signed out.
+  const userId = user?.id;
   useEffect(() => {
-    if (!authChecked) return;
-    if (isAuthenticated && !syncing.current) {
-      syncing.current = true;
-      enableServerSync();
-    } else if (!isAuthenticated && syncing.current) {
-      syncing.current = false;
-      disableServerSync();
-    }
-  }, [isAuthenticated, authChecked]);
+    if (!authChecked || !userId) return;
+    enableServerSync(userId);
+    return disableServerSync;
+  }, [userId, authChecked]);
 
   // Flush a pending progress write when the tab is hidden or closing.
   useEffect(() => {
@@ -90,13 +84,13 @@ export const AuthProvider = ({ children, initialAuth }) => {
   };
 
   const signOut = async () => {
+    disableServerSync();
     try {
       await fetch(`${API_BASE}/auth/logout`, { method: 'POST', credentials: 'include' });
     } catch {
       // ignore; clear locally regardless
     }
     clearNativeToken();
-    await flushServerSync();
     setUser(null);
   };
 

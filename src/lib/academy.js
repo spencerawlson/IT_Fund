@@ -1,11 +1,11 @@
 // Academy game engine: XP, levels, streaks, badges, and Leitner spaced repetition.
 // All state is local to the browser (localStorage), matching src/lib/progress.js.
 import { useSyncExternalStore } from 'react';
-import { localStorageAdapter } from './progress/storage';
+import { GUEST_PROGRESS_KEY, localStorageAdapter } from './progress/storage';
 import { fetchExam } from './content';
 import { CISSP_DOMAINS, SECURITY_PLUS_DOMAINS, SAA_DOMAINS, CYSA_DOMAINS, AWS_SECURITY_DOMAINS } from '../data/academy/meta';
 
-const KEY = 'itfund-academy-v1';
+const ADAPTER_CHANGE = 'itfund-academy-adapter-change';
 const EVENT = 'itfund-academy-change';
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -60,12 +60,13 @@ const EMPTY = { xp: 0, days: {}, streak: { count: 0, last: null }, cards: {}, bo
 let cache = null;
 // Persistence goes through an adapter (src/lib/progress/storage.js) so a server-backed store
 // can replace localStorage without touching any page.
-let adapter = localStorageAdapter(KEY);
+let adapter = localStorageAdapter(GUEST_PROGRESS_KEY);
 
 /** Swap the persistence backend (tests, or a future server adapter). */
 export function setProgressAdapter(next) {
   adapter = next;
   cache = null;
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(ADAPTER_CHANGE));
 }
 
 function read() {
@@ -80,13 +81,21 @@ function write(next) {
 }
 
 function subscribe(cb) {
-  const offExternal = adapter.onExternalChange(() => {
+  const onExternal = () => {
     cache = null;
     cb();
-  });
+  };
+  let offExternal = adapter.onExternalChange(onExternal);
+  const onAdapterChange = () => {
+    offExternal();
+    offExternal = adapter.onExternalChange(onExternal);
+    cb();
+  };
+  window.addEventListener(ADAPTER_CHANGE, onAdapterChange);
   window.addEventListener(EVENT, cb);
   return () => {
     window.removeEventListener(EVENT, cb);
+    window.removeEventListener(ADAPTER_CHANGE, onAdapterChange);
     offExternal();
   };
 }
