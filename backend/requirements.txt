@@ -1,4 +1,11 @@
 fastapi>=0.111.0
+# opentelemetry-api: FastAPI 0.165's native telemetry calls
+# get_logger(name, version, provider, schema_url=...). That signature was
+# removed in opentelemetry-api 1.46.0 (2026-12-04: get_logger now takes only
+# `name` positionally; everything else is keyword-only), which broke every
+# request in CI (run 47416906779, 375 backend failures). Pin below 1.46
+# until a FastAPI release calls the new signature.
+opentelemetry-api==1.45.0
 uvicorn[standard]>=0.30.0
 pydantic>=2.11.0
 pydantic-settings>=2.7.0
