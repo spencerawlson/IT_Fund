@@ -12,13 +12,13 @@ import { getLabsForDeck, labTitle } from '@/data/deckLabs';
 import {
   useAcademy, buildQuestions, cardState, recordBoss, checkDeckMastered, bossKey, shuffle, BOSS_PASS_PCT,
 } from '@/lib/academy';
-import { isTierComplete, pastLessonCards, reviewQueue, assessmentReviewCards } from '@/lib/progress/engine';
+import { continueLearning, isTierComplete, pastLessonCards, reviewQueue, assessmentReviewCards } from '@/lib/progress/engine';
 import { useSubscription, isDeckFree, isLabFree } from '@/lib/subscription';
 import { useOptionalAuth } from '@/lib/AuthContext';
 import { getDeckCards, resolveCards } from '@/lib/content';
 import UpgradePrompt from '@/components/UpgradePrompt';
 import { FreeLabBadge } from '@/components/labs/FreeLabBadge';
-import { getModule } from '@/data/catalog';
+import { getModule, moduleHref, playerHref } from '@/data/catalog';
 import Seo from '@/components/Seo';
 
 const LEARN_BATCH = 15;
@@ -132,6 +132,11 @@ export default function AcademyPlay({ kind }) {
   );
 
   const backTo = kind === 'review' || !track ? '/' : `/academy/${track.id}`;
+  // After a session, "Continue" goes to the next lesson — the dashboard
+  // already knows it via continueLearning — instead of dropping the learner
+  // back on a list. When every lesson is done it falls back to the dashboard.
+  const nextStep = continueLearning(state);
+  const nextTo = nextStep ? playerHref(nextStep.lesson) : '/app';
   // Context for the AI tutor.
   const meta = { track: track?.title, topic: deck?.title || (tier ? `${tier.label} boss` : 'Daily review') };
   const title =
@@ -171,18 +176,21 @@ export default function AcademyPlay({ kind }) {
     );
     // Lessons are all open; a module's assessment still waits until its lessons are passed, since
     // it is that module's final check and draws its questions from them.
+    // The gate stays — but the dead end points at the lessons that open it,
+    // not back home: the learner's next step is finishing those.
   } else if (!result && kind === 'boss' && !isTierComplete(state, track, tierIndex)) {
+    const module = getModule(`${track.id}:${tier.id}`);
     body = (
       <EmptyState
         icon={Lock}
         title="Not open yet"
         text="The assessment is this module’s final check: pass every lesson in the module first."
-        to="/app"
-        action="Back to Home"
+        to={module ? moduleHref(module) : '/app'}
+        action={module ? 'See the lessons to finish' : 'Back to Home'}
       />
     );
   } else if (result) {
-    body = <Results result={result} kind={kind} mode={mode} onRestart={restart} backTo={backTo} meta={meta} deck={deck} track={track} />;
+    body = <Results result={result} kind={kind} mode={mode} onRestart={restart} nextTo={nextTo} meta={meta} deck={deck} track={track} />;
   } else if (session.cards && !session.cards.length) {
     body = (
       <EmptyState
@@ -230,7 +238,7 @@ export default function AcademyPlay({ kind }) {
   );
 }
 
-function Results({ result, kind, mode, onRestart, backTo, meta, deck, track }) {
+function Results({ result, kind, mode, onRestart, nextTo, meta, deck, track }) {
   const pct = result.pct ?? Math.round((result.correct / result.total) * 100);
   const isBoss = kind === 'boss';
   const failed = isBoss && !result.passed;
@@ -292,7 +300,7 @@ function Results({ result, kind, mode, onRestart, backTo, meta, deck, track }) {
       )}
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <Button variant="secondary" icon={RotateCcw} onClick={onRestart}>{failed ? 'Try again' : 'Go again'}</Button>
-        <Button to={backTo} iconAfter={ArrowRight}>Continue</Button>
+        <Button to={nextTo} iconAfter={ArrowRight}>Continue</Button>
       </div>
       {showReviewPrompt && (
         <div className="mt-6 rounded-control border border-black/10 bg-white px-4 py-4 text-center">

@@ -8,21 +8,21 @@ import { useTutorEnabled } from '@/components/academy/tutor/TutorAssist';
 import { cn } from '@/lib/utils';
 import { useTutorPanel } from './TutorContext';
 
-// Which URLs light up each item. Lessons, courses and paths all count as "Learn".
-const LEARN = /^\/academy\/(courses|lessons|paths)(\/|$)|^\/academy\/(?!roadmap|review)[^/]+$/;
-const PRACTICE = /^\/(practice|lab|challenge|library|tracks|learning-path|roadmap|module)(\/|$)/;
+// Which URLs light up each item. Lessons, courses and paths all count as "Courses".
+const COURSES = /^\/academy\/(courses|lessons|paths)(\/|$)|^\/academy\/(?!roadmap|review)[^/]+$/;
+const LABS = /^\/(practice|lab|challenge|library|tracks|learning-path|roadmap|module)(\/|$)/;
 
 function useNavItems() {
   const { isAuthenticated } = useAuth();
-  // Learn always opens the courses index — a learner must be able to reach
+  // Courses always opens the courses index — a learner must be able to reach
   // every course from the main nav, not just the one they last opened
   // (Spencer, 2026-11-18). Resume lives on the Home dashboard instead.
   const learnTo = '/academy/courses';
   return [
     { to: '/', label: 'Home', icon: Home, match: (p) => p === '/' || p === '/academy' },
-    { to: learnTo, label: 'Learn', icon: BookOpen, match: (p) => LEARN.test(p) },
+    { to: learnTo, label: 'Courses', icon: BookOpen, match: (p) => COURSES.test(p) },
     { to: '/academy/review', label: 'Review', icon: Repeat, match: (p) => p === '/academy/review' },
-    { to: '/practice', label: 'Practice', icon: FlaskConical, match: (p) => PRACTICE.test(p) },
+    { to: '/practice', label: 'Labs', icon: FlaskConical, match: (p) => LABS.test(p) },
     { to: '/academy/roadmap', label: 'Road to CISSP', short: 'CISSP', icon: Crown, match: (p) => p === '/academy/roadmap' },
     // Sidebar only: the mobile tab bar is a fixed 5-column grid, so Pricing
     // lives in the desktop sidebar (and the Landing header/footer) instead.

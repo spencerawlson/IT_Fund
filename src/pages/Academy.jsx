@@ -12,11 +12,33 @@ import { continueLearning, dueReviewCount, lessonsDone, lessonsTotal, overallPro
 import { useAuth } from '@/lib/AuthContext';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 
-/** Streak flame, today's XP vs the daily goal, and current rank. Read-only over the game engine. */
-function StreakWidget({ state }) {
+/** Streak flame, today's XP vs the daily goal, and current rank. Read-only over the game engine.
+ *  `compact` renders one quiet line under the next lesson instead of the full
+ *  stats card — the dashboard hero is the lesson, not the streak. */
+function StreakWidget({ state, compact }) {
   const streak = liveStreak(state);
   const today = xpToday(state);
   const { rank } = levelInfo(state.xp || 0);
+
+  if (compact) {
+    return (
+      <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-small text-ink-2" aria-label="Your study stats">
+        <span className="inline-flex items-center gap-1.5">
+          <StreakFlame streak={streak} size={16} />
+          {streak} {streak === 1 ? 'day' : 'days'} streak
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>{today} / {DAILY_GOAL_XP} XP today</span>
+        <span aria-hidden="true">·</span>
+        <span>{rank}</span>
+        <span aria-hidden="true">·</span>
+        <Link to="/academy/badges" className="font-semibold text-ink-2 transition hover:text-ink-1">
+          Badges
+        </Link>
+      </p>
+    );
+  }
+
   const pct = Math.min(100, Math.round((today / DAILY_GOAL_XP) * 100));
 
   return (
@@ -74,7 +96,7 @@ function ReviewHero({ due }) {
   );
 }
 
-/** Home: the one next lesson, then review, then where you are on your path. */
+/** Home: reviews first when due, then the one next lesson, then where you are on your path. */
 const LANDING_TITLE = 'Road to CISSP — Networking, Security & Cloud Training';
 
 // Missions on the home page (audit B-25, Spencer 2026-11-16): until now the
@@ -139,13 +161,16 @@ export default function Academy() {
         }
       />
 
-      <StreakWidget state={state} />
-
       {due > 0 && <ReviewHero due={due} />}
 
       <div className="mt-6">
-        <ContinueLearning state={state} next={next} />
+        <ContinueLearning state={state} next={next} secondary={due > 0} />
       </div>
+
+      {/* The streak only appears once the first lesson is done — "0 days /
+          0 XP" is noise before a new learner has done anything. It sits
+          below the lesson as one quiet line, not a stats card. */}
+      {studied && <StreakWidget state={state} compact />}
 
       {due === 0 && studied && (
         <Card to="/academy/review" className="mt-4">
