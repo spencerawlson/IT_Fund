@@ -160,7 +160,29 @@ for (const [engine, [type, device]] of Object.entries(PHONES)) {
   for (const [text, lines] of header) if (lines > 1) fail(`${engine} landing header "${text}" wraps (${lines} lines)`);
 
   // Underlines actually painted (WebKit once dropped them all).
-  const drawn = await underlineDrawn(page);
+  // In WebKit this pixel comparison must NOT run in the mobile-emulation
+  // context: page.screenshot() returns a solid black frame for this page
+  // when isMobile is set (reproduced Dec 5: 100% black in the iPhone
+  // context, normal in a plain viewport at the same size, fullPage shots
+  // black too), so with/without/control shots are identical and the check
+  // always reports "registered but not drawn" — even though WebKit does
+  // paint the underlines. The painting is engine behaviour, not mobile
+  // behaviour, so run the pixel check in a plain WebKit context at the
+  // same viewport and scale; the mobile-specific checks above stay in the
+  // emulated context.
+  let drawn;
+  if (engine === 'webkit') {
+    const plain = await browser.newContext({ viewport: device.viewport, deviceScaleFactor: device.deviceScaleFactor, reducedMotion: 'reduce' });
+    await plain.addInitScript(() => { try { localStorage.setItem('itfund-ambient-bg', 'off'); } catch { /* ignore */ } });
+    const plainPage = await plain.newPage();
+    await goto(plainPage, BASE + '/');
+    await plainPage.waitForSelector('h1', { timeout: 10000 }).catch(() => {});
+    await plainPage.waitForTimeout(800);
+    drawn = await underlineDrawn(plainPage);
+    await plain.close();
+  } else {
+    drawn = await underlineDrawn(page);
+  }
   console.log(`  underline drawn: ${drawn}`);
   if (drawn === false) fail(`${engine}: acronym underlines are registered but not drawn`);
   if (drawn === 'unstable') fail(`${engine}: underline check inconclusive (page still animating)`);
@@ -172,7 +194,12 @@ for (const [engine, [type, device]] of Object.entries(PHONES)) {
   // Wait until an acronym is actually tappable (registered, laid out, on
   // screen), not a fixed 1.2 s: on a slow CI WebKit the highlight ranges
   // can land after that, which failed the check on a page the change under
-  // test never touched.
+  // test never touched. Wait for registration first (React hydration on
+  // this second navigation to /app can lag the heading, which is
+  // prerendered): without it the band wait below burns its 10 s on an
+  // empty registry and the check reports "no tappable acronym" for a page
+  // that has 19 of them.
+  await page.waitForFunction(() => (CSS.highlights?.get('acronym')?.size ?? 0) > 0, null, { timeout: 30000 }).catch(() => {});
   await page.waitForFunction(() => [...(CSS.highlights?.get('acronym') || [])].some((r) => {
     const b = r.getBoundingClientRect();
     return b.width && b.top > 100 && b.bottom < innerHeight - 120 && !r.startContainer.parentElement.closest('a,button');
