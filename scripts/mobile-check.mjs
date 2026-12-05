@@ -77,17 +77,22 @@ for (const [engine, [type, device]] of Object.entries(PHONES)) {
   const context = await browser.newContext({ ...device, reducedMotion: 'reduce' });
   // Ambient background off: its CSS animation would make the pixel comparison meaningless.
   await context.addInitScript(() => { try { localStorage.setItem('itfund-ambient-bg', 'off'); } catch { /* ignore */ } });
-  // No backend runs here: answer the API at once as a signed-out visitor.
-  // Left to the preview proxy, each call hangs on a refused connection;
-  // WebKit keeps those sockets across navigations until its per-host pool
-  // is full, and every later page stays blank waiting for its own scripts.
-  await context.route('**/api/**', (route) => route.fulfill({
-    status: 401, contentType: 'application/json', body: '{"detail":"Not signed in"}',
-  }));
+  // No backend runs here, so API calls go to the preview proxy, which fails
+  // fast (500, refused connection to the absent :8000) and the app treats
+  // any API failure as a signed-out visitor. Do NOT stub **/api/** with
+  // context.route: the interception stalls WebKit's load event on repeat
+  // navigations — the entry module script is fetched but never executes,
+  // DOMContentLoaded never fires, and goto times out (reproduced locally
+  // Dec 5: /app hung ~80% of second navigations with the stub, 0/5 without).
   const page = await context.newPage();
   const errors = [];
   const consoleErrors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
+  // Page errors from the absent API are skipped, like the console noise
+  // below: WebKit reports an in-flight /api fetch killed by the next
+  // navigation as "<url> due to access control checks", an unhandled
+  // rejection from the aborted fetch — not an app bug. A real JS crash
+  // (no /api/ in the message) still fails the route.
+  page.on('pageerror', (e) => { if (!/\/api\//.test(e.message)) errors.push(e.message); });
   // Console errors (failed module loads, CSP blocks) do not raise pageerror;
   // keep them so a blank page says why. Proxy noise from the absent API is skipped.
   page.on('console', (m) => { if (m.type() === 'error' && !/\/api\//.test(m.text())) consoleErrors.push(m.text()); });
@@ -113,9 +118,9 @@ for (const [engine, [type, device]] of Object.entries(PHONES)) {
     // The Practice terminal input must stay at 16px: iOS zooms the page when
     // an input below 16px takes focus, and this one is autofocused — the
     // native app zoomed on every visit (terminal off the screen's right
-    // edge, last tab missing). The labs never load here (/api is stubbed
-    // 401), but the input still renders, so this catches a regression even
-    // with the stub.
+    // edge, last tab missing). The labs never load here (/api is down, so the
+    // proxy 500s), but the input still renders, so this catches a regression even
+    // without a backend.
     if (path === '/practice') {
       const inputSize = await page.evaluate(() => {
         const input = document.querySelector('[aria-label="Terminal command"]');
