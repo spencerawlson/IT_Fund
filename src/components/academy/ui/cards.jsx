@@ -42,8 +42,12 @@ export const modulePrereqItems = (state, module, { externalOnly = false } = {}) 
 const passedIn = (state, lessons) => lessons.filter((l) => lessonStatus(state, l) === 'completed').length;
 const meta = (...parts) => parts.filter(Boolean).join(' · ');
 
-/** The dashboard hero: the one next lesson, and one primary action. */
-export function ContinueLearning({ state, next }) {
+/** The dashboard hero: the one next lesson, and one primary action.
+ *  `secondary` demotes the action to a secondary button — used when reviews
+ *  are due first, so the page has one primary action, not two hero buttons.
+ *  "Read the lesson first" is a quiet text link, not a second large button:
+ *  the guided player already mixes the reading with the questions. */
+export function ContinueLearning({ state, next, secondary }) {
   if (!next) {
     return (
       <Card level={2} padding="lg" className="continue-card">
@@ -83,10 +87,14 @@ export function ContinueLearning({ state, next }) {
         <ProgressBar value={courseProgress(state, course)} label={`${course.title} progress`} showValue={false} />
       </div>
 
-      <div className="mt-7 flex flex-wrap gap-3">
-        <Button to={playerHref(lesson)} size="lg" icon={resume || started ? RotateCcw : Play}>{label}</Button>
-        <Button to={lessonHref(lesson)} size="lg" variant="secondary" icon={BookOpen}>Read the lesson first</Button>
+      <div className="mt-7">
+        <Button to={playerHref(lesson)} size="lg" variant={secondary ? 'secondary' : undefined} icon={resume || started ? RotateCcw : Play}>{label}</Button>
       </div>
+      <p className="mt-3">
+        <Link to={lessonHref(lesson)} className="inline-flex items-center gap-1.5 text-small font-semibold text-ink-2 transition hover:text-ink-1">
+          <BookOpen size={14} aria-hidden="true" /> Read the lesson first
+        </Link>
+      </p>
     </Card>
   );
 }

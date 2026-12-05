@@ -29,16 +29,16 @@ function Tile({ to, href, icon, title }) {
 }
 
 export default function Practice() {
-  useDocumentTitle('Practice · Road to CISSP');
+  useDocumentTitle('Labs · Road to CISSP');
   return (
     <PageContainer>
       <Seo
-        title="Practice — labs, drills and flashcards · Road to CISSP"
+        title="Labs — hands-on labs, drills and flashcards · Road to CISSP"
         description="Hands-on labs to use alongside your lessons. Nothing here changes your lesson path."
         path="/practice"
       />
       <PageHeader
-        title="Practice"
+        title="Labs"
         description="Hands-on labs to use alongside your lessons. Nothing here changes your lesson path."
       />
 
