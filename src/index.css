@@ -653,6 +653,11 @@ html[data-theme="dark"] .text-violet-800 { color: #C4B5FD; }
 html[data-theme="dark"] .text-violet-600 { color: #C4B5FD; }
 html[data-theme="dark"] .text-amber-900 { color: #FDE68A; }
 html[data-theme="dark"] .text-slate-600, html[data-theme="dark"] .text-slate-700 { color: rgb(var(--ink-2-rgb)); }
+/* Landing page restyle (2026-12-05): text-slate-900 is the landing's heading
+   colour — remap it to the theme's primary ink so it never stays near-black
+   on a dark surface. (The landing page itself is light-only; this keeps the
+   token rule — every text-*-600+ class needs a dark remap — green.) */
+html[data-theme="dark"] .text-slate-900 { color: rgb(var(--ink-1-rgb)); }
 /* The lesson slide panel's light violet-to-white wash (LessonSlideCarousel). */
 html[data-theme="dark"] .from-violet-50\/80 {
   --tw-gradient-from: rgb(167 139 250 / 0.1) var(--tw-gradient-from-position);
