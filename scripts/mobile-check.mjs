@@ -14,6 +14,29 @@ const PHONES = { chromium: [chromium, devices['Pixel 7']], webkit: [webkit, devi
 const failures = [];
 const fail = (msg) => { failures.push(msg); console.log(`  FAIL ${msg}`); };
 
+// Navigate with retries: WebKit on a loaded CI runner can stall a page's
+// load event past the default 30 s timeout — that failed three CI runs in a
+// row, each time on a different route (/academy/courses, /app, /academy/courses
+// again), while Chromium passed the same routes. A fresh navigation usually
+// lands at once, so retry before giving up; a page that still won't load
+// after the retries throws, exactly as an unretried goto would, and fails
+// the job. The overflow/error measurement after each navigation is unchanged.
+const NAV_TIMEOUT_MS = 60000;
+const NAV_ATTEMPTS = 3;
+async function goto(page, url) {
+  let lastError;
+  for (let attempt = 1; attempt <= NAV_ATTEMPTS; attempt += 1) {
+    try {
+      await page.goto(url, { waitUntil: 'load', timeout: NAV_TIMEOUT_MS });
+      return;
+    } catch (e) {
+      lastError = e;
+      if (attempt < NAV_ATTEMPTS) console.log(`  navigation to ${url.replace(BASE, '')} timed out (attempt ${attempt}/${NAV_ATTEMPTS}) — retrying`);
+    }
+  }
+  throw lastError;
+}
+
 async function underlineDrawn(page) {
   // Pixel-diff a strip under the first visible acronym with and without its highlight. Animation is
   // off (see newContext below); two highlight-free shots must match, or the result means nothing.
@@ -75,7 +98,7 @@ for (const [engine, [type, device]] of Object.entries(PHONES)) {
   for (const path of PAGES) {
     errors.length = 0;
     consoleErrors.length = 0;
-    await page.goto(BASE + path, { waitUntil: 'load' });
+    await goto(page, BASE + path);
     // Wait for the page to actually render (its <h1>), not a fixed delay:
     // WebKit on a CI runner can take several seconds to boot the app.
     await page.waitForSelector('h1', { timeout: 10000 }).catch(() => {});
@@ -113,7 +136,7 @@ for (const [engine, [type, device]] of Object.entries(PHONES)) {
   // Landing header: brand and buttons each on one line. Count the text's
   // line boxes — not the element height: buttons are 44px tall on purpose
   // (touch targets), which is not wrapping.
-  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await goto(page, BASE + '/');
   await page.waitForSelector('h1', { timeout: 10000 }).catch(() => {});
   await page.waitForTimeout(800);
   const header = await page.evaluate(() =>
@@ -139,7 +162,7 @@ for (const [engine, [type, device]] of Object.entries(PHONES)) {
   if (drawn === null) fail(`${engine}: no visible acronym on the landing page`);
 
   // Tap a plain-text acronym: tooltip appears; tap elsewhere: it closes.
-  await page.goto(BASE + '/app', { waitUntil: 'load' });
+  await goto(page, BASE + '/app');
   await page.waitForSelector('h1', { timeout: 10000 }).catch(() => {});
   // Wait until an acronym is actually tappable (registered, laid out, on
   // screen), not a fixed 1.2 s: on a slow CI WebKit the highlight ranges
