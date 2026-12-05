@@ -26,19 +26,20 @@ function renderLanding() {
 }
 
 describe('Landing primary CTA (R-11)', () => {
-  // Whole class tokens: 'hover:bg-action-surface-hover' contains the
-  // substring 'bg-action-surface', so match tokens, not raw text.
+  // Whole class tokens: 'hover:bg-slate-800' contains the substring
+  // 'bg-slate-800', so match tokens, not raw text.
   const classTokens = (attrs) => ((attrs.match(/class="([^"]*)"/) || [])[1] || '').split(/\s+/);
   const anchorsOf = (html) => [...html.matchAll(/<a([^>]*)>([\s\S]*?)<\/a>/g)];
 
   it('has exactly one primary CTA: the hero "Start learning free"', () => {
     const html = renderLanding();
     const primary = anchorsOf(html).filter(([, attrs]) =>
-      classTokens(attrs).includes('bg-action-surface'),
+      classTokens(attrs).includes('bg-slate-900'),
     );
     expect(primary).toHaveLength(1);
     expect(primary[0][1]).toContain('href="/signin"');
     expect(primary[0][2]).toContain('Start learning free');
+    expect(classTokens(primary[0][1])).toContain('rounded-full');
   });
 
   it('demotes the competing "Create free account" and "Try a lab" actions to secondary', () => {
@@ -48,8 +49,8 @@ describe('Landing primary CTA (R-11)', () => {
     );
     expect(competing.length).toBeGreaterThanOrEqual(2);
     for (const [, attrs] of competing) {
-      expect(classTokens(attrs)).toContain('bg-white/70');
-      expect(classTokens(attrs)).not.toContain('bg-action-surface');
+      expect(classTokens(attrs)).toContain('bg-white');
+      expect(classTokens(attrs)).not.toContain('bg-slate-900');
     }
   });
 });
@@ -150,15 +151,24 @@ describe('Landing homepage simplicity (2026-12-04)', () => {
   });
 });
 
-describe('Landing background glyphs (blur)', () => {
-  it('blurs the scattered-glyphs layer so the outlines read as soft texture', () => {
+describe('Landing restyle (ShipItAyiti style, 2026-12-05)', () => {
+  it('has no glass panels, violet accents, or action-surface classes', () => {
     const html = renderLanding();
-    const glyphs = (html.match(/<div[^>]*data-testid="landing-glyphs"[^>]*>/) || [])[0] || '';
-    expect(glyphs).toContain('filter:blur(2px)');
-    // The blur lives on the one layer wrapper, not on each glyph.
-    expect(html.match(/filter:blur\(2px\)/g) || []).toHaveLength(1);
-    // Scatter, colours, opacities unchanged — the glyphs are still there.
-    expect((html.match(/viewBox="-26 -26 52 52"/g) || []).length).toBe(170);
+    expect(html).not.toContain('glass-');
+    expect(html).not.toContain('violet');
+    expect(html).not.toContain('bg-action-surface');
+    expect(html).not.toContain('text-action');
+    // The decorative background (gradient blobs + scattered glyphs) is gone.
+    expect(html).not.toContain('landing-glyphs');
+  });
+
+  it('is a plain slate page with white cards and shadow-sm only', () => {
+    const html = renderLanding();
+    expect(html).toContain('bg-slate-50');
+    expect(html).toContain('bg-white');
+    expect(html).toContain('shadow-sm');
+    // The glyph layer's inline blur was the only blur in the rendered HTML.
+    expect(html).not.toContain('blur(');
   });
 });
 

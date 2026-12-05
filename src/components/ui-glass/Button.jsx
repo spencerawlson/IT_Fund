@@ -9,6 +9,14 @@ const VARIANT = {
     'border border-violet-700/15 bg-action-surface text-action-surface-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_6px_20px_-8px_rgb(var(--action-rgb)/0.45)] hover:bg-action-surface-hover',
   secondary: 'border border-black/10 bg-white/70 text-ink-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] hover:border-violet-700/20 hover:bg-violet-50',
   ghost: 'text-ink-2 hover:bg-black/[0.04] hover:text-ink-1',
+  // ShipItAyiti-style plain actions, landing page only (2026-12-05 restyle):
+  // dark navy fill and a plain white secondary, both rounded-full with
+  // shadow-sm. Additive only — the violet primary/secondary above stay the
+  // app-wide default, so the academy and the game layer are untouched.
+  navy:
+    'rounded-full border border-transparent bg-slate-900 text-white shadow-sm hover:bg-slate-800',
+  plain:
+    'rounded-full border border-slate-300 bg-white text-slate-900 shadow-sm hover:border-slate-400 hover:bg-slate-50',
 };
 
 const SIZE = {

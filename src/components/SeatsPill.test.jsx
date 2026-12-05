@@ -39,35 +39,35 @@ describe('SeatsPill (header seats counter)', () => {
   beforeEach(() => { vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('no network'); })); });
   afterEach(() => { vi.unstubAllGlobals(); });
 
-  it('renders "N of 10,000 seats taken" with the number bold in the violet accent', async () => {
+  it('renders "N of 10,000 seats taken" with the number bold on a plain slate pill', async () => {
     mockSeatsFetch({ total_accounts: 5002, cap: 10000 });
     const renderer = await renderPill();
     try {
       expect(textOf(renderer.toJSON())).toContain('5,002 of 10,000 seats taken');
       const el = pill(renderer);
       expect(el).not.toBeNull();
-      // Tinted outline pill, not the filled "full" treatment.
-      expect(el.props.className).toContain('bg-action/10');
-      expect(el.props.className).not.toContain('bg-action-surface');
+      // Plain white pill, not the filled "full" treatment.
+      expect(el.props.className).toContain('bg-white');
+      expect(el.props.className).not.toContain('bg-slate-900');
       const number = el.children[0];
       expect(number.type).toBe('span');
       expect(number.props.className).toContain('font-bold');
-      expect(number.props.className).toContain('text-action');
+      expect(number.props.className).not.toContain('text-action');
       expect(textOf(number.children)).toBe('5,002');
     } finally {
       TestRenderer.act(() => { renderer.unmount(); });
     }
   });
 
-  it('at the cap fills the pill with the purple action surface ("full")', async () => {
+  it('at the cap fills the pill dark ("full")', async () => {
     mockSeatsFetch({ total_accounts: 10000, cap: 10000 });
     const renderer = await renderPill();
     try {
       expect(textOf(renderer.toJSON())).toContain('10,000 of 10,000 seats taken');
       const el = pill(renderer);
       expect(el).not.toBeNull();
-      expect(el.props.className).toContain('bg-action-surface');
-      expect(el.props.className).not.toContain('bg-action/10');
+      expect(el.props.className).toContain('bg-slate-900');
+      expect(el.props.className).not.toContain('bg-white');
     } finally {
       TestRenderer.act(() => { renderer.unmount(); });
     }
