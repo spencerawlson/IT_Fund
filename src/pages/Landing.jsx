@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, Link } from 'react-router-dom';
-import { BookOpen, FlaskConical, ArrowRight, Check } from 'lucide-react';
+import { FlaskConical, ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui-glass';
 import { useAuth } from '@/lib/AuthContext';
 import Seo from '@/components/Seo';
@@ -14,61 +14,6 @@ import { COUNTS } from '@/data/counts';
 
 // Public front door: what Road to CISSP is, and a path to sign up / sign in.
 // Signed-in visitors go straight to the app.
-const WHO_IT_IS_FOR = [
-  {
-    title: 'Starting out',
-    text: 'New to IT? Start with the fundamentals and work toward your first cert.',
-  },
-  {
-    title: 'Working in IT',
-    text: 'Level up with hands-on labs in real terminals — the skills certs assume you have.',
-  },
-  {
-    title: 'Switching careers',
-    text: 'A clear path into tech: guided lessons, real practice, and timed exam sims.',
-  },
-];
-
-// The certification road, in the order learners actually take it. Depth badges
-// are honest: "Exam sim" only where a timed simulator ships, otherwise the
-// track's real contents (lessons + labs + cards).
-const CERT_ROAD = [
-  {
-    code: 'SY0-701', name: 'Security+', tag: 'Start here',
-    detail: `Our flagship: ${COUNTS.tracks.cyber.cardsPlus} flashcards, ${COUNTS.tracks.cyber.decks} lessons, hands-on labs.`,
-    exam: true,
-  },
-  {
-    code: 'N10-009', name: 'Network+', tag: null,
-    detail: 'Networking lessons, subnetting practice, and routing labs.',
-    exam: false,
-  },
-  {
-    code: 'Linux+', name: 'Linux+', tag: null,
-    detail: 'Linux lessons and terminal labs — the skills certs assume you have.',
-    exam: false,
-  },
-  {
-    code: 'CS0-004', name: 'CySA+', tag: null,
-    detail: '160 flashcards, 8 lessons, blue-team labs.',
-    exam: true,
-  },
-  {
-    code: 'SAA-C03', name: 'AWS Solutions Architect', tag: null,
-    detail: '198 flashcards, 11 lessons, architecture scenarios.',
-    exam: true,
-  },
-  {
-    code: 'SCS-C03', name: 'AWS Security Specialty', tag: null,
-    detail: '161 flashcards, 10 lessons, cloud security labs.',
-    exam: true,
-  },
-  {
-    code: 'CISSP', name: 'CISSP', tag: 'The capstone',
-    detail: 'All 8 domains, timed exam engine, 19 deep-dive lessons.',
-    exam: true,
-  },
-];
 
 // The five official social profiles. Single source of truth for the footer
 // links below and the Organization sameAs in HOME_JSON_LD — one list, no drift.
@@ -158,7 +103,10 @@ export default function Landing() {
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-body text-ink-2">
             Flashcards mapped to real cert objectives, hands-on labs in real
-            terminals, and timed practice exams. Free to start.
+            terminals, and timed practice exams.{' '}
+            <Link to="/pricing" className="font-semibold text-ink-1 underline underline-offset-2 hover:text-action">
+              From $29/month — everything included, cancel anytime.
+            </Link>
           </p>
           {/* Live seats pill — directly above the CTAs, the counter's one
               home on the page. Renders nothing until the fetch resolves. */}
@@ -187,20 +135,7 @@ export default function Landing() {
           {COUNTS.totalCardsPlus} flashcards · {COUNTS.labs} hands-on labs · 8 CISSP domains · 5 timed exam simulators
         </p>
 
-        {/* Who it's for */}
-        <section className="py-16 sm:py-20" aria-label="Who it's for">
-          <h2 className="text-center text-title font-bold text-ink-1">Who it&apos;s for</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {WHO_IT_IS_FOR.map((a) => (
-              <div key={a.title} className="glass-2 rounded-card p-5">
-                <h3 className="text-body font-semibold text-ink-1">{a.title}</h3>
-                <p className="mt-1.5 text-small text-ink-2">{a.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Certification road */}
+        {/* The road, collapsed: one line plus the flagship card. */}
         <section className="pb-16 sm:pb-20" aria-label="Certifications">
           <p className="text-center text-caption font-semibold uppercase tracking-[0.2em] text-ink-3">
             The road
@@ -209,36 +144,37 @@ export default function Landing() {
             Every cert on the way to CISSP
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-body text-ink-2">
-            One subscription covers the whole journey — from your first
-            certification to the capstone.
+            One subscription covers the whole journey — Security+ first, then
+            Network+, Linux+, CySA+, AWS, and the CISSP capstone.
           </p>
-          <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {CERT_ROAD.map((c) => (
-              <li key={c.code} className="glass-2 rounded-card relative p-5">
-                {c.tag && (
-                  <span className="absolute right-4 top-4 text-caption font-semibold uppercase tracking-wider text-action">
-                    {c.tag}
-                  </span>
-                )}
-                <p className="font-mono text-caption text-ink-3">{c.code}</p>
-                <h3 className="mt-1 text-body font-semibold text-ink-1">{c.name}</h3>
-                <p className="mt-1.5 text-small text-ink-2">{c.detail}</p>
-                <p className="mt-3 flex items-center gap-1.5 text-caption text-ink-2">
-                  {c.exam ? (
-                    <>
-                      <Check size={14} className="shrink-0 text-success" aria-hidden="true" /> Timed exam simulator
-                    </>
-                  ) : (
-                    <>
-                      <BookOpen size={14} className="shrink-0 text-ink-3" aria-hidden="true" /> Lessons, labs &amp; flashcards
-                    </>
-                  )}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <div className="mx-auto mt-8 max-w-2xl">
+            <div className="glass-2 rounded-card relative p-5 text-left">
+              <span className="absolute right-4 top-4 text-caption font-semibold uppercase tracking-wider text-action">
+                Start here
+              </span>
+              <p className="font-mono text-caption text-ink-3">SY0-701</p>
+              <h3 className="mt-1 text-body font-semibold text-ink-1">Security+</h3>
+              <p className="mt-1.5 text-small text-ink-2">
+                Our flagship: {COUNTS.tracks.cyber.cardsPlus} flashcards, {COUNTS.tracks.cyber.decks} lessons, hands-on labs.
+              </p>
+              <p className="mt-3 flex items-center gap-1.5 text-caption text-ink-2">
+                <Check size={14} className="shrink-0 text-success" aria-hidden="true" /> Timed exam simulator
+              </p>
+            </div>
+          </div>
           <p className="mt-6 text-center text-small text-ink-3">
             Plus skills tracks: Python, Docker, Kubernetes, Terraform, SQL, and more.
+          </p>
+        </section>
+
+        {/* Built by — a face and a reason. Draft copy (2026-12-04 audit):
+            Spencer edits this before it reads as his words. */}
+        <section className="pb-16 text-center sm:pb-20" aria-label="Built by">
+          <p className="mx-auto max-w-2xl text-body text-ink-2">
+            Built by Spencer Spady, a cybersecurity student in Montréal who got
+            tired of courses that teach you to pass a quiz instead of do the job
+            — so he built the course he wished existed: real terminals, real
+            practice, one subscription from first cert to CISSP.
           </p>
         </section>
 

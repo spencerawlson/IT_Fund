@@ -55,11 +55,12 @@ describe('Landing primary CTA (R-11)', () => {
 });
 
 describe('Landing navigation (audit F-05)', () => {
-  it('links to /pricing from the footer only — the header was trimmed for simplicity', () => {
+  it('links to /pricing from the hero price line and the footer — never the header', () => {
     const html = renderLanding();
     const pricingLinks = html.match(/href="\/pricing"/g) || [];
-    expect(pricingLinks).toHaveLength(1);
+    expect(pricingLinks).toHaveLength(2);
     expect(html).toContain('Pricing');
+    expect(html).toContain('From $29/month');
   });
 
   it('links to the Privacy and Terms pages from the footer', () => {
@@ -104,23 +105,48 @@ describe('Landing simple structure (skillsbuild-style)', () => {
     expect(html).toContain('5 timed exam simulators');
   });
 
-  it('keeps all 7 certs on the road', () => {
+  it('collapses the road to one line plus the Security+ flagship (2026-12-04 simplicity)', () => {
     const html = renderLanding();
-    for (const code of ['SY0-701', 'N10-009', 'Linux+', 'CS0-004', 'SAA-C03', 'SCS-C03', 'CISSP']) {
-      expect(html).toContain(code);
+    expect(html).toContain('One subscription covers the whole journey');
+    expect(html).toContain('Security+ first, then');
+    expect(html).toContain('SY0-701');
+    expect(html).toContain('Our flagship:');
+    expect(html).toContain('Timed exam simulator');
+    // The other cert codes no longer get cards on the homepage.
+    for (const code of ['N10-009', 'CS0-004', 'SAA-C03', 'SCS-C03']) {
+      expect(html).not.toContain(code);
     }
     expect(html).toContain('Plus skills tracks:');
   });
 
-  it("has the Who it's for cards and no features grid, how-it-works, or testimonials", () => {
+  it("has no Who it's for section and no features grid, how-it-works, or testimonials", () => {
     const html = renderLanding();
-    expect(html).toContain('Who it&#x27;s for'); // React SSR escapes the apostrophe
-    expect(html).toContain('Starting out');
-    expect(html).toContain('Working in IT');
-    expect(html).toContain('Switching careers');
+    expect(html).not.toContain('Who it&#x27;s for'); // React SSR escapes the apostrophe
+    expect(html).not.toContain('Starting out');
+    expect(html).not.toContain('Working in IT');
+    expect(html).not.toContain('Switching careers');
     expect(html).not.toContain('Everything you need, in one place');
     expect(html).not.toContain('How it works');
     expect(html).not.toContain('Real stories');
+  });
+});
+
+describe('Landing homepage simplicity (2026-12-04)', () => {
+  it('states the price in the hero, linked to /pricing', () => {
+    const html = renderLanding();
+    expect(html).toContain('From $29/month');
+    expect(html).toContain('everything included, cancel anytime');
+    const anchors = [...html.matchAll(/<a([^>]*)>([\s\S]*?)<\/a>/g)];
+    const priceLink = anchors.find(([, , inner]) => inner.includes('From $29/month'));
+    expect(priceLink).toBeDefined();
+    expect(priceLink[1]).toContain('href="/pricing"');
+  });
+
+  it('names the founder in a Built by block (draft copy, Spencer edits)', () => {
+    const html = renderLanding();
+    expect(html).toContain('Built by Spencer Spady');
+    expect(html).toContain('cybersecurity student in Montréal');
+    expect(html).toContain('the course he wished existed');
   });
 });
 
