@@ -180,12 +180,6 @@ describe('Landing homepage simplicity (2026-12-04)', () => {
     expect(priceLink[1]).toContain('href="/pricing"');
   });
 
-  it('names the founder in a Built by block (draft copy, Spencer edits)', () => {
-    const html = renderLanding();
-    expect(html).toContain('Built by Spencer Spady');
-    expect(html).toContain('cybersecurity student in Montréal');
-    expect(html).toContain('the course he wished existed');
-  });
 });
 
 describe('Landing restyle (ShipItAyiti style, 2026-12-05)', () => {
@@ -342,7 +336,7 @@ describe('Landing dedupe (2026-12-07)', () => {
     expect(html).not.toContain('for real');
     expect(html).not.toContain('real mistakes');
     expect(html).not.toContain('boss-fight');
-    // The founder strip keeps the reason, not the product claims.
+    // No repeated product claims anywhere on the page.
     expect(html).not.toContain('one subscription from first cert to CISSP');
   });
 });
