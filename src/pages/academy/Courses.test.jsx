@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import TestRenderer, { act } from 'react-test-renderer';
 import { StaticRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from '@/components/ThemeProvider';
-import { ModuleDetail } from './Courses';
+import { CoursesIndex, ModuleDetail } from './Courses';
 
 // react-test-renderer needs the act environment flag in a DOM-less run.
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -52,5 +52,45 @@ describe('ModuleDetail breadcrumbs (navigation fix, 2026-11-18)', () => {
     expect(links.length).toBe(3);
     expect(current).toHaveLength(1);
     expect(current[0]).toMatch(/^Module 3/);
+  });
+});
+
+async function renderCoursesIndex(location) {
+  let root;
+  act(() => {
+    root = TestRenderer.create(
+      <ThemeProvider>
+        <StaticRouter location={location}>
+          <Routes>
+            <Route path="/academy/courses" element={<CoursesIndex />} />
+          </Routes>
+        </StaticRouter>
+      </ThemeProvider>,
+    );
+  });
+  await flush();
+  return root;
+}
+
+describe('CoursesIndex search (?q=, 2026-12-07)', () => {
+  it('filters by skill: ?q=linux shows the two Linux courses only', async () => {
+    const root = await renderCoursesIndex('/academy/courses?q=linux');
+    const headings = root.root.findAllByType('h2').map((n) => n.children.join(''));
+    expect(headings).toContain('Linux Administration');
+    expect(headings).toContain('Cybersecurity Operations');
+    expect(headings).not.toContain('CISSP Domains');
+    expect(headings).not.toContain('Network Engineering');
+    const status = root.root.findByProps({ role: 'status' });
+    expect(status.children.join('')).toMatch(/2 courses matching/);
+  });
+
+  it('shows every course with no query, and an empty state for no matches', async () => {
+    const all = await renderCoursesIndex('/academy/courses');
+    const headings = all.root.findAllByType('h2').map((n) => n.children.join(''));
+    expect(headings).toContain('CISSP Domains');
+    expect(headings.length).toBeGreaterThan(10);
+    const none = await renderCoursesIndex('/academy/courses?q=zzzznope');
+    const status = none.root.findByProps({ role: 'status' });
+    expect(status.children.join('')).toMatch(/No courses match/);
   });
 });

@@ -87,47 +87,65 @@ describe('Landing simple structure (skillsbuild-style)', () => {
     expect(html).not.toContain('Sign up with Google or GitHub — no password needed.');
   });
 
-  it('keeps the header to logo + Sign in + Create free account', () => {
+  it('keeps the header to logo + Categories + search + Sign in + Create free account', () => {
     const html = renderLanding();
     const header = (html.match(/<header[\s\S]*?<\/header>/) || [])[0] || '';
     expect(header).toContain('Road to CISSP');
+    expect(header).toContain('Categories');
+    expect(header).toContain('role="search"');
+    expect(header).toContain('Search for anything');
     expect(header).toContain('Sign in');
     expect(header).toContain('Create free account');
     expect(header).not.toContain('href="/labs"');
     expect(header).not.toContain('href="/pricing"');
   });
 
-  it('shows the proof as one line, not a stats grid', () => {
+  it('shows the proof as a stats strip with the real numbers', () => {
     const html = renderLanding();
-    expect(html).not.toContain('aria-label="Highlights"');
-    expect(html).toContain('flashcards ·');
-    expect(html).toContain('hands-on labs ·');
-    expect(html).toContain('8 CISSP domains ·');
-    expect(html).toContain('5 timed exam simulators');
+    expect(html).toContain('aria-label="Highlights"');
+    expect(html).toContain('>3,000+<');
+    expect(html).toContain('>61<');
+    expect(html).toContain('>8<');
+    expect(html).toContain('>5<');
+    expect(html).toContain('flashcards');
+    expect(html).toContain('hands-on labs');
+    expect(html).toContain('CISSP domains');
+    expect(html).toContain('timed exam simulators');
   });
 
-  it('collapses the road to one line plus the Security+ flagship (2026-12-04 simplicity)', () => {
+  it('shows the road as course cards with category tabs (Udemy-style, 2026-12-07)', () => {
     const html = renderLanding();
+    expect(html).toContain('A broad selection of courses');
     expect(html).toContain('One subscription covers the whole journey');
     expect(html).toContain('Security+ first, then');
-    expect(html).toContain('SY0-701');
-    expect(html).toContain('Our flagship:');
-    expect(html).toContain('Timed exam simulator');
-    // The other cert codes no longer get cards on the homepage.
-    for (const code of ['N10-009', 'CS0-004', 'SAA-C03', 'SCS-C03']) {
-      expect(html).not.toContain(code);
+    // All seven cert tracks get a card.
+    for (const code of ['SY0-701', 'N10-009', 'XK0-005', 'CS0-004', 'SAA-C03', 'SCS-C02', 'CISSP']) {
+      expect(html).toContain(code);
+    }
+    expect(html.match(/Most popular/g)).toHaveLength(1);
+    expect(html.match(/The capstone/g)).toHaveLength(1);
+    // Five timed exam simulators, two tracks without one.
+    expect(html.match(/Timed exam simulator/g)).toHaveLength(5);
+    expect(html.match(/Lessons, labs &amp; flashcards/g)).toHaveLength(2);
+    // Category tabs.
+    for (const label of ['All', 'Security', 'Networking', 'Linux', 'Cloud', 'CISSP']) {
+      expect(html).toContain(`>${label}<`);
     }
     expect(html).toContain('Plus skills tracks:');
   });
 
-  it("has no Who it's for section and no features grid, how-it-works, or testimonials", () => {
+  it('has a features grid and a condensed how-it-works — still no testimonials or Who it\'s for', () => {
     const html = renderLanding();
+    expect(html).toContain('Everything you need, in one place');
+    expect(html).toContain('Hands-on labs, for real');
+    expect(html).toContain('How it works');
+    expect(html).toContain('>Learn<');
+    expect(html).toContain('>Do<');
+    expect(html).toContain('>Pass<');
     expect(html).not.toContain('Who it&#x27;s for'); // React SSR escapes the apostrophe
     expect(html).not.toContain('Starting out');
     expect(html).not.toContain('Working in IT');
     expect(html).not.toContain('Switching careers');
-    expect(html).not.toContain('Everything you need, in one place');
-    expect(html).not.toContain('How it works');
     expect(html).not.toContain('Real stories');
   });
 });
@@ -217,7 +235,7 @@ describe('Landing social profiles', () => {
     for (const url of SOCIAL_URLS) {
       expect(html).toContain(`href="${url}"`);
     }
-    expect(html).toContain('Follow us:');
+    expect(html).toContain('Follow us');
   });
 
   it('declares all five profiles in the Organization sameAs JSON-LD', () => {
@@ -257,5 +275,30 @@ describe('Landing header sign-in (mobile, 2026-11-23)', () => {
     expect(header).toContain('Create free account');
     expect(header).toContain('sm:hidden');
     expect(header).toContain('hidden sm:inline');
+  });
+});
+
+describe('Landing Udemy-style search and cards (2026-12-07)', () => {
+  it('has a hero search and a nav search, both submitting to the courses index', () => {
+    const html = renderLanding();
+    expect(html).toContain('Search for courses, certs, and skills');
+    expect(html).toContain('Search for anything');
+    expect(html.match(/role="search"/g)).toHaveLength(2);
+  });
+
+  it('shows $29/mo on every course card, as text — never a pricing link, never annual', () => {
+    const html = renderLanding();
+    // 7 cards + the hero price line ("From $29/month" contains "$29/mo").
+    expect(html.match(/\$29\/mo/g)).toHaveLength(8);
+    expect(html).not.toContain('$250');
+    const anchors = [...html.matchAll(/<a([^>]*)>([\s\S]*?)<\/a>/g)];
+    const priceLinks = anchors.filter(([, , inner]) => inner.includes('$29/mo'));
+    expect(priceLinks).toHaveLength(1); // the hero price line only
+    expect(priceLinks[0][1]).toContain('href="/pricing"');
+  });
+
+  it('shows all seven course cards by default (All tab)', () => {
+    const html = renderLanding();
+    expect(html.match(/View course/g)).toHaveLength(7);
   });
 });
