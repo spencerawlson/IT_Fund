@@ -56,10 +56,10 @@ describe('Landing primary CTA (R-11)', () => {
 });
 
 describe('Landing navigation (audit F-05)', () => {
-  it('links to /pricing from the hero price line and the footer — never the header', () => {
+  it('links to /pricing from the header, the hero price line, and the footer', () => {
     const html = renderLanding();
     const pricingLinks = html.match(/href="\/pricing"/g) || [];
-    expect(pricingLinks).toHaveLength(2);
+    expect(pricingLinks).toHaveLength(3);
     expect(html).toContain('Pricing');
     expect(html).toContain('From $29/month');
   });
@@ -87,17 +87,20 @@ describe('Landing simple structure (skillsbuild-style)', () => {
     expect(html).not.toContain('Sign up with Google or GitHub — no password needed.');
   });
 
-  it('keeps the header to logo + Categories + search + Sign in + Create free account', () => {
+  it('keeps the header to logo + plain links + Sign in + Create free account — no search, no Categories', () => {
     const html = renderLanding();
     const header = (html.match(/<header[\s\S]*?<\/header>/) || [])[0] || '';
     expect(header).toContain('Road to CISSP');
-    expect(header).toContain('Categories');
-    expect(header).toContain('role="search"');
-    expect(header).toContain('Search for anything');
+    expect(header).toContain('Courses');
+    expect(header).toContain('Labs');
+    expect(header).toContain('Pricing');
+    expect(header).toContain('href="/labs"');
+    expect(header).toContain('href="/pricing"');
     expect(header).toContain('Sign in');
     expect(header).toContain('Create free account');
-    expect(header).not.toContain('href="/labs"');
-    expect(header).not.toContain('href="/pricing"');
+    expect(header).not.toContain('Categories');
+    expect(header).not.toContain('role="search"');
+    expect(header).not.toContain('Search for anything');
   });
 
   it('shows the proof as a stats strip with the real numbers', () => {
@@ -113,9 +116,9 @@ describe('Landing simple structure (skillsbuild-style)', () => {
     expect(html).toContain('timed exam simulators');
   });
 
-  it('shows the road as course cards with category tabs (Udemy-style, 2026-12-07)', () => {
+  it('shows the road as AWS-style role cards: one line each, no tabs, no numbers, no prices (2026-12-07)', () => {
     const html = renderLanding();
-    expect(html).toContain('A broad selection of courses');
+    expect(html).toContain('Get started by certification');
     expect(html).toContain('One subscription covers the whole journey');
     expect(html).toContain('Security+ first, then');
     // All seven cert tracks get a card.
@@ -124,13 +127,14 @@ describe('Landing simple structure (skillsbuild-style)', () => {
     }
     expect(html.match(/Most popular/g)).toHaveLength(1);
     expect(html.match(/The capstone/g)).toHaveLength(1);
-    // Five timed exam simulators, two tracks without one.
-    expect(html.match(/Timed exam simulator/g)).toHaveLength(5);
-    expect(html.match(/Lessons, labs &amp; flashcards/g)).toHaveLength(2);
-    // Category tabs.
-    for (const label of ['All', 'Security', 'Networking', 'Linux', 'Cloud', 'CISSP']) {
-      expect(html).toContain(`>${label}<`);
-    }
+    // The cards carry no numbers, no exam-sim markers, no prices — the
+    // stats strip is the numbers' one home, the hero price line the price's.
+    expect(html).not.toContain('Timed exam simulator');
+    expect(html).not.toContain('Lessons, labs &amp; flashcards');
+    expect(html).not.toContain('flashcards ·');
+    // No category tabs.
+    expect(html).not.toContain('Course categories');
+    expect(html).not.toContain('>All<');
   });
 
   it('has an Also included section (3 cards) and a condensed how-it-works — still no testimonials or Who it\'s for', () => {
@@ -191,11 +195,14 @@ describe('Landing restyle (ShipItAyiti style, 2026-12-05)', () => {
     expect(html).not.toContain('landing-glyphs');
   });
 
-  it('is a plain slate page with white cards and shadow-sm only', () => {
+  it('is a flat white page: no shadows, no rounded cards', () => {
     const html = renderLanding();
-    expect(html).toContain('bg-slate-50');
-    expect(html).toContain('bg-white');
-    expect(html).toContain('shadow-sm');
+    expect(html).toContain('min-h-screen bg-white');
+    expect(html).not.toContain('shadow-sm');
+    expect(html).not.toContain('rounded-3xl');
+    // The one solid black CTA (R-11) and the pale peach role-card tint.
+    expect(html).toContain('bg-slate-900');
+    expect(html).toContain('bg-[#fdf0e4]');
     // The glyph layer's inline blur was the only blur in the rendered HTML.
     expect(html).not.toContain('blur(');
   });
@@ -289,18 +296,19 @@ describe('Landing header sign-in (mobile, 2026-11-23)', () => {
   });
 });
 
-describe('Landing Udemy-style search and cards (2026-12-07)', () => {
-  it('has a hero search and a nav search, both submitting to the courses index', () => {
+describe('Landing AWS-style: no search, no tabs (2026-12-07)', () => {
+  it('has no search anywhere and no category tabs', () => {
     const html = renderLanding();
-    expect(html).toContain('Search for courses, certs, and skills');
-    expect(html).toContain('Search for anything');
-    expect(html.match(/role="search"/g)).toHaveLength(2);
+    expect(html.match(/role="search"/g) || []).toHaveLength(0);
+    expect(html).not.toContain('Search for');
+    expect(html).not.toContain('Categories');
+    expect(html).not.toContain('Course categories');
   });
 
-  it('shows $29/mo on every course card, as text — never a pricing link, never annual', () => {
+  it('states the price once, in the hero — never on a card, never annual', () => {
     const html = renderLanding();
-    // 7 cards + the hero price line ("From $29/month" contains "$29/mo").
-    expect(html.match(/\$29\/mo/g)).toHaveLength(8);
+    // The hero price line ("From $29/month") is the only "$29/mo".
+    expect(html.match(/\$29\/mo/g)).toHaveLength(1);
     expect(html).not.toContain('$250');
     const anchors = [...html.matchAll(/<a([^>]*)>([\s\S]*?)<\/a>/g)];
     const priceLinks = anchors.filter(([, , inner]) => inner.includes('$29/mo'));
@@ -308,7 +316,7 @@ describe('Landing Udemy-style search and cards (2026-12-07)', () => {
     expect(priceLinks[0][1]).toContain('href="/pricing"');
   });
 
-  it('shows all seven course cards by default (All tab)', () => {
+  it('shows all seven role cards', () => {
     const html = renderLanding();
     expect(html.match(/View course/g)).toHaveLength(7);
   });
