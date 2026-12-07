@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight, Award, BookOpen, Bot, Check, ChevronDown, Cloud, FlaskConical,
-  Lock, Network, Radar, Search, Shield, Target, TerminalSquare,
+  Lock, Network, Radar, Search, Shield, TerminalSquare,
 } from 'lucide-react';
 import { Button } from '@/components/ui-glass';
 import { useAuth } from '@/lib/AuthContext';
@@ -45,7 +45,7 @@ const HOME_JSON_LD = {
       '@id': 'https://www.road2cissp.com/#website',
       url: 'https://www.road2cissp.com/',
       name: 'Road to CISSP',
-      description: 'Go from IT fundamentals to the CISSP: objective-mapped flashcards, hands-on labs in real terminals, and timed exam simulators. Start free.',
+      description: 'Go from IT fundamentals to the CISSP: objective-mapped flashcards, hands-on labs, and timed exam simulators. Start free.',
     },
     {
       '@type': 'Organization',
@@ -76,7 +76,7 @@ const COURSE_CARDS = [
   {
     code: 'SY0-701', name: 'Security+', category: 'security', badge: 'Most popular',
     exam: true, to: '/academy/courses/cybersecurity-operations', icon: Shield,
-    detail: 'Our flagship course — the entry-level security cert and the first step on the road.',
+    detail: 'The entry-level security cert and the first step on the road.',
     cards: COUNTS.tracks.cyber.cardsPlus, lessons: COUNTS.tracks.cyber.decks,
   },
   {
@@ -112,36 +112,21 @@ const COURSE_CARDS = [
   {
     code: 'CISSP', name: 'CISSP', category: 'cissp', badge: 'The capstone',
     exam: true, to: '/academy/courses/cissp-domains', icon: Award,
-    detail: 'All 8 domains, timed exam engine, 19 deep-dive lessons.',
+    detail: 'All 8 domains, in depth.',
     cards: COUNTS.tracks.cissp.cardsPlus, lessons: COUNTS.tracks.cissp.decks,
   },
 ];
 
 const FEATURES = [
   {
-    icon: BookOpen,
-    title: `${COUNTS.totalCardsPlus} flashcards, mapped to objectives`,
-    text: 'Every card tied to a real cert objective — IT fundamentals through CISSP domains. Learn, quiz, and boss-fight your way up.',
-  },
-  {
-    icon: FlaskConical,
-    title: 'Hands-on labs, for real',
-    text: 'Real terminals, real tools: Cisco IOS, Linux triage, Python automation, cloud sandboxes — some running in live containers, not simulations.',
-  },
-  {
     icon: Bot,
     title: 'An AI tutor that knows the material',
     text: 'Stuck on a concept? Get hints, explanations, and worked examples grounded in the actual lessons.',
   },
   {
-    icon: Target,
-    title: 'CISSP practice exams',
-    text: 'Timed exam engine with the real domains, adaptive review, and weak-spot analysis before test day.',
-  },
-  {
     icon: TerminalSquare,
-    title: 'Linux & Python tracks',
-    text: 'Ten Linux decks and a full Python automation path — the hands-on skills certs assume you have.',
+    title: 'Skills tracks',
+    text: `${COUNTS.tracks.linux.decks} Linux decks and a full Python automation path, plus Docker, Kubernetes, Terraform, SQL, and Git.`,
   },
   {
     icon: Award,
@@ -151,9 +136,9 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { n: '1', title: 'Learn', text: 'Guided lessons and flashcards take you from zero to the cert objectives.' },
-  { n: '2', title: 'Do', text: 'Prove it in hands-on labs — real commands, real output, real mistakes.' },
-  { n: '3', title: 'Pass', text: 'Timed practice exams tell you exactly when you\u2019re ready for the real thing.' },
+  { n: '1', title: 'Learn', text: 'Start with Security+ and follow the road in order — each course builds on the last.' },
+  { n: '2', title: 'Do', text: 'After each lesson, practise the skill in a lab instead of moving straight on.' },
+  { n: '3', title: 'Pass', text: 'Take a timed practice exam. It scores you against the real domains, so you know when you\u2019re ready.' },
 ];
 
 // Search that actually searches: submits to the courses index with ?q=,
@@ -230,7 +215,7 @@ export default function Landing() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <Seo
         title="Road to CISSP — Networking, Security & Cloud Training"
-        description={`Go from IT fundamentals to the CISSP: ${COUNTS.totalCardsPlus} objective-mapped flashcards, hands-on labs in real terminals, and timed exam simulators. Start free.`}
+        description={`Go from IT fundamentals to the CISSP: ${COUNTS.totalCardsPlus} objective-mapped flashcards, hands-on labs, and timed exam simulators. Start free.`}
         path="/"
         jsonLd={HOME_JSON_LD}
       />
@@ -293,8 +278,6 @@ export default function Landing() {
             Learn IT by doing it — all the way to CISSP.
           </h1>
           <p className="mt-5 max-w-2xl text-body text-slate-600">
-            Flashcards mapped to real cert objectives, hands-on labs in real
-            terminals, and timed practice exams.{' '}
             <Link to="/pricing" className="font-semibold text-slate-900 underline underline-offset-2 hover:text-slate-600">
               From $29/month — everything included, cancel anytime.
             </Link>
@@ -402,7 +385,6 @@ export default function Landing() {
                   <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-200 pt-4">
                     <p className="text-small text-slate-600">
                       <span className="text-body font-bold text-slate-900">$29/mo</span>
-                      {' '}· all courses included
                     </p>
                     <Link to={c.to} className="shrink-0 text-small font-semibold text-slate-900 underline underline-offset-2 hover:text-slate-600">
                       View course
@@ -412,14 +394,11 @@ export default function Landing() {
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-small text-slate-500">
-            Plus skills tracks: Python, Docker, Kubernetes, Terraform, SQL, and more.
-          </p>
         </section>
 
         {/* Features */}
         <section className="pb-16 sm:pb-20" aria-label="Features">
-          <h2 className="text-title font-bold text-slate-900">Everything you need, in one place</h2>
+          <h2 className="text-title font-bold text-slate-900">Also included</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
               <div key={f.title} className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -453,8 +432,7 @@ export default function Landing() {
           <p className="mx-auto max-w-2xl text-body text-slate-600">
             Built by Spencer Spady, a cybersecurity student in Montréal who got
             tired of courses that teach you to pass a quiz instead of do the job
-            — so he built the course he wished existed: real terminals, real
-            practice, one subscription from first cert to CISSP.
+            — so he built the course he wished existed.
           </p>
         </section>
 
@@ -462,10 +440,6 @@ export default function Landing() {
         <section className="pb-20 text-center" aria-label="Get started">
           <div className="rounded-3xl border border-slate-200 bg-white px-6 py-12 shadow-sm">
             <h2 className="text-title font-bold text-slate-900">Your first cert is closer than you think.</h2>
-            <p className="mx-auto mt-3 max-w-xl text-body text-slate-600">
-              Join with Google or GitHub in one click. Your progress syncs
-              across devices from day one.
-            </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               {/* R-11: the hero's "Start learning free" is the page's one
                   primary CTA; this closing action is secondary. Disabled
