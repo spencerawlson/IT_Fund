@@ -50,7 +50,7 @@ const meta = (...parts) => parts.filter(Boolean).join(' · ');
 export function ContinueLearning({ state, next, secondary }) {
   if (!next) {
     return (
-      <Card level={2} padding="lg" className="continue-card">
+      <Card variant="flat" padding="lg">
         <h2 className="text-heading text-ink-1">Every lesson is complete.</h2>
         <p className="mt-2 text-body text-ink-2">Keep your reviews going, or take a module’s knowledge assessment.</p>
       </Card>
@@ -63,8 +63,11 @@ export function ContinueLearning({ state, next, secondary }) {
   const started = lessonStatus(state, lesson) === 'in-progress';
   const label = resume ? `Resume${total ? ` · step ${resume.index + 1} of ${total}` : ''}` : started ? 'Continue lesson' : 'Start lesson';
 
+  // AWS-style shell (2026-12-07): the hero is a flat white card — the old
+  // lavender hero surface is gone with its tokens. One solid black
+  // CTA (R-11): navy here, plain when reviews are due first.
   return (
-    <Card as="section" padding="lg" className="continue-card" aria-labelledby="continue-heading">
+    <Card as="section" variant="flat" padding="lg" aria-labelledby="continue-heading">
       <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">
         {resume ? 'Pick up where you left off' : 'Up next'}
       </p>
@@ -84,11 +87,11 @@ export function ContinueLearning({ state, next, secondary }) {
           <span>{passedIn(state, course.lessons)} of {course.lessons.length} lessons in {course.title}</span>
           <span className="shrink-0">{formatMinutes(courseMinutesLeft(state, course))} left</span>
         </div>
-        <ProgressBar value={courseProgress(state, course)} label={`${course.title} progress`} showValue={false} />
+        <ProgressBar value={courseProgress(state, course)} label={`${course.title} progress`} showValue={false} tone="ink" />
       </div>
 
       <div className="mt-7">
-        <Button to={playerHref(lesson)} size="lg" variant={secondary ? 'secondary' : undefined} icon={resume || started ? RotateCcw : Play}>{label}</Button>
+        <Button to={playerHref(lesson)} size="lg" variant={secondary ? 'plain' : 'navy'} icon={resume || started ? RotateCcw : Play}>{label}</Button>
       </div>
       <p className="mt-3">
         <Link to={lessonHref(lesson)} className="inline-flex items-center gap-1.5 text-small font-semibold text-ink-2 transition hover:text-ink-1">
@@ -124,7 +127,7 @@ export function LearningPathCard({ state, path, headingAs }) {
       <p className="mt-3 text-small text-ink-2">
         {comingSoon ? meta(path.difficulty, 'Courses in development') : meta(path.difficulty, `${courses.length} ${courses.length === 1 ? 'course' : 'courses'}`, formatMinutes(pathMinutes(path)))}
       </p>
-      {!comingSoon && <ProgressBar className="mt-4" value={pathProgress(state, path)} label={`${path.title} progress`} />}
+      {!comingSoon && <ProgressBar className="mt-4" value={pathProgress(state, path)} label={`${path.title} progress`} tone="ink" />}
       {missing.length > 0 && (
         <p className="mt-3 text-small text-ink-2">
           Recommended first: {missing.map((m) => m.path.title).join(' and ')}
@@ -132,17 +135,22 @@ export function LearningPathCard({ state, path, headingAs }) {
       )}
     </>
   );
-  return comingSoon ? <Card>{body}</Card> : <Card to={pathHref(path)}>{body}</Card>;
+  // AWS-style shell (2026-12-07): path cards are the landing's peach role
+  // tiles — title, one line, meta, progress. The glass default is unchanged
+  // for any other caller.
+  return comingSoon ? <Card variant="flat" tone="peach">{body}</Card> : <Card to={pathHref(path)} variant="flat" tone="peach">{body}</Card>;
 }
 
+/** `headingAs`: 'h2' when the card sits directly under the page h1 (index pages).
+ *  AWS-style shell (2026-12-07): course cards are the landing's peach role tiles. */
 export function CourseCard({ state, course, headingAs }) {
   return (
-    <Card to={courseHref(course)}>
+    <Card to={courseHref(course)} variant="flat" tone="peach">
       <CardTop icon={course.icon} color={course.color} status={courseStatus(state, course)} title={course.title} text={course.description} as={headingAs} />
       <p className="mt-3 text-small text-ink-2">
         {meta(course.difficulty, `${course.modules.length} modules`, `${course.lessons.length} lessons`, formatMinutes(course.minutes))}
       </p>
-      <ProgressBar className="mt-4" value={courseProgress(state, course)} label={`${course.title} progress`} />
+      <ProgressBar className="mt-4" value={courseProgress(state, course)} label={`${course.title} progress`} tone="ink" />
     </Card>
   );
 }
@@ -178,7 +186,7 @@ export function ModuleList({ state, course }) {
     <ol className="space-y-4">
       {course.modules.map((module) => (
         <li key={module.key}>
-          <Card level={2} padding="md">
+          <Card variant="flat" padding="md">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Module {module.number} · {module.level}</p>
@@ -189,7 +197,7 @@ export function ModuleList({ state, course }) {
               </div>
               <StatusBadge status={moduleStatus(state, module)} />
             </div>
-            <ProgressBar className="mt-4" value={moduleProgress(state, module)} label={`Module ${module.number} progress`} />
+            <ProgressBar className="mt-4" value={moduleProgress(state, module)} label={`Module ${module.number} progress`} tone="ink" />
             <div className="-mx-2 mt-4">
               <LessonList state={state} module={module} />
             </div>

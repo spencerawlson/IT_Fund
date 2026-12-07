@@ -28,7 +28,8 @@ function StepMarker({ n, done, current }) {
     <span
       className={cn(
         'relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-small font-semibold',
-        done ? 'border-success/40 bg-white text-success' : current ? 'border-action bg-action/10 text-action' : 'border-black/15 bg-[var(--bg-base)] text-ink-2',
+        // Current step is ink, not violet (AWS-style shell, 2026-12-07).
+        done ? 'border-success/40 bg-white text-success' : current ? 'border-ink-1 bg-ink-1/5 text-ink-1' : 'border-black/15 bg-[var(--bg-base)] text-ink-2',
       )}
     >
       {done ? <Check size={16} aria-hidden="true" /> : n}
@@ -62,7 +63,7 @@ export default function CisspRoadmap() {
       />
 
       <section aria-labelledby="exam-heading" className="mb-12">
-        <Card level={2} padding="md" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <Card variant="flat" padding="md" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <h2 id="exam-heading" className="text-heading text-ink-1">Practice exam</h2>
             <p className="mt-1 text-small text-ink-2">100–150 questions (adaptive CAT), 3 hours, 700/1000 scaled score to pass. The simulator below is fixed-length practice, not the real exam.</p>
@@ -70,26 +71,26 @@ export default function CisspRoadmap() {
               <a href={RESOURCES['cissp-outline'].url} target="_blank" rel="noreferrer" className="underline decoration-black/30 underline-offset-4 hover:text-ink-1">ISC2 CISSP exam outline</a>
             </p>
           </div>
-          <Button to="/academy/exam" icon={Timer} className="w-full shrink-0 justify-center sm:w-auto">Start practice exam</Button>
+          <Button to="/academy/exam" variant="navy" icon={Timer} className="w-full shrink-0 justify-center sm:w-auto">Start practice exam</Button>
         </Card>
       </section>
 
       <section aria-labelledby="steps-heading">
         <SectionHeader id="steps-heading" title="The seven steps" description={`A step counts as done at ${READY_PCT}% mastery of its lessons.`} />
         <ol className="relative space-y-4">
-          <span aria-hidden="true" className="absolute bottom-4 left-[17px] top-4 w-px bg-black/[0.04]" />
+          <span aria-hidden="true" className="absolute bottom-4 left-[17px] top-4 w-px bg-slate-200" />
           {steps.map((step) => (
             <li key={step.step} className="flex gap-4">
               <StepMarker n={step.step} done={step.pct >= READY_PCT} current={step.step === currentStep} />
-              <Card level={2} padding="md" className="min-w-0 flex-1">
+              <Card variant="flat" padding="md" className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <h3 className="text-heading text-ink-1">{step.title}</h3>
                     <p className="mt-1 text-small text-ink-2">{step.desc}</p>
                   </div>
-                  {step.step === currentStep && <span className="shrink-0 text-caption font-semibold uppercase tracking-wider text-action">Current</span>}
+                  {step.step === currentStep && <span className="shrink-0 text-caption font-semibold uppercase tracking-wider text-ink-1">Current</span>}
                 </div>
-                <ProgressBar className="mt-4" value={step.pct} label={`Step ${step.step} mastery`} />
+                <ProgressBar className="mt-4" value={step.pct} label={`Step ${step.step} mastery`} tone="ink" />
                 <p className="mt-3 text-small text-ink-2">
                   Milestone: <span className="text-ink-1">{step.milestone}</span> · about {step.months} months
                 </p>
@@ -126,8 +127,8 @@ export default function CisspRoadmap() {
             </div>
           }
         />
-        <Card level={2} padding="sm">
-          <ul className="divide-y divide-black/[0.06]">
+        <Card variant="flat" padding="sm">
+          <ul className="divide-y divide-slate-200">
             {domains.map((d) => (
               <li key={d.id} className="px-3 py-4">
                 <div className="flex items-baseline justify-between gap-4">
@@ -136,7 +137,7 @@ export default function CisspRoadmap() {
                   </p>
                   <p className="shrink-0 text-small text-ink-2">{d.weight}% of exam</p>
                 </div>
-                <ProgressBar className="mt-2" value={d.pct} label={`Domain ${d.id} readiness`} />
+                <ProgressBar className="mt-2" value={d.pct} label={`Domain ${d.id} readiness`} tone="ink" />
                 <details className="group mt-2">
                   <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-small font-semibold text-ink-2 hover:text-ink-1">
                     What counts toward this <ChevronDown size={14} className="transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -166,14 +167,14 @@ export default function CisspRoadmap() {
 
       <section aria-labelledby="facts-heading" className="mt-14">
         <SectionHeader id="facts-heading" title="Exam facts" description="ISC2 outline effective 15 April 2024." />
-        <Card level={2} padding="lg">
+        <Card variant="flat" padding="lg">
           <ul className="max-w-reading list-disc space-y-2 pl-5 text-body text-ink-1 marker:text-ink-3">
             <li>The English exam is adaptive (CAT): 100–150 items, 3 hours, 700/1000 to pass.</li>
             <li>Full certification needs 5 years of paid work in 2 or more of the 8 domains. A degree or approved cert waives 1 year.</li>
             <li>Pass without the experience and you become an Associate of ISC2, with 6 years to earn it.</li>
             <li>Start with ISC2 Certified in Cybersecurity (CC): its official training and first exam attempt are free.</li>
           </ul>
-          <ul className="-mx-3 mt-5 divide-y divide-black/[0.06] border-t border-black/[0.06]">
+          <ul className="-mx-3 mt-5 divide-y divide-slate-200 border-t border-slate-200">
             {['cissp-outline', 'isc2-cc', 'isc2-ethics'].map((id) => (
               <li key={id}><ListLink href={RESOURCES[id].url} title={RESOURCES[id].title} /></li>
             ))}

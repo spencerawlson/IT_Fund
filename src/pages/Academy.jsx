@@ -42,7 +42,7 @@ function StreakWidget({ state, compact }) {
   const pct = Math.min(100, Math.round((today / DAILY_GOAL_XP) * 100));
 
   return (
-    <Card level={2} padding="md" aria-label="Your study stats">
+    <Card variant="flat" padding="md" aria-label="Your study stats">
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
         <div className="flex items-center gap-3">
           <StreakFlame streak={streak} />
@@ -56,7 +56,7 @@ function StreakWidget({ state, compact }) {
             <span className="inline-flex items-center gap-1"><Zap size={12} aria-hidden="true" /> Today&apos;s XP</span>
             <span>{today} / {DAILY_GOAL_XP}</span>
           </div>
-          <ProgressBar value={pct} label="Today's XP progress" showValue={false} />
+          <ProgressBar value={pct} label="Today's XP progress" showValue={false} tone="ink" />
         </div>
         <div className="flex items-center gap-3">
           <IconTile icon={Award} color="#f59e0b" />
@@ -78,7 +78,7 @@ function StreakWidget({ state, compact }) {
  *  (icon + button leave ~77px for the text at 430px). Copy unchanged. */
 function ReviewHero({ due }) {
   return (
-    <Card as="section" padding="lg" aria-labelledby="review-hero-heading" className="mt-6">
+    <Card as="section" variant="flat" padding="lg" aria-labelledby="review-hero-heading" className="mt-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 items-center gap-4">
           <IconTile icon={Repeat} color="#f59e0b" size="lg" />
@@ -90,7 +90,9 @@ function ReviewHero({ due }) {
             <p className="mt-1 text-small text-ink-2">Quick reps now beat relearning later. It only takes a few minutes.</p>
           </div>
         </div>
-        <Button to="/academy/review" size="lg" icon={Play} className="w-full justify-center sm:w-auto">Start review</Button>
+        {/* The page's one solid black CTA (R-11) when reviews are due — the
+            ContinueLearning action below is demoted to plain in that case. */}
+        <Button to="/academy/review" size="lg" variant="navy" icon={Play} className="w-full justify-center sm:w-auto">Start review</Button>
       </div>
     </Card>
   );
@@ -173,7 +175,7 @@ export default function Academy() {
       {studied && <StreakWidget state={state} compact />}
 
       {due === 0 && studied && (
-        <Card to="/academy/review" className="mt-4">
+        <Card to="/academy/review" variant="flat" className="mt-4">
           <div className="flex items-center gap-4">
             <IconTile icon={Repeat} />
             <div className="min-w-0 flex-1">
@@ -199,12 +201,12 @@ export default function Academy() {
         />
         <div className="grid gap-4 md:grid-cols-2">
           {currentPath && <LearningPathCard state={state} path={currentPath} />}
-          <Card to="/academy/roadmap">
+          <Card to="/academy/roadmap" variant="flat">
             <IconTile icon={Crown} />
             <h3 className="mt-4 text-heading text-ink-1">Road to CISSP</h3>
             <p className="mt-1 text-small text-ink-2">The full journey: seven steps and all eight CISSP domains.</p>
             <p className="mt-3 text-small text-ink-2">{lessonsDone(state)} of {lessonsTotal} lessons complete</p>
-            <ProgressBar className="mt-4" value={overallProgress(state)} label="Overall progress" />
+            <ProgressBar className="mt-4" value={overallProgress(state)} label="Overall progress" tone="ink" />
           </Card>
         </div>
       </section>
@@ -219,7 +221,7 @@ export default function Academy() {
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {HOME_MISSIONS.map(({ to, icon: Icon, title, text, meta }) => (
-            <Card key={title} to={to} level={1} padding="lg">
+            <Card key={title} to={to} variant="flat" tone="peach" padding="lg">
               <IconTile icon={Icon} />
               <h3 className="mt-3 text-heading font-semibold text-ink-1">{title}</h3>
               <p className="mt-2 text-body text-ink-2">{text}</p>
@@ -233,7 +235,7 @@ export default function Academy() {
           list itself is B-04 and is not rebuilt here. */}
       <section aria-labelledby="labs-heading" className="mt-12">
         <SectionHeader id="labs-heading" title="Hands-on labs" />
-        <Card to="/labs" level={1} padding="lg">
+        <Card to="/labs" variant="flat" padding="lg">
           <div className="flex items-center gap-4">
             <IconTile icon={FlaskConical} />
             <div className="min-w-0 flex-1">

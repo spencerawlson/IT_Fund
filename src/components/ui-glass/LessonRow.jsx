@@ -8,7 +8,9 @@ const STATUS_TEXT = { completed: 'Completed', 'in-progress': 'In progress', avai
 function Marker({ status }) {
   const base = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border';
   if (status === 'completed') return <span className={cn(base, 'border-success/40 bg-success/15 text-success')}><Check size={16} aria-hidden="true" /></span>;
-  if (status === 'in-progress') return <span className={cn(base, 'border-action bg-action/10')}><span className="h-2.5 w-2.5 rounded-full bg-action" /></span>;
+  // In-progress is ink, not violet (AWS-style shell, 2026-12-07): the marker
+  // and the current-row ring read black in light mode, white in dark mode.
+  if (status === 'in-progress') return <span className={cn(base, 'border-ink-1 bg-ink-1/5')}><span className="h-2.5 w-2.5 rounded-full bg-ink-1" /></span>;
   return <span className={cn(base, 'border-black/30')} />;
 }
 
@@ -36,7 +38,7 @@ export function LessonRow({ number, title, status, minutes, to, current = false 
   );
   const classes = cn(
     'flex items-center gap-4 rounded-control px-3 py-3',
-    current && 'bg-action/[0.08] ring-1 ring-inset ring-action/30',
+    current && 'bg-black/[0.04] ring-1 ring-inset ring-ink-1/20',
   );
 
   if (!to) return <div className={classes}>{body}</div>;

@@ -32,7 +32,7 @@ const LIBRARY = [
 
 function LibraryTile({ to, icon: Icon, title, text }) {
   return (
-    <Card to={to}>
+    <Card to={to} variant="flat">
       <div className="flex items-start gap-4">
         <KitIconTile icon={Icon} />
         <span className="min-w-0 flex-1">
@@ -88,7 +88,7 @@ export function CoursesIndex() {
             value={q}
             onChange={(e) => setSearchParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
             placeholder="Search courses, certs, and skills"
-            className="w-full rounded-control border border-black/10 bg-white/70 py-2 pl-9 pr-3 text-body text-ink-1 placeholder:text-ink-3 focus:outline-none"
+            className="w-full rounded-control border border-slate-200 bg-white py-2 pl-9 pr-3 text-body text-ink-1 placeholder:text-ink-3 focus:outline-none"
           />
         </div>
       </form>
@@ -103,7 +103,7 @@ export function CoursesIndex() {
         </p>
       )}
       {courses.length === 0 ? (
-        <EmptyState icon={SearchX} title="No courses found" text={`Nothing matches “${q}”. Try a cert name, a skill, or a broader term.`} to="/academy/courses" action="See all courses" />
+        <EmptyState icon={SearchX} title="No courses found" text={`Nothing matches “${q}”. Try a cert name, a skill, or a broader term.`} to="/academy/courses" action="See all courses" buttonVariant="plain" />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {courses.map((course) => (
@@ -134,7 +134,7 @@ function CourseNotFound() {
         path="/academy/courses"
         robots="noindex"
       />
-      <EmptyState icon={SearchX} title="Course not found" text="It may have been renamed." to="/academy/courses" action="See all courses" />
+      <EmptyState icon={SearchX} title="Course not found" text="It may have been renamed." to="/academy/courses" action="See all courses" buttonVariant="plain" />
     </PageContainer>
   );
 }
@@ -192,6 +192,7 @@ export function CourseDetail() {
 
       <PrereqNotice
         className="-mt-4 mb-8"
+        variant="flat"
         subject="This course"
         items={recommendedFirst.filter((p) => !p.met).map(({ label, to }) => ({ label, to }))}
       />
@@ -199,13 +200,13 @@ export function CourseDetail() {
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         {/* Progress and the next step: first on phones, a sticky sidebar on desktop. */}
         <aside aria-label="Course progress" className="lg:sticky lg:top-6 lg:order-last">
-          <Card>
+          <Card variant="flat">
             <div className="flex items-start justify-between gap-3">
               <IconTile icon={course.icon} color={course.color} />
               <StatusBadge status={status} />
             </div>
             <p className="mt-4 text-small text-ink-2">{passed(state, course.lessons)} of {course.lessons.length} lessons complete</p>
-            <ProgressBar className="mt-2" value={courseProgress(state, course)} label={`${course.title} progress`} />
+            <ProgressBar className="mt-2" value={courseProgress(state, course)} label={`${course.title} progress`} tone="ink" />
             <dl className="mt-4 space-y-1 text-small">
               <div className="flex justify-between gap-3"><dt className="text-ink-2">Modules</dt><dd className="text-ink-1">{course.modules.length}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-ink-2">Total time</dt><dd className="text-ink-1">{formatMinutes(course.minutes)}</dd></div>
@@ -214,7 +215,7 @@ export function CourseDetail() {
               )}
             </dl>
             {next && (
-              <Button to={playerHref(next)} icon={Play} className="mt-5 w-full">
+              <Button to={playerHref(next)} variant="navy" icon={Play} className="mt-5 w-full">
                 {status === 'not-started' ? 'Start' : 'Continue'}: Lesson {next.number}
               </Button>
             )}
@@ -224,12 +225,14 @@ export function CourseDetail() {
         <div className="min-w-0 space-y-12">
           {course.slug === 'security-fundamentals' && (
             <section aria-labelledby="secplus-exam-heading">
-              <Card level={2} padding="md" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <Card variant="flat" padding="md" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <h2 id="secplus-exam-heading" className="text-heading text-ink-1">Security+ practice exam</h2>
                   <p className="mt-1 text-small text-ink-2">90 questions, 90 minutes, weighted by the official SY0-701 domain weights. 83% to pass.</p>
                 </div>
-                <Button to="/academy/security-plus/exam" icon={Timer} className="w-full shrink-0 justify-center sm:w-auto">Start practice exam</Button>
+                {/* Outline, not solid: the aside's Start/Continue is this
+                    page's one solid black CTA (R-11). */}
+                <Button to="/academy/security-plus/exam" variant="plain" icon={Timer} className="w-full shrink-0 justify-center sm:w-auto">Start practice exam</Button>
               </Card>
             </section>
           )}
@@ -273,8 +276,8 @@ export function CourseDetail() {
           {resources.length > 0 && (
             <section aria-labelledby="resources-heading">
               <SectionHeader id="resources-heading" title="Free resources" description="The lessons summarise these sources. Go deeper with the originals." />
-              <Card level={2} padding="sm">
-                <ul className="divide-y divide-black/[0.06]">
+              <Card variant="flat" padding="sm">
+                <ul className="divide-y divide-slate-200">
                   {resources.map((r) => <li key={r.id}><ListLink href={r.url} title={r.title} /></li>)}
                 </ul>
               </Card>
@@ -313,7 +316,7 @@ export function ModuleDetail() {
           path={`/academy/courses/${courseSlug}`}
           robots="noindex"
         />
-        <EmptyState icon={SearchX} title="Module not found" to={course ? courseHref(course) : '/academy/courses'} action="Back to the course" />
+        <EmptyState icon={SearchX} title="Module not found" to={course ? courseHref(course) : '/academy/courses'} action="Back to the course" buttonVariant="plain" />
       </PageContainer>
     );
   }
@@ -344,15 +347,15 @@ export function ModuleDetail() {
         <span>{formatMinutes(module.minutes)}</span>
       </div>
 
-      <Card level={2} padding="md">
-        <ProgressBar value={moduleProgress(state, module)} label={`Module ${module.number} progress`} />
-        <PrereqNotice className="mt-4" subject="This module" items={prereqs} />
+      <Card variant="flat" padding="md">
+        <ProgressBar value={moduleProgress(state, module)} label={`Module ${module.number} progress`} tone="ink" />
+        <PrereqNotice className="mt-4" variant="flat" subject="This module" items={prereqs} />
         <div className="-mx-2 mt-4">
           <LessonList state={state} module={module} />
         </div>
       </Card>
 
-      <Card as="section" aria-labelledby="assessment-heading" className="mt-6">
+      <Card as="section" aria-labelledby="assessment-heading" variant="flat" className="mt-6">
         <h2 id="assessment-heading" className="text-heading text-ink-1">Module assessment</h2>
         <p className="mt-1 max-w-reading text-body text-ink-2">
           15 questions with 3 lives: 12 from this module, plus up to 3 of your weakest from earlier modules so
@@ -360,7 +363,7 @@ export function ModuleDetail() {
           {bestBoss ? ` Best so far: ${bestBoss}%.` : ''}
         </p>
         {complete ? (
-          <Button to={`/academy/${course.trackId}/boss/${module.slug}`} icon={Swords} className="mt-5">Take the assessment</Button>
+          <Button to={`/academy/${course.trackId}/boss/${module.slug}`} variant="navy" icon={Swords} className="mt-5">Take the assessment</Button>
         ) : (
           <p className="mt-4 inline-flex items-center gap-2 text-small text-ink-2">
             <Lock size={14} aria-hidden="true" /> Opens when every lesson in this module is passed

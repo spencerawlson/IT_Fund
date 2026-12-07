@@ -12,7 +12,7 @@ function BadgeCard({ id, badge, earned }) {
   const Icon = ICONS[badge.icon] || Award;
   const ignited = earned && id.startsWith('streak-');
   return (
-    <Card level={2} padding="md" className={earned ? '' : 'opacity-75'}>
+    <Card variant="flat" padding="md" className={earned ? '' : 'opacity-75'}>
       <div className="flex items-start gap-4">
         <span className={ignited ? 'streak-ignited inline-flex rounded-control' : 'inline-flex'}>
           <IconTile icon={earned ? Icon : Lock} color={earned ? '#f59e0b' : '#64748b'} />

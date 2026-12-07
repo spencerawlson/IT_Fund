@@ -94,3 +94,24 @@ describe('CoursesIndex search (?q=, 2026-12-07)', () => {
     expect(status.children.join('')).toMatch(/No courses match/);
   });
 });
+
+describe('Courses AWS-style shell (2026-12-07)', () => {
+  it('renders flat on the index: no glass panels, no violet action colour, peach course tiles', async () => {
+    const root = await renderCoursesIndex('/academy/courses');
+    const html = JSON.stringify(root.toJSON());
+    expect(html).not.toContain('glass-');
+    expect(html).not.toContain('bg-action');
+    expect(html).not.toContain('text-action');
+    expect(html).toContain('bg-[#fdf0e4]');
+    expect(html).toContain('border border-slate-200 bg-white');
+  });
+
+  it('renders flat on a module page: no glass panels, no violet action colour', async () => {
+    const root = await renderModule('network-engineering', 'advanced');
+    const html = JSON.stringify(root.toJSON());
+    expect(html).not.toContain('glass-');
+    expect(html).not.toContain('bg-action');
+    expect(html).not.toContain('text-action');
+    expect(html).toContain('border border-slate-200 bg-white');
+  });
+});
