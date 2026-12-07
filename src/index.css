@@ -557,6 +557,17 @@ html[data-theme="dark"] .bg-white\/80 { background-color: rgb(28 28 30 / 0.8); }
 html[data-theme="dark"] .bg-white\/85 { background-color: rgb(28 28 30 / 0.85); }
 html[data-theme="dark"] .bg-white\/95 { background-color: rgb(28 28 30 / 0.95); }
 
+/* ---- Peach role tiles (academy shell, 2026-12-07): the pale peach tile has
+   no dark variant, so in dark mode it stayed light while text-ink-1/2 flipped
+   to white — white on peach, unreadable (Spencer's 2026-12-07 phone photo:
+   the Networking path card). In dark it becomes the same near-black card as
+   the flat white cards above, with the same hairline border, so the title,
+   description, meta, status pill, progress bar and % all read like the
+   "Road to CISSP" card below it. Hover deepens one step, like glass-2.
+   Light mode is untouched: these rules only apply under data-theme="dark". ---- */
+html[data-theme="dark"] .bg-\[\#fdf0e4\] { background-color: #121212; border: 1px solid rgb(255 255 255 / 0.1); }
+html[data-theme="dark"] .hover\:bg-\[\#fbe9d2\]:hover { background-color: #1C1C1E; }
+
 /* ---- Slate surfaces (the floating Cypher panel's player, depth selector and
    badges): light greys become raised dark surfaces, never light patches. ---- */
 html[data-theme="dark"] .bg-slate-50 { background-color: #1C1C1E; }
