@@ -131,17 +131,28 @@ describe('Landing simple structure (skillsbuild-style)', () => {
     for (const label of ['All', 'Security', 'Networking', 'Linux', 'Cloud', 'CISSP']) {
       expect(html).toContain(`>${label}<`);
     }
-    expect(html).toContain('Plus skills tracks:');
   });
 
-  it('has a features grid and a condensed how-it-works — still no testimonials or Who it\'s for', () => {
+  it('has an Also included section (3 cards) and a condensed how-it-works — still no testimonials or Who it\'s for', () => {
     const html = renderLanding();
-    expect(html).toContain('Everything you need, in one place');
-    expect(html).toContain('Hands-on labs, for real');
+    expect(html).toContain('Also included');
+    // Only what the numbers do not cover: AI tutor, skills tracks, progress.
+    expect(html).toContain('An AI tutor that knows the material');
+    expect(html).toContain('Skills tracks');
+    expect(html).toContain('Python automation path');
+    expect(html).toContain('Progress that sticks');
+    // The cut cards must stay gone — their claims live in the stats strip
+    // and the course cards already.
+    expect(html).not.toContain('Hands-on labs, for real');
+    expect(html).not.toContain('CISSP practice exams');
+    expect(html).not.toContain('mapped to objectives');
     expect(html).toContain('How it works');
     expect(html).toContain('>Learn<');
     expect(html).toContain('>Do<');
     expect(html).toContain('>Pass<');
+    // The steps describe the journey now, not the same three features.
+    expect(html).toContain('Start with Security+');
+    expect(html).toContain('follow the road in order');
     expect(html).not.toContain('Who it&#x27;s for'); // React SSR escapes the apostrophe
     expect(html).not.toContain('Starting out');
     expect(html).not.toContain('Working in IT');
@@ -300,5 +311,26 @@ describe('Landing Udemy-style search and cards (2026-12-07)', () => {
   it('shows all seven course cards by default (All tab)', () => {
     const html = renderLanding();
     expect(html.match(/View course/g)).toHaveLength(7);
+  });
+});
+
+describe('Landing dedupe (2026-12-07)', () => {
+  it('states each selling point once: no repeated trio, hype, or duplicated claims', () => {
+    const html = renderLanding();
+    // Hero subtext is the price line only — the feature trio is gone.
+    expect(html).not.toContain('Flashcards mapped to real cert objectives');
+    expect(html).not.toContain('hands-on labs in real terminals');
+    // Global claims that duplicated the cards are gone.
+    expect(html).not.toContain('all courses included');
+    expect(html).not.toContain('Plus skills tracks:');
+    // The final CTA no longer restates the hero or the Progress card.
+    expect(html).not.toContain('Your progress syncs');
+    expect(html).not.toContain('from day one');
+    // Hype and chatty phrasing gone.
+    expect(html).not.toContain('for real');
+    expect(html).not.toContain('real mistakes');
+    expect(html).not.toContain('boss-fight');
+    // The founder strip keeps the reason, not the product claims.
+    expect(html).not.toContain('one subscription from first cert to CISSP');
   });
 });
