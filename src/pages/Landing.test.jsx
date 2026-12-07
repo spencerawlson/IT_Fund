@@ -154,6 +154,10 @@ describe('Landing simple structure (skillsbuild-style)', () => {
     expect(html).toContain('>Learn<');
     expect(html).toContain('>Do<');
     expect(html).toContain('>Pass<');
+    // No step numbers — just Learn / Do / Pass (2026-12-07).
+    expect(html).not.toContain('>01<');
+    expect(html).not.toContain('>02<');
+    expect(html).not.toContain('>03<');
     // The steps describe the journey now, not the same three features.
     expect(html).toContain('Start with Security+');
     expect(html).toContain('follow the road in order');
