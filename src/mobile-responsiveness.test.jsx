@@ -114,10 +114,17 @@ describe('dashboard card layouts (2026-11-08, phone screenshot)', () => {
     expect(css).toContain('background: #ffffff;');
   });
 
-  it('app shell header and tab bar use the opaque pill, and main clears the tab bar with room to spare', () => {
+  it('app shell header and tab bar are flat white bars, and main clears the tab bar with room to spare (AWS-style shell, 2026-12-07)', () => {
     const s = src('src/components/shell/AppShell.jsx');
-    expect(s).toContain('glass-1 nav-solid flex h-14');
-    expect(s).toContain('glass-3 nav-solid grid grid-cols-5');
+    // Flat white with hairline rules, not glass pills: the bars are opaque
+    // (bg-white), so scrolling content cannot ghost through them — same
+    // intent as the old nav-solid pills, in the landing's language.
+    expect(s).toContain('fixed inset-y-0 left-0 z-40 hidden w-60 border-r border-slate-200 bg-white lg:block');
+    expect(s).toContain('sticky top-safe z-40 border-b border-slate-200 bg-white lg:hidden');
+    expect(s).toContain('grid grid-cols-5 border-t border-slate-200 bg-white');
+    expect(s).not.toContain('glass-1 nav-solid');
+    expect(s).not.toContain('glass-3 nav-solid');
+    expect(s).not.toContain('rounded-card');
     expect(s).toContain('pb-36 lg:pb-12');
     expect(s).not.toContain('pb-28 lg:pb-12');
   });
@@ -202,14 +209,19 @@ describe('dashboard card layouts (2026-11-08, phone screenshot)', () => {
     expect(s).toContain('<span>Sign in</span>');
   });
 
-  it('the "Up next" hero card carries its own surface class and token (2026-11-23)', () => {
-    expect(src('src/components/academy/ui/cards.jsx')).toContain('continue-card');
+  it('the "Up next" hero card is a flat white card with one solid black CTA (AWS-style shell, 2026-12-07)', () => {
+    // The old lavender hero surface (continue-card + its tokens) is gone:
+    // the hero is flat white like every other shell card, distinct by being
+    // the top card with the page's one solid black CTA.
+    const s = src('src/components/academy/ui/cards.jsx');
+    expect(s).toContain('variant="flat"');
+    expect(s).toContain("variant={secondary ? 'plain' : 'navy'}");
+    expect(s).not.toContain('continue-card');
+    expect(s).not.toContain('surface-continue');
     const css = src('src/index.css');
-    expect(css).toContain('--surface-continue: rgba(124, 58, 237, 0.07);');
-    expect(css).toContain('--surface-continue: rgba(255, 255, 255, 0.09);');
-    expect(css).toContain('.continue-card');
+    expect(css).not.toContain('--surface-continue');
+    expect(css).not.toContain('.continue-card');
     const tokens = src('src/lib/design/tokens.js');
-    expect(tokens).toContain('CONTINUE_SURFACE');
-    expect(tokens).toContain('DARK_CONTINUE_SURFACE');
+    expect(tokens).not.toContain('CONTINUE_SURFACE');
   });
 });

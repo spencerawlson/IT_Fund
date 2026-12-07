@@ -100,11 +100,13 @@ function LinkList({ items }) {
  * The short "recommended background" notice. Prerequisites never gate access, so this says what
  * the material builds on, links to it, and leaves the choice to the learner. Renders nothing when
  * there is nothing to suggest. items: [{ label, to }]
+ * `variant="flat"` renders the AWS-style flat card (academy shell, 2026-12-07);
+ * the default glass note is unchanged for the lesson pages.
  */
-export function PrereqNotice({ items, subject = 'This lesson', className }) {
+export function PrereqNotice({ items, subject = 'This lesson', className, variant }) {
   if (!items?.length) return null;
   return (
-    <Card level={3} padding="sm" role="note" className={cn('flex items-start gap-2.5', className)}>
+    <Card level={3} padding="sm" variant={variant} role="note" className={cn('flex items-start gap-2.5', className)}>
       <Info size={16} className="mt-0.5 shrink-0 text-ink-2" aria-hidden="true" />
       <p className="text-small text-ink-2">
         {subject} builds on <LinkList items={items} />. You can carry on anyway — or cover that
@@ -114,7 +116,9 @@ export function PrereqNotice({ items, subject = 'This lesson', className }) {
   );
 }
 
-/** Not-found / empty state with a way back. */
-export function EmptyState({ title, text, to = '/', action = 'Back to Home' }) {
-  return <KitEmptyState title={title} text={text} to={to} action={action} />;
+/** Not-found / empty state with a way back. `buttonVariant="plain"` is the
+ *  AWS-style outline action (academy shell, 2026-12-07); the default stays
+ *  the secondary button everywhere else. */
+export function EmptyState({ title, text, to = '/', action = 'Back to Home', buttonVariant }) {
+  return <KitEmptyState title={title} text={text} to={to} action={action} buttonVariant={buttonVariant} />;
 }

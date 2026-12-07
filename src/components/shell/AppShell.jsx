@@ -56,7 +56,7 @@ function SearchForm({ onDone, autoFocus = false, className }) {
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search concepts"
         aria-label="Search concepts"
-        className="h-10 w-full rounded-control border border-black/10 bg-black/[0.04] pl-9 pr-3 text-small text-ink-1 outline-none placeholder:text-ink-2 focus:border-black/20"
+        className="h-10 w-full rounded-control border border-slate-200 bg-white pl-9 pr-3 text-small text-ink-1 outline-none placeholder:text-ink-2 focus:border-black/20"
       />
     </form>
   );
@@ -162,13 +162,14 @@ export default function AppShell() {
 
   return (
     <div className="min-h-screen text-ink-1">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-control focus:bg-action-surface focus:px-4 focus:py-2 focus:text-action-surface-ink">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-control focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-white">
         Skip to content
       </a>
 
-      {/* Desktop sidebar: the site header (logo, search, navigation). Hidden below lg, where the top bar takes over. */}
-      <header className="fixed inset-y-3 left-3 z-40 hidden w-60 lg:block">
-        <div className="glass-1 flex h-full flex-col rounded-card p-3">
+      {/* Desktop sidebar: the site header (logo, search, navigation). Hidden below lg, where the top bar takes over.
+          AWS-style shell (2026-12-07): flat white, hairline right border, flush to the edge — no glass pill. */}
+      <header className="fixed inset-y-0 left-0 z-40 hidden w-60 border-r border-slate-200 bg-white lg:block">
+        <div className="flex h-full flex-col p-3">
           <Link to="/app" aria-label="Road to CISSP home" className="mb-5 mt-1 px-2">
             <Logo size={30} />
           </Link>
@@ -183,16 +184,16 @@ export default function AppShell() {
                   aria-current={active ? 'page' : undefined}
                   className={cn(
                     'flex items-center gap-3 rounded-control px-3 py-2.5 text-small font-semibold transition-colors',
-                    active ? 'bg-action/10 text-ink-1' : 'text-ink-2 hover:bg-black/[0.04] hover:text-ink-1',
+                    active ? 'bg-black/[0.04] text-ink-1' : 'text-ink-2 hover:bg-black/[0.04] hover:text-ink-1',
                   )}
                 >
-                  <Icon size={18} className={active ? 'text-action' : undefined} aria-hidden="true" />
+                  <Icon size={18} aria-hidden="true" />
                   {label}
                 </Link>
               );
             })}
           </nav>
-          <div className="mt-auto space-y-1 border-t border-black/[0.07] pt-3">
+          <div className="mt-auto space-y-1 border-t border-slate-200 pt-3">
             <TutorButton />
             <AccountMenu />
             <div className="flex items-center gap-3 rounded-control px-3 py-2.5 text-small font-semibold text-ink-2">
@@ -203,9 +204,11 @@ export default function AppShell() {
         </div>
       </header>
 
-      {/* Mobile top bar: opaque pill, so scrolling content disappears cleanly behind it instead of ghosting through the frost. */}
-      <header className="sticky top-safe z-40 px-3 pt-3 lg:hidden">
-        <div className="glass-1 nav-solid flex h-14 items-center justify-between gap-2 rounded-card pl-3 pr-1.5">
+      {/* Mobile top bar: flat white with a hairline bottom border, full width
+          (AWS-style shell, 2026-12-07) — no glass pill, so scrolling content
+          cannot ghost through it. */}
+      <header className="sticky top-safe z-40 border-b border-slate-200 bg-white lg:hidden">
+        <div className="flex h-14 items-center justify-between gap-2 px-3">
           {searchOpen ? (
             <>
               <SearchForm autoFocus onDone={() => setSearchOpen(false)} className="flex-1" />
@@ -231,22 +234,23 @@ export default function AppShell() {
         </div>
       </header>
 
-      {/* Bottom clearance must clear the whole fixed tab bar (pill + safe area) with room to spare — pb-28 left ~8px, not enough. */}
-      <main id="main" className="pb-36 lg:pb-12 lg:pl-[16.5rem]">
+      {/* Bottom clearance must clear the whole fixed tab bar (bar + safe area) with room to spare — pb-28 left ~8px, not enough. */}
+      <main id="main" className="pb-36 lg:pb-12 lg:pl-60">
         <Outlet />
       </main>
 
-      {/* Mobile bottom tab bar: opaque pill, same reason as the top bar.
+      {/* Mobile bottom tab bar: flat white with a hairline top border, full
+          width (AWS-style shell, 2026-12-07) — no glass pill.
           Slides out of the way while scrolling down (see shouldHideTabBar),
           so it never covers the controls at the viewport's bottom edge. */}
       <nav
         aria-label="Main"
         className={cn(
-          'fixed inset-x-0 bottom-0 z-40 px-3 pb-safe transition-transform duration-300 motion-reduce:transition-none lg:hidden',
+          'fixed inset-x-0 bottom-0 z-40 pb-safe transition-transform duration-300 motion-reduce:transition-none lg:hidden',
           tabBarHidden && 'translate-y-[calc(100%+1rem)]',
         )}
       >
-        <div className="glass-3 nav-solid grid grid-cols-5 rounded-card p-1">
+        <div className="grid grid-cols-5 border-t border-slate-200 bg-white">
           {items.filter((item) => !item.sidebarOnly).map(({ to, label, short, icon: Icon, match }) => {
             const active = match(pathname);
             return (
@@ -259,7 +263,7 @@ export default function AppShell() {
                   active ? 'bg-black/[0.05] text-ink-1' : 'text-ink-2 hover:text-ink-1',
                 )}
               >
-                <Icon size={20} className={active ? 'text-action' : undefined} aria-hidden="true" />
+                <Icon size={20} aria-hidden="true" />
                 {short || label}
               </Link>
             );

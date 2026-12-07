@@ -65,3 +65,14 @@ describe('Academy home Missions section (audit B-25)', () => {
     expect(html).toContain('href="/labs"');
   });
 });
+
+describe('Academy dashboard AWS-style shell (2026-12-07)', () => {
+  it('renders flat: no glass panels, no violet action colour, peach tiles for missions', () => {
+    const html = renderPage();
+    expect(html).not.toContain('glass-');
+    expect(html).not.toContain('bg-action');
+    expect(html).not.toContain('text-action');
+    expect(html).toContain('bg-[#fdf0e4]');
+    expect(html).toContain('border border-slate-200 bg-white');
+  });
+});

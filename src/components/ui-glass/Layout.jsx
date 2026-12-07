@@ -54,8 +54,10 @@ export function Breadcrumbs({ items }) {
   );
 }
 
-/** Empty, not-found or locked state: what happened, and one way forward. */
-export function EmptyState({ icon: Icon, title, text, action, to, className }) {
+/** Empty, not-found or locked state: what happened, and one way forward.
+ *  `buttonVariant` defaults to 'secondary' (unchanged); the academy shell
+ *  passes 'plain' for the AWS-style outline action (2026-12-07). */
+export function EmptyState({ icon: Icon, title, text, action, to, buttonVariant = 'secondary', className }) {
   return (
     <div className={cn('glass-2 mx-auto max-w-md rounded-card p-8 text-center', className)}>
       {Icon && (
@@ -66,7 +68,7 @@ export function EmptyState({ icon: Icon, title, text, action, to, className }) {
       <p className="text-heading text-ink-1">{title}</p>
       {text && <p className="mt-2 text-small text-ink-2">{text}</p>}
       {action && to && (
-        <Button to={to} variant="secondary" className="mt-6">
+        <Button to={to} variant={buttonVariant} className="mt-6">
           {action}
         </Button>
       )}

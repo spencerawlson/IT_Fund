@@ -26,6 +26,23 @@ describe('CisspRoadmap exam facts (audit F-03)', () => {
   });
 });
 
+describe('CisspRoadmap AWS-style shell (2026-12-07)', () => {
+  const src = readSrc('src/pages/CisspRoadmap.jsx');
+
+  it('uses flat cards and ink progress, with one solid black CTA', () => {
+    expect(src).toContain('variant="flat"');
+    expect(src).toContain('tone="ink"');
+    expect(src).toContain('variant="navy"');
+  });
+
+  it('has no glass panels and no violet action colour left on the page', () => {
+    expect(src).not.toContain('glass-');
+    expect(src).not.toContain('bg-action');
+    expect(src).not.toContain('text-action');
+    expect(src).not.toContain('border-action');
+  });
+});
+
 describe('PracticeExam simulator labelling (audit F-03)', () => {
   const src = readSrc('src/pages/academy/PracticeExam.jsx');
   // The "passes this simulator" wording moved with the FAQs to the

@@ -6,8 +6,11 @@ const clamp = (v) => Math.max(0, Math.min(100, Math.round(v || 0)));
 /**
  * Progress bar. Violet while in progress, green when complete: the fill is the only
  * coloured element. `label` is required for screen readers; `showValue` prints the percentage.
+ * `tone="ink"` (AWS-style shell, 2026-12-07): a near-black fill (white in dark
+ * mode) instead of violet. The default violet is unchanged, so the game
+ * screens keep their look.
  */
-export function ProgressBar({ value, label, showValue = true, size = 'md', className }) {
+export function ProgressBar({ value, label, showValue = true, size = 'md', tone, className }) {
   const v = clamp(value);
   return (
     <div className={cn('flex items-center gap-3', className)}>
@@ -19,7 +22,7 @@ export function ProgressBar({ value, label, showValue = true, size = 'md', class
         aria-label={label}
         className={cn('flex-1 overflow-hidden rounded-full bg-black/[0.04]', size === 'sm' ? 'h-1.5' : 'h-2')}
       >
-        <div className={cn('h-full rounded-full transition-[width] duration-500', v === 100 ? 'bg-success' : 'bg-action')} style={{ width: `${v}%` }} />
+        <div className={cn('h-full rounded-full transition-[width] duration-500', v === 100 ? 'bg-success' : tone === 'ink' ? 'bg-ink-1' : 'bg-action')} style={{ width: `${v}%` }} />
       </div>
       {showValue && <span className="w-10 shrink-0 text-right text-small font-semibold tabular-nums text-ink-2">{v}%</span>}
     </div>

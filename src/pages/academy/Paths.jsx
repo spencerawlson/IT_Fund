@@ -64,7 +64,7 @@ export function PathDetail() {
           path={`/academy/paths/${slug}`}
           robots="noindex"
         />
-        <EmptyState icon={SearchX} title="Path not found" text="It may have been renamed." to="/academy/paths" action="See all career paths" />
+        <EmptyState icon={SearchX} title="Path not found" text="It may have been renamed." to="/academy/paths" action="See all career paths" buttonVariant="plain" />
       </PageContainer>
     );
   }
@@ -88,7 +88,7 @@ export function PathDetail() {
           jsonLd={breadcrumbJsonLd}
         />
         <PageHeader breadcrumbs={crumbs} eyebrow={`${path.difficulty} path`} title={path.title} description={path.summary} />
-        <EmptyState icon={Clock} title="Courses coming soon" text="This path’s courses are in development." to="/academy/paths" action="See the other paths" />
+        <EmptyState icon={Clock} title="Courses coming soon" text="This path’s courses are in development." to="/academy/paths" action="See the other paths" buttonVariant="plain" />
       </PageContainer>
     );
   }
@@ -103,7 +103,7 @@ export function PathDetail() {
       />
       <PageHeader breadcrumbs={crumbs} eyebrow={`${path.difficulty} path`} title={path.title} description={path.summary} />
 
-      <Card>
+      <Card variant="flat">
         <div className="flex items-start justify-between gap-3">
           <IconTile icon={path.icon} color={path.color} />
           <StatusBadge status={status} />
@@ -111,7 +111,7 @@ export function PathDetail() {
         <p className="mt-4 text-small text-ink-2">
           {courses.length} {courses.length === 1 ? 'course' : 'courses'} · {formatMinutes(pathMinutes(path))}
         </p>
-        <ProgressBar className="mt-2" value={pathProgress(state, path)} label={`${path.title} progress`} />
+        <ProgressBar className="mt-2" value={pathProgress(state, path)} label={`${path.title} progress`} tone="ink" />
       </Card>
 
       <section aria-labelledby="path-courses" className="mt-12">

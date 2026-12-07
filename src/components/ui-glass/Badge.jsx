@@ -11,7 +11,11 @@ const TONE = {
   warning: 'border-warning/30 bg-warning/10 text-warning',
   danger: 'border-danger/30 bg-danger/10 text-danger',
   info: 'border-info/30 bg-info/10 text-info',
-  current: 'border-action/40 bg-action/10 text-action-hover',
+  // 'current' is ink, not violet (AWS-style shell, 2026-12-07): the
+  // in-progress badge reads neutral black on the flat shell cards. It is a
+  // shared token — the one LessonView pill changes colour with it, but its
+  // icon + word (and therefore its meaning) are unchanged.
+  current: 'border-black/15 bg-black/[0.04] text-ink-1',
 };
 
 export function Badge({ tone = 'neutral', icon: Icon, className, children }) {
