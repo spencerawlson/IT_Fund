@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
-import { Play, Swords, Check, Lock, SearchX, ArrowRight, Library, Route as RouteIcon, Map as MapIcon, Timer } from 'lucide-react';
+import { useParams, useSearchParams } from 'react-router-dom';
+import { Play, Swords, Check, Lock, Search, SearchX, ArrowRight, Library, Route as RouteIcon, Map as MapIcon, Timer } from 'lucide-react';
 import { IconTile, PrereqNotice, Prerequisites } from '@/components/academy/ui/bits';
 import { CourseCard, LessonList, ModuleList, externalModulePrereqs, modulePrereqItems } from '@/components/academy/ui/cards';
 import {
@@ -45,9 +45,25 @@ function LibraryTile({ to, icon: Icon, title, text }) {
   );
 }
 
+// Landing search lands on the index with ?q=: match every word against the
+// course title, slug, track, cert names, and skill labels.
+const matchesQuery = (course, q) => {
+  const haystack = [
+    course.title,
+    course.slug,
+    course.trackId,
+    ...(course.certifications || []).map((id) => CERTIFICATIONS[id]?.name || id),
+    ...(course.skills || []).map((s) => SKILLS[s] || s),
+  ].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).every((w) => haystack.includes(w));
+};
+
 export function CoursesIndex() {
   const state = useAcademy();
-  const courses = [...COURSES].sort((a, b) => ORDER[courseStatus(state, a)] - ORDER[courseStatus(state, b)]);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const q = (searchParams.get('q') || '').trim();
+  const all = [...COURSES].sort((a, b) => ORDER[courseStatus(state, a)] - ORDER[courseStatus(state, b)]);
+  const courses = q ? all.filter((course) => matchesQuery(course, q)) : all;
   return (
     <PageContainer>
       <Seo
@@ -60,11 +76,41 @@ export function CoursesIndex() {
         title="Courses"
         description="Each course is a sequence of modules, and each module a sequence of lessons. Every course is open at every level: follow the recommended order, or start where you need to."
       />
-      <div className="grid gap-4 md:grid-cols-2">
-        {courses.map((course) => (
-          <CourseCard key={course.slug} state={state} course={course} headingAs="h2" />
-        ))}
-      </div>
+      {/* The landing search lands here with ?q=: live-filter the real
+          catalogue by title, cert, and skills. */}
+      <form role="search" aria-label="Search courses" onSubmit={(e) => e.preventDefault()} className="mb-4">
+        <label htmlFor="courses-search" className="sr-only">Search courses</label>
+        <div className="relative max-w-md">
+          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" aria-hidden="true" />
+          <input
+            id="courses-search"
+            type="search"
+            value={q}
+            onChange={(e) => setSearchParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
+            placeholder="Search courses, certs, and skills"
+            className="w-full rounded-control border border-black/10 bg-white/70 py-2 pl-9 pr-3 text-body text-ink-1 placeholder:text-ink-3 focus:outline-none"
+          />
+        </div>
+      </form>
+      {q && (
+        <p className="mb-4 text-small text-ink-2" role="status">
+          {courses.length === 0
+            ? `No courses match “${q}”.`
+            : `${courses.length} course${courses.length === 1 ? '' : 's'} matching “${q}”.`}{' '}
+          <button type="button" onClick={() => setSearchParams({}, { replace: true })} className="font-semibold text-ink-1 underline underline-offset-2">
+            Clear search
+          </button>
+        </p>
+      )}
+      {courses.length === 0 ? (
+        <EmptyState icon={SearchX} title="No courses found" text={`Nothing matches “${q}”. Try a cert name, a skill, or a broader term.`} to="/academy/courses" action="See all courses" />
+      ) : (
+        <div className="grid gap-4 md:grid-cols-2">
+          {courses.map((course) => (
+            <CourseCard key={course.slug} state={state} course={course} headingAs="h2" />
+          ))}
+        </div>
+      )}
 
       <section aria-labelledby="course-library" className="mt-12">
         <SectionHeader id="course-library" title="Concept library" description="The original module material, kept for reference." />
