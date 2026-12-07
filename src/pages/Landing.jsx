@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import {
-  ArrowRight, Award, BookOpen, Bot, Check, ChevronDown, Cloud, FlaskConical,
-  Lock, Network, Radar, Search, Shield, TerminalSquare,
+  ArrowRight, Award, Bot, Check, FlaskConical, TerminalSquare,
 } from 'lucide-react';
 import { Button } from '@/components/ui-glass';
 import { useAuth } from '@/lib/AuthContext';
@@ -17,12 +16,13 @@ import { COUNTS } from '@/data/counts';
 // Public front door: what Road to CISSP is, and a path to sign up / sign in.
 // Signed-in visitors go straight to the app.
 //
-// Style: Udemy's landing language on the 2026-12-05 ShipItAyiti look —
-// Inter, slate text on a plain slate-50 page, white cards with a slate
-// border and shadow-sm, rounded-full navy primary buttons. No glass panels,
-// no violet accents, no heavy shadows. The landing page is light-only: the
-// slate classes below don't follow the dark theme (the rest of the app
-// still does). Course thumbnails are CSS gradients + icons, never photos.
+// Style: the AWS Training and Certification page (per Spencer, 2026-12-07) —
+// white page, black text, generous whitespace, flat hairline rules, and
+// large soft-tinted role cards (pale peach) with a title, one line, and an
+// arrow link. No search, no category tabs, no photos. The landing page is
+// light-only: the slate classes below don't follow the dark theme (the rest
+// of the app still does). The one primary CTA is the hero's solid black
+// "Start learning free" (R-11); every other action is outline or text.
 
 // The five official social profiles. Single source of truth for the footer
 // links below and the Organization sameAs in HOME_JSON_LD — one list, no drift.
@@ -57,63 +57,46 @@ const HOME_JSON_LD = {
   ],
 };
 
-// The seven cert tracks, as Udemy-style course cards. Every number reads
-// from the generated COUNTS (audit F-14) — a track's decks are its lessons.
-// "Timed exam simulator" only where a timed sim ships (5 of the 7 — the
-// proof line below counts them); the other tracks show their real contents
-// instead. Prices are the live monthly plan only ($29/mo): the annual
-// price is still being set up, so it is never asserted on a card.
-const CATEGORIES = [
-  { id: 'all', label: 'All' },
-  { id: 'security', label: 'Security' },
-  { id: 'networking', label: 'Networking' },
-  { id: 'linux', label: 'Linux' },
-  { id: 'cloud', label: 'Cloud' },
-  { id: 'cissp', label: 'CISSP' },
-];
-
+// The seven cert tracks, as AWS-style role cards: a title, one line, and an
+// arrow link. The cards carry NO numbers and NO prices — the stats strip
+// below the hero is the numbers' one home, and the hero price line is the
+// price's one home. `exam` is kept only so the stats strip can count the
+// timed exam simulators (5 of the 7); it is not rendered on the cards.
 const COURSE_CARDS = [
   {
-    code: 'SY0-701', name: 'Security+', category: 'security', badge: 'Most popular',
-    exam: true, to: '/academy/courses/cybersecurity-operations', icon: Shield,
+    code: 'SY0-701', name: 'Security+', badge: 'Most popular',
+    exam: true, to: '/academy/courses/cybersecurity-operations',
     detail: 'The entry-level security cert and the first step on the road.',
-    cards: COUNTS.tracks.cyber.cardsPlus, lessons: COUNTS.tracks.cyber.decks,
   },
   {
-    code: 'N10-009', name: 'Network+', category: 'networking', badge: null,
-    exam: false, to: '/academy/courses/network-engineering', icon: Network,
+    code: 'N10-009', name: 'Network+', badge: null,
+    exam: false, to: '/academy/courses/network-engineering',
     detail: 'Networking lessons, subnetting practice, and routing labs.',
-    cards: COUNTS.tracks.network.cardsPlus, lessons: COUNTS.tracks.network.decks,
   },
   {
-    code: 'XK0-005', name: 'Linux+', category: 'linux', badge: null,
-    exam: false, to: '/academy/courses/linux-administration', icon: TerminalSquare,
+    code: 'XK0-005', name: 'Linux+', badge: null,
+    exam: false, to: '/academy/courses/linux-administration',
     detail: 'Linux lessons and terminal labs — the skills certs assume you have.',
-    cards: COUNTS.tracks.linux.cardsPlus, lessons: COUNTS.tracks.linux.decks,
   },
   {
-    code: 'CS0-004', name: 'CySA+', category: 'security', badge: null,
-    exam: true, to: '/academy/courses/cysa-plus', icon: Radar,
+    code: 'CS0-004', name: 'CySA+', badge: null,
+    exam: true, to: '/academy/courses/cysa-plus',
     detail: 'Threat detection, SIEM telemetry, and incident response.',
-    cards: COUNTS.tracks.cysa.cardsPlus, lessons: COUNTS.tracks.cysa.decks,
   },
   {
-    code: 'SAA-C03', name: 'AWS Solutions Architect', category: 'cloud', badge: null,
-    exam: true, to: '/academy/courses/aws-solutions-architect', icon: Cloud,
+    code: 'SAA-C03', name: 'AWS Solutions Architect', badge: null,
+    exam: true, to: '/academy/courses/aws-solutions-architect',
     detail: 'Cloud architecture: resilient, cost-aware AWS design.',
-    cards: COUNTS.tracks['aws-saa'].cardsPlus, lessons: COUNTS.tracks['aws-saa'].decks,
   },
   {
-    code: 'SCS-C02', name: 'AWS Security Specialty', category: 'cloud', badge: null,
-    exam: true, to: '/academy/courses/aws-security-specialty', icon: Lock,
+    code: 'SCS-C02', name: 'AWS Security Specialty', badge: null,
+    exam: true, to: '/academy/courses/aws-security-specialty',
     detail: 'Cloud security: IAM, logging, detection, and response.',
-    cards: COUNTS.tracks['aws-security'].cardsPlus, lessons: COUNTS.tracks['aws-security'].decks,
   },
   {
-    code: 'CISSP', name: 'CISSP', category: 'cissp', badge: 'The capstone',
-    exam: true, to: '/academy/courses/cissp-domains', icon: Award,
+    code: 'CISSP', name: 'CISSP', badge: 'The capstone',
+    exam: true, to: '/academy/courses/cissp-domains',
     detail: 'All 8 domains, in depth.',
-    cards: COUNTS.tracks.cissp.cardsPlus, lessons: COUNTS.tracks.cissp.decks,
   },
 ];
 
@@ -136,38 +119,10 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { n: '1', title: 'Learn', text: 'Start with Security+ and follow the road in order — each course builds on the last.' },
-  { n: '2', title: 'Do', text: 'After each lesson, practise the skill in a lab instead of moving straight on.' },
-  { n: '3', title: 'Pass', text: 'Take a timed practice exam. It scores you against the real domains, so you know when you\u2019re ready.' },
+  { n: '01', title: 'Learn', text: 'Start with Security+ and follow the road in order — each course builds on the last.' },
+  { n: '02', title: 'Do', text: 'After each lesson, practise the skill in a lab instead of moving straight on.' },
+  { n: '03', title: 'Pass', text: 'Take a timed practice exam. It scores you against the real domains, so you know when you\u2019re ready.' },
 ];
-
-// Search that actually searches: submits to the courses index with ?q=,
-// where CoursesIndex filters the real catalogue (title, cert, skills).
-function SearchForm({ id, inputClassName, placeholder }) {
-  const navigate = useNavigate();
-  const [query, setQuery] = useState('');
-  const submit = (e) => {
-    e.preventDefault();
-    const q = query.trim();
-    navigate(q ? `/academy/courses?q=${encodeURIComponent(q)}` : '/academy/courses');
-  };
-  return (
-    <form role="search" aria-label="Search courses" onSubmit={submit}>
-      <label htmlFor={id} className="sr-only">Search courses</label>
-      <div className="relative">
-        <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-        <input
-          id={id}
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={placeholder}
-          className={inputClassName}
-        />
-      </div>
-    </form>
-  );
-}
 
 export default function Landing() {
   const { isAuthenticated, isLoadingAuth } = useAuth();
@@ -187,24 +142,11 @@ export default function Landing() {
   const seatsFull = seats !== null && seats.totalAccounts >= seats.cap;
   const fmt = (n) => n.toLocaleString('en-CA');
 
-  // Course category tabs. The Categories menu links here with
-  // ?category=<id>#courses; the tab follows the param when it changes.
-  const [searchParams] = useSearchParams();
-  const paramCategory = searchParams.get('category');
-  const validCategory = (v) => (CATEGORIES.some((c) => c.id === v) ? v : 'all');
-  const [category, setCategory] = useState(() => validCategory(paramCategory));
-  useEffect(() => {
-    const next = validCategory(paramCategory);
-    setCategory((cur) => (cur === next ? cur : next));
-  }, [paramCategory]);
+  // The nav Courses link targets #courses; scroll to it when the hash lands.
   const { hash } = useLocation();
   useEffect(() => {
     if (hash === '#courses') document.getElementById('courses')?.scrollIntoView();
   }, [hash]);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const visibleCourses = category === 'all'
-    ? COURSE_CARDS
-    : COURSE_CARDS.filter((c) => c.category === category);
   const examSimCount = COURSE_CARDS.filter((c) => c.exam).length;
 
   if (!isLoadingAuth && isAuthenticated) {
@@ -212,55 +154,27 @@ export default function Landing() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-white text-slate-900">
       <Seo
         title="Road to CISSP — Networking, Security & Cloud Training"
         description={`Go from IT fundamentals to the CISSP: ${COUNTS.totalCardsPlus} objective-mapped flashcards, hands-on labs, and timed exam simulators. Start free.`}
         path="/"
         jsonLd={HOME_JSON_LD}
       />
-      {/* Nav: logo, Categories, search, Sign in / Create free account.
-          Sticky like Udemy's; search and Categories hide on phones, where
-          the hero search takes over. No /labs or /pricing links here. */}
-      <header className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50">
+      {/* Nav: logo, plain links, Sign in / Create free account. The signup
+          action is outline, not solid — the hero's "Start learning free"
+          is the page's one solid black CTA (R-11). */}
+      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6">
           <span className="whitespace-nowrap text-body font-bold tracking-tight">Road to CISSP</span>
-          <div className="relative hidden md:block">
-            <button
-              type="button"
-              onClick={() => setMenuOpen((o) => !o)}
-              aria-expanded={menuOpen}
-              aria-haspopup="true"
-              className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-small font-semibold text-slate-900 hover:bg-slate-100"
-            >
-              Categories
-              <ChevronDown size={16} aria-hidden="true" />
-            </button>
-            {menuOpen && (
-              <div className="absolute left-0 top-full z-20 mt-2 w-48 rounded-2xl border border-slate-200 bg-white py-2 shadow-sm">
-                {CATEGORIES.map((c) => (
-                  <Link
-                    key={c.id}
-                    to={`/?category=${c.id}#courses`}
-                    onClick={() => setMenuOpen(false)}
-                    className="block px-4 py-2 text-small text-slate-700 hover:bg-slate-50"
-                  >
-                    {c.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-          <div className="hidden min-w-0 flex-1 md:block">
-            <SearchForm
-              id="nav-search"
-              placeholder="Search for anything"
-              inputClassName="w-full max-w-md rounded-full border border-slate-300 bg-white py-2 pl-10 pr-3 text-small text-slate-900 placeholder:text-slate-400 focus:border-slate-500 focus:outline-none"
-            />
-          </div>
+          <nav className="ml-4 hidden items-center gap-5 md:flex" aria-label="Primary">
+            <Link to="/#courses" className="text-small font-semibold text-slate-900 hover:text-slate-600">Courses</Link>
+            <Link to="/labs" className="text-small font-semibold text-slate-900 hover:text-slate-600">Labs</Link>
+            <Link to="/pricing" className="text-small font-semibold text-slate-900 hover:text-slate-600">Pricing</Link>
+          </nav>
           <div className="ml-auto flex items-center gap-1 whitespace-nowrap sm:gap-2">
             <ThemeToggle />
-            <Button variant="ghost" size="sm" to="/signin" className="rounded-full">Sign in</Button>
+            <Button variant="ghost" size="sm" to="/signin">Sign in</Button>
             {!seatsFull && (
               <Button variant="plain" size="sm" to="/signin?signup=1">
                 <span className="sm:hidden">Sign up</span>
@@ -271,9 +185,9 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* Hero: left-aligned, search-first. */}
+      {/* Hero: headline, price line, seats pill, two buttons. */}
       <main className="mx-auto max-w-6xl px-4 sm:px-6">
-        <section className="py-14 sm:py-20">
+        <section className="py-20 sm:py-28">
           <h1 className="max-w-3xl text-[clamp(2.25rem,2rem+3vw,3.75rem)] font-bold leading-[1.1] tracking-tight text-slate-900">
             Learn IT by doing it — all the way to CISSP.
           </h1>
@@ -282,13 +196,6 @@ export default function Landing() {
               From $29/month — everything included, cancel anytime.
             </Link>
           </p>
-          <div className="mt-6 max-w-xl">
-            <SearchForm
-              id="hero-search"
-              placeholder="Search for courses, certs, and skills"
-              inputClassName="w-full rounded-full border border-slate-300 bg-white py-3 pl-11 pr-4 text-body text-slate-900 placeholder:text-slate-400 focus:border-slate-500 focus:outline-none"
-            />
-          </div>
           {/* Live seats pill — the counter's one home on the page.
               Renders nothing until the fetch resolves. */}
           <div className="mt-8 flex">
@@ -311,86 +218,49 @@ export default function Landing() {
           )}
         </section>
 
-        {/* Stats: the real numbers, as a strip. */}
-        <section className="grid grid-cols-2 gap-3 pb-16 sm:grid-cols-4" aria-label="Highlights">
+        {/* Stats: the real numbers, as a flat strip. */}
+        <section className="grid grid-cols-2 gap-px border border-slate-200 bg-slate-200 sm:grid-cols-4" aria-label="Highlights">
           {[
             [COUNTS.totalCardsPlus, 'flashcards'],
             [String(COUNTS.labs), 'hands-on labs'],
             ['8', 'CISSP domains'],
             [String(examSimCount), 'timed exam simulators'],
           ].map(([n, label]) => (
-            <div key={label} className="rounded-3xl border border-slate-200 bg-white px-4 py-5 text-center shadow-sm">
-              <p className="text-heading font-bold text-slate-900">{n}</p>
-              <p className="mt-1 text-caption text-slate-600">{label}</p>
+            <div key={label} className="bg-white px-6 py-8">
+              <p className="text-3xl font-bold tracking-tight text-slate-900">{n}</p>
+              <p className="mt-1 text-small text-slate-600">{label}</p>
             </div>
           ))}
         </section>
 
-        {/* Courses: Udemy's "broad selection" — category tabs + cards. */}
-        <section id="courses" className="scroll-mt-20 pb-16 sm:pb-20" aria-label="Courses">
+        {/* Courses: AWS's "training by role or domain" — large tinted cards,
+            one line each, arrow link. No tabs, no numbers, no prices. */}
+        <section id="courses" className="scroll-mt-20 py-16 sm:py-20" aria-label="Courses">
           <p className="text-caption font-semibold uppercase tracking-[0.2em] text-slate-500">
             Courses
           </p>
           <h2 className="mt-2 text-title font-bold text-slate-900">
-            A broad selection of courses
+            Get started by certification
           </h2>
           <p className="mt-3 max-w-2xl text-body text-slate-600">
             One subscription covers the whole journey — Security+ first, then
             Network+, Linux+, CySA+, AWS, and the CISSP capstone.
           </p>
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-b border-slate-200" role="group" aria-label="Course categories">
-            {CATEGORIES.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => setCategory(c.id)}
-                aria-pressed={category === c.id}
-                className={category === c.id
-                  ? 'border-b-2 border-slate-900 pb-2 text-small font-bold text-slate-900'
-                  : 'border-b-2 border-transparent pb-2 text-small font-semibold text-slate-500 hover:text-slate-900'}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleCourses.map((c) => (
-              <li key={c.code} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <div className="relative flex h-28 items-center justify-center bg-gradient-to-br from-slate-800 to-slate-600">
-                  <c.icon size={40} className="text-white" aria-hidden="true" />
-                  {c.badge && (
-                    <span className="absolute left-3 top-3 rounded-full bg-amber-100 px-2.5 py-1 text-caption font-bold text-amber-900">
-                      {c.badge}
-                    </span>
-                  )}
-                </div>
-                <div className="p-5">
-                  <p className="font-mono text-caption text-slate-500">{c.code}</p>
-                  <h3 className="mt-1 text-body font-semibold text-slate-900">{c.name}</h3>
-                  <p className="mt-1.5 text-small text-slate-600">{c.detail}</p>
-                  <p className="mt-3 text-caption text-slate-600">
-                    {c.cards} flashcards · {c.lessons} lessons
+            {COURSE_CARDS.map((c) => (
+              <li key={c.code} className="flex flex-col bg-[#fdf0e4] p-8">
+                {c.badge && (
+                  <p className="text-caption font-bold uppercase tracking-[0.15em] text-slate-900">
+                    {c.badge}
                   </p>
-                  <p className="mt-1.5 flex items-center gap-1.5 text-caption text-slate-600">
-                    {c.exam ? (
-                      <>
-                        <Check size={14} className="shrink-0 text-success" aria-hidden="true" /> Timed exam simulator
-                      </>
-                    ) : (
-                      <>
-                        <BookOpen size={14} className="shrink-0 text-slate-500" aria-hidden="true" /> Lessons, labs &amp; flashcards
-                      </>
-                    )}
-                  </p>
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-200 pt-4">
-                    <p className="text-small text-slate-600">
-                      <span className="text-body font-bold text-slate-900">$29/mo</span>
-                    </p>
-                    <Link to={c.to} className="shrink-0 text-small font-semibold text-slate-900 underline underline-offset-2 hover:text-slate-600">
-                      View course
-                    </Link>
-                  </div>
-                </div>
+                )}
+                <p className="mt-2 font-mono text-caption text-slate-500">{c.code}</p>
+                <h3 className="mt-1 text-heading font-bold text-slate-900">{c.name}</h3>
+                <p className="mt-2 text-small text-slate-600">{c.detail}</p>
+                <Link to={c.to} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-small font-semibold text-slate-900 hover:text-slate-600">
+                  View course
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
               </li>
             ))}
           </ol>
@@ -401,8 +271,8 @@ export default function Landing() {
           <h2 className="text-title font-bold text-slate-900">Also included</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
-              <div key={f.title} className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-                <f.icon size={22} className="text-slate-600" aria-hidden="true" />
+              <div key={f.title} className="border border-slate-200 bg-white p-6">
+                <f.icon size={22} className="text-slate-900" aria-hidden="true" />
                 <h3 className="mt-3 text-body font-semibold text-slate-900">{f.title}</h3>
                 <p className="mt-1.5 text-small text-slate-600">{f.text}</p>
               </div>
@@ -413,12 +283,10 @@ export default function Landing() {
         {/* How it works, condensed */}
         <section className="pb-16 sm:pb-20" aria-label="How it works">
           <h2 className="text-title font-bold text-slate-900">How it works</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <div className="mt-8 grid gap-8 sm:grid-cols-3">
             {STEPS.map((s) => (
-              <div key={s.n} className="rounded-3xl border border-slate-200 bg-white p-5 text-center shadow-sm">
-                <p className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-heading font-bold text-slate-900">
-                  {s.n}
-                </p>
+              <div key={s.n} className="border-t-2 border-slate-900 pt-6">
+                <p className="text-2xl font-bold text-slate-900">{s.n}</p>
                 <h3 className="mt-3 text-body font-semibold text-slate-900">{s.title}</h3>
                 <p className="mt-1.5 text-small text-slate-600">{s.text}</p>
               </div>
@@ -428,8 +296,8 @@ export default function Landing() {
 
         {/* Built by — a face and a reason. Draft copy (2026-12-04 audit):
             Spencer edits this before it reads as his words. */}
-        <section className="pb-16 text-center sm:pb-20" aria-label="Built by">
-          <p className="mx-auto max-w-2xl text-body text-slate-600">
+        <section className="border-t border-slate-200 pb-16 pt-10 sm:pb-20" aria-label="Built by">
+          <p className="max-w-2xl text-body text-slate-600">
             Built by Spencer Spady, a cybersecurity student in Montréal who got
             tired of courses that teach you to pass a quiz instead of do the job
             — so he built the course he wished existed.
@@ -438,14 +306,14 @@ export default function Landing() {
 
         {/* Final CTA */}
         <section className="pb-20 text-center" aria-label="Get started">
-          <div className="rounded-3xl border border-slate-200 bg-white px-6 py-12 shadow-sm">
+          <div className="border border-slate-200 bg-white px-6 py-12">
             <h2 className="text-title font-bold text-slate-900">Your first cert is closer than you think.</h2>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               {/* R-11: the hero's "Start learning free" is the page's one
                   primary CTA; this closing action is secondary. Disabled
                   when seats are full — sign-ups are closed. */}
               <Button size="lg" variant="plain" to="/signin" icon={ArrowRight} disabled={seatsFull}>Create free account</Button>
-              <Button size="lg" variant="ghost" to="/signin" className="rounded-full">Sign in</Button>
+              <Button size="lg" variant="ghost" to="/signin">Sign in</Button>
             </div>
             <ul className="mx-auto mt-6 flex max-w-md flex-col gap-2 text-left text-small text-slate-600">
               {['Free to start — no credit card', 'No password — Google or GitHub sign-in', 'Works without an account too'].map((t) => (
@@ -458,7 +326,7 @@ export default function Landing() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-10">
+      <footer className="border-t border-slate-200 py-10">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           <div>
             <h3 className="text-small font-semibold text-slate-900">Learn</h3>
