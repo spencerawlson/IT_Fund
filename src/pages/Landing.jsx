@@ -119,9 +119,9 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { n: '01', title: 'Learn', text: 'Start with Security+ and follow the road in order — each course builds on the last.' },
-  { n: '02', title: 'Do', text: 'After each lesson, practise the skill in a lab instead of moving straight on.' },
-  { n: '03', title: 'Pass', text: 'Take a timed practice exam. It scores you against the real domains, so you know when you\u2019re ready.' },
+  { title: 'Learn', text: 'Start with Security+ and follow the road in order — each course builds on the last.' },
+  { title: 'Do', text: 'After each lesson, practise the skill in a lab instead of moving straight on.' },
+  { title: 'Pass', text: 'Take a timed practice exam. It scores you against the real domains, so you know when you\u2019re ready.' },
 ];
 
 export default function Landing() {
@@ -285,9 +285,8 @@ export default function Landing() {
           <h2 className="text-title font-bold text-slate-900">How it works</h2>
           <div className="mt-8 grid gap-8 sm:grid-cols-3">
             {STEPS.map((s) => (
-              <div key={s.n} className="border-t-2 border-slate-900 pt-6">
-                <p className="text-2xl font-bold text-slate-900">{s.n}</p>
-                <h3 className="mt-3 text-body font-semibold text-slate-900">{s.title}</h3>
+              <div key={s.title} className="border-t-2 border-slate-900 pt-6">
+                <h3 className="text-body font-semibold text-slate-900">{s.title}</h3>
                 <p className="mt-1.5 text-small text-slate-600">{s.text}</p>
               </div>
             ))}
