@@ -293,16 +293,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* Built by — a face and a reason. Draft copy (2026-12-04 audit):
-            Spencer edits this before it reads as his words. */}
-        <section className="border-t border-slate-200 pb-16 pt-10 sm:pb-20" aria-label="Built by">
-          <p className="max-w-2xl text-body text-slate-600">
-            Built by Spencer Spady, a cybersecurity student in Montréal who got
-            tired of courses that teach you to pass a quiz instead of do the job
-            — so he built the course he wished existed.
-          </p>
-        </section>
-
         {/* Final CTA */}
         <section className="pb-20 text-center" aria-label="Get started">
           <div className="border border-slate-200 bg-white px-6 py-12">
