@@ -123,6 +123,41 @@ export function detectLabMilestones(progressMap, seenIds) {
 }
 
 /**
+ * True when a state is the empty guest baseline: no XP, no streak, no badges,
+ * no finished exams. That is what the academy store holds on first paint,
+ * before sign-in swaps in the loaded account progress.
+ */
+function isEmptyBaseline(s) {
+  const st = s || {};
+  return (st.xp || 0) === 0
+    && (st.streak?.count || 0) === 0
+    && !(st.badges || []).length
+    && !st.exam?.finishedAt
+    && !st.secplusExam?.finishedAt
+    && !Object.keys(st.certExams || {}).length;
+}
+
+/**
+ * Pure queue step: which celebrations should show now, given the previous
+ * academy state, the next state, and the ids already celebrated?
+ *
+ * Two guards stop the sign-in replay (Dec 2026): the persisted
+ * `seenCelebrations` are honoured here, and a load is not mistaken for
+ * earnings. When the adapter swaps from the empty guest baseline to loaded
+ * account progress, every stored badge looks "new" to a plain diff — but a
+ * real first action from a standing start can only earn one celebration, so
+ * more than one from an empty baseline means the progress was loaded, not
+ * earned, and nothing queues.
+ */
+export function nextCelebrations(prev, next, seenIds) {
+  const seen = new Set(seenIds || []);
+  const fresh = detectMilestones(prev || {}, next || {}).filter((m) => !seen.has(m.id));
+  if (!fresh.length) return [];
+  if (isEmptyBaseline(prev) && fresh.length > 1) return [];
+  return fresh;
+}
+
+/**
  * Watches academy state and lab completions; returns the current celebration
  * (one at a time) plus a dismiss that advances the queue. Newly detected
  * celebrations are marked seen immediately so they can never replay —
@@ -146,11 +181,17 @@ export function useMilestoneCelebrations() {
   }, []);
 
   useEffect(() => {
-    if (!seenRef.current) seenRef.current = new Set(state.seenCelebrations || []);
+    // Keep the seen set in sync with the store on every state change. On
+    // sign-in the adapter swaps from the empty guest state to the loaded
+    // account state, and the persisted seenCelebrations arrive with it; the
+    // ref was previously initialised once from the first (guest) paint and
+    // never re-read, so every stored badge replayed on each visit.
+    if (!seenRef.current) seenRef.current = new Set();
+    for (const id of state.seenCelebrations || []) seenRef.current.add(id);
     const prev = prevRef.current;
     prevRef.current = state;
     if (!prev) return; // first paint: baseline only, never a flood
-    enqueue(detectMilestones(prev, state));
+    enqueue(nextCelebrations(prev, state, seenRef.current));
   }, [state, enqueue]);
 
   useEffect(() => {
