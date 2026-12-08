@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { detectMilestones, detectLabMilestones, STREAK_MILESTONES } from './milestones';
+import { detectMilestones, detectLabMilestones, nextCelebrations, STREAK_MILESTONES } from './milestones';
 import { xpForLevel } from './academy';
 
 const base = {
@@ -114,6 +114,56 @@ describe('detectMilestones', () => {
     const b = detectMilestones(prev, next);
     expect(a).toEqual(b);
     expect(prev.badges).toEqual([]);
+  });
+});
+
+describe('nextCelebrations', () => {
+  const loaded = withVals({
+    xp: xpForLevel(2),
+    streak: { count: 3, last: '2026-12-07' },
+    badges: ['first-steps', 'combo-10'],
+  });
+  const allIds = ['levelup-2', 'streak-3', 'badge-first-steps', 'badge-combo-10'];
+
+  it('never floods on sign-in hydration: loaded progress over an empty baseline queues nothing', () => {
+    expect(nextCelebrations(withVals({}), loaded, new Set())).toEqual([]);
+  });
+
+  it('never replays celebrations already marked seen', () => {
+    expect(nextCelebrations(withVals({}), loaded, new Set(allIds))).toEqual([]);
+  });
+
+  it('shows a stored badge that was never celebrated exactly once', () => {
+    const seen = new Set(allIds.filter((id) => id !== 'badge-combo-10'));
+    const out = nextCelebrations(withVals({}), loaded, seen);
+    expect(out.map((o) => o.id)).toEqual(['badge-combo-10']);
+  });
+
+  it('still celebrates a genuine first earning from a standing start', () => {
+    const out = nextCelebrations(
+      withVals({}),
+      withVals({ xp: 10, badges: ['first-steps'] }),
+      new Set(),
+    );
+    expect(out.map((o) => o.id)).toEqual(['badge-first-steps']);
+  });
+
+  it('still celebrates a newly earned badge after hydration', () => {
+    const out = nextCelebrations(
+      withVals({ xp: 10, streak: { count: 1, last: '2026-12-07' }, badges: ['first-steps'] }),
+      withVals({ xp: 30, streak: { count: 1, last: '2026-12-07' }, badges: ['first-steps', 'combo-10'] }),
+      new Set(['badge-first-steps']),
+    );
+    expect(out.map((o) => o.id)).toEqual(['badge-combo-10']);
+  });
+
+  it('treats a missing seen set as empty', () => {
+    const out = nextCelebrations(
+      withVals({ badges: ['first-steps'] }),
+      withVals({ badges: ['first-steps', 'combo-10'] }),
+      undefined,
+    );
+    expect(out.map((o) => o.id)).toEqual(['badge-combo-10']);
   });
 });
 
