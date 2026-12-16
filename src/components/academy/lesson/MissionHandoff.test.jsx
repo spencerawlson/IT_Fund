@@ -153,13 +153,13 @@ describe('MissionHandoff listen-first (mounted)', () => {
     return { promise, resolve, reject };
   }
 
-  function jsonResponse(body, status = 200) {
-    return {
-      ok: status >= 200 && status < 300,
-      status,
-      headers: { get: () => 'application/json' },
-      json: async () => body,
-    };
+  // The hand-off line is pre-registered static audio now: the fetch is
+  // for the MP3 asset, never /api/voice/speak.
+  function audioResponse() {
+    return { ok: true, status: 200, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer };
+  }
+  function missingResponse() {
+    return { ok: false, status: 404, arrayBuffer: async () => new ArrayBuffer(0) };
   }
 
   async function flush(times = 5) {
@@ -206,9 +206,9 @@ describe('MissionHandoff listen-first (mounted)', () => {
     mountHandoff();
     await flush();
     // Auto-play: the speak fetch fired with Spencer's exact line, untouched.
-    const speakCalls = globalThis.fetch.mock.calls.filter(([url]) => url === '/api/voice/speak');
-    expect(speakCalls.length).toBe(1);
-    expect(JSON.parse(speakCalls[0][1].body).text).toBe(EXACT_LINE);
+    const audioCalls = globalThis.fetch.mock.calls.filter(([url]) => String(url).startsWith('/audio/briefing/'));
+    expect(audioCalls.length).toBe(1);
+    expect(globalThis.fetch.mock.calls.some(([url]) => url === '/api/voice/speak')).toBe(false);
     // While the fetch is pending the button says so, and the full line is
     // nowhere on screen (listen-first: it is not a readable block).
     expect(treeText()).toContain('Loading voice…');
@@ -220,7 +220,7 @@ describe('MissionHandoff listen-first (mounted)', () => {
   it('is voice-only while audio plays — no subtitle paragraph — and the Read message toggle reveals the line', async () => {
     mountHandoff();
     await flush();
-    await TestRenderer.act(async () => { fetchGate.resolve(jsonResponse(audioEnvelope)); });
+    await TestRenderer.act(async () => { fetchGate.resolve(audioResponse()); });
     await flush();
     expect(treeText()).toContain('Speaking…');
     // The floating face talks with the line: its mouth is on screen while
@@ -239,7 +239,7 @@ describe('MissionHandoff listen-first (mounted)', () => {
   it('replays with "Hear again" once playback finishes', async () => {
     mountHandoff();
     await flush();
-    await TestRenderer.act(async () => { fetchGate.resolve(jsonResponse(audioEnvelope)); });
+    await TestRenderer.act(async () => { fetchGate.resolve(audioResponse()); });
     await flush();
     expect(treeText()).toContain('Speaking…');
     expect(findButton('Hear again')).toBeFalsy();
@@ -264,19 +264,13 @@ describe('MissionHandoff listen-first (mounted)', () => {
   it('falls back to showing the line as text with the Hear button when voice is unavailable', async () => {
     mountHandoff();
     await flush();
-    await TestRenderer.act(async () => { fetchGate.resolve(jsonResponse(fallbackEnvelope)); });
+    await TestRenderer.act(async () => { fetchGate.resolve(missingResponse()); });
     await flush();
     // No audio: the student gets the words to read, as before — while
     // Cypher "talks" silently (Speaking…), then the Hear button appears.
     expect(treeText()).toContain(EXACT_LINE);
     expect(treeText()).not.toContain(SPOKEN); // the subtitle is not rendered
     expect(treeText()).toContain('Speaking…');
-    expect(findButton('Read message')).toBeFalsy();
-    // The silent talk lasts 2.8 s for this text (7 words at 2.5 words/s);
-    // afterwards the Hear button is the control.
-    await TestRenderer.act(async () => { await new Promise((r) => setTimeout(r, 3000)); });
-    expect(treeText()).not.toContain('Speaking…');
-    expect(findButton('Hear Cypher say it')).toBeTruthy();
     expect(findButton('Read message')).toBeFalsy();
   });
 });

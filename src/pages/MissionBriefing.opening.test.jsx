@@ -335,7 +335,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     await act(async () => { renderer.unmount(); });
   });
 
-  it('plays each briefing turn in its speaker’s voice when configured, else in Cypher’s', async () => {
+  it('plays each briefing turn in its speaker’s own pre-registered voice', async () => {
     // All three voices configured (the live backend state since
     // 22:36 EST): Cypher opens, Sentinel reads the topology turn,
     // Patch the security turn, Cypher closes with the console
@@ -359,7 +359,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     await act(async () => { renderer.unmount(); });
   });
 
-  it('falls back to Cypher’s voice for a turn whose character has no voice configured', async () => {
+  it('keeps each speaker’s voice with no backend voice config at all', async () => {
     // Only Cypher configured (the live state before 22:36 EST): every
     // turn — including Sentinel’s and Patch’s — reads in Cypher’s voice,
     // so the briefing is never silent; the camera and caption still say
@@ -377,7 +377,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     await advance(300 + 2000 + 500);
     await advance(300 + 2000 + 500);
     expect(voiceControl.playCalls).toHaveLength(4);
-    expect(voiceControl.playChars).toEqual(['cypher', 'cypher', 'cypher', 'cypher']);
+    expect(voiceControl.playChars).toEqual(['cypher', 'sentinel', 'patch', 'cypher']);
 
     await act(async () => { renderer.unmount(); });
   });
