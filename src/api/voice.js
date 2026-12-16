@@ -6,6 +6,7 @@
 // and are played back to back; a short answer has one segment, and an
 // older response shape with only audio_b64 is read as a single segment.
 import React from 'react';
+import { briefingAudioUrl } from '@/data/briefingAudio';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
@@ -522,10 +523,31 @@ export function useCypherVoice(voiceRef) {
       // ElevenLabs/OpenAI cost it could trigger server-side) entirely.
       envelope = cached.envelope;
       audioBuffers = cached.audioBuffers;
+    } else if (briefingAudioUrl(character, text)) {
+      // Pre-registered scripted line (mission briefing / closing /
+      // hand-off, Spencer 2026-12-16): static audio shipped with the
+      // site, in the character's chosen voice. No backend, no
+      // ElevenLabs, no sign-in/subscription gate. A failed fetch
+      // degrades to the silent text timer below, never to synthesis.
+      setLoading(true);
+      try {
+        const res = await fetch(briefingAudioUrl(character, text));
+        if (!res.ok) throw new Error(`static briefing audio ${res.status}`);
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        let b64 = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+          b64 += btoa(String.fromCharCode(...bytes.subarray(i, i + 0x8000)));
+        }
+        envelope = { character, text: text.replace(/`/g, ''), audio_segments: [b64], fallback: false };
+      } catch {
+        envelope = { character, text: text.replace(/`/g, ''), audio_segments: [], fallback: true };
+      }
+      cacheVoice(cacheKey, { envelope, audioBuffers: null });
     } else {
-      // The speak fetch (ElevenLabs synthesis) can take ~25 s for a long
-      // answer. `loading` is true for exactly that window, so callers can
-      // show "Loading voice…" instead of silence.
+      // Dynamic text (Ask Cypher answers): the speak fetch (ElevenLabs
+      // synthesis) can take ~25 s for a long answer. `loading` is true
+      // for exactly that window, so callers can show "Loading voice…"
+      // instead of silence.
       setLoading(true);
       try {
         envelope = await speakVoice({ character, text, purpose });

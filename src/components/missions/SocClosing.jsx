@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ClipboardList, LayoutGrid } from 'lucide-react';
 import { Button } from '@/components/ui-glass';
-import { useCypherVoice, fetchVoiceStatus } from '@/api/voice';
+import { useCypherVoice } from '@/api/voice';
 
 // The SOC room is three.js: it loads only when a mission is completed, never
 // while the learner works the terminal.
@@ -45,7 +45,6 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
   const [waitedOut, setWaitedOut] = useState(false);
   const spokenRef = useRef(-1);
   const capRef = useRef(null);
-  const charsRef = useRef(null);
   const playRef = useRef(null);
   playRef.current = voice.play;
   const stopRef = useRef(null);
@@ -53,7 +52,6 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
 
   useEffect(() => {
     let live = true;
-    fetchVoiceStatus().then((s) => { if (live) charsRef.current = s?.characters || {}; });
     const t = setTimeout(() => setIdx(0), OPEN_S * 1000);
     return () => { live = false; clearTimeout(t); stopRef.current?.(); };
   }, []);
@@ -84,8 +82,7 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
         }
       }
       spokenRef.current = idx;
-      const who = charsRef.current?.[turn.speaker] ? turn.speaker : 'cypher';
-      playRef.current?.(text, who, purpose);
+      playRef.current?.(text, turn.speaker, purpose);
       if (capRef.current) clearTimeout(capRef.current);
       capRef.current = setTimeout(() => setIdx((i) => i + 1), (turn.explain ? EXPLAIN_CAP_S : TURN_CAP_S) * 1000);
       return undefined;

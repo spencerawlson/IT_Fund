@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { BRIEFING_AUDIO, briefingAudioUrl } from './briefingAudio';
+import { MISSIONS, splitBriefing, closingTurns } from './missions';
+import { HANDOFF_LINE } from '@/components/academy/lesson/MissionHandoff';
+
+describe('pre-registered briefing audio', () => {
+  it('covers every scripted briefing turn of every mission', () => {
+    for (const mission of Object.values(MISSIONS)) {
+      for (const turn of splitBriefing(mission.brief)) {
+        expect(briefingAudioUrl(turn.speaker, turn.text), turn.text).toMatch(/^\/audio\/briefing\//);
+      }
+    }
+  });
+
+  it('covers the backend Broken Shield console line variant', () => {
+    const text = 'Check where you stand in the Mission Console below: run `objectives` for the list, `progress` for the count, and `hint` when you are stuck. The terminal is the only place your progress is shown — after changing the firewall, run `check` to re-validate first.';
+    expect(briefingAudioUrl('cypher', text)).toBeTruthy();
+  });
+
+  it('covers closing turns for both missions and the hand-off line', () => {
+    for (const title of ['Operation Broken Shield', 'Operation Packet Flood']) {
+      for (const next of [null, 'Operation Broken Shield', 'Operation Packet Flood']) {
+        for (const turn of closingTurns(title, next)) {
+          if (turn.text) expect(briefingAudioUrl(turn.speaker, turn.text), turn.text).toBeTruthy();
+        }
+      }
+    }
+    expect(briefingAudioUrl('cypher', HANDOFF_LINE)).toBeTruthy();
+  });
+
+  it('every manifest file exists in public/ and is a real MP3', () => {
+    for (const url of Object.values(BRIEFING_AUDIO)) {
+      const file = path.join(process.cwd(), 'public', url);
+      const buf = fs.readFileSync(file);
+      expect(buf.length, url).toBeGreaterThan(10000);
+      // ID3 tag or MPEG frame sync
+      expect(buf.subarray(0, 3).toString() === 'ID3' || buf[0] === 0xff, url).toBe(true);
+    }
+  });
+
+  it('dynamic text has no static entry (Ask Cypher keeps backend path)', () => {
+    expect(briefingAudioUrl('cypher', 'What is a firewall?')).toBeNull();
+    expect(briefingAudioUrl('sentinel', 'Thanks to you, the network is secure and the logs are clean.')).toBeTruthy();
+    expect(briefingAudioUrl('cypher', 'Thanks to you, the network is secure and the logs are clean.')).toBeNull();
+  });
+});
