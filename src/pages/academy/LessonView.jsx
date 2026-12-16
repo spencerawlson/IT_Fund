@@ -69,11 +69,84 @@ const WALKTHROUGH_VIDEO_FOR = {
     blurb: 'The complete lesson, word for word, animated section by section: malware families, indicators of compromise, and the cheat sheet — 7m20s, 1080p, subtitles burned in.',
     comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
+  // Verbatim full-lesson videos, public R2 bucket road2cissp-videos
+  // (Spencer approved public, Dec 16 2026). MP4s not committed to git.
+  'net-osi': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-osi-verbatim-16x9-faststart.mp4',
+    poster: '/net-osi-video-poster.jpg',
+    title: 'Watch: OSI & TCP/IP Models — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 6m41s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
+  'net-ports': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ports-verbatim-16x9-faststart.mp4',
+    poster: '/net-ports-video-poster.jpg',
+    title: 'Watch: Ports & Protocols — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 11m34s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
+  'net-devices-media': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-devices-media-verbatim-16x9-faststart.mp4',
+    poster: '/net-devices-media-video-poster.jpg',
+    title: 'Watch: Devices, Media & Topologies — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 6m31s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
+  'net-ip-subnet': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ip-subnet-verbatim-16x9-faststart.mp4',
+    poster: '/net-ip-subnet-video-poster.jpg',
+    title: 'Watch: IPv4, IPv6 & Subnetting — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 5m23s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
+  'net-switch-route': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-switch-route-verbatim-16x9-faststart.mp4',
+    poster: '/net-switch-route-video-poster.jpg',
+    title: 'Watch: Switching & Routing — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 5m56s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
+  'net-services-wireless': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-services-wireless-verbatim-16x9-faststart.mp4',
+    poster: '/net-services-wireless-video-poster.jpg',
+    title: 'Watch: Network Services & Wireless — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 12m16s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
   'net-troubleshoot': {
-    url: null, // <-- paste the recording URL here when it exists
-    title: 'Watch: reading a capture in Wireshark',
-    blurb: 'The same capture from the lab, opened in desktop Wireshark: the packet list, the HTTP login stream, and the DNS TXT queries — about 2–3 minutes, 1080p.',
-    comingSoon: 'Coming soon — the walkthrough is being recorded. The hands-on lab on this page is ready now.',
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-troubleshoot-verbatim-16x9.mp4',
+    poster: '/net-troubleshoot-video-poster.jpg',
+    title: 'Watch: Troubleshooting Methodology & Tools — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 5m29s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
+  'net-ops': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ops-verbatim-16x9.mp4',
+    poster: '/net-ops-video-poster.jpg',
+    title: 'Watch: Network Operations & Resilience — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 6m30s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
+  'net-security': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-security-verbatim-16x9.mp4',
+    poster: '/net-security-video-poster.jpg',
+    title: 'Watch: Network Security & Attacks — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 6m44s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
+  'rt-routing-security': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-security-verbatim-16x9.mp4',
+    poster: '/rt-routing-security-video-poster.jpg',
+    title: 'Watch: Routing Security — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 4m47s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
+  'it-what-is-it': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-what-is-it-verbatim-16x9.mp4',
+    poster: '/it-what-is-it-video-poster.jpg',
+    title: 'Watch: What Information Technology Is — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 3m59s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
 };
 
