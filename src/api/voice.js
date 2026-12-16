@@ -210,6 +210,7 @@ export function useCypherVoice(voiceRef) {
   // configured, muted, or errored — so callers show the text instead of
   // leaving the student with nothing to listen to.
   const [fallback, setFallback] = React.useState(false);
+  const [needsGesture, setNeedsGesture] = React.useState(false);
   const [error, setError] = React.useState('');
   const [subtitle, setSubtitle] = React.useState('');
   const rafRef = React.useRef(null);
@@ -345,6 +346,7 @@ export function useCypherVoice(voiceRef) {
     stopLevelLoop();
     setPlaying(false);
     setLoading(false);
+    setNeedsGesture(false);
     setSubtitle('');
   }, [stopLevelLoop, stopProgressTick]);
 
@@ -428,6 +430,7 @@ export function useCypherVoice(voiceRef) {
   // Web Audio (navigator.audioSession, Safari 16.4+; ignored elsewhere).
   // Safe to call repeatedly; never throws.
   const unlock = React.useCallback(() => {
+    setNeedsGesture(false);
     try {
       if (typeof navigator !== 'undefined' && navigator.audioSession) {
         navigator.audioSession.type = 'playback';
@@ -479,6 +482,7 @@ export function useCypherVoice(voiceRef) {
     const playId = playIdRef.current;
     setError('');
     setFallback(false);
+    setNeedsGesture(false);
     if (!text || !text.trim()) return '';
     // Silent speech: Cypher "talks" (talk clip + subtitles) on a
     // word-count timer, no audio. Used when there is no audio (voice not
@@ -616,6 +620,20 @@ export function useCypherVoice(voiceRef) {
         } catch { /* resume rejected: fall through to the check below */ }
       }
       if (ctx.state !== 'running') {
+        if (purpose === 'briefing' && !muted) {
+          // Briefing auto-plays on entry, often with no user gesture yet:
+          // browsers keep the AudioContext suspended, so silent-timer
+          // fallback would advance every turn unheard (2026-12-16 live:
+          // Broken Shield / Packet Flood intro auto-advanced to
+          // "connecting" with no voice). Hold here instead — the briefing
+          // screen shows a tap-to-hear gate, whose tap unlocks audio and
+          // replays this turn.
+          setLoading(false);
+          setFallback(true);
+          setNeedsGesture(true);
+          setPlaying(false);
+          return envelope.text;
+        }
         startSilentTimer(envelope.text);
         return envelope.text;
       }
@@ -695,5 +713,5 @@ export function useCypherVoice(voiceRef) {
 
   React.useEffect(() => stop, [stop]);
 
-  return { play, stop, pause, resume, unlock, playing, paused, loading, fallback, error, subtitle, muted, setMuted, volume, setVolume, progress };
+  return { play, stop, pause, resume, unlock, playing, paused, loading, fallback, needsGesture, error, subtitle, muted, setMuted, volume, setVolume, progress };
 }

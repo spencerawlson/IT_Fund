@@ -179,20 +179,26 @@ export default function MissionBriefing() {
         briefingCapRef.current = setTimeout(() => setBriefingTurnIdx((i) => i + 1), OPEN_BRIEFING_CAP_S * 1000);
         return undefined;
       }
-      if (!cypherVoice.loading && !cypherVoice.playing) {
+      if (!cypherVoice.loading && !cypherVoice.playing && !cypherVoice.needsGesture) {
         const t = setTimeout(() => setBriefingTurnIdx((i) => i + 1), 400);
         return () => clearTimeout(t);
       }
       return undefined;
     }
     return undefined;
-  }, [openingPhase, missionDef, briefingTurns, briefingTurnIdx, cypherVoice.loading, cypherVoice.playing]);
+  }, [openingPhase, missionDef, briefingTurns, briefingTurnIdx, cypherVoice.loading, cypherVoice.playing, cypherVoice.needsGesture]);
   // Briefing safety-cap cleanup: the cap guards one turn, so it is
   // cleared when the turn advances or the briefing ends (a new turn
   // sets its own). Without this the cap would fire into a later turn
   // and advance it early. Cleanups run before the phase machine above
   // sets the next turn's cap (effects run in declaration order), so a
   // fresh cap is never cleared by its predecessor's cleanup.
+  useEffect(() => {
+    if (cypherVoice.needsGesture && briefingCapRef.current) {
+      clearTimeout(briefingCapRef.current);
+      briefingCapRef.current = null;
+    }
+  }, [cypherVoice.needsGesture]);
   useEffect(() => () => {
     if (briefingCapRef.current) {
       clearTimeout(briefingCapRef.current);
@@ -286,6 +292,15 @@ export default function MissionBriefing() {
 
   // Skip the opening: stop the voice and hand the mission over — the
   // 'done' effect above runs the connecting transition, then redirects.
+  const hearBriefing = () => {
+    cypherVoice.unlock();
+    briefingTurnSpokenRef.current = -1;
+    const turn = briefingTurns[briefingTurnIdx];
+    if (turn) {
+      briefingTurnSpokenRef.current = briefingTurnIdx;
+      voicePlayRef.current?.(turn.text, turn.speaker, 'briefing');
+    }
+  };
   const skipOpening = () => {
     cypherVoice.stop();
     setOpeningPhase('done');
@@ -370,6 +385,13 @@ export default function MissionBriefing() {
         <button type="button" onClick={skipOpening} className="absolute right-4 top-4 z-10 rounded-control border border-white/20 bg-black/60 px-2.5 py-1 text-caption font-semibold text-white">
           Skip intro
         </button>
+      )}
+      {cypherVoice.needsGesture && openingPhase === 'briefing' && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/70">
+          <button type="button" onClick={hearBriefing} className="rounded-control bg-white px-5 py-3 font-semibold text-black">
+            Tap to hear the briefing
+          </button>
+        </div>
       )}
       {connectStep && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/70">

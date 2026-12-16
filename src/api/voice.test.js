@@ -440,6 +440,32 @@ describe('useCypherVoice loading', () => {
     }
   });
 
+  it('briefing purpose holds for a tap instead of silent-advancing when suspended', async () => {
+    class SuspendedAudioContext extends FakeAudioContext {
+      constructor() { super(); this.state = 'suspended'; }
+      resume() { return new Promise(() => {}); }
+    }
+    globalThis.window = { AudioContext: SuspendedAudioContext };
+    vi.useFakeTimers();
+    try {
+      const gate = deferred();
+      globalThis.fetch = vi.fn(() => gate.promise);
+      mount();
+      let playPromise;
+      TestRenderer.act(() => { playPromise = latest.play('Hello.', 'cypher', 'briefing'); });
+      await TestRenderer.act(async () => {
+        gate.resolve(jsonResponse(audioEnvelope));
+        await vi.advanceTimersByTimeAsync(1000);
+        await playPromise;
+      });
+      expect(latest.needsGesture).toBe(true);
+      expect(latest.playing).toBe(false);
+      expect(FakeSourceNode.instances.length).toBe(0);
+      await TestRenderer.act(async () => { await vi.advanceTimersByTimeAsync(10000); });
+      expect(latest.needsGesture).toBe(true); // no silent advance
+    } finally { vi.useRealTimers(); }
+  });
+
   it('pauses freeze playback at the exact spot and resume continues from there, not the start', async () => {
     // A two-segment answer; each segment decodes to 2 s. Pause 0.5 s into
     // the first segment: the source stops and the position is kept.
