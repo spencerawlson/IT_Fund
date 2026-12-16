@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import { Play, RotateCcw, Copy, Check, ArrowLeft, ArrowRight, SearchX, Zap, Eye, TerminalSquare, Loader2 } from 'lucide-react';
 import RichText from '@/components/academy/RichText';
@@ -60,7 +60,11 @@ const WALKTHROUGH_VIDEO_FOR = {
   // word-for-word), hosted on public R2 bucket road2cissp-videos
   // (Spencer approved public, Dec 16 2026). MP4 not committed to git.
   'sec-malware': {
-    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-malware-verbatim-16x9.mp4',
+    // Faststart remux (moov first, 48 kHz stereo AAC): the original
+    // upload had moov at the end of the file and 96 kHz mono audio,
+    // which iOS Safari showed as a black player that would not start.
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-malware-verbatim-16x9-faststart.mp4',
+    poster: '/sec-malware-video-poster.jpg',
     title: 'Watch: Malware & Attack Indicators — full lesson video',
     blurb: 'The complete lesson, word for word, animated section by section: malware families, indicators of compromise, and the cheat sheet — 7m20s, 1080p, subtitles burned in.',
     comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
@@ -74,6 +78,63 @@ const WALKTHROUGH_VIDEO_FOR = {
 };
 
 const isDirectVideo = (url) => /\.(mp4|webm|mov)(\?|#|$)/i.test(url || '');
+
+// Bare YouTube-style player with an explicit tap-to-play overlay.
+// Native controls alone left iOS Safari on a black rectangle when the
+// metadata preload stalled: the overlay is a real button whose click
+// calls play() in the user gesture (what iOS requires), the poster
+// shows the first frame instead of black, and once playback starts the
+// overlay unmounts and native controls take over. A load/play error
+// swaps the overlay for a direct link so the video is never a dead box.
+function LessonVideo({ url, poster }) {
+  const videoRef = useRef(null);
+  const [started, setStarted] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const play = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    setFailed(false);
+    // A stalled metadata preload can leave the element with no data;
+    // load() restarts the fetch inside the same tap gesture.
+    if (video.readyState === 0 && typeof video.load === 'function') video.load();
+    const attempt = typeof video.play === 'function' ? video.play() : null;
+    if (attempt?.catch) attempt.catch(() => setFailed(true));
+  };
+
+  return (
+    <div className="relative aspect-video w-full overflow-hidden rounded-control bg-black">
+      <video
+        ref={videoRef}
+        controls={started}
+        preload="metadata"
+        playsInline
+        poster={poster}
+        src={url}
+        onPlay={() => setStarted(true)}
+        onError={() => setFailed(true)}
+        className="aspect-video h-full w-full bg-black"
+      />
+      {!started && !failed && (
+        <button
+          type="button"
+          onClick={play}
+          aria-label="Play lesson video"
+          className="absolute inset-0 flex items-center justify-center"
+        >
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-black/70 text-white shadow-lg transition-transform hover:scale-105">
+            <Play size={30} fill="currentColor" aria-hidden="true" className="ml-1" />
+          </span>
+        </button>
+      )}
+      {failed && !started && (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <Button href={url} size="lg" icon={Play}>Open video</Button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 /** One lesson: reading on a glass-2 surface, then practice (the interactive lesson). */
 export default function LessonView() {
@@ -288,7 +349,7 @@ export default function LessonView() {
       {walkthrough?.url && (
         <section id="watch" aria-label="Watch" className="mb-8 scroll-mt-28">
           {isDirectVideo(walkthrough.url) ? (
-            <video controls preload="metadata" playsInline src={walkthrough.url} className="aspect-video w-full rounded-control bg-black" />
+            <LessonVideo url={walkthrough.url} poster={walkthrough.poster} />
           ) : (
             <Button href={walkthrough.url} size="lg" icon={Play} aria-label="Watch" />
           )}
