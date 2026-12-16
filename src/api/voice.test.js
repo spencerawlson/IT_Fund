@@ -466,6 +466,77 @@ describe('useCypherVoice loading', () => {
     } finally { vi.useRealTimers(); }
   });
 
+  it('briefing purpose holds for a tap when the speak fetch fails, instead of returning all-flags-false', async () => {
+    // 2026-12-16: a failed play() returned with loading/playing/
+    // needsGesture all false, which the briefing phase machine read
+    // as "turn finished" — 400 ms per turn, silent fast-forward.
+    globalThis.fetch = vi.fn(async () => jsonResponse({ detail: 'Subscription required' }, 402));
+    mount();
+    await TestRenderer.act(async () => { await latest.play('Hello.', 'cypher', 'briefing'); });
+    expect(latest.needsGesture).toBe(true);
+    expect(latest.playing).toBe(false);
+    expect(latest.loading).toBe(false);
+  });
+
+  it('briefing purpose holds for a tap on a fallback envelope, and the retry refetches', async () => {
+    globalThis.fetch = vi.fn(async () => jsonResponse(fallbackEnvelope));
+    mount();
+    await TestRenderer.act(async () => { await latest.play('Hello.', 'cypher', 'briefing'); });
+    expect(latest.needsGesture).toBe(true);
+    expect(latest.playing).toBe(false);
+    // The fallback must not be cached: the gate tap retries the fetch.
+    globalThis.fetch = vi.fn(async () => jsonResponse(audioEnvelope));
+    await TestRenderer.act(async () => { await latest.play('Hello.', 'cypher', 'briefing'); });
+    expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+    expect(latest.needsGesture).toBe(false);
+    expect(latest.playing).toBe(true);
+  });
+
+  it('a cached replay is loading from the first synchronous moment', async () => {
+    // The gate replay path: envelope+buffers cached, decode awaited.
+    // Loading must be true immediately, or the briefing machine
+    // advances the turn mid-decode (2026-12-16, after PR #232).
+    globalThis.fetch = vi.fn(async () => jsonResponse(audioEnvelope));
+    mount();
+    await TestRenderer.act(async () => { await latest.play('Hello.'); });
+    expect(latest.playing).toBe(true);
+    TestRenderer.act(() => { latest.stop(); });
+    let replay;
+    TestRenderer.act(() => { replay = latest.play('Hello.'); });
+    // Never the all-flags-false shape the phase machine reads as
+    // "turn finished": either still loading or already playing.
+    expect(latest.loading || latest.playing).toBe(true);
+    await TestRenderer.act(async () => { await replay; });
+    expect(latest.loading).toBe(false);
+    expect(latest.playing).toBe(true);
+  });
+
+  it('unlock() alone does not clear needsGesture — only replaying the turn does', async () => {
+    // unlock() runs on the first stray tap anywhere; clearing the
+    // gate there advanced the briefing turn unheard.
+    class SuspendedAudioContext extends FakeAudioContext {
+      constructor() { super(); this.state = 'suspended'; }
+      resume() { return new Promise(() => {}); }
+    }
+    globalThis.window = { AudioContext: SuspendedAudioContext };
+    vi.useFakeTimers();
+    try {
+      const gate = deferred();
+      globalThis.fetch = vi.fn(() => gate.promise);
+      mount();
+      let playPromise;
+      TestRenderer.act(() => { playPromise = latest.play('Hello.', 'cypher', 'briefing'); });
+      await TestRenderer.act(async () => {
+        gate.resolve(jsonResponse(audioEnvelope));
+        await vi.advanceTimersByTimeAsync(1000);
+        await playPromise;
+      });
+      expect(latest.needsGesture).toBe(true);
+      TestRenderer.act(() => { latest.unlock(); });
+      expect(latest.needsGesture).toBe(true);
+    } finally { vi.useRealTimers(); }
+  });
+
   it('pauses freeze playback at the exact spot and resume continues from there, not the start', async () => {
     // A two-segment answer; each segment decodes to 2 s. Pause 0.5 s into
     // the first segment: the source stops and the position is kept.

@@ -72,7 +72,7 @@ const START_RESPONSE = {
 // one stash per test is enough) — reset in beforeEach, because the
 // hoisted object persists across tests in the file.
 const voiceControl = vi.hoisted(() => ({
-  playCalls: [], playChars: [], stall: false, setPlaying: null, setLoading: null,
+  playCalls: [], playChars: [], stall: false, neverPlay: false, setPlaying: null, setLoading: null,
 }));
 const startControl = vi.hoisted(() => ({ resumed: false }));
 const defControl = vi.hoisted(() => ({ def: null }));
@@ -106,6 +106,13 @@ vi.mock('@/api/voice', async () => {
       voiceControl.playCalls.push(text);
       voiceControl.playPurposes = [...(voiceControl.playPurposes || []), purpose];
       voiceControl.playChars.push(character);
+      if (voiceControl.neverPlay) {
+        // A play() that returns with every flag false and never plays
+        // (the 2026-12-16 error-path shape): the phase machine must
+        // not read it as a finished turn.
+        setLoading(false);
+        return text;
+      }
       setLoading(true);
       setSubtitle(text);
       setTimeout(() => {
@@ -127,6 +134,7 @@ vi.mock('@/api/voice', async () => {
     }, []);
     return {
       play, stop, playing, loading, fallback: false, error: '', subtitle,
+      needsGesture: false, unlock: () => {},
       muted: false, setMuted: () => {}, volume: 0.9, setVolume: () => {},
     };
   }
@@ -214,6 +222,21 @@ function skipVisible(root) {
   ).length > 0;
 }
 
+function gateButton(root) {
+  return root.findAll(
+    (node) => node.type === 'button'
+      && Array.isArray(node.children)
+      && node.children.includes('Tap to hear the briefing'),
+  )[0] || null;
+}
+
+async function tapGate(root) {
+  const btn = gateButton(root);
+  expect(btn).not.toBeNull();
+  await act(async () => { btn.props.onClick(); });
+  await flush();
+}
+
 function terminalVisible(root) {
   return root.findAll(
     (node) => node.type === 'div'
@@ -264,6 +287,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     voiceControl.playCalls.length = 0;
     voiceControl.playChars.length = 0;
     voiceControl.stall = false;
+    voiceControl.neverPlay = false;
     voiceControl.setPlaying = null;
     voiceControl.setLoading = null;
     voiceStatusControl.characters = { cypher: true, sentinel: false, patch: false };
@@ -300,6 +324,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
 
     // Cinematic open (1.8 s) -> briefing turn 1 (Cypher opens).
     await advance(2000);
+    await tapGate(root);
     expect(voiceControl.playCalls).toHaveLength(1);
     expect(voiceControl.playCalls[0]).toContain('Orion Technologies');
 
@@ -347,6 +372,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     });
     await flush();
     await advance(2000);
+    await tapGate(renderer.root);
     expect(voiceControl.playCalls).toHaveLength(1);
     await advance(300 + 2000 + 500);
     await advance(300 + 2000 + 500);
@@ -372,6 +398,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     });
     await flush();
     await advance(2000);
+    await tapGate(renderer.root);
     expect(voiceControl.playCalls).toHaveLength(1);
     await advance(300 + 2000 + 500);
     await advance(300 + 2000 + 500);
@@ -413,6 +440,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     await flush();
     expect(lastPath).toBe('/missions/op-broken-shield');
     await advance(2000);
+    await tapGate(renderer.root);
     expect(voiceControl.playCalls).toHaveLength(1);
 
     await act(async () => { renderer.unmount(); });
@@ -434,6 +462,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
 
     // Cinematic open (1.8 s) -> the flood briefing is spoken in the room.
     await advance(2000);
+    await tapGate(renderer.root);
     expect(voiceControl.playCalls).toHaveLength(1);
     expect(voiceControl.playCalls[0]).toContain('flood of packets');
 
@@ -468,6 +497,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
 
     // Cinematic open (1.8 s) -> briefing turn 1 speaks.
     await advance(2000);
+    await tapGate(root);
     expect(voiceControl.playCalls).toHaveLength(1);
     expect(voiceControl.playCalls[0]).toContain('Orion Technologies');
 
@@ -495,7 +525,9 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     const scene = renderer.root.findAll((n) => n.props && Array.isArray(n.props.devices));
     expect(scene.length).toBeGreaterThan(0);
     scene.forEach((n) => expect(n.props.devices).toEqual([]));
-    await advance(2000 + 4 * (300 + 2000 + 500));
+    await advance(2000);
+    await tapGate(renderer.root);
+    await advance(4 * (300 + 2000 + 500));
     expect(captionOf(renderer.root) || '').not.toMatch(/Equipment tour/);
 
     await act(async () => { renderer.unmount(); });
@@ -518,6 +550,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     // Cinematic open (1.8 s) -> briefing turn 1 starts and stalls: the
     // mock flips loading -> playing at 0.3 s, then never ends.
     await advance(2000);
+    await tapGate(root);
     expect(voiceControl.playCalls).toHaveLength(1);
     // 59 s into the turn the cap has not fired yet.
     await jump(59000);
@@ -529,4 +562,44 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
 
     await act(async () => { renderer.unmount(); });
   }, 30000);
+
+  it('gate holds before turn 1: nothing plays or advances until the tap', async () => {
+    // 2026-12-16 live (twice): auto-playing turn 1 on entry left iOS
+    // audio suspended and the introduction fast-forwarded silent to
+    // "Connection established". The gate must hold indefinitely.
+    let renderer;
+    await act(async () => {
+      renderer = renderBriefing();
+    });
+    await flush();
+    await advance(2000);
+    expect(gateButton(renderer.root)).not.toBeNull();
+    expect(voiceControl.playCalls).toHaveLength(0);
+    await advance(20000);
+    expect(voiceControl.playCalls).toHaveLength(0);
+    expect(lastPath).toBe('/missions/op-broken-shield');
+    expect(gateButton(renderer.root)).not.toBeNull();
+    await tapGate(renderer.root);
+    expect(voiceControl.playCalls).toHaveLength(1);
+    expect(gateButton(renderer.root)).toBeNull();
+    await act(async () => { renderer.unmount(); });
+  });
+
+  it('a turn whose play() never plays does not advance', async () => {
+    // Error-path shape: play() returns with loading/playing/
+    // needsGesture all false. That must not read as "turn finished".
+    voiceControl.neverPlay = true;
+    let renderer;
+    await act(async () => {
+      renderer = renderBriefing();
+    });
+    await flush();
+    await advance(2000);
+    await tapGate(renderer.root);
+    expect(voiceControl.playCalls).toHaveLength(1);
+    await advance(10000);
+    expect(voiceControl.playCalls).toHaveLength(1);
+    expect(lastPath).toBe('/missions/op-broken-shield');
+    await act(async () => { renderer.unmount(); });
+  });
 });

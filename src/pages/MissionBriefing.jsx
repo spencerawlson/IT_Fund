@@ -113,6 +113,19 @@ export default function MissionBriefing() {
   // button); the speaker ref is what the scene tick reads every frame.
   const [openingPhase, setOpeningPhase] = useState('open');
   const [briefingTurnIdx, setBriefingTurnIdx] = useState(0);
+  // Tap gate BEFORE any briefing turn plays (2026-12-16 live, twice):
+  // auto-playing turn 1 on entry left the AudioContext suspended on
+  // iOS, and every recovery path (gate replay of a cached turn, a
+  // stray tap clearing needsGesture, a play() error) could advance
+  // turns unheard. No turn starts — and none can advance — until the
+  // learner taps "Tap to hear the briefing", which unlocks audio
+  // inside the gesture. Skip intro bypasses the gate entirely.
+  const [briefingStarted, setBriefingStarted] = useState(false);
+  // Index of the turn actually seen playing. The phase machine only
+  // advances a turn it saw play (or silent-talk while muted), so an
+  // all-flags-false moment mid-fetch/decode/error can never read as
+  // "turn finished".
+  const briefingSawPlayingRef = useRef(-1);
   // Index of the briefing turn already started (-1: none yet). The ref
   // keeps a turn from re-speaking when the effect re-runs on a playing
   // flip; the state advances the turn once the voice ends.
@@ -163,9 +176,12 @@ export default function MissionBriefing() {
         setOpeningPhase('done');
         return undefined;
       }
+      // Gate first: hold here, camera on Cypher, until the tap.
+      if (!briefingStarted) return undefined;
       const turn = turns[briefingTurnIdx];
       if (briefingTurnSpokenRef.current !== briefingTurnIdx) {
         briefingTurnSpokenRef.current = briefingTurnIdx;
+        briefingSawPlayingRef.current = -1;
         // Pre-registered static audio per speaker (briefingAudio.js).
         voicePlayRef.current?.(turn.text, turn.speaker, 'briefing');
         // Safety cap: if the voice stalls, the opening still advances.
@@ -179,14 +195,16 @@ export default function MissionBriefing() {
         briefingCapRef.current = setTimeout(() => setBriefingTurnIdx((i) => i + 1), OPEN_BRIEFING_CAP_S * 1000);
         return undefined;
       }
-      if (!cypherVoice.loading && !cypherVoice.playing && !cypherVoice.needsGesture) {
+      if (cypherVoice.playing) briefingSawPlayingRef.current = briefingTurnIdx;
+      if (!cypherVoice.loading && !cypherVoice.playing && !cypherVoice.needsGesture
+        && briefingSawPlayingRef.current === briefingTurnIdx) {
         const t = setTimeout(() => setBriefingTurnIdx((i) => i + 1), 400);
         return () => clearTimeout(t);
       }
       return undefined;
     }
     return undefined;
-  }, [openingPhase, missionDef, briefingTurns, briefingTurnIdx, cypherVoice.loading, cypherVoice.playing, cypherVoice.needsGesture]);
+  }, [openingPhase, missionDef, briefingTurns, briefingTurnIdx, briefingStarted, cypherVoice.loading, cypherVoice.playing, cypherVoice.needsGesture]);
   // Briefing safety-cap cleanup: the cap guards one turn, so it is
   // cleared when the turn advances or the briefing ends (a new turn
   // sets its own). Without this the cap would fire into a later turn
@@ -293,12 +311,24 @@ export default function MissionBriefing() {
   // Skip the opening: stop the voice and hand the mission over — the
   // 'done' effect above runs the connecting transition, then redirects.
   const hearBriefing = () => {
+    // Inside the tap: unlock audio, and unmute — "Tap to hear" means
+    // hear, even if a mute persisted from an earlier visit.
     cypherVoice.unlock();
-    briefingTurnSpokenRef.current = -1;
+    cypherVoice.setMuted(false);
+    if (!briefingStarted) {
+      // First tap opens the gate; the phase machine starts turn 1.
+      setBriefingStarted(true);
+      return;
+    }
+    // Later tap: a turn held for a gesture (context re-suspended, a
+    // fetch/decode failure) replays from its start, cap re-armed.
+    briefingSawPlayingRef.current = -1;
     const turn = briefingTurns[briefingTurnIdx];
     if (turn) {
       briefingTurnSpokenRef.current = briefingTurnIdx;
       voicePlayRef.current?.(turn.text, turn.speaker, 'briefing');
+      if (briefingCapRef.current) clearTimeout(briefingCapRef.current);
+      briefingCapRef.current = setTimeout(() => setBriefingTurnIdx((i) => i + 1), OPEN_BRIEFING_CAP_S * 1000);
     }
   };
   const skipOpening = () => {
@@ -382,11 +412,11 @@ export default function MissionBriefing() {
         <p className="absolute inset-x-0 bottom-0 z-10 bg-black/60 px-4 py-3 text-center text-body text-white" aria-live="polite">{openingCaption}</p>
       )}
       {openingActive && (
-        <button type="button" onClick={skipOpening} className="absolute right-4 top-4 z-10 rounded-control border border-white/20 bg-black/60 px-2.5 py-1 text-caption font-semibold text-white">
+        <button type="button" onClick={skipOpening} className="absolute right-4 top-4 z-30 rounded-control border border-white/20 bg-black/60 px-2.5 py-1 text-caption font-semibold text-white">
           Skip intro
         </button>
       )}
-      {cypherVoice.needsGesture && openingPhase === 'briefing' && (
+      {openingPhase === 'briefing' && (!briefingStarted || cypherVoice.needsGesture) && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/70">
           <button type="button" onClick={hearBriefing} className="rounded-control bg-white px-5 py-3 font-semibold text-black">
             Tap to hear the briefing
