@@ -57,12 +57,10 @@ const VISUAL_LAB_FOR = {
 // section's shape instead — between the reading article and Practice.)
 const WALKTHROUGH_VIDEO_FOR = {
   // Verbatim full-lesson video (7m20s, 1920×1080, script = lesson text
-  // word-for-word). The 13.6 MB MP4 is NOT committed to git: upload
-  // sec-malware-verbatim-16x9.mp4 to the R2 bucket (public or signed —
-  // Spencer's call, this lesson is premium and a bundled URL is public)
-  // and paste the resulting direct .mp4 URL below.
+  // word-for-word), hosted on public R2 bucket road2cissp-videos
+  // (Spencer approved public, Dec 16 2026). MP4 not committed to git.
   'sec-malware': {
-    url: null, // <-- paste the hosted sec-malware-verbatim-16x9.mp4 URL here
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-malware-verbatim-16x9.mp4',
     title: 'Watch: Malware & Attack Indicators — full lesson video',
     blurb: 'The complete lesson, word for word, animated section by section: malware families, indicators of compromise, and the cheat sheet — 7m20s, 1080p, subtitles burned in.',
     comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
