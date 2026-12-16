@@ -15,7 +15,10 @@ RUN apt-get update \
       vim-tiny ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
-RUN useradd -m -s /bin/bash student
+RUN groupadd devs \
+ && useradd -m -s /bin/bash student \
+ && useradd -m -s /bin/bash alice \
+ && usermod -aG devs student
 
 COPY seeds/linux/bin/check-firewall seeds/linux/bin/supervisorctl \
      seeds/linux/bin/sysroot-shim.py /usr/local/bin/
@@ -30,10 +33,7 @@ COPY seeds/linux-cron-001/ /home/student/cron/
 COPY seeds/linux-firewall-001/ /home/student/firewall/
 COPY seeds/linux/bin/supervisord.conf /home/student/supervisord.conf
 COPY seeds/linux-services-001/ /home/student/services/
-COPY seeds/linux-permissions-001/secret.txt seeds/linux-permissions-001/deploy.sh \
-     seeds/linux-permissions-001/report.txt /home/student/
-COPY seeds/linux-permissions-001/shared /home/student/shared
-COPY seeds/linux-permissions-001/dropbox /home/student/dropbox
+COPY seeds/linux-permissions-001/ /home/student/permissions-lab/
 RUN chown -R student:student /home/student
 
 USER student

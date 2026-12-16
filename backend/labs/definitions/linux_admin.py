@@ -85,7 +85,8 @@ LINUX_PERMISSIONS_LAB = LabDefinition(
         "Master the permission model on real files: classic mode bits, ownership, setgid/sticky "
         "special bits, and POSIX ACLs with setfacl/getfacl. Everything here executes for real as the "
         "student user. (chown to another user needs root, so ownership changes are practiced with "
-        "chgrp to groups you belong to; the syntax is identical.)"
+        "chgrp to groups you belong to; the syntax is identical.) Objectives are checked against "
+        "the real file state in your container — do the work and they tick off; no attestation."
     ),
     category="linux", difficulty="beginner", estimated_minutes=20, shell="linux_cli",
     environment=_ENV,

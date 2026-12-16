@@ -13,6 +13,20 @@ from typing import Any
 
 from labs.models import LabDefinition
 
+#: Validators the Docker provider verifies by probing live container state
+#: (real file modes/groups/ACLs) instead of trusting learner attestation.
+#: Completions earned through these are evidenced, not attested, so they
+#: earn XP like simulated-lab completions (Nov 11 decision: XP only for
+#: server-verified completions). Keep in sync with the probe in
+#: providers/docker.py.
+PROBED_VALIDATORS = frozenset({
+    "linux_perm_secret",
+    "linux_perm_script",
+    "linux_perm_group_dir",
+    "linux_perm_acl",
+    "linux_perm_sticky",
+})
+
 
 @dataclass
 class LabEnvironment:

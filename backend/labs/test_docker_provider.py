@@ -64,6 +64,8 @@ class FakeContainer:
         cmd_argv = list(argv)
         if cmd_argv[:1] == ["timeout"]:
             cmd_argv = cmd_argv[3:]
+        if cmd_argv[:2] == ["/bin/bash", "-lc"]:
+            cmd_argv = cmd_argv[2:]
         cmd = " ".join(cmd_argv)
         if cmd == "boom":
             raise RuntimeError("daemon exploded")
@@ -299,7 +301,8 @@ def test_exec_wraps_command_in_coreutils_timeout(provider, fake_docker):
     asyncio.run(provider.exec_command(env.id, _lab(), "nmap target.lab", {}))
     argv = container.exec_calls[0][0]
     assert argv[:3] == ["timeout", "--kill-after=5", "60"]
-    assert argv[3:] == ["nmap", "target.lab"]
+    # Real shell, so ~, &&, pipes and redirects in hints actually work.
+    assert argv[3:] == ["/bin/bash", "-lc", "nmap target.lab"]
 
 
 def test_exec_timeout_kill_is_reported_when_timeout_exits_124(provider, fake_docker, monkeypatch):
@@ -405,3 +408,63 @@ def test_pentest_web_validator_uses_per_session_flags(provider, fake_docker):
     wrong = asyncio.run(provider.validate_objective(
         env.id, lab, "idor", {"flags": {"idor": "FLAG-IDOR-000000"}}))
     assert wrong.passed is False
+
+
+# ---- probe-verified objectives (linux-permissions-001) ----
+
+def _perm_lab():
+    from labs.registry import LABS
+    return LABS["linux-permissions-001"]
+
+
+def _with_probe_output(container, probe_text):
+    real_exec = container.exec_run
+
+    def exec_run(argv, **kwargs):
+        cmd = argv[-1] if argv else ""
+        if "stat -c %a" in cmd:  # the provider's state probe
+            return SimpleNamespace(exit_code=0, output=(probe_text.encode(), b""))
+        return real_exec(argv, **kwargs)
+
+    container.exec_run = exec_run
+
+
+def test_probe_passes_on_real_state_without_attestation(provider, fake_docker):
+    lab = _perm_lab()
+    env = asyncio.run(provider.create_session(lab, "u1"))
+    container = fake_docker.containers.get(env.id.removeprefix("docker-"))
+    _with_probe_output(container,
+        "linux_perm_secret|600|student\n"
+        "linux_perm_group_dir|2770|devs\n"
+        "linux_perm_acl|644|student\n"
+        "linux_perm_acl|getfacl|user::rw-~user:alice:r--~group::r--~mask::r--~other::r--~\n")
+    for oid in ("lock-secret", "shared-dir", "acl-entry"):
+        result = asyncio.run(provider.validate_objective(
+            env.id, lab, oid, {lab.objectives[0].validator: {"attested": True}}))
+        assert result.passed is True, (oid, result.message)
+
+
+def test_probe_fails_when_work_not_done_despite_attestation(provider, fake_docker):
+    lab = _perm_lab()
+    env = asyncio.run(provider.create_session(lab, "u1"))
+    container = fake_docker.containers.get(env.id.removeprefix("docker-"))
+    _with_probe_output(container,
+        "linux_perm_secret|644|student\n"
+        "linux_perm_group_dir|755|student\n"
+        "linux_perm_acl|644|student\n"
+        "linux_perm_acl|getfacl|user::rw-~group::r--~mask::r--~other::r--~\n")
+    attested = {o.validator: {"attested": True} for o in lab.objectives}
+    for oid in ("lock-secret", "shared-dir", "acl-entry"):
+        result = asyncio.run(provider.validate_objective(env.id, lab, oid, attested))
+        assert result.passed is False, (oid, result.message)
+
+
+def test_exec_returns_probe_findings(provider, fake_docker):
+    lab = _perm_lab()
+    env = asyncio.run(provider.create_session(lab, "u1"))
+    container = fake_docker.containers.get(env.id.removeprefix("docker-"))
+    _with_probe_output(container, "linux_perm_secret|600|student\n")
+    result = asyncio.run(provider.exec_command(
+        env.id, lab, "chmod 600 ~/permissions-lab/secret.txt", {}))
+    assert result.findings["linux_perm_secret"]["stat_modes"] == {
+        "~/permissions-lab/secret.txt": "600"}

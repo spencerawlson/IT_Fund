@@ -415,3 +415,16 @@ def test_no_real_credentials_in_images():
             # AWS's documented example secret (never real), plus the lab fakes.
             assert match.group(1) in ("lab-fake-key", "lab", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"), (
                 f"{path.name}: unexpected AWS secret value")
+
+
+def test_linux_admin_image_seeds_permissions_lab():
+    """Permissions & ACLs hints/validators point at ~/permissions-lab with a
+    devs group (student a member) and an alice user for the ACL objective;
+    the image must actually provide all three (Dec 16 live bug)."""
+    dockerfile = (IMAGES_DIR / "Dockerfile.linux-admin").read_text(encoding="utf-8")
+    assert "COPY seeds/linux-permissions-001/ /home/student/permissions-lab/" in dockerfile
+    assert "groupadd devs" in dockerfile
+    assert "useradd -m -s /bin/bash alice" in dockerfile
+    assert "usermod -aG devs student" in dockerfile
+    for seed in ("secret.txt", "deploy.sh", "report.txt", "README.md"):
+        assert (SEEDS_DIR / "linux-permissions-001" / seed).is_file(), seed
