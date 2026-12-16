@@ -30,13 +30,15 @@ FAKE_AUDIO = b"fake-mp3-bytes-for-tests"
 class FakeProvider:
     def __init__(self, error=None, audio=None):
         self.calls = []
+        self.settings = []
         self.error = error
         # audio: optional callable(text) -> bytes, so a test can tell
         # chunks apart in the response. Defaults to the same bytes.
         self.audio = audio
 
-    def synthesize(self, voice_id, text):
+    def synthesize(self, voice_id, text, settings=None):
         self.calls.append((voice_id, text))
+        self.settings.append(settings)
         if self.error is not None:
             raise self.error
         return self.audio(text) if self.audio is not None else FAKE_AUDIO
@@ -461,3 +463,93 @@ def test_unknown_purpose_is_400(monkeypatch, reserve):
     monkeypatch.setattr(voice, "get_provider", lambda: FakeProvider())
     r = client.post("/api/voice/speak", json={"character": "cypher", "text": "Hi.", "purpose": "ads"})
     assert r.status_code == 400
+
+
+# ---------- voice redo: voice ID + per-character settings in the cache key
+# (2026-12-16: Spencer picked Cypher A / Sentinel A / Patch A. Swapping a
+# *_VOICE_ID in the env file must take effect immediately — before this,
+# the cache key had no voice ID, so the old voice kept playing from cache.)
+
+def test_cache_key_changes_with_voice_id_and_settings(monkeypatch):
+    base = voice.cache_key("cypher", "Hello.", "voice-old")
+    assert voice.cache_key("cypher", "Hello.", "voice-old") == base
+    assert voice.cache_key("cypher", "Hello.", "voice-new") != base
+    assert voice.cache_key("cypher", "Hello.", None) != base
+    assert voice.cache_key("sentinel", "Hello.", "voice-old") != base
+    monkeypatch.setitem(
+        voice.CHARACTER_VOICE_SETTINGS, "cypher",
+        {"stability": 0.9, "similarity_boost": 0.75, "style": 0.25},
+    )
+    assert voice.cache_key("cypher", "Hello.", "voice-old") != base
+
+
+def test_voice_id_swap_resynthesizes_instead_of_serving_old_voice(monkeypatch):
+    """Same character, same text, new voice ID: the provider is called
+    again with the new ID. Switching back hits the original cache."""
+    fake = FakeProvider(audio=lambda t: b"audio")
+    monkeypatch.setattr(voice, "get_provider", lambda: fake)
+    monkeypatch.setenv("CYPHER_VOICE_ID", "voice-old")
+    _signed_in_user("voice-test", "v@example.com")
+    body = {"character": "cypher", "text": "Welcome back, agent."}
+    assert client.post("/api/voice/speak", json=body).json()["cached"] is False
+    assert client.post("/api/voice/speak", json=body).json()["cached"] is True
+    assert len(fake.calls) == 1
+
+    monkeypatch.setenv("CYPHER_VOICE_ID", "voice-new")
+    r = client.post("/api/voice/speak", json=body)
+    assert r.json()["cached"] is False  # new voice, not the old cache
+    assert len(fake.calls) == 2
+    assert fake.calls[1][0] == "voice-new"
+
+    monkeypatch.setenv("CYPHER_VOICE_ID", "voice-old")
+    assert client.post("/api/voice/speak", json=body).json()["cached"] is True
+    assert len(fake.calls) == 2
+
+
+def test_per_character_voice_settings_are_sent(monkeypatch):
+    """Each character synthesizes with its own settings (A/A/A redo:
+    Cypher warm, Sentinel steady/deep, Patch loose/upbeat)."""
+    fake = FakeProvider()
+    monkeypatch.setattr(voice, "get_provider", lambda: fake)
+    monkeypatch.setenv("CYPHER_VOICE_ID", "voice-cypher-test")
+    monkeypatch.setenv("SENTINEL_VOICE_ID", "voice-sentinel-test")
+    monkeypatch.setenv("PATCH_VOICE_ID", "voice-patch-test")
+    _signed_in_user("voice-test", "v@example.com")
+    for character in ("cypher", "sentinel", "patch"):
+        r = client.post(
+            "/api/voice/speak",
+            json={"character": character, "text": f"{character} reporting.", "purpose": "briefing"},
+        )
+        assert r.json()["fallback"] is False
+    assert fake.settings == [
+        {"stability": 0.45, "similarity_boost": 0.75, "style": 0.25},
+        {"stability": 0.65, "similarity_boost": 0.8, "style": 0.15},
+        {"stability": 0.35, "similarity_boost": 0.7, "style": 0.45},
+    ]
+
+
+def test_elevenlabs_payload_carries_settings(monkeypatch):
+    """The real provider puts the per-character settings in the
+    voice_settings payload (httpx faked, no network)."""
+    import httpx
+
+    seen = {}
+
+    class FakeResp:
+        content = FAKE_AUDIO
+
+        def raise_for_status(self):
+            pass
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        seen["url"] = url
+        seen["json"] = json
+        return FakeResp()
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    provider = voice.ElevenLabsProvider("test-key")
+    settings = voice.voice_settings_for("sentinel")
+    assert provider.synthesize("voice-sentinel-test", "Listen carefully.", settings) == FAKE_AUDIO
+    assert seen["url"].endswith("/voice-sentinel-test")
+    assert seen["json"]["voice_settings"] == settings
+    assert seen["json"]["model_id"] == voice.MODEL

@@ -5,14 +5,16 @@ and per-character voice IDs come from CYPHER_VOICE_ID / SENTINEL_VOICE_ID /
 PATCH_VOICE_ID. The browser never sees a key or a voice ID — it sends
 {character, text} and gets audio back (base64 MP3) or a text-only fallback.
 
-Design (all three characters are configured; only Cypher is wired + tested
-this round — Sentinel's briefing voice and Patch's troubleshooting voice
-come with their milestones, after the Cypher pipeline is proven):
+Design (all three characters are wired: Cypher instructs and reads
+lessons, Sentinel and Patch speak their mission-briefing turns):
 - POST /voice/speak — auth + subscription gate (same as the AI tutor: voice
   spends real money, so it is a subscriber benefit, 402 for free users) +
   per-user rate limit, then the provider. Identical text is never
-  regenerated: a disk cache keyed by character + model + text hash serves
-  repeats (mission briefings are reused constantly). Long answers are
+  regenerated: a disk cache keyed by character + voice ID + model +
+  voice settings + text hash serves repeats (mission briefings are reused
+  constantly), so swapping a character's voice ID in the env file takes
+  effect immediately instead of replaying the old voice from cache.
+  Long answers are
   split into sentence-boundary chunks (see split_into_chunks) and each
   chunk is synthesized — and cached — separately, so a whole lesson
   answer speaks instead of hitting one request's character limit or the
@@ -112,6 +114,19 @@ CHARACTER_VOICE_ENV = {
     "patch": "PATCH_VOICE_ID",
 }
 
+#: Per-character ElevenLabs voice settings (2026-12-16 voice redo, Spencer
+#: picked the A/A/A trio: Cypher warm/friendly instructor, Sentinel deep
+#: authoritative commander, Patch upbeat casual engineer). Stability is
+#: delivery consistency, similarity_boost is closeness to the designed
+#: voice, style exaggerates the character. The settings are part of the
+#: cache key, so tuning them here re-synthesizes instead of replaying
+#: audio generated with the old settings.
+CHARACTER_VOICE_SETTINGS = {
+    "cypher": {"stability": 0.45, "similarity_boost": 0.75, "style": 0.25},
+    "sentinel": {"stability": 0.65, "similarity_boost": 0.8, "style": 0.15},
+    "patch": {"stability": 0.35, "similarity_boost": 0.7, "style": 0.45},
+}
+
 #: Disk cache for generated audio. Identical briefings are re-spoken often;
 #: the cache means they are generated once. Default lives next to this file
 #: and is never committed (see .gitignore — backend/.voice-cache/).
@@ -123,8 +138,24 @@ def voice_id_for(character: str) -> Optional[str]:
     return os.getenv(CHARACTER_VOICE_ENV[character]) or None
 
 
-def cache_key(character: str, text: str) -> str:
-    return hashlib.sha256(f"{character}|{MODEL}|{text}".encode()).hexdigest()
+def voice_settings_for(character: str) -> dict:
+    return CHARACTER_VOICE_SETTINGS[character]
+
+
+def cache_key(character: str, text: str, voice_id: Optional[str] = None) -> str:
+    """Cache identity of one synthesized chunk.
+
+    The voice ID is in the key: without it, swapping a character's
+    *_VOICE_ID in the env file kept serving the OLD voice from cache
+    (the 2026-12-16 redo trap). The settings fingerprint is in the key
+    for the same reason. A missing voice ID keys as empty, so audio
+    cached under a configured voice is never served as some other
+    (unconfigured) voice.
+    """
+    settings = voice_settings_for(character)
+    fingerprint = ",".join(f"{k}={settings[k]}" for k in sorted(settings))
+    raw = f"{character}|{voice_id or ''}|{MODEL}|{fingerprint}|{text}"
+    return hashlib.sha256(raw.encode()).hexdigest()
 
 
 def split_into_chunks(text: str) -> list[str]:
@@ -316,7 +347,7 @@ class ElevenLabsProvider:
     def __init__(self, api_key: str):
         self.api_key = api_key
 
-    def synthesize(self, voice_id: str, text: str) -> bytes:
+    def synthesize(self, voice_id: str, text: str, settings: Optional[dict] = None) -> bytes:
         import httpx
 
         resp = httpx.post(
@@ -325,7 +356,7 @@ class ElevenLabsProvider:
             json={
                 "text": text,
                 "model_id": MODEL,
-                "voice_settings": {"stability": 0.5, "similarity_boost": 0.75},
+                "voice_settings": settings or {"stability": 0.5, "similarity_boost": 0.75},
             },
             timeout=30,
         )
@@ -423,8 +454,8 @@ def _synthesize_missing(provider, voice_id: str, character: str, chunks: list[st
 
     def _one(index: int) -> None:
         chunk = chunks[index]
-        audio = provider.synthesize(voice_id, chunk)
-        _cache_write(cache_key(character, chunk), audio)
+        audio = provider.synthesize(voice_id, chunk, voice_settings_for(character))
+        _cache_write(cache_key(character, chunk, voice_id), audio)
         audios[index] = audio
 
     missing = [i for i, a in enumerate(audios) if a is None]
@@ -494,7 +525,11 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
     # limit and the 30 s call timeout. The cache is per chunk, so a repeat
     # — or a new answer sharing sentences with a spoken one — reuses audio.
     chunks = split_into_chunks(speakable)
-    cached_audios = [_cache_read(cache_key(character, c)) for c in chunks]
+    # The voice ID is part of the cache key, so it is resolved before the
+    # cache read: after an env-file voice swap the old voice's cached
+    # audio simply never matches, and the new voice synthesizes fresh.
+    voice_id = voice_id_for(character)
+    cached_audios = [_cache_read(cache_key(character, c, voice_id)) for c in chunks]
     if all(a is not None for a in cached_audios):
         # Full hit: serve without a provider or a key, exactly as the old
         # whole-text cache did — a lesson already spoken once still speaks
@@ -507,7 +542,6 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
     # (above) costs nothing and never touches the learner's budget.
     check_rate(f"user:{user_id}")
 
-    voice_id = voice_id_for(character)
     provider = get_provider()
     if provider is None or voice_id is None:
         # No key or no voice ID yet (Spencer supplies both himself, portal
