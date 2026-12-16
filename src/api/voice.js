@@ -430,13 +430,26 @@ export function useCypherVoice(voiceRef) {
   // Web Audio (navigator.audioSession, Safari 16.4+; ignored elsewhere).
   // Safe to call repeatedly; never throws.
   const unlock = React.useCallback(() => {
-    setNeedsGesture(false);
+    // Deliberately does NOT clear needsGesture: unlock() also runs on
+    // the first stray tap anywhere on the page (see the one-shot
+    // listener below), and clearing the briefing gate there advanced
+    // the turn unheard (2026-12-16 live). Only play() clears it, when
+    // the gated turn is actually replayed.
     try {
       if (typeof navigator !== 'undefined' && navigator.audioSession) {
         navigator.audioSession.type = 'playback';
       }
     } catch { /* not supported */ }
     try {
+      // iOS Safari: an AudioContext created outside a gesture can stay
+      // 'suspended' even when resume() is later called inside a tap.
+      // When nothing is playing or paused, discard a non-running
+      // context and create a fresh one here, inside the gesture.
+      const existing = audioCtxRef.current;
+      if (existing && existing.state !== 'running' && !sourceNodeRef.current && !pauseRef.current) {
+        try { existing.close().catch(() => {}); } catch { /* ignore */ }
+        audioCtxRef.current = null;
+      }
       const c = ensureContext();
       const buf = c.createBuffer(1, 1, 22050);
       const src = c.createBufferSource();
@@ -484,6 +497,12 @@ export function useCypherVoice(voiceRef) {
     setFallback(false);
     setNeedsGesture(false);
     if (!text || !text.trim()) return '';
+    // Loading from the first synchronous moment, on EVERY path —
+    // including a cached replay, whose decode await previously left
+    // loading/playing/needsGesture all false, so the briefing phase
+    // machine's 400 ms advance fired mid-decode and fast-forwarded
+    // the turn unheard (2026-12-16 live, after PR #232).
+    setLoading(true);
     // Silent speech: Cypher "talks" (talk clip + subtitles) on a
     // word-count timer, no audio. Used when there is no audio (voice not
     // configured, muted) and when the AudioContext is suspended (Safari
@@ -498,10 +517,23 @@ export function useCypherVoice(voiceRef) {
       const words = spokenText.trim().split(/\s+/).length;
       const ms = Math.min(30000, Math.max(2500, (words / 2.5) * 1000));
       setTimeout(() => {
+        // Generation guard: a stopped/superseded play's timer must
+        // never end a later play early.
+        if (playIdRef.current !== playId) return;
         stopLevelLoop();
         setPlaying(false);
         setSubtitle('');
       }, ms);
+    };
+    // A briefing turn that could not produce audio must HOLD for the
+    // tap gate, never return with every flag false — the phase
+    // machine reads that as "turn finished" and advances in 400 ms,
+    // fast-forwarding the whole introduction silent (2026-12-16).
+    const holdForGesture = () => {
+      setLoading(false);
+      setFallback(true);
+      setPlaying(false);
+      setNeedsGesture(true);
     };
     // Resume the AudioContext here, synchronously, before the speak fetch:
     // this is still inside the click's user gesture. Once resumed, the
@@ -556,9 +588,13 @@ export function useCypherVoice(voiceRef) {
       try {
         envelope = await speakVoice({ character, text, purpose });
       } catch (e) {
+        setError(e.message || `${voiceDisplayName(character)}’s voice isn’t available right now.`);
+        if (purpose === 'briefing' && !muted) {
+          holdForGesture();
+          return '';
+        }
         setLoading(false);
         setFallback(true);
-        setError(e.message || `${voiceDisplayName(character)}’s voice isn’t available right now.`);
         setSubtitle('');
         return '';
       }
@@ -577,6 +613,15 @@ export function useCypherVoice(voiceRef) {
       ? envelope.audio_segments
       : (envelope.audio_b64 ? [envelope.audio_b64] : []);
     if (!segments.length || muted) {
+      if (!segments.length && purpose === 'briefing' && !muted) {
+        // No audio for a briefing turn (static fetch failed, fallback
+        // envelope): hold for the tap gate and evict the cached
+        // fallback so the tap retries the fetch instead of replaying
+        // the failure forever. Skip intro remains the escape.
+        voiceCache.delete(cacheKey);
+        holdForGesture();
+        return envelope.text;
+      }
       // Text-only fallback (voice not configured, or muted): Cypher still
       // "talks" — the talk clip plays while the words are shown, so the
       // experience degrades to silent speech, never to nothing.
@@ -586,9 +631,13 @@ export function useCypherVoice(voiceRef) {
     if (!ctx) {
       // No AudioContext available at all (very old or locked-down browser):
       // degrade to text, same as any other playback failure below.
+      setError(`${voiceDisplayName(character)}’s voice couldn’t play here.`);
+      if (purpose === 'briefing' && !muted) {
+        holdForGesture();
+        return envelope.text;
+      }
       setLoading(false);
       setFallback(true);
-      setError(`${voiceDisplayName(character)}’s voice couldn’t play here.`);
       setSubtitle('');
       return envelope.text;
     }
@@ -628,10 +677,7 @@ export function useCypherVoice(voiceRef) {
           // "connecting" with no voice). Hold here instead — the briefing
           // screen shows a tap-to-hear gate, whose tap unlocks audio and
           // replays this turn.
-          setLoading(false);
-          setFallback(true);
-          setNeedsGesture(true);
-          setPlaying(false);
+          holdForGesture();
           return envelope.text;
         }
         startSilentTimer(envelope.text);
@@ -701,12 +747,16 @@ export function useCypherVoice(voiceRef) {
       playSegment(0);
       return envelope.text;
     } catch {
+      stopLevelLoop();
+      setError(`${voiceDisplayName(character)}’s voice couldn’t play here.`);
+      if (purpose === 'briefing' && !muted) {
+        holdForGesture();
+        return envelope.text;
+      }
       setLoading(false);
       setFallback(true);
-      stopLevelLoop();
       setPlaying(false);
       setSubtitle('');
-      setError(`${voiceDisplayName(character)}’s voice couldn’t play here.`);
       return envelope.text;
     }
   }, [muted, volume, voiceRef, stop, stopLevelLoop, startLevelLoop, startProgressTick, stopProgressTick, ensureContext]);

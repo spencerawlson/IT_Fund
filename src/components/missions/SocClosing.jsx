@@ -44,6 +44,11 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
   // The explanation did not arrive in time: speak the fallback instead.
   const [waitedOut, setWaitedOut] = useState(false);
   const spokenRef = useRef(-1);
+  // Turn actually seen playing + last play args, for the tap gate:
+  // a turn that never played (suspended context, fetch failure)
+  // must hold for a tap, never advance unheard (2026-12-16).
+  const sawPlayingRef = useRef(-1);
+  const lastPlayRef = useRef(null);
   const capRef = useRef(null);
   const playRef = useRef(null);
   playRef.current = voice.play;
@@ -82,17 +87,39 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
         }
       }
       spokenRef.current = idx;
+      sawPlayingRef.current = -1;
+      lastPlayRef.current = { text, character: turn.speaker, purpose };
       playRef.current?.(text, turn.speaker, purpose);
       if (capRef.current) clearTimeout(capRef.current);
       capRef.current = setTimeout(() => setIdx((i) => i + 1), (turn.explain ? EXPLAIN_CAP_S : TURN_CAP_S) * 1000);
       return undefined;
     }
-    if (!voice.loading && !voice.playing) {
+    if (voice.playing) sawPlayingRef.current = idx;
+    if (!voice.loading && !voice.playing && !voice.needsGesture && sawPlayingRef.current === idx) {
       const t = setTimeout(() => setIdx((i) => i + 1), 400);
       return () => clearTimeout(t);
     }
     return undefined;
-  }, [idx, ended, turns, voice.loading, voice.playing, explanation, waitedOut]);
+  }, [idx, ended, turns, voice.loading, voice.playing, voice.needsGesture, explanation, waitedOut]);
+
+  // Held for a tap: the safety cap must not advance the turn either.
+  useEffect(() => {
+    if (voice.needsGesture && capRef.current) {
+      clearTimeout(capRef.current);
+      capRef.current = null;
+    }
+  }, [voice.needsGesture]);
+
+  const hearTurn = () => {
+    voice.unlock();
+    voice.setMuted(false);
+    const last = lastPlayRef.current;
+    if (!last) return;
+    sawPlayingRef.current = -1;
+    playRef.current?.(last.text, last.character, last.purpose);
+    if (capRef.current) clearTimeout(capRef.current);
+    capRef.current = setTimeout(() => setIdx((i) => i + 1), TURN_CAP_S * 1000);
+  };
 
   useEffect(() => () => { if (capRef.current) clearTimeout(capRef.current); }, [idx]);
   // Start the wait for the explanation when its turn comes up.
@@ -152,9 +179,16 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
         <p className="absolute inset-x-0 bottom-0 z-10 max-h-[40vh] overflow-y-auto bg-black/60 px-4 py-3 text-center text-body text-white" aria-live="polite">{caption}</p>
       )}
       {!ended && (
-        <button type="button" onClick={finish} className="absolute right-4 top-4 z-10 rounded-control border border-white/20 bg-black/60 px-2.5 py-1 text-caption font-semibold text-white">
+        <button type="button" onClick={finish} className="absolute right-4 top-4 z-30 rounded-control border border-white/20 bg-black/60 px-2.5 py-1 text-caption font-semibold text-white">
           Skip
         </button>
+      )}
+      {voice.needsGesture && !ended && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/70">
+          <button type="button" onClick={hearTurn} className="rounded-control bg-white px-5 py-3 font-semibold text-black">
+            Tap to hear the debrief
+          </button>
+        </div>
       )}
       {ended && (
         <div className="absolute inset-x-0 bottom-0 z-20 px-4 pb-6 pt-10 sm:pb-10" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0))' }}>

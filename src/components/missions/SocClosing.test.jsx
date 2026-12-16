@@ -22,7 +22,7 @@ vi.mock('@/api/voice', async () => {
       return text;
     }, []);
     const stop = React.useCallback(() => { setPlaying(false); setSubtitle(''); }, []);
-    return { play, stop, playing, loading: false, subtitle };
+    return { play, stop, playing, loading: false, subtitle, needsGesture: false, unlock: () => {}, setMuted: () => {} };
   }
   return {
     useCypherVoice,
