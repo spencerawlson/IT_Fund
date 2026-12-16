@@ -9,6 +9,11 @@ detail (pasted state recorded via the findings API), the validator checks that d
 against `args` instead of waving it through. Nothing here inspects command history.
 
 Validator names are all prefixed `linux_` so they stay globally unique in VALIDATORS.
+
+Exception: linux-permissions-001 objectives are probe-verified — the Docker
+provider reads live stat/getfacl state from the container (PROBED_VALIDATORS
+in providers/base.py) and that evidence overrides attestation, so the lab
+earns XP like a server-verified completion.
 """
 from __future__ import annotations
 
@@ -134,10 +139,12 @@ def _mode_check(name, args, findings, todo):
         return None, (False, todo, None)
     modes = detail.get("stat_modes") or {}
     path, want = args.get("path"), _norm_mode(args.get("mode"))
-    if modes and path:
+    # Probed detail is live container state: a missing mode means the file
+    # is not there (or not stat-able), which must fail, not wave through.
+    if path and (modes or detail.get("probed")):
         got = _norm_mode(modes.get(path))
         if got != want:
-            return None, (False, f"Attested mode for {path} is {got or 'unknown'}, expected {want}.", None)
+            return None, (False, f"Mode for {path} is {got or 'unknown'}, expected {want}.", None)
     return detail, None
 
 
@@ -166,11 +173,11 @@ def linux_perm_group_dir(args, findings):
     if detail is None:
         return False, f"Set up the shared directory (chgrp + chmod 2770 on {path or '<dir>'}), then press 'I did this'.", None
     modes = detail.get("stat_modes") or {}
-    if modes and path and _norm_mode(modes.get(path)) != _norm_mode(args.get("mode")):
-        return False, f"Attested mode for {path} is {_norm_mode(modes.get(path)) or 'unknown'}, expected {args.get('mode')} (setgid).", None
+    if path and (modes or detail.get("probed")) and _norm_mode(modes.get(path)) != _norm_mode(args.get("mode")):
+        return False, f"Mode for {path} is {_norm_mode(modes.get(path)) or 'unknown'}, expected {args.get('mode')} (setgid).", None
     groups = detail.get("stat_groups") or {}
-    if groups and path and args.get("group") and groups.get(path) != args.get("group"):
-        return False, f"Attested group for {path} is {groups.get(path)}, expected {args.get('group')}.", None
+    if path and args.get("group") and (groups or detail.get("probed")) and groups.get(path) != args.get("group"):
+        return False, f"Group for {path} is {groups.get(path) or 'unknown'}, expected {args.get('group')}.", None
     return True, f"{path} is a setgid group directory owned by {args.get('group')}.", {"path": path}
 
 
@@ -182,7 +189,7 @@ def linux_perm_acl(args, findings):
         return False, f"Add the ACL entry (setfacl -m ... {path or '<file>'}), then press 'I did this'.", None
     facls = detail.get("getfacl") or {}
     raw = str(facls.get(path) or "") if isinstance(facls, dict) else ""
-    if raw:
+    if raw or detail.get("probed"):
         missing = [e for e in (args.get("entries") or []) if e not in raw]
         if missing:
             return False, f"The attested getfacl output is missing: {', '.join(missing)}.", None

@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from labs.models import LabError
-from labs.providers.base import CommandResult, LabProvider
+from labs.providers.base import PROBED_VALIDATORS, CommandResult, LabProvider
 from labs.providers.mock import MockLabProvider
 from labs.registry import get_lab
 from labs import usage as _usage
@@ -366,8 +366,13 @@ class SessionService:
                 pass
             else:
                 # Docker lab attestation: accepted, but provenance is recorded.
+                # Exception: probe-verified validators (PROBED_VALIDATORS) are
+                # checked against live container state by the provider, so an
+                # attestation click for one of those does not taint the
+                # completion — the evidence, not the click, decides the pass.
                 session.findings.update(validator_keys)
-                session.attested = True
+                if any(k not in PROBED_VALIDATORS for k in validator_keys):
+                    session.attested = True
         return session
 
     async def validate(self, session_id: str, user_id: str) -> LabSession:

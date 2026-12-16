@@ -41,7 +41,8 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from labs.models import LabDefinition, LabError
-from labs.providers.base import CommandResult, LabEnvironment, LabProvider, ValidationResult
+from labs.providers.base import (PROBED_VALIDATORS, CommandResult, LabEnvironment,
+                                  LabProvider, ValidationResult)
 from labs.validators import VALIDATORS
 
 #: `docker exec` output kept per command; more is truncated with a notice.
@@ -72,6 +73,59 @@ def _new_ctf_flags() -> dict[str, str]:
 
 def _now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+def _probe_script(lab: LabDefinition) -> str | None:
+    """Bash that reports live file state for probe-verified objectives.
+
+    One line per objective: ``validator|mode|group`` from stat, plus a
+    ``validator|getfacl|<raw>`` line (newlines flattened to \\n) when the
+    objective checks ACL entries. Paths come from the server-side lab
+    definition only, shlex-quoted; ``~`` expands against the lab workdir.
+    Returns None when the lab has no probe-verified objectives.
+    """
+    lines = []
+    workdir = lab.environment.workdir or "/root"
+    for objective in lab.objectives:
+        if objective.validator not in PROBED_VALIDATORS:
+            continue
+        path = str(objective.args.get("path") or "")
+        if not path:
+            continue
+        if path.startswith("~/"):
+            path = workdir.rstrip("/") + path[1:]
+        q = shlex.quote(path)
+        lines.append(
+            f"printf '%s|%s|%s\n' {shlex.quote(objective.validator)} "
+            f'"$(stat -c %a {q} 2>/dev/null)" "$(stat -c %G {q} 2>/dev/null)"')
+        if objective.args.get("entries"):
+            lines.append(
+                f"printf '%s|getfacl|%s\n' {shlex.quote(objective.validator)} "
+                f'"$(getfacl -cp {q} 2>/dev/null | tr "\\n" "~")"')
+    return "; ".join(lines) if lines else None
+
+
+def _parse_probe(lab: LabDefinition, text: str) -> dict[str, Any]:
+    """Turn probe output into validator findings keyed by validator name,
+    in the detail shape validators_linux.py already checks."""
+    findings: dict[str, Any] = {}
+    paths = {o.validator: o.args.get("path") for o in lab.objectives
+             if o.validator in PROBED_VALIDATORS}
+    for line in text.splitlines():
+        parts = line.split("|", 2)
+        if len(parts) != 3 or parts[0] not in paths:
+            continue
+        validator, mode, group = parts
+        detail = findings.setdefault(validator, {"probed": True})
+        path = paths[validator]
+        if mode == "getfacl":
+            detail.setdefault("getfacl", {})[path] = group.replace("~", "\n")
+        else:
+            if mode:
+                detail.setdefault("stat_modes", {})[path] = mode
+            if group:
+                detail.setdefault("stat_groups", {})[path] = group
+    return findings
 
 
 class DockerLabProvider(LabProvider):
@@ -324,6 +378,31 @@ class DockerLabProvider(LabProvider):
         except Exception:
             return 0
 
+    async def _probe_findings(self, environment_id: str,
+                              lab: LabDefinition) -> dict[str, Any] | None:
+        """Live container state for probe-verified objectives, or None when
+        the lab has none / the container is unreachable."""
+        script = _probe_script(lab)
+        if script is None:
+            return None
+
+        def _probe() -> str | None:
+            container = self._container(environment_id)
+            if container is None:
+                return None
+            result = container.exec_run(
+                ["timeout", "--kill-after=5", "15", "/bin/bash", "-lc", script],
+                stdout=True, stderr=True, demux=True,
+                workdir=lab.environment.workdir)
+            out_b = result.output[0] if isinstance(result.output, tuple) else result.output
+            return (out_b or b"").decode("utf-8", "replace")
+
+        try:
+            text = await asyncio.wait_for(asyncio.to_thread(_probe), timeout=25)
+        except Exception:  # noqa: BLE001 - probe failure must not break validation
+            return None
+        return _parse_probe(lab, text) if text is not None else None
+
     async def validate_objective(
         self, environment_id: str, lab: LabDefinition, objective_id: str, findings: dict[str, Any]
     ) -> ValidationResult:
@@ -341,6 +420,16 @@ class DockerLabProvider(LabProvider):
         # client. Validators that need them read `_session_flags`; without it
         # they fail closed (no static fallback values exist anywhere).
         effective = dict(findings)
+        if objective.validator in PROBED_VALIDATORS:
+            # Server-verified: read the real file state from the container
+            # and let it override any attested detail, so pressing
+            # "I did this" without doing the work cannot pass (and doing
+            # the work passes without attesting, earning XP).
+            probed = await self._probe_findings(environment_id, lab)
+            if probed is not None:
+                effective.update(probed)
+            elif objective.validator not in effective:
+                effective[objective.validator] = {"probed": True}
         flags = self._session_flags.get(environment_id)
         if flags is not None:
             effective["_session_flags"] = dict(flags)
@@ -354,11 +443,7 @@ class DockerLabProvider(LabProvider):
         if stripped in ("clear", "reset"):
             self._last_used[environment_id] = _now()
             return CommandResult(output="", clear=True)
-        try:
-            argv = shlex.split(command, posix=True)
-        except ValueError:
-            argv = command.split()
-        if not argv:
+        if not command.strip():
             return CommandResult(output="", exit_code=0)
 
         last_used = self._last_used.get(environment_id)
@@ -376,11 +461,17 @@ class DockerLabProvider(LabProvider):
             # bases). `asyncio.wait_for` alone cannot kill the blocking
             # exec thread, so without this the process would keep running
             # after the timeout error. `timeout` exits 124 when it kills.
+            # A real shell, not argv exec: hints and READMEs teach shell
+            # syntax (~ expansion, &&, pipes, redirects, quoting), and the
+            # container is the sandbox (caps dropped, no-new-privileges,
+            # internal network, non-root user). Argv exec silently broke
+            # every hinted one-liner with ~ or && in it. All lab images are
+            # Debian-based and ship /bin/bash.
             wrapped = [
                 "timeout",
                 f"--kill-after={EXEC_TIMEOUT_KILL_AFTER_SECONDS}",
                 str(EXEC_TIMEOUT_SECONDS),
-                *argv,
+                "/bin/bash", "-lc", command,
             ]
             result = container.exec_run(
                 wrapped,
@@ -425,4 +516,7 @@ class DockerLabProvider(LabProvider):
         self._last_used[environment_id] = _now()
         if len(text) > MAX_OUTPUT_CHARS:
             text = text[:MAX_OUTPUT_CHARS] + f"\n… [output truncated at {MAX_OUTPUT_CHARS} chars]"
-        return CommandResult(output=text, exit_code=code)
+        # Probe-verified labs: report the real resulting state as findings
+        # so objectives tick off live from evidence, not attestation.
+        findings = await self._probe_findings(environment_id, lab) or {}
+        return CommandResult(output=text, exit_code=code, findings=findings)

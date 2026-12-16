@@ -1,6 +1,8 @@
 # Permissions & ACLs — practice area
 
-Work through these in order. Verify each step with the command shown.
+Work through these in order from ~/permissions-lab (cd ~/permissions-lab first).
+Verify each step with the command shown. Objectives are checked against the
+real file state automatically.
 
 1. secret.txt is world-readable. Nobody else should read it:
      chmod 600 secret.txt && stat -c '%a %n' secret.txt
