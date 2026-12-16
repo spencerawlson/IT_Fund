@@ -255,15 +255,23 @@ describe('LessonView net-troubleshoot labs + Watch', () => {
     expect(json).not.toContain('Launch Lab: net-eigrp-tshoot-001');
   });
 
-  it('renders the Watch section as an honest coming-soon note — no fake video, no dead link', async () => {
+  it('renders no Watch player or card text until a real video URL exists', async () => {
     const root = await renderLesson('net-troubleshoot');
     const json = JSON.stringify(root.toJSON());
-    expect(json).toContain('Watch: reading a capture in Wireshark');
-    expect(json).toContain('Coming soon');
+    expect(json).not.toContain('Watch: reading a capture in Wireshark');
+    expect(json).not.toContain('Coming soon');
     expect(root.root.findAllByType('video')).toHaveLength(0);
-    // ...and a lesson with no walkthrough shows no Watch section.
-    const other = await renderLesson('net-osi');
-    expect(JSON.stringify(other.toJSON())).not.toContain('Watch: reading a capture in Wireshark');
+  });
+
+  it('renders the Malware video as a bare player above Launch Lab, no title/blurb text', async () => {
+    const root = await renderLesson('sec-malware');
+    const json = JSON.stringify(root.toJSON());
+    const videos = root.root.findAllByType('video');
+    expect(videos).toHaveLength(1);
+    expect(videos[0].props.src).toContain('sec-malware-verbatim-16x9.mp4');
+    expect(videos[0].props.className).toContain('aspect-video');
+    expect(json).not.toContain('full lesson video');
+    expect(json.indexOf('sec-malware-verbatim-16x9.mp4')).toBeLessThan(json.indexOf('Launch Lab'));
   });
 
   it('shows the loading state while the lesson content is still null', async () => {

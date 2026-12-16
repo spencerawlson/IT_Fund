@@ -250,6 +250,7 @@ export default function LessonView() {
   const hasSlides = c.slides?.length > 0;
   const showSlides = hasSlides && lessonView === 'slides';
   const sections = [
+    walkthrough?.url && { id: 'watch', label: 'Watch' },
     showSlides && { id: 'slides', label: 'Slides' },
     !showSlides && c.learn?.length && { id: 'learn', label: 'Learn' },
     // A lesson with blueprint sheets gets an Architecture section even
@@ -257,7 +258,6 @@ export default function LessonView() {
     (c.architecture || (BLUEPRINTS_FOR_LESSON[lesson.id]?.length ?? 0) > 0) && { id: 'architecture', label: 'Architecture' },
     c.examples?.length && { id: 'examples', label: 'Examples' },
     c.cheatSheet?.length && { id: 'cheat-sheet', label: 'Cheat sheet' },
-    walkthrough && { id: 'watch', label: 'Watch' },
     c.further_reading?.length && { id: 'further-reading', label: 'Further reading' },
     { id: 'practice', label: 'Practice' },
     lesson.resources.length && { id: 'resources', label: 'Resources' },
@@ -280,6 +280,20 @@ export default function LessonView() {
       </div>
 
       <PrereqNotice className="mb-8" items={prereqItems} />
+
+      {/* Watch: bare YouTube-style player above Launch Lab (Spencer,
+          2026-12-16) — no heading, title or blurb text, just the 16:9
+          player with native controls/duration. Renders only once a real
+          URL exists; no fake player, no coming-soon card. */}
+      {walkthrough?.url && (
+        <section id="watch" aria-label="Watch" className="mb-8 scroll-mt-28">
+          {isDirectVideo(walkthrough.url) ? (
+            <video controls preload="metadata" playsInline src={walkthrough.url} className="aspect-video w-full rounded-control bg-black" />
+          ) : (
+            <Button href={walkthrough.url} size="lg" icon={Play} aria-label="Watch" />
+          )}
+        </section>
+      )}
 
       {(VISUAL_LAB_FOR[lesson.id] || lessonLabs.length > 0) && (
         <div className="mb-8 flex flex-wrap gap-3">
@@ -428,32 +442,6 @@ export default function LessonView() {
           </>
         )}
       </Card>
-
-      {/* Watch: the recorded GUI walkthrough for this lesson. Between the
-          reading article and Practice, like Further reading below. While
-          the recording does not exist yet this is an honest coming-soon
-          note — never a fake player or a dead link. Once the URL is pasted
-          into WALKTHROUGH_VIDEO_FOR above, the real video renders here. */}
-      {walkthrough && (
-        <section id="watch" aria-labelledby="watch-title" className="mt-10 scroll-mt-28">
-          <h2 id="watch-title" className="text-heading text-ink-1">Watch</h2>
-          <Card level={2} padding="lg" className="mt-4">
-            <p className="text-body font-semibold text-ink-1">{walkthrough.title}</p>
-            <p className="mt-2 text-body text-ink-2">{walkthrough.blurb}</p>
-            {walkthrough.url ? (
-              isDirectVideo(walkthrough.url) ? (
-                <video controls preload="metadata" src={walkthrough.url} className="mt-4 w-full rounded-control" />
-              ) : (
-                <Button href={walkthrough.url} size="lg" icon={Play} className="mt-4">
-                  Watch the walkthrough
-                </Button>
-              )
-            ) : (
-              <p className="mt-3 text-body text-ink-2">{walkthrough.comingSoon}</p>
-            )}
-          </Card>
-        </section>
-      )}
 
       {/* Further reading: free public pages that go deeper on topics this
           lesson only touches (official docs, open-source project docs).
