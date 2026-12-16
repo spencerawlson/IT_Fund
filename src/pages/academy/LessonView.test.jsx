@@ -268,10 +268,18 @@ describe('LessonView net-troubleshoot labs + Watch', () => {
     const json = JSON.stringify(root.toJSON());
     const videos = root.root.findAllByType('video');
     expect(videos).toHaveLength(1);
-    expect(videos[0].props.src).toContain('sec-malware-verbatim-16x9.mp4');
+    // Faststart remux (moov first, 48 kHz AAC) — the original moov-at-end
+    // / 96 kHz file was a black, unplayable box on iOS Safari.
+    expect(videos[0].props.src).toContain('sec-malware-verbatim-16x9-faststart.mp4');
+    expect(videos[0].props.poster).toBe('/sec-malware-video-poster.jpg');
     expect(videos[0].props.className).toContain('aspect-video');
     expect(json).not.toContain('full lesson video');
-    expect(json.indexOf('sec-malware-verbatim-16x9.mp4')).toBeLessThan(json.indexOf('Launch Lab'));
+    expect(json.indexOf('sec-malware-verbatim-16x9-faststart.mp4')).toBeLessThan(json.indexOf('Launch Lab'));
+    // Explicit tap-to-play overlay (iOS needs play() in the gesture);
+    // native controls only appear once playback has started.
+    const playButton = root.root.findAllByType('button').find((b) => b.props['aria-label'] === 'Play lesson video');
+    expect(playButton).toBeTruthy();
+    expect(videos[0].props.controls).toBe(false);
   });
 
   it('shows the loading state while the lesson content is still null', async () => {

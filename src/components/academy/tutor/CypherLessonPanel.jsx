@@ -335,7 +335,10 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
             {miniPlayer ? (
               <span className="text-ink-2" aria-live="polite">{generating ? 'Cypher is thinking…' : 'Cypher is speaking'}</span>
             ) : (
-              <span>Ask Cypher</span>
+              // Icon-only on phones: the labelled pill covered lesson
+              // content bottom-right (Spencer, 2026-12-16). The
+              // aria-label above still names it for screen readers.
+              <span className="hidden sm:inline">Ask Cypher</span>
             )}
           </button>
           {miniPlayer && (
