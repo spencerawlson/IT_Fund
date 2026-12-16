@@ -381,7 +381,11 @@ export default function LessonView() {
   // deck, never both stacked — the slide captions are the sections' own
   // paragraphs, so showing both made learners read them twice. Lessons
   // without a deck simply read as before.
-  const hasSlides = c.slides?.length > 0;
+  // With a verbatim lesson video the slides are redundant (Spencer,
+  // 2026-12-16): video lessons read + watch, no Slides mode or nav.
+  // Lessons without a video keep Read/Slides as before. A stored
+  // 'slides' preference simply falls back to Read here.
+  const hasSlides = c.slides?.length > 0 && !walkthrough?.url;
   const showSlides = hasSlides && lessonView === 'slides';
   const sections = [
     walkthrough?.url && { id: 'watch', label: 'Watch' },
