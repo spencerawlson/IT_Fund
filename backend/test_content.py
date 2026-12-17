@@ -399,7 +399,9 @@ def test_premium_translated_lesson_stays_gated():
 
 def test_untranslated_lesson_falls_back_to_english_and_says_so():
     cookies, _ = _subscriber()
-    r = client.get("/api/content/lesson/sec-crypto?lang=fr", cookies=cookies)
+    # cissp-d2 is still in LESSON_I18N_QUEUE (Security+ is fully translated,
+    # so the old sec-crypto example now correctly serves French).
+    r = client.get("/api/content/lesson/cissp-d2?lang=fr", cookies=cookies)
     assert r.status_code == 200
     assert r.json()["lang"] == "en"
     # Unknown language values also serve English, never an error.
