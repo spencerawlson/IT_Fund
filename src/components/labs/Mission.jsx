@@ -51,6 +51,7 @@ export function MissionBrief({ mission, voice, voiceRef }) {
     el.volume = v.playing && !v.paused ? 0.04 : 0.10;
   }, [v.muted, v.playing, v.paused]);
   useEffect(() => { // start on first tap anywhere if autoplay was refused
+    if (typeof document === 'undefined') return undefined;
     if (hasVoiceGesture()) startMusic();
     const onTap = () => startMusic();
     document.addEventListener('pointerdown', onTap, true);
