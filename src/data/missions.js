@@ -11,6 +11,7 @@
 export const MISSIONS = {
   'sec-pentest-web-001': {
     callsign: 'OPERATION GLASSHOUSE',
+    summary: "Here's the mission in short: break into the ACME intranet at target dot lab, prove how deep you can get, and bring back the intel. Start with recon, then make the app betray itself. Everything you run is real, so finish with a report.",
     brief: [
       'Target: the ACME intranet at target.lab — an internet-facing app with a soft centre.',
       'Your job: get in, prove how deep it goes, and bring back the intel. Recon first,',
@@ -31,6 +32,7 @@ export const MISSIONS = {
   },
   'net-acl-001': {
     callsign: 'OPERATION BROKEN SHIELD',
+    summary: "Here's the mission in short: unauthorized traffic is crossing between two network segments at Orion Technologies, and sensitive resources may be exposed. Find the unauthorized path in the topology and firewall rules, block the intruder with least privilege while keeping legitimate traffic flowing, then document the incident and file your report. Use the Mission Console to check your objectives and progress, and ask for a hint if you get stuck.",
     brief: [
       'Orion Technologies — unauthorized traffic detected between two network segments. Sensitive resources may be exposed.',
       'Investigate the topology, inspect the firewall policies, and find the unauthorized path.',
@@ -54,6 +56,7 @@ export const MISSIONS = {
   },
   'tools-wireshark-001': {
     callsign: 'OPERATION PACKET FLOOD',
+    summary: "Here's the mission in short: the Orion Technologies intranet barely responds because the link is saturated, and nobody knows why yet. Capture the traffic, find which host is flooding the segment and what kind of flood it is, then stop it at its source while keeping legitimate traffic flowing. Document the incident, file your report, and use the Mission Console to check your objectives and progress.",
     // Must match backend/labs/missions.py (PACKET_FLOOD) line for line —
     // the splitBriefing test asserts the split on both wordings.
     brief: [
@@ -170,6 +173,7 @@ export function getMission(lab) {
   return {
     callsign: fallbackCallsign(lab),
     brief: [lab.description || `Complete every objective in ${lab.title}.`],
+    summary: lab.description || `Here's the mission in short: complete every objective in ${lab.title}, then file your report.`,
     beats: {},
     intelKeys: ['flags'],
   };
