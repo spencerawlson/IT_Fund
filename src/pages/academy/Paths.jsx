@@ -4,7 +4,7 @@ import { SearchX, Clock } from 'lucide-react';
 import { IconTile, Prerequisites } from '@/components/academy/ui/bits';
 import { CourseCard, LearningPathCard, pathPrereqItems } from '@/components/academy/ui/cards';
 import { Card, EmptyState, PageContainer, PageHeader, ProgressBar, SectionHeader, StatusBadge } from '@/components/ui-glass';
-import { PATHS, getPath, getCourse, formatMinutes, pathMinutes } from '@/data/catalog';
+import { PATHS, getPath, getCourse, formatMinutes, pathMinutes, localizePath } from '@/data/catalog';
 import { useAcademy } from '@/lib/academy';
 import { pathProgress, pathStatus } from '@/lib/progress/engine';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
@@ -45,7 +45,7 @@ export function PathsIndex() {
       {upcoming.length > 0 && (
         <p className="mt-8 flex items-start gap-2 text-small text-ink-2">
           <Clock size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
-          {t('catalog.inDevelopment', { names: upcoming.map((p) => p.title).join(', ') })}
+          {t('catalog.inDevelopment', { names: upcoming.map((p) => localizePath(p, lang).title).join(', ') })}
         </p>
       )}
     </PageContainer>
@@ -53,10 +53,10 @@ export function PathsIndex() {
 }
 
 export function PathDetail() {
-  const { t, tn, tOr } = useLanguage();
+  const { t, tn, tOr, lang } = useLanguage();
   const { slug } = useParams();
   const state = useAcademy();
-  const path = getPath(slug);
+  const path = localizePath(getPath(slug), lang);
 
   if (!path) {
     return (
@@ -75,7 +75,7 @@ export function PathDetail() {
   }
   const courses = path.courses.map(getCourse).filter(Boolean);
   const status = pathStatus(state, path);
-  const prereqs = pathPrereqItems(state, path);
+  const prereqs = pathPrereqItems(state, path, lang);
   const someUnmet = ['required', 'recommended'].some((kind) => prereqs[kind].some((p) => !p.met));
   const crumbs = [{ label: t('nav.home'), to: '/' }, { label: t('catalog.careerPaths'), to: '/academy/paths' }, { label: path.title }];
   const breadcrumbJsonLd = {

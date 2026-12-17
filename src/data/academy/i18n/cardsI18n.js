@@ -58,7 +58,10 @@
 // only when its whole cert pool is translated (all-or-nothing — see
 // backend/content.py; the cissp pool spans 136 decks / 2,296 cards across
 // tracks and the secplus pool also spans cyber-track decks), so exams
-// still serve English and report it.
+// still serve English and report it. Catalogue tranche (2026-12-17):
+// title/summary-only overlays for the remaining 189 decks
+// (catalogue-titles.<lang>.js), so every lesson/deck title renders in
+// fr/es while untranslated cards still serve English and report it.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
@@ -72,8 +75,12 @@ import cisspFr from './cissp.fr.js';
 import cisspEs from './cissp.es.js';
 import cyberFr from './cyber.fr.js';
 import cyberEs from './cyber.es.js';
+import catalogueTitlesFr from './catalogue-titles.fr.js';
+import catalogueTitlesEs from './catalogue-titles.es.js';
 
 export const CARDS_I18N = {
-  fr: { ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr },
-  es: { ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs },
+  // Catalogue title/summary overlays first: card-complete deck overlays
+  // spread after them replace their title-only entries whole.
+  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr },
+  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs },
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Navigate, useParams } from 'react-router-dom';
-import { COURSES, courseHref } from '@/data/catalog';
+import { COURSES, courseHref, localizeCourse } from '@/data/catalog';
 import Seo from '@/components/Seo';
 import { useLanguage } from '@/i18n/LanguageContext';
 
@@ -10,9 +10,10 @@ import { useLanguage } from '@/i18n/LanguageContext';
  * forwards there instead of keeping a second, differently styled view of the same content.
  */
 export default function AcademyTrack() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { trackId } = useParams();
-  const course = COURSES.find((c) => c.trackId === trackId);
+  const found = COURSES.find((c) => c.trackId === trackId);
+  const course = found && localizeCourse(found, lang);
   // Redirect stub: the <Seo> canonical points at the course page (the
   // consolidation target); an unknown track is noindexed instead.
   return (

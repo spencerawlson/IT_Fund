@@ -59,6 +59,10 @@ import {
 import { LESSON_CONTENT } from '../src/data/catalog/lessonContent.js';
 import { LESSON_CONTENT_I18N } from '../src/data/catalog/lessonContentI18n.js';
 import { CARDS_I18N, CARDS_I18N_LANGS } from '../src/data/academy/i18n/cardsI18n.js';
+import { CATALOGUE_I18N, CATALOGUE_I18N_LANGS } from '../src/data/catalog/i18n/catalogueI18n.js';
+import { COURSE_META } from '../src/data/catalog/courses.js';
+import { PATHS } from '../src/data/catalog/paths.js';
+import { SKILLS } from '../src/data/catalog/certifications.js';
 import { MODULE_NOTES } from '../src/data/moduleNotes/index.js';
 import { CYPHER_NOTES } from '../src/data/cypherNotes.js';
 import { readFileSync } from 'node:fs';
@@ -274,6 +278,44 @@ export function flattenCardsI18n(raw = CARDS_I18N) {
   }
   return { cardsI18n, puzzlesI18n, deckI18n };
 }
+
+// ---- Catalogue structure i18n (paths/courses/modules/tracks/skills) ----
+// Authoring: src/data/catalog/i18n/catalogue.<lang>.js. Titles/summaries are
+// already-public structure, so the overlay ships in the public bundle as
+// `catalogueI18n`. Completeness is a hard export error: every path, course
+// (title/description/objectives/module title+summary), track and skill must
+// be translated in every language, so a new course can never silently render
+// English in fr/es (Spencer, 2026-12-17: "titles such as Network Engineering
+// should also be translated").
+export function validateCatalogueI18n(raw = CATALOGUE_I18N) {
+  for (const lang of CATALOGUE_I18N_LANGS) {
+    const o = raw?.[lang];
+    if (!o) throw new Error(`export-content: catalogueI18n missing language "${lang}"`);
+    const need = (cond, what) => { if (!cond) throw new Error(`export-content: catalogueI18n.${lang} missing ${what}`); };
+    for (const path of PATHS) {
+      need(isText(o.paths?.[path.slug]?.title), `path ${path.slug} title`);
+      need(isText(o.paths?.[path.slug]?.summary), `path ${path.slug} summary`);
+    }
+    for (const course of COURSE_META) {
+      const c = o.courses?.[course.slug];
+      need(isText(c?.title), `course ${course.slug} title`);
+      need(isText(c?.description), `course ${course.slug} description`);
+      need(Array.isArray(c?.objectives) && c.objectives.length === course.objectives.length
+        && c.objectives.every(isText), `course ${course.slug} objectives (${course.objectives.length})`);
+      for (const tier of Object.keys(course.modules || {})) {
+        need(isText(c?.modules?.[tier]?.title), `course ${course.slug} module ${tier} title`);
+        need(isText(c?.modules?.[tier]?.summary), `course ${course.slug} module ${tier} summary`);
+      }
+    }
+    for (const track of tracks) {
+      need(isText(o.tracks?.[track.id]?.title), `track ${track.id} title`);
+      need(isText(o.tracks?.[track.id]?.tagline), `track ${track.id} tagline`);
+    }
+    for (const skill of Object.keys(SKILLS)) need(isText(o.skills?.[skill]), `skill ${skill}`);
+  }
+  return raw;
+}
+const CATALOGUE_I18N_VALIDATED = validateCatalogueI18n();
 
 const FLAT_CARDS_I18N = flattenCardsI18n();
 
@@ -590,6 +632,7 @@ export function buildPublicData() {
     lessonExcerptsI18n,
     freeDeckContentI18n,
     deckTitlesI18n,
+    catalogueI18n: CATALOGUE_I18N_VALIDATED,
   };
 }
 
@@ -624,7 +667,19 @@ export function census() {
       CARDS_I18N_LANGS.map((lang) => [lang, Object.keys(FLAT_CARDS_I18N.cardsI18n[lang]).length]),
     ),
     translatedDecks: Object.fromEntries(
+      CARDS_I18N_LANGS.map((lang) => [lang, allDecks.filter(
+        (d) => d.cards.length && d.cards.every((c) => FLAT_CARDS_I18N.cardsI18n[lang][c.id]),
+      ).length]),
+    ),
+    translatedDeckTitles: Object.fromEntries(
       CARDS_I18N_LANGS.map((lang) => [lang, Object.keys(FLAT_CARDS_I18N.deckI18n[lang]).length]),
+    ),
+    translatedCatalogue: Object.fromEntries(
+      CATALOGUE_I18N_LANGS.map((lang) => [lang, {
+        paths: Object.keys(CATALOGUE_I18N_VALIDATED[lang].paths).length,
+        courses: Object.keys(CATALOGUE_I18N_VALIDATED[lang].courses).length,
+        tracks: Object.keys(CATALOGUE_I18N_VALIDATED[lang].tracks).length,
+      }]),
     ),
   };
 }

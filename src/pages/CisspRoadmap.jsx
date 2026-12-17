@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Check, ChevronDown, Timer } from 'lucide-react';
 import { Button, Card, ListLink, PageContainer, PageHeader, ProgressBar, SectionHeader } from '@/components/ui-glass';
 import { tracks, ROADMAP, CISSP_DOMAINS, decksForDomain, RESOURCES } from '@/data/academy';
-import { COURSES, courseHref } from '@/data/catalog';
+import { COURSES, courseHref, localizeTrack, localizeLesson } from '@/data/catalog';
 import { useAcademy, mastery, grantBadge } from '@/lib/academy';
 import { cn } from '@/lib/utils';
 import Seo from '@/components/Seo';
@@ -39,7 +39,7 @@ function StepMarker({ n, done, current }) {
 }
 
 export default function CisspRoadmap() {
-  const { t, tOr } = useLanguage();
+  const { t, tOr, lang } = useLanguage();
   const state = useAcademy();
   const domains = CISSP_DOMAINS.map((d) => ({ ...d, ...domainReadiness(state, d.id) }));
   const weighted = Math.round(domains.reduce((s, d) => s + d.pct * d.weight, 0) / 100);
@@ -105,7 +105,7 @@ export default function CisspRoadmap() {
                       <React.Fragment key={`${t}-${tier}`}>
                         {i > 0 && ', '}
                         <Link to={courseHref(COURSES.find((c) => c.trackId === t))} className="text-ink-1 underline decoration-black/30 underline-offset-4 hover:decoration-black/30">
-                          {track.title} {label}
+                          {localizeTrack(track, lang).title} {label}
                         </Link>
                       </React.Fragment>
                     );
@@ -148,14 +148,14 @@ export default function CisspRoadmap() {
                     {d.capstone && (
                       <li>
                         <Link to={`/academy/cissp/deck/${d.capstone.id}?mode=learn`} className="font-semibold text-ink-1 underline decoration-black/30 underline-offset-4 hover:decoration-black/30">
-                          {t('exam.capstone', { title: d.capstone.title })}
+                          {t('exam.capstone', { title: localizeLesson(d.capstone, lang).title })}
                         </Link>
                       </li>
                     )}
                     {d.decks.map((deck) => (
                       <li key={deck.id}>
                         <Link to={`/academy/${deck.trackId}/deck/${deck.id}?mode=learn`} className="text-ink-2 hover:text-ink-1">
-                          {deck.title}
+                          {localizeLesson(deck, lang).title}
                         </Link>
                       </li>
                     ))}

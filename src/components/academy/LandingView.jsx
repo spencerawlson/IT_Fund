@@ -7,6 +7,7 @@ import { Button, Card, IconTile, PageContainer, SectionHeader, Stat } from '@/co
 import { allCards, allDecks, CISSP_DOMAINS, getTrack, ROADMAP, tracks } from '@/data/academy';
 import { iconFor } from '@/components/academy/icons';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { localizeTrack } from '@/data/catalog';
 
 const ACCENT = 'rgb(124 58 237)';
 
@@ -22,8 +23,8 @@ function cardsFor(trackIds) {
   }, 0);
 }
 
-function trackTitles(trackIds) {
-  return trackIds.map((id) => getTrack(id)?.title).filter(Boolean).join(' · ');
+function trackTitles(trackIds, lang) {
+  return trackIds.map((id) => localizeTrack(getTrack(id), lang)?.title).filter(Boolean).join(' · ');
 }
 
 /** The learning pillars, each backed by one or two flashcard tracks. */
@@ -123,7 +124,7 @@ function HeroVisual() {
 }
 
 function PillarCard({ pillar }) {
-  const { t, tn, locale } = useLanguage();
+  const { t, tn, locale, lang } = useLanguage();
   const Icon = iconFor(pillar.icon);
   const count = cardsFor(pillar.trackIds);
   return (
@@ -134,7 +135,7 @@ function PillarCard({ pillar }) {
           <h3 className="text-heading text-ink-1">{pillar.titleKey ? t(pillar.titleKey) : pillar.title}</h3>
           <p className="mt-1 text-small text-ink-2">{t(pillar.descKey)}</p>
           <p className="mt-3 text-caption font-medium text-ink-2">
-            {trackTitles(pillar.trackIds)} · <span className="tabular-nums">{tn('landingView.cards', count, { n: count.toLocaleString(locale) })}</span>
+            {trackTitles(pillar.trackIds, lang)} · <span className="tabular-nums">{tn('landingView.cards', count, { n: count.toLocaleString(locale) })}</span>
           </p>
         </div>
         <ArrowRight size={18} className="mt-1 shrink-0 text-ink-2 transition-transform group-hover:translate-x-1" aria-hidden="true" />

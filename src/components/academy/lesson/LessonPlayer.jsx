@@ -8,7 +8,7 @@ import {
 import { getDeck } from '@/data/academy';
 import { getDeckContent, getDeckCards, getLessonContent, resolveCards } from '@/lib/content';
 import { continueLearning, pastLessonCards, PASS_PCT } from '@/lib/progress/engine';
-import { playerHref } from '@/data/catalog';
+import { playerHref, localizeTrack, localizeLesson } from '@/data/catalog';
 import { MISSION_FOR_LESSON } from '@/data/missions';
 import MissionHandoff from './MissionHandoff';
 import LessonSlideCarousel from './LessonSlideCarousel';
@@ -74,9 +74,11 @@ function savedSession(state, bundle) {
   return { plan: saved.plan, steps, index: -1, resumeAt: saved.index, tries: saved.tries || {}, retried: saved.retried || [] };
 }
 
-export default function LessonPlayer({ track, deck }) {
+export default function LessonPlayer({ track: rawTrack, deck: rawDeck }) {
   const state = useAcademy();
   const { lang, t } = useLanguage();
+  const track = localizeTrack(rawTrack, lang);
+  const deck = localizeLesson(rawDeck, lang);
   // Card bodies for this lesson: free decks are bundled; premium decks come
   // from the entitled content API. The session is built once the bundle
   // lands (and rebuilt on retry); until then this is a loading state.
@@ -310,8 +312,9 @@ function Intro({ deck, track, steps, resumeAt, onStart, onRestart }) {
   );
 }
 
-function Complete({ deck, state, tries, onRetry }) {
-  const { t } = useLanguage();
+function Complete({ deck: rawDeck, state, tries, onRetry }) {
+  const { t, lang } = useLanguage();
+  const deck = localizeLesson(rawDeck, lang);
   const vals = Object.values(tries);
   const pct = vals.length ? Math.round((vals.filter(Boolean).length / vals.length) * 100) : 0;
   const passed = pct >= PASS_PCT;
