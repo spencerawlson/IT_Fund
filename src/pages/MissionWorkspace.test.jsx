@@ -189,27 +189,20 @@ describe('MissionWorkspace', () => {
     expect(src).not.toContain('SOC Room');
   });
 
-  it('puts the console + incident report beside the topology + firewall on wide desktops — no scrolling to the bottom', () => {
-    // Live complaint (2026-11-16): the incident report sat at the bottom
-    // of a long vertical stack, and wide desktop monitors had unused room
-    // on both sides. On wide desktops the page is three columns — the
-    // transmission + brief cluster left, the topology + firewall centre,
-    // the console + incident report right — so the key cards are in the
-    // first viewport. The 1810 px gate is kept from the pre-split layout
-    // (the room rationale no longer applies — the room lives on the
-    // briefing screen — but the gate is the documented boundary): below
-    // it the two-column stacked layout stands.
+  it('desktop is three columns: story/topology left, terminal centre, objectives + Cypher right (approved redesign)', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
-    expect(src).toContain('min-[1810px]:grid-cols-[16rem_minmax(0,1fr)_20rem]');
-    expect(src).toContain('min-[1810px]:max-w-[112rem]');
-    // The centre column (topology + firewall) is row 1 centre on wide
-    // desktops.
-    expect(src).toContain('min-[1810px]:col-start-2 min-[1810px]:row-start-1');
-    // The console + incident report rail is the right column on wide
-    // desktops, and the "below" wording is gone (the console is beside
-    // the centre column now, not below it).
-    expect(src).toContain('min-[1810px]:col-start-3 min-[1810px]:row-start-1');
-    expect(src).not.toContain('Check the Mission Console below');
+    expect(src).toContain('lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_minmax(0,4fr)]');
+    expect(src).toContain('lg:col-start-1 lg:row-start-1');
+    expect(src).toContain('lg:col-start-2 lg:row-start-1');
+    expect(src).toContain('lg:col-start-3 lg:row-start-1');
+    expect(src).toContain('<MissionObjectives');
+    // Mobile DOM order: story topology, then terminal, then objectives.
+    const story = src.indexOf('aria-label="Mission story"');
+    const terminal = src.indexOf('aria-label="Mission console"');
+    const objectives = src.indexOf('aria-label="Mission objectives"');
+    expect(story).toBeGreaterThan(0);
+    expect(terminal).toBeGreaterThan(story);
+    expect(objectives).toBeGreaterThan(terminal);
   });
 
   it('generalizes beyond Broken Shield: only the SOC mission gets the topology + firewall', () => {
@@ -246,8 +239,7 @@ describe('MissionWorkspace', () => {
     // there), so the card's heading, its explanatory paragraph and the
     // Listen button are gone. The sound controls stay (mute + volume)
     // via the button's controlsOnly mode, so the learner can re-listen.
-    // The "Where do you stand?" card and the XP line are untouched
-    // (see the checklist test above).
+    // The objectives panel carries the XP line now (redesign).
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).not.toContain('Hear the briefing');
     expect(src).not.toContain('Listen to the briefing');
@@ -271,19 +263,15 @@ describe('MissionWorkspace', () => {
     expect(src).toContain("if (c === 'complete' || c === 'completed')");
   });
 
-  it('shows no objectives checklist or progress count on the page — the terminal is the only place to check', () => {
-    // The page must not show where the student stands: no checklist panel,
-    // no 7/9 or % progress. `objectives` / `progress` / `hint` in the
-    // Mission Console are the only way to check.
+  it('shows the objectives checklist with vector Cypher after the terminal (approved redesign)', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
-    expect(src).not.toContain('Mission Objectives');
-    expect(src).not.toContain('ProgressBar');
-    expect(src).not.toContain('passedCount');
-    expect(src).not.toContain('BLOCKED ✓');
-    expect(src).not.toContain('incident contained');
-    // ...but the page does instruct the student to use the terminal.
+    expect(src).toContain('<MissionObjectives');
+    expect(src).toContain('objectives={objectives}');
+    // The terminal listing still works and matches the panel.
     expect(src).toContain('run `objectives` to see where you stand');
-    expect(src).toContain('Where do you stand?');
+    // Vector Cypher is the only character on the page: no other robot
+    // is rendered by the workspace itself.
+    expect(src).not.toMatch(/<Sentinel|<Patch|SentinelCharacter|PatchCharacter/);
   });
 
   it('refreshes the mission objectives on check, so the terminal list never goes stale', () => {
@@ -314,7 +302,7 @@ describe('MissionWorkspace', () => {
   it('shows the mission XP from the definition before completion', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).toContain('missionDef.xp');
-    expect(src).toContain('First completion earns');
+    expect(src).toContain('xp={typeof missionDef.xp');
   });
 
   it('autosaves the incident-report draft server-side and restores it on resume (defect: draft lost on reload)', () => {
@@ -344,27 +332,13 @@ describe('MissionWorkspace', () => {
     expect(src).toContain("setError(friendlyErrorMessage(e))");
   });
 
-  it('keeps the three wide-desktop columns equal height — the firewall card must not hang lower', () => {
-    // Live report (2026-11-16): at the 1810 px three-column layout the
-    // Firewall console card hung lower than the Traffic test (left) and
-    // Incident report (right) cards. The grid stretches the columns and
-    // each column is a flex column whose LAST card grows to the tallest
-    // column's height, so the three bottom edges sit exactly level.
+  it('places tools under the terminal, traffic under the topology, report under objectives', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
-    expect(src).toContain('items-stretch');
-    expect(src.match(/className="flex flex-col gap-4/g)).toHaveLength(3);
-    for (const heading of ['Traffic test', 'Firewall console — R1, access-list 10', 'Incident report']) {
-      // The <h2> itself (the heading also appears in comments, so match
-      // the element, not the bare string).
-      const i = src.indexOf(`<h2 className="text-heading text-ink-1">${heading}</h2>`);
-      expect(i).toBeGreaterThan(0);
-      expect(src.slice(Math.max(0, i - 200), i)).toContain('flex-1');
-    }
-    // The stretched incident card stays intentional: its form fills the
-    // card and the submit button anchors at the card's bottom.
+    expect(src).toContain('lg:col-start-2 lg:row-start-2');
+    expect(src).toContain('lg:col-start-1 lg:row-start-2');
+    expect(src).toContain('lg:col-start-3 lg:row-start-2');
     const formSrc = readFileSync(join(ROOT, 'src/components/missions/IncidentReportForm.jsx'), 'utf8');
     expect(formSrc).toContain('flex h-full flex-col gap-3');
-    expect(formSrc).toContain('mt-auto');
   });
 });
 

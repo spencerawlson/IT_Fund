@@ -9,6 +9,7 @@ import FirewallConsole from '@/components/missions/FirewallConsole';
 import IncidentReportForm from '@/components/missions/IncidentReportForm';
 import FloodReportForm from '@/components/missions/FloodReportForm';
 import CypherVoiceButton from '@/components/missions/CypherVoiceButton';
+import MissionObjectives from '@/components/missions/MissionObjectives';
 import { useTutor, useTutorEnabled } from '@/components/academy/tutor/TutorAssist';
 import { useCypherVoice, unlockVoiceAudio } from '@/api/voice';
 import { logCypherEvent } from '@/api/analytics';
@@ -62,9 +63,9 @@ function titleCase(callsign) {
 }
 
 /** The terminal `objectives` listing: `[x]`/`[ ]` per objective, in order.
- *  The page shows no objectives list — the terminal is the only place the
- *  student checks where they stand — so this is the source of truth the
- *  runner prints, and the unit test asserts it matches the page's state. */
+ *  The objectives panel mirrors the same list on the page (approved
+ *  redesign); this listing is what the runner prints, and the unit test
+ *  asserts it matches the page's state. */
 export function formatObjectives(objectives = []) {
   const count = `${objectives.filter((o) => o.passed).length}/${objectives.length} objectives complete`;
   const lines = objectives.map((o) => {
@@ -713,7 +714,7 @@ export default function MissionWorkspace() {
         />
       )}
       <header className="sticky top-safe z-30 px-3 pt-3 sm:px-6 sm:pt-5">
-        <div className="glass-1 nav-solid mx-auto flex max-w-6xl flex-wrap items-center gap-2 rounded-card px-3 py-2 sm:px-4 min-[1810px]:max-w-[112rem]">
+        <div className="glass-1 nav-solid mx-auto flex max-w-6xl flex-wrap items-center gap-2 rounded-card px-3 py-2 sm:px-4 lg:max-w-[110rem]">
           <ShieldCheck size={18} className="shrink-0 text-ink-2" aria-hidden="true" />
           <span className="min-w-0 flex-1 truncate text-body font-semibold">{callsign} — {title}</span>
           <Button size="sm" variant="secondary" icon={Play} to={`/missions/${missionId}?replay=1`} onClick={() => unlockVoiceAudio()}>Replay briefing</Button>
@@ -723,89 +724,29 @@ export default function MissionWorkspace() {
         </div>
       </header>
 
-      {/* Terminal page: no 3D room — the briefing screen owns it. Wide
-          desktops (min 1810 px) get three columns: the transmission +
-          brief cluster left, the topology + firewall centre, the console
-          + incident report right — so the key cards are all in the first
-          viewport and the learner never has to scroll to the bottom to
-          find the report. Below the gate the two-column stacked layout
-          stands. The three columns are equal height (grid items-stretch,
-          each column a flex column whose last card is flex-1), so the
-          bottom edges of the Traffic test, Firewall console and Incident
-          report cards sit exactly level — the firewall card used to hang
-          lower than the other two (2026-11-16 live report). */}
-      <main className="mx-auto grid max-w-6xl items-stretch gap-4 px-3 py-4 sm:px-6 lg:grid-cols-[20rem_1fr] min-[1810px]:max-w-[112rem] min-[1810px]:grid-cols-[16rem_minmax(0,1fr)_20rem]">
-        <div className="flex flex-col gap-4 min-[1810px]:col-start-1 min-[1810px]:row-start-1">
-          <MissionBrief mission={missionForBrief} />
-          {typeof missionDef.xp === 'number' && (
-            <p className="text-small text-ink-2">
-              First completion earns {missionDef.xp} XP — replays earn none.
-            </p>
-          )}
-          {/* The briefing plays on the briefing screen (the robots read
-              it there, one paragraph at a time), so the "Hear the
-              briefing" card's wording and its Listen button are gone
-              — Spencer, 2026-11-14: "No need to have any wording there."
-              Only the sound controls stay, slim and unobtrusive, so the
-              learner can re-listen, mute, or turn Cypher down. */}
-          {briefLines.length > 0 && (
-            <div className="px-1">
-              <CypherVoiceButton
-                text={briefLines.join('\n')}
-                voice={cypherVoice}
-                eventContext={{ mission_id: missionId }}
-                controlsOnly
-              />
-            </div>
-          )}
-          {/* No objectives checklist lives on this page: the terminal is the
-              only place the student checks where they stand (run `objectives`
-              in the Mission Console). */}
-          <Card level={2} className={isSocMission ? undefined : 'flex-1'}>
-            <h2 className="text-heading text-ink-1">Where do you stand?</h2>
-            <p className="mt-1 text-small text-ink-2">
-              Check the Mission Console: run <code>objectives</code> for the list,{' '}
-              <code>progress</code> for the count, and <code>hint</code> when you are stuck.
-              {isSocMission ? ' After changing the firewall, run ' : ' After capturing, run '}
-              <code>check</code> to re-validate first.
-            </p>
-          </Card>
-          {isSocMission && (
-          <Card level={2} className="flex-1">
-            <h2 className="text-heading text-ink-1">Traffic test</h2>
-            <p className="mt-1 text-small text-ink-2">
-              Ping the server from each host and read the replies. To check whether the
-              traffic checks pass, run <code>objectives</code> in the Mission Console.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Button size="sm" variant="secondary" onClick={() => pingTest('GUEST')} loading={trafficBusy} disabled={trafficBusy || session.status === 'EXPIRED'}>
-                Ping SRV from GUEST
-              </Button>
-              <Button size="sm" variant="secondary" onClick={() => pingTest('PC1')} loading={trafficBusy} disabled={trafficBusy || session.status === 'EXPIRED'}>
-                Ping SRV from PC1
-              </Button>
-            </div>
-            {traffic && (
-              <pre className="mt-3 max-h-40 overflow-y-auto whitespace-pre-wrap break-words rounded-xl border border-black/10 bg-terminal-bg p-3 font-mono text-[12px] leading-relaxed text-terminal-text">
-                {`$ ping from ${traffic.host}\n${traffic.output}`}
-              </pre>
-            )}
-          </Card>
-          )}
-        </div>
-
-        {/* Centre column: the 2D topology (the inspection tool — the 3D
-            room lives on the briefing screen now) + the firewall for
-            Broken Shield; the evidence + packet analysis for the flood
-            mission. Below the wide gate it sits in the right column under
-            the brief cluster, as today; on wide desktops it is row 1
-            centre. */}
-        <div className="flex flex-col gap-4 lg:col-start-2 lg:row-start-1 min-[1810px]:col-start-2 min-[1810px]:row-start-1">
+      {/* Approved redesign (Spencer, 2026-12-17, from the mockups):
+          mobile order is story topology first, then the terminal, then
+          objectives — terminal before objectives, always. Desktop is
+          three columns: story/topology left, terminal centre,
+          objectives + vector Cypher right; firewall/ACL and packet
+          analysis sit under the terminal, traffic under the topology,
+          the report under the objectives. Vector Cypher is the only
+          character on this page (Sentinel/Patch stay in the SOC-room
+          briefing intro). Generic over every mission: the SOC mission
+          gets the topology + firewall, terminal missions get the
+          evidence story + packet analysis in the same slots. */}
+      <main className="mx-auto grid max-w-6xl items-start gap-4 px-3 py-4 sm:px-6 lg:max-w-[110rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_minmax(0,4fr)]">
+        {/* 1 — Story first: the topology follows the incident (or, for
+            terminal missions, the evidence), with the transmission and
+            sound controls under it. */}
+        <section className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1" aria-label="Mission story">
           {isSocMission && (
           <Card level={2}>
             <h2 className="text-heading text-ink-1">Topology — inspect the devices</h2>
             <p className="mt-1 text-small text-ink-2">
-              Click each device to inspect it — the topology objective passes once all four are inspected.
+              The diagram follows the incident: unauthorized traffic from GUEST reaches the
+              server until your ACL stops it at R1. Click each device to inspect it — the
+              topology objective passes once all four are inspected.
             </p>
             <div className="mt-4">
               <MissionTopology
@@ -819,28 +760,6 @@ export default function MissionWorkspace() {
             </div>
           </Card>
           )}
-          {isSocMission && (
-          <Card level={2} className="flex-1">
-            <h2 className="text-heading text-ink-1">Firewall console — R1, access-list 10</h2>
-            <p className="mt-1 text-small text-ink-2">
-              The buttons issue the real IOS commands on R1. Check the rules read-back after each step.
-            </p>
-            <div className="mt-4">
-              <FirewallConsole
-                rules={config}
-                onExec={handleFirewallExec}
-                onReset={reset}
-                onInspectFirewall={onInspectFirewall}
-                busy={busy}
-                disabled={session.status === 'EXPIRED'}
-              />
-            </div>
-          </Card>
-          )}
-
-          {/* Terminal missions: the evidence first, then the attestation
-              list — the learner records each step here after running it
-              for real in the console below. */}
           {!isSocMission && (
           <Card level={2} className="mission-console">
             <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -862,8 +781,82 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
             </pre>
           </Card>
           )}
+          <MissionBrief mission={missionForBrief} />
+          {briefLines.length > 0 && (
+            <div className="px-1">
+              <CypherVoiceButton
+                text={briefLines.join('\n')}
+                voice={cypherVoice}
+                eventContext={{ mission_id: missionId }}
+                controlsOnly
+              />
+            </div>
+          )}
+        </section>
+
+        {/* 2 — Terminal before objectives (mobile and desktop centre). */}
+        <section className="min-w-0 lg:col-start-2 lg:row-start-1" aria-label="Mission console">
+          <Card level={2} className="mission-console">
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <TerminalSquare size={18} className="text-terminal-bright" aria-hidden="true" />
+              <h2 className="font-mono text-heading text-terminal-bright">Mission Console</h2>
+              <span className="hidden text-caption text-terminal-muted sm:inline">type `help` for available operations — run `objectives` to see where you stand</span>
+            </div>
+            <div className="crt crt-flicker overflow-hidden rounded-xl">
+              {/* Command errors show inline in the terminal (red line)
+                  and ONLY there — never the page-level banner. */}
+              <LabTerminal
+                ref={termRef}
+                sessionId={session.id}
+                runner={runner}
+                banner={isSocMission
+                  ? ['[ MISSION CONSOLE v1 ]', 'establishing uplink ............ OK', 'routing to R1 ............ ONLINE', `objectives: ${total} · callsign: ${callsign}`, 'type `help` for available operations', '']
+                  : ['[ MISSION CONSOLE v1 ]', 'analyst workstation ............ ONLINE', `objectives: ${total} · callsign: ${callsign}`, 'capture: flood.pcap is in your home directory', 'type `help` for available operations', '']}
+                prompt={isSocMission ? 'R1# ' : 'analyst@analyst-ws:~$ '}
+                disabled={session.status === 'EXPIRED'}
+                onSession={setSession}
+              />
+            </div>
+          </Card>
+        </section>
+
+        {/* 3 — Objectives + vector Cypher (right rail on desktop). */}
+        <section className="min-w-0 lg:col-start-3 lg:row-start-1" aria-label="Mission objectives">
+          <Card level={2}>
+            <h2 className="text-heading text-ink-1">Objectives</h2>
+            <div className="mt-3">
+              <MissionObjectives
+                objectives={objectives}
+                labels={MISSION_OBJECTIVE_LABELS}
+                xp={typeof missionDef.xp === 'number' ? missionDef.xp : null}
+              />
+            </div>
+          </Card>
+        </section>
+
+        {/* 4 — Hands-on tools under the terminal: the ACL visual +
+            firewall console (SOC), or packet analysis attestation. */}
+        <section className="min-w-0 lg:col-start-2 lg:row-start-2" aria-label="Mission tools">
+          {isSocMission && (
+          <Card level={2}>
+            <h2 className="text-heading text-ink-1">Firewall console — R1, access-list 10</h2>
+            <p className="mt-1 text-small text-ink-2">
+              The buttons issue the real IOS commands on R1. Check the rules read-back after each step.
+            </p>
+            <div className="mt-4">
+              <FirewallConsole
+                rules={config}
+                onExec={handleFirewallExec}
+                onReset={reset}
+                onInspectFirewall={onInspectFirewall}
+                busy={busy}
+                disabled={session.status === 'EXPIRED'}
+              />
+            </div>
+          </Card>
+          )}
           {!isSocMission && (
-            <Card level={2} className="flex-1">
+            <Card level={2}>
               <h2 className="text-heading text-ink-1">Packet analysis</h2>
               <p className="mt-1 text-small text-ink-2">
                 Work the capture in the Mission Console, then record each step — “I did this” is
@@ -879,45 +872,36 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
               </div>
             </Card>
           )}
-        </div>
+        </section>
 
-        {/* Right rail: the console and the incident report live beside the
-            topology + firewall on wide desktops, so the learner sees both
-            in the first viewport instead of scrolling to the bottom.
-            Below the wide gate this rail sits under the centre column,
-            as today. */}
-        <div className="flex flex-col gap-4 lg:col-start-2 lg:row-start-2 min-[1810px]:col-start-3 min-[1810px]:row-start-1">
-          <Card level={2} className={done ? 'mission-console flex-1' : 'mission-console'}>
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              <TerminalSquare size={18} className="text-terminal-bright" aria-hidden="true" />
-              <h2 className="font-mono text-heading text-terminal-bright">Mission Console</h2>
-              <span className="hidden text-caption text-terminal-muted sm:inline">type `help` for available operations — run `objectives` to see where you stand</span>
+        {/* 5 — Traffic test under the topology (SOC only). */}
+        {isSocMission && (
+        <section className="min-w-0 lg:col-start-1 lg:row-start-2" aria-label="Traffic test">
+          <Card level={2}>
+            <h2 className="text-heading text-ink-1">Traffic test</h2>
+            <p className="mt-1 text-small text-ink-2">
+              Ping the server from each host and read the replies. To check whether the
+              traffic checks pass, run <code>objectives</code> in the Mission Console.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button size="sm" variant="secondary" onClick={() => pingTest('GUEST')} loading={trafficBusy} disabled={trafficBusy || session.status === 'EXPIRED'}>
+                Ping SRV from GUEST
+              </Button>
+              <Button size="sm" variant="secondary" onClick={() => pingTest('PC1')} loading={trafficBusy} disabled={trafficBusy || session.status === 'EXPIRED'}>
+                Ping SRV from PC1
+              </Button>
             </div>
-            <div className="crt crt-flicker overflow-hidden rounded-xl">
-              {/* Command errors show inline in the terminal (red line)
-                  and ONLY there: LabTerminal's onError used to promote
-                  every failed command to the page-level banner below,
-                  where a transient "Failed to fetch" stayed forever even
-                  after the command — and the topology — recovered
-                  (2026-11-16 live report). The banner is for action/load
-                  failures (doAction, reset, …), never for a typed command. */}
-              <LabTerminal
-                ref={termRef}
-                sessionId={session.id}
-                runner={runner}
-                banner={isSocMission
-                  ? ['[ MISSION CONSOLE v1 ]', 'establishing uplink ............ OK', 'routing to R1 ............ ONLINE', `objectives: ${total} · callsign: ${callsign}`, 'type `help` for available operations', '']
-                  : ['[ MISSION CONSOLE v1 ]', 'analyst workstation ............ ONLINE', `objectives: ${total} · callsign: ${callsign}`, 'capture: flood.pcap is in your home directory', 'type `help` for available operations', '']}
-                prompt={isSocMission ? 'R1# ' : 'analyst@analyst-ws:~$ '}
-                disabled={session.status === 'EXPIRED'}
-                onSession={setSession}
-              />
-            </div>
+            {traffic && (
+              <pre className="mt-3 max-h-40 overflow-y-auto whitespace-pre-wrap break-words rounded-xl border border-black/10 bg-terminal-bg p-3 font-mono text-[12px] leading-relaxed text-terminal-text">
+                {`$ ping from ${traffic.host}\n${traffic.output}`}
+              </pre>
+            )}
           </Card>
+        </section>
+        )}
 
-          {/* Terminal missions only: report the flooding host + flood type.
-              A wrong report is stored, not an error — the objective's message
-              says which half is wrong. */}
+        {/* 6 — Report cluster under the objectives. */}
+        <section className="flex min-w-0 flex-col gap-4 lg:col-start-3 lg:row-start-2" aria-label="Mission report">
           {!isSocMission && !done && (
             <Card level={2}>
               <h2 className="text-heading text-ink-1">Report the flooder</h2>
@@ -939,7 +923,7 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
           )}
 
           {!done && (
-            <Card level={2} className="flex flex-1 flex-col">
+            <Card level={2} className="flex flex-col">
               <h2 className="text-heading text-ink-1">Incident report</h2>
               <p className="mt-1 text-small text-ink-2">
                 Write up what happened, why, and the fix — then file it. The server files it only
@@ -977,10 +961,10 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
               )}
             </Card>
           )}
-        </div>
+        </section>
 
         {/* Bottom row: outcome cards, full width. */}
-        <div className="space-y-4 lg:col-span-2 lg:row-start-3 min-[1810px]:col-span-3 min-[1810px]:row-start-2">
+        <div className="space-y-4 lg:col-span-3 lg:row-start-3">
           {done && debrief && (
             <Card level={2} className="border-success/30">
               <p className="flex items-center gap-2 text-body font-semibold text-success">
