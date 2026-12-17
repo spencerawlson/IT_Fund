@@ -1,0 +1,806 @@
+{
+  "generated": "2026-12-17",
+  "phase": "2C",
+  "description": "FR/ES lesson video render queue. Security+ first (the wedge), then CISSP per docs/LOCALIZATION.md phase 2. One entry per lesson per language; FR before ES within a lesson so a lesson completes in both languages before the queue moves on.",
+  "cadence": {
+    "rendersPerDay": 3,
+    "unit": "one entry = one render",
+    "note": "3/day across both languages (Spencer's EN cadence); batchDay is the earliest render day once the entry is unblocked, not a calendar promise"
+  },
+  "verbatimRule": "Narration script is the translated lesson text word for word (EN precedent: sec-malware 7m20s). Condensed cuts are social-only and never enter this queue.",
+  "r2": {
+    "bucket": "road2cissp-videos",
+    "publicBase": "https://pub-158246b559524a03a770edcbeae62676.r2.dev",
+    "keyPattern": "<lang>/<lessonId>-verbatim-16x9-<lang>-faststart.mp4",
+    "note": "MP4s are never committed to git. Confirm bucket/public-base before first upload; EN keys are flat, FR/ES keys are language-prefixed so locales never collide."
+  },
+  "statusVocabulary": [
+    "blocked-on-lesson-translation",
+    "ready-to-render",
+    "rendering",
+    "qa",
+    "live"
+  ],
+  "nextTracks": [
+    {
+      "track": "cissp",
+      "note": "queued after Security+ completes in FR and ES; entries are added when CISSP lesson translation starts, in lesson order, same manifest shape"
+    }
+  ],
+  "entries": [
+    {
+      "order": 1,
+      "batchDay": 1,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-concepts",
+      "lessonTitleEn": "Security Concepts",
+      "language": "fr",
+      "languageTag": "fr-FR",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-concepts via entitled content API (lang=fr); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native fr-FR instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "fr/sec-concepts-verbatim-16x9-fr-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/fr/sec-concepts-verbatim-16x9-fr-faststart.mp4",
+        "poster": "/sec-concepts-video-poster-fr.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 2,
+      "batchDay": 1,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-concepts",
+      "lessonTitleEn": "Security Concepts",
+      "language": "es",
+      "languageTag": "es",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-concepts via entitled content API (lang=es); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native neutral-ES instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "es/sec-concepts-verbatim-16x9-es-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/es/sec-concepts-verbatim-16x9-es-faststart.mp4",
+        "poster": "/sec-concepts-video-poster-es.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 3,
+      "batchDay": 1,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-threats",
+      "lessonTitleEn": "Threat Actors & Social Engineering",
+      "language": "fr",
+      "languageTag": "fr-FR",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-threats via entitled content API (lang=fr); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native fr-FR instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "fr/sec-threats-verbatim-16x9-fr-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/fr/sec-threats-verbatim-16x9-fr-faststart.mp4",
+        "poster": "/sec-threats-video-poster-fr.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 4,
+      "batchDay": 2,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-threats",
+      "lessonTitleEn": "Threat Actors & Social Engineering",
+      "language": "es",
+      "languageTag": "es",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-threats via entitled content API (lang=es); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native neutral-ES instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "es/sec-threats-verbatim-16x9-es-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/es/sec-threats-verbatim-16x9-es-faststart.mp4",
+        "poster": "/sec-threats-video-poster-es.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 5,
+      "batchDay": 2,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-malware",
+      "lessonTitleEn": "Malware & Attack Indicators",
+      "language": "fr",
+      "languageTag": "fr-FR",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-malware via entitled content API (lang=fr); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native fr-FR instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "fr/sec-malware-verbatim-16x9-fr-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/fr/sec-malware-verbatim-16x9-fr-faststart.mp4",
+        "poster": "/sec-malware-video-poster-fr.jpg"
+      },
+      "enReference": {
+        "videoKey": "sec-malware-verbatim-16x9-faststart.mp4",
+        "note": "EN verbatim video live"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 6,
+      "batchDay": 2,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-malware",
+      "lessonTitleEn": "Malware & Attack Indicators",
+      "language": "es",
+      "languageTag": "es",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-malware via entitled content API (lang=es); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native neutral-ES instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "es/sec-malware-verbatim-16x9-es-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/es/sec-malware-verbatim-16x9-es-faststart.mp4",
+        "poster": "/sec-malware-video-poster-es.jpg"
+      },
+      "enReference": {
+        "videoKey": "sec-malware-verbatim-16x9-faststart.mp4",
+        "note": "EN verbatim video live"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 7,
+      "batchDay": 3,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-crypto",
+      "lessonTitleEn": "Cryptography & PKI",
+      "language": "fr",
+      "languageTag": "fr-FR",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-crypto via entitled content API (lang=fr); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native fr-FR instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "fr/sec-crypto-verbatim-16x9-fr-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/fr/sec-crypto-verbatim-16x9-fr-faststart.mp4",
+        "poster": "/sec-crypto-video-poster-fr.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 8,
+      "batchDay": 3,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-crypto",
+      "lessonTitleEn": "Cryptography & PKI",
+      "language": "es",
+      "languageTag": "es",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-crypto via entitled content API (lang=es); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native neutral-ES instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "es/sec-crypto-verbatim-16x9-es-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/es/sec-crypto-verbatim-16x9-es-faststart.mp4",
+        "poster": "/sec-crypto-video-poster-es.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 9,
+      "batchDay": 3,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-iam",
+      "lessonTitleEn": "Identity & Access Management",
+      "language": "fr",
+      "languageTag": "fr-FR",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-iam via entitled content API (lang=fr); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native fr-FR instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "fr/sec-iam-verbatim-16x9-fr-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/fr/sec-iam-verbatim-16x9-fr-faststart.mp4",
+        "poster": "/sec-iam-video-poster-fr.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 10,
+      "batchDay": 4,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-iam",
+      "lessonTitleEn": "Identity & Access Management",
+      "language": "es",
+      "languageTag": "es",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-iam via entitled content API (lang=es); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native neutral-ES instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "es/sec-iam-verbatim-16x9-es-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/es/sec-iam-verbatim-16x9-es-faststart.mp4",
+        "poster": "/sec-iam-video-poster-es.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 11,
+      "batchDay": 4,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-architecture",
+      "lessonTitleEn": "Security Architecture",
+      "language": "fr",
+      "languageTag": "fr-FR",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-architecture via entitled content API (lang=fr); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native fr-FR instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "fr/sec-architecture-verbatim-16x9-fr-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/fr/sec-architecture-verbatim-16x9-fr-faststart.mp4",
+        "poster": "/sec-architecture-video-poster-fr.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 12,
+      "batchDay": 4,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-architecture",
+      "lessonTitleEn": "Security Architecture",
+      "language": "es",
+      "languageTag": "es",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-architecture via entitled content API (lang=es); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native neutral-ES instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "es/sec-architecture-verbatim-16x9-es-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/es/sec-architecture-verbatim-16x9-es-faststart.mp4",
+        "poster": "/sec-architecture-video-poster-es.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 13,
+      "batchDay": 5,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-ops",
+      "lessonTitleEn": "Security Operations",
+      "language": "fr",
+      "languageTag": "fr-FR",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-ops via entitled content API (lang=fr); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native fr-FR instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "fr/sec-ops-verbatim-16x9-fr-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/fr/sec-ops-verbatim-16x9-fr-faststart.mp4",
+        "poster": "/sec-ops-video-poster-fr.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 14,
+      "batchDay": 5,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-ops",
+      "lessonTitleEn": "Security Operations",
+      "language": "es",
+      "languageTag": "es",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-ops via entitled content API (lang=es); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native neutral-ES instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "es/sec-ops-verbatim-16x9-es-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/es/sec-ops-verbatim-16x9-es-faststart.mp4",
+        "poster": "/sec-ops-video-poster-es.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 15,
+      "batchDay": 5,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-governance",
+      "lessonTitleEn": "Governance, Risk & Compliance",
+      "language": "fr",
+      "languageTag": "fr-FR",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-governance via entitled content API (lang=fr); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native fr-FR instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "fr/sec-governance-verbatim-16x9-fr-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/fr/sec-governance-verbatim-16x9-fr-faststart.mp4",
+        "poster": "/sec-governance-video-poster-fr.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 16,
+      "batchDay": 6,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-governance",
+      "lessonTitleEn": "Governance, Risk & Compliance",
+      "language": "es",
+      "languageTag": "es",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-governance via entitled content API (lang=es); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native neutral-ES instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "es/sec-governance-verbatim-16x9-es-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/es/sec-governance-verbatim-16x9-es-faststart.mp4",
+        "poster": "/sec-governance-video-poster-es.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 17,
+      "batchDay": 6,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-ai-apps",
+      "lessonTitleEn": "Application & AI Security",
+      "language": "fr",
+      "languageTag": "fr-FR",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-ai-apps via entitled content API (lang=fr); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native fr-FR instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "fr/sec-ai-apps-verbatim-16x9-fr-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/fr/sec-ai-apps-verbatim-16x9-fr-faststart.mp4",
+        "poster": "/sec-ai-apps-video-poster-fr.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    },
+    {
+      "order": 18,
+      "batchDay": 6,
+      "track": "security",
+      "trackTitle": "Security+ (SY0-701)",
+      "lessonId": "sec-ai-apps",
+      "lessonTitleEn": "Application & AI Security",
+      "language": "es",
+      "languageTag": "es",
+      "status": "blocked-on-lesson-translation",
+      "scriptRule": "verbatim: narration script = translated lesson text, word for word; no condensation, no added examples; any lesson-text edit after render re-queues this entry",
+      "scriptSource": "translated lesson body for sec-ai-apps via entitled content API (lang=es); authoring source src/data/catalog/lessons/security.js",
+      "voice": {
+        "role": "lesson-narrator",
+        "casting": "native neutral-ES instructional narrator, one voice for the whole track",
+        "glossaryRef": "docs/LOCALIZATION-GLOSSARY.md#voice-casting--native-fr-fr--es"
+      },
+      "format": {
+        "aspect": "16:9",
+        "resolution": "1920x1080",
+        "container": "mp4-faststart (moov first)",
+        "audio": "48 kHz stereo AAC",
+        "subtitles": "burned-in, narration language"
+      },
+      "r2": {
+        "bucket": "road2cissp-videos",
+        "key": "es/sec-ai-apps-verbatim-16x9-es-faststart.mp4",
+        "publicUrl": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/es/sec-ai-apps-verbatim-16x9-es-faststart.mp4",
+        "poster": "/sec-ai-apps-video-poster-es.jpg"
+      },
+      "enReference": {
+        "videoKey": null,
+        "note": "no EN video yet; FR/ES render follows the EN verbatim format, not an EN file"
+      },
+      "qaGates": [
+        "lesson translation merged + locale-qa green",
+        "native voice check (glossary casting)",
+        "verbatim script diff against translated lesson text",
+        "subtitles match audio",
+        "faststart/iOS Safari playback check on phone",
+        "manifest status + LessonView player entry updated in same PR"
+      ]
+    }
+  ]
+}
