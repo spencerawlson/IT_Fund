@@ -1,0 +1,2325 @@
+// Traducción al español neutro, registro « tú », de los decks CISSP
+// (cissp-mindset, cissp-d1 … cissp-d8, capstones cissp-cap-d1…d8:
+// 19 decks, 214 tarjetas, 5 puzzles) — tercera tanda de contenido de
+// tarjetas (2026-12-17), tras los decks gratuitos y Security+. SOLO
+// FUENTE DE AUTORÍA: la lee scripts/export-content.mjs vía cardsI18n.js;
+// nunca importar desde el código de la aplicación (las respuestas premium
+// no deben entrar en el bundle público). Regla del UUID compartido: cada
+// traducción recubre el UUID inglés de la misma tarjeta/puzzle (el
+// progreso se clavea por UUID), nunca un UUID nuevo ni un rev aumentado.
+// Comandos, rutas y acrónimos de examen permanecen en inglés
+// (docs/LOCALIZATION-GLOSSARY.md).
+// Authoring source only — exporter-read; shared-UUID overlays, see cardsI18n.js.
+export default {
+  "cissp-mindset": {
+    "title": "Piensa como un gerente",
+    "summary": "Cómo quieren las preguntas CISSP que razones.",
+    "cards": {
+      "3678001d-d4f6-42c4-8816-cf904e04f429": {
+        "q": "¿Cuál es siempre la primera prioridad en una respuesta CISSP?",
+        "a": "La seguridad de las personas",
+        "x": "La seguridad de la vida supera a los datos, los sistemas y el dinero, siempre.",
+        "wrong": [
+          "Proteger los datos",
+          "Reducir costos",
+          "Atrapar al atacante"
+        ]
+      },
+      "dceb716f-4da5-4226-ac94-079a54331087": {
+        "q": "¿Quién es en última instancia responsable (accountable) de la seguridad en una organización?",
+        "a": "La alta dirección",
+        "x": "La responsabilidad operativa se puede delegar; la rendición de cuentas, no.",
+        "wrong": [
+          "El CISO en solitario",
+          "El equipo de TI",
+          "Cada usuario por igual"
+        ]
+      },
+      "5231b8d0-57f6-4c37-aad8-54eaf2c42a78": {
+        "q": "¿El punto de vista de qué rol favorecen las respuestas CISSP?",
+        "a": "Un asesor de riesgos al servicio del negocio",
+        "x": "Elige respuestas que alineen la seguridad con los objetivos del negocio.",
+        "wrong": [
+          "El ingeniero práctico que repara los sistemas directamente",
+          "El atacante que intenta entrar",
+          "Solo el auditor, que verifica el cumplimiento después de los hechos"
+        ]
+      },
+      "a49d1cd0-2736-4679-b76c-210ee70c71b9": {
+        "q": "¿Qué debe venir antes de elegir cualquier control?",
+        "a": "Primero entender el riesgo y los requisitos del negocio",
+        "x": "Evalúa y luego trata. La tecnología rara vez es la primera respuesta.",
+        "wrong": [
+          "Comprar una herramienta antes de evaluar el riesgo",
+          "Escribir código para construir una corrección a medida",
+          "Bloquear todo el tráfico hasta que alguien se queje"
+        ]
+      },
+      "157d1736-b264-48c8-9eec-103f9a8668a5": {
+        "q": "¿Cuáles son los cuatro cánones del Código de Ética de ISC2, en orden?",
+        "a": "Proteger la sociedad; actuar con honor; servir a los mandantes con competencia; hacer avanzar la profesión",
+        "x": "Cuando los cánones entran en conflicto, aplícalos en ese orden.",
+        "wrong": [
+          "Servir primero al empleador; proteger los datos; obedecer la ley; enseñar a otros",
+          "Actuar legalmente; servir al empleador; proteger los datos; reportar brechas",
+          "Proteger los datos; proteger los sistemas; proteger a los usuarios; protegerte primero — en ese orden exacto"
+        ]
+      },
+      "03700529-3e12-44fb-9783-0eba8ddc3761": {
+        "q": "¿Cuál es la diferencia entre cuidado debido (due care) y diligencia debida (due diligence)?",
+        "a": "Cuidado debido: actuar como lo haría una persona razonable; diligencia debida: la investigación y las verificaciones detrás de ello",
+        "x": "Ayuda memoria: la diligencia debida es saber (investigar, planificar, verificar); el cuidado debido es hacer (actuar responsablemente para proteger los activos). Fallar en el cuidado debido es negligencia.",
+        "wrong": [
+          "Dos nombres para el mismo deber legal",
+          "El cuidado debido es la investigación; la diligencia debida es la acción tomada",
+          "La diligencia debida es la multa que se paga tras una brecha"
+        ]
+      },
+      "94f2cee4-e3cf-4c39-ab67-49de3c311c3b": {
+        "q": "¿Cuál es el mejor «primer paso» en la mayoría de los escenarios CISSP?",
+        "a": "Recopilar hechos y consultar la política antes de actuar",
+        "x": "Evita acciones unilaterales drásticas.",
+        "wrong": [
+          "Apagar todos los sistemas de inmediato, antes de verificar nada",
+          "Llamar a la policía antes de recopilar cualquier hecho",
+          "Despedir al sospechoso en el acto, sin pruebas"
+        ]
+      },
+      "4d67fe9b-5b7d-4430-a005-796b548d2971": {
+        "q": "¿Cuánto debe costar como máximo un control?",
+        "a": "No más que el valor del activo",
+        "x": "La regla habitual del examen: nunca gastes en un control más de lo que vale el activo. Más precisamente, el costo anual del control debería ser menor que la reducción del ALE que aporta.",
+        "wrong": [
+          "Cualquier cantidad, sin importar el costo para el negocio",
+          "El doble del valor del activo, para estar extra seguro",
+          "Todo el presupuesto de TI, gastado en este único control"
+        ]
+      },
+      "de9e6435-a5d4-4563-a899-19577c8e1342": {
+        "q": "Un atacante supera el cortafuegos con phishing, pero el EDR bloquea la carga útil y las copias de seguridad restauran los datos. ¿Qué principio salvó a la organización?",
+        "a": "La defensa en profundidad — múltiples controles en capas, de modo que una falla nunca es fatal",
+        "x": "Capas administrativas, técnicas y físicas.",
+        "wrong": [
+          "Un solo cortafuegos perimetral fuerte",
+          "Cifrar los datos en todas partes como control principal — si los datos están cifrados en reposo y en tránsito, un solo control basta para detener cualquier ataque",
+          "Ocultar los sistemas para que los atacantes no puedan encontrarlos"
+        ]
+      },
+      "5a3abfa6-bdc1-4209-bbd2-1ba59b90ba63": {
+        "q": "¿Qué formato de examen usa el CISSP en inglés (2026)?",
+        "a": "CAT: de 100 a 150 preguntas en 3 horas, se aprueba con 700/1000",
+        "x": "CAT = prueba adaptativa computarizada (computerised adaptive testing).",
+        "wrong": [
+          "250 preguntas en 6 horas, el antiguo formato lineal",
+          "90 preguntas en 90 minutos, como una prueba corta de selección",
+          "Solo laboratorios prácticos, sin preguntas de opción múltiple"
+        ]
+      },
+      "727f0229-8d1e-44ad-b16a-2b87e3187240": {
+        "q": "¿Qué experiencia se requiere para la certificación CISSP completa?",
+        "a": "5 años de trabajo remunerado en 2 o más dominios",
+        "x": "Un título o una certificación aprobada puede eximir 1 año. En caso contrario, apruebas como Associate of ISC2.",
+        "wrong": [
+          "1 año en cualquier rol de TI, sin dominio requerido",
+          "Ninguna experiencia, si apruebas el examen",
+          "10 años en los ocho dominios"
+        ]
+      }
+    },
+    "puzzles": {
+      "331f229f-ef15-428f-af96-d064955922c2": {
+        "prompt": "Ordena los cánones del Código de Ética de ISC2 por prioridad.",
+        "x": "Cuando los cánones entran en conflicto, gana el superior. La sociedad va antes que tu empleador.",
+        "items": [
+          "Proteger la sociedad, el bien común y la infraestructura",
+          "Actuar con honor, honestidad, justicia, responsabilidad y legalidad",
+          "Prestar un servicio diligente y competente a los mandantes",
+          "Hacer avanzar y proteger la profesión"
+        ]
+      }
+    }
+  },
+  "cissp-d1": {
+    "title": "Dominio 1: Seguridad y gestión de riesgos (16 %)",
+    "summary": "Gobernanza, riesgos, legal, BCP y seguridad del personal.",
+    "cards": {
+      "415ce75b-cbf8-4ec1-adb1-ea4d1ff630bb": {
+        "q": "¿Análisis de riesgos cuantitativo o cualitativo?",
+        "a": "Valores monetarios (ALE) frente a calificaciones como alto, medio o bajo",
+        "x": "La mayoría de las organizaciones combinan ambos.",
+        "wrong": [
+          "Lo mismo, ambos describen el riesgo con palabras",
+          "El cualitativo usa dólares y cifras exactas",
+          "El cuantitativo usa solo opiniones, nunca números"
+        ]
+      },
+      "54d29910-cd5e-4b03-a062-0a99bf2d0660": {
+        "q": "¿Cuáles son los pasos del RMF del NIST (SP 800-37)?",
+        "a": "Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor",
+        "x": "La autorización es la decisión de la dirección de aceptar el riesgo residual.",
+        "wrong": [
+          "Identify, Protect, Detect, Respond, Recover",
+          "Plan, Do, Check, Act",
+          "Scan, Patch, Verify"
+        ]
+      },
+      "9299287f-0630-42a6-8575-9ca6d2721ac5": {
+        "q": "¿Qué es el riesgo residual?",
+        "a": "El riesgo que queda después de aplicar los controles",
+        "x": "Riesgo total − controles = residual; la dirección debe aceptarlo.",
+        "wrong": [
+          "El riesgo antes de aplicar cualquier control",
+          "El riesgo transferido, entregado a una aseguradora",
+          "El riesgo evitado por completo, nunca aceptado"
+        ]
+      },
+      "6af821a8-3008-4c1f-a35b-8d187c63238f": {
+        "q": "¿Cuál es el objetivo de un Plan de Continuidad del Negocio (Business Continuity Plan)?",
+        "a": "Mantener en funcionamiento las funciones críticas del negocio durante una interrupción",
+        "x": "El DRP es el subconjunto centrado en TI que restaura los sistemas.",
+        "wrong": [
+          "Restaurar los sistemas de TI tras una caída",
+          "Evitar que ocurra cualquier incidente",
+          "Castigar a los atacantes después de un incidente"
+        ]
+      },
+      "7e2d0465-d806-44d5-905d-5831d557c7d9": {
+        "q": "¿Qué es el MTD (tiempo máximo de inactividad tolerable)?",
+        "a": "La inactividad tolerable más larga antes de un daño inaceptable",
+        "x": "El RTO debe ser menor o igual que el MTD.",
+        "wrong": [
+          "El tiempo medio de reparación en todos los incidentes",
+          "El límite de pérdida de datos, medido en horas",
+          "La ventana nocturna de copias de seguridad para copiar datos a cinta"
+        ]
+      },
+      "19aced01-6ba5-42e9-948e-efd97cef2c69": {
+        "q": "¿Qué concepto legal protege un secreto comercial?",
+        "a": "Mantenerlo en secreto con protecciones razonables",
+        "x": "Sin registro; la protección dura mientras se mantenga en secreto.",
+        "wrong": [
+          "La solicitud de patente, que publica la idea a la vista de todos",
+          "El registro de derechos de autor ante la oficina gubernamental",
+          "La marca registrada — registrar el nombre o el logotipo para protegerlo"
+        ]
+      },
+      "66fc53d8-6d46-4d4c-91f7-0c1b605d6253": {
+        "q": "¿Cuánto dura generalmente una patente de utilidad en EE. UU.?",
+        "a": "20 años desde la solicitud",
+        "x": "Los derechos de autor duran la vida del autor + 70 años; las marcas pueden renovarse indefinidamente.",
+        "wrong": [
+          "70 años, como los derechos de autor tras la muerte",
+          "Mientras se paguen las tasas de la patente, indefinidamente",
+          "10 años desde la fecha de solicitud"
+        ]
+      },
+      "4f4c3c5f-53c5-4a7c-b58a-a044fab26cff": {
+        "q": "En un equipo de finanzas, una persona aprueba los pagos y otra distinta los emite. ¿Qué control es este?",
+        "a": "La separación de funciones — dividir las tareas críticas para que ninguna persona sola pueda completar un fraude",
+        "x": "Entonces se requiere colusión. La rotación de puestos y las vacaciones obligatorias ayudan a detectar el fraude.",
+        "wrong": [
+          "Dar derechos de administrador a todos desde su primer día",
+          "Rotar turnos solamente, sin dividir tareas",
+          "El privilegio mínimo — dar a cada usuario solo el acceso mínimo que necesita, lo que también impide que una persona complete sola un fraude"
+        ]
+      },
+      "543bf690-7a2f-41b9-a4ae-d626ab0fb891": {
+        "q": "¿Qué es un control de gestión de riesgos de la cadena de suministro (SCRM)?",
+        "a": "Evaluar y monitorear a los proveedores, incluidos sus propios proveedores, de forma continua",
+        "x": "Incluye SBOM, requisitos contractuales y cláusulas de derecho de auditoría.",
+        "wrong": [
+          "Bloquear permanentemente todo el acceso de red de los proveedores",
+          "Pagar tarde a los proveedores para conservar el efectivo más tiempo",
+          "Comprar la opción más barata sin verificar al proveedor"
+        ]
+      },
+      "17bdafb0-527f-499a-a524-2b9eb02df19c": {
+        "q": "¿Qué especifica la norma ISO/IEC 27001?",
+        "a": "Los requisitos para el sistema de gestión de seguridad de la información (ISMS) de una organización",
+        "x": "La ISO 27002 proporciona la guía de controles.",
+        "wrong": [
+          "Los algoritmos de cifrado y las matemáticas detrás de ellos",
+          "Los precios de la nube y cómo los proveedores cobran a los clientes",
+          "El cableado de red y cómo cablear una oficina"
+        ]
+      },
+      "37c37156-ed62-4ee7-bd09-0372f1ce218a": {
+        "q": "¿Qué es el modelado de amenazas con STRIDE?",
+        "a": "Spoofing, Tampering, Repudiation, Info disclosure, DoS, Elevation of privilege",
+        "x": "Un método de Microsoft para el análisis de amenazas en tiempo de diseño.",
+        "wrong": [
+          "Una fórmula de riesgo que multiplica la probabilidad por el impacto para producir una cifra en dólares",
+          "Un esquema de copias de seguridad para restaurar datos tras una falla",
+          "Una ley de cumplimiento que fija las multas por brechas"
+        ]
+      },
+      "0e70729f-f030-41ab-9281-c88371bcfbbd": {
+        "q": "¿Quién debe participar al revocar el acceso de un empleado que se va?",
+        "a": "RR. HH. y TI juntos, revocando el acceso en el momento de la notificación o antes",
+        "x": "Recoge los activos y desactiva las cuentas con prontitud.",
+        "wrong": [
+          "Solo el gerente, sin participación de TI",
+          "Solo el empleado, confiando en que cumpla",
+          "Nadie hasta una semana después, tras una entrega"
+        ]
+      }
+    },
+    "puzzles": {
+      "848ea0c8-1db9-4335-9680-f12098a8a63d": {
+        "prompt": "Ordena los pasos del Marco de Gestión de Riesgos (Risk Management Framework) del NIST.",
+        "x": "«People Can See I Am Always Monitoring». Authorize es la decisión ejecutiva de aceptar el riesgo residual.",
+        "items": [
+          "Prepare",
+          "Categorize",
+          "Select",
+          "Implement",
+          "Assess",
+          "Authorize",
+          "Monitor"
+        ]
+      },
+      "d3fa6912-2e71-42f5-b61e-c33687d737ca": {
+        "prompt": "Un riesgo tiene un ALE de 50 000 $. Un control lo reduce a 10 000 $ y cuesta 15 000 $ al año. ¿Cuál es el valor anual del control?",
+        "x": "(ALE antes − ALE después) − costo anual del control = (50 000 − 10 000) − 15 000 = 25 000 $. Es positivo, así que el control vale la pena."
+      }
+    }
+  },
+  "cissp-d1b": {
+    "title": "Dominio 1: GRC en profundidad (16 %)",
+    "summary": "BCP/DRP, tipos de controles, jerarquía de políticas y seguridad del personal.",
+    "cards": {
+      "4487b48f-c9b0-431f-86af-e2f90a99700e": {
+        "q": "¿BCP o DRP?",
+        "a": "El BCP mantiene el negocio en marcha; el DRP restaura los sistemas de TI",
+        "x": "El DRP es el subconjunto centrado en TI del esfuerzo más amplio de continuidad del negocio.",
+        "wrong": [
+          "El BCP y el DRP son el mismo plan",
+          "El BCP restaura los servidores; el DRP mantiene todo el negocio",
+          "El DRP es un documento legal presentado ante los reguladores"
+        ]
+      },
+      "31f7ee97-0b55-4f45-9ad9-4dbad1203655": {
+        "q": "¿Qué contiene un BCP?",
+        "a": "BIA, estrategias de recuperación, activación del plan, roles, comunicaciones y mantenimiento",
+        "x": "Es propiedad del negocio, no solo de TI.",
+        "wrong": [
+          "Reglas de cortafuegos, listas de puertos, direcciones bloqueadas y registros",
+          "Código fuente, repositorios, scripts de compilación, pruebas y documentación",
+          "Facturas de proveedores, contratos, condiciones de pago y recibos"
+        ]
+      },
+      "eda94c5f-f1d6-4309-9680-93c34d6b8fc1": {
+        "q": "¿Qué contiene un DRP?",
+        "a": "Procedimientos de recuperación de sistemas, objetivos RTO/RPO, pasos de copia y restauración, detalles del sitio alternativo",
+        "x": "Es común un DRP por sistema o sitio crítico.",
+        "wrong": [
+          "Planes de marketing, campañas, presupuestos de publicidad e imagen de marca",
+          "Procedimientos de contratación, entrevistas, incorporación y evaluaciones de prueba",
+          "Planos de oficina, distribución de escritorios y reservas de salas de reuniones"
+        ]
+      },
+      "0d7244cd-62c1-41d4-afd0-9abdeb0fc6c6": {
+        "q": "¿Qué identifica un Análisis de Impacto en el Negocio (BIA)?",
+        "a": "Funciones críticas, dependencias, MTD, RTO/RPO e impactos financieros y operativos",
+        "x": "El BIA impulsa las prioridades tanto del BCP como del DRP.",
+        "wrong": [
+          "Los proveedores de cortafuegos y qué marca comprar",
+          "Los salarios de los empleados, la nómina que el BIA debe proteger primero",
+          "Las licencias de software y cuántos puestos se compran"
+        ]
+      },
+      "9e35c60a-5942-4234-9721-a5364bb2cce9": {
+        "q": "Si las copias de seguridad se hacen cada 6 horas, ¿cuál es el RPO en el peor caso?",
+        "a": "6 horas — el RPO es la pérdida máxima tolerable de datos, y lo fija la frecuencia de las copias",
+        "x": "Acorta el intervalo de copias para reducir el RPO; el RTO trata de la velocidad de restauración, no de la pérdida de datos.",
+        "wrong": [
+          "0 horas — las copias eliminan por completo la pérdida de datos",
+          "6 horas es el RTO, no el RPO — el intervalo de copias fija la rapidez de restauración, mientras que el RPO lo fija el SLA",
+          "El RPO siempre es de 24 horas, sin importar la frecuencia de las copias"
+        ]
+      },
+      "da059852-c679-457d-affd-42131312ae1d": {
+        "q": "¿Qué es una prueba DR de revisión estructurada (tabletop)?",
+        "a": "El equipo recorre el plan paso a paso en discusión",
+        "x": "Barata, basada en discusión y buena para encontrar vacíos del plan.",
+        "wrong": [
+          "Una conmutación real al sitio de recuperación en producción",
+          "Una revisión del código de los scripts y procedimientos de recuperación",
+          "Una prueba de penetración contra la red y los servidores de producción"
+        ]
+      },
+      "d234a4e0-624d-4df9-986f-ab5979741e90": {
+        "q": "¿Qué es una prueba DR de simulación?",
+        "a": "El equipo practica la recuperación en un escenario simulado sin conmutar producción",
+        "x": "Más realista que una revisión estructurada, aún sin interrupciones.",
+        "wrong": [
+          "Apagar producción para una prueba real de conmutación completa",
+          "Una revisión de lista de verificación en papel, marcando casillas",
+          "Una prueba de phishing enviada por correo a todo el personal"
+        ]
+      },
+      "481363a2-f939-4d73-ae2b-c00e08144736": {
+        "q": "¿Qué es una prueba DR en paralelo?",
+        "a": "La recuperación funciona junto a producción, sin corte",
+        "x": "Cercana a lo real, pero necesita capacidad duplicada.",
+        "wrong": [
+          "Ejecutar dos cortafuegos lado a lado en su lugar",
+          "Una prueba de carga que golpea con fuerza los servidores de producción",
+          "Solo una restauración de copia de seguridad, sin sistemas en vivo"
+        ]
+      },
+      "0e9c12ee-ddd1-4b23-81da-f70562e15ebb": {
+        "q": "¿Controles preventivos, detectivos y correctivos?",
+        "a": "Evitan los incidentes antes de que ocurran; los detectan en curso; restauran después",
+        "x": "Una regla de cortafuegos previene; un IDS detecta; un antivirus que pone malware en cuarentena, o aplicar un parche a una falla explotada, corrige. (Restaurar desde una copia suele clasificarse como control de recuperación.)",
+        "wrong": [
+          "Todos detectan incidentes, solo difiere el momento entre ellos",
+          "El correctivo va primero, antes de la prevención o la detección",
+          "El preventivo repara el daño después de que ocurre el incidente"
+        ]
+      },
+      "6a6126ad-e9ae-489d-ac42-f9620f84b8b9": {
+        "q": "¿Control disuasorio o preventivo?",
+        "a": "El disuasorio desalienta el ataque; el preventivo lo bloquea",
+        "x": "Los disuasorios dependen de que el atacante decida no actuar.",
+        "wrong": [
+          "Un control disuasorio y uno preventivo son exactamente lo mismo",
+          "Los disuasorios bloquean el tráfico en el cortafuegos",
+          "Los preventivos solo advierten, nunca bloquean realmente"
+        ]
+      },
+      "8d2163ae-f736-4ba1-b6c0-fdbef5ee48b4": {
+        "q": "¿Qué son los controles de recuperación y compensatorios?",
+        "a": "El de recuperación restaura las operaciones; el compensatorio sustituye al principal cuando este no es viable",
+        "x": "Un control compensatorio debe proporcionar una protección equivalente.",
+        "wrong": [
+          "Dos nombres para los cortafuegos, nada más",
+          "Ambos evitan los incidentes antes de que puedan ocurrir",
+          "El de recuperación detecta el fraude una vez que el dinero desapareció"
+        ]
+      },
+      "c1890b9b-57fd-44f5-bf0c-c03c4127c650": {
+        "q": "¿Controles administrativos, técnicos y físicos?",
+        "a": "Políticas y capacitación; aplicados por sistemas como cortafuegos y cifrado; guardias, cerraduras, cámaras",
+        "x": "CISSP llama a esto categorías de controles; los tipos son preventivo/detectivo/correctivo.",
+        "wrong": [
+          "Lo mismo que los tipos de controles, solo con nombres nuevos",
+          "Solo importan los controles técnicos, el resto es papeleo",
+          "Físico significa software que se ejecuta en los servidores"
+        ]
+      },
+      "781de847-f7f9-4970-aab9-b05a8911c375": {
+        "q": "¿Política, estándar, procedimiento y directriz (guideline)?",
+        "a": "Política: intención obligatoria; estándar: detalles obligatorios; procedimiento: pasos; directriz: consejo opcional",
+        "x": "La política necesita la aprobación de la alta dirección.",
+        "wrong": [
+          "Todos son opcionales, ninguno obliga a nadie",
+          "Las directrices son obligatorias, exactamente igual que una política escrita, y igual de vinculantes",
+          "Los procedimientos son declaraciones de intención de alto nivel"
+        ]
+      },
+      "9b75a119-55c7-455a-a6fd-8164f5de39d6": {
+        "q": "Un empleado se ha negado a tomar vacaciones durante tres años mientras maneja solo todos los pagos. ¿Qué control antifraude se está evadiendo?",
+        "a": "Las vacaciones obligatorias — el fraude que necesita cobertura constante se desmorona cuando la persona está ausente y otra cubre sus funciones",
+        "x": "Un control detectivo clásico contra el fraude interno.",
+        "wrong": [
+          "La separación de funciones — dividir las tareas de pago entre dos personas para que ningún empleado solo pueda aprobar y emitir un pago",
+          "La rotación de puestos — mover al personal entre diferentes roles",
+          "El privilegio mínimo — dar a cada usuario solo el acceso que necesita"
+        ]
+      },
+      "f9a292d7-afdb-4324-8c3b-a8035513790e": {
+        "q": "¿Cuál es el beneficio de seguridad de la rotación de puestos?",
+        "a": "Reduce la oportunidad de fraude y los silos de conocimiento",
+        "x": "Se combina con la separación de funciones y las vacaciones obligatorias.",
+        "wrong": [
+          "Ascensos más rápidos, subiendo a la gente antes",
+          "Menores costos de capacitación, gastando menos en cursos",
+          "Semanas laborales más cortas con el mismo salario"
+        ]
+      }
+    }
+  },
+  "cissp-d2": {
+    "title": "Dominio 2: Seguridad de activos (10 %)",
+    "summary": "Clasificación, propiedad, retención y sanitización.",
+    "cards": {
+      "315b3710-d56d-4658-b178-5909d9e79555": {
+        "q": "¿Cuál es el primer paso en la seguridad de activos?",
+        "a": "Identificar e inventariar los activos",
+        "x": "No puedes proteger lo que no sabes que tienes.",
+        "wrong": [
+          "Cifrar todo antes de hacer cualquier otra cosa",
+          "Primero clasificar los datos en niveles de sensibilidad",
+          "Comprar DLP para impedir que los datos salgan de la red"
+        ]
+      },
+      "e25201e9-6c35-4a52-9626-35776212e3eb": {
+        "q": "¿Quién clasifica los datos?",
+        "a": "El propietario de los datos",
+        "x": "Los custodios implementan la protección que especifica el propietario.",
+        "wrong": [
+          "El custodio que cuida los sistemas",
+          "El usuario que trabaja con los datos a diario",
+          "El auditor que verifica el cumplimiento después"
+        ]
+      },
+      "80836249-1ec7-44f0-afda-23c90d1c51c7": {
+        "q": "¿Niveles de clasificación del gobierno de EE. UU., del más alto al más bajo?",
+        "a": "Top Secret, Secret, Confidential, más Unclassified al final",
+        "x": "Equivalentes comerciales: confidencial/propietario, privado, sensible, público.",
+        "wrong": [
+          "Secret, Top Secret, Confidential, en ese orden",
+          "Restricted, Private, Public, del más alto al más bajo",
+          "High, Medium, Low, las calificaciones de riesgo habituales"
+        ]
+      },
+      "ed5c3fc4-7cda-46b2-b056-a5ac5300fa68": {
+        "q": "¿Qué es la remanencia de datos?",
+        "a": "Los datos residuales que quedan en un medio tras la eliminación",
+        "x": "Por eso importa la sanitización.",
+        "wrong": [
+          "Las copias de seguridad guardadas para recuperación ante desastres",
+          "La clasificación de datos en niveles de sensibilidad para su manejo",
+          "Los datos en tránsito que se mueven por la red"
+        ]
+      },
+      "0f4f0827-09fa-4329-9505-588b7cc5e7be": {
+        "q": "¿Clear, Purge o Destroy?",
+        "a": "Sobrescribir para reutilizar dentro de la organización; métodos más fuertes fuera; destruir",
+        "x": "El NIST SP 800-88 define Clear, Purge, Destroy.",
+        "wrong": [
+          "Lo mismo, solo tres nombres para borrar discos",
+          "Destroy es lo más débil, apenas elimina nada",
+          "Clear es lo más fuerte, mejor que destruirlo"
+        ]
+      },
+      "5e246c79-d094-42c0-bb96-254e7da66bac": {
+        "q": "¿Funciona la desmagnetización en los SSD?",
+        "a": "No, los SSD no son magnéticos",
+        "x": "Usa borrado criptográfico, borrado seguro del fabricante o destrucción física.",
+        "wrong": [
+          "Sí, siempre, en todo tipo de disco",
+          "Solo en discos NVMe, nunca en SATA",
+          "Solo cuando está encendido y caliente"
+        ]
+      },
+      "a20b3627-4ae4-41a8-8aff-492438b0ef75": {
+        "q": "¿Para qué sirve una política de retención de datos?",
+        "a": "Conservar los datos solo el tiempo necesario",
+        "x": "La retención excesiva aumenta el impacto de una brecha y los costos de e-discovery.",
+        "wrong": [
+          "Conservar todo para siempre, por si acaso",
+          "Eliminar todos los datos de más de un año",
+          "Cifrar las copias de seguridad para que nadie pueda leerlas"
+        ]
+      },
+      "451dcaa4-9b43-4e6c-9044-e91f8c786cc9": {
+        "q": "¿Responsable o encargado del tratamiento (RGPD)?",
+        "a": "El responsable decide la finalidad; el encargado actúa para él",
+        "x": "Un proveedor de nube suele ser un encargado del tratamiento.",
+        "wrong": [
+          "El mismo rol, con deberes idénticos según el RGPD",
+          "El encargado decide la finalidad y cómo usarla",
+          "El responsable solo almacena datos, nunca decide nada"
+        ]
+      },
+      "3f607357-0a02-4966-b514-b9d5b5490327": {
+        "q": "¿Qué es delimitar el alcance (scoping) y adaptar (tailoring) una línea base?",
+        "a": "Seleccionar los controles pertinentes y luego ajustarlos",
+        "x": "Parte de una línea base estándar como el NIST SP 800-53.",
+        "wrong": [
+          "Comprar controles nuevos para reemplazar los viejos",
+          "Eliminar todos los controles y empezar de cero",
+          "Auditar los controles para verificar que aún funcionan"
+        ]
+      },
+      "9f381218-c734-462e-bf04-01da5aaafbb0": {
+        "q": "¿Qué es la seudonimización?",
+        "a": "Reemplazar los identificadores con seudónimos, de modo que los datos no puedan vincularse sin información adicional",
+        "x": "Siguen siendo datos personales según el RGPD; los datos anonimizados no lo son.",
+        "wrong": [
+          "Una anonimización completa que nunca puede revertirse",
+          "Cifrado con una clave pública que cualquiera puede usar",
+          "Eliminar los registros cuando ya no se necesitan"
+        ]
+      },
+      "9f168f83-18e7-490f-886c-c3e6e4780de8": {
+        "q": "¿Qué protege el DRM?",
+        "a": "El uso del contenido digital después de su distribución",
+        "x": "Controla la copia, la impresión y el reenvío.",
+        "wrong": [
+          "El cifrado de disco, que revuelve todo lo almacenado localmente",
+          "Los perímetros de red, cortafuegos alrededor de todo el parque",
+          "El acceso físico, cerraduras y guardias en las puertas"
+        ]
+      }
+    }
+  },
+  "cissp-d2b": {
+    "title": "Dominio 2: Seguridad de activos en profundidad (10 %)",
+    "summary": "Ciclo de vida de los datos, retenciones legales, DLP y controles de datos en la nube.",
+    "cards": {
+      "2f1ab5e8-0aa0-49ff-a340-af20275e3db3": {
+        "q": "¿Cuáles son las fases del ciclo de vida de los datos?",
+        "a": "Crear, almacenar, usar, compartir, archivar, destruir",
+        "x": "La protección debe seguir a los datos en cada fase, no solo en el almacenamiento.",
+        "wrong": [
+          "Comprar, vender, eliminar — el ciclo de vida comercial",
+          "Crear, cifrar, olvidar — bloquearlo y seguir adelante",
+          "Recopilar, analizar, publicar — reunir y compartir"
+        ]
+      },
+      "0bed6130-8ab1-48a5-9dce-aef9507ed9fe": {
+        "q": "¿Propietario, administrador (steward) y custodio de los datos?",
+        "a": "El propietario clasifica; el steward gestiona el manejo; el custodio mantiene los sistemas",
+        "x": "El propietario decide, el steward supervisa el manejo diario, el custodio opera.",
+        "wrong": [
+          "Los tres son en realidad el mismo trabajo — un rol con tres títulos distintos",
+          "El custodio clasifica los datos y pone todas las etiquetas",
+          "El steward es dueño de los servidores y de todo el almacenamiento"
+        ]
+      },
+      "4221cf32-8d14-4759-84ed-b02b7159df3d": {
+        "q": "¿Cómo difieren los requisitos de manejo según la clasificación?",
+        "a": "Las clases más altas necesitan marcado, cifrado y acceso estricto",
+        "x": "Las reglas de manejo deben estar escritas, enseñarse y aplicarse.",
+        "wrong": [
+          "Todos los datos se manejan igual, diga lo que diga su clasificación",
+          "Solo los datos públicos se cifran, nunca los sensibles",
+          "Las etiquetas de clasificación bastan sin reglas de manejo"
+        ]
+      },
+      "539c3c27-4b9c-43ea-8d2f-fa139259a3f9": {
+        "q": "¿Qué suele fijar un período de retención de datos?",
+        "a": "La ley más la necesidad del negocio, el más largo de los dos",
+        "x": "Documenta la justificación de cada período de retención.",
+        "wrong": [
+          "La preferencia de los empleados, lo que quiera el personal",
+          "La capacidad del disco, según el almacenamiento libre",
+          "El humor del auditor el día de su visita"
+        ]
+      },
+      "fc470915-fe5c-45e6-84f9-dc19bbbecebc": {
+        "q": "¿Qué es una retención legal (legal hold)?",
+        "a": "Suspender la destrucción para preservar los datos pertinentes",
+        "x": "Destruir datos bajo retención legal puede considerarse expoliación de pruebas.",
+        "wrong": [
+          "Una orden judicial de cifrar todo de una vez",
+          "Un calendario de copias de seguridad nocturnas",
+          "Una política de retención que dice cuánto tiempo guardar los datos de la empresa"
+        ]
+      },
+      "34bd3aa5-3f0c-4cd5-8824-7fc4bf2d5f36": {
+        "q": "¿Las copias de seguridad están sujetas a la retención y a las retenciones legales?",
+        "a": "Sí: las copias y los archivos deben seguir los calendarios de retención, y las retenciones legales se extienden a ellos",
+        "x": "Una retención legal que olvida las copias es una retención fallida.",
+        "wrong": [
+          "Las copias están exentas de toda regla de retención",
+          "Solo cuentan los datos en vivo, nunca las copias ni los archivos",
+          "Las retenciones legales se aplican solo al correo y al chat"
+        ]
+      },
+      "345d20f8-834b-42f5-8d3f-27b96bfdd7e6": {
+        "q": "¿Qué inspecciona el DLP de red?",
+        "a": "Los datos en movimiento en los puntos de salida",
+        "x": "Puede bloquear, poner en cuarentena o cifrar ante una violación de la política.",
+        "wrong": [
+          "El malware entrante que intenta entrar",
+          "El cifrado de disco, que revuelve los datos almacenados localmente",
+          "La fortaleza de las contraseñas, lo difícil que es adivinar los inicios de sesión"
+        ]
+      },
+      "ac17ad02-b8ab-4e2d-ac7a-7061dbae7f8c": {
+        "q": "¿Qué controla el DLP en el endpoint?",
+        "a": "Unidades USB, impresión, portapapeles y almacenamiento local en los dispositivos endpoint",
+        "x": "Detiene la vía de exfiltración por «sneakernet».",
+        "wrong": [
+          "El enrutamiento de red, que mueve paquetes entre redes de oficinas",
+          "La facturación de la nube, que calcula cuánto cuesta el uso",
+          "La temperatura de la CPU, lo caliente que está el procesador"
+        ]
+      },
+      "349eb15a-cc74-4c01-b022-9a22ae7d2753": {
+        "q": "¿Cómo se aplica el DLP a la nube y al SaaS?",
+        "a": "DLP nativo de la nube o un CASB que escanea subidas, enlaces para compartir y aplicaciones de colaboración",
+        "x": "Descubrir el shadow IT es una victoria común del CASB.",
+        "wrong": [
+          "No se puede hacer, la nube está fuera de alcance",
+          "Solo con herramientas locales, nunca de la nube",
+          "Bloqueando la nube por completo para todo el personal"
+        ]
+      },
+      "e0bca7cd-2698-4822-85eb-8a4efa1f022f": {
+        "q": "¿Qué acciones puede tomar el DLP ante una violación?",
+        "a": "Bloquear, poner en cuarentena, cifrar o alertar, según la política vigente",
+        "x": "Empieza en modo de monitoreo/alerta antes de imponer bloqueos.",
+        "wrong": [
+          "Solo eliminar el archivo, sin ninguna otra acción permitida",
+          "Solo enviar un correo al CEO y esperar respuesta",
+          "Nada hasta la auditoría, meses después como muy pronto"
+        ]
+      },
+      "8f3ad90f-c22a-4554-af3e-ca3d9a054f19": {
+        "q": "¿A quién pertenecen los datos almacenados en una aplicación SaaS?",
+        "a": "Al cliente, que es el propietario de los datos, no al proveedor",
+        "x": "Los contratos deberían decirlo explícitamente, con términos de devolución y eliminación.",
+        "wrong": [
+          "Al proveedor SaaS, ya que lo aloja todo",
+          "A quien más pague por la suscripción",
+          "A nadie — una vez subidos, no pertenecen a nadie"
+        ]
+      },
+      "919f7eae-cb14-46c4-b91a-4d886769bda4": {
+        "q": "¿Por qué la soberanía de datos obliga a las cargas reguladas a regiones específicas de la nube?",
+        "a": "Porque los datos se rigen por las leyes del país donde se almacenan, así que la región debe satisfacer el régimen legal aplicable",
+        "x": "Almacenar datos de la UE en una región de EE. UU. puede someterlos a la ley estadounidense.",
+        "wrong": [
+          "Porque los centros de datos de otras regiones son más lentos",
+          "Porque el cifrado es ilegal fuera del país de origen",
+          "Porque los proveedores de nube cobran extra por el tráfico transfronterizo, así que mantener los datos en una región es un control de costos y no un requisito legal"
+        ]
+      },
+      "a3dac9e7-eec2-4b2f-8bd4-7658d32a58f7": {
+        "q": "¿Residencia de datos o soberanía de datos?",
+        "a": "La residencia es dónde se almacenan los datos; la soberanía es qué leyes se aplican",
+        "x": "Puedes cumplir la residencia y aun así fallar en la soberanía.",
+        "wrong": [
+          "Lo mismo, ambas tratan de dónde viven los datos",
+          "La residencia trata de leyes, no de ubicación",
+          "La soberanía trata de discos y de dónde están"
+        ]
+      },
+      "ab9dd04b-bba9-419e-a9ca-048370cdd544": {
+        "q": "¿Qué controles protegen los datos en IaaS?",
+        "a": "Claves gestionadas por el cliente (BYOK), cifrado del almacenamiento y endpoints de red privados",
+        "x": "En IaaS eres dueño de las capas de datos y sistema operativo; el proveedor es dueño del hipervisor hacia abajo.",
+        "wrong": [
+          "El proveedor se encarga de todo, el cliente no hace nada",
+          "Solo cortafuegos, que bloquean el tráfico malo en el borde",
+          "Antivirus en las VM, que busca malware conocido"
+        ]
+      },
+      "93f195f3-8e74-4eed-bfea-528c2abbabcc": {
+        "q": "¿Qué hacen las herramientas de descubrimiento y clasificación de datos?",
+        "a": "Escanean automáticamente los almacenamientos para encontrar y etiquetar datos sensibles",
+        "x": "No puedes aplicar reglas de manejo a datos que no has encontrado.",
+        "wrong": [
+          "Eliminar archivos viejos para liberar espacio en disco",
+          "Comprimir bases de datos para ahorrar en almacenamiento",
+          "Monitorear la CPU para que los servidores funcionen bien"
+        ]
+      },
+      "04997909-f896-4d6b-9bdd-6c21b4d21b2c": {
+        "q": "Un gerente de ventas quiere enviar por correo una hoja de cálculo con registros de clientes a una agencia de marketing externa. Los datos nunca se han clasificado. ¿Qué debe hacer el gerente de seguridad PRIMERO?",
+        "a": "Pedir al propietario de los datos que clasifique los datos y decida si pueden compartirse",
+        "x": "La clasificación y la decisión de compartir pertenecen al propietario de los datos. El cifrado, el DLP y las etiquetas son controles que se aplican después de esa decisión, no sustitutos de ella.",
+        "wrong": [
+          "Cifrar la hoja de cálculo con una contraseña fuerte y dejar salir el correo",
+          "Bloquear el correo hasta que se desplieguen reglas DLP en toda la empresa",
+          "Hacer que el custodio de la base de datos lo etiquete como Confidencial y apruebe la transferencia"
+        ]
+      },
+      "79ae54ee-09a1-4c20-a1e0-f38f25e39e02": {
+        "q": "Unos SSD arrendados que contenían datos de salud regulados deben devolverse a la empresa de arrendamiento al final del contrato. ¿Qué enfoque de sanitización es el MÁS apropiado?",
+        "a": "Purgarlos con borrado criptográfico y verificar el resultado",
+        "x": "Los medios que salen del control de la organización necesitan Purge, no Clear (NIST SP 800-88). La desmagnetización no hace nada a la memoria flash, y formatear o eliminar particiones deja los datos recuperables.",
+        "wrong": [
+          "Desmagnetizar cada disco con un desmagnetizador fuerte antes de devolverlo",
+          "Formatear rápidamente los discos y reinstalar un sistema operativo limpio en ellos",
+          "Eliminar cada partición y sobrescribir la tabla de asignación de archivos del disco"
+        ]
+      },
+      "cb7a547d-7339-4b3f-8877-5648f827ae13": {
+        "q": "El calendario de retención elimina el correo de proyectos después de tres años. El asesor legal advierte de una demanda sobre un proyecto de hace cuatro años cuyo correo debe eliminarse la próxima semana. ¿Cuál es la MEJOR acción?",
+        "a": "Poner los registros pertinentes, incluidas las copias de seguridad, bajo retención legal",
+        "x": "Una retención legal prevalece sobre el calendario de retención. Destruir registros pertinentes una vez que el litigio es razonablemente anticipado puede considerarse expoliación de pruebas, y una retención que olvida las copias está incompleta.",
+        "wrong": [
+          "Seguir el calendario de retención aprobado, ya que la política fue validada",
+          "Eliminar los registros ahora, antes de que se notifique formalmente una retención a la empresa",
+          "Pedir a cada empleado que conserve cualquier correo que personalmente crea importante"
+        ]
+      },
+      "2fb81825-071f-4964-9db2-46fc6c92aee6": {
+        "q": "Un administrador de base de datos nota que una tabla de salarios es legible por cada empleado. ¿Quién debe decidir cuál es el acceso correcto a esa tabla?",
+        "a": "El propietario de los datos, como el director de RR. HH. responsable de los datos",
+        "x": "El propietario es responsable de los datos y decide quién puede acceder a ellos. El DBA es un custodio que implementa esa decisión; el CISO establece el programa de seguridad, no el acceso a cada conjunto de datos.",
+        "wrong": [
+          "El administrador de base de datos, que gestiona la base a diario",
+          "El CISO, responsable del programa de seguridad general",
+          "El equipo de mesa de ayuda, que procesa las solicitudes de acceso de la empresa"
+        ]
+      },
+      "d9ee78f3-1fea-4f66-b5f3-ef539db65c2c": {
+        "q": "Una empresa almacena los datos personales de sus clientes de la UE en un CRM en la nube. El proveedor del CRM sufre una brecha. Según el RGPD, ¿quién sigue siendo responsable de las finalidades y la base legal de ese tratamiento?",
+        "a": "La empresa, porque es el responsable del tratamiento",
+        "x": "El responsable decide por qué y cómo se tratan los datos personales y sigue siendo responsable ante los reguladores. El encargado tiene sus propios deberes, como notificar al responsable sin demora indebida, pero un contrato no puede transferir la responsabilidad del responsable.",
+        "wrong": [
+          "El proveedor del CRM, porque es quien tiene físicamente los datos",
+          "Solo el proveedor del CRM, porque el contrato le transfiere toda la responsabilidad",
+          "Nadie, porque la brecha ocurrió fuera de los sistemas de la empresa"
+        ]
+      },
+      "efc5890b-c0e5-4516-b6e2-76ef4bd6d1f5": {
+        "q": "Las bases de datos están cifradas en reposo y cada conexión usa TLS, pero los analistas exportan habitualmente resultados sensibles de consultas a sus propios portátiles. ¿Qué control cierra MEJOR esta brecha?",
+        "a": "DLP en el endpoint que bloquea copiar datos clasificados a almacenamiento no gestionado",
+        "x": "El cifrado en reposo y en tránsito ya cubre esos estados. La brecha son los datos en uso en el endpoint, donde se aplican el DLP de endpoint y las reglas de manejo.",
+        "wrong": [
+          "Suites de cifrado TLS más fuertes en los enlaces entre clientes y la base de datos",
+          "Cifrado completo de disco en los servidores de base de datos del centro de datos",
+          "Retención más larga de los registros de consultas de la base, guardados para revisión posterior"
+        ]
+      },
+      "1e9aeb9f-c916-4414-8bc2-a8eb3d06bb2f": {
+        "q": "Una pequeña empresa adopta la línea base moderada del NIST SP 800-53. Varios controles se aplican solo a mainframes, que la empresa no tiene. ¿Qué debe hacer con esos controles?",
+        "a": "Excluirlos del alcance (scoping) y documentar por qué no se aplican",
+        "x": "Delimitar el alcance elimina los controles que no se aplican al entorno; adaptar ajusta el resto. Ambos deben justificarse por escrito para que la línea base siga siendo defendible ante los auditores.",
+        "wrong": [
+          "Implementar cada control de todos modos, para que la línea base siga totalmente conforme",
+          "Abandonar la línea base y escribir un conjunto de controles a medida desde cero",
+          "Marcarlos como implementados, ya que no existe ningún mainframe que pueda fallarlos"
+        ]
+      },
+      "900c28c3-24ce-40b2-a687-aadaeac9bc39": {
+        "q": "Una empresa de la UE debe mantener los datos de clientes en la UE. Un proveedor SaaS ofrece alojamiento solo en la UE, pero sus ingenieros de soporte en otro país pueden ver los registros de clientes. ¿Cuál es la preocupación PRINCIPAL?",
+        "a": "El acceso remoto desde el extranjero puede contar como una transferencia transfronteriza",
+        "x": "Según el RGPD, hacer los datos accesibles desde un tercer país es una transferencia aunque los servidores permanezcan en la UE, así que necesita un mecanismo de transferencia lícito y garantías.",
+        "wrong": [
+          "La latencia de red para los usuarios de la UE cuando los ingenieros se conectan para solucionar problemas",
+          "Los ingenieros en el extranjero pueden no estar capacitados en las últimas funciones del producto",
+          "El centro de datos de la UE puede costar más que las otras regiones del proveedor"
+        ]
+      },
+      "816f5e71-f8f0-4c15-be69-486038334a03": {
+        "q": "Los atacantes entraron por un servidor de pruebas olvidado que nadie parcheó ni monitoreó. ¿Qué control lo habría evitado con MAYOR probabilidad?",
+        "a": "Un inventario de activos con un propietario responsable por activo",
+        "x": "No puedes parchear, monitorear ni retirar lo que no sabes que existe. El inventario y la propiedad vienen antes que cualquier otro control sobre el activo.",
+        "wrong": [
+          "Un cortafuegos de nueva generación más capaz en el perímetro de la red",
+          "Pruebas de penetración más frecuentes del entorno de producción",
+          "Una política de contraseñas más fuerte para todas las cuentas de usuario de la empresa"
+        ]
+      },
+      "f2e8d4d8-af8e-4ced-a2d7-0fb9fbef4f51": {
+        "q": "Un equipo de investigación necesita datos de pacientes que nunca puedan vincularse a individuos, para que queden fuera de la ley de protección de datos. ¿Qué técnica encaja?",
+        "a": "Anonimización irreversible, con evaluación del riesgo de reidentificación",
+        "x": "Los datos seudonimizados, cifrados o tokenizados pueden volver a vincularse por quien tenga la clave o la tabla, así que siguen siendo datos personales. Solo los datos debidamente anonimizados salen del ámbito del RGPD.",
+        "wrong": [
+          "Seudonimización, con las claves de revinculación almacenadas en un servidor separado",
+          "Cifrado del conjunto de datos, con la clave en manos del investigador principal",
+          "Tokenización mediante la misma bóveda que la empresa usa para números de tarjeta"
+        ]
+      },
+      "b4ea3d9c-9562-4c68-aff1-c754f40d3343": {
+        "q": "Informes impresos con datos confidenciales aparecen una y otra vez en la bandeja de una impresora compartida. El personal involucrado dice que no se dio cuenta de que los informes eran sensibles. ¿Qué control aborda la causa RAÍZ?",
+        "a": "Marcar las salidas clasificadas, respaldado por capacitación del personal en manejo",
+        "x": "El personal no sabía que los datos eran sensibles, así que la solución es hacer visible la clasificación en la salida y enseñar lo que exige cada etiqueta. Las medidas físicas solo tratan el síntoma.",
+        "wrong": [
+          "Mover la impresora a una sala cerrada a la que solo puedan entrar los gerentes",
+          "Desactivar la impresión para cada usuario de la organización permanentemente",
+          "Hacer que el personal de limpieza triture todo lo que quede en la bandeja cada noche"
+        ]
+      },
+      "02472f63-dca4-41a9-b252-8347133c5700": {
+        "q": "Una empresa conserva todos los datos de clientes indefinidamente por si algún día resultan útiles. ¿Qué riesgo aumenta MÁS esto?",
+        "a": "El impacto de una brecha y el costo del descubrimiento legal",
+        "x": "Los datos que se conservan pueden robarse y deben presentarse en un litigio. Conservar solo lo que la ley y el negocio necesitan limita ambas cosas.",
+        "wrong": [
+          "La probabilidad de perder datos en un desastre natural en el sitio principal",
+          "El tiempo que tarda el equipo de operaciones en parchear los servidores de base de datos",
+          "El número de llamadas a la mesa de ayuda por contraseñas de clientes olvidadas"
+        ]
+      },
+      "f2f5c7e0-73a1-40c8-9e3a-6c05180d9a3b": {
+        "q": "Un propietario de datos quiere la seguridad de que el propio proveedor de nube no puede leer los datos almacenados de la empresa. ¿Qué control la proporciona MEJOR?",
+        "a": "Cifrado con claves en manos del cliente, guardadas fuera del control del proveedor",
+        "x": "Si el proveedor gestiona las claves, puede descifrar los datos. Tener tú las claves (gestión externa de claves o hold-your-own-key) es lo que elimina la capacidad del proveedor de leerlos; los informes y contratos solo describen la intención.",
+        "wrong": [
+          "El cifrado en reposo predeterminado del proveedor, activado para cada bucket",
+          "Una cláusula en el acuerdo de servicio que promete que el personal nunca mirará los datos",
+          "Un informe SOC 2 Type II reciente sobre los controles de seguridad internos del proveedor"
+        ]
+      },
+      "1216597f-db8e-4783-90fb-5bec33a27973": {
+        "q": "Las cintas de copia de seguridad se envían fuera del sitio por mensajero cada semana. ¿Qué control protege MEJOR su confidencialidad si una cinta se pierde en tránsito?",
+        "a": "Cifrar las copias, manteniendo las claves separadas de las cintas",
+        "x": "Un mensajero con fianza, el seguimiento y los registros de cadena de custodia hacen la pérdida menos probable y más fácil de rastrear, pero solo el cifrado protege el contenido una vez que se pierde una cinta.",
+        "wrong": [
+          "Usar un servicio de mensajería con fianza y seguimiento en tiempo real de cada caja",
+          "Etiquetar cada cinta claramente como Confidencial antes de que salga del sitio",
+          "Llevar un registro firmado de cadena de custodia por cada cinta enviada"
+        ]
+      },
+      "45746bf6-1676-417e-816b-38a5b8aa422e": {
+        "q": "Un formulario de registro recopila la fecha de nacimiento completa de cada cliente, pero el negocio solo necesita confirmar que el cliente tiene 18 años o más. ¿Cuál es el MEJOR cambio?",
+        "a": "Recopilar solo una confirmación de que el cliente tiene 18 años o más",
+        "x": "Los datos que nunca se recopilan no pueden filtrarse. La minimización en el punto de recopilación supera proteger después un campo innecesario.",
+        "wrong": [
+          "Cifrar la columna de fecha de nacimiento en la base de datos de clientes",
+          "Aplicar hash a cada fecha de nacimiento antes de escribirla en el almacenamiento",
+          "Enmascarar la fecha de nacimiento en todas partes donde aparece en la interfaz"
+        ]
+      }
+    }
+  },
+  "cissp-d3": {
+    "title": "Dominio 3: Arquitectura e ingeniería de seguridad (13 %)",
+    "summary": "Modelos de seguridad, diseño seguro, criptografía y seguridad física.",
+    "cards": {
+      "2a7755d9-41f8-4129-b37b-c6c347b9ac9d": {
+        "q": "¿Qué objetivo aplica Bell-LaPadula?",
+        "a": "La confidencialidad: no leer hacia arriba, no escribir hacia abajo",
+        "x": "Modelo de clasificación militar.",
+        "wrong": [
+          "La integridad, mantener los datos exactos y completamente sin alterar",
+          "La disponibilidad, mantener los sistemas en servicio y accesibles",
+          "El no repudio, probar sin duda quién hizo qué"
+        ]
+      },
+      "5f36cdaf-9a1d-43b6-8df9-415a0b8a7685": {
+        "q": "¿Qué objetivo aplica Biba?",
+        "a": "La integridad: no leer hacia abajo, no escribir hacia arriba",
+        "x": "Lo inverso de Bell-LaPadula.",
+        "wrong": [
+          "La confidencialidad, mantener los secretos fuera de ojos no autorizados",
+          "La disponibilidad, mantener los datos accesibles cuando los usuarios los necesitan",
+          "La trazabilidad, vincular cada acción a una persona"
+        ]
+      },
+      "c8c1495e-9700-497b-93d7-705563a36111": {
+        "q": "¿Qué modelo evita los conflictos de interés?",
+        "a": "Brewer-Nash (muralla china)",
+        "x": "El acceso cambia dinámicamente según el acceso previo.",
+        "wrong": [
+          "Clark-Wilson, con sus transacciones bien formadas",
+          "Biba, con sus niveles y reglas de integridad",
+          "Take-Grant, con sus derechos take y grant"
+        ]
+      },
+      "50dba04d-0be4-44ee-b239-b5cd240543c0": {
+        "q": "Clark-Wilson aplica la integridad usando…",
+        "a": "Transacciones bien formadas y separación de funciones",
+        "x": "Los usuarios acceden a los datos solo a través de programas (la tripleta de acceso).",
+        "wrong": [
+          "Niveles de autorización, de Confidential a Top Secret",
+          "Murallas chinas entre equipos de clientes competidores",
+          "No leer hacia arriba, la regla de confidencialidad"
+        ]
+      },
+      "13237321-fac3-4696-8bb7-4d0cd3037cdd": {
+        "q": "¿Qué es una base de computación confiable (TCB)?",
+        "a": "Hardware, firmware y software que aplican la política",
+        "x": "El monitor de referencia media todo acceso y debe ser a prueba de manipulación.",
+        "wrong": [
+          "Un servidor de copias de seguridad con copias para recuperación",
+          "Un proveedor confiable que suministra el equipo",
+          "Una cadena de certificados que prueba la identidad paso a paso"
+        ]
+      },
+      "b4480308-245a-4659-aea2-d1207ba4eb78": {
+        "q": "¿Qué proporciona un TPM?",
+        "a": "Una raíz de confianza por hardware para claves y arranque",
+        "x": "Lo usa BitLocker para sellar las claves de disco.",
+        "wrong": [
+          "CPU más rápidas para cifrar y aplicar hash más rápido",
+          "Cifrado de red para el tráfico en tránsito en todas partes",
+          "Más RAM para ejecutar más máquinas virtuales a la vez"
+        ]
+      },
+      "ce7ec608-de2f-45c8-89b9-88484958f308": {
+        "q": "¿Qué son los Criterios Comunes (Common Criteria)?",
+        "a": "Un marco internacional para evaluar productos de seguridad, calificados EAL1-7",
+        "x": "Los perfiles de protección definen los requisitos.",
+        "wrong": [
+          "Una norma de nube para alojar servicios de forma segura en todo el mundo",
+          "Un algoritmo criptográfico para cifrar datos en reposo",
+          "Una ley de privacidad que toda empresa debe obedecer"
+        ]
+      },
+      "c08c3803-f7f9-47a9-8557-b07a8a10b1b1": {
+        "q": "¿Qué extinción de incendios es mejor para centros de datos?",
+        "a": "Agentes limpios (p. ej., FM-200) o rociadores de preacción",
+        "x": "La preacción llena las tuberías solo tras la detección, lo que reduce los daños accidentales por agua.",
+        "wrong": [
+          "Rociadores de tubería húmeda, siempre llenos de agua a presión",
+          "El halón, el gas antiguo ahora prohibido por dañar el ozono",
+          "Mangueras de agua, dirigidas por los bomberos a las llamas"
+        ]
+      },
+      "2d1aee54-6873-4400-955c-29ad01385b1c": {
+        "q": "¿Por qué el código criptográfico debe ejecutarse en tiempo constante, sin importar el valor del secreto?",
+        "a": "Para detener los ataques de canal lateral por tiempo — si el tiempo de ejecución varía con el secreto, un atacante puede extraerlo de mediciones de tiempo",
+        "x": "Spectre y Meltdown explotaban la ejecución especulativa de la CPU.",
+        "wrong": [
+          "Para detener el phishing, que engaña a los usuarios con correos falsos",
+          "Para detener la inyección SQL — el código de tiempo constante impide que las consultas a la base de datos filtren secretos por el tiempo que tarda cada consulta, ante un atacante que observa los tiempos de respuesta",
+          "Para detener la fuerza bruta, que adivina contraseñas una y otra vez"
+        ]
+      },
+      "b1b8b9cb-01c6-44f2-82bc-e90675c69b12": {
+        "q": "Principio de diseño seguro: «fallar de forma segura» (fail securely) significa…",
+        "a": "Ante una falla, el sistema vuelve por defecto a un estado seguro",
+        "x": "También: valores seguros por defecto, privilegio mínimo, confianza cero, privacidad por diseño.",
+        "wrong": [
+          "Fallar rápido, colapsar ante el primer error",
+          "Fallar abierto, dejar pasar a todos directamente por la puerta",
+          "Nunca fallar, funcionar perfectamente para siempre sin una falla"
+        ]
+      },
+      "70911ed5-1f97-48b4-86da-e65a80328bc2": {
+        "q": "¿Cuál es el compromiso entre longitud de clave y fortaleza de ECC frente a RSA?",
+        "a": "ECC ofrece igual fortaleza con claves mucho más cortas",
+        "x": "ECC de 256 bits ≈ RSA de 3072 bits.",
+        "wrong": [
+          "RSA siempre es más fuerte, sea cual sea el tamaño de clave",
+          "Los mismos tamaños de clave para exactamente la misma fortaleza",
+          "ECC necesita claves más largas que RSA para igualarlo"
+        ]
+      },
+      "393127f2-3726-458b-b3bc-a60e37010797": {
+        "q": "¿Qué usa un enfoque CPTED?",
+        "a": "El diseño ambiental para disuadir el crimen: iluminación, líneas de visión y paisajismo",
+        "x": "Crime Prevention Through Environmental Design.",
+        "wrong": [
+          "Solo cámaras, vigilando cada entrada todo el día",
+          "Solo guardias, patrullando el terreno toda la noche",
+          "Cifrado, revolviendo los datos para que nadie pueda leerlos"
+        ]
+      }
+    }
+  },
+  "cissp-d4": {
+    "title": "Dominio 4: Seguridad de comunicaciones y redes (13 %)",
+    "summary": "Arquitectura de red segura, protocolos y canales.",
+    "cards": {
+      "dcd303b3-4d29-4768-a032-aeb884312209": {
+        "q": "¿En qué capa OSI opera IPsec?",
+        "a": "Capa 3 (red)",
+        "x": "TLS suele ubicarse en las capas 4 a 6 según el modelo usado.",
+        "wrong": [
+          "Capa 2, la capa de enlace de datos",
+          "Capa 4, la capa de transporte",
+          "Capa 7, la capa de aplicación"
+        ]
+      },
+      "646ef448-1710-479e-a8ef-9d6c81a91fb9": {
+        "q": "¿IPsec AH o ESP?",
+        "a": "AH = solo integridad y autenticación; ESP añade también confidencialidad",
+        "x": "ESP es lo que usa la mayoría de las VPN.",
+        "wrong": [
+          "AH y ESP hacen exactamente el mismo trabajo",
+          "AH cifra todo el paquete para un secreto total",
+          "ESP no tiene integridad, el cifrado es todo lo que hace"
+        ]
+      },
+      "62b824c8-62f6-4d53-9ca1-9756c643aa02": {
+        "q": "Dos oficinas sucursales conectan sus puertas de enlace por Internet. ¿Qué modo IPsec usan y por qué no el modo transporte?",
+        "a": "El modo túnel — cifra todo el paquete, incluidos los encabezados, entre puertas de enlace; el modo transporte protege solo la carga útil y es para hosts finales",
+        "x": "Las VPN de sitio a sitio usan el modo túnel.",
+        "wrong": [
+          "El modo transporte — cifra todo el paquete entre las dos puertas de enlace, incluidos los encabezados, así que es la elección correcta para enlaces de sitio a sitio",
+          "El modo túnel — cifra solo los encabezados, dejando la carga útil en texto claro",
+          "Los modos transporte y túnel son idénticos, así que cualquiera funciona"
+        ]
+      },
+      "47820687-d487-4b17-a53d-499fcfad20f5": {
+        "q": "Un diseño de confianza cero aísla cada carga de trabajo con su propia política, de modo que comprometer un servidor no abre nada más. ¿Cómo se llama esto?",
+        "a": "Microsegmentación — políticas finas que aíslan cargas de trabajo individuales",
+        "x": "Un componente básico de la confianza cero, limita el movimiento lateral.",
+        "wrong": [
+          "Solo VLAN — separar el tráfico por puerto del conmutador, lo que aísla cada carga con su propia política igual que la microsegmentación",
+          "Una gran red plana, donde todo puede alcanzar todo",
+          "Una DMZ, una zona de amortiguación para servidores públicos"
+        ]
+      },
+      "0daab239-1a23-4c51-b9c7-f932a76803f5": {
+        "q": "¿Qué requiere EAP-TLS?",
+        "a": "Certificados tanto en el cliente como en el servidor",
+        "x": "El método 802.1X común más fuerte. PEAP necesita solo un certificado de servidor.",
+        "wrong": [
+          "Solo una contraseña compartida, una contraseña para todos los usuarios",
+          "Sin certificados, solo nombres de usuario y contraseñas",
+          "Solo un certificado de servidor, el cliente no necesita nada"
+        ]
+      },
+      "d6c9842d-c4c6-4f0e-be80-0c8c60c70918": {
+        "q": "¿Qué es la red convergente (p. ej., FCoE, iSCSI, VoIP)?",
+        "a": "Almacenamiento, voz y otro tráfico sobre IP/Ethernet",
+        "x": "Conveniente, pero amplía la superficie de ataque de esos servicios.",
+        "wrong": [
+          "Usar dos ISP para que uno pueda tomar el relevo del otro",
+          "Fusionar las VLAN en un gran dominio de difusión",
+          "Malla inalámbrica, puntos de acceso que se relevan entre sí"
+        ]
+      },
+      "fbc0bc7c-c528-41f2-825f-eaccf7bc98a1": {
+        "q": "¿Cuál es el beneficio de seguridad de un CDN?",
+        "a": "Absorbe DDoS y protege los servidores de origen",
+        "x": "A menudo se combina con un WAF en el borde.",
+        "wrong": [
+          "Cifra las bases de datos almacenadas en los servidores",
+          "Reemplaza el IAM para todos los inicios de sesión de usuarios",
+          "Impide que los correos de phishing lleguen a la bandeja de entrada"
+        ]
+      },
+      "df6f041f-5505-480d-af05-a0209742c417": {
+        "q": "¿Qué protocolo asegura las respuestas DNS con firmas?",
+        "a": "DNSSEC",
+        "x": "Proporciona integridad y autenticidad, no confidencialidad. DoH/DoT añaden cifrado.",
+        "wrong": [
+          "DoH",
+          "SPF",
+          "LDAPS"
+        ]
+      },
+      "08b57fde-6be6-4820-ba6f-891478e167f2": {
+        "q": "¿Cuál es el rol de un host bastión/de salto?",
+        "a": "Un único punto de entrada endurecido y monitoreado",
+        "x": "Cada vez más reemplazado por intermediarios ZTNA.",
+        "wrong": [
+          "Un balanceador de carga que reparte el tráfico entre servidores",
+          "Un servidor DNS que resuelve nombres a direcciones",
+          "Un host de respaldo en espera para conmutación por error"
+        ]
+      },
+      "138b9303-1aaa-4346-a299-1662a08a6bf9": {
+        "q": "¿Qué limita principalmente la segmentación de red?",
+        "a": "El radio de impacto y el movimiento lateral",
+        "x": "También es una técnica de reducción del alcance de PCI DSS.",
+        "wrong": [
+          "El ancho de banda, cuántos datos transportan los enlaces",
+          "La latencia, cuánto tardan los paquetes en llegar",
+          "Los costos de licencia del equipo de red"
+        ]
+      },
+      "84c078e6-09cd-46e8-ae14-cb2958d4f707": {
+        "q": "¿Qué reemplaza ZTNA?",
+        "a": "El acceso VPN amplio da paso a un acceso por aplicación, consciente de la identidad",
+        "x": "Zero Trust Network Access; los usuarios nunca llegan «a la red».",
+        "wrong": [
+          "Los cortafuegos por completo, eliminando de una vez todo control de red",
+          "El MFA, el factor extra verificado al iniciar sesión",
+          "El DNS, el servicio que resuelve nombres a direcciones"
+        ]
+      },
+      "5d0d98d3-0b4e-414c-83dd-c166f1c00467": {
+        "q": "¿Cuál es un riesgo clave de los dispositivos IoT en redes corporativas?",
+        "a": "Dispositivos débiles, rara vez parcheados, que se convierten en puntos de pivote",
+        "x": "Ponlos en segmentos aislados con salida estricta.",
+        "wrong": [
+          "Usan demasiada electricidad para el edificio",
+          "Son demasiado rápidos para los conmutadores de red",
+          "Necesitan direcciones IPv6 para comunicarse"
+        ]
+      }
+    }
+  },
+  "cissp-d5": {
+    "title": "Dominio 5: Gestión de identidades y accesos (13 %)",
+    "summary": "Identificación, autenticación, autorización y ciclo de vida.",
+    "cards": {
+      "d0b6fc96-dc0f-4193-b925-ba02c396daef": {
+        "q": "¿Cuál es el orden de los pasos del control de acceso?",
+        "a": "Identificación, autenticación, autorización, trazabilidad",
+        "x": "Reclamar una identidad, probarla, obtener permisos, quedar registrado.",
+        "wrong": [
+          "La autorización primero, luego la identificación, luego la autenticación",
+          "Autenticación, identificación, registro, en ese orden",
+          "La auditoría primero, antes de identificar a nadie"
+        ]
+      },
+      "e527b0ef-bb95-41b1-b635-180f86ab9248": {
+        "q": "El error biométrico de tipo I es…",
+        "a": "Un falso rechazo (un usuario válido denegado)",
+        "x": "El tipo II es la falsa aceptación, la falla de seguridad más grave.",
+        "wrong": [
+          "Una falsa aceptación, que deja entrar directamente a un impostor",
+          "El error de cruce, donde las dos tasas se encuentran",
+          "Una falla de registro, incapaz de registrar a un usuario"
+        ]
+      },
+      "f1616684-34a1-4337-87f3-42734ff3a33a": {
+        "q": "¿Qué es la tasa de error de cruce (CER)?",
+        "a": "El punto donde las tasas de falso rechazo y falsa aceptación son iguales",
+        "x": "CER más bajo = sistema biométrico más preciso.",
+        "wrong": [
+          "La tasa de error máxima que el sistema alcanza en la práctica",
+          "El tiempo de registro, cuánto tarda inscribir a un usuario",
+          "La tasa de rendimiento, cuántos usuarios pasan por hora"
+        ]
+      },
+      "9f828fec-982e-4b02-85a6-67d04cfe67fa": {
+        "q": "¿Cuál es el tercero de confianza de Kerberos?",
+        "a": "El KDC (Key Distribution Center)",
+        "x": "Incluye el servicio de autenticación y el servicio de concesión de tickets.",
+        "wrong": [
+          "La CA, que emite certificados a todos",
+          "El servidor RADIUS, que verifica los inicios de sesión de red",
+          "El cliente, que pide su propio ticket"
+        ]
+      },
+      "ea98d4d4-2998-4ba0-ada1-06dd1e237de6": {
+        "q": "¿Principal debilidad de Kerberos?",
+        "a": "El KDC es un punto único de falla",
+        "x": "Un desfase de reloj de más de 5 minutos (por defecto) rompe la autenticación.",
+        "wrong": [
+          "Usa contraseñas en texto claro enviadas por la red",
+          "No tiene tickets, solo nombres de usuario y contraseñas",
+          "No puede usar cifrado AES"
+        ]
+      },
+      "86b2b3ba-5e06-40c3-9d22-2bea66788ad0": {
+        "q": "¿Qué es la identidad federada?",
+        "a": "Confiar en identidades emitidas por el IdP de otra organización",
+        "x": "SAML, OIDC y WS-Federation la implementan.",
+        "wrong": [
+          "Una contraseña compartida usada por todos en la empresa",
+          "Una cuenta local creada solo en este sistema",
+          "Una VPN, que tuneliza el tráfico a la oficina"
+        ]
+      },
+      "267ae998-8f93-48ce-bb87-24f41e5b2633": {
+        "q": "¿Qué es el acceso justo a tiempo (JIT)?",
+        "a": "Derechos elevados solo cuando se necesitan, brevemente",
+        "x": "Elimina el privilegio permanente.",
+        "wrong": [
+          "Inicios de sesión más rápidos, saltando el paso de la contraseña",
+          "Derechos de administrador permanentes, concedidos el primer día",
+          "Creación automática de cuentas para cada nuevo empleado"
+        ]
+      },
+      "1f7bdb05-809e-4cc0-889e-b862c51ebd1a": {
+        "q": "¿Por qué realizar revisiones periódicas de acceso?",
+        "a": "Eliminar la acumulación de privilegios y las cuentas huérfanas",
+        "x": "Los gerentes recertifican el acceso de su equipo.",
+        "wrong": [
+          "Para restablecer contraseñas, todas de una vez cada mes",
+          "Para cumplir las reglas y normas DNS",
+          "Para añadir usuarios lo más rápido posible"
+        ]
+      },
+      "3d6e0895-9584-4633-9c34-35b09feb0657": {
+        "q": "¿Qué aconseja el NIST SP 800-63B sobre contraseñas?",
+        "a": "Favorecer la longitud, filtrar listas filtradas, sin rotación forzada",
+        "x": "Cambia las contraseñas solo ante evidencia de compromiso.",
+        "wrong": [
+          "Forzar la rotación cada 30 días",
+          "Exigir siempre caracteres especiales, en todas las contraseñas",
+          "Máximo 8 caracteres, nunca se permiten contraseñas más largas"
+        ]
+      },
+      "f1a2efb2-ec5a-421c-9a94-cef422ee221e": {
+        "q": "¿Cuál es el control clave de la gestión de sesiones?",
+        "a": "Tiempos de espera, tokens seguros y reautenticación para acciones sensibles",
+        "x": "Invalida las sesiones al cerrar sesión y al cambiar la contraseña.",
+        "wrong": [
+          "Sesiones más largas que nunca expiran",
+          "Sesiones compartidas usadas por todo el equipo, con un solo inicio de sesión para todos",
+          "Identificadores de sesión en URL incrustados en enlaces"
+        ]
+      },
+      "4d3ad850-727e-4900-a5a3-9355c4bea057": {
+        "q": "¿Qué es una política de acceso condicional / basado en riesgo?",
+        "a": "Ajustar los requisitos según el dispositivo, la ubicación y el riesgo",
+        "x": "P. ej., exigir MFA desde dispositivos desconocidos, bloquear viajes imposibles.",
+        "wrong": [
+          "Las mismas reglas para todos los usuarios, sea cual sea el contexto o el riesgo",
+          "Una verificación de contraseña con una política de bloqueo fija",
+          "Bloquear todo el acceso remoto, para cada usuario"
+        ]
+      },
+      "71a74866-0990-4d1f-8e54-227b0494ef96": {
+        "q": "Un empleado pasó de Finanzas a Ventas hace seis meses y aún puede aprobar pagos en el sistema financiero. ¿Qué parte del ciclo de vida de identidad falló?",
+        "a": "El proceso de traslado (mover), que debe retirar los derechos antiguos ante un cambio de rol",
+        "x": "Cuando las personas cambian de rol, el acceso del rol antiguo debe retirarse, no solo añadirse el nuevo. Sin eso, se acumula el privilegio; las revisiones periódicas de acceso son la red de seguridad que lo atrapa.",
+        "wrong": [
+          "El proceso de salida (leaver), que maneja al personal que deja la empresa",
+          "La verificación de identidad, que verifica la identidad de una persona al contratarla",
+          "La política de contraseñas, que fija la complejidad de las contraseñas de usuario"
+        ]
+      },
+      "5473aeac-3701-49b5-b7d2-ffa5640fbc83": {
+        "q": "Un administrador de sistemas va a ser despedido por mala conducta. ¿Cuándo debe retirarse su acceso?",
+        "a": "Cuando se comunica el despido, o justo antes",
+        "x": "Un despido hostil es el momento de mayor riesgo: un interno privilegiado al que acaban de informarle podría hacer un daño serio. Coordina RR. HH. y TI para que el acceso termine cuando empieza la conversación.",
+        "wrong": [
+          "Al final del último día laboral programado del administrador",
+          "Una vez que RR. HH. haya completado todo el papeleo de salida",
+          "Dentro de la ventana estándar de desaprovisionamiento de 24 horas"
+        ]
+      },
+      "5d4616c7-467b-4780-99ac-1710d258dfd9": {
+        "q": "Los empleados deben iniciar sesión en una nueva aplicación SaaS con sus credenciales corporativas, y el proveedor nunca debe almacenar sus contraseñas. ¿Cuál es el MEJOR enfoque?",
+        "a": "Federar mediante SAML u OIDC, con el IdP corporativo como proveedor de identidad",
+        "x": "Con la federación, el usuario se autentica ante el proveedor de identidad de la empresa, y la aplicación SaaS recibe una aserción o token firmado en lugar de la contraseña.",
+        "wrong": [
+          "Sincronizar los hash de contraseñas corporativas en el directorio del proveedor SaaS",
+          "Crear cuentas SaaS locales que reutilicen la contraseña corporativa de cada empleado",
+          "Compartir una sola cuenta de servicio a través de la bóveda de contraseñas de la empresa"
+        ]
+      },
+      "8201b24a-dedd-4030-b20a-f0dfbe88dc1b": {
+        "q": "Una aplicación SaaS acepta aserciones SAML del proveedor de identidad de un cliente. ¿Qué DEBE verificar la aplicación antes de confiar en una aserción?",
+        "a": "La firma del IdP, la audiencia y la ventana de tiempo",
+        "x": "Una aserción sin firmar o sin verificar puede falsificarse o repetirse. El proveedor de servicio valida la firma contra el certificado del IdP, que la aserción está destinada a él y que está dentro de su ventana de tiempo.",
+        "wrong": [
+          "Que el navegador del usuario la envió por una conexión HTTPS",
+          "Que el dominio del correo del usuario coincide con el de la empresa",
+          "Que la aserción llegó dentro de un segundo del inicio de sesión"
+        ]
+      },
+      "25ea836b-6ba9-4de5-bef1-f3884cb34495": {
+        "q": "Los atacantes están pescando con phishing los códigos MFA de un solo uso de los empleados y retransmitiéndolos en tiempo real. ¿Qué autenticador resiste MEJOR este ataque?",
+        "a": "Llaves de seguridad FIDO2 o llaves de acceso (passkeys) vinculadas al sitio real",
+        "x": "Los autenticadores FIDO2 firman un desafío ligado al origen del sitio genuino, así que un sitio de phishing parecido no obtiene nada que pueda repetir. Cualquier código que un usuario pueda leer y teclear puede retransmitirse.",
+        "wrong": [
+          "Códigos de un solo uso por SMS enviados al teléfono registrado de cada empleado",
+          "Códigos de seis dígitos de una aplicación autenticadora basada en tiempo (TOTP)",
+          "Enlaces de inicio de sesión de un solo uso enviados al correo del empleado"
+        ]
+      },
+      "945940ff-0afa-4200-9972-313ce930b5b5": {
+        "q": "Un hospital quiere que el acceso a los registros de pacientes dependa del rol del usuario, de si está tratando a ese paciente, de la hora del día y de dónde trabaja. ¿Qué modelo de control de acceso encaja MEJOR?",
+        "a": "Control de acceso basado en atributos (ABAC)",
+        "x": "ABAC evalúa políticas sobre atributos del sujeto, el recurso, la acción y el entorno, que es exactamente esta combinación. Los roles estáticos solos no pueden expresar «tratando a este paciente ahora».",
+        "wrong": [
+          "Control de acceso discrecional (DAC)",
+          "Control de acceso basado en roles con roles fijos",
+          "Control de acceso obligatorio (MAC) con etiquetas"
+        ]
+      },
+      "950a7730-1986-4550-bd44-a56802564892": {
+        "q": "En un sistema de defensa, los usuarios no pueden cambiar los permisos de nada de lo que crean, y el acceso depende solo de su autorización y de la etiqueta de clasificación de los datos. ¿Qué modelo se usa?",
+        "a": "Control de acceso obligatorio (MAC)",
+        "x": "En MAC el sistema aplica el acceso comparando autorizaciones con etiquetas, y los usuarios, incluso los propietarios, no pueden conceder acceso por sí mismos.",
+        "wrong": [
+          "Control de acceso discrecional (DAC)",
+          "Control de acceso basado en reglas en un cortafuegos",
+          "Control de acceso basado en atributos (ABAC)"
+        ]
+      },
+      "81a9f3fb-9dd5-42d9-8bfd-c90fab2c249c": {
+        "q": "En un recurso compartido de archivos, el creador de cada archivo decide quién más puede abrirlo. ¿Cuál es el riesgo PRINCIPAL de este arreglo?",
+        "a": "Los propietarios pueden compartir de más sin supervisión central",
+        "x": "Esto es control de acceso discrecional. Es flexible, pero el acceso se extiende a discreción de cada propietario, y el malware que se ejecuta como el usuario hereda el mismo poder.",
+        "wrong": [
+          "Los usuarios no pueden compartir archivos con colegas que los necesitan",
+          "Cada decisión de acceso debe aprobarla un equipo central",
+          "Las etiquetas de archivos debe asignarlas un administrador de seguridad"
+        ]
+      },
+      "ecf91130-f110-4011-b7ec-9f84f65bc0d6": {
+        "q": "Seis administradores comparten una contraseña root para los servidores de producción. ¿Cuál es la MEJOR mejora?",
+        "a": "Gestión de acceso privilegiado (PAM) con cuentas nominales individuales",
+        "x": "Una credencial compartida destruye la trazabilidad: nadie puede decir qué administrador hizo qué. PAM da a cada persona su propio acceso, con extracción, rotación y sesiones grabadas.",
+        "wrong": [
+          "Rotar la contraseña root compartida cada mes y decírsela a todos",
+          "Escribir la contraseña root y guardarla en la caja fuerte de la oficina",
+          "Permitir que la cuenta root compartida inicie sesión solo en horario laboral"
+        ]
+      },
+      "0a6d6c65-eb88-4e29-900a-99becf2ca985": {
+        "q": "Una auditoría encuentra 40 cuentas activas de contratistas cuyos contratos terminaron hace meses. ¿Cuál es la corrección a largo plazo MÁS eficaz?",
+        "a": "Desaprovisionamiento automático desde las fechas de fin de contrato, más recertificación",
+        "x": "Desactivar las 40 cuentas corrige solo el hallazgo de hoy. Vincular el ciclo de vida de las cuentas a una fuente autorizada de fechas de fin de contrato, con los gerentes recertificando el acceso, evita que se repita.",
+        "wrong": [
+          "Desactivar las 40 cuentas a mano y cerrar el hallazgo de auditoría",
+          "Acortar el período de expiración de contraseñas para todas las cuentas de contratistas",
+          "Exigir autenticación multifactor en cada cuenta de contratista"
+        ]
+      },
+      "04493161-7f62-485c-8a9c-b0ba260cd9cf": {
+        "q": "Después de que el reloj de un host de virtualización se desvió diez minutos, los usuarios de los controladores de dominio que ejecuta de repente no pueden autenticarse con Kerberos. ¿Cuál es la causa MÁS probable?",
+        "a": "El desfase de reloj supera la tolerancia de Kerberos, cinco minutos por defecto",
+        "x": "Los tickets Kerberos llevan marcas de tiempo para evitar la repetición, así que los clientes y el KDC deben coincidir en la hora. Sincroniza los relojes con una fuente de tiempo confiable mediante NTP.",
+        "wrong": [
+          "Los tickets de concesión de tickets han alcanzado su edad máxima de renovación",
+          "Las contraseñas de los usuarios expiraron en el mismo momento en que el reloj se desvió",
+          "Los controladores de dominio perdieron sus certificados TLS cuando cambió la hora"
+        ]
+      },
+      "4986bb08-bf8a-4ed1-8a0c-b9076b35e86d": {
+        "q": "Una empresa contrata personal totalmente remoto y debe emitirle credenciales para sistemas sensibles. ¿Qué paso de verificación de identidad es el MÁS fuerte?",
+        "a": "Verificar una identificación oficial de forma autorizada, con una comprobación en vivo supervisada",
+        "x": "La verificación fuerte comprueba que la evidencia es genuina y que la persona que la presenta es su propietaria (como en el NIST SP 800-63A en IAL2 o superior). Las copias escaneadas enviadas por correo y los perfiles sociales no prueban ninguna de las dos cosas.",
+        "wrong": [
+          "Pedir a cada nuevo empleado que envíe por correo una copia escaneada de su pasaporte a RR. HH.",
+          "Enviar la primera contraseña al correo personal de la solicitud",
+          "Confirmar la identidad del empleado desde sus perfiles públicos en redes sociales"
+        ]
+      },
+      "15d0ade1-91e6-43ec-8a6c-296f05555e1a": {
+        "q": "A la cuenta de servicio de una aplicación se le dieron derechos de administrador de dominio «para evitar errores de permisos». ¿Qué debe exigir el gerente de seguridad?",
+        "a": "Solo los derechos que necesita, en una cuenta gestionada con rotación automática",
+        "x": "Una cuenta de servicio comprometida hereda cada derecho que tiene. Concede solo lo que la aplicación necesita y usa una cuenta de servicio gestionada para que la credencial rote sin que un humano la conozca.",
+        "wrong": [
+          "Mantener los derechos de administrador de dominio pero darle una contraseña más larga y fuerte",
+          "Mantener los derechos de administrador de dominio pero permitir el inicio de sesión solo desde ese servidor",
+          "Mantener los derechos de administrador de dominio y revisar sus registros de actividad una vez al año"
+        ]
+      },
+      "0405392d-c132-4b69-b265-26288373fb9e": {
+        "q": "Los clientes usan un sitio de banca en línea en quioscos públicos compartidos, y las sesiones quedan abiertas después de que se van. ¿Qué control reduce MEJOR el riesgo?",
+        "a": "Tiempos de espera de sesión más reautenticación para transferencias",
+        "x": "Los tiempos de espera cortos limitan cuánto puede reutilizarse una sesión abandonada, y la reautenticación protege las acciones que más importan incluso dentro de una sesión activa.",
+        "wrong": [
+          "Contraseñas más largas y complejas exigidas para cada cliente",
+          "Un desafío CAPTCHA mostrado en la página de inicio de sesión del banco",
+          "Cifrar la cookie de sesión con un algoritmo más fuerte"
+        ]
+      },
+      "c8ad0afb-be1a-4257-b02d-c136a8ad79ea": {
+        "q": "Los atacantes están bloqueando deliberadamente a cada usuario enviando contraseñas incorrectas contra todos los nombres de usuario. ¿Cuál es la MEJOR manera de mantener la protección contra fuerza bruta sin permitir esto?",
+        "a": "Retardos progresivos y comprobaciones de riesgo, no bloqueos duros",
+        "x": "Los bloqueos duros convierten la defensa en una herramienta de denegación de servicio. La limitación de velocidad, la reputación de IP y dispositivo, y los desafíos reforzados ralentizan la adivinación sin permitir que un atacante bloquee a todos.",
+        "wrong": [
+          "Desactivar por completo el bloqueo de cuentas y la limitación de inicios fallidos",
+          "Bloquear cada cuenta permanentemente tras tres intentos fallidos",
+          "Obligar a cada usuario a cambiar su contraseña una vez por semana"
+        ]
+      }
+    }
+  },
+  "cissp-d6": {
+    "title": "Dominio 6: Evaluación y pruebas de seguridad (12 %)",
+    "summary": "Auditorías, evaluación de vulnerabilidades, pruebas de penetración y métricas.",
+    "cards": {
+      "4cc8961e-9b06-4607-8b8c-a585c6962d52": {
+        "q": "¿Evaluación de vulnerabilidades o prueba de penetración?",
+        "a": "Encontrar y clasificar debilidades o explotarlas activamente",
+        "x": "Las pruebas de penetración prueban el impacto; ambas necesitan autorización.",
+        "wrong": [
+          "La evaluación y la prueba de penetración son el mismo ejercicio",
+          "La prueba de penetración es pasiva, solo lee e informa",
+          "Las evaluaciones explotan cada debilidad que encuentran"
+        ]
+      },
+      "9ff5df06-d447-4194-a087-29e4cc2a1f1d": {
+        "q": "¿Auditoría de primera, segunda o tercera parte?",
+        "a": "Auditoría interna por personal propio; auditoría del cliente; auditoría de una firma independiente",
+        "x": "Las auditorías de primera parte son internas; las de segunda parte son externas pero de una parte interesada; las de tercera parte son independientes y tienen el mayor peso.",
+        "wrong": [
+          "Las auditorías de primera, segunda y tercera parte son idénticas",
+          "La de tercera parte es interna, hecha por el personal de la empresa",
+          "Segunda parte significa solo en sitio, nunca a distancia"
+        ]
+      },
+      "901a148a-ed4e-438c-9426-508a70b17032": {
+        "q": "¿SOC 1, SOC 2 o SOC 3?",
+        "a": "Controles financieros o controles de seguridad/confianza (detallados) o resumen público",
+        "x": "SOC 2 cubre los Trust Services Criteria.",
+        "wrong": [
+          "Tres niveles de gravedad — riesgo bajo, medio y alto — aplicados a cada hallazgo",
+          "Tres niveles de SIEM: básico, estándar y premium",
+          "SOC 1, 2 y 3 son el mismo informe"
+        ]
+      },
+      "9ecd31cb-ba9e-4114-b28a-de3cff5d4cc2": {
+        "q": "¿Qué es el monitoreo de transacciones sintéticas?",
+        "a": "Actividad de usuario simulada y programada que prueba la disponibilidad",
+        "x": "El monitoreo de usuarios reales (RUM) observa a usuarios de verdad.",
+        "wrong": [
+          "Entradas falsas de registro escritas para confundir a los analistas del SIEM",
+          "Una prueba de penetración contra los sistemas de producción",
+          "Solo una prueba de carga, golpeando fuerte los servidores"
+        ]
+      },
+      "e1c96cc3-9d30-4516-8c7e-50e9b6d8f7dd": {
+        "q": "¿Qué es el fuzzing?",
+        "a": "Alimentar entradas malformadas para encontrar fallos",
+        "x": "El fuzzing por mutación altera entradas válidas; el fuzzing por generación construye desde una especificación.",
+        "wrong": [
+          "Revisión de código, leer cada línea a ojo",
+          "Pruebas unitarias, verificar cada función sola",
+          "Análisis estático, escanear código sin ejecutarlo"
+        ]
+      },
+      "5b8a679e-918d-4043-8271-7c6c7bb2d13a": {
+        "q": "¿Qué es la prueba de casos de abuso (misuse case)?",
+        "a": "Probar cómo un atacante podría abusar de la funcionalidad",
+        "x": "La contraparte adversarial de los casos de uso.",
+        "wrong": [
+          "Prueba de carga, inundar la página de inicio de sesión con usuarios falsos",
+          "Prueba de usabilidad, mirar a usuarios reales luchar con ello",
+          "Prueba de regresión, volver a ejecutar pruebas viejas tras cada cambio"
+        ]
+      },
+      "6e9ac107-42b6-4e38-b217-34243f176e89": {
+        "q": "¿Qué son los KPI y los KRI?",
+        "a": "Indicadores de desempeño (resultados pasados) o indicadores de riesgo (alertas tempranas)",
+        "x": "Informa ambos a la dirección en términos del negocio.",
+        "wrong": [
+          "Los KPI y los KRI siguen las mismas medidas",
+          "Los KRI miden los ingresos, mes tras mes",
+          "Los KPI predicen el riesgo antes de que ocurra"
+        ]
+      },
+      "3392c8a5-b839-4c30-97e7-e89aefa80bd9": {
+        "q": "¿Qué es la cobertura de código frente a la prueba de interfaces?",
+        "a": "El código ejercitado por las pruebas o las interacciones entre componentes",
+        "x": "La prueba de interfaces cubre API, interfaces de usuario e interfaces físicas.",
+        "wrong": [
+          "La cobertura y la prueba de interfaces son lo mismo",
+          "La cobertura prueba interfaces, haciendo clic en cada botón",
+          "La interfaz cuenta las líneas de código en total"
+        ]
+      },
+      "d14e9414-e11a-41b6-90a4-3d0796cdc8ef": {
+        "q": "¿Qué es una simulación de brechas y ataques (BAS)?",
+        "a": "Emulación de ataques automatizada, continua y segura para validar controles",
+        "x": "Complementa las pruebas de penetración periódicas.",
+        "wrong": [
+          "Una brecha real, con datos reales robados por atacantes",
+          "Un ejercicio de mesa, recorrer el plan de incidentes juntos en equipo",
+          "Una revisión de código, leer cada línea a ojo con cuidado"
+        ]
+      },
+      "121a3c79-2b04-4c48-994c-ad0a265a32b3": {
+        "q": "¿Por qué deben protegerse los registros de auditoría?",
+        "a": "Los atacantes los alteran o eliminan para ocultar su actividad",
+        "x": "Centraliza, restringe el acceso y usa escritura única o comprobaciones de integridad.",
+        "wrong": [
+          "Usan espacio en los discos, desperdiciando almacenamiento",
+          "Son públicos, cualquiera puede leerlos libremente",
+          "Ralentizan los sistemas al escribir cada entrada"
+        ]
+      },
+      "e536ded3-1d0e-4ce1-a2ed-764248902106": {
+        "q": "¿Qué confirma una prueba de regresión?",
+        "a": "Que un cambio no rompió la funcionalidad existente",
+        "x": "Ejecuta la suite de regresión automáticamente en cada cambio, para que una corrección en un lugar no rompa en silencio algo que funcionaba.",
+        "wrong": [
+          "Que las funciones nuevas funcionan exactamente como se diseñaron",
+          "Que el rendimiento mejoró, las páginas cargan mucho más rápido",
+          "Que la seguridad es perfecta, nada puede pasar nunca"
+        ]
+      },
+      "55bb1cb5-b8e7-4e34-a5b1-d788c0852f3b": {
+        "q": "Una prueba de penetración externa debe empezar el lunes. ¿Qué DEBE estar en su lugar antes de que empiecen las pruebas?",
+        "a": "Autorización firmada con alcance y reglas de compromiso",
+        "x": "Sin permiso escrito de alguien con autoridad sobre los sistemas, una prueba de penetración es acceso no autorizado. El alcance y las reglas de compromiso también fijan qué está fuera de límites y a quién llamar si algo se rompe.",
+        "wrong": [
+          "Aprobación verbal del gerente de TI que pidió la prueba",
+          "Un acuerdo de confidencialidad firmado solo por los probadores",
+          "Un diagrama de red completo suministrado por la empresa de pruebas"
+        ]
+      },
+      "adf5779b-68d3-41dd-b1bb-d1edfc106b66": {
+        "q": "Los escaneos mensuales de vulnerabilidades de los servidores informan muy pocos problemas, pero una brecha explotó después parches locales faltantes en esos mismos servidores. ¿Cuál es la MEJOR mejora del escaneo?",
+        "a": "Escaneos con credenciales que inician sesión y leen el software instalado",
+        "x": "Los escaneos sin autenticación solo ven lo que un host expone en la red. Los escaneos con credenciales leen los paquetes instalados y los niveles de parche, encontrando vulnerabilidades locales que la vista de red no puede ver.",
+        "wrong": [
+          "Escanear más a menudo, pasando de escaneos de red mensuales a diarios",
+          "Reemplazar el escáner por el escáner de red de otro proveedor",
+          "Escanear solo desde fuera del cortafuegos, como lo haría un atacante"
+        ]
+      },
+      "afd602f3-92e0-43e5-9215-eb6efaabe742": {
+        "q": "Un informe de escaneo lista muchos hallazgos que el equipo de servidores insiste en que son falsos positivos. ¿Cuál es el MEJOR paso siguiente?",
+        "a": "Verificarlos, luego seguir los reales y documentar el resto",
+        "x": "Los hallazgos deben verificarse, por ejemplo comprobando versiones y configuración, antes de descartarlos o priorizarlos. La supresión en bloque oculta problemas reales; los falsos positivos confirmados se documentan para no volver a plantearlos.",
+        "wrong": [
+          "Suprimir todos los hallazgos disputados en futuros informes de escaneo",
+          "Escalar cada hallazgo disputado a los auditores externos",
+          "Volver a escanear con las comprobaciones de vulnerabilidad disputadas apagadas"
+        ]
+      },
+      "9c2b80cd-294e-461f-bd15-0b9afc8d27bb": {
+        "q": "El comité de auditoría del consejo quiere seguridad de que los controles clave de seguridad funcionan eficazmente. ¿Quién debe realizar la evaluación?",
+        "a": "Una parte independiente, como auditoría interna o externa",
+        "x": "La garantía depende de la independencia. El equipo que opera los controles tiene interés en el resultado, así que no puede dar al comité una garantía objetiva.",
+        "wrong": [
+          "El equipo de operaciones de seguridad que opera los controles cada día",
+          "El gerente de TI responsable de los sistemas evaluados",
+          "El proveedor que suministró y configuró las herramientas de seguridad"
+        ]
+      },
+      "a196b472-6456-44d8-bdd4-2b07e7afdc20": {
+        "q": "Un cliente quiere evidencia de que los controles de seguridad de un proveedor SaaS realmente funcionaron eficazmente el año pasado, no solo que estaban bien diseñados. ¿Qué informe debe pedir?",
+        "a": "Un informe SOC 2 Type II",
+        "x": "El Type I informa sobre el diseño de controles en un momento; el Type II prueba la eficacia operativa durante un período, normalmente de seis a doce meses. SOC 1 cubre controles de informes financieros.",
+        "wrong": [
+          "Un informe SOC 2 Type I",
+          "Un informe SOC 1 Type I",
+          "Un sello SOC 3 de uso general"
+        ]
+      },
+      "1d88b316-5d5b-49b1-b02b-350ecb8b5133": {
+        "q": "El equipo de servidores informa que cada hallazgo crítico de la prueba de penetración del trimestre pasado se ha corregido. ¿Cómo debe confirmarlo el gerente de seguridad?",
+        "a": "Hacer volver a probar las correcciones, por los probadores o un reescaneo dirigido",
+        "x": "Un informe de una corrección no es evidencia de una corrección. Volver a probar cada hallazgo confirma que está cerrado y que la corrección no introdujo algo nuevo.",
+        "wrong": [
+          "Aceptar la declaración firmada del equipo de servidores de que el trabajo está hecho",
+          "Cerrar los hallazgos una vez que los tickets de cambio se marquen completos",
+          "Esperar a la prueba de penetración del próximo año para ver si reaparecen"
+        ]
+      },
+      "2c42859a-7784-439a-a951-6b473f1919ab": {
+        "q": "La dirección quiere saber si la capacitación de concientización en seguridad realmente reduce el riesgo de phishing. ¿Qué métrica responde MEJOR a eso?",
+        "a": "La tendencia de las tasas de clic y de reporte en simulaciones de phishing a lo largo del tiempo",
+        "x": "Completar el curso mide actividad, no resultado. Una tasa de clic decreciente y una tasa de reporte creciente en simulaciones realistas muestran si el comportamiento cambió.",
+        "wrong": [
+          "El porcentaje del personal que completó el curso anual de capacitación",
+          "El número de módulos de capacitación que la empresa ha publicado",
+          "La puntuación media del cuestionario al final de cada módulo de capacitación"
+        ]
+      },
+      "d56cff18-38c0-4960-8dc6-8e57d3051f37": {
+        "q": "Una empresa tiene un presupuesto pequeño para una semana de pruebas de penetración de aplicaciones y quiere encontrar tantas debilidades reales como sea posible. ¿Qué enfoque da la MAYOR cobertura?",
+        "a": "Pruebas de caja blanca, con código fuente y documentos de diseño",
+        "x": "Con conocimiento completo, los probadores pasan la semana encontrando fallas en lugar de mapear el objetivo. Las pruebas de caja negra simulan mejor a un externo pero cubren menos en el mismo tiempo.",
+        "wrong": [
+          "Pruebas de caja negra, sin conocimiento previo de la aplicación",
+          "Solo un escaneo de vulnerabilidades, ejecutado una vez al inicio de la semana",
+          "Pruebas de equipo rojo, centradas en evitar la detección por los defensores"
+        ]
+      },
+      "9408a63f-68cc-4650-8765-60e3473c869b": {
+        "q": "¿Cuándo es MÁS rentable encontrar defectos de seguridad en una aplicación nueva?",
+        "a": "Temprano, mediante revisiones de diseño y análisis estático durante el desarrollo",
+        "x": "El costo de corregir un defecto sube mucho cuanto más tarde se encuentra. El modelado de amenazas y el análisis estático atrapan problemas antes de que se integren en producción.",
+        "wrong": [
+          "Justo antes del lanzamiento, en una prueba de penetración final de la versión",
+          "Después del lanzamiento, mediante el programa de recompensas por errores e informes de usuarios",
+          "En la auditoría anual, cuando todas las aplicaciones se evalúan juntas"
+        ]
+      },
+      "705c6578-e1a0-42d4-a5a5-b1234fbb72cc": {
+        "q": "Un informe de prueba de penetración se presentará al equipo ejecutivo. ¿Qué debe enfatizar su resumen ejecutivo?",
+        "a": "El riesgo para el negocio y la remediación priorizada, en lenguaje claro",
+        "x": "Los ejecutivos deciden sobre riesgo y financiamiento. Los detalles de explotación y la salida bruta de herramientas pertenecen a las secciones técnicas para los equipos que corrigen los problemas.",
+        "wrong": [
+          "Detalles de explotación paso a paso para cada vulnerabilidad encontrada",
+          "La salida bruta completa de cada herramienta de escaneo usada",
+          "Una lista de las certificaciones y experiencia de cada probador"
+        ]
+      },
+      "3ac28af5-0602-4e8c-ab94-4a7a88101397": {
+        "q": "Los administradores de bases de datos son responsables de revisar los registros de auditoría de su propia actividad administrativa. ¿Cuál es el problema principal?",
+        "a": "Rompe la separación de funciones: revisan sus propias acciones",
+        "x": "Las personas no deben ser las únicas revisoras de su propia actividad. Envía los registros de actividad privilegiada a un sistema central que monitoree un equipo independiente.",
+        "wrong": [
+          "Los registros crecerán demasiado para que la base los almacene",
+          "Los administradores carecen de las habilidades técnicas para leer los registros",
+          "Revisar registros ralentiza la base para todos los demás"
+        ]
+      },
+      "69f98231-43b9-442c-b553-f52a8818c05a": {
+        "q": "Una tienda en línea quiere saber cuándo se rompe el pago a las 3 a. m., cuando casi ningún cliente real usa el sitio. ¿Qué técnica encaja MEJOR?",
+        "a": "Transacciones sintéticas que ejecutan una compra de prueba programada",
+        "x": "El monitoreo de usuarios reales solo ve problemas cuando hay usuarios presentes. Las transacciones sintéticas programadas ejercitan el camino de pago continuamente, sea cual sea el tráfico.",
+        "wrong": [
+          "Monitoreo de usuarios reales de los clientes que visitan el sitio",
+          "Una prueba de penetración trimestral de la aplicación de pago",
+          "Un escaneo de análisis estático del código fuente del pago"
+        ]
+      },
+      "9f20f39e-663b-4a81-8c07-8d636b9ee3ea": {
+        "q": "Durante una prueba de penetración autorizada, un probador encuentra un camino a la red de un socio comercial, fuera del alcance acordado. ¿Qué debe hacer el probador?",
+        "a": "Detenerse, no hacer nada más allí e informar al contacto del cliente",
+        "x": "La autorización cubre solo el alcance acordado: el socio nunca dio su consentimiento. El hallazgo se informa para que el cliente pueda tratarlo con el socio.",
+        "wrong": [
+          "Explotarlo brevemente para probar el riesgo, luego detenerse e informarlo",
+          "Continuar las pruebas, ya que el camino empezó desde sistemas dentro del alcance",
+          "Contactar directamente al socio y ofrecer probar su red"
+        ]
+      },
+      "baa5f06e-134a-4932-9288-8e1d1e13e267": {
+        "q": "Una vulnerabilidad crítica en un dispositivo de un proveedor no puede parchearse durante tres meses, hasta que el proveedor publique una corrección. ¿Cuál es el MEJOR curso de acción?",
+        "a": "Una excepción de riesgo limitada en el tiempo con controles compensatorios",
+        "x": "Cuando un hallazgo aún no puede corregirse, el propietario del riesgo lo acepta formalmente por un tiempo limitado, con controles compensatorios como aislamiento y monitoreo y una fecha para revisarlo.",
+        "wrong": [
+          "No hacer nada hasta que el proveedor finalmente publique una corrección",
+          "Marcar el hallazgo como falso positivo para que deje de reaparecer",
+          "Retirar el dispositivo del alcance del escaneo de vulnerabilidades"
+        ]
+      },
+      "5e81bbee-faa9-49a0-84a1-597986597773": {
+        "q": "Un auditor debe verificar que quienes se van pierden el acceso a los sistemas rápidamente. ¿Qué evidencia es MÁS confiable?",
+        "a": "Una muestra de terminaciones de RR. HH. comparada con las fechas de desactivación de cuentas",
+        "x": "Partir de una fuente independiente (la lista de salidas de RR. HH.) y seguir cada una hasta el sistema muestra si el control realmente funcionó. Una política o una lista elegida por TI solo muestra intención o una vista filtrada.",
+        "wrong": [
+          "La política escrita de salida aprobada por la alta dirección",
+          "Una lista de cuentas desactivadas elegida y suministrada por TI",
+          "Entrevistas con personal de TI sobre cómo funciona la salida"
+        ]
+      }
+    }
+  },
+  "cissp-d7": {
+    "title": "Dominio 7: Operaciones de seguridad (13 %)",
+    "summary": "Investigaciones, registro, respuesta a incidentes, recuperación y seguridad de las personas.",
+    "cards": {
+      "7a177a7b-f4c9-42dd-ba29-b3cd3adbd592": {
+        "q": "¿Con qué empieza el proceso de gestión de incidentes CISSP de ISC2?",
+        "a": "La detección, luego la respuesta (contención)",
+        "x": "Detección, respuesta, mitigación, informe, recuperación, remediación, lecciones aprendidas.",
+        "wrong": [
+          "La recuperación, restaurar sistemas tras el incidente",
+          "Las lecciones aprendidas, revisar qué salió mal",
+          "La remediación, corregir la causa raíz"
+        ]
+      },
+      "6633dcad-b76f-4240-ba9c-d3873ec239b0": {
+        "q": "¿Qué es la regla de la mejor prueba?",
+        "a": "Los tribunales prefieren la prueba original a las copias",
+        "x": "Las imágenes forenses con hash verificado se aceptan como duplicados.",
+        "wrong": [
+          "Cualquier prueba está bien, copias u originales",
+          "Solo el testimonio de testigos, lo que la gente dice en el tribunal",
+          "Solo la prueba digital, archivos y registros solos"
+        ]
+      },
+      "75fa84b2-4dad-449e-b696-1b75b9f8c968": {
+        "q": "¿Qué tipo de prueba es de oídas (hearsay)?",
+        "a": "Información de segunda mano, sin conocimiento directo",
+        "x": "Los registros comerciales hechos en el curso normal pueden ser una excepción.",
+        "wrong": [
+          "La prueba física, objetos encontrados en la escena",
+          "El testimonio directo, lo que un testigo vio con sus propios ojos",
+          "Las imágenes forenses, copias exactas de discos incautados"
+        ]
+      },
+      "867857ed-83b6-4e63-8df8-c5a4f05fce01": {
+        "q": "¿Cuáles son los tipos de investigación?",
+        "a": "Administrativa, penal, civil, regulatoria",
+        "x": "Lo penal exige «más allá de toda duda razonable»; lo civil, «preponderancia de la prueba».",
+        "wrong": [
+          "Solo investigaciones internas y externas",
+          "Roja y azul",
+          "Solo técnica y legal"
+        ]
+      },
+      "03a1adef-18a0-4618-90f3-d626d6236fc9": {
+        "q": "¿Restauración de copia completa, incremental o diferencial?",
+        "a": "Completa + última diferencial, o completa + cada incremental desde entonces",
+        "x": "Incremental: copia rápida, restauración lenta. Diferencial: lo inverso.",
+        "wrong": [
+          "Todas igual de rápidas, sea cual sea el tipo de copia",
+          "La diferencial necesita todas las incrementales desde la completa",
+          "La incremental necesita solo un conjunto, el más reciente"
+        ]
+      },
+      "80c087e2-9794-4064-8abc-44d6f171ac15": {
+        "q": "¿Qué prueba DR es la menos disruptiva?",
+        "a": "La revisión de lectura / lista de verificación",
+        "x": "Luego la revisión estructurada (tabletop), la simulación, la paralela y la interrupción completa.",
+        "wrong": [
+          "La interrupción completa, apagar todo de verdad",
+          "La prueba en paralelo, recuperar en vivo junto a producción",
+          "La simulación, practicar la recuperación sin conmutar"
+        ]
+      },
+      "d0ad7832-c054-4bd2-bdfc-6fdbcb258ac5": {
+        "q": "¿Qué prueba DR es la más disruptiva (y arriesgada)?",
+        "a": "La prueba de interrupción completa",
+        "x": "Producción realmente conmuta; hazla rara vez y con cuidado.",
+        "wrong": [
+          "La prueba en paralelo, el ejercicio de recuperación junto a producción",
+          "La mesa redonda, recorrer el plan juntos",
+          "La lista de verificación, marcar casillas en una página impresa"
+        ]
+      },
+      "aa5962bb-5d16-43d0-9de1-480829650288": {
+        "q": "¿Qué es la incitación (entrapment) frente a la tentación (enticement)?",
+        "a": "Inducir un delito (ilegal) o atraer a alguien ya decidido (legal)",
+        "x": "Los honeypots son tentación si se usan correctamente.",
+        "wrong": [
+          "La incitación y la tentación son el mismo delito",
+          "La incitación es legal, la policía puede hacerla libremente",
+          "La tentación es ilegal; la incitación es legal"
+        ]
+      },
+      "8b485b14-da7b-425f-8c4e-2719f7b95a1d": {
+        "q": "¿Cuál es la secuencia correcta de gestión de parches?",
+        "a": "Evaluar, probar, aprobar, desplegar, verificar",
+        "x": "Los parches de emergencia siguen aun así un proceso de cambio acelerado.",
+        "wrong": [
+          "Desplegar, luego probar, corregir problemas después",
+          "Desplegar en todas partes de inmediato, luego probar",
+          "Nunca parchear producción, dejarla como está"
+        ]
+      },
+      "17eff32a-3b7b-4e84-a0aa-3b8a229129ab": {
+        "q": "¿Qué hace una regla de correlación SIEM?",
+        "a": "Vincula eventos relacionados en una alerta significativa",
+        "x": "P. ej., inicios fallidos seguidos de un éxito desde un país nuevo.",
+        "wrong": [
+          "Bloquea el tráfico en el borde del cortafuegos de inmediato",
+          "Cifra los registros para que solo los auditores puedan leerlos",
+          "Elimina duplicados para ahorrar espacio en disco"
+        ]
+      },
+      "0501fd0d-0dbd-4ce1-b598-31da794eae27": {
+        "q": "¿Cuál es un principio clave de seguridad del personal durante una emergencia?",
+        "a": "Evacuar a las personas primero; los sistemas son secundarios",
+        "x": "Las puertas se desbloquean ante una falla (fail safe) por seguridad de la vida.",
+        "wrong": [
+          "Salvar los servidores primero, las personas pueden esperar",
+          "Cerrar todas las puertas para que nadie salga",
+          "Quedarse en tu escritorio y seguir trabajando con calma como siempre"
+        ]
+      },
+      "b7b3eba5-b5a4-4efc-a3c2-480275a6356c": {
+        "q": "¿Cuál es el rol del monitoreo de salida?",
+        "a": "Detectar datos que salen de la organización, p. ej., exfiltración",
+        "x": "El DLP, los registros de proxy y NetFlow lo apoyan.",
+        "wrong": [
+          "Bloquear escaneos entrantes en el borde del cortafuegos",
+          "Monitorear el uso de electricidad en el centro de datos",
+          "Seguir a los visitantes que se registran en recepción"
+        ]
+      }
+    },
+    "puzzles": {
+      "ae9ab177-4952-4faa-95fb-79adeabf121e": {
+        "prompt": "Ordena los tipos de prueba DR de menos a más disruptiva.",
+        "x": "Solo ejecuta una prueba de interrupción completa cuando tengas confianza, y con aprobación de la dirección.",
+        "items": [
+          "Lista de verificación / revisión de lectura",
+          "Revisión estructurada (tabletop)",
+          "Simulación",
+          "Paralela",
+          "Interrupción completa"
+        ]
+      }
+    }
+  },
+  "cissp-d8": {
+    "title": "Dominio 8: Seguridad del desarrollo de software (10 %)",
+    "summary": "SDLC, DevSecOps, codificación segura y adquisición de software.",
+    "cards": {
+      "d1d86b51-c40f-42ce-8390-b8c19163f9de": {
+        "q": "¿Cuándo debe integrarse la seguridad en el SDLC?",
+        "a": "Desde el principio: requisitos y diseño",
+        "x": "Corregir fallas después cuesta mucho más. «Shift left».",
+        "wrong": [
+          "Después del despliegue, cuando los usuarios hayan encontrado errores",
+          "Solo en las pruebas, justo antes del día de lanzamiento",
+          "Al final del proyecto, después de que todo se entregue"
+        ]
+      },
+      "9dbaa052-ba2d-4c0a-8401-cc88245b550c": {
+        "q": "¿Qué mide el modelo SAMM o BSIMM?",
+        "a": "La madurez del programa de seguridad de software",
+        "x": "OWASP SAMM es abierto; BSIMM es descriptivo, basado en empresas reales.",
+        "wrong": [
+          "La velocidad del código, lo rápido que se ejecuta el software",
+          "Las puntuaciones CVSS, que califican cada vulnerabilidad encontrada",
+          "Los costos de la nube, cuánto es la factura de alojamiento"
+        ]
+      },
+      "a2f4c608-cbc0-491d-ac06-4f1d2b6143db": {
+        "q": "¿Cuál es el nivel de madurez CMMI para «optimización»?",
+        "a": "Nivel 5",
+        "x": "1 Inicial, 2 Gestionado, 3 Definido, 4 Gestionado cuantitativamente, 5 En optimización.",
+        "wrong": [
+          "Nivel 3",
+          "Nivel 4",
+          "Nivel 1"
+        ]
+      },
+      "334fe4b8-f092-4038-ae1a-929e680fd7be": {
+        "q": "¿Qué es DevSecOps?",
+        "a": "Integrar seguridad automatizada en los pipelines DevOps",
+        "x": "SAST, SCA, DAST, escaneo IaC y escaneo de secretos en CI/CD.",
+        "wrong": [
+          "Un equipo de seguridad separado trabajando en aislamiento",
+          "Solo revisiones manuales de código, sin automatización en el pipeline",
+          "Un proveedor de nube que aloja los servidores de compilación"
+        ]
+      },
+      "9154ee93-d2c3-40ca-af42-6e7b89ec6874": {
+        "q": "¿Qué es el análisis de composición de software (SCA)?",
+        "a": "Identificar componentes de terceros y sus vulnerabilidades conocidas",
+        "x": "Produce o consume SBOM.",
+        "wrong": [
+          "Revisión estática de código, leer todo el código fuente a ojo con cuidado",
+          "Prueba de carga, golpear la aplicación con tráfico pesado primero",
+          "Una prueba de penetración contra los sistemas y servidores de producción"
+        ]
+      },
+      "0ac2d80a-0938-4b12-85e3-87e8632c6f21": {
+        "q": "¿Qué es un objeto polimórfico frente a la poliinstanciación?",
+        "a": "Misma interfaz, comportamiento distinto; múltiples versiones de datos por autorización",
+        "x": "La poliinstanciación evita la inferencia en bases de datos MAC.",
+        "wrong": [
+          "Ambos términos describen exactamente la misma idea",
+          "Dos tipos de malware, virus y troyanos juntos",
+          "Dos uniones SQL, interna y externa, combinadas"
+        ]
+      },
+      "76097666-9a66-49b8-b83c-75da5351534a": {
+        "q": "¿Cuál es un riesgo principal de seguridad de API?",
+        "a": "La autorización a nivel de objeto rota (BOLA)",
+        "x": "OWASP API Top 10 n.º 1: verifica que quien llama sea dueño de cada objeto.",
+        "wrong": [
+          "Respuestas lentas, páginas que tardan demasiado en cargar",
+          "Demasiados endpoints, más de los que nadie puede contar",
+          "El formato JSON, la forma en que se estructuran los datos"
+        ]
+      },
+      "105b5eb3-0e02-4386-bc0b-14b5f10899df": {
+        "q": "¿Qué es el depósito de código en custodia (code escrow)?",
+        "a": "Un tercero guarda el código fuente ante la falla del proveedor",
+        "x": "Protege a los compradores de software comercial crítico.",
+        "wrong": [
+          "Cifrar el código fuente en reposo en el repositorio",
+          "La firma de código, que prueba quién compiló el archivo binario",
+          "Abrir el código para que cualquiera lo use libremente"
+        ]
+      },
+      "61b793a8-c195-4723-893b-b7bac47a3719": {
+        "q": "¿Qué garantiza una transacción de base de datos ACID?",
+        "a": "Atomicidad, consistencia, aislamiento, durabilidad",
+        "x": "Asegura la integridad de las transacciones.",
+        "wrong": [
+          "Disponibilidad, confidencialidad, integridad, durabilidad",
+          "Acceso, control, identidad, datos",
+          "Auditoría, cumplimiento, integridad, eliminación"
+        ]
+      },
+      "2ddec9f1-2f14-4f01-9034-d9dc3aeee747": {
+        "q": "¿Cuál es el riesgo de los asistentes de codificación con IA en el SDLC?",
+        "a": "Código inseguro o problemático en licencias aceptado sin revisión",
+        "x": "Mantén la revisión humana, SAST y SCA sobre el código generado.",
+        "wrong": [
+          "Teclean demasiado rápido para que un humano los siga",
+          "No cuestan nada, completamente gratis para siempre",
+          "No pueden escribir pruebas, solo código de producción para la aplicación"
+        ]
+      },
+      "d8c01993-1b6e-4d2f-aed7-5933a72f7468": {
+        "q": "¿Qué es un sandbox en seguridad de software?",
+        "a": "Un entorno restringido para código no confiable",
+        "x": "Los navegadores aíslan pestañas; las aplicaciones móviles están aisladas.",
+        "wrong": [
+          "Una base de datos de prueba con copias de datos de producción",
+          "Un repositorio de código con cada versión jamás escrita",
+          "Un depurador que recorre el código paso a paso"
+        ]
+      },
+      "13fbe26f-8b52-4e12-adbe-dfb46787810c": {
+        "q": "¿Qué debe evaluarse en el software adquirido (de terceros)?",
+        "a": "Requisitos de seguridad, prácticas del proveedor y obligaciones contractuales",
+        "x": "Incluye SaaS: revisa informes SOC 2 y términos de manejo de datos.",
+        "wrong": [
+          "Solo el precio, lo que cueste la licencia al año",
+          "Solo las funciones, lo que la herramienta puede hacer por nosotros",
+          "Nada si es popular — todos los demás ya lo usan, así que debe ser seguro"
+        ]
+      },
+      "09e7903d-26c3-4366-8f76-9d3c48ae0ba6": {
+        "q": "¿Qué es el modelo en cascada (waterfall)?",
+        "a": "Fases secuenciales, cada una termina antes de la siguiente",
+        "x": "Requisitos, diseño, implementación, verificación, mantenimiento; volver a fases anteriores es costoso.",
+        "wrong": [
+          "Sprints iterativos, ciclos cortos con demos regulares",
+          "Todo en paralelo, todas las fases al mismo tiempo",
+          "Construir primero y planificar sobre la marcha"
+        ]
+      },
+      "74bceb38-abe3-4159-bf84-83b3a00c2f87": {
+        "q": "¿Qué es el desarrollo ágil?",
+        "a": "Entrega iterativa e incremental con estrecha colaboración del cliente",
+        "x": "Software funcionando en ciclos cortos; los requisitos evolucionan con la retroalimentación.",
+        "wrong": [
+          "Desarrollo sin documentación de ningún tipo",
+          "Una gran entrega al final del todo",
+          "Cascada con reuniones, las mismas fases renombradas"
+        ]
+      },
+      "0286888d-bbf2-4542-b128-6b1a1c2420c5": {
+        "q": "¿Cuáles son las responsabilidades (roles) de Scrum?",
+        "a": "Product Owner, Scrum Master y los Desarrolladores",
+        "x": "La Guía de Scrum (2020) nombra tres responsabilidades: el Product Owner ordena el backlog, el Scrum Master elimina impedimentos y los Desarrolladores construyen cada incremento.",
+        "wrong": [
+          "Gerente, probador, cliente — el trío habitual de proyecto",
+          "Admin, usuario, auditor — el trío de operaciones juntos",
+          "CEO, CTO, CISO — todo el equipo de liderazgo ejecutivo juntos"
+        ]
+      },
+      "eefa6fb8-a5c4-42f3-9cbe-33acc058b325": {
+        "q": "¿Cuáles son las ceremonias de Scrum?",
+        "a": "Sprint Planning, Daily Scrum, Sprint Review y Sprint Retrospective",
+        "x": "La Guía de Scrum (2020) los llama eventos. Los cuatro ocurren dentro del Sprint, que es en sí el evento contenedor.",
+        "wrong": [
+          "Las evaluaciones anuales, una vez al año con RR. HH.",
+          "Los comités asesores de cambios, que aprueban formalmente cada cambio de producción",
+          "Las pruebas de penetración, atacar el sistema de verdad"
+        ]
+      },
+      "74ec406b-642d-49b0-8b1c-0d37bd03917a": {
+        "q": "¿Qué es el modelo en espiral?",
+        "a": "Desarrollo iterativo con análisis de riesgos en cada ciclo",
+        "x": "Cada vuelta: planificar, evaluar el riesgo, diseñar, evaluar. Bueno para proyectos grandes y arriesgados.",
+        "wrong": [
+          "Una estrategia de copias para restaurar datos perdidos rápidamente",
+          "Una topología de red, cómo están conectados los dispositivos",
+          "Un tipo de malware que infecta documentos de oficina en silencio"
+        ]
+      },
+      "82c5e673-9d0c-4835-a5b6-b1278aee5ab6": {
+        "q": "¿Qué es RAD (desarrollo rápido de aplicaciones)?",
+        "a": "Guiado por prototipos, iteraciones rápidas, mucha participación del usuario",
+        "x": "La velocidad conlleva riesgo de controles de seguridad débiles si no se diseñan desde el inicio.",
+        "wrong": [
+          "Un protocolo de enrutamiento para intercambiar rutas de red",
+          "Un método de copia para copiar datos cada noche",
+          "Un conjunto de reglas de cortafuegos que bloquea todo tráfico no deseado en el borde"
+        ]
+      },
+      "3c429113-6ca0-43f2-8821-e2326d8a1575": {
+        "q": "¿SAST o DAST?",
+        "a": "SAST lee el código fuente; DAST prueba la aplicación en ejecución",
+        "x": "SAST encuentra fallas temprano; DAST encuentra problemas en tiempo de ejecución que SAST no puede ver. Usa ambos.",
+        "wrong": [
+          "SAST y DAST son la misma prueba",
+          "SAST prueba redes en busca de puertos y servicios abiertos",
+          "DAST lee el código fuente; SAST prueba la aplicación en ejecución"
+        ]
+      },
+      "2968ba4b-c272-4d59-9bc7-2858e0723dfa": {
+        "q": "Cascada o ágil: ¿dónde encaja la seguridad?",
+        "a": "Cascada: compuertas por fase; ágil: cada sprint",
+        "x": "De cualquier modo, la seguridad es continua, no una fase final.",
+        "wrong": [
+          "Solo en cascada, nunca en un proyecto ágil",
+          "Solo en ágil, nunca en un proyecto en cascada",
+          "La seguridad no encaja en ninguno, siempre viene después de la entrega"
+        ]
+      },
+      "5f2f1e2c-860c-4e49-8d99-4820f890e47a": {
+        "q": "¿Qué es la «definición de terminado» desde el punto de vista de la seguridad?",
+        "a": "Criterios de aceptación que incluyen comprobaciones de seguridad",
+        "x": "Hace de la seguridad una compuerta de lanzamiento en equipos ágiles.",
+        "wrong": [
+          "El código compila limpiamente, sin errores del compilador",
+          "Existen pruebas, al menos unas pocas",
+          "La demo se ve bien, las pantallas están pulidas"
+        ]
+      },
+      "fe75cec5-0082-48ac-834e-0a3ddb54ab8d": {
+        "q": "¿Qué es un campeón de seguridad?",
+        "a": "Un desarrollador que promueve prácticas seguras en su equipo",
+        "x": "Escala AppSec integrando conocimiento de seguridad en cada equipo.",
+        "wrong": [
+          "El CISO, el ejecutivo a cargo de la seguridad general",
+          "Un probador de penetración, que ataca sistemas para encontrar sus fallas",
+          "Un administrador de cortafuegos que revisa cambios de reglas"
+        ]
+      }
+    },
+    "puzzles": {
+      "a163d6db-d3f3-4fe5-8e68-423b44b043de": {
+        "prompt": "Ordena los niveles de madurez CMMI del 1 al 5.",
+        "x": "La madurez crece del trabajo ad hoc a procesos medidos y en mejora continua.",
+        "items": [
+          "Inicial",
+          "Gestionado",
+          "Definido",
+          "Gestionado cuantitativamente",
+          "En optimización"
+        ]
+      }
+    }
+  },
+  "cissp-cap-d1": {
+    "title": "Capstone D1: Juicio en escenarios",
+    "summary": "Decisiones centradas en el riesgo: controles compensatorios, vacíos del BIA y excepciones a políticas.",
+    "cards": {
+      "ae4eeb83-807f-4a86-bd22-ca02ab5c832c": {
+        "q": "Escenario: una evaluación de riesgos encuentra una vulnerabilidad crítica en la base de datos de pedidos, pero no existe parche y el negocio no puede apagarla. ¿Cuál es la MEJOR acción inmediata?",
+        "a": "Aplicar un control compensatorio y documentar el riesgo residual",
+        "x": "Cuando no puedes remediar, compensas: reduce la probabilidad o el impacto de otra manera, regístralo y obtén aceptación formal del riesgo. No hacer nada no es una opción.",
+        "wrong": [
+          "Desconectar la base de datos de inmediato sin importar el impacto en el negocio",
+          "Aceptar el riesgo informalmente sin documentarlo",
+          "Esperar el parche del proveedor antes de tomar cualquier acción"
+        ]
+      },
+      "3ea5f34d-314c-4604-8b06-15ea6178fa7e": {
+        "q": "Escenario: el BIA fija un RTO de 4 horas para el procesamiento de pedidos, pero el plan DR lo restaura en 12 horas. ¿Qué debes hacer PRIMERO?",
+        "a": "Informar la brecha a la dirección, revisar la estrategia",
+        "x": "El BIA define el requisito; el plan debe cumplirlo. La brecha es una decisión de riesgo para la dirección, no algo para aceptar en silencio o reconstruir unilateralmente.",
+        "wrong": [
+          "Comprar hardware de copias más rápido de inmediato, cueste lo que cueste",
+          "Aceptar en silencio el RTO de 12 horas y no decir nada",
+          "Reescribir tú mismo todo el plan DR durante el fin de semana"
+        ]
+      },
+      "e10513ff-3325-41d0-84aa-020c91dd1e64": {
+        "q": "Escenario: una nueva regulación de privacidad entra en vigor en seis meses y afecta tus datos de clientes de la UE. Como gerente de seguridad, ¿qué haces PRIMERO?",
+        "a": "Realizar un análisis de brechas de los controles actuales frente a la regulación",
+        "x": "No puedes planificar la remediación hasta saber qué falta. Evalúa primero, luego hoja de ruta, luego implementación.",
+        "wrong": [
+          "Contratar un delegado de protección de datos de inmediato",
+          "Cifrar cada base de datos hoy",
+          "Esperar a que el equipo legal te diga exactamente qué hacer sobre la regulación"
+        ]
+      },
+      "d7b6747a-55db-4267-9bb4-7fe24d2fca03": {
+        "q": "Escenario: un ejecutivo senior pide una excepción a la política MFA por conveniencia. ¿Cuál es la MEJOR respuesta?",
+        "a": "Aceptación formal documentada del riesgo, con controles compensatorios",
+        "x": "Las excepciones a políticas solo son legítimas mediante el proceso de excepción: documentadas, limitadas en el tiempo, con riesgo aceptado. «Porque soy senior» no es un control.",
+        "wrong": [
+          "Concederla — los ejecutivos son objetivos de bajo riesgo, casi nunca atacados",
+          "Concederla en silencio para evitar conflicto con el jefe",
+          "Quitar MFA para todos para que la política sea «justa»"
+        ]
+      }
+    }
+  },
+  "cissp-cap-d2": {
+    "title": "Capstone D2: Juicio en escenarios",
+    "summary": "Manejo de datos bajo presión: personal que se va, datos de prueba y retenciones legales.",
+    "cards": {
+      "9087edda-7af3-40bd-b12d-f2afc8e700e5": {
+        "q": "Escenario: un empleado con acceso a datos personales de clientes renuncia hoy. Desde el punto de vista de la seguridad de datos, ¿qué importa PRIMERO?",
+        "a": "Revocar el acceso de inmediato, luego sanitizar o reasignar los dispositivos",
+        "x": "Contención antes que limpieza: corta el acceso para que nada más pueda salir, luego trata la remanencia de datos en el hardware.",
+        "wrong": [
+          "Formatear rápidamente su portátil para el próximo empleado",
+          "Dejar que conserve el portátil hasta su último día",
+          "Eliminar su cuenta de usuario solo la próxima semana, nunca antes"
+        ]
+      },
+      "86ca8a1d-0350-48bf-9f73-a6e7b7003c4d": {
+        "q": "Escenario: Marketing pide copiar datos de clientes de producción al entorno de prueba para «acelerar QA». ¿Cuál es la MEJOR respuesta?",
+        "a": "Negarse — usar en su lugar datos enmascarados, anonimizados o sintéticos",
+        "x": "Los entornos de prueba rara vez tienen controles de nivel de producción. Datos personales reales en pruebas son una brecha esperando a que un auditor (o un atacante) la encuentre.",
+        "wrong": [
+          "Permitirlo — las pruebas más rápidas ayudan al negocio",
+          "Permitir una copia parcial para limitar la exposición",
+          "Permitirlo si prometen eliminarla después, por escrito"
+        ]
+      },
+      "505c5155-aecb-47ff-9daf-b52852c00e2c": {
+        "q": "Escenario: Legal emite una retención legal que cubre seis meses de correo. ¿Qué debe ocurrir PRIMERO?",
+        "a": "Suspender la retención y la destrucción de los datos afectados",
+        "x": "Una retención legal prevalece sobre el calendario de retención. Destruir datos retenidos es expoliación, con graves consecuencias legales.",
+        "wrong": [
+          "Eliminar buzones viejos para liberar espacio rápidamente",
+          "Archivar todo en cinta fuera de línea para guardarlo fuera del sitio",
+          "Enviar a todo el personal los detalles de la demanda por correo"
+        ]
+      }
+    }
+  },
+  "cissp-cap-d3": {
+    "title": "Capstone D3: Juicio en escenarios",
+    "summary": "Compromisos de arquitectura: diseño que falla de forma segura, controles en capas y gestión de claves.",
+    "cards": {
+      "c83c6d2e-4b63-4982-8003-4396d926eed4": {
+        "q": "Escenario: estás revisando el diseño de una nueva aplicación de pagos. Si un componente falla inesperadamente, ¿cuál es la propiedad de diseño MÁS importante?",
+        "a": "Fallar de forma segura (fail closed): las fallas deniegan el acceso en lugar de concederlo",
+        "x": "Una falla que abre el acceso convierte cada error en una vulnerabilidad. Deniega por defecto, incluso — especialmente — cuando las cosas se rompen.",
+        "wrong": [
+          "Fallar abierto, para proteger la disponibilidad por encima de todo",
+          "Registrar errores detallados directamente en pantalla para el usuario final",
+          "Reintentar la operación fallida indefinidamente, para siempre si debe seguir intentando"
+        ]
+      },
+      "ab451fe5-3535-4ef1-9dbd-19a5b881f93e": {
+        "q": "Escenario: el equipo debate cortafuegos o IPS para el borde del centro de datos. ¿Cuál es la MEJOR recomendación?",
+        "a": "Desplegar ambos: cortafuegos para acceso, IPS para amenazas",
+        "x": "Son funciones de control distintas, no sustitutos. Las capas hacen que lo que un control pierde, otro lo atrape.",
+        "wrong": [
+          "Un cortafuegos de nueva generación solo es suficiente",
+          "Un IPS en línea puede reemplazar el cortafuegos",
+          "Ninguno: EDR en cada servidor basta"
+        ]
+      },
+      "5d4fcf36-a202-4b64-a4f6-0fd6787bbf95": {
+        "q": "Escenario: un diseño en la nube almacena las claves de cifrado junto a los datos cifrados en la misma cuenta con los mismos administradores. ¿Qué está mal?",
+        "a": "Las claves necesitan su propio dominio de seguridad (KMS/HSM, separación de funciones)",
+        "x": "Quien comprometa la cuenta obtiene la cerradura y la llave. Las claves y los datos deben tener caminos de acceso distintos.",
+        "wrong": [
+          "Nada — es conveniente y barato, así que déjalo",
+          "Las claves pertenecen en cambio al código fuente de la aplicación, codificadas en texto claro",
+          "Nada, mientras la cuenta tenga MFA activado"
+        ]
+      }
+    }
+  },
+  "cissp-cap-d4": {
+    "title": "Capstone D4: Juicio en escenarios",
+    "summary": "Escenarios de defensa de red: VPN, evasión y segmentación.",
+    "cards": {
+      "e838c721-e774-43a8-a8e7-bf971a9ea529": {
+        "q": "Escenario: el tráfico de una oficina sucursal a la sede debe cruzar Internet público. ¿Cuál es la protección MÁS apropiada?",
+        "a": "Una VPN IPsec de sitio a sitio",
+        "x": "Las VPN proporcionan confidencialidad e integridad sobre redes no confiables — la respuesta estándar para interconexión de sitios.",
+        "wrong": [
+          "Etiquetado VLAN a través de Internet",
+          "Redirección de puertos en el enrutador de la sucursal",
+          "Filtrado de direcciones MAC"
+        ]
+      },
+      "c5a524bf-7a87-4974-b159-e10714e5ded0": {
+        "q": "Escenario: tu IDS está perdiendo ataques que usan paquetes fragmentados especialmente diseñados para evadir firmas. ¿Cuál es la MEJOR defensa?",
+        "a": "Normalizar y reensamblar fragmentos antes de la inspección",
+        "x": "La evasión por fragmentación solo funciona si la inspección ve fragmentos. Reensambla primero, luego compara firmas.",
+        "wrong": [
+          "Ignorar los fragmentos — son inofensivos, solo ruido de red",
+          "Bloquear todo ICMP en todas partes, en cada interfaz",
+          "Apagar el IDS para detener el ruido"
+        ]
+      },
+      "b0c1bbfd-5038-4300-8479-c5578dca8b83": {
+        "q": "Escenario: el Wi-Fi de invitados y la LAN corporativa compartirán los mismos conmutadores y cortafuegos. ¿Cuál es el PRIMER paso de diseño?",
+        "a": "Segmentarlos en VLAN y zonas de cortafuegos separadas",
+        "x": "Los invitados no son confiables por definición. La segmentación contiene el movimiento lateral antes de ajustar cualquier otra cosa.",
+        "wrong": [
+          "Solo dar a los invitados una contraseña Wi-Fi fuerte",
+          "Monitorear de cerca el tráfico de invitados",
+          "Poner a los invitados en la misma VLAN que el personal por simplicidad"
+        ]
+      }
+    }
+  },
+  "cissp-cap-d5": {
+    "title": "Capstone D5: Juicio en escenarios",
+    "summary": "Decisiones de identidad: federación, robo de sesión y secretos expuestos.",
+    "cards": {
+      "3e39f693-7852-4b94-b90a-b264e82977d9": {
+        "q": "Escenario: una nueva herramienta SaaS de RR. HH. debe permitir al personal iniciar sesión con credenciales corporativas, pero las contraseñas nunca deben compartirse con el proveedor. ¿Cuál es el MEJOR estándar a usar?",
+        "a": "Federación SAML (u OIDC) contra el proveedor de identidad corporativo",
+        "x": "La federación delega la autenticación al IdP; la aplicación nunca ve una contraseña. SAML para SSO empresarial, OIDC para aplicaciones web modernas.",
+        "wrong": [
+          "Almacenar contraseñas corporativas en la propia aplicación SaaS",
+          "Emitir una sola cuenta de servicio compartida a todo el personal",
+          "Enviar contraseñas temporales directamente a los nuevos usuarios por correo"
+        ]
+      },
+      "ce4c893f-8710-43c0-8dc7-34b2e0b31963": {
+        "q": "Escenario: la sesión de un administrador fue secuestrada aunque MFA se aplicaba al iniciar sesión. ¿Qué control habría limitado MEJOR el daño?",
+        "a": "Tiempos de espera cortos y reautenticación reforzada para acciones privilegiadas",
+        "x": "MFA prueba la identidad al iniciar sesión; los controles de sesión limitan el radio de impacto tras un robo. Cuanto más poderosa la sesión, más corta su correa.",
+        "wrong": [
+          "Contraseñas más largas y complejas para administradores, rotadas cada mes",
+          "Solicitudes MFA en cada clic que hagan",
+          "Quitar MFA para reducir la fricción para los usuarios"
+        ]
+      },
+      "0449aef1-3f75-4aa3-8ced-1e52c4e1e8a0": {
+        "q": "Escenario: un desarrollador subió una clave API de producción a un repositorio público hace una hora. ¿Qué haces PRIMERO?",
+        "a": "Revocar y rotar la clave de inmediato, luego investigar",
+        "x": "Un secreto publicado es un secreto comprometido. La contención (rotación) no puede esperar a que termine la investigación.",
+        "wrong": [
+          "Eliminar el repositorio y esperar que nadie la haya visto",
+          "Monitorear la clave en busca de mal uso antes de revocarla",
+          "Programar la rotación para la próxima ventana de mantenimiento"
+        ]
+      }
+    }
+  },
+  "cissp-cap-d6": {
+    "title": "Capstone D6: Juicio en escenarios",
+    "summary": "Triaje de pruebas: pruebas de penetración, priorización de hallazgos y afirmaciones de proveedores.",
+    "cards": {
+      "bf3f8518-d652-463f-b385-1fd498913b34": {
+        "q": "Escenario: antes de un lanzamiento mayor quieres la MEJOR garantía contra vulnerabilidades en la aplicación en ejecución. ¿Qué prueba eliges?",
+        "a": "Prueba de penetración",
+        "x": "Las pruebas de penetración simulan atacantes reales contra el sistema en ejecución. SAST examina el código fuente; DAST automatiza comprobaciones de caja negra; ninguno reemplaza las pruebas adversariales.",
+        "wrong": [
+          "Solo una revisión del código fuente",
+          "Un escaneo de vulnerabilidades de red",
+          "Pruebas de aceptación de usuario"
+        ]
+      },
+      "85391b1c-a8ba-40d5-93b9-186e06ed1033": {
+        "q": "Escenario: un escaneo de vulnerabilidades devuelve 500 hallazgos en todo el parque. ¿Cómo priorizas PRIMERO?",
+        "a": "Por riesgo: explotabilidad más impacto en el negocio, expuestos a Internet primero",
+        "x": "Los escáneres informan la gravedad técnica, no tu riesgo. Un crítico en una caja de laboratorio aislada importa menos que un alto en el servidor de pagos.",
+        "wrong": [
+          "Corregirlos en orden alfabético, de la A a la Z",
+          "Corregir cada «crítico» sin importar exposición, contexto o explotabilidad",
+          "Ignorar todo lo encontrado hace más de 90 días"
+        ]
+      },
+      "a08651af-fdff-4ed4-af5f-1d3b6961ce5e": {
+        "q": "Escenario: un proveedor afirma cumplir SOC 2 durante la adquisición. Antes de firmar, ¿qué debes hacer?",
+        "a": "Leer el informe SOC 2: alcance, período, salvedades",
+        "x": "La gestión de riesgos de terceros funciona con evidencia, no afirmaciones. Verifica qué se auditó, cuándo y qué salvedades puso el auditor.",
+        "wrong": [
+          "Tomar la afirmación al pie de la letra, confiando completamente en el proveedor",
+          "Pedir un descuento mayor en lugar de evidencia",
+          "Exigir también ISO 27001 sin verla, a ciegas"
+        ]
+      }
+    }
+  },
+  "cissp-cap-d7": {
+    "title": "Capstone D7: Juicio en escenarios",
+    "summary": "Operaciones bajo fuego: contención, triaje de alertas y aprendizaje.",
+    "cards": {
+      "24829796-20b3-4749-97fd-7c80bbb58fc9": {
+        "q": "Escenario: el SOC observa ransomware cifrando activamente recursos compartidos de archivos AHORA MISMO. ¿Cuál es la PRIMERA acción?",
+        "a": "Aislar los sistemas afectados de la red",
+        "x": "La respuesta a incidentes sigue contener → erradicar → recuperar. Detener la propagación va antes que la forense, las copias o las culpas.",
+        "wrong": [
+          "Pagar el rescate de inmediato",
+          "Empezar primero por restaurar desde la copia",
+          "Eliminar los archivos cifrados para detener la propagación del ransomware"
+        ]
+      },
+      "80d8fb7e-6eff-4281-9cfa-c9a81d6fa2b9": {
+        "q": "Escenario: una alerta a las 3 a. m. informa un solo inicio de sesión fallido de un usuario. ¿Cómo debe tratarla el SOC?",
+        "a": "Prioridad baja: ruido de fondo salvo corroboración",
+        "x": "El triaje trata de fidelidad. Un inicio fallido es ruido de fondo esperado; quinientos desde una IP son un incidente.",
+        "wrong": [
+          "Despertar al CISO de inmediato, en mitad de la noche",
+          "Bloquear inmediatamente la IP de origen, antes de verificar nada",
+          "Desactivar todas las alertas como inútiles, solo gritan que viene el lobo"
+        ]
+      },
+      "6eb5d672-fa7e-49b0-9cb7-5b58e823faa7": {
+        "q": "Escenario: un incidente está resuelto y los sistemas restaurados. ¿Cuál es el paso MÁS importante antes de cerrarlo?",
+        "a": "Revisión de lecciones aprendidas, luego actualizar playbooks y controles",
+        "x": "Sin la revisión posterior al incidente, el mismo incidente se repetirá. La mejora — no la velocidad de cierre — es el objetivo.",
+        "wrong": [
+          "Eliminar los tickets para mantener las métricas limpias",
+          "Disciplinar duramente al usuario que hizo clic en el enlace, como advertencia",
+          "Cerrarlo rápido para proteger la métrica MTTR"
+        ]
+      }
+    }
+  },
+  "cissp-cap-d8": {
+    "title": "Capstone D8: Juicio en escenarios",
+    "summary": "Decisiones de desarrollo seguro: cadena de suministro, secretos y shift-left.",
+    "cards": {
+      "8335f93f-cda3-430f-bcc2-a186ec54dc11": {
+        "q": "Escenario: los desarrolladores quieren adoptar una biblioteca de código abierto popular. ¿Qué debe ocurrir PRIMERO?",
+        "a": "Evaluar su licencia, salud de mantenimiento y vulnerabilidades conocidas (SCA)",
+        "x": "Diligencia debida de la cadena de suministro: compatibilidad de licencia, actividad de commits e historial CVE antes de que se entregue una línea.",
+        "wrong": [
+          "Usarla — el código abierto popular es inherentemente seguro, ese es todo el punto",
+          "Reescribir la funcionalidad desde cero",
+          "Comprobar solo el número de estrellas en GitHub"
+        ]
+      },
+      "ce8ae154-d158-4540-b41f-8e691f8f9f8a": {
+        "q": "Escenario: una revisión de código encuentra claves AWS codificadas en el repositorio. ¿Cuál es la MEJOR corrección inmediata?",
+        "a": "Revocar las claves, mover los secretos a una bóveda, añadir escaneo",
+        "x": "El secreto subido está comprometido en el momento en que se empuja. Revoca primero, luego corrige el proceso para que no pueda repetirse.",
+        "wrong": [
+          "Eliminar las claves del último commit y seguir adelante",
+          "Restringir el acceso al repositorio y seguir usando las claves de todos modos",
+          "Enviar un correo al equipo pidiéndole que no use las claves"
+        ]
+      },
+      "b4c87d0d-dd26-4496-8eef-738286432e7b": {
+        "q": "Escenario: la dirección pregunta dónde en el SDLC es más barato corregir un error de seguridad. ¿Cuál es la respuesta correcta?",
+        "a": "Lo antes posible: requisitos y diseño",
+        "x": "El costo de remediación crece exponencialmente a lo largo del ciclo de vida. El modelado de amenazas en diseño es órdenes de magnitud más barato que un parche de emergencia en producción.",
+        "wrong": [
+          "En producción — la retroalimentación del mundo real es la más rápida",
+          "Durante la prueba de penetración previa al lanzamiento, justo antes de salir",
+          "El costo es el mismo en cada fase"
+        ]
+      }
+    }
+  }
+};

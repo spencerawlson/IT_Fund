@@ -33805,6 +33805,82 @@ export const deckTitlesI18n = {
     "sec-ai-apps": {
       "title": "Sécurité des applications et de l'IA",
       "summary": "Codage sécurisé, attaques web et menaces IA (nouveau dans SY0-801)."
+    },
+    "cissp-mindset": {
+      "title": "Penser comme un manager",
+      "summary": "Comment les questions CISSP veulent que vous raisonniez."
+    },
+    "cissp-d1": {
+      "title": "Domaine 1 : Sécurité et gestion des risques (16 %)",
+      "summary": "Gouvernance, risques, juridique, BCP et sécurité du personnel."
+    },
+    "cissp-d1b": {
+      "title": "Domaine 1 : GRC en profondeur (16 %)",
+      "summary": "BCP/DRP, types de mesures, hiérarchie des politiques et sécurité du personnel."
+    },
+    "cissp-d2": {
+      "title": "Domaine 2 : Sécurité des actifs (10 %)",
+      "summary": "Classification, propriété, conservation et assainissement."
+    },
+    "cissp-d2b": {
+      "title": "Domaine 2 : Sécurité des actifs en profondeur (10 %)",
+      "summary": "Cycle de vie des données, obligations de conservation légale, DLP et contrôles des données cloud."
+    },
+    "cissp-d3": {
+      "title": "Domaine 3 : Architecture et ingénierie de sécurité (13 %)",
+      "summary": "Modèles de sécurité, conception sécurisée, cryptographie et sécurité physique."
+    },
+    "cissp-d4": {
+      "title": "Domaine 4 : Sécurité des communications et des réseaux (13 %)",
+      "summary": "Architecture réseau sécurisée, protocoles et canaux."
+    },
+    "cissp-d5": {
+      "title": "Domaine 5 : Gestion des identités et des accès (13 %)",
+      "summary": "Identification, authentification, autorisation et cycle de vie."
+    },
+    "cissp-d6": {
+      "title": "Domaine 6 : Évaluation et tests de sécurité (12 %)",
+      "summary": "Audits, évaluation de vulnérabilités, tests d'intrusion et métriques."
+    },
+    "cissp-d7": {
+      "title": "Domaine 7 : Opérations de sécurité (13 %)",
+      "summary": "Enquêtes, journalisation, réponse aux incidents, reprise et sécurité des personnes."
+    },
+    "cissp-d8": {
+      "title": "Domaine 8 : Sécurité du développement logiciel (10 %)",
+      "summary": "SDLC, DevSecOps, codage sécurisé et acquisition de logiciels."
+    },
+    "cissp-cap-d1": {
+      "title": "Capstone D1 : Jugement en scénario",
+      "summary": "Décisions centrées sur le risque : mesures compensatoires, lacunes de BIA et exceptions aux politiques."
+    },
+    "cissp-cap-d2": {
+      "title": "Capstone D2 : Jugement en scénario",
+      "summary": "Manipulation des données sous pression : personnel partant, données de test et obligations de conservation légale."
+    },
+    "cissp-cap-d3": {
+      "title": "Capstone D3 : Jugement en scénario",
+      "summary": "Compromis d'architecture : conception qui échoue en sécurité, mesures en couches et gestion des clés."
+    },
+    "cissp-cap-d4": {
+      "title": "Capstone D4 : Jugement en scénario",
+      "summary": "Scénarios de défense réseau : VPN, évasion et segmentation."
+    },
+    "cissp-cap-d5": {
+      "title": "Capstone D5 : Jugement en scénario",
+      "summary": "Décisions d'identité : fédération, vol de session et secrets exposés."
+    },
+    "cissp-cap-d6": {
+      "title": "Capstone D6 : Jugement en scénario",
+      "summary": "Triage des tests : tests d'intrusion, priorisation des constats et affirmations des fournisseurs."
+    },
+    "cissp-cap-d7": {
+      "title": "Capstone D7 : Jugement en scénario",
+      "summary": "Opérations sous le feu : confinement, triage des alertes et apprentissage."
+    },
+    "cissp-cap-d8": {
+      "title": "Capstone D8 : Jugement en scénario",
+      "summary": "Décisions de développement sécurisé : chaîne d'approvisionnement, secrets et shift-left."
     }
   },
   "es": {
@@ -33863,6 +33939,82 @@ export const deckTitlesI18n = {
     "sec-ai-apps": {
       "title": "Seguridad de aplicaciones e IA",
       "summary": "Codificación segura, ataques web y amenazas de IA (nuevo en SY0-801)."
+    },
+    "cissp-mindset": {
+      "title": "Piensa como un gerente",
+      "summary": "Cómo quieren las preguntas CISSP que razones."
+    },
+    "cissp-d1": {
+      "title": "Dominio 1: Seguridad y gestión de riesgos (16 %)",
+      "summary": "Gobernanza, riesgos, legal, BCP y seguridad del personal."
+    },
+    "cissp-d1b": {
+      "title": "Dominio 1: GRC en profundidad (16 %)",
+      "summary": "BCP/DRP, tipos de controles, jerarquía de políticas y seguridad del personal."
+    },
+    "cissp-d2": {
+      "title": "Dominio 2: Seguridad de activos (10 %)",
+      "summary": "Clasificación, propiedad, retención y sanitización."
+    },
+    "cissp-d2b": {
+      "title": "Dominio 2: Seguridad de activos en profundidad (10 %)",
+      "summary": "Ciclo de vida de los datos, retenciones legales, DLP y controles de datos en la nube."
+    },
+    "cissp-d3": {
+      "title": "Dominio 3: Arquitectura e ingeniería de seguridad (13 %)",
+      "summary": "Modelos de seguridad, diseño seguro, criptografía y seguridad física."
+    },
+    "cissp-d4": {
+      "title": "Dominio 4: Seguridad de comunicaciones y redes (13 %)",
+      "summary": "Arquitectura de red segura, protocolos y canales."
+    },
+    "cissp-d5": {
+      "title": "Dominio 5: Gestión de identidades y accesos (13 %)",
+      "summary": "Identificación, autenticación, autorización y ciclo de vida."
+    },
+    "cissp-d6": {
+      "title": "Dominio 6: Evaluación y pruebas de seguridad (12 %)",
+      "summary": "Auditorías, evaluación de vulnerabilidades, pruebas de penetración y métricas."
+    },
+    "cissp-d7": {
+      "title": "Dominio 7: Operaciones de seguridad (13 %)",
+      "summary": "Investigaciones, registro, respuesta a incidentes, recuperación y seguridad de las personas."
+    },
+    "cissp-d8": {
+      "title": "Dominio 8: Seguridad del desarrollo de software (10 %)",
+      "summary": "SDLC, DevSecOps, codificación segura y adquisición de software."
+    },
+    "cissp-cap-d1": {
+      "title": "Capstone D1: Juicio en escenarios",
+      "summary": "Decisiones centradas en el riesgo: controles compensatorios, vacíos del BIA y excepciones a políticas."
+    },
+    "cissp-cap-d2": {
+      "title": "Capstone D2: Juicio en escenarios",
+      "summary": "Manejo de datos bajo presión: personal que se va, datos de prueba y retenciones legales."
+    },
+    "cissp-cap-d3": {
+      "title": "Capstone D3: Juicio en escenarios",
+      "summary": "Compromisos de arquitectura: diseño que falla de forma segura, controles en capas y gestión de claves."
+    },
+    "cissp-cap-d4": {
+      "title": "Capstone D4: Juicio en escenarios",
+      "summary": "Escenarios de defensa de red: VPN, evasión y segmentación."
+    },
+    "cissp-cap-d5": {
+      "title": "Capstone D5: Juicio en escenarios",
+      "summary": "Decisiones de identidad: federación, robo de sesión y secretos expuestos."
+    },
+    "cissp-cap-d6": {
+      "title": "Capstone D6: Juicio en escenarios",
+      "summary": "Triaje de pruebas: pruebas de penetración, priorización de hallazgos y afirmaciones de proveedores."
+    },
+    "cissp-cap-d7": {
+      "title": "Capstone D7: Juicio en escenarios",
+      "summary": "Operaciones bajo fuego: contención, triaje de alertas y aprendizaje."
+    },
+    "cissp-cap-d8": {
+      "title": "Capstone D8: Juicio en escenarios",
+      "summary": "Decisiones de desarrollo seguro: cadena de suministro, secretos y shift-left."
     }
   }
 };
