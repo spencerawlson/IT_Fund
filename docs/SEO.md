@@ -125,3 +125,69 @@ plain `vite build`:
 6. **Google Search Console + Bing Webmaster** — submit the sitemap, confirm the
    www canonical, watch Core Web Vitals (the main JS bundle is large; see the
    build's chunk-size warning — code-split to improve LCP).
+
+## Localized front door — EN / FR-FR / ES (2026-12-17)
+
+Spencer's call: visible in search across the Latin/Spanish area, Canada,
+the US, France, Haiti and Africa, with the whole site in EN / FR-FR / ES.
+This phase makes the already-translated front door crawlable in each
+language; lesson/course-detail bodies join the cluster as their
+translations land (PR #262 Security+/CISSP, #263 labs/flashcards mechanism).
+
+**Indexed localized URLs (8 new, 350 sitemap URLs total):**
+
+| English | Français (fr-FR) | Español |
+| --- | --- | --- |
+| `/` | `/fr` | `/es` |
+| `/pricing` | `/fr/pricing` | `/es/pricing` |
+| `/academy/courses` | `/fr/academy/courses` | `/es/academy/courses` |
+| `/academy/paths` | `/fr/academy/paths` | `/es/academy/paths` |
+
+Each cluster member is prerendered in its language (translated UI chrome,
+localized `<title>`/description, self-canonical, `og:locale` +
+`og:locale:alternate`, `<html lang>`, JSON-LD `inLanguage` and localized
+offer/site URLs) and carries the full reciprocal hreflang set — in the
+HTML head **and** as `xhtml:link` alternates in `sitemap.xml`:
+`en`, `fr-FR`, `es`, `x-default` (→ English). `src/seo/localizedSeo.js` is
+the single source: routes (`src/App.jsx`), sitemap
+(`scripts/generate-sitemap.mjs`), prerender head injection
+(`scripts/prerender.mjs`) and `scripts/check-prerender.mjs` all derive from
+it, and the language switcher navigates to the same page's URL in the
+chosen language. A `/fr` or `/es` URL sets the UI language (deep links and
+back/forward included); unprefixed URLs never force English.
+
+**Geo / language targeting — language, not country.** There is deliberately
+no `fr-CA`, `fr-HT`, `fr-SN`, `es-MX`, `es-ES`… variant: the copy is one
+France-French version and one Spanish version, and country duplicates of
+identical content only split ranking signals. Hreflang does the routing:
+
+- `fr-FR` → France, francophone Canada (Québec), Haiti, francophone Africa
+  (Sénégal, Côte d'Ivoire, Cameroun, RDC…) and any French-language search.
+- `es` → Spain, Latin America (México, Colombia, Argentina, Chile, Perú…),
+  and Spanish-language search in the US and Canada.
+- `en` + `x-default` → Canada, the US, anglophone Africa, and everyone
+  whose language has no version yet.
+
+No IP/geo redirect and no `Accept-Language` redirect: shared links must
+open the page that was shared, and crawlers must be able to reach every
+version. Discovery is via hreflang, the sitemap, the language switcher and
+localized internal links on the landing/pricing pages. Prices stay USD
+(the live Stripe price) in every locale — no local-currency claim is made.
+
+**Not yet localized (do not advertise until the body renders translated):**
+course/module/lesson detail pages, `/academy/roadmap`, guides, FAQ and the
+legal pages. Adding one is a single entry in `LOCALIZED_BASE_PATHS` plus
+its fr/es copy in `localizedSeo.js`, its routes in `App.jsx`/`vercel.json`,
+and a sitemap regeneration — the checks fail loudly if any piece is missed.
+
+**Spencer's console steps after deploy (code can't do these):**
+
+1. Google Search Console → Sitemaps → resubmit
+   `https://www.road2cissp.com/sitemap.xml`; then URL-inspect `/fr`,
+   `/es`, `/fr/pricing`, `/es/pricing` and request indexing.
+2. Bing Webmaster Tools → submit the same sitemap.
+3. Watch GSC Performance filtered by country (Canada, US, France, Haiti,
+   francophone Africa, México/Colombia/España) and by page (`/fr*`,
+   `/es*`) — that is the scoreboard for this phase. There is no
+   country-targeting setting to flip for a generic `.com`; hreflang above
+   is the mechanism.

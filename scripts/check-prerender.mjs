@@ -20,6 +20,7 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SEO_LOCALES, alternatesFor, basePathFromLocalized, localeFromPath } from '../src/seo/localizedSeo.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -91,6 +92,25 @@ function main() {
     if (words < 50) failures.push(`${route}: only ${words} words of text (want >= 50)`);
     if (!/application\/ld\+json/.test(html)) {
       failures.push(`${route}: no JSON-LD block`);
+    }
+    // Localized cluster: reciprocal hreflang set, matching <html lang> and
+    // og:locale. Non-cluster pages must carry no hreflang at all (the shell
+    // default is the home cluster — leaking it would claim every page is
+    // the home page's alternate).
+    const expectedAlternates = alternatesFor(basePathFromLocalized(route));
+    const hreflangs = [...html.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)" \/>/g)]
+      .map((m) => ({ hreflang: m[1], href: m[2] }));
+    if (JSON.stringify(hreflangs) !== JSON.stringify(expectedAlternates)) {
+      failures.push(`${route}: hreflang ${JSON.stringify(hreflangs)} != expected ${JSON.stringify(expectedAlternates)}`);
+    }
+    if (expectedAlternates.length > 0) {
+      const locale = SEO_LOCALES[localeFromPath(route) || 'en'];
+      if (!html.includes(`<html lang="${locale.htmlLang}">`)) {
+        failures.push(`${route}: <html lang> is not ${locale.htmlLang}`);
+      }
+      if (!html.includes(`<meta property="og:locale" content="${locale.ogLocale}" />`)) {
+        failures.push(`${route}: og:locale is not ${locale.ogLocale}`);
+      }
     }
     const title = (html.match(/<title>([^<]*)<\/title>/i) || [])[1];
     if (!title) {

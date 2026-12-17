@@ -17,6 +17,7 @@ import {
 } from '@/lib/progress/engine';
 import Seo, { breadcrumbLd } from '@/components/Seo';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { seoFor } from '@/seo/localizedSeo';
 
 const SITE = 'https://www.road2cissp.com';
 
@@ -61,7 +62,7 @@ const matchesQuery = (course, q) => {
 };
 
 export function CoursesIndex() {
-  const { t, tn } = useLanguage();
+  const { t, tn, lang } = useLanguage();
   const state = useAcademy();
   const [searchParams, setSearchParams] = useSearchParams();
   const q = (searchParams.get('q') || '').trim();
@@ -70,9 +71,10 @@ export function CoursesIndex() {
   return (
     <PageContainer>
       <Seo
-        title="Courses — guided tracks from IT fundamentals to the CISSP"
-        description="Work through structured courses across networking, Security+, Linux, Python, cloud, and the CISSP domains — lessons, cheat sheets, and hands-on labs in each."
-        path="/academy/courses"
+        {...seoFor(lang, '/academy/courses', {
+          title: 'Courses — guided tracks from IT fundamentals to the CISSP',
+          description: 'Work through structured courses across networking, Security+, Linux, Python, cloud, and the CISSP domains — lessons, cheat sheets, and hands-on labs in each.',
+        })}
       />
       <PageHeader
         breadcrumbs={[{ label: t('nav.home'), to: '/' }, { label: t('catalog.courses') }]}

@@ -13,6 +13,7 @@ import { openConsentSettings } from '@/lib/consent';
 import { isNative } from '@/lib/native';
 import { COUNTS } from '@/data/counts';
 import { useLanguage, LanguageSwitcher } from '@/i18n/LanguageContext';
+import { seoFor, localizeJsonLd, localizedPath } from '@/seo/localizedSeo';
 
 // Public front door: what Road to CISSP is, and a path to sign up / sign in.
 // Signed-in visitors go straight to the app.
@@ -114,7 +115,7 @@ const STEPS = [
 ];
 
 export default function Landing() {
-  const { t, locale } = useLanguage();
+  const { t, locale, lang } = useLanguage();
   const { isAuthenticated, isLoadingAuth } = useAuth();
   // Live seats counter (public /public/seats): total accounts vs the 10,000
   // seat cap. null = not loaded (or the fetch failed) — the hero pill
@@ -146,10 +147,11 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <Seo
-        title="Road to CISSP — Networking, Security & Cloud Training"
-        description={`Go from IT fundamentals to the CISSP: ${COUNTS.totalCardsPlus} objective-mapped flashcards, hands-on labs, and timed exam simulators. Start free.`}
-        path="/"
-        jsonLd={HOME_JSON_LD}
+        {...seoFor(lang, '/', {
+          title: 'Road to CISSP — Networking, Security & Cloud Training',
+          description: `Go from IT fundamentals to the CISSP: ${COUNTS.totalCardsPlus} objective-mapped flashcards, hands-on labs, and timed exam simulators. Start free.`,
+        }, { cards: COUNTS.totalCardsPlus })}
+        jsonLd={localizeJsonLd(HOME_JSON_LD, lang, '/')}
       />
       {/* Nav: logo, plain links, Sign in / Create free account. The signup
           action is outline, not solid — the hero's "Start learning free"
@@ -160,7 +162,7 @@ export default function Landing() {
           <nav className="ml-4 hidden items-center gap-5 md:flex" aria-label={t('common.primary')}>
             <Link to="/#courses" className="text-small font-semibold text-slate-900 hover:text-slate-600">{t('nav.courses')}</Link>
             <Link to="/labs" className="text-small font-semibold text-slate-900 hover:text-slate-600">{t('nav.labs')}</Link>
-            <Link to="/pricing" className="text-small font-semibold text-slate-900 hover:text-slate-600">{t('nav.pricing')}</Link>
+            <Link to={localizedPath(lang, '/pricing')} className="text-small font-semibold text-slate-900 hover:text-slate-600">{t('nav.pricing')}</Link>
           </nav>
           <div className="ml-auto flex items-center gap-1 whitespace-nowrap sm:gap-2">
             <LanguageSwitcher className="hidden sm:flex" />
@@ -183,7 +185,7 @@ export default function Landing() {
             {t('landing.hero')}
           </h1>
           <p className="mt-5 max-w-2xl text-body text-slate-600">
-            <Link to="/pricing" className="font-semibold text-slate-900 underline underline-offset-2 hover:text-slate-600">
+            <Link to={localizedPath(lang, '/pricing')} className="font-semibold text-slate-900 underline underline-offset-2 hover:text-slate-600">
               {t('landing.priceLine')}
             </Link>
           </p>
@@ -312,14 +314,14 @@ export default function Landing() {
             <ul className="mt-3 space-y-2 text-small text-slate-500">
               <li><Link to="/labs" className="hover:text-slate-900">{t('nav.labs')}</Link></li>
               <li><Link to="/library" className="hover:text-slate-900">{t('footer.library')}</Link></li>
-              <li><Link to="/academy/courses" className="hover:text-slate-900">{t('nav.courses')}</Link></li>
+              <li><Link to={localizedPath(lang, '/academy/courses')} className="hover:text-slate-900">{t('nav.courses')}</Link></li>
               <li><Link to="/tracks" className="hover:text-slate-900">{t('footer.tracks')}</Link></li>
             </ul>
           </div>
           <div>
             <h3 className="text-small font-semibold text-slate-900">{t('footer.company')}</h3>
             <ul className="mt-3 space-y-2 text-small text-slate-500">
-              <li><Link to="/pricing" className="hover:text-slate-900">{t('nav.pricing')}</Link></li>
+              <li><Link to={localizedPath(lang, '/pricing')} className="hover:text-slate-900">{t('nav.pricing')}</Link></li>
               <li><Link to="/faq" className="hover:text-slate-900">{t('footer.faq')}</Link></li>
               <li><Link to="/contact" className="hover:text-slate-900">{t('footer.contact')}</Link></li>
               <li><Link to="/signin" className="hover:text-slate-900">{t('nav.signIn')}</Link></li>

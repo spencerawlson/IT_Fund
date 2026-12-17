@@ -10,13 +10,14 @@ import { pathProgress, pathStatus } from '@/lib/progress/engine';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import Seo, { breadcrumbLd } from '@/components/Seo';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { seoFor } from '@/seo/localizedSeo';
 
 // Paths you're on come first, then untouched ones, then finished ones. Paths without courses yet
 // are not listed.
 const ORDER = { 'in-progress': 0, 'not-started': 1, completed: 2 };
 
 export function PathsIndex() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   useDocumentTitle('Career Paths · Road to CISSP');
   const state = useAcademy();
   const paths = PATHS.filter((p) => pathStatus(state, p) !== 'coming-soon').sort(
@@ -26,9 +27,10 @@ export function PathsIndex() {
   return (
     <PageContainer>
       <Seo
-        title="Career paths — role-based routes to the CISSP · Road to CISSP"
-        description="Each path is a set of courses toward a role. Every path is open from the start; its prerequisites tell you which background makes it easier."
-        path="/academy/paths"
+        {...seoFor(lang, '/academy/paths', {
+          title: 'Career paths — role-based routes to the CISSP · Road to CISSP',
+          description: 'Each path is a set of courses toward a role. Every path is open from the start; its prerequisites tell you which background makes it easier.',
+        })}
       />
       <PageHeader
                 breadcrumbs={[{ label: t('nav.home'), to: '/' }, { label: t('catalog.careerPaths') }]}

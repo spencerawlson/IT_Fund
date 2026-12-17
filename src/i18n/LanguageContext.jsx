@@ -1,5 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { LANGUAGES, detectLanguage, numberLocale, translate, translateCount, translateOr } from './locales';
+import { basePathFromLocalized, isLocalizedBasePath, localizedPath } from '@/seo/localizedSeo';
 
 const STORAGE_KEY = 'r2c-lang';
 const LanguageContext = createContext({
@@ -48,6 +50,17 @@ export function useLanguage() {
 /** EN | FR | ES segmented switcher (core UI + SOC/mission speech follow it). */
 export function LanguageSwitcher({ className = '' }) {
   const { lang, setLang, t } = useLanguage();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  // On a localized SEO route (/, /pricing, /academy/courses,
+  // /academy/paths and their /fr /es variants) switching language also
+  // moves to that language's URL, so the address bar, canonical and
+  // hreflang cluster always agree. Elsewhere it just switches the UI.
+  const switchTo = (code) => {
+    setLang(code);
+    const base = basePathFromLocalized(pathname);
+    if (isLocalizedBasePath(base)) navigate(localizedPath(code, base));
+  };
   return (
     <div role="group" aria-label={t('nav.language')} className={`flex items-center gap-0.5 rounded-full border border-slate-200 bg-white p-0.5 ${className}`}>
       {LANGUAGES.map(({ code, label, short }) => (
@@ -56,7 +69,7 @@ export function LanguageSwitcher({ className = '' }) {
           type="button"
           aria-label={label}
           aria-pressed={lang === code}
-          onClick={() => setLang(code)}
+          onClick={() => switchTo(code)}
           className={`min-h-9 min-w-9 touch-manipulation rounded-full px-2 text-caption font-bold transition-colors ${lang === code ? 'bg-slate-900 text-white' : 'text-ink-2 hover:bg-slate-100'}`}
         >
           {short}

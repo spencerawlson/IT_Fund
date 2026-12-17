@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -18,7 +18,8 @@ import AcronymTooltips from '@/components/AcronymTooltips';
 import AppShell from '@/components/shell/AppShell';
 import { TutorProvider } from '@/components/shell/TutorContext';
 import { ThemeProvider } from '@/components/ThemeProvider';
-import { LanguageProvider } from '@/i18n/LanguageContext';
+import { LanguageProvider, useLanguage } from '@/i18n/LanguageContext';
+import { localeFromPath } from '@/seo/localizedSeo';
 import { captureAttributionTag } from '@/lib/attribution';
 // Eager: the first-paint / common entry pages. Everything heavy or secondary is
 // lazy-loaded below so it doesn't bloat the initial bundle (the Three.js-backed
@@ -73,6 +74,21 @@ const Reviews = React.lazy(() => import('./pages/Reviews'));
 // Dev-only design system preview; not bundled into production builds.
 const DesignSystem = import.meta.env.DEV ? React.lazy(() => import('./pages/DesignSystem')) : null;
 
+// A /fr or /es URL is the language choice: keep the UI language in sync
+// with the prefix on first load, deep links and back/forward navigation.
+// English (unprefixed) URLs never force English — a stored fr/es preference
+// still renders the UI in that language there, as before; the hreflang
+// cluster in <head> is what tells crawlers which URL is which language.
+function LocaleRouteSync() {
+  const { pathname } = useLocation();
+  const { lang, setLang } = useLanguage();
+  useEffect(() => {
+    const routeLang = localeFromPath(pathname);
+    if (routeLang && routeLang !== lang) setLang(routeLang);
+  }, [pathname, lang, setLang]);
+  return null;
+}
+
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
 
@@ -120,8 +136,12 @@ const AuthenticatedApp = () => {
         <Route path="/academy" element={<Navigate to="/app" replace />} />
         <Route path="/academy/roadmap" element={<CisspRoadmap />} />
         <Route path="/academy/paths" element={<PathsIndex />} />
+        <Route path="/fr/academy/paths" element={<PathsIndex />} />
+        <Route path="/es/academy/paths" element={<PathsIndex />} />
         <Route path="/academy/paths/:slug" element={<PathDetail />} />
         <Route path="/academy/courses" element={<CoursesIndex />} />
+        <Route path="/fr/academy/courses" element={<CoursesIndex />} />
+        <Route path="/es/academy/courses" element={<CoursesIndex />} />
         <Route path="/academy/courses/:courseSlug" element={<CourseDetail />} />
         <Route path="/academy/courses/:courseSlug/:moduleSlug" element={<ModuleDetail />} />
         <Route path="/academy/lessons/:lessonId" element={<LessonView />} />
@@ -143,7 +163,11 @@ const AuthenticatedApp = () => {
 
       {/* Public front door: the marketing landing. Signed-in visitors go straight to /app. */}
       <Route path="/" element={<Landing />} />
+      <Route path="/fr" element={<Landing />} />
+      <Route path="/es" element={<Landing />} />
       <Route path="/pricing" element={<Pricing />} />
+      <Route path="/fr/pricing" element={<Pricing />} />
+      <Route path="/es/pricing" element={<Pricing />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/contact" element={<Contact />} />
@@ -196,12 +220,16 @@ function App({ RouterComponent = Router, routerProps = {}, initialAuth }) {
     if (!isNative() && readConsent() === 'accepted') loadAnalytics();
   }, []);
 
+  const initialLang = localeFromPath(
+    routerProps.location || (typeof window !== 'undefined' ? window.location.pathname : ''),
+  ) || undefined;
   return (
     <ThemeProvider>
-    <LanguageProvider>
+    <LanguageProvider initialLang={initialLang}>
     <AuthProvider initialAuth={initialAuth}>
       <QueryClientProvider client={queryClientInstance}>
         <RouterComponent {...routerProps}>
+          <LocaleRouteSync />
           <ScrollToTop />
           <div className="relative isolate min-h-screen bg-background text-ink-1">
             <TutorProvider>

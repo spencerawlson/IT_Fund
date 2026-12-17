@@ -39,7 +39,15 @@
         { "source": "/labs", "destination": "/index.html" },
         { "source": "/labs/:path*", "destination": "/shell.html" },
         { "source": "/missions/:path*", "destination": "/shell.html" },
-        { "source": "/design", "destination": "/index.html" }
+        { "source": "/design", "destination": "/index.html" },
+        { "source": "/fr", "destination": "/index.html" },
+        { "source": "/es", "destination": "/index.html" },
+        { "source": "/fr/pricing", "destination": "/index.html" },
+        { "source": "/es/pricing", "destination": "/index.html" },
+        { "source": "/fr/academy/courses", "destination": "/index.html" },
+        { "source": "/es/academy/courses", "destination": "/index.html" },
+        { "source": "/fr/academy/paths", "destination": "/index.html" },
+        { "source": "/es/academy/paths", "destination": "/index.html" }
       ]
     }
   }
