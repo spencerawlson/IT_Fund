@@ -47,7 +47,9 @@
         { "source": "/fr/academy/courses", "destination": "/index.html" },
         { "source": "/es/academy/courses", "destination": "/index.html" },
         { "source": "/fr/academy/paths", "destination": "/index.html" },
-        { "source": "/es/academy/paths", "destination": "/index.html" }
+        { "source": "/es/academy/paths", "destination": "/index.html" },
+        { "source": "/fr/guides/:path*", "destination": "/index.html" },
+        { "source": "/es/guides/:path*", "destination": "/index.html" }
       ]
     }
   }

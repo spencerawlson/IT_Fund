@@ -1,6 +1,6 @@
 # Road to CISSP
 
-> Learn IT by doing it — networking, security, Python, cloud, and cybersecurity training from IT foundations to the CISSP. 3,000+ objective-mapped flashcards, hands-on labs in real terminals, an AI tutor, and timed exam simulators. Start free; Pro is $29/month or $250/year.
+> Learn IT by doing it — networking, security, Python, cloud, and cybersecurity training from IT foundations to the CISSP. 3,000+ objective-mapped flashcards, hands-on labs in real terminals, an AI tutor, and timed exam simulators. Start free, no credit card; Pro is $29/month, cancel anytime.
 
 ## Key pages
 
@@ -11,6 +11,8 @@
 - [Do hands-on labs help with CISSP preparation?](https://www.road2cissp.com/guides/hands-on-labs-cissp): What labs add that video alone cannot, and what Road to CISSP's 61 hands-on labs actually involve.
 - [How to choose a CISSP online course](https://www.road2cissp.com/guides/how-to-choose-cissp-course): A decision guide — self-paced vs bootcamp, labs vs video-only, price, free trials, and how to know you're ready.
 - [How long does CISSP preparation take?](https://www.road2cissp.com/guides/how-long-does-cissp-take): A realistic study plan while working full time, built on 222 lessons, 61 labs, and timed exam simulators.
+- [Security+ study guide](https://www.road2cissp.com/guides/security-plus-study-guide): How to prepare for SY0-701 — the five domains and their weights, a weekly plan, labs and flashcards. Also in French and Spanish (see below).
+- [CISSP study guide](https://www.road2cissp.com/guides/cissp-study-guide): The eight domains, the experience requirement, and a realistic plan alongside full-time work. Also in French and Spanish (see below).
 - [CISSP roadmap](https://www.road2cissp.com/academy/roadmap): Seven steps that follow the path most successful candidates take, from IT foundations to the CISSP.
 - [Career paths](https://www.road2cissp.com/academy/paths): Role-based routes — each path chains the right courses, labs, and drills into one plan.
 - [Courses](https://www.road2cissp.com/academy/courses): Every course is a sequence of modules, and each module a sequence of lessons. Every course is open at every level.
@@ -32,6 +34,8 @@
 - [Tarifs](https://www.road2cissp.com/fr/pricing) : Un seul abonnement — Pro à 29 $/mois débloque tous les parcours, les laboratoires pratiques et les simulateurs Security+ et CISSP. Niveau gratuit, sans compte.
 - [Cours](https://www.road2cissp.com/fr/academy/courses) : Chaque cours est une suite de modules, chaque module une suite de leçons. Tous les cours sont ouverts à tous les niveaux.
 - [Parcours professionnels](https://www.road2cissp.com/fr/academy/paths) : Des routes par métier — chaque parcours enchaîne les bons cours, laboratoires et exercices dans un seul plan.
+- [Guide Security+](https://www.road2cissp.com/fr/guides/security-plus-study-guide) : Préparer SY0-701 en français — les cinq domaines et leurs poids, un plan hebdomadaire, laboratoires et cartes mémoire. Les neuf leçons Security+ sont entièrement en français.
+- [Guide CISSP](https://www.road2cissp.com/fr/guides/cissp-study-guide) : Préparer le CISSP en français — les huit domaines, l’exigence d’expérience et un plan réaliste. Les dix-neuf leçons CISSP sont entièrement en français.
 
 ## Páginas en español
 
@@ -39,9 +43,11 @@
 - [Precios](https://www.road2cissp.com/es/pricing): Una sola suscripción — Pro por 29 $/mes desbloquea todas las rutas, los laboratorios prácticos y los simuladores de Security+ y CISSP. Nivel gratuito, sin cuenta.
 - [Cursos](https://www.road2cissp.com/es/academy/courses): Cada curso es una secuencia de módulos y cada módulo una secuencia de lecciones. Todos los cursos están abiertos en todos los niveles.
 - [Rutas profesionales](https://www.road2cissp.com/es/academy/paths): Rutas por rol — cada una encadena los cursos, laboratorios y ejercicios adecuados en un solo plan.
+- [Guía de Security+](https://www.road2cissp.com/es/guides/security-plus-study-guide): Preparar SY0-701 en español — los cinco dominios y sus pesos, un plan semanal, laboratorios y tarjetas. Las nueve lecciones de Security+ están por completo en español.
+- [Guía del CISSP](https://www.road2cissp.com/es/guides/cissp-study-guide): Preparar el CISSP en español — los ocho dominios, el requisito de experiencia y un plan realista. Las diecinueve lecciones del CISSP están por completo en español.
 
 ## Notes
 
 - The site is a single-page app; every page above is also served as static prerendered HTML.
-- The full sitemap is at https://www.road2cissp.com/sitemap.xml (350 URLs, including the /fr and /es front-door pages with hreflang alternates: en, fr-FR, es).
-- The free tier is real — start without an account or a credit card. Pro ($29/month or $250/year) unlocks every track, 61 hands-on labs, and the exam simulators.
+- The full sitemap is at https://www.road2cissp.com/sitemap.xml (356 URLs, including the /fr and /es front-door and study-guide pages with hreflang alternates: en, fr-FR, es).
+- The free tier is real — start without an account or a credit card. Pro ($29/month, cancel anytime, access until the end of the billing period) unlocks every track, 61 hands-on labs, and the exam simulators.

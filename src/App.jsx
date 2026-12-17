@@ -69,6 +69,10 @@ const BestSelfPacedCissp = React.lazy(() => import('./pages/guides/BestSelfPaced
 const HandsOnLabsCissp = React.lazy(() => import('./pages/guides/HandsOnLabsCissp'));
 const HowToChooseCissp = React.lazy(() => import('./pages/guides/HowToChooseCissp'));
 const HowLongCisspTakes = React.lazy(() => import('./pages/guides/HowLongCisspTakes'));
+// Localized study guides (2026-12-17): written in en/fr-FR/es together,
+// in the hreflang cluster (src/seo/localizedSeo.js).
+const SecurityPlusStudyGuide = React.lazy(() => import('./pages/guides/SecurityPlusStudyGuide'));
+const CisspStudyGuide = React.lazy(() => import('./pages/guides/CisspStudyGuide'));
 const Reviews = React.lazy(() => import('./pages/Reviews'));
 
 // Dev-only design system preview; not bundled into production builds.
@@ -176,6 +180,12 @@ const AuthenticatedApp = () => {
       <Route path="/guides/hands-on-labs-cissp" element={<HandsOnLabsCissp />} />
       <Route path="/guides/how-to-choose-cissp-course" element={<HowToChooseCissp />} />
       <Route path="/guides/how-long-does-cissp-take" element={<HowLongCisspTakes />} />
+      <Route path="/guides/security-plus-study-guide" element={<SecurityPlusStudyGuide />} />
+      <Route path="/fr/guides/security-plus-study-guide" element={<SecurityPlusStudyGuide />} />
+      <Route path="/es/guides/security-plus-study-guide" element={<SecurityPlusStudyGuide />} />
+      <Route path="/guides/cissp-study-guide" element={<CisspStudyGuide />} />
+      <Route path="/fr/guides/cissp-study-guide" element={<CisspStudyGuide />} />
+      <Route path="/es/guides/cissp-study-guide" element={<CisspStudyGuide />} />
       <Route path="/reviews" element={<Reviews />} />
 
       {/* Catch-all (R-05): every path no route above matches renders the 404

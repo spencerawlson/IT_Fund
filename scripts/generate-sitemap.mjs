@@ -4,12 +4,14 @@
 // script derives every URL from the data that also drives the site, so the
 // sitemap can never drift from what is actually prerendered:
 //
-//   23 static routes — carried over from the current sitemap.xml with their
+//   25 static routes — carried over from the current sitemap.xml with their
 //      existing lastmod/changefreq/priority (their content dates are not
 //      tracked anywhere else; if a static page's content changes, update its
 //      lastmod here by hand in the same commit).
-//    8 localized routes — /fr + /es variants of /, /pricing,
-//      /academy/courses and /academy/paths (src/seo/localizedSeo.js is the
+//   12 localized routes — /fr + /es variants of /, /pricing,
+//      /academy/courses, /academy/paths and the two study guides
+//      (/guides/security-plus-study-guide, /guides/cissp-study-guide;
+//      src/seo/localizedSeo.js is the
 //      single source). Every URL in that cluster (the 4 English ones too)
 //      carries xhtml:link hreflang alternates (en / fr-FR / es / x-default)
 //      so search engines serve the right language in Canada, the US,
@@ -21,7 +23,7 @@
 //      excerpt now — the overview's first paragraph, decision (b) — so
 //      every lesson page prerenders as a real article, free and premium)
 //   ───────────────
-//  350 URLs total.
+//  356 URLs total.
 //
 // Deliberately NOT included:
 //   - Track URLs (/academy/:trackId). AcademyTrack redirects to the course
@@ -105,7 +107,7 @@ export function collectSitemapUrls() {
   const trackById = new Map(tracks.map((t) => [t.id, t]));
   const urls = staticUrls();
 
-  // Localized cluster: fr/es twins of the four front-door pages, inserted
+  // Localized cluster: fr/es twins of the front-door pages and guides, inserted
   // right after the static block. changefreq/priority mirror the English
   // entry; lastmod is the localized-copy date, not the build date.
   const byLoc = new Map(urls.map((u) => [u.loc, u]));
