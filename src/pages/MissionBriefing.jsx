@@ -8,7 +8,6 @@ import { missionsApi } from '@/api/missions';
 import { friendlyErrorMessage } from '@/lib/errors';
 import UpgradePrompt from '@/components/UpgradePrompt';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
-import { useTheme } from '@/components/ThemeProvider';
 
 // The 3D SOC room is lazy-loaded so three.js never enters the main chunk —
 // and so the terminal page never loads it at all: this briefing screen is
@@ -74,7 +73,6 @@ export default function MissionBriefing() {
   // with no way to ever hear it. ?replay=1 briefs anyway.
   const replay = !!location.state?.replay
     || new URLSearchParams(location.search).get('replay') === '1';
-  const { theme } = useTheme();
   const terminalUrl = `/missions/${missionId}/terminal`;
   const [missionDef, setMissionDef] = useState(null);
   const [attempt, setAttempt] = useState(null);
@@ -392,7 +390,7 @@ export default function MissionBriefing() {
     );
   }
 
-  const background = theme === 'dark' ? '#111111' : '#F8F7FF';
+  const background = '#F8F7FF'; // SOC is a light room in both themes (2026-12-17)
   const passed = (id) => objectives.find((o) => o.id === id)?.passed || false;
   const incidentActive = !passed('guest-blocked');
   const contained = passed('guest-blocked') && passed('trusted-allowed');
@@ -412,7 +410,7 @@ export default function MissionBriefing() {
   const openingActive = openingPhase !== 'done';
 
   return (
-    <div className={`fixed inset-0 overflow-hidden bg-black text-ink-1${openingActive ? ' soc-open' : ''}`}>
+    <div className={`fixed inset-0 overflow-hidden bg-[#F8F7FF] text-ink-1${openingActive ? ' soc-open' : ''}`}>
       {/* The 3D room fills the screen on landscape screens. On a phone in
           portrait it sits in a square window centred on black (letterbox):
           the shots are framed for a wide frame, and a full-height portrait
@@ -434,10 +432,10 @@ export default function MissionBriefing() {
       </div>
       </div>
       {openingCaption && (
-        <p className="absolute inset-x-0 bottom-0 z-10 bg-black/60 px-4 py-3 text-center text-body text-white" aria-live="polite">{openingCaption}</p>
+        <p className="absolute inset-x-0 bottom-0 z-10 bg-white/85 px-4 py-3 text-center text-body text-ink-1 backdrop-blur" aria-live="polite">{openingCaption}</p>
       )}
       {openingActive && (
-        <button type="button" onClick={skipOpening} className="absolute right-4 top-4 z-30 rounded-control border border-white/20 bg-black/60 px-2.5 py-1 text-caption font-semibold text-white">
+        <button type="button" onClick={skipOpening} className="absolute right-4 top-4 z-30 rounded-control border border-black/10 bg-white/85 px-2.5 py-1 text-caption font-semibold text-ink-1">
           Skip intro
         </button>
       )}

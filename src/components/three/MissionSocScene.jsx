@@ -130,8 +130,8 @@ const FOOTPRINT = SOC_DEVICE_FOOTPRINT;
 // grid or fog). Bright, cool office light from the ceiling panels, a key
 // light for soft robot shadows, and a little blue bounce from the LEDs.
 export function addSocLights(scene) {
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xc9d4e3, 0.55));
-  const key = new THREE.DirectionalLight(0xffffff, 0.75);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xe2e8f0, 1.05));
+  const key = new THREE.DirectionalLight(0xffffff, 1.05);
   key.position.set(6, 40, 18);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
@@ -167,6 +167,11 @@ export function prepareSocRoom(room) {
       obj.material.roughness = 0.05;
       obj.material.metalness = 0.1;
       obj.renderOrder = 2;
+    } else if (/^(RackBody|PanelDark|Bezel|ChairDark|FloorServer)$/.test(name) && obj.material.color) {
+      // Lighter room (Spencer 2026-12-17): the near-black equipment
+      // bodies read as mystery boxes; lift them to slate so racks,
+      // monitors and the bench gear are identifiable shapes.
+      obj.material.color.lerp(new THREE.Color(0x94a3b8), 0.45);
     } else if (name === 'LightPanel') {
       // Bright white, not blown out (it would read as a hole in the ceiling).
       obj.material.emissiveIntensity = 1.6;
@@ -527,7 +532,7 @@ export default function MissionSocScene({
         interactive={false}
         cameraRef={cameraRef}
         stage="none"
-        exposure={0.95}
+        exposure={1.28}
       />
     </div>
   );

@@ -53,6 +53,18 @@ export const SOC_DRESSING = {
     { key: 'patch', title: 'Patch', sub: 'Lab & Printing (3D / Fabrication)', x: 3.0, y: SOC_H_PARTITION_Y_M - 0.03, zM: 2.45, wM: 0.78, hM: 0.25 },
   ],
   signPlateM: { w: 0.9, h: 0.28 },
+  // Equipment labels (Spencer 2026-12-17: "I see some boxes where Patch
+  // is but don't know what they represent" — everything identifiable).
+  // Small light plates in front of / above each equipment group, facing
+  // the cameras (south), positions from build_soc_room.py geometry:
+  // Cypher's monitor bank, Sentinel's north-wall racks, Patch's east
+  // bench with its two 3D printers, and his pegboard / parts shelf.
+  equipment: [
+    { key: 'monitoring-desk', title: 'Monitoring desk', sub: 'Live alerts • network map', x: -1.8, y: -0.62, zM: 1.98, wM: 1.15, hM: 0.3 },
+    { key: 'server-racks', title: 'Server racks', sub: 'Servers • storage • network gear', x: -2.0, y: 2.82, zM: 2.34, wM: 1.25, hM: 0.32 },
+    { key: 'workbench', title: 'Workbench', sub: '3D printers • repairs', x: 3.28, y: 0.78, zM: 1.78, wM: 1.0, hM: 0.3 },
+    { key: 'tool-wall', title: 'Tool wall', sub: 'Parts bins • hand tools', x: 3.28, y: 2.58, zM: 2.24, wM: 1.0, hM: 0.3 },
+  ],
   signCentreZM: 2.0,
   // North-wall screen (Blender metres): hung high (centre 2.15 m) so
   // its text clears the server racks (tops ~2.0 m) from the wide
@@ -71,17 +83,17 @@ const SCREEN_CANVAS_H = 576;
 
 function drawSign(ctx, w, h, title, sub) {
   const s = w / SIGN_CANVAS_W;
-  ctx.fillStyle = '#0f172a';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, w, h);
-  ctx.strokeStyle = 'rgba(56,189,248,0.8)';
+  ctx.strokeStyle = 'rgba(13,148,136,0.9)';
   ctx.lineWidth = 6 * s;
   ctx.strokeRect(3 * s, 3 * s, w - 6 * s, h - 6 * s);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#f8fafc';
+  ctx.fillStyle = '#0f172a';
   ctx.font = `800 ${Math.round(120 * s)}px Inter, system-ui, sans-serif`;
   ctx.fillText(title, w / 2, h * 0.36);
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = '#0f766e';
   ctx.font = `600 ${Math.round(56 * s)}px Inter, system-ui, sans-serif`;
   ctx.fillText(sub, w / 2, h * 0.74);
 }
@@ -202,7 +214,7 @@ export function buildSocDressing({ createCanvas } = {}) {
   // skipped headless). makeScreen / glassMaterial stay exported for reuse.
   const group = new THREE.Group();
   group.name = 'soc-dressing';
-  for (const sign of SOC_DRESSING.signs) {
+  for (const sign of [...SOC_DRESSING.signs, ...SOC_DRESSING.equipment]) {
     const built = makeSign(sign, { createCanvas });
     if (built) group.add(built);
   }
