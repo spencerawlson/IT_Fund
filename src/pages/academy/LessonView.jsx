@@ -148,6 +148,28 @@ const WALKTHROUGH_VIDEO_FOR = {
     blurb: 'The complete lesson, word for word, animated section by section — 3m59s, 1080p, subtitles burned in.',
     comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
+  // Dec 17 batch, Spencer approved. Faststart MP4s (moov first).
+  'sec-ops': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ops-verbatim-16x9.mp4',
+    poster: '/sec-ops-video-poster.jpg',
+    title: 'Watch: Security Operations — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 5m01s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
+  'sec-governance': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-governance-verbatim-16x9.mp4',
+    poster: '/sec-governance-video-poster.jpg',
+    title: 'Watch: Governance, Risk & Compliance — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 5m06s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
+  'sec-ai-apps': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-verbatim-16x9.mp4',
+    poster: '/sec-ai-apps-video-poster.jpg',
+    title: 'Watch: Application & AI Security — full lesson video',
+    blurb: 'The complete lesson, word for word, animated section by section — 4m33s, 1080p, subtitles burned in.',
+    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
+  },
 };
 
 const isDirectVideo = (url) => /\.(mp4|webm|mov)(\?|#|$)/i.test(url || '');
