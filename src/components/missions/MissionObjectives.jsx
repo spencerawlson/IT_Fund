@@ -1,12 +1,11 @@
 import React from 'react';
 import { Check } from 'lucide-react';
-import VectorCypher from './VectorCypher';
 
-// Mission objectives checklist + vector Cypher guide (Spencer's approved
+// Mission objectives checklist (Cypher moved to the transmission panel, Spencer 2026-12-17) (Spencer's approved
 // redesign, 2026-12-17): on mobile it sits right after the terminal, on
 // desktop it is the right rail. Generic over every mission — it renders
 // whatever objective list the attempt serves, in order, with the next
-// open objective highlighted as Cypher's current pointer. The terminal
+// open objective highlighted as the current pointer. The terminal
 // `objectives` command still prints the same list; this panel mirrors
 // it, never grades anything itself.
 
@@ -24,11 +23,10 @@ export default function MissionObjectives({ objectives = [], labels = {}, xp = n
   return (
     <div>
       <div className="flex items-start gap-3">
-        <VectorCypher size={88} className="shrink-0" />
         <div className="min-w-0 flex-1">
           <p className="text-small font-semibold text-ink-1">
             {total === 0
-              ? 'Cypher is standing by.'
+              ? 'Objectives will appear here.'
               : next
                 ? `Next up: ${labelFor(next)}`
                 : 'Every objective is complete — file the report and finish.'}

@@ -79,6 +79,7 @@ vi.mock('@/api/labs', () => ({
 
 vi.mock('@/api/voice', () => ({
   unlockVoiceAudio: () => {},
+  hasVoiceGesture: () => false,
   isVoiceAudioUnlocked: () => false,
   useCypherVoice: () => ({
     play: vi.fn(async () => {}),
@@ -245,7 +246,7 @@ describe('MissionWorkspace', () => {
     expect(src).not.toContain('Listen to the briefing');
     expect(src).not.toContain('reads Sentinel’s briefing out loud');
     expect(src).not.toContain('The words show as subtitles');
-    expect(src).toContain('controlsOnly');
+    expect(src).toContain('voice={cypherVoice}'); // Cypher transmission panel owns controls now
     expect(src).not.toContain('onPlayingChange');
   });
 

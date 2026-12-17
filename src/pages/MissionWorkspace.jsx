@@ -8,7 +8,6 @@ import MissionTopology, { MISSION_TOPOLOGY_DEVICES } from '@/components/missions
 import FirewallConsole from '@/components/missions/FirewallConsole';
 import IncidentReportForm from '@/components/missions/IncidentReportForm';
 import FloodReportForm from '@/components/missions/FloodReportForm';
-import CypherVoiceButton from '@/components/missions/CypherVoiceButton';
 import MissionObjectives from '@/components/missions/MissionObjectives';
 import { useTutor, useTutorEnabled } from '@/components/academy/tutor/TutorAssist';
 import { useCypherVoice, unlockVoiceAudio } from '@/api/voice';
@@ -202,7 +201,7 @@ export default function MissionWorkspace() {
   // Briefing lines come from the API; fall back to the mission description.
   // The backend serves them under `briefing`; the frontend copy under
   // `brief`. The briefing screen reads the same lines aloud; this page
-  // shows them as the incoming transmission (MissionBrief).
+  // shows them as Cypher reading the transmission (MissionBrief).
   const briefLines = missionDef?.brief || missionDef?.briefing || missionDef?.lines
     || (missionDef?.description ? [missionDef.description] : []);
   // The lab under this mission and the lesson it belongs to (served by the
@@ -781,17 +780,7 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
             </pre>
           </Card>
           )}
-          <MissionBrief mission={missionForBrief} />
-          {briefLines.length > 0 && (
-            <div className="px-1">
-              <CypherVoiceButton
-                text={briefLines.join('\n')}
-                voice={cypherVoice}
-                eventContext={{ mission_id: missionId }}
-                controlsOnly
-              />
-            </div>
-          )}
+          <MissionBrief mission={missionForBrief} voice={cypherVoice} voiceRef={cypherVoiceRef} />
         </section>
 
         {/* 2 — Terminal before objectives (mobile and desktop centre). */}
