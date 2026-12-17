@@ -29,26 +29,10 @@ export const LESSON_CONTENT_I18N = {
   es: { ...securityEs, ...cisspEs },
 };
 
-// Translation queue: CISSP lessons not yet translated (Security+ complete
-// 2026-12-17; cissp-mindset, cissp-d1 and cissp-d1b..cissp-d5 translated),
-// in lesson order,
-// with exact English-source counts (verified by lessonI18n.test.js against
-// src/data/catalog/lessons/cissp.js — update both together). Counts are
-// per lesson, per language: fr and es each need this much work.
-//   overview/learnParagraphs: prose paragraphs to translate
-//   stacks/stackItems: LayerStack blocks and their rows
-//   examples/cheatSheet/furtherReading: example blocks, cheat rows, links
-//   sourceChars/sourceWords: JSON size of the English lesson body
-export const LESSON_I18N_QUEUE = [
-  { lessonId: 'cissp-d6', langs: ['fr', 'es'], overview: 2, learnSections: 4, learnParagraphs: 10, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 11, furtherReading: 3, sourceChars: 5044, sourceWords: 628 },
-  { lessonId: 'cissp-d7', langs: ['fr', 'es'], overview: 2, learnSections: 5, learnParagraphs: 10, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 11, furtherReading: 3, sourceChars: 5159, sourceWords: 617 },
-  { lessonId: 'cissp-d8', langs: ['fr', 'es'], overview: 2, learnSections: 5, learnParagraphs: 9, stacks: 1, stackItems: 5, examples: 1, cheatSheet: 11, furtherReading: 3, sourceChars: 5402, sourceWords: 617 },
-  { lessonId: 'cissp-cap-d1', langs: ['fr', 'es'], overview: 2, learnSections: 4, learnParagraphs: 9, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 5, furtherReading: 3, sourceChars: 4871, sourceWords: 634 },
-  { lessonId: 'cissp-cap-d2', langs: ['fr', 'es'], overview: 2, learnSections: 4, learnParagraphs: 9, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 5, furtherReading: 3, sourceChars: 4415, sourceWords: 554 },
-  { lessonId: 'cissp-cap-d3', langs: ['fr', 'es'], overview: 2, learnSections: 4, learnParagraphs: 9, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 5, furtherReading: 3, sourceChars: 4505, sourceWords: 600 },
-  { lessonId: 'cissp-cap-d4', langs: ['fr', 'es'], overview: 2, learnSections: 4, learnParagraphs: 9, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 5, furtherReading: 3, sourceChars: 4499, sourceWords: 585 },
-  { lessonId: 'cissp-cap-d5', langs: ['fr', 'es'], overview: 2, learnSections: 4, learnParagraphs: 9, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 5, furtherReading: 3, sourceChars: 4752, sourceWords: 582 },
-  { lessonId: 'cissp-cap-d6', langs: ['fr', 'es'], overview: 2, learnSections: 4, learnParagraphs: 9, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 5, furtherReading: 3, sourceChars: 4598, sourceWords: 586 },
-  { lessonId: 'cissp-cap-d7', langs: ['fr', 'es'], overview: 2, learnSections: 4, learnParagraphs: 9, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 5, furtherReading: 3, sourceChars: 4511, sourceWords: 601 },
-  { lessonId: 'cissp-cap-d8', langs: ['fr', 'es'], overview: 2, learnSections: 4, learnParagraphs: 9, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 5, furtherReading: 3, sourceChars: 4319, sourceWords: 582 },
-];
+// Translation queue: empty — Security+ (9/9) and CISSP (19/19, incl.
+// cissp-d6..cissp-d8 and cissp-cap-d1..cissp-cap-d8) are fully translated
+// fr-FR + es (2026-12-17). Kept as the manifest a future track fills in:
+// lessons not yet translated, in lesson order, with exact English-source
+// counts (verified by lessonI18n.test.js). Counts are per lesson, per
+// language: fr and es each need this much work.
+export const LESSON_I18N_QUEUE = [];

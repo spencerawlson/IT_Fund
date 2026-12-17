@@ -6,10 +6,10 @@ import { freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public
 import { getLessonContent, getFreeLessonContentSync, clearContentCache } from '@/lib/content';
 import { getLessonExcerpt } from '@/data/academy';
 
-// Phase 2 lesson i18n: Security+ complete (9/9), CISSP in progress
-// (cissp-mindset, cissp-d1, cissp-d1b..cissp-d5), fr-FR + es.
-// Remaining CISSP is the queue.
-const TRANSLATED = [...Object.keys(securityEn), 'cissp-mindset', 'cissp-d1', 'cissp-d1b', 'cissp-d2', 'cissp-d2b', 'cissp-d3', 'cissp-d4', 'cissp-d5'];
+// Phase 2 lesson i18n: Security+ complete (9/9) and CISSP complete
+// (19/19: cissp-mindset, cissp-d1, cissp-d1b..cissp-d8,
+// cissp-cap-d1..cissp-cap-d8), fr-FR + es. LESSON_I18N_QUEUE is empty.
+const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn)];
 const EN = { ...securityEn, ...cisspEn };
 
 function shape(lesson) {
@@ -23,8 +23,8 @@ function shape(lesson) {
   };
 }
 
-describe('lesson i18n (Security+ complete + CISSP batch 2, fr/es)', () => {
-  it('translates all Security+ plus eight CISSP lessons in fr and es', () => {
+describe('lesson i18n (Security+ + CISSP complete, fr/es)', () => {
+  it('translates all Security+ and all nineteen CISSP lessons in fr and es', () => {
     for (const lang of ['fr', 'es']) {
       expect(Object.keys(LESSON_CONTENT_I18N[lang]).sort()).toEqual([...TRANSLATED].sort());
     }
@@ -98,9 +98,13 @@ describe('lesson i18n (Security+ complete + CISSP batch 2, fr/es)', () => {
     expect(en.lang).toBe('en');
   });
 
-  it('excerpt falls back to English for untranslated lessons', () => {
+  it('translated excerpts serve fr/es, unknown lessons fall back', () => {
     expect(getLessonExcerpt('sec-malware', 'fr')).toContain('Les logiciels malveillants');
     expect(getLessonExcerpt('sec-crypto', 'fr')).not.toBe(getLessonExcerpt('sec-crypto', 'en'));
-    expect(getLessonExcerpt('cissp-d6', 'fr')).toBe(getLessonExcerpt('cissp-d6', 'en'));
+    // cissp-d6 was the last queue head; it now serves French/Spanish.
+    expect(getLessonExcerpt('cissp-d6', 'fr')).toContain('Le domaine 6');
+    expect(getLessonExcerpt('cissp-cap-d8', 'es')).toContain('Los escenarios del dominio 8');
+    expect(getLessonExcerpt('no-such-lesson', 'fr')).toBe('');
+    expect(LESSON_I18N_QUEUE).toEqual([]);
   });
 });

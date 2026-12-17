@@ -397,15 +397,23 @@ def test_premium_translated_lesson_stays_gated():
     assert "Les logiciels malveillants sont le moyen" in r.text
 
 
-def test_untranslated_lesson_falls_back_to_english_and_says_so():
+def test_translated_cissp_lesson_serves_french_and_spanish():
     cookies, _ = _subscriber()
-    # cissp-d6 is still in LESSON_I18N_QUEUE (Security+ and CISSP
-    # cissp-mindset..cissp-d5 are translated, so the old sec-crypto
-    # example now correctly serves French).
+    # cissp-d6 was the head of LESSON_I18N_QUEUE; CISSP is now 19/19
+    # fr/es, so it serves the translation behind the entitlement gate.
+    assert client.get("/api/content/lesson/cissp-d6?lang=fr").status_code == 401
     r = client.get("/api/content/lesson/cissp-d6?lang=fr", cookies=cookies)
     assert r.status_code == 200
-    assert r.json()["lang"] == "en"
-    # Unknown language values also serve English, never an error.
+    assert r.json()["lang"] == "fr"
+    assert r.json()["content"]["overview"][0].startswith("Le domaine 6")
+    r = client.get("/api/content/lesson/cissp-cap-d8?lang=es", cookies=cookies)
+    assert r.status_code == 200
+    assert r.json()["lang"] == "es"
+    assert r.json()["content"]["overview"][0].startswith("Los escenarios del dominio 8")
+
+
+def test_unknown_language_falls_back_to_english_and_says_so():
+    # Unknown language values serve English, never an error.
     r = client.get("/api/content/lesson/sec-concepts?lang=de")
     assert r.status_code == 200
     assert r.json()["lang"] == "en"

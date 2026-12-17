@@ -4,7 +4,8 @@
 /** @type {Record<string, import('../../schema').LessonContent>} */
 export default {
 // Traducción al español de las lecciones CISSP traducidas
-// (cissp-mindset, cissp-d1, cissp-d1b a cissp-d5). Estructura estrictamente
+// (cissp-mindset, cissp-d1, cissp-d1b a cissp-d8, cissp-cap-d1 a cissp-cap-d8 —
+// las 19 lecciones CISSP, cola terminada el 2026-12-17). Estructura estrictamente
 // paralela a ../cissp.js (mismas secciones, párrafos, pilas, ejemplos,
 // filas de resumen y URL).
 
@@ -587,5 +588,1000 @@ export default {
       { title: 'Panorama de la autenticación Kerberos (Microsoft)', url: 'https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview' },
     ],
   },
-
+  'cissp-d6': {
+    "overview": [
+      "El dominio 6 (12 %) pregunta cómo sabes que tus controles realmente funcionan. La evaluación y las pruebas van desde escaneos automatizados hasta auditorías independientes, y sus resultados deben llegar a la dirección en términos que el negocio entienda.",
+      "Esta lección cubre las evaluaciones de vulnerabilidades frente a las pruebas de penetración, los tipos de auditoría y los informes SOC, las técnicas de monitoreo y prueba, la simulación de brechas y ataques, las métricas de seguridad y la protección de los registros de auditoría."
+    ],
+    "learn": [
+      {
+        "heading": "Evaluaciones y auditorías",
+        "body": [
+          "Una evaluación de vulnerabilidades encuentra y clasifica las debilidades; una prueba de penetración las explota activamente para demostrar su impacto. Ambas necesitan autorización.",
+          "Las auditorías internas las realiza el propio personal de la organización; las auditorías externas se realizan para partes externas, como reguladores o clientes; las auditorías de terceros las realiza una firma independiente y ofrecen la mayor independencia.",
+          "Los informes SOC 1 cubren los controles relevantes para la información financiera. Los informes SOC 2 cubren en detalle la seguridad y los demás criterios de servicios de confianza (Trust Services Criteria), para distribución restringida. SOC 3 es un resumen público."
+        ]
+      },
+      {
+        "heading": "Técnicas de prueba",
+        "body": [
+          "El monitoreo de transacciones sintéticas ejecuta actividad de usuario simulada y guionizada para probar la disponibilidad y el rendimiento; el monitoreo de usuarios reales (real user monitoring, RUM) observa a los usuarios reales. Las pruebas de fuzzing alimentan entradas malformadas o aleatorias para encontrar fallos: el fuzzing por mutación altera entradas válidas, el fuzzing por generación construye entradas a partir de una especificación. Las pruebas de casos de uso indebido (misuse case testing) examinan cómo un atacante podría abusar de la funcionalidad legítima.",
+          "La cobertura de código mide cuánto código ejercitaron las pruebas; las pruebas de interfaz comprueban las interacciones entre componentes, incluidas las API, las interfaces de usuario y las interfaces físicas. Una prueba de regresión confirma que un cambio no rompió la funcionalidad existente; automatízala en CI.",
+          "La simulación de brechas y ataques (breach and attack simulation, BAS) emula ataques de forma continua y segura para validar que los controles funcionan, como complemento de las pruebas de penetración periódicas."
+        ]
+      },
+      {
+        "heading": "Métricas y evidencia",
+        "body": [
+          "Los KPI (indicadores clave de desempeño) informan resultados pasados; los KRI (indicadores clave de riesgo) dan una alerta temprana de un riesgo creciente. Informa ambos a la dirección en términos de negocio.",
+          "Protege los registros de auditoría, porque los atacantes los alteran o los borran para ocultar su actividad. Centralízalos, restringe el acceso y usa almacenamiento de escritura única o comprobaciones de integridad."
+        ]
+      },
+      {
+        "heading": "Gestión de vulnerabilidades y pista de auditoría",
+        "body": [
+          "Escanear es un programa, no un evento. El ciclo de vida de la gestión de vulnerabilidades recorre descubrimiento, evaluación, priorización, corrección y verificación: encuentra las debilidades, clasifícalas por riesgo y no por gravedad bruta, corrígelas en ese orden y vuelve a probar para confirmar la corrección. Un hallazgo crítico en un sistema expuesto a Internet supera a un hallazgo crítico en un equipo de laboratorio aislado, porque el riesgo es la explotabilidad multiplicada por el impacto en el negocio, y un escáner no puede conocer tu impacto en el negocio.",
+          "Cómo escaneas cambia lo que ves. Los escaneos con credenciales se autentican en el objetivo e informan parches faltantes y errores de configuración con muchos menos falsos positivos; los escaneos sin credenciales ven solo lo que ve un externo. Un falso positivo desperdicia una corrección; un falso negativo es peor, porque certifica un agujero como seguro. Para los informes de aseguramiento, recuerda la diferencia entre Tipo I y Tipo II: el Tipo I describe el diseño de los controles en un momento dado, mientras que el Tipo II prueba si funcionaron eficazmente durante un período, y solo el Tipo II da evidencia de que los controles realmente funcionaron."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Leer un informe SOC 2 Tipo II",
+        "code": "Alcance:    Plataforma SaaS de producción (no la aplicación móvil)\nPeríodo:    1 ene - 30 jun\nCriterios:  Seguridad, Disponibilidad\nOpinión:    Con salvedades\nExcepción:  CC6.2 - 4 de 25 personas que salieron, en la muestra, mantuvieron el acceso > 5 días\nCUEC:       El cliente debe gestionar su propio aprovisionamiento de usuarios",
+        "explanation": "Una afirmación de «SOC 2» te dice poco. El alcance, el período, las excepciones y los controles complementarios de la entidad usuaria (complementary user entity controls, CUEC) te dicen qué se probó y qué sigue siendo tu tarea."
+      }
+    ],
+    "cheatSheet": [
+      [
+        "Eval. de vulnerabilidades vs. pentest",
+        "Encontrar y clasificar vs. explotar para demostrar impacto"
+      ],
+      [
+        "Auditoría interna / externa / de terceros",
+        "Personal propio / para partes externas / firma independiente"
+      ],
+      [
+        "SOC 1 / 2 / 3",
+        "Financiero / detalle de servicios de confianza / resumen público"
+      ],
+      [
+        "Sintético vs. RUM",
+        "Usuarios guionizados vs. usuarios reales"
+      ],
+      [
+        "Fuzzing",
+        "Mutación (alterar) vs. generación (desde una especificación)"
+      ],
+      [
+        "Caso de uso indebido",
+        "Cómo un atacante abusa de las funciones"
+      ],
+      [
+        "Cobertura de código vs. pruebas de interfaz",
+        "Código ejercitado vs. interacciones entre componentes"
+      ],
+      [
+        "BAS",
+        "Emulación de ataques continua y segura"
+      ],
+      [
+        "KPI vs. KRI",
+        "Desempeño pasado vs. alerta temprana de riesgo"
+      ],
+      [
+        "Registros de auditoría",
+        "Centralizar, restringir, escritura única"
+      ],
+      [
+        "Prueba de regresión",
+        "El cambio no rompió nada; automatizar en CI"
+      ]
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-115, Technical Guide to Information Security Testing",
+        "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+      },
+      {
+        "title": "NIST SP 800-53A, Assessing Security and Privacy Controls",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final"
+      },
+      {
+        "title": "Informes SOC 2 de AICPA",
+        "url": "https://www.aicpa-cima.com/topic/audit-and-assurance/audit-and-assurance-greater-than-soc-2"
+      }
+    ]
+  },
+  'cissp-d7': {
+    "overview": [
+      "El dominio 7 (13 %) es operaciones de seguridad: ejecutar investigaciones, manejar incidentes, aplicar parches, respaldar y recuperar, y mantener seguras a las personas. Es donde la política se encuentra con la llamada telefónica de las 3 a. m.",
+      "Esta lección cubre el proceso de gestión de incidentes, las reglas de evidencia y los tipos de investigación, la incitación frente a la tentación, las estrategias de copia de seguridad, los tipos de prueba de recuperación ante desastres, la gestión de parches, la correlación en el SIEM, el monitoreo de salida y la seguridad del personal."
+    ],
+    "learn": [
+      {
+        "heading": "Gestión de incidentes",
+        "body": [
+          "El proceso de gestión de incidentes de ISC2 recorre detección, respuesta (contención), mitigación, informe, recuperación, corrección y lecciones aprendidas. Las reglas de correlación del SIEM impulsan la detección al vincular eventos relacionados de distintas fuentes en una sola alerta significativa, como inicios de sesión fallidos repetidos seguidos de un éxito desde un país nuevo. El monitoreo de salida (DLP, registros de proxy, NetFlow) detecta los datos que salen de la organización."
+        ]
+      },
+      {
+        "heading": "Evidencia e investigaciones",
+        "body": [
+          "La regla de la mejor evidencia (best evidence rule) significa que los tribunales prefieren la evidencia original a las copias; las imágenes forenses con hash verificado se aceptan como duplicados. El testimonio de oídas (hearsay) es información de segunda mano que no proviene de conocimiento directo, aunque los registros comerciales creados en el curso normal del negocio pueden ser una excepción.",
+          "Las investigaciones son administrativas, penales, civiles o regulatorias. Los casos penales requieren prueba más allá de la duda razonable; los casos civiles necesitan una preponderancia de la evidencia.",
+          "La incitación (entrapment) induce a alguien a cometer un delito que de otro modo no habría cometido, lo cual es ilegal. La tentación (enticement) atrae a alguien que ya tiene la intención de cometer el delito, lo cual es legal. Un honeypot usado correctamente es tentación."
+        ]
+      },
+      {
+        "heading": "Copias de seguridad, pruebas de DR y parches",
+        "body": [
+          "Una copia de seguridad incremental captura los cambios desde la última copia de cualquier tipo: rápida de respaldar, lenta de restaurar (la copia completa más cada incremental desde entonces). Una copia diferencial captura los cambios desde la última copia completa: más lenta de respaldar, más rápida de restaurar (la copia completa más la diferencial más reciente).",
+          "Pruebas de recuperación ante desastres, de la menos a la más disruptiva: lectura de verificación (lista de comprobación), recorrido en mesa (tabletop), simulación, en paralelo e interrupción total, donde la producción realmente conmuta. Haz las pruebas de interrupción total rara vez y con cuidado.",
+          "La gestión de parches sigue evaluar, probar, aprobar, desplegar, verificar. Los parches de emergencia aun así pasan por un proceso de cambio acelerado."
+        ]
+      },
+      {
+        "heading": "Las personas primero",
+        "body": [
+          "En una emergencia, evacúa primero a las personas; los sistemas y los datos son secundarios. Las puertas en las rutas de escape se desbloquean ante una falla (fail safe) por seguridad de la vida."
+        ]
+      },
+      {
+        "heading": "Orden de volatilidad y el lado humano de las operaciones",
+        "body": [
+          "La evidencia digital desaparece en un orden conocido, así que recolecta primero la más volátil: registros y caché del procesador, luego la memoria, luego el estado de la red y los procesos en ejecución, luego el disco, luego los registros y archivos remotos. Una captura de memoria en vivo puede contener claves de cifrado y malware en ejecución que se desvanecen en el momento en que la máquina se apaga, y por eso el examen penaliza apagar un sistema sospechoso antes de crear la imagen de su memoria.",
+          "Las operaciones también son disciplina de cambio. Cada cambio, incluido un parche de emergencia, pasa por un proceso de cambio documentado con aprobación, pruebas proporcionales al riesgo, un plan de reversión y verificación posterior; un cambio de emergencia se acelera, nunca se salta. Y el lado humano nunca sale del panorama: la capacitación en concientización de seguridad y las simulaciones de phishing reducen los clics que inician la mayoría de los incidentes, las alarmas de coacción y las salas seguras protegen a las personas en una emergencia física, y la primera prioridad en cualquier emergencia es siempre sacar a las personas a salvo."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Registro de cadena de custodia",
+        "code": "Elemento:  Laptop SN 5CG1234XYZ, archivo de imagen CASE-17-01.E01\nSHA-256:   9f2c...e41a (adquisición) = 9f2c...e41a (verificación)\n2024-05-12 09:14  Recolectado por  J. Ortiz   del escritorio 4.12\n2024-05-12 09:40  Imagen creada por     J. Ortiz   bloqueador de escritura WB-2\n2024-05-12 10:05  Transferido   J. Ortiz -> casillero de evidencia 3 (K. Lee)\nBolsa sellada n.º  0047812",
+        "explanation": "Cada entrega se registra con quién, cuándo y por qué, y el hash prueba que la imagen nunca cambió. Un vacío en este registro puede hacer que la evidencia sea inadmisible."
+      }
+    ],
+    "cheatSheet": [
+      [
+        "Pasos de incidente ISC2",
+        "Detectar, responder, mitigar, informar, recuperar, corregir, lecciones"
+      ],
+      [
+        "Regla de la mejor evidencia",
+        "Se prefieren originales; se aceptan imágenes con hash"
+      ],
+      [
+        "Testimonio de oídas",
+        "Segunda mano; excepción de registros comerciales"
+      ],
+      [
+        "Penal vs. civil",
+        "Más allá de la duda razonable vs. preponderancia"
+      ],
+      [
+        "Incitación vs. tentación",
+        "Inducir (ilegal) vs. atraer a quien ya tiene intención (legal)"
+      ],
+      [
+        "Incremental",
+        "Respaldo rápido, restauración lenta"
+      ],
+      [
+        "Diferencial",
+        "Respaldo más lento, restauración rápida"
+      ],
+      [
+        "Pruebas de DR",
+        "Lectura → recorrido en mesa → simulación → paralelo → interrupción total"
+      ],
+      [
+        "Proceso de parches",
+        "Evaluar, probar, aprobar, desplegar, verificar"
+      ],
+      [
+        "Correlación SIEM",
+        "Eventos relacionados → una alerta"
+      ],
+      [
+        "Emergencia",
+        "Las personas primero; las puertas se desbloquean (fail safe)"
+      ]
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-61, Computer Security Incident Handling Guide",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+      },
+      {
+        "title": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "title": "Panorama de Microsoft Sentinel",
+        "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+      }
+    ]
+  },
+  'cissp-d8': {
+    "overview": [
+      "El dominio 8 (10 %) es seguridad en el desarrollo de software. La mayoría de las vulnerabilidades se escriben, no se instalan, así que el lugar más barato para corregirlas está en los requisitos y el diseño, mucho antes de que el código llegue a producción.",
+      "Esta lección cubre la seguridad en todo el SDLC, los modelos de madurez, DevSecOps y el análisis de composición de software, la seguridad de API, los conceptos de integridad de bases de datos, el sandboxing, los asistentes de código con IA y la evaluación del software adquirido."
+    ],
+    "learn": [
+      {
+        "heading": "Seguridad en el SDLC",
+        "body": [
+          "Integra la seguridad desde el principio, en los requisitos y el diseño; los defectos corregidos después cuestan mucho más («shift left»). DevSecOps incorpora seguridad automatizada en los pipelines de DevOps: SAST, análisis de composición de software (software composition analysis, SCA), DAST, escaneo de infraestructura como código y escaneo de secretos se ejecutan en CI/CD.",
+          "El SCA identifica los componentes de terceros y sus vulnerabilidades conocidas, produciendo o consumiendo SBOM. Los asistentes de código con IA agregan el riesgo de que se acepte sin revisión código inseguro o problemático en cuanto a licencias, así que mantén la revisión humana, el SAST y el SCA también sobre el código generado."
+        ]
+      },
+      {
+        "heading": "Medir la madurez",
+        "body": [
+          "OWASP SAMM (abierto) y BSIMM (descriptivo, basado en lo que hacen las empresas reales) miden la madurez del programa de seguridad de software. CMMI califica la madurez de procesos de 1 a 5.",
+          {
+            "stack": {
+              "title": "Niveles de madurez CMMI, del más alto al más bajo",
+              "items": [
+                {
+                  "badge": "5",
+                  "name": "En optimización (Optimising)",
+                  "does": "Mejora continua de procesos, basada en datos."
+                },
+                {
+                  "badge": "4",
+                  "name": "Gestionado cuantitativamente (Quantitatively Managed)",
+                  "does": "Los procesos se miden y controlan con métricas."
+                },
+                {
+                  "badge": "3",
+                  "name": "Definido (Defined)",
+                  "does": "Procesos estándar documentados en toda la organización."
+                },
+                {
+                  "badge": "2",
+                  "name": "Gestionado (Managed)",
+                  "does": "Los procesos se planifican y se siguen por proyecto."
+                },
+                {
+                  "badge": "1",
+                  "name": "Inicial",
+                  "does": "Ad hoc e impredecible; el éxito depende de heroicidades."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": "Conceptos que el examen adora",
+        "body": [
+          "El polimorfismo es la misma interfaz con comportamiento diferente (un concepto orientado a objetos). La poliinstanciación almacena múltiples versiones de los mismos datos en diferentes niveles de clasificación, lo que evita ataques de inferencia en bases de datos con control de acceso obligatorio.",
+          "Una transacción de base de datos ACID garantiza atomicidad, consistencia, aislamiento y durabilidad, preservando la integridad de las transacciones. Un sandbox es un entorno restringido que limita lo que el código puede hacer; los navegadores aíslan las pestañas en sandbox, y las aplicaciones móviles están aisladas entre sí.",
+          "La autorización defectuosa a nivel de objeto (broken object-level authorisation, BOLA) es el número uno en el OWASP API Security Top 10: comprueba que quien llama sea propietario de cada objeto que solicita."
+        ]
+      },
+      {
+        "heading": "Software adquirido",
+        "body": [
+          "Evalúa el software de terceros frente a tus requisitos de seguridad, las prácticas de desarrollo del proveedor y las obligaciones contractuales. Para SaaS, revisa los informes SOC 2 y los términos de manejo de datos. El depósito de código en custodia (code escrow) hace que un tercero guarde el código fuente en caso de que el proveedor quiebre, protegiendo a los compradores de software comercial crítico."
+        ]
+      },
+      {
+        "heading": "Modelado de amenazas y el panorama OWASP",
+        "body": [
+          "La decisión de seguridad más barata ocurre en el diseño, antes de que exista una línea de código. El modelado de amenazas recorre qué hace el sistema, qué puede salir mal y qué hacer al respecto; STRIDE da las categorías de amenaza, y DREAD califica cada una por daño, reproducibilidad, explotabilidad, usuarios afectados y descubribilidad. El resultado no es un documento: son cambios de diseño, un control agregado, un límite de confianza movido, una función replanteada.",
+          "El OWASP Top 10 es la abreviatura del examen para lo que sale mal en las aplicaciones web, y el control de acceso defectuoso está en el número uno: funciones que no comprueban si quien llama puede hacer lo que pide. La revisión de código atrapa lo que los escáneres pierden, pero tiene sus propios límites: el análisis automatizado (SAST) produce falsos positivos que una persona debe clasificar, y la revisión manual es lenta, así que los equipos maduros usan ambos: automatización para cobertura, personas para el juicio sobre los hallazgos que importan."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Un pipeline DevSecOps, etapa por etapa",
+        "code": "commit      -> escaneo de secretos (bloquear claves subidas)\nbuild       -> SAST sobre el código fuente, SCA sobre dependencias (SBOM)\npackage     -> escaneo de imagen de contenedor, escaneo de errores de configuración IaC\nstaging     -> DAST contra la aplicación en ejecución\nrelease     -> artefacto firmado, registro de cambio\nproduction  -> monitoreo en tiempo de ejecución, retroalimentación a requisitos",
+        "explanation": "Cada etapa atrapa una clase diferente de defecto; fallar una puerta detiene la publicación, igual que una prueba unitaria que falla."
+      }
+    ],
+    "cheatSheet": [
+      [
+        "Shift left",
+        "Seguridad desde requisitos y diseño"
+      ],
+      [
+        "DevSecOps",
+        "SAST, SCA, DAST, escaneo IaC y de secretos en CI/CD"
+      ],
+      [
+        "SCA",
+        "Componentes de terceros + CVE (SBOM)"
+      ],
+      [
+        "SAMM / BSIMM",
+        "Modelo de madurez abierto / descriptivo del mundo real"
+      ],
+      [
+        "CMMI 1–5",
+        "Inicial, Gestionado, Definido, Gestionado cuantitativamente, En optimización"
+      ],
+      [
+        "Poliinstanciación",
+        "Versiones por nivel de autorización; detiene la inferencia"
+      ],
+      [
+        "ACID",
+        "Atomicidad, Consistencia, Aislamiento, Durabilidad"
+      ],
+      [
+        "BOLA",
+        "OWASP API n.º 1: comprobar la propiedad del objeto"
+      ],
+      [
+        "Depósito de código",
+        "Un tercero guarda el código fuente si el proveedor quiebre"
+      ],
+      [
+        "Asistentes de código con IA",
+        "Revisión, SAST, SCA sobre el código generado"
+      ],
+      [
+        "Software adquirido",
+        "Requisitos, prácticas del proveedor, SOC 2"
+      ]
+    ],
+    "further_reading": [
+      {
+        "title": "OWASP Top Ten",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "title": "OWASP Application Security Verification Standard",
+        "url": "https://owasp.org/www-project-application-security-verification-standard/"
+      },
+      {
+        "title": "NIST SP 800-218, Secure Software Development Framework",
+        "url": "https://csrc.nist.gov/pubs/sp/800/218/final"
+      }
+    ]
+  },
+  'cissp-cap-d1': {
+    "overview": [
+      "Los escenarios del dominio 1 prueban si piensas como un asesor de riesgos, no como un técnico. El examen recompensa la respuesta que sigue el proceso de riesgo: evaluar, elegir un tratamiento, documentar y hacer que el propietario correcto acepte lo que queda.",
+      "Este capstone practica los patrones: controles compensatorios cuando la corrección es imposible, cerrar brechas entre el BIA y el plan a través de la dirección, evaluar antes de actuar ante nuevas regulaciones y canalizar las excepciones a las políticas por el proceso formal."
+    ],
+    "learn": [
+      {
+        "heading": "Cuando no puedes corregirlo, compensa",
+        "body": [
+          "La corrección no siempre está disponible: no existe parche, o el negocio no puede tolerar tiempo de inactividad. La respuesta CISSP nunca es «no hacer nada» y rara vez es «desconectar unilateralmente»: es un control compensatorio que reduce la probabilidad o el impacto mientras el riesgo se sigue formalmente.",
+          "Los controles compensatorios deben estar documentados, limitados en el tiempo cuando sea posible y vinculados a la aceptación del riesgo por el propietario adecuado. Los controles «temporales» sin propietario ni fecha de revisión se convierten en controles sombra permanentes."
+        ]
+      },
+      {
+        "heading": "Evaluar primero, excepciones por el proceso",
+        "body": [
+          "Nueva regulación, nueva amenaza, nueva demanda del negocio: el primer paso casi siempre es evaluar la brecha entre lo que se requiere y lo que existe. Actuar sin evaluar es adivinar, y el examen castiga adivinar.",
+          "Las excepciones a las políticas son legítimas, pero solo por el proceso de excepción: justificación de negocio documentada, análisis de riesgo, controles compensatorios, fecha de vencimiento y aprobación del propietario del riesgo. La antigüedad no es un control."
+        ]
+      },
+      {
+        "heading": "Cómo abordar un escenario D1",
+        "body": [
+          "Las preguntas del dominio 1 te colocan en un rol de gobernanza y preguntan qué hacer primero, mejor o después. La respuesta rara vez es una corrección técnica. Pregunta de quién es la decisión: la alta dirección es propietaria de la aceptación del riesgo y de la aprobación de políticas, el propietario de los datos es propietario de la clasificación, y el profesional de seguridad asesora e implementa. Una opción en la que el equipo de seguridad acepta el riesgo en nombre del negocio suele ser incorrecta.",
+          "Luego, busca el paso del proceso que el escenario se saltó. Si aplica una nueva regulación, una evaluación de brechas va antes de comprar herramientas. Si un control no puede aplicarse, una excepción documentada con controles compensatorios y vencimiento va antes de simplemente ignorar el requisito. El cuidado debido (due care) significa actuar como lo haría una persona prudente; la diligencia debida (due diligence) significa verificar que realmente ocurrió.",
+          "Por último, recuerda el orden de prioridades que recorre todo el examen: primero la seguridad de las personas, luego las obligaciones legales y regulatorias, luego los objetivos del negocio, luego las preferencias tecnológicas."
+        ]
+      },
+      {
+        "heading": "El registro de riesgos y el riesgo de terceros",
+        "body": [
+          "El riesgo vive en un registro, no en la cabeza de las personas. Cada entrada registra el riesgo, su probabilidad e impacto, el tratamiento elegido, el riesgo residual después de los controles, el propietario y la fecha de revisión. El registro es lo que permite a la dirección ver todo el panorama de riesgos a la vez y lo que hace que la aceptación del riesgo sea una decisión real en lugar de un encogimiento de hombros. Cuando un escenario describe un riesgo que nadie documentó y del que nadie es propietario, la respuesta correcta suele ser registrarlo y escalarlo al propietario.",
+          "Los terceros cargan tu riesgo sin cargar tu responsabilidad última. La diligencia debida ocurre antes del contrato: las prácticas de seguridad del proveedor, su estabilidad financiera y la sensibilidad de los datos que tendrá. El contrato luego carga los controles: requisitos de seguridad, niveles de servicio, derechos de auditoría, deberes de notificación de brechas y devolución o destrucción de datos al final. Y la diligencia no termina al firmar: el monitoreo continuo, desde cuestionarios hasta informes de auditoría independientes, es lo que atrapa a un proveedor cuyos controles se degradaron después de la venta."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Una aceptación formal del riesgo",
+        "code": "Riesgo:       Servidor de BD sin parche ORDDB01 (CVE-2024-xxxx), sin parche del proveedor\nCompensatorio: VLAN aislada, firma IPS, acceso solo desde la capa de aplicación\nResidual:     Medio\nPropietario:  VP de Operaciones (firmado)\nVencimiento:  90 días o parche del proveedor, lo que ocurra primero\nRevisión:     Mensual por el comité de riesgos de seguridad",
+        "explanation": "La aceptación es una decisión de negocio documentada con un propietario, controles compensatorios y un vencimiento, nunca un silencioso «viviremos con eso»."
+      }
+    ],
+    "cheatSheet": [
+      [
+        "Sin parche + no puede apagarse",
+        "Control compensatorio + aceptación del riesgo documentada"
+      ],
+      [
+        "Brecha entre BIA y plan",
+        "Informar a la dirección; revisión de estrategia"
+      ],
+      [
+        "Nueva regulación",
+        "Análisis de brechas primero, luego hoja de ruta"
+      ],
+      [
+        "Excepción a una política",
+        "Proceso formal: justificación, aprobación del riesgo, vencimiento"
+      ],
+      [
+        "Tratamiento del riesgo",
+        "Evitar, transferir, mitigar, aceptar, en ese orden de pensamiento"
+      ]
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-39, Managing Information Security Risk",
+        "url": "https://csrc.nist.gov/pubs/sp/800/39/final"
+      },
+      {
+        "title": "NIST SP 800-37, Risk Management Framework",
+        "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final"
+      },
+      {
+        "title": "Certificación CISSP",
+        "url": "https://www.isc2.org/certifications/cissp"
+      }
+    ]
+  },
+  'cissp-cap-d2': {
+    "overview": [
+      "Los escenarios del dominio 2 giran en torno a una verdad: los datos sobreviven a todos los demás activos de la historia. El examen prueba si proteges los datos durante todo su ciclo de vida, incluidos los momentos incómodos de la salida, las pruebas y el litigio.",
+      "Este capstone practica la remanencia de datos al salir, por qué los datos de producción nunca pertenecen a pruebas y cómo una retención legal congela el calendario de retención."
+    ],
+    "learn": [
+      {
+        "heading": "Salidas y remanencia",
+        "body": [
+          "Cuando alguien con acceso sensible se va, la contención va antes que la limpieza: revoca el acceso de inmediato para que nada más pueda salir, luego maneja el hardware según la política de manejo de medios: sanitizar, destruir o reasignar según la clasificación.",
+          "Un formateo rápido no es sanitización. Ajusta el método a la clasificación: borrado criptográfico o destrucción para los niveles más altos, documentado y con testigo."
+        ]
+      },
+      {
+        "heading": "Datos de prueba y retenciones legales",
+        "body": [
+          "Los datos personales de producción en un entorno de prueba son una brecha esperando ocurrir: los sistemas de prueba rara vez tienen controles de acceso, registro o monitoreo de nivel de producción. La respuesta siempre es datos enmascarados, anonimizados o sintéticos.",
+          "Una retención por litigio (litigation hold) suspende el calendario normal de retención y destrucción de los datos afectados. Destruir datos retenidos es expoliación (spoliation). Ante la duda, preserva y pregunta a Legal."
+        ]
+      },
+      {
+        "heading": "Cómo abordar un escenario D2",
+        "body": [
+          "Las preguntas de seguridad de activos giran en torno a quién decide y qué requiere la clasificación de los datos. El propietario de los datos, un gerente del negocio, clasifica los datos y aprueba el acceso; el custodio, normalmente TI, implementa los controles; los usuarios siguen las reglas de manejo. Cuando una opción pide al custodio que decida la clasificación, o deja que un usuario elija cómo manejar datos restringidos, suele ser un distractor.",
+          "Sigue los datos durante su ciclo de vida: creación, almacenamiento, uso, intercambio, archivo y destrucción. La mayoría de los escenarios rompen un eslabón. Los datos personales de producción copiados a un entorno de prueba rompen el «uso» y necesitan enmascaramiento o datos sintéticos. Un disco que sale de la organización rompe la «destrucción» y necesita purga o destrucción física adecuada al medio. Una retención legal anula los calendarios normales de retención y eliminación hasta que el asesor legal la libere.",
+          "Ante la duda, elige la respuesta que reduce la cantidad de datos sensibles que se guardan, porque los datos que no conservas no pueden filtrarse."
+        ]
+      },
+      {
+        "heading": "Cuando la clasificación se encuentra con el mundo real",
+        "body": [
+          "Los escenarios prueban la clasificación en los bordes incómodos. Un documento que mezcla contenido restringido y público toma la clasificación más alta; una copia hereda la clasificación del original; y la desclasificación necesita la decisión del propietario, no el juicio de un usuario de que los datos «parecen viejos». Cuando dos reglas entran en conflicto, gana el manejo más estricto: el examen nunca recompensa la lectura conveniente.",
+          "Los servicios compartidos hacen más difícil el ciclo de vida. En el almacenamiento en la nube multiinquilino, el aislamiento entre inquilinos es trabajo del proveedor y verificarlo es tuyo, mediante informes de auditoría y términos contractuales. La disposición necesita el mismo rigor que la recolección: los medios que salen de la organización reciben un método de sanitización ajustado a su clasificación, una destrucción con testigo cuando se requiere y un certificado de destrucción archivado como evidencia. Una disposición no documentada es una disposición no probada, y un auditor la tratará como si no hubiera habido disposición."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Datos de prueba seguros",
+        "code": "-- copy production structure, not production people\nINSERT INTO test.customers (id, name, email, card_last4)\nSELECT id,\n       'Customer ' || id,\n       'user' || id || '@example.test',\n       '0000'\nFROM prod.customers TABLESAMPLE SYSTEM (1);",
+        "explanation": "Los entornos de prueba reciben valores enmascarados o sintéticos que conservan la forma de los datos reales. Datos personales reales en pruebas son una brecha esperando a un auditor."
+      }
+    ],
+    "cheatSheet": [
+      [
+        "Salida de un empleado",
+        "Revocar el acceso primero, luego sanitizar el hardware"
+      ],
+      [
+        "Formateo rápido",
+        "No es sanitización para medios sensibles"
+      ],
+      [
+        "Datos de producción en pruebas",
+        "Nunca: usa datos enmascarados o sintéticos"
+      ],
+      [
+        "Retención por litigio",
+        "Suspende retención/destrucción; preservar"
+      ],
+      [
+        "Expoliación",
+        "Destruir datos retenidos: grave exposición legal"
+      ]
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-88, Media Sanitization",
+        "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final"
+      },
+      {
+        "title": "Prevención de pérdida de datos de Microsoft Purview",
+        "url": "https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp"
+      },
+      {
+        "title": "Estándares PCI DSS",
+        "url": "https://www.pcisecuritystandards.org/standards/pci-dss/"
+      }
+    ]
+  },
+  'cissp-cap-d3': {
+    "overview": [
+      "Los escenarios del dominio 3 prueban los principios de arquitectura bajo presión: qué hace el sistema cuando falla, cómo se superponen los controles y dónde viven las claves. Al examen le encantan los diseños que parecen razonables hasta que se viola un principio.",
+      "Este capstone practica los valores predeterminados seguros ante fallas, la defensa en profundidad como superposición de funciones diferentes y la separación de las claves de los datos que protegen."
+    ],
+    "learn": [
+      {
+        "heading": "Fallar de forma segura, superponer defensas",
+        "body": [
+          "Fallar de forma segura (fail-secure, fail closed) significa que una falla deniega el acceso en lugar de concederlo. Cualquier diseño donde un error se convierte en vulnerabilidad tiene esto al revés. Denegar por defecto es la versión silenciosa del mismo principio.",
+          "La defensa en profundidad no son dos cortafuegos: son funciones de control diferentes superpuestas para que lo que una pierde lo atrape otra: un cortafuegos (firewall) para control de acceso más un IPS para prevención de amenazas, por ejemplo."
+        ]
+      },
+      {
+        "heading": "Las claves viven apartadas de los datos",
+        "body": [
+          "Quien tenga tanto el texto cifrado como la clave tiene el texto en claro. Las claves pertenecen a un dominio de seguridad dedicado, un KMS o un HSM con deberes administrativos divididos, nunca junto a los datos, en el código fuente ni en el bolsillo del mismo administrador.",
+          "Las preguntas de gestión de claves en el examen casi siempre se reducen a separación y ciclo de vida: generar de forma segura, almacenar por separado, rotar según el calendario y ante un compromiso, destruir al retirarlas."
+        ]
+      },
+      {
+        "heading": "Cómo abordar un escenario D3",
+        "body": [
+          "Las preguntas de arquitectura de seguridad recompensan los principios sobre los productos. Busca qué principio de diseño viola el escenario: privilegio mínimo, defensa en profundidad, valores predeterminados seguros ante fallas, separación de deberes, economía de mecanismo, mediación completa o diseño abierto. La respuesta correcta suele restaurar el principio en lugar de agregar una sola herramienta nueva.",
+          "Los escenarios de criptografía en este dominio tratan sobre todo de gestión de claves. Los algoritmos fuertes no ayudan si la clave está junto a los datos, nunca rota o se comparte entre todos los clientes. Prefiere respuestas que muevan las claves a un HSM o servicio de gestión de claves, separen los deberes entre administradores de claves y usuarios de datos, y planifiquen el cambio de algoritmo (agilidad criptográfica), incluido el paso a algoritmos poscuánticos como ML-KEM.",
+          "Para las preguntas de diseño físico, la seguridad de la vida supera la protección de activos: las puertas en una ruta de escape se desbloquean (fail safe) ante una pérdida de energía, incluso cuando eso es menos seguro."
+        ]
+      },
+      {
+        "heading": "Trampas de diseño: los principios detrás de los distractores",
+        "body": [
+          "El examen oculta el principio violado dentro de un diseño plausible. El privilegio mínimo significa que un sujeto recibe solo el acceso que su tarea necesita; la necesidad de saber es la misma idea aplicada a la información. La economía de mecanismo dice que los diseños más simples son más fáciles de verificar y más difíciles de romper: un diseño con tres controles superpuestos haciendo un trabajo es una señal de alerta, no una fortaleza. Y el diseño abierto, el principio de Kerckhoffs, dice que la seguridad debe residir en la clave, no en el secreto del algoritmo: un sistema que solo es seguro mientras nadie lo entiende no es seguro.",
+          "La mediación completa es el principio que la mayoría de los escenarios violan en silencio: cada acceso, de cada sujeto, a cada objeto, debe comprobarse cada vez. Almacenar en caché una decisión de autorización, confiar en una comprobación hecha antes en la sesión o saltarse la comprobación para quienes llaman «internamente» rompe todo eso. Cuando un escenario muestra un atajo alrededor de una comprobación, la corrección es restaurar la comprobación en el punto de acceso, no agregar registro que anote el acceso no autorizado después del hecho."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Fallar cerrado en código",
+        "code": "def is_authorised(user, resource):\n    try:\n        return policy_service.check(user, resource)\n    except Exception:\n        log.error('policy service unavailable')\n        return False   # fail closed: deny when unsure",
+        "explanation": "Cuando una dependencia de seguridad se rompe, el valor predeterminado seguro es denegar. Devolver True en la rama except convertiría cada interrupción en una puerta abierta."
+      }
+    ],
+    "cheatSheet": [
+      [
+        "Fail-secure",
+        "Las fallas deniegan el acceso (fail closed)"
+      ],
+      [
+        "Defensa en profundidad",
+        "Superponer funciones de control diferentes, no duplicados"
+      ],
+      [
+        "Claves + datos juntos",
+        "Una brecha entrega ambos: dominios de seguridad separados"
+      ],
+      [
+        "KMS / HSM",
+        "Almacenamiento dedicado de claves con deberes divididos"
+      ],
+      [
+        "Denegar por defecto",
+        "La versión silenciosa de fail-secure"
+      ]
+    ],
+    "further_reading": [
+      {
+        "title": "FIPS 140-3, Cryptographic Module Validation",
+        "url": "https://csrc.nist.gov/pubs/fips/140-3/final"
+      },
+      {
+        "title": "Portal Common Criteria",
+        "url": "https://www.commoncriteriaportal.org/"
+      },
+      {
+        "title": "Resumen del Trusted Platform Module (TCG)",
+        "url": "https://trustedcomputinggroup.org/resource/trusted-platform-module-tpm-summary/"
+      }
+    ]
+  },
+  'cissp-cap-d4': {
+    "overview": [
+      "Los escenarios del dominio 4 tratan de mover bits de forma segura a través de espacio no confiable y mantener el tráfico hostil lejos de los activos confiables. El examen prueba si tomas la herramienta correcta: cifrado en tránsito, inspección que no puede evadirse y segmentación antes que todo lo demás.",
+      "Este capstone practica las VPN sitio a sitio, derrotar la evasión por fragmentación y segmentar primero las redes no confiables."
+    ],
+    "learn": [
+      {
+        "heading": "Cifrar el camino, inspeccionar con honestidad",
+        "body": [
+          "El tráfico que cruza Internet entre sitios recibe una VPN IPsec sitio a sitio: confidencialidad e integridad sobre redes no confiables. Esta es la respuesta estándar; las alternativas exóticas son distractores.",
+          "Los atacantes fragmentan paquetes para pasar la coincidencia de firmas. La defensa es la normalización: reensamblar en el IPS antes de la inspección, para que el analizador vea lo que verá el endpoint."
+        ]
+      },
+      {
+        "heading": "Segmentar primero lo no confiable",
+        "body": [
+          "Las redes de invitados, IoT y socios son no confiables por definición. El primer paso de diseño siempre es la segmentación, VLAN y zonas de cortafuegos separadas, antes de ajustar cualquier monitoreo o reglas de acceso.",
+          "La segmentación contiene el movimiento lateral. Todo lo demás (monitoreo, NAC, contraseñas) es secundario frente a no dejar que la red hostil toque la red confiable."
+        ]
+      },
+      {
+        "heading": "Cómo abordar un escenario D4",
+        "body": [
+          "Los escenarios de seguridad de red te piden proteger el tráfico y limitar adónde puede ir un atacante. Empieza por identificar qué cruza una red no confiable; ese tráfico necesita cifrado y autenticación, como IPsec entre sitios o TLS para aplicaciones. Luego mira los límites de confianza: invitados, contratistas, dispositivos IoT y tecnología operacional pertenecen a sus propios segmentos con reglas de denegación por defecto entre ellos y la red corporativa.",
+          "Muchos distractores agregan monitoreo donde la prevención es posible, o agregan un dispositivo sin abordar el diseño. Un IDS que alerta sobre movimiento lateral es útil, pero segmentar la red plana elimina el camino. Una VPN no ayuda si la laptop remota ya está comprometida, y por eso la confianza cero comprueba el estado del dispositivo y la identidad en cada solicitud.",
+          "Conoce también las debilidades de los protocolos: Telnet, FTP y SNMPv1 envían credenciales en texto claro, así que la mejor respuesta los reemplaza con SSH, SFTP y SNMPv3 en lugar de solo monitorearlos."
+        ]
+      },
+      {
+        "heading": "Cuando el cifrado no es la respuesta",
+        "body": [
+          "El cifrado protege los datos en tránsito; no corrige una red plana, un interno confiable o un endpoint comprometido. Un escenario que ofrece TLS como respuesta al movimiento lateral es una trampa: el atacante ya está dentro, y el tráfico cifrado hacia el siguiente host sigue siendo un ataque. La segmentación, el privilegio mínimo y los controles de endpoint son lo que detiene el movimiento; el cifrado es lo que detiene la escucha, y los dos problemas necesitan respuestas diferentes.",
+          "La inspección tiene el mismo límite. La intercepción TLS permite a un proxy descifrar e inspeccionar el tráfico, pero rompe la confianza de extremo a extremo, necesita las claves privadas o una raíz confiable en cada cliente y crea un objetivo de alto valor en el propio proxy. Úsala donde el riesgo lo justifique y la ley lo permita, con el compromiso declarado abiertamente. El control de acceso a la red agrega la pieza faltante en el borde: comprueba el estado del dispositivo y la identidad antes de que el dispositivo se una a la red, en lugar de descubrir una laptop sin parches después de que ya se conectó."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Segmentar el Wi-Fi de invitados",
+        "code": "VLAN 10  Corporate   10.10.0.0/16   802.1X (EAP-TLS)\nVLAN 50  Guest       172.20.0.0/22  WPA3-Personal + captive portal\n\nFirewall policy (zone guest):\n  allow  guest -> internet : 80, 443\n  deny   guest -> corporate: any   (log)\n  deny   guest -> mgmt     : any   (log)",
+        "explanation": "Los invitados son no confiables por definición, así que la zona de invitados llega a Internet y a nada más; registrar las denegaciones muestra a quien sondee hacia adentro."
+      }
+    ],
+    "cheatSheet": [
+      [
+        "Sitios a través de Internet",
+        "VPN IPsec sitio a sitio"
+      ],
+      [
+        "Evasión por fragmentación",
+        "Reensamblar en el IPS antes de la inspección"
+      ],
+      [
+        "Redes de invitados / no confiables",
+        "Segmentar primero (VLAN + zonas de cortafuegos)"
+      ],
+      [
+        "Movimiento lateral",
+        "Contenido por la segmentación"
+      ],
+      [
+        "ping y puertos",
+        "ICMP no tiene puertos: usa una prueba de puerto, no ping"
+      ]
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-77, Guide to IPsec VPNs",
+        "url": "https://csrc.nist.gov/pubs/sp/800/77/r1/final"
+      },
+      {
+        "title": "RFC 4301, Security Architecture for the Internet Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc4301"
+      },
+      {
+        "title": "ICANN: ¿qué es DNSSEC?",
+        "url": "https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en"
+      }
+    ]
+  },
+  'cissp-cap-d5': {
+    "overview": [
+      "Los escenarios del dominio 5 prueban el ciclo de vida de la identidad bajo estrés: probar quién es alguien sin compartir secretos, limitar el daño cuando se roba una sesión y tratar una credencial expuesta como comprometida en el instante en que se filtra.",
+      "Este capstone practica la federación para inicio de sesión único, los controles de sesión como complemento de MFA y la rotación inmediata de secretos expuestos."
+    ],
+    "learn": [
+      {
+        "heading": "Federar, no compartir",
+        "body": [
+          "Cuando los usuarios necesitan acceso a un servicio de terceros, federa: SAML para inicio de sesión único empresarial, OIDC para aplicaciones web modernas. El proveedor de identidad autentica; el servicio confía en la aserción. Las contraseñas nunca cruzan el límite.",
+          "Las cuentas compartidas destruyen la rendición de cuentas. Toda respuesta del examen que proponga compartir credenciales, de servicio o humanas, es incorrecta."
+        ]
+      },
+      {
+        "heading": "Las sesiones son la segunda mitad de la autenticación",
+        "body": [
+          "MFA prueba la identidad al iniciar sesión; no dice nada sobre la sesión después. Los tiempos de espera cortos, las desconexiones por inactividad y la reautenticación reforzada para acciones privilegiadas limitan el radio de impacto de una sesión robada.",
+          "Un secreto expuesto es un secreto comprometido. Revoca y rota primero, investiga después: el orden importa porque cada minuto de retraso es oportunidad para el atacante."
+        ]
+      },
+      {
+        "heading": "Cómo abordar un escenario D5",
+        "body": [
+          "Las preguntas de identidad siguen el ciclo de vida de la cuenta: aprovisionamiento, revisión, cambio y eliminación. Muchos problemas vienen de la mitad. Las personas cambian de rol y conservan permisos viejos (acumulación de privilegios), así que la corrección son revisiones periódicas de acceso por el propietario de los datos y aprovisionamiento basado en roles vinculado a eventos de RR. HH. Quienes salen conservan el acceso porque el desaprovisionamiento es manual, así que la corrección es la eliminación automatizada con el registro de terminación.",
+          "Prefiere la federación y el inicio de sesión único sobre credenciales compartidas o duplicadas, y MFA resistente a phishing (FIDO2/llaves de acceso) sobre códigos que pueden retransmitirse. Recuerda que la autenticación es solo la mitad del trabajo: los tokens de sesión, las claves de API y las cuentas de servicio también son credenciales, así que vidas de sesión cortas, reautenticación para acciones sensibles y credenciales de servicio en bóveda y rotadas aparecen en muchas respuestas correctas.",
+          "La rendición de cuentas necesita identificadores únicos. Una cuenta de administrador compartida no puede mostrar quién hizo un cambio, así que reemplazarla con cuentas con nombre y gestión de acceso privilegiado casi siempre es mejor que agregar registro a la cuenta compartida."
+        ]
+      },
+      {
+        "heading": "Las trampas del ciclo de vida",
+        "body": [
+          "La mayoría de los escenarios de identidad fallan en una transición del ciclo de vida. La incorporación suele manejarse bien; el traslado es donde crece la acumulación de privilegios, porque se agrega el acceso del nuevo rol y se olvida el del rol viejo; la salida es donde persisten las cuentas huérfanas, porque el desaprovisionamiento es un ticket manual del que nadie es propietario. La corrección del examen siempre tiene la misma forma: vincular el aprovisionamiento a eventos de RR. HH., revisar el acceso en cada cambio de rol y eliminar el acceso automáticamente cuando se cierra el registro de RR. HH.",
+          "El acceso privilegiado merece su propia disciplina. La gestión de acceso privilegiado guarda las credenciales administrativas en una bóveda, las emite justo a tiempo, registra la sesión y rota la contraseña después del uso, para que una contraseña de administrador robada sea inútil una hora después y cada acción privilegiada sea atribuible a una persona con nombre. Recuerda la distinción de fondo: la verificación de identidad (identity proofing) establece quién es alguien al inscribirse, con documentos y comprobaciones; la autenticación verifica esa identidad después, en cada inicio de sesión. Un autenticador fuerte no puede corregir una verificación débil."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Política de autenticación reforzada",
+        "code": "Sesión: inicio de sesión con contraseña + MFA push a las 09:00\n\nAcción                       Requisito\n---------------------------  ------------------------------\nLeer paneles                 sesión existente\nCambiar datos bancarios del beneficiario    reautenticarse con llave FIDO2\nAgregar un rol de administrador            FIDO2 + aprobación de un segundo administrador\nInactividad > 15 min         iniciar sesión de nuevo",
+        "explanation": "MFA al iniciar sesión prueba la identidad una vez; el refuerzo y los tiempos cortos de inactividad limitan lo que una sesión robada puede hacer, a la medida del riesgo de cada acción."
+      }
+    ],
+    "cheatSheet": [
+      [
+        "Inicio de sesión único sin compartir contraseñas",
+        "Federación SAML / OIDC"
+      ],
+      [
+        "Cuentas compartidas",
+        "Destruyen la rendición de cuentas: nunca la respuesta"
+      ],
+      [
+        "Secuestro de sesión pese a MFA",
+        "Tiempos cortos + reautenticación reforzada"
+      ],
+      [
+        "Clave de API expuesta",
+        "Revocar y rotar PRIMERO, luego investigar"
+      ],
+      [
+        "Alcance de MFA",
+        "Prueba la identidad al iniciar sesión; las sesiones necesitan sus propios controles"
+      ]
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-63B, Digital Identity Guidelines: Authentication",
+        "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+      },
+      {
+        "title": "Llaves de acceso (Google Identity)",
+        "url": "https://developers.google.com/identity/passkeys"
+      },
+      {
+        "title": "Panorama de autenticación Kerberos (Microsoft)",
+        "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+      }
+    ]
+  },
+  'cissp-cap-d6': {
+    "overview": [
+      "Los escenarios del dominio 6 prueban si eliges la evaluación correcta para la pregunta planteada, y si puedes distinguir un hallazgo de un riesgo. El examen castiga tanto probar lo incorrecto como tratar la salida del escáner como una lista de tareas.",
+      "Este capstone practica ajustar los tipos de prueba a los objetivos, priorizar por riesgo y no por cantidad, y exigir evidencia para las afirmaciones de los proveedores."
+    ],
+    "learn": [
+      {
+        "heading": "Prueba correcta, objetivo correcto",
+        "body": [
+          "Las pruebas de penetración simulan atacantes contra sistemas en ejecución; SAST examina el código fuente; DAST automatiza comprobaciones de caja negra de aplicaciones en ejecución; los escaneos de vulnerabilidades enumeran problemas conocidos. «La mejor aseguramiento contra la aplicación en ejecución» apunta a la prueba de penetración.",
+          "Ninguna prueba única cubre todo. Los programas maduros las superponen: SAST en el pipeline, DAST en staging, pruebas de penetración para publicaciones de alto riesgo, escaneos para higiene continua."
+        ]
+      },
+      {
+        "heading": "Los hallazgos no son riesgos",
+        "body": [
+          "Quinientos hallazgos de escáner son un punto de partida, no un plan. Prioriza por riesgo: explotabilidad multiplicada por impacto en el negocio. Un sistema crítico expuesto a Internet supera a un equipo de laboratorio aislado sin importar la gravedad bruta.",
+          "Las afirmaciones de los proveedores son marketing hasta que se verifican. SOC 2, ISO 27001, cartas de prueba de penetración: lee el informe real: alcance, período, metodología y salvedades. La gestión de riesgo de terceros funciona con evidencia."
+        ]
+      },
+      {
+        "heading": "Cómo abordar un escenario D6",
+        "body": [
+          "Las preguntas de evaluación te piden ajustar la prueba a la pregunta planteada. El escaneo de vulnerabilidades encuentra ampliamente debilidades conocidas; la prueba de penetración prueba si pueden explotarse y encadenarse; la revisión de código y SAST encuentran defectos antes de la publicación; una auditoría SOC 2 o ISO 27001 da aseguramiento independiente sobre los controles de un proveedor. Elige la opción que responda la pregunta real del escenario con la profundidad correcta.",
+          "Las pruebas deben estar autorizadas. Antes de cualquier prueba de penetración, las reglas de compromiso escritas deben definir alcance, tiempos, métodos y contactos de emergencia, firmadas por alguien con autoridad sobre los sistemas. Una opción que empieza a probar con una solicitud verbal, o que prueba los sistemas de un tercero sin su consentimiento, es incorrecta por eficiente que suene.",
+          "Los resultados solo importan cuando llegan a quienes deciden. Los hallazgos deben clasificarse por riesgo para el negocio, asignarse propietarios y fechas, informarse en términos de gestión y volver a probarse después de la corrección."
+        ]
+      },
+      {
+        "heading": "Cómo se ve la buena evidencia",
+        "body": [
+          "Una evaluación es tan buena como su evidencia. La buena evidencia es suficiente, es decir, bastante para apoyar la conclusión; apropiada, es decir, relevante y confiable para la pregunta planteada; y recolectada de forma independiente donde importa. La página de marketing de un proveedor no es nada de eso; un informe de auditoría firmado con alcance y período definidos es las tres cosas. Cuando un escenario ofrece una afirmación sin evidencia, la respuesta correcta es pedir la evidencia, no aceptar la afirmación ni rechazarla de plano.",
+          "El muestreo y el seguimiento deciden si los hallazgos significan algo. Probar cada transacción rara vez es posible, así que los auditores muestrean, y la muestra debe representar a la población o la conclusión no se sostiene. Después de la corrección, el hallazgo no se cierra porque un ticket lo diga: vuelve a probar el control y confirma que la debilidad desapareció. Un hallazgo cerrado sin verificación es la forma más común en que un problema corregido regresa en silencio."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Elegir la prueba correcta",
+        "code": "Pregunta                                         Mejor prueba\n-----------------------------------------------  ----------------------------\n¿Hay defectos en nuestro código fuente antes de publicar?    SAST en CI\n¿La aplicación en ejecución es explotable por un atacante?   Prueba de penetración autorizada\n¿Nuestras detecciones atrapan técnicas reales?         Simulación de brechas y ataques\n¿El parche del mes pasado sigue funcionando?               Regresión + nuevo escaneo",
+        "explanation": "Cada prueba responde una pregunta diferente. Elígela según lo que necesitas probar, luego asegúrate de que cada hallazgo reciba un propietario y una fecha."
+      }
+    ],
+    "cheatSheet": [
+      [
+        "Aseguramiento de la aplicación en ejecución",
+        "Prueba de penetración"
+      ],
+      [
+        "Defectos del código fuente",
+        "SAST (caja blanca)"
+      ],
+      [
+        "500 hallazgos de escaneo",
+        "Priorizar por riesgo, no por cantidad"
+      ],
+      [
+        "Proveedor «conforme»",
+        "Leer el informe real: alcance, período, salvedades"
+      ],
+      [
+        "Superposición de pruebas",
+        "SAST + DAST + pentest + escaneos, cada uno en su lugar"
+      ]
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-115, Technical Guide to Information Security Testing",
+        "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+      },
+      {
+        "title": "Informes SOC 2 de AICPA",
+        "url": "https://www.aicpa-cima.com/topic/audit-and-assurance/audit-and-assurance-greater-than-soc-2"
+      },
+      {
+        "title": "OWASP Fuzzing",
+        "url": "https://owasp.org/www-community/Fuzzing"
+      }
+    ]
+  },
+  'cissp-cap-d7': {
+    "overview": [
+      "Los escenarios del dominio 7 ocurren en el peor momento posible, y el examen comprueba si tus instintos siguen el orden de respuesta a incidentes en lugar del pánico. Contener primero, pensar después, aprender siempre.",
+      "Este capstone practica la secuencia contener → erradicar → recuperar, la clasificación de alertas por fidelidad y la revisión de lecciones aprendidas que evita la recurrencia."
+    ],
+    "learn": [
+      {
+        "heading": "Contener antes de curar",
+        "body": [
+          "Cifrado activo, exfiltración activa, movimiento lateral activo: aísla primero los sistemas afectados de la red. Cada minuto de propagación multiplica la factura de recuperación. La forense, las copias de seguridad y la culpa esperan a la contención.",
+          "Erradicación antes de la recuperación, o restaurarás al atacante junto con los datos. Verifica que la causa raíz desapareció antes de volver a poner los sistemas en servicio."
+        ]
+      },
+      {
+        "heading": "Clasificar por fidelidad, cerrar aprendiendo",
+        "body": [
+          "No toda alerta es un incidente. Clasifica por fidelidad y corroboración: un solo inicio de sesión fallido es ruido; la misma IP fallando quinientas veces es un caso. Ajusta el ruido, persigue la señal.",
+          "El paso más importante es el último: la revisión de lecciones aprendidas. Actualiza los manuales de respuesta, los controles y el monitoreo a partir de lo que el incidente enseñó, o se repetirá según lo previsto."
+        ]
+      },
+      {
+        "heading": "Cómo abordar un escenario D7",
+        "body": [
+          "Los escenarios de operaciones suelen describir un incidente en curso y preguntar el siguiente paso. Usa la secuencia de respuesta a incidentes: detectar y analizar, luego contener, luego erradicar, luego recuperar, luego aprender. Si el ataque está activo, la contención va antes de que termine la investigación; si está contenido, preservar la evidencia va antes de reconstruir sistemas. La recuperación antes de la erradicación invita al atacante a volver.",
+          "El manejo de evidencia tiene reglas firmes: recolectar en orden de volatilidad, trabajar en copias verificadas (hash antes y después) y mantener una cadena de custodia para todo lo que pueda ir a un tribunal. Notifica según el plan; el asesor legal y la dirección deciden la notificación externa, no el analista de turno.",
+          "Para las preguntas de continuidad, la prioridad es la seguridad de las personas, luego restaurar las funciones de negocio más críticas en el orden fijado por el análisis de impacto en el negocio, no en el orden en que TI las encuentra."
+        ]
+      },
+      {
+        "heading": "Comunicación y el reloj legal",
+        "body": [
+          "Un incidente es un problema de comunicaciones tanto como técnico, y el examen prueba quién decide qué. El asesor legal y la alta dirección deciden la notificación externa, a reguladores, clientes y fuerzas del orden, no el analista de turno. Los deberes de notificación los fijan la ley y el contrato, y llevan relojes: bajo el GDPR, una brecha de datos personales debe informarse a la autoridad supervisora dentro de las 72 horas de tener conocimiento de ella. Pierde el reloj y el incidente se convierte en una falla de cumplimiento sobre una falla de seguridad.",
+          "Mantén la propia respuesta fuera de la red comprometida: usa canales fuera de banda para coordinar, porque un atacante en el sistema de correo lee el puente del incidente. Después del incidente, la revisión de lecciones aprendidas es el paso que evita el siguiente: actualiza el manual de respuesta, corrige el control que falló y prueba la corrección. Los ejercicios de mesa hacen el mismo trabajo antes de un incidente: recorre un escenario en papel con el equipo para que la primera prueba real no sea la primera vez que alguien abre el plan."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Primera hora de un incidente de ransomware",
+        "code": "00:00  Declarar el incidente; abrir el puente; asignar comandante del incidente y escriba\n00:05  Aislar las subredes afectadas (contención de red EDR)\n00:15  Preservar: memoria de 2 hosts, registros de cortafuegos + EDR\n00:20  Notificar a Legal y a la dirección por canal fuera de banda\n00:30  Alcance: qué cuentas, qué datos, ¿se ve exfiltración?\n00:45  Confirmar que las copias de seguridad están intactas y sin conexión",
+        "explanation": "Contener primero, preservar la evidencia, comunicar fuera de banda, luego establecer el alcance. Restaurar antes de establecer el alcance suele traer de vuelta al atacante con los datos."
+      }
+    ],
+    "cheatSheet": [
+      [
+        "Ataque activo AHORA",
+        "Aislar primero (contener → erradicar → recuperar)"
+      ],
+      [
+        "Un solo inicio de sesión fallido",
+        "Ruido: clasificar por fidelidad y corroboración"
+      ],
+      [
+        "Antes de cerrar un incidente",
+        "Revisión de lecciones aprendidas; actualizar manuales"
+      ],
+      [
+        "Erradicación antes de la recuperación",
+        "O también restaurarás al atacante"
+      ],
+      [
+        "Manipular el MTTR",
+        "Velocidad de cierre < calidad del aprendizaje"
+      ]
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-61, Computer Security Incident Handling Guide",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+      },
+      {
+        "title": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "title": "Panorama de Microsoft Sentinel",
+        "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+      }
+    ]
+  },
+  'cissp-cap-d8': {
+    "overview": [
+      "Los escenarios del dominio 8 prueban si la seguridad está integrada o agregada después: qué pasa antes de adoptar una dependencia, qué pasa en el instante en que un secreto se filtra y dónde en el ciclo de vida un error es más barato de matar.",
+      "Este capstone practica la diligencia debida en la cadena de suministro, la respuesta a un derrame de secreto y la economía del shift-left."
+    ],
+    "learn": [
+      {
+        "heading": "Confiar, pero verificar la cadena de suministro",
+        "body": [
+          "Cada dependencia es código que no escribiste ejecutándose con tus privilegios. Antes de adoptar: compatibilidad de licencia, salud del mantenimiento (commits, mantenedores, respuesta a problemas) y vulnerabilidades conocidas mediante SCA. La popularidad no es diligencia.",
+          "Genera y guarda un SBOM para que, cuando llegue el próximo Log4Shell, sepas en minutos si estás expuesto en lugar de descubrirlo en semanas."
+        ]
+      },
+      {
+        "heading": "Derrame de secreto: revocar primero, shift-left siempre",
+        "body": [
+          "Un secreto en control de versiones está comprometido en el momento en que se sube: los repositorios se copian, se respaldan y se replican. Revoca y rota de inmediato, pasa a una bóveda y agrega escaneo pre-commit para que no pueda repetirse.",
+          "Los errores son más baratos donde nacen: el modelado de amenazas en el diseño supera un hallazgo de pentest, que supera un parche de emergencia en producción. Shift-left es economía, no ideología."
+        ]
+      },
+      {
+        "heading": "Cómo abordar un escenario D8",
+        "body": [
+          "Las preguntas de seguridad de software recompensan integrar la seguridad temprano. Un defecto encontrado en requisitos o diseño cuesta mucho menos de corregir que uno encontrado en producción, así que las respuestas que agregan modelado de amenazas, estándares de codificación segura y pruebas automatizadas en el pipeline suelen superar a las que dependen de una prueba de penetración final.",
+          "El código de terceros es parte de tu software. Mantén una lista de materiales de software, escanea las dependencias en busca de vulnerabilidades conocidas, fija y verifica las versiones, y evalúa el mantenimiento y la licencia de una biblioteca nueva antes de adoptarla. Para software adquirido o SaaS, pide evidencia como resultados de pruebas de seguridad o una atestación en lugar de la garantía de un proveedor.",
+          "Cuando algo sale mal, contén primero: un secreto filtrado se revoca y se rota antes de limpiar el historial, y una publicación vulnerable se parchea o se revierte antes de escribir el análisis de causa raíz."
+        ]
+      },
+      {
+        "heading": "La decisión de dependencia, paso a paso",
+        "body": [
+          "Adoptar una dependencia es adoptar el código, los mantenedores y las vulnerabilidades de otra persona. Antes de que entre en la compilación, comprueba la licencia por compatibilidad con tu producto, la salud del mantenimiento (commits recientes, mantenedores que responden, una vía para correcciones de seguridad) y las vulnerabilidades conocidas en ella y en todo lo que arrastra. Fija las versiones y guarda un archivo de bloqueo para que la compilación que probaste sea la que entregas; una dependencia sin fijar puede cambiar bajo ti entre la prueba y la publicación.",
+          "La integridad no se detiene en el código fuente. Firma los artefactos de publicación para que los consumidores puedan verificar lo que recibieron, y prefiere compilaciones reproducibles, donde el mismo código fuente siempre produce el mismo binario. Las protecciones en tiempo de ejecución, como un cortafuegos de aplicaciones web o la autoprotección de aplicaciones en tiempo de ejecución, pueden compensar una debilidad conocida, pero son controles compensatorios, no correcciones: la vulnerabilidad sigue en el código, y la respuesta correcta a largo plazo sigue siendo parchearla."
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "title": "Responder a un secreto commiteado",
+        "code": "$ git log -p | grep -n 'AKIA'\n  commit 3f9a... +AWS_ACCESS_KEY_ID=AKIA...\n1. Revoke the key in IAM now (assume it is compromised)\n2. Review CloudTrail for its use since the commit time\n3. Move secrets to a vault; inject at runtime\n4. Add gitleaks as a pre-commit hook and in CI",
+        "explanation": "Borrar la línea no ayuda: la clave está en el historial y en cada clon. Revoca primero, investiga después, luego corrige el proceso para que no pueda repetirse."
+      }
+    ],
+    "cheatSheet": [
+      [
+        "Nueva dependencia",
+        "Licencia + mantenimiento + CVE (SCA) primero"
+      ],
+      [
+        "Secreto commiteado",
+        "Revocar AHORA, bóveda, escaneo pre-commit"
+      ],
+      [
+        "Corrección de error más barata",
+        "Requisitos/diseño: shift-left"
+      ],
+      [
+        "SBOM",
+        "Conoce tu exposición cuando llegue el próximo Log4Shell"
+      ],
+      [
+        "Popularidad",
+        "No es un control de seguridad"
+      ]
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-218, Secure Software Development Framework",
+        "url": "https://csrc.nist.gov/pubs/sp/800/218/final"
+      },
+      {
+        "title": "Lista de materiales de software de CISA",
+        "url": "https://www.cisa.gov/sbom"
+      },
+      {
+        "title": "OWASP API Security Top 10 (2023)",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+      }
+    ]
+  },
 };
