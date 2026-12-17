@@ -15,14 +15,17 @@
 // included, is public (paywall pages render it, the sitemap lists it). No
 // other premium text is in this bundle — no second paragraph, no learn
 // section, no card or puzzle body.
-import { tracks, lessonExcerpts } from '../content-public';
+import { tracks, lessonExcerpts, lessonExcerptsI18n } from '../content-public';
 
 export { TIERS, CISSP_DOMAINS, SECURITY_PLUS_DOMAINS, SAA_DOMAINS, CYSA_DOMAINS, AWS_SECURITY_DOMAINS, ROADMAP, RESOURCES, EXAM_OUTLINES } from './meta';
 
-export { tracks, lessonExcerpts };
+export { tracks, lessonExcerpts, lessonExcerptsI18n };
 
-/** A lesson's public excerpt (overview first paragraph), or '' if none. */
-export const getLessonExcerpt = (id) => lessonExcerpts[id] || '';
+/** A lesson's public excerpt (overview first paragraph), or '' if none.
+ *  With lang fr/es, the translated excerpt when the lesson is translated,
+ *  else the English one (same fallback rule as lesson bodies). */
+export const getLessonExcerpt = (id, lang = 'en') =>
+  (lang !== 'en' ? lessonExcerptsI18n?.[lang]?.[id] : null) || lessonExcerpts[id] || '';
 
 export const allDecks = tracks.flatMap((t) => t.tiers.flatMap((tier) => tier.decks));
 export const allCards = allDecks.flatMap((d) => d.cards);

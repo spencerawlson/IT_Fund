@@ -31971,3 +31971,425 @@ export const lessonExcerpts = {
   "it-os-boot": "The operating system is the middleman between applications and hardware. It decides who gets CPU time, keeps files organised, and stops one program from breaking another. Without it, every application would have to manage the hardware itself.",
   "it-files-cli": "Files are the unit of work in IT. Everything you do — writing a report, fixing a server, shipping code — is creating, moving, reading, or deleting files. The file system is the map that organises them, and the command line is the fastest way to work with them."
 };
+
+export const freeLessonContentI18n = {
+  "fr": {
+    "sec-concepts": {
+      "overview": [
+        "Chaque décision de sécurité, de l'achat d'un pare-feu à la rédaction d'une politique de mots de passe, remonte à une poignée d'idées fondamentales. Maîtrisez-les précisément et le reste de Security+ devient une simple question d'application.",
+        "Cette leçon couvre la triade CIA et la non-répudiation, le modèle AAA, la façon dont les contrôles sont catégorisés et typés, le zero trust, l'analyse des écarts, les technologies de leurre et pourquoi la gestion des changements est un contrôle de sécurité."
+      ],
+      "learn": [
+        {
+          "heading": "CIA, non-répudiation et AAA",
+          "body": [
+            "La confidentialité protège les données des regards non autorisés ; le chiffrement en est l'outil principal. L'intégrité garantit que les données n'ont pas été modifiées ; le hachage détecte les changements, car un fichier modifié produit une empreinte différente. La disponibilité maintient les systèmes et les données utilisables au moment où l'on en a besoin, grâce à la redondance, aux sauvegardes et à la résilience.",
+            "La non-répudiation signifie qu'un expéditeur ne peut pas nier de façon crédible avoir envoyé quelque chose. Les signatures numériques l'assurent, car seul le détenteur de la clé privée a pu produire la signature.",
+            "AAA signifie Authentication (prouver qui vous êtes), Authorization (décider ce que vous avez le droit de faire) et Accounting (enregistrer ce que vous avez fait). Ce sont les journaux d'Accounting qui rendent les enquêtes et les audits possibles."
+          ]
+        },
+        {
+          "heading": "Catégories et types de contrôles",
+          "body": [
+            "SY0-701 regroupe les contrôles en quatre catégories selon leur mode de mise en œuvre : techniques (pare-feux, chiffrement), managériaux (politiques, évaluations des risques), opérationnels (rondes de gardiennage, sensibilisation, assurés par des personnes) et physiques (serrures, clôtures).",
+            "Séparément, chaque contrôle a un type qui décrit ce qu'il fait : préventif (empêche un événement), dissuasif (le décourage), détectif (l'identifie ; une caméra de sécurité est avant tout détective), correctif (répare après coup), compensatoire (une alternative quand le contrôle principal n'est pas réalisable) et directif (indique aux personnes quoi faire, comme une politique).",
+            "Un contrôle compensatoire classique : un système ancien qui ne peut pas être corrigé est isolé sur son propre segment avec des règles strictes, ce qui réduit le risque que le correctif manquant aurait traité."
+          ]
+        },
+        {
+          "heading": "Zero trust",
+          "body": [
+            "Le zero trust abandonne l'idée d'un réseau interne de confiance : ne jamais faire confiance, toujours vérifier, pour chaque requête, en fonction de l'identité, de l'état de l'appareil et du contexte. Être sur le réseau local de l'entreprise ne donne aucun droit en soi.",
+            "Le modèle comprend un plan de contrôle, où le moteur de politiques (policy engine) décide et où l'administrateur de politiques (policy administrator) émet la décision, et un plan de données, où le point d'application des politiques (policy enforcement point) autorise ou bloque la connexion réelle entre le sujet et la ressource."
+          ]
+        },
+        {
+          "heading": "Analyse des écarts, leurres et gestion des changements",
+          "body": [
+            "Une analyse des écarts (gap analysis) compare votre posture de sécurité actuelle à une norme cible, souvent un référentiel comme le NIST CSF ou ISO 27001, et transforme les différences en feuille de route.",
+            "Un honeypot est un système leurre qui attire les attaquants pour que vous puissiez les observer et les détecter ; les honeynets, honeyfiles et honeytokens appliquent la même idée aux réseaux, aux documents et aux identifiants. Les utilisateurs légitimes ne devraient jamais y toucher : toute interaction est donc une alerte à haut niveau de confiance.",
+            "La gestion des changements est un contrôle de sécurité, car des changements non relus provoquent des pannes et ouvrent des vulnérabilités. Un bon enregistrement de changement comprend l'approbation, l'analyse d'impact, les résultats de tests et un plan de retour arrière."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "title": "Associer les contrôles à la CIA et à leur type",
+          "code": "Contrôle                        Objectif CIA     Type\n------------------------------  ---------------  ----------\nBitLocker sur les portables     Confidentialité  Préventif\nContrôle SHA-256 des fichiers   Intégrité        Détectif\nSauvegarde nocturne + test      Disponibilité    Correctif\nCaméra à la porte du serveur    Confidentialité  Détectif\nApprobations signées            Non-répudiation  Préventif",
+          "explanation": "Classez chaque contrôle selon l'objectif qu'il protège et la façon dont il agit. Les manques apparaissent vite : ici, rien ne dissuade, donc une bannière d'avertissement ou un gardien visible ajouterait une couche dissuasive."
+        }
+      ],
+      "cheatSheet": [
+        [
+          "Confidentialité / Intégrité / Disponibilité",
+          "Chiffrement / hachage / redondance"
+        ],
+        [
+          "Non-répudiation",
+          "Impossible de nier l'envoi : signatures numériques"
+        ],
+        [
+          "AAA",
+          "Authentication, Authorization, Accounting"
+        ],
+        [
+          "Catégories",
+          "Techniques, managériaux, opérationnels, physiques"
+        ],
+        [
+          "Types",
+          "Préventif, dissuasif, détectif, correctif, compensatoire, directif"
+        ],
+        [
+          "Caméra",
+          "Détective (aussi dissuasive)"
+        ],
+        [
+          "Contrôle compensatoire",
+          "Alternative quand le contrôle principal n'est pas réalisable"
+        ],
+        [
+          "Zero trust",
+          "Ne jamais faire confiance, toujours vérifier ; moteur de politiques + point d'application"
+        ],
+        [
+          "Analyse des écarts",
+          "Posture actuelle comparée à une norme cible"
+        ],
+        [
+          "Honeypot",
+          "Leurre : toute interaction est suspecte"
+        ]
+      ],
+      "further_reading": [
+        {
+          "title": "NIST Cybersecurity Framework",
+          "url": "https://www.nist.gov/cyberframework"
+        },
+        {
+          "title": "NIST SP 800-207 : Zero Trust Architecture",
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+        },
+        {
+          "title": "Certification CompTIA Security+",
+          "url": "https://www.comptia.org/en-us/certifications/security/"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Vue d'ensemble",
+          "caption": "Chaque décision de sécurité, de l'achat d'un pare-feu à la rédaction d'une politique de mots de passe, remonte à une poignée d'idées fondamentales. Maîtrisez-les précisément et le reste de Security+ devient une simple question d'application.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "CIA, non-répudiation et AAA",
+          "caption": "La confidentialité protège les données des regards non autorisés ; le chiffrement en est l'outil principal. L'intégrité garantit que les données n'ont pas été modifiées ; le hachage détecte les changements, car un fichier modifié produit une empreinte différente. La disponibilité maintient les systèmes et les données utilisables au moment où l'on en a besoin, grâce à la redondance, aux sauvegardes et à la résilience.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Confidentialité / Intégrité / Disponibilité",
+              "Non-répudiation",
+              "AAA"
+            ],
+            "items": [
+              {
+                "term": "Confidentialité / Intégrité / Disponibilité",
+                "def": "Chiffrement / hachage / redondance"
+              },
+              {
+                "term": "Non-répudiation",
+                "def": "Impossible de nier l'envoi : signatures numériques"
+              },
+              {
+                "term": "AAA",
+                "def": "Authentication, Authorization, Accounting"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Catégories et types de contrôles",
+          "caption": "SY0-701 regroupe les contrôles en quatre catégories selon leur mode de mise en œuvre : techniques (pare-feux, chiffrement), managériaux (politiques, évaluations des risques), opérationnels (rondes de gardiennage, sensibilisation, assurés par des personnes) et physiques (serrures, clôtures).",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Catégories",
+              "Caméra",
+              "Contrôle compensatoire"
+            ],
+            "items": [
+              {
+                "term": "Catégories",
+                "def": "Techniques, managériaux, opérationnels, physiques"
+              },
+              {
+                "term": "Caméra",
+                "def": "Détective (aussi dissuasive)"
+              },
+              {
+                "term": "Contrôle compensatoire",
+                "def": "Alternative quand le contrôle principal n'est pas réalisable"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Zero trust",
+          "caption": "Le zero trust abandonne l'idée d'un réseau interne de confiance : ne jamais faire confiance, toujours vérifier, pour chaque requête, en fonction de l'identité, de l'état de l'appareil et du contexte. Être sur le réseau local de l'entreprise ne donne aucun droit en soi.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Zero trust"
+            ],
+            "items": [
+              {
+                "term": "Zero trust",
+                "def": "Ne jamais faire confiance, toujours vérifier ; moteur de politiques + point d'application"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Analyse des écarts, leurres et gestion des changements",
+          "caption": "Une analyse des écarts (gap analysis) compare votre posture de sécurité actuelle à une norme cible, souvent un référentiel comme le NIST CSF ou ISO 27001, et transforme les différences en feuille de route.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Analyse des écarts",
+              "Honeypot"
+            ],
+            "items": [
+              {
+                "term": "Analyse des écarts",
+                "def": "Posture actuelle comparée à une norme cible"
+              },
+              {
+                "term": "Honeypot",
+                "def": "Leurre : toute interaction est suspecte"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "es": {
+    "sec-concepts": {
+      "overview": [
+        "Toda decisión de seguridad, desde comprar un cortafuegos hasta redactar una política de contraseñas, se remonta a un puñado de ideas fundamentales. Domínalas con precisión y el resto de Security+ se convierte en una simple cuestión de aplicarlas.",
+        "Esta lección cubre la tríada CIA y el no repudio, el modelo AAA, cómo se categorizan y tipifican los controles, zero trust, el análisis de brechas, la tecnología de señuelos y por qué la gestión de cambios es un control de seguridad."
+      ],
+      "learn": [
+        {
+          "heading": "CIA, no repudio y AAA",
+          "body": [
+            "La confidencialidad protege los datos de miradas no autorizadas; el cifrado es su herramienta principal. La integridad garantiza que los datos no han sido alterados; el hash detecta los cambios, porque un archivo modificado produce un hash diferente. La disponibilidad mantiene los sistemas y los datos utilizables cuando se necesitan, mediante redundancia, copias de seguridad y resiliencia.",
+            "El no repudio significa que un remitente no puede negar de forma creíble haber enviado algo. Las firmas digitales lo proporcionan, porque solo el titular de la clave privada pudo haber producido la firma.",
+            "AAA es Authentication (demostrar quién eres), Authorization (decidir qué puedes hacer) y Accounting (registrar lo que hiciste). Los registros de Accounting son los que hacen posibles las investigaciones y las auditorías."
+          ]
+        },
+        {
+          "heading": "Categorías y tipos de controles",
+          "body": [
+            "SY0-701 agrupa los controles en cuatro categorías según cómo se implementan: técnicos (cortafuegos, cifrado), gerenciales (políticas, evaluaciones de riesgos), operativos (rondas de guardias, concienciación, realizados por personas) y físicos (cerraduras, vallas).",
+            "Por separado, cada control tiene un tipo que describe lo que hace: preventivo (detiene un evento), disuasorio (lo desaconseja), detectivo (lo identifica; una cámara de seguridad es ante todo detectiva), correctivo (lo repara después), compensatorio (una alternativa cuando el control principal no es viable) y directivo (dice a las personas qué hacer, como una política).",
+            "Un control compensatorio clásico: un sistema heredado que no se puede parchear se aísla en su propio segmento con reglas estrictas, reduciendo el riesgo que el parche ausente habría abordado."
+          ]
+        },
+        {
+          "heading": "Zero trust",
+          "body": [
+            "Zero trust abandona la idea de una red interna de confianza: nunca confíes, verifica siempre, en cada solicitud, según la identidad, el estado del dispositivo y el contexto. Estar en la LAN corporativa no concede nada por sí solo.",
+            "El modelo tiene un plano de control, donde el motor de políticas (policy engine) decide y el administrador de políticas (policy administrator) emite la decisión, y un plano de datos, donde el punto de aplicación de políticas (policy enforcement point) permite o bloquea la conexión real entre el sujeto y el recurso."
+          ]
+        },
+        {
+          "heading": "Análisis de brechas, señuelos y gestión de cambios",
+          "body": [
+            "Un análisis de brechas (gap analysis) compara tu postura de seguridad actual con un estándar deseado, a menudo un marco como NIST CSF o ISO 27001, y convierte las diferencias en una hoja de ruta.",
+            "Un honeypot es un sistema señuelo que atrae a los atacantes para que puedas observarlos y detectarlos; las honeynets, los honeyfiles y los honeytokens aplican la misma idea a redes, documentos y credenciales. Los usuarios legítimos nunca deberían tocarlos, así que cualquier interacción es una alerta de alta confianza.",
+            "La gestión de cambios es un control de seguridad porque los cambios sin revisar causan caídas y abren vulnerabilidades. Un buen registro de cambio incluye aprobación, análisis de impacto, resultados de pruebas y un plan de reversión."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "title": "Asignar controles a CIA y a su tipo",
+          "code": "Control                         Objetivo CIA     Tipo\n------------------------------  ---------------  ----------\nBitLocker en portátiles         Confidencialidad Preventivo\nVerificación SHA-256            Integridad       Detectivo\nCopia nocturna + prueba         Disponibilidad   Correctivo\nCámara en la sala de servidores Confidencialidad Detectivo\nAprobaciones firmadas           No repudio       Preventivo",
+          "explanation": "Clasifica cada control por el objetivo que protege y por cómo actúa. Los huecos aparecen rápido: aquí nada disuade, así que un aviso de advertencia o un guardia visible añadiría una capa disuasoria."
+        }
+      ],
+      "cheatSheet": [
+        [
+          "Confidencialidad / Integridad / Disponibilidad",
+          "Cifrado / hash / redundancia"
+        ],
+        [
+          "No repudio",
+          "No se puede negar el envío: firmas digitales"
+        ],
+        [
+          "AAA",
+          "Authentication, Authorization, Accounting"
+        ],
+        [
+          "Categorías",
+          "Técnicos, gerenciales, operativos, físicos"
+        ],
+        [
+          "Tipos",
+          "Preventivo, disuasorio, detectivo, correctivo, compensatorio, directivo"
+        ],
+        [
+          "Cámara",
+          "Detectiva (también disuasoria)"
+        ],
+        [
+          "Control compensatorio",
+          "Alternativa cuando el principal no es viable"
+        ],
+        [
+          "Zero trust",
+          "Nunca confíes, verifica siempre; motor de políticas + punto de aplicación"
+        ],
+        [
+          "Análisis de brechas",
+          "Postura actual frente a un estándar objetivo"
+        ],
+        [
+          "Honeypot",
+          "Señuelo: cualquier interacción es sospechosa"
+        ]
+      ],
+      "further_reading": [
+        {
+          "title": "NIST Cybersecurity Framework",
+          "url": "https://www.nist.gov/cyberframework"
+        },
+        {
+          "title": "NIST SP 800-207: Zero Trust Architecture",
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+        },
+        {
+          "title": "Certificación CompTIA Security+",
+          "url": "https://www.comptia.org/en-us/certifications/security/"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Resumen",
+          "caption": "Toda decisión de seguridad, desde comprar un cortafuegos hasta redactar una política de contraseñas, se remonta a un puñado de ideas fundamentales. Domínalas con precisión y el resto de Security+ se convierte en una simple cuestión de aplicarlas.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "CIA, no repudio y AAA",
+          "caption": "La confidencialidad protege los datos de miradas no autorizadas; el cifrado es su herramienta principal. La integridad garantiza que los datos no han sido alterados; el hash detecta los cambios, porque un archivo modificado produce un hash diferente. La disponibilidad mantiene los sistemas y los datos utilizables cuando se necesitan, mediante redundancia, copias de seguridad y resiliencia.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Confidencialidad / Integridad / Disponibilidad",
+              "No repudio",
+              "AAA"
+            ],
+            "items": [
+              {
+                "term": "Confidencialidad / Integridad / Disponibilidad",
+                "def": "Cifrado / hash / redundancia"
+              },
+              {
+                "term": "No repudio",
+                "def": "No se puede negar el envío: firmas digitales"
+              },
+              {
+                "term": "AAA",
+                "def": "Authentication, Authorization, Accounting"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Categorías y tipos de controles",
+          "caption": "SY0-701 agrupa los controles en cuatro categorías según cómo se implementan: técnicos (cortafuegos, cifrado), gerenciales (políticas, evaluaciones de riesgos), operativos (rondas de guardias, concienciación, realizados por personas) y físicos (cerraduras, vallas).",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Categorías",
+              "Tipos",
+              "Cámara"
+            ],
+            "items": [
+              {
+                "term": "Categorías",
+                "def": "Técnicos, gerenciales, operativos, físicos"
+              },
+              {
+                "term": "Tipos",
+                "def": "Preventivo, disuasorio, detectivo, correctivo, compensatorio, directivo"
+              },
+              {
+                "term": "Cámara",
+                "def": "Detectiva (también disuasoria)"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Zero trust",
+          "caption": "Zero trust abandona la idea de una red interna de confianza: nunca confíes, verifica siempre, en cada solicitud, según la identidad, el estado del dispositivo y el contexto. Estar en la LAN corporativa no concede nada por sí solo.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Zero trust"
+            ],
+            "items": [
+              {
+                "term": "Zero trust",
+                "def": "Nunca confíes, verifica siempre; motor de políticas + punto de aplicación"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Análisis de brechas, señuelos y gestión de cambios",
+          "caption": "Un análisis de brechas (gap analysis) compara tu postura de seguridad actual con un estándar deseado, a menudo un marco como NIST CSF o ISO 27001, y convierte las diferencias en una hoja de ruta.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Análisis de brechas",
+              "Honeypot"
+            ],
+            "items": [
+              {
+                "term": "Análisis de brechas",
+                "def": "Postura actual frente a un estándar objetivo"
+              },
+              {
+                "term": "Honeypot",
+                "def": "Señuelo: cualquier interacción es sospechosa"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+};
+
+export const lessonExcerptsI18n = {
+  "fr": {
+    "sec-concepts": "Chaque décision de sécurité, de l'achat d'un pare-feu à la rédaction d'une politique de mots de passe, remonte à une poignée d'idées fondamentales. Maîtrisez-les précisément et le reste de Security+ devient une simple question d'application.",
+    "sec-threats": "Les défenses n'ont de sens que face à un adversaire réel. Savoir qui attaque, pourquoi, et comment les attaquants entrent le plus souvent (massivement par les personnes) vous dit où concentrer vos efforts.",
+    "sec-malware": "Les logiciels malveillants sont le moyen par lequel la plupart des attaques transforment un accès en dégâts. Reconnaître les familles et les signes qu'elles laissent, et savoir comment les identifiants sont abusés à grande échelle, c'est le travail quotidien d'un analyste en sécurité."
+  },
+  "es": {
+    "sec-concepts": "Toda decisión de seguridad, desde comprar un cortafuegos hasta redactar una política de contraseñas, se remonta a un puñado de ideas fundamentales. Domínalas con precisión y el resto de Security+ se convierte en una simple cuestión de aplicarlas.",
+    "sec-threats": "Las defensas solo tienen sentido frente a un adversario real. Saber quién ataca, por qué y cómo suele entrar (abrumadoramente a través de las personas) te dice dónde invertir el esfuerzo.",
+    "sec-malware": "El malware es cómo la mayoría de los ataques convierten el acceso en daño. Reconocer las familias y las señales que dejan, y saber cómo se abusa de las credenciales a gran escala, es el trabajo diario de un analista de seguridad."
+  }
+};

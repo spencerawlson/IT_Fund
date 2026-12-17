@@ -87,3 +87,57 @@ Add the key to all three catalogues in `locales.js`, use `t('key')`.
 For a new spoken line: add text to `missionsI18n.js`, render it in the
 speaker's voice, register it in `briefingAudio.js` — the coverage test
 fails until the audio exists.
+
+## Phase 2 — lessons: mechanism + Security+ start (2026-12-17)
+
+Lesson-body mechanism is live; Security+ is first, as planned. The first
+three lessons are fully translated fr-FR + es; the remaining six are the
+queue below (exact counts, pinned by test).
+
+- Authoring: `src/data/catalog/lessons/i18n/<track>.<lang>.js`, registered
+  in `src/data/catalog/lessonContentI18n.js` (authoring-only, like
+  `lessonContent.js` — the app never imports it). Structure is strictly
+  parallel to English: same sections, paragraphs, stacks, examples,
+  cheat-sheet rows and further-reading URLs (`src/i18n/lessonI18n.test.js`
+  pins parity, so a translation can never silently drop a paragraph).
+- Exporter (`scripts/export-content.mjs`): full translated bodies go to
+  `backend/data/content.json` under `lessonsI18n` (slides derived from the
+  translated body, localized Overview title); the public bundle gets only
+  the FREE lessons' translated bodies (`freeLessonContentI18n`) plus
+  translated public excerpts (`lessonExcerptsI18n`, overview first
+  paragraph — same decision (b) as English). Premium translations never
+  enter the public bundle (canary test in `scripts/export-content.test.js`).
+- API: `GET /content/lesson/{id}?lang=fr|es` serves the translated body
+  behind the same entitlement gate; untranslated lessons (and unknown
+  lang values) serve English and report `"lang": "en"` — the response
+  always names the language actually served. Cypher notes are not
+  translated yet; the English note rides along.
+- Frontend: `getLessonContent(id, lang)` / `getFreeLessonContentSync(id,
+  lang)` in `src/lib/content.js` (cache keyed by language);
+  `LessonView` follows the UI language, localizes section headings, uses
+  the translated paywall excerpt, and shows a "not translated yet" note
+  when the served language differs from the UI language.
+- Translated now (fr + es, complete bodies): `sec-concepts` (free),
+  `sec-threats`, `sec-malware`.
+- Not yet: lesson titles/summaries in the catalogue, flashcards/exams,
+  Cypher notes, lesson videos, marketing/SEO routes — later phase-2 items
+  above, unchanged.
+
+### Security+ translation queue (exact English-source counts, per language)
+
+Source of truth: `LESSON_I18N_QUEUE` in
+`src/data/catalog/lessonContentI18n.js`, verified against
+`src/data/catalog/lessons/security.js` by `lessonI18n.test.js`.
+Each row is the work for ONE language; fr and es each need it.
+
+| Lesson | Overview paras | Learn sections | Learn paras | Stacks (items) | Examples | Cheat rows | Further reading | Source chars | Source words |
+|---|---|---|---|---|---|---|---|---|---|
+| sec-crypto | 2 | 5 | 10 | 0 (0) | 2 | 11 | 3 | 4,637 | 573 |
+| sec-iam | 2 | 4 | 9 | 0 (0) | 1 | 11 | 3 | 4,462 | 525 |
+| sec-architecture | 2 | 4 | 8 | 0 (0) | 1 | 10 | 3 | 4,217 | 526 |
+| sec-ops | 2 | 5 | 9 | 1 (4) | 1 | 11 | 3 | 4,701 | 535 |
+| sec-governance | 2 | 4 | 9 | 0 (0) | 1 | 12 | 3 | 4,388 | 593 |
+| sec-ai-apps | 2 | 3 | 9 | 0 (0) | 1 | 12 | 3 | 4,153 | 518 |
+| **Total per language** | **12** | **25** | **54** | **1 (4)** | **7** | **67** | **18** | **26,558** | **3,270** |
+
+Security+ total: 9 lessons — 3 translated, 6 queued, in each of fr/es.

@@ -11,7 +11,10 @@ memory (it is static per deploy; a redeploy picks up a regenerated file).
 Endpoints (mounted on both /content/* and /api/content/*, like the other routers):
   GET /content/catalog            public structure (no bodies) — anyone
   GET /content/deck/{deck_id}     cards + puzzles for one deck
-  GET /content/lesson/{lesson_id} reading body (+ cypher note) for one lesson
+  GET /content/lesson/{lesson_id} reading body (+ cypher note) for one lesson;
+                                  ?lang=fr|es serves the translated body
+                                  when one exists, else English — the
+                                  response `lang` names what was served
   GET /content/note/{key}         one module study note
   GET /content/exam/{cert_id}     a freshly built timed exam (server-side pool)
 
@@ -221,18 +224,33 @@ def content_deck(deck_id: str, request: Request):
     )
 
 
+#: Lesson-body languages beyond English (phase 2 i18n). A request for any
+#: other value, or for a lesson not yet translated, serves English and says
+#: so in `lang` — never a silent mix, never an error for a study read.
+LESSON_LANGS = ("fr", "es")
+
+
 @router.get("/lesson/{lesson_id}")
-def content_lesson(lesson_id: str, request: Request):
+def content_lesson(lesson_id: str, request: Request, lang: str = "en"):
     data = load_data()
     content = data["lessons"].get(lesson_id)
     if content is None:
         raise HTTPException(status_code=404, detail="Unknown lesson.")
     user_id = _require_entitled(request, lesson_id in data["freeLessons"])
     _check_rate(_rate_key(request, user_id))
+    served_lang = "en"
+    if lang in LESSON_LANGS:
+        translated = (data.get("lessonsI18n") or {}).get(lang, {}).get(lesson_id)
+        if translated is not None:
+            content = translated
+            served_lang = lang
     return _json(
         {
             "lessonId": lesson_id,
+            "lang": served_lang,
             "content": content,
+            # Cypher notes are not translated yet (queue in
+            # docs/LOCALIZATION.md); the English note rides along.
             "cipherNote": data["cipherNotes"].get(lesson_id),
         },
         cache="private, max-age=60",

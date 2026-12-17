@@ -9,7 +9,7 @@
 // fetched once is reused by the flashcards, the guided lesson, the boss, and
 // the review queue without another round trip.
 import { getDeck } from '../data/academy';
-import { freeLessonContent, freeCipherNotes } from '../data/content-public';
+import { freeLessonContent, freeCipherNotes, freeLessonContentI18n } from '../data/content-public';
 import { isLessonFree, isDeckFree } from './subscription';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
@@ -65,16 +65,28 @@ export function getDeckCards(deckId) {
 }
 
 /**
- * Reading body + cypher note for one lesson. Free lessons come from the
- * bundle; premium lessons from the API. Returns { content, cipherNote }
- * where content is null for lessons taught through practice alone.
+ * Reading body + cypher note for one lesson, in `lang` when a translation
+ * exists (phase 2 i18n: fr/es Security+ first). Free lessons come from the
+ * bundle (translated free bodies are bundled too); premium lessons from
+ * the API with ?lang= — premium translations never enter the bundle.
+ * Returns { content, cipherNote, lang } where `lang` names the language
+ * actually served: an untranslated lesson falls back to English and says
+ * so, so the UI can show a translation-pending note instead of silently
+ * mixing languages. Content is null for practice-only lessons.
  */
-export function getLessonContent(lessonId) {
-  return cached(`lesson:${lessonId}`, async () => {
+export function getLessonContent(lessonId, lang = 'en') {
+  return cached(`lesson:${lessonId}:${lang}`, async () => {
     if (isLessonFree(lessonId)) {
-      return { content: freeLessonContent[lessonId] || null, cipherNote: freeCipherNotes[lessonId] || null };
+      const translated = lang !== 'en' ? freeLessonContentI18n?.[lang]?.[lessonId] : null;
+      return {
+        content: translated || freeLessonContent[lessonId] || null,
+        cipherNote: freeCipherNotes[lessonId] || null,
+        lang: translated ? lang : 'en',
+      };
     }
-    return fetchJson(`/content/lesson/${lessonId}`);
+    const query = lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : '';
+    const data = await fetchJson(`/content/lesson/${lessonId}${query}`);
+    return { ...data, lang: data.lang || 'en' };
   });
 }
 
@@ -87,12 +99,14 @@ export function getLessonContent(lessonId) {
  * puzzles, deckCards }), or null for premium lessons. Never reads the API
  * and never touches premium content: a premium lesson id returns null.
  */
-export function getFreeLessonContentSync(lessonId) {
+export function getFreeLessonContentSync(lessonId, lang = 'en') {
   if (!isLessonFree(lessonId)) return null;
   const deck = getDeck(lessonId);
+  const translated = lang !== 'en' ? freeLessonContentI18n?.[lang]?.[lessonId] : null;
   return {
-    content: freeLessonContent[lessonId] || null,
+    content: translated || freeLessonContent[lessonId] || null,
     cipherNote: freeCipherNotes[lessonId] || null,
+    lang: translated ? lang : 'en',
     puzzles: deck?.puzzles || [],
     deckCards: deck?.cards || [],
   };

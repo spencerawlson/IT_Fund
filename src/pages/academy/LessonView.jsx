@@ -235,7 +235,7 @@ function LessonVideo({ url, poster }) {
 
 /** One lesson: reading on a glass-2 surface, then practice (the interactive lesson). */
 export default function LessonView() {
-  const { t, tn } = useLanguage();
+  const { t, tn, lang } = useLanguage();
   const { lessonId } = useParams();
   const state = useAcademy();
   const { subscribed, loading: subLoading } = useSubscription();
@@ -248,7 +248,7 @@ export default function LessonView() {
   // Free lessons are seeded synchronously from the bundle at render time:
   // effects never run during SSR, so without this the prerendered page
   // would be the "Loading lesson…" branch instead of the article.
-  const [content, setContent] = useState(() => getFreeLessonContentSync(lessonId));
+  const [content, setContent] = useState(() => getFreeLessonContentSync(lessonId, lang));
   const [loadFailed, setLoadFailed] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [lessonView, setLessonView] = useLessonView();
@@ -257,19 +257,19 @@ export default function LessonView() {
     if (!subLoading && !subscribed && !isLessonFree(lessonId)) return;
     // Free lesson: already seeded from the bundle (above). Re-seed on
     // navigation so the state follows the new lesson; no fetch, no flash.
-    const seeded = getFreeLessonContentSync(lessonId);
+    const seeded = getFreeLessonContentSync(lessonId, lang);
     if (seeded) { setContent(seeded); return; }
     let live = true;
     setContent(null);
     setLoadFailed(false);
-    Promise.all([getLessonContent(lessonId), getDeckContent(lesson.deck.id)])
+    Promise.all([getLessonContent(lessonId, lang), getDeckContent(lesson.deck.id)])
       .then(([lessonContent, deckContent]) => {
         if (live) setContent({ ...lessonContent, puzzles: deckContent.puzzles, deckCards: deckContent.cards });
       })
       .catch(() => { if (live) setLoadFailed(true); });
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lessonId, reloadKey]);
+  }, [lessonId, reloadKey, lang]);
 
 
   if (!lesson) {
@@ -318,7 +318,7 @@ export default function LessonView() {
     // prerender gate measures) and the meta description, truncated to
     // ~160 chars. Nothing else gated renders here: no second paragraph,
     // no learn section, no cards.
-    const excerpt = getLessonExcerpt(lessonId);
+    const excerpt = getLessonExcerpt(lessonId, lang);
     const puzzles = lesson.deck.puzzles.length;
     return (
       <PageContainer>
@@ -443,6 +443,12 @@ export default function LessonView() {
       </div>
 
       <PrereqNotice className="mb-8" items={prereqItems} />
+
+      {lang !== 'en' && content.lang && content.lang !== lang && (
+        <p role="note" className="mb-8 rounded-control border border-amber-200 bg-amber-50 px-4 py-3 text-small text-amber-900">
+          {t('lesson.translationPending')}
+        </p>
+      )}
 
       {/* Watch: bare YouTube-style player above Launch Lab (Spencer,
           2026-12-16) — no heading, title or blurb text, just the 16:9
