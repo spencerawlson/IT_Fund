@@ -4,7 +4,7 @@ import { renderToString } from 'react-dom/server';
 import TestRenderer from 'react-test-renderer';
 import { StaticRouter } from 'react-router-dom';
 import MissionHandoff, { HANDOFF_LINE } from './MissionHandoff';
-import { __clearVoiceCache } from '@/api/voice';
+import { __clearVoiceCache, __resetSharedVoiceAudio } from '@/api/voice';
 
 // react-test-renderer needs the act environment flag in a DOM-less run.
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -116,50 +116,40 @@ describe('MissionHandoff listen-first (mounted)', () => {
   const audioEnvelope = { character: 'cypher', text: SPOKEN, audio_b64: 'QUJD', mime: 'audio/mpeg', cached: false, fallback: false, reason: null };
   const fallbackEnvelope = { character: 'cypher', text: SPOKEN, audio_b64: null, mime: 'audio/mpeg', cached: false, fallback: true, reason: 'voice_not_configured' };
 
-  // Minimal stand-in for the Web Audio API (see src/api/voice.test.js for
-  // the same fakes, used for the same reason: this test environment has no
-  // `window`/AudioContext, and useCypherVoice now plays through one).
-  class FakeAnalyser {
-    constructor() { this.fftSize = 0; this.frequencyBinCount = 1; }
-    connect() {}
-    getByteFrequencyData() {}
-  }
-  class FakeGain {
-    constructor() { this.gain = { value: 1 }; }
-    connect() {}
-  }
-  class FakeSourceNode {
-    constructor() { FakeSourceNode.instances.push(this); }
-    connect() {}
-    start() { this.started = true; }
-    stop() { this.stopped = true; }
+  // The hand-off line is pre-registered static audio, played through
+  // the shared HTMLAudioElement (not WebAudio — iOS silent switch,
+  // 2026-12-16). Fake element with a controllable play() gate.
+  class FakeAudioElement {
+    constructor() {
+      FakeAudioElement.instances.push(this);
+      this.src = ''; this.muted = false; this.volume = 1;
+      this.preload = ''; this.playsInline = false;
+      this.paused = true; this.currentTime = 0; this.duration = 6;
+      this.playCalls = 0;
+    }
+    setAttribute() {}
+    play() {
+      this.playCalls += 1;
+      this.paused = false;
+      return playGate.promise;
+    }
+    pause() { this.paused = true; }
   }
   class FakeAudioContext {
     constructor() { this.destination = {}; this.state = 'running'; }
     resume() { return Promise.resolve(); }
     close() { return Promise.resolve(); }
-    decodeAudioData() { return Promise.resolve({}); }
-    createBufferSource() { return new FakeSourceNode(); }
-    createGain() { return new FakeGain(); }
-    createAnalyser() { return new FakeAnalyser(); }
+    createBuffer() { return { duration: 0 }; }
+    createBufferSource() { return { connect() {}, start() {}, stop() {} }; }
   }
 
   let root;
-  let fetchGate;
+  let playGate;
 
   function deferred() {
     let resolve; let reject;
     const promise = new Promise((res, rej) => { resolve = res; reject = rej; });
     return { promise, resolve, reject };
-  }
-
-  // The hand-off line is pre-registered static audio now: the fetch is
-  // for the MP3 asset, never /api/voice/speak.
-  function audioResponse() {
-    return { ok: true, status: 200, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer };
-  }
-  function missingResponse() {
-    return { ok: false, status: 404, arrayBuffer: async () => new ArrayBuffer(0) };
   }
 
   async function flush(times = 5) {
@@ -188,28 +178,33 @@ describe('MissionHandoff listen-first (mounted)', () => {
   }
 
   beforeEach(() => {
-    FakeSourceNode.instances = [];
+    FakeAudioElement.instances = [];
     globalThis.window = { AudioContext: FakeAudioContext };
+    globalThis.Audio = FakeAudioElement;
     __clearVoiceCache(); // the cache is a module singleton — isolate each test
-    fetchGate = deferred();
-    globalThis.fetch = vi.fn(() => fetchGate.promise);
+    __resetSharedVoiceAudio();
+    playGate = deferred();
+    globalThis.fetch = vi.fn(async () => { throw new Error('no fetch expected'); });
   });
 
   afterEach(() => {
     if (root) TestRenderer.act(() => { root.unmount(); });
     root = null;
     delete globalThis.window;
+    delete globalThis.Audio;
     vi.clearAllMocks();
   });
 
   it('auto-plays the line when the handoff appears — no Hear click — and hides the text while the voice is being made', async () => {
     mountHandoff();
     await flush();
-    // Auto-play: the speak fetch fired with Spencer's exact line, untouched.
-    const audioCalls = globalThis.fetch.mock.calls.filter(([url]) => String(url).startsWith('/audio/briefing/'));
-    expect(audioCalls.length).toBe(1);
-    expect(globalThis.fetch.mock.calls.some(([url]) => url === '/api/voice/speak')).toBe(false);
-    // While the fetch is pending the button says so, and the full line is
+    // Auto-play: the static MP3 plays on the shared element, no fetch
+    // at all (never /api/voice/speak, never the asset via fetch).
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+    expect(FakeAudioElement.instances.length).toBe(1);
+    expect(FakeAudioElement.instances[0].src).toMatch(/^\/audio\/briefing\/cypher-.*\.mp3$/);
+    expect(FakeAudioElement.instances[0].playCalls).toBe(1);
+    // While play() is pending the button says so, and the full line is
     // nowhere on screen (listen-first: it is not a readable block).
     expect(treeText()).toContain('Loading voice…');
     expect(treeText()).not.toContain(EXACT_LINE);
@@ -220,7 +215,7 @@ describe('MissionHandoff listen-first (mounted)', () => {
   it('is voice-only while audio plays — no subtitle paragraph — and the Read message toggle reveals the line', async () => {
     mountHandoff();
     await flush();
-    await TestRenderer.act(async () => { fetchGate.resolve(audioResponse()); });
+    await TestRenderer.act(async () => { playGate.resolve(); });
     await flush();
     expect(treeText()).toContain('Speaking…');
     // The floating face talks with the line: its mouth is on screen while
@@ -239,38 +234,36 @@ describe('MissionHandoff listen-first (mounted)', () => {
   it('replays with "Hear again" once playback finishes', async () => {
     mountHandoff();
     await flush();
-    await TestRenderer.act(async () => { fetchGate.resolve(audioResponse()); });
+    await TestRenderer.act(async () => { playGate.resolve(); });
     await flush();
     expect(treeText()).toContain('Speaking…');
     expect(findButton('Hear again')).toBeFalsy();
-    // End the audio: the hook's onended clears playing.
-    TestRenderer.act(() => { FakeSourceNode.instances[0].onended(); });
+    // End the audio: the element's ended clears playing.
+    TestRenderer.act(() => { FakeAudioElement.instances[0].onended(); });
     expect(treeText()).not.toContain('Speaking…');
     const replay = findButton('Hear again');
     expect(replay).toBeTruthy();
     expect(findButton('Read message')).toBeTruthy();
-    // The exact same line was already heard this visit, so "Hear again" is
-    // served from the in-tab cache: no new fetch to /voice/speak (no
-    // ElevenLabs cost, no network round trip), and it starts right away —
-    // no "Loading voice…" step.
+    // "Hear again" replays the same static MP3 on the same element:
+    // no fetch, no ElevenLabs cost.
     const fetchSpy = vi.fn();
     globalThis.fetch = fetchSpy;
     await TestRenderer.act(async () => { await replay.props.onClick(); });
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(treeText()).toContain('Speaking…');
-    expect(FakeSourceNode.instances[1].started).toBe(true);
+    expect(FakeAudioElement.instances[0].playCalls).toBe(2);
   });
 
   it('falls back to showing the line as text with the Hear button when voice is unavailable', async () => {
     mountHandoff();
     await flush();
-    await TestRenderer.act(async () => { fetchGate.resolve(missingResponse()); });
+    await TestRenderer.act(async () => { FakeAudioElement.instances[0].onerror(); });
     await flush();
-    // No audio: the student gets the words to read, as before — while
-    // Cypher "talks" silently (Speaking…), then the Hear button appears.
+    // No audio: the student gets the words to read, as before, with
+    // the Hear button to retry.
     expect(treeText()).toContain(EXACT_LINE);
     expect(treeText()).not.toContain(SPOKEN); // the subtitle is not rendered
-    expect(treeText()).toContain('Speaking…');
+    expect(findButton('Hear Cypher say it')).toBeTruthy();
     expect(findButton('Read message')).toBeFalsy();
   });
 });
