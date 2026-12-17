@@ -16,7 +16,7 @@ describe('MissionObjectives', () => {
     expect(html).toContain('first completion earns 80 XP');
     expect(html).toContain('Inspect every device');
     expect(html).toContain('Block the intruder');
-    expect(html).toContain('data-vector-cypher="true"');
+    expect(html).not.toContain("data-vector-cypher");
     expect(html).toContain('role="progressbar"');
     expect(html).toContain('aria-valuenow="33"');
   });

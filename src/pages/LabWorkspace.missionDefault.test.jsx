@@ -175,7 +175,7 @@ describe('mission labs open in Mission mode by default', () => {
     const renderer = await renderLab('sec-pentest-web-001');
     const text = textOf(renderer.root);
     // Mission mode markers: the brief and the console.
-    expect(text).toContain('// INCOMING TRANSMISSION');
+    expect(text).toContain('CYPHER'); expect(text).not.toContain('INCOMING TRANSMISSION');
     expect(text).toContain('OPERATION GLASSHOUSE');
     expect(text).toContain('Target: the ACME intranet at target.lab');
     expect(text).toContain('Mission Console');
@@ -241,7 +241,7 @@ describe('mission labs open in Mission mode by default', () => {
     await act(async () => { toggleButton(renderer.root, 'Mission mode').props.onClick(); });
     text = textOf(renderer.root);
     expect(text).toContain('Exit mission mode');
-    expect(text).toContain('// INCOMING TRANSMISSION');
+    expect(text).toContain('CYPHER'); expect(text).not.toContain('INCOMING TRANSMISSION');
     expect(text).not.toContain('Objectives');
     expect(store.get('rtc-lab-gamemode')).toBe('1');
     await act(async () => { renderer.unmount(); });
@@ -274,7 +274,7 @@ describe('mission labs open in Mission mode by default', () => {
     });
     const renderer = await renderLab('tools-wireshark-001');
     const text = textOf(renderer.root);
-    expect(text).toContain('// INCOMING TRANSMISSION');
+    expect(text).toContain('CYPHER'); expect(text).not.toContain('INCOMING TRANSMISSION');
     expect(text).toContain('OPERATION PACKET FLOOD');
     expect(text).toContain('Exit mission mode');
     expect(text).not.toContain('Objectives');
