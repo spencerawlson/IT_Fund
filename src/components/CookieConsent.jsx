@@ -36,6 +36,11 @@ export default function CookieConsent() {
   const [analyticsOn, setAnalyticsOn] = useState(true);
 
   useEffect(() => {
+    // Tell the inline fallback in index.html React owns the banner now;
+    // until this runs, that fallback handles Accept/Decline on the
+    // prerendered banner (a tap before/without hydration must still work —
+    // Spencer, 2026-12-17: "nothing happens, the box doesn't go anywhere").
+    try { window.__r2cConsentMounted = true; } catch { /* ignore */ }
     // Native app: no banner, no analytics — see the header comment.
     if (isNative()) return;
     const stored = readConsent();
@@ -60,25 +65,24 @@ export default function CookieConsent() {
   if (isNative() || (consent !== null && !reopened)) return null;
 
   function choose(accepted) {
-    writeConsent(accepted);
+    // Dismiss FIRST, unconditionally: nothing below (storage, analytics
+    // injection, reload check) may keep the box on screen if it throws.
     setConsent(accepted ? 'accepted' : 'declined');
     setReopened(false);
+    setShowPreferences(false);
+    try { writeConsent(accepted); } catch { /* choice just won't persist */ }
     // A declined-then-reloaded page never had the tags; a tag loaded in
     // this session can't be unloaded, so a withdrawal reloads to honour it.
-    if (accepted) loadAnalytics();
-    else if (document.querySelector('script[src*="plausible.io"], script[src*="ventoryn.app"]')) {
-      window.location.reload();
-    }
+    try {
+      if (accepted) loadAnalytics();
+      else if (document.querySelector('script[src*="plausible.io"], script[src*="ventoryn.app"]')) {
+        window.location.reload();
+      }
+    } catch { /* banner is already gone; analytics is best-effort */ }
   }
 
   function savePreferences() {
-    writeConsent(analyticsOn);
-    setConsent(analyticsOn ? 'accepted' : 'declined');
-    setReopened(false);
-    if (analyticsOn) loadAnalytics();
-    else if (document.querySelector('script[src*="plausible.io"], script[src*="ventoryn.app"]')) {
-      window.location.reload();
-    }
+    choose(analyticsOn);
   }
 
   return (
@@ -87,7 +91,7 @@ export default function CookieConsent() {
       aria-modal="false"
       aria-labelledby="cookie-consent-title"
       data-cookie-consent="banner"
-      className="cookie-consent-banner fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-card glass-2 p-5 shadow-lg sm:inset-x-6 sm:bottom-6"
+      className="cookie-consent-banner pointer-events-auto fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-2xl touch-manipulation rounded-card glass-2 p-5 shadow-lg sm:inset-x-6 sm:bottom-6"
     >
       <h2 id="cookie-consent-title" className="text-body font-semibold text-ink-1">
         Cookies &amp; analytics
@@ -117,15 +121,15 @@ export default function CookieConsent() {
             </span>
           </label>
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" onClick={savePreferences}>Save preferences</Button>
-            <Button size="sm" variant="ghost" onClick={() => setShowPreferences(false)}>Back</Button>
+            <Button size="sm" data-consent-action="save" onClick={savePreferences}>Save preferences</Button>
+            <Button size="sm" variant="ghost" data-consent-action="back" onClick={() => setShowPreferences(false)}>Back</Button>
           </div>
         </div>
       ) : (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <Button size="sm" onClick={() => choose(true)}>Accept analytics</Button>
-          <Button size="sm" variant="secondary" onClick={() => choose(false)}>Decline</Button>
-          <Button size="sm" variant="ghost" onClick={() => setShowPreferences(true)}>
+          <Button size="sm" data-consent-action="accept" onClick={() => choose(true)}>Accept analytics</Button>
+          <Button size="sm" variant="secondary" data-consent-action="decline" onClick={() => choose(false)}>Decline</Button>
+          <Button size="sm" variant="ghost" data-consent-action="manage" onClick={() => setShowPreferences(true)}>
             Manage preferences
           </Button>
         </div>
