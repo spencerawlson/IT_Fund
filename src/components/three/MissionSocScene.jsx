@@ -67,9 +67,8 @@ import {
 // [is] sliding") — no patrol, no walk clip, no sliding. He is seated
 // in the load callback via the controller's own sit() (RobotCharacter,
 // PR #64 — the same seat pose the lesson panel uses, so the two can
-// never drift apart); talking shows through the audio-reactive head
-// bob only. On a Sentinel or Patch turn they do the talking (talk clip
-// + head bob) in their rooms while Cypher sits — the other two keep
+// never drift apart); talking shows through the mouth only — head still
+// (Spencer, 2026-12-17). On a Sentinel or Patch turn they do the talking (talk clip) in their rooms while Cypher sits — the other two keep
 // working in their rooms (ambient loops) the whole time otherwise.
 // The old kit-built room (floor slab, walls, desk row, monitor wall,
 // east-wall door) is gone with it, and so is the monitor-wall alert
@@ -450,13 +449,13 @@ export default function MissionSocScene({
       }
 
       // --- Cypher: seated at his desk, talking shows through the
-      // audio-reactive head bob only — never a clip, never a walk.
+      // mouth only — head still, never a clip, never a walk.
       // seatRobot() calls the controller's own sit() (RobotCharacter,
       // PR #64): the mixer is stopped, the pose is re-applied inside
       // update() after the mixer, and setTalking() starts no clip while
-      // seated — so the pose needs no re-assertion here, and the head
-      // bob (setTalkLevel, applied inside update()) still shows. Only
-      // his own turns bob him: during a Sentinel or Patch turn the same
+      // seated — so the pose needs no re-assertion here, and the mouth
+      // (setTalkLevel, applied inside update()) still shows. Only
+      // his own turns move his mouth: during a Sentinel or Patch turn the same
       // voice is playing (the speaker's own when that character's voice
       // is configured, else Cypher's), but he is not the speaker — he
       // sits still while they talk.
@@ -472,8 +471,7 @@ export default function MissionSocScene({
       // --- Sentinel and Patch keep working in their rooms: a point at
       // the racks / thinking at the bench, idle between — except on their
       // own briefing turn, when they do the talking (talk clip +
-      // audio-reactive head bob, driven by the same voice level Cypher
-      // uses; the voice itself is the speaker's own when that
+      // mouth, driven by the same voice level Cypher uses; the voice itself is the speaker's own when that
       // character's voice is configured, else Cypher's — see the status
       // fetch in MissionBriefing). play() is a no-op while the clip is already
       // current. The greeting one-shot is never cut: talking starts

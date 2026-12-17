@@ -10,7 +10,7 @@
 //   him out of the chair — no walk clip, no patrol, no sliding.
 // - Talking still shows: setTalking() sets the flag (it starts no clip
 //   while seated) and update() re-applies the pose after the mixer and
-//   adds the audio-reactive head bob from setTalkLevel.
+//   drives the mouth from setTalkLevel (head still).
 // - The scene therefore never calls play()/setTalking() to start a clip
 //   on him, and never needs to re-apply the pose itself — the
 //   controller does it in update().

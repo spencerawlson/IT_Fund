@@ -52,7 +52,7 @@ export function preloadCypherCharacter(fetchImpl) {
  * background), facing the learner. He does not walk: the walk clip made
  * him slide across the floor, so he sits — the seat pose is procedural
  * (see sit() in RobotCharacter), the mixer is stopped, and talking shows
- * only as the audio-reactive head bob. `voiceRef` is a shared mutable ref
+ * only as the mouth moving (head still, Spencer 2026-12-17). `voiceRef` is a shared mutable ref
  * { talking, level } the parent also hands to the voice hook — the tick
  * reads it every frame, so talking starts/stops without re-rendering.
  * Renders nothing (keeps the text tutor) when the GLB cannot load. No
@@ -125,7 +125,7 @@ export default function CypherViewer({ voiceRef, className = '' }) {
       const voice = voiceRef?.current;
       if (voice) {
         controller.setTalkLevel(voice.level || 0, voice.bands);
-        // Seated, setTalking only toggles the head bob — it starts no clip.
+        // Seated, setTalking only toggles the mouth — it starts no clip.
         controller.setTalking(!!voice.talking);
       }
       controller.update(dt);
