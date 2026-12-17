@@ -27,7 +27,7 @@ const ANNUAL_FALLBACK = { display: '$250', interval: 'year', amount: '250.00', c
 // directly (the page itself adds AuthProvider/ThemeProvider/router).
 export function SubscriptionSection() {
   const { t, locale } = useLanguage();
-  const { subscribed, status, provider, currentPeriodEnd, loading, refresh } = useSubscription();
+  const { subscribed, status, provider, currentPeriodEnd, cancelAtPeriodEnd, loading, refresh } = useSubscription();
   // Phase 0 lab-hours meter: renders only when metered (subscribers); a
   // failed fetch shows "Lab usage unavailable" and never blocks the page.
   const { usage: labUsage } = useLabUsage();
@@ -159,6 +159,28 @@ export function SubscriptionSection() {
     }
   };
 
+  // In-app cancel/resume (Stripe): cancel stops the renewal charge and
+  // access runs to the period end; resume undoes it before then. The
+  // portal (Manage) stays for payment-method updates. Apple/manual
+  // rows never see these buttons — Apple manages its own, manual has
+  // nothing to cancel.
+  const setCancelling = async (cancel) => {
+    if (cancel && !window.confirm(t('auth.cancelConfirm'))) return;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch(`${API_BASE}/billing/${cancel ? 'cancel' : 'resume'}`, { method: 'POST', credentials: 'include' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || t('auth.cancelFailed'));
+      await refresh();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   // Restore purchases (Guideline 3.1.1): the App Store re-delivers the
   // current entitlements, the backend verifies them, and the subscription
   // status refreshes. Visible only in the iOS shell — on the web there
@@ -242,7 +264,7 @@ export function SubscriptionSection() {
         <>
           <p className="mt-3 text-body text-ink-1">
             <span className="font-semibold text-success">{t('auth.premiumActive')}</span>
-            {renewal && <span className="text-ink-2">{t('auth.renews', { date: renewal })}</span>}
+            {renewal && <span className="text-ink-2">{t(cancelAtPeriodEnd ? 'auth.accessUntil' : 'auth.renews', { date: renewal })}</span>}
           </p>
           <div className="mt-3">
             <LabUsageMeter usage={labUsage} />
@@ -252,6 +274,17 @@ export function SubscriptionSection() {
               {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
               {t('auth.manageSubscription')}
             </Button>
+            {provider !== 'apple' && provider !== 'manual' && (
+              cancelAtPeriodEnd ? (
+                <Button variant="secondary" onClick={() => setCancelling(false)} disabled={busy}>
+                  {t('auth.resumeSubscription')}
+                </Button>
+              ) : (
+                <Button variant="ghost" onClick={() => setCancelling(true)} disabled={busy}>
+                  {t('auth.cancelSubscription')}
+                </Button>
+              )
+            )}
             {onIap && (
               <Button variant="secondary" onClick={restore} disabled={busy}>
                 {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
