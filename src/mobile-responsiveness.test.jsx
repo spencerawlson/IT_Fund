@@ -114,17 +114,18 @@ describe('dashboard card layouts (2026-11-08, phone screenshot)', () => {
     expect(css).toContain('background: #ffffff;');
   });
 
-  it('app shell header and tab bar are flat white bars, and main clears the tab bar with room to spare (AWS-style shell, 2026-12-07)', () => {
+  it('app shell header is a flat white bar, tab bar is a floating pill, and main clears it with room to spare (2026-12-17)', () => {
     const s = src('src/components/shell/AppShell.jsx');
     // Flat white with hairline rules, not glass pills: the bars are opaque
     // (bg-white), so scrolling content cannot ghost through them — same
     // intent as the old nav-solid pills, in the landing's language.
     expect(s).toContain('fixed inset-y-0 left-0 z-40 hidden w-60 border-r border-slate-200 bg-white lg:block');
     expect(s).toContain('sticky top-safe z-40 border-b border-slate-200 bg-white lg:hidden');
-    expect(s).toContain('grid grid-cols-5 border-t border-slate-200 bg-white');
+    expect(s).toContain('grid max-w-md grid-cols-5 gap-1 rounded-[2rem]');
+    expect(s).toContain('pb-[max(0.75rem,env(safe-area-inset-bottom))]');
+    expect(s).toContain('min-h-[3.75rem]');
     expect(s).not.toContain('glass-1 nav-solid');
     expect(s).not.toContain('glass-3 nav-solid');
-    expect(s).not.toContain('rounded-card');
     expect(s).toContain('pb-36 lg:pb-12');
     expect(s).not.toContain('pb-28 lg:pb-12');
   });
