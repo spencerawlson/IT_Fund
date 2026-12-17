@@ -23,6 +23,7 @@ function fakeCtx() {
     moveTo: () => {},
     lineTo: () => {},
     arcTo: () => {},
+    arc: () => {},
     closePath: () => {},
     fill: () => {},
     stroke: () => {},
@@ -113,8 +114,15 @@ describe('SOC_DRESSING', () => {
     }
   });
 
-  it('carries no LED strips — the partition tops vary, so a straight strip floats', () => {
-    expect(SOC_DRESSING.leds).toBeUndefined();
+  it('vision overlay: blue LED, R2C wall, monitors, printers, toolbox (2026-12-17)', () => {
+    const group = buildSocDressing({ createCanvas: fakeCanvasFactory() });
+    for (const name of ['soc-vision', 'soc-vision-led-strips', 'soc-vision-r2c-wall',
+      'soc-vision-monitors', 'soc-vision-printers', 'soc-vision-toolbox',
+      'led-h-glass-head', 'led-v-glass-head', 'printer-0-label', 'printer-1-part']) {
+      expect(named(group, name), name).toHaveLength(1);
+    }
+    expect(named(group, 'soc-vision-monitor-map')).toHaveLength(1);
+    expect(named(group, 'soc-vision-monitor-shield')).toHaveLength(1);
   });
 });
 
@@ -123,7 +131,7 @@ describe('buildSocDressing', () => {
     const group = buildSocDressing();
     expect(group).toBeTruthy();
     expect(group.name).toBe('soc-dressing');
-    expect(group.children).toHaveLength(1);
+    expect(group.children).toHaveLength(2);
     expect(named(group, 'soc-props')).toHaveLength(1);
     expect(named(group, 'soc-glass-pane')).toHaveLength(0);
     expect(named(group, 'soc-screen')).toHaveLength(0);

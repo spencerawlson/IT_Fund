@@ -83,17 +83,17 @@ const SCREEN_CANVAS_H = 576;
 
 function drawSign(ctx, w, h, title, sub) {
   const s = w / SIGN_CANVAS_W;
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#0a1f3d';
   ctx.fillRect(0, 0, w, h);
-  ctx.strokeStyle = 'rgba(13,148,136,0.9)';
+  ctx.strokeStyle = 'rgba(56,189,248,0.95)';
   ctx.lineWidth = 6 * s;
   ctx.strokeRect(3 * s, 3 * s, w - 6 * s, h - 6 * s);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#0f172a';
+  ctx.fillStyle = '#e0f2fe';
   ctx.font = `800 ${Math.round(120 * s)}px Inter, system-ui, sans-serif`;
   ctx.fillText(title, w / 2, h * 0.36);
-  ctx.fillStyle = '#0f766e';
+  ctx.fillStyle = '#38bdf8';
   ctx.font = `600 ${Math.round(56 * s)}px Inter, system-ui, sans-serif`;
   ctx.fillText(sub, w / 2, h * 0.74);
 }
@@ -263,10 +263,10 @@ function propTube(group, name, points, r, material) {
 }
 function propLabel(group, name, text, cx, cy, cz, wM, createCanvas, facing = 'south') {
   const texture = canvasTexture(createCanvas, 512, 128, (ctx, w, h) => {
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(13,148,136,0.9)'; ctx.lineWidth = 6; ctx.strokeRect(3, 3, w - 6, h - 6);
+    ctx.fillStyle = '#0a1f3d'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(56,189,248,0.95)'; ctx.lineWidth = 6; ctx.strokeRect(3, 3, w - 6, h - 6);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#0f172a'; ctx.font = '800 58px Inter, system-ui, sans-serif';
+    ctx.fillStyle = '#e0f2fe'; ctx.font = '800 58px Inter, system-ui, sans-serif';
     ctx.fillText(text, w / 2, h / 2);
   });
   if (!texture) return null;
@@ -389,6 +389,127 @@ export function buildSocProps({ createCanvas } = {}) {
   return group;
 }
 
+
+// --- Spencer's vision render (2026-12-17) --------------------------------
+// Bright room, strong blue LED, R2C DATA CENTER wall, Cypher's monitor
+// bank, Sentinel's glass server room, Patch's glass lab with defined
+// 3D printers, pegboard tools and toolbox. Procedural overlay on the GLB.
+export const SOC_VISION = {
+  led: '#38bdf8',
+  wallDisplay: { title: 'R2C', sub: 'DATA CENTER' },
+  monitors: ['map', 'chart', 'code', 'bars', 'shield', 'chart2'],
+  printers: ['3D PRINTER 1', '3D PRINTER 2'],
+};
+const ledStripMat = () => new THREE.MeshBasicMaterial({ color: 0x0ea5e9, toneMapped: false });
+function drawMonitor(ctx, w, h, kind) {
+  ctx.fillStyle = '#07182e'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(56,189,248,0.35)'; ctx.lineWidth = 2;
+  for (let x = 0; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  ctx.strokeStyle = '#38bdf8'; ctx.fillStyle = '#38bdf8'; ctx.lineWidth = 4;
+  if (kind === 'bars') {
+    [0.4, 0.7, 0.5, 0.9, 0.6, 0.8].forEach((v, i) => ctx.fillRect(30 + i * 70, h - 30 - v * (h - 70), 42, v * (h - 70)));
+  } else if (kind === 'code') {
+    for (let i = 0; i < 9; i += 1) ctx.fillRect(28 + (i % 3) * 36, 28 + i * 34, 180 + ((i * 67) % 190), 12);
+  } else if (kind === 'shield') {
+    ctx.beginPath(); ctx.moveTo(w / 2, 36); ctx.lineTo(w / 2 + 95, 80); ctx.lineTo(w / 2 + 80, h - 70);
+    ctx.lineTo(w / 2, h - 28); ctx.lineTo(w / 2 - 80, h - 70); ctx.lineTo(w / 2 - 95, 80); ctx.closePath(); ctx.stroke();
+    ctx.font = '800 90px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('✓', w / 2, h / 2 + 34);
+  } else if (kind === 'map') {
+    for (let i = 0; i < 26; i += 1) { const x = 30 + ((i * 83) % (w - 60)); const y = 30 + ((i * 47) % (h - 60));
+      ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(30 + (((i + 5) * 83) % (w - 60)), 30 + (((i + 5) * 47) % (h - 60))); ctx.stroke(); }
+  } else {
+    ctx.beginPath();
+    for (let i = 0; i <= 10; i += 1) { const x = 26 + i * ((w - 52) / 10); const y = h - 40 - ((Math.sin(i * 1.7) * 0.5 + 0.5) * (h - 90) + i * 7);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+    ctx.stroke();
+  }
+}
+export function buildSocVision({ createCanvas } = {}) {
+  const g = new THREE.Group(); g.name = 'soc-vision';
+  const led = ledStripMat();
+  // LED strips: glass partition head + sill (H and V), ceiling coves,
+  // desk front, bench edge, rack tops — the vision's blue glow lines.
+  const strips = new THREE.Group(); strips.name = 'soc-vision-led-strips'; g.add(strips);
+  propBox(strips, 'led-h-glass-head', 0, 0.27, 2.88, 7.28, 0.035, 0.035, led);
+  propBox(strips, 'led-h-glass-sill', 0, 0.27, 0.09, 7.28, 0.035, 0.03, led);
+  propBox(strips, 'led-v-glass-head', 0.63, 2.09, 2.88, 0.035, 3.64, 0.035, led);
+  propBox(strips, 'led-v-glass-sill', 0.63, 2.09, 0.09, 0.035, 3.64, 0.03, led);
+  propBox(strips, 'led-ceiling-west', -3.58, 0, 2.93, 0.04, 7.8, 0.035, led);
+  propBox(strips, 'led-ceiling-east', 3.58, 0, 2.93, 0.04, 7.8, 0.035, led);
+  propBox(strips, 'led-ceiling-north', 0, 3.85, 2.93, 7.28, 0.04, 0.035, led);
+  propBox(strips, 'led-floor-west', -3.6, -1, 0.025, 0.03, 5.8, 0.025, led);
+  propBox(strips, 'led-floor-east', 3.6, 1, 0.025, 0.03, 5.8, 0.025, led);
+  propBox(strips, 'led-desk-front', -1.8, -0.5, 0.72, 2.2, 0.025, 0.03, led);
+  propBox(strips, 'led-desk-toe', -1.8, -0.48, 0.04, 2.2, 0.025, 0.03, led);
+  propBox(strips, 'led-bench-edge', 3.02, 2.4, 0.88, 0.025, 3.0, 0.03, led);
+  [-2.65, -2.0, -1.35].forEach((x, i) => propBox(strips, `led-rack-top-${i}`, x, 3.0, 2.08, 0.62, 0.03, 0.035, led));
+  // Vertical LED mullions on the glass so the partitions read as glass.
+  [-3.64, -1.875, -0.15, 0.63, 1.425, 2.4, 3.64].forEach((x, i) =>
+    propBox(strips, `led-h-mullion-${i}`, x, 0.27, 1.5, 0.025, 0.025, 2.8, led));
+  [0.27, 1.65, 2.775, 3.91].forEach((y, i) =>
+    propBox(strips, `led-v-mullion-${i}`, 0.63, y, 1.5, 0.025, 0.025, 2.8, led));
+  // R2C DATA CENTER wall display (west wall, facing east into the room).
+  const wallTex = canvasTexture(createCanvas, 1024, 640, (ctx, w, h) => {
+    ctx.fillStyle = '#06182e'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(56,189,248,0.5)'; ctx.fillStyle = '#38bdf8'; ctx.lineWidth = 3;
+    for (let i = 0; i < 34; i += 1) { const x = 40 + ((i * 97) % (w - 80)); const y = 40 + ((i * 61) % (h - 80));
+      ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(40 + (((i + 7) * 97) % (w - 80)), 40 + (((i + 7) * 61) % (h - 80))); ctx.stroke(); }
+    ctx.textAlign = 'center'; ctx.fillStyle = '#f0f9ff';
+    ctx.font = '900 190px Inter, system-ui, sans-serif'; ctx.fillText('R2C', w / 2, h * 0.46);
+    ctx.font = '800 92px Inter, system-ui, sans-serif'; ctx.fillText('DATA CENTER', w / 2, h * 0.68);
+  });
+  if (wallTex) {
+    const wall = plateMesh(wallTex, 1.5 * ROOM_SCALE, 0.95 * ROOM_SCALE, 'soc-vision-r2c-wall');
+    wall.position.copy(P(-3.58, -2.1, 1.55)); wall.rotation.y = Math.PI / 2; g.add(wall);
+    propBox(g, 'soc-vision-r2c-frame', -3.61, -2.1, 1.55, 0.04, 1.58, 1.03, MAT.black);
+  }
+  // Cypher's 6-monitor bank: bright chart/map/code/shield screens.
+  const mons = new THREE.Group(); mons.name = 'soc-vision-monitors'; g.add(mons);
+  SOC_VISION.monitors.forEach((kind, i) => {
+    const col = i % 3; const row = Math.floor(i / 3);
+    const x = [-2.42, -1.81, -1.2][col]; const z = [1.03, 1.39][row];
+    const tex = canvasTexture(createCanvas, 512, 320, (ctx, w, h) => drawMonitor(ctx, w, h, kind));
+    if (!tex) return;
+    const m = plateMesh(tex, 0.53 * ROOM_SCALE, 0.3 * ROOM_SCALE, `soc-vision-monitor-${kind}`);
+    m.position.copy(P(x, -0.045 - (col === 1 ? 0.02 : 0), z)); mons.add(m);
+  });
+  // Patch's defined 3D printers: frame, glass window, gantry, print head,
+  // glowing part on the bed, filament spool, label.
+  const printers = new THREE.Group(); printers.name = 'soc-vision-printers'; g.add(printers);
+  SOC_VISION.printers.forEach((label, i) => {
+    const y = [1.3, 2.3][i]; const x0 = 3.14;
+    const unit = new THREE.Group(); unit.name = `soc-vision-printer-${i + 1}`; printers.add(unit);
+    propBox(unit, `printer-${i}-frame-top`, 3.38, y, 1.47, 0.5, 0.52, 0.05, MAT.darkMetal);
+    propBox(unit, `printer-${i}-bed`, 3.38, y, 0.97, 0.44, 0.44, 0.04, MAT.black);
+    propBox(unit, `printer-${i}-gantry`, 3.3, y, 1.34, 0.04, 0.46, 0.05, MAT.steel);
+    propBox(unit, `printer-${i}-head`, 3.3, y - 0.05, 1.27, 0.09, 0.1, 0.1, MAT.orange);
+    propCyl(unit, `printer-${i}-nozzle`, [3.3, y - 0.05, 1.22], [3.3, y - 0.05, 1.14], 0.012, MAT.copper);
+    const part = new THREE.Mesh(new THREE.BoxGeometry(0.16 * ROOM_SCALE, 0.12 * ROOM_SCALE, 0.16 * ROOM_SCALE),
+      ledMat(0x38bdf8));
+    part.name = `printer-${i}-part`; part.position.copy(P(3.38, y, 1.05)); unit.add(part);
+    propCyl(unit, `printer-${i}-spool`, [3.52, y + 0.18, 1.5], [3.52, y + 0.18, 1.62], 0.07, MAT.teal);
+    propTube(unit, `printer-${i}-filament`, [[3.52, y + 0.18, 1.58], [3.4, y + 0.05, 1.45], [3.3, y - 0.05, 1.33]], 0.006, MAT.teal);
+    propLabel(unit, `printer-${i}-label`, label, x0 - 0.02, y, 1.52, 0.4, createCanvas, 'west');
+  });
+  // Toolbox in the lab foreground (vision: orange/teal by Patch).
+  const tb = new THREE.Group(); tb.name = 'soc-vision-toolbox'; g.add(tb);
+  propBox(tb, 'toolbox-body', 2.35, 0.72, 0.16, 0.52, 0.3, 0.32, MAT.orange);
+  propBox(tb, 'toolbox-lid', 2.35, 0.72, 0.36, 0.54, 0.32, 0.09, MAT.teal);
+  propBox(tb, 'toolbox-handle', 2.35, 0.72, 0.46, 0.24, 0.05, 0.05, MAT.black);
+  propBox(tb, 'toolbox-latch-a', 2.2, 0.55, 0.32, 0.06, 0.03, 0.1, MAT.steel);
+  propBox(tb, 'toolbox-latch-b', 2.5, 0.55, 0.32, 0.06, 0.03, 0.1, MAT.steel);
+  // Pegboard: fuller tool rows (coloured handles) like the vision.
+  const peg = new THREE.Group(); peg.name = 'soc-vision-pegboard-tools'; g.add(peg);
+  [MAT.red, MAT.orange, MAT.blue, MAT.teal, MAT.yellow, MAT.red].forEach((m, i) => {
+    const y = 2.72 + i * 0.13;
+    propCyl(peg, `peg-tool-handle-${i}`, [3.6, y, 1.68], [3.6, y, 1.55], 0.02, m);
+    propCyl(peg, `peg-tool-shaft-${i}`, [3.6, y, 1.55], [3.6, y, 1.4], 0.008, MAT.steel);
+  });
+  return g;
+}
+
 /**
  * Build the whole dressing as one group (scene units): H-wall doorway
  * glass + frames, the three hanging signs, the R2C screen. Returns the
@@ -407,5 +528,6 @@ export function buildSocDressing({ createCanvas } = {}) {
     if (built) group.add(built);
   }
   group.add(buildSocProps({ createCanvas }));
+  group.add(buildSocVision({ createCanvas }));
   return group;
 }
