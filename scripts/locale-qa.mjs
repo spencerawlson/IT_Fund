@@ -26,9 +26,44 @@ import { MISSIONS_I18N, GENERIC_CLOSING_EXPLAIN_I18N } from '../src/data/mission
 // reason; anything not listed here and identical to EN is an error.
 // Glossary: docs/LOCALIZATION-GLOSSARY.md "Do-not-translate list".
 export const IDENTICAL_ALLOWLIST = {
-  // 'nav.labs' ES "Labs" is the shipped short form (glossary: lab row).
-  es: { 'nav.labs': 'shipped ES short form for Labs (glossary)' },
-  fr: {},
+  // Cognates / proper nouns / shipped short forms identical in FR-FR or ES
+  // (module, question, concept, FAQ, Linux, 3D, DevOps, min, lab(s)...).
+  fr: {
+    'common.module': 'FR-FR cognate/proper noun identical to EN',
+    'common.minutes': 'FR-FR cognate/proper noun identical to EN',
+    'common.questions.one': 'FR-FR cognate/proper noun identical to EN',
+    'common.questions.other': 'FR-FR cognate/proper noun identical to EN',
+    'common.modules.one': 'FR-FR cognate/proper noun identical to EN',
+    'common.modules.other': 'FR-FR cognate/proper noun identical to EN',
+    'common.concepts.one': 'FR-FR cognate/proper noun identical to EN',
+    'common.concepts.other': 'FR-FR cognate/proper noun identical to EN',
+    'common.level.expert': 'FR-FR cognate/proper noun identical to EN',
+    'footer.faq': 'FR-FR cognate/proper noun identical to EN',
+    'footer.contact': 'FR-FR cognate/proper noun identical to EN',
+    'academy.badges': 'FR-FR cognate/proper noun identical to EN',
+    'academy.missions': 'FR-FR cognate/proper noun identical to EN',
+    'landingView.pillar.cloud': 'FR-FR cognate/proper noun identical to EN',
+    'catalog.modules': 'FR-FR cognate/proper noun identical to EN',
+    'catalog.moduleEyebrow': 'FR-FR cognate/proper noun identical to EN',
+    'library.conceptsCount': 'FR-FR cognate/proper noun identical to EN',
+    'lesson.questionsPuzzles': 'FR-FR cognate/proper noun identical to EN',
+    'lesson.eyebrowShort': 'FR-FR cognate/proper noun identical to EN',
+    'lesson.architecture': 'FR-FR cognate/proper noun identical to EN',
+    'console.track.linux': 'FR-FR cognate/proper noun identical to EN',
+    'visual.filter.3d': 'FR-FR cognate/proper noun identical to EN',
+    'visual.category.devops': 'FR-FR cognate/proper noun identical to EN',
+  },
+  es: {
+    'nav.labs': 'shipped ES short form for Labs (glossary)',
+    'common.minutes': 'ES cognate/proper noun identical to EN',
+    'footer.legal': 'ES cognate/proper noun identical to EN',
+    'console.track.linux': 'ES cognate/proper noun identical to EN',
+    'console.labsCount.one': 'ES cognate/proper noun identical to EN',
+    'console.labsCount.other': 'ES cognate/proper noun identical to EN',
+    'visual.filter.3d': 'ES cognate/proper noun identical to EN',
+    'visual.category.hardware': 'ES cognate/proper noun identical to EN',
+    'visual.category.devops': 'ES cognate/proper noun identical to EN',
+  },
 };
 
 export function placeholders(value) {
