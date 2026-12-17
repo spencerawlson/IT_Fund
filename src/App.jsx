@@ -18,6 +18,7 @@ import AcronymTooltips from '@/components/AcronymTooltips';
 import AppShell from '@/components/shell/AppShell';
 import { TutorProvider } from '@/components/shell/TutorContext';
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { LanguageProvider } from '@/i18n/LanguageContext';
 import { captureAttributionTag } from '@/lib/attribution';
 // Eager: the first-paint / common entry pages. Everything heavy or secondary is
 // lazy-loaded below so it doesn't bloat the initial bundle (the Three.js-backed
@@ -197,6 +198,7 @@ function App({ RouterComponent = Router, routerProps = {}, initialAuth }) {
 
   return (
     <ThemeProvider>
+    <LanguageProvider>
     <AuthProvider initialAuth={initialAuth}>
       <QueryClientProvider client={queryClientInstance}>
         <RouterComponent {...routerProps}>
@@ -223,6 +225,7 @@ function App({ RouterComponent = Router, routerProps = {}, initialAuth }) {
         <Toaster />
       </QueryClientProvider>
     </AuthProvider>
+    </LanguageProvider>
     </ThemeProvider>
   )
 }

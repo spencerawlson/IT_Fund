@@ -4,6 +4,7 @@ import path from 'node:path';
 import { BRIEFING_AUDIO, briefingAudioUrl } from './briefingAudio';
 import { MISSIONS, splitBriefing, closingTurns, GENERIC_CLOSING_EXPLAIN, getMission } from './missions';
 import { HANDOFF_LINE } from '@/components/academy/lesson/MissionHandoff';
+import { CLOSING_I18N, GENERIC_CLOSING_EXPLAIN_I18N } from './missionsI18n';
 
 describe('pre-registered briefing audio', () => {
   it('covers every scripted briefing turn of every mission', () => {
@@ -47,6 +48,31 @@ describe('pre-registered briefing audio', () => {
     }
     expect(briefingAudioUrl('cypher', GENERIC_CLOSING_EXPLAIN)).toBeTruthy();
     expect(getMission({ id: 'unknown-lab', title: 'X' }).closingExplain).toBe(GENERIC_CLOSING_EXPLAIN);
+  });
+
+  it('covers every FR/ES scripted line (SOC intro, summary, closing)', () => {
+    for (const lang of ['fr', 'es']) {
+      for (const id of Object.keys(MISSIONS)) {
+        const m = getMission({ id }, lang);
+        for (const turn of splitBriefing(m.brief)) {
+          expect(briefingAudioUrl(turn.speaker, turn.text), `${lang} ${turn.text}`).toBeTruthy();
+        }
+        expect(briefingAudioUrl('cypher', m.summary), `${lang} summary ${id}`).toBeTruthy();
+        expect(briefingAudioUrl('cypher', m.closingExplain), `${lang} closing ${id}`).toBeTruthy();
+      }
+      expect(briefingAudioUrl('cypher', GENERIC_CLOSING_EXPLAIN_I18N[lang])).toBeTruthy();
+      for (const title of ['Operation Broken Shield', 'Operation Packet Flood', 'Operation Glasshouse']) {
+        for (const next of [null, 'Operation Broken Shield', 'Operation Packet Flood']) {
+          for (const turn of closingTurns(title, next, getMission({ id: 'net-acl-001' }, lang).closingExplain, lang)) {
+            expect(briefingAudioUrl(turn.speaker, turn.text), `${lang} ${turn.text}`).toBeTruthy();
+          }
+        }
+      }
+      const c = CLOSING_I18N[lang];
+      for (const line of [c.handoff, c.debriefShield, c.debriefFlood]) {
+        expect(briefingAudioUrl('cypher', line), `${lang} ${line}`).toBeTruthy();
+      }
+    }
   });
 
   it('dynamic text has no static entry (Ask Cypher keeps backend path)', () => {

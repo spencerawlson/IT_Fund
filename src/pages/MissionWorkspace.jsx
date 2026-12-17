@@ -12,6 +12,7 @@ import { useCypherVoice, unlockVoiceAudio } from '@/api/voice';
 import { logCypherEvent } from '@/api/analytics';
 import { getMission, hasMission, closingTurns } from '@/data/missions';
 import SocClosing from '@/components/missions/SocClosing';
+import { useLanguage } from '@/i18n/LanguageContext';
 import { buildPingCommands } from '@/components/missions/firewallCommands';
 import { missionsApi } from '@/api/missions';
 import { labsApi } from '@/api/labs';
@@ -170,6 +171,7 @@ export async function execWithSessionRecovery({ sessionId, exec, refreshSession,
  *  debrief. The 3D SOC room lives on the briefing screen; this page
  *  never loads it. */
 export default function MissionWorkspace() {
+  const { lang, t } = useLanguage();
   useDocumentTitle('Cyber Mission · Road to CISSP');
   const { missionId } = useParams();
   const isSocMission = missionId === SOC_MISSION_ID;
@@ -656,7 +658,7 @@ export default function MissionWorkspace() {
   const missionForBrief = {
     callsign,
     brief: briefLines,
-    summary: hasMission(labId) ? getMission({ id: labId }).summary : undefined,
+    summary: hasMission(labId) ? getMission({ id: labId }, lang).summary : undefined,
   };
   const done = attempt.status === 'COMPLETED' || !!debrief;
   const labObjectiveIds = LAB_OBJECTIVE_IDS_BY_LAB[labId] || [];
@@ -674,7 +676,7 @@ export default function MissionWorkspace() {
   // this lab. The flood mission's intel is the reported flooder, which lives
   // in the ATTEMPT findings, not the lab session's — so the dossier reads
   // the two merged.
-  const missionForDossier = getMission({ id: labId }) || { callsign, brief: briefLines, beats: {}, intelKeys: ['flags'] };
+  const missionForDossier = getMission({ id: labId }, lang) || { callsign, brief: briefLines, beats: {}, intelKeys: ['flags'] };
   const dossierFindings = isSocMission
     ? session.findings
     : { ...(session.findings || {}), flood: missionFindings?.flood };
@@ -683,7 +685,7 @@ export default function MissionWorkspace() {
     <div className="min-h-[100dvh] text-ink-1">
       {showClosing && (
         <SocClosing
-          turns={closingTurns(title, nextMission?.title, getMission({ id: labId })?.closingExplain)}
+          turns={closingTurns(title, nextMission?.title, getMission({ id: labId }, lang)?.closingExplain, lang)}
           nextMission={nextMission}
           onReview={() => setShowClosing(false)}
         />
@@ -695,10 +697,10 @@ export default function MissionWorkspace() {
           {typeof missionDef.xp === 'number' && (
             <span className="shrink-0 text-caption font-semibold text-ink-2">{missionDef.xp} XP</span>
           )}
-          <Button size="sm" variant="secondary" icon={Play} to={`/missions/${missionId}?replay=1`} onClick={() => unlockVoiceAudio()}>Replay briefing</Button>
-          <Button size="sm" variant="ghost" icon={RotateCcw} onClick={reset} disabled={busy}>Reset</Button>
-          <Button size="sm" variant="secondary" to={lessonId ? `/academy/lessons/${lessonId}` : '/labs'}>Lesson</Button>
-          <Button size="sm" variant="secondary" to="/labs">Exit</Button>
+          <Button size="sm" variant="secondary" icon={Play} to={`/missions/${missionId}?replay=1`} onClick={() => unlockVoiceAudio()}>{t('mission.replay')}</Button>
+          <Button size="sm" variant="ghost" icon={RotateCcw} onClick={reset} disabled={busy}>{t('mission.reset')}</Button>
+          <Button size="sm" variant="secondary" to={lessonId ? `/academy/lessons/${lessonId}` : '/labs'}>{t('mission.lesson')}</Button>
+          <Button size="sm" variant="secondary" to="/labs">{t('mission.exit')}</Button>
         </div>
       </header>
 
@@ -717,7 +719,7 @@ export default function MissionWorkspace() {
         {/* 1 — Story first: the topology follows the incident (or, for
             terminal missions, the evidence), with the transmission and
             sound controls under it. */}
-        <section className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1" aria-label="Mission story">
+        <section className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1" aria-label={t('mission.story')}>
           {isSocMission && (
           <Card level={2}>
             <h2 className="text-heading text-ink-1">Topology — inspect the devices</h2>

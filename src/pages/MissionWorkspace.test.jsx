@@ -164,7 +164,7 @@ describe('MissionWorkspace', () => {
 
   it('offers Replay briefing — a resumed attempt bypasses the briefing, so the terminal must link back to it', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
-    expect(src).toContain('Replay briefing');
+    expect(src).toContain("t('mission.replay')");
     expect(src).toContain('?replay=1');
   });
 
@@ -198,7 +198,7 @@ describe('MissionWorkspace', () => {
     expect(src).not.toContain('<MissionObjectives');
     expect(src).not.toContain('aria-label="Mission objectives"');
     // Mobile DOM order: story topology, then terminal.
-    const story = src.indexOf('aria-label="Mission story"');
+    const story = src.indexOf("aria-label={t('mission.story')}");
     const terminal = src.indexOf('aria-label="Mission console"');
     expect(story).toBeGreaterThan(0);
     expect(terminal).toBeGreaterThan(story);
@@ -266,7 +266,7 @@ describe('MissionWorkspace', () => {
   it('no objectives block: Cypher summary (with objectives) reaches MissionBrief', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).not.toContain('<MissionObjectives');
-    expect(src).toContain('summary: hasMission(labId) ? getMission({ id: labId }).summary : undefined');
+    expect(src).toContain('summary: hasMission(labId) ? getMission({ id: labId }, lang).summary : undefined');
     // The terminal listing still works and matches the panel.
     expect(src).toContain('run `objectives` to see where you stand');
     // Vector Cypher is the only character on the page: no other robot
