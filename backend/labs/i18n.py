@@ -49,8 +49,9 @@ from typing import Any
 #: Lab catalogue languages beyond English.
 LAB_LANGS = ("fr", "es")
 
-#: The overlay data lives in labs/i18n_data.py (20 complete labs fr+es:
-#: cybersecurity incl. PortBlast + the two free labs + the cloud category).
+#: The overlay data lives in labs/i18n_data.py (29 complete labs fr+es:
+#: cybersecurity incl. PortBlast + the two free labs + the cloud category
+#: + the linux category).
 #: Re-exported here so overlay_lab/validate_lab_i18n and tests keep one
 #: import surface; monkeypatching labs.i18n.LAB_I18N still works because
 #: overlay_lab reads this module global.

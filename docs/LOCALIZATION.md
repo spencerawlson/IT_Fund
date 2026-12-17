@@ -494,3 +494,38 @@ premium/API-only). Translated-lesson census: 53 per language
 - Not yet: lesson titles/summaries in the catalogue, Cypher notes,
   lesson videos for this track, remaining tracks' lessons, remaining
   decks/labs.
+## Phase 2 — fourth card content + linux labs (2026-12-17)
+
+- **Cyber beginner decks complete**: the six remaining beginner-tier
+  decks (`cy-frameworks`, `cy-crypto`, `cy-concepts`, `cy-soc`,
+  `cy-threat-actors`, `cy-malware`; `cy-linux` was already in the free
+  tranche) — 182/182 cards + 1/1 puzzle (Kill Chain order, phases
+  localized) + deck titles/summaries per language, authored in
+  `src/data/academy/i18n/cyber.<lang>.js`, keyed by the shared
+  card/puzzle UUIDs (progress/rev untouched). Census:
+  `translatedCards` 577/577 (57 free + 124 Security+ + 214 CISSP + 182
+  Cyber beginner), `translatedDecks` 39/39, puzzles 19/19. Every Cyber
+  beginner deck now serves whole in fr/es behind the same entitlement
+  gate; only translated deck titles/summaries join the public bundle,
+  card bodies stay behind the entitled API. ATT&CK tactic names stay
+  English as exam terms; commands/paths/acronyms untranslated.
+- **Linux labs complete**: all nine linux-category labs
+  (`linux-terminal-001`, `linux-users-001`, `linux-permissions-001`,
+  `linux-ssh-001`, `linux-firewall-001`, `linux-services-001`,
+  `linux-cron-001`, `linux-audit-001`, `linux-hardening-001`) — every
+  title/description/target role/objective label+description/hint in
+  `backend/labs/i18n_data.py` (50 objectives, 72 hints per language),
+  so each passes the all-or-nothing check and serves whole in fr/es,
+  aligned with the just-translated Linux lessons. Commands, paths,
+  usernames and literal output stay English. Lab total: 29/61
+  translated.
+- **Exams still serve English** (reported `lang: "en"`): pools are
+  all-or-nothing per cert and span tracks — Cyber intermediate/advanced
+  and the `secplus-*-scenarios` decks are the bulk of both pools.
+- **Remaining**: 183/222 decks (2,652/3,229 cards, 57/76 puzzles) —
+  next Cyber intermediate/advanced + scenario decks, then the
+  remaining tracks; 32/61 labs (networking 17, devops 10, python 5);
+  validator messages last. Untranslated content keeps serving English
+  and reporting it (`lang: "en"`, per-lab `translated: false`).
+  Deploy: FedServ pull + restart `itfund-backend` for premium card
+  bodies and lab overlays; frontend (deck titles) via Vercel.

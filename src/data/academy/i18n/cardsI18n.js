@@ -50,7 +50,10 @@
 // decks (124/124 cards, 6/6 puzzles — security.<lang>.js), so every
 // Security+ deck serves whole in fr/es. Third tranche (2026-12-17): the
 // nineteen CISSP decks (214/214 cards, 5/5 puzzles — cissp.<lang>.js), so
-// every CISSP deck serves whole in fr/es. Rollout next
+// every CISSP deck serves whole in fr/es. Fourth tranche (2026-12-17):
+// the six remaining Cyber beginner decks (182/182 cards, 1/1 puzzle —
+// cyber.<lang>.js; cy-linux was already in the free tranche), so the
+// whole Cyber beginner tier serves in fr/es. Rollout next
 // (docs/LOCALIZATION.md): the remaining tracks; an exam flips to fr/es
 // only when its whole cert pool is translated (all-or-nothing — see
 // backend/content.py; the cissp pool spans 136 decks / 2,296 cards across
@@ -67,8 +70,10 @@ import securityFr from './security.fr.js';
 import securityEs from './security.es.js';
 import cisspFr from './cissp.fr.js';
 import cisspEs from './cissp.es.js';
+import cyberFr from './cyber.fr.js';
+import cyberEs from './cyber.es.js';
 
 export const CARDS_I18N = {
-  fr: { ...freeDecksFr, ...securityFr, ...cisspFr },
-  es: { ...freeDecksEs, ...securityEs, ...cisspEs },
+  fr: { ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr },
+  es: { ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs },
 };

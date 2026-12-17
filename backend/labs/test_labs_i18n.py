@@ -2,13 +2,14 @@
 
 Mechanism PR #263; first content 2026-12-17: 16 labs ship complete fr+es
 overlays (cybersecurity category incl. PortBlast + the two free labs);
-second tranche 2026-12-17 adds the four cloud-category labs (20 total),
-the other 41 serve English and report it. Injected overlays prove the
+second tranche 2026-12-17 adds the four cloud-category labs, third
+tranche 2026-12-17 adds the nine linux-category labs (29 total),
+the other 32 serve English and report it. Injected overlays prove the
 contract: per-lab all-or-nothing (partial = English whole), unknown lang
 = English, referential integrity fails loud, entitlement language-blind.
 """
 
-#: Labs translated so far (complete fr + es): first tranche + cloud labs.
+#: Labs translated so far (complete fr + es): first tranche + cloud + linux labs.
 TRANSLATED_LAB_IDS = {
     "cyber-nmap-001", "cyber-portblast-001", "vuln-scanning-001",
     "pentest-methodology-001", "sec-pentest-web-001", "sec-logtriage-001",
@@ -16,6 +17,9 @@ TRANSLATED_LAB_IDS = {
     "sec-dns-typo-001", "sec-ransomware-001", "tools-wireshark-001",
     "sec-webapp-001", "sec-gitleaks-001", "net-vlan-001", "py-basics-001",
     "cloud-aws-audit-001", "cloud-terraform-001", "aws-cli-001", "aws-iam-001",
+    "linux-terminal-001", "linux-users-001", "linux-permissions-001",
+    "linux-ssh-001", "linux-firewall-001", "linux-services-001",
+    "linux-cron-001", "linux-audit-001", "linux-hardening-001",
 }
 import os
 import sys
@@ -66,7 +70,7 @@ def _complete_overlay(lab_id):
 
 
 def test_overlay_shipped_coverage_and_unknown_lang():
-    # Shipped overlay: exactly the 20 translated labs, complete in both
+    # Shipped overlay: exactly the 29 translated labs, complete in both
     # languages (all-or-nothing check passes for each), ids unchanged.
     assert set(labs_i18n.LAB_I18N) == {"fr", "es"}
     for lang in ("fr", "es"):
@@ -78,7 +82,7 @@ def test_overlay_shipped_coverage_and_unknown_lang():
             assert out["title"] != view["title"] or lab_id == "sec-docker-siem-001"
             assert [o["id"] for o in out["objectives"]] == [o["id"] for o in view["objectives"]]
     # An untranslated lab and an unknown language serve English whole.
-    view = LABS["linux-terminal-001"].public_dict()
+    view = LABS["net-static-routing-001"].public_dict()
     out, served = labs_i18n.overlay_lab(view, "fr")
     assert served == "en"
     assert out is view  # untouched English view
@@ -139,7 +143,7 @@ def test_definitions_lang_fallback_reports_english():
     body = r.json()
     assert body["lang"] == "fr"  # requested language is known…
     assert body["labs"]
-    # …the 20 translated labs serve French; the rest report English.
+    # …the 29 translated labs serve French; the rest report English.
     assert {lab["id"] for lab in body["labs"] if lab["translated"]} == TRANSLATED_LAB_IDS
     english = client.get("/api/labs/definitions").json()
     assert english["lang"] == "en"
