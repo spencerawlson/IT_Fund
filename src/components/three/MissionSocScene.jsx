@@ -22,6 +22,7 @@ import {
   SOC_DEVICE_LABEL,
   SOC_SHOWCASE_LABEL_SCALE,
   socFovForAspect,
+  socShotForAspect,
   shotForSpeaker,
   deviceShot,
   ambientClipFor,
@@ -402,6 +403,9 @@ export default function MissionSocScene({
         sprite.visible = Boolean(showcase);
       }
       const camera = cameraRef.current;
+      // Portrait frames dolly back so the west R2C wall / Patch bench
+      // stay in frame (the FOV cap alone crops them).
+      if (camera) shot = socShotForAspect(shot, camera.aspect);
       // Keep the lens matched to the frame (a phone rotating, the window
       // resizing): portrait frames get a wider lens, see socFovForAspect.
       if (camera) {
