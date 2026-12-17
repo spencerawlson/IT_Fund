@@ -38,7 +38,11 @@ async function labRequest(path, { method = 'GET', body, keepalive = false } = {}
 }
 
 export const labsApi = {
-  listDefinitions: () => labRequest('/definitions'),
+  // ?lang=fr|es overlays translated lab catalogue text server-side,
+  // all-or-nothing per lab (backend/labs/i18n.py); the response carries
+  // `lang` + per-lab `translated`. English (the default) sends no query.
+  listDefinitions: (lang = 'en') =>
+    labRequest(`/definitions${lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : ''}`),
   history: () => labRequest('/history'),
   start: (labId) => labRequest(`/${labId}/start`, { method: 'POST' }),
   getSession: (id) => labRequest(`/sessions/${id}`),

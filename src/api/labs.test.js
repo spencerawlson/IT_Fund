@@ -62,4 +62,13 @@ describe('labsApi', () => {
     await labsApi.listDefinitions();
     expect(calls[0].opts.headers.Authorization).toBeUndefined();
   });
+
+  it('threads lang to the definitions catalogue, English sends no query', async () => {
+    await labsApi.listDefinitions('fr');
+    expect(calls[0].url).toBe('/api/labs/definitions?lang=fr');
+    await labsApi.listDefinitions();
+    expect(calls[1].url).toBe('/api/labs/definitions');
+    await labsApi.listDefinitions('en');
+    expect(calls[2].url).toBe('/api/labs/definitions');
+  });
 });

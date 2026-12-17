@@ -20,6 +20,7 @@ import UpgradePrompt from '@/components/UpgradePrompt';
 import { FreeLabBadge } from '@/components/labs/FreeLabBadge';
 import { getModule, moduleHref, playerHref } from '@/data/catalog';
 import Seo from '@/components/Seo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const LEARN_BATCH = 15;
 const QUIZ_LENGTH = 10;
@@ -51,6 +52,7 @@ export default function AcademyPlay({ kind }) {
   const [params] = useSearchParams();
   const mode = kind === 'deck' ? params.get('mode') || 'learn' : kind === 'boss' ? 'quiz' : 'learn';
   const state = useAcademy();
+  const { lang } = useLanguage();
   const [round, setRound] = useState(0);
   const [result, setResult] = useState(null);
 
@@ -77,22 +79,22 @@ export default function AcademyPlay({ kind }) {
         if (kind === 'review') {
           // Most urgent first (then shuffled for play), only from lessons the learner can open.
           // Cards the learner is not entitled to are dropped by resolveCards, never faked.
-          const due = shuffle(await resolveCards(reviewQueue(state, REVIEW_BATCH)));
+          const due = shuffle(await resolveCards(reviewQueue(state, REVIEW_BATCH), lang));
           // Nothing due yet: keep practising earlier lessons, weakest cards first.
           built = due.length
             ? { cards: due }
-            : { cards: shuffle(await resolveCards(pastLessonCards(state, null, LEARN_BATCH))), extra: true };
+            : { cards: shuffle(await resolveCards(pastLessonCards(state, null, LEARN_BATCH), lang)), extra: true };
         } else if (kind === 'boss' && tier) {
-          const pool = (await Promise.all(tier.decks.map((d) => getDeckCards(d.id)))).flat();
-          const earlierFull = await resolveCards(assessmentReviewCards(state, getModule(`${track.id}:${tier.id}`), BOSS_EARLIER));
+          const pool = (await Promise.all(tier.decks.map((d) => getDeckCards(d.id, lang)))).flat();
+          const earlierFull = await resolveCards(assessmentReviewCards(state, getModule(`${track.id}:${tier.id}`), BOSS_EARLIER), lang);
           const earlier = await Promise.all(earlierFull.map(async (card) => {
             const source = getDeck(card.deckId);
-            const sourceCards = await getDeckCards(card.deckId);
+            const sourceCards = await getDeckCards(card.deckId, lang);
             return { ...buildQuestions([card], sourceCards, 1)[0], earlier: source.title };
           }));
           built = { questions: shuffle([...buildQuestions(pool, pool, BOSS_LENGTH - earlier.length), ...earlier]) };
         } else if (deck) {
-          const cards = await getDeckCards(deck.id);
+          const cards = await getDeckCards(deck.id, lang);
           built = mode === 'quiz' ? { questions: buildQuestions(cards, cards, QUIZ_LENGTH) } : { cards: learnOrder(state, cards) };
         }
         if (live) setSession(built);
@@ -102,7 +104,7 @@ export default function AcademyPlay({ kind }) {
     })();
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [kind, deckId, tierId, mode, round]);
+  }, [kind, deckId, tierId, mode, round, lang]);
 
   const restart = () => {
     setResult(null);

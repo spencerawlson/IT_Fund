@@ -14,6 +14,7 @@ import { useSubscription } from '@/lib/subscription';
 import UpgradePrompt from '@/components/UpgradePrompt';
 import Seo from '@/components/Seo';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 function fmtClock(ms) {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -27,6 +28,7 @@ export default function CertPracticeExam() {
   const { certId } = useParams();
   const cfg = CERT_EXAMS[certId];
   const state = useAcademy();
+  const { lang } = useLanguage();
   useDocumentTitle(cfg ? `${cfg.title} Practice Exam · Road to CISSP` : 'Practice Exam · Road to CISSP');
   const { subscribed, loading } = useSubscription();
   const [starting, setStarting] = useState(false);
@@ -35,7 +37,7 @@ export default function CertPracticeExam() {
     setStarting(true);
     setStartError(null);
     try {
-      await startCertPracticeExam(certId);
+      await startCertPracticeExam(certId, lang);
     } catch (err) {
       setStartError(err);
     } finally {

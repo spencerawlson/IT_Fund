@@ -166,7 +166,7 @@ export default function LabWorkspace() {
     let live = true;
     (async () => {
       try {
-        const { labs } = await labsApi.listDefinitions();
+        const { labs } = await labsApi.listDefinitions(lang);
         const def = labs.find((l) => l.id === labId);
         if (!def) throw new Error('Lab not found.');
         const s = await labsApi.start(labId);
@@ -187,7 +187,7 @@ export default function LabWorkspace() {
     return () => {
       live = false;
     };
-  }, [labId, navigate]);
+  }, [labId, navigate, lang]);
 
   // Track the live session for the unmount cleanup without re-running that effect. Depending on
   // `session` there would destroy the session every time a command updates it (onSession), which

@@ -9,7 +9,13 @@
 // fetched once is reused by the flashcards, the guided lesson, the boss, and
 // the review queue without another round trip.
 import { getDeck } from '../data/academy';
-import { freeLessonContent, freeCipherNotes, freeLessonContentI18n } from '../data/content-public';
+import {
+  freeLessonContent,
+  freeCipherNotes,
+  freeLessonContentI18n,
+  freeDeckContentI18n,
+  deckTitlesI18n,
+} from '../data/content-public';
 import { isLessonFree, isDeckFree } from './subscription';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
@@ -44,24 +50,52 @@ export function clearContentCache() {
 }
 
 /**
- * Full cards + puzzles for one deck. Free decks come from the bundle (no
- * network); premium decks come from the API (401 anonymous, 402 signed-in
- * non-subscriber). Returns { deck, cards, puzzles }.
+ * Full cards + puzzles for one deck, in `lang` when translations exist
+ * (flashcards i18n mechanism: fr/es overlays on the same card UUIDs, so
+ * progress keyed by id carries across languages). Free decks come from
+ * the bundle (translated free cards are bundled too; no network); premium
+ * decks come from the API with ?lang= (401 anonymous, 402 signed-in
+ * non-subscriber — premium translations never enter the bundle).
+ * Returns { deck, cards, puzzles, lang, translatedCards, cardCount }
+ * where `lang` names the language actually served: a deck not yet fully
+ * translated falls back per-card and reports `lang: 'en'` plus the
+ * translated count, never a silent mix. Cache is per-language, so a
+ * language switch refetches in the new language.
  */
-export function getDeckContent(deckId) {
-  return cached(`deck:${deckId}`, async () => {
+export function getDeckContent(deckId, lang = 'en') {
+  return cached(`deck:${deckId}:${lang}`, async () => {
     if (isDeckFree(deckId)) {
       const deck = getDeck(deckId);
       if (!deck) throw new ContentError(404, `Unknown deck: ${deckId}`);
-      return { deck, cards: deck.cards, puzzles: deck.puzzles || [] };
+      const overlay = lang !== 'en' ? freeDeckContentI18n?.[lang]?.[deckId] : null;
+      const titleOverlay = lang !== 'en' ? deckTitlesI18n?.[lang]?.[deckId] : null;
+      const cards = deck.cards.map((card) => {
+        const t = overlay?.cards?.[card.id];
+        return t ? { ...card, q: t.q, a: t.a, x: t.x, wrong: [...t.wrong] } : card;
+      });
+      const puzzles = (deck.puzzles || []).map((puzzle) => {
+        const t = overlay?.puzzles?.[puzzle.id];
+        return t ? { ...puzzle, ...t, ...(t.items ? { items: [...t.items] } : {}) } : puzzle;
+      });
+      const translatedCards = cards.filter((c) => overlay?.cards?.[c.id]).length;
+      return {
+        deck: titleOverlay ? { ...deck, ...titleOverlay } : deck,
+        cards,
+        puzzles,
+        lang: translatedCards && translatedCards === cards.length ? lang : 'en',
+        translatedCards,
+        cardCount: cards.length,
+      };
     }
-    return fetchJson(`/content/deck/${deckId}`);
+    const query = lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : '';
+    const data = await fetchJson(`/content/deck/${deckId}${query}`);
+    return { ...data, lang: data.lang || 'en' };
   });
 }
 
 /** Just the cards for one deck (the common case). */
-export function getDeckCards(deckId) {
-  return getDeckContent(deckId).then((d) => d.cards);
+export function getDeckCards(deckId, lang = 'en') {
+  return getDeckContent(deckId, lang).then((d) => d.cards);
 }
 
 /**
@@ -176,23 +210,30 @@ export async function getModuleNote(key, fallbackDetail) {
   }
 }
 
-/** A freshly built timed exam for one cert (server-side pools). */
-export function fetchExam(certId) {
-  return fetchJson(`/content/exam/${certId}`);
+/**
+ * A freshly built timed exam for one cert (server-side pools), in `lang`
+ * when the cert's whole pool is translated — exams are all-or-nothing
+ * server-side, so an incomplete pool serves the full English exam and
+ * the response `lang` says so. Not cached: every call is a fresh exam.
+ */
+export function fetchExam(certId, lang = 'en') {
+  const query = lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : '';
+  return fetchJson(`/content/exam/${certId}${query}`);
 }
 
 /**
- * Resolve stub cards ({ id, deckId, trackId }) to full cards. Decks are
- * fetched once each (cached); stubs whose deck cannot be read (e.g. a
+ * Resolve stub cards ({ id, deckId, trackId }) to full cards, in `lang`
+ * when translations exist (same UUIDs either way). Decks are fetched once
+ * each (cached per language); stubs whose deck cannot be read (e.g. a
  * lapsed subscription mid-session) are dropped, never faked.
  */
-export async function resolveCards(stubCards) {
+export async function resolveCards(stubCards, lang = 'en') {
   const deckIds = [...new Set((stubCards || []).map((s) => s.deckId))];
   const byId = new Map();
   for (const deckId of deckIds) {
     let cards;
     try {
-      cards = await getDeckCards(deckId);
+      cards = await getDeckCards(deckId, lang);
     } catch {
       continue; // deck unreadable: drop its stubs, keep the rest
     }

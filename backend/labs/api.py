@@ -28,6 +28,7 @@ from auth.deps import require_user_id, resolve_user_id, resolve_visitor_id
 from billing import is_subscribed
 from db_models import LabCompletion
 from labs import usage as lab_usage
+from labs.i18n import LAB_LANGS, overlay_lab
 from labs.registry import get_lab, list_labs
 from labs.sessions import LabError, service
 from labs.shells import meta as shell_meta
@@ -113,17 +114,28 @@ def _http(err: LabError) -> HTTPException:
 
 
 @router.get("/definitions")
-def get_definitions() -> dict[str, Any]:
+def get_definitions(lang: str = "en") -> dict[str, Any]:
     # Public catalogue view: no images or provider internals. Terminal labs also advertise their
     # shell's initial prompt + welcome banner so the client can seed the terminal.
+    # ?lang=fr|es overlays translated catalogue text per lab, all-or-nothing
+    # (labs/i18n.py): an untranslated or partial lab serves English whole.
+    # The response names the requested language only when it is a known
+    # content language, and each lab carries `translated` so the launcher
+    # can badge untranslated labs instead of mixing silently. Entitlement
+    # is unaffected — definitions are public in every language; starting
+    # a lab is what is gated.
+    served_request = lang if lang in LAB_LANGS else "en"
     labs = []
     for lab in list_labs():
-        view = lab.public_dict()
+        view, served_lang = overlay_lab(lab.public_dict(), served_request)
+        # True when this lab is actually served in the requested language
+        # (always true for English, the source).
+        view["translated"] = served_lang == served_request
         terminal = shell_meta(lab)
         if terminal:
             view["terminal"] = terminal
         labs.append(view)
-    return {"labs": labs}
+    return {"labs": labs, "lang": served_request}
 
 
 def _record_completion(user_id: str | None, sess: dict[str, Any]) -> None:

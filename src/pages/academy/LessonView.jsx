@@ -262,7 +262,7 @@ export default function LessonView() {
     let live = true;
     setContent(null);
     setLoadFailed(false);
-    Promise.all([getLessonContent(lessonId, lang), getDeckContent(lesson.deck.id)])
+    Promise.all([getLessonContent(lessonId, lang), getDeckContent(lesson.deck.id, lang)])
       .then(([lessonContent, deckContent]) => {
         if (live) setContent({ ...lessonContent, puzzles: deckContent.puzzles, deckCards: deckContent.cards });
       })

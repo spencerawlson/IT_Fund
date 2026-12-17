@@ -10,6 +10,7 @@ import useDocumentTitle from '@/hooks/useDocumentTitle';
 import { FreeLabBadge } from '@/components/labs/FreeLabBadge';
 import { isLabFree } from '@/lib/subscription';
 import { unlockVoiceAudio } from '@/api/voice';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /** Callsign for a mission id, via the mission -> lab map (missions.js). */
 function missionCallsign(missionId) {
@@ -31,6 +32,7 @@ function missionDate(attempt) {
 // guests see this browser's history only.
 export default function LabProgress() {
   useDocumentTitle('Lab progress · Road to CISSP');
+  const { lang } = useLanguage();
   const { isAuthenticated } = useAuth();
   const [labs, setLabs] = useState(null);
   const [error, setError] = useState('');
@@ -42,7 +44,7 @@ export default function LabProgress() {
 
   useEffect(() => {
     let live = true;
-    labsApi.listDefinitions()
+    labsApi.listDefinitions(lang)
       .then(({ labs: defs }) => {
         if (!live) return;
         // Mission-only labs never appear here: no row, no Start button,
@@ -67,7 +69,7 @@ export default function LabProgress() {
       })
       .catch((e) => { if (live) setError(e.message); });
     return () => { live = false; };
-  }, [isAuthenticated]);
+  }, [isAuthenticated, lang]);
 
   useEffect(() => {
     if (!isAuthenticated) {
