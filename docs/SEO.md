@@ -134,7 +134,7 @@ This phase makes the already-translated front door crawlable in each
 language; lesson/course-detail bodies join the cluster as their
 translations land (PR #262 Security+/CISSP, #263 labs/flashcards mechanism).
 
-**Indexed localized URLs (8 new, 350 sitemap URLs total):**
+**Indexed localized URLs (14 new, 356 sitemap URLs total):**
 
 | English | Français (fr-FR) | Español |
 | --- | --- | --- |
@@ -142,6 +142,18 @@ translations land (PR #262 Security+/CISSP, #263 labs/flashcards mechanism).
 | `/pricing` | `/fr/pricing` | `/es/pricing` |
 | `/academy/courses` | `/fr/academy/courses` | `/es/academy/courses` |
 | `/academy/paths` | `/fr/academy/paths` | `/es/academy/paths` |
+| `/guides/security-plus-study-guide` | `/fr/guides/security-plus-study-guide` | `/es/guides/security-plus-study-guide` |
+| `/guides/cissp-study-guide` | `/fr/guides/cissp-study-guide` | `/es/guides/cissp-study-guide` |
+
+The two study guides (added later the same day) were written in all
+three languages together (`src/pages/guides/guideContent.js`): native
+fr-FR/es copy, Article + FAQPage + BreadcrumbList JSON-LD with
+`inLanguage`, and internal links only to same-language pages and to
+lessons whose bodies are fully translated (Security+ 9/9, CISSP 19/19).
+They state the live figures from `COUNTS` (61 labs, 3,000+ flashcards)
+and $29/month, start free with no card, cancel anytime with access
+until the period end — no annual-plan claim (still being set up) and no
+pass/job guarantee.
 
 Each cluster member is prerendered in its language (translated UI chrome,
 localized `<title>`/description, self-canonical, `og:locale` +
@@ -175,8 +187,8 @@ localized internal links on the landing/pricing pages. Prices stay USD
 (the live Stripe price) in every locale — no local-currency claim is made.
 
 **Not yet localized (do not advertise until the body renders translated):**
-course/module/lesson detail pages, `/academy/roadmap`, guides, FAQ and the
-legal pages. Adding one is a single entry in `LOCALIZED_BASE_PATHS` plus
+course/module/lesson detail pages, `/academy/roadmap`, the four older
+English-only CISSP guides, FAQ and the legal pages. Adding one is a single entry in `LOCALIZED_BASE_PATHS` plus
 its fr/es copy in `localizedSeo.js`, its routes in `App.jsx`/`vercel.json`,
 and a sitemap regeneration — the checks fail loudly if any piece is missed.
 
@@ -184,7 +196,9 @@ and a sitemap regeneration — the checks fail loudly if any piece is missed.
 
 1. Google Search Console → Sitemaps → resubmit
    `https://www.road2cissp.com/sitemap.xml`; then URL-inspect `/fr`,
-   `/es`, `/fr/pricing`, `/es/pricing` and request indexing.
+   `/es`, `/fr/pricing`, `/es/pricing`, `/fr/guides/security-plus-study-guide`,
+   `/es/guides/security-plus-study-guide`, `/fr/guides/cissp-study-guide`
+   and `/es/guides/cissp-study-guide` and request indexing.
 2. Bing Webmaster Tools → submit the same sitemap.
 3. Watch GSC Performance filtered by country (Canada, US, France, Haiti,
    francophone Africa, México/Colombia/España) and by page (`/fr*`,

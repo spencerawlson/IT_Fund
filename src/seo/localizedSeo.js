@@ -5,15 +5,19 @@
 //   /pricing                /fr/pricing               /es/pricing
 //   /academy/courses        /fr/academy/courses       /es/academy/courses
 //   /academy/paths          /fr/academy/paths         /es/academy/paths
+//   /guides/security-plus-study-guide  (+ /fr, /es prefixes)
+//   /guides/cissp-study-guide          (+ /fr, /es prefixes)
 //
-// Why only these four: they are the indexable surfaces whose visible UI is
+// Why only these: they are the indexable surfaces whose visible body is
 // already translated (core UI + landing/pricing/catalogue chrome, Phase
-// 2A). Lesson, course-detail and roadmap bodies are still being translated
-// (PR #262/#263 and follow-ups) — advertising a /fr lesson URL whose body is
-// English would be a hreflang lie and a thin duplicate. Add a base path here
-// only when its page body renders in fr/es; App.jsx routes, the sitemap
-// generator, prerender head injection and the checks all derive from this
-// table, so one entry wires the whole cluster.
+// 2A; the two study guides were written in en/fr-FR/es together and link
+// only to lessons whose bodies are fully translated — Security+ 9/9,
+// CISSP 19/19). Lesson, course-detail and roadmap bodies are still being
+// translated — advertising a /fr lesson URL whose body is English would
+// be a hreflang lie and a thin duplicate. Add a base path here only when
+// its page body renders in fr/es; App.jsx routes, the sitemap generator,
+// prerender head injection and the checks all derive from this table, so
+// one entry wires the whole cluster.
 //
 // Language targeting, not country targeting: hreflang values are `en`,
 // `fr-FR` and `es` (+ x-default -> English). One fr-FR version serves
@@ -37,7 +41,10 @@ export const SEO_LOCALES = {
 export const SEO_LANGS = Object.keys(SEO_LOCALES);
 
 // Base (English) paths that have fr/es alternates.
-export const LOCALIZED_BASE_PATHS = ['/', '/pricing', '/academy/courses', '/academy/paths'];
+export const LOCALIZED_BASE_PATHS = [
+  '/', '/pricing', '/academy/courses', '/academy/paths',
+  '/guides/security-plus-study-guide', '/guides/cissp-study-guide',
+];
 
 // Last content change for the localized cluster; the sitemap generator
 // stamps the fr/es entries with it. Bump when the copy below changes.
@@ -95,6 +102,30 @@ const COPY = {
       title: 'Rutas profesionales — caminos por rol hacia el CISSP · Road to CISSP',
       description:
         'Cada ruta reúne los cursos que llevan a un rol. Todas están abiertas desde el inicio; sus requisitos previos indican la base que facilita el camino, en español.',
+    },
+  },
+  '/guides/security-plus-study-guide': {
+    fr: {
+      title: 'Guide Security+ (SY0-701) en français — plan de révision · Road to CISSP',
+      description:
+        'Préparez CompTIA Security+ en français : les cinq domaines et leurs poids, un plan hebdomadaire, {labs} laboratoires pratiques et {cards} cartes mémoire. Commencez gratuitement, sans carte bancaire.',
+    },
+    es: {
+      title: 'Guía de Security+ (SY0-701) en español — plan de estudio · Road to CISSP',
+      description:
+        'Prepara CompTIA Security+ en español: los cinco dominios y sus pesos, un plan semanal, {labs} laboratorios prácticos y {cards} tarjetas. Empieza gratis, sin tarjeta de crédito.',
+    },
+  },
+  '/guides/cissp-study-guide': {
+    fr: {
+      title: 'Guide CISSP en français — les huit domaines, un plan réaliste · Road to CISSP',
+      description:
+        'Préparez le CISSP en français : les huit domaines, l’exigence d’expérience, un plan compatible avec un emploi, {labs} laboratoires pratiques et des simulateurs chronométrés. Commencez gratuitement.',
+    },
+    es: {
+      title: 'Guía del CISSP en español — los ocho dominios, un plan realista · Road to CISSP',
+      description:
+        'Prepara el CISSP en español: los ocho dominios, el requisito de experiencia, un plan compatible con un trabajo, {labs} laboratorios prácticos y simuladores cronometrados. Empieza gratis.',
     },
   },
 };

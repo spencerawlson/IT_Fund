@@ -22,11 +22,13 @@ describe('live-check dynamic coverage (SEO Phase 2 + excerpts)', () => {
     expect(DYNAMIC_SHELL_ROUTES).toEqual([]);
   });
 
-  it('covers 350 sitemap routes (incl. 8 localized /fr + /es front-door pages)', () => {
-    expect(routes).toHaveLength(350);
+  it('covers 356 sitemap routes (incl. 12 localized /fr + /es front-door and guide pages)', () => {
+    expect(routes).toHaveLength(356);
     expect(routes).toContain('/fr');
     expect(routes).toContain('/es/pricing');
     expect(routes).toContain('/fr/academy/courses');
     expect(routes).toContain('/es/academy/paths');
+    expect(routes).toContain('/fr/guides/security-plus-study-guide');
+    expect(routes).toContain('/es/guides/cissp-study-guide');
   });
 });
