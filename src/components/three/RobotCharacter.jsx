@@ -120,13 +120,12 @@ export const SEATED_HIPS_LIFT_M = 0.08;
  * - play(name) crossfades to the named clip (one-shots return to idle).
  * - setTalking(true) plays the talk loop; setTalking(false) returns to idle.
  * - setTalkLevel(level) is the audio-reactive face: the voice hook feeds it
- *   the analyser level while audio plays, and the head bobs a little more
- *   with it. It is applied after mixer.update() each frame, so it rides on
- *   top of whatever clip is playing and never fights the mixer.
+ *   the analyser level while audio plays, driving the mouth (lip sync).
+ *   The head stays still while talking (Spencer, 2026-12-17).
  * - sit() seats the robot in SEATED_POSE (the lesson panel's Cypher,
  *   and the mission SOC's Cypher — same pose, one table): the mixer is
  *   stopped and play()/setTalking() stop starting clips, so nothing can
- *   pull him out of the chair; talking still shows through the head bob.
+ *   pull him out of the chair; talking still shows through the mouth.
  *   Sentinel and Patch never sit, so their clip-driven robots are
  *   untouched.
  * The caller owns the group: add it to the scene, remove + dispose() on cleanup.
@@ -217,7 +216,7 @@ export function createRobotController(gltf, key = null) {
 
   const setTalking = (on) => {
     talking = !!on;
-    // Seated, talking only drives the head bob in update() — it never
+    // Seated, talking only drives the mouth in update() — it never
     // starts the talk clip, which would pull him out of the chair pose.
     if (seated) return;
     if (talking) play('talk');
@@ -229,10 +228,11 @@ export function createRobotController(gltf, key = null) {
     // Seated, the pose is re-applied after the mixer every frame, so no
     // clip (or a stray crossfade) can pull him out of the chair.
     if (seated) applySeatedPose();
-    // Audio-reactive head bob, on top of the clip pose (or the seat pose).
-    if (talking && headBone && talkLevel > 0.02) {
-      headBone.rotation.x += talkLevel * 0.06 * Math.sin(performance.now() / 90);
-    }
+    // No head bob while talking (Spencer, 2026-12-17: "stop shaking his
+    // head"). The old audio-reactive bob also accumulated frame over
+    // frame on seated Cypher — head is not in SEATED_POSE, so nothing
+    // reset rotation.x between frames. Talking shows through the mouth
+    // (lip sync below) and, for the standing robots, the talk clip.
     // Lip sync: the mouth follows the voice whenever a level is fed in
     // (the scene feeds 0 when this robot is not the one speaking).
     if (mouth) mouth.update(talkLevel, talkBands, dt);

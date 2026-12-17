@@ -188,7 +188,7 @@ describe('createRobotController', () => {
     controller.dispose();
   });
 
-  it('sit() seats Cypher on a chair: procedural pose, no clip runs, talking only bobs the head', async () => {
+  it('sit() seats Cypher on a chair: procedural pose, no clip runs, talking keeps the head still', async () => {
     const { createRobotController, SEATED_POSE, SEATED_HIPS_LIFT_M } = await import('./RobotCharacter');
     const gltf = await parseGlb('cypher');
     const controller = createRobotController(gltf);
@@ -258,6 +258,15 @@ describe('createRobotController', () => {
     expect(talkAction === null || !talkAction.isRunning()).toBe(true);
     // The pose survives frames: update() re-applies it after the mixer.
     expectPose();
+    // Head stays still while talking (Spencer, 2026-12-17): no bob, and
+    // no frame-over-frame accumulation on the seated head bone.
+    const headQ = bones.head.quaternion.clone();
+    controller.setTalkLevel(1);
+    for (let i = 0; i < 30; i += 1) controller.update(1 / 60);
+    expect(bones.head.quaternion.x).toBeCloseTo(headQ.x, 6);
+    expect(bones.head.quaternion.y).toBeCloseTo(headQ.y, 6);
+    expect(bones.head.quaternion.z).toBeCloseTo(headQ.z, 6);
+    expect(bones.head.quaternion.w).toBeCloseTo(headQ.w, 6);
     controller.setTalking(false);
     controller.update(0.1);
     controller.dispose();

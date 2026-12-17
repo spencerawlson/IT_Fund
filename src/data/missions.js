@@ -249,8 +249,20 @@ export function intelFrom(mission, findings) {
  * (it is on the end card), so they are generated once and replayed from the
  * voice cache for every learner.
  */
+// The API serves callsigns in ALL CAPS ("OPERATION PACKET FLOOD") and no
+// title, so the next-mission name arrived shouting — and, worse, the
+// spoken line no longer matched its pre-rendered audio key ("Operation
+// Packet Flood"), so Cypher's closing congratulations fell back to the
+// backend voice and was not heard (Spencer, 2026-12-17). Speak operation
+// names in title case, exactly as rendered.
+function spokenName(name) {
+  if (!name || /[a-z]/.test(name)) return name;
+  return name.toLowerCase().replace(/(^|[\s-])\S/g, (c) => c.toUpperCase());
+}
+
 export function closingTurns(missionTitle, nextTitle, explainText = GENERIC_CLOSING_EXPLAIN, lang = 'en') {
-  const name = missionTitle || 'this mission';
+  const name = spokenName(missionTitle) || 'this mission';
+  nextTitle = spokenName(nextTitle);
   const loc = CLOSING_I18N[lang];
   if (loc) {
     return [

@@ -101,9 +101,9 @@ describe('MissionSocScene', () => {
     // He SITS (concept rebuild): seatRobot() calls the controller's
     // sit(), which stops the mixer and holds the pose, so no clip can
     // pull him out of the chair — and the tick never plays a clip on
-    // him at all. Talking shows only as the head bob, gated on his own
+    // him at all. Talking shows only as the mouth, gated on his own
     // turn: on Sentinel/Patch turns he sits still while they talk (talk
-    // clip + head bob), gated on their greeting window so the greeting
+    // clip + mouth), gated on their greeting window so the greeting
     // one-shot is never cut. The tick itself runs only in the browser;
     // these are source pins on the gating, like the other tick rules.
     const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'MissionSocScene.jsx'), 'utf8');

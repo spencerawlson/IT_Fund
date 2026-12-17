@@ -548,7 +548,7 @@ export default function MissionWorkspace() {
         const { missions = [] } = await missionsApi.listDefinitions();
         const i = missions.findIndex((m) => m.id === missionId);
         const next = i >= 0 ? missions[i + 1] : null;
-        setNextMission(next ? { id: next.id, title: next.title || next.callsign || next.id } : null);
+        setNextMission(next ? { id: next.id, title: next.title || titleCase(next.callsign) || next.id } : null);
       } catch {
         setNextMission(null);
       }

@@ -31,6 +31,18 @@ describe('pre-registered briefing audio', () => {
     expect(briefingAudioUrl('cypher', HANDOFF_LINE)).toBeTruthy();
   });
 
+  it('covers closing turns when the API serves ALL-CAPS callsigns (live shape)', () => {
+    // The backend serves no title, only callsign "OPERATION PACKET FLOOD";
+    // the next-mission name reached closingTurns in caps, missed its
+    // pre-rendered key, and Cypher's ending was not heard (2026-12-17).
+    for (const lang of ['en', 'fr', 'es']) {
+      for (const turn of closingTurns('OPERATION BROKEN SHIELD', 'OPERATION PACKET FLOOD', undefined, lang)) {
+        expect(turn.text, `${lang} ${turn.text}`).not.toMatch(/OPERATION/);
+        expect(briefingAudioUrl(turn.speaker, turn.text), `${lang} ${turn.text}`).toBeTruthy();
+      }
+    }
+  });
+
   it('every manifest file exists in public/ and is a real MP3', () => {
     for (const url of Object.values(BRIEFING_AUDIO)) {
       const file = path.join(process.cwd(), 'public', url);
