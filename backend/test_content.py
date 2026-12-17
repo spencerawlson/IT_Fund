@@ -410,11 +410,11 @@ def test_untranslated_lesson_falls_back_to_english_and_says_so():
     assert r.json()["lang"] == "en"
 
 
-# ---------- flashcards/exams i18n mechanism (2026-12-17) ----------
-# No card translations ship yet (cardsI18n fr/es are empty), so these tests
-# inject overlays into a copy of the dataset: deck reads overlay per-card
-# with counts reported, exams are all-or-nothing per cert pool, and the
-# entitlement gate is identical in every language.
+# ---------- flashcards/exams i18n (mechanism PR #263; first content) ----------
+# The five free decks ship fully translated fr+es (57 cards); premium decks
+# are still English. Injected-overlay tests prove the contract on premium
+# decks: per-card overlay with counts reported, exams all-or-nothing per
+# cert pool, entitlement gate identical in every language.
 
 
 def _inject_cards_i18n(monkeypatch, fr_cards, fr_decks=None):
@@ -438,14 +438,20 @@ def _fr_overlay(card):
     }
 
 
-def test_deck_lang_fallback_reports_english_and_zero_translated():
-    r = client.get("/api/content/deck/net-osi?lang=fr")
-    assert r.status_code == 200
-    data = r.json()
-    assert data["lang"] == "en"
-    assert data["translatedCards"] == 0
-    assert data["cardCount"] == len(data["cards"]) == 12
-    # Unknown language values also serve English, never an error.
+def test_free_deck_serves_french_and_spanish_complete():
+    # First content tranche: net-osi (free) is 12/12 in fr and es, on the
+    # same card UUIDs/revs as English (shared-UUID rule).
+    en = client.get("/api/content/deck/net-osi").json()
+    for lang, title in (("fr", "Modèles OSI et TCP/IP"), ("es", "Modelos OSI y TCP/IP")):
+        r = client.get(f"/api/content/deck/net-osi?lang={lang}")
+        assert r.status_code == 200
+        data = r.json()
+        assert data["lang"] == lang
+        assert data["translatedCards"] == data["cardCount"] == 12
+        assert data["deck"]["title"] == title
+        assert [c["id"] for c in data["cards"]] == [c["id"] for c in en["cards"]]
+        assert [c["rev"] for c in data["cards"]] == [c["rev"] for c in en["cards"]]
+    # Unknown language values serve English, never an error.
     r = client.get("/api/content/deck/net-osi?lang=de")
     assert r.json()["lang"] == "en"
     assert r.json()["translatedCards"] == 0
@@ -499,7 +505,7 @@ def test_deck_complete_overlay_reports_served_lang(monkeypatch):
 
 def test_exam_lang_fallback_until_pool_complete(monkeypatch):
     cookies, _ = _subscriber()
-    # No translations yet: full English exam, reported.
+    # Pool not fully translated yet: full English exam, reported.
     r = client.get("/api/content/exam/secplus?count=5&lang=fr", cookies=cookies)
     assert r.status_code == 200
     assert r.json()["lang"] == "en"

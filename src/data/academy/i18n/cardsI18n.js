@@ -43,17 +43,22 @@
 // content not yet translated, serves English and the response names the
 // language actually served ("lang": "en").
 //
-// Mechanism landed 2026-12-17 with NO card/lab translations yet: both
-// overlays are empty, so every deck/exam currently serves English and
-// reports it. Rollout (docs/LOCALIZATION.md): free decks first, then
-// Security+ decks, then CISSP; an exam flips to fr/es only when its whole
-// cert pool is translated (all-or-nothing — see backend/content.py).
+// Mechanism landed 2026-12-17 (PR #263) with empty overlays. First
+// content tranche (2026-12-17): the five FREE decks are fully translated
+// fr-FR + es (57/57 cards, 7/7 puzzles, deck titles/summaries —
+// free-decks.<lang>.js). Rollout next (docs/LOCALIZATION.md): Security+
+// decks, then CISSP; an exam flips to fr/es only when its whole cert pool
+// is translated (all-or-nothing — see backend/content.py), so exams still
+// serve English and report it.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
 
 /** @type {Record<string, Record<string, {title?: string, summary?: string, cards?: Record<string, {q: string, a: string, x: string, wrong: string[]}>, puzzles?: Record<string, {prompt?: string, x?: string, items?: string[]}>}>>} */
+import freeDecksFr from './free-decks.fr.js';
+import freeDecksEs from './free-decks.es.js';
+
 export const CARDS_I18N = {
-  fr: {},
-  es: {},
+  fr: { ...freeDecksFr },
+  es: { ...freeDecksEs },
 };

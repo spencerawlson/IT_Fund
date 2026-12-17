@@ -16,6 +16,7 @@ import RichText from '../RichText';
 import { Button, Card, ProgressBar } from '@/components/ui-glass';
 import { ACTION } from '@/lib/design/tokens';
 import { ChoiceStep, OrderStep, NumericStep, WidgetStep } from './steps';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const STEP_COMPONENTS = { choice: ChoiceStep, order: OrderStep, numeric: NumericStep, widget: WidgetStep };
 /** Questions from earlier lessons that open every lesson, so old material keeps coming back. */
@@ -75,6 +76,7 @@ function savedSession(state, bundle) {
 
 export default function LessonPlayer({ track, deck }) {
   const state = useAcademy();
+  const { lang } = useLanguage();
   // Card bodies for this lesson: free decks are bundled; premium decks come
   // from the entitled content API. The session is built once the bundle
   // lands (and rebuilt on retry); until then this is a loading state.
@@ -89,7 +91,7 @@ export default function LessonPlayer({ track, deck }) {
     setSession(null); // a new deck builds a new session; never reuse the old one
     (async () => {
       try {
-        const { cards, puzzles } = await getDeckContent(deck.id);
+        const { cards, puzzles } = await getDeckContent(deck.id, lang);
         const fullDeck = { ...deck, cards, puzzles };
         // Warm-ups for a fresh plan, plus every card id a saved plan still
         // points at (plan steps carry deckId since PR 3 — the deck is never
@@ -97,12 +99,12 @@ export default function LessonPlayer({ track, deck }) {
         const warmupStubs = pastLessonCards(state, deck.id, WARMUP_COUNT);
         const saved = state.resume?.deckId === deck.id ? state.resume.plan || [] : [];
         const savedStubs = saved.filter((i) => i.k !== 'p').map((i) => ({ id: i.id, deckId: i.deckId }));
-        const extra = await resolveCards([...warmupStubs, ...savedStubs]);
+        const extra = await resolveCards([...warmupStubs, ...savedStubs], lang);
         const cardsById = new Map(cards.map((c) => [c.id, c]));
         const cardsByDeck = new Map([[deck.id, cards]]);
         for (const c of extra) {
           cardsById.set(c.id, c);
-          if (!cardsByDeck.has(c.deckId)) cardsByDeck.set(c.deckId, await getDeckCards(c.deckId));
+          if (!cardsByDeck.has(c.deckId)) cardsByDeck.set(c.deckId, await getDeckCards(c.deckId, lang));
         }
         const next = { fullDeck, cardsById, cardsByDeck, warmupCards: extra.filter((c) => warmupStubs.some((w) => w.id === c.id)) };
         if (!live) return;
@@ -115,7 +117,7 @@ export default function LessonPlayer({ track, deck }) {
     return () => { live = false; };
     // The plan is fixed when the lesson opens; progress updates must not re-roll it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deck.id, reloadKey]);
+  }, [deck.id, reloadKey, lang]);
 
   const [done, setDone] = useState(false);
   // One accent everywhere: selections, highlights and buttons use the action colour, not the course colour.
@@ -237,6 +239,7 @@ function ActionBar({ children }) {
 }
 
 function Intro({ deck, track, steps, resumeAt, onStart, onRestart }) {
+  const { lang } = useLanguage();
   const puzzles = steps.filter((s) => s.type !== 'choice').length;
   const warmups = steps.filter((s) => s.warmup).length;
   const resuming = resumeAt > 0;
@@ -247,7 +250,7 @@ function Intro({ deck, track, steps, resumeAt, onStart, onRestart }) {
   const [slides, setSlides] = useState(null);
   useEffect(() => {
     let live = true;
-    getLessonContent(deck.id)
+    getLessonContent(deck.id, lang)
       .then(({ content }) => {
         if (live) setSlides(content?.slides || null);
       })
@@ -257,7 +260,7 @@ function Intro({ deck, track, steps, resumeAt, onStart, onRestart }) {
     return () => {
       live = false;
     };
-  }, [deck.id]);
+  }, [deck.id, lang]);
   return (
     <div className="animate-rise">
       <p className="text-small font-semibold text-ink-2">{track.title} · {track.tiers.find((t) => t.id === deck.tierId)?.label || deck.tierId}</p>

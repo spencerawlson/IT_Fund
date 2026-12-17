@@ -106,9 +106,9 @@ describe('getDeckCards / getDeckContent', () => {
     expect(cards).toHaveLength(2);
   });
 
-  // Flashcards i18n mechanism: lang threads to the API, cache is per-lang,
-  // and the served lang/counts come back (no card translations yet, so a
-  // free deck in fr reports English + 0 translated, from the bundle).
+  // Flashcards i18n: lang threads to the API, cache is per-lang, and the
+  // served lang/counts come back. Premium decks are untranslated (English
+  // reported); the free decks ship complete fr/es in the bundle.
   it('threads lang to the premium deck API and caches per language', async () => {
     mockFetch(okJson({ ...premiumDeck, lang: 'en', translatedCards: 0, cardCount: 2 }));
     const fr = await getDeckContent('cissp-d3', 'fr');
@@ -122,14 +122,19 @@ describe('getDeckCards / getDeckContent', () => {
     expect(fetch).toHaveBeenLastCalledWith('/api/content/deck/cissp-d3', { credentials: 'include' });
   });
 
-  it('free deck in fr falls back to bundled English and reports it', async () => {
+  it('free deck serves bundled fr/es complete, same card UUIDs', async () => {
     mockFetch(vi.fn());
-    const result = await getDeckContent('net-osi', 'fr');
-    expect(fetch).not.toHaveBeenCalled();
-    expect(result.lang).toBe('en');
-    expect(result.translatedCards).toBe(0);
-    expect(result.cardCount).toBe(result.cards.length);
-    expect(result.cards[0].q).toBe(getDeck('net-osi').cards[0].q);
+    const fr = await getDeckContent('net-osi', 'fr');
+    expect(fetch).not.toHaveBeenCalled(); // free decks never hit the API
+    expect(fr.lang).toBe('fr');
+    expect(fr.translatedCards).toBe(fr.cardCount);
+    expect(fr.cardCount).toBe(12);
+    expect(fr.cards[0].q).toBe('La couche 1 du modèle OSI est la…');
+    expect(fr.cards.map((c) => c.id)).toEqual(getDeck('net-osi').cards.map((c) => c.id));
+    const es = await getDeckContent('net-osi', 'es');
+    expect(es.lang).toBe('es');
+    expect(es.translatedCards).toBe(12);
+    expect(es.cards[0].q).toBe('La capa 1 de OSI es la…');
   });
 });
 

@@ -1,4 +1,4 @@
-"""Lab catalogue i18n overlay (mechanism, 2026-12-17 — no translations yet).
+"""Lab catalogue i18n overlay (mechanism PR #263; first content 2026-12-17).
 
 Lab definitions are Python dataclasses across backend/labs/definitions/*.py
 with inline English strings; translated fields are NOT threaded through
@@ -49,12 +49,12 @@ from typing import Any
 #: Lab catalogue languages beyond English.
 LAB_LANGS = ("fr", "es")
 
-#: The overlay. Empty until lab translations land (free labs first:
-#: net-vlan-001, py-basics-001 — see docs/LOCALIZATION.md).
-LAB_I18N: dict[str, dict[str, dict[str, Any]]] = {
-    "fr": {},
-    "es": {},
-}
+#: The overlay data lives in labs/i18n_data.py (16 complete labs fr+es:
+#: the cybersecurity category incl. PortBlast + the two free labs).
+#: Re-exported here so overlay_lab/validate_lab_i18n and tests keep one
+#: import surface; monkeypatching labs.i18n.LAB_I18N still works because
+#: overlay_lab reads this module global.
+from labs.i18n_data import LAB_I18N  # noqa: E402,F401
 
 
 def _is_text(value: Any) -> bool:

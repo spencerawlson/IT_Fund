@@ -157,11 +157,11 @@ export function useLabConsole({ startHint = null } = {}) {
 
   useEffect(() => {
     let live = true;
-    labsApi.listDefinitions()
+    labsApi.listDefinitions(lang)
       .then(({ labs: defs }) => { if (live) setLabs(orderLabs(standaloneLabs(defs))); })
       .catch((e) => { if (live) setError(e.message); });
     return () => { live = false; };
-  }, []);
+  }, [lang]);
 
   const categories = useMemo(() => (labs ? getOrderedCategories(labs) : []), [labs]);
 
