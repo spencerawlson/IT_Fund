@@ -201,6 +201,194 @@ function glassMaterial() {
   });
 }
 
+
+// --- Real props (Spencer 2026-12-17: "real tools in Patch's room and
+// well-defined servers in Sentinel's") -----------------------------------
+// Procedural dressing over the GLB (which stays untouched): Patch's bench
+// and pegboard get recognisable tools, Sentinel's north racks get defined
+// server units. Authored in Blender metres (x east, y north, z up) from
+// build_soc_room.py geometry — bench top z 0.90 along the east wall
+// (x 3.035..3.62, printers at y 1.3/2.3), pegboard on the east wall at
+// y 3.1 z 1.45, shelf z 1.88, north racks x -2.65/-2.0/-1.35 with front
+// faces at y 3.025, height 2.05 — then converted to scene units.
+export const SOC_PROPS = {
+  patchTools: ['screwdrivers', 'wrench', 'multimeter', 'soldering-station', 'parts-bins'],
+  sentinelServers: ['SRV-01', 'SRV-02', 'SRV-03'],
+  binLabels: ['Screws', 'Cables', 'Sensors', 'Boards'],
+};
+
+const propMat = (color, opts = {}) => new THREE.MeshStandardMaterial({
+  color, roughness: 0.45, metalness: 0.15, ...opts,
+});
+const MAT = {
+  steel: propMat(0xcbd5e1, { metalness: 0.85, roughness: 0.3 }),
+  darkMetal: propMat(0x475569, { metalness: 0.6, roughness: 0.4 }),
+  red: propMat(0xdc2626), blue: propMat(0x2563eb), orange: propMat(0xf97316),
+  teal: propMat(0x0d9488), yellow: propMat(0xfacc15), black: propMat(0x1e293b),
+  white: propMat(0xf8fafc), slate: propMat(0x94a3b8), lightSlate: propMat(0xe2e8f0),
+  copper: propMat(0xb45309, { metalness: 0.8, roughness: 0.35 }),
+};
+const ledMat = (color) => new THREE.MeshStandardMaterial({
+  color, emissive: color, emissiveIntensity: 2.2, roughness: 0.3,
+});
+
+// Blender metres -> scene units.
+const P = (x, y, z) => new THREE.Vector3(x * ROOM_SCALE, z * ROOM_SCALE, -y * ROOM_SCALE);
+function propBox(group, name, cx, cy, cz, sx, sy, sz, material, rz = 0) {
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(sx * ROOM_SCALE, sz * ROOM_SCALE, sy * ROOM_SCALE), material);
+  mesh.name = name;
+  mesh.position.copy(P(cx, cy, cz));
+  mesh.rotation.y = -rz;
+  group.add(mesh);
+  return mesh;
+}
+function propCyl(group, name, from, to, r, material) {
+  const a = P(...from); const b = P(...to);
+  const dir = b.clone().sub(a);
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(r * ROOM_SCALE, r * ROOM_SCALE, dir.length(), 14), material);
+  mesh.name = name;
+  mesh.position.copy(a.clone().add(b).multiplyScalar(0.5));
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  group.add(mesh);
+  return mesh;
+}
+function propTube(group, name, points, r, material) {
+  const curve = new THREE.CatmullRomCurve3(points.map((p) => P(...p)));
+  const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, r * ROOM_SCALE, 8), material);
+  mesh.name = name;
+  group.add(mesh);
+  return mesh;
+}
+function propLabel(group, name, text, cx, cy, cz, wM, createCanvas, facing = 'south') {
+  const texture = canvasTexture(createCanvas, 512, 128, (ctx, w, h) => {
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(13,148,136,0.9)'; ctx.lineWidth = 6; ctx.strokeRect(3, 3, w - 6, h - 6);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#0f172a'; ctx.font = '800 58px Inter, system-ui, sans-serif';
+    ctx.fillText(text, w / 2, h / 2);
+  });
+  if (!texture) return null;
+  const mesh = plateMesh(texture, wM * ROOM_SCALE, wM * 0.25 * ROOM_SCALE, name);
+  mesh.position.copy(P(cx, cy, cz));
+  if (facing === 'west') mesh.rotation.y = -Math.PI / 2;
+  group.add(mesh);
+  return mesh;
+}
+
+function buildPatchTools(createCanvas) {
+  const g = new THREE.Group();
+  g.name = 'soc-patch-tools';
+  const benchZ = 0.9;
+  // Screwdrivers in a bench-top holder (south end of the bench, clear of
+  // the printers at y 1.3/2.3): coloured handles up, steel shafts down.
+  const holder = new THREE.Group(); holder.name = 'soc-tool-screwdrivers'; g.add(holder);
+  propBox(holder, 'screwdriver-holder', 3.42, 1.02, benchZ + 0.035, 0.3, 0.12, 0.07, MAT.darkMetal);
+  [MAT.red, MAT.blue, MAT.orange, MAT.teal].forEach((m, i) => {
+    const x = 3.32 + i * 0.07;
+    propCyl(holder, `screwdriver-shaft-${i}`, [x, 1.02, benchZ + 0.07], [x, 1.02, benchZ + 0.17], 0.008, MAT.steel);
+    propCyl(holder, `screwdriver-handle-${i}`, [x, 1.02, benchZ + 0.17], [x, 1.02, benchZ + 0.29], 0.02, m);
+  });
+  // Wrench lying flat on the bench: handle + open ring head.
+  const wrench = new THREE.Group(); wrench.name = 'soc-tool-wrench'; g.add(wrench);
+  propBox(wrench, 'wrench-handle', 3.3, 1.78, benchZ + 0.015, 0.045, 0.3, 0.018, MAT.steel, 0.35);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.045 * ROOM_SCALE, 0.016 * ROOM_SCALE, 10, 24, Math.PI * 1.55), MAT.steel);
+  ring.name = 'wrench-head';
+  ring.position.copy(P(3.25, 1.93, benchZ + 0.015));
+  ring.rotation.x = Math.PI / 2; ring.rotation.z = 0.8;
+  wrench.add(ring);
+  // Multimeter: yellow holster, screen, dial, red/black test leads.
+  const meter = new THREE.Group(); meter.name = 'soc-tool-multimeter'; g.add(meter);
+  propBox(meter, 'multimeter-body', 3.38, 2.72, benchZ + 0.09, 0.17, 0.05, 0.18, MAT.yellow);
+  propBox(meter, 'multimeter-screen', 3.29, 2.72, benchZ + 0.14, 0.012, 0.11, 0.055, MAT.lightSlate);
+  propCyl(meter, 'multimeter-dial', [3.285, 2.72, benchZ + 0.055], [3.265, 2.72, benchZ + 0.055], 0.032, MAT.black);
+  propTube(meter, 'multimeter-lead-red',
+    [[3.38, 2.66, benchZ + 0.02], [3.18, 2.58, benchZ + 0.012], [3.1, 2.72, benchZ + 0.012]], 0.007, MAT.red);
+  propTube(meter, 'multimeter-lead-black',
+    [[3.38, 2.78, benchZ + 0.02], [3.2, 2.86, benchZ + 0.012], [3.12, 2.8, benchZ + 0.012]], 0.007, MAT.black);
+  // Soldering station: base with dial, iron in a coil stand, solder spool.
+  const solder = new THREE.Group(); solder.name = 'soc-tool-soldering-station'; g.add(solder);
+  propBox(solder, 'soldering-base', 3.42, 3.32, benchZ + 0.06, 0.3, 0.24, 0.12, MAT.slate);
+  propCyl(solder, 'soldering-dial', [3.26, 3.32, benchZ + 0.06], [3.24, 3.32, benchZ + 0.06], 0.035, MAT.black);
+  propCyl(solder, 'soldering-iron-handle', [3.3, 3.05, benchZ + 0.16], [3.22, 2.94, benchZ + 0.1], 0.02, MAT.blue);
+  propCyl(solder, 'soldering-iron-tip', [3.22, 2.94, benchZ + 0.1], [3.18, 2.88, benchZ + 0.07], 0.007, MAT.copper);
+  const coil = new THREE.Mesh(new THREE.TorusGeometry(0.05 * ROOM_SCALE, 0.008 * ROOM_SCALE, 8, 28), MAT.steel);
+  coil.name = 'soldering-stand-coil';
+  coil.position.copy(P(3.28, 3.02, benchZ + 0.13));
+  coil.rotation.y = Math.PI / 3;
+  solder.add(coil);
+  propCyl(solder, 'solder-spool', [3.48, 3.05, benchZ], [3.48, 3.05, benchZ + 0.09], 0.045, MAT.steel);
+  // Labelled parts bins on the shelf (over the GLB bins at z 1.88).
+  const bins = new THREE.Group(); bins.name = 'soc-tool-parts-bins'; g.add(bins);
+  const binMats = [MAT.teal, MAT.orange, MAT.blue, MAT.teal];
+  SOC_PROPS.binLabels.forEach((label, i) => {
+    const y = [1.1, 1.5, 1.9, 2.35][i];
+    propBox(bins, `parts-bin-${label.toLowerCase()}`, 3.48, y, 1.97, 0.24, 0.2, 0.18, binMats[i]);
+    propBox(bins, `parts-bin-opening-${label.toLowerCase()}`, 3.355, y, 2.0, 0.012, 0.16, 0.1, MAT.black);
+    propLabel(bins, `parts-bin-label-${label.toLowerCase()}`, label, 3.345, y, 1.93, 0.17, createCanvas, 'west');
+  });
+  // Pegboard tools (east wall, y 3.1): hanging screwdrivers + pliers shapes.
+  [MAT.red, MAT.orange].forEach((m, i) => {
+    const y = 2.86 + i * 0.14;
+    propCyl(g, `pegboard-screwdriver-${i}`, [3.58, y, 1.62], [3.58, y, 1.5], 0.02, m);
+    propCyl(g, `pegboard-screwdriver-shaft-${i}`, [3.58, y, 1.5], [3.58, y, 1.34], 0.008, MAT.steel);
+  });
+  propBox(g, 'pegboard-pliers', 3.58, 3.28, 1.48, 0.03, 0.05, 0.24, MAT.steel);
+  propCyl(g, 'pegboard-pliers-grip-a', [3.58, 3.25, 1.38], [3.58, 3.22, 1.24], 0.014, MAT.red);
+  propCyl(g, 'pegboard-pliers-grip-b', [3.58, 3.31, 1.38], [3.58, 3.34, 1.24], 0.014, MAT.red);
+  return g;
+}
+
+function buildSentinelServers(createCanvas) {
+  const g = new THREE.Group();
+  g.name = 'soc-sentinel-servers';
+  const frontY = 3.025; // rack front faces (build_soc_room.py RACK_Y0)
+  SOC_PROPS.sentinelServers.forEach((label, rack) => {
+    const x = [-2.65, -2.0, -1.35][rack];
+    const unit = new THREE.Group();
+    unit.name = `soc-server-${label.toLowerCase()}`;
+    g.add(unit);
+    // Light rack frame so the cabinet reads against the wall.
+    propBox(unit, `${label}-frame-top`, x, frontY - 0.012, 2.03, 0.62, 0.03, 0.05, MAT.slate);
+    propBox(unit, `${label}-frame-bottom`, x, frontY - 0.012, 0.04, 0.62, 0.03, 0.08, MAT.slate);
+    // Defined 1U/2U server units: alternating light panels, vent slots,
+    // drive bays, status LEDs — not one dark textured slab.
+    for (let row = 0; row < 9; row += 1) {
+      const z = 0.22 + row * 0.195;
+      const panel = row % 2 ? MAT.lightSlate : MAT.white;
+      propBox(unit, `${label}-unit-${row}`, x, frontY - 0.018, z, 0.54, 0.025, 0.16, panel);
+      for (let v = 0; v < 4; v += 1) {
+        propBox(unit, `${label}-vent-${row}-${v}`, x - 0.19 + v * 0.055, frontY - 0.034, z, 0.035, 0.008, 0.09, MAT.darkMetal);
+      }
+      propBox(unit, `${label}-drive-${row}`, x + 0.13, frontY - 0.034, z, 0.16, 0.008, 0.1, MAT.slate);
+      const led = new THREE.Mesh(new THREE.SphereGeometry(0.014 * ROOM_SCALE, 10, 8),
+        ledMat(row % 3 === 2 ? 0xf59e0b : 0x22c55e));
+      led.name = `${label}-led-${row}`;
+      led.position.copy(P(x + 0.24, frontY - 0.04, z + 0.04));
+      unit.add(led);
+    }
+    propLabel(unit, `${label}-label`, label, x, frontY - 0.045, 1.93, 0.34, createCanvas);
+    // Coloured patch cables dropping from the rack side to the floor tray.
+    propTube(unit, `${label}-cable-blue`,
+      [[x + 0.28, frontY - 0.03, 1.7], [x + 0.36, frontY - 0.12, 1.1], [x + 0.34, frontY - 0.16, 0.25], [x + 0.2, frontY - 0.3, 0.03]],
+      0.012, MAT.blue);
+    propTube(unit, `${label}-cable-orange`,
+      [[x + 0.28, frontY - 0.03, 1.45], [x + 0.4, frontY - 0.1, 0.9], [x + 0.38, frontY - 0.2, 0.2], [x + 0.26, frontY - 0.34, 0.03]],
+      0.012, MAT.orange);
+  });
+  return g;
+}
+
+/** Patch's real tools + Sentinel's defined servers, as one group. */
+export function buildSocProps({ createCanvas } = {}) {
+  const group = new THREE.Group();
+  group.name = 'soc-props';
+  group.add(buildPatchTools(createCanvas));
+  group.add(buildSentinelServers(createCanvas));
+  return group;
+}
+
 /**
  * Build the whole dressing as one group (scene units): H-wall doorway
  * glass + frames, the three hanging signs, the R2C screen. Returns the
@@ -218,5 +406,6 @@ export function buildSocDressing({ createCanvas } = {}) {
     const built = makeSign(sign, { createCanvas });
     if (built) group.add(built);
   }
+  group.add(buildSocProps({ createCanvas }));
   return group;
 }
