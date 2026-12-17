@@ -4,6 +4,7 @@ import { Check, X, Lock, RotateCcw, Clock, FlaskConical, ShieldCheck, SearchX, T
 import { Badge, Button, Card, EmptyState, ProgressBar } from '@/components/ui-glass';
 import LabTerminal from '@/components/labs/LabTerminal';
 import { MissionBrief, MissionDossier } from '@/components/labs/Mission';
+import MissionStory from '@/components/missions/MissionStory';
 import TopologyBuilder from '@/components/labs/TopologyBuilder';
 import { getMission, hasMission, MISSION_ONLY_LABS } from '@/data/missions';
 import { useLanguage } from '@/i18n/LanguageContext';
@@ -473,10 +474,16 @@ export default function LabWorkspace() {
         <LabUsageMeter usage={labUsage} compact />
       </div>
 
-      <main className="mx-auto grid max-w-6xl gap-4 px-3 py-4 sm:px-6 lg:grid-cols-[20rem_1fr]">
+      <main className={`mx-auto grid gap-4 px-3 py-4 sm:px-6 ${gameMode ? "max-w-6xl lg:max-w-[110rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_minmax(0,4fr)]" : "max-w-6xl lg:grid-cols-[20rem_1fr]"}`}>
         <div className="space-y-4">
           {gameMode ? (
-            <MissionBrief mission={mission} />
+            <>
+              <Card level={2}>
+                <h2 className="text-heading text-ink-1">Topology — follow the incident</h2>
+                <div className="mt-4"><MissionStory targets={lab.targets} title={lab.title} /></div>
+              </Card>
+              <MissionBrief mission={mission} />
+            </>
           ) : (
             <Card level={2}>
               <h1 className="text-heading text-ink-1">{lab.title}</h1>

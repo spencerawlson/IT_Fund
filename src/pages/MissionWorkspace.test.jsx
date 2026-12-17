@@ -267,7 +267,9 @@ describe('MissionWorkspace', () => {
   it('no objectives block: Cypher summary (with objectives) reaches MissionBrief', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).not.toContain('<MissionObjectives');
-    expect(src).toContain('summary: hasMission(labId) ? getMission({ id: labId }, lang).summary : undefined');
+    expect(src).toContain('getMission({ id: labId }, lang).summary');
+    expect(src).toContain('summaryWithObjectives(briefLines.join');
+    expect(src).toContain('<MissionStory'); // every mission: story topology
     // The terminal listing still works and matches the panel.
     expect(src).toContain('run `objectives` to see where you stand');
     // Vector Cypher is the only character on the page: no other robot
