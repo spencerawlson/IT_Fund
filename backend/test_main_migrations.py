@@ -81,8 +81,9 @@ def test_pr4_migration_is_chained_from_pr3_head():
     instead of the then-head d9ec1c32ea1b, forking the chain into two heads.
     PR #202 resolved that the append-only way with the merge migration
     40c372bf6ca2 (no schema change), whose parents are the reviews branch
-    and Apple IAP — so the head is now the merge, and both parent chains
-    are pinned below.
+    and Apple IAP. PR #273's cancel-at-period-end migration
+    (e8b41c7d2a90) sits on top of that merge — so it is now the head, and
+    both parent chains below the merge are pinned below.
     """
     from alembic.script import ScriptDirectory
 
@@ -93,10 +94,11 @@ def test_pr4_migration_is_chained_from_pr3_head():
     assert len(heads) == 1, f"expected exactly one head, got {heads}"
     head = heads[0]
     assert head != "5e1a7c3d9b20", "no migration exists on top of the PR 3 head"
-    # Merge migration sits on top of both branches; the chain below each
-    # parent is unchanged.
-    assert head == "40c372bf6ca2", f"expected the merge migration as head, got {head}"
-    assert set(directory.get_revision(head).down_revision) == {
+    # Cancel-at-period-end sits on top of the merge migration, which sits
+    # on top of both branches; the chain below each parent is unchanged.
+    assert head == "e8b41c7d2a90", f"expected cancel-at-period-end as head, got {head}"
+    assert directory.get_revision(head).down_revision == "40c372bf6ca2"
+    assert set(directory.get_revision("40c372bf6ca2").down_revision) == {
         "6d7d1e532c16",
         "d9ec1c32ea1b",
     }
