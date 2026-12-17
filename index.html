@@ -19,6 +19,39 @@
         } catch (e) { /* storage unavailable: light default stands */ }
       })();
     </script>
+    <!-- Cookie-consent fallback (2026-12-17): the banner is prerendered
+         into this HTML, so it is visible before React mounts — and if the
+         bundle is stale/blocked, its buttons would be dead ("nothing
+         happens, the box doesn't go anywhere"). Until CookieConsent
+         mounts and sets __r2cConsentMounted, this delegation stores the
+         choice and hides the banner itself. A stored choice also hides
+         the prerendered banner at first paint. Mirrors src/lib/consent.js
+         (key 'r2c-consent') — keep the two in sync. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('r2c-consent');
+          if (stored === 'accepted' || stored === 'declined') {
+            var style = document.createElement('style');
+            style.textContent = '[data-cookie-consent="banner"]{display:none!important}';
+            document.head.appendChild(style);
+          }
+        } catch (e) { /* storage unavailable: banner shows, React handles it */ }
+        document.addEventListener('click', function (event) {
+          if (window.__r2cConsentMounted) return;
+          var btn = event.target && event.target.closest
+            ? event.target.closest('[data-consent-action]') : null;
+          if (!btn) return;
+          var action = btn.getAttribute('data-consent-action');
+          if (action !== 'accept' && action !== 'decline') return;
+          try {
+            localStorage.setItem('r2c-consent', action === 'accept' ? 'accepted' : 'declined');
+          } catch (e) { /* choice just won't persist */ }
+          var banner = btn.closest('[data-cookie-consent="banner"]');
+          if (banner) banner.style.display = 'none';
+        }, true);
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
