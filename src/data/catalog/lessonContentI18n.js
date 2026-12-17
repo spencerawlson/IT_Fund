@@ -19,19 +19,25 @@ import securityFr from './lessons/i18n/security.fr.js';
 import securityEs from './lessons/i18n/security.es.js';
 import cisspFr from './lessons/i18n/cissp.fr.js';
 import cisspEs from './lessons/i18n/cissp.es.js';
+import introItFr from './lessons/i18n/intro-it.fr.js';
+import introItEs from './lessons/i18n/intro-it.es.js';
+import networkFr from './lessons/i18n/network.fr.js';
+import networkEs from './lessons/i18n/network.es.js';
 
 /** Languages with lesson-body translations (English is the source). */
 export const LESSON_I18N_LANGS = ['fr', 'es'];
 
 /** @type {Record<string, Record<string, import('./schema').LessonContent>>} */
 export const LESSON_CONTENT_I18N = {
-  fr: { ...securityFr, ...cisspFr },
-  es: { ...securityEs, ...cisspEs },
+  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr },
+  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs },
 };
 
-// Translation queue: empty — Security+ (9/9) and CISSP (19/19, incl.
-// cissp-d6..cissp-d8 and cissp-cap-d1..cissp-cap-d8) are fully translated
-// fr-FR + es (2026-12-17). Kept as the manifest a future track fills in:
+// Translation queue: empty — Security+ (9/9), CISSP (19/19, incl.
+// cissp-d6..cissp-d8 and cissp-cap-d1..cissp-cap-d8), Introduction to IT
+// (6/6) and Networking (9/9) are fully translated fr-FR + es
+// (2026-12-17; 43 lessons per language). Kept as the manifest a future
+// track fills in:
 // lessons not yet translated, in lesson order, with exact English-source
 // counts (verified by lessonI18n.test.js). Counts are per lesson, per
 // language: fr and es each need this much work.

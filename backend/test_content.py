@@ -412,6 +412,24 @@ def test_translated_cissp_lesson_serves_french_and_spanish():
     assert r.json()["content"]["overview"][0].startswith("Los escenarios del dominio 8")
 
 
+def test_translated_intro_and_network_lessons_serve_fr_es():
+    # Introduction to IT (6/6) and Networking (9/9) complete fr/es.
+    # net-osi is free in every language; it-hardware is premium/API-only.
+    r = client.get("/api/content/lesson/net-osi?lang=fr")
+    assert r.status_code == 200
+    assert r.json()["lang"] == "fr"
+    assert r.json()["content"]["overview"][0].startswith("Chaque conversation réseau")
+    assert client.get("/api/content/lesson/it-hardware?lang=es").status_code == 401
+    cookies, _ = _subscriber()
+    r = client.get("/api/content/lesson/it-hardware?lang=es", cookies=cookies)
+    assert r.status_code == 200
+    assert r.json()["lang"] == "es"
+    assert r.json()["content"]["overview"][0].startswith("Una computadora es un equipo")
+    r = client.get("/api/content/lesson/net-switch-route?lang=fr", cookies=cookies)
+    assert r.json()["lang"] == "fr"
+    assert r.json()["content"]["overview"][0].startswith("Les commutateurs déplacent")
+
+
 def test_unknown_language_falls_back_to_english_and_says_so():
     # Unknown language values serve English, never an error.
     r = client.get("/api/content/lesson/sec-concepts?lang=de")

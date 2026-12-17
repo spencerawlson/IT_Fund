@@ -429,3 +429,37 @@ France French (fr-FR, `vous`); Spanish is neutral (`tú`).
   linux 9, python 5); validator messages last. Untranslated content
   keeps serving English and reporting it (`lang: "en"`, per-lab
   `translated: false`).
+## Phase 2 — lessons: Introduction to IT + Networking complete (2026-12-17)
+
+Next tracks after Security+/CISSP, in path order (IT Foundations, then
+Networking; `LESSON_I18N_QUEUE` was empty). Introduction to IT is fully
+translated fr-FR + es (6/6: `it-what-is-it` … `it-files-cli`, all
+premium/API-only) and Networking is fully translated fr-FR + es (9/9:
+`net-osi` … `net-switch-route`; `net-osi` is a free lesson, so its
+translated body joins the public bundle like `sec-concepts`, the other
+eight are premium/API-only). Translated-lesson census: 43 per language
+(9 Security+ + 19 CISSP + 6 Intro IT + 9 Networking);
+`LESSON_I18N_QUEUE` stays empty, pinned by test.
+
+- Authoring: `src/data/catalog/lessons/i18n/intro-it.<lang>.js` and
+  `network.<lang>.js`, registered in `lessonContentI18n.js`, structure
+  strictly parallel to English — including LayerStack rows (OSI layer
+  names and the bottom-up mnemonic localized: FR « Pour Le Réseau, Tout
+  Se Passe Automatiquement », ES « Física Enlaza Redes, Transporta
+  Sesiones, Presenta Aplicaciones », matching the free-deck cards),
+  architecture captions/diagram labels, examples and cheat sheets.
+  Typed commands, code, hostnames and acronyms stay English;
+  illustrative record labels are translated.
+- Exporter regenerated `backend/data/content.json` (full bodies under
+  `lessonsI18n`, slides derived) and `src/data/content-public.js`
+  (free bodies `net-osi` + `sec-concepts`, translated excerpts for all
+  43). Premium Intro IT/Networking bodies never enter the public
+  bundle (canary assertions extended in `scripts/export-content.test.js`).
+- Serving is unchanged: `GET /content/lesson/{id}?lang=fr|es` behind
+  the same entitlement gate, language actually served always reported.
+  Deploy: FedServ pull + restart `itfund-backend` for the premium
+  bodies in `content.json`; the frontend (free `net-osi` body +
+  excerpts) ships via Vercel.
+- Not yet: lesson titles/summaries in the catalogue, Cypher notes,
+  lesson videos for these tracks, remaining tracks' lessons (Linux &
+  Systems Administration is the next path), remaining decks/labs.
