@@ -125,6 +125,27 @@ second rendering in a lesson.
 | search | rechercher | buscar | |
 | download / upload | télécharger / téléverser | descargar / subir | FR `téléverser` is fr-FR-correct; `uploader` never in UI |
 
+## CISSP terminology (added with cissp-d1b..cissp-d5, 2026-12-17)
+
+| English | Français (fr-FR) | Español (es) | Note |
+| --- | --- | --- | --- |
+| business continuity / disaster recovery | continuité d'activité / reprise après sinistre | continuidad del negocio / recuperación ante desastres | BCP / DRP stay |
+| maximum tolerable downtime | temps d'arrêt maximal tolérable | tiempo máximo de inactividad tolerable | MTD stays |
+| data owner / steward / custodian | propriétaire / intendant / dépositaire des données | propietario / administrador (steward) / custodio de los datos | owner decides, steward oversees, custodian operates |
+| sanitisation (media) | assainissement (des supports) | sanitización (de medios) | NIST SP 800-88 levels Clear/Purge/Destroy stay English |
+| data remanence | rémanence des données | remanencia de datos | |
+| pseudonymisation | pseudonymisation | seudonimización | GDPR: FR responsable du traitement / sous-traitant; ES responsable / encargado del tratamiento |
+| legal hold | obligation de conservation légale (legal hold) | retención legal (legal hold) | |
+| data loss prevention | prévention des pertes de données | prevención de pérdida de datos | DLP stays |
+| trusted computing base / reference monitor | base de calcul de confiance / moniteur de référence | base de computación confiable / monitor de referencia | TCB stays |
+| side-channel attack | attaque par canal auxiliaire | ataque de canal lateral | |
+| bastion / jump host | hôte bastion / hôte de rebond | host bastión / host de salto | |
+| blast radius | rayon d'impact | radio de impacto | |
+| false rejection / false acceptance | faux rejet / fausse acceptation | falso rechazo / falsa aceptación | Type I / Type II, CER stay |
+| just-in-time access | accès juste-à-temps | acceso justo a tiempo | JIT stays |
+| privilege creep / orphaned account | accumulation de privilèges / compte orphelin | acumulación de privilegios / cuenta huérfana | |
+| passkey | clé d'accès (passkey) | llave de acceso (passkey) | FIDO2 stays |
+
 ## Do-not-translate list
 
 These stay byte-identical in FR and ES. QA (`scripts/locale-qa.mjs`)

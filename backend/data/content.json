@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T16:36:22.347Z",
+  "generatedAt": "2026-12-17T17:06:32.113Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -99968,6 +99968,1341 @@
             }
           }
         ]
+      },
+      "cissp-d1b": {
+        "overview": [
+          "Cette plongée approfondie prolonge le domaine 1 dans les mécanismes de gouvernance que l'examen affectionne : ce que contiennent réellement les plans de continuité d'activité et de reprise après sinistre, comment la reprise est testée, comment les mesures de sécurité sont classées, comment les politiques s'articulent et comment les personnes elles-mêmes sont contrôlées.",
+          "Cette leçon couvre le contenu des plans BCP et DRP, l'analyse d'impact sur l'activité (business impact analysis, BIA), le RTO et le RPO, les types de tests de reprise, du contrôle de liste au test en parallèle, les types et catégories de mesures, la hiérarchie de la politique aux lignes directrices et les mesures de sécurité relatives au personnel."
+        ],
+        "learn": [
+          {
+            "heading": "Continuité : plans et analyse",
+            "body": [
+              "Le plan de continuité d'activité (business continuity plan, BCP) maintient les fonctions critiques de l'entreprise pendant une perturbation ; le plan de reprise après sinistre (disaster recovery plan, DRP) restaure les systèmes informatiques. Le DRP est le sous-ensemble axé sur l'informatique de l'effort plus large de continuité, et le BCP appartient à l'entreprise, pas seulement à l'informatique.",
+              "Un BCP contient l'analyse d'impact sur l'activité, les stratégies de reprise, les procédures d'activation du plan, les rôles et responsabilités, les plans de communication et la maintenance du plan. Un DRP contient les procédures de reprise des systèmes, les objectifs de RTO et de RPO, les étapes de sauvegarde et de restauration et les détails du site de secours.",
+              "L'analyse d'impact sur l'activité identifie les fonctions critiques et leurs dépendances, le temps d'arrêt maximal tolérable (maximum tolerable downtime, MTD), les objectifs de RTO et de RPO ainsi que les impacts financiers et opérationnels d'une perturbation. La BIA détermine les priorités du BCP comme du DRP.",
+              "Le RTO indique la rapidité avec laquelle une fonction doit être restaurée ; le RPO indique la perte de données tolérable. Le RTO doit tenir dans le temps d'arrêt maximal tolérable, et le RPO détermine la fréquence des sauvegardes."
+            ]
+          },
+          {
+            "heading": "Tester la reprise",
+            "body": [
+              "Du moins perturbant au plus perturbant : le contrôle de liste ou relecture, l'exercice structuré (tabletop) où l'équipe parcourt le plan étape par étape, la simulation où l'équipe s'entraîne dans un scénario fictif, le test en parallèle où les systèmes de reprise fonctionnent à côté de la production, et l'interruption complète où la production bascule réellement.",
+              "Les exercices structurés sont peu coûteux et fondés sur la discussion, parfaits pour repérer les lacunes du plan. Les simulations ajoutent du réalisme sans toucher à la production. Les tests en parallèle valident le plan de près, mais exigent une capacité en double. L'interruption complète est la plus réaliste et la plus risquée ; on la pratique donc rarement et avec prudence."
+            ]
+          },
+          {
+            "heading": "Mesures de sécurité : types et catégories",
+            "body": [
+              "Les types de mesures décrivent leur intention : les mesures préventives empêchent les incidents (règles de pare-feu), les mesures détectives les repèrent en cours (IDS), les mesures correctives restaurent après coup (sauvegardes), les mesures dissuasives découragent l'attaquant (panneaux d'avertissement, politiques), les mesures de reprise restaurent les opérations (basculement) et les mesures compensatoires se substituent à la mesure principale quand celle-ci n'est pas réalisable.",
+              "Les catégories de mesures décrivent où elles vivent : administratives (politiques, formation, procédures), techniques (pare-feu, chiffrement, authentification appliquée par les systèmes) et physiques (agents de sécurité, serrures, caméras). Une même mesure possède à la fois un type et une catégorie.",
+              "Politiques, normes, procédures et lignes directrices forment une hiérarchie. La politique énonce une intention générale obligatoire et requiert l'approbation de la direction générale ; les normes donnent des précisions obligatoires ; les procédures sont des instructions étape par étape ; les lignes directrices sont recommandées, pas obligatoires."
+            ]
+          },
+          {
+            "heading": "Sécurité du personnel",
+            "body": [
+              "Les personnes sont à la fois un atout et un risque. La séparation des tâches répartit les tâches critiques pour que la fraude exige une collusion. Les congés obligatoires forcent quelqu'un d'autre à exercer les fonctions d'une personne, ce qui peut révéler une fraude ou des irrégularités. La rotation des postes réduit à la fois les occasions de fraude et les points de connaissance uniques.",
+              "Ces mesures fonctionnent en ensemble : la séparation des tâches empêche la fraude unilatérale, les congés obligatoires détectent la fraude en cours et la rotation des postes limite le temps pendant lequel une personne occupe un poste sensible sans être observée."
+            ]
+          },
+          {
+            "heading": "Sites de secours et évaluation des mesures",
+            "body": [
+              "Les sites de reprise arbitrent entre coût et rapidité. Un site chaud (hot site) est prêt à prendre le relais immédiatement, avec des données et des systèmes en direct ; un site tiède (warm site) dispose du matériel et de la connectivité, mais les données doivent y être restaurées ; un site froid (cold site) n'est qu'un espace vide avec de l'électricité. Les accords de réciprocité, où deux organisations hébergent mutuellement leur reprise, sont peu coûteux mais fragiles : le partenaire peut être touché par le même sinistre. Le choix découle des chiffres de la BIA, pas seulement du budget.",
+              "Le temps d'arrêt maximal tolérable est le budget de reprise tout entier : il égale l'objectif de temps de reprise (RTO) plus le temps de reprise du travail, le temps nécessaire après le retour des systèmes avant que les personnes puissent réellement retravailler. Les mesures elles-mêmes doivent être évaluées, pas seulement installées : vérifiez qu'une mesure est bien conçue et qu'elle fonctionne efficacement dans la durée, car une mesure qui existe sur le papier et échoue en pratique est pire qu'aucune mesure — elle crée une fausse confiance."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "De la BIA aux objectifs de reprise",
+            "code": "Fonction         MTD      RTO      RPO      Stratégie\n---------------  -------  -------  -------  ------------------------------\nPrise de commande 8 h     4 h      15 min   Site tiède + envoi des journaux\nPaie             5 jours  2 jours  24 h     Restauration de la sauvegarde nocturne\nWiki intranet    14 jours 7 jours  1 semaine Reconstruction de la sauvegarde hebdomadaire",
+            "explanation": "La BIA fixe le MTD ; le RTO doit tenir à l'intérieur et le RPO détermine la fréquence des sauvegardes. La stratégie (et son coût) découle de ces chiffres, et non l'inverse."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "BCP ou DRP",
+            "Les fonctions de l'entreprise continuent / les systèmes informatiques sont restaurés"
+          ],
+          [
+            "Contenu du BCP",
+            "BIA, stratégies, activation, rôles, communications, maintenance"
+          ],
+          [
+            "Contenu du DRP",
+            "Procédures de reprise, RTO/RPO, sauvegardes, site de secours"
+          ],
+          [
+            "La BIA identifie",
+            "Fonctions critiques, dépendances, MTD, RTO/RPO, impacts"
+          ],
+          [
+            "RTO / RPO",
+            "Rapidité de restauration / perte de données acceptable"
+          ],
+          [
+            "Ordre des tests",
+            "Liste de contrôle, exercice structuré, simulation, parallèle, interruption complète"
+          ],
+          [
+            "Types de mesures",
+            "Préventives, détectives, correctives, dissuasives, de reprise, compensatoires"
+          ],
+          [
+            "Catégories de mesures",
+            "Administratives, techniques, physiques"
+          ],
+          [
+            "Hiérarchie",
+            "Politique (intention) > norme (précisions) > procédure (étapes) > lignes directrices (recommandé)"
+          ],
+          [
+            "Congés obligatoires",
+            "Mesure détective contre la fraude"
+          ],
+          [
+            "Rotation des postes",
+            "Moins d'occasions de fraude, aucun point de connaissance unique"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-34, Contingency Planning Guide",
+            "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/final"
+          },
+          {
+            "title": "NIST SP 800-53, Security and Privacy Controls",
+            "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+          },
+          {
+            "title": "NIST Cybersecurity Framework",
+            "url": "https://www.nist.gov/cyberframework"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Cette plongée approfondie prolonge le domaine 1 dans les mécanismes de gouvernance que l'examen affectionne : ce que contiennent réellement les plans de continuité d'activité et de reprise après sinistre, comment la reprise est testée, comment les mesures de sécurité sont classées, comment les politiques s'articulent et comment les personnes elles-mêmes sont contrôlées.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Continuité : plans et analyse",
+            "caption": "Le plan de continuité d'activité (business continuity plan, BCP) maintient les fonctions critiques de l'entreprise pendant une perturbation ; le plan de reprise après sinistre (disaster recovery plan, DRP) restaure les systèmes informatiques. Le DRP est le sous-ensemble axé sur l'informatique de l'effort plus large de continuité, et le BCP appartient à l'entreprise, pas seulement à l'informatique.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "BCP ou DRP",
+                "Contenu du BCP",
+                "Contenu du DRP"
+              ],
+              "items": [
+                {
+                  "term": "BCP ou DRP",
+                  "def": "Les fonctions de l'entreprise continuent / les systèmes informatiques sont restaurés"
+                },
+                {
+                  "term": "Contenu du BCP",
+                  "def": "BIA, stratégies, activation, rôles, communications, maintenance"
+                },
+                {
+                  "term": "Contenu du DRP",
+                  "def": "Procédures de reprise, RTO/RPO, sauvegardes, site de secours"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Tester la reprise",
+            "caption": "Du moins perturbant au plus perturbant : le contrôle de liste ou relecture, l'exercice structuré (tabletop) où l'équipe parcourt le plan étape par étape, la simulation où l'équipe s'entraîne dans un scénario fictif, le test en parallèle où les systèmes de reprise fonctionnent à côté de la production, et l'interruption complète où la production bascule réellement.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Mesures de sécurité : types et catégories",
+            "caption": "Les types de mesures décrivent leur intention : les mesures préventives empêchent les incidents (règles de pare-feu), les mesures détectives les repèrent en cours (IDS), les mesures correctives restaurent après coup (sauvegardes), les mesures dissuasives découragent l'attaquant (panneaux d'avertissement, politiques), les mesures de reprise restaurent les opérations (basculement) et les mesures compensatoires se substituent à la mesure principale quand celle-ci n'est pas réalisable.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Types de mesures",
+                "Catégories de mesures",
+                "Hiérarchie"
+              ],
+              "items": [
+                {
+                  "term": "Types de mesures",
+                  "def": "Préventives, détectives, correctives, dissuasives, de reprise, compensatoires"
+                },
+                {
+                  "term": "Catégories de mesures",
+                  "def": "Administratives, techniques, physiques"
+                },
+                {
+                  "term": "Hiérarchie",
+                  "def": "Politique (intention) > norme (précisions) > procédure (étapes) > lignes directrices (recommandé)"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Sécurité du personnel",
+            "caption": "Les personnes sont à la fois un atout et un risque. La séparation des tâches répartit les tâches critiques pour que la fraude exige une collusion. Les congés obligatoires forcent quelqu'un d'autre à exercer les fonctions d'une personne, ce qui peut révéler une fraude ou des irrégularités. La rotation des postes réduit à la fois les occasions de fraude et les points de connaissance uniques.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Congés obligatoires",
+                "Rotation des postes"
+              ],
+              "items": [
+                {
+                  "term": "Congés obligatoires",
+                  "def": "Mesure détective contre la fraude"
+                },
+                {
+                  "term": "Rotation des postes",
+                  "def": "Moins d'occasions de fraude, aucun point de connaissance unique"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d2": {
+        "overview": [
+          "Le domaine 2 (10 %) consiste à savoir quelles informations vous détenez, qui en est responsable, comment elles sont classées, combien de temps vous les conservez et comment vous les détruisez. Cela semble administratif, mais des données jamais inventoriées ou jamais détruites sont à l'origine de nombreuses violations.",
+          "Cette leçon couvre l'inventaire des actifs, la classification et les rôles, la rémanence des données et l'assainissement des supports, la conservation, les rôles du RGPD et la pseudonymisation, la définition du périmètre et l'adaptation des référentiels de base, ainsi que la gestion des droits numériques (DRM)."
+        ],
+        "learn": [
+          {
+            "heading": "Le connaître, le posséder, le classer",
+            "body": [
+              "La première étape de la sécurité des actifs consiste à identifier et inventorier les actifs : vous ne pouvez pas protéger ce dont vous ignorez l'existence.",
+              "Le propriétaire des données les classe et en porte la responsabilité ultime ; les dépositaires (custodians) mettent en œuvre les protections que le propriétaire prescrit. La classification du gouvernement américain, du niveau le plus élevé : Top Secret, Secret, Confidential, puis Unclassified. Les schémas commerciaux utilisent des niveaux comme confidentiel ou propriétaire, privé, sensible et public.",
+              "Une politique de conservation ne garde les données que le temps nécessaire sur le plan légal et opérationnel. La surconservation accroît l'impact d'une violation et le coût de la découverte électronique (e-discovery)."
+            ]
+          },
+          {
+            "heading": "Assainissement des supports",
+            "body": [
+              "La rémanence des données est le résidu laissé sur un support après la suppression, et c'est pourquoi l'assainissement compte. La norme NIST SP 800-88 définit trois niveaux : Clear (écrasement, adapté à une réutilisation à l'intérieur de l'organisation), Purge (techniques plus fortes qui déjouent la récupération en laboratoire, adapté à une réutilisation à l'extérieur) et Destroy (destruction physique).",
+              "La démagnétisation ne fonctionne pas sur les SSD, car ils ne sont pas magnétiques. Utilisez l'effacement cryptographique, la commande d'effacement sécurisé du fabricant ou la destruction physique."
+            ]
+          },
+          {
+            "heading": "Rôles et techniques de protection des données personnelles",
+            "body": [
+              "Dans le RGPD, le responsable du traitement détermine les finalités et les moyens du traitement des données personnelles ; le sous-traitant agit pour le compte du responsable du traitement. Un fournisseur de cloud est généralement un sous-traitant.",
+              "La pseudonymisation remplace les identifiants de sorte que les données ne puissent plus être reliées à une personne sans des informations supplémentaires conservées séparément. Les données pseudonymisées restent des données personnelles au sens du RGPD ; les données véritablement anonymisées n'en sont plus."
+            ]
+          },
+          {
+            "heading": "Référentiels de base et DRM",
+            "body": [
+              "La définition du périmètre (scoping) sélectionne, dans un référentiel de base standard comme le NIST SP 800-53, les mesures pertinentes pour un système ; l'adaptation (tailoring) les ajuste ensuite à l'environnement. La gestion des droits numériques (digital rights management, DRM) protège la façon dont le contenu est utilisé après sa diffusion, en contrôlant la copie, l'impression et le transfert."
+            ]
+          },
+          {
+            "heading": "Manipulation, étiquetage et états des données",
+            "body": [
+              "La classification n'est utile que si elle détermine la manipulation. L'étiquetage et le marquage rendent la classe visible sur les documents, les supports et les écrans, et les règles de manipulation suivent : les données restreintes sont chiffrées, soumises à un contrôle d'accès et jamais envoyées par e-mail hors de l'organisation ; les données internes restent à l'intérieur ; les données publiques ont surtout besoin d'intégrité, pour que personne ne puisse les modifier à l'insu de tous. Les règles doivent être écrites, enseignées et appliquées — un schéma de classification que personne ne suit n'est que de la décoration.",
+              "La protection change selon l'état des données. Les données au repos sont protégées par le chiffrement et le contrôle d'accès ; les données en transit, par TLS et les VPN ; les données en cours d'utilisation sont les plus difficiles, car elles doivent être déchiffrées pour être traitées — d'où l'importance du contrôle d'accès, des protections mémoire et de l'exécution de confiance. La tokenisation remplace les valeurs sensibles par des jetons conservés dans un coffre, de sorte qu'une base de données volée ne livre rien d'utilisable ; le masquage cache une partie d'une valeur, par exemple en n'affichant que les quatre derniers chiffres d'un numéro de carte, pour l'affichage et les tests."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Tableau de classification et de manipulation des données",
+            "code": "Classe        Exemple               Stockage          Transmission      Élimination\n------------  --------------------  ----------------  ----------------  -----------------\nRestreint     Données de carte, santé Chiffré, MFA    TLS + blocage DLP Purge ou destruction\nConfidentiel  Contrats, salaires    Chiffré           TLS               Purge\nInterne       Politiques, organigramme Contrôle d'accès Tout canal interne Clear\nPublic        Site marketing        Tout              Tout              Aucune",
+            "explanation": "Le propriétaire des données attribue la classe ; le dépositaire applique les règles de manipulation. Une classification sans règles de manipulation ne change rien."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Première étape",
+            "Identifier et inventorier les actifs"
+          ],
+          [
+            "Propriétaire ou dépositaire",
+            "Classe et porte la responsabilité / met en œuvre"
+          ],
+          [
+            "Classification américaine",
+            "Top Secret > Secret > Confidential > Unclassified"
+          ],
+          [
+            "Rémanence des données",
+            "Données résiduelles après suppression"
+          ],
+          [
+            "NIST 800-88",
+            "Clear, Purge, Destroy"
+          ],
+          [
+            "SSD",
+            "Pas de démagnétisation : effacement cryptographique, effacement sécurisé, destruction"
+          ],
+          [
+            "Conservation",
+            "Uniquement le temps nécessaire"
+          ],
+          [
+            "Responsable ou sous-traitant",
+            "Décide de la finalité / agit pour le compte"
+          ],
+          [
+            "Pseudonymisé",
+            "Reste une donnée personnelle (anonymisé, non)"
+          ],
+          [
+            "Périmètre / adaptation",
+            "Sélectionner les mesures pertinentes / les ajuster"
+          ],
+          [
+            "DRM",
+            "Contrôle l'utilisation après diffusion"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-88, Media Sanitization",
+            "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final"
+          },
+          {
+            "title": "Texte intégral du RGPD",
+            "url": "https://gdpr-info.eu/"
+          },
+          {
+            "title": "Aperçu du droit européen de la protection des données",
+            "url": "https://commission.europa.eu/law/law-topic/data-protection_en"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Le domaine 2 (10 %) consiste à savoir quelles informations vous détenez, qui en est responsable, comment elles sont classées, combien de temps vous les conservez et comment vous les détruisez. Cela semble administratif, mais des données jamais inventoriées ou jamais détruites sont à l'origine de nombreuses violations.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Le connaître, le posséder, le classer",
+            "caption": "La première étape de la sécurité des actifs consiste à identifier et inventorier les actifs : vous ne pouvez pas protéger ce dont vous ignorez l'existence.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Première étape",
+                "Propriétaire ou dépositaire",
+                "Classification américaine"
+              ],
+              "items": [
+                {
+                  "term": "Première étape",
+                  "def": "Identifier et inventorier les actifs"
+                },
+                {
+                  "term": "Propriétaire ou dépositaire",
+                  "def": "Classe et porte la responsabilité / met en œuvre"
+                },
+                {
+                  "term": "Classification américaine",
+                  "def": "Top Secret > Secret > Confidential > Unclassified"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Assainissement des supports",
+            "caption": "La rémanence des données est le résidu laissé sur un support après la suppression, et c'est pourquoi l'assainissement compte. La norme NIST SP 800-88 définit trois niveaux : Clear (écrasement, adapté à une réutilisation à l'intérieur de l'organisation), Purge (techniques plus fortes qui déjouent la récupération en laboratoire, adapté à une réutilisation à l'extérieur) et Destroy (destruction physique).",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Rémanence des données",
+                "NIST 800-88",
+                "SSD"
+              ],
+              "items": [
+                {
+                  "term": "Rémanence des données",
+                  "def": "Données résiduelles après suppression"
+                },
+                {
+                  "term": "NIST 800-88",
+                  "def": "Clear, Purge, Destroy"
+                },
+                {
+                  "term": "SSD",
+                  "def": "Pas de démagnétisation : effacement cryptographique, effacement sécurisé, destruction"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Rôles et techniques de protection des données personnelles",
+            "caption": "Dans le RGPD, le responsable du traitement détermine les finalités et les moyens du traitement des données personnelles ; le sous-traitant agit pour le compte du responsable du traitement. Un fournisseur de cloud est généralement un sous-traitant.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Responsable ou sous-traitant",
+                "Pseudonymisé"
+              ],
+              "items": [
+                {
+                  "term": "Responsable ou sous-traitant",
+                  "def": "Décide de la finalité / agit pour le compte"
+                },
+                {
+                  "term": "Pseudonymisé",
+                  "def": "Reste une donnée personnelle (anonymisé, non)"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Référentiels de base et DRM",
+            "caption": "La définition du périmètre (scoping) sélectionne, dans un référentiel de base standard comme le NIST SP 800-53, les mesures pertinentes pour un système ; l'adaptation (tailoring) les ajuste ensuite à l'environnement. La gestion des droits numériques (digital rights management, DRM) protège la façon dont le contenu est utilisé après sa diffusion, en contrôlant la copie, l'impression et le transfert.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Périmètre / adaptation",
+                "DRM"
+              ],
+              "items": [
+                {
+                  "term": "Périmètre / adaptation",
+                  "def": "Sélectionner les mesures pertinentes / les ajuster"
+                },
+                {
+                  "term": "DRM",
+                  "def": "Contrôle l'utilisation après diffusion"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d2b": {
+        "overview": [
+          "Cette plongée approfondie prolonge le domaine 2 au-delà de la classification et de l'assainissement, sur toute la vie des données : les phases du cycle de vie que la protection doit suivre, les rôles qui gouvernent les données, la durée de conservation et le moment où la destruction doit s'arrêter, le fonctionnement de la prévention des pertes de données sur le réseau, le poste et le cloud, et les mesures qui protègent les données dans les environnements cloud.",
+          "Cette leçon couvre les six phases du cycle de vie des données, propriétaire, intendant (steward) et dépositaire, les durées de conservation et les obligations de conservation légale (legal holds), la DLP réseau, poste et cloud, la souveraineté et la résidence des données, ainsi que les mesures de protection des données dans le cloud."
+        ],
+        "learn": [
+          {
+            "heading": "Le cycle de vie des données et ses rôles",
+            "body": [
+              "La protection doit suivre les données à chaque phase de leur cycle de vie : la plupart des violations exploitent les phases de partage et d'archivage, pas la base de données elle-même.",
+              {
+                "stack": {
+                  "title": "Le cycle de vie des données",
+                  "items": [
+                    {
+                      "badge": "1",
+                      "name": "Créer (Create)",
+                      "does": "Les données sont générées ou capturées. Classez-les dès ici."
+                    },
+                    {
+                      "badge": "2",
+                      "name": "Stocker (Store)",
+                      "does": "Elles sont versées au stockage. Chiffrez-les et contrôlez l'accès."
+                    },
+                    {
+                      "badge": "3",
+                      "name": "Utiliser (Use)",
+                      "does": "Elles sont consultées ou traitées. Appliquez le moindre privilège et journalisez les accès."
+                    },
+                    {
+                      "badge": "4",
+                      "name": "Partager (Share)",
+                      "does": "Elles sont mises à la disposition d'autres personnes. Appliquez la DLP et un transfert sécurisé."
+                    },
+                    {
+                      "badge": "5",
+                      "name": "Archiver (Archive)",
+                      "does": "Elles passent en stockage à long terme. Suivez les règles de conservation."
+                    },
+                    {
+                      "badge": "6",
+                      "name": "Détruire (Destroy)",
+                      "does": "Elles sont supprimées définitivement. Assainissez ou détruisez les clés (crypto-shredding)."
+                    }
+                  ]
+                }
+              },
+              "Le propriétaire des données en porte la responsabilité ultime et les classe. L'intendant des données (data steward) gère au quotidien leur qualité et leur manipulation selon la politique du propriétaire. Le dépositaire (custodian) entretient les systèmes qui stockent et traitent les données. Le propriétaire décide, l'intendant supervise la manipulation, le dépositaire exploite.",
+              "Les exigences de manipulation augmentent avec la classification : les classifications élevées exigent marquage, chiffrement et contrôle d'accès strict, tandis que les données publiques ont surtout besoin d'intégrité. Les règles doivent être écrites, enseignées et appliquées, sinon elles n'existent pas."
+            ]
+          },
+          {
+            "heading": "Conservation et obligations de conservation légale",
+            "body": [
+              "Une durée de conservation est fixée par les exigences légales et réglementaires ainsi que par le besoin de l'entreprise, en retenant la plus longue des deux, et sa justification doit être documentée. La surconservation gonfle l'impact des violations et les coûts de découverte électronique ; la sous-conservation expose à la non-conformité.",
+              "Une obligation de conservation légale (legal hold, ou litigation hold) suspend la destruction normale afin de préserver les données pertinentes pour un litige. Détruire des données sous le coup d'une telle obligation peut être qualifié de destruction de preuves (spoliation). Les obligations et les calendriers de conservation s'étendent aux sauvegardes et aux archives, pas seulement aux données en production."
+            ]
+          },
+          {
+            "heading": "Prévention des pertes de données",
+            "body": [
+              "La DLP réseau inspecte les données en mouvement aux points de sortie, comme les e-mails, les téléversements web et les transferts de fichiers. La DLP sur le poste contrôle les clés USB, l'impression, le presse-papiers et le stockage local des appareils, fermant la voie d'exfiltration par support amovible (« sneakernet »). La DLP cloud, souvent fournie par un CASB, analyse les téléversements, les liens de partage et les applications collaboratives SaaS.",
+              "En cas de violation de politique, la DLP peut bloquer, mettre en quarantaine, chiffrer ou alerter. Les nouveaux déploiements devraient commencer en mode surveillance et alerte avant d'imposer des blocages, afin de ne pas casser les flux de travail légitimes dès le premier jour."
+            ]
+          },
+          {
+            "heading": "Les données dans le cloud",
+            "body": [
+              "C'est le client, et non le fournisseur, qui possède les données d'une application SaaS ; les contrats devraient énoncer explicitement la propriété, la restitution et la suppression. En IaaS, le client possède les données et les couches du système d'exploitation, tandis que le fournisseur possède l'hyperviseur et tout ce qui est en dessous ; les clés gérées par le client (BYOK), le chiffrement du stockage et les points de terminaison privés sont donc des mesures que le client doit appliquer lui-même.",
+              "La souveraineté des données signifie que les données sont soumises aux lois du pays où elles sont stockées ou traitées, ce qui détermine le choix de la région cloud pour les données réglementées. La résidence des données ne concerne que le lieu de stockage ; on peut respecter la résidence et échouer sur la souveraineté.",
+              "Les outils de découverte et de classification des données analysent automatiquement les magasins de données pour trouver et étiqueter les données sensibles, comme les données personnelles ou les numéros de carte. Vous ne pouvez pas appliquer de règles de manipulation à des données que vous n'avez pas trouvées ; c'est pourquoi la découverte précède l'application."
+            ]
+          },
+          {
+            "heading": "Minimisation et droits de la personne concernée",
+            "body": [
+              "Ne collectez que les données dont vous avez besoin, ne les gardez que le temps nécessaire et n'y donnez accès qu'à ceux qui en ont besoin. La minimisation des données est à la fois un principe de protection de la vie privée et une mesure de sécurité : des données jamais collectées ne peuvent pas fuiter, et des données supprimées à temps ne peuvent pas être volées. Chaque champ, chaque copie et chaque année de conservation supplémentaires sont un risque porté sans bénéfice.",
+              "Le droit de la protection des données donne aux personnes des droits sur leurs données, et l'examen attend que vous en connaissiez la forme. Dans le RGPD, une personne concernée peut demander l'accès à ses données, la rectification des erreurs, l'effacement et la portabilité vers un autre fournisseur. L'effacement doit atteindre les sauvegardes et les archives dans la mesure du possible — « nous avons supprimé l'enregistrement en production » n'est pas une réponse complète quand les mêmes données se trouvent dans la sauvegarde du mois dernier. Quand une demande arrive, la première étape consiste à vérifier l'identité du demandeur avant de divulguer quoi que ce soit."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Assainir les supports selon le NIST SP 800-88",
+            "code": "Support                    Quitte l'organisation ?  Méthode\n-------------------------  -----------------------  --------------------------------\nDisque dur, réutilisé en interne  Non               Clear  (écrasement unique)\nDisque dur, vendu à un recycleur  Oui               Purge  (ATA Secure Erase) ou destruction\nSSD, toute réutilisation          L'un ou l'autre   Purge  (effacement cryptographique / commande sanitize)\nSSD, fin de vie                   Oui               Destroy (déchiquetage), avec certificat",
+            "explanation": "La méthode dépend de la destination du support et de la classification des données. La démagnétisation ne fait rien aux SSD."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Cycle de vie",
+            "Créer, stocker, utiliser, partager, archiver, détruire"
+          ],
+          [
+            "Propriétaire / intendant / dépositaire",
+            "Responsabilité ultime, classe / gère la manipulation / entretient les systèmes"
+          ],
+          [
+            "Manipulation",
+            "Augmente avec la classification ; doit être écrite et appliquée"
+          ],
+          [
+            "Durée de conservation",
+            "Exigence légale et besoin de l'entreprise, la plus longue des deux"
+          ],
+          [
+            "Conservation légale",
+            "Suspend la destruction pour un litige ; couvre les sauvegardes"
+          ],
+          [
+            "DLP réseau",
+            "Données en mouvement aux points de sortie"
+          ],
+          [
+            "DLP poste",
+            "USB, impression, presse-papiers, stockage local"
+          ],
+          [
+            "DLP cloud",
+            "CASB analysant téléversements et partages"
+          ],
+          [
+            "Actions DLP",
+            "Bloquer, mettre en quarantaine, chiffrer, alerter"
+          ],
+          [
+            "Propriété en SaaS",
+            "Le client possède les données"
+          ],
+          [
+            "Souveraineté / résidence",
+            "Quelles lois s'appliquent / où les données sont stockées"
+          ],
+          [
+            "Mesures IaaS",
+            "BYOK, chiffrement du stockage, points de terminaison privés"
+          ],
+          [
+            "Découverte d'abord",
+            "Trouver et étiqueter avant d'appliquer les règles"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "Microsoft Purview, prévention des pertes de données",
+            "url": "https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp"
+          },
+          {
+            "title": "NIST SP 800-60, Mapping Information Types to Security Categories",
+            "url": "https://csrc.nist.gov/pubs/sp/800/60/v1/r1/final"
+          },
+          {
+            "title": "Normes PCI DSS",
+            "url": "https://www.pcisecuritystandards.org/standards/pci-dss/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Cette plongée approfondie prolonge le domaine 2 au-delà de la classification et de l'assainissement, sur toute la vie des données : les phases du cycle de vie que la protection doit suivre, les rôles qui gouvernent les données, la durée de conservation et le moment où la destruction doit s'arrêter, le fonctionnement de la prévention des pertes de données sur le réseau, le poste et le cloud, et les mesures qui protègent les données dans les environnements cloud.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Le cycle de vie des données et ses rôles",
+            "caption": "La protection doit suivre les données à chaque phase de leur cycle de vie : la plupart des violations exploitent les phases de partage et d'archivage, pas la base de données elle-même.",
+            "diagram": {
+              "template": "layers",
+              "labels": [
+                "Créer (Create)",
+                "Stocker (Store)",
+                "Utiliser (Use)",
+                "Partager (Share)",
+                "Archiver (Archive)",
+                "Détruire (Destroy)"
+              ]
+            }
+          },
+          {
+            "title": "Conservation et obligations de conservation légale",
+            "caption": "Une durée de conservation est fixée par les exigences légales et réglementaires ainsi que par le besoin de l'entreprise, en retenant la plus longue des deux, et sa justification doit être documentée. La surconservation gonfle l'impact des violations et les coûts de découverte électronique ; la sous-conservation expose à la non-conformité.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Durée de conservation",
+                "Conservation légale",
+                "Découverte d'abord"
+              ],
+              "items": [
+                {
+                  "term": "Durée de conservation",
+                  "def": "Exigence légale et besoin de l'entreprise, la plus longue des deux"
+                },
+                {
+                  "term": "Conservation légale",
+                  "def": "Suspend la destruction pour un litige ; couvre les sauvegardes"
+                },
+                {
+                  "term": "Découverte d'abord",
+                  "def": "Trouver et étiqueter avant d'appliquer les règles"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Prévention des pertes de données",
+            "caption": "La DLP réseau inspecte les données en mouvement aux points de sortie, comme les e-mails, les téléversements web et les transferts de fichiers. La DLP sur le poste contrôle les clés USB, l'impression, le presse-papiers et le stockage local des appareils, fermant la voie d'exfiltration par support amovible (« sneakernet »). La DLP cloud, souvent fournie par un CASB, analyse les téléversements, les liens de partage et les applications collaboratives SaaS.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "DLP réseau",
+                "DLP poste",
+                "DLP cloud"
+              ],
+              "items": [
+                {
+                  "term": "DLP réseau",
+                  "def": "Données en mouvement aux points de sortie"
+                },
+                {
+                  "term": "DLP poste",
+                  "def": "USB, impression, presse-papiers, stockage local"
+                },
+                {
+                  "term": "DLP cloud",
+                  "def": "CASB analysant téléversements et partages"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Les données dans le cloud",
+            "caption": "C'est le client, et non le fournisseur, qui possède les données d'une application SaaS ; les contrats devraient énoncer explicitement la propriété, la restitution et la suppression. En IaaS, le client possède les données et les couches du système d'exploitation, tandis que le fournisseur possède l'hyperviseur et tout ce qui est en dessous ; les clés gérées par le client (BYOK), le chiffrement du stockage et les points de terminaison privés sont donc des mesures que le client doit appliquer lui-même.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Propriété en SaaS",
+                "Souveraineté / résidence",
+                "Mesures IaaS"
+              ],
+              "items": [
+                {
+                  "term": "Propriété en SaaS",
+                  "def": "Le client possède les données"
+                },
+                {
+                  "term": "Souveraineté / résidence",
+                  "def": "Quelles lois s'appliquent / où les données sont stockées"
+                },
+                {
+                  "term": "Mesures IaaS",
+                  "def": "BYOK, chiffrement du stockage, points de terminaison privés"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d3": {
+        "overview": [
+          "Le domaine 3 (13 %) couvre la façon dont les systèmes sécurisés sont conçus et construits, des modèles de sécurité formels aux racines de confiance matérielles, en passant par les choix de cryptographie et la protection physique des installations.",
+          "Cette leçon couvre les modèles de sécurité classiques, la base de calcul de confiance et le moniteur de référence, les TPM, les Critères communs, les principes de conception sécurisée, les attaques par canal auxiliaire, ECC contre RSA et la sécurité physique, y compris l'extinction d'incendie et le CPTED."
+        ],
+        "learn": [
+          {
+            "heading": "Modèles de sécurité",
+            "body": [
+              "Bell-LaPadula impose la confidentialité : pas de lecture vers le haut (no read up — vous ne pouvez pas lire au-dessus de votre habilitation) et pas d'écriture vers le bas (no write down — vous ne pouvez pas faire fuiter en écrivant à un niveau inférieur). Il modélise la classification militaire.",
+              "Biba impose l'intégrité et est l'inverse : pas de lecture vers le bas (ne faites pas confiance à des données moins fiables) et pas d'écriture vers le haut (ne contaminez pas des données plus dignes de confiance). Clark-Wilson impose l'intégrité par des transactions bien formées et la séparation des tâches : les utilisateurs n'atteignent les données qu'à travers des programmes, le triplet d'accès sujet, programme et objet.",
+              "Brewer-Nash, le modèle de la muraille de Chine (Chinese Wall), empêche les conflits d'intérêts : l'accès change dynamiquement selon ce à quoi vous avez déjà accédé, de sorte qu'un consultant qui a vu les données de la banque A ne peut pas ensuite voir celles de sa concurrente, la banque B."
+            ]
+          },
+          {
+            "heading": "Systèmes de confiance",
+            "body": [
+              "La base de calcul de confiance (trusted computing base, TCB) regroupe tout le matériel, le micrologiciel et les logiciels qui appliquent la politique de sécurité. Le moniteur de référence est le concept qui médiatise chaque accès ; il doit être inviolable, toujours invoqué et assez petit pour être vérifié.",
+              "Un TPM (Trusted Platform Module) fournit une racine de confiance matérielle pour les clés, le démarrage mesuré et l'attestation ; BitLocker l'utilise pour sceller les clés de chiffrement de disque. Les Critères communs (Common Criteria) sont le cadre international d'évaluation des produits de sécurité, avec des niveaux d'assurance EAL1 à EAL7 et des profils de protection définissant les exigences."
+            ]
+          },
+          {
+            "heading": "Principes de conception et attaques",
+            "body": [
+              "Les principes de conception sécurisée comprennent l'échec en sécurité (fail securely — revenir par défaut à un état sûr en cas de panne), les réglages par défaut sécurisés, le moindre privilège, la confiance zéro (zero trust) et la protection de la vie privée dès la conception (privacy by design).",
+              "Une attaque par canal auxiliaire extrait des secrets de la temporisation, de la consommation électrique ou des émissions, plutôt que de casser l'algorithme. Spectre et Meltdown ont exploité l'exécution spéculative des processeurs.",
+              "La cryptographie sur courbes elliptiques offre une force égale avec des clés beaucoup plus courtes que RSA : une clé ECC de 256 bits est à peu près aussi forte qu'une clé RSA de 3 072 bits."
+            ]
+          },
+          {
+            "heading": "Sécurité physique",
+            "body": [
+              "Pour les centres de données, on préfère l'extinction par agent propre (comme le FM-200) ou les gicleurs à préaction. Un système à préaction ne remplit ses tuyaux qu'après la détection, ce qui réduit les dégâts d'eau accidentels.",
+              "Le CPTED (Crime Prevention Through Environmental Design, prévention du crime par l'aménagement de l'environnement) utilise l'éclairage, les lignes de vue et l'aménagement paysager pour dissuader le crime avant même qu'une serrure ou un agent soit nécessaire."
+            ]
+          },
+          {
+            "heading": "Gestion des clés et racine de confiance matérielle",
+            "body": [
+              "La cryptographie échoue bien plus souvent dans la gestion des clés que dans les mathématiques. Le cycle de vie d'une clé comprend la génération, la distribution, le stockage, la rotation, la sauvegarde et la destruction : générez-la avec une source aléatoire appropriée et une longueur suffisante, distribuez-la sans l'exposer, stockez-la séparément des données qu'elle protège, faites-la tourner selon le calendrier et immédiatement en cas de compromission, et détruisez-la de façon sécurisée à sa retraite. Ne codez jamais une clé en dur dans le code source, et ne laissez jamais une seule personne détenir à la fois les données et leur clé.",
+              "Le matériel donne aux clés un foyer que le logiciel ne peut pas copier. Un module de sécurité matériel (hardware security module, HSM) est un matériel dédié qui génère et stocke les clés et effectue les opérations sans que la clé quitte jamais l'appareil ; un service de gestion de clés offre la même discipline comme service cloud géré. Les modules validés portent une validation FIPS 140-3, l'assurance que l'examen recherche. Le démarrage sécurisé et le démarrage mesuré étendent la même idée à la machine elle-même : chaque étape vérifie la suivante avant de lui passer le contrôle, et le TPM enregistre les mesures afin qu'un système modifié puisse être détecté et refusé."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Bell-LaPadula contre Biba",
+            "code": "Habilitation du sujet : SECRET\n\nBell-LaPadula (confidentialité)\n  lire  TOP SECRET   -> refusé   (pas de lecture vers le haut)\n  écrire CONFIDENTIAL -> refusé   (pas d'écriture vers le bas)\n\nBiba (intégrité), intégrité du sujet : MOYENNE\n  lire  BAS          -> refusé   (pas de lecture vers le bas)\n  écrire HAUT        -> refusé   (pas d'écriture vers le haut)",
+            "explanation": "Les deux modèles sont des images en miroir : Bell-LaPadula empêche les secrets de fuiter vers le bas ; Biba empêche les données non fiables de contaminer les données de confiance."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Bell-LaPadula",
+            "Confidentialité : pas de lecture vers le haut, pas d'écriture vers le bas"
+          ],
+          [
+            "Biba",
+            "Intégrité : pas de lecture vers le bas, pas d'écriture vers le haut"
+          ],
+          [
+            "Clark-Wilson",
+            "Transactions bien formées ; triplet d'accès"
+          ],
+          [
+            "Brewer-Nash",
+            "Muraille de Chine : conflits d'intérêts"
+          ],
+          [
+            "TCB / moniteur de référence",
+            "Tous les composants d'application / médiatise chaque accès"
+          ],
+          [
+            "TPM",
+            "Racine de confiance matérielle, démarrage mesuré"
+          ],
+          [
+            "Critères communs",
+            "EAL1 à 7, profils de protection"
+          ],
+          [
+            "Échec en sécurité",
+            "Revenir par défaut à un état sûr"
+          ],
+          [
+            "Canal auxiliaire",
+            "Temporisation, consommation, émissions (Spectre, Meltdown)"
+          ],
+          [
+            "ECC contre RSA",
+            "ECC 256 bits ≈ RSA 3 072 bits"
+          ],
+          [
+            "Incendie en centre de données",
+            "Agent propre (FM-200) ou préaction"
+          ],
+          [
+            "CPTED",
+            "L'aménagement de l'environnement dissuade le crime"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "Portail des Critères communs",
+            "url": "https://www.commoncriteriaportal.org/"
+          },
+          {
+            "title": "Résumé du Trusted Platform Module (TCG)",
+            "url": "https://trustedcomputinggroup.org/resource/trusted-platform-module-tpm-summary/"
+          },
+          {
+            "title": "FIPS 140-3, Cryptographic Module Validation",
+            "url": "https://csrc.nist.gov/pubs/fips/140-3/final"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Le domaine 3 (13 %) couvre la façon dont les systèmes sécurisés sont conçus et construits, des modèles de sécurité formels aux racines de confiance matérielles, en passant par les choix de cryptographie et la protection physique des installations.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Modèles de sécurité",
+            "caption": "Bell-LaPadula impose la confidentialité : pas de lecture vers le haut (no read up — vous ne pouvez pas lire au-dessus de votre habilitation) et pas d'écriture vers le bas (no write down — vous ne pouvez pas faire fuiter en écrivant à un niveau inférieur). Il modélise la classification militaire.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Bell-LaPadula",
+                "Biba",
+                "Clark-Wilson"
+              ],
+              "items": [
+                {
+                  "term": "Bell-LaPadula",
+                  "def": "Confidentialité : pas de lecture vers le haut, pas d'écriture vers le bas"
+                },
+                {
+                  "term": "Biba",
+                  "def": "Intégrité : pas de lecture vers le bas, pas d'écriture vers le haut"
+                },
+                {
+                  "term": "Clark-Wilson",
+                  "def": "Transactions bien formées ; triplet d'accès"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Systèmes de confiance",
+            "caption": "La base de calcul de confiance (trusted computing base, TCB) regroupe tout le matériel, le micrologiciel et les logiciels qui appliquent la politique de sécurité. Le moniteur de référence est le concept qui médiatise chaque accès ; il doit être inviolable, toujours invoqué et assez petit pour être vérifié.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "TCB / moniteur de référence",
+                "TPM",
+                "Critères communs"
+              ],
+              "items": [
+                {
+                  "term": "TCB / moniteur de référence",
+                  "def": "Tous les composants d'application / médiatise chaque accès"
+                },
+                {
+                  "term": "TPM",
+                  "def": "Racine de confiance matérielle, démarrage mesuré"
+                },
+                {
+                  "term": "Critères communs",
+                  "def": "EAL1 à 7, profils de protection"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Principes de conception et attaques",
+            "caption": "Les principes de conception sécurisée comprennent l'échec en sécurité (fail securely — revenir par défaut à un état sûr en cas de panne), les réglages par défaut sécurisés, le moindre privilège, la confiance zéro (zero trust) et la protection de la vie privée dès la conception (privacy by design).",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Échec en sécurité",
+                "Canal auxiliaire",
+                "ECC contre RSA"
+              ],
+              "items": [
+                {
+                  "term": "Échec en sécurité",
+                  "def": "Revenir par défaut à un état sûr"
+                },
+                {
+                  "term": "Canal auxiliaire",
+                  "def": "Temporisation, consommation, émissions (Spectre, Meltdown)"
+                },
+                {
+                  "term": "ECC contre RSA",
+                  "def": "ECC 256 bits ≈ RSA 3 072 bits"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Sécurité physique",
+            "caption": "Pour les centres de données, on préfère l'extinction par agent propre (comme le FM-200) ou les gicleurs à préaction. Un système à préaction ne remplit ses tuyaux qu'après la détection, ce qui réduit les dégâts d'eau accidentels.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Incendie en centre de données",
+                "CPTED"
+              ],
+              "items": [
+                {
+                  "term": "Incendie en centre de données",
+                  "def": "Agent propre (FM-200) ou préaction"
+                },
+                {
+                  "term": "CPTED",
+                  "def": "L'aménagement de l'environnement dissuade le crime"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d4": {
+        "overview": [
+          "Le domaine 4 (13 %) est l'architecture réseau sécurisée : protéger les données pendant qu'elles circulent, isoler ce qui ne devrait pas communiquer et donner aux utilisateurs accès à exactement ce dont ils ont besoin sans faire confiance au réseau lui-même.",
+          "Cette leçon couvre les modes et protocoles IPsec, TLS et DNSSEC, 802.1X avec EAP-TLS, la segmentation et la microsegmentation, le ZTNA, les hôtes bastions, les réseaux convergents, les CDN et le risque lié à l'IoT."
+        ],
+        "learn": [
+          {
+            "heading": "Protéger les données en transit",
+            "body": [
+              "IPsec fonctionne à la couche 3. AH (Authentication Header) ne fournit que l'intégrité et l'authentification ; ESP (Encapsulating Security Payload) ajoute la confidentialité, et c'est ce que la plupart des VPN utilisent. Le mode transport protège la charge utile entre deux hôtes ; le mode tunnel encapsule le paquet d'origine tout entier, ce qu'utilisent les VPN site à site. TLS se place habituellement entre les couches 4 et 6, selon le modèle.",
+              "DNSSEC signe les réponses DNS, fournissant intégrité et authenticité mais pas de confidentialité ; DNS over HTTPS (DoH) et DNS over TLS (DoT) ajoutent le chiffrement."
+            ]
+          },
+          {
+            "heading": "Contrôler l'accès au réseau",
+            "body": [
+              "EAP-TLS, la méthode 802.1X courante la plus forte, exige des certificats à la fois sur le client et sur le serveur. PEAP n'exige qu'un certificat serveur et protège un échange de mot de passe à l'intérieur d'un tunnel TLS.",
+              "L'accès réseau à confiance zéro (Zero Trust Network Access, ZTNA) remplace l'accès VPN large par un accès par application, conscient de l'identité : les utilisateurs atteignent des applications précises et n'arrivent jamais « sur le réseau ». Un hôte bastion ou hôte de rebond (jump host) est un point d'entrée unique, durci et surveillé, vers une zone sécurisée, de plus en plus remplacé par les courtiers ZTNA."
+            ]
+          },
+          {
+            "heading": "Limiter le rayon d'impact",
+            "body": [
+              "La segmentation du réseau limite surtout le rayon d'impact et les déplacements latéraux, et c'est aussi une technique de réduction du périmètre PCI DSS. La microsegmentation applique des politiques fines à des charges de travail individuelles, un élément de base de la confiance zéro.",
+              "Les appareils IoT sont souvent faibles et rarement corrigés, ce qui en fait des points de pivot idéaux. Placez-les sur des segments isolés avec des règles de sortie strictes."
+            ]
+          },
+          {
+            "heading": "Réseaux convergents et CDN",
+            "body": [
+              "Les réseaux convergents transportent le stockage (FCoE, iSCSI), la voix (VoIP) et d'autres trafics sur IP et Ethernet standard. C'est pratique, mais cela élargit la surface d'attaque de ces services, qui fonctionnaient autrefois sur des supports séparés.",
+              "Un CDN absorbe les attaques DDoS et protège les serveurs d'origine, et il est souvent combiné à un WAF en périphérie."
+            ]
+          },
+          {
+            "heading": "Sans fil, VPN et protocoles à retirer",
+            "body": [
+              "La sécurité sans fil a dépassé les mots de passe partagés. WPA3 remplace l'échange de clé prépartagée de WPA2 par l'authentification simultanée d'égaux (Simultaneous Authentication of Equals), donnant à chaque session une confidentialité persistante (forward secrecy) : capturer une session n'expose pas les autres ; les déploiements d'entreprise utilisent encore WPA2 ou WPA3 avec 802.1X et EAP-TLS pour des certificats par utilisateur. WEP et WPA sont cassés et les réseaux ouverts n'offrent aucune protection — l'examen considère comme fausse toute réponse qui s'appuie sur eux.",
+              "L'accès à distance est une décision de confiance, pas seulement un tunnel. Un VPN étend le réseau jusqu'à l'utilisateur distant, et c'est pourquoi le tunnel partagé (split tunnelling) est risqué : le trafic qui contourne le tunnel contourne aussi l'inspection. L'accès à confiance zéro vérifie l'identité et la posture de l'appareil pour chaque application au lieu de faire confiance au réseau. Et certains protocoles devraient simplement être retirés plutôt que protégés : Telnet, FTP et SNMPv1 envoient les identifiants en clair, alors remplacez-les par SSH, SFTP et SNMPv3 au lieu de surveiller une faiblesse que vous auriez pu éliminer."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Paquet IPsec en mode tunnel",
+            "code": "Original :  [En-tête IP 10.1.1.5 -> 10.2.2.9][TCP][données]\n\nESP mode tunnel :\n[Nouvel IP 203.0.113.1 -> 198.51.100.7][En-tête ESP][ IP 10.1.1.5 -> 10.2.2.9 | TCP | données ][Remorque ESP][ICV]\n                                             \\_____________ chiffré _____________/",
+            "explanation": "Le mode tunnel enveloppe et chiffre le paquet d'origine tout entier, cachant les adresses internes entre les passerelles ; le mode transport ne chiffre que la charge utile."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Couche IPsec",
+            "Couche 3"
+          ],
+          [
+            "AH ou ESP",
+            "Intégrité/authentification seulement ou confidentialité en plus"
+          ],
+          [
+            "Transport ou tunnel",
+            "Charge utile seulement ou paquet entier (site à site)"
+          ],
+          [
+            "DNSSEC",
+            "Intégrité et authenticité, pas de confidentialité"
+          ],
+          [
+            "DoH / DoT",
+            "DNS chiffré"
+          ],
+          [
+            "EAP-TLS",
+            "Certificats client et serveur"
+          ],
+          [
+            "PEAP",
+            "Certificat serveur seulement"
+          ],
+          [
+            "ZTNA",
+            "Accès par application, conscient de l'identité, au lieu du VPN"
+          ],
+          [
+            "Segmentation",
+            "Limite le rayon d'impact ; périmètre PCI"
+          ],
+          [
+            "Microsegmentation",
+            "Politique par charge de travail"
+          ],
+          [
+            "IoT",
+            "Isoler, sortie stricte"
+          ],
+          [
+            "CDN",
+            "Absorbe les DDoS, protège l'origine"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "RFC 4301, Security Architecture for the Internet Protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc4301"
+          },
+          {
+            "title": "RFC 8446, The Transport Layer Security Protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc8446"
+          },
+          {
+            "title": "NIST SP 800-77, Guide to IPsec VPNs",
+            "url": "https://csrc.nist.gov/pubs/sp/800/77/r1/final"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Le domaine 4 (13 %) est l'architecture réseau sécurisée : protéger les données pendant qu'elles circulent, isoler ce qui ne devrait pas communiquer et donner aux utilisateurs accès à exactement ce dont ils ont besoin sans faire confiance au réseau lui-même.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Protéger les données en transit",
+            "caption": "IPsec fonctionne à la couche 3. AH (Authentication Header) ne fournit que l'intégrité et l'authentification ; ESP (Encapsulating Security Payload) ajoute la confidentialité, et c'est ce que la plupart des VPN utilisent. Le mode transport protège la charge utile entre deux hôtes ; le mode tunnel encapsule le paquet d'origine tout entier, ce qu'utilisent les VPN site à site. TLS se place habituellement entre les couches 4 et 6, selon le modèle.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Couche IPsec",
+                "AH ou ESP",
+                "Transport ou tunnel"
+              ],
+              "items": [
+                {
+                  "term": "Couche IPsec",
+                  "def": "Couche 3"
+                },
+                {
+                  "term": "AH ou ESP",
+                  "def": "Intégrité/authentification seulement ou confidentialité en plus"
+                },
+                {
+                  "term": "Transport ou tunnel",
+                  "def": "Charge utile seulement ou paquet entier (site à site)"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Contrôler l'accès au réseau",
+            "caption": "EAP-TLS, la méthode 802.1X courante la plus forte, exige des certificats à la fois sur le client et sur le serveur. PEAP n'exige qu'un certificat serveur et protège un échange de mot de passe à l'intérieur d'un tunnel TLS.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "EAP-TLS",
+                "PEAP",
+                "ZTNA"
+              ],
+              "items": [
+                {
+                  "term": "EAP-TLS",
+                  "def": "Certificats client et serveur"
+                },
+                {
+                  "term": "PEAP",
+                  "def": "Certificat serveur seulement"
+                },
+                {
+                  "term": "ZTNA",
+                  "def": "Accès par application, conscient de l'identité, au lieu du VPN"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Limiter le rayon d'impact",
+            "caption": "La segmentation du réseau limite surtout le rayon d'impact et les déplacements latéraux, et c'est aussi une technique de réduction du périmètre PCI DSS. La microsegmentation applique des politiques fines à des charges de travail individuelles, un élément de base de la confiance zéro.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Segmentation",
+                "Microsegmentation",
+                "IoT"
+              ],
+              "items": [
+                {
+                  "term": "Segmentation",
+                  "def": "Limite le rayon d'impact ; périmètre PCI"
+                },
+                {
+                  "term": "Microsegmentation",
+                  "def": "Politique par charge de travail"
+                },
+                {
+                  "term": "IoT",
+                  "def": "Isoler, sortie stricte"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Réseaux convergents et CDN",
+            "caption": "Les réseaux convergents transportent le stockage (FCoE, iSCSI), la voix (VoIP) et d'autres trafics sur IP et Ethernet standard. C'est pratique, mais cela élargit la surface d'attaque de ces services, qui fonctionnaient autrefois sur des supports séparés.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "CDN"
+              ],
+              "items": [
+                {
+                  "term": "CDN",
+                  "def": "Absorbe les DDoS, protège l'origine"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d5": {
+        "overview": [
+          "Le domaine 5 (13 %) est la gestion des identités et des accès : s'assurer que les bonnes personnes, et elles seules, atteignent les bonnes ressources, et que tout ce qu'elles font leur est attribuable.",
+          "Cette leçon couvre la séquence du contrôle d'accès, les taux d'erreur biométriques, Kerberos, la fédération, l'accès juste-à-temps, les revues d'accès, les recommandations modernes sur les mots de passe, la gestion des sessions et l'accès conditionnel."
+        ],
+        "learn": [
+          {
+            "heading": "La séquence du contrôle d'accès",
+            "body": [
+              "Identification (revendiquer une identité), authentification (la prouver), autorisation (recevoir des permissions) et traçabilité (accountability — les actions sont journalisées et attribuables). La traçabilité dépend d'identités uniques ; les comptes partagés la brisent."
+            ]
+          },
+          {
+            "heading": "Biométrie",
+            "body": [
+              "Une erreur de type I est un faux rejet : un utilisateur légitime est refusé. Une erreur de type II est une fausse acceptation : un imposteur entre, l'échec de sécurité le plus grave. Resserrer un système échange l'une contre l'autre. Le taux d'erreur croisé (crossover error rate, CER) est le point où les deux taux sont égaux, et un CER plus bas signifie un système plus précis."
+            ]
+          },
+          {
+            "heading": "Kerberos et fédération",
+            "body": [
+              "Kerberos repose sur un tiers de confiance, le centre de distribution de clés (Key Distribution Center, KDC), qui contient le service d'authentification (Authentication Service) et le service d'octroi de tickets (Ticket-Granting Service). Ses principales faiblesses sont que le KDC est un point de défaillance unique et qu'il exige une heure synchronisée : un décalage d'horloge de plus de cinq minutes (le réglage par défaut) brise l'authentification.",
+              "L'identité fédérée consiste à faire confiance à des identités émises par le fournisseur d'identité d'une autre organisation, mise en œuvre avec SAML, OIDC ou WS-Federation."
+            ]
+          },
+          {
+            "heading": "Garder les accès à la bonne taille",
+            "body": [
+              "L'accès juste-à-temps (just-in-time) n'accorde des droits élevés que lorsqu'ils sont nécessaires, pour une durée limitée, éliminant les privilèges permanents. Les revues d'accès périodiques, où les managers recertifient les accès de leur équipe, éliminent l'accumulation de privilèges et les comptes orphelins.",
+              "Le NIST SP 800-63B privilégie la longueur des mots de passe, le filtrage des nouveaux mots de passe contre les listes de mots de passe compromis et l'absence de rotation périodique forcée : ne changez un mot de passe que sur preuve de compromission.",
+              "La gestion des sessions exige des délais d'expiration, des jetons sécurisés et imprévisibles, une réauthentification pour les actions sensibles et une invalidation à la déconnexion et au changement de mot de passe. L'accès fondé sur le risque (conditionnel) ajuste les exigences selon le contexte, comme l'appareil, le lieu et le score de risque, par exemple en exigeant la MFA depuis les appareils inconnus et en bloquant les déplacements impossibles."
+            ]
+          },
+          {
+            "heading": "Provisionnement, rôles et authentificateur moderne",
+            "body": [
+              "L'identité est un cycle de vie, et la plupart des échecs surviennent au milieu. Le provisionnement devrait suivre automatiquement les événements des RH : un nouvel employé reçoit l'accès dont son rôle a besoin, un transfert déclenche une revue des anciennes permissions et un départ déclenche un retrait immédiat. Les écarts ont des noms que l'examen utilise : l'accumulation de privilèges (privilege creep) est l'accès accumulé au fil des changements de rôle, et les comptes orphelins sont des comptes dont le propriétaire est parti mais dont l'accès demeure.",
+              "Les modèles d'autorisation répondent différemment à la même question. Le contrôle d'accès fondé sur les rôles accorde des permissions à des rôles construits à partir des fonctions ; le contrôle d'accès fondé sur les attributs décide à partir des attributs du sujet, de la ressource et de l'environnement, comme le service, l'habilitation et l'heure ; le contrôle d'accès fondé sur des règles applique des règles fixées par une autorité, comme les étiquettes du contrôle d'accès obligatoire. L'examen les oppose directement ; sachez donc lequel convient à un scénario plutôt que lequel semble le plus moderne.",
+              "La force de l'authentification tient au facteur, pas au nombre. Un mot de passe plus un code SMS font deux facteurs, mais les codes SMS peuvent être interceptés et détournés par échange de carte SIM ; c'est donc le deuxième facteur le plus faible. L'authentification résistante à l'hameçonnage utilise des clés de sécurité FIDO2 et des clés d'accès (passkeys), où la clé privée ne quitte jamais l'appareil et où le défi signé ne peut pas être rejoué sur un faux site. Préférez le facteur qui survit à l'attaque décrite dans le scénario."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Taux d'erreur biométriques",
+            "code": "Seuil   FRR (type I)   FAR (type II)\n-----   ------------   -------------\nBas     1 %            8 %\nMoyen   3 %            3 %   <- taux d'erreur croisé (CER)\nÉlevé   9 %            0,5 %",
+            "explanation": "Augmenter la sensibilité échange les fausses acceptations contre des faux rejets. Le CER compare les systèmes ; un CER plus bas signifie un appareil plus précis. Pour la porte d'un centre de données, réglez vers un FAR bas."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Séquence",
+            "Identifier, authentifier, autoriser, tracer"
+          ],
+          [
+            "Erreur de type I",
+            "Faux rejet"
+          ],
+          [
+            "Erreur de type II",
+            "Fausse acceptation (pire)"
+          ],
+          [
+            "CER",
+            "FRR = FAR ; plus bas, c'est mieux"
+          ],
+          [
+            "KDC Kerberos",
+            "AS + TGS ; point de défaillance unique"
+          ],
+          [
+            "Décalage d'horloge",
+            "> 5 minutes brise Kerberos"
+          ],
+          [
+            "Fédération",
+            "Faire confiance à un autre IdP : SAML, OIDC, WS-Fed"
+          ],
+          [
+            "Accès juste-à-temps",
+            "Élévation temporaire, aucun privilège permanent"
+          ],
+          [
+            "Revues d'accès",
+            "Éliminent accumulation et orphelins"
+          ],
+          [
+            "NIST 800-63B",
+            "Longueur, filtrage des compromissions, pas de rotation forcée"
+          ],
+          [
+            "Accès conditionnel",
+            "L'appareil, le lieu et le risque décident des exigences"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-63B, Digital Identity Guidelines: Authentication",
+            "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+          },
+          {
+            "title": "Clés d'accès (Google Identity)",
+            "url": "https://developers.google.com/identity/passkeys"
+          },
+          {
+            "title": "Aperçu de l'authentification Kerberos (Microsoft)",
+            "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Le domaine 5 (13 %) est la gestion des identités et des accès : s'assurer que les bonnes personnes, et elles seules, atteignent les bonnes ressources, et que tout ce qu'elles font leur est attribuable.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "La séquence du contrôle d'accès",
+            "caption": "Identification (revendiquer une identité), authentification (la prouver), autorisation (recevoir des permissions) et traçabilité (accountability — les actions sont journalisées et attribuables). La traçabilité dépend d'identités uniques ; les comptes partagés la brisent.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Séquence"
+              ],
+              "items": [
+                {
+                  "term": "Séquence",
+                  "def": "Identifier, authentifier, autoriser, tracer"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Biométrie",
+            "caption": "Une erreur de type I est un faux rejet : un utilisateur légitime est refusé. Une erreur de type II est une fausse acceptation : un imposteur entre, l'échec de sécurité le plus grave. Resserrer un système échange l'une contre l'autre. Le taux d'erreur croisé (crossover error rate, CER) est le point où les deux taux sont égaux, et un CER plus bas signifie un système plus précis.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Erreur de type I",
+                "Erreur de type II",
+                "CER"
+              ],
+              "items": [
+                {
+                  "term": "Erreur de type I",
+                  "def": "Faux rejet"
+                },
+                {
+                  "term": "Erreur de type II",
+                  "def": "Fausse acceptation (pire)"
+                },
+                {
+                  "term": "CER",
+                  "def": "FRR = FAR ; plus bas, c'est mieux"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Kerberos et fédération",
+            "caption": "Kerberos repose sur un tiers de confiance, le centre de distribution de clés (Key Distribution Center, KDC), qui contient le service d'authentification (Authentication Service) et le service d'octroi de tickets (Ticket-Granting Service). Ses principales faiblesses sont que le KDC est un point de défaillance unique et qu'il exige une heure synchronisée : un décalage d'horloge de plus de cinq minutes (le réglage par défaut) brise l'authentification.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "KDC Kerberos",
+                "Décalage d'horloge",
+                "Fédération"
+              ],
+              "items": [
+                {
+                  "term": "KDC Kerberos",
+                  "def": "AS + TGS ; point de défaillance unique"
+                },
+                {
+                  "term": "Décalage d'horloge",
+                  "def": "> 5 minutes brise Kerberos"
+                },
+                {
+                  "term": "Fédération",
+                  "def": "Faire confiance à un autre IdP : SAML, OIDC, WS-Fed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Garder les accès à la bonne taille",
+            "caption": "L'accès juste-à-temps (just-in-time) n'accorde des droits élevés que lorsqu'ils sont nécessaires, pour une durée limitée, éliminant les privilèges permanents. Les revues d'accès périodiques, où les managers recertifient les accès de leur équipe, éliminent l'accumulation de privilèges et les comptes orphelins.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Accès juste-à-temps",
+                "Revues d'accès",
+                "NIST 800-63B"
+              ],
+              "items": [
+                {
+                  "term": "Accès juste-à-temps",
+                  "def": "Élévation temporaire, aucun privilège permanent"
+                },
+                {
+                  "term": "Revues d'accès",
+                  "def": "Éliminent accumulation et orphelins"
+                },
+                {
+                  "term": "NIST 800-63B",
+                  "def": "Longueur, filtrage des compromissions, pas de rotation forcée"
+                }
+              ]
+            }
+          }
+        ]
       }
     },
     "es": {
@@ -102324,6 +103659,1349 @@
                 {
                   "term": "ISO 27001 / 27002",
                   "def": "Requisitos del SGSI / guía de controles"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d1b": {
+        "overview": [
+          "Esta inmersión profunda lleva el dominio 1 más lejos en la maquinaria de gobernanza que tanto le gusta al examen: qué contienen realmente los planes de continuidad del negocio y de recuperación ante desastres, cómo se prueba la recuperación, cómo se clasifican los controles, cómo se estructuran las políticas y cómo se controla a las propias personas.",
+          "Esta lección cubre el contenido de los planes BCP y DRP, el análisis de impacto en el negocio (business impact analysis, BIA), el RTO y el RPO, los tipos de pruebas de recuperación, desde la lista de verificación hasta la prueba en paralelo, los tipos y categorías de controles, la jerarquía de política a directrices y los controles de seguridad del personal."
+        ],
+        "learn": [
+          {
+            "heading": "Continuidad: planes y análisis",
+            "body": [
+              "El plan de continuidad del negocio (business continuity plan, BCP) mantiene en funcionamiento las funciones críticas del negocio durante una interrupción; el plan de recuperación ante desastres (disaster recovery plan, DRP) restaura los sistemas de TI. El DRP es el subconjunto centrado en TI del esfuerzo más amplio de continuidad, y el BCP pertenece al negocio, no solo a TI.",
+              "Un BCP contiene el análisis de impacto en el negocio, las estrategias de recuperación, los procedimientos de activación del plan, los roles y responsabilidades, los planes de comunicación y el mantenimiento del plan. Un DRP contiene los procedimientos de recuperación de sistemas, los objetivos de RTO y RPO, los pasos de copia de seguridad y restauración y los detalles del sitio alternativo.",
+              "El análisis de impacto en el negocio identifica las funciones críticas y sus dependencias, el tiempo máximo de inactividad tolerable (maximum tolerable downtime, MTD), los objetivos de RTO y RPO y los impactos financieros y operativos de una interrupción. El BIA determina las prioridades tanto del BCP como del DRP.",
+              "El RTO indica con qué rapidez debe restaurarse una función; el RPO indica cuánta pérdida de datos es tolerable. El RTO debe caber dentro del tiempo máximo de inactividad tolerable, y el RPO determina con qué frecuencia haces copias de seguridad."
+            ]
+          },
+          {
+            "heading": "Probar la recuperación",
+            "body": [
+              "De menos a más disruptivo: revisión de lista de verificación o lectura, ejercicio estructurado (tabletop) donde el equipo recorre el plan paso a paso, simulación donde el equipo practica en un escenario ficticio, prueba en paralelo donde los sistemas de recuperación funcionan junto a producción, e interrupción completa donde producción realmente conmuta.",
+              "Los ejercicios estructurados son baratos y se basan en la discusión, ideales para encontrar vacíos en el plan. Las simulaciones añaden realismo sin tocar producción. Las pruebas en paralelo validan el plan de cerca, pero necesitan capacidad duplicada. La interrupción completa es la más realista y la más riesgosa, así que se hace rara vez y con cuidado."
+            ]
+          },
+          {
+            "heading": "Controles: tipos y categorías",
+            "body": [
+              "Los tipos de controles describen su intención: los controles preventivos detienen los incidentes (reglas de cortafuegos), los detectivos los detectan en curso (IDS), los correctivos restauran después (copias de seguridad), los disuasorios desalientan al atacante (señales de advertencia, políticas), los de recuperación restauran las operaciones (conmutación por error) y los compensatorios sustituyen al control principal cuando este no es viable.",
+              "Las categorías de controles describen dónde vive el control: administrativos (políticas, capacitación, procedimientos), técnicos (cortafuegos, cifrado, autenticación aplicada por los sistemas) y físicos (guardias, cerraduras, cámaras). Un mismo control tiene a la vez un tipo y una categoría.",
+              "Políticas, normas, procedimientos y directrices forman una jerarquía. La política establece una intención general obligatoria y necesita la aprobación de la alta dirección; las normas dan detalles obligatorios; los procedimientos son instrucciones paso a paso; las directrices son recomendadas, no obligatorias."
+            ]
+          },
+          {
+            "heading": "Seguridad del personal",
+            "body": [
+              "Las personas son a la vez un activo y un riesgo. La separación de funciones divide las tareas críticas para que el fraude necesite colusión. Las vacaciones obligatorias fuerzan a otra persona a desempeñar las funciones de alguien, lo que puede revelar fraude o irregularidades. La rotación de puestos reduce tanto la oportunidad de fraude como los puntos únicos de conocimiento.",
+              "Estos controles funcionan como conjunto: la separación de funciones impide el fraude unilateral, las vacaciones obligatorias detectan el fraude en curso y la rotación de puestos limita cuánto tiempo una persona ocupa un puesto sensible sin ser observada."
+            ]
+          },
+          {
+            "heading": "Sitios alternativos y evaluación de controles",
+            "body": [
+              "Los sitios de recuperación equilibran costo y velocidad. Un sitio caliente (hot site) está listo para asumir de inmediato, con datos y sistemas en vivo; un sitio tibio (warm site) tiene hardware y conectividad, pero necesita que se restauren los datos; un sitio frío (cold site) es espacio vacío y energía. Los acuerdos recíprocos, donde dos organizaciones alojan mutuamente su recuperación, son baratos pero frágiles: el socio puede verse afectado por el mismo desastre. La elección se deriva de las cifras del BIA, no solo del presupuesto.",
+              "El tiempo máximo de inactividad tolerable es todo el presupuesto de recuperación: equivale al objetivo de tiempo de recuperación (RTO) más el tiempo de recuperación del trabajo, el tiempo necesario después de que los sistemas vuelven antes de que las personas puedan realmente trabajar de nuevo. Los controles mismos deben evaluarse, no solo instalarse: prueba si un control está bien diseñado y si funciona eficazmente con el tiempo, porque un control que existe en el papel y falla en la práctica es peor que ningún control: crea una falsa confianza."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Del BIA a los objetivos de recuperación",
+            "code": "Función          MTD      RTO      RPO      Estrategia\n----------------  -------  -------  -------  ------------------------------\nToma de pedidos   8 h      4 h      15 min   Sitio tibio + envío de registros\nNómina            5 días   2 días   24 h     Restaurar de la copia nocturna\nWiki de intranet  14 días  7 días   1 semana Reconstruir de la copia semanal",
+            "explanation": "El BIA fija el MTD; el RTO debe caber dentro de él y el RPO determina la frecuencia de las copias. La estrategia (y su costo) se deriva de esas cifras, no al revés."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "BCP o DRP",
+            "Las funciones del negocio siguen / los sistemas de TI se restauran"
+          ],
+          [
+            "Contenido del BCP",
+            "BIA, estrategias, activación, roles, comunicaciones, mantenimiento"
+          ],
+          [
+            "Contenido del DRP",
+            "Procedimientos de recuperación, RTO/RPO, copias, sitio alternativo"
+          ],
+          [
+            "El BIA identifica",
+            "Funciones críticas, dependencias, MTD, RTO/RPO, impactos"
+          ],
+          [
+            "RTO / RPO",
+            "Con qué rapidez restaurar / cuánta pérdida de datos es aceptable"
+          ],
+          [
+            "Orden de pruebas",
+            "Lista de verificación, ejercicio estructurado, simulación, paralelo, interrupción completa"
+          ],
+          [
+            "Tipos de controles",
+            "Preventivos, detectivos, correctivos, disuasorios, de recuperación, compensatorios"
+          ],
+          [
+            "Categorías de controles",
+            "Administrativos, técnicos, físicos"
+          ],
+          [
+            "Jerarquía",
+            "Política (intención) > norma (detalles) > procedimiento (pasos) > directrices (recomendado)"
+          ],
+          [
+            "Vacaciones obligatorias",
+            "Control detectivo contra el fraude"
+          ],
+          [
+            "Rotación de puestos",
+            "Menos oportunidad de fraude, sin puntos únicos de conocimiento"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-34, Contingency Planning Guide",
+            "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/final"
+          },
+          {
+            "title": "NIST SP 800-53, Security and Privacy Controls",
+            "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+          },
+          {
+            "title": "NIST Cybersecurity Framework",
+            "url": "https://www.nist.gov/cyberframework"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Esta inmersión profunda lleva el dominio 1 más lejos en la maquinaria de gobernanza que tanto le gusta al examen: qué contienen realmente los planes de continuidad del negocio y de recuperación ante desastres, cómo se prueba la recuperación, cómo se clasifican los controles, cómo se estructuran las políticas y cómo se controla a las propias personas.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Continuidad: planes y análisis",
+            "caption": "El plan de continuidad del negocio (business continuity plan, BCP) mantiene en funcionamiento las funciones críticas del negocio durante una interrupción; el plan de recuperación ante desastres (disaster recovery plan, DRP) restaura los sistemas de TI. El DRP es el subconjunto centrado en TI del esfuerzo más amplio de continuidad, y el BCP pertenece al negocio, no solo a TI.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "BCP o DRP",
+                "Contenido del BCP",
+                "Contenido del DRP"
+              ],
+              "items": [
+                {
+                  "term": "BCP o DRP",
+                  "def": "Las funciones del negocio siguen / los sistemas de TI se restauran"
+                },
+                {
+                  "term": "Contenido del BCP",
+                  "def": "BIA, estrategias, activación, roles, comunicaciones, mantenimiento"
+                },
+                {
+                  "term": "Contenido del DRP",
+                  "def": "Procedimientos de recuperación, RTO/RPO, copias, sitio alternativo"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Probar la recuperación",
+            "caption": "De menos a más disruptivo: revisión de lista de verificación o lectura, ejercicio estructurado (tabletop) donde el equipo recorre el plan paso a paso, simulación donde el equipo practica en un escenario ficticio, prueba en paralelo donde los sistemas de recuperación funcionan junto a producción, e interrupción completa donde producción realmente conmuta.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Orden de pruebas"
+              ],
+              "items": [
+                {
+                  "term": "Orden de pruebas",
+                  "def": "Lista de verificación, ejercicio estructurado, simulación, paralelo, interrupción completa"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Controles: tipos y categorías",
+            "caption": "Los tipos de controles describen su intención: los controles preventivos detienen los incidentes (reglas de cortafuegos), los detectivos los detectan en curso (IDS), los correctivos restauran después (copias de seguridad), los disuasorios desalientan al atacante (señales de advertencia, políticas), los de recuperación restauran las operaciones (conmutación por error) y los compensatorios sustituyen al control principal cuando este no es viable.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Tipos de controles",
+                "Categorías de controles",
+                "Jerarquía"
+              ],
+              "items": [
+                {
+                  "term": "Tipos de controles",
+                  "def": "Preventivos, detectivos, correctivos, disuasorios, de recuperación, compensatorios"
+                },
+                {
+                  "term": "Categorías de controles",
+                  "def": "Administrativos, técnicos, físicos"
+                },
+                {
+                  "term": "Jerarquía",
+                  "def": "Política (intención) > norma (detalles) > procedimiento (pasos) > directrices (recomendado)"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Seguridad del personal",
+            "caption": "Las personas son a la vez un activo y un riesgo. La separación de funciones divide las tareas críticas para que el fraude necesite colusión. Las vacaciones obligatorias fuerzan a otra persona a desempeñar las funciones de alguien, lo que puede revelar fraude o irregularidades. La rotación de puestos reduce tanto la oportunidad de fraude como los puntos únicos de conocimiento.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Vacaciones obligatorias",
+                "Rotación de puestos"
+              ],
+              "items": [
+                {
+                  "term": "Vacaciones obligatorias",
+                  "def": "Control detectivo contra el fraude"
+                },
+                {
+                  "term": "Rotación de puestos",
+                  "def": "Menos oportunidad de fraude, sin puntos únicos de conocimiento"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d2": {
+        "overview": [
+          "El dominio 2 (10 %) trata de saber qué información tienes, quién es responsable de ella, cómo se clasifica, cuánto tiempo la conservas y cómo la destruyes. Suena administrativo, pero los datos que nunca se inventariaron o nunca se destruyeron están detrás de muchas brechas.",
+          "Esta lección cubre el inventario de activos, la clasificación y los roles, la remanencia de datos y la sanitización de medios, la retención, los roles del RGPD y la seudonimización, la definición de alcance y la adaptación de líneas base, y la gestión de derechos digitales (DRM)."
+        ],
+        "learn": [
+          {
+            "heading": "Conócelo, sé su dueño, clasifícalo",
+            "body": [
+              "El primer paso en la seguridad de activos es identificar e inventariar los activos: no puedes proteger lo que no sabes que tienes.",
+              "El propietario de los datos los clasifica y es responsable último de ellos; los custodios implementan las protecciones que el propietario especifica. La clasificación del gobierno de EE. UU., desde el nivel más alto: Top Secret, Secret, Confidential, más Unclassified. Los esquemas comerciales usan niveles como confidencial o propietario, privado, sensible y público.",
+              "Una política de retención conserva los datos solo el tiempo necesario legal y operativamente. La sobrerretención aumenta el impacto de una brecha y el costo del descubrimiento electrónico (e-discovery)."
+            ]
+          },
+          {
+            "heading": "Sanitización de medios",
+            "body": [
+              "La remanencia de datos es el dato residual que queda en un medio tras la eliminación, y por eso importa la sanitización. NIST SP 800-88 define tres niveles: Clear (sobrescritura, adecuada para reutilizar dentro de la organización), Purge (técnicas más fuertes que derrotan la recuperación de laboratorio, adecuada para reutilizar fuera) y Destroy (destrucción física).",
+              "La desmagnetización no funciona en los SSD, porque no son magnéticos. Usa el borrado criptográfico, el comando de borrado seguro del fabricante o la destrucción física."
+            ]
+          },
+          {
+            "heading": "Roles y técnicas de privacidad",
+            "body": [
+              "En el RGPD, el responsable del tratamiento decide la finalidad y los medios del tratamiento de datos personales; el encargado del tratamiento actúa en nombre del responsable. Un proveedor de nube es típicamente un encargado.",
+              "La seudonimización reemplaza los identificadores para que los datos no puedan vincularse a una persona sin información adicional guardada por separado. Los datos seudonimizados siguen siendo datos personales según el RGPD; los datos verdaderamente anonimizados no lo son."
+            ]
+          },
+          {
+            "heading": "Líneas base y DRM",
+            "body": [
+              "La definición de alcance (scoping) selecciona de una línea base estándar (como NIST SP 800-53) los controles relevantes para un sistema; la adaptación (tailoring) luego los ajusta al entorno. La gestión de derechos digitales (digital rights management, DRM) protege cómo se usa el contenido después de su distribución, controlando la copia, la impresión y el reenvío."
+            ]
+          },
+          {
+            "heading": "Manejo, etiquetado y los estados de los datos",
+            "body": [
+              "La clasificación solo es útil cuando determina el manejo. El etiquetado y el marcado hacen visible la clase en documentos, medios y pantallas, y siguen las reglas de manejo: los datos restringidos se cifran, tienen control de acceso y nunca se envían por correo fuera de la organización; los datos internos permanecen dentro; los datos públicos necesitan sobre todo integridad, para que nadie pueda alterarlos sin ser notado. Las reglas deben estar escritas, enseñarse y aplicarse: un esquema de clasificación que nadie sigue es decoración.",
+              "La protección cambia con el estado de los datos. Los datos en reposo se protegen con cifrado y control de acceso; los datos en tránsito, con TLS y VPN; los datos en uso son los más difíciles, porque deben descifrarse para procesarse, y por eso importan ahí el control de acceso, las protecciones de memoria y la ejecución confiable. La tokenización reemplaza valores sensibles con tokens guardados en una bóveda, de modo que una base de datos robada no entrega nada utilizable; el enmascaramiento oculta parte de un valor, como mostrar solo los últimos cuatro dígitos de un número de tarjeta, para visualización y pruebas."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Tabla de clasificación y manejo de datos",
+            "code": "Clase         Ejemplo               Almacenamiento    Transmisión       Eliminación\n------------  --------------------  ----------------  ----------------  -----------------\nRestringido   Datos de tarjeta, salud Cifrado, MFA    TLS + bloqueo DLP Purge o destruir\nConfidencial  Contratos, salarios   Cifrado           TLS               Purge\nInterno       Políticas, organigrama Control de acceso Cualquier canal interno Clear\nPúblico       Sitio de marketing    Cualquiera        Cualquiera        Ninguna",
+            "explanation": "El propietario de los datos asigna la clase; el custodio aplica las reglas de manejo. Una clasificación sin reglas de manejo no cambia nada."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Primer paso",
+            "Identificar e inventariar activos"
+          ],
+          [
+            "Propietario o custodio",
+            "Clasifica, responsable último / implementa"
+          ],
+          [
+            "Clasificación de EE. UU.",
+            "Top Secret > Secret > Confidential > Unclassified"
+          ],
+          [
+            "Remanencia de datos",
+            "Datos residuales tras la eliminación"
+          ],
+          [
+            "NIST 800-88",
+            "Clear, Purge, Destroy"
+          ],
+          [
+            "SSD",
+            "Sin desmagnetización: borrado criptográfico, borrado seguro, destruir"
+          ],
+          [
+            "Retención",
+            "Solo el tiempo necesario"
+          ],
+          [
+            "Responsable o encargado",
+            "Decide la finalidad / actúa en nombre"
+          ],
+          [
+            "Seudonimizado",
+            "Sigue siendo dato personal (anonimizado no)"
+          ],
+          [
+            "Alcance / adaptación",
+            "Seleccionar controles relevantes / ajustarlos"
+          ],
+          [
+            "DRM",
+            "Controla el uso después de la distribución"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-88, Media Sanitization",
+            "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final"
+          },
+          {
+            "title": "Texto completo del RGPD",
+            "url": "https://gdpr-info.eu/"
+          },
+          {
+            "title": "Panorama de la legislación europea de protección de datos",
+            "url": "https://commission.europa.eu/law/law-topic/data-protection_en"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "El dominio 2 (10 %) trata de saber qué información tienes, quién es responsable de ella, cómo se clasifica, cuánto tiempo la conservas y cómo la destruyes. Suena administrativo, pero los datos que nunca se inventariaron o nunca se destruyeron están detrás de muchas brechas.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Conócelo, sé su dueño, clasifícalo",
+            "caption": "El primer paso en la seguridad de activos es identificar e inventariar los activos: no puedes proteger lo que no sabes que tienes.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Primer paso",
+                "Propietario o custodio",
+                "Clasificación de EE. UU."
+              ],
+              "items": [
+                {
+                  "term": "Primer paso",
+                  "def": "Identificar e inventariar activos"
+                },
+                {
+                  "term": "Propietario o custodio",
+                  "def": "Clasifica, responsable último / implementa"
+                },
+                {
+                  "term": "Clasificación de EE. UU.",
+                  "def": "Top Secret > Secret > Confidential > Unclassified"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Sanitización de medios",
+            "caption": "La remanencia de datos es el dato residual que queda en un medio tras la eliminación, y por eso importa la sanitización. NIST SP 800-88 define tres niveles: Clear (sobrescritura, adecuada para reutilizar dentro de la organización), Purge (técnicas más fuertes que derrotan la recuperación de laboratorio, adecuada para reutilizar fuera) y Destroy (destrucción física).",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Remanencia de datos",
+                "NIST 800-88",
+                "SSD"
+              ],
+              "items": [
+                {
+                  "term": "Remanencia de datos",
+                  "def": "Datos residuales tras la eliminación"
+                },
+                {
+                  "term": "NIST 800-88",
+                  "def": "Clear, Purge, Destroy"
+                },
+                {
+                  "term": "SSD",
+                  "def": "Sin desmagnetización: borrado criptográfico, borrado seguro, destruir"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Roles y técnicas de privacidad",
+            "caption": "En el RGPD, el responsable del tratamiento decide la finalidad y los medios del tratamiento de datos personales; el encargado del tratamiento actúa en nombre del responsable. Un proveedor de nube es típicamente un encargado.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Responsable o encargado",
+                "Seudonimizado"
+              ],
+              "items": [
+                {
+                  "term": "Responsable o encargado",
+                  "def": "Decide la finalidad / actúa en nombre"
+                },
+                {
+                  "term": "Seudonimizado",
+                  "def": "Sigue siendo dato personal (anonimizado no)"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Líneas base y DRM",
+            "caption": "La definición de alcance (scoping) selecciona de una línea base estándar (como NIST SP 800-53) los controles relevantes para un sistema; la adaptación (tailoring) luego los ajusta al entorno. La gestión de derechos digitales (digital rights management, DRM) protege cómo se usa el contenido después de su distribución, controlando la copia, la impresión y el reenvío.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Alcance / adaptación",
+                "DRM"
+              ],
+              "items": [
+                {
+                  "term": "Alcance / adaptación",
+                  "def": "Seleccionar controles relevantes / ajustarlos"
+                },
+                {
+                  "term": "DRM",
+                  "def": "Controla el uso después de la distribución"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d2b": {
+        "overview": [
+          "Esta inmersión profunda extiende el dominio 2 más allá de la clasificación y la sanitización, a toda la vida de los datos: las fases del ciclo de vida que la protección debe seguir, los roles que gobiernan los datos, cuánto tiempo se conservan y cuándo debe detenerse la destrucción, cómo funciona la prevención de pérdida de datos en red, endpoint y nube, y los controles que protegen los datos en entornos de nube.",
+          "Esta lección cubre las seis fases del ciclo de vida de los datos, propietario frente a administrador de datos (steward) frente a custodio, los periodos de retención y las retenciones legales (legal holds), la DLP de red, endpoint y nube, la soberanía y residencia de datos, y los controles de datos en la nube."
+        ],
+        "learn": [
+          {
+            "heading": "El ciclo de vida de los datos y sus roles",
+            "body": [
+              "La protección debe seguir a los datos en cada fase de su ciclo de vida: la mayoría de las brechas explotan las fases de compartir y archivar, no la propia base de datos.",
+              {
+                "stack": {
+                  "title": "El ciclo de vida de los datos",
+                  "items": [
+                    {
+                      "badge": "1",
+                      "name": "Crear (Create)",
+                      "does": "Los datos se generan o capturan. Clasifícalos aquí."
+                    },
+                    {
+                      "badge": "2",
+                      "name": "Almacenar (Store)",
+                      "does": "Se guardan en almacenamiento. Cífralos y controla el acceso."
+                    },
+                    {
+                      "badge": "3",
+                      "name": "Usar (Use)",
+                      "does": "Se ven o procesan. Aplica privilegio mínimo y registra el acceso."
+                    },
+                    {
+                      "badge": "4",
+                      "name": "Compartir (Share)",
+                      "does": "Se ponen a disposición de otros. Aplica DLP y transferencia segura."
+                    },
+                    {
+                      "badge": "5",
+                      "name": "Archivar (Archive)",
+                      "does": "Se mueven a almacenamiento a largo plazo. Sigue las reglas de retención."
+                    },
+                    {
+                      "badge": "6",
+                      "name": "Destruir (Destroy)",
+                      "does": "Se eliminan permanentemente. Sanitiza o destruye las claves (crypto-shredding)."
+                    }
+                  ]
+                }
+              },
+              "El propietario de los datos es responsable último de ellos y los clasifica. El administrador de datos (data steward) gestiona día a día su calidad y manejo según la política del propietario. El custodio mantiene los sistemas que almacenan y procesan los datos. El propietario decide, el steward supervisa el manejo, el custodio opera.",
+              "Los requisitos de manejo aumentan con la clasificación: las clasificaciones más altas necesitan marcado, cifrado y control de acceso estricto, mientras que los datos públicos necesitan sobre todo integridad. Las reglas deben estar escritas, enseñarse y aplicarse, o no existen."
+            ]
+          },
+          {
+            "heading": "Retención y retenciones legales",
+            "body": [
+              "Un periodo de retención lo fijan los requisitos legales y regulatorios más la necesidad del negocio, lo que sea más largo, y la justificación debe documentarse. La sobrerretención infla el impacto de las brechas y los costos de descubrimiento electrónico; la subretención arriesga el incumplimiento.",
+              "Una retención legal (legal hold, o litigation hold) suspende la destrucción normal para preservar los datos relevantes para un litigio. Destruir datos bajo una retención puede considerarse destrucción de evidencia (spoliation). Las retenciones y los calendarios de retención se extienden a las copias de seguridad y archivos, no solo a los datos en vivo."
+            ]
+          },
+          {
+            "heading": "Prevención de pérdida de datos",
+            "body": [
+              "La DLP de red inspecciona los datos en movimiento en puntos de salida como el correo, las subidas web y las transferencias de archivos. La DLP de endpoint controla unidades USB, impresión, portapapeles y almacenamiento local en los equipos, cerrando la vía de exfiltración por medios extraíbles («sneakernet»). La DLP de nube, a menudo entregada mediante un CASB, escanea subidas, enlaces compartidos y aplicaciones de colaboración SaaS.",
+              "Ante una violación de política, la DLP puede bloquear, poner en cuarentena, cifrar o alertar. Las implementaciones nuevas deben empezar en modo monitoreo y alerta antes de imponer bloqueos, para no romper los flujos de trabajo legítimos el primer día."
+            ]
+          },
+          {
+            "heading": "Datos en la nube",
+            "body": [
+              "El cliente, no el proveedor, es dueño de los datos en una aplicación SaaS; los contratos deben establecer explícitamente la propiedad, la devolución y la eliminación. En IaaS, el cliente es dueño de los datos y las capas del sistema operativo, mientras el proveedor es dueño del hipervisor hacia abajo, así que las claves gestionadas por el cliente (BYOK), el cifrado de almacenamiento y los endpoints privados son controles que el cliente debe aplicar.",
+              "La soberanía de datos significa que los datos están sujetos a las leyes del país donde se almacenan o procesan, lo que determina la elección de la región de nube para datos regulados. La residencia de datos solo trata de dónde se almacenan; puedes cumplir la residencia y aun así fallar en soberanía.",
+              "Las herramientas de descubrimiento y clasificación de datos escanean automáticamente los almacenes de datos para encontrar y etiquetar datos sensibles como datos personales o números de tarjeta. No puedes aplicar reglas de manejo a datos que no has encontrado, y por eso el descubrimiento precede a la aplicación."
+            ]
+          },
+          {
+            "heading": "Minimización y derechos del titular de los datos",
+            "body": [
+              "Recopila solo los datos que necesitas, consérvalos solo el tiempo que los necesitas y da acceso solo a quienes lo necesitan. La minimización de datos es a la vez un principio de privacidad y un control de seguridad: los datos que nunca recopilaste no pueden filtrarse, y los datos que eliminaste a tiempo no pueden robarse. Cada campo, copia y año de retención extra es riesgo cargado sin beneficio.",
+              "La ley de privacidad da a las personas derechos sobre sus datos, y el examen espera que conozcas su forma. En el RGPD, un titular puede solicitar acceso a sus datos, corrección de errores, supresión y portabilidad a otro proveedor. La supresión debe llegar a las copias de seguridad y archivos en la medida de lo posible: «eliminamos el registro en vivo» no es una respuesta completa cuando los mismos datos están en la copia del mes pasado. Cuando llega una solicitud, el primer paso es verificar la identidad del solicitante antes de revelar nada."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Sanitizar medios según NIST SP 800-88",
+            "code": "Medio                      ¿Sale de la org.?  Método\n-------------------------  -----------------  --------------------------------\nDisco duro, reutilizado internamente  No      Clear  (una sobrescritura)\nDisco duro, vendido a reciclador      Sí      Purge  (ATA Secure Erase) o destruir\nSSD, cualquier reutilización          Cualquiera  Purge  (borrado criptográfico / comando sanitize)\nSSD, fin de vida                      Sí      Destroy (triturar), con certificado",
+            "explanation": "El método depende de adónde va el medio y de la clasificación de los datos. La desmagnetización no hace nada a los SSD."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Ciclo de vida",
+            "Crear, almacenar, usar, compartir, archivar, destruir"
+          ],
+          [
+            "Propietario / steward / custodio",
+            "Responsable último, clasifica / gestiona el manejo / mantiene sistemas"
+          ],
+          [
+            "Manejo",
+            "Aumenta con la clasificación; debe estar escrito y aplicarse"
+          ],
+          [
+            "Periodo de retención",
+            "Requisito legal + necesidad del negocio, lo más largo"
+          ],
+          [
+            "Retención legal",
+            "Suspende la destrucción por litigio; cubre copias de seguridad"
+          ],
+          [
+            "DLP de red",
+            "Datos en movimiento en la salida"
+          ],
+          [
+            "DLP de endpoint",
+            "USB, impresión, portapapeles, almacenamiento local"
+          ],
+          [
+            "DLP de nube",
+            "CASB escaneando subidas y compartidos"
+          ],
+          [
+            "Acciones DLP",
+            "Bloquear, cuarentena, cifrar, alertar"
+          ],
+          [
+            "Propiedad en SaaS",
+            "El cliente es dueño de los datos"
+          ],
+          [
+            "Soberanía / residencia",
+            "Qué leyes aplican / dónde se almacenan"
+          ],
+          [
+            "Controles IaaS",
+            "BYOK, cifrado de almacenamiento, endpoints privados"
+          ],
+          [
+            "Descubrimiento primero",
+            "Encontrar y etiquetar antes de aplicar reglas"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "Microsoft Purview, prevención de pérdida de datos",
+            "url": "https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp"
+          },
+          {
+            "title": "NIST SP 800-60, Mapping Information Types to Security Categories",
+            "url": "https://csrc.nist.gov/pubs/sp/800/60/v1/r1/final"
+          },
+          {
+            "title": "Estándares PCI DSS",
+            "url": "https://www.pcisecuritystandards.org/standards/pci-dss/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Esta inmersión profunda extiende el dominio 2 más allá de la clasificación y la sanitización, a toda la vida de los datos: las fases del ciclo de vida que la protección debe seguir, los roles que gobiernan los datos, cuánto tiempo se conservan y cuándo debe detenerse la destrucción, cómo funciona la prevención de pérdida de datos en red, endpoint y nube, y los controles que protegen los datos en entornos de nube.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "El ciclo de vida de los datos y sus roles",
+            "caption": "La protección debe seguir a los datos en cada fase de su ciclo de vida: la mayoría de las brechas explotan las fases de compartir y archivar, no la propia base de datos.",
+            "diagram": {
+              "template": "layers",
+              "labels": [
+                "Crear (Create)",
+                "Almacenar (Store)",
+                "Usar (Use)",
+                "Compartir (Share)",
+                "Archivar (Archive)",
+                "Destruir (Destroy)"
+              ]
+            }
+          },
+          {
+            "title": "Retención y retenciones legales",
+            "caption": "Un periodo de retención lo fijan los requisitos legales y regulatorios más la necesidad del negocio, lo que sea más largo, y la justificación debe documentarse. La sobrerretención infla el impacto de las brechas y los costos de descubrimiento electrónico; la subretención arriesga el incumplimiento.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Periodo de retención",
+                "Retención legal",
+                "Descubrimiento primero"
+              ],
+              "items": [
+                {
+                  "term": "Periodo de retención",
+                  "def": "Requisito legal + necesidad del negocio, lo más largo"
+                },
+                {
+                  "term": "Retención legal",
+                  "def": "Suspende la destrucción por litigio; cubre copias de seguridad"
+                },
+                {
+                  "term": "Descubrimiento primero",
+                  "def": "Encontrar y etiquetar antes de aplicar reglas"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Prevención de pérdida de datos",
+            "caption": "La DLP de red inspecciona los datos en movimiento en puntos de salida como el correo, las subidas web y las transferencias de archivos. La DLP de endpoint controla unidades USB, impresión, portapapeles y almacenamiento local en los equipos, cerrando la vía de exfiltración por medios extraíbles («sneakernet»). La DLP de nube, a menudo entregada mediante un CASB, escanea subidas, enlaces compartidos y aplicaciones de colaboración SaaS.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "DLP de red",
+                "DLP de endpoint",
+                "DLP de nube"
+              ],
+              "items": [
+                {
+                  "term": "DLP de red",
+                  "def": "Datos en movimiento en la salida"
+                },
+                {
+                  "term": "DLP de endpoint",
+                  "def": "USB, impresión, portapapeles, almacenamiento local"
+                },
+                {
+                  "term": "DLP de nube",
+                  "def": "CASB escaneando subidas y compartidos"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Datos en la nube",
+            "caption": "El cliente, no el proveedor, es dueño de los datos en una aplicación SaaS; los contratos deben establecer explícitamente la propiedad, la devolución y la eliminación. En IaaS, el cliente es dueño de los datos y las capas del sistema operativo, mientras el proveedor es dueño del hipervisor hacia abajo, así que las claves gestionadas por el cliente (BYOK), el cifrado de almacenamiento y los endpoints privados son controles que el cliente debe aplicar.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Propiedad en SaaS",
+                "Soberanía / residencia",
+                "Controles IaaS"
+              ],
+              "items": [
+                {
+                  "term": "Propiedad en SaaS",
+                  "def": "El cliente es dueño de los datos"
+                },
+                {
+                  "term": "Soberanía / residencia",
+                  "def": "Qué leyes aplican / dónde se almacenan"
+                },
+                {
+                  "term": "Controles IaaS",
+                  "def": "BYOK, cifrado de almacenamiento, endpoints privados"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d3": {
+        "overview": [
+          "El dominio 3 (13 %) cubre cómo se diseñan y construyen los sistemas seguros, desde los modelos formales de seguridad hasta las raíces de confianza de hardware, las decisiones de criptografía y la protección física de las instalaciones.",
+          "Esta lección cubre los modelos clásicos de seguridad, la base de computación confiable y el monitor de referencia, los TPM, Common Criteria, los principios de diseño seguro, los ataques de canal lateral, ECC frente a RSA y la seguridad física, incluida la extinción de incendios y CPTED."
+        ],
+        "learn": [
+          {
+            "heading": "Modelos de seguridad",
+            "body": [
+              "Bell-LaPadula impone la confidencialidad: no leer hacia arriba (no read up: no puedes leer por encima de tu habilitación) y no escribir hacia abajo (no write down: no puedes filtrar escribiendo a un nivel inferior). Modela la clasificación militar.",
+              "Biba impone la integridad y es el inverso: no leer hacia abajo (no confíes en datos menos confiables) y no escribir hacia arriba (no contamines datos más confiables). Clark-Wilson impone la integridad mediante transacciones bien formadas y separación de funciones: los usuarios llegan a los datos solo a través de programas, la tripleta de acceso de sujeto, programa y objeto.",
+              "Brewer-Nash, el modelo de la Muralla China (Chinese Wall), impide los conflictos de interés: el acceso cambia dinámicamente según lo que ya has accedido, de modo que un consultor que vio los datos del Banco A no puede luego ver los de su competidor, el Banco B."
+            ]
+          },
+          {
+            "heading": "Sistemas confiables",
+            "body": [
+              "La base de computación confiable (trusted computing base, TCB) es todo el hardware, firmware y software que aplica la política de seguridad. El monitor de referencia es el concepto que media cada acceso; debe ser a prueba de manipulación, invocarse siempre y ser lo bastante pequeño para verificarse.",
+              "Un TPM (Trusted Platform Module) proporciona una raíz de confianza de hardware para claves, arranque medido y atestación; BitLocker lo usa para sellar las claves de cifrado de disco. Common Criteria es el marco internacional para evaluar productos de seguridad, con niveles de garantía EAL1 a EAL7 y perfiles de protección que definen los requisitos."
+            ]
+          },
+          {
+            "heading": "Principios de diseño y ataques",
+            "body": [
+              "Los principios de diseño seguro incluyen fallar de forma segura (fail securely: volver por defecto a un estado seguro ante un fallo), valores predeterminados seguros, privilegio mínimo, confianza cero (zero trust) y privacidad desde el diseño (privacy by design).",
+              "Un ataque de canal lateral extrae secretos de los tiempos, el consumo de energía o las emisiones, en lugar de romper el algoritmo. Spectre y Meltdown explotaron la ejecución especulativa de la CPU.",
+              "La criptografía de curva elíptica da igual fortaleza con claves mucho más cortas que RSA: una clave ECC de 256 bits es aproximadamente tan fuerte como una clave RSA de 3072 bits."
+            ]
+          },
+          {
+            "heading": "Seguridad física",
+            "body": [
+              "Para los centros de datos se prefieren la extinción con agente limpio (como FM-200) o los rociadores de preacción. Un sistema de preacción llena sus tuberías solo después de la detección, reduciendo el daño accidental por agua.",
+              "CPTED (Crime Prevention Through Environmental Design, prevención del delito mediante el diseño ambiental) usa iluminación, líneas de visión y paisajismo para disuadir el delito antes de que se necesite cualquier cerradura o guardia."
+            ]
+          },
+          {
+            "heading": "Gestión de claves y la raíz de confianza de hardware",
+            "body": [
+              "La criptografía falla mucho más a menudo en la gestión de claves que en las matemáticas. El ciclo de vida de una clave recorre generación, distribución, almacenamiento, rotación, copia de seguridad y destrucción: genérala con una fuente aleatoria adecuada y longitud suficiente, distribúyela sin exponerla, guárdala separada de los datos que protege, rótala según el calendario e inmediatamente ante un compromiso, y destrúyela de forma segura al retirarla. Nunca incrustes una clave en el código fuente, y nunca dejes que una sola persona tenga a la vez los datos y su clave.",
+              "El hardware da a las claves un hogar que el software no puede copiar. Un módulo de seguridad de hardware (hardware security module, HSM) es hardware dedicado que genera y almacena claves y realiza operaciones sin que la clave salga jamás del dispositivo; un servicio de gestión de claves ofrece la misma disciplina como servicio de nube gestionado. Los módulos validados llevan una validación FIPS 140-3, que es la garantía que busca el examen. El arranque seguro y el arranque medido extienden la misma idea a la propia máquina: cada etapa verifica la siguiente antes de ceder el control, y el TPM registra las mediciones para que un sistema modificado pueda detectarse y rechazarse."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Bell-LaPadula frente a Biba",
+            "code": "Habilitación del sujeto: SECRET\n\nBell-LaPadula (confidencialidad)\n  leer  TOP SECRET   -> denegado   (no leer hacia arriba)\n  escribir CONFIDENTIAL -> denegado   (no escribir hacia abajo)\n\nBiba (integridad), integridad del sujeto: MEDIA\n  leer  BAJA         -> denegado   (no leer hacia abajo)\n  escribir ALTA      -> denegado   (no escribir hacia arriba)",
+            "explanation": "Los dos modelos son imágenes especulares: Bell-LaPadula impide que los secretos se filtren hacia abajo; Biba impide que datos no confiables contaminen datos confiables."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Bell-LaPadula",
+            "Confidencialidad: no leer hacia arriba, no escribir hacia abajo"
+          ],
+          [
+            "Biba",
+            "Integridad: no leer hacia abajo, no escribir hacia arriba"
+          ],
+          [
+            "Clark-Wilson",
+            "Transacciones bien formadas; tripleta de acceso"
+          ],
+          [
+            "Brewer-Nash",
+            "Muralla China: conflictos de interés"
+          ],
+          [
+            "TCB / monitor de referencia",
+            "Todos los componentes que aplican / media cada acceso"
+          ],
+          [
+            "TPM",
+            "Raíz de confianza de hardware, arranque medido"
+          ],
+          [
+            "Common Criteria",
+            "EAL1–7, perfiles de protección"
+          ],
+          [
+            "Fallar de forma segura",
+            "Volver por defecto a un estado seguro"
+          ],
+          [
+            "Canal lateral",
+            "Tiempos, energía, emisiones (Spectre, Meltdown)"
+          ],
+          [
+            "ECC frente a RSA",
+            "ECC de 256 bits ≈ RSA de 3072 bits"
+          ],
+          [
+            "Incendio en centro de datos",
+            "Agente limpio (FM-200) o preacción"
+          ],
+          [
+            "CPTED",
+            "El diseño ambiental disuade el delito"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "Portal de Common Criteria",
+            "url": "https://www.commoncriteriaportal.org/"
+          },
+          {
+            "title": "Resumen del Trusted Platform Module (TCG)",
+            "url": "https://trustedcomputinggroup.org/resource/trusted-platform-module-tpm-summary/"
+          },
+          {
+            "title": "FIPS 140-3, Cryptographic Module Validation",
+            "url": "https://csrc.nist.gov/pubs/fips/140-3/final"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "El dominio 3 (13 %) cubre cómo se diseñan y construyen los sistemas seguros, desde los modelos formales de seguridad hasta las raíces de confianza de hardware, las decisiones de criptografía y la protección física de las instalaciones.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Modelos de seguridad",
+            "caption": "Bell-LaPadula impone la confidencialidad: no leer hacia arriba (no read up: no puedes leer por encima de tu habilitación) y no escribir hacia abajo (no write down: no puedes filtrar escribiendo a un nivel inferior). Modela la clasificación militar.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Bell-LaPadula",
+                "Biba",
+                "Clark-Wilson"
+              ],
+              "items": [
+                {
+                  "term": "Bell-LaPadula",
+                  "def": "Confidencialidad: no leer hacia arriba, no escribir hacia abajo"
+                },
+                {
+                  "term": "Biba",
+                  "def": "Integridad: no leer hacia abajo, no escribir hacia arriba"
+                },
+                {
+                  "term": "Clark-Wilson",
+                  "def": "Transacciones bien formadas; tripleta de acceso"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Sistemas confiables",
+            "caption": "La base de computación confiable (trusted computing base, TCB) es todo el hardware, firmware y software que aplica la política de seguridad. El monitor de referencia es el concepto que media cada acceso; debe ser a prueba de manipulación, invocarse siempre y ser lo bastante pequeño para verificarse.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "TCB / monitor de referencia",
+                "TPM",
+                "Common Criteria"
+              ],
+              "items": [
+                {
+                  "term": "TCB / monitor de referencia",
+                  "def": "Todos los componentes que aplican / media cada acceso"
+                },
+                {
+                  "term": "TPM",
+                  "def": "Raíz de confianza de hardware, arranque medido"
+                },
+                {
+                  "term": "Common Criteria",
+                  "def": "EAL1–7, perfiles de protección"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Principios de diseño y ataques",
+            "caption": "Los principios de diseño seguro incluyen fallar de forma segura (fail securely: volver por defecto a un estado seguro ante un fallo), valores predeterminados seguros, privilegio mínimo, confianza cero (zero trust) y privacidad desde el diseño (privacy by design).",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Fallar de forma segura",
+                "Canal lateral",
+                "ECC frente a RSA"
+              ],
+              "items": [
+                {
+                  "term": "Fallar de forma segura",
+                  "def": "Volver por defecto a un estado seguro"
+                },
+                {
+                  "term": "Canal lateral",
+                  "def": "Tiempos, energía, emisiones (Spectre, Meltdown)"
+                },
+                {
+                  "term": "ECC frente a RSA",
+                  "def": "ECC de 256 bits ≈ RSA de 3072 bits"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Seguridad física",
+            "caption": "Para los centros de datos se prefieren la extinción con agente limpio (como FM-200) o los rociadores de preacción. Un sistema de preacción llena sus tuberías solo después de la detección, reduciendo el daño accidental por agua.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Incendio en centro de datos",
+                "CPTED"
+              ],
+              "items": [
+                {
+                  "term": "Incendio en centro de datos",
+                  "def": "Agente limpio (FM-200) o preacción"
+                },
+                {
+                  "term": "CPTED",
+                  "def": "El diseño ambiental disuade el delito"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d4": {
+        "overview": [
+          "El dominio 4 (13 %) es la arquitectura de red segura: proteger los datos mientras se mueven, aislar lo que no debe comunicarse y dar a los usuarios acceso a exactamente lo que necesitan sin confiar en la propia red.",
+          "Esta lección cubre los modos y protocolos de IPsec, TLS y DNSSEC, 802.1X con EAP-TLS, la segmentación y microsegmentación, ZTNA, los hosts bastión, las redes convergentes, los CDN y el riesgo de IoT."
+        ],
+        "learn": [
+          {
+            "heading": "Proteger los datos en tránsito",
+            "body": [
+              "IPsec opera en la capa 3. AH (Authentication Header) proporciona solo integridad y autenticación; ESP (Encapsulating Security Payload) añade confidencialidad, y es lo que usa la mayoría de las VPN. El modo transporte protege la carga útil entre dos hosts; el modo túnel encapsula todo el paquete original, que es lo que usan las VPN sitio a sitio. TLS suele ubicarse entre las capas 4 y 6, según el modelo.",
+              "DNSSEC firma las respuestas DNS, proporcionando integridad y autenticidad pero no confidencialidad; DNS over HTTPS (DoH) y DNS over TLS (DoT) añaden cifrado."
+            ]
+          },
+          {
+            "heading": "Controlar el acceso a la red",
+            "body": [
+              "EAP-TLS, el método 802.1X común más fuerte, exige certificados tanto en el cliente como en el servidor. PEAP necesita solo un certificado de servidor y protege un intercambio de contraseña dentro de un túnel TLS.",
+              "El acceso a la red de confianza cero (Zero Trust Network Access, ZTNA) reemplaza el acceso VPN amplio con acceso por aplicación, consciente de la identidad: los usuarios llegan a aplicaciones específicas y nunca aterrizan «en la red». Un host bastión o host de salto (jump host) es un único punto de entrada endurecido y monitoreado a una zona segura, cada vez más reemplazado por intermediarios ZTNA."
+            ]
+          },
+          {
+            "heading": "Limitar el radio de impacto",
+            "body": [
+              "La segmentación de red limita sobre todo el radio de impacto y el movimiento lateral, y también es una técnica de reducción del alcance de PCI DSS. La microsegmentación aplica políticas de grano fino a cargas de trabajo individuales, un bloque de construcción de la confianza cero.",
+              "Los dispositivos IoT suelen ser débiles y rara vez se parchean, lo que los convierte en puntos de pivote ideales. Ponlos en segmentos aislados con reglas de salida estrictas."
+            ]
+          },
+          {
+            "heading": "Redes convergentes y CDN",
+            "body": [
+              "Las redes convergentes transportan almacenamiento (FCoE, iSCSI), voz (VoIP) y otro tráfico sobre IP y Ethernet estándar. Es cómodo, pero amplía la superficie de ataque de esos servicios, que antes corrían en medios separados.",
+              "Un CDN absorbe ataques DDoS y protege los servidores de origen, y a menudo se combina con un WAF en el borde."
+            ]
+          },
+          {
+            "heading": "Inalámbrico, VPN y los protocolos a retirar",
+            "body": [
+              "La seguridad inalámbrica ha superado las contraseñas compartidas. WPA3 reemplaza el intercambio de clave precompartida de WPA2 con la autenticación simultánea de iguales (Simultaneous Authentication of Equals), dando a cada sesión secreto hacia adelante (forward secrecy), de modo que capturar una sesión no expone las demás; las implementaciones empresariales siguen usando WPA2 o WPA3 con 802.1X y EAP-TLS para certificados por usuario. WEP y WPA están rotos y las redes abiertas no ofrecen protección alguna: el examen trata cualquier respuesta que se apoye en ellos como incorrecta.",
+              "El acceso remoto es una decisión de confianza, no solo un túnel. Una VPN extiende la red hasta el usuario remoto, y por eso el túnel dividido (split tunnelling) es riesgoso: el tráfico que evita el túnel también evita la inspección. El acceso de confianza cero verifica la identidad y la postura del equipo para cada aplicación en lugar de confiar en la red. Y algunos protocolos simplemente deben retirarse en lugar de protegerse: Telnet, FTP y SNMPv1 envían credenciales en texto claro, así que reemplázalos con SSH, SFTP y SNMPv3 en lugar de monitorear una debilidad que podrías haber eliminado."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Paquete IPsec en modo túnel",
+            "code": "Original:  [Encabezado IP 10.1.1.5 -> 10.2.2.9][TCP][datos]\n\nESP modo túnel:\n[Nueva IP 203.0.113.1 -> 198.51.100.7][Encabezado ESP][ IP 10.1.1.5 -> 10.2.2.9 | TCP | datos ][Cola ESP][ICV]\n                                             \\_____________ cifrado _____________/",
+            "explanation": "El modo túnel envuelve y cifra todo el paquete original, ocultando las direcciones internas entre puertas de enlace; el modo transporte cifra solo la carga útil."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Capa de IPsec",
+            "Capa 3"
+          ],
+          [
+            "AH o ESP",
+            "Solo integridad/autenticación o añade confidencialidad"
+          ],
+          [
+            "Transporte o túnel",
+            "Solo carga útil o paquete completo (sitio a sitio)"
+          ],
+          [
+            "DNSSEC",
+            "Integridad + autenticidad, no confidencialidad"
+          ],
+          [
+            "DoH / DoT",
+            "DNS cifrado"
+          ],
+          [
+            "EAP-TLS",
+            "Certificados de cliente y servidor"
+          ],
+          [
+            "PEAP",
+            "Solo certificado de servidor"
+          ],
+          [
+            "ZTNA",
+            "Acceso por aplicación, consciente de la identidad, en lugar de VPN"
+          ],
+          [
+            "Segmentación",
+            "Limita el radio de impacto; alcance PCI"
+          ],
+          [
+            "Microsegmentación",
+            "Política por carga de trabajo"
+          ],
+          [
+            "IoT",
+            "Aislar, salida estricta"
+          ],
+          [
+            "CDN",
+            "Absorbe DDoS, protege el origen"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "RFC 4301, Security Architecture for the Internet Protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc4301"
+          },
+          {
+            "title": "RFC 8446, The Transport Layer Security Protocol",
+            "url": "https://www.rfc-editor.org/rfc/rfc8446"
+          },
+          {
+            "title": "NIST SP 800-77, Guide to IPsec VPNs",
+            "url": "https://csrc.nist.gov/pubs/sp/800/77/r1/final"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "El dominio 4 (13 %) es la arquitectura de red segura: proteger los datos mientras se mueven, aislar lo que no debe comunicarse y dar a los usuarios acceso a exactamente lo que necesitan sin confiar en la propia red.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Proteger los datos en tránsito",
+            "caption": "IPsec opera en la capa 3. AH (Authentication Header) proporciona solo integridad y autenticación; ESP (Encapsulating Security Payload) añade confidencialidad, y es lo que usa la mayoría de las VPN. El modo transporte protege la carga útil entre dos hosts; el modo túnel encapsula todo el paquete original, que es lo que usan las VPN sitio a sitio. TLS suele ubicarse entre las capas 4 y 6, según el modelo.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Capa de IPsec",
+                "AH o ESP",
+                "Transporte o túnel"
+              ],
+              "items": [
+                {
+                  "term": "Capa de IPsec",
+                  "def": "Capa 3"
+                },
+                {
+                  "term": "AH o ESP",
+                  "def": "Solo integridad/autenticación o añade confidencialidad"
+                },
+                {
+                  "term": "Transporte o túnel",
+                  "def": "Solo carga útil o paquete completo (sitio a sitio)"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Controlar el acceso a la red",
+            "caption": "EAP-TLS, el método 802.1X común más fuerte, exige certificados tanto en el cliente como en el servidor. PEAP necesita solo un certificado de servidor y protege un intercambio de contraseña dentro de un túnel TLS.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "EAP-TLS",
+                "PEAP",
+                "ZTNA"
+              ],
+              "items": [
+                {
+                  "term": "EAP-TLS",
+                  "def": "Certificados de cliente y servidor"
+                },
+                {
+                  "term": "PEAP",
+                  "def": "Solo certificado de servidor"
+                },
+                {
+                  "term": "ZTNA",
+                  "def": "Acceso por aplicación, consciente de la identidad, en lugar de VPN"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Limitar el radio de impacto",
+            "caption": "La segmentación de red limita sobre todo el radio de impacto y el movimiento lateral, y también es una técnica de reducción del alcance de PCI DSS. La microsegmentación aplica políticas de grano fino a cargas de trabajo individuales, un bloque de construcción de la confianza cero.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Segmentación",
+                "Microsegmentación",
+                "IoT"
+              ],
+              "items": [
+                {
+                  "term": "Segmentación",
+                  "def": "Limita el radio de impacto; alcance PCI"
+                },
+                {
+                  "term": "Microsegmentación",
+                  "def": "Política por carga de trabajo"
+                },
+                {
+                  "term": "IoT",
+                  "def": "Aislar, salida estricta"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Redes convergentes y CDN",
+            "caption": "Las redes convergentes transportan almacenamiento (FCoE, iSCSI), voz (VoIP) y otro tráfico sobre IP y Ethernet estándar. Es cómodo, pero amplía la superficie de ataque de esos servicios, que antes corrían en medios separados.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "CDN"
+              ],
+              "items": [
+                {
+                  "term": "CDN",
+                  "def": "Absorbe DDoS, protege el origen"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d5": {
+        "overview": [
+          "El dominio 5 (13 %) es la gestión de identidades y accesos: asegurar que las personas correctas, y solo ellas, lleguen a los recursos correctos, y que todo lo que hacen sea atribuible a ellas.",
+          "Esta lección cubre la secuencia de control de acceso, las tasas de error biométricas, Kerberos, la federación, el acceso justo a tiempo, las revisiones de acceso, la guía moderna de contraseñas, la gestión de sesiones y el acceso condicional."
+        ],
+        "learn": [
+          {
+            "heading": "La secuencia de control de acceso",
+            "body": [
+              "Identificación (reclamar una identidad), autenticación (probarla), autorización (recibir permisos) y responsabilidad (accountability: las acciones se registran y son atribuibles). La responsabilidad depende de identidades únicas; las cuentas compartidas la rompen."
+            ]
+          },
+          {
+            "heading": "Biometría",
+            "body": [
+              "Un error de tipo I es un falso rechazo: se deniega a un usuario válido. Un error de tipo II es una falsa aceptación: entra un impostor, el fallo de seguridad más serio. Endurecer un sistema intercambia uno por otro. La tasa de error de cruce (crossover error rate, CER) es donde ambas tasas son iguales, y una CER más baja significa un sistema más preciso."
+            ]
+          },
+          {
+            "heading": "Kerberos y federación",
+            "body": [
+              "Kerberos depende de un tercero confiable, el centro de distribución de claves (Key Distribution Center, KDC), que contiene el servicio de autenticación (Authentication Service) y el servicio de concesión de tickets (Ticket-Granting Service). Sus principales debilidades son que el KDC es un punto único de fallo y que necesita tiempo sincronizado: una desviación de reloj de más de cinco minutos (el valor predeterminado) rompe la autenticación.",
+              "La identidad federada significa confiar en identidades emitidas por el proveedor de identidad de otra organización, implementada con SAML, OIDC o WS-Federation."
+            ]
+          },
+          {
+            "heading": "Mantener el acceso en su tamaño justo",
+            "body": [
+              "El acceso justo a tiempo (just-in-time) concede derechos elevados solo cuando se necesitan, por tiempo limitado, eliminando el privilegio permanente. Las revisiones periódicas de acceso, donde los gerentes recertifican el acceso de su equipo, eliminan la acumulación de privilegios y las cuentas huérfanas.",
+              "NIST SP 800-63B favorece la longitud de la contraseña, filtrar las contraseñas nuevas contra listas de contraseñas filtradas y ninguna rotación periódica forzada: cambia una contraseña solo con evidencia de compromiso.",
+              "La gestión de sesiones necesita tiempos de expiración, tokens seguros e impredecibles, reautenticación para acciones sensibles e invalidación al cerrar sesión y al cambiar la contraseña. El acceso basado en riesgo (condicional) ajusta los requisitos según el contexto, como el equipo, la ubicación y la puntuación de riesgo, por ejemplo exigiendo MFA desde equipos desconocidos y bloqueando viajes imposibles."
+            ]
+          },
+          {
+            "heading": "Aprovisionamiento, roles y el autenticador moderno",
+            "body": [
+              "La identidad es un ciclo de vida, y la mayoría de los fallos ocurren en su mitad. El aprovisionamiento debe seguir automáticamente los eventos de RR. HH.: un nuevo empleado recibe el acceso que su rol necesita, una transferencia activa una revisión de los permisos antiguos y una salida activa la eliminación inmediata. Los vacíos tienen nombres que el examen usa: la acumulación de privilegios (privilege creep) es el acceso acumulado a través de cambios de rol, y las cuentas huérfanas son cuentas cuyo dueño se fue pero cuyo acceso permanece.",
+              "Los modelos de autorización responden la misma pregunta de forma distinta. El control de acceso basado en roles concede permisos a roles construidos desde las funciones del puesto; el control de acceso basado en atributos decide desde atributos del sujeto, el recurso y el entorno, como departamento, habilitación y hora del día; el control de acceso basado en reglas aplica reglas fijadas por una autoridad, como las etiquetas del control de acceso obligatorio. El examen los contrasta directamente, así que conoce cuál encaja en un escenario en lugar de cuál suena más moderno.",
+              "La fortaleza de la autenticación trata del factor, no del conteo. Una contraseña más un código SMS son dos factores, pero los códigos SMS pueden interceptarse y sufrir intercambio de SIM, así que son el segundo factor más débil. La autenticación resistente al phishing usa llaves de seguridad FIDO2 y llaves de acceso (passkeys), donde la clave privada nunca sale del equipo y el desafío firmado no puede reproducirse en un sitio falso. Prefiere el factor que sobrevive al ataque descrito en el escenario."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Tasas de error biométricas",
+            "code": "Umbral   FRR (tipo I)   FAR (tipo II)\n------   ------------   -------------\nBajo     1 %            8 %\nMedio    3 %            3 %   <- tasa de error de cruce (CER)\nAlto     9 %            0,5 %",
+            "explanation": "Aumentar la sensibilidad intercambia falsas aceptaciones por falsos rechazos. La CER compara sistemas; una CER más baja significa un dispositivo más preciso. Para la puerta de un centro de datos, ajusta hacia un FAR bajo."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Secuencia",
+            "Identificar, autenticar, autorizar, responsabilizar"
+          ],
+          [
+            "Error de tipo I",
+            "Falso rechazo"
+          ],
+          [
+            "Error de tipo II",
+            "Falsa aceptación (peor)"
+          ],
+          [
+            "CER",
+            "FRR = FAR; más bajo es mejor"
+          ],
+          [
+            "KDC de Kerberos",
+            "AS + TGS; punto único de fallo"
+          ],
+          [
+            "Desviación de reloj",
+            "> 5 minutos rompe Kerberos"
+          ],
+          [
+            "Federación",
+            "Confiar en otro IdP: SAML, OIDC, WS-Fed"
+          ],
+          [
+            "Acceso justo a tiempo",
+            "Elevación temporal, sin privilegio permanente"
+          ],
+          [
+            "Revisiones de acceso",
+            "Eliminan acumulación y huérfanas"
+          ],
+          [
+            "NIST 800-63B",
+            "Longitud, filtrado de filtraciones, sin rotación forzada"
+          ],
+          [
+            "Acceso condicional",
+            "Equipo, ubicación y riesgo deciden los requisitos"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-63B, Digital Identity Guidelines: Authentication",
+            "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+          },
+          {
+            "title": "Llaves de acceso (Google Identity)",
+            "url": "https://developers.google.com/identity/passkeys"
+          },
+          {
+            "title": "Panorama de la autenticación Kerberos (Microsoft)",
+            "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "El dominio 5 (13 %) es la gestión de identidades y accesos: asegurar que las personas correctas, y solo ellas, lleguen a los recursos correctos, y que todo lo que hacen sea atribuible a ellas.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "La secuencia de control de acceso",
+            "caption": "Identificación (reclamar una identidad), autenticación (probarla), autorización (recibir permisos) y responsabilidad (accountability: las acciones se registran y son atribuibles). La responsabilidad depende de identidades únicas; las cuentas compartidas la rompen.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Secuencia"
+              ],
+              "items": [
+                {
+                  "term": "Secuencia",
+                  "def": "Identificar, autenticar, autorizar, responsabilizar"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Biometría",
+            "caption": "Un error de tipo I es un falso rechazo: se deniega a un usuario válido. Un error de tipo II es una falsa aceptación: entra un impostor, el fallo de seguridad más serio. Endurecer un sistema intercambia uno por otro. La tasa de error de cruce (crossover error rate, CER) es donde ambas tasas son iguales, y una CER más baja significa un sistema más preciso.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Error de tipo I",
+                "Error de tipo II",
+                "CER"
+              ],
+              "items": [
+                {
+                  "term": "Error de tipo I",
+                  "def": "Falso rechazo"
+                },
+                {
+                  "term": "Error de tipo II",
+                  "def": "Falsa aceptación (peor)"
+                },
+                {
+                  "term": "CER",
+                  "def": "FRR = FAR; más bajo es mejor"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Kerberos y federación",
+            "caption": "Kerberos depende de un tercero confiable, el centro de distribución de claves (Key Distribution Center, KDC), que contiene el servicio de autenticación (Authentication Service) y el servicio de concesión de tickets (Ticket-Granting Service). Sus principales debilidades son que el KDC es un punto único de fallo y que necesita tiempo sincronizado: una desviación de reloj de más de cinco minutos (el valor predeterminado) rompe la autenticación.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "KDC de Kerberos",
+                "Desviación de reloj",
+                "Federación"
+              ],
+              "items": [
+                {
+                  "term": "KDC de Kerberos",
+                  "def": "AS + TGS; punto único de fallo"
+                },
+                {
+                  "term": "Desviación de reloj",
+                  "def": "> 5 minutos rompe Kerberos"
+                },
+                {
+                  "term": "Federación",
+                  "def": "Confiar en otro IdP: SAML, OIDC, WS-Fed"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Mantener el acceso en su tamaño justo",
+            "caption": "El acceso justo a tiempo (just-in-time) concede derechos elevados solo cuando se necesitan, por tiempo limitado, eliminando el privilegio permanente. Las revisiones periódicas de acceso, donde los gerentes recertifican el acceso de su equipo, eliminan la acumulación de privilegios y las cuentas huérfanas.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Acceso justo a tiempo",
+                "Revisiones de acceso",
+                "NIST 800-63B"
+              ],
+              "items": [
+                {
+                  "term": "Acceso justo a tiempo",
+                  "def": "Elevación temporal, sin privilegio permanente"
+                },
+                {
+                  "term": "Revisiones de acceso",
+                  "def": "Eliminan acumulación y huérfanas"
+                },
+                {
+                  "term": "NIST 800-63B",
+                  "def": "Longitud, filtrado de filtraciones, sin rotación forzada"
                 }
               ]
             }
