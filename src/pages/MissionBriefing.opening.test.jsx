@@ -446,6 +446,28 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     await act(async () => { renderer.unmount(); });
   });
 
+  it('replay briefs a resumed attempt instead of bypassing to the terminal', async () => {
+    // 2026-12-16 live: Spencer's first briefing fast-forwarded silent,
+    // creating the attempt — every later entry was "resumed" and went
+    // straight to the terminal, so he could never hear it. The
+    // terminal's Replay briefing button lands here with ?replay=1.
+    startControl.resumed = true;
+    let renderer;
+    await act(async () => {
+      renderer = renderBriefing('/missions/op-broken-shield?replay=1');
+    });
+    await flush();
+    expect(lastPath).toBe('/missions/op-broken-shield');
+    expect(terminalVisible(renderer.root)).toBe(false);
+    await advance(2000);
+    expect(gateButton(renderer.root)).not.toBeNull();
+    await tapGate(renderer.root);
+    expect(voiceControl.playCalls).toHaveLength(1);
+    expect(voiceControl.playCalls[0]).toContain('Orion Technologies');
+
+    await act(async () => { renderer.unmount(); });
+  });
+
   it('every mission starts in the SOC room: the flood mission is briefed there, with no equipment tour', async () => {
     // Spencer 2026-11-17: every mission starts in the SOC room, where the
     // robots give the instructions. Operation Packet Flood has no devices

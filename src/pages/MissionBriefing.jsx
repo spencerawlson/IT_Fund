@@ -68,6 +68,12 @@ export default function MissionBriefing() {
   // mission starts in the SOC room), even though the attempt now exists.
   const location = useLocation();
   const fromTerminal = !!location.state?.fromTerminal;
+  // Explicit replay (terminal's "Replay briefing" button): a resumed
+  // attempt normally goes straight to the terminal, which left a
+  // learner whose first briefing fast-forwarded silent (2026-12-16)
+  // with no way to ever hear it. ?replay=1 briefs anyway.
+  const replay = !!location.state?.replay
+    || new URLSearchParams(location.search).get('replay') === '1';
   const { theme } = useTheme();
   const terminalUrl = `/missions/${missionId}/terminal`;
   const [missionDef, setMissionDef] = useState(null);
@@ -250,7 +256,7 @@ export default function MissionBriefing() {
         const def = await missionsApi.getMission(missionId);
         const started = await missionsApi.start(missionId);
         if (!live) return;
-        if (started.resumed && !fromTerminal) {
+        if (started.resumed && !fromTerminal && !replay) {
           navigate(terminalUrl, { replace: true, state: { briefed: true } });
           return;
         }
@@ -268,7 +274,7 @@ export default function MissionBriefing() {
       }
     })();
     return () => { live = false; };
-  }, [missionId, terminalUrl, navigate, fromTerminal]);
+  }, [missionId, terminalUrl, navigate, fromTerminal, replay]);
 
   // Warm the mission GLB cache on mount: on direct entry the SOC scene
   // would otherwise load cypher.glb cold (the lesson handoff path

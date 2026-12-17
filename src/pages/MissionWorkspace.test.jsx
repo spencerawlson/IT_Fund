@@ -159,6 +159,12 @@ describe('MissionWorkspace', () => {
     expect(src).not.toMatch(/^import .* from ['"]three['"]/m);
   });
 
+  it('offers Replay briefing — a resumed attempt bypasses the briefing, so the terminal must link back to it', () => {
+    const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
+    expect(src).toContain('Replay briefing');
+    expect(src).toContain('?replay=1');
+  });
+
   it('uses the missions API for start/action/complete and the lab API for the terminal', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).toContain('missionsApi.start(missionId)');
