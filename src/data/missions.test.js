@@ -208,8 +208,10 @@ describe('closingTurns', () => {
     expect(turns.map((t) => t.speaker)).toEqual(['cypher', 'cypher', 'sentinel', 'patch', 'cypher']);
     expect(turns[0].text).toContain('Operation Broken Shield');
     expect(turns[0].text).toContain('walk you through what you did');
-    // The explanation turn is filled at play time with this learner's result.
-    expect(turns[1]).toEqual({ speaker: 'cypher', explain: true });
+    // The explanation turn carries scripted, pre-rendered text (never
+    // tutor/backend dynamic text, which fell silent 2026-12-17).
+    expect(turns[1].explain).toBe(true);
+    expect(turns[1].text).toContain('In this incident');
     expect(turns[4].text).toContain('you passed, and you helped us solve the problem we had');
     expect(turns[4].text).toContain('Your next mission is Operation Packet Flood');
     expect(turns[4].text).toContain('We hope to see you on the next mission');

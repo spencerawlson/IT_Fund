@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { BRIEFING_AUDIO, briefingAudioUrl } from './briefingAudio';
-import { MISSIONS, splitBriefing, closingTurns } from './missions';
+import { MISSIONS, splitBriefing, closingTurns, GENERIC_CLOSING_EXPLAIN, getMission } from './missions';
 import { HANDOFF_LINE } from '@/components/academy/lesson/MissionHandoff';
 
 describe('pre-registered briefing audio', () => {
@@ -38,6 +38,15 @@ describe('pre-registered briefing audio', () => {
       // ID3 tag or MPEG frame sync
       expect(buf.subarray(0, 3).toString() === 'ID3' || buf[0] === 0xff, url).toBe(true);
     }
+  });
+
+  it('covers the scripted closing explanation of every mission', () => {
+    for (const mission of Object.values(MISSIONS)) {
+      expect(mission.closingExplain, mission.callsign).toBeTruthy();
+      expect(briefingAudioUrl('cypher', mission.closingExplain), mission.callsign).toBeTruthy();
+    }
+    expect(briefingAudioUrl('cypher', GENERIC_CLOSING_EXPLAIN)).toBeTruthy();
+    expect(getMission({ id: 'unknown-lab', title: 'X' }).closingExplain).toBe(GENERIC_CLOSING_EXPLAIN);
   });
 
   it('dynamic text has no static entry (Ask Cypher keeps backend path)', () => {

@@ -12,7 +12,6 @@ const NO_DEVICES = [];
 const OPEN_S = 1.8; // establishing shot before the first line
 const TURN_CAP_S = 30; // a stalled voice never hangs the scene
 const EXPLAIN_CAP_S = 90; // a long spoken explanation
-const EXPLAIN_WAIT_S = 25; // how long to wait for the explanation to arrive
 // When the scene ends the learner is taken to the interactive labs on their
 // own (Spencer, 2026-11-18), after a short countdown on the end card.
 export const LABS_REDIRECT_S = 6;
@@ -28,21 +27,18 @@ const SPEAKER_LABEL = { cypher: 'Cypher', sentinel: 'Sentinel — server room', 
  * layer, revealing the debrief and dossier on the terminal page).
  *
  * `turns` is closingTurns(...) from src/data/missions.js; `nextMission` is
- * { id, title } or null when this was the last one. `explanation` is
- * { text, loading, failed, fallback }: Cypher's explanation of this
- * learner's result, requested by the terminal page the moment the mission
- * completed. The explain turn waits for it (up to EXPLAIN_WAIT_S), and uses
- * the server debrief (fallback) when the tutor is off or fails.
+ * { id, title } or null when this was the last one. The explain turn's
+ * text is the mission's scripted closingExplain, pre-rendered in
+ * Cypher's voice — no tutor text and no backend voice, whose text-only
+ * fallback left the script on screen silent (Spencer, 2026-12-17).
  */
-export default function SocClosing({ turns, nextMission, onReview, explanation = null, background = '#F8F7FF' }) {
+export default function SocClosing({ turns, nextMission, onReview, background = '#F8F7FF' }) {
   const navigate = useNavigate();
   const voiceRef = useRef({ talking: false, level: 0 });
   const voice = useCypherVoice(voiceRef);
   const speakerRef = useRef('wide');
   const [idx, setIdx] = useState(-1); // -1: establishing shot
   const [ended, setEnded] = useState(false);
-  // The explanation did not arrive in time: speak the fallback instead.
-  const [waitedOut, setWaitedOut] = useState(false);
   const spokenRef = useRef(-1);
   // Turn actually seen playing + last play args, for the tap gate:
   // a turn that never played (suspended context, fetch failure)
@@ -73,24 +69,10 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
     if (spokenRef.current !== idx) {
       let text = turn.text;
       let purpose = 'briefing'; // short scripted lines may use the reserve
-      if (turn.explain) {
-        // Wait for the explanation (it was requested when the mission
-        // completed); the waitedOut timer below gives up after a while.
-        const ready = explanation && !explanation.loading && (explanation.text || explanation.failed);
-        if (!ready && !waitedOut) return undefined;
-        text = (explanation?.text || explanation?.fallback || '').trim();
-        // Briefing purpose: this is the mission closing, and with
-        // 'lesson' the credit reserve could return a text-only
-        // fallback — Cypher's script showed with no voice at all
-        // (Spencer, 2026-12-17). Briefing also routes the dynamic
-        // MP3 through the primed <audio> element (audible on iOS)
-        // and holds for a tap instead of silent-advancing.
-        purpose = 'briefing';
-        if (!text) {
-          setIdx((i) => i + 1);
-          return undefined;
-        }
-      }
+      // Explain turn: scripted closingExplain text, pre-rendered static
+      // audio via the briefing manifest — purpose 'briefing' routes it
+      // through the primed <audio> element and holds for a tap instead
+      // of silent-advancing if playback is refused.
       spokenRef.current = idx;
       sawPlayingRef.current = -1;
       lastPlayRef.current = { text, character: turn.speaker, purpose };
@@ -105,7 +87,7 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
       return () => clearTimeout(t);
     }
     return undefined;
-  }, [idx, ended, turns, voice.loading, voice.playing, voice.needsGesture, explanation, waitedOut]);
+  }, [idx, ended, turns, voice.loading, voice.playing, voice.needsGesture]);
 
   // Held for a tap: the safety cap must not advance the turn either.
   useEffect(() => {
@@ -127,13 +109,6 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
   };
 
   useEffect(() => () => { if (capRef.current) clearTimeout(capRef.current); }, [idx]);
-  // Start the wait for the explanation when its turn comes up.
-  const waitingForExplain = idx >= 0 && idx < turns.length && !!turns[idx].explain && spokenRef.current !== idx;
-  useEffect(() => {
-    if (!waitingForExplain) return undefined;
-    const t = setTimeout(() => setWaitedOut(true), EXPLAIN_WAIT_S * 1000);
-    return () => clearTimeout(t);
-  }, [waitingForExplain]);
 
   // End of the scene: count down, then the interactive labs. "Review my
   // results" stops the countdown (the learner stays with their results).
@@ -161,7 +136,7 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
   const turn = idx >= 0 && idx < turns.length ? turns[idx] : null;
   const caption = ended ? null
     : idx < 0 ? 'Back to the SOC…'
-      : (voice.subtitle || (turn?.explain && spokenRef.current !== idx ? 'Cypher is going over what you did…' : (turn ? SPEAKER_LABEL[turn.speaker] : null)));
+      : (voice.subtitle || (turn ? SPEAKER_LABEL[turn.speaker] : null));
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-black text-ink-1" role="dialog" aria-modal="true" aria-label="Mission complete">
