@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import TestRenderer from 'react-test-renderer';
-import { speakVoice, fetchVoiceStatus, useCypherVoice, warmVoice, __clearVoiceCache, unlockVoiceAudio, isVoiceAudioUnlocked, __resetSharedVoiceAudio } from './voice';
+import { speakVoice, fetchVoiceStatus, useCypherVoice, warmVoice, __clearVoiceCache, unlockVoiceAudio, isVoiceAudioUnlocked, hasVoiceGesture, installVoiceUnlockListeners, __resetSharedVoiceAudio } from './voice';
 
 // react-test-renderer needs the act environment flag in a DOM-less run.
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -221,6 +221,62 @@ describe('useCypherVoice loading', () => {
     expect(FakeAudioContext.instances.length).toBe(1);
     expect(latest.playing).toBe(true);
     expect(latest.needsGesture).toBe(false);
+  });
+
+  it('app-wide listener: any tap in the tab unlocks, with no context churn across tap events', async () => {
+    // pointerdown + touchend + click all fire for one tap, each
+    // while resume() is still pending: the gesture-created context
+    // must be kept and resumed, not discarded/recreated per event
+    // (the churn behind the 2026-12-16 gate-after-entry-tap).
+    class PendingAudioContext extends FakeAudioContext {
+      constructor() { super(); this.state = 'suspended'; }
+      resume() { return new Promise(() => {}); }
+    }
+    globalThis.window = { AudioContext: PendingAudioContext };
+    const handlers = {};
+    globalThis.document = {
+      addEventListener: (ev, fn) => { handlers[ev] = fn; },
+      removeEventListener: () => {},
+    };
+    try {
+      installVoiceUnlockListeners();
+      installVoiceUnlockListeners(); // idempotent
+      expect(hasVoiceGesture()).toBe(false);
+      handlers.pointerdown();
+      expect(hasVoiceGesture()).toBe(true);
+      handlers.touchend();
+      handlers.click();
+      handlers.keydown();
+      expect(FakeAudioContext.instances.length).toBe(1);
+      expect(FakeAudioContext.instances[0].closed).toBeUndefined();
+    } finally {
+      delete globalThis.document;
+    }
+  });
+
+  it('briefing after a prior gesture never holds for the gate, even if the context stays suspended', async () => {
+    class SuspendedAudioContext extends FakeAudioContext {
+      constructor() { super(); this.state = 'suspended'; }
+      resume() { return new Promise(() => {}); }
+    }
+    globalThis.window = { AudioContext: SuspendedAudioContext };
+    unlockVoiceAudio(); // the entry tap / any prior gesture
+    expect(hasVoiceGesture()).toBe(true);
+    vi.useFakeTimers();
+    try {
+      globalThis.fetch = vi.fn(async () => jsonResponse(audioEnvelope));
+      mount();
+      let playPromise;
+      TestRenderer.act(() => { playPromise = latest.play('Hello.', 'cypher', 'briefing'); });
+      await TestRenderer.act(async () => {
+        await vi.advanceTimersByTimeAsync(3000);
+        await playPromise;
+      });
+      // No gate: words-paced silent fallback instead.
+      expect(latest.needsGesture).toBe(false);
+      expect(latest.playing).toBe(true);
+      expect(latest.fallback).toBe(true);
+    } finally { vi.useRealTimers(); }
   });
 
   it('unlock() asks iOS to treat the audio as media playback (not muted by the silent switch)', () => {

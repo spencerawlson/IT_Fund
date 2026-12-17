@@ -72,7 +72,7 @@ const START_RESPONSE = {
 // one stash per test is enough) — reset in beforeEach, because the
 // hoisted object persists across tests in the file.
 const voiceControl = vi.hoisted(() => ({
-  playCalls: [], playChars: [], stall: false, neverPlay: false, setPlaying: null, setLoading: null, unlocked: false,
+  playCalls: [], playChars: [], stall: false, neverPlay: false, setPlaying: null, setLoading: null, unlocked: false, gesture: false, unlockSubs: new Set(),
 }));
 const startControl = vi.hoisted(() => ({ resumed: false }));
 const defControl = vi.hoisted(() => ({ def: null }));
@@ -138,7 +138,7 @@ vi.mock('@/api/voice', async () => {
       muted: false, setMuted: () => {}, volume: 0.9, setVolume: () => {},
     };
   }
-  return { useCypherVoice, __clearVoiceCache: () => {}, unlockVoiceAudio: () => {}, isVoiceAudioUnlocked: () => voiceControl.unlocked, fetchVoiceStatus: () => Promise.resolve({ configured: true, characters: voiceStatusControl.characters }) };
+  return { useCypherVoice, __clearVoiceCache: () => {}, unlockVoiceAudio: () => {}, isVoiceAudioUnlocked: () => voiceControl.unlocked, hasVoiceGesture: () => voiceControl.gesture, subscribeVoiceUnlock: (cb) => { voiceControl.unlockSubs.add(cb); return () => voiceControl.unlockSubs.delete(cb); }, fetchVoiceStatus: () => Promise.resolve({ configured: true, characters: voiceStatusControl.characters }) };
 });
 
 vi.mock('@/api/analytics', () => ({ logCypherEvent: vi.fn() }));
@@ -289,6 +289,8 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     voiceControl.stall = false;
     voiceControl.neverPlay = false;
     voiceControl.unlocked = false;
+    voiceControl.gesture = false;
+    voiceControl.unlockSubs.clear();
     voiceControl.setPlaying = null;
     voiceControl.setLoading = null;
     voiceStatusControl.characters = { cypher: true, sentinel: false, patch: false };
@@ -320,6 +322,41 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     expect(gateButton(root)).toBeNull();
     expect(voiceControl.playCalls).toHaveLength(1);
     expect(voiceControl.playCalls[0]).toContain('Orion Technologies');
+  });
+
+  it('autoplays with no tap gate after any prior gesture, even while resume() is still pending', async () => {
+    // The PR #235 hole (2026-12-16): entry tap happened, but the
+    // context state had not flipped to 'running' when the phase
+    // machine checked — gate showed. Gesture alone must suffice.
+    voiceControl.gesture = true;
+    voiceControl.unlocked = false;
+    let renderer;
+    await act(async () => { renderer = renderBriefing(); });
+    await flush();
+    const root = renderer.root;
+    expect(gateButton(root)).toBeNull();
+    await advance(2000);
+    expect(gateButton(root)).toBeNull();
+    expect(voiceControl.playCalls).toHaveLength(1);
+  });
+
+  it('a gesture landing while the gate waits dismisses it and starts turn 1', async () => {
+    let renderer;
+    await act(async () => { renderer = renderBriefing(); });
+    await flush();
+    const root = renderer.root;
+    await advance(2000);
+    expect(gateButton(root)).not.toBeNull();
+    expect(voiceControl.playCalls).toHaveLength(0);
+    // Any tap anywhere in the tab (app-wide unlock listener) fires
+    // the subscription; the gate must not hold on unlocked audio.
+    await act(async () => {
+      voiceControl.gesture = true;
+      voiceControl.unlockSubs.forEach((cb) => cb());
+    });
+    await flush();
+    expect(gateButton(root)).toBeNull();
+    expect(voiceControl.playCalls).toHaveLength(1);
   });
 
   it('runs the full opening on a fresh attempt, then redirects to the terminal page', async () => {
