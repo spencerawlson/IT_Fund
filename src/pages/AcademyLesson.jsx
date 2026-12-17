@@ -8,12 +8,13 @@ import { useSubscription, isDeckFree } from '@/lib/subscription';
 import UpgradePrompt from '@/components/UpgradePrompt';
 import Seo from '@/components/Seo';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { localizeTrack, localizeLesson } from '@/data/catalog';
 
 export default function AcademyLesson() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { trackId, deckId } = useParams();
-  const track = getTrack(trackId);
-  const deck = getDeck(deckId);
+  const track = localizeTrack(getTrack(trackId), lang);
+  const deck = localizeLesson(getDeck(deckId), lang);
   const { subscribed, loading: subLoading } = useSubscription();
 
   // Every lesson is open, so a bad URL is the only thing left to handle. The key matters because

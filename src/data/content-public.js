@@ -34702,6 +34702,762 @@ export const freeDeckContentI18n = {
 
 export const deckTitlesI18n = {
   "fr": {
+    "py-flow": {
+      "title": "Contrôle de flux et fonctions",
+      "summary": "if/elif/else, boucles et définition de fonctions."
+    },
+    "py-collections": {
+      "title": "Listes, dictionnaires, ensembles et tuples",
+      "summary": "Structures de données essentielles et quand utiliser chacune."
+    },
+    "py-files-errors": {
+      "title": "Fichiers, erreurs et modules",
+      "summary": "Lecture et écriture de fichiers, exceptions, imports et environnements virtuels."
+    },
+    "py-oop": {
+      "title": "OOP et code pythonique",
+      "summary": "Classes, méthodes dunder, générateurs et décorateurs."
+    },
+    "py-automation": {
+      "title": "Automatisation et API",
+      "summary": "Scripts pour le système d'exploitation, API HTTP, regex et analyse de fichiers CSV et de journaux."
+    },
+    "py-concurrency": {
+      "title": "Concurrence et performance",
+      "summary": "Fils d'exécution, processus, asyncio, le GIL et profilage."
+    },
+    "py-testing-packaging": {
+      "title": "Tests, packaging et qualité",
+      "summary": "pytest, mocks, packaging et sécurité des dépendances."
+    },
+    "py-security-tools": {
+      "title": "Python pour la sécurité et les données",
+      "summary": "Sockets, hachage, bibliothèques cryptographiques, pandas et création d'outils de sécurité."
+    },
+    "net-ports": {
+      "title": "Ports et protocoles",
+      "summary": "Les ports bien connus que tout examen exige de mémoriser. (Objectif 1.4)"
+    },
+    "net-devices-media": {
+      "title": "Équipements, supports et topologies",
+      "summary": "Des concentrateurs aux pare-feu, du cuivre à la fibre, de l'étoile au maillage. (Objectifs 1.2, 1.5, 1.6)"
+    },
+    "net-ip-subnet": {
+      "title": "IPv4, IPv6 et découpage en sous-réseaux",
+      "summary": "Calculs CIDR, plages privées et bases d'IPv6. (Objectif 1.7, 1.8)"
+    },
+    "net-switch-route": {
+      "title": "Commutation et routage",
+      "summary": "VLAN, liaisons trunk, STP et protocoles de routage. (Objectifs 2.1, 2.2)"
+    },
+    "net-services-wireless": {
+      "title": "Services réseau et sans-fil",
+      "summary": "DNS, DHCP, NTP, normes Wi-Fi et sécurité. (Objectifs 1.6, 2.3, 3.4)"
+    },
+    "net-troubleshoot": {
+      "title": "Méthodologie et outils de dépannage",
+      "summary": "La méthode CompTIA en 7 étapes et les outils CLI. (Domaine 5.0, 24 %)"
+    },
+    "net-ops": {
+      "title": "Exploitation réseau et résilience",
+      "summary": "Supervision, documentation, HA et DR. (Domaine 3.0, 19 %)"
+    },
+    "net-security": {
+      "title": "Sécurité réseau et attaques",
+      "summary": "Segmentation, durcissement et attaques courantes L2/L3. (Domaine 4.0, 14 %)"
+    },
+    "rt-fundamentals": {
+      "title": "Fondamentaux du routage",
+      "summary": "Décisions de transfert, table de routage, distance administrative et métriques."
+    },
+    "rt-static": {
+      "title": "Routage statique et par défaut",
+      "summary": "Routes statiques, routes par défaut, routes statiques flottantes et récursives."
+    },
+    "rt-rip": {
+      "title": "RIP : routage à vecteur de distance",
+      "summary": "Nombre de sauts, limite de 15 sauts, temporisateurs et mécanismes de prévention des boucles."
+    },
+    "rt-ospf": {
+      "title": "OSPF : routage à état de liens",
+      "summary": "Voisins et adjacences, LSA et LSDB, SPF, zones et DR/BDR."
+    },
+    "rt-eigrp": {
+      "title": "EIGRP et DUAL",
+      "summary": "Successeurs et successeurs faisables, métrique composite et reconvergence rapide."
+    },
+    "rt-isis": {
+      "title": "IS-IS",
+      "summary": "Niveaux, adressage NET, LSP et raisons de son adoption par les fournisseurs de services."
+    },
+    "rt-bgp": {
+      "title": "BGP : routage à vecteur de chemin",
+      "summary": "Systèmes autonomes, eBGP contre iBGP, attributs et sélection de chemin."
+    },
+    "rt-redistribution": {
+      "title": "Redistribution de routes",
+      "summary": "Transfert de routes entre protocoles : métriques initiales, étiquetage, filtrage et risques de boucles."
+    },
+    "rt-routing-security": {
+      "title": "Sécurité du routage",
+      "summary": "Routeurs malveillants, détournement de routes et de préfixes, authentification, filtrage et RPKI."
+    },
+    "rt-routing-troubleshooting": {
+      "title": "Dépannage du routage",
+      "summary": "Une approche méthodique et les commandes show/ping/traceroute qui l'appuient."
+    },
+    "cy-frameworks": {
+      "title": "Référentiels : ATT&CK, Kill Chain, CSF",
+      "summary": "Les cartes communes que les défenseurs utilisent pour raisonner sur les attaques."
+    },
+    "cy-crypto": {
+      "title": "La cryptographie en profondeur",
+      "summary": "Échange de clés, certificats, PKI et types de chiffrement. (Domaine 1.4)"
+    },
+    "cy-concepts": {
+      "title": "Concepts fondamentaux de sécurité",
+      "summary": "CIA, AAA, confiance zéro (zero trust), sécurité physique et principes de conception. (Domaines 1.1 à 1.3)"
+    },
+    "cy-soc": {
+      "title": "Fondamentaux de l'analyste SOC",
+      "summary": "Triage, journaux, alertes et analyse du hameçonnage (phishing)."
+    },
+    "cy-threat-actors": {
+      "title": "Acteurs de la menace et vecteurs d'attaque",
+      "summary": "Qui attaque, pourquoi, et l'ingénierie sociale qu'ils utilisent."
+    },
+    "cy-malware": {
+      "title": "Types de logiciels malveillants (malware)",
+      "summary": "Du rançongiciel aux rootkits : ce que chacun fait et comment il se propage."
+    },
+    "cy-web": {
+      "title": "Attaques contre les applications web",
+      "summary": "OWASP Top 10 et laboratoires de style PortSwigger."
+    },
+    "cy-pentest": {
+      "title": "Processus de test d'intrusion",
+      "summary": "Périmètre, reconnaissance, scan, exploitation et rapport."
+    },
+    "cy-detection": {
+      "title": "Ingénierie de la détection",
+      "summary": "Écriture et réglage des détections : Sigma, YARA et requêtes."
+    },
+    "cy-vulns": {
+      "title": "Types de vulnérabilités et mesures d'atténuation",
+      "summary": "Des failles zero-day aux conditions de course : les catégories de failles évaluées dans Security+."
+    },
+    "cy-cloud-arch": {
+      "title": "Modèles cloud et sécurité de la virtualisation",
+      "summary": "Responsabilité partagée, hyperviseurs, conteneurs et confiance zéro."
+    },
+    "cy-net-arch": {
+      "title": "Architecture réseau et segmentation",
+      "summary": "DMZ, VLAN, bastions, pots de miel et topologies sécurisées."
+    },
+    "cy-secure-proto": {
+      "title": "Protocoles sécurisés, VPN et sans-fil",
+      "summary": "TLS, IPSec, architectures VPN et sécurisation du Wi-Fi."
+    },
+    "cy-risk": {
+      "title": "Gestion des risques et continuité d'activité",
+      "summary": "Analyse des risques, BIA et maintien de l'activité. (Domaine 5.1–5.2)"
+    },
+    "cy-governance": {
+      "title": "Conformité, référentiels et risque tiers",
+      "summary": "Lois, référentiels, audits, vie privée et risque fournisseur. (Domaine 5.3–5.5)"
+    },
+    "cy-ir-forensics": {
+      "title": "Réponse aux incidents et analyse forensique",
+      "summary": "Gestion d'un incident, préservation des preuves et reprise."
+    },
+    "cy-ad-cloud-attacks": {
+      "title": "Attaques Active Directory et cloud",
+      "summary": "Chemins d'attaque des identités d'entreprise et comment s'en défendre."
+    },
+    "cy-threat-intel": {
+      "title": "Renseignement sur les menaces et chasse aux menaces",
+      "summary": "Transformer le renseignement en chasses et les chasses en détections."
+    },
+    "cy-detection-labs": {
+      "title": "Exercices pratiques de détection",
+      "summary": "Traquez les traces réelles des simulations CyberSecurity_Lab (exécutez-les, puis détectez-les)."
+    },
+    "secplus-soc-scenarios": {
+      "title": "Opérations de sécurité : scénarios SOC",
+      "summary": "Triage SIEM/SOAR, analyse de journaux et décisions sur les alertes sous forme de scénarios type examen. (Domaine 4.0)"
+    },
+    "secplus-hardening-vuln": {
+      "title": "Opérations de sécurité : scénarios de durcissement et de vulnérabilités",
+      "summary": "Priorisation des correctifs, configurations de référence sécurisées et décisions sur les actifs sous forme de scénarios type examen. (Domaine 4.0)"
+    },
+    "secplus-secops-tooling": {
+      "title": "Opérations de sécurité : scénarios d'outillage et d'identité",
+      "summary": "EDR, NAC, DLP, exploitation IAM et automatisation sous forme de scénarios type examen. (Domaine 4.0)"
+    },
+    "secplus-ir-scenarios": {
+      "title": "Opérations de sécurité : scénarios de réponse aux incidents",
+      "summary": "Le cycle de vie complet de la réponse aux incidents, de la préparation aux enseignements tirés, sous forme de scénarios de type examen. (Domaine 4.0)"
+    },
+    "secplus-threat-scenarios": {
+      "title": "Menaces et vecteurs d’attaque : scénarios",
+      "summary": "Indices d’attribution, choix d’accès initial et réponse aux vecteurs sous forme de scénarios de type examen. (Domaine 2.0)"
+    },
+    "secplus-malware-scenarios": {
+      "title": "Scénarios de logiciels malveillants et d’intrusion",
+      "summary": "Identifier un logiciel malveillant à son comportement et choisir la réponse, sous forme de scénarios de type examen. (Domaine 2.0)"
+    },
+    "secplus-social-web-scenarios": {
+      "title": "Scénarios d’ingénierie sociale et d’attaques applicatives",
+      "summary": "Variantes d’hameçonnage, attaques sur les identifiants et exploitation Web sous forme de scénarios de type examen. (Domaine 2.0)"
+    },
+    "secplus-vuln-scenarios": {
+      "title": "Scénarios de réponse aux vulnérabilités et d’atténuation",
+      "summary": "Interprétation des analyses, failles zero-day et mesures compensatoires sous forme de scénarios de type examen. (Domaine 2.0)"
+    },
+    "secplus-cloud-scenarios": {
+      "title": "Architecture de sécurité : scénarios cloud et virtualisation",
+      "summary": "Responsabilité partagée, IaC, conteneurs et contrôles cloud sous forme de scénarios de type examen. (Domaine 3.0)"
+    },
+    "secplus-netarch-scenarios": {
+      "title": "Architecture de sécurité : scénarios de conception réseau",
+      "summary": "Segmentation, zero trust, choix de VPN et topologies sécurisées sous forme de scénarios de type examen. (Domaine 3.0)"
+    },
+    "secplus-dataprotect-scenarios": {
+      "title": "Architecture de sécurité : scénarios de protection des données",
+      "summary": "Classification, chiffrement, clés et DLP sous forme de scénarios de type examen. (Domaine 3.0)"
+    },
+    "secplus-resilience-scenarios": {
+      "title": "Architecture de sécurité : scénarios de résilience et de reprise",
+      "summary": "Sauvegardes, DR, RTO/RPO et HA sous forme de scénarios de type examen. (Domaine 3.0)"
+    },
+    "secplus-concepts-scenarios": {
+      "title": "Concepts de sécurité : scénarios",
+      "summary": "Zero trust, types de contrôles, AAA et contrôles physiques dans des décisions réelles."
+    },
+    "secplus-crypto-scenarios": {
+      "title": "Cryptographie et PKI : scénarios",
+      "summary": "Choix d’algorithmes, cycles de vie des certificats et gestion des clés sous pression."
+    },
+    "secplus-risk-scenarios": {
+      "title": "Gestion des risques : scénarios",
+      "summary": "Calculs d’ALE, traitements du risque et responsabilités dans les décisions métier."
+    },
+    "secplus-governance-scenarios": {
+      "title": "Gouvernance, audit et conformité : scénarios",
+      "summary": "Politiques, audits, réglementations et vie privée dans des situations réelles."
+    },
+    "secplus-thirdparty-scenarios": {
+      "title": "Gouvernance des tiers et continuité : scénarios",
+      "summary": "Évaluation des fournisseurs, contrats et stratégies de sortie efficaces."
+    },
+    "cl-core-services": {
+      "title": "Services essentiels sur AWS, Azure et GCP",
+      "summary": "Équivalents en calcul, stockage, bases de données et réseau."
+    },
+    "cl-billing-support": {
+      "title": "Bases de la tarification, de l’assistance et de la gouvernance",
+      "summary": "Modèles de tarification, outils de coûts et étiquetage."
+    },
+    "cl-networking": {
+      "title": "Réseaux cloud",
+      "summary": "Conception de VPC, sous-réseaux, passerelles et connectivité."
+    },
+    "cl-architecture": {
+      "title": "Conception Well-Architected",
+      "summary": "Les six piliers, les modèles HA/DR et la montée en charge."
+    },
+    "cl-containers-iac": {
+      "title": "Conteneurs, Kubernetes et IaC",
+      "summary": "Docker, objets Kubernetes, Terraform et CI/CD."
+    },
+    "cl-security": {
+      "title": "Ingénierie de la sécurité cloud",
+      "summary": "Politiques IAM, chiffrement, détection et gestion de la posture."
+    },
+    "cl-ccsp": {
+      "title": "Gouvernance de la sécurité cloud (concepts CCSP)",
+      "summary": "Cycle de vie des données, aspects juridiques et assurance dans le cloud."
+    },
+    "cl-sre": {
+      "title": "Fiabilité et observabilité",
+      "summary": "SLO, budgets d’erreurs, les trois piliers et ingénierie du chaos."
+    },
+    "saa-iam": {
+      "title": "IAM : identité et accès",
+      "summary": "Utilisateurs, rôles, politiques, MFA et conception au moindre privilège. (Domaine 1)"
+    },
+    "saa-network-security": {
+      "title": "VPC et sécurité réseau",
+      "summary": "Groupes de sécurité et NACL, WAF, Shield, PrivateLink et connectivité privée. (Domaine 1)"
+    },
+    "saa-data-protection": {
+      "title": "Chiffrement et protection des données",
+      "summary": "KMS, options SSE, Secrets Manager, ACM et protection S3. (Domaine 1)"
+    },
+    "saa-ha-compute": {
+      "title": "Calcul hautement disponible",
+      "summary": "Multi-AZ, ALB/NLB, Auto Scaling et routage Route 53. (Domaine 2)"
+    },
+    "saa-decoupling": {
+      "title": "Découplage avec files et événements",
+      "summary": "SQS, SNS, EventBridge et Step Functions pour des flux résilients. (Domaine 2)"
+    },
+    "saa-backup-dr": {
+      "title": "Sauvegarde et reprise après sinistre",
+      "summary": "RTO/RPO, stratégies DR, Aurora Global et automatisation des sauvegardes. (Domaine 2)"
+    },
+    "saa-storage": {
+      "title": "Choix du stockage",
+      "summary": "S3, EBS, EFS ou stockage d’instance : choisir le bon stockage. (Domaine 3)"
+    },
+    "saa-databases": {
+      "title": "Choix de la base de données",
+      "summary": "RDS, Aurora, DynamoDB ou Redshift : le bon moteur. (Domaine 3)"
+    },
+    "saa-caching-cdn": {
+      "title": "Cache et diffusion de contenu",
+      "summary": "CloudFront, Global Accelerator, ElastiCache et modèles en périphérie. (Domaine 3)"
+    },
+    "saa-compute-cost": {
+      "title": "Optimisation des coûts de calcul",
+      "summary": "Modèles de tarification EC2, Savings Plans, dimensionnement et Graviton. (Domaine 4)"
+    },
+    "saa-storage-cost": {
+      "title": "Optimisation des coûts de stockage et de données",
+      "summary": "Niveaux S3, politiques de cycle de vie, coûts de transfert et Athena. (Domaine 4)"
+    },
+    "cysa-soc-foundations": {
+      "title": "Fondamentaux du SOC",
+      "summary": "Niveaux du SOC, tri des alertes, bases du SIEM et indicateurs clés de l’analyste. (Domaine 1.0)"
+    },
+    "cysa-vuln-basics": {
+      "title": "Bases de l’analyse de vulnérabilités",
+      "summary": "Types d’analyses, fondamentaux CVSS et concepts de remédiation. (Domaine 2.0)"
+    },
+    "cysa-siem-soar": {
+      "title": "Corrélation SIEM et SOAR",
+      "summary": "Règles de corrélation, ajustement, playbooks d’automatisation et intégration du renseignement sur les menaces. (Domaine 1.0)"
+    },
+    "cysa-threat-hunting": {
+      "title": "Chasse aux menaces et analyse de télémétrie",
+      "summary": "Hypothèses de chasse et techniques d’analyse réseau, des terminaux et des e-mails. (Domaine 1.0)"
+    },
+    "cysa-vuln-management": {
+      "title": "Priorisation des vulnérabilités et réponse",
+      "summary": "EPSS, KEV, priorisation fondée sur le risque et flux de remédiation. (Domaine 2.0)"
+    },
+    "cysa-incident-response": {
+      "title": "Réponse aux incidents et criminalistique",
+      "summary": "Phases de réponse aux incidents, confinement et reprise, criminalistique numérique et considérations juridiques. (Domaine 3.0)"
+    },
+    "cysa-attack-frameworks": {
+      "title": "Cadres d’attaque et défense éclairée par les menaces",
+      "summary": "MITRE ATT&CK, chaîne de destruction cyber et modèle en diamant. (Domaine 3.0)"
+    },
+    "cysa-reporting": {
+      "title": "Rapports et communication avec les parties prenantes",
+      "summary": "Indicateurs de sécurité, communication avec la direction et rapports de conformité. (Domaine 4.0)"
+    },
+    "awss-threat-detect": {
+      "title": "Services de détection des menaces",
+      "summary": "Fondamentaux de GuardDuty, Security Hub et Macie. (Domaine 1.0)"
+    },
+    "awss-logging": {
+      "title": "Fondamentaux de la journalisation de sécurité",
+      "summary": "CloudTrail, CloudWatch Logs, métriques et alarmes. (Domaine 2.0)"
+    },
+    "awss-iam-foundations": {
+      "title": "Fondamentaux IAM",
+      "summary": "Utilisateurs, rôles, politiques et MFA pour le moindre privilège. (Domaine 4.0)"
+    },
+    "awss-incident-response": {
+      "title": "Playbooks de réponse aux incidents",
+      "summary": "Détection, confinement, éradication et reprise dans AWS. (Domaine 1.0)"
+    },
+    "awss-monitor-analyze": {
+      "title": "Supervision et analyse des journaux",
+      "summary": "Config, Flow Logs, Athena et analyse centralisée. (Domaine 2.0)"
+    },
+    "awss-network-security": {
+      "title": "Contrôles de sécurité réseau",
+      "summary": "Conception de VPC, NACL et groupes de sécurité, WAF et Shield. (Domaine 3.0)"
+    },
+    "awss-iam-advanced": {
+      "title": "IAM avancé et fédération",
+      "summary": "SCP, limites de permissions, rôles inter-comptes, Cognito et SSO. (Domaine 4.0)"
+    },
+    "awss-data-protection": {
+      "title": "Protection des données et chiffrement",
+      "summary": "KMS, chiffrement S3, CloudHSM, ACM et Macie. (Domaine 5.0)"
+    },
+    "awss-secure-compute": {
+      "title": "Calcul sécurisé et durcissement des charges de travail",
+      "summary": "Inspector, Systems Manager et durcissement d'EC2/EKS. (Domaine 3.0)"
+    },
+    "awss-governance": {
+      "title": "Gouvernance de la sécurité à grande échelle",
+      "summary": "Organizations, Control Tower, règles Config et auditabilité. (Domaine 6.0)"
+    },
+    "ai-ml-basics": {
+      "title": "Bases de l'apprentissage automatique",
+      "summary": "Supervisé ou non supervisé, entraînement et surapprentissage."
+    },
+    "ai-dl-basics": {
+      "title": "Réseaux de neurones et apprentissage profond",
+      "summary": "Neurones, rétropropagation et architectures."
+    },
+    "ai-llm-basics": {
+      "title": "Fondements des LLM",
+      "summary": "Jetons, fenêtres de contexte, échantillonnage et rédaction de prompts."
+    },
+    "ai-rag": {
+      "title": "Génération augmentée par récupération",
+      "summary": "Découpage en segments, recherche vectorielle et ancrage des réponses."
+    },
+    "ai-apis-tools": {
+      "title": "API LLM, outils et sortie structurée",
+      "summary": "Appeler des modèles depuis le code, utilisation d'outils, réponses en continu et coûts."
+    },
+    "ai-finetune-eval": {
+      "title": "Affinage et évaluation",
+      "summary": "Quand affiner un modèle, LoRA et création d'évaluations."
+    },
+    "ai-agents": {
+      "title": "Agents et orchestration",
+      "summary": "Boucles d'agents, planification, mémoire et autonomie sûre."
+    },
+    "ai-security": {
+      "title": "Sécurité de l'IA (OWASP LLM Top 10)",
+      "summary": "Attaques contre les applications LLM et moyens de les défendre."
+    },
+    "ai-governance": {
+      "title": "Gouvernance et risques de l'IA",
+      "summary": "NIST AI RMF, AI Act de l'UE et IA responsable en pratique."
+    },
+    "lx-perms": {
+      "title": "Permissions et propriété",
+      "summary": "rwx, chmod, chown, umask et bits spéciaux."
+    },
+    "lx-users": {
+      "title": "Utilisateurs, groupes et sudo",
+      "summary": "Comptes, /etc/passwd, groupes et élévation de privilèges en toute sécurité."
+    },
+    "lx-text": {
+      "title": "Chaînes de traitement de texte",
+      "summary": "grep, tubes, redirections, cut, sort, sed et awk."
+    },
+    "lx-packages": {
+      "title": "Gestion des paquets",
+      "summary": "apt/dnf, dépôts et mise à jour des systèmes."
+    },
+    "lx-systemd": {
+      "title": "systemd et services",
+      "summary": "systemctl, journalctl, unités et minuteurs."
+    },
+    "lx-network": {
+      "title": "Outils réseau",
+      "summary": "ip, ss, curl, ssh et les fichiers de résolution de noms."
+    },
+    "lx-bash": {
+      "title": "Scripts Bash",
+      "summary": "Variables, conditions, boucles, fonctions et scripts sûrs."
+    },
+    "lx-logs": {
+      "title": "Journaux et dépannage",
+      "summary": "Trouver des preuves : journald, /var/log et outils de ressources."
+    },
+    "lx-secure": {
+      "title": "Bases de la sécurité Linux",
+      "summary": "Durcissement de SSH, pare-feu, correctifs et moindre privilège."
+    },
+    "tf-iac-basics": {
+      "title": "Bases de l'IaC et de Terraform",
+      "summary": "Ce qu'est l'infrastructure en tant que code et la place de Terraform."
+    },
+    "tf-core-workflow": {
+      "title": "Le flux de travail principal",
+      "summary": "init → plan → apply, ainsi que fmt, validate et destroy."
+    },
+    "tf-resources": {
+      "title": "Ressources et sources de données",
+      "summary": "Blocs de ressources, références, dépendances et lecture de l'infrastructure existante."
+    },
+    "tf-variables": {
+      "title": "Variables, sorties et valeurs locales",
+      "summary": "Paramétrer les configurations avec des entrées, des valeurs locales et des sorties."
+    },
+    "tf-expressions": {
+      "title": "Expressions et fonctions",
+      "summary": "Conditions, expressions for et fonctions intégrées."
+    },
+    "tf-state-backends": {
+      "title": "État et backends",
+      "summary": "État distant, verrouillage et importance de l'état."
+    },
+    "tf-modules": {
+      "title": "Modules",
+      "summary": "Blocs d'infrastructure réutilisables et composables."
+    },
+    "tf-meta-lifecycle": {
+      "title": "Méta-arguments et cycle de vie",
+      "summary": "count, for_each, lifecycle, blocs dynamic et provisioners."
+    },
+    "tf-prod-security": {
+      "title": "Production et sécurité",
+      "summary": "Espaces de travail, import, politique en tant que code, analyse et CI/CD."
+    },
+    "cpp-basics": {
+      "title": "Bases et modèle de compilation",
+      "summary": "Ce qu'est C++, comment un programme est construit et « hello world »."
+    },
+    "cpp-types": {
+      "title": "Types, variables et opérateurs",
+      "summary": "Types fondamentaux, const, auto et opérateurs."
+    },
+    "cpp-control-functions": {
+      "title": "Flux de contrôle et fonctions",
+      "summary": "if/switch, boucles et définition de fonctions."
+    },
+    "cpp-pointers": {
+      "title": "Pointeurs, références et mémoire",
+      "summary": "Adresses, pile/tas et allocation manuelle."
+    },
+    "cpp-oop": {
+      "title": "Classes et POO",
+      "summary": "Encapsulation, constructeurs, héritage et polymorphisme."
+    },
+    "cpp-stl": {
+      "title": "La bibliothèque standard (STL)",
+      "summary": "Conteneurs, itérateurs, chaînes et algorithmes."
+    },
+    "cpp-raii": {
+      "title": "RAII et pointeurs intelligents",
+      "summary": "Gestion déterministe des ressources et sémantique de déplacement."
+    },
+    "cpp-modern-templates": {
+      "title": "Templates et C++ moderne",
+      "summary": "Génériques, lambdas et nouveautés de C++11/17/20."
+    },
+    "cpp-safety": {
+      "title": "Sécurité, UB et performance",
+      "summary": "Comportement indéfini, sécurité mémoire et outils."
+    },
+    "go-basics": {
+      "title": "Bases et outils",
+      "summary": "Ce qu'est Go, les modules et la commande go."
+    },
+    "go-types": {
+      "title": "Variables, types et constantes",
+      "summary": "Déclarations, valeurs zéro et constantes."
+    },
+    "go-control-functions": {
+      "title": "Flux de contrôle et fonctions",
+      "summary": "for, if, switch, retours multiples et defer."
+    },
+    "go-collections": {
+      "title": "Slices, tableaux et maps",
+      "summary": "Structures de données principales de Go et boucle range."
+    },
+    "go-structs-interfaces": {
+      "title": "Structures, méthodes et interfaces",
+      "summary": "La composition plutôt que l'héritage ; interfaces implicites."
+    },
+    "go-errors": {
+      "title": "Erreurs et gestion des erreurs",
+      "summary": "Erreurs explicites, enveloppement d'erreurs et panic/recover."
+    },
+    "go-concurrency": {
+      "title": "Goroutines et canaux",
+      "summary": "Modèle de concurrence de Go et synchronisation."
+    },
+    "go-stdlib-testing": {
+      "title": "Bibliothèque standard et tests",
+      "summary": "net/http, json, context et chaîne d'outils de test."
+    },
+    "rust-basics": {
+      "title": "Bases et Cargo",
+      "summary": "Ce qu'est Rust, la chaîne d'outils et « hello world »."
+    },
+    "rust-types": {
+      "title": "Variables, types et mutabilité",
+      "summary": "Immutabilité par défaut, types scalaires et masquage (shadowing)."
+    },
+    "rust-control-functions": {
+      "title": "Flux de contrôle et fonctions",
+      "summary": "if/loop/match comme expressions, et les fonctions."
+    },
+    "rust-ownership": {
+      "title": "Propriété et emprunt",
+      "summary": "L'idée centrale de Rust : qui possède la mémoire, et les règles d'emprunt."
+    },
+    "rust-structs-enums": {
+      "title": "Structures, énumérations et motifs",
+      "summary": "Modélisation des données avec les structures, les énumérations, Option et Result."
+    },
+    "rust-errors": {
+      "title": "Collections et gestion des erreurs",
+      "summary": "Vec, String, HashMap, Result et l'opérateur ?."
+    },
+    "rust-traits-generics": {
+      "title": "Traits et génériques",
+      "summary": "Comportement partagé et abstraction sans surcoût."
+    },
+    "rust-concurrency": {
+      "title": "Concurrence sans crainte et sécurité",
+      "summary": "Fils d'exécution, état partagé et absence de conditions de course dès la compilation."
+    },
+    "sql-basics": {
+      "title": "Bases du relationnel",
+      "summary": "Tables, lignes, colonnes et ce qu'est SQL."
+    },
+    "sql-select": {
+      "title": "Filtrage et tri",
+      "summary": "WHERE, ORDER BY, DISTINCT et les opérateurs."
+    },
+    "sql-aggregates": {
+      "title": "Agrégations et regroupement",
+      "summary": "COUNT/SUM/AVG, GROUP BY et HAVING."
+    },
+    "sql-joins": {
+      "title": "Jointures",
+      "summary": "Combiner des tables : jointures internes, externes et réflexives."
+    },
+    "sql-ddl-dml": {
+      "title": "Tables et modification des données",
+      "summary": "CREATE/ALTER/DROP et INSERT/UPDATE/DELETE."
+    },
+    "sql-subqueries": {
+      "title": "Sous-requêtes et CTE",
+      "summary": "Requêtes imbriquées, EXISTS, opérateurs d'ensemble et WITH."
+    },
+    "sql-indexes-norm": {
+      "title": "Index et normalisation",
+      "summary": "Performance et schémas bien conçus."
+    },
+    "sql-transactions-security": {
+      "title": "Transactions, vues et sécurité",
+      "summary": "ACID, vues, fonctions de fenêtrage et défense contre les injections."
+    },
+    "docker-basics": {
+      "title": "Conteneurs et bases de Docker",
+      "summary": "Ce que sont les conteneurs et en quoi ils diffèrent des VM."
+    },
+    "docker-images": {
+      "title": "Images et Dockerfile",
+      "summary": "Construire des images avec un Dockerfile et des couches."
+    },
+    "docker-run": {
+      "title": "Exécuter des conteneurs",
+      "summary": "Options de run, ports, journaux, exec et cycle de vie."
+    },
+    "docker-data-net": {
+      "title": "Volumes et réseau",
+      "summary": "Persistance des données et connexion des conteneurs."
+    },
+    "docker-compose": {
+      "title": "Docker Compose",
+      "summary": "Définir de façon déclarative des applications multiconteneurs."
+    },
+    "docker-registry": {
+      "title": "Registres et cycle de vie des images",
+      "summary": "Étiquetage, push, pull et distribution des images."
+    },
+    "docker-optimization-security": {
+      "title": "Optimisation et sécurité",
+      "summary": "Des images petites, rapides et au moindre privilège."
+    },
+    "docker-ops": {
+      "title": "Exploitation et dépannage",
+      "summary": "Santé, limites, journaux et nettoyage."
+    },
+    "k8s-basics": {
+      "title": "Bases de Kubernetes",
+      "summary": "Ce qu'est Kubernetes et la structure d'un cluster."
+    },
+    "k8s-workloads": {
+      "title": "Pods et charges de travail",
+      "summary": "Pods, ReplicaSets et Deployments."
+    },
+    "k8s-config": {
+      "title": "Manifestes, espaces de noms et configuration",
+      "summary": "Objets YAML, espaces de noms, ConfigMaps et Secrets."
+    },
+    "k8s-networking": {
+      "title": "Services et réseau",
+      "summary": "Points de terminaison stables, DNS et Ingress."
+    },
+    "k8s-storage": {
+      "title": "Stockage et persistance",
+      "summary": "Volumes, PersistentVolumes et demandes (claims)."
+    },
+    "k8s-deployments": {
+      "title": "Déploiements progressifs, montée en charge et sondes",
+      "summary": "Mises à jour progressives, mise à l'échelle automatique et contrôles de santé."
+    },
+    "k8s-operations": {
+      "title": "Types de charges de travail et exploitabilité",
+      "summary": "StatefulSets, DaemonSets, Jobs et débogage."
+    },
+    "k8s-security": {
+      "title": "Sécurité du cluster",
+      "summary": "RBAC, politiques réseau et durcissement des Pods."
+    },
+    "git-basics": {
+      "title": "Bases de Git",
+      "summary": "Ce qu'est Git et les trois zones d'un dépôt."
+    },
+    "git-staging-commits": {
+      "title": "Indexation et commits",
+      "summary": "add, commit, diff, log et .gitignore."
+    },
+    "git-remotes": {
+      "title": "Dépôts distants et synchronisation",
+      "summary": "push, pull, fetch et branches de suivi."
+    },
+    "git-branching": {
+      "title": "Branches et fusions",
+      "summary": "Branches légères, HEAD et fusions."
+    },
+    "git-conflicts": {
+      "title": "Conflits, fusion et rebase",
+      "summary": "Résoudre les conflits et intégrer l'historique."
+    },
+    "git-undo": {
+      "title": "Annuler des modifications",
+      "summary": "restore, reset, revert, stash et reflog."
+    },
+    "git-workflows": {
+      "title": "Flux de travail et collaboration",
+      "summary": "Branches de fonctionnalité, PR, rebase -i, cherry-pick et étiquettes (tags)."
+    },
+    "git-internals-hygiene": {
+      "title": "Fonctionnement interne et bonnes pratiques",
+      "summary": "Le modèle d'objets, l'intégrité de l'historique et la sécurité."
+    },
+    "it-what-is-it": {
+      "title": "Ce qu'est la technologie de l'information",
+      "summary": "Matériel, logiciels, données, réseaux et les personnes qui les font fonctionner."
+    },
+    "it-binary-basics": {
+      "title": "Binaire, bits et systèmes de numération",
+      "summary": "Comment les ordinateurs comptent : bits, octets, binaire, hexadécimal et encodages de texte."
+    },
+    "it-hardware": {
+      "title": "Matériel et composants de l'ordinateur",
+      "summary": "Le CPU, les cœurs, le cache, la carte mère, le chipset, la mémoire et les bus d'extension."
+    },
+    "it-storage-memory": {
+      "title": "Stockage et mémoire",
+      "summary": "La hiérarchie mémoire, les disques durs, les SSD, les partitions et le formatage."
+    },
+    "it-os-boot": {
+      "title": "Systèmes d'exploitation et démarrage",
+      "summary": "Le rôle du système d'exploitation, la frontière du noyau, les processus et la séquence de démarrage."
+    },
+    "it-files-cli": {
+      "title": "Fichiers, chemins et ligne de commande",
+      "summary": "Systèmes de fichiers, chemins et noms, la CLI et la façon dont le système d'exploitation déplace rapidement les données."
+    },
     "py-basics": {
       "title": "Syntaxe et types de données",
       "summary": "Variables, types, opérateurs et affichage."
@@ -34833,33 +35589,765 @@ export const deckTitlesI18n = {
     "cissp-cap-d8": {
       "title": "Capstone D8 : Jugement en scénario",
       "summary": "Décisions de développement sécurisé : chaîne d'approvisionnement, secrets et shift-left."
-    },
-    "cy-frameworks": {
-      "title": "Référentiels : ATT&CK, Kill Chain, CSF",
-      "summary": "Les cartes communes que les défenseurs utilisent pour raisonner sur les attaques."
-    },
-    "cy-crypto": {
-      "title": "La cryptographie en profondeur",
-      "summary": "Échange de clés, certificats, PKI et types de chiffrement. (Domaine 1.4)"
-    },
-    "cy-concepts": {
-      "title": "Concepts fondamentaux de sécurité",
-      "summary": "CIA, AAA, confiance zéro (zero trust), sécurité physique et principes de conception. (Domaines 1.1 à 1.3)"
-    },
-    "cy-soc": {
-      "title": "Fondamentaux de l'analyste SOC",
-      "summary": "Triage, journaux, alertes et analyse du hameçonnage (phishing)."
-    },
-    "cy-threat-actors": {
-      "title": "Acteurs de la menace et vecteurs d'attaque",
-      "summary": "Qui attaque, pourquoi, et l'ingénierie sociale qu'ils utilisent."
-    },
-    "cy-malware": {
-      "title": "Types de logiciels malveillants (malware)",
-      "summary": "Du rançongiciel aux rootkits : ce que chacun fait et comment il se propage."
     }
   },
   "es": {
+    "py-flow": {
+      "title": "Control de flujo y funciones",
+      "summary": "if/elif/else, bucles y definición de funciones."
+    },
+    "py-collections": {
+      "title": "Listas, diccionarios, conjuntos y tuplas",
+      "summary": "Estructuras de datos esenciales y cuándo usar cada una."
+    },
+    "py-files-errors": {
+      "title": "Archivos, errores y módulos",
+      "summary": "Lectura y escritura de archivos, excepciones, importaciones y entornos virtuales."
+    },
+    "py-oop": {
+      "title": "OOP y código pythonic",
+      "summary": "Clases, métodos dunder, generadores y decoradores."
+    },
+    "py-automation": {
+      "title": "Automatización y API",
+      "summary": "Scripts para el sistema operativo, API HTTP, regex y análisis de archivos CSV y registros."
+    },
+    "py-concurrency": {
+      "title": "Concurrencia y rendimiento",
+      "summary": "Hilos, procesos, asyncio, el GIL y perfilado."
+    },
+    "py-testing-packaging": {
+      "title": "Pruebas, empaquetado y calidad",
+      "summary": "pytest, mocks, empaquetado y seguridad de dependencias."
+    },
+    "py-security-tools": {
+      "title": "Python para seguridad y datos",
+      "summary": "Sockets, hashing, bibliotecas criptográficas, pandas y creación de herramientas de seguridad."
+    },
+    "net-ports": {
+      "title": "Puertos y protocolos",
+      "summary": "Los puertos conocidos que todo examen exige recordar. (Objetivo 1.4)"
+    },
+    "net-devices-media": {
+      "title": "Dispositivos, medios y topologías",
+      "summary": "De los hubs a los firewalls, del cobre a la fibra, de la estrella a la malla. (Objetivos 1.2, 1.5, 1.6)"
+    },
+    "net-ip-subnet": {
+      "title": "IPv4, IPv6 y subnetting",
+      "summary": "Cálculos CIDR, rangos privados y conceptos básicos de IPv6. (Objetivo 1.7, 1.8)"
+    },
+    "net-switch-route": {
+      "title": "Conmutación y enrutamiento",
+      "summary": "VLAN, enlaces trunk, STP y protocolos de enrutamiento. (Objetivos 2.1, 2.2)"
+    },
+    "net-services-wireless": {
+      "title": "Servicios de red e inalámbricos",
+      "summary": "DNS, DHCP, NTP, estándares Wi-Fi y seguridad. (Objetivos 1.6, 2.3, 3.4)"
+    },
+    "net-troubleshoot": {
+      "title": "Metodología y herramientas de resolución de problemas",
+      "summary": "El método CompTIA de 7 pasos y las herramientas CLI. (Dominio 5.0, 24 %)"
+    },
+    "net-ops": {
+      "title": "Operaciones de red y resiliencia",
+      "summary": "Monitoreo, documentación, HA y DR. (Dominio 3.0, 19 %)"
+    },
+    "net-security": {
+      "title": "Seguridad de red y ataques",
+      "summary": "Segmentación, hardening y ataques comunes L2/L3. (Dominio 4.0, 14 %)"
+    },
+    "rt-fundamentals": {
+      "title": "Fundamentos de enrutamiento",
+      "summary": "Decisiones de reenvío, tabla de enrutamiento, distancia administrativa y métricas."
+    },
+    "rt-static": {
+      "title": "Enrutamiento estático y por defecto",
+      "summary": "Rutas estáticas, rutas por defecto, rutas estáticas flotantes y recursivas."
+    },
+    "rt-rip": {
+      "title": "RIP: enrutamiento por vector distancia",
+      "summary": "Conteo de saltos, límite de 15 saltos, temporizadores y mecanismos de prevención de bucles."
+    },
+    "rt-ospf": {
+      "title": "OSPF: enrutamiento por estado de enlace",
+      "summary": "Vecinos y adyacencias, LSA y LSDB, SPF, áreas y DR/BDR."
+    },
+    "rt-eigrp": {
+      "title": "EIGRP y DUAL",
+      "summary": "Sucesores y sucesores factibles, métrica compuesta y reconvergencia rápida."
+    },
+    "rt-isis": {
+      "title": "IS-IS",
+      "summary": "Niveles, direccionamiento NET, LSP y por qué lo usan los proveedores de servicios."
+    },
+    "rt-bgp": {
+      "title": "BGP: enrutamiento por vector de ruta",
+      "summary": "Sistemas autónomos, eBGP frente a iBGP, atributos y selección de ruta."
+    },
+    "rt-redistribution": {
+      "title": "Redistribución de rutas",
+      "summary": "Traslado de rutas entre protocolos: métricas iniciales, etiquetado, filtrado y riesgos de bucles."
+    },
+    "rt-routing-security": {
+      "title": "Seguridad del enrutamiento",
+      "summary": "Routers maliciosos, secuestro de rutas y prefijos, autenticación, filtrado y RPKI."
+    },
+    "rt-routing-troubleshooting": {
+      "title": "Resolución de problemas de enrutamiento",
+      "summary": "Un enfoque metódico y los comandos show/ping/traceroute que lo respaldan."
+    },
+    "cy-frameworks": {
+      "title": "Marcos de referencia: ATT&CK, Kill Chain, CSF",
+      "summary": "Los mapas compartidos que usan los defensores para razonar sobre los ataques."
+    },
+    "cy-crypto": {
+      "title": "Criptografía a fondo",
+      "summary": "Intercambio de claves, certificados, PKI y tipos de cifrado. (Dominio 1.4)"
+    },
+    "cy-concepts": {
+      "title": "Conceptos fundamentales de seguridad",
+      "summary": "CIA, AAA, confianza cero (zero trust), seguridad física y principios de diseño. (Dominios 1.1 a 1.3)"
+    },
+    "cy-soc": {
+      "title": "Fundamentos del analista SOC",
+      "summary": "Triage, registros, alertas y análisis de phishing."
+    },
+    "cy-threat-actors": {
+      "title": "Actores de amenaza y vectores de ataque",
+      "summary": "Quién ataca, por qué, y la ingeniería social que usan."
+    },
+    "cy-malware": {
+      "title": "Tipos de malware",
+      "summary": "Del ransomware a los rootkits: qué hace cada uno y cómo se propaga."
+    },
+    "cy-web": {
+      "title": "Ataques a aplicaciones web",
+      "summary": "OWASP Top 10 y laboratorios estilo PortSwigger."
+    },
+    "cy-pentest": {
+      "title": "Proceso de pruebas de penetración",
+      "summary": "Alcance, reconocimiento, escaneo, explotación e informes."
+    },
+    "cy-detection": {
+      "title": "Ingeniería de detección",
+      "summary": "Escritura y ajuste de detecciones: Sigma, YARA y consultas."
+    },
+    "cy-vulns": {
+      "title": "Tipos de vulnerabilidades y mitigaciones",
+      "summary": "De las fallas zero-day a las condiciones de carrera: las clases de fallas que evalúa Security+."
+    },
+    "cy-cloud-arch": {
+      "title": "Modelos en la nube y seguridad de la virtualización",
+      "summary": "Responsabilidad compartida, hipervisores, contenedores y confianza cero."
+    },
+    "cy-net-arch": {
+      "title": "Arquitectura de red y segmentación",
+      "summary": "DMZ, VLAN, bastiones, honeypots y topologías seguras."
+    },
+    "cy-secure-proto": {
+      "title": "Protocolos seguros, VPN e inalámbricos",
+      "summary": "TLS, IPSec, diseños VPN y protección del Wi-Fi."
+    },
+    "cy-risk": {
+      "title": "Gestión de riesgos y continuidad del negocio",
+      "summary": "Análisis de riesgos, BIA y mantener el negocio en funcionamiento. (Dominio 5.1–5.2)"
+    },
+    "cy-governance": {
+      "title": "Cumplimiento, marcos y riesgo de terceros",
+      "summary": "Leyes, marcos, auditorías, privacidad y riesgo de proveedores. (Dominio 5.3–5.5)"
+    },
+    "cy-ir-forensics": {
+      "title": "Respuesta a incidentes y análisis forense",
+      "summary": "Gestión de un incidente, preservación de evidencia y recuperación."
+    },
+    "cy-ad-cloud-attacks": {
+      "title": "Ataques a Active Directory y la nube",
+      "summary": "Rutas de ataque a identidades empresariales y cómo defenderlas."
+    },
+    "cy-threat-intel": {
+      "title": "Inteligencia de amenazas y caza de amenazas",
+      "summary": "Convertir la inteligencia en cacerías y las cacerías en detecciones."
+    },
+    "cy-detection-labs": {
+      "title": "Ejercicios prácticos de detección",
+      "summary": "Busca los rastros reales de las simulaciones CyberSecurity_Lab (ejecútalas y luego detéctalas)."
+    },
+    "secplus-soc-scenarios": {
+      "title": "Operaciones de seguridad: escenarios SOC",
+      "summary": "Clasificación SIEM/SOAR, análisis de registros y decisiones sobre alertas como escenarios tipo examen. (Dominio 4.0)"
+    },
+    "secplus-hardening-vuln": {
+      "title": "Operaciones de seguridad: escenarios de hardening y vulnerabilidades",
+      "summary": "Priorización de parches, líneas base seguras y decisiones sobre activos como escenarios tipo examen. (Dominio 4.0)"
+    },
+    "secplus-secops-tooling": {
+      "title": "Operaciones de seguridad: escenarios de herramientas e identidad",
+      "summary": "EDR, NAC, DLP, operaciones IAM y automatización como escenarios tipo examen. (Dominio 4.0)"
+    },
+    "secplus-ir-scenarios": {
+      "title": "Operaciones de seguridad: escenarios de respuesta a incidentes",
+      "summary": "El ciclo de vida completo de la respuesta a incidentes, de la preparación a las lecciones aprendidas, en escenarios tipo examen. (Dominio 4.0)"
+    },
+    "secplus-threat-scenarios": {
+      "title": "Amenazas y vectores de ataque: escenarios",
+      "summary": "Pistas de atribución, decisiones de acceso inicial y respuesta a vectores en escenarios tipo examen. (Dominio 2.0)"
+    },
+    "secplus-malware-scenarios": {
+      "title": "Escenarios de malware e intrusión",
+      "summary": "Identificar malware por su comportamiento y elegir la respuesta en escenarios tipo examen. (Dominio 2.0)"
+    },
+    "secplus-social-web-scenarios": {
+      "title": "Escenarios de ingeniería social y ataques a aplicaciones",
+      "summary": "Variantes de phishing, ataques a credenciales y explotación web en escenarios tipo examen. (Dominio 2.0)"
+    },
+    "secplus-vuln-scenarios": {
+      "title": "Escenarios de respuesta y mitigación de vulnerabilidades",
+      "summary": "Interpretación de escaneos, zero-days y controles compensatorios en escenarios tipo examen. (Dominio 2.0)"
+    },
+    "secplus-cloud-scenarios": {
+      "title": "Arquitectura de seguridad: escenarios de nube y virtualización",
+      "summary": "Responsabilidad compartida, IaC, contenedores y controles en la nube en escenarios tipo examen. (Dominio 3.0)"
+    },
+    "secplus-netarch-scenarios": {
+      "title": "Arquitectura de seguridad: escenarios de diseño de red",
+      "summary": "Segmentación, zero trust, opciones de VPN y topologías seguras en escenarios tipo examen. (Dominio 3.0)"
+    },
+    "secplus-dataprotect-scenarios": {
+      "title": "Arquitectura de seguridad: escenarios de protección de datos",
+      "summary": "Clasificación, cifrado, claves y DLP en escenarios tipo examen. (Dominio 3.0)"
+    },
+    "secplus-resilience-scenarios": {
+      "title": "Arquitectura de seguridad: escenarios de resiliencia y recuperación",
+      "summary": "Respaldos, DR, RTO/RPO y HA en escenarios tipo examen. (Dominio 3.0)"
+    },
+    "secplus-concepts-scenarios": {
+      "title": "Conceptos de seguridad: escenarios",
+      "summary": "Zero trust, tipos de controles, AAA y controles físicos en decisiones reales."
+    },
+    "secplus-crypto-scenarios": {
+      "title": "Criptografía y PKI: escenarios",
+      "summary": "Elección de algoritmos, ciclos de vida de certificados y gestión de claves bajo presión."
+    },
+    "secplus-risk-scenarios": {
+      "title": "Gestión de riesgos: escenarios",
+      "summary": "Cálculos de ALE, tratamientos del riesgo y responsabilidades en decisiones de negocio."
+    },
+    "secplus-governance-scenarios": {
+      "title": "Gobierno, auditoría y cumplimiento: escenarios",
+      "summary": "Políticas, auditorías, regulaciones y privacidad en situaciones reales."
+    },
+    "secplus-thirdparty-scenarios": {
+      "title": "Gobierno de terceros y continuidad: escenarios",
+      "summary": "Evaluación de proveedores, contratos y estrategias de salida que funcionan."
+    },
+    "cl-core-services": {
+      "title": "Servicios principales en AWS, Azure y GCP",
+      "summary": "Equivalentes de cómputo, almacenamiento, bases de datos y redes."
+    },
+    "cl-billing-support": {
+      "title": "Conceptos básicos de precios, soporte y gobierno",
+      "summary": "Modelos de precios, herramientas de costos y etiquetado."
+    },
+    "cl-networking": {
+      "title": "Redes en la nube",
+      "summary": "Diseño de VPC, subredes, puertas de enlace y conectividad."
+    },
+    "cl-architecture": {
+      "title": "Diseño Well-Architected",
+      "summary": "Los seis pilares, patrones HA/DR y escalado."
+    },
+    "cl-containers-iac": {
+      "title": "Contenedores, Kubernetes e IaC",
+      "summary": "Docker, objetos de Kubernetes, Terraform y CI/CD."
+    },
+    "cl-security": {
+      "title": "Ingeniería de seguridad en la nube",
+      "summary": "Políticas IAM, cifrado, detección y gestión de postura."
+    },
+    "cl-ccsp": {
+      "title": "Gobierno de seguridad en la nube (conceptos CCSP)",
+      "summary": "Ciclo de vida de los datos, aspectos legales y aseguramiento en la nube."
+    },
+    "cl-sre": {
+      "title": "Confiabilidad y observabilidad",
+      "summary": "SLO, presupuestos de error, los tres pilares e ingeniería del caos."
+    },
+    "saa-iam": {
+      "title": "IAM: identidad y acceso",
+      "summary": "Usuarios, roles, políticas, MFA y diseño de mínimo privilegio. (Dominio 1)"
+    },
+    "saa-network-security": {
+      "title": "VPC y seguridad de red",
+      "summary": "Grupos de seguridad frente a NACL, WAF, Shield, PrivateLink y conectividad privada. (Dominio 1)"
+    },
+    "saa-data-protection": {
+      "title": "Cifrado y protección de datos",
+      "summary": "KMS, opciones SSE, Secrets Manager, ACM y protección de S3. (Dominio 1)"
+    },
+    "saa-ha-compute": {
+      "title": "Cómputo de alta disponibilidad",
+      "summary": "Multi-AZ, ALB/NLB, Auto Scaling y enrutamiento de Route 53. (Dominio 2)"
+    },
+    "saa-decoupling": {
+      "title": "Desacoplamiento con colas y eventos",
+      "summary": "SQS, SNS, EventBridge y Step Functions para flujos resilientes. (Dominio 2)"
+    },
+    "saa-backup-dr": {
+      "title": "Respaldo y recuperación ante desastres",
+      "summary": "RTO/RPO, estrategias de DR, Aurora Global y automatización de respaldos. (Dominio 2)"
+    },
+    "saa-storage": {
+      "title": "Selección de almacenamiento",
+      "summary": "S3 frente a EBS, EFS y almacenamiento de instancia: elegir el adecuado. (Dominio 3)"
+    },
+    "saa-databases": {
+      "title": "Selección de bases de datos",
+      "summary": "RDS frente a Aurora, DynamoDB y Redshift: el motor adecuado. (Dominio 3)"
+    },
+    "saa-caching-cdn": {
+      "title": "Caché y entrega de contenido",
+      "summary": "CloudFront, Global Accelerator, ElastiCache y patrones perimetrales. (Dominio 3)"
+    },
+    "saa-compute-cost": {
+      "title": "Optimización de costos de cómputo",
+      "summary": "Modelos de precios de EC2, Savings Plans, ajuste de tamaño y Graviton. (Dominio 4)"
+    },
+    "saa-storage-cost": {
+      "title": "Optimización de costos de almacenamiento y datos",
+      "summary": "Niveles de S3, políticas de ciclo de vida, costos de transferencia y Athena. (Dominio 4)"
+    },
+    "cysa-soc-foundations": {
+      "title": "Fundamentos del SOC",
+      "summary": "Niveles del SOC, clasificación de alertas, conceptos básicos de SIEM y métricas clave del analista. (Dominio 1.0)"
+    },
+    "cysa-vuln-basics": {
+      "title": "Conceptos básicos de escaneo de vulnerabilidades",
+      "summary": "Tipos de escaneo, fundamentos de CVSS y conceptos de remediación. (Dominio 2.0)"
+    },
+    "cysa-siem-soar": {
+      "title": "Correlación SIEM y SOAR",
+      "summary": "Reglas de correlación, ajuste, playbooks de automatización e integración de inteligencia de amenazas. (Dominio 1.0)"
+    },
+    "cysa-threat-hunting": {
+      "title": "Caza de amenazas y análisis de telemetría",
+      "summary": "Hipótesis de caza y técnicas de análisis de red, endpoints y correo electrónico. (Dominio 1.0)"
+    },
+    "cysa-vuln-management": {
+      "title": "Priorización y respuesta a vulnerabilidades",
+      "summary": "EPSS, KEV, priorización basada en riesgo y flujos de remediación. (Dominio 2.0)"
+    },
+    "cysa-incident-response": {
+      "title": "Respuesta a incidentes y forense",
+      "summary": "Fases de respuesta a incidentes, contención y recuperación, forense digital y consideraciones legales. (Dominio 3.0)"
+    },
+    "cysa-attack-frameworks": {
+      "title": "Marcos de ataque y defensa informada por amenazas",
+      "summary": "MITRE ATT&CK, la cadena de destrucción cibernética y el modelo de diamante. (Dominio 3.0)"
+    },
+    "cysa-reporting": {
+      "title": "Informes y comunicación con interesados",
+      "summary": "Métricas de seguridad, comunicación ejecutiva e informes de cumplimiento. (Dominio 4.0)"
+    },
+    "awss-threat-detect": {
+      "title": "Servicios de detección de amenazas",
+      "summary": "Fundamentos de GuardDuty, Security Hub y Macie. (Dominio 1.0)"
+    },
+    "awss-logging": {
+      "title": "Fundamentos de registro de seguridad",
+      "summary": "CloudTrail, CloudWatch Logs, métricas y alarmas. (Dominio 2.0)"
+    },
+    "awss-iam-foundations": {
+      "title": "Fundamentos de IAM",
+      "summary": "Usuarios, roles, políticas y MFA para el mínimo privilegio. (Dominio 4.0)"
+    },
+    "awss-incident-response": {
+      "title": "Playbooks de respuesta a incidentes",
+      "summary": "Detección, contención, erradicación y recuperación en AWS. (Dominio 1.0)"
+    },
+    "awss-monitor-analyze": {
+      "title": "Monitoreo y análisis de registros",
+      "summary": "Config, Flow Logs, Athena y análisis centralizado. (Dominio 2.0)"
+    },
+    "awss-network-security": {
+      "title": "Controles de seguridad de red",
+      "summary": "Diseño de VPC, NACL frente a grupos de seguridad, WAF y Shield. (Dominio 3.0)"
+    },
+    "awss-iam-advanced": {
+      "title": "IAM avanzado y federación",
+      "summary": "SCP, límites de permisos, roles entre cuentas, Cognito y SSO. (Dominio 4.0)"
+    },
+    "awss-data-protection": {
+      "title": "Protección de datos y cifrado",
+      "summary": "KMS, cifrado de S3, CloudHSM, ACM y Macie. (Dominio 5.0)"
+    },
+    "awss-secure-compute": {
+      "title": "Cómputo seguro y refuerzo de cargas de trabajo",
+      "summary": "Inspector, Systems Manager y refuerzo de EC2/EKS. (Dominio 3.0)"
+    },
+    "awss-governance": {
+      "title": "Gobernanza de seguridad a gran escala",
+      "summary": "Organizations, Control Tower, reglas de Config y auditabilidad. (Dominio 6.0)"
+    },
+    "ai-ml-basics": {
+      "title": "Fundamentos del aprendizaje automático",
+      "summary": "Supervisado frente a no supervisado, entrenamiento y sobreajuste."
+    },
+    "ai-dl-basics": {
+      "title": "Redes neuronales y aprendizaje profundo",
+      "summary": "Neuronas, retropropagación y arquitecturas."
+    },
+    "ai-llm-basics": {
+      "title": "Fundamentos de los LLM",
+      "summary": "Tokens, ventanas de contexto, muestreo y redacción de prompts."
+    },
+    "ai-rag": {
+      "title": "Generación aumentada por recuperación",
+      "summary": "Fragmentación, búsqueda vectorial y fundamentación de respuestas."
+    },
+    "ai-apis-tools": {
+      "title": "API de LLM, herramientas y salida estructurada",
+      "summary": "Llamar modelos desde código, uso de herramientas, transmisión en continuo y costos."
+    },
+    "ai-finetune-eval": {
+      "title": "Ajuste fino y evaluación",
+      "summary": "Cuándo aplicar ajuste fino, LoRA y creación de evaluaciones."
+    },
+    "ai-agents": {
+      "title": "Agentes y orquestación",
+      "summary": "Bucles de agentes, planificación, memoria y autonomía segura."
+    },
+    "ai-security": {
+      "title": "Seguridad de la IA (OWASP LLM Top 10)",
+      "summary": "Ataques contra aplicaciones LLM y cómo defenderlas."
+    },
+    "ai-governance": {
+      "title": "Gobernanza y riesgo de la IA",
+      "summary": "NIST AI RMF, Ley de IA de la UE e IA responsable en la práctica."
+    },
+    "lx-perms": {
+      "title": "Permisos y propiedad",
+      "summary": "rwx, chmod, chown, umask y los bits especiales."
+    },
+    "lx-users": {
+      "title": "Usuarios, grupos y sudo",
+      "summary": "Cuentas, /etc/passwd, grupos y escalación segura de privilegios."
+    },
+    "lx-text": {
+      "title": "Procesamiento de texto con pipelines",
+      "summary": "grep, tuberías, redirección, cut, sort, sed y awk."
+    },
+    "lx-packages": {
+      "title": "Gestión de paquetes",
+      "summary": "apt/dnf, repositorios y mantenimiento de sistemas actualizados."
+    },
+    "lx-systemd": {
+      "title": "systemd y servicios",
+      "summary": "systemctl, journalctl, unidades y temporizadores."
+    },
+    "lx-network": {
+      "title": "Herramientas de red",
+      "summary": "ip, ss, curl, ssh y los archivos de resolución de nombres."
+    },
+    "lx-bash": {
+      "title": "Scripts de Bash",
+      "summary": "Variables, condicionales, bucles, funciones y scripts seguros."
+    },
+    "lx-logs": {
+      "title": "Registros y solución de problemas",
+      "summary": "Buscar evidencia: journald, /var/log y herramientas de recursos."
+    },
+    "lx-secure": {
+      "title": "Fundamentos de seguridad en Linux",
+      "summary": "Refuerzo de SSH, firewalls, parches y privilegio mínimo."
+    },
+    "tf-iac-basics": {
+      "title": "Fundamentos de IaC y Terraform",
+      "summary": "Qué es la infraestructura como código y dónde encaja Terraform."
+    },
+    "tf-core-workflow": {
+      "title": "El flujo de trabajo principal",
+      "summary": "init → plan → apply, además de fmt, validate y destroy."
+    },
+    "tf-resources": {
+      "title": "Recursos y fuentes de datos",
+      "summary": "Bloques de recursos, referencias, dependencias y lectura de infraestructura existente."
+    },
+    "tf-variables": {
+      "title": "Variables, salidas y valores locales",
+      "summary": "Parametrizar configuraciones con entradas, valores locales y salidas."
+    },
+    "tf-expressions": {
+      "title": "Expresiones y funciones",
+      "summary": "Condicionales, expresiones for y funciones integradas."
+    },
+    "tf-state-backends": {
+      "title": "Estado y backends",
+      "summary": "Estado remoto, bloqueo y por qué importa el estado."
+    },
+    "tf-modules": {
+      "title": "Módulos",
+      "summary": "Bloques de infraestructura reutilizables y componibles."
+    },
+    "tf-meta-lifecycle": {
+      "title": "Metaargumentos y ciclo de vida",
+      "summary": "count, for_each, lifecycle, bloques dynamic y provisioners."
+    },
+    "tf-prod-security": {
+      "title": "Producción y seguridad",
+      "summary": "Espacios de trabajo, import, políticas como código, escaneo y CI/CD."
+    },
+    "cpp-basics": {
+      "title": "Fundamentos y modelo de compilación",
+      "summary": "Qué es C++, cómo se construye un programa y «hello world»."
+    },
+    "cpp-types": {
+      "title": "Tipos, variables y operadores",
+      "summary": "Tipos fundamentales, const, auto y operadores."
+    },
+    "cpp-control-functions": {
+      "title": "Flujo de control y funciones",
+      "summary": "if/switch, bucles y definición de funciones."
+    },
+    "cpp-pointers": {
+      "title": "Punteros, referencias y memoria",
+      "summary": "Direcciones, pila/montón y asignación manual."
+    },
+    "cpp-oop": {
+      "title": "Clases y POO",
+      "summary": "Encapsulación, constructores, herencia y polimorfismo."
+    },
+    "cpp-stl": {
+      "title": "La biblioteca estándar (STL)",
+      "summary": "Contenedores, iteradores, cadenas y algoritmos."
+    },
+    "cpp-raii": {
+      "title": "RAII y punteros inteligentes",
+      "summary": "Gestión determinista de recursos y semántica de movimiento."
+    },
+    "cpp-modern-templates": {
+      "title": "Plantillas y C++ moderno",
+      "summary": "Genéricos, lambdas y características de C++11/17/20."
+    },
+    "cpp-safety": {
+      "title": "Seguridad, UB y rendimiento",
+      "summary": "Comportamiento indefinido, seguridad de memoria y herramientas."
+    },
+    "go-basics": {
+      "title": "Fundamentos y herramientas",
+      "summary": "Qué es Go, los módulos y el comando go."
+    },
+    "go-types": {
+      "title": "Variables, tipos y constantes",
+      "summary": "Declaraciones, valores cero y constantes."
+    },
+    "go-control-functions": {
+      "title": "Flujo de control y funciones",
+      "summary": "for, if, switch, retornos múltiples y defer."
+    },
+    "go-collections": {
+      "title": "Slices, arreglos y mapas",
+      "summary": "Estructuras de datos principales de Go y el bucle range."
+    },
+    "go-structs-interfaces": {
+      "title": "Estructuras, métodos e interfaces",
+      "summary": "Composición sobre herencia; interfaces implícitas."
+    },
+    "go-errors": {
+      "title": "Errores y manejo de errores",
+      "summary": "Errores explícitos, envoltura y panic/recover."
+    },
+    "go-concurrency": {
+      "title": "Goroutines y canales",
+      "summary": "Modelo de concurrencia de Go y sincronización."
+    },
+    "go-stdlib-testing": {
+      "title": "Biblioteca estándar y pruebas",
+      "summary": "net/http, json, context y la cadena de herramientas de pruebas."
+    },
+    "rust-basics": {
+      "title": "Fundamentos y Cargo",
+      "summary": "Qué es Rust, la cadena de herramientas y «hello world»."
+    },
+    "rust-types": {
+      "title": "Variables, tipos y mutabilidad",
+      "summary": "Inmutabilidad por defecto, tipos escalares y ocultación (shadowing)."
+    },
+    "rust-control-functions": {
+      "title": "Flujo de control y funciones",
+      "summary": "if/loop/match como expresiones, y las funciones."
+    },
+    "rust-ownership": {
+      "title": "Propiedad y préstamos",
+      "summary": "La idea central de Rust: quién es dueño de la memoria y las reglas de préstamo."
+    },
+    "rust-structs-enums": {
+      "title": "Estructuras, enumeraciones y patrones",
+      "summary": "Modelado de datos con estructuras, enumeraciones, Option y Result."
+    },
+    "rust-errors": {
+      "title": "Colecciones y manejo de errores",
+      "summary": "Vec, String, HashMap, Result y el operador ?."
+    },
+    "rust-traits-generics": {
+      "title": "Traits y genéricos",
+      "summary": "Comportamiento compartido y abstracción sin costo."
+    },
+    "rust-concurrency": {
+      "title": "Concurrencia sin miedo y seguridad",
+      "summary": "Hilos, estado compartido y ausencia de condiciones de carrera desde la compilación."
+    },
+    "sql-basics": {
+      "title": "Fundamentos relacionales",
+      "summary": "Tablas, filas, columnas y qué es SQL."
+    },
+    "sql-select": {
+      "title": "Filtrado y ordenación",
+      "summary": "WHERE, ORDER BY, DISTINCT y los operadores."
+    },
+    "sql-aggregates": {
+      "title": "Agregaciones y agrupación",
+      "summary": "COUNT/SUM/AVG, GROUP BY y HAVING."
+    },
+    "sql-joins": {
+      "title": "Uniones",
+      "summary": "Combinar tablas: uniones internas, externas y autorreferenciadas."
+    },
+    "sql-ddl-dml": {
+      "title": "Tablas y modificación de datos",
+      "summary": "CREATE/ALTER/DROP e INSERT/UPDATE/DELETE."
+    },
+    "sql-subqueries": {
+      "title": "Subconsultas y CTE",
+      "summary": "Consultas anidadas, EXISTS, operadores de conjunto y WITH."
+    },
+    "sql-indexes-norm": {
+      "title": "Índices y normalización",
+      "summary": "Rendimiento y esquemas bien diseñados."
+    },
+    "sql-transactions-security": {
+      "title": "Transacciones, vistas y seguridad",
+      "summary": "ACID, vistas, funciones de ventana y defensa contra inyecciones."
+    },
+    "docker-basics": {
+      "title": "Contenedores y fundamentos de Docker",
+      "summary": "Qué son los contenedores y en qué se diferencian de las VM."
+    },
+    "docker-images": {
+      "title": "Imágenes y el Dockerfile",
+      "summary": "Construir imágenes con un Dockerfile y capas."
+    },
+    "docker-run": {
+      "title": "Ejecutar contenedores",
+      "summary": "Opciones de run, puertos, registros, exec y ciclo de vida."
+    },
+    "docker-data-net": {
+      "title": "Volúmenes y redes",
+      "summary": "Persistencia de datos y conexión de contenedores."
+    },
+    "docker-compose": {
+      "title": "Docker Compose",
+      "summary": "Definir de forma declarativa aplicaciones de varios contenedores."
+    },
+    "docker-registry": {
+      "title": "Registros y ciclo de vida de las imágenes",
+      "summary": "Etiquetado, push, pull y distribución de imágenes."
+    },
+    "docker-optimization-security": {
+      "title": "Optimización y seguridad",
+      "summary": "Imágenes pequeñas, rápidas y con privilegios mínimos."
+    },
+    "docker-ops": {
+      "title": "Operaciones y solución de problemas",
+      "summary": "Estado, límites, registros y limpieza."
+    },
+    "k8s-basics": {
+      "title": "Fundamentos de Kubernetes",
+      "summary": "Qué es Kubernetes y cómo se estructura un clúster."
+    },
+    "k8s-workloads": {
+      "title": "Pods y cargas de trabajo",
+      "summary": "Pods, ReplicaSets y Deployments."
+    },
+    "k8s-config": {
+      "title": "Manifiestos, espacios de nombres y configuración",
+      "summary": "Objetos YAML, espacios de nombres, ConfigMaps y Secrets."
+    },
+    "k8s-networking": {
+      "title": "Servicios y redes",
+      "summary": "Puntos de conexión estables, DNS e Ingress."
+    },
+    "k8s-storage": {
+      "title": "Almacenamiento y persistencia",
+      "summary": "Volúmenes, PersistentVolumes y reclamaciones (claims)."
+    },
+    "k8s-deployments": {
+      "title": "Despliegues progresivos, escalado y sondas",
+      "summary": "Actualizaciones progresivas, escalado automático y comprobaciones de estado."
+    },
+    "k8s-operations": {
+      "title": "Tipos de cargas de trabajo y operabilidad",
+      "summary": "StatefulSets, DaemonSets, Jobs y depuración."
+    },
+    "k8s-security": {
+      "title": "Seguridad del clúster",
+      "summary": "RBAC, políticas de red y endurecimiento de Pods."
+    },
+    "git-basics": {
+      "title": "Fundamentos de Git",
+      "summary": "Qué es Git y las tres áreas de un repositorio."
+    },
+    "git-staging-commits": {
+      "title": "Preparación y commits",
+      "summary": "add, commit, diff, log y .gitignore."
+    },
+    "git-remotes": {
+      "title": "Remotos y sincronización",
+      "summary": "push, pull, fetch y ramas de seguimiento."
+    },
+    "git-branching": {
+      "title": "Ramas y fusiones",
+      "summary": "Ramas ligeras, HEAD y fusiones."
+    },
+    "git-conflicts": {
+      "title": "Conflictos, fusión y rebase",
+      "summary": "Resolver conflictos e integrar el historial."
+    },
+    "git-undo": {
+      "title": "Deshacer cambios",
+      "summary": "restore, reset, revert, stash y reflog."
+    },
+    "git-workflows": {
+      "title": "Flujos de trabajo y colaboración",
+      "summary": "Ramas de funcionalidad, PR, rebase -i, cherry-pick y etiquetas (tags)."
+    },
+    "git-internals-hygiene": {
+      "title": "Funcionamiento interno y buenas prácticas",
+      "summary": "El modelo de objetos, la integridad del historial y la seguridad."
+    },
+    "it-what-is-it": {
+      "title": "Qué es la tecnología de la información",
+      "summary": "Hardware, software, datos, redes y las personas que los mantienen en funcionamiento."
+    },
+    "it-binary-basics": {
+      "title": "Binario, bits y sistemas de numeración",
+      "summary": "Cómo cuentan las computadoras: bits, bytes, binario, hexadecimal y codificaciones de texto."
+    },
+    "it-hardware": {
+      "title": "Hardware y componentes de la computadora",
+      "summary": "La CPU, los núcleos, la caché, la placa base, el chipset, la memoria y los buses de expansión."
+    },
+    "it-storage-memory": {
+      "title": "Almacenamiento y memoria",
+      "summary": "La jerarquía de memoria, los discos duros, los SSD, las particiones y el formateo."
+    },
+    "it-os-boot": {
+      "title": "Sistemas operativos y arranque",
+      "summary": "Qué hace el sistema operativo, el límite del núcleo, los procesos y la secuencia de arranque."
+    },
+    "it-files-cli": {
+      "title": "Archivos, rutas y línea de comandos",
+      "summary": "Sistemas de archivos, rutas y nombres, la CLI y cómo el sistema operativo mueve datos rápidamente."
+    },
     "py-basics": {
       "title": "Sintaxis y tipos de datos",
       "summary": "Variables, tipos, operadores e impresión."
@@ -34991,30 +36479,1393 @@ export const deckTitlesI18n = {
     "cissp-cap-d8": {
       "title": "Capstone D8: Juicio en escenarios",
       "summary": "Decisiones de desarrollo seguro: cadena de suministro, secretos y shift-left."
+    }
+  }
+};
+
+export const catalogueI18n = {
+  "fr": {
+    "paths": {
+      "it-foundations": {
+        "title": "Fondamentaux de l’informatique",
+        "summary": "Matériel, systèmes d’exploitation, compétences d’assistance et la façon dont les pièces de l’informatique s’assemblent."
+      },
+      "networking": {
+        "title": "Réseaux",
+        "summary": "Adressage, commutation, routage et dépannage : le sol sur lequel tout le reste repose."
+      },
+      "linux-sysadmin": {
+        "title": "Linux et administration système",
+        "summary": "Utilisateurs, services, journaux, stockage et durcissement sur les serveurs Linux et Windows."
+      },
+      "python-automation": {
+        "title": "Python et automatisation",
+        "summary": "Automatisez les tâches ennuyeuses, dialoguez avec les API et créez vos propres outils."
+      },
+      "cloud-computing": {
+        "title": "Informatique en nuage (cloud)",
+        "summary": "Modèles de service, services de base et conception bien architecturée sur AWS, Azure et GCP."
+      },
+      "cybersecurity": {
+        "title": "Cybersécurité",
+        "summary": "Les fondamentaux de la sécurité, puis les compétences pratiques SOC, attaque, détection et réponse."
+      },
+      "cloud-security": {
+        "title": "Sécurité du cloud",
+        "summary": "Identité, contrôles réseau, posture et gouvernance pour les charges de travail cloud."
+      },
+      "devsecops": {
+        "title": "DevOps / DevSecOps",
+        "summary": "CI/CD, infrastructure en code, conteneurs et sécurité intégrée au pipeline."
+      },
+      "ai-ml-engineering": {
+        "title": "Ingénierie IA / ML",
+        "summary": "Des bases du ML aux applications LLM en production, aux agents et à la sécurité de l’IA."
+      },
+      "security-engineering": {
+        "title": "Ingénierie de la sécurité",
+        "summary": "Concevoir, construire et automatiser les contrôles de sécurité à grande échelle."
+      },
+      "security-architecture": {
+        "title": "Architecture de sécurité",
+        "summary": "Une conception pilotée par le risque dans chaque domaine, avec la profondeur du CISSP."
+      },
+      "software-development": {
+        "title": "Développement logiciel",
+        "summary": "Des langages système pour le travail critique en performance : mémoire, concurrence et outillage moderne."
+      },
+      "data-databases": {
+        "title": "Données et bases de données",
+        "summary": "Interroger, modéliser et sécuriser les données sur lesquelles tout le reste fonctionne."
+      }
     },
-    "cy-frameworks": {
-      "title": "Marcos de referencia: ATT&CK, Kill Chain, CSF",
-      "summary": "Los mapas compartidos que usan los defensores para razonar sobre los ataques."
+    "tracks": {
+      "python": {
+        "title": "Python",
+        "tagline": "De print() à l’automatisation en production et aux outils de sécurité."
+      },
+      "network": {
+        "title": "Network+",
+        "tagline": "De l’OSI au sous-réseautage et au dépannage, aligné sur la N10-009."
+      },
+      "routing": {
+        "title": "Protocoles de routage",
+        "tagline": "Comment les routeurs apprennent les chemins : statique, RIP, OSPF, EIGRP, IS-IS et BGP — et comment les sécuriser."
+      },
+      "security": {
+        "title": "Security+",
+        "tagline": "Le vocabulaire et les contrôles de base de la sécurité, alignés sur la SY0-701."
+      },
+      "cyber": {
+        "title": "Cybersécurité",
+        "tagline": "Compétences pratiques blue team et red team : SOC, attaques web, réponse aux incidents et chasse aux menaces."
+      },
+      "cloud": {
+        "title": "Informatique en nuage (cloud)",
+        "tagline": "Des modèles de service à la conception bien architecturée et à la sécurité cloud native."
+      },
+      "aws-saa": {
+        "title": "AWS Solutions Architect",
+        "tagline": "Concevoir des architectures AWS sécurisées, résilientes, performantes et optimisées en coûts."
+      },
+      "cysa": {
+        "title": "CySA+",
+        "tagline": "Compétences d’analyste SOC : détection, gestion des vulnérabilités et réponse aux incidents, alignées sur la CS0-004."
+      },
+      "aws-security": {
+        "title": "AWS Security – Specialty",
+        "tagline": "Détecter, protéger et gouverner les charges de travail AWS au niveau specialty."
+      },
+      "ai": {
+        "title": "Ingénierie de l’IA",
+        "tagline": "Des fondamentaux du ML aux applications LLM en production, aux agents et à la sécurité de l’IA."
+      },
+      "cissp": {
+        "title": "CISSP — Capstone",
+        "tagline": "Les 8 domaines, l’état d’esprit du manager d’abord. La destination du parcours."
+      },
+      "linux": {
+        "title": "Administration Linux",
+        "tagline": "Maîtrisez la ligne de commande : le système qui fait tourner le cloud, le SOC et chaque serveur."
+      },
+      "terraform": {
+        "title": "Terraform",
+        "tagline": "Infrastructure en code : définir, planifier et provisionner l’infrastructure cloud en sécurité."
+      },
+      "cpp": {
+        "title": "C++",
+        "tagline": "Programmation système : performance, contrôle de la mémoire et C++ moderne."
+      },
+      "go": {
+        "title": "Go",
+        "tagline": "Simple, rapide, concurrent : le langage de l’outillage cloud natif."
+      },
+      "rust": {
+        "title": "Rust",
+        "tagline": "Programmation système sûre en mémoire, sans ramasse-miettes."
+      },
+      "sql": {
+        "title": "SQL",
+        "tagline": "Interroger, façonner et protéger les données relationnelles."
+      },
+      "docker": {
+        "title": "Docker",
+        "tagline": "Construire, livrer et exécuter des applications dans des conteneurs portables."
+      },
+      "kubernetes": {
+        "title": "Kubernetes",
+        "tagline": "Orchestrer les conteneurs à grande échelle : infrastructure déclarative et auto-réparatrice."
+      },
+      "git": {
+        "title": "Git",
+        "tagline": "Gestion de versions : suivre, brancher, fusionner et collaborer en confiance."
+      },
+      "intro-it": {
+        "title": "Introduction aux technologies de l’information",
+        "tagline": "Ce que sont les ordinateurs, comment ils fonctionnent et comment les utiliser en confiance."
+      }
     },
-    "cy-crypto": {
-      "title": "Criptografía a fondo",
-      "summary": "Intercambio de claves, certificados, PKI y tipos de cifrado. (Dominio 1.4)"
+    "skills": {
+      "python": "Python",
+      "automation": "Automatisation",
+      "networking": "Réseaux",
+      "troubleshooting": "Dépannage",
+      "hardware": "Matériel",
+      "it-support": "Assistance informatique",
+      "security": "Sécurité",
+      "iam": "Identité et accès",
+      "cryptography": "Cryptographie",
+      "cybersecurity": "Cybersécurité",
+      "linux": "Linux",
+      "incident-response": "Réponse aux incidents",
+      "cloud": "Cloud",
+      "cloud-security": "Sécurité du cloud",
+      "ai": "IA / ML",
+      "architecture": "Architecture",
+      "terraform": "Terraform",
+      "iac": "Infrastructure en code",
+      "cpp": "C++",
+      "systems": "Programmation système",
+      "go": "Go",
+      "concurrency": "Concurrence",
+      "rust": "Rust",
+      "sql": "SQL",
+      "databases": "Bases de données",
+      "docker": "Docker",
+      "containers": "Conteneurs",
+      "devops": "DevOps",
+      "kubernetes": "Kubernetes",
+      "orchestration": "Orchestration",
+      "git": "Git",
+      "version-control": "Gestion de versions"
     },
-    "cy-concepts": {
-      "title": "Conceptos fundamentales de seguridad",
-      "summary": "CIA, AAA, confianza cero (zero trust), seguridad física y principios de diseño. (Dominios 1.1 a 1.3)"
+    "courses": {
+      "python-automation": {
+        "title": "Python et automatisation",
+        "description": "De votre premier script à l’automatisation, aux tests et aux outils de sécurité. Python est le langage-colle des opérations et du travail de sécurité.",
+        "objectives": [
+          "Écrire, structurer et déboguer des programmes Python",
+          "Automatiser les fichiers, les API et les tâches d’administration répétitives",
+          "Tester, empaqueter et livrer des outils fiables",
+          "Créer de petits outils de sécurité et de données"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondamentaux de Python",
+            "summary": "Syntaxe, contrôle du flux et structures de données de base."
+          },
+          "intermediate": {
+            "title": "Python dans le monde réel",
+            "summary": "Fichiers, erreurs, POO et automatisation avec les API."
+          },
+          "advanced": {
+            "title": "Production et outils de sécurité",
+            "summary": "Concurrence, tests, empaquetage et outils de sécurité."
+          }
+        }
+      },
+      "network-engineering": {
+        "title": "Ingénierie réseau",
+        "description": "Comment les paquets circulent réellement : modèles, adressage, commutation, routage, services et dépannage structuré, aligné sur CompTIA Network+ (N10-009).",
+        "objectives": [
+          "Expliquer le trafic avec les modèles OSI et TCP/IP",
+          "Sous-réseauter en IPv4 et lire rapidement les adresses IPv6",
+          "Décrire comment les commutateurs et les routeurs transmettent le trafic",
+          "Dépanner méthodiquement avec les bons outils"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondamentaux des réseaux",
+            "summary": "Modèles, ports, protocoles, équipements et supports."
+          },
+          "intermediate": {
+            "title": "Adressage, commutation et routage",
+            "summary": "Sous-réseautage, décisions de transmission et services réseau."
+          },
+          "advanced": {
+            "title": "Opérations, dépannage et sécurité",
+            "summary": "Méthodologie, résilience et défense du réseau."
+          }
+        }
+      },
+      "routing-protocols": {
+        "title": "Protocoles de routage",
+        "description": "Comment les routeurs apprennent et choisissent les chemins — des routes statiques et de RIP à OSPF, EIGRP, IS-IS et BGP, plus la redistribution, la sécurité du routage et le dépannage structuré. Apprenez-le, voyez-le dans le Visual Lab, puis configurez-le dans le laboratoire interactif.",
+        "objectives": [
+          "Expliquer la transmission, la distance administrative, les métriques et la convergence",
+          "Configurer et vérifier le routage statique, OSPF, EIGRP et BGP",
+          "Redistribuer en sécurité et dépanner le routage méthodiquement",
+          "Détecter les attaques de routage et s’en défendre (détournements, routeurs voyous, fuites)"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondations du routage",
+            "summary": "Décisions de transmission, routage statique et par défaut, et RIP."
+          },
+          "intermediate": {
+            "title": "Protocoles de passerelle intérieure",
+            "summary": "OSPF, EIGRP et IS-IS : comment les routeurs d’un même AS trouvent les chemins."
+          },
+          "advanced": {
+            "title": "Routage extérieur, redistribution et sécurité",
+            "summary": "BGP, redistribution des routes, sécurité du routage et dépannage."
+          }
+        }
+      },
+      "security-fundamentals": {
+        "title": "Fondamentaux de la sécurité",
+        "description": "Le vocabulaire et les contrôles de la sécurité : menaces, cryptographie, identité, architecture, opérations et gouvernance, alignés sur CompTIA Security+ (SY0-701).",
+        "objectives": [
+          "Classer les menaces, les vulnérabilités et les indicateurs d’attaque",
+          "Choisir les contrôles cryptographiques et d’identité",
+          "Décrire une architecture sécurisée et les opérations de sécurité",
+          "Appliquer les concepts de gouvernance, de risque et de conformité"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Menaces et concepts de base",
+            "summary": "CIA, acteurs de la menace, ingénierie sociale et logiciels malveillants."
+          },
+          "intermediate": {
+            "title": "Cryptographie, identité et architecture",
+            "summary": "PKI, IAM et conception sécurisée."
+          },
+          "advanced": {
+            "title": "Opérations et gouvernance",
+            "summary": "SecOps, GRC et sécurité des applications et de l’IA."
+          }
+        }
+      },
+      "cybersecurity-operations": {
+        "title": "Opérations de cybersécurité",
+        "description": "Pratique blue team et red team : Linux pour la sécurité, travail SOC, attaques web, ingénierie de détection, réponse aux incidents et chasse aux menaces.",
+        "objectives": [
+          "Travailler en confiance sur la ligne de commande Linux",
+          "Trier les alertes comme un analyste SOC",
+          "Expliquer les attaques web et Active Directory courantes",
+          "Construire des détections, répondre aux incidents et chasser les menaces"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondations des opérations de sécurité",
+            "summary": "Linux, cadres de référence et fondamentaux du SOC."
+          },
+          "intermediate": {
+            "title": "Attaquer et détecter",
+            "summary": "Attaques web, processus de test d’intrusion et ingénierie de détection."
+          },
+          "advanced": {
+            "title": "Répondre et chasser",
+            "summary": "Réponse aux incidents, criminalistique, attaques AD/cloud, renseignement sur les menaces et exercices de laboratoire."
+          }
+        }
+      },
+      "cloud-computing": {
+        "title": "Informatique en nuage et sécurité",
+        "description": "Des modèles de service à la conception bien architecturée et à la sécurité cloud native, sur AWS, Azure et GCP.",
+        "objectives": [
+          "Comparer les modèles de service et les services de base entre fournisseurs",
+          "Concevoir des réseaux cloud et des architectures résilientes",
+          "Utiliser les conteneurs, Kubernetes et l’infrastructure en code",
+          "Concevoir et gouverner la sécurité du cloud"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondations du cloud",
+            "summary": "Concepts, services de base et bases de la tarification."
+          },
+          "intermediate": {
+            "title": "Architecture cloud",
+            "summary": "Réseaux, conception bien architecturée, conteneurs et IaC."
+          },
+          "advanced": {
+            "title": "Sécurité et fiabilité du cloud",
+            "summary": "Ingénierie de la sécurité, gouvernance CCSP et SRE."
+          }
+        }
+      },
+      "aws-solutions-architect": {
+        "title": "AWS Solutions Architect – Associate",
+        "description": "Concevoir des architectures AWS résilientes, performantes, sécurisées et optimisées en coûts. Aligné sur l’examen SAA-C03 dans ses quatre domaines.",
+        "objectives": [
+          "Concevoir des architectures multi-AZ résilientes avec le bon calcul et le bon stockage",
+          "Appliquer les piliers Well-Architected : sécurité, fiabilité, performance, coût",
+          "Choisir entre EC2, Lambda, ECS et Fargate pour chaque charge de travail",
+          "Concevoir le réseau VPC, la connectivité hybride et les pipelines de données"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondations AWS",
+            "summary": "Régions, IAM et les blocs de construction de base."
+          },
+          "intermediate": {
+            "title": "Architectures résilientes",
+            "summary": "Calcul, stockage, bases de données et découplage."
+          },
+          "advanced": {
+            "title": "Conception bien architecturée",
+            "summary": "Réseaux, sécurité, coûts et exercices d’examen."
+          }
+        }
+      },
+      "cysa-plus": {
+        "title": "CompTIA CySA+ (CS0-004)",
+        "description": "L’analytique comportementale pour le SOC : renseignement sur les menaces, gestion des vulnérabilités, ingénierie de détection et réponse aux incidents. Aligné sur CySA+ CS0-004 (les mêmes quatre domaines que CS0-003).",
+        "objectives": [
+          "Appliquer le renseignement sur les menaces et le cadre MITRE ATT&CK aux détections",
+          "Mener la gestion des vulnérabilités et interpréter les données de balayage",
+          "Concevoir des détections avec des requêtes SIEM et l’analytique comportementale",
+          "Répondre aux incidents et chasser proactivement dans les journaux"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondations des opérations de sécurité",
+            "summary": "Renseignement sur les menaces, cadres de référence et gestion des vulnérabilités."
+          },
+          "intermediate": {
+            "title": "Détecter et analyser",
+            "summary": "SIEM, télémétrie EDR et analyse d’attaques."
+          },
+          "advanced": {
+            "title": "Répondre et améliorer",
+            "summary": "Réponse aux incidents, criminalistique et processus SOC."
+          }
+        }
+      },
+      "aws-security-specialty": {
+        "title": "AWS Security – Specialty",
+        "description": "Sécuriser les charges de travail AWS de bout en bout : identité, contrôles de détection, protection de l’infrastructure, protection des données et réponse aux incidents. Aligné sur l’examen SCS-C03.",
+        "objectives": [
+          "Architecturer IAM, les SCP et l’accès inter-comptes à grande échelle",
+          "Déployer les contrôles de détection avec CloudTrail, GuardDuty et Security Hub",
+          "Protéger les réseaux, le calcul et la périphérie avec des contrôles en couches",
+          "Chiffrer et gouverner les données avec KMS, et répondre aux incidents cloud"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Identité et accès",
+            "summary": "IAM, fédération et garde-fous de permissions."
+          },
+          "intermediate": {
+            "title": "Journalisation et détection",
+            "summary": "CloudTrail, Config, GuardDuty et Security Hub."
+          },
+          "advanced": {
+            "title": "Protéger et répondre",
+            "summary": "Protection des données, sécurité réseau et réponse aux incidents."
+          }
+        }
+      },
+      "ai-engineering": {
+        "title": "Ingénierie IA / ML",
+        "description": "Des fondamentaux de l’apprentissage automatique aux applications LLM en production, aux agents, à l’évaluation et à la sécurité de l’IA.",
+        "objectives": [
+          "Expliquer comment les modèles de ML et les réseaux de neurones apprennent",
+          "Construire des applications LLM augmentées par la recherche et utilisant des outils",
+          "Évaluer et affiner les modèles",
+          "Sécuriser et gouverner les systèmes d’IA (OWASP LLM Top 10, NIST AI RMF)"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondations ML et LLM",
+            "summary": "Bases du ML, apprentissage profond et fonctionnement des LLM."
+          },
+          "intermediate": {
+            "title": "Construire des applications LLM",
+            "summary": "RAG, API, outils, affinage et évaluation."
+          },
+          "advanced": {
+            "title": "Agents, sécurité et gouvernance de l’IA",
+            "summary": "Orchestration d’agents, injection de prompt et risque IA."
+          }
+        }
+      },
+      "cissp-domains": {
+        "title": "Domaines du CISSP",
+        "description": "Les huit domaines du CISSP avec l’état d’esprit du manager d’abord. La destination du parcours de certification Road to CISSP.",
+        "objectives": [
+          "Penser comme un manager : le risque d’abord, puis les contrôles",
+          "Maîtriser les huit domaines à la profondeur du CISSP",
+          "Relier les contrôles techniques à la gouvernance et aux objectifs d’affaires"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "État d’esprit, risque et actifs",
+            "summary": "État d’esprit du manager, domaine 1 et domaine 2."
+          },
+          "intermediate": {
+            "title": "Architecture, réseaux et identité",
+            "summary": "Domaines 3, 4 et 5."
+          },
+          "advanced": {
+            "title": "Tests, opérations et logiciels",
+            "summary": "Domaines 6, 7 et 8."
+          }
+        }
+      },
+      "linux-administration": {
+        "title": "Administration Linux",
+        "description": "Le système d’exploitation du cloud, du SOC et de chaque serveur que vous toucherez : aisance dans le shell, permissions, utilisateurs, paquets, systemd, réseaux, scripts bash et durcissement — aligné sur CompTIA Linux+.",
+        "objectives": [
+          "Naviguer, manipuler et chercher dans le système de fichiers depuis le shell",
+          "Gérer les permissions, les utilisateurs, les groupes et sudo en sécurité",
+          "Installer des logiciels et gérer les services avec systemd",
+          "Écrire des scripts bash qui automatisent le vrai travail d’administration",
+          "Durcir un serveur Linux : SSH, pare-feu, correctifs, moindre privilège"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondamentaux du shell",
+            "summary": "Ligne de commande, permissions, utilisateurs et pipelines de texte."
+          },
+          "intermediate": {
+            "title": "Administration système",
+            "summary": "Paquets, services systemd et outils réseau."
+          },
+          "advanced": {
+            "title": "Scripts, dépannage et durcissement",
+            "summary": "Automatisation bash, journaux et bases de la sécurité Linux."
+          }
+        }
+      },
+      "terraform-iac": {
+        "title": "Terraform et infrastructure en code",
+        "description": "Définir, planifier et provisionner l’infrastructure cloud comme du code versionné. Du flux de base init → plan → apply aux variables, à l’état, aux modules et à la sécurité de production — avec un vrai laboratoire IaC pratique (terraform init/validate/plan + tfsec, hors ligne).",
+        "objectives": [
+          "Exécuter le flux Terraform de base en confiance et en sécurité",
+          "Paramétrer les configurations avec variables, locals et outputs",
+          "Gérer l’état avec des backends distants et le verrouillage",
+          "Construire des modules réutilisables et composer l’infrastructure",
+          "Livrer l’IaC via un pipeline revu, encadré par des politiques et balayé"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondamentaux IaC et flux de base",
+            "summary": "HCL, providers, resources et init → plan → apply."
+          },
+          "intermediate": {
+            "title": "Variables, état et expressions",
+            "summary": "Entrées, sorties, fonctions, état distant et backends."
+          },
+          "advanced": {
+            "title": "Modules, cycle de vie et production",
+            "summary": "Modules réutilisables, méta-arguments, politique en code et CI/CD."
+          }
+        }
+      },
+      "cpp-programming": {
+        "title": "Programmation C++",
+        "description": "Le langage système derrière les jeux, les navigateurs, les bases de données et les appareils embarqués. Du modèle de compilation et des types aux pointeurs, à la POO, à la STL et à la gestion moderne de la mémoire RAII / pointeurs intelligents — avec l’accent sur un code rapide et sûr en mémoire.",
+        "objectives": [
+          "Construire et exécuter des programmes C++ et raisonner sur le modèle de compilation",
+          "Utiliser correctement les pointeurs, les références et la pile/le tas",
+          "Concevoir des classes avec constructeurs, héritage et polymorphisme",
+          "Travailler couramment avec la STL (vector, map, string, algorithmes)",
+          "Gérer la mémoire en sécurité avec RAII, les pointeurs intelligents et la sémantique de déplacement"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondamentaux du C++",
+            "summary": "Modèle de compilation, types, contrôle du flux et fonctions."
+          },
+          "intermediate": {
+            "title": "Pointeurs, classes et STL",
+            "summary": "Mémoire, POO et conteneurs standard."
+          },
+          "advanced": {
+            "title": "C++ moderne et sécurité",
+            "summary": "RAII, pointeurs intelligents, templates et éviter le comportement indéfini."
+          }
+        }
+      },
+      "go-programming": {
+        "title": "Programmation Go",
+        "description": "Le langage simple, rapide et compilé statiquement derrière Docker, Kubernetes et Terraform. De la chaîne d’outils et des types aux slices, aux interfaces, à la gestion explicite des erreurs et à la concurrence de premier ordre avec goroutines et channels.",
+        "objectives": [
+          "Construire des programmes et modules Go avec la chaîne d’outils go",
+          "Utiliser slices, maps et structs de façon idiomatique",
+          "Modéliser le comportement avec les méthodes et les interfaces implicites",
+          "Gérer les erreurs explicitement et bien les envelopper",
+          "Écrire du code concurrent avec goroutines, channels et sync"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondamentaux de Go",
+            "summary": "Chaîne d’outils, types, contrôle du flux et fonctions."
+          },
+          "intermediate": {
+            "title": "Données, méthodes et erreurs",
+            "summary": "Slices et maps, structs, interfaces et gestion des erreurs."
+          },
+          "advanced": {
+            "title": "Concurrence et bibliothèque standard",
+            "summary": "Goroutines, channels, net/http, JSON et tests."
+          }
+        }
+      },
+      "rust-programming": {
+        "title": "Programmation Rust",
+        "description": "Programmation système sûre en mémoire sans ramasse-miettes. Maîtrisez le modèle de propriété et d’emprunt, la correspondance de motifs avec les enums, la gestion d’erreurs Option/Result, les traits et les génériques, et une concurrence sans peur qui attrape les courses de données à la compilation.",
+        "objectives": [
+          "Construire et gérer des projets Rust avec Cargo",
+          "Raisonner sur la propriété, l’emprunt et les durées de vie",
+          "Modéliser les données avec structs, enums, Option et Result",
+          "Abstraire avec traits et génériques à coût nul à l’exécution",
+          "Écrire du code concurrent sans courses de données par construction"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondamentaux de Rust",
+            "summary": "Cargo, types, mutabilité et contrôle du flux."
+          },
+          "intermediate": {
+            "title": "Propriété, données et erreurs",
+            "summary": "Emprunt, structs/enums, collections et Result."
+          },
+          "advanced": {
+            "title": "Traits, génériques et concurrence",
+            "summary": "Abstraction et concurrence sans peur, sans courses."
+          }
+        }
+      },
+      "sql-databases": {
+        "title": "SQL et bases de données",
+        "description": "Interroger, façonner et protéger les données relationnelles. De SELECT, du filtrage et de l’agrégation aux jointures, sous-requêtes et conception de schémas, jusqu’aux transactions, à l’indexation et à la défense contre l’injection SQL avec des requêtes paramétrées et le moindre privilège.",
+        "objectives": [
+          "Écrire des requêtes SELECT avec filtrage, tri et agrégation",
+          "Combiner les tables avec des jointures internes et externes",
+          "Concevoir des tables avec clés, contraintes et normalisation",
+          "Utiliser sous-requêtes, CTE et opérateurs d’ensemble",
+          "Raisonner sur les transactions, les index et la défense contre l’injection SQL"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondamentaux des requêtes",
+            "summary": "SELECT, filtrage, tri et agrégation."
+          },
+          "intermediate": {
+            "title": "Jointures, schémas et sous-requêtes",
+            "summary": "Combiner les tables, modifier les données et requêtes imbriquées."
+          },
+          "advanced": {
+            "title": "Performance et sécurité",
+            "summary": "Indexation, normalisation, transactions et défense contre l’injection."
+          }
+        }
+      },
+      "docker-containers": {
+        "title": "Docker et conteneurs",
+        "description": "Construire, livrer et exécuter des applications dans des conteneurs portables. Des images et du Dockerfile aux volumes, aux réseaux et à Docker Compose, jusqu’aux images petites, au moindre privilège, balayées pour les vulnérabilités, et aux opérations de production.",
+        "objectives": [
+          "Expliquer les conteneurs par rapport aux VM et le modèle image/conteneur",
+          "Écrire des Dockerfiles et construire des images efficaces et mises en cache",
+          "Exécuter des conteneurs avec ports, volumes et réseaux",
+          "Orchestrer des applications multi-conteneurs avec Docker Compose",
+          "Durcir les images : multi-étapes, non-root, balayées et petites"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Conteneurs et images",
+            "summary": "Conteneurs ou VM, le Dockerfile et l’exécution de conteneurs."
+          },
+          "intermediate": {
+            "title": "Données, réseaux et Compose",
+            "summary": "Volumes, réseaux, registres et applications multi-conteneurs."
+          },
+          "advanced": {
+            "title": "Optimisation, sécurité et opérations",
+            "summary": "Images petites au moindre privilège, balayage et opérations."
+          }
+        }
+      },
+      "kubernetes-orchestration": {
+        "title": "Orchestration Kubernetes",
+        "description": "Exécuter les conteneurs à grande échelle avec une infrastructure déclarative et auto-réparatrice. Des pods, Deployments et manifestes aux Services, Ingress, stockage et mises à jour progressives, jusqu’aux StatefulSets, à l’autoscaling et à la sécurité du cluster avec RBAC et politiques réseau.",
+        "objectives": [
+          "Expliquer l’architecture du cluster et le modèle de réconciliation",
+          "Déployer et mettre à l’échelle les charges avec Deployments et manifestes",
+          "Exposer les applications avec Services, DNS et Ingress",
+          "Persister les données et mener des mises à jour progressives avec sondes de santé",
+          "Sécuriser un cluster avec RBAC, politiques réseau et durcissement des pods"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Cluster, pods et manifestes",
+            "summary": "Architecture, charges de travail, espaces de noms et configuration."
+          },
+          "intermediate": {
+            "title": "Réseaux, stockage et déploiements",
+            "summary": "Services, Ingress, persistance, mise à l’échelle et sondes."
+          },
+          "advanced": {
+            "title": "Charges de travail, opérations et sécurité",
+            "summary": "StatefulSets, débogage, RBAC et politiques réseau."
+          }
+        }
+      },
+      "git-version-control": {
+        "title": "Git et gestion de versions",
+        "description": "Le système de gestion de versions sur lequel chaque développeur et chaque équipe compte. Des trois zones et du cycle stage → commit → push au branchement, à la fusion et à la résolution de conflits, jusqu’au rebasage, aux flux de travail et à un historique propre sans secrets.",
+        "objectives": [
+          "Suivre les changements avec le cycle stage, commit et push",
+          "Brancher, fusionner et résoudre les conflits en confiance",
+          "Collaborer via les dépôts distants, les pull requests et les revues",
+          "Annuler les erreurs en sécurité avec restore, reset, revert et reflog",
+          "Garder l’historique propre et les secrets hors du dépôt"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fondamentaux de Git",
+            "summary": "Les trois zones, la mise en scène, les commits et les dépôts distants."
+          },
+          "intermediate": {
+            "title": "Branchement, fusion et annulation",
+            "summary": "Branches, conflits, rebase et annulation de changements."
+          },
+          "advanced": {
+            "title": "Flux de travail et bonnes pratiques",
+            "summary": "Branches de fonctionnalité, PR, mécanismes internes, historique et sécurité."
+          }
+        }
+      },
+      "intro-to-it": {
+        "title": "Introduction aux technologies de l’information",
+        "description": "La rampe d’accès à l’informatique : ce que sont les ordinateurs, comment ils comptent et stockent l’information, ce que font les pièces à l’intérieur, et comment travailler avec les fichiers et la ligne de commande. Du binaire et des systèmes de numération au matériel, au stockage, aux systèmes d’exploitation et au démarrage, jusqu’aux systèmes de fichiers et à la CLI.",
+        "objectives": [
+          "Expliquer ce qu’est l’informatique : matériel, logiciels, réseaux et données",
+          "Lire et convertir le binaire, le décimal et l’hexadécimal",
+          "Nommer les pièces d’un ordinateur et le rôle de chacune",
+          "Expliquer le fonctionnement du stockage et de la mémoire, et l’organisation des disques",
+          "Décrire ce que fait un système d’exploitation et comment un ordinateur démarre",
+          "Travailler avec les systèmes de fichiers, les chemins et la ligne de commande"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Ce qu’est l’informatique",
+            "summary": "Matériel, logiciels, données, réseaux — et le rôle d’assistance informatique."
+          },
+          "intermediate": {
+            "title": "Matériel et stockage",
+            "summary": "CPU, mémoire, stockage et organisation des disques."
+          },
+          "advanced": {
+            "title": "Systèmes d’exploitation et travail avec les ordinateurs",
+            "summary": "Ce que fait le système, le démarrage, les fichiers, les chemins et la CLI."
+          }
+        }
+      }
+    }
+  },
+  "es": {
+    "paths": {
+      "it-foundations": {
+        "title": "Fundamentos de TI",
+        "summary": "Hardware, sistemas operativos, habilidades de mesa de ayuda y cómo encajan las piezas de TI."
+      },
+      "networking": {
+        "title": "Redes",
+        "summary": "Direccionamiento, conmutación, enrutamiento y resolución de problemas: el suelo sobre el que se apoya todo lo demás."
+      },
+      "linux-sysadmin": {
+        "title": "Linux y administración de sistemas",
+        "summary": "Usuarios, servicios, registros, almacenamiento y endurecimiento en servidores Linux y Windows."
+      },
+      "python-automation": {
+        "title": "Python y automatización",
+        "summary": "Automatiza las tareas aburridas, habla con API y crea tus propias herramientas."
+      },
+      "cloud-computing": {
+        "title": "Computación en la nube",
+        "summary": "Modelos de servicio, servicios principales y diseño bien arquitectado en AWS, Azure y GCP."
+      },
+      "cybersecurity": {
+        "title": "Ciberseguridad",
+        "summary": "Fundamentos de seguridad y luego habilidades prácticas de SOC, ataque, detección y respuesta."
+      },
+      "cloud-security": {
+        "title": "Seguridad en la nube",
+        "summary": "Identidad, controles de red, postura y gobernanza para cargas de trabajo en la nube."
+      },
+      "devsecops": {
+        "title": "DevOps / DevSecOps",
+        "summary": "CI/CD, infraestructura como código, contenedores y seguridad integrada en el pipeline."
+      },
+      "ai-ml-engineering": {
+        "title": "Ingeniería de IA / ML",
+        "summary": "De los conceptos básicos de ML a las aplicaciones LLM en producción, los agentes y la seguridad de la IA."
+      },
+      "security-engineering": {
+        "title": "Ingeniería de seguridad",
+        "summary": "Diseñar, construir y automatizar controles de seguridad a gran escala."
+      },
+      "security-architecture": {
+        "title": "Arquitectura de seguridad",
+        "summary": "Diseño impulsado por el riesgo en cada dominio, con profundidad de CISSP."
+      },
+      "software-development": {
+        "title": "Desarrollo de software",
+        "summary": "Lenguajes de sistemas para trabajo crítico en rendimiento: memoria, concurrencia y herramientas modernas."
+      },
+      "data-databases": {
+        "title": "Datos y bases de datos",
+        "summary": "Consultar, modelar y proteger los datos sobre los que funciona todo lo demás."
+      }
     },
-    "cy-soc": {
-      "title": "Fundamentos del analista SOC",
-      "summary": "Triage, registros, alertas y análisis de phishing."
+    "tracks": {
+      "python": {
+        "title": "Python",
+        "tagline": "De print() a la automatización en producción y las herramientas de seguridad."
+      },
+      "network": {
+        "title": "Network+",
+        "tagline": "Del modelo OSI a las subredes y la resolución de problemas, alineado con N10-009."
+      },
+      "routing": {
+        "title": "Protocolos de enrutamiento",
+        "tagline": "Cómo los routers aprenden rutas: estático, RIP, OSPF, EIGRP, IS-IS y BGP, y cómo protegerlos."
+      },
+      "security": {
+        "title": "Security+",
+        "tagline": "Vocabulario y controles básicos de seguridad, alineados con SY0-701."
+      },
+      "cyber": {
+        "title": "Ciberseguridad",
+        "tagline": "Habilidades prácticas de equipo azul y equipo rojo: SOC, ataques web, respuesta a incidentes y caza de amenazas."
+      },
+      "cloud": {
+        "title": "Computación en la nube",
+        "tagline": "De los modelos de servicio al diseño bien arquitectado y la seguridad nativa de la nube."
+      },
+      "aws-saa": {
+        "title": "AWS Solutions Architect",
+        "tagline": "Diseñar arquitecturas AWS seguras, resilientes, de alto rendimiento y optimizadas en costos."
+      },
+      "cysa": {
+        "title": "CySA+",
+        "tagline": "Habilidades de analista SOC: detección, gestión de vulnerabilidades y respuesta a incidentes, alineadas con CS0-004."
+      },
+      "aws-security": {
+        "title": "AWS Security – Specialty",
+        "tagline": "Detectar, proteger y gobernar cargas de trabajo AWS a nivel specialty."
+      },
+      "ai": {
+        "title": "Ingeniería de IA",
+        "tagline": "De los fundamentos de ML a las aplicaciones LLM en producción, los agentes y la seguridad de la IA."
+      },
+      "cissp": {
+        "title": "CISSP — Capstone",
+        "tagline": "Los 8 dominios, primero la mentalidad de gerente. El destino de la ruta."
+      },
+      "linux": {
+        "title": "Administración de Linux",
+        "tagline": "Domina la línea de comandos: el sistema que ejecuta la nube, el SOC y cada servidor."
+      },
+      "terraform": {
+        "title": "Terraform",
+        "tagline": "Infraestructura como código: define, planifica y aprovisiona infraestructura en la nube con seguridad."
+      },
+      "cpp": {
+        "title": "C++",
+        "tagline": "Programación de sistemas: rendimiento, control de memoria y C++ moderno."
+      },
+      "go": {
+        "title": "Go",
+        "tagline": "Simple, rápido y concurrente: el lenguaje de las herramientas nativas de la nube."
+      },
+      "rust": {
+        "title": "Rust",
+        "tagline": "Programación de sistemas segura en memoria sin recolector de basura."
+      },
+      "sql": {
+        "title": "SQL",
+        "tagline": "Consultar, dar forma y proteger datos relacionales."
+      },
+      "docker": {
+        "title": "Docker",
+        "tagline": "Construir, entregar y ejecutar aplicaciones en contenedores portables."
+      },
+      "kubernetes": {
+        "title": "Kubernetes",
+        "tagline": "Orquestar contenedores a gran escala: infraestructura declarativa y autorreparable."
+      },
+      "git": {
+        "title": "Git",
+        "tagline": "Control de versiones: seguir, ramificar, fusionar y colaborar con confianza."
+      },
+      "intro-it": {
+        "title": "Introducción a la tecnología de la información",
+        "tagline": "Qué son las computadoras, cómo funcionan y cómo usarlas con confianza."
+      }
     },
-    "cy-threat-actors": {
-      "title": "Actores de amenaza y vectores de ataque",
-      "summary": "Quién ataca, por qué, y la ingeniería social que usan."
+    "skills": {
+      "python": "Python",
+      "automation": "Automatización",
+      "networking": "Redes",
+      "troubleshooting": "Resolución de problemas",
+      "hardware": "Hardware",
+      "it-support": "Soporte de TI",
+      "security": "Seguridad",
+      "iam": "Identidad y acceso",
+      "cryptography": "Criptografía",
+      "cybersecurity": "Ciberseguridad",
+      "linux": "Linux",
+      "incident-response": "Respuesta a incidentes",
+      "cloud": "Nube",
+      "cloud-security": "Seguridad en la nube",
+      "ai": "IA / ML",
+      "architecture": "Arquitectura",
+      "terraform": "Terraform",
+      "iac": "Infraestructura como código",
+      "cpp": "C++",
+      "systems": "Programación de sistemas",
+      "go": "Go",
+      "concurrency": "Concurrencia",
+      "rust": "Rust",
+      "sql": "SQL",
+      "databases": "Bases de datos",
+      "docker": "Docker",
+      "containers": "Contenedores",
+      "devops": "DevOps",
+      "kubernetes": "Kubernetes",
+      "orchestration": "Orquestación",
+      "git": "Git",
+      "version-control": "Control de versiones"
     },
-    "cy-malware": {
-      "title": "Tipos de malware",
-      "summary": "Del ransomware a los rootkits: qué hace cada uno y cómo se propaga."
+    "courses": {
+      "python-automation": {
+        "title": "Python y automatización",
+        "description": "De tu primer script a la automatización, las pruebas y las herramientas de seguridad. Python es el lenguaje pegamento de las operaciones y el trabajo de seguridad.",
+        "objectives": [
+          "Escribir, estructurar y depurar programas en Python",
+          "Automatizar archivos, API y tareas administrativas repetitivas",
+          "Probar, empaquetar y entregar herramientas confiables",
+          "Crear pequeñas herramientas de seguridad y datos"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de Python",
+            "summary": "Sintaxis, control de flujo y estructuras de datos básicas."
+          },
+          "intermediate": {
+            "title": "Python en el mundo real",
+            "summary": "Archivos, errores, POO y automatización con API."
+          },
+          "advanced": {
+            "title": "Producción y herramientas de seguridad",
+            "summary": "Concurrencia, pruebas, empaquetado y herramientas de seguridad."
+          }
+        }
+      },
+      "network-engineering": {
+        "title": "Ingeniería de redes",
+        "description": "Cómo se mueven realmente los paquetes: modelos, direccionamiento, conmutación, enrutamiento, servicios y resolución estructurada de problemas, alineado con CompTIA Network+ (N10-009).",
+        "objectives": [
+          "Explicar el tráfico con los modelos OSI y TCP/IP",
+          "Crear subredes IPv4 y leer direcciones IPv6 rápidamente",
+          "Describir cómo los switches y routers reenvían el tráfico",
+          "Resolver problemas metódicamente con las herramientas adecuadas"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de redes",
+            "summary": "Modelos, puertos, protocolos, dispositivos y medios."
+          },
+          "intermediate": {
+            "title": "Direccionamiento, conmutación y enrutamiento",
+            "summary": "Subredes, decisiones de reenvío y servicios de red."
+          },
+          "advanced": {
+            "title": "Operaciones, resolución de problemas y seguridad",
+            "summary": "Metodología, resiliencia y defensa de la red."
+          }
+        }
+      },
+      "routing-protocols": {
+        "title": "Protocolos de enrutamiento",
+        "description": "Cómo los routers aprenden y eligen rutas: desde rutas estáticas y RIP hasta OSPF, EIGRP, IS-IS y BGP, además de redistribución, seguridad de enrutamiento y resolución estructurada de problemas. Apréndelo, míralo en el Visual Lab y luego configúralo en el laboratorio interactivo.",
+        "objectives": [
+          "Explicar el reenvío, la distancia administrativa, las métricas y la convergencia",
+          "Configurar y verificar enrutamiento estático, OSPF, EIGRP y BGP",
+          "Redistribuir con seguridad y resolver problemas de enrutamiento metódicamente",
+          "Detectar ataques de enrutamiento y defenderse de ellos (secuestros, routers rebeldes, fugas)"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos del enrutamiento",
+            "summary": "Decisiones de reenvío, enrutamiento estático y por defecto, y RIP."
+          },
+          "intermediate": {
+            "title": "Protocolos de puerta de enlace interior",
+            "summary": "OSPF, EIGRP e IS-IS: cómo los routers dentro de un AS encuentran rutas."
+          },
+          "advanced": {
+            "title": "Enrutamiento exterior, redistribución y seguridad",
+            "summary": "BGP, redistribución de rutas, seguridad de enrutamiento y resolución de problemas."
+          }
+        }
+      },
+      "security-fundamentals": {
+        "title": "Fundamentos de seguridad",
+        "description": "El vocabulario y los controles de la seguridad: amenazas, criptografía, identidad, arquitectura, operaciones y gobernanza, alineados con CompTIA Security+ (SY0-701).",
+        "objectives": [
+          "Clasificar amenazas, vulnerabilidades e indicadores de ataque",
+          "Elegir controles criptográficos y de identidad",
+          "Describir una arquitectura segura y las operaciones de seguridad",
+          "Aplicar conceptos de gobernanza, riesgo y cumplimiento"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Amenazas y conceptos básicos",
+            "summary": "CIA, actores de amenaza, ingeniería social y malware."
+          },
+          "intermediate": {
+            "title": "Criptografía, identidad y arquitectura",
+            "summary": "PKI, IAM y diseño seguro."
+          },
+          "advanced": {
+            "title": "Operaciones y gobernanza",
+            "summary": "SecOps, GRC y seguridad de aplicaciones e IA."
+          }
+        }
+      },
+      "cybersecurity-operations": {
+        "title": "Operaciones de ciberseguridad",
+        "description": "Práctica de equipo azul y equipo rojo: Linux para seguridad, trabajo SOC, ataques web, ingeniería de detección, respuesta a incidentes y caza de amenazas.",
+        "objectives": [
+          "Trabajar con confianza en la línea de comandos de Linux",
+          "Clasificar alertas como un analista SOC",
+          "Explicar ataques web y de Active Directory comunes",
+          "Crear detecciones, responder a incidentes y cazar amenazas"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de operaciones de seguridad",
+            "summary": "Linux, marcos de referencia y fundamentos del SOC."
+          },
+          "intermediate": {
+            "title": "Atacar y detectar",
+            "summary": "Ataques web, proceso de pruebas de penetración e ingeniería de detección."
+          },
+          "advanced": {
+            "title": "Responder y cazar",
+            "summary": "Respuesta a incidentes, forense, ataques AD/nube, inteligencia de amenazas y ejercicios de laboratorio."
+          }
+        }
+      },
+      "cloud-computing": {
+        "title": "Computación en la nube y seguridad",
+        "description": "De los modelos de servicio al diseño bien arquitectado y la seguridad nativa de la nube, en AWS, Azure y GCP.",
+        "objectives": [
+          "Comparar modelos de servicio y servicios principales entre proveedores",
+          "Diseñar redes en la nube y arquitecturas resilientes",
+          "Usar contenedores, Kubernetes e infraestructura como código",
+          "Diseñar y gobernar la seguridad en la nube"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de la nube",
+            "summary": "Conceptos, servicios principales y conceptos básicos de precios."
+          },
+          "intermediate": {
+            "title": "Arquitectura en la nube",
+            "summary": "Redes, diseño bien arquitectado, contenedores e IaC."
+          },
+          "advanced": {
+            "title": "Seguridad y confiabilidad en la nube",
+            "summary": "Ingeniería de seguridad, gobernanza CCSP y SRE."
+          }
+        }
+      },
+      "aws-solutions-architect": {
+        "title": "AWS Solutions Architect – Associate",
+        "description": "Diseñar arquitecturas AWS resilientes, de alto rendimiento, seguras y optimizadas en costos. Alineado con el examen SAA-C03 en sus cuatro dominios.",
+        "objectives": [
+          "Diseñar arquitecturas multi-AZ resilientes con el cómputo y almacenamiento adecuados",
+          "Aplicar los pilares Well-Architected: seguridad, confiabilidad, rendimiento, costo",
+          "Elegir entre EC2, Lambda, ECS y Fargate para cada carga de trabajo",
+          "Diseñar redes VPC, conectividad híbrida y pipelines de datos"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de AWS",
+            "summary": "Regiones, IAM y los bloques de construcción básicos."
+          },
+          "intermediate": {
+            "title": "Arquitecturas resilientes",
+            "summary": "Cómputo, almacenamiento, bases de datos y desacoplamiento."
+          },
+          "advanced": {
+            "title": "Diseño bien arquitectado",
+            "summary": "Redes, seguridad, costos y ejercicios de examen."
+          }
+        }
+      },
+      "cysa-plus": {
+        "title": "CompTIA CySA+ (CS0-004)",
+        "description": "Analítica conductual para el SOC: inteligencia de amenazas, gestión de vulnerabilidades, ingeniería de detección y respuesta a incidentes. Alineado con CySA+ CS0-004 (los mismos cuatro dominios que CS0-003).",
+        "objectives": [
+          "Aplicar inteligencia de amenazas y el marco MITRE ATT&CK a las detecciones",
+          "Ejecutar la gestión de vulnerabilidades e interpretar datos de escaneo",
+          "Diseñar detecciones con consultas SIEM y analítica conductual",
+          "Responder a incidentes y cazar proactivamente en los registros"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de operaciones de seguridad",
+            "summary": "Inteligencia de amenazas, marcos y gestión de vulnerabilidades."
+          },
+          "intermediate": {
+            "title": "Detectar y analizar",
+            "summary": "SIEM, telemetría EDR y análisis de ataques."
+          },
+          "advanced": {
+            "title": "Responder y mejorar",
+            "summary": "Respuesta a incidentes, forense y proceso SOC."
+          }
+        }
+      },
+      "aws-security-specialty": {
+        "title": "AWS Security – Specialty",
+        "description": "Proteger cargas de trabajo AWS de extremo a extremo: identidad, controles de detección, protección de infraestructura, protección de datos y respuesta a incidentes. Alineado con el examen SCS-C03.",
+        "objectives": [
+          "Arquitectar IAM, SCP y acceso entre cuentas a gran escala",
+          "Desplegar controles de detección con CloudTrail, GuardDuty y Security Hub",
+          "Proteger redes, cómputo y borde con controles en capas",
+          "Cifrar y gobernar datos con KMS, y responder a incidentes en la nube"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Identidad y acceso",
+            "summary": "IAM, federación y barandas de permisos."
+          },
+          "intermediate": {
+            "title": "Registro y detección",
+            "summary": "CloudTrail, Config, GuardDuty y Security Hub."
+          },
+          "advanced": {
+            "title": "Proteger y responder",
+            "summary": "Protección de datos, seguridad de red y respuesta a incidentes."
+          }
+        }
+      },
+      "ai-engineering": {
+        "title": "Ingeniería de IA / ML",
+        "description": "De los fundamentos del aprendizaje automático a las aplicaciones LLM en producción, los agentes, la evaluación y la seguridad de la IA.",
+        "objectives": [
+          "Explicar cómo aprenden los modelos de ML y las redes neuronales",
+          "Crear aplicaciones LLM aumentadas por recuperación y que usan herramientas",
+          "Evaluar y ajustar modelos",
+          "Proteger y gobernar sistemas de IA (OWASP LLM Top 10, NIST AI RMF)"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de ML y LLM",
+            "summary": "Conceptos básicos de ML, aprendizaje profundo y cómo funcionan los LLM."
+          },
+          "intermediate": {
+            "title": "Crear aplicaciones LLM",
+            "summary": "RAG, API, herramientas, ajuste fino y evaluación."
+          },
+          "advanced": {
+            "title": "Agentes, seguridad y gobernanza de IA",
+            "summary": "Orquestación de agentes, inyección de prompts y riesgo de IA."
+          }
+        }
+      },
+      "cissp-domains": {
+        "title": "Dominios del CISSP",
+        "description": "Los ocho dominios del CISSP con primero la mentalidad de gerente. El destino de la ruta de certificación Road to CISSP.",
+        "objectives": [
+          "Pensar como gerente: primero el riesgo, luego los controles",
+          "Dominar los ocho dominios con profundidad CISSP",
+          "Conectar controles técnicos con gobernanza y objetivos de negocio"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Mentalidad, riesgo y activos",
+            "summary": "Mentalidad de gerente, Dominio 1 y Dominio 2."
+          },
+          "intermediate": {
+            "title": "Arquitectura, redes e identidad",
+            "summary": "Dominios 3, 4 y 5."
+          },
+          "advanced": {
+            "title": "Pruebas, operaciones y software",
+            "summary": "Dominios 6, 7 y 8."
+          }
+        }
+      },
+      "linux-administration": {
+        "title": "Administración de Linux",
+        "description": "El sistema operativo de la nube, del SOC y de cada servidor que tocarás: fluidez en el shell, permisos, usuarios, paquetes, systemd, redes, scripts bash y endurecimiento, alineado con CompTIA Linux+.",
+        "objectives": [
+          "Navegar, manipular y buscar en el sistema de archivos desde el shell",
+          "Gestionar permisos, usuarios, grupos y sudo de forma segura",
+          "Instalar software y gestionar servicios con systemd",
+          "Escribir scripts bash que automaticen trabajo real de administración",
+          "Endurecer un servidor Linux: SSH, firewall, parches, mínimo privilegio"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos del shell",
+            "summary": "Línea de comandos, permisos, usuarios y pipelines de texto."
+          },
+          "intermediate": {
+            "title": "Administración de sistemas",
+            "summary": "Paquetes, servicios systemd y herramientas de red."
+          },
+          "advanced": {
+            "title": "Scripts, resolución de problemas y endurecimiento",
+            "summary": "Automatización bash, registros y conceptos básicos de seguridad Linux."
+          }
+        }
+      },
+      "terraform-iac": {
+        "title": "Terraform e infraestructura como código",
+        "description": "Definir, planificar y aprovisionar infraestructura en la nube como código versionado. Del flujo básico init → plan → apply a variables, estado, módulos y seguridad de grado producción, con un laboratorio IaC práctico real (terraform init/validate/plan + tfsec, sin conexión).",
+        "objectives": [
+          "Ejecutar el flujo básico de Terraform con confianza y seguridad",
+          "Parametrizar configuraciones con variables, locals y outputs",
+          "Gestionar el estado con backends remotos y bloqueo",
+          "Crear módulos reutilizables y componer infraestructura",
+          "Entregar IaC mediante un pipeline revisado, con políticas y escaneado"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de IaC y flujo básico",
+            "summary": "HCL, providers, resources e init → plan → apply."
+          },
+          "intermediate": {
+            "title": "Variables, estado y expresiones",
+            "summary": "Entradas, salidas, funciones, estado remoto y backends."
+          },
+          "advanced": {
+            "title": "Módulos, ciclo de vida y producción",
+            "summary": "Módulos reutilizables, metaargumentos, política como código y CI/CD."
+          }
+        }
+      },
+      "cpp-programming": {
+        "title": "Programación en C++",
+        "description": "El lenguaje de sistemas detrás de juegos, navegadores, bases de datos y dispositivos embebidos. Del modelo de compilación y los tipos a punteros, POO, la STL y gestión moderna de memoria RAII / punteros inteligentes, con énfasis en código rápido y seguro en memoria.",
+        "objectives": [
+          "Crear y ejecutar programas C++ y razonar sobre el modelo de compilación",
+          "Usar punteros, referencias y pila/montón correctamente",
+          "Diseñar clases con constructores, herencia y polimorfismo",
+          "Trabajar con fluidez con la STL (vector, map, string, algoritmos)",
+          "Gestionar memoria de forma segura con RAII, punteros inteligentes y semántica de movimiento"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de C++",
+            "summary": "Modelo de compilación, tipos, control de flujo y funciones."
+          },
+          "intermediate": {
+            "title": "Punteros, clases y la STL",
+            "summary": "Memoria, POO y contenedores estándar."
+          },
+          "advanced": {
+            "title": "C++ moderno y seguridad",
+            "summary": "RAII, punteros inteligentes, plantillas y evitar comportamiento indefinido."
+          }
+        }
+      },
+      "go-programming": {
+        "title": "Programación en Go",
+        "description": "El lenguaje simple, rápido y compilado estáticamente detrás de Docker, Kubernetes y Terraform. De la cadena de herramientas y los tipos a slices, interfaces, manejo explícito de errores y concurrencia de primera clase con goroutines y channels.",
+        "objectives": [
+          "Crear programas y módulos Go con la cadena de herramientas go",
+          "Usar slices, maps y structs de forma idiomática",
+          "Modelar comportamiento con métodos e interfaces implícitas",
+          "Manejar errores explícitamente y envolverlos bien",
+          "Escribir código concurrente con goroutines, channels y sync"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de Go",
+            "summary": "Cadena de herramientas, tipos, control de flujo y funciones."
+          },
+          "intermediate": {
+            "title": "Datos, métodos y errores",
+            "summary": "Slices y maps, structs, interfaces y manejo de errores."
+          },
+          "advanced": {
+            "title": "Concurrencia y biblioteca estándar",
+            "summary": "Goroutines, channels, net/http, JSON y pruebas."
+          }
+        }
+      },
+      "rust-programming": {
+        "title": "Programación en Rust",
+        "description": "Programación de sistemas segura en memoria sin recolector de basura. Domina el modelo de propiedad y préstamo, coincidencia de patrones con enums, manejo de errores Option/Result, traits y genéricos, y concurrencia sin miedo que detecta condiciones de carrera en tiempo de compilación.",
+        "objectives": [
+          "Crear y gestionar proyectos Rust con Cargo",
+          "Razonar sobre propiedad, préstamo y tiempos de vida",
+          "Modelar datos con structs, enums, Option y Result",
+          "Abstraer con traits y genéricos sin costo en ejecución",
+          "Escribir código concurrente libre de condiciones de carrera por construcción"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de Rust",
+            "summary": "Cargo, tipos, mutabilidad y control de flujo."
+          },
+          "intermediate": {
+            "title": "Propiedad, datos y errores",
+            "summary": "Préstamo, structs/enums, colecciones y Result."
+          },
+          "advanced": {
+            "title": "Traits, genéricos y concurrencia",
+            "summary": "Abstracción y concurrencia sin miedo ni carreras."
+          }
+        }
+      },
+      "sql-databases": {
+        "title": "SQL y bases de datos",
+        "description": "Consultar, dar forma y proteger datos relacionales. De SELECT, filtrado y agregación a uniones, subconsultas y diseño de esquemas, hasta transacciones, indexación y defensa contra inyección SQL con consultas parametrizadas y mínimo privilegio.",
+        "objectives": [
+          "Escribir consultas SELECT con filtrado, ordenación y agregación",
+          "Combinar tablas con uniones internas y externas",
+          "Diseñar tablas con claves, restricciones y normalización",
+          "Usar subconsultas, CTE y operadores de conjunto",
+          "Razonar sobre transacciones, índices y defensa contra inyección SQL"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de consultas",
+            "summary": "SELECT, filtrado, ordenación y agregación."
+          },
+          "intermediate": {
+            "title": "Uniones, esquemas y subconsultas",
+            "summary": "Combinar tablas, cambiar datos y consultas anidadas."
+          },
+          "advanced": {
+            "title": "Rendimiento y seguridad",
+            "summary": "Indexación, normalización, transacciones y defensa contra inyección."
+          }
+        }
+      },
+      "docker-containers": {
+        "title": "Docker y contenedores",
+        "description": "Construir, entregar y ejecutar aplicaciones en contenedores portables. De imágenes y el Dockerfile a volúmenes, redes y Docker Compose, hasta imágenes pequeñas, de mínimo privilegio, escaneadas contra vulnerabilidades y operaciones de producción.",
+        "objectives": [
+          "Explicar contenedores frente a VM y el modelo imagen/contenedor",
+          "Escribir Dockerfiles y crear imágenes eficientes con caché",
+          "Ejecutar contenedores con puertos, volúmenes y redes",
+          "Orquestar aplicaciones multicontenedor con Docker Compose",
+          "Endurecer imágenes: multietapa, no root, escaneadas y pequeñas"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Contenedores e imágenes",
+            "summary": "Contenedores frente a VM, el Dockerfile y ejecutar contenedores."
+          },
+          "intermediate": {
+            "title": "Datos, redes y Compose",
+            "summary": "Volúmenes, redes, registros y aplicaciones multicontenedor."
+          },
+          "advanced": {
+            "title": "Optimización, seguridad y operaciones",
+            "summary": "Imágenes pequeñas de mínimo privilegio, escaneo y operaciones."
+          }
+        }
+      },
+      "kubernetes-orchestration": {
+        "title": "Orquestación con Kubernetes",
+        "description": "Ejecutar contenedores a gran escala con infraestructura declarativa y autorreparable. De pods, Deployments y manifiestos a Services, Ingress, almacenamiento y actualizaciones progresivas, hasta StatefulSets, autoescalado y seguridad del clúster con RBAC y política de red.",
+        "objectives": [
+          "Explicar la arquitectura del clúster y el modelo de reconciliación",
+          "Desplegar y escalar cargas con Deployments y manifiestos",
+          "Exponer aplicaciones con Services, DNS e Ingress",
+          "Persistir datos y ejecutar actualizaciones progresivas con sondas de salud",
+          "Proteger un clúster con RBAC, política de red y endurecimiento de pods"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Clúster, pods y manifiestos",
+            "summary": "Arquitectura, cargas de trabajo, espacios de nombres y configuración."
+          },
+          "intermediate": {
+            "title": "Redes, almacenamiento y despliegues",
+            "summary": "Services, Ingress, persistencia, escalado y sondas."
+          },
+          "advanced": {
+            "title": "Cargas de trabajo, operaciones y seguridad",
+            "summary": "StatefulSets, depuración, RBAC y política de red."
+          }
+        }
+      },
+      "git-version-control": {
+        "title": "Git y control de versiones",
+        "description": "El sistema de control de versiones del que depende cada desarrollador y equipo. De las tres áreas y el ciclo stage → commit → push a ramificación, fusión y resolución de conflictos, hasta rebase, flujos de trabajo y mantener el historial limpio y los secretos fuera.",
+        "objectives": [
+          "Seguir cambios con el ciclo stage, commit y push",
+          "Ramificar, fusionar y resolver conflictos con confianza",
+          "Colaborar mediante remotos, pull requests y revisiones",
+          "Deshacer errores de forma segura con restore, reset, revert y reflog",
+          "Mantener el historial limpio y los secretos fuera del repositorio"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Fundamentos de Git",
+            "summary": "Las tres áreas, staging, commits y remotos."
+          },
+          "intermediate": {
+            "title": "Ramificación, fusión y deshacer",
+            "summary": "Ramas, conflictos, rebase y deshacer cambios."
+          },
+          "advanced": {
+            "title": "Flujos de trabajo y buenas prácticas",
+            "summary": "Ramas de funcionalidad, PR, internos, historial y seguridad."
+          }
+        }
+      },
+      "intro-to-it": {
+        "title": "Introducción a la tecnología de la información",
+        "description": "La rampa de entrada a TI: qué son las computadoras, cómo cuentan y almacenan información, qué hacen las piezas en su interior y cómo trabajar con archivos y la línea de comandos. Del binario y los sistemas numéricos al hardware, almacenamiento, sistemas operativos y arranque, hasta sistemas de archivos y la CLI.",
+        "objectives": [
+          "Explicar qué es TI: hardware, software, redes y datos",
+          "Leer y convertir binario, decimal y hexadecimal",
+          "Nombrar las piezas dentro de una computadora y qué hace cada una",
+          "Explicar cómo funcionan el almacenamiento y la memoria, y cómo se organizan los discos",
+          "Describir qué hace un sistema operativo y cómo arranca una computadora",
+          "Trabajar con sistemas de archivos, rutas y la línea de comandos"
+        ],
+        "modules": {
+          "beginner": {
+            "title": "Qué es TI",
+            "summary": "Hardware, software, datos, redes y el rol de soporte de TI."
+          },
+          "intermediate": {
+            "title": "Hardware y almacenamiento",
+            "summary": "CPU, memoria, almacenamiento y cómo se organizan los discos."
+          },
+          "advanced": {
+            "title": "Sistemas operativos y trabajar con computadoras",
+            "summary": "Qué hace el sistema operativo, arranque, archivos, rutas y la CLI."
+          }
+        }
+      }
     }
   }
 };

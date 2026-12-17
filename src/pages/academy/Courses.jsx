@@ -8,7 +8,8 @@ import {
 } from '@/components/ui-glass';
 import { getTrack, trackResources } from '@/data/academy';
 import {
-  COURSES, CERTIFICATIONS, SKILLS, getCourse, getModuleBySlug, pathsForCourse, formatMinutes, courseHref, pathHref, playerHref,
+  COURSES, CERTIFICATIONS, getCourse, getModuleBySlug, pathsForCourse, formatMinutes, courseHref, pathHref, playerHref,
+  localizeCourse, localizeModule, localizePath, skillLabel,
 } from '@/data/catalog';
 import { useAcademy, bossKey, BOSS_PASS_PCT } from '@/lib/academy';
 import {
@@ -50,13 +51,14 @@ function LibraryTile({ to, icon: Icon, titleKey, textKey }) {
 
 // Landing search lands on the index with ?q=: match every word against the
 // course title, slug, track, cert names, and skill labels.
-const matchesQuery = (course, q) => {
+const matchesQuery = (course, q, lang = 'en') => {
   const haystack = [
     course.title,
+    localizeCourse(course, lang).title,
     course.slug,
     course.trackId,
     ...(course.certifications || []).map((id) => CERTIFICATIONS[id]?.name || id),
-    ...(course.skills || []).map((s) => SKILLS[s] || s),
+    ...(course.skills || []).flatMap((s) => [skillLabel(s), skillLabel(s, lang)]),
   ].join(' ').toLowerCase();
   return q.toLowerCase().split(/\s+/).every((w) => haystack.includes(w));
 };
@@ -67,7 +69,7 @@ export function CoursesIndex() {
   const [searchParams, setSearchParams] = useSearchParams();
   const q = (searchParams.get('q') || '').trim();
   const all = [...COURSES].sort((a, b) => ORDER[courseStatus(state, a)] - ORDER[courseStatus(state, b)]);
-  const courses = q ? all.filter((course) => matchesQuery(course, q)) : all;
+  const courses = q ? all.filter((course) => matchesQuery(course, q, lang)) : all;
   return (
     <PageContainer>
       <Seo
@@ -146,10 +148,10 @@ function CourseNotFound() {
 }
 
 export function CourseDetail() {
-  const { t, tOr } = useLanguage();
+  const { t, tOr, lang } = useLanguage();
   const { courseSlug } = useParams();
   const state = useAcademy();
-  const course = getCourse(courseSlug);
+  const course = localizeCourse(getCourse(courseSlug), lang);
   const courseLd = useMemo(() => (course ? {
     '@context': 'https://schema.org',
     '@graph': [
@@ -172,11 +174,11 @@ export function CourseDetail() {
   const next = nextLessonInCourse(state, course);
   const status = courseStatus(state, course);
   // Prerequisites are advice here, not gates: the course is open whether or not they are met.
-  const recommendedFirst = externalModulePrereqs(state, course.modules[0]);
+  const recommendedFirst = externalModulePrereqs(state, course.modules[0], lang);
   // Recommended background comes from the career paths this course belongs to.
   const recommended = new Map();
   pathsForCourse(course.slug).forEach((p) =>
-    pathPrerequisites(state, p).recommended.forEach(({ path, met }) => recommended.set(path.slug, { label: path.title, to: pathHref(path), met }))
+    pathPrerequisites(state, p).recommended.forEach(({ path, met }) => recommended.set(path.slug, { label: localizePath(path, lang).title, to: pathHref(path), met }))
   );
   const certifications = course.certifications.map((id) => CERTIFICATIONS[id]).filter(Boolean);
   const track = getTrack(course.trackId);
@@ -268,7 +270,7 @@ export function CourseDetail() {
           <section aria-labelledby="outcomes-heading" className="grid gap-8 sm:grid-cols-2">
             <div>
               <h2 id="outcomes-heading" className="text-heading text-ink-1">{t('catalog.skills')}</h2>
-              <p className="mt-2 text-body text-ink-2">{course.skills.map((s) => SKILLS[s] || s).join(', ')}</p>
+              <p className="mt-2 text-body text-ink-2">{course.skills.map((s) => skillLabel(s, lang)).join(', ')}</p>
             </div>
             {certifications.length > 0 && (
               <div>
@@ -297,11 +299,11 @@ export function CourseDetail() {
 }
 
 export function ModuleDetail() {
-  const { t, tn, tOr } = useLanguage();
+  const { t, tn, tOr, lang } = useLanguage();
   const { courseSlug, moduleSlug } = useParams();
   const state = useAcademy();
-  const course = getCourse(courseSlug);
-  const module = getModuleBySlug(courseSlug, moduleSlug);
+  const course = localizeCourse(getCourse(courseSlug), lang);
+  const module = localizeModule(getModuleBySlug(courseSlug, moduleSlug), lang);
   const moduleLd = useMemo(() => ((course && module) ? {
     '@context': 'https://schema.org',
     '@graph': [breadcrumbLd([
@@ -328,7 +330,7 @@ export function ModuleDetail() {
       </PageContainer>
     );
   }
-  const prereqs = modulePrereqItems(state, module);
+  const prereqs = modulePrereqItems(state, module, { lang });
   const complete = isModuleComplete(state, module);
   const bestBoss = state.bosses?.[bossKey(course.trackId, module.slug)] || 0;
 

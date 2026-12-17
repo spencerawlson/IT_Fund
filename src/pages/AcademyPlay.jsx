@@ -18,7 +18,7 @@ import { useOptionalAuth } from '@/lib/AuthContext';
 import { getDeckCards, resolveCards } from '@/lib/content';
 import UpgradePrompt from '@/components/UpgradePrompt';
 import { FreeLabBadge } from '@/components/labs/FreeLabBadge';
-import { getModule, moduleHref, playerHref } from '@/data/catalog';
+import { getModule, moduleHref, playerHref, localizeTrack, localizeLesson } from '@/data/catalog';
 import Seo from '@/components/Seo';
 import { useLanguage } from '@/i18n/LanguageContext';
 
@@ -56,8 +56,8 @@ export default function AcademyPlay({ kind }) {
   const [round, setRound] = useState(0);
   const [result, setResult] = useState(null);
 
-  const track = trackId ? getTrack(trackId) : null;
-  const deck = kind === 'deck' ? getDeck(deckId) : null;
+  const track = trackId ? localizeTrack(getTrack(trackId), lang) : null;
+  const deck = kind === 'deck' ? localizeLesson(getDeck(deckId), lang) : null;
   const { subscribed, loading: subLoading } = useSubscription();
   const tierIndex = track ? track.tiers.findIndex((t) => t.id === (deck ? deck.tierId : tierId)) : -1;
   const tier = tierIndex >= 0 ? track.tiers[tierIndex] : null;

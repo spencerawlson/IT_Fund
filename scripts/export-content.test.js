@@ -19,7 +19,7 @@ import {
   allDecks,
 } from './export-content-lib.mjs';
 import { FREE_LESSON_IDS, FREE_DECKS } from '@/lib/subscription';
-import { tracks, freeLessonContent, freeCipherNotes, lessonExcerpts, freeLessonContentI18n, lessonExcerptsI18n, freeDeckContentI18n, deckTitlesI18n } from '@/data/content-public';
+import { tracks, freeLessonContent, freeCipherNotes, lessonExcerpts, freeLessonContentI18n, lessonExcerptsI18n, freeDeckContentI18n, deckTitlesI18n, catalogueI18n } from '@/data/content-public';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -54,7 +54,7 @@ describe('content export', () => {
 
   it('committed src/data/content-public.js matches a fresh build', () => {
     const fresh = buildPublicData();
-    expect({ tracks, freeLessonContent, freeCipherNotes, lessonExcerpts, freeLessonContentI18n, lessonExcerptsI18n, freeDeckContentI18n, deckTitlesI18n }).toEqual({
+    expect({ tracks, freeLessonContent, freeCipherNotes, lessonExcerpts, freeLessonContentI18n, lessonExcerptsI18n, freeDeckContentI18n, deckTitlesI18n, catalogueI18n }).toEqual({
       tracks: fresh.tracks,
       freeLessonContent: fresh.freeLessonContent,
       freeCipherNotes: fresh.freeCipherNotes,
@@ -63,6 +63,7 @@ describe('content export', () => {
       lessonExcerptsI18n: fresh.lessonExcerptsI18n,
       freeDeckContentI18n: fresh.freeDeckContentI18n,
       deckTitlesI18n: fresh.deckTitlesI18n,
+      catalogueI18n: fresh.catalogueI18n,
     });
   });
 
@@ -72,7 +73,8 @@ describe('content export', () => {
   // cards, 7 puzzles) and the nine Security+ decks (124 cards, 6 puzzles,
   // second tranche 2026-12-17) and the nineteen CISSP decks (214 cards,
   // 5 puzzles, third tranche 2026-12-17) are fully translated fr+es; every
-  // other deck is still English and the census says exactly that. Public
+  // other deck's cards are still English and the census says exactly that;
+  // deck titles/summaries are translated for all 222 decks (catalogue tranche). Public
   // bundle: free decks' bodies + translated deck titles (already-public
   // structure) — Security+/CISSP card bodies stay behind the entitled API.
   describe('cards i18n mechanism', () => {
@@ -91,12 +93,12 @@ describe('content export', () => {
       'cy-soc', 'cy-threat-actors', 'cy-malware',
     ];
     const TRANSLATED_DECKS = [...LIB_FREE_DECKS, ...SECURITY_DECKS, ...CISSP_DECKS, ...CYBER_BEGINNER_DECKS];
-    it('exports free + Security+ + CISSP + Cyber beginner decks fr/es, census 577/39', () => {
+    it('exports free + Security+ + CISSP + Cyber beginner decks fr/es, census 577/39, all 222 deck titles', () => {
       const full = buildContentJson();
       for (const lang of ['fr', 'es']) {
         expect(Object.keys(full.cardsI18n[lang])).toHaveLength(577);
         expect(Object.keys(full.puzzlesI18n[lang])).toHaveLength(19);
-        expect(Object.keys(full.deckI18n[lang]).sort()).toEqual([...TRANSLATED_DECKS].sort());
+        expect(Object.keys(full.deckI18n[lang]).sort()).toEqual(allDecks.map((d) => d.id).sort());
       }
       // Shared-UUID rule: every translated key is a real card id from a
       // translated deck, and each translated deck is complete.
@@ -110,10 +112,23 @@ describe('content export', () => {
       const fresh = buildPublicData();
       for (const lang of ['fr', 'es']) {
         expect(Object.keys(fresh.freeDeckContentI18n[lang]).sort()).toEqual([...LIB_FREE_DECKS].sort());
-        expect(Object.keys(fresh.deckTitlesI18n[lang]).sort()).toEqual([...TRANSLATED_DECKS].sort());
+        expect(Object.keys(fresh.deckTitlesI18n[lang]).sort()).toEqual(allDecks.map((d) => d.id).sort());
+        for (const d of allDecks) {
+          expect(fresh.deckTitlesI18n[lang][d.id].title, `${lang} ${d.id} title`).toBeTruthy();
+          expect(fresh.deckTitlesI18n[lang][d.id].summary, `${lang} ${d.id} summary`).toBeTruthy();
+        }
       }
       expect(census().translatedCards).toEqual({ fr: 577, es: 577 });
       expect(census().translatedDecks).toEqual({ fr: 39, es: 39 });
+      expect(census().translatedDeckTitles).toEqual({ fr: 222, es: 222 });
+      expect(census().translatedCatalogue).toEqual({
+        fr: { paths: 13, courses: 21, tracks: 21 },
+        es: { paths: 13, courses: 21, tracks: 21 },
+      });
+      expect(catalogueI18n.fr.courses['network-engineering'].title).toBe('Ingénierie réseau');
+      expect(catalogueI18n.es.courses['network-engineering'].title).toBe('Ingeniería de redes');
+      expect(catalogueI18n.fr.paths.networking.title).toBe('Réseaux');
+      expect(catalogueI18n.es.tracks.routing.title).toBe('Protocolos de enrutamiento');
     });
 
     it('flattens a valid overlay by UUID + deck id', () => {

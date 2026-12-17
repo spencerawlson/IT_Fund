@@ -529,3 +529,34 @@ premium/API-only). Translated-lesson census: 53 per language
   and reporting it (`lang: "en"`, per-lab `translated: false`).
   Deploy: FedServ pull + restart `itfund-backend` for premium card
   bodies and lab overlays; frontend (deck titles) via Vercel.
+
+## Phase 2 — catalogue titles/summaries complete (2026-12-17)
+
+Spencer: "titles such as Network Engineering should also be translated."
+The whole catalogue structure now renders fr-FR/es:
+
+- **Paths 13/13, courses 21/21** (title, description, objectives),
+  **modules 63/63** (title + summary), **tracks 21/21** (title +
+  tagline), **skills 32/32** — authored in
+  `src/data/catalog/i18n/catalogue.<lang>.js`, registered in
+  `catalogueI18n.js`. The exporter validates completeness against
+  `courses.js`/`paths.js`/`certifications.js`/track files (a new course
+  without translations is a hard export error) and emits `catalogueI18n`
+  into the public bundle (already-public structure).
+- **Lesson/deck titles + summaries 222/222**: title/summary-only overlays
+  for the then-189 not-yet-card-translated decks (six Cyber beginner decks have since become card-complete; their card overlays win over these title-only entries)
+  (`src/data/academy/i18n/catalogue-titles.<lang>.js`, spread into
+  `cardsI18n.js`), so `deckTitlesI18n` covers every deck. Census:
+  `translatedDeckTitles` 222/222; `translatedDecks` still means
+  card-complete decks (39, after the Cyber beginner tranche above). Untranslated cards still serve English and
+  report it — a translated title never claims a translated deck.
+- Rendering: `localizePath/Course/Module/Lesson/Track` + `skillLabel`
+  in `src/data/catalog/index.js`, wired through course/path/module/
+  lesson pages, cards, dashboard hero, lesson player, flashcards,
+  CISSP roadmap deck lists and landing pillars. Course search matches
+  localized titles/skills too. Commands/code/acronyms/cert names stay
+  English; everything else translated.
+- Not in this tranche: legacy concept-library pages (`/library`,
+  `/tracks`, `/learning-path`, `/roadmap`, module notes), ROADMAP step
+  titles/descriptions, exam domain titles beyond existing locale keys,
+  resource titles.

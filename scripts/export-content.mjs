@@ -53,7 +53,10 @@ function main() {
     // plus translated deck titles/summaries (already-public structure).
     // Premium translated card bodies never appear here.
     `export const freeDeckContentI18n = ${JSON.stringify(pub.freeDeckContentI18n, null, 2)};\n\n` +
-    `export const deckTitlesI18n = ${JSON.stringify(pub.deckTitlesI18n, null, 2)};\n`;
+    `export const deckTitlesI18n = ${JSON.stringify(pub.deckTitlesI18n, null, 2)};\n\n` +
+    // Catalogue structure overlay (paths/courses/modules/tracks/skills),
+    // already-public titles/summaries in fr-FR/es.
+    `export const catalogueI18n = ${JSON.stringify(pub.catalogueI18n, null, 2)};\n`;
   writeFileSync(join(ROOT, 'src', 'data', 'content-public.js'), pubSource, 'utf8');
 
   const c = census();

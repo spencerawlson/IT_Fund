@@ -6,6 +6,7 @@ import RichText from '@/components/academy/RichText';
 import { Button, Card, LessonRow } from '@/components/ui-glass';
 import {
   getCourse, getModule, formatMinutes, pathMinutes, pathHref, courseHref, moduleHref, lessonHref, playerHref,
+  localizePath, localizeCourse, localizeModule, localizeLesson,
 } from '@/data/catalog';
 import {
   pathStatus, pathProgress, pathPrerequisites, courseStatus, courseProgress, courseMinutesLeft,
@@ -15,28 +16,28 @@ import { ProgressBar, StatusBadge, IconTile } from './bits';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 /** Maps a path's prerequisite report into <Prerequisites> items. */
-export const pathPrereqItems = (state, path) => {
+export const pathPrereqItems = (state, path, lang = 'en') => {
   const report = pathPrerequisites(state, path);
-  const map = (list) => list.map(({ path: p, met }) => ({ label: p.title, to: pathHref(p), met }));
+  const map = (list) => list.map(({ path: p, met }) => ({ label: localizePath(p, lang).title, to: pathHref(p), met }));
   return { required: map(report.required), recommended: map(report.recommended), optional: map(report.optional) };
 };
 
 /** Modules from other courses a module requires (from the roadmap). */
-export const externalModulePrereqs = (state, module) =>
+export const externalModulePrereqs = (state, module, lang = 'en') =>
   module.requiredModules
     .map(getModule)
     .filter((m) => m && m.courseSlug !== module.courseSlug)
-    .map((m) => ({ label: `${getCourse(m.courseSlug).title} · Module ${m.number}`, to: moduleHref(m), met: moduleStatus(state, m) === 'completed' }));
+    .map((m) => ({ label: `${localizeCourse(getCourse(m.courseSlug), lang).title} · Module ${m.number}`, to: moduleHref(m), met: moduleStatus(state, m) === 'completed' }));
 
 /**
  * A module's recommended background, as <PrereqNotice> items. `externalOnly` drops modules of the
  * same course, whose order a syllabus already makes obvious.
  */
-export const modulePrereqItems = (state, module, { externalOnly = false } = {}) =>
+export const modulePrereqItems = (state, module, { externalOnly = false, lang = 'en' } = {}) =>
   modulePrerequisites(state, module).modules
     .filter((m) => !externalOnly || m.courseSlug !== module.courseSlug)
     .map((m) => ({
-      label: m.courseSlug === module.courseSlug ? `Module ${m.number}: ${m.title}` : `${getCourse(m.courseSlug).title} · Module ${m.number}`,
+      label: m.courseSlug === module.courseSlug ? `Module ${m.number}: ${localizeModule(m, lang).title}` : `${localizeCourse(getCourse(m.courseSlug), lang).title} · Module ${m.number}`,
       to: moduleHref(m),
     }));
 
@@ -49,7 +50,7 @@ const meta = (...parts) => parts.filter(Boolean).join(' · ');
  *  "Read the lesson first" is a quiet text link, not a second large button:
  *  the guided player already mixes the reading with the questions. */
 export function ContinueLearning({ state, next, secondary }) {
-  const { t, tn } = useLanguage();
+  const { t, tn, lang } = useLanguage();
   if (!next) {
     return (
       <Card variant="flat" padding="lg">
@@ -59,8 +60,9 @@ export function ContinueLearning({ state, next, secondary }) {
     );
   }
   const { lesson, resume } = next;
-  const course = getCourse(lesson.courseSlug);
-  const module = getModule(lesson.moduleKey);
+  const course = localizeCourse(getCourse(lesson.courseSlug), lang);
+  const module = localizeModule(getModule(lesson.moduleKey), lang);
+  const lessonL = localizeLesson(lesson, lang);
   const total = resume?.plan?.length;
   const started = lessonStatus(state, lesson) === 'in-progress';
   const label = resume ? (total ? t('cards.resumeStep', { i: resume.index + 1, total }) : t('cards.resume')) : started ? t('cards.continueLesson') : t('cards.startLesson');
@@ -78,7 +80,7 @@ export function ContinueLearning({ state, next, secondary }) {
         <div className="min-w-0">
           <p className="text-small text-ink-2">{course.title} · {t('common.module', { n: module.number })}: {module.title}</p>
           <h2 id="continue-heading" className="mt-1 text-heading text-ink-1">
-            {t('common.lesson', { n: lesson.number })}: <RichText text={lesson.title} />
+            {t('common.lesson', { n: lesson.number })}: <RichText text={lessonL.title} />
           </h2>
           <p className="mt-1 text-small text-ink-2">{meta(t('common.minutes', { n: lesson.minutes }), tn('common.questions', lesson.deck.cards.length))}</p>
         </div>
@@ -119,7 +121,8 @@ function CardTop({ icon, color, status, title, text, as: Heading = 'h3' }) {
 
 /** `headingAs`: 'h2' when the card sits directly under the page h1 (index pages). */
 export function LearningPathCard({ state, path, headingAs }) {
-  const { t, tn, tOr } = useLanguage();
+  const { t, tn, tOr, lang } = useLanguage();
+  path = localizePath(path, lang);
   const status = pathStatus(state, path);
   const courses = path.courses.map(getCourse).filter(Boolean);
   const missing = pathPrerequisites(state, path).required.filter((r) => !r.met);
@@ -133,7 +136,7 @@ export function LearningPathCard({ state, path, headingAs }) {
       {!comingSoon && <ProgressBar className="mt-4" value={pathProgress(state, path)} label={t('common.progressOf', { title: path.title })} tone="ink" />}
       {missing.length > 0 && (
         <p className="mt-3 text-small text-ink-2">
-          {t('cards.recommendedFirst', { names: missing.map((m) => m.path.title).join(t('cards.and')) })}
+          {t('cards.recommendedFirst', { names: missing.map((m) => localizePath(m.path, lang).title).join(t('cards.and')) })}
         </p>
       )}
     </>
@@ -147,7 +150,8 @@ export function LearningPathCard({ state, path, headingAs }) {
 /** `headingAs`: 'h2' when the card sits directly under the page h1 (index pages).
  *  AWS-style shell (2026-12-07): course cards are the landing's peach role tiles. */
 export function CourseCard({ state, course, headingAs }) {
-  const { t, tn, tOr } = useLanguage();
+  const { t, tn, tOr, lang } = useLanguage();
+  course = localizeCourse(course, lang);
   return (
     <Card to={courseHref(course)} variant="flat" tone="peach">
       <CardTop icon={course.icon} color={course.color} status={courseStatus(state, course)} title={course.title} text={course.description} as={headingAs} />
@@ -161,6 +165,7 @@ export function CourseCard({ state, course, headingAs }) {
 
 /** Lessons of one module, with status, number and time. Every lesson is open, so every row links. */
 export function LessonList({ state, module }) {
+  const { lang } = useLanguage();
   const statuses = module.lessons.map((l) => lessonStatus(state, l));
   const currentIndex = statuses.findIndex((s) => s === 'in-progress' || s === 'available');
   return (
@@ -169,7 +174,7 @@ export function LessonList({ state, module }) {
         <li key={lesson.id}>
           <LessonRow
             number={lesson.number}
-            title={<RichText text={lesson.title} />}
+            title={<RichText text={localizeLesson(lesson, lang).title} />}
             status={statuses[i]}
             minutes={lesson.minutes}
             to={lessonHref(lesson)}
@@ -186,10 +191,10 @@ export function LessonList({ state, module }) {
  * the order is the recommended one, not a sequence of gates.
  */
 export function ModuleList({ state, course }) {
-  const { t, tn, tOr } = useLanguage();
+  const { t, tn, tOr, lang } = useLanguage();
   return (
     <ol className="space-y-4">
-      {course.modules.map((module) => (
+      {course.modules.map((rawModule) => { const module = localizeModule(rawModule, lang); return (
         <li key={module.key}>
           <Card variant="flat" padding="md">
             <div className="flex items-start justify-between gap-3">
@@ -208,7 +213,7 @@ export function ModuleList({ state, course }) {
             </div>
           </Card>
         </li>
-      ))}
+      ); })}
     </ol>
   );
 }

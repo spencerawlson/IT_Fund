@@ -7,7 +7,7 @@ import { PrereqNotice } from '@/components/academy/ui/bits';
 import {
   Button, Card, EmptyState, ListLink, PageContainer, PageHeader, StatusBadge,
 } from '@/components/ui-glass';
-import { getCourse, getLesson, getModule, courseHref, moduleHref, lessonHref, playerHref } from '@/data/catalog';
+import { getCourse, getLesson, getModule, courseHref, moduleHref, lessonHref, playerHref, localizeCourse, localizeLesson, localizeModule } from '@/data/catalog';
 import { labsForLesson } from '@/data/labLessons';
 import { labTitle } from '@/data/deckLabs';
 import { BLUEPRINTS_FOR_LESSON, BLUEPRINT_POSTER } from '@/data/blueprints';
@@ -240,8 +240,8 @@ export default function LessonView() {
   const { lessonId } = useParams();
   const state = useAcademy();
   const { subscribed, loading: subLoading } = useSubscription();
-  const lesson = getLesson(lessonId);
-  const course = lesson && getCourse(lesson.courseSlug);
+  const lesson = localizeLesson(getLesson(lessonId), lang);
+  const course = lesson && localizeCourse(getCourse(lesson.courseSlug), lang);
 
   // Reading body + cypher note + deck puzzles. Free lessons are bundled;
   // premium lessons come from the entitled content API. The paywall gate
@@ -292,7 +292,7 @@ export default function LessonView() {
   // Breadcrumb trail (visible) and its JSON-LD (crawlers): computed once,
   // used by the paywall branch as well as the main render — the trail is
   // public catalogue navigation, not lesson content, so the paywall shows it.
-  const module = getModule(lesson.moduleKey);
+  const module = localizeModule(getModule(lesson.moduleKey), lang);
   const crumbs = [
     { label: t('nav.home'), to: '/' },
     { label: t('catalog.courses'), to: '/academy/courses' },
@@ -372,8 +372,8 @@ export default function LessonView() {
   // lesson before it, and the module it assumes. Two items at most, and none once it is passed.
   const prereq = lessonPrerequisites(state, lesson);
   const prereqItems = (status === 'completed' ? [] : [
-    ...(prereq.previous ? [{ label: t('lesson.prereqLesson', { n: prereq.previous.number, title: prereq.previous.title }), to: lessonHref(prereq.previous) }] : []),
-    ...prereq.modules.map((m) => ({ label: t('lesson.prereqModule', { course: getCourse(m.courseSlug).title, n: m.number }), to: moduleHref(m) })),
+    ...(prereq.previous ? [{ label: t('lesson.prereqLesson', { n: prereq.previous.number, title: localizeLesson(prereq.previous, lang).title }), to: lessonHref(prereq.previous) }] : []),
+    ...prereq.modules.map((m) => ({ label: t('lesson.prereqModule', { course: localizeCourse(getCourse(m.courseSlug), lang).title, n: m.number }), to: moduleHref(m) })),
   ]).slice(0, 2);
   const puzzles = content?.puzzles?.length ?? lesson.deck.puzzles.length;
   const practiceLabel = resume ? t('lesson.resumePractice') : status === 'completed' ? t('lesson.practiseAgain') : t('lesson.startPractice');
