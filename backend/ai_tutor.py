@@ -448,7 +448,10 @@ def get_client():
         return None
     from openai import OpenAI
 
-    return OpenAI(api_key=key, timeout=30, max_retries=2)
+    # No SDK retries: timeout=30 with max_retries=2 could hold the
+    # panel on "Getting your explanation ready…" for ~90 s before
+    # surfacing anything. One attempt, bounded; the learner retries.
+    return OpenAI(api_key=key, timeout=25, max_retries=0)
 
 
 def _sse(payload: dict) -> str:

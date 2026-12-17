@@ -51,6 +51,7 @@ def _clean(monkeypatch, tmp_path):
     db.configure("sqlite+pysqlite:///:memory:")
     db.init_db()
     voice._hits.clear()
+    voice._reset_eleven_circuit()
     monkeypatch.setattr(voice, "CACHE_DIR", tmp_path / "voice-cache")
     yield
     client.cookies.clear()
@@ -224,7 +225,7 @@ def _long_text(sentences=8, words_per_sentence=60):
 def test_split_into_chunks_sentence_boundaries():
     text = "First sentence here. Second sentence follows. " + "x" * 1500 + ". Last one."
     chunks = voice.split_into_chunks(text)
-    assert len(chunks) == 3
+    assert len(chunks) >= 3  # 600-char chunks: the 1,500-x sentence splits
     assert all(len(c) <= voice.MAX_CHUNK_CHARS for c in chunks)
     # Whole sentences stay whole: the first chunk ends at a sentence end.
     assert chunks[0] == "First sentence here. Second sentence follows."
@@ -568,3 +569,45 @@ def test_elevenlabs_failure_uses_openai_fallback_fr(monkeypatch):
     _signed_in_user("voice-test", "v@example.com")
     r = client.post("/api/voice/speak", json={"character": "cypher", "text": "Bonjour.", "lang": "fr-FR"})
     assert r.json()["fallback"] is False
+
+
+def test_elevenlabs_failure_trips_circuit_and_next_request_skips_it(monkeypatch):
+    """2026-12-17 hang: every request paid ElevenLabs' full failure
+    latency before the OpenAI fallback. After one failure the circuit
+    opens and the next request goes straight to OpenAI."""
+    calls = {"eleven": 0, "openai": 0}
+    class Boom:
+        def synthesize(self, *a, **k):
+            calls["eleven"] += 1
+            raise RuntimeError("payment failed")
+    class FakeOpenAI:
+        def synthesize(self, voice_id, text, settings=None, lang="en", character="cypher"):
+            calls["openai"] += 1
+            return FAKE_AUDIO
+    monkeypatch.setattr(voice, "get_provider", lambda: Boom())
+    monkeypatch.setattr(voice, "get_fallback_provider", lambda: FakeOpenAI())
+    monkeypatch.setenv("CYPHER_VOICE_ID", "voice-cypher-test")
+    _signed_in_user("voice-test", "v@example.com")
+    for lang in ("en", "fr", "es"):
+        r = client.post("/api/voice/speak", json={"character": "cypher", "text": f"Hello {lang}.", "lang": lang})
+        assert r.json()["fallback"] is False
+    assert calls == {"eleven": 1, "openai": 3}
+
+
+def test_slow_provider_hits_deadline_and_falls_back(monkeypatch):
+    """A provider that stalls past the synthesis deadline degrades to
+    the text fallback instead of holding the request (and panel)."""
+    import time as _time
+    class Slow:
+        def synthesize(self, *a, **k):
+            _time.sleep(2)
+            return FAKE_AUDIO
+    monkeypatch.setattr(voice, "SYNTH_DEADLINE_SECONDS", 0.2)
+    monkeypatch.setattr(voice, "get_provider", lambda: Slow())
+    monkeypatch.setattr(voice, "get_fallback_provider", lambda: None)
+    monkeypatch.setenv("CYPHER_VOICE_ID", "voice-cypher-test")
+    _signed_in_user("voice-test", "v@example.com")
+    start = _time.monotonic()
+    r = client.post("/api/voice/speak", json={"character": "cypher", "text": "Hello."})
+    assert _time.monotonic() - start < 1.5
+    assert r.json()["fallback"] is True
