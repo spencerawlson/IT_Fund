@@ -68,14 +68,31 @@ function voiceDisplayName(character) {
   return String(character || 'cypher').charAt(0).toUpperCase() + String(character || 'cypher').slice(1);
 }
 
+// Hard deadline for one speak request. The backend bounds each
+// provider attempt, but a wedged connection must never leave the
+// panel on "Getting your explanation ready…" forever (2026-12-17
+// live, EN/FR/ES): abort and surface the unavailable message.
+export const SPEAK_TIMEOUT_MS = 55000;
+
 export async function speakVoice({ character, text, purpose = 'lesson', lang = 'en' }) {
   const name = voiceDisplayName(character);
-  const res = await fetch(`${API_BASE}/voice/speak`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include', // session cookie: voice requires a signed-in learner
-    body: JSON.stringify({ character, text, purpose, lang }),
-  });
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), SPEAK_TIMEOUT_MS) : null;
+  let res;
+  try {
+    res = await fetch(`${API_BASE}/voice/speak`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include', // session cookie: voice requires a signed-in learner
+      body: JSON.stringify({ character, text, purpose, lang }),
+      ...(controller ? { signal: controller.signal } : {}),
+    });
+  } catch (e) {
+    if (e?.name === 'AbortError') throw new Error(`${name}’s voice took too long. Try again.`);
+    throw e;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
   if (!res.ok) {
     let detail = '';
     try {

@@ -28,7 +28,27 @@ export async function fetchTutorStatus() {
  * panel verbatim on a transient first tap (2026-11-16 live report), so it is mapped here;
  * an abort is rethrown untouched (the caller treats it as a cancel, not an error).
  */
+// Inactivity deadline: if no bytes arrive for this long the stream
+// is wedged — abort and say so instead of "Getting your explanation
+// ready…" forever (2026-12-17 live). Reset on every chunk, so a
+// long answer that keeps streaming is never cut off.
+export const TUTOR_INACTIVITY_MS = 35000;
+
 export async function streamTutor(body, { onToken, signal } = {}) {
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  let timedOut = false;
+  let timer = null;
+  const armTimer = () => {
+    if (!controller) return;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => { timedOut = true; controller.abort(); }, TUTOR_INACTIVITY_MS);
+  };
+  const onExternalAbort = () => controller?.abort();
+  if (signal && controller) {
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener?.('abort', onExternalAbort, { once: true });
+  }
+  armTimer();
   let res;
   try {
     res = await fetch(`${API_BASE}/ai/tutor`, {
@@ -36,9 +56,12 @@ export async function streamTutor(body, { onToken, signal } = {}) {
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include', // session cookie: the tutor requires a signed-in learner
       body: JSON.stringify(body),
-      signal,
+      signal: controller ? controller.signal : signal,
     });
   } catch (e) {
+    if (timer) clearTimeout(timer);
+    signal?.removeEventListener?.('abort', onExternalAbort);
+    if (timedOut) throw new Error('The tutor took too long. Please try again.');
     if (e.name === 'AbortError') throw e;
     throw new Error(friendlyErrorMessage(e, { network: NETWORK_MESSAGE, fallback: 'The tutor couldn’t answer. Please try again.' }));
   }
@@ -59,9 +82,11 @@ export async function streamTutor(body, { onToken, signal } = {}) {
           : typeof detail === 'string' && detail
             ? detail
             : 'The tutor couldn’t answer. Please try again.';
+    if (timer) clearTimeout(timer);
+    signal?.removeEventListener?.('abort', onExternalAbort);
     throw new Error(message);
   }
-
+  armTimer();
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
   let buffer = '';
@@ -69,6 +94,7 @@ export async function streamTutor(body, { onToken, signal } = {}) {
   try {
     for (;;) {
       const { value, done } = await reader.read();
+      armTimer();
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
       const events = buffer.split('\n\n');
@@ -85,12 +111,16 @@ export async function streamTutor(body, { onToken, signal } = {}) {
       }
     }
   } catch (e) {
+    if (timedOut) throw new Error('The tutor took too long. Please try again.');
     // A mid-stream drop rejects the reader with the same bare TypeError;
     // a server-sent error (data.error) is already meaningful and passes through.
     if (isNetworkError(e)) {
       throw new Error(friendlyErrorMessage(e, { network: NETWORK_MESSAGE, fallback: 'The tutor couldn’t answer. Please try again.' }));
     }
     throw e;
+  } finally {
+    if (timer) clearTimeout(timer);
+    signal?.removeEventListener?.('abort', onExternalAbort);
   }
   return full;
 }

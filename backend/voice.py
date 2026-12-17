@@ -42,7 +42,7 @@ import re
 import threading
 import time
 from collections import defaultdict, deque
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 from pathlib import Path
 from typing import Optional
 
@@ -80,16 +80,30 @@ RATE_WINDOW = int(os.getenv("VOICE_RATE_WINDOW", "3600"))  # seconds
 #: tutor answer would have been rejected with 422 at the speak step.
 MAX_TEXT_CHARS = 5000
 
-#: Longest text in one synthesis chunk. A ~1,400-character answer took
-#: ~25 s to synthesize live, against the provider call's 30 s timeout, so
-#: a chunk of 1,000 stays comfortably inside it while keeping the number
-#: of chunks (and requests) small: a 900-token answer is ~4 chunks.
-MAX_CHUNK_CHARS = 1000
+#: Longest text in one synthesis chunk. Smaller chunks synthesize
+#: materially faster per request (2026-12-17 live: 1,000-char chunks
+#: through the ElevenLabs->OpenAI serial fallback left the panel on
+#: "Getting your explanation ready…" for minutes in EN/FR/ES alike);
+#: 600 keeps each provider call short and the chunks run in parallel.
+MAX_CHUNK_CHARS = 600
 
-#: Max synthesis requests in flight for one answer. Chunks are synthesized
-#: in parallel so a 4-chunk answer waits ~25 s, not ~4 x 25 s; 3 bounds
-#: the concurrent load on the provider.
-MAX_CHUNK_WORKERS = 3
+#: Max synthesis requests in flight for one answer. All chunks of a
+#: typical answer go at once, so wall time is one chunk's latency,
+#: not a queue of waves.
+MAX_CHUNK_WORKERS = 6
+
+#: Hard wall-clock budget for one provider attempt (all chunks).
+#: httpx timeouts alone stacked: credits read 10 s + ElevenLabs 30 s
+#: + OpenAI 60 s, with no frontend deadline at all. A provider that
+#: misses this budget degrades to the next provider / text fallback
+#: instead of holding the panel indefinitely.
+SYNTH_DEADLINE_SECONDS = float(os.getenv("VOICE_SYNTH_DEADLINE_SECONDS", "40"))
+ELEVENLABS_TIMEOUT = float(os.getenv("ELEVENLABS_TIMEOUT", "20"))
+OPENAI_TTS_TIMEOUT = float(os.getenv("OPENAI_TTS_TIMEOUT", "35"))
+#: After an ElevenLabs synthesis failure (payment/credits/outage),
+#: skip it for this long and go straight to OpenAI — otherwise every
+#: single request pays the full ElevenLabs failure latency first.
+ELEVENLABS_CIRCUIT_SECONDS = float(os.getenv("ELEVENLABS_CIRCUIT_SECONDS", "600"))
 
 #: Credits kept back for mission briefings. Lesson read-aloud (the tutor's
 #: long answers, read by Cypher) is what drains the ElevenLabs balance; on
@@ -370,7 +384,7 @@ class ElevenLabsProvider:
                 "model_id": MODEL,
                 "voice_settings": settings or {"stability": 0.5, "similarity_boost": 0.75},
             },
-            timeout=30,
+            timeout=ELEVENLABS_TIMEOUT,
         )
         resp.raise_for_status()
         return resp.content
@@ -385,7 +399,7 @@ class ElevenLabsProvider:
             resp = httpx.get(
                 "https://api.elevenlabs.io/v1/user/subscription",
                 headers={"xi-api-key": self.api_key},
-                timeout=10,
+                timeout=3,
             )
             resp.raise_for_status()
             data = resp.json()
@@ -398,6 +412,21 @@ class ElevenLabsProvider:
 # Last known balance: {"value": int | None, "at": monotonic seconds}.
 _credits: dict = {"value": None, "at": None}
 _credits_lock = threading.Lock()
+_eleven_down_until = 0.0
+
+
+def _eleven_circuit_open() -> bool:
+    return time.monotonic() < _eleven_down_until
+
+
+def _trip_eleven_circuit() -> None:
+    global _eleven_down_until
+    _eleven_down_until = time.monotonic() + ELEVENLABS_CIRCUIT_SECONDS
+
+
+def _reset_eleven_circuit() -> None:
+    global _eleven_down_until
+    _eleven_down_until = 0.0
 
 
 def remaining_credits(provider) -> Optional[int]:
@@ -434,7 +463,7 @@ class OpenAIProvider:
             headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
             json={"model": OPENAI_TTS_MODEL, "voice": OPENAI_TTS_VOICE.get(character, "alloy"),
                   "input": text, "instructions": LANG_INSTRUCTIONS.get(lang, LANG_INSTRUCTIONS["en"]),
-                  "response_format": "mp3"}, timeout=60)
+                  "response_format": "mp3"}, timeout=OPENAI_TTS_TIMEOUT)
         resp.raise_for_status()
         return resp.content
 
@@ -490,13 +519,24 @@ def _synthesize_missing(provider, voice_id: str, character: str, chunks: list[st
         audios[index] = audio
 
     missing = [i for i, a in enumerate(audios) if a is None]
-    if len(missing) == 1:
-        _one(missing[0])
-    elif missing:
-        with ThreadPoolExecutor(max_workers=min(MAX_CHUNK_WORKERS, len(missing))) as pool:
-            futures = [pool.submit(_one, i) for i in missing]
+    if missing:
+        pool = ThreadPoolExecutor(max_workers=min(MAX_CHUNK_WORKERS, len(missing)))
+        futures = [pool.submit(_one, i) for i in missing]
+        deadline = time.monotonic() + SYNTH_DEADLINE_SECONDS
+        try:
             for f in futures:
-                f.result()  # raises the first chunk failure to the caller
+                # One shared deadline for the whole attempt, not per
+                # chunk: a stalled provider raises here and the caller
+                # falls back, instead of the panel hanging forever.
+                f.result(timeout=max(0.1, deadline - time.monotonic()))
+        except FuturesTimeoutError as exc:
+            raise TimeoutError(
+                f"{provider_name} synthesis exceeded {SYNTH_DEADLINE_SECONDS}s deadline"
+            ) from exc
+        finally:
+            # Do not wait for stalled provider threads; any chunk that
+            # does finish still lands in the disk cache for the retry.
+            pool.shutdown(wait=False, cancel_futures=True)
     return [a for a in audios if a is not None]
 
 
@@ -576,7 +616,7 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
     # (above) costs nothing and never touches the learner's budget.
     check_rate(f"user:{user_id}")
 
-    provider = get_provider()
+    provider = None if _eleven_circuit_open() else get_provider()
     if provider is None or voice_id is None:
         fb = get_fallback_provider()
         if fb is not None:
@@ -613,7 +653,9 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
 
     try:
         audios = _synthesize_missing(provider, voice_id, character, chunks, cached_audios)
+        _reset_eleven_circuit()
     except Exception:
+        _trip_eleven_circuit()
         # Upstream failure degrades to the same text-only fallback — a
         # voice outage must never 500 the lesson or the mission.
         log.warning("ElevenLabs synthesis failed for character %s", character, exc_info=True)
