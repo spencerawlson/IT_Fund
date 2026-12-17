@@ -66,9 +66,18 @@ describe('MissionTopology', () => {
       const re = new RegExp(`<text x="\\d+" y="(\\d+)"[^>]*>${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</text>`, 'g');
       return [...html.matchAll(re)].map((m) => Number(m[1]));
     };
-    expect(labelYs('User LAN · 192.168.1.0/24')).toEqual([278]);
-    expect(labelYs('Server LAN · 192.168.2.0/24')).toEqual([198]);
+    expect(labelYs('User LAN · 192.168.1.0/24')).toEqual([322]);
+    expect(labelYs('Server LAN · 192.168.2.0/24')).toEqual([232]);
     expect(labelYs('BLOCKED')).toEqual([208]);
+  });
+
+  it('draws vector PC/router/server icons instead of boxes', () => {
+    const html = renderToString(<MissionTopology inspected={['PC1']} onInspect={() => {}} />);
+    expect(html.match(/data-device-icon="pc"/g)).toHaveLength(2);
+    expect(html).toContain('data-device-icon="router"');
+    expect(html).toContain('data-device-icon="server"');
+    expect(html).toContain('✓');
+    expect(html).toContain('animateMotion'); // packet animation preserved
   });
 
   it('renders R1’s two gateway IPs on two lines, inside the card', () => {

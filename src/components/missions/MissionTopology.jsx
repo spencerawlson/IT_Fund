@@ -1,4 +1,5 @@
 import React from 'react';
+import { DeviceGlyph } from '../DeviceIcon';
 
 // 2D topology for Operation Broken Shield — the fully playable no-WebGL path.
 // SVG diagram of the mission network: PC1 + GUEST on the user LAN, R1 in the
@@ -7,10 +8,10 @@ import React from 'react';
 // marker; the GUEST↔SRV path shows its blocked/allowed state once validated.
 
 export const MISSION_TOPOLOGY_DEVICES = [
-  { id: 'PC1', label: 'PC1', role: 'Trusted host', ip: '192.168.1.10' },
-  { id: 'GUEST', label: 'GUEST', role: 'Untrusted host', ip: '192.168.1.20' },
-  { id: 'R1', label: 'R1', role: 'Router + firewall', ip: '192.168.1.1 / 192.168.2.1' },
-  { id: 'SRV', label: 'SRV', role: 'Server', ip: '192.168.2.10' },
+  { id: 'PC1', label: 'PC1', role: 'Trusted host', kind: 'pc', ip: '192.168.1.10' },
+  { id: 'GUEST', label: 'GUEST', role: 'Untrusted host', kind: 'pc', ip: '192.168.1.20' },
+  { id: 'R1', label: 'R1', role: 'Router + firewall', kind: 'router', ip: '192.168.1.1 / 192.168.2.1' },
+  { id: 'SRV', label: 'SRV', role: 'Server', kind: 'server', ip: '192.168.2.10' },
 ];
 
 export const MISSION_TOPOLOGY_LINKS = [
@@ -32,8 +33,8 @@ export const MISSION_TOPOLOGY_SEGMENTS = {
 };
 
 const LAN_LABELS = [
-  { x: 90, y: 278, text: MISSION_TOPOLOGY_SEGMENTS['PC1-R1'] },
-  { x: 550, y: 198, text: MISSION_TOPOLOGY_SEGMENTS['R1-SRV'] },
+  { x: 90, y: 322, text: MISSION_TOPOLOGY_SEGMENTS['PC1-R1'] },
+  { x: 550, y: 232, text: MISSION_TOPOLOGY_SEGMENTS['R1-SRV'] },
 ];
 
 /** Pure SVG layout: device id -> { x, y }. Fixed viewBox 640x300. */
@@ -81,7 +82,7 @@ export default function MissionTopology({
           </li>
         ))}
       </ol>
-      <svg viewBox="0 0 640 300" className="w-full" role="img" aria-label="Network diagram: PC1 and GUEST connect through router R1 to server SRV">
+      <svg viewBox="0 0 640 340" className="w-full" role="img" aria-label="Network diagram: PC1 and GUEST connect through router R1 to server SRV">
         {MISSION_TOPOLOGY_LINKS.map(([a, b]) => {
           const pa = pos[a];
           const pb = pos[b];
@@ -140,18 +141,20 @@ export default function MissionTopology({
               aria-label={`Inspect ${d.label} — ${d.role}`}
               style={{ cursor: onInspect ? 'pointer' : 'default' }}
             >
-              <rect
-                x={-52} y={-28} width={104} height={56} rx={10}
-                fill={inspectedState ? '#ede9fe' : '#ffffff'}
-                stroke={active ? '#7c3aed' : inspectedState ? '#8b5cf6' : '#cbd5e1'}
-                strokeWidth={active ? 2.5 : 1.5}
+              {(active || inspectedState) && (
+                <circle r="36" fill="#ede9fe" opacity={active ? 0.9 : 0.55} />
+              )}
+              <DeviceGlyph
+                kind={d.kind || d.role}
+                accent={active ? '#7c3aed' : inspectedState ? '#8b5cf6' : '#6d5bd0'}
+                fill={inspectedState ? '#ddd6fe' : '#ede9fe'}
               />
-              <text y={-2} textAnchor="middle" fontSize="14" fontWeight="700" fill="#1e1b2e">{d.label}</text>
+              <text y={42} textAnchor="middle" fontSize="14" fontWeight="700" fill="#1e1b2e">{d.label}</text>
               {ipLines.map((line, i) => (
-                <text key={line} y={ipLines.length > 1 ? 10 + i * 12 : 16} textAnchor="middle" fontSize="10" fill="#64748b">{line}</text>
+                <text key={line} y={56 + i * 12} textAnchor="middle" fontSize="10" fill="#64748b">{line}</text>
               ))}
               {inspectedState && (
-                <text x={44} y={-32} textAnchor="middle" fontSize="13" fill="#16a34a" aria-label="inspected">✓</text>
+                <text x={32} y={-30} textAnchor="middle" fontSize="15" fontWeight="700" fill="#16a34a" aria-label="inspected">✓</text>
               )}
             </g>
           );

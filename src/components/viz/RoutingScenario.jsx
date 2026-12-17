@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
+import { DeviceGlyph, deviceKindFor } from '../DeviceIcon';
 
 // A data-driven routing-protocol visualization for the Visual Lab ("show me what happens").
 // A scenario is a topology (nodes + links) plus a list of steps; each step can highlight nodes,
@@ -73,19 +74,16 @@ export default function RoutingScenario({ scenario }) {
           {nodes.map((n) => {
             const p = pt(n.id);
             const color = nodeColor(n, cur);
-            const isHost = n.kind === 'host' || n.kind === 'prefix';
             return (
               <g key={n.id}>
                 {(cur?.active?.includes(n.id) || cur?.up?.includes(n.id)) && (
                   <circle cx={p.x} cy={p.y} r="26" fill={color} opacity="0.18" />
                 )}
-                {isHost ? (
-                  <rect x={p.x - 20} y={p.y - 14} width="40" height="28" rx="5" fill="#FFFFFF" stroke={color} strokeWidth="2" />
-                ) : (
-                  <circle cx={p.x} cy={p.y} r="18" fill="#FFFFFF" stroke={color} strokeWidth="2.5" />
-                )}
-                <text x={p.x} y={p.y + (isHost ? 4 : 34)} textAnchor="middle" fontSize="12" fontWeight="600" fill="#111111">{n.label}</text>
-                {n.sub && <text x={p.x} y={p.y + (isHost ? 18 : 48)} textAnchor="middle" fontSize="10" fill="#64748b">{n.sub}</text>}
+                <g transform={`translate(${p.x},${p.y}) scale(0.72)`}>
+                  <DeviceGlyph kind={n.kind || deviceKindFor(`${n.id} ${n.label}`)} accent={color} fill="#FFFFFF" />
+                </g>
+                <text x={p.x} y={p.y + 34} textAnchor="middle" fontSize="12" fontWeight="600" fill="#111111">{n.label}</text>
+                {n.sub && <text x={p.x} y={p.y + 48} textAnchor="middle" fontSize="10" fill="#64748b">{n.sub}</text>}
               </g>
             );
           })}
