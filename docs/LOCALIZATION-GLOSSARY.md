@@ -166,6 +166,31 @@ second rendering in a lesson.
 | breach and attack simulation | simulation de brèches et d'attaques | simulación de brechas y ataques | BAS stays |
 | vulnerability assessment | évaluation de vulnérabilités | evaluación de vulnerabilidades | vs test d'intrusion / prueba de penetración |
 
+## Introduction to IT + Networking terminology (added 2026-12-17)
+
+| English | Français (fr-FR) | Español (es) | Note |
+| --- | --- | --- | --- |
+| byte | octet | byte | FR never `byte` in lesson prose; `octet` |
+| nibble | quartet | nibble | FR first mention + (nibble) |
+| motherboard | carte mère | placa base | |
+| chipset | chipset | chipset | keep English |
+| hot-swap | échange à chaud (hot-swap) | intercambio en caliente (hot-swap) | |
+| switch | commutateur | switch | FR localized; ES keeps `switch` |
+| hub | concentrateur (hub) | hub | |
+| load balancer | répartiteur de charge (load balancer) | balanceador de carga | |
+| broadcast / collision domain | domaine de diffusion / de collision | dominio de difusión / de colisión | |
+| patch panel | panneau de brassage | panel de parcheo | |
+| screened subnet (DMZ) | sous-réseau filtré (DMZ) | subred filtrada (DMZ) | |
+| evil twin | jumeau maléfique (evil twin) | gemelo malvado (evil twin) | |
+| VLAN hopping | saut de VLAN (VLAN hopping) | salto de VLAN (VLAN hopping) | |
+| trunk (port) | trunk | trunk | keep English; access port = port d'accès / puerto de acceso |
+| OSI layer names | Physique, Liaison de données, Réseau, Transport, Session, Présentation, Application | Física, Enlace de datos, Red, Transporte, Sesión, Presentación, Aplicación | mnemonic FR « Pour Le Réseau, Tout Se Passe Automatiquement », ES « Física Enlaza Redes, Transporta Sesiones, Presenta Aplicaciones » |
+| frame / packet / segment | trame / paquet / segment | trama / paquete / segmento | PDU names |
+| header / trailer | en-tête / fin de trame (trailer) | encabezado / final de trama (trailer) | |
+| troubleshooting | diagnostic | diagnóstico | CompTIA seven steps localized in-lesson |
+| baseline | référence de base (baseline) | línea base (baseline) | |
+| screened / quarantine VLAN | VLAN de quarantaine | VLAN de cuarentena | NAC context |
+
 ## Do-not-translate list
 
 These stay byte-identical in FR and ES. QA (`scripts/locale-qa.mjs`)

@@ -31975,6 +31975,287 @@ export const lessonExcerpts = {
 
 export const freeLessonContentI18n = {
   "fr": {
+    "net-osi": {
+      "overview": [
+        "Chaque conversation réseau, du chargement d'une page web à un commutateur qui transmet une trame, peut se décrire en couches. Les modèles vous donnent un vocabulaire commun (« c'est un problème de couche 2 ») et une façon systématique de diagnostiquer, du câble vers le haut.",
+        "Cette leçon couvre les sept couches OSI et ce qui vit à chacune, le modèle TCP/IP en quatre couches utilisé en pratique, le nom de l'unité de données à chaque couche (la PDU) et l'encapsulation."
+      ],
+      "learn": [
+        {
+          "heading": "Les sept couches OSI",
+          "body": [
+            "Chaque conversation réseau — une page qui se charge, un fichier qui traverse un océan — descend à travers sept couches, chacune avec un seul travail bien fait. Les trois supérieures servent directement les logiciels ; les quatre inférieures déplacent les données.",
+            {
+              "stack": {
+                "title": "Le modèle OSI, de haut en bas",
+                "items": [
+                  {
+                    "badge": "L7",
+                    "name": "Application",
+                    "tag": "Données",
+                    "does": "Là où vivent les utilisateurs : les protocoles que vos applications parlent chaque jour.",
+                    "examples": "HTTP, DNS, SMTP",
+                    "word": "Automatiquement"
+                  },
+                  {
+                    "badge": "L6",
+                    "name": "Présentation",
+                    "tag": "Données",
+                    "does": "Traduit pour que les deux extrémités se comprennent : encodage, compression, chiffrement.",
+                    "examples": "TLS, JPEG, UTF-8",
+                    "word": "Passe"
+                  },
+                  {
+                    "badge": "L5",
+                    "name": "Session",
+                    "tag": "Données",
+                    "does": "Ouvre, entretient et ferme proprement les conversations entre applications.",
+                    "examples": "RPC, NetBIOS",
+                    "word": "Se"
+                  },
+                  {
+                    "badge": "L4",
+                    "name": "Transport",
+                    "tag": "Segment / Datagramme",
+                    "does": "Livraison de bout en bout, aiguillée vers la bonne application par le numéro de port.",
+                    "examples": "TCP, UDP, ports",
+                    "word": "Tout"
+                  },
+                  {
+                    "badge": "L3",
+                    "name": "Réseau",
+                    "tag": "Paquet",
+                    "does": "Transporte les paquets entre réseaux, en choisissant les chemins à travers les routeurs.",
+                    "examples": "IP, ICMP, routeurs",
+                    "word": "Réseau"
+                  },
+                  {
+                    "badge": "L2",
+                    "name": "Liaison de données",
+                    "tag": "Trame",
+                    "does": "Organise les bits en trames adressées par adresse MAC.",
+                    "examples": "Ethernet, MAC, commutateurs",
+                    "word": "Le"
+                  },
+                  {
+                    "badge": "L1",
+                    "name": "Physique",
+                    "tag": "Bits",
+                    "does": "Déplace les bits bruts sous forme d’impulsions électriques, de lumière ou d’ondes radio.",
+                    "examples": "Câbles, connecteurs, concentrateurs",
+                    "word": "Pour"
+                  }
+                ],
+                "mnemonic": {
+                  "lead": "Des générations d’ingénieurs ont mémorisé l’ordre, du câble vers le haut, avec une seule phrase :",
+                  "fromBottom": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "heading": "PDU et encapsulation",
+          "body": [
+            "Chaque couche nomme différemment son unité de données — son unité de données de protocole (PDU) : bits à la couche 1, trames à la couche 2, paquets à la couche 3, et segments à la couche 4 quand TCP les livre de façon fiable, datagrammes quand UDP les envoie au mieux (best-effort).",
+            "À mesure que les données descendent la pile, chaque couche enveloppe ce qu'elle a reçu dans son propre en-tête — la couche 2 ajoute aussi une fin de trame (trailer) — imbriquant des enveloppes dans des enveloppes. C'est l'encapsulation. À destination, le processus s'inverse : chaque couche retire son en-tête et passe la charge utile vers le haut jusqu'à ce que le message d'origine émerge intact. Un routeur le démontre en miniature : il jette la trame arrivante, lit l'IP de destination dans le paquet qu'elle contient, puis construit une trame neuve pour le porter sur le lien suivant."
+          ]
+        },
+        {
+          "heading": "Le modèle TCP/IP",
+          "body": [
+            "Internet lui-même fonctionne sur un plan plus léger : quatre couches, chacune absorbant une ou plusieurs couches OSI. Les couleurs correspondent aux couches OSI ci-dessus.",
+            {
+              "stack": {
+                "title": "Le modèle TCP/IP et ses équivalents OSI",
+                "items": [
+                  {
+                    "badge": "4",
+                    "name": "Application",
+                    "tag": "OSI L5–L7",
+                    "tone": 7,
+                    "does": "Replie les trois couches supérieures OSI en une seule.",
+                    "examples": "HTTP, DNS, SMTP, TLS"
+                  },
+                  {
+                    "badge": "3",
+                    "name": "Transport",
+                    "tag": "OSI L4",
+                    "tone": 4,
+                    "does": "S'aligne directement sur la couche 4 OSI.",
+                    "examples": "TCP, UDP"
+                  },
+                  {
+                    "badge": "2",
+                    "name": "Internet",
+                    "tag": "OSI L3",
+                    "tone": 3,
+                    "does": "Correspond à la couche 3 OSI : adressage et routage.",
+                    "examples": "IP, ICMP"
+                  },
+                  {
+                    "badge": "1",
+                    "name": "Liaison",
+                    "tag": "OSI L1–L2",
+                    "tone": 1,
+                    "does": "Parfois appelée accès réseau ; absorbe les deux couches basses OSI.",
+                    "examples": "Ethernet, Wi-Fi"
+                  }
+                ]
+              }
+            },
+            "Chaque protocole que vous configurerez jamais vit dans ce modèle — pourtant les ingénieurs parlent encore OSI au quotidien, parce que « c'est un problème de couche 2 » ou « ça échoue à la couche 7 » dit exactement à un collègue où regarder."
+          ]
+        },
+        {
+          "heading": "Erreurs fréquentes : confondre les modèles",
+          "body": [
+            "Le piège classique de l'examen est de nommer la mauvaise couche pour un équipement ou un protocole. Un commutateur transmet les trames par adresse MAC, il vit donc à la couche 2 ; un routeur transmet les paquets par adresse IP, il vit donc à la couche 3. Un « commutateur de couche 3 » est un commutateur auquel on a ajouté le routage — le nom décrit la fonction supplémentaire, pas une promotion.",
+            "Les protocoles piègent de la même façon. Le DNS résout les noms pour les applications, c'est donc la couche 7, même s'il voyage généralement sur UDP à la couche 4. TLS chiffre la conversation, ce qui le place à la couche 6, la couche présentation — ni couche 7, ni couche 4, même s'il se situe entre les deux dans le modèle TCP/IP.",
+            "Quand une question demande « quelle couche ? », répondez par le travail accompli, pas par la marque sur le boîtier : l'adressage par MAC est la couche 2, l'adressage par IP la couche 3, le choix de l'application par le port la couche 4. Le modèle est une carte de travaux, et le travail vous dit la couche."
+          ]
+        }
+      ],
+      "architecture": {
+        "caption": "L'encapsulation à mesure que les données descendent la pile. Chaque couche enveloppe celle du dessus avec son propre en-tête (Ethernet ajoute aussi une fin FCS) ; le destinataire les retire en sens inverse.",
+        "diagram": "Couche 7-5  Données                              [ requête HTTP ]\nCouche 4    Segment                    [ en-tête TCP | requête HTTP ]\nCouche 3    Paquet            [ en-tête IP | en-tête TCP | requête HTTP ]\nCouche 2    Trame   [ en-tête Eth | en-tête IP | en-tête TCP | requête HTTP ] + FCS\nCouche 1    Bits    0101 1001 0111 0100 ... sur le câble, la fibre ou la radio"
+      },
+      "examples": [
+        {
+          "title": "Diagnostiquer couche par couche",
+          "code": "Couche 1  voyant de lien allumé ? câble/Wi-Fi connecté ?\nCouche 2  ip link / arp -a        adresses MAC visibles ?\nCouche 3  ping 192.168.1.1        la passerelle répond ? ping 1.1.1.1\nCouche 4  Test-NetConnection shop.example.com -Port 443\nCouche 7  nslookup shop.example.com ; curl -I https://shop.example.com",
+          "explanation": "Travaillez de bas en haut : si vous pouvez pinguer 1.1.1.1 mais pas un nom, le problème est le DNS, pas le câble."
+        }
+      ],
+      "cheatSheet": [
+        [
+          "L1 Physique",
+          "Bits, câbles, signaux, concentrateurs"
+        ],
+        [
+          "L2 Liaison de données",
+          "Trames, adresses MAC, commutateurs"
+        ],
+        [
+          "L3 Réseau",
+          "Paquets, adresses IP, routeurs"
+        ],
+        [
+          "L4 Transport",
+          "Segments (TCP) / datagrammes (UDP), ports"
+        ],
+        [
+          "L5 Session",
+          "Ouvrir et fermer les sessions applicatives"
+        ],
+        [
+          "L6 Présentation",
+          "Encodage, compression, chiffrement (TLS)"
+        ],
+        [
+          "L7 Application",
+          "HTTP, DNS, SMTP"
+        ],
+        [
+          "Encapsulation",
+          "Chaque couche ajoute un en-tête en descendant"
+        ],
+        [
+          "Modèle TCP/IP",
+          "Liaison, Internet, Transport, Application"
+        ]
+      ],
+      "further_reading": [
+        {
+          "title": "RFC 1122: Requirements for Internet Hosts — Communication Layers",
+          "url": "https://www.rfc-editor.org/info/rfc1122/"
+        },
+        {
+          "title": "CompTIA Network+ Certification",
+          "url": "https://www.comptia.org/en-us/certifications/network/"
+        },
+        {
+          "title": "Cloudflare Learning Center — What is the OSI model?",
+          "url": "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Vue d'ensemble",
+          "caption": "Chaque conversation réseau, du chargement d'une page web à un commutateur qui transmet une trame, peut se décrire en couches. Les modèles vous donnent un vocabulaire commun (« c'est un problème de couche 2 ») et une façon systématique de diagnostiquer, du câble vers le haut.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "Les sept couches OSI",
+          "caption": "Chaque conversation réseau — une page qui se charge, un fichier qui traverse un océan — descend à travers sept couches, chacune avec un seul travail bien fait. Les trois supérieures servent directement les logiciels ; les quatre inférieures déplacent les données.",
+          "diagram": {
+            "template": "layers",
+            "labels": [
+              "Application",
+              "Présentation",
+              "Session",
+              "Transport",
+              "Réseau",
+              "Liaison de données",
+              "Physique"
+            ]
+          }
+        },
+        {
+          "title": "PDU et encapsulation",
+          "caption": "Chaque couche nomme différemment son unité de données — son unité de données de protocole (PDU) : bits à la couche 1, trames à la couche 2, paquets à la couche 3, et segments à la couche 4 quand TCP les livre de façon fiable, datagrammes quand UDP les envoie au mieux (best-effort).",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Encapsulation"
+            ],
+            "items": [
+              {
+                "term": "Encapsulation",
+                "def": "Chaque couche ajoute un en-tête en descendant"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Le modèle TCP/IP",
+          "caption": "Internet lui-même fonctionne sur un plan plus léger : quatre couches, chacune absorbant une ou plusieurs couches OSI. Les couleurs correspondent aux couches OSI ci-dessus.",
+          "diagram": {
+            "template": "layers",
+            "labels": [
+              "Application",
+              "Transport",
+              "Internet",
+              "Liaison"
+            ]
+          }
+        },
+        {
+          "title": "Erreurs fréquentes : confondre les modèles",
+          "caption": "Le piège classique de l'examen est de nommer la mauvaise couche pour un équipement ou un protocole. Un commutateur transmet les trames par adresse MAC, il vit donc à la couche 2 ; un routeur transmet les paquets par adresse IP, il vit donc à la couche 3. Un « commutateur de couche 3 » est un commutateur auquel on a ajouté le routage — le nom décrit la fonction supplémentaire, pas une promotion.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "L6 Présentation",
+              "L7 Application"
+            ],
+            "items": [
+              {
+                "term": "L6 Présentation",
+                "def": "Encodage, compression, chiffrement (TLS)"
+              },
+              {
+                "term": "L7 Application",
+                "def": "HTTP, DNS, SMTP"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "sec-concepts": {
       "overview": [
         "Chaque décision de sécurité, de l'achat d'un pare-feu à la rédaction d'une politique de mots de passe, remonte à une poignée d'idées fondamentales. Maîtrisez-les précisément et le reste de Security+ devient une simple question d'application.",
@@ -32178,6 +32459,292 @@ export const freeLessonContentI18n = {
     }
   },
   "es": {
+    "net-osi": {
+      "overview": [
+        "Cada conversación de red, desde cargar una página web hasta un switch que reenvía una trama, puede describirse en capas. Los modelos te dan un vocabulario común («eso es un problema de capa 2») y una forma sistemática de diagnosticar desde el cable hacia arriba.",
+        "Esta lección cubre las siete capas OSI y qué vive en cada una, el modelo TCP/IP de cuatro capas usado en la práctica, el nombre de la unidad de datos en cada capa (la PDU) y la encapsulación."
+      ],
+      "learn": [
+        {
+          "heading": "Las siete capas OSI",
+          "body": [
+            "Cada conversación de red —una página que carga, un archivo que cruza un océano— desciende por siete capas, cada una con un solo trabajo bien hecho. Las tres superiores sirven directamente al software; las cuatro inferiores mueven los datos.",
+            {
+              "stack": {
+                "title": "El modelo OSI, de arriba abajo",
+                "items": [
+                  {
+                    "badge": "L7",
+                    "name": "Aplicación",
+                    "tag": "Datos",
+                    "does": "Donde viven los usuarios: los protocolos que tus aplicaciones hablan cada día.",
+                    "examples": "HTTP, DNS, SMTP",
+                    "word": "Aplicaciones"
+                  },
+                  {
+                    "badge": "L6",
+                    "name": "Presentación",
+                    "tag": "Datos",
+                    "does": "Traduce para que ambos extremos se entiendan: codificación, compresión, cifrado.",
+                    "examples": "TLS, JPEG, UTF-8",
+                    "word": "Presenta"
+                  },
+                  {
+                    "badge": "L5",
+                    "name": "Sesión",
+                    "tag": "Datos",
+                    "does": "Abre, mantiene y cierra con elegancia las conversaciones entre aplicaciones.",
+                    "examples": "RPC, NetBIOS",
+                    "word": "Sesiones"
+                  },
+                  {
+                    "badge": "L4",
+                    "name": "Transporte",
+                    "tag": "Segmento / Datagrama",
+                    "does": "Entrega de extremo a extremo, dirigida a la aplicación correcta por el número de puerto.",
+                    "examples": "TCP, UDP, puertos",
+                    "word": "Transporta"
+                  },
+                  {
+                    "badge": "L3",
+                    "name": "Red",
+                    "tag": "Paquete",
+                    "does": "Lleva paquetes entre redes, eligiendo caminos a través de routers.",
+                    "examples": "IP, ICMP, routers",
+                    "word": "Redes"
+                  },
+                  {
+                    "badge": "L2",
+                    "name": "Enlace de datos",
+                    "tag": "Trama",
+                    "does": "Organiza los bits en tramas dirigidas por dirección MAC.",
+                    "examples": "Ethernet, MAC, switches",
+                    "word": "Enlaza"
+                  },
+                  {
+                    "badge": "L1",
+                    "name": "Física",
+                    "tag": "Bits",
+                    "does": "Mueve bits en bruto como pulsos eléctricos, luz u ondas de radio.",
+                    "examples": "Cables, conectores, hubs",
+                    "word": "Física"
+                  }
+                ],
+                "mnemonic": {
+                  "lead": "Generaciones de ingenieros han memorizado el orden desde el cable hacia arriba con una sola frase:",
+                  "fromBottom": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "heading": "PDU y encapsulación",
+          "body": [
+            "Cada capa nombra su unidad de datos —su unidad de datos de protocolo (PDU)— de forma distinta: bits en la capa 1, tramas en la capa 2, paquetes en la capa 3, y segmentos en la capa 4 cuando TCP los entrega de forma confiable, datagramas cuando UDP los envía con el mejor esfuerzo (best-effort).",
+            "A medida que los datos descienden la pila, cada capa envuelve lo que recibió en su propio encabezado —la capa 2 añade también un final de trama (trailer)—, anidando sobres dentro de sobres. Esto es la encapsulación. En el destino el proceso se invierte: cada capa retira su encabezado y pasa la carga útil hacia arriba hasta que el mensaje original emerge intacto. Un router lo demuestra en miniatura: descarta la trama que llega, lee la IP de destino del paquete interior y luego construye una trama nueva para llevarlo por el siguiente enlace."
+          ]
+        },
+        {
+          "heading": "El modelo TCP/IP",
+          "body": [
+            "Internet mismo funciona sobre un plano más ligero: cuatro capas, cada una absorbiendo una o más capas OSI. Los colores coinciden con las capas OSI de arriba.",
+            {
+              "stack": {
+                "title": "El modelo TCP/IP y sus equivalentes OSI",
+                "items": [
+                  {
+                    "badge": "4",
+                    "name": "Aplicación",
+                    "tag": "OSI L5–L7",
+                    "tone": 7,
+                    "does": "Pliega las tres capas superiores OSI en una.",
+                    "examples": "HTTP, DNS, SMTP, TLS"
+                  },
+                  {
+                    "badge": "3",
+                    "name": "Transporte",
+                    "tag": "OSI L4",
+                    "tone": 4,
+                    "does": "Se alinea directamente con la capa 4 OSI.",
+                    "examples": "TCP, UDP"
+                  },
+                  {
+                    "badge": "2",
+                    "name": "Internet",
+                    "tag": "OSI L3",
+                    "tone": 3,
+                    "does": "Corresponde a la capa 3 OSI: direccionamiento y enrutamiento.",
+                    "examples": "IP, ICMP"
+                  },
+                  {
+                    "badge": "1",
+                    "name": "Enlace",
+                    "tag": "OSI L1–L2",
+                    "tone": 1,
+                    "does": "A veces llamada acceso a la red; absorbe las dos capas inferiores OSI.",
+                    "examples": "Ethernet, Wi-Fi"
+                  }
+                ]
+              }
+            },
+            "Cada protocolo que configurarás alguna vez vive en este modelo; aun así, los ingenieros siguen hablando OSI a diario, porque «eso es un problema de capa 2» o «está fallando en la capa 7» le dice exactamente a un colega dónde mirar."
+          ]
+        },
+        {
+          "heading": "Errores comunes: confundir los modelos",
+          "body": [
+            "La trampa clásica de examen es nombrar la capa equivocada para un dispositivo o protocolo. Un switch reenvía tramas por dirección MAC, así que vive en la capa 2; un router reenvía paquetes por dirección IP, así que vive en la capa 3. Un «switch de capa 3» es un switch con enrutamiento añadido: el nombre describe la función extra, no una promoción.",
+            "Los protocolos confunden igual. El DNS resuelve nombres para las aplicaciones, así que es capa 7, aunque normalmente viaje sobre UDP en la capa 4. TLS cifra la conversación, lo que lo pone en la capa 6, la capa de presentación: no en la capa 7 ni en la capa 4, aunque se sitúe entre ambas en el modelo TCP/IP.",
+            "Cuando una pregunta dice «¿qué capa?», responde con el trabajo que se hace, no con la marca de la caja: direccionar por MAC es capa 2, direccionar por IP es capa 3, elegir la aplicación por puerto es capa 4. El modelo es un mapa de trabajos, y el trabajo te dice la capa."
+          ]
+        }
+      ],
+      "architecture": {
+        "caption": "La encapsulación a medida que los datos bajan la pila. Cada capa envuelve la de arriba con su propio encabezado (Ethernet también añade un final FCS); el receptor los retira en orden inverso.",
+        "diagram": "Capa 7-5  Datos                                  [ solicitud HTTP ]\nCapa 4    Segmento                     [ encabezado TCP | solicitud HTTP ]\nCapa 3    Paquete             [ encabezado IP | encabezado TCP | solicitud HTTP ]\nCapa 2    Trama     [ encabezado Eth | encabezado IP | encabezado TCP | solicitud HTTP ] + FCS\nCapa 1    Bits      0101 1001 0111 0100 ... por el cable, la fibra o la radio"
+      },
+      "examples": [
+        {
+          "title": "Diagnostica capa por capa",
+          "code": "Capa 1  ¿luz de enlace encendida? ¿cable/Wi-Fi conectado?\nCapa 2  ip link / arp -a        ¿se ven direcciones MAC?\nCapa 3  ping 192.168.1.1        ¿llega a la puerta de enlace? ping 1.1.1.1\nCapa 4  Test-NetConnection shop.example.com -Port 443\nCapa 7  nslookup shop.example.com ; curl -I https://shop.example.com",
+          "explanation": "Trabaja de abajo arriba: si puedes hacer ping a 1.1.1.1 pero no a un nombre, el problema es el DNS, no el cable."
+        }
+      ],
+      "cheatSheet": [
+        [
+          "L1 Física",
+          "Bits, cables, señales, hubs"
+        ],
+        [
+          "L2 Enlace de datos",
+          "Tramas, direcciones MAC, switches"
+        ],
+        [
+          "L3 Red",
+          "Paquetes, direcciones IP, routers"
+        ],
+        [
+          "L4 Transporte",
+          "Segmentos (TCP) / datagramas (UDP), puertos"
+        ],
+        [
+          "L5 Sesión",
+          "Establecer y cerrar sesiones de aplicación"
+        ],
+        [
+          "L6 Presentación",
+          "Codificación, compresión, cifrado (TLS)"
+        ],
+        [
+          "L7 Aplicación",
+          "HTTP, DNS, SMTP"
+        ],
+        [
+          "Encapsulación",
+          "Cada capa añade un encabezado al bajar"
+        ],
+        [
+          "Modelo TCP/IP",
+          "Enlace, Internet, Transporte, Aplicación"
+        ]
+      ],
+      "further_reading": [
+        {
+          "title": "RFC 1122: Requirements for Internet Hosts — Communication Layers",
+          "url": "https://www.rfc-editor.org/info/rfc1122/"
+        },
+        {
+          "title": "CompTIA Network+ Certification",
+          "url": "https://www.comptia.org/en-us/certifications/network/"
+        },
+        {
+          "title": "Cloudflare Learning Center — What is the OSI model?",
+          "url": "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Resumen",
+          "caption": "Cada conversación de red, desde cargar una página web hasta un switch que reenvía una trama, puede describirse en capas. Los modelos te dan un vocabulario común («eso es un problema de capa 2») y una forma sistemática de diagnosticar desde el cable hacia arriba.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "Las siete capas OSI",
+          "caption": "Cada conversación de red —una página que carga, un archivo que cruza un océano— desciende por siete capas, cada una con un solo trabajo bien hecho. Las tres superiores sirven directamente al software; las cuatro inferiores mueven los datos.",
+          "diagram": {
+            "template": "layers",
+            "labels": [
+              "Aplicación",
+              "Presentación",
+              "Sesión",
+              "Transporte",
+              "Red",
+              "Enlace de datos",
+              "Física"
+            ]
+          }
+        },
+        {
+          "title": "PDU y encapsulación",
+          "caption": "Cada capa nombra su unidad de datos —su unidad de datos de protocolo (PDU)— de forma distinta: bits en la capa 1, tramas en la capa 2, paquetes en la capa 3, y segmentos en la capa 4 cuando TCP los entrega de forma confiable, datagramas cuando UDP los envía con el mejor esfuerzo (best-effort).",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "L2 Enlace de datos",
+              "Encapsulación"
+            ],
+            "items": [
+              {
+                "term": "L2 Enlace de datos",
+                "def": "Tramas, direcciones MAC, switches"
+              },
+              {
+                "term": "Encapsulación",
+                "def": "Cada capa añade un encabezado al bajar"
+              }
+            ]
+          }
+        },
+        {
+          "title": "El modelo TCP/IP",
+          "caption": "Internet mismo funciona sobre un plano más ligero: cuatro capas, cada una absorbiendo una o más capas OSI. Los colores coinciden con las capas OSI de arriba.",
+          "diagram": {
+            "template": "layers",
+            "labels": [
+              "Aplicación",
+              "Transporte",
+              "Internet",
+              "Enlace"
+            ]
+          }
+        },
+        {
+          "title": "Errores comunes: confundir los modelos",
+          "caption": "La trampa clásica de examen es nombrar la capa equivocada para un dispositivo o protocolo. Un switch reenvía tramas por dirección MAC, así que vive en la capa 2; un router reenvía paquetes por dirección IP, así que vive en la capa 3. Un «switch de capa 3» es un switch con enrutamiento añadido: el nombre describe la función extra, no una promoción.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "L6 Presentación",
+              "L7 Aplicación"
+            ],
+            "items": [
+              {
+                "term": "L6 Presentación",
+                "def": "Codificación, compresión, cifrado (TLS)"
+              },
+              {
+                "term": "L7 Aplicación",
+                "def": "HTTP, DNS, SMTP"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "sec-concepts": {
       "overview": [
         "Toda decisión de seguridad, desde comprar un cortafuegos hasta redactar una política de contraseñas, se remonta a un puñado de ideas fundamentales. Domínalas con precisión y el resto de Security+ se convierte en una simple cuestión de aplicarlas.",
@@ -32411,7 +32978,22 @@ export const lessonExcerptsI18n = {
     "cissp-cap-d5": "Les scénarios du domaine 5 testent le cycle de vie de l'identité sous stress : prouver qui est quelqu'un sans partager de secrets, borner les dommages quand une session est volée, et traiter un identifiant exposé comme compromis dès l'instant où il fuit.",
     "cissp-cap-d6": "Les scénarios du domaine 6 testent si vous choisissez la bonne évaluation pour la question posée — et si vous savez distinguer un constat d'un risque. L'examen punit à la fois tester la mauvaise chose et traiter la sortie d'un scanner comme une liste de tâches.",
     "cissp-cap-d7": "Les scénarios du domaine 7 se produisent au pire moment possible — et l'examen vérifie si vos instincts suivent l'ordre de réponse aux incidents plutôt que la panique. Confiner d'abord, réfléchir ensuite, apprendre toujours.",
-    "cissp-cap-d8": "Les scénarios du domaine 8 testent si la sécurité est intégrée ou ajoutée après coup : ce qui se passe avant l'adoption d'une dépendance, ce qui se passe à l'instant où un secret fuit, et où dans le cycle de vie un bogue coûte le moins cher à tuer."
+    "cissp-cap-d8": "Les scénarios du domaine 8 testent si la sécurité est intégrée ou ajoutée après coup : ce qui se passe avant l'adoption d'une dépendance, ce qui se passe à l'instant où un secret fuit, et où dans le cycle de vie un bogue coûte le moins cher à tuer.",
+    "it-what-is-it": "L'informatique est la discipline qui met les ordinateurs, les réseaux et les logiciels au service des personnes. Elle couvre tout, de l'ordinateur portable sur votre bureau aux serveurs qui répondent à vos recherches — ainsi que les personnes qui font fonctionner l'ensemble.",
+    "it-binary-basics": "Un ordinateur est fait d'interrupteurs. Chaque interrupteur a deux états fiables — éteint et allumé — et toute la machine naît de la combinaison de milliards d'entre eux. Le binaire est simplement le système de numération qui correspond à ce matériel : deux chiffres, 0 et 1, au lieu des dix que nous utilisons.",
+    "it-hardware": "Un ordinateur est une équipe de pièces, et chaque pièce a un rôle. Le processeur réfléchit, la mémoire contient ce sur quoi l'on travaille, le stockage garde ce qui doit survivre à un arrêt, et la carte mère relie le tout pour que les données circulent.",
+    "it-storage-memory": "Les ordinateurs ont deux sortes de mémoire, et les confondre est l'erreur de débutant la plus fréquente. Le stockage conserve les données après l'arrêt — vos fichiers y vivent. La mémoire (la RAM) contient ce sur quoi l'on travaille à l'instant même, et l'oublie dès que la machine s'éteint.",
+    "it-os-boot": "Le système d'exploitation est l'intermédiaire entre les applications et le matériel. Il décide qui obtient du temps de processeur, garde les fichiers organisés et empêche un programme d'en casser un autre. Sans lui, chaque application devrait gérer le matériel elle-même.",
+    "it-files-cli": "Les fichiers sont l'unité de travail en informatique. Tout ce que vous faites — écrire un rapport, réparer un serveur, livrer du code — consiste à créer, déplacer, lire ou supprimer des fichiers. Le système de fichiers est la carte qui les organise, et la ligne de commande est la façon la plus rapide de travailler avec eux.",
+    "net-osi": "Chaque conversation réseau, du chargement d'une page web à un commutateur qui transmet une trame, peut se décrire en couches. Les modèles vous donnent un vocabulaire commun (« c'est un problème de couche 2 ») et une façon systématique de diagnostiquer, du câble vers le haut.",
+    "net-ports": "Un numéro de port dit à l'hôte destinataire à quel service un segment est destiné. Connaître les ports courants vous permet de lire les règles de pare-feu, de repérer le trafic suspect et de répondre à une grande part des questions Network+ et Security+.",
+    "net-devices-media": "Avant que tout protocole compte, le trafic a besoin de quelque chose sur quoi voyager et d'équipements pour le déplacer. Choisir le bon câble, connaître ses limites et comprendre ce que chaque équipement fait du trafic sont les fondements de toute conception réseau et de bien des appels de diagnostic.",
+    "net-ip-subnet": "Le découpage en sous-réseaux est le calcul derrière chaque plan IP, chaque règle de pare-feu et chaque table de routage. Il paraît intimidant jusqu'à ce que l'on voie que ce n'est que compter en puissances de deux ; il devient alors l'un des points les plus rapides à gagner à un examen.",
+    "net-services-wireless": "Les utilisateurs ne voient jamais le DNS ni DHCP jusqu'à ce qu'ils cassent, et alors plus rien ne fonctionne. Le sans-fil est désormais la façon par défaut dont la plupart des appareils se connectent. Ensemble, ces services décident si les gens peuvent entrer sur le réseau et y trouver quoi que ce soit une fois dedans.",
+    "net-troubleshoot": "Le diagnostic est la compétence pour laquelle les employeurs paient réellement, et c'est un quart de l'examen Network+. Une méthode constante vous empêche de changer trois choses à la fois sans jamais apprendre laquelle a corrigé le problème.",
+    "net-ops": "Un réseau qui fonctionne aujourd'hui doit quand même être surveillé, documenté, changé en sécurité et récupéré quand quelque chose tombe. L'exploitation est ce qui le garde ainsi, et c'est là que la plupart des pannes réelles sont soit évitées, soit causées.",
+    "net-security": "Les attaquants qui entrent sur un réseau, même comme invités, commencent souvent à la couche 2, où beaucoup de commutateurs font confiance par défaut. Une bonne sécurité réseau retire cette confiance, segmente ce qui reste et n'autorise que le trafic nécessaire.",
+    "net-switch-route": "Les commutateurs déplacent les trames à l'intérieur d'un réseau ; les routeurs déplacent les paquets entre réseaux. Presque chaque problème de connectivité que vous diagnostiquerez se ramène à l'une de ces deux décisions qui tourne mal."
   },
   "es": {
     "sec-concepts": "Toda decisión de seguridad, desde comprar un cortafuegos hasta redactar una política de contraseñas, se remonta a un puñado de ideas fundamentales. Domínalas con precisión y el resto de Security+ se convierte en una simple cuestión de aplicarlas.",
@@ -32441,7 +33023,22 @@ export const lessonExcerptsI18n = {
     "cissp-cap-d5": "Los escenarios del dominio 5 prueban el ciclo de vida de la identidad bajo estrés: probar quién es alguien sin compartir secretos, limitar el daño cuando se roba una sesión y tratar una credencial expuesta como comprometida en el instante en que se filtra.",
     "cissp-cap-d6": "Los escenarios del dominio 6 prueban si eliges la evaluación correcta para la pregunta planteada, y si puedes distinguir un hallazgo de un riesgo. El examen castiga tanto probar lo incorrecto como tratar la salida del escáner como una lista de tareas.",
     "cissp-cap-d7": "Los escenarios del dominio 7 ocurren en el peor momento posible, y el examen comprueba si tus instintos siguen el orden de respuesta a incidentes en lugar del pánico. Contener primero, pensar después, aprender siempre.",
-    "cissp-cap-d8": "Los escenarios del dominio 8 prueban si la seguridad está integrada o agregada después: qué pasa antes de adoptar una dependencia, qué pasa en el instante en que un secreto se filtra y dónde en el ciclo de vida un error es más barato de matar."
+    "cissp-cap-d8": "Los escenarios del dominio 8 prueban si la seguridad está integrada o agregada después: qué pasa antes de adoptar una dependencia, qué pasa en el instante en que un secreto se filtra y dónde en el ciclo de vida un error es más barato de matar.",
+    "it-what-is-it": "La tecnología de la información es la disciplina de hacer que las computadoras, las redes y el software trabajen para las personas. Abarca todo, desde la laptop sobre tu escritorio hasta los servidores que responden tus búsquedas, y también a las personas que mantienen todo eso en funcionamiento.",
+    "it-binary-basics": "Una computadora está hecha de interruptores. Cada interruptor tiene dos estados confiables —apagado y encendido— y toda la máquina se forma combinando miles de millones de ellos. El binario es simplemente el sistema numérico que encaja con ese hardware: dos dígitos, 0 y 1, en lugar de los diez que usamos.",
+    "it-hardware": "Una computadora es un equipo de piezas, y cada pieza tiene un trabajo. La CPU piensa, la memoria guarda aquello en lo que se está trabajando, el almacenamiento conserva lo que debe sobrevivir a un apagado, y la placa base conecta todo para que los datos fluyan entre las piezas.",
+    "it-storage-memory": "Las computadoras tienen dos clases de memoria, y confundirlas es el error de principiante más común. El almacenamiento conserva los datos después de apagar: ahí viven tus archivos. La memoria (RAM) guarda aquello en lo que se trabaja ahora mismo, y lo olvida en cuanto la máquina se apaga.",
+    "it-os-boot": "El sistema operativo es el intermediario entre las aplicaciones y el hardware. Decide quién recibe tiempo de CPU, mantiene los archivos organizados e impide que un programa rompa a otro. Sin él, cada aplicación tendría que gestionar el hardware por sí misma.",
+    "it-files-cli": "Los archivos son la unidad de trabajo en TI. Todo lo que haces —escribir un informe, reparar un servidor, entregar código— es crear, mover, leer o borrar archivos. El sistema de archivos es el mapa que los organiza, y la línea de comandos es la forma más rápida de trabajar con ellos.",
+    "net-osi": "Cada conversación de red, desde cargar una página web hasta un switch que reenvía una trama, puede describirse en capas. Los modelos te dan un vocabulario común («eso es un problema de capa 2») y una forma sistemática de diagnosticar desde el cable hacia arriba.",
+    "net-ports": "Un número de puerto le dice al host receptor para qué servicio es un segmento. Conocer los puertos comunes te permite leer reglas de cortafuegos, detectar tráfico sospechoso y responder buena parte de las preguntas de Network+ y Security+.",
+    "net-devices-media": "Antes de que importe cualquier protocolo, el tráfico necesita algo por donde viajar y dispositivos que lo muevan. Elegir el cable correcto, conocer sus límites y entender qué hace cada dispositivo con el tráfico son los cimientos de todo diseño de red y de muchas llamadas de diagnóstico.",
+    "net-ip-subnet": "Dividir en subredes es la matemática detrás de cada plan IP, regla de cortafuegos y tabla de enrutamiento. Parece intimidante hasta que ves que es solo contar en potencias de dos, y entonces se convierte en uno de los puntos más rápidos de ganar en un examen.",
+    "net-services-wireless": "Los usuarios nunca ven el DNS ni el DHCP hasta que se rompen, y entonces nada funciona. Lo inalámbrico es ahora la forma predeterminada en que la mayoría de los dispositivos se conectan. Juntos, estos servicios deciden si la gente puede entrar a la red y encontrar algo una vez dentro.",
+    "net-troubleshoot": "Diagnosticar es la habilidad por la que los empleadores realmente pagan, y es una cuarta parte del examen Network+. Un método constante te impide cambiar tres cosas a la vez y nunca aprender cuál lo arregló.",
+    "net-ops": "Una red que funciona hoy igual tiene que ser vigilada, documentada, cambiada con seguridad y recuperada cuando algo falla. La operación es lo que la mantiene así, y es donde la mayoría de las interrupciones reales se previenen o se causan.",
+    "net-security": "Los atacantes que entran a una red, incluso como invitados, a menudo empiezan en la capa 2, donde muchos switches confían por defecto. Una buena seguridad de red elimina esa confianza, segmenta lo que queda y solo permite el tráfico necesario.",
+    "net-switch-route": "Los switches mueven tramas dentro de una red; los routers mueven paquetes entre redes. Casi cada problema de conectividad que diagnosticarás se reduce a una de esas dos decisiones saliendo mal."
   }
 };
 
