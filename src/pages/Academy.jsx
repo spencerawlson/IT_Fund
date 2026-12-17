@@ -11,6 +11,7 @@ import { DAILY_GOAL_XP, levelInfo, liveStreak, useAcademy, xpToday } from '@/lib
 import { continueLearning, dueReviewCount, lessonsDone, lessonsTotal, overallProgress, pathStatus } from '@/lib/progress/engine';
 import { useAuth } from '@/lib/AuthContext';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
+import { unlockVoiceAudio } from '@/api/voice';
 
 /** Streak flame, today's XP vs the daily goal, and current rank. Read-only over the game engine.
  *  `compact` renders one quiet line under the next lesson instead of the full
@@ -221,7 +222,7 @@ export default function Academy() {
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {HOME_MISSIONS.map(({ to, icon: Icon, title, text, meta }) => (
-            <Card key={title} to={to} variant="flat" tone="peach" padding="lg">
+            <Card key={title} to={to} variant="flat" tone="peach" padding="lg" onClick={() => unlockVoiceAudio()}>
               <IconTile icon={Icon} />
               <h3 className="mt-3 text-heading font-semibold text-ink-1">{title}</h3>
               <p className="mt-2 text-body text-ink-2">{text}</p>

@@ -50,6 +50,8 @@ vi.mock('@/api/missions', () => ({
 }));
 
 vi.mock('@/api/voice', () => ({
+  unlockVoiceAudio: () => {},
+  isVoiceAudioUnlocked: () => false,
   useCypherVoice: () => ({
     play: vi.fn(async () => {}),
     stop: vi.fn(),
