@@ -70,7 +70,7 @@ describe('SocClosing', () => {
 
   it('explains the result automatically, then each robot speaks in his own voice, then the end card', async () => {
     const r = await render();
-    expect(hasText(r.root, 'Back to the SOC')).toBe(true);
+    expect(hasText(r.root, 'Back to the SOC')).toBe(false); // no captions — voices only
     // 1.8 s establishing shot, then five turns of 2 s audio + 0.4 s gap.
     await advance(2000 + 5 * 2600);
     expect(voiceControl.plays.map((p) => p.character)).toEqual(['cypher', 'cypher', 'sentinel', 'patch', 'cypher']);

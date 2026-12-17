@@ -42,8 +42,8 @@ const ESTABLISHED_S = 0.8;
  * mission is about. No transmission panel (the text lives on the terminal
  * page), no 3D/2D toggle and no 2D topology (the topology is the terminal
  * page's inspection tool, and only there), no header, no cards. The
- * caption stays — it is the only text on the page — at the BOTTOM of the
- * screen. When the briefing finishes (all turns played, or the learner
+ * No captions (Spencer, 2026-12-17): voices only in the SOC room.
+ * When the briefing finishes (all turns played, or the learner
  * skips it) the screen shows the connecting transition and
  * hands the learner to the mission terminal page (/missions/:missionId/terminal),
  * which has no 3D room at all. EVERY mission starts here (Spencer,
@@ -113,7 +113,7 @@ export default function MissionBriefing() {
   // Phases: 'open' (cinematic establishing shot) -> 'briefing' (the split
   // briefing, one turn at a time: each robot reads their paragraph with
   // the camera on them) -> 'done' (connecting transition, then the
-  // terminal). The phase lives in state (it drives the caption + Skip
+  // terminal). The phase lives in state (it drives the Skip
   // button); the speaker ref is what the scene tick reads every frame.
   const [openingPhase, setOpeningPhase] = useState('open');
   const [briefingTurnIdx, setBriefingTurnIdx] = useState(0);
@@ -394,19 +394,6 @@ export default function MissionBriefing() {
   const passed = (id) => objectives.find((o) => o.id === id)?.passed || false;
   const incidentActive = !passed('guest-blocked');
   const contained = passed('guest-blocked') && passed('trusted-allowed');
-  // Opening caption: a label for the current moment (not dialogue — the
-  // spoken lines are only the existing briefing text, read by Cypher's
-  // voice). While a turn plays, the subtitle is the spoken words; before
-  // it starts, the label names the speaker and their room. The caption
-  // sits at the BOTTOM of the screen, over the 3D lab — it is the only
-  // text on this page.
-  const briefingTurn = openingPhase === 'briefing' ? briefingTurns[briefingTurnIdx] : null;
-  const briefingTurnLabel = briefingTurn?.speaker === 'sentinel' ? 'Sentinel — server room'
-    : briefingTurn?.speaker === 'patch' ? 'Patch — workshop'
-    : 'Cypher reads the briefing…';
-  const openingCaption = openingPhase === 'open' ? 'Opening the SOC…'
-    : openingPhase === 'briefing' ? (cypherVoice.subtitle || briefingTurnLabel)
-    : null;
   const openingActive = openingPhase !== 'done';
 
   return (
@@ -431,9 +418,6 @@ export default function MissionBriefing() {
       </React.Suspense>
       </div>
       </div>
-      {openingCaption && (
-        <p className="absolute inset-x-0 bottom-0 z-10 bg-white/85 px-4 py-3 text-center text-body text-ink-1 backdrop-blur" aria-live="polite">{openingCaption}</p>
-      )}
       {openingActive && (
         <button type="button" onClick={skipOpening} className="absolute right-4 top-4 z-30 rounded-control border border-black/10 bg-white/85 px-2.5 py-1 text-caption font-semibold text-ink-1">
           Skip intro

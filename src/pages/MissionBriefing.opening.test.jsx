@@ -206,7 +206,7 @@ function stubMatchMedia(matches) {
   });
 }
 
-/** The SOC card's opening caption (aria-live) — the phase readout. */
+/** Aria-live readout (connecting transition only; no captions). */
 function captionOf(root) {
   const nodes = root.findAllByProps({ 'aria-live': 'polite' });
   if (!nodes.length) return null;
@@ -368,7 +368,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     const root = renderer.root;
 
     // The mission loaded and the opening started.
-    expect(captionOf(root)).toBe('Opening the SOC…');
+    expect(captionOf(root)).toBeNull(); // no captions — voices only (2026-12-17)
     expect(skipVisible(root)).toBe(true);
     expect(lastPath).toBe('/missions/op-broken-shield');
 
@@ -564,7 +564,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
 
     // The opening started — not skipped (the old code set the phase to
     // 'done' before the first frame, so the caption was null).
-    expect(captionOf(root)).toBe('Opening the SOC…');
+    expect(captionOf(root)).toBeNull(); // no captions — voices only (2026-12-17)
     expect(skipVisible(root)).toBe(true);
 
     // Cinematic open (1.8 s) -> briefing turn 1 speaks.
@@ -618,7 +618,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     });
     await flush();
     const root = renderer.root;
-    expect(captionOf(root)).toBe('Opening the SOC…');
+    expect(captionOf(root)).toBeNull(); // no captions — voices only (2026-12-17)
     // Cinematic open (1.8 s) -> briefing turn 1 starts and stalls: the
     // mock flips loading -> playing at 0.3 s, then never ends.
     await advance(2000);
