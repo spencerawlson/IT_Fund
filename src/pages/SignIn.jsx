@@ -12,6 +12,7 @@ import { useIapProducts, purchaseIap, restoreIap, showManageSubscriptions, isIap
 import LabUsageMeter from '@/components/LabUsageMeter';
 import { getAttributionTag } from '@/lib/attribution';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
@@ -25,6 +26,7 @@ const ANNUAL_FALLBACK = { display: '$250', interval: 'year', amount: '250.00', c
 // Exported for tests: the mounted interaction tests render this section
 // directly (the page itself adds AuthProvider/ThemeProvider/router).
 export function SubscriptionSection() {
+  const { t, locale } = useLanguage();
   const { subscribed, status, provider, currentPeriodEnd, loading, refresh } = useSubscription();
   // Phase 0 lab-hours meter: renders only when metered (subscribers); a
   // failed fetch shows "Lab usage unavailable" and never blocks the page.
@@ -115,19 +117,19 @@ export function SubscriptionSection() {
   const periodNote = plan === 'annual'
     ? (onIap
       ? (iap.available && iapYearlySaving > 0
-        ? `About $${iapAnnualMonthlyEquivalent} a month — save $${iapYearlySaving.toFixed(0)} a year vs paying monthly.`
+        ? t('pricing.annualPerLine', { eq: iapAnnualMonthlyEquivalent, saving: iapYearlySaving.toFixed(0) })
         : !iap.available && !iap.loading
-          ? 'Subscriptions are being set up in the App Store — check back soon.'
+          ? t('pricing.iapSetup')
           : null)
       : (annual.configured
-        ? `About $${annualMonthlyEquivalent} a month — save $${yearlySaving.toFixed(0)} a year vs paying monthly.`
-        : `The ${annual.display}/yr price is being set up — monthly is available now.`))
+        ? t('pricing.annualPerLine', { eq: annualMonthlyEquivalent, saving: yearlySaving.toFixed(0) })
+        : t('auth.annualSetup', { price: annual.display })))
     : (onIap
       ? (!iap.available && !iap.loading
-        ? 'Subscriptions are being set up in the App Store — check back soon.'
+        ? t('pricing.iapSetup')
         : null)
       : (!annual.configured
-        ? `The ${annual.display}/yr price is being set up — monthly is available now.`
+        ? t('auth.annualSetup', { price: annual.display })
         : null));
 
   const manage = async () => {
@@ -142,14 +144,14 @@ export function SubscriptionSection() {
         if (onIap) {
           await showManageSubscriptions();
         } else {
-          setNotice('Your subscription was bought through the App Store — manage or cancel it in iOS Settings (your name → Subscriptions).');
+          setNotice(t('auth.appleManageNotice'));
         }
         setBusy(false);
         return;
       }
       const res = await fetch(`${API_BASE}/billing/portal`, { method: 'POST', credentials: 'include' });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.detail || 'Could not open the billing portal.');
+      if (!res.ok) throw new Error(data.detail || t('auth.portalFailed'));
       window.location.href = data.portal_url;
     } catch (e) {
       setError(e.message);
@@ -169,10 +171,10 @@ export function SubscriptionSection() {
       const statuses = await restoreIap();
       await refresh();
       setNotice(statuses && statuses.length > 0
-        ? 'Purchases restored — your subscription is active.'
-        : 'No purchases to restore on this Apple ID.');
+        ? t('auth.restored')
+        : t('auth.nothingToRestore'));
     } catch (e) {
-      setError(e.message || 'Could not restore purchases. Please try again.');
+      setError(e.message || t('auth.restoreFailed'));
     } finally {
       setBusy(false);
     }
@@ -194,7 +196,7 @@ export function SubscriptionSection() {
           return;
         }
         if (result.state === 'pending') {
-          setNotice('Waiting for approval — the purchase will complete once it is approved (check the App Store).');
+          setNotice(t('pricing.waitingApproval'));
           setBusy(false);
           return;
         }
@@ -213,7 +215,7 @@ export function SubscriptionSection() {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.detail || data.message || 'Checkout failed. Please try again.');
+      if (!res.ok) throw new Error(data.detail || data.message || t('pricing.checkoutFailed'));
       window.location.href = data.checkout_url;
     } catch (e) {
       setError(e.message);
@@ -224,23 +226,23 @@ export function SubscriptionSection() {
   if (loading) {
     return (
       <Card level={2} padding="lg" className="mt-4">
-        <p className="text-small text-ink-2">Loading subscription…</p>
+        <p className="text-small text-ink-2">{t('auth.loadingSubscription')}</p>
       </Card>
     );
   }
 
-  const renewal = currentPeriodEnd ? new Date(currentPeriodEnd).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : null;
+  const renewal = currentPeriodEnd ? new Date(currentPeriodEnd).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' }) : null;
 
   return (
     <Card level={2} padding="lg" className="mt-4">
       <p className="flex items-center gap-2 text-heading font-semibold text-ink-1">
-        <CreditCard size={18} aria-hidden="true" /> Subscription
+        <CreditCard size={18} aria-hidden="true" /> {t('auth.subscription')}
       </p>
       {subscribed ? (
         <>
           <p className="mt-3 text-body text-ink-1">
-            <span className="font-semibold text-success">Premium active</span>
-            {renewal && <span className="text-ink-2"> — renews {renewal}</span>}
+            <span className="font-semibold text-success">{t('auth.premiumActive')}</span>
+            {renewal && <span className="text-ink-2">{t('auth.renews', { date: renewal })}</span>}
           </p>
           <div className="mt-3">
             <LabUsageMeter usage={labUsage} />
@@ -248,39 +250,37 @@ export function SubscriptionSection() {
           <div className="mt-4 flex flex-wrap gap-3">
             <Button variant="secondary" onClick={manage} disabled={busy}>
               {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
-              Manage subscription
+              {t('auth.manageSubscription')}
             </Button>
             {onIap && (
               <Button variant="secondary" onClick={restore} disabled={busy}>
                 {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
-                Restore purchases
+                {t('auth.restorePurchases')}
               </Button>
             )}
-            <Button variant="ghost" size="sm" onClick={refresh}>Refresh status</Button>
+            <Button variant="ghost" size="sm" onClick={refresh}>{t('auth.refreshStatus')}</Button>
           </div>
           {error && <p className="mt-3 text-small text-danger">{error}</p>}
           {notice && <p className="mt-3 text-small text-ink-2">{notice}</p>}
           <p className="mt-3 text-small text-ink-3">
             {provider === 'apple'
-              ? 'Manage or cancel anytime in iOS Settings (your name → Subscriptions).'
+              ? t('auth.manageApple')
               : provider === 'manual'
-                ? 'Your access was granted by the administrator — there is nothing to manage here.'
-                : 'Update payment method or cancel anytime from the Stripe portal.'}
+                ? t('auth.manageManual')
+                : t('auth.manageStripe')}
           </p>
         </>
       ) : (
         <>
           <p className="mt-3 text-body text-ink-2">
-            You&apos;re on the <span className="font-semibold text-ink-1">free tier</span>
-            {status !== 'none' && status !== 'anonymous' && ` (status: ${status})`}.
-            Premium unlocks every track, all labs, and the exam simulators.
+            {t('auth.freeTierA')}<span className="font-semibold text-ink-1">{t('auth.freeTier')}</span>{status !== 'none' && status !== 'anonymous' && t('auth.freeTierStatus', { status })}{t('auth.freeTierB')}
           </p>
           {/* Billing period: same monthly/annual choice as /pricing, with the
               live prices. Annual stays disabled until its price is
               configured, so an unconfigured annual plan can never break
               checkout. */}
           <div className="mt-4">
-            <div role="radiogroup" aria-label="Billing period" className="inline-flex rounded-xl border border-black/10 bg-slate-100 p-1">
+            <div role="radiogroup" aria-label={t('auth.billingPeriod')} className="inline-flex rounded-xl border border-black/10 bg-slate-100 p-1">
               <button
                 type="button"
                 role="radio"
@@ -290,7 +290,7 @@ export function SubscriptionSection() {
                 disabled={busy}
                 className={`rounded-lg px-3 py-1.5 text-caption font-semibold transition ${plan === 'monthly' ? 'bg-white text-ink-1 shadow-sm ring-1 ring-black/10' : 'text-ink-2 hover:text-ink-1'}`}
               >
-                Monthly — {displayMonthly.display}/mo
+                {t('auth.monthlyPrice', { price: displayMonthly.display })}
               </button>
               <button
                 type="button"
@@ -301,7 +301,7 @@ export function SubscriptionSection() {
                 disabled={busy || (onIap ? !iap.available : !annual.configured)}
                 className={`rounded-lg px-3 py-1.5 text-caption font-semibold transition ${plan === 'annual' ? 'bg-white text-ink-1 shadow-sm ring-1 ring-black/10' : 'text-ink-2 hover:text-ink-1'} disabled:cursor-not-allowed disabled:opacity-50`}
               >
-                Annual — {displayAnnual.display}/yr
+                {t('auth.annualPrice', { price: displayAnnual.display })}
               </button>
             </div>
             <p className="mt-2 text-small text-ink-2">
@@ -311,21 +311,21 @@ export function SubscriptionSection() {
           <div className="mt-4">
             <Button onClick={() => subscribe(plan)} disabled={busy || (plan === 'annual' && (onIap ? !iap.available : !annual.configured)) || (onIap && !iap.available)}>
               {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
-              {busy ? (onIap ? 'Waiting for the App Store…' : 'Starting checkout…') : (onIap ? `Subscribe with Apple — ${plan === 'annual' ? `${displayAnnual.display}/yr` : `${displayMonthly.display}/mo`}` : `Subscribe — ${plan === 'annual' ? `${annual.display}/yr` : `${monthly.display}/mo`}`)}
+              {busy ? (onIap ? t('pricing.waitingAppStore') : t('pricing.startingCheckout')) : (onIap ? t('auth.subscribeApplePrice', { price: plan === 'annual' ? `${displayAnnual.display}/yr` : `${displayMonthly.display}/mo` }) : t('auth.subscribePrice', { price: plan === 'annual' ? `${annual.display}/yr` : `${monthly.display}/mo` }))}
             </Button>
           </div>
           {onIap && (
             <div className="mt-3">
               <Button variant="secondary" onClick={restore} disabled={busy}>
                 {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
-                Restore purchases
+                {t('auth.restorePurchases')}
               </Button>
             </div>
           )}
           {error && <p className="mt-3 text-small text-danger">{error}</p>}
           {notice && <p className="mt-3 text-small text-ink-2">{notice}</p>}
           {onIap && !iap.available && !iap.loading && (
-            <p className="mt-3 text-small text-ink-2">Subscriptions are being set up in the App Store — check back soon.</p>
+            <p className="mt-3 text-small text-ink-2">{t('pricing.iapSetup')}</p>
           )}
         </>
       )}
@@ -336,6 +336,7 @@ export function SubscriptionSection() {
 // Sign-in is optional: it only adds cross-device sync. Anonymous learners keep working with progress
 // saved in this browser. When signed in, this page is the account view (profile + sign out).
 export default function SignIn() {
+  const { t } = useLanguage();
   useDocumentTitle('Sign in · Road to CISSP');
   const { isAuthenticated, isLoadingAuth, user, signInWith, signOut } = useAuth();
   const [params] = useSearchParams();
@@ -366,13 +367,13 @@ export default function SignIn() {
   const showProvider = (p) => providers === null || providers.includes(p);
 
   if (isLoadingAuth) {
-    return <PageContainer><p className="text-ink-2">Loading…</p></PageContainer>;
+    return <PageContainer><p className="text-ink-2">{t('common.loading')}</p></PageContainer>;
   }
 
   if (isAuthenticated) {
     return (
       <PageContainer>
-        <PageHeader title="Your account" description="Your progress syncs to your account across devices." />
+        <PageHeader title={t('auth.yourAccount')} description={t('auth.accountText')} />
         <Card level={2} padding="lg">
           <div className="flex items-center gap-4">
             {user.avatar_url ? (
@@ -381,14 +382,14 @@ export default function SignIn() {
               <IconTile icon={LogIn} />
             )}
             <div className="min-w-0">
-              <p className="text-heading text-ink-1">{user.display_name || 'Signed in'}</p>
+              <p className="text-heading text-ink-1">{user.display_name || t('auth.signedIn')}</p>
               <p className="mt-0.5 text-small text-ink-2">
-                Signed in with {user.providers?.join(' and ') || 'OAuth'}
+                {t('auth.signedInWith', { providers: user.providers?.join(t('auth.and')) || 'OAuth' })}
               </p>
             </div>
           </div>
           <p className="mt-5 flex items-center gap-2 text-small text-success">
-            <RefreshCw size={15} aria-hidden="true" /> Progress synced
+            <RefreshCw size={15} aria-hidden="true" /> {t('auth.progressSynced')}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             {/* Link another provider: one button per configured provider the
@@ -401,7 +402,7 @@ export default function SignIn() {
                 const label = p === 'apple' ? 'Apple' : p === 'google' ? 'Google' : 'GitHub';
                 return (
                   <Button key={p} variant="secondary" icon={LogIn} onClick={() => signInWith(p)}>
-                    {`Link ${label}`}
+                    {t('auth.linkProvider', { name: label })}
                   </Button>
                 );
               })}
@@ -410,15 +411,15 @@ export default function SignIn() {
                 type="button"
                 className="rounded-lg border border-black/10 px-3 py-2 text-small text-ink-1 hover:bg-black/5"
                 onClick={() => {
-                  if (window.confirm('Import older progress from this device into your account? Continue only if the progress is yours.')) {
+                  if (window.confirm(t('auth.importConfirm'))) {
                     importLegacyProgress(user.id);
                   }
                 }}
               >
-                Import older progress
+                {t('auth.importProgress')}
               </button>
             )}
-            <Button variant="ghost" icon={LogOut} onClick={signOut}>Sign out</Button>
+            <Button variant="ghost" icon={LogOut} onClick={signOut}>{t('auth.signOut')}</Button>
           </div>
         </Card>
         <SubscriptionSection />
@@ -436,26 +437,26 @@ export default function SignIn() {
         robots="noindex"
       />
       <PageHeader
-        title="Sign in to sync"
-        description="Sign in to save your progress across devices. It’s optional — everything works without an account, with your progress kept in this browser."
+        title={t('auth.signInTitle')}
+        description={t('auth.signInText')}
       />
       <Card level={2} padding="lg" className="max-w-reading">
         {oauthFailed && (
           <p role="alert" className="mb-4 text-small text-danger">
-            Sign-in didn&apos;t complete. Please try again.
+            {t('auth.oauthFailed')}
           </p>
         )}
         {seatsFull && (
           <p role="alert" className="mb-4 text-small text-danger">
-            All seats are taken — sign-ups are closed.
+            {t('auth.seatsFull')}
           </p>
         )}
         <div className="flex flex-col gap-3">
           {showProvider('google') && (
-            <Button size="lg" icon={LogIn} onClick={() => signInWith('google')}>Continue with Google</Button>
+            <Button size="lg" icon={LogIn} onClick={() => signInWith('google')}>{t('auth.continueGoogle')}</Button>
           )}
           {showProvider('github') && (
-            <Button size="lg" variant="secondary" icon={LogIn} onClick={() => signInWith('github')}>Continue with GitHub</Button>
+            <Button size="lg" variant="secondary" icon={LogIn} onClick={() => signInWith('github')}>{t('auth.continueGithub')}</Button>
           )}
           {showProvider('apple') && (
             // Sign in with Apple (Guideline 4.8, 2026-11-23): black button with
@@ -469,11 +470,11 @@ export default function SignIn() {
               onClick={() => signInWith('apple')}
               className="border-black bg-black text-white shadow-none hover:bg-black/85 dark:border-white dark:bg-white dark:text-black dark:hover:bg-white/85"
             >
-              Sign in with Apple
+              {t('auth.signInApple')}
             </Button>
           )}
           {providers && providers.length === 0 && (
-            <p className="text-small text-ink-2">Account sign-in is being set up — for now, everything works without an account.</p>
+            <p className="text-small text-ink-2">{t('auth.providersSetup')}</p>
           )}
           {import.meta.env.DEV && (
             // `/auth/dev-login` is POST-only on purpose (a GET that creates a session is
@@ -481,19 +482,19 @@ export default function SignIn() {
             // `window.location.href` navigation — that issues a GET and 405s.
             <form method="POST" action={`${API_BASE}/auth/dev-login`}>
               <Button type="submit" size="lg" variant="ghost" className="w-full">
-                Developer sign-in (local only)
+                {t('auth.devSignIn')}
               </Button>
             </form>
           )}
         </div>
         <div className="mt-6 border-t border-black/[0.08] pt-5">
           <p className="flex items-center gap-2 text-small font-semibold text-ink-1">
-            <ShieldCheck size={16} aria-hidden="true" /> What we store
+            <ShieldCheck size={16} aria-hidden="true" /> {t('auth.whatWeStore')}
           </p>
           <ul className="mt-3 space-y-2 text-small text-ink-2">
-            <li className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-success" aria-hidden="true" /> Your name and avatar from the provider, and your learning progress.</li>
-            <li className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-success" aria-hidden="true" /> No password — sign-in is handled by Google, GitHub, or Apple.</li>
-            <li className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-success" aria-hidden="true" /> Sign in with more than one provider and we’ll link them to one account.</li>
+            <li className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-success" aria-hidden="true" /> {t('auth.store.name')}</li>
+            <li className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-success" aria-hidden="true" /> {t('auth.store.noPassword')}</li>
+            <li className="flex gap-2"><Check size={16} className="mt-0.5 shrink-0 text-success" aria-hidden="true" /> {t('auth.store.link')}</li>
           </ul>
         </div>
       </Card>

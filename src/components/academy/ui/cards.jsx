@@ -12,6 +12,7 @@ import {
   moduleStatus, moduleProgress, modulePrerequisites, lessonStatus,
 } from '@/lib/progress/engine';
 import { ProgressBar, StatusBadge, IconTile } from './bits';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /** Maps a path's prerequisite report into <Prerequisites> items. */
 export const pathPrereqItems = (state, path) => {
@@ -48,11 +49,12 @@ const meta = (...parts) => parts.filter(Boolean).join(' · ');
  *  "Read the lesson first" is a quiet text link, not a second large button:
  *  the guided player already mixes the reading with the questions. */
 export function ContinueLearning({ state, next, secondary }) {
+  const { t, tn } = useLanguage();
   if (!next) {
     return (
       <Card variant="flat" padding="lg">
-        <h2 className="text-heading text-ink-1">Every lesson is complete.</h2>
-        <p className="mt-2 text-body text-ink-2">Keep your reviews going, or take a module’s knowledge assessment.</p>
+        <h2 className="text-heading text-ink-1">{t('cards.allComplete')}</h2>
+        <p className="mt-2 text-body text-ink-2">{t('cards.allCompleteText')}</p>
       </Card>
     );
   }
@@ -61,7 +63,7 @@ export function ContinueLearning({ state, next, secondary }) {
   const module = getModule(lesson.moduleKey);
   const total = resume?.plan?.length;
   const started = lessonStatus(state, lesson) === 'in-progress';
-  const label = resume ? `Resume${total ? ` · step ${resume.index + 1} of ${total}` : ''}` : started ? 'Continue lesson' : 'Start lesson';
+  const label = resume ? (total ? t('cards.resumeStep', { i: resume.index + 1, total }) : t('cards.resume')) : started ? t('cards.continueLesson') : t('cards.startLesson');
 
   // AWS-style shell (2026-12-07): the hero is a flat white card — the old
   // lavender hero surface is gone with its tokens. One solid black
@@ -69,25 +71,25 @@ export function ContinueLearning({ state, next, secondary }) {
   return (
     <Card as="section" variant="flat" padding="lg" aria-labelledby="continue-heading">
       <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">
-        {resume ? 'Pick up where you left off' : 'Up next'}
+        {resume ? t('cards.pickUp') : t('cards.upNext')}
       </p>
       <div className="mt-4 flex items-start gap-4">
         <IconTile icon={course.icon} color={course.color} size="lg" />
         <div className="min-w-0">
-          <p className="text-small text-ink-2">{course.title} · Module {module.number}: {module.title}</p>
+          <p className="text-small text-ink-2">{course.title} · {t('common.module', { n: module.number })}: {module.title}</p>
           <h2 id="continue-heading" className="mt-1 text-heading text-ink-1">
-            Lesson {lesson.number}: <RichText text={lesson.title} />
+            {t('common.lesson', { n: lesson.number })}: <RichText text={lesson.title} />
           </h2>
-          <p className="mt-1 text-small text-ink-2">{meta(`${lesson.minutes} min`, `${lesson.deck.cards.length} questions`)}</p>
+          <p className="mt-1 text-small text-ink-2">{meta(t('common.minutes', { n: lesson.minutes }), tn('common.questions', lesson.deck.cards.length))}</p>
         </div>
       </div>
 
       <div className="mt-6">
         <div className="mb-2 flex justify-between gap-4 text-small text-ink-2">
-          <span>{passedIn(state, course.lessons)} of {course.lessons.length} lessons in {course.title}</span>
-          <span className="shrink-0">{formatMinutes(courseMinutesLeft(state, course))} left</span>
+          <span>{t('cards.lessonsInCourse', { done: passedIn(state, course.lessons), total: course.lessons.length, course: course.title })}</span>
+          <span className="shrink-0">{t('cards.timeLeft', { time: formatMinutes(courseMinutesLeft(state, course)) })}</span>
         </div>
-        <ProgressBar value={courseProgress(state, course)} label={`${course.title} progress`} showValue={false} tone="ink" />
+        <ProgressBar value={courseProgress(state, course)} label={t('common.progressOf', { title: course.title })} showValue={false} tone="ink" />
       </div>
 
       <div className="mt-7">
@@ -95,7 +97,7 @@ export function ContinueLearning({ state, next, secondary }) {
       </div>
       <p className="mt-3">
         <Link to={lessonHref(lesson)} className="inline-flex items-center gap-1.5 text-small font-semibold text-ink-2 transition hover:text-ink-1">
-          <BookOpen size={14} aria-hidden="true" /> Read the lesson first
+          <BookOpen size={14} aria-hidden="true" /> {t('cards.readFirst')}
         </Link>
       </p>
     </Card>
@@ -117,6 +119,7 @@ function CardTop({ icon, color, status, title, text, as: Heading = 'h3' }) {
 
 /** `headingAs`: 'h2' when the card sits directly under the page h1 (index pages). */
 export function LearningPathCard({ state, path, headingAs }) {
+  const { t, tn, tOr } = useLanguage();
   const status = pathStatus(state, path);
   const courses = path.courses.map(getCourse).filter(Boolean);
   const missing = pathPrerequisites(state, path).required.filter((r) => !r.met);
@@ -125,12 +128,12 @@ export function LearningPathCard({ state, path, headingAs }) {
     <>
       <CardTop icon={path.icon} color={path.color} status={status} title={path.title} text={path.summary} as={headingAs} />
       <p className="mt-3 text-small text-ink-2">
-        {comingSoon ? meta(path.difficulty, 'Courses in development') : meta(path.difficulty, `${courses.length} ${courses.length === 1 ? 'course' : 'courses'}`, formatMinutes(pathMinutes(path)))}
+        {comingSoon ? meta(tOr(`common.level.${String(path.difficulty).toLowerCase()}`, path.difficulty), t('cards.coursesInDev')) : meta(tOr(`common.level.${String(path.difficulty).toLowerCase()}`, path.difficulty), tn('common.courses', courses.length), formatMinutes(pathMinutes(path)))}
       </p>
-      {!comingSoon && <ProgressBar className="mt-4" value={pathProgress(state, path)} label={`${path.title} progress`} tone="ink" />}
+      {!comingSoon && <ProgressBar className="mt-4" value={pathProgress(state, path)} label={t('common.progressOf', { title: path.title })} tone="ink" />}
       {missing.length > 0 && (
         <p className="mt-3 text-small text-ink-2">
-          Recommended first: {missing.map((m) => m.path.title).join(' and ')}
+          {t('cards.recommendedFirst', { names: missing.map((m) => m.path.title).join(t('cards.and')) })}
         </p>
       )}
     </>
@@ -144,13 +147,14 @@ export function LearningPathCard({ state, path, headingAs }) {
 /** `headingAs`: 'h2' when the card sits directly under the page h1 (index pages).
  *  AWS-style shell (2026-12-07): course cards are the landing's peach role tiles. */
 export function CourseCard({ state, course, headingAs }) {
+  const { t, tn, tOr } = useLanguage();
   return (
     <Card to={courseHref(course)} variant="flat" tone="peach">
       <CardTop icon={course.icon} color={course.color} status={courseStatus(state, course)} title={course.title} text={course.description} as={headingAs} />
       <p className="mt-3 text-small text-ink-2">
-        {meta(course.difficulty, `${course.modules.length} modules`, `${course.lessons.length} lessons`, formatMinutes(course.minutes))}
+        {meta(tOr(`common.level.${String(course.difficulty).toLowerCase()}`, course.difficulty), tn('common.modules', course.modules.length), tn('common.lessons', course.lessons.length), formatMinutes(course.minutes))}
       </p>
-      <ProgressBar className="mt-4" value={courseProgress(state, course)} label={`${course.title} progress`} tone="ink" />
+      <ProgressBar className="mt-4" value={courseProgress(state, course)} label={t('common.progressOf', { title: course.title })} tone="ink" />
     </Card>
   );
 }
@@ -182,6 +186,7 @@ export function LessonList({ state, module }) {
  * the order is the recommended one, not a sequence of gates.
  */
 export function ModuleList({ state, course }) {
+  const { t, tn, tOr } = useLanguage();
   return (
     <ol className="space-y-4">
       {course.modules.map((module) => (
@@ -189,15 +194,15 @@ export function ModuleList({ state, course }) {
           <Card variant="flat" padding="md">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Module {module.number} · {module.level}</p>
+                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{t('common.module', { n: module.number })} · {tOr(`common.level.${String(module.level).toLowerCase()}`, module.level)}</p>
                 <h3 className="mt-1 text-heading text-ink-1">
                   <Link to={moduleHref(module)} className="hover:underline hover:decoration-black/30 hover:underline-offset-4">{module.title}</Link>
                 </h3>
-                <p className="mt-1 text-small text-ink-2">{meta(module.summary, `${module.lessons.length} lessons`, formatMinutes(module.minutes))}</p>
+                <p className="mt-1 text-small text-ink-2">{meta(module.summary, tn('common.lessons', module.lessons.length), formatMinutes(module.minutes))}</p>
               </div>
               <StatusBadge status={moduleStatus(state, module)} />
             </div>
-            <ProgressBar className="mt-4" value={moduleProgress(state, module)} label={`Module ${module.number} progress`} tone="ink" />
+            <ProgressBar className="mt-4" value={moduleProgress(state, module)} label={t('catalog.moduleProgress', { n: module.number })} tone="ink" />
             <div className="-mx-2 mt-4">
               <LessonList state={state} module={module} />
             </div>

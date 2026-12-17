@@ -3,6 +3,7 @@ import { Moon, Sun } from 'lucide-react';
 import { THEME_DARK } from '@/lib/theme';
 import { useTheme } from '@/components/ThemeProvider';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /**
  * The theme switch. One button, icon-only (Sun in dark, Moon in light),
@@ -12,15 +13,16 @@ import { cn } from '@/lib/utils';
  * from every screen.
  */
 export default function ThemeToggle({ className = '' }) {
+  const { t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === THEME_DARK;
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-label={isDark ? t('common.theme.toLight') : t('common.theme.toDark')}
       aria-pressed={isDark}
-      title={isDark ? 'Light theme' : 'Dark theme'}
+      title={isDark ? t('common.theme.light') : t('common.theme.dark')}
       className={cn('flex h-11 w-11 items-center justify-center rounded-control text-ink-1 transition-colors hover:bg-black/5', className)}
     >
       {isDark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}

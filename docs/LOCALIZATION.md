@@ -1,9 +1,9 @@
-# Localization — FR / ES (phase 1, 2026-12-17)
+# Localization — FR / ES (phases 1 + 2A, 2026-12-17)
 
 Spencer's call: French and Spanish markets, including the spoken SOC
 introduction and conclusion — speech is translated, not just text.
 
-## Phase 1 (this PR)
+## Phase 1
 
 - `src/i18n/locales.js` — message catalogue (EN/FR/ES), English fallback.
 - `src/i18n/LanguageContext.jsx` — `LanguageProvider`, `useLanguage()`,
@@ -25,7 +25,33 @@ introduction and conclusion — speech is translated, not just text.
   (`objectives`, `progress`, `hint`, `check`) stay English — they are
   typed commands, and the spoken script says so.
 
-## Phase 2 — lessons (planned, not in this PR)
+## Phase 2A — remaining core UI (2026-12-17)
+
+- Catalogue grew from 31 to 605 keys, all three locales complete (the
+  `locales.test.js` completeness suite pins: same keys, no empty FR/ES,
+  placeholder parity, every key referenced in `src` exists, FR/ES are
+  not copies of English beyond brand/short strings).
+- Translated surfaces: landing/home marketing + footer (incl. the shared
+  `SiteFooter` on the public pages), academy dashboard + first-run
+  landing, academy catalogue (courses/paths/modules, search, progress,
+  prerequisites, status/difficulty badges), concept library, lesson-view
+  chrome (sections, practice card, paywall prompt, Read/Slides switch,
+  copy-code), labs list (terminal console banner/help/lists/errors,
+  Visual Lab gallery filters/categories, lab-hours meter), pricing,
+  auth + account settings (subscription, delete account), cookie consent.
+- `useLanguage()` also exposes `tn(base, n)` (count strings,
+  `<base>.one`/`.other`; French treats 0 and 1 as singular),
+  `tOr(key, fallback)` for catalogue-data values (difficulty/level) and
+  `locale` for Intl number/date formatting (`fr-FR` / `es` / `en-CA`).
+- The EN|FR|ES switcher also appears on the landing and pricing headers
+  and the labs launcher, so a first-time visitor can switch before
+  entering the app shell.
+- Still English by design until the content phase: lesson bodies,
+  course/module/lesson titles and summaries, lab titles/descriptions,
+  Visual Lab subject titles/blurbs, SEO titles/descriptions, brand and
+  certification names, and typed terminal commands.
+
+## Phase 2 — lessons (planned)
 
 1. Lesson bodies: translate track by track, Security+ first (the wedge),
    then CISSP. Content pipeline: authoring sources in
@@ -37,8 +63,8 @@ introduction and conclusion — speech is translated, not just text.
    picks by UI language.
 3. Flashcards/exams: same content-API route; keep card UUIDs shared
    across languages so progress carries over.
-4. Marketing/landing + SEO: `/fr` and `/es` prerendered routes with
-   hreflang once landing copy is translated; pricing in CAD stays.
+4. SEO: `/fr` and `/es` prerendered routes with hreflang (landing
+   copy is translated as of phase 2A); pricing in CAD stays.
 5. Ask Cypher dynamic voice: pass language to the backend voice route.
 6. Native-speaker QA pass for ES before marketing spend; FR is France French (fr-FR) in text and voice;
    reviewed by Spencer (fluent).

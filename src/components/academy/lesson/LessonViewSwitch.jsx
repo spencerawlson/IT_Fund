@@ -12,11 +12,12 @@
 
 import React, { useCallback, useState } from 'react';
 import { BookOpen, Presentation } from 'lucide-react';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 export const LESSON_VIEW_KEY = 'itfund-lesson-view';
 export const LESSON_VIEWS = [
-  { id: 'read', label: 'Read', hint: 'Full lesson text', icon: BookOpen },
-  { id: 'slides', label: 'Slides', hint: 'Visual summary', icon: Presentation },
+  { id: 'read', labelKey: 'lesson.view.read', hintKey: 'lesson.view.readHint', icon: BookOpen },
+  { id: 'slides', labelKey: 'lesson.view.slides', hintKey: 'lesson.view.slidesHint', icon: Presentation },
 ];
 const VALID = new Set(LESSON_VIEWS.map((v) => v.id));
 
@@ -46,6 +47,7 @@ export function useLessonView() {
 }
 
 export default function LessonViewSwitch({ view, onChange }) {
+  const { t } = useLanguage();
   // Radio-group keyboard pattern: arrows move (and select) between views.
   const onKeyDown = (event) => {
     const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
@@ -59,7 +61,7 @@ export default function LessonViewSwitch({ view, onChange }) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <p id="lesson-view-label" className="text-small font-semibold text-ink-2">
-        How do you want to learn this?
+        {t('lesson.viewQuestion')}
       </p>
       <div
         role="radiogroup"
@@ -67,7 +69,7 @@ export default function LessonViewSwitch({ view, onChange }) {
         onKeyDown={onKeyDown}
         className="inline-flex rounded-control border border-violet-700/15 bg-white/70 p-1"
       >
-        {LESSON_VIEWS.map(({ id, label, hint, icon: Icon }) => {
+        {LESSON_VIEWS.map(({ id, labelKey, hintKey, icon: Icon }) => {
           const on = view === id;
           return (
             <button
@@ -77,14 +79,14 @@ export default function LessonViewSwitch({ view, onChange }) {
               data-view={id}
               aria-checked={on}
               tabIndex={on ? 0 : -1}
-              title={hint}
+              title={t(hintKey)}
               onClick={() => onChange(id)}
               className={`inline-flex min-h-10 items-center gap-2 rounded-[10px] px-4 text-small font-semibold transition ${
                 on ? 'bg-action-surface text-action-surface-ink shadow-sm' : 'text-ink-2 hover:bg-violet-50 hover:text-ink-1'
               }`}
             >
               <Icon size={16} aria-hidden="true" />
-              {label}
+              {t(labelKey)}
             </button>
           );
         })}

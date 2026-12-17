@@ -9,12 +9,14 @@ import { useAcademy } from '@/lib/academy';
 import { pathProgress, pathStatus } from '@/lib/progress/engine';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import Seo, { breadcrumbLd } from '@/components/Seo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Paths you're on come first, then untouched ones, then finished ones. Paths without courses yet
 // are not listed.
 const ORDER = { 'in-progress': 0, 'not-started': 1, completed: 2 };
 
 export function PathsIndex() {
+  const { t } = useLanguage();
   useDocumentTitle('Career Paths · Road to CISSP');
   const state = useAcademy();
   const paths = PATHS.filter((p) => pathStatus(state, p) !== 'coming-soon').sort(
@@ -29,9 +31,9 @@ export function PathsIndex() {
         path="/academy/paths"
       />
       <PageHeader
-        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Career paths' }]}
-        title="Career paths"
-        description="Each path is a set of courses toward a role. Every path is open from the start; its prerequisites tell you which background makes it easier."
+                breadcrumbs={[{ label: t('nav.home'), to: '/' }, { label: t('catalog.careerPaths') }]}
+        title={t('catalog.careerPaths')}
+        description={t('catalog.pathsText')}
       />
       <div className="grid gap-4 md:grid-cols-2">
         {paths.map((path) => (
@@ -41,7 +43,7 @@ export function PathsIndex() {
       {upcoming.length > 0 && (
         <p className="mt-8 flex items-start gap-2 text-small text-ink-2">
           <Clock size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
-          In development: {upcoming.map((p) => p.title).join(', ')}.
+          {t('catalog.inDevelopment', { names: upcoming.map((p) => p.title).join(', ') })}
         </p>
       )}
     </PageContainer>
@@ -49,6 +51,7 @@ export function PathsIndex() {
 }
 
 export function PathDetail() {
+  const { t, tn, tOr } = useLanguage();
   const { slug } = useParams();
   const state = useAcademy();
   const path = getPath(slug);
@@ -64,7 +67,7 @@ export function PathDetail() {
           path={`/academy/paths/${slug}`}
           robots="noindex"
         />
-        <EmptyState icon={SearchX} title="Path not found" text="It may have been renamed." to="/academy/paths" action="See all career paths" buttonVariant="plain" />
+        <EmptyState icon={SearchX} title={t('catalog.pathNotFound')} text={t('catalog.renamed')} to="/academy/paths" action={t('catalog.seeAllPaths')} buttonVariant="plain" />
       </PageContainer>
     );
   }
@@ -72,7 +75,7 @@ export function PathDetail() {
   const status = pathStatus(state, path);
   const prereqs = pathPrereqItems(state, path);
   const someUnmet = ['required', 'recommended'].some((kind) => prereqs[kind].some((p) => !p.met));
-  const crumbs = [{ label: 'Home', to: '/' }, { label: 'Career paths', to: '/academy/paths' }, { label: path.title }];
+  const crumbs = [{ label: t('nav.home'), to: '/' }, { label: t('catalog.careerPaths'), to: '/academy/paths' }, { label: path.title }];
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [breadcrumbLd(crumbs.map((c) => ({ name: c.label, ...(c.to ? { path: c.to } : {}) })))],
@@ -87,8 +90,8 @@ export function PathDetail() {
           path={`/academy/paths/${slug}`}
           jsonLd={breadcrumbJsonLd}
         />
-        <PageHeader breadcrumbs={crumbs} eyebrow={`${path.difficulty} path`} title={path.title} description={path.summary} />
-        <EmptyState icon={Clock} title="Courses coming soon" text="This path’s courses are in development." to="/academy/paths" action="See the other paths" buttonVariant="plain" />
+        <PageHeader breadcrumbs={crumbs} eyebrow={t('catalog.difficultyPath', { level: tOr(`common.level.${String(path.difficulty).toLowerCase()}`, path.difficulty) })} title={path.title} description={path.summary} />
+        <EmptyState icon={Clock} title={t('catalog.coursesComingSoon')} text={t('catalog.pathInDev')} to="/academy/paths" action={t('catalog.seeOtherPaths')} buttonVariant="plain" />
       </PageContainer>
     );
   }
@@ -101,7 +104,7 @@ export function PathDetail() {
         path={`/academy/paths/${slug}`}
         jsonLd={breadcrumbJsonLd}
       />
-      <PageHeader breadcrumbs={crumbs} eyebrow={`${path.difficulty} path`} title={path.title} description={path.summary} />
+      <PageHeader breadcrumbs={crumbs} eyebrow={t('catalog.difficultyPath', { level: tOr(`common.level.${String(path.difficulty).toLowerCase()}`, path.difficulty) })} title={path.title} description={path.summary} />
 
       <Card variant="flat">
         <div className="flex items-start justify-between gap-3">
@@ -109,13 +112,13 @@ export function PathDetail() {
           <StatusBadge status={status} />
         </div>
         <p className="mt-4 text-small text-ink-2">
-          {courses.length} {courses.length === 1 ? 'course' : 'courses'} · {formatMinutes(pathMinutes(path))}
+          {tn('common.courses', courses.length)} · {formatMinutes(pathMinutes(path))}
         </p>
-        <ProgressBar className="mt-2" value={pathProgress(state, path)} label={`${path.title} progress`} tone="ink" />
+        <ProgressBar className="mt-2" value={pathProgress(state, path)} label={t('common.progressOf', { title: path.title })} tone="ink" />
       </Card>
 
       <section aria-labelledby="path-courses" className="mt-12">
-        <SectionHeader id="path-courses" title="Courses, in order" />
+        <SectionHeader id="path-courses" title={t('catalog.coursesInOrder')} />
         <div className="grid gap-4 md:grid-cols-2">
           {courses.map((course) => (
             <CourseCard key={course.slug} state={state} course={course} />
@@ -124,11 +127,11 @@ export function PathDetail() {
       </section>
 
       <section aria-labelledby="path-prereqs" className="mt-12">
-        <SectionHeader id="path-prereqs" title="Before you start" />
+        <SectionHeader id="path-prereqs" title={t('common.beforeYouStart')} />
         <Prerequisites items={prereqs} />
         {someUnmet && (
           <p className="mt-4 max-w-reading text-body text-ink-2">
-            None of this is locked. These are the paths that make this one easier — start here whenever you want.
+            {t('catalog.noneLocked')}
           </p>
         )}
       </section>

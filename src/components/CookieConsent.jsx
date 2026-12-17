@@ -8,6 +8,7 @@ import {
 } from '@/lib/consent';
 import { loadAnalytics } from '@/lib/analytics';
 import { isNative } from '@/lib/native';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Cookie consent banner + preference control (R-04), modelled on Farelune's
 // consent-gated pattern: no non-essential tracker loads before the visitor
@@ -30,6 +31,7 @@ import { isNative } from '@/lib/native';
 // rejected Nov 23, 2026 for exactly that prompt). The consent gate is a
 // website concern; in-app there is nothing to consent to.
 export default function CookieConsent() {
+  const { t } = useLanguage();
   const [consent, setConsent] = useState(null);
   const [reopened, setReopened] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
@@ -94,15 +96,12 @@ export default function CookieConsent() {
       className="cookie-consent-banner pointer-events-auto fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-2xl touch-manipulation rounded-card glass-2 p-5 shadow-lg sm:inset-x-6 sm:bottom-6"
     >
       <h2 id="cookie-consent-title" className="text-body font-semibold text-ink-1">
-        Cookies &amp; analytics
+        {t('cookie.title')}
       </h2>
       <p className="mt-2 text-small leading-relaxed text-ink-2">
-        We count visits with Plausible Analytics and Ventoryn Analytics — both
-        cookieless, neither tracks you across sites. Nothing loads until you
-        choose: accept and we count your visit, decline and we measure
-        nothing. Read more in our{' '}
+        {t('cookie.textA')}
         <a href="/privacy" className="font-semibold text-ink-1 underline">
-          Privacy Policy
+          {t('cookie.privacyPolicy')}
         </a>
         .
       </p>
@@ -116,21 +115,21 @@ export default function CookieConsent() {
               className="mt-0.5 h-4 w-4 shrink-0 accent-violet-700"
             />
             <span>
-              <span className="font-semibold text-ink-1">Anonymous analytics</span>
-              {' — '}Plausible + Ventoryn visit counts, no cookies, no personal data.
+              <span className="font-semibold text-ink-1">{t('cookie.anon')}</span>
+              {t('cookie.anonText')}
             </span>
           </label>
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" data-consent-action="save" onClick={savePreferences}>Save preferences</Button>
-            <Button size="sm" variant="ghost" data-consent-action="back" onClick={() => setShowPreferences(false)}>Back</Button>
+            <Button size="sm" data-consent-action="save" onClick={savePreferences}>{t('cookie.save')}</Button>
+            <Button size="sm" variant="ghost" data-consent-action="back" onClick={() => setShowPreferences(false)}>{t('common.back')}</Button>
           </div>
         </div>
       ) : (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <Button size="sm" data-consent-action="accept" onClick={() => choose(true)}>Accept analytics</Button>
-          <Button size="sm" variant="secondary" data-consent-action="decline" onClick={() => choose(false)}>Decline</Button>
+          <Button size="sm" data-consent-action="accept" onClick={() => choose(true)}>{t('cookie.accept')}</Button>
+          <Button size="sm" variant="secondary" data-consent-action="decline" onClick={() => choose(false)}>{t('cookie.decline')}</Button>
           <Button size="sm" variant="ghost" data-consent-action="manage" onClick={() => setShowPreferences(true)}>
-            Manage preferences
+            {t('cookie.manage')}
           </Button>
         </div>
       )}

@@ -1,8 +1,15 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { LANGUAGES, detectLanguage, translate } from './locales';
+import { LANGUAGES, detectLanguage, numberLocale, translate, translateCount, translateOr } from './locales';
 
 const STORAGE_KEY = 'r2c-lang';
-const LanguageContext = createContext({ lang: 'en', setLang: () => {}, t: (k, v) => translate('en', k, v) });
+const LanguageContext = createContext({
+  lang: 'en',
+  setLang: () => {},
+  t: (k, v) => translate('en', k, v),
+  tOr: (k, fallback, v) => translateOr('en', k, fallback, v),
+  tn: (base, n, v) => translateCount('en', base, n, v),
+  locale: numberLocale('en'),
+});
 
 function initialLanguage() {
   try {
@@ -22,7 +29,14 @@ export function LanguageProvider({ children, initialLang }) {
     try { document.documentElement.lang = LANGUAGES.find((l) => l.code === lang)?.htmlLang || lang; } catch { /* SSR */ }
   }, [lang]);
   const value = useMemo(() => ({
-    lang, setLang, t: (key, vars) => translate(lang, key, vars),
+    lang,
+    setLang,
+    t: (key, vars) => translate(lang, key, vars),
+    // tOr: catalogue-data values (difficulty, level) with a raw fallback.
+    tOr: (key, fallback, vars) => translateOr(lang, key, fallback, vars),
+    // tn: count-aware strings ('<base>.one' / '<base>.other').
+    tn: (base, n, vars) => translateCount(lang, base, n, vars),
+    locale: numberLocale(lang),
   }), [lang, setLang]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
