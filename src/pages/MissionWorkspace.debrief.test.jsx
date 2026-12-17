@@ -168,7 +168,7 @@ vi.mock('@/api/voice', async () => {
     };
   }
   return { useCypherVoice, unlockVoiceAudio: () => {},
-  hasVoiceGesture: () => false, isVoiceAudioUnlocked: () => false, fetchVoiceStatus: async () => ({ characters: {} }), __clearVoiceCache: () => {} };
+  hasVoiceGesture: () => false, subscribeVoiceUnlock: () => () => {}, isVoiceAudioUnlocked: () => false, fetchVoiceStatus: async () => ({ characters: {} }), __clearVoiceCache: () => {} };
 });
 
 vi.mock('@/api/analytics', () => ({ logCypherEvent: vi.fn() }));

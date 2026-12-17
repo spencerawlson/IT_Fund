@@ -80,6 +80,7 @@ vi.mock('@/api/labs', () => ({
 vi.mock('@/api/voice', () => ({
   unlockVoiceAudio: () => {},
   hasVoiceGesture: () => false,
+  subscribeVoiceUnlock: () => () => {},
   isVoiceAudioUnlocked: () => false,
   useCypherVoice: () => ({
     play: vi.fn(async () => {}),
