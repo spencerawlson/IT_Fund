@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { MESSAGES } from '@/i18n/locales';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const readSrc = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -52,8 +53,8 @@ describe('PracticeExam simulator labelling (audit F-03)', () => {
 
   it('labels the 70% rule as the simulator’s own, not the real exam’s', () => {
     expect(faqs).toContain('passes this simulator');
-    expect(src).toContain('to pass this simulator');
-    expect(src).toContain('700/1000 scaled score, not a percentage');
+    expect(src).toContain("t('exam.passCissp'"); // EN catalogue: 'to pass this simulator'
+    expect(MESSAGES.en['exam.passCissp']).toContain('700/1000 scaled score, not a percentage');
   });
 
   it('never states 70% as the real CISSP pass mark', () => {

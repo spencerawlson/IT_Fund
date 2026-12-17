@@ -8,6 +8,7 @@ import {
 import { loadRobotCharacter } from '@/components/three/RobotCharacter';
 import { seatRobot } from '@/components/three/socSeating';
 import { buildSocDressing } from '@/components/three/socDressing';
+import { useLanguage } from '@/i18n/LanguageContext';
 import {
   ROOM_SCALE,
   ROBOT_SPOTS_M,
@@ -227,6 +228,7 @@ export default function MissionSocScene({
   // The live camera, filled by ModelViewer: the tick damps it toward the
   // current shot.
   const cameraRef = useRef(null);
+  const { lang } = useLanguage();
 
   const buildScene = useCallback((scene, { camera: sceneCamera } = {}) => {
     const pos = socPositions();
@@ -256,7 +258,7 @@ export default function MissionSocScene({
 
     // The nameplate signs are procedural and need no asset: they go in
     // immediately, even if the room GLB fails to load.
-    scene.add(buildSocDressing());
+    scene.add(buildSocDressing({ lang }));
 
     // The room itself (public/models/soc-room.glb, built in Blender from
     // assets/blender/soc-room/ to the measured layout): walls, glass,
@@ -510,7 +512,7 @@ export default function MissionSocScene({
     };
 
     return { parts, tick };
-  }, [devices]);
+  }, [devices, lang]);
 
   return (
     // Full-screen frame: the briefing page is just this room — the scene
@@ -518,6 +520,7 @@ export default function MissionSocScene({
     // ModelViewer), it is no longer a 16:10 card inside a content column.
     <div className="h-full w-full">
       <ModelViewer
+        key={lang}
         buildScene={buildScene}
         cameraPos={SOC_CAMERA_POS}
         target={SOC_CAMERA_TARGET}

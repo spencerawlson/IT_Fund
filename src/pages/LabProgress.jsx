@@ -19,11 +19,11 @@ function missionCallsign(missionId) {
   return missionId.replace(/[-_]+/g, ' ').toUpperCase();
 }
 
-function missionDate(attempt) {
+function missionDate(attempt, locale) {
   const raw = attempt.completed_at || attempt.started_at;
   if (!raw) return '';
   const d = new Date(raw);
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString();
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(locale);
 }
 
 // Interactive-lab progress: every lab, whether you've completed it, how many
@@ -31,8 +31,8 @@ function missionDate(attempt) {
 // merged over this browser's local record (see src/lib/labProgress.js);
 // guests see this browser's history only.
 export default function LabProgress() {
-  useDocumentTitle('Lab progress · Road to CISSP');
-  const { lang } = useLanguage();
+  const { lang, t, tOr, locale } = useLanguage();
+  useDocumentTitle(t('lab.progressDocumentTitle'));
   const { isAuthenticated } = useAuth();
   const [labs, setLabs] = useState(null);
   const [error, setError] = useState('');
@@ -103,28 +103,28 @@ export default function LabProgress() {
       <header className="sticky top-safe z-30 px-3 pt-3 sm:px-6 sm:pt-5">
         <div className="glass-1 nav-solid mx-auto flex max-w-5xl items-center gap-3 rounded-card px-3 py-2 sm:px-4">
           <FlaskConical size={18} className="shrink-0 text-ink-2" aria-hidden="true" />
-          <span className="min-w-0 flex-1 truncate text-body font-semibold">Lab progress</span>
-          <Button size="sm" variant="secondary" to="/labs">Labs</Button>
-          <Button size="sm" variant="ghost" to="/practice">Exit</Button>
+          <span className="min-w-0 flex-1 truncate text-body font-semibold">{t('lab.progressTitle')}</span>
+          <Button size="sm" variant="secondary" to="/labs">{t('lab.labs')}</Button>
+          <Button size="sm" variant="ghost" to="/practice">{t('mission.exit')}</Button>
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-3 py-6 sm:px-6">
-        {error && <p className="text-body text-danger">Could not load labs: {error}</p>}
-        {!labs && !error && <p className="text-ink-2">Loading…</p>}
+        {error && <p className="text-body text-danger">{t('lab.loadFailed', { error })}</p>}
+        {!labs && !error && <p className="text-ink-2">{t('common.loading')}</p>}
         {labs && (
           <>
             <div className="mb-6 grid grid-cols-3 gap-2 sm:gap-3">
               <Card level={2} className="text-center">
                 <p className="text-heading text-ink-1">{doneCount}<span className="text-ink-3">/{labs.length}</span></p>
-                <p className="mt-1 text-caption text-ink-2">labs completed</p>
+                <p className="mt-1 text-caption text-ink-2">{t('lab.statCompleted')}</p>
               </Card>
               <Card level={2} className="text-center">
                 <p className="text-heading text-ink-1">{totalRuns}</p>
-                <p className="mt-1 text-caption text-ink-2">total runs</p>
+                <p className="mt-1 text-caption text-ink-2">{t('lab.statRuns')}</p>
               </Card>
               <Card level={2} className="text-center">
                 <p className="text-heading text-ink-1">{rows.filter((r) => (r.p?.completions || 0) > 1).length}</p>
-                <p className="mt-1 text-caption text-ink-2">repeated</p>
+                <p className="mt-1 text-caption text-ink-2">{t('lab.statRepeated')}</p>
               </Card>
             </div>
             <div className="space-y-3">
@@ -136,56 +136,54 @@ export default function LabProgress() {
                       {isLabFree(def.id) && <FreeLabBadge />}
                     </div>
                     <p className="mt-0.5 text-caption text-ink-3">
-                      {def.category} · {def.difficulty} · ~{def.estimated_minutes} min
+                      {tOr(`console.track.${def.category}`, def.category)} · {tOr(`common.level.${def.difficulty}`, def.difficulty)} · ~{t('common.minutes', { n: def.estimated_minutes })}
                     </p>
                     {p ? (
                       <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-ink-2">
                         <span className="inline-flex items-center gap-1.5 text-success">
-                          <Trophy size={14} aria-hidden="true" /> {p.completions}× completed
+                          <Trophy size={14} aria-hidden="true" /> {t('lab.timesCompleted', { n: p.completions })}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <Timer size={14} aria-hidden="true" /> best {formatDuration(p.bestSeconds)}
+                          <Timer size={14} aria-hidden="true" /> {t('lab.best', { duration: formatDuration(p.bestSeconds) })}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <RotateCcw size={14} aria-hidden="true" /> last {formatDuration(p.lastSeconds)}
+                          <RotateCcw size={14} aria-hidden="true" /> {t('lab.last', { duration: formatDuration(p.lastSeconds) })}
                         </span>
                         {p.attested && (
-                          <span className="inline-flex items-center gap-1.5 text-ink-3" title="Completed by self-report ('I did this'), not server-verified — it shows as done but earned no XP.">
-                            Self-reported
+                          <span className="inline-flex items-center gap-1.5 text-ink-3" title={t('lab.selfReportedTitle')}>
+                            {t('lab.selfReported')}
                           </span>
                         )}
                       </p>
                     ) : (
-                      <p className="mt-1.5 text-small text-ink-3">Not attempted yet</p>
+                      <p className="mt-1.5 text-small text-ink-3">{t('lab.notAttempted')}</p>
                     )}
                   </div>
                   <Button size="sm" variant={p ? 'secondary' : 'primary'} to={`/labs/${def.id}`} icon={Play}>
-                    {p ? 'Run again' : 'Start'}
+                    {p ? t('lab.runAgain') : t('lab.start')}
                   </Button>
                 </Card>
               ))}
             </div>
             <p className="mt-6 text-caption text-ink-3">
-              {synced
-                ? 'Synced to your account — your times follow you across devices.'
-                : 'Times are measured from lab start to completion, in this browser. Sign in to sync them.'}
+              {synced ? t('lab.syncedNote') : t('lab.localNote')}
             </p>
             <section aria-labelledby="missions-title" className="mt-10">
-              <h2 id="missions-title" className="text-heading text-ink-1">Missions</h2>
+              <h2 id="missions-title" className="text-heading text-ink-1">{t('lab.missions')}</h2>
               {missionsLocked && (
                 <p className="mt-3 flex flex-wrap items-center gap-3 text-body text-ink-2">
-                  Missions unlock with Premium.
+                  {t('lab.missionsPremium')}
                   {isAuthenticated ? (
-                    <Button size="sm" variant="ghost" to="/signin">Subscribe</Button>
+                    <Button size="sm" variant="ghost" to="/signin">{t('lab.subscribe')}</Button>
                   ) : (
-                    <Button size="sm" variant="ghost" to="/pricing">See plans</Button>
+                    <Button size="sm" variant="ghost" to="/pricing">{t('lab.seePlans')}</Button>
                   )}
                 </p>
               )}
-              {missionsError && <p className="mt-3 text-body text-danger">Could not load missions: {missionsError}</p>}
-              {!missions && !missionsError && !missionsLocked && <p className="mt-3 text-ink-2">Loading…</p>}
+              {missionsError && <p className="mt-3 text-body text-danger">{t('lab.missionsLoadFailed', { error: missionsError })}</p>}
+              {!missions && !missionsError && !missionsLocked && <p className="mt-3 text-ink-2">{t('common.loading')}</p>}
               {missions && missions.length === 0 && !missionsError && (
-                <p className="mt-3 text-body text-ink-2">No missions completed yet — finish a lesson to unlock one.</p>
+                <p className="mt-3 text-body text-ink-2">{t('lab.noMissions')}</p>
               )}
               {missions && missions.length > 0 && (
                 <div className="mt-4 space-y-3">
@@ -194,14 +192,14 @@ export default function LabProgress() {
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-body font-semibold text-ink-1">{missionCallsign(attempt.mission_id)}</p>
                         <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-ink-2">
-                          <span>{attempt.status}</span>
-                          {attempt.score !== undefined && attempt.score !== null && <span>Score {attempt.score}</span>}
+                          <span>{tOr(`lab.status.${String(attempt.status || '').toLowerCase().replace(/[-_ ]+(.)/g, (_, c) => c.toUpperCase())}`, attempt.status)}</span>
+                          {attempt.score !== undefined && attempt.score !== null && <span>{t('common.score', { score: attempt.score })}</span>}
                           {attempt.xp_awarded !== undefined && attempt.xp_awarded !== null && <span>{attempt.xp_awarded} XP</span>}
-                          {missionDate(attempt) && <span>{missionDate(attempt)}</span>}
+                          {missionDate(attempt, locale) && <span>{missionDate(attempt, locale)}</span>}
                         </p>
                       </div>
                       <Button size="sm" variant="secondary" to={`/missions/${attempt.mission_id}`} icon={Play} onClick={() => unlockVoiceAudio()}>
-                        Replay
+                        {t('lab.replay')}
                       </Button>
                     </Card>
                   ))}

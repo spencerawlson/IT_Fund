@@ -39,13 +39,13 @@ describe('LabProgress', () => {
     // reuse missionsError (the red "Could not load missions" banner).
     expect(SRC).toContain('e.status === 401 || e.status === 402');
     expect(SRC).toContain('setMissionsLocked(true)');
-    expect(SRC).toContain('Missions unlock with Premium');
+    expect(SRC).toContain("t('lab.missionsPremium')");
     expect(SRC).not.toMatch(/missionsLocked[^\n]*text-danger/);
   });
 
   it('points signed-in users at their account to subscribe, not at pricing (2026-11-13)', () => {
-    expect(SRC).toContain('to="/signin">Subscribe</Button>');
-    expect(SRC).toContain('to="/pricing">See plans</Button>');
+    expect(SRC).toContain('to="/signin">{t(\'lab.subscribe\')}</Button>');
+    expect(SRC).toContain('to="/pricing">{t(\'lab.seePlans\')}</Button>');
   });
 
   it('marks the free labs in the progress list (Spencer, 2026-11-16)', () => {

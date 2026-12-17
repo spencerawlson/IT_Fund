@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Sparkles, X, Send, Square } from 'lucide-react';
 import { streamTutor } from '@/api/tutor';
 import { useTutorEnabled, TutorText, Thinking } from './TutorAssist';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // The backend accepts at most 8 turns; keep the most recent ones.
 const MAX_TURNS = 8;
@@ -22,6 +23,7 @@ const STARTERS = {
  * floats over page content. Renders nothing when the tutor is off or the panel is closed.
  */
 export default function TutorChat({ trackId, trackTitle, open, onOpenChange, color = '#F59E0B' }) {
+  const { lang, t: tr, tOr } = useLanguage();
   const enabled = useTutorEnabled();
   const setOpen = onOpenChange;
   const [turns, setTurns] = useState([]);
@@ -56,7 +58,7 @@ export default function TutorChat({ trackId, trackTitle, open, onOpenChange, col
     abortRef.current = controller;
     try {
       await streamTutor(
-        { mode: 'chat', track: trackTitle, messages: history.slice(-MAX_TURNS) },
+        { mode: 'chat', lang, track: trackTitle, messages: history.slice(-MAX_TURNS) },
         {
           signal: controller.signal,
           onToken: (_t, sofar) => setTurns((ts) => [...ts.slice(0, -1), { role: 'assistant', content: sofar }]),
@@ -73,23 +75,24 @@ export default function TutorChat({ trackId, trackTitle, open, onOpenChange, col
     }
   };
 
-  const starters = STARTERS[trackId] || STARTERS.default;
+  const starterTrack = STARTERS[trackId] ? trackId : 'default';
+  const starters = STARTERS[starterTrack].map((s, i) => tOr(`tutor.starter.${starterTrack}.${i + 1}`, s));
 
   return (
     <>
       {open && (
         <div
           role="dialog"
-          aria-label="AI tutor chat"
+          aria-label={tr('tutor.chatAria')}
           className="glass-3 animate-rise fixed inset-x-3 bottom-3 z-50 flex max-h-[78dvh] flex-col rounded-card sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[400px]"
           style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
         >
           <div className="flex items-center justify-between border-b border-black/10 px-4 py-3">
             <p className="flex items-center gap-2 text-sm font-bold text-ink-1">
-              <Sparkles size={16} className="text-action" /> AI tutor
+              <Sparkles size={16} className="text-action" /> {tr('tutor.aiTutor')}
               {trackTitle && <span className="font-medium text-ink-2">· {trackTitle}</span>}
             </p>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close tutor" className="rounded-full p-1.5 text-ink-2 transition hover:bg-black/[0.04] hover:text-ink-1">
+            <button type="button" onClick={() => setOpen(false)} aria-label={tr('tutor.closeTutor')} className="rounded-full p-1.5 text-ink-2 transition hover:bg-black/[0.04] hover:text-ink-1">
               <X size={18} />
             </button>
           </div>
@@ -97,7 +100,7 @@ export default function TutorChat({ trackId, trackTitle, open, onOpenChange, col
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm leading-relaxed">
             {turns.length === 0 && (
               <div>
-                <p className="text-ink-2">Ask anything about what you’re studying. Try:</p>
+                <p className="text-ink-2">{tr('tutor.askAnything')}</p>
                 <div className="mt-3 flex flex-col gap-2">
                   {starters.map((s) => (
                     <button key={s} type="button" onClick={() => send(s)} className="rounded-control border border-black/15 bg-black/[0.03] px-3.5 py-2.5 text-left text-sm text-ink-1 transition hover:bg-black/[0.04]">
@@ -133,21 +136,21 @@ export default function TutorChat({ trackId, trackTitle, open, onOpenChange, col
               value={input}
               onChange={(e) => setInput(e.target.value)}
               maxLength={1500}
-              placeholder="Ask a question…"
-              aria-label="Ask the tutor a question"
+              placeholder={tr('tutor.askPlaceholder')}
+              aria-label={tr('tutor.askAria')}
               className="min-w-0 flex-1 rounded-control border border-black/15 bg-white px-3.5 py-3 text-base text-ink-1 outline-none placeholder:text-ink-2 focus:border-action/50 sm:text-sm"
             />
             {streaming ? (
-              <button type="button" onClick={() => abortRef.current?.abort()} aria-label="Stop" className="glass-btn rounded-control p-3" style={{ '--tint': '#64748B' }}>
+              <button type="button" onClick={() => abortRef.current?.abort()} aria-label={tr('common.stop')} className="glass-btn rounded-control p-3" style={{ '--tint': '#64748B' }}>
                 <Square size={16} className="fill-current" />
               </button>
             ) : (
-              <button type="submit" disabled={!input.trim()} aria-label="Send" className="glass-btn rounded-control p-3" style={{ '--tint': color }}>
+              <button type="submit" disabled={!input.trim()} aria-label={tr('tutor.send')} className="glass-btn rounded-control p-3" style={{ '--tint': color }}>
                 <Send size={16} />
               </button>
             )}
           </form>
-          <p className="px-4 pb-3 text-caption text-ink-3">AI can make mistakes. Check important facts against the official exam objectives.</p>
+          <p className="px-4 pb-3 text-caption text-ink-3">{tr('tutor.disclaimer')}</p>
         </div>
       )}
     </>

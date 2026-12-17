@@ -239,3 +239,64 @@ First translations on the #263 mechanism, fr-FR (`vous`) + neutral es
   cards, 5 puzzles); 45/61 labs; validator messages last. Untranslated
   content keeps serving English and reporting it (`lang: "en"`,
   per-lab `translated: false`).
+
+## English-leakage chrome pass (2026-12-17)
+
+Chrome/framing only — no content translation. The rule for every surface
+below: **only typed commands, code, and callsigns stay English** (plus
+brand/certification names, hostnames, IPs, paths, acronyms, device IDs,
+operation callsigns, and the robot names Cypher/Sentinel/Patch). French
+is France French (fr-FR, `vous`); Spanish is neutral (`tú`).
+
+- **Missions/SOC**: story-topology device/segment labels, story beats,
+  BLOCKED/ALLOWED state and legend; SOC signs, equipment subtitles,
+  parts-bin and printer labels, vision-wall/screen labels (sign text
+  shrink-to-fits its plate; object names/geometry unchanged, language
+  switch rebuilds the scene); mission workspace/briefing/closing/
+  report/firewall/voice chrome and every browser-generated console
+  line (meta-command prose localizes, the typed commands themselves —
+  `objectives`, `hint`, `check`, `complete`, `attest`, `lab reset`… —
+  stay English, as do IOS rule lines in the firewall console). The
+  mission hand-off speaks and shows the localized closing line.
+  SOC intro/conclusion stay voice-only, no captions.
+- **Exams**: start/running/report chrome on all three exam pages,
+  domain labels (CISSP, Security+, AWS SAA, CySA+, AWS Security) and
+  cert blurbs, navigator/flag/announcer aria text, previous-attempt
+  dates in the UI locale; CISSP roadmap domain-readiness labels.
+- **Labs**: workspace/progress/practice/challenge/launcher chrome,
+  terminal meta-command prose, topology-builder, lab guide, Break It,
+  WebGL fallback, document/SEO titles on those surfaces.
+- **Academy**: play/flashcards/quiz chrome, lesson player, feedback
+  praise, steps, widgets (bit/CIDR/hash readouts, localized hash seed),
+  slide carousel/diagram chrome, badges (title + description),
+  celebration chrome.
+- **Tutor**: panel/chat/slide-explain chrome, preset labels and preset
+  question templates, starter questions; every tutor request now
+  carries `lang` (the backend already answers in fr-FR/ES when told).
+- **Video titles**: all 15 lesson videos have EN/FR/ES title + blurb in
+  the catalogue (`video.<id>.title/.blurb`). The player stays a bare
+  YouTube-style player — no visible heading/title/blurb; the localized
+  title is the accessible name (section aria-label, play-button
+  aria-label, video `title` attribute).
+
+### Remaining leaks (content phase, by design)
+
+- Lesson bodies beyond the translated set above; course/module/lesson/
+  deck titles and summaries except existing content overlays; Cypher
+  notes.
+- Flashcard/exam question bodies, answers, explanations beyond the
+  translated decks; challenge prompts/options/explanations.
+- Lab titles/descriptions/objectives/hints beyond the 16 translated
+  labs; backend validator messages and server error `detail` strings;
+  simulated terminal/tool output from the backend.
+- Visual Lab subject titles/blurbs and detailed simulator explanations
+  (e.g. PacketBuilder, PacketJourney, most `src/components/three/*3D.jsx`
+  blueprint/part labels); scenario labels passed into Break It.
+- Roadmap/catalogue content (ROADMAP step descriptions/milestones,
+  exam-facts list), guides/marketing/SEO body copy not already
+  localized, milestone celebration titles/subtitles generated in
+  `src/lib/milestones.js`.
+- Dynamic tutor answers are backend/model output (language follows the
+  `lang` now sent with every request); dead legacy session components
+  (`FlashcardSession`, `QuizSession`, `StudySheet`) and admin surfaces
+  were left untouched.

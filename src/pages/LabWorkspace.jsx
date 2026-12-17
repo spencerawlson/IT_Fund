@@ -25,6 +25,7 @@ const deviceFromPrompt = (p) => ((p || '').split(/[>#(\s]/)[0] || null);
 
 /** Countdown to the session's expiry. */
 function LabTimer({ expiresAt }) {
+  const { t } = useLanguage();
   const [left, setLeft] = useState(() => Math.max(0, Math.round((new Date(expiresAt) - Date.now()) / 1000)));
   useEffect(() => {
     const id = setInterval(() => setLeft(Math.max(0, Math.round((new Date(expiresAt) - Date.now()) / 1000))), 1000);
@@ -32,7 +33,7 @@ function LabTimer({ expiresAt }) {
   }, [expiresAt]);
   return (
     <span className={`inline-flex items-center gap-1.5 text-small tabular-nums ${left < 120 ? 'text-warning' : 'text-ink-2'}`}>
-      <Clock size={15} aria-hidden="true" /> {left > 0 ? fmt(left) : 'expired'}
+      <Clock size={15} aria-hidden="true" /> {left > 0 ? fmt(left) : t('common.expired')}
     </span>
   );
 }
@@ -43,6 +44,7 @@ const resultFor = (results, id) => results.find((r) => r.objective_id === id);
  *  Live-execution labs (real containers) can't fabricate findings, so each open objective
  *  gets an "I did this" attestation button that records the finding and re-validates. */
 function LabObjectives({ objectives, results, attestable = false, onAttest, busy = false, labelFor }) {
+  const { t } = useLanguage();
   return (
     <ol className="space-y-2">
       {objectives.map((o) => {
@@ -60,17 +62,17 @@ function LabObjectives({ objectives, results, attestable = false, onAttest, busy
             <span className="min-w-0 flex-1">
               <span className="block text-body text-ink-1">{labelFor ? labelFor(o) : o.label}</span>
               {r && !passed && <span className="block text-small text-ink-2">{r.message}</span>}
-              {!r && o.hints?.[0] && <span className="block text-small text-ink-2">Hint: {o.hints[0]}</span>}
+              {!r && o.hints?.[0] && <span className="block text-small text-ink-2">{t('mission.hintFor', { hint: o.hints[0] })}</span>}
             </span>
             {attestable && !passed && (
               <button
                 type="button"
                 onClick={() => onAttest(o)}
                 disabled={busy}
-                title="You ran this step for real — record it as done"
+                title={t('mission.attestTitle')}
                 className="shrink-0 self-start rounded-control border border-black/10 px-2 py-1 text-caption font-semibold text-ink-2 transition hover:border-black/25 hover:text-ink-1 disabled:opacity-50"
               >
-                I did this
+                {t('mission.didThis')}
               </button>
             )}
           </li>
@@ -81,23 +83,24 @@ function LabObjectives({ objectives, results, attestable = false, onAttest, busy
 }
 
 const NET_FLAGS = [
-  ['vlan10_exists', 'VLAN 10 created'], ['vlan20_exists', 'VLAN 20 created'],
-  ['sw1_trunk_configured', 'SW1 trunk configured'], ['sw2_trunk_configured', 'SW2 trunk configured'],
-  ['router_interfaces_configured', 'Router inter-VLAN interfaces configured'],
-  ['pc1_reaches_gateway', 'PC1 reaches its gateway'], ['pc2_reaches_gateway', 'PC2 reaches its gateway'],
-  ['pc1_reaches_pc2', 'PC1 reaches PC2 across VLANs'],
+  ['vlan10_exists', 'VLAN 10 created', 'lab.flag.vlan10'], ['vlan20_exists', 'VLAN 20 created', 'lab.flag.vlan20'],
+  ['sw1_trunk_configured', 'SW1 trunk configured', 'lab.flag.sw1Trunk'], ['sw2_trunk_configured', 'SW2 trunk configured', 'lab.flag.sw2Trunk'],
+  ['router_interfaces_configured', 'Router inter-VLAN interfaces configured', 'lab.flag.routerInterfaces'],
+  ['pc1_reaches_gateway', 'PC1 reaches its gateway', 'lab.flag.pc1Gateway'], ['pc2_reaches_gateway', 'PC2 reaches its gateway', 'lab.flag.pc2Gateway'],
+  ['pc1_reaches_pc2', 'PC1 reaches PC2 across VLANs', 'lab.flag.pc1Pc2'],
 ];
 
 /** Networking recorder: the resulting device/config state, which the validators check. */
 function NetworkWorkbench({ draft, setDraft }) {
+  const { tOr } = useLanguage();
   const config = draft.config || {};
   const set = (key, on) => setDraft({ ...draft, config: { ...config, [key]: on } });
   return (
     <div className="space-y-2">
-      {NET_FLAGS.map(([key, label]) => (
+      {NET_FLAGS.map(([key, label, labelKey]) => (
         <label key={key} className="flex items-center gap-3 text-body text-ink-1">
           <input type="checkbox" className="h-4 w-4 accent-[rgb(var(--action-rgb))]" checked={!!config[key]} onChange={(e) => set(key, e.target.checked)} />
-          {label}
+          {tOr(labelKey, label)}
         </label>
       ))}
     </div>
@@ -107,8 +110,8 @@ function NetworkWorkbench({ draft, setDraft }) {
 /** Full-screen lab workspace: instructions and objectives, a workbench (simulated shell for
  * cyber labs, config recorder for networking), and live validation. */
 export default function LabWorkspace() {
-  const { lang } = useLanguage();
-  useDocumentTitle('Interactive Lab · Road to CISSP');
+  const { lang, t, tOr } = useLanguage();
+  useDocumentTitle(t('lab.documentTitle'));
   const { labId } = useParams();
   const navigate = useNavigate();
   const { subscribed, loading: subLoading } = useSubscription();
@@ -168,7 +171,7 @@ export default function LabWorkspace() {
       try {
         const { labs } = await labsApi.listDefinitions(lang);
         const def = labs.find((l) => l.id === labId);
-        if (!def) throw new Error('Lab not found.');
+        if (!def) throw new Error(t('lab.notFound'));
         const s = await labsApi.start(labId);
         if (!live) {
           // Left the page while it was starting: end the session rather than leave it holding one
@@ -322,49 +325,49 @@ export default function LabWorkspace() {
       const passed = session?.progress?.[o.id];
       return `  ${i + 1}. [${passed ? 'x' : ' '}] ${o.label}`;
     }).join('\n');
-    const count = () => `${Object.values(session?.progress || {}).filter(Boolean).length}/${lab?.objectives.length || 0} objectives complete`;
+    const count = () => t('mission.objectivesComplete', { passed: Object.values(session?.progress || {}).filter(Boolean).length, total: lab?.objectives.length || 0 });
 
-    if (c === 'objectives') return { output: `Mission objectives (${count()}):\n${objList()}` };
+    if (c === 'objectives') return { output: `${t('mission.objectivesList', { count: count() })}\n${objList()}` };
     if (c === 'progress' || (c === 'lab' && sub === 'status') || (c === 'status')) return { output: count() };
     if (c === 'devices' && (lab?.targets?.length)) {
       const rows = lab.targets.map((t) => `  ${t.hostname.padEnd(12)} ${t.role || ''}`).join('\n');
-      return { output: `Devices in this lab:\n${rows}\nUse  connect <device>  to access one.` };
+      return { output: `${t('mission.term.devices')}\n${rows}\n${t('mission.term.connectHint')}` };
     }
     if (c === 'hint') {
       const open = (lab?.objectives || []).find((o) => !session?.progress?.[o.id]);
-      if (!open) return { output: 'Every objective is complete — nothing left to hint at.' };
-      return { output: `Hint for "${open.label}":\n  ${open.hints?.[0] || 'Work through the mission step by step.'}` };
+      if (!open) return { output: t('mission.term.everyCompleteHint') };
+      return { output: `${t('mission.term.hintFor', { label: open.label })}\n  ${open.hints?.[0] || t('mission.term.stepByStep')}` };
     }
     if (c === 'attest') {
       // Live-execution labs only: record a step the learner ran for real in
       // the container. In mission mode this replaces the "I did this" button
       // on the objectives card, which is hidden there. Simulated labs check
       // automatically and never need attestation.
-      if (!isLive) return { output: 'This lab checks your work automatically — nothing to attest here.' };
-      if (!session) return { output: 'No active session.' };
+      if (!isLive) return { output: t('mission.term.attestAuto') };
+      if (!session) return { output: t('mission.term.noSession') };
       const objectives = lab?.objectives || [];
       let target = null;
       if (args[0] !== undefined) {
         const n = Number(args[0]);
         if (!Number.isInteger(n) || n < 1 || n > objectives.length) {
-          return { output: 'Usage: attest [n] — attest objective n from the `objectives` list, or the next open one.' };
+          return { output: t('mission.term.attestUsage') };
         }
         target = objectives[n - 1];
-        if (session?.progress?.[target.id]) return { output: `"${target.label}" is already complete.` };
+        if (session?.progress?.[target.id]) return { output: t('mission.term.alreadyComplete', { label: target.label }) };
       } else {
         target = objectives.find((o) => !session?.progress?.[o.id]);
-        if (!target) return { output: 'Every objective is complete — nothing left to attest.' };
+        if (!target) return { output: t('mission.term.everyCompleteAttest') };
       }
       const ok = await attest(target);
-      return { output: ok ? `Recorded "${target.label}" as done.` : 'Could not record that — see the error on the page.' };
+      return { output: ok ? t('mission.term.recorded', { label: target.label }) : t('mission.term.recordFailed') };
     }
     if (c === 'check') {
       try {
         const s = await labsApi.validate(session.id);
-        return { output: `Checked. ${Object.values(s.progress).filter(Boolean).length}/${lab.objectives.length} objectives complete.`, session: s };
+        return { output: t('mission.term.checkedLab', { passed: Object.values(s.progress).filter(Boolean).length, total: lab.objectives.length }), session: s };
       } catch (e) { return { output: e.message, exit_code: 1 }; }
     }
-    if (c === 'lab' && sub === 'reset') { reset(); return { output: 'Resetting the lab environment...' }; }
+    if (c === 'lab' && sub === 'reset') { reset(); return { output: t('mission.term.resetting') }; }
     // NB: bare `exit` is a real device command (e.g. Cisco IOS leaves a config mode), so only the
     // explicit `lab exit` returns to the launcher.
     if (c === 'lab' && sub === 'exit') {
@@ -373,22 +376,22 @@ export default function LabWorkspace() {
       // completes (the unmount cleanup is the backstop if it fails).
       await destroySession();
       setTimeout(() => navigate('/labs'), 300);
-      return { output: 'Leaving the lab. Back to the lab menu...' };
+      return { output: t('mission.term.leavingLab') };
     }
-    if (c === 'lab') return { output: 'Usage: lab reset | lab exit   (while in a lab)' };
+    if (c === 'lab') return { output: t('mission.term.usageLabInLab') };
     if (c === 'help' || c === '?') {
       const meta = [
-        'Lab commands:',
-        '  objectives        show the mission objectives and your progress',
-        '  hint              a hint for the next unfinished objective',
-        '  check             re-check your work now',
-        '  progress          how many objectives are complete',
-        (isLive ? '  attest [n]         record a step you ran for real' : null),
-        (lab?.targets?.length > 1 ? '  devices           list the devices · connect <device> to access one' : null),
-        '  lab reset         start the lab over',
-        '  lab exit          leave to the lab menu',
+        t('mission.term.labCommandsTitle'),
+        `  objectives        ${t('mission.term.helpObjectives')}`,
+        `  hint              ${t('mission.term.helpHint')}`,
+        `  check             ${t('mission.term.helpCheck')}`,
+        `  progress          ${t('mission.term.helpProgress')}`,
+        (isLive ? `  attest [n]         ${t('mission.term.helpAttest')}` : null),
+        (lab?.targets?.length > 1 ? `  devices           ${t('mission.term.helpDevices')}` : null),
+        `  lab reset         ${t('mission.term.helpReset')}`,
+        `  lab exit          ${t('mission.term.helpExit')}`,
         '',
-        'This lab\'s tools:',
+        t('mission.term.labToolsTitle'),
       ].filter(Boolean).join('\n');
       try {
         const res = await labsApi.exec(session.id, 'help');
@@ -396,7 +399,7 @@ export default function LabWorkspace() {
       } catch { return { output: meta }; }
     }
     return labsApi.exec(session.id, raw);
-  }, [session, lab, reset, navigate, attest, isLive, destroySession]);
+  }, [session, lab, reset, navigate, attest, isLive, destroySession, t]);
 
   const results = session?.validation_results || [];
   const passedCount = useMemo(() => Object.values(session?.progress || {}).filter(Boolean).length, [session]);
@@ -407,22 +410,22 @@ export default function LabWorkspace() {
       <div className="flex min-h-[100dvh] items-center justify-center px-4 text-ink-1">
         <EmptyState
           icon={error.toLowerCase().includes('unauth') ? Lock : SearchX}
-          title={error.toLowerCase().includes('unauth') ? 'Sign in to start labs' : 'Lab unavailable'}
+          title={error.toLowerCase().includes('unauth') ? t('lab.signInStart') : t('lab.unavailable')}
           text={error}
           to="/practice"
-          action="Back to Practice"
+          action={t('lab.backPractice')}
         />
       </div>
     );
   }
   if (!lab || !session) {
-    return <div className="flex min-h-[100dvh] items-center justify-center text-ink-2">Starting lab environment…</div>;
+    return <div className="flex min-h-[100dvh] items-center justify-center text-ink-2">{t('lab.starting')}</div>;
   }
 
   if (!subLoading && !subscribed && !isLabFree(labId)) {
     return (
       <div className="flex min-h-[100dvh] items-center justify-center px-4 text-ink-1">
-        <UpgradePrompt what="This lab" />
+        <UpgradePrompt what={t('lab.this')} />
       </div>
     );
   }
@@ -438,11 +441,11 @@ export default function LabWorkspace() {
   const target0 = lab.targets?.[0]?.hostname || 'target.lab';
   const mission = getMission(lab, lang);
   const banner = gameMode
-    ? ['[ MISSION CONSOLE v1 ]', 'establishing uplink ............ OK',
-       `routing to ${target0} ............ ONLINE`,
-       `objectives: ${total} · clearance: ${lab.difficulty}`,
-       'run `objectives` for the list · `progress` for the count · `hint` when stuck',
-       'type `help` for available operations', '']
+    ? [t('lab.bannerTitle'), t('lab.bannerUplink'),
+       t('lab.bannerRouting', { target: target0 }),
+       t('mission.bannerObjectivesClearance', { total, difficulty: tOr(`common.level.${lab.difficulty}`, lab.difficulty) }),
+       t('mission.bannerRun'),
+       t('mission.bannerHelp'), '']
     : labBanner;
   // Console tabs only for shells that support `connect <device>` (e.g. Cisco IOS labs).
   const devices = lab.terminal?.multi_device ? (lab.targets || []) : [];
@@ -459,11 +462,11 @@ export default function LabWorkspace() {
           <FlaskConical size={18} className="shrink-0 text-ink-2" aria-hidden="true" />
           <span className="min-w-0 flex-1 truncate text-body font-semibold">{lab.title}</span>
           <LabTimer expiresAt={session.expires_at} />
-          <Button size="sm" variant="ghost" icon={RotateCcw} onClick={reset} disabled={busy}>Reset</Button>
+          <Button size="sm" variant="ghost" icon={RotateCcw} onClick={reset} disabled={busy}>{t('mission.reset')}</Button>
           {relatedLessons.length > 0 && (
-            <Button size="sm" variant="ghost" to={`/academy/lessons/${relatedLessons[0]}`}>Lesson</Button>
+            <Button size="sm" variant="ghost" to={`/academy/lessons/${relatedLessons[0]}`}>{t('mission.lesson')}</Button>
           )}
-          <Button size="sm" variant="secondary" onClick={exitLab}>Exit</Button>
+          <Button size="sm" variant="secondary" onClick={exitLab}>{t('mission.exit')}</Button>
         </div>
       </header>
 
@@ -479,7 +482,7 @@ export default function LabWorkspace() {
           {gameMode ? (
             <>
               <Card level={2}>
-                <h2 className="text-heading text-ink-1">Topology — follow the incident</h2>
+                <h2 className="text-heading text-ink-1">{t('mission.topologyIncidentTitle')}</h2>
                 <div className="mt-4"><MissionStory targets={lab.targets} title={lab.title} /></div>
               </Card>
               <MissionBrief mission={mission} />
@@ -488,14 +491,14 @@ export default function LabWorkspace() {
             <Card level={2}>
               <h1 className="text-heading text-ink-1">{lab.title}</h1>
               <div className="mt-2 flex flex-wrap gap-2">
-                <Badge>{lab.difficulty}</Badge>
-                <Badge>{lab.estimated_minutes} min</Badge>
-                {isLabFree(labId) && <Badge>Free</Badge>}
-                {lab.environment?.deny_internet_egress && <Badge icon={ShieldCheck}>isolated</Badge>}
+                <Badge>{tOr(`common.level.${lab.difficulty}`, lab.difficulty)}</Badge>
+                <Badge>{t('common.minutes', { n: lab.estimated_minutes })}</Badge>
+                {isLabFree(labId) && <Badge>{t('common.free')}</Badge>}
+                {lab.environment?.deny_internet_egress && <Badge icon={ShieldCheck}>{t('common.isolated')}</Badge>}
               </div>
               <p className="mt-3 text-small text-ink-2">{lab.description}</p>
               {isLabFree(labId) && (
-                <p className="mt-2 text-small font-semibold text-ink-1">Free — no plan needed.</p>
+                <p className="mt-2 text-small font-semibold text-ink-1">{t('lab.freeNoPlanPeriod')}</p>
               )}
             </Card>
           )}
@@ -505,10 +508,10 @@ export default function LabWorkspace() {
           {!gameMode && (
           <Card level={2}>
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 className="text-heading text-ink-1">Objectives</h2>
+              <h2 className="text-heading text-ink-1">{t('lab.objectives')}</h2>
               <span className="text-small text-ink-2">{passedCount}/{total}</span>
             </div>
-            <ProgressBar value={total ? Math.round((passedCount / total) * 100) : 0} label="Objectives complete" showValue={false} />
+            <ProgressBar value={total ? Math.round((passedCount / total) * 100) : 0} label={t('lab.objectivesCompleteLabel')} showValue={false} />
             {/* Scrollable so a long mission (e.g. the 9-step Docker+SIEM lab) never overflows the card. */}
             <div className="mt-4 max-h-[22rem] overflow-y-auto pr-1 [scrollbar-width:thin]">
               <LabObjectives objectives={lab.objectives} results={results} attestable={isLive} onAttest={attest} busy={busy} />
@@ -522,8 +525,8 @@ export default function LabWorkspace() {
             <Card level={2} className={gameMode ? 'mission-console' : undefined}>
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <TerminalSquare size={18} className={gameMode ? 'text-terminal-bright' : 'text-ink-2'} aria-hidden="true" />
-                <h2 className={`text-heading ${gameMode ? 'font-mono text-terminal-bright' : 'text-ink-1'}`}>{gameMode ? 'Mission Console' : 'Terminal'}</h2>
-                <span className={`hidden text-caption sm:inline ${gameMode ? 'text-terminal-muted' : 'text-ink-3'}`}>{isLive ? 'live container — real commands, real output' : 'simulated — nothing is really executed'}</span>
+                <h2 className={`text-heading ${gameMode ? 'font-mono text-terminal-bright' : 'text-ink-1'}`}>{gameMode ? t('mission.consoleTitle') : t('lab.terminal')}</h2>
+                <span className={`hidden text-caption sm:inline ${gameMode ? 'text-terminal-muted' : 'text-ink-3'}`}>{isLive ? t('lab.liveContainer') : t('lab.simulated')}</span>
                 <button
                   type="button"
                   onClick={toggleGameMode}
@@ -534,12 +537,12 @@ export default function LabWorkspace() {
                       : 'border-black/10 text-ink-2 hover:border-black/25 hover:text-ink-1'
                   }`}
                 >
-                  {gameMode ? 'Exit mission mode' : 'Mission mode'}
+                  {gameMode ? t('lab.exitMissionMode') : t('lab.missionMode')}
                 </button>
               </div>
               {devices.length > 1 && (
                 <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <span className="text-caption text-ink-3">Consoles:</span>
+                  <span className="text-caption text-ink-3">{t('lab.consoles')}</span>
                   {devices.map((d) => (
                     <button
                       key={d.hostname}
@@ -573,37 +576,25 @@ export default function LabWorkspace() {
               />
               </div>
               <p className="mt-3 text-caption text-ink-3">
-                {gameMode ? (
-                  isLive ? (
-                    <>Run each step for real in the container, then type <code className="font-mono text-ink-2">attest</code> in the console to record it. Type <code className="font-mono text-ink-2">objectives</code> to see where you stand.</>
-                  ) : (
-                    <>Objectives check automatically as you run commands. Type <code className="font-mono text-ink-2">objectives</code> to see where you stand.</>
-                  )
-                ) : isLive ? (
-                  <>Run each step for real in the container, then press <span className="font-semibold text-ink-1">I did this</span> on the objective and check your work.</>
-                ) : (
-                  <>Objectives check automatically as you run commands. Type <code className="font-mono text-ink-2">help</code> for the command list.</>
-                )}
+                {gameMode
+                  ? isLive ? t('lab.captionAttest') : t('lab.captionAutoObjectives')
+                  : isLive ? t('lab.captionDidThis') : t('lab.captionAutoHelp')}
               </p>
             </Card>
           ) : (
             <Card level={2}>
               {lab.workbench === 'topology' ? (
                 <>
-                  <h2 className="text-heading text-ink-1">Build the network</h2>
-                  <p className="mt-1 text-small text-ink-2">
-                    Place each device, then click two of them to run a cable. &ldquo;Check my work&rdquo; validates the wiring.
-                  </p>
+                  <h2 className="text-heading text-ink-1">{t('lab.buildNetwork')}</h2>
+                  <p className="mt-1 text-small text-ink-2">{t('lab.buildNetworkBody')}</p>
                   <div className="mt-4">
                     <TopologyBuilder draft={draft} setDraft={setDraft} targets={lab.targets} gameMode={gameMode} />
                   </div>
                 </>
               ) : (
                 <>
-                  <h2 className="text-heading text-ink-1">Record your findings</h2>
-                  <p className="mt-1 text-small text-ink-2">
-                    Mark the configuration state you achieved. &ldquo;Check my work&rdquo; validates the result.
-                  </p>
+                  <h2 className="text-heading text-ink-1">{t('lab.recordFindings')}</h2>
+                  <p className="mt-1 text-small text-ink-2">{t('lab.recordFindingsBody')}</p>
                   <div className="mt-4">
                     <NetworkWorkbench draft={draft} setDraft={setDraft} />
                   </div>
@@ -617,15 +608,15 @@ export default function LabWorkspace() {
           )}
           {((done && !gameMode) || expired || error) && (
             <Card level={2} className={done ? 'border-success/30' : ''}>
-              {done && <p className="flex items-center gap-2 text-body font-semibold text-success"><Check size={18} aria-hidden="true" /> Lab complete. Every objective validated.</p>}
-              {expired && <p className="flex items-center gap-2 text-body font-semibold text-warning"><Clock size={18} aria-hidden="true" /> This session expired. Reset to continue.</p>}
+              {done && <p className="flex items-center gap-2 text-body font-semibold text-success"><Check size={18} aria-hidden="true" /> {t('lab.completeValidated')}</p>}
+              {expired && <p className="flex items-center gap-2 text-body font-semibold text-warning"><Clock size={18} aria-hidden="true" /> {t('mission.sessionExpired')}</p>}
               {error && <p className="flex items-center gap-2 text-body text-danger"><X size={18} aria-hidden="true" /> {error}</p>}
             </Card>
           )}
 
           {!usesTerminal && (
             <div className="sticky bottom-3 flex items-center gap-3">
-              <Button size="lg" icon={ShieldCheck} onClick={check} loading={busy} disabled={expired} className="flex-1">Check my work</Button>
+              <Button size="lg" icon={ShieldCheck} onClick={check} loading={busy} disabled={expired} className="flex-1">{t('lab.checkWork')}</Button>
             </div>
           )}
         </div>

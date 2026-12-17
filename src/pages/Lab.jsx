@@ -350,8 +350,8 @@ export default function Lab() {
   return (
     <div className="min-h-screen text-ink-1">
       <Seo
-        title="Visual Lab — interactive 3D explainers for networking & security"
-        description="Explore networking, security, and systems concepts as interactive 3D models and animated diagrams — OSI, switches, routers, VPCs, routing protocols, and more."
+        title={t('lab.visualSeoTitle')}
+        description={t('lab.visualSeoDesc')}
         path="/lab"
       />
       {/* Opening a subject scrolls this container into view; without the

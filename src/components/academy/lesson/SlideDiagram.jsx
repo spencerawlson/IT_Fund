@@ -18,16 +18,18 @@
 
 import React from 'react';
 import RichText from '../RichText';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /** Short code-like terms (brackets, operators, dots, underscores) are set in mono. */
 const looksLikeCode = (s) => /[()[\]{}=<>_./\\#$:;"'`*+|&]/.test(String(s)) && String(s).split(/\s+/).length <= 4;
 const pad2 = (n) => String(n).padStart(2, '0');
 
 function Flow({ labels }) {
+  const { t } = useLanguage();
   if (!labels.length) return null;
   return (
     <ol
-      aria-label="What this lesson covers, in order"
+      aria-label={t('lesson.diagram.flowAria')}
       className="grid gap-2 sm:grid-cols-[repeat(var(--n),minmax(0,1fr))] sm:gap-3"
       style={{ '--n': labels.length }}
     >
@@ -53,9 +55,10 @@ function Flow({ labels }) {
 }
 
 function Layers({ labels }) {
+  const { t } = useLanguage();
   const n = labels.length;
   return (
-    <ol aria-label="Layers, top to bottom" className="space-y-1.5">
+    <ol aria-label={t('lesson.diagram.layersAria')} className="space-y-1.5">
       {labels.map((label, i) => (
         <li
           key={label}
@@ -111,13 +114,14 @@ function Terms({ items }) {
 }
 
 function CodePanel({ labels }) {
+  const { t } = useLanguage();
   return (
     <figure className="overflow-hidden rounded-xl border border-[var(--sd-border)] bg-[var(--sd-panel)]">
       <figcaption className="flex items-center gap-1.5 border-b border-[var(--sd-border)] px-3 py-2 text-caption font-semibold uppercase tracking-wider text-[var(--sd-muted)]">
         <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--sd-accent)]" />
-        Key syntax in this section
+        {t('lesson.diagram.keySyntax')}
       </figcaption>
-      <ul className="flex flex-wrap gap-2 p-3" aria-label="Key terms in this section">
+      <ul className="flex flex-wrap gap-2 p-3" aria-label={t('lesson.diagram.keyTermsAria')}>
         {labels.map((label) => (
           <li key={label} className="rounded-md border border-[var(--sd-border)] bg-[var(--sd-panel)] px-2.5 py-1 font-mono text-small text-[var(--sd-text)]">
             {label}

@@ -52,7 +52,7 @@ export default function AcademyPlay({ kind }) {
   const [params] = useSearchParams();
   const mode = kind === 'deck' ? params.get('mode') || 'learn' : kind === 'boss' ? 'quiz' : 'learn';
   const state = useAcademy();
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const [round, setRound] = useState(0);
   const [result, setResult] = useState(null);
 
@@ -140,9 +140,9 @@ export default function AcademyPlay({ kind }) {
   const nextStep = continueLearning(state);
   const nextTo = nextStep ? playerHref(nextStep.lesson) : '/app';
   // Context for the AI tutor.
-  const meta = { track: track?.title, topic: deck?.title || (tier ? `${tier.label} boss` : 'Daily review') };
+  const meta = { track: track?.title, topic: deck?.title || (tier ? t('academy.play.bossTopic', { tier: tier.label }) : t('academy.play.dailyReview')), lang };
   const title =
-    kind === 'review' ? (session?.extra ? 'Extra practice: earlier lessons' : 'Review: earlier lessons') : kind === 'boss' ? `${track?.title}: ${tier?.label} assessment` : deck?.title;
+    kind === 'review' ? (session?.extra ? t('academy.play.extraPractice') : t('academy.play.reviewEarlier')) : kind === 'boss' ? t('academy.play.assessmentTitle', { track: track?.title, tier: tier?.label }) : deck?.title;
   // App surface, not a content page — keep it out of the index (meta noindex,
   // not a robots.txt disallow, so the URL can still be crawled and the
   // directive seen). Path is built from the route params.
@@ -154,18 +154,18 @@ export default function AcademyPlay({ kind }) {
 
   let body;
   if ((kind !== 'review' && !track) || (kind === 'deck' && !deck) || (kind === 'boss' && !tier)) {
-    body = <EmptyState icon={SearchX} title="Not found" text="This quiz may have moved." to="/app" action="Back to Home" />;
+    body = <EmptyState icon={SearchX} title={t('academy.play.notFound')} text={t('academy.play.quizMoved')} to="/app" action={t('common.backToHome')} />;
   } else if (kind === 'deck' && deck && !subLoading && !subscribed && !isDeckFree(deck.id)) {
-    body = <UpgradePrompt what={`The “${deck.title}” deck`} />;
+    body = <UpgradePrompt what={t('academy.play.deckWhat', { title: deck.title })} />;
   } else if (loadError && (loadError.status === 401 || loadError.status === 402) && kind === 'deck' && deck) {
-    body = <UpgradePrompt what={`The “${deck.title}” deck`} />;
+    body = <UpgradePrompt what={t('academy.play.deckWhat', { title: deck.title })} />;
   } else if (loadError) {
     body = (
       <Card level={2} padding="lg" className="mx-auto max-w-md text-center">
-        <h2 className="text-heading text-ink-1">Couldn’t load this session</h2>
-        <p className="mt-2 text-body text-ink-2">Check your connection and try again.</p>
+        <h2 className="text-heading text-ink-1">{t('academy.play.loadFailed')}</h2>
+        <p className="mt-2 text-body text-ink-2">{t('academy.play.checkConnection')}</p>
         <div className="mt-6 flex justify-center">
-          <Button variant="secondary" icon={RotateCcw} onClick={restart}>Retry</Button>
+          <Button variant="secondary" icon={RotateCcw} onClick={restart}>{t('common.retry')}</Button>
         </div>
       </Card>
     );
@@ -173,7 +173,7 @@ export default function AcademyPlay({ kind }) {
     body = (
       <div className="flex flex-col items-center py-16 text-center">
         <Loader2 size={28} className="animate-spin text-action" aria-hidden="true" />
-        <p className="mt-4 text-body text-ink-2">Loading {deck?.title || 'your session'}…</p>
+        <p className="mt-4 text-body text-ink-2">{t('academy.play.loadingSession', { title: deck?.title || t('academy.play.yourSession') })}</p>
       </div>
     );
     // Lessons are all open; a module's assessment still waits until its lessons are passed, since
@@ -185,10 +185,10 @@ export default function AcademyPlay({ kind }) {
     body = (
       <EmptyState
         icon={Lock}
-        title="Not open yet"
-        text="The assessment is this module’s final check: pass every lesson in the module first."
+        title={t('academy.play.notOpen')}
+        text={t('academy.play.assessmentGate')}
         to={module ? moduleHref(module) : '/app'}
-        action={module ? 'See the lessons to finish' : 'Back to Home'}
+        action={module ? t('academy.play.seeLessons') : t('common.backToHome')}
       />
     );
   } else if (result) {
@@ -197,10 +197,10 @@ export default function AcademyPlay({ kind }) {
     body = (
       <EmptyState
         icon={Sparkles}
-        title="Nothing to review yet"
-        text="Finish your first lesson and its questions will start coming back here."
+        title={t('academy.play.nothingReview')}
+        text={t('academy.play.nothingReviewText')}
         to="/app"
-        action="Back to Home"
+        action={t('common.backToHome')}
       />
     );
   } else if (session.cards) {
@@ -209,7 +209,7 @@ export default function AcademyPlay({ kind }) {
     body = <QuizRun key={round} questions={session.questions} lives={kind === 'boss' ? BOSS_LIVES : null} color={color} onFinish={onQuizDone} meta={meta} />;
   }
 
-  const kicker = kind === 'boss' ? 'Module assessment' : kind === 'review' ? 'Review' : mode === 'quiz' ? 'Quiz' : 'Flashcards';
+  const kicker = kind === 'boss' ? t('academy.play.kickerAssessment') : kind === 'review' ? t('academy.play.kickerReview') : mode === 'quiz' ? t('academy.play.kickerQuiz') : t('academy.play.kickerFlashcards');
   const toggle = (active) =>
     `rounded-control px-3 py-1.5 text-small font-semibold transition-colors ${active ? 'bg-black/[0.04] text-ink-1' : 'text-ink-2 hover:text-ink-1'}`;
 
@@ -217,20 +217,20 @@ export default function AcademyPlay({ kind }) {
     <main className="min-h-screen text-ink-1">
       <Seo
         robots="noindex"
-        title={title ? `${title} · Road to CISSP` : 'Practice · Road to CISSP'}
+        title={title ? `${title} · Road to CISSP` : t('academy.play.practiceTitle')}
         path={playPath}
       />
       <div className="mx-auto max-w-3xl px-4 py-6 sm:px-8 sm:py-10">
         <Button to={backTo} variant="ghost" size="sm" icon={ArrowLeft} className="-ml-3 mb-6">
-          {track ? track.title : 'Home'}
+          {track ? track.title : t('common.home')}
         </Button>
         <div className="mb-6">
           <p className="text-small font-semibold text-ink-2">{kicker}</p>
           <h1 className="mt-1 text-title text-ink-1">{title}</h1>
           {deck && (
-            <div className="mt-4 inline-flex gap-1 rounded-control border border-black/10 p-1" role="group" aria-label="Mode">
-              <Link to="?mode=learn" onClick={restart} aria-current={mode === 'learn' ? 'page' : undefined} className={toggle(mode === 'learn')}>Flashcards</Link>
-              <Link to="?mode=quiz" onClick={restart} aria-current={mode === 'quiz' ? 'page' : undefined} className={toggle(mode === 'quiz')}>Quiz</Link>
+            <div className="mt-4 inline-flex gap-1 rounded-control border border-black/10 p-1" role="group" aria-label={t('academy.play.modeAria')}>
+              <Link to="?mode=learn" onClick={restart} aria-current={mode === 'learn' ? 'page' : undefined} className={toggle(mode === 'learn')}>{t('academy.play.kickerFlashcards')}</Link>
+              <Link to="?mode=quiz" onClick={restart} aria-current={mode === 'quiz' ? 'page' : undefined} className={toggle(mode === 'quiz')}>{t('academy.play.kickerQuiz')}</Link>
             </div>
           )}
         </div>
@@ -241,6 +241,7 @@ export default function AcademyPlay({ kind }) {
 }
 
 function Results({ result, kind, mode, onRestart, nextTo, meta, deck, track }) {
+  const { t } = useLanguage();
   const pct = result.pct ?? Math.round((result.correct / result.total) * 100);
   const isBoss = kind === 'boss';
   const failed = isBoss && !result.passed;
@@ -271,13 +272,13 @@ function Results({ result, kind, mode, onRestart, nextTo, meta, deck, track }) {
   };
   const headline = isBoss
     ? result.passed
-      ? 'Assessment passed'
+      ? t('academy.play.assessmentPassed')
       : result.answered < result.total
-        ? 'Out of lives'
-        : `Not yet: ${BOSS_PASS_PCT}% needed`
+        ? t('academy.play.outOfLives')
+        : t('academy.play.notYetNeeded', { pct: BOSS_PASS_PCT })
     : mode === 'quiz'
-      ? 'Quiz complete'
-      : 'Session complete';
+      ? t('academy.play.quizComplete')
+      : t('academy.play.sessionComplete');
 
   return (
     <Card level={2} padding="lg" className="mx-auto max-w-md text-center">
@@ -291,26 +292,26 @@ function Results({ result, kind, mode, onRestart, nextTo, meta, deck, track }) {
       <h2 className="mt-4 text-heading text-ink-1">{headline}</h2>
       <p className="mt-3 text-title tabular-nums text-ink-1">{pct}%</p>
       <p className="mt-1 text-small text-ink-2">
-        {result.correct} / {result.total} {mode === 'quiz' || isBoss ? 'correct' : 'known on first try'}
+        {mode === 'quiz' || isBoss ? t('academy.play.correctCount', { correct: result.correct, total: result.total }) : t('academy.play.knownFirstTry', { correct: result.correct, total: result.total })}
       </p>
       {result.missed?.length > 0 && (
         <TutorAssist
-          actions={[{ mode: 'weakspots', label: 'Analyze my weak spots' }]}
+          actions={[{ mode: 'weakspots', label: t('academy.play.analyzeWeak') }]}
           context={{ ...meta, missed: result.missed.slice(0, 15).map((c) => ({ q: c.q.slice(0, 500), a: c.a.slice(0, 300) })) }}
           className="mt-5 text-left [&>div:first-child]:justify-center"
         />
       )}
       <div className="mt-6 flex flex-wrap justify-center gap-2">
-        <Button variant="secondary" icon={RotateCcw} onClick={onRestart}>{failed ? 'Try again' : 'Go again'}</Button>
-        <Button to={nextTo} iconAfter={ArrowRight}>Continue</Button>
+        <Button variant="secondary" icon={RotateCcw} onClick={onRestart}>{failed ? t('academy.play.tryAgain') : t('academy.play.goAgain')}</Button>
+        <Button to={nextTo} iconAfter={ArrowRight}>{t('common.continue')}</Button>
       </div>
       {showReviewPrompt && (
         <div className="mt-6 rounded-control border border-black/10 bg-white px-4 py-4 text-center">
-          <p className="text-body font-semibold text-ink-1">Enjoying the decks? Leave a review</p>
-          <p className="mt-1 text-small text-ink-2">A sentence or two helps other learners find their way in.</p>
+          <p className="text-body font-semibold text-ink-1">{t('academy.play.reviewPromptTitle')}</p>
+          <p className="mt-1 text-small text-ink-2">{t('academy.play.reviewPromptText')}</p>
           <div className="mt-3 flex flex-wrap justify-center gap-2">
-            <Button variant="primary" size="sm" to="/reviews">Leave a review</Button>
-            <Button variant="secondary" size="sm" onClick={dismissReviewPrompt}>Not now</Button>
+            <Button variant="primary" size="sm" to="/reviews">{t('academy.play.leaveReview')}</Button>
+            <Button variant="secondary" size="sm" onClick={dismissReviewPrompt}>{t('academy.play.notNow')}</Button>
           </div>
         </div>
       )}
@@ -318,7 +319,7 @@ function Results({ result, kind, mode, onRestart, nextTo, meta, deck, track }) {
         <div className="mt-8 border-t border-black/10 pt-6 text-left">
           <p className="flex items-center gap-2 text-small font-semibold text-ink-1">
             <FlaskConical size={16} className="text-action" aria-hidden="true" />
-            Practice it hands-on
+            {t('academy.play.practiceHandsOn')}
           </p>
           <ul className="mt-3 space-y-2">
             {labs.map((l) => (

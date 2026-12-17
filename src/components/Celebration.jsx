@@ -11,6 +11,7 @@ import { Button, Card } from '@/components/ui-glass';
 import { useMilestoneCelebrations, STREAK_MILESTONES } from '@/lib/milestones';
 import { MascotArt } from './StudyMascot';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const KIND = {
   'levelup': { Icon: TrendingUp, fallbackAccent: '#8b5cf6' },
@@ -26,6 +27,7 @@ function usePrefersReducedMotion() {
 }
 
 export function Celebration({ celebration, onClose }) {
+  const { t, tOr } = useLanguage();
   const dialogRef = useRef(null);
   const reduced = usePrefersReducedMotion();
 
@@ -88,7 +90,7 @@ export function Celebration({ celebration, onClose }) {
             style={{ color: accent }}
           >
             <Icon size={13} aria-hidden="true" />
-            {celebration.kind === 'exam-pass' ? 'Exam passed' : celebration.kind.replace('-', ' ')}
+            {celebration.kind === 'exam-pass' ? t('common.examPassed') : tOr(`common.celebrationKind.${celebration.kind === 'lab-complete' ? 'labComplete' : celebration.kind}`, celebration.kind.replace('-', ' '))}
           </p>
           <h2 className="mt-1.5 text-title text-ink-1">{celebration.title}</h2>
           {celebration.subtitle && (
@@ -96,13 +98,13 @@ export function Celebration({ celebration, onClose }) {
           )}
           <div className="mt-6">
             <Button size="lg" onClick={onClose} className="w-full">
-              Keep going
+              {t('exam.keepGoing')}
             </Button>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Dismiss celebration"
+            aria-label={t('common.dismissCelebration')}
             className="absolute right-3 top-3 rounded-lg p-1.5 text-ink-3 transition hover:text-ink-1"
           >
             <X size={16} />
@@ -124,13 +126,14 @@ export function CelebrationHost() {
  * one-shot glow burst and the count pops. Any other day it sits calm.
  */
 export function StreakFlame({ streak, size = 26 }) {
+  const { t } = useLanguage();
   const ignited = STREAK_MILESTONES.includes(streak);
   return (
     <span
       className={cn('inline-flex', ignited && 'streak-ignited')}
       style={{ color: streak > 0 ? '#f97316' : '#64748b' }}
       role="img"
-      aria-label={streak > 0 ? `${streak} day study streak` : 'No active streak'}
+      aria-label={streak > 0 ? t('common.streakAria', { n: streak }) : t('common.noStreak')}
     >
       <Flame size={size} aria-hidden="true" fill={streak > 0 ? 'currentColor' : 'none'} />
     </span>

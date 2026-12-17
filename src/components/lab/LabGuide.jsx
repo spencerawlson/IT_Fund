@@ -1,5 +1,7 @@
 import React from 'react';
 import DeviceIcon from '@/components/DeviceIcon';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { translate } from '@/i18n/locales';
 
 // Visual Lab clarity guide (Spencer 2026-12-17: "make the Visual labs a
 // place that doesn't confuse people and everything is clear and
@@ -9,44 +11,42 @@ import DeviceIcon from '@/components/DeviceIcon';
 // no box on screen is a mystery.
 
 const LEGEND = [
-  ['pc', 'PC / host'],
-  ['router', 'Router'],
-  ['switch', 'Switch'],
-  ['firewall', 'Firewall'],
-  ['server', 'Server'],
-  ['cloud', 'Cloud / internet'],
+  ['pc', 'PC / host', 'lab.guide.legend.pc'],
+  ['router', 'Router', 'lab.guide.legend.router'],
+  ['switch', 'Switch', 'lab.guide.legend.switch'],
+  ['firewall', 'Firewall', 'lab.guide.legend.firewall'],
+  ['server', 'Server', 'lab.guide.legend.server'],
+  ['cloud', 'Cloud / internet', 'lab.guide.legend.cloud'],
 ];
 
 const DEVICE_CATEGORIES = new Set(['Hardware', 'Networking', 'Routing', 'Security', 'Cloud & Scale']);
 
-export function guideFor(meta = {}) {
+export function guideFor(meta = {}, lang = 'en') {
+  const tr = (key) => translate(lang, key);
   const kind = meta.kind || 'anim';
-  const tryThis = kind === '3d'
-    ? 'Drag to rotate. Tap a labelled part to see what it does.'
-    : kind === 'blueprint'
-      ? 'Use the controls on the device. Change one thing at a time and watch the result.'
-      : kind === 'tool'
-        ? 'Type or pick a value, run it, then change one thing and run it again.'
-        : kind === 'flow'
-          ? 'Press play, then step through one packet / stage at a time.'
-          : 'Press play. Pause at each step and read the label before continuing.';
+  const tryThis = tr(kind === '3d' ? 'lab.guide.try3d'
+    : kind === 'blueprint' ? 'lab.guide.tryBlueprint'
+      : kind === 'tool' ? 'lab.guide.tryTool'
+        : kind === 'flow' ? 'lab.guide.tryFlow'
+          : 'lab.guide.tryAnim');
   return {
-    lookingAt: meta.blurb || 'A labelled, animated model of how this works.',
+    lookingAt: meta.blurb || tr('lab.guide.lookingAtFallback'),
     tryThis,
-    notice: 'Follow the coloured path: green = allowed / healthy, red = blocked / failed. Every device is labelled with its name and job.',
+    notice: tr('lab.guide.notice'),
     showLegend: DEVICE_CATEGORIES.has(meta.category),
   };
 }
 
 export default function LabGuide({ meta }) {
-  const guide = guideFor(meta);
+  const { lang, t, tOr } = useLanguage();
+  const guide = guideFor(meta, lang);
   const cards = [
-    ['What you’re looking at', guide.lookingAt],
-    ['Try this first', guide.tryThis],
-    ['What to notice', guide.notice],
+    [t('lab.guide.lookingAt'), guide.lookingAt],
+    [t('lab.guide.tryFirst'), guide.tryThis],
+    [t('lab.guide.whatNotice'), guide.notice],
   ];
   return (
-    <section aria-label="How to use this visual lab" className="mb-4 rounded-2xl border border-black/10 bg-white p-4 shadow-sm sm:p-5">
+    <section aria-label={t('lab.guide.aria')} className="mb-4 rounded-2xl border border-black/10 bg-white p-4 shadow-sm sm:p-5">
       <div className="grid gap-3 sm:grid-cols-3">
         {cards.map(([title, body], i) => (
           <div key={title} className="rounded-xl bg-violet-50 px-3.5 py-3">
@@ -57,11 +57,11 @@ export default function LabGuide({ meta }) {
       </div>
       {guide.showLegend && (
         <div className="mt-4">
-          <p className="text-caption font-bold uppercase tracking-wider text-ink-2">Device legend — same icons everywhere</p>
+          <p className="text-caption font-bold uppercase tracking-wider text-ink-2">{t('lab.guide.legendTitle')}</p>
           <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-            {LEGEND.map(([kind, label]) => (
+            {LEGEND.map(([kind, label, labelKey]) => (
               <li key={kind} className="flex items-center gap-1.5 text-caption font-semibold text-ink-1">
-                <DeviceIcon kind={kind} size={34} /> {label}
+                <DeviceIcon kind={kind} size={34} /> {tOr(labelKey, label)}
               </li>
             ))}
           </ul>

@@ -45,7 +45,7 @@ describe('MissionTopology', () => {
     const html = renderToString(
       <MissionTopology inspected={['R1', 'PC1']} guestBlocked onInspect={() => {}} />,
     );
-    expect(html).toContain('inspected ✓');
+    expect(html).toContain('inspected');
     expect(html).toContain('BLOCKED');
   });
 

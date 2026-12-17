@@ -39,17 +39,19 @@ import React, { useCallback, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import RichText from '../RichText';
 import SlideDiagram, { hasVisual } from './SlideDiagram';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const SWIPE_THRESHOLD_PX = 50;
 const pad2 = (n) => String(n).padStart(2, '0');
 
 function Slide({ slide, index, count, active }) {
+  const { t } = useLanguage();
   const visual = hasVisual(slide.diagram);
   return (
     <div
       role="group"
-      aria-roledescription="slide"
-      aria-label={`Slide ${index + 1} of ${count}: ${slide.title}`}
+      aria-roledescription={t('lesson.slide.role')}
+      aria-label={t('lesson.slide.positionTitle', { i: index + 1, count, title: slide.title })}
       aria-hidden={active ? undefined : true}
       inert={active ? undefined : ''}
       className={`col-start-1 row-start-1 ${active ? 'sd-slide-active flex flex-col' : 'hidden'}`}
@@ -74,10 +76,11 @@ function Slide({ slide, index, count, active }) {
 }
 
 function Outline({ slides, index, goTo }) {
+  const { t } = useLanguage();
   const pct = ((index + 1) / slides.length) * 100;
   return (
-    <nav aria-label="Lesson outline">
-      <p className="text-caption font-bold uppercase tracking-[0.14em] text-[var(--sd-muted)]">Lesson outline</p>
+    <nav aria-label={t('lesson.slide.outline')}>
+      <p className="text-caption font-bold uppercase tracking-[0.14em] text-[var(--sd-muted)]">{t('lesson.slide.outline')}</p>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[var(--sd-border)]" aria-hidden="true">
         <div className="h-full rounded-full bg-[var(--sd-accent)] transition-[width] duration-200 motion-reduce:transition-none" style={{ width: `${pct}%` }} />
       </div>
@@ -86,7 +89,7 @@ function Outline({ slides, index, goTo }) {
           <li key={`${s.title}-${i}`}>
             <button
               type="button"
-              aria-label={`Go to slide ${i + 1}: ${s.title}`}
+              aria-label={t('lesson.slide.goTo', { i: i + 1, title: s.title })}
               aria-current={i === index ? 'step' : undefined}
               onClick={() => goTo(i)}
               className={`flex min-h-11 w-full items-center gap-3 rounded-lg border px-3 py-2 text-left text-small transition-colors ${
@@ -105,7 +108,8 @@ function Outline({ slides, index, goTo }) {
   );
 }
 
-export default function LessonSlideCarousel({ slides, id, eyebrow = 'Lesson slides', renderExplain, outlineFirst = false }) {
+export default function LessonSlideCarousel({ slides, id, eyebrow, renderExplain, outlineFirst = false }) {
+  const { t } = useLanguage();
   const [index, setIndex] = useState(0);
   const touchStartX = useRef(null);
   const count = Array.isArray(slides) ? slides.length : 0;
@@ -151,9 +155,9 @@ export default function LessonSlideCarousel({ slides, id, eyebrow = 'Lesson slid
   const stage = (
     <div key="stage" className="sd-stage flex min-w-0 flex-col rounded-2xl border border-[var(--sd-border)] p-4 shadow-sm sm:p-7">
       <header className="flex items-center justify-between gap-3 text-caption">
-        <p className="truncate font-bold uppercase tracking-[0.14em] text-[var(--sd-accent)]">{eyebrow}</p>
+        <p className="truncate font-bold uppercase tracking-[0.14em] text-[var(--sd-accent)]">{eyebrow || t('lesson.slide.eyebrow')}</p>
         <p className="shrink-0 font-mono tabular-nums text-[var(--sd-muted)]" aria-live="polite">
-          <span className="sr-only">Slide {index + 1} of {count}</span>
+          <span className="sr-only">{t('lesson.slide.position', { i: index + 1, count })}</span>
           <span aria-hidden="true">{pad2(index + 1)} / {pad2(count)}</span>
         </p>
       </header>
@@ -177,22 +181,22 @@ export default function LessonSlideCarousel({ slides, id, eyebrow = 'Lesson slid
         </div>
         <button
           type="button"
-          aria-label="Previous slide"
+          aria-label={t('lesson.slide.previousAria')}
           disabled={index === 0}
           onClick={() => goTo(index - 1)}
           className={`${navBtn} border-[var(--sd-border)] bg-[var(--sd-panel)] text-[var(--sd-text)] hover:border-[var(--sd-muted)]`}
         >
           <ChevronLeft size={18} aria-hidden="true" />
-          <span className="hidden sm:inline">Previous</span>
+          <span className="hidden sm:inline">{t('common.previous')}</span>
         </button>
         <button
           type="button"
-          aria-label="Next slide"
+          aria-label={t('lesson.slide.nextAria')}
           disabled={index === count - 1}
           onClick={() => goTo(index + 1)}
           className={`${navBtn} border-transparent bg-[var(--sd-cta)] text-[var(--sd-cta-ink)] hover:brightness-105`}
         >
-          <span className="hidden sm:inline">Next</span>
+          <span className="hidden sm:inline">{t('common.next')}</span>
           <ChevronRight size={18} aria-hidden="true" />
         </button>
       </footer>
@@ -216,8 +220,8 @@ export default function LessonSlideCarousel({ slides, id, eyebrow = 'Lesson slid
     <section
       id={id}
       role="region"
-      aria-roledescription="carousel"
-      aria-label="Lesson slides"
+      aria-roledescription={t('lesson.slide.carousel')}
+      aria-label={t('lesson.slide.eyebrow')}
       tabIndex={0}
       onKeyDown={onKeyDown}
       onTouchStart={onTouchStart}

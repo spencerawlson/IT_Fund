@@ -7,6 +7,7 @@ import { COURSES, courseHref } from '@/data/catalog';
 import { useAcademy, mastery, grantBadge } from '@/lib/academy';
 import { cn } from '@/lib/utils';
 import Seo from '@/components/Seo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const READY_PCT = 80;
 
@@ -38,6 +39,7 @@ function StepMarker({ n, done, current }) {
 }
 
 export default function CisspRoadmap() {
+  const { t, tOr } = useLanguage();
   const state = useAcademy();
   const domains = CISSP_DOMAINS.map((d) => ({ ...d, ...domainReadiness(state, d.id) }));
   const weighted = Math.round(domains.reduce((s, d) => s + d.pct * d.weight, 0) / 100);
@@ -118,12 +120,12 @@ export default function CisspRoadmap() {
       <section aria-labelledby="domains-heading" className="mt-14">
         <SectionHeader
           id="domains-heading"
-          title="CISSP domain readiness"
-          description={`Half from each domain’s capstone lesson, half from every earlier lesson tagged with it. Reach ${READY_PCT}% in all eight to be exam-ready.`}
+          title={t('exam.domainReadinessTitle')}
+          description={t('exam.domainReadinessDesc', { pct: READY_PCT })}
           action={
             <div className="text-right">
               <p className="text-title tabular-nums text-ink-1">{weighted}%</p>
-              <p className="text-caption text-ink-2">exam-weighted</p>
+              <p className="text-caption text-ink-2">{t('exam.examWeighted')}</p>
             </div>
           }
         />
@@ -133,20 +135,20 @@ export default function CisspRoadmap() {
               <li key={d.id} className="px-3 py-4">
                 <div className="flex items-baseline justify-between gap-4">
                   <p className="min-w-0 text-body font-semibold text-ink-1">
-                    <span className="tabular-nums text-ink-2">{d.id}.</span> {d.title}
+                    <span className="tabular-nums text-ink-2">{d.id}.</span> {tOr('exam.domain.cissp.' + d.id, d.title)}
                   </p>
-                  <p className="shrink-0 text-small text-ink-2">{d.weight}% of exam</p>
+                  <p className="shrink-0 text-small text-ink-2">{t('exam.weightOfExam', { weight: d.weight })}</p>
                 </div>
-                <ProgressBar className="mt-2" value={d.pct} label={`Domain ${d.id} readiness`} tone="ink" />
+                <ProgressBar className="mt-2" value={d.pct} label={t('exam.domainReadinessLabel', { id: d.id })} tone="ink" />
                 <details className="group mt-2">
                   <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-small font-semibold text-ink-2 hover:text-ink-1">
-                    What counts toward this <ChevronDown size={14} className="transition-transform group-open:rotate-180" aria-hidden="true" />
+                    {t('exam.whatCounts')} <ChevronDown size={14} className="transition-transform group-open:rotate-180" aria-hidden="true" />
                   </summary>
                   <ul className="mt-2 space-y-1 text-small">
                     {d.capstone && (
                       <li>
                         <Link to={`/academy/cissp/deck/${d.capstone.id}?mode=learn`} className="font-semibold text-ink-1 underline decoration-black/30 underline-offset-4 hover:decoration-black/30">
-                          Capstone: {d.capstone.title}
+                          {t('exam.capstone', { title: d.capstone.title })}
                         </Link>
                       </li>
                     )}

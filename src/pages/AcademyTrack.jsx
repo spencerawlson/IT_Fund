@@ -2,6 +2,7 @@ import React from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { COURSES, courseHref } from '@/data/catalog';
 import Seo from '@/components/Seo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /**
  * Old per-track map (/academy/:trackId). Every track is wrapped by exactly one course, and the
@@ -9,6 +10,7 @@ import Seo from '@/components/Seo';
  * forwards there instead of keeping a second, differently styled view of the same content.
  */
 export default function AcademyTrack() {
+  const { t } = useLanguage();
   const { trackId } = useParams();
   const course = COURSES.find((c) => c.trackId === trackId);
   // Redirect stub: the <Seo> canonical points at the course page (the
@@ -24,8 +26,8 @@ export default function AcademyTrack() {
       ) : (
         <Seo
           robots="noindex"
-          title="Track not found · Road to CISSP"
-          description="This track does not exist on Road to CISSP."
+          title={t('academy.trackNotFoundTitle')}
+          description={t('academy.trackNotFoundDesc')}
           path={`/academy/${trackId}`}
         />
       )}

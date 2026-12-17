@@ -1,5 +1,6 @@
 import React from 'react';
 import { AlertTriangle } from 'lucide-react';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const ACCENT_CLS = {
   rose: 'border-rose-500/30 bg-rose-500/[0.06] text-rose-700',
@@ -18,13 +19,14 @@ export function useBreakScenarios(overrides = []) {
 }
 
 export default function BreakItControls({ scenarios = BREAK_SCENARIOS, scenario, onScenarioChange, accent = 'rose' }) {
+  const { t } = useLanguage();
   const cls = ACCENT_CLS[accent] ?? ACCENT_CLS.rose;
 
   return (
     <div className={`mt-4 rounded-xl border px-3 py-2.5 ${cls}`}>
       <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider opacity-80">
         <AlertTriangle size={12} />
-        Break It
+        {t('lab.breakIt')}
       </div>
       <div className="flex flex-wrap gap-2">
         {scenarios.map((s) => {
@@ -38,10 +40,10 @@ export default function BreakItControls({ scenarios = BREAK_SCENARIOS, scenario,
               className={`flex min-h-11 items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition ${
                 active ? 'border-black/20 bg-black/[0.04] text-ink-1' : 'border-black/10 bg-black/[0.06] text-ink-2 hover:bg-black/[0.03]'
               }`}
-              title={s.description}
+              title={s.id === 'none' ? t('lab.breakBaseline') : s.description}
             >
               {Icon && <Icon size={12} />}
-              <span>{s.label}</span>
+              <span>{s.id === 'none' ? t('lab.breakNormal') : s.label}</span>
             </button>
           );
         })}

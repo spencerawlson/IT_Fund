@@ -291,9 +291,9 @@ export default function MissionBriefing() {
         if (!live) return;
         if (e.status === 401 || e.status === 402) {
           setEntitled(false);
-          setError(friendlyErrorMessage(e));
+          setError(friendlyErrorMessage(e, { network: t('common.errorNetwork'), fallback: t('common.errorGeneric') }));
         } else {
-          setError(friendlyErrorMessage(e, { fallback: 'Mission unavailable.' }));
+          setError(friendlyErrorMessage(e, { network: t('common.errorNetwork'), fallback: t('mission.unavailablePeriod') }));
         }
       }
     })();
@@ -369,7 +369,7 @@ export default function MissionBriefing() {
   if (error && !missionDef && !entitled) {
     return (
       <div className="flex min-h-[100dvh] items-center justify-center px-4 text-ink-1">
-        <UpgradePrompt what="This mission" />
+        <UpgradePrompt what={t('mission.this')} />
       </div>
     );
   }
@@ -392,7 +392,7 @@ export default function MissionBriefing() {
   if (!entitled) {
     return (
       <div className="flex min-h-[100dvh] items-center justify-center px-4 text-ink-1">
-        <UpgradePrompt what="This mission" />
+        <UpgradePrompt what={t('mission.this')} />
       </div>
     );
   }

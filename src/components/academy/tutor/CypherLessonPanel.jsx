@@ -10,19 +10,20 @@ import { useCypherVoice, fetchVoiceStatus, warmVoice } from '@/api/voice';
 import { streamTutor } from '@/api/tutor';
 import { logCypherEvent } from '@/api/analytics';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { translate } from '@/i18n/locales';
 
 const LEVELS = [
-  { id: 'beginner', label: 'Beginner' },
-  { id: 'intermediate', label: 'Intermediate' },
-  { id: 'advanced', label: 'Advanced' },
+  { id: 'beginner', label: 'Beginner', labelKey: 'common.level.beginner' },
+  { id: 'intermediate', label: 'Intermediate', labelKey: 'common.level.intermediate' },
+  { id: 'advanced', label: 'Advanced', labelKey: 'common.level.advanced' },
 ];
 
 // The three preset chips (Spencer's 2026-11-16 mockup): the label, the
 // tutor mode it sends, and its icon.
 const PRESETS = [
-  { mode: 'explain', label: 'Explain this concept', icon: Sparkles },
-  { mode: 'example', label: 'Give me an example', icon: Lightbulb },
-  { mode: 'simplify', label: 'Explain it more simply', icon: Zap },
+  { mode: 'explain', label: 'Explain this concept', labelKey: 'tutor.presetExplain', icon: Sparkles },
+  { mode: 'example', label: 'Give me an example', labelKey: 'tutor.presetExample', icon: Lightbulb },
+  { mode: 'simplify', label: 'Explain it more simply', labelKey: 'tutor.presetSimplify', icon: Zap },
 ];
 
 // The follow-up box sends the learner's own words (backend chat turns are
@@ -34,17 +35,19 @@ const FOLLOW_UP_MAX = 500;
 // prompts are built around a question about the lesson. The panel builds
 // it from the current lesson context (title + level); the student types
 // nothing for a preset.
-export function presetQuestion(mode, lessonTitle, level) {
-  const topic = lessonTitle || 'this lesson';
-  const atLevel = level && level !== 'intermediate' ? ` at ${level} level` : '';
+export function presetQuestion(mode, lessonTitle, level, lang = 'en') {
+  const topic = lessonTitle || translate(lang, 'tutor.thisLesson');
+  const atLevel = level && level !== 'intermediate'
+    ? translate(lang, 'tutor.atLevel', { level: translate(lang, `tutor.levelName.${level}`) })
+    : '';
   switch (mode) {
     case 'example':
-      return `Give me a concrete, real-world example of ${topic}.`;
+      return translate(lang, 'tutor.promptExample', { topic });
     case 'simplify':
-      return `Explain ${topic} in simple terms${atLevel}, using an everyday analogy.`;
+      return translate(lang, 'tutor.promptSimplify', { topic, atLevel });
     case 'explain':
     default:
-      return `Explain the key ideas of ${topic}${atLevel}.`;
+      return translate(lang, 'tutor.promptExplain', { topic, atLevel });
   }
 }
 
@@ -79,7 +82,7 @@ const WARM_UP_MODES = ['explain', 'example', 'simplify'];
 // see "Sign in to ask Cypher" instead of the controls. Nothing about the
 // mission shows here: it lives in the handoff at the end of practice.
 export default function CypherLessonPanel({ lesson, missionId, lessonText, furtherReading }) {
-  const { lang } = useLanguage();
+  const { lang, t, tOr } = useLanguage();
   const tutorEnabled = useTutorEnabled();
   const auth = useOptionalAuth();
   // Unknown (no auth context, or not checked yet) counts as signed in, so
@@ -179,7 +182,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
   // cache. A failed warm-up stops quietly after the first failure.
   useEffect(() => {
     if (!tutorEnabled || signedOut || voiceConfigured !== true || voice.muted) return undefined;
-    const key = `${lesson.id}|${level}`;
+    const key = `${lesson.id}|${level}|${lang}`;
     if (warmUpKeyRef.current === key) return undefined;
     warmUpAbortRef.current?.abort();
     warmUpKeyRef.current = key;
@@ -200,7 +203,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
               // generated under the same prompt, or the tap misses the cache.
               ...(furtherReading?.length ? { further_reading: furtherReading } : {}),
               mode,
-              question: presetQuestion(mode, lesson.title, level),
+              question: presetQuestion(mode, lesson.title, level, lang),
             },
             { signal: controller.signal },
           );
@@ -213,7 +216,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
       }
     })();
     return undefined;
-  }, [tutorEnabled, signedOut, voiceConfigured, voice.muted, lesson.id, lesson.title, level, lessonText, furtherReading]);
+  }, [tutorEnabled, signedOut, voiceConfigured, voice.muted, lesson.id, lesson.title, level, lessonText, furtherReading, lang]);
 
   // Leaving the lesson stops the warm-up (this effect only fires on unmount).
   useEffect(() => () => { warmUpAbortRef.current?.abort(); }, []);
@@ -227,7 +230,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
     voice.unlock?.();
     warmUpAbortRef.current?.abort();
     autoPlayedRef.current = '';
-    ask({ ...context, mode, question: presetQuestion(mode, lesson.title, level) });
+    ask({ ...context, mode, question: presetQuestion(mode, lesson.title, level, lang) });
   };
 
   // A follow-up in the learner's own words: the backend's chat mode (it
@@ -274,12 +277,12 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
   } else if (voice.error) {
     statusNote = voice.error;
   } else if (voice.fallback) {
-    statusNote = 'Voice unavailable — check your sound.';
+    statusNote = t('tutor.voiceUnavailable');
   } else if (voiceConfigured === false) {
-    statusNote = 'Cypher’s voice isn’t available on this server.';
+    statusNote = t('tutor.voiceNotAvailableServer');
   } else if (voice.muted) {
-    statusNote = 'Voice is muted.';
-    statusAction = { label: 'Unmute', onClick: () => voice.setMuted(false) };
+    statusNote = t('tutor.voiceMuted');
+    statusAction = { label: t('tutor.unmute'), onClick: () => voice.setMuted(false) };
   }
 
   // Stop ends whatever is happening and hides the player: playback
@@ -310,9 +313,9 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
   };
 
   const statusBadge = {
-    ready: { label: 'Ready', cls: 'border-emerald-600/20 bg-emerald-500/10 text-emerald-700', dot: 'bg-emerald-500' },
-    thinking: { label: 'Thinking', cls: 'border-amber-600/25 bg-amber-500/10 text-amber-700', dot: 'bg-amber-500 animate-pulse' },
-    speaking: { label: 'Speaking', cls: 'border-violet-600/25 bg-violet-500/10 text-violet-700', dot: 'bg-violet-500 animate-pulse' },
+    ready: { label: t('tutor.statusReady'), cls: 'border-emerald-600/20 bg-emerald-500/10 text-emerald-700', dot: 'bg-emerald-500' },
+    thinking: { label: t('tutor.statusThinking'), cls: 'border-amber-600/25 bg-amber-500/10 text-amber-700', dot: 'bg-amber-500 animate-pulse' },
+    speaking: { label: t('tutor.statusSpeaking'), cls: 'border-violet-600/25 bg-violet-500/10 text-violet-700', dot: 'bg-violet-500 animate-pulse' },
   }[status];
 
   // Mini player on the pill while Cypher talks with the panel closed.
@@ -330,7 +333,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label={miniPlayer ? 'Open Cypher' : 'Ask Cypher'}
+            aria-label={miniPlayer ? t('tutor.openCypher') : t('tutor.askCypher')}
             aria-expanded={false}
             className="flex items-center gap-2 rounded-full py-0.5 pl-0.5 pr-2 text-small font-semibold text-ink-1"
           >
@@ -338,19 +341,19 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
               <CypherFace emotion="happy" className="h-full w-full" talking={isPlaying} levelRef={voiceRef} />
             </span>
             {miniPlayer ? (
-              <span className="text-ink-2" aria-live="polite">{generating ? 'Cypher is thinking…' : 'Cypher is speaking'}</span>
+              <span className="text-ink-2" aria-live="polite">{generating ? t('tutor.cypherThinking') : t('tutor.cypherSpeaking')}</span>
             ) : (
               // Icon-only on phones: the labelled pill covered lesson
               // content bottom-right (Spencer, 2026-12-16). The
               // aria-label above still names it for screen readers.
-              <span className="hidden sm:inline">Ask Cypher</span>
+              <span className="hidden sm:inline">{t('tutor.askCypher')}</span>
             )}
           </button>
           {miniPlayer && (
             <button
               type="button"
               onClick={onStop}
-              aria-label="Stop Cypher"
+              aria-label={t('tutor.stopCypher')}
               className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/15 text-ink-1"
             >
               <Square size={14} className="fill-current" />
@@ -368,7 +371,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
           Always mounted so the voice survives closing it. ---- */}
       <section
         role="dialog"
-        aria-label="Cypher, your AI tutor"
+        aria-label={t('tutor.dialogAria')}
         aria-hidden={!open}
         {...(open ? {} : { inert: '' })}
         data-testid="cypher-panel"
@@ -411,7 +414,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
             ref={closeBtnRef}
             type="button"
             onClick={close}
-            aria-label="Close Cypher"
+            aria-label={t('tutor.closeCypher')}
             className="rounded-full p-2 text-ink-2 transition hover:bg-slate-100 hover:text-ink-1"
           >
             <X size={18} />
@@ -425,15 +428,15 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
               <CypherFace emotion="happy" className="w-full" talking={voice.playing} levelRef={voiceRef} />
             </div>
             <div className="min-w-0">
-              <p className="text-small font-semibold text-ink-1">Cypher — your AI tutor</p>
-              <p className="mt-0.5 text-caption text-ink-2">Ask about <span className="font-semibold text-ink-1">{lesson.title}</span>. He explains out loud.</p>
+              <p className="text-small font-semibold text-ink-1">{t('tutor.identity')}</p>
+              <p className="mt-0.5 text-caption text-ink-2">{t('tutor.askAboutPrefix')} <span className="font-semibold text-ink-1">{lesson.title}</span>{t('tutor.askAboutSuffix')}</p>
             </div>
           </div>
 
           {/* Explanation depth: segmented control */}
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-            <span id="cypher-depth-label" className="text-caption font-semibold uppercase tracking-wider text-ink-2">Explanation depth</span>
-            <div role="radiogroup" aria-label="Explanation difficulty level"className="inline-flex rounded-xl border border-black/10 bg-slate-100 p-1">
+            <span id="cypher-depth-label" className="text-caption font-semibold uppercase tracking-wider text-ink-2">{t('tutor.depth')}</span>
+            <div role="radiogroup" aria-label={t('tutor.depthAria')}className="inline-flex rounded-xl border border-black/10 bg-slate-100 p-1">
               {LEVELS.map((l) => {
                 const active = level === l.id;
                 return (
@@ -446,7 +449,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
                     onClick={() => setLevel(l.id)}
                     className={`rounded-lg px-3 py-1.5 text-caption font-semibold transition ${active ? 'bg-white text-ink-1 shadow-sm ring-1 ring-black/10' : 'text-ink-2 hover:text-ink-1'}`}
                   >
-                    {l.label}
+                    {tOr(l.labelKey, l.label)}
                   </button>
                 );
               })}
@@ -454,20 +457,20 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
           </div>
 
           {!tutorEnabled ? (
-            <p className="mt-5 text-small text-ink-2">The AI tutor isn’t available on this server right now.</p>
+            <p className="mt-5 text-small text-ink-2">{t('tutor.notAvailableServer')}</p>
           ) : signedOut ? (
             <div data-testid="cypher-signin" className="mt-5 rounded-2xl border border-black/10 bg-slate-50 p-5 text-center">
-              <p className="text-small font-semibold text-ink-1">Sign in to ask Cypher</p>
-              <p className="mt-1 text-caption text-ink-2">Cypher’s explanations are for signed-in learners.</p>
+              <p className="text-small font-semibold text-ink-1">{t('tutor.signInAsk')}</p>
+              <p className="mt-1 text-caption text-ink-2">{t('tutor.signedInOnly')}</p>
               <Link to="/signin" className="mt-3 inline-flex items-center gap-1.5 rounded-control bg-action-surface px-4 py-2 text-small font-semibold text-action-surface-ink">
-                Sign in <ArrowRight size={14} />
+                {t('common.signIn')} <ArrowRight size={14} />
               </Link>
             </div>
           ) : (
             <>
               {/* Presets */}
               <div className="mt-4 flex flex-wrap gap-2" data-testid="cypher-presets">
-                {PRESETS.map(({ mode, label, icon: Icon }) => (
+                {PRESETS.map(({ mode, label, labelKey, icon: Icon }) => (
                   <button
                     key={mode}
                     type="button"
@@ -475,7 +478,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
                     disabled={presetDisabled}
                     className="inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white px-3.5 py-2.5 text-small font-semibold text-ink-1 transition hover:border-action/40 hover:bg-action/5 active:scale-[0.98] disabled:opacity-50"
                   >
-                    <Icon size={15} className="text-action" /> {label}
+                    <Icon size={15} className="text-action" /> {tOr(labelKey, label)}
                   </button>
                 ))}
               </div>
@@ -509,7 +512,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
                     <button
                       type="button"
                       onClick={onStop}
-                      aria-label="Stop Cypher"
+                      aria-label={t('tutor.stopCypher')}
                       className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white text-ink-1 transition hover:border-black/30"
                     >
                       <Square size={14} className="fill-current" />
@@ -518,11 +521,11 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
                   </div>
                 ) : (
                   <div className="flex items-center justify-center gap-3">
-                    <p className="text-caption text-ink-2" aria-live="polite">Getting your explanation ready…</p>
+                    <p className="text-caption text-ink-2" aria-live="polite">{t('tutor.gettingReady')}</p>
                     <button
                       type="button"
                       onClick={onStop}
-                      aria-label="Stop Cypher"
+                      aria-label={t('tutor.stopCypher')}
                       className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white text-ink-1 transition hover:border-black/30"
                     >
                       <Square size={14} className="fill-current" />
@@ -539,8 +542,8 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
                   value={followUp}
                   onChange={(e) => setFollowUp(e.target.value)}
                   maxLength={FOLLOW_UP_MAX}
-                  placeholder="Ask Cypher a follow-up question…"
-                  aria-label="Ask Cypher a follow-up question"
+                  placeholder={t('tutor.followUpPlaceholder')}
+                  aria-label={t('tutor.followUpAria')}
                   className="w-full rounded-xl border border-black/15 bg-white py-3 pl-10 pr-20 text-base text-ink-1 outline-none placeholder:text-ink-3 focus:border-action/50 focus:ring-2 focus:ring-action/15 sm:text-small"
                 />
                 <button
@@ -548,10 +551,10 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
                   disabled={!followUp.trim() || presetDisabled}
                   className="absolute right-1.5 inline-flex items-center gap-1 rounded-lg bg-action-surface px-3 py-1.5 text-caption font-semibold text-action-surface-ink disabled:opacity-50"
                 >
-                  Ask <ArrowRight size={12} />
+                  {t('tutor.ask')} <ArrowRight size={12} />
                 </button>
               </form>
-              <p className="mt-2 text-caption text-ink-3">AI can make mistakes. Check important facts against the official exam objectives.</p>
+              <p className="mt-2 text-caption text-ink-3">{t('tutor.disclaimer')}</p>
             </>
           )}
         </div>

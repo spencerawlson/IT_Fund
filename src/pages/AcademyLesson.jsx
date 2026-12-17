@@ -7,8 +7,10 @@ import { getTrack, getDeck } from '@/data/academy';
 import { useSubscription, isDeckFree } from '@/lib/subscription';
 import UpgradePrompt from '@/components/UpgradePrompt';
 import Seo from '@/components/Seo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 export default function AcademyLesson() {
+  const { t } = useLanguage();
   const { trackId, deckId } = useParams();
   const track = getTrack(trackId);
   const deck = getDeck(deckId);
@@ -21,10 +23,10 @@ export default function AcademyLesson() {
   // non-subscriber is stopped here instead of loading an empty lesson.
   const body =
     !track || !deck || deck.trackId !== track.id ? (
-      <Message title="Lesson not found" href="/app" link="Back to Home" />
+      <Message title={t('lesson.notFound')} href="/app" link={t('common.backToHome')} />
     ) : !subLoading && !subscribed && !isDeckFree(deck.id) ? (
       <div className="mx-auto max-w-3xl px-4 py-10">
-        <UpgradePrompt what={`The “${deck.title}” lesson`} />
+        <UpgradePrompt what={t('lesson.lessonWhat', { title: deck.title })} />
       </div>
     ) : (
       <LessonPlayer key={deck.id} track={track} deck={deck} />
@@ -36,7 +38,7 @@ export default function AcademyLesson() {
     <div className="min-h-[100dvh] text-ink-1">
       <Seo
         robots="noindex"
-        title={deck ? `Lesson: ${deck.title} · Road to CISSP` : 'Lesson · Road to CISSP'}
+        title={deck ? t('lesson.documentTitle', { title: deck.title }) : t('lesson.documentTitlePlain')}
         path={`/academy/${trackId}/lesson/${deckId}`}
       />
       {body}

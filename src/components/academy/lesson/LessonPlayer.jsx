@@ -76,7 +76,7 @@ function savedSession(state, bundle) {
 
 export default function LessonPlayer({ track, deck }) {
   const state = useAcademy();
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   // Card bodies for this lesson: free decks are bundled; premium decks come
   // from the entitled content API. The session is built once the bundle
   // lands (and rebuilt on retry); until then this is a loading state.
@@ -176,17 +176,17 @@ export default function LessonPlayer({ track, deck }) {
       <div className="flex min-h-[100dvh] flex-col items-center justify-center px-4 text-center">
         {bundleError ? (
           <>
-            <p className="text-title font-bold text-ink-1">Couldn’t load this lesson</p>
-            <p className="mt-2 text-body text-ink-2">Check your connection and try again.</p>
+            <p className="text-title font-bold text-ink-1">{t('lesson.loadFailed')}</p>
+            <p className="mt-2 text-body text-ink-2">{t('lesson.loadFailedText')}</p>
             <div className="mt-6 flex gap-2">
-              <Button variant="secondary" icon={RotateCcw} onClick={() => setReloadKey((k) => k + 1)}>Retry</Button>
-              <Button to="/app">Exit lesson</Button>
+              <Button variant="secondary" icon={RotateCcw} onClick={() => setReloadKey((k) => k + 1)}>{t('common.retry')}</Button>
+              <Button to="/app">{t('lesson.exit')}</Button>
             </div>
           </>
         ) : (
           <>
             <Loader2 size={28} className="animate-spin text-action" aria-hidden="true" />
-            <p className="mt-4 text-body text-ink-2">Loading {deck.title}…</p>
+            <p className="mt-4 text-body text-ink-2">{t('lesson.loadingDeck', { title: deck.title })}</p>
           </>
         )}
       </div>
@@ -206,10 +206,10 @@ export default function LessonPlayer({ track, deck }) {
       {/* Top bar: exit, progress, position. No site navigation in a lesson. */}
       <header className="sticky top-safe z-30 px-3 pt-3 sm:px-6 sm:pt-5">
         <div className="glass-1 nav-solid mx-auto flex max-w-2xl items-center gap-3 rounded-card px-2 py-2 sm:px-3">
-          <Button to="/app" variant="ghost" icon={X} aria-label="Exit lesson (your place is saved)" title="Your place is saved" className="w-10 shrink-0 px-0" />
-          <ProgressBar value={progress} label="Lesson progress" showValue={false} className="flex-1" />
+          <Button to="/app" variant="ghost" icon={X} aria-label={t('lesson.exitSavedAria')} title={t('lesson.placeSaved')} className="w-10 shrink-0 px-0" />
+          <ProgressBar value={progress} label={t('lesson.progress')} showValue={false} className="flex-1" />
           <span className="w-16 shrink-0 text-right text-small tabular-nums text-ink-2">
-            {done ? 'Done' : index < 0 ? `${steps.length} steps` : `${index + 1} / ${steps.length}`}
+            {done ? t('lesson.done') : index < 0 ? t('lesson.stepsCount', { n: steps.length }) : `${index + 1} / ${steps.length}`}
           </span>
         </div>
       </header>
@@ -221,7 +221,7 @@ export default function LessonPlayer({ track, deck }) {
           <Intro deck={deck} track={track} steps={steps} resumeAt={session.resumeAt} onStart={start} onRestart={restart} />
         ) : (
           <div key={step.id} className="animate-rise">
-            <StepComponent step={step} color={color} onComplete={onComplete} meta={{ track: track.title, topic: deck.title }} />
+            <StepComponent step={step} color={color} onComplete={onComplete} meta={{ track: track.title, topic: deck.title, lang }} />
           </div>
         )}
       </main>
@@ -239,7 +239,7 @@ function ActionBar({ children }) {
 }
 
 function Intro({ deck, track, steps, resumeAt, onStart, onRestart }) {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const puzzles = steps.filter((s) => s.type !== 'choice').length;
   const warmups = steps.filter((s) => s.warmup).length;
   const resuming = resumeAt > 0;
@@ -277,36 +277,33 @@ function Intro({ deck, track, steps, resumeAt, onStart, onRestart }) {
         <ul className="space-y-3 text-body text-ink-1">
           <li className="flex gap-3">
             <Check size={18} className="mt-1 shrink-0 text-ink-2" aria-hidden="true" />
-            <span>
-              {deck.cards.length} questions{puzzles ? ` and ${puzzles} hands-on ${puzzles === 1 ? 'puzzle' : 'puzzles'}` : ''}. Answer
-              first, then see why.
-            </span>
+            <span>{t('lesson.introQuestions', { cards: deck.cards.length, puzzles: puzzles ? t(puzzles === 1 ? 'lesson.introPuzzlesOne' : 'lesson.introPuzzlesOther', { n: puzzles }) : '' })}</span>
           </li>
           {warmups > 0 && (
             <li className="flex gap-3">
               <History size={18} className="mt-1 shrink-0 text-ink-2" aria-hidden="true" />
-              <span>Opens with {warmups} review {warmups === 1 ? 'question' : 'questions'} from earlier lessons, so nothing fades.</span>
+              <span>{t(warmups === 1 ? 'lesson.introWarmupOne' : 'lesson.introWarmupOther', { n: warmups })}</span>
             </li>
           )}
           <li className="flex gap-3">
             <RotateCcw size={18} className="mt-1 shrink-0 text-ink-2" aria-hidden="true" />
-            <span>Missed questions come back at the end. Score {PASS_PCT}% on first tries to pass the lesson.</span>
+            <span>{t('lesson.introMissed', { pct: PASS_PCT })}</span>
           </li>
         </ul>
-        <p className="mt-4 text-small text-ink-2">You can leave at any time; your place is saved.</p>
+        <p className="mt-4 text-small text-ink-2">{t('lesson.leaveAnytime')}</p>
       </Card>
       {deck.resources.length > 0 && (
-        <p className="mt-4 text-small text-ink-2">Based on: {deck.resources.map((r) => r.title).join(' · ')}</p>
+        <p className="mt-4 text-small text-ink-2">{t('lesson.basedOn', { resources: deck.resources.map((r) => r.title).join(' · ') })}</p>
       )}
 
       <ActionBar>
         {resuming && (
-          <Button variant="secondary" size="lg" icon={RotateCcw} onClick={onRestart} aria-label="Start over">
-            <span className="hidden sm:inline">Start over</span>
+          <Button variant="secondary" size="lg" icon={RotateCcw} onClick={onRestart} aria-label={t('lesson.startOver')}>
+            <span className="hidden sm:inline">{t('lesson.startOver')}</span>
           </Button>
         )}
         <Button size="lg" onClick={onStart} autoFocus className="flex-1">
-          {resuming ? `Resume at step ${resumeAt + 1} of ${steps.length}` : 'Start lesson'}
+          {resuming ? t('lesson.resumeStep', { i: resumeAt + 1, total: steps.length }) : t('lesson.start')}
         </Button>
       </ActionBar>
     </div>
@@ -314,6 +311,7 @@ function Intro({ deck, track, steps, resumeAt, onStart, onRestart }) {
 }
 
 function Complete({ deck, state, tries, onRetry }) {
+  const { t } = useLanguage();
   const vals = Object.values(tries);
   const pct = vals.length ? Math.round((vals.filter(Boolean).length / vals.length) * 100) : 0;
   const passed = pct >= PASS_PCT;
@@ -333,30 +331,30 @@ function Complete({ deck, state, tries, onRetry }) {
       >
         {passed ? <Check size={40} aria-hidden="true" /> : <RotateCcw size={34} aria-hidden="true" />}
       </span>
-      <h1 className="mt-5 text-title text-ink-1">{passed ? 'Lesson complete' : 'Almost there'}</h1>
+      <h1 className="mt-5 text-title text-ink-1">{passed ? t('lesson.complete') : t('lesson.almostThere')}</h1>
       <p className="mt-1 text-body text-ink-2">{deck.title}</p>
       <Card level={2} className="mx-auto mt-6 max-w-sm">
         <p className="text-title tabular-nums text-ink-1">{pct}%</p>
-        <p className="text-small text-ink-2">first-try accuracy · {PASS_PCT}% to pass</p>
+        <p className="text-small text-ink-2">{t('lesson.firstTryAccuracy', { pct: PASS_PCT })}</p>
       </Card>
       <p className="mx-auto mt-5 max-w-sm text-body text-ink-2">
         {!passed
-          ? `You need ${PASS_PCT}% to pass this lesson (passing every lesson opens the module assessment). Study the flashcards or go again. Your answers so far already count towards review.`
+          ? t('lesson.needPass', { pct: PASS_PCT })
           : pct >= 80
-            ? 'Excellent. These questions will come back on a later review day.'
-            : 'Good work. The questions you missed will come back soon in your reviews.'}
+            ? t('lesson.excellent')
+            : t('lesson.goodWork')}
       </p>
       {passed && missionId && <MissionHandoff missionId={missionId} lessonId={deck.id} />}
       <ActionBar>
-        <Button variant="secondary" size="lg" icon={Layers} to={`/academy/${deck.trackId}/deck/${deck.id}?mode=learn`} aria-label="Flashcards">
-          <span className="hidden sm:inline">Flashcards</span>
+        <Button variant="secondary" size="lg" icon={Layers} to={`/academy/${deck.trackId}/deck/${deck.id}?mode=learn`} aria-label={t('academy.play.kickerFlashcards')}>
+          <span className="hidden sm:inline">{t('academy.play.kickerFlashcards')}</span>
         </Button>
         {passed ? (
           <Button size="lg" to={nextHref} iconAfter={ArrowRight} className="min-w-0 flex-1">
-            {next ? <span className="truncate">Next: <RichText text={next.title} /></span> : 'Back to Home'}
+            {next ? <span className="truncate">{t('lesson.nextPrefix')} <RichText text={next.title} /></span> : t('common.backToHome')}
           </Button>
         ) : (
-          <Button size="lg" icon={RotateCcw} onClick={onRetry} className="flex-1">Try the lesson again</Button>
+          <Button size="lg" icon={RotateCcw} onClick={onRetry} className="flex-1">{t('lesson.tryAgain')}</Button>
         )}
       </ActionBar>
     </div>
