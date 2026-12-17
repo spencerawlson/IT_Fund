@@ -4,7 +4,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { StaticRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { AuthProvider } from '@/lib/AuthContext';
-import LessonView from './LessonView';
+import LessonView, { walkthroughVideoFor } from './LessonView';
 
 // react-test-renderer needs the act environment flag in a DOM-less run.
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -184,5 +184,15 @@ describe('LessonView slide carousel', () => {
     expect(radios).toHaveLength(0);
     const navLinks = root.root.findAll((n) => n.type === 'a' && n.props?.href === '#slides');
     expect(navLinks).toHaveLength(0);
+  });
+});
+
+describe('walkthroughVideoFor language selection', () => {
+  it('picks native FR/ES Security+ videos with posters, EN fallback', () => {
+    expect(walkthroughVideoFor('sec-malware', 'fr').url).toContain('sec-malware-fr-verbatim-16x9.mp4');
+    expect(walkthroughVideoFor('sec-malware', 'es').poster).toBe('/sec-malware-es-video-poster.jpg');
+    expect(walkthroughVideoFor('sec-concepts', 'fr').url).toContain('sec-concepts-fr-');
+    expect(walkthroughVideoFor('sec-malware', 'en').url).toContain('sec-malware-verbatim-16x9-faststart.mp4');
+    expect(walkthroughVideoFor('net-osi', 'fr').url).toContain('net-osi-verbatim');
   });
 });

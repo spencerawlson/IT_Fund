@@ -128,7 +128,50 @@ const WALKTHROUGH_VIDEO_FOR = {
   },
 };
 
-export const WALKTHROUGH_VIDEO_IDS = Object.keys(WALKTHROUGH_VIDEO_FOR);
+// Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026),
+// public R2 bucket road2cissp-videos. Selected by UI language; English
+// entry above is the fallback. Only commands/code stay English in-script.
+const WALKTHROUGH_VIDEO_I18N = {
+  'sec-concepts': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-concepts-fr-verbatim-16x9.mp4', poster: '/sec-concepts-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-concepts-es-verbatim-16x9.mp4', poster: '/sec-concepts-es-video-poster.jpg' },
+  },
+  'sec-threats': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-threats-fr-verbatim-16x9.mp4', poster: '/sec-threats-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-threats-es-verbatim-16x9.mp4', poster: '/sec-threats-es-video-poster.jpg' },
+  },
+  'sec-malware': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-malware-fr-verbatim-16x9.mp4', poster: '/sec-malware-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-malware-es-verbatim-16x9.mp4', poster: '/sec-malware-es-video-poster.jpg' },
+  },
+  'sec-crypto': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-crypto-fr-verbatim-16x9.mp4', poster: '/sec-crypto-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-crypto-es-verbatim-16x9.mp4', poster: '/sec-crypto-es-video-poster.jpg' },
+  },
+  'sec-iam': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-iam-fr-verbatim-16x9.mp4', poster: '/sec-iam-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-iam-es-verbatim-16x9.mp4', poster: '/sec-iam-es-video-poster.jpg' },
+  },
+  'sec-architecture': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-architecture-fr-verbatim-16x9.mp4', poster: '/sec-architecture-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-architecture-es-verbatim-16x9.mp4', poster: '/sec-architecture-es-video-poster.jpg' },
+  },
+  'sec-ops': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ops-fr-verbatim-16x9.mp4', poster: '/sec-ops-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ops-es-verbatim-16x9.mp4', poster: '/sec-ops-es-video-poster.jpg' },
+  },
+  'sec-governance': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-governance-fr-verbatim-16x9.mp4', poster: '/sec-governance-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-governance-es-verbatim-16x9.mp4', poster: '/sec-governance-es-video-poster.jpg' },
+  },
+  'sec-ai-apps': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-fr-verbatim-16x9.mp4', poster: '/sec-ai-apps-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-es-verbatim-16x9.mp4', poster: '/sec-ai-apps-es-video-poster.jpg' },
+  },
+};
+
+export const WALKTHROUGH_VIDEO_IDS = [...new Set([...Object.keys(WALKTHROUGH_VIDEO_FOR), ...Object.keys(WALKTHROUGH_VIDEO_I18N)])];
+export const walkthroughVideoFor = (id, lang) => WALKTHROUGH_VIDEO_I18N[id]?.[lang] || WALKTHROUGH_VIDEO_FOR[id];
 
 const isDirectVideo = (url) => /\.(mp4|webm|mov)(\?|#|$)/i.test(url || '');
 
@@ -320,7 +363,7 @@ export default function LessonView() {
   // (net-troubleshoot adds the Wireshark lab beside the DNS lab — the
   // primary's link never moves). One Launch Lab button per lab.
   const lessonLabs = labsForLesson(lesson.id);
-  const walkthrough = WALKTHROUGH_VIDEO_FOR[lesson.id];
+  const walkthrough = walkthroughVideoFor(lesson.id, lang);
   const title = <>{t('lesson.titleN', { n: lesson.number })}<RichText text={lesson.title} /></>;
   const c = content?.content || {};
   const resume = state.resume?.deckId === lesson.id ? state.resume : null;
