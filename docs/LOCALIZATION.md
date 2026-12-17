@@ -88,12 +88,12 @@ For a new spoken line: add text to `missionsI18n.js`, render it in the
 speaker's voice, register it in `briefingAudio.js` — the coverage test
 fails until the audio exists.
 
-## Phase 2 — lessons: Security+ complete + CISSP start (2026-12-17)
+## Phase 2 — lessons: Security+ complete + CISSP in progress (2026-12-17)
 
 Lesson-body mechanism is live. Security+ is fully translated fr-FR + es
-(9/9); CISSP has started (cissp-mindset, cissp-d1); the remaining 17
-CISSP lessons are the queue in LESSON_I18N_QUEUE (exact counts, pinned
-by test).
+(9/9); CISSP is in progress (cissp-mindset, cissp-d1, cissp-d1b..cissp-d5
+— 8/19); the remaining 11 CISSP lessons are the queue in
+LESSON_I18N_QUEUE (exact counts, pinned by test).
 
 - Authoring: `src/data/catalog/lessons/i18n/<track>.<lang>.js`, registered
   in `src/data/catalog/lessonContentI18n.js` (authoring-only, like
@@ -119,12 +119,13 @@ by test).
   the translated paywall excerpt, and shows a "not translated yet" note
   when the served language differs from the UI language.
 - Translated now (fr + es, complete bodies): all 9 Security+ lessons
-  (`sec-concepts` free + 8 premium) and CISSP `cissp-mindset`, `cissp-d1`.
+  (`sec-concepts` free + 8 premium) and CISSP `cissp-mindset`, `cissp-d1`,
+  `cissp-d1b`, `cissp-d2`, `cissp-d2b`, `cissp-d3`, `cissp-d4`, `cissp-d5`.
 - Not yet: lesson titles/summaries in the catalogue, flashcard/exam/lab
   translations (mechanism below, overlays empty), Cypher notes, lesson
   videos, marketing/SEO routes — later phase-2 items above, unchanged.
 
-CISSP queue: 17 lessons remaining per language (cissp-d1b … cissp-cap-d8), counts in `LESSON_I18N_QUEUE`.
+CISSP queue: 11 lessons remaining per language (cissp-d6 … cissp-cap-d8), counts in `LESSON_I18N_QUEUE`.
 
 ## Phase 2 — labs + flashcards/exams mechanism (2026-12-17)
 
@@ -204,35 +205,3 @@ Rollout order: free decks (57 cards) + free labs (`net-vlan-001`,
 `py-basics-001`) first, then Security+ decks, then CISSP decks (214
 cards; the CISSP exam flips only at pool completeness), labs aligned to
 translated lessons, validator messages last.
-
-## Phase 2 — first card/lab content (2026-12-17, stacked on #263)
-
-First translations on the #263 mechanism, fr-FR (`vous`) + neutral es
-(`tú`), glossary terms, commands/hostnames/paths/acronyms untranslated:
-
-- **Free decks complete**: `py-basics`, `net-osi`, `cy-linux`,
-  `cl-concepts`, `lx-cli` — 57/57 cards + 7/7 puzzles + deck
-  titles/summaries per language, authored in
-  `src/data/academy/i18n/free-decks.<lang>.js`, keyed by the shared card
-  UUIDs (progress/rev untouched). Census: `translatedCards` 57/57,
-  `translatedDecks` 5/5. OSI layer names and the mnemonic are localized
-  (« Pour Le Réseau, Tout Se Passe Automatiquement » / « Física Enlaza
-  Redes, Transporta Sesiones, Presenta Aplicaciones »); order-puzzle
-  items match the translated card answers.
-- **Security labs complete**: the 14 cybersecurity-category labs
-  (including PortBlast, which the console merges into that track) plus
-  the two free labs (`net-vlan-001`, `py-basics-001`) — 16 labs, every
-  title/description/target role/objective label+description/hint in
-  `backend/labs/i18n_data.py`, so each passes the all-or-nothing check
-  and serves whole in fr/es. Objective/lab ids unchanged.
-- **Language threading landed with the content** (the #263 follow-up):
-  AcademyPlay, LessonPlayer (cards/puzzles/warm-ups/slides), LessonView
-  deck read, practice-exam starters (`startPracticeExam(lang)` etc. —
-  exams still serve English until a cert pool is complete), lab console,
-  lab workspace and lab progress all pass `useLanguage().lang`.
-- **Remaining**: 217/222 decks (3,172/3,229 cards, 69/76 puzzles) —
-  next Security+ decks (9 decks, 124 cards, 6 puzzles; the Security+
-  exam flips only at pool completeness), then CISSP (19 decks, 214
-  cards, 5 puzzles); 45/61 labs; validator messages last. Untranslated
-  content keeps serving English and reporting it (`lang: "en"`,
-  per-lab `translated: false`).
