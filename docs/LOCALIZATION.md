@@ -120,8 +120,87 @@ by test).
   when the served language differs from the UI language.
 - Translated now (fr + es, complete bodies): all 9 Security+ lessons
   (`sec-concepts` free + 8 premium) and CISSP `cissp-mindset`, `cissp-d1`.
-- Not yet: lesson titles/summaries in the catalogue, flashcards/exams,
-  Cypher notes, lesson videos, marketing/SEO routes — later phase-2 items
-  above, unchanged.
+- Not yet: lesson titles/summaries in the catalogue, flashcard/exam/lab
+  translations (mechanism below, overlays empty), Cypher notes, lesson
+  videos, marketing/SEO routes — later phase-2 items above, unchanged.
 
 CISSP queue: 17 lessons remaining per language (cissp-d1b … cissp-cap-d8), counts in `LESSON_I18N_QUEUE`.
+
+## Phase 2 — labs + flashcards/exams mechanism (2026-12-17)
+
+Mechanism only: no card or lab translations yet (every overlay below is
+empty, so decks/exams/labs serve English and report it). Two rules govern
+both surfaces, extending the lesson contract (English fallback always
+reported, never a silent mix):
+
+1. **Shared-UUID rule.** A card's identity is its UUID; progress
+   (Leitner box, mastery, review queue) is keyed by it. A translation is
+   an overlay on the same UUID — never a new card, never a new UUID,
+   never a bumped `rev` for translation alone — so switching language
+   mid-deck keeps progress untouched. Same for puzzles, and for labs
+   (lab id + objective id).
+2. **Premium-bundle rule.** Translated premium card bodies obey the
+   lesson rule: authoring files are read only by the exporter, the
+   public bundle gets free decks' translations only, premium
+   translations live behind the entitled API. Lab text is server-served
+   and stays that way — nothing premium enters the bundle.
+
+### Flashcards + exams
+
+- Authoring: `src/data/academy/i18n/cardsI18n.js` (registry, exporter-only
+  — the app must never import it), shape
+  `{ fr|es: { '<deck-id>': { title?, summary?, cards: { '<uuid>': {q,a,x,wrong} }, puzzles: { '<uuid>': {prompt?,x?,items?} } } } }`.
+  Future per-track files (`<track>.<lang>.js`) spread into the registry.
+  Puzzle `items` only for `order` puzzles, in the same correct order;
+  answer/tolerance/goal/widget are language-neutral, never duplicated.
+- Exporter (`scripts/export-content-lib.mjs`): validates every UUID
+  exists in its deck and every `wrong`/`items` array has the English
+  length (unknown UUID / wrong length = hard export error); emits
+  `cardsI18n`/`puzzlesI18n` (flat by UUID) + `deckI18n` to
+  `backend/data/content.json`, and `freeDeckContentI18n` (free decks
+  only) + `deckTitlesI18n` (all decks — titles are already public
+  structure) to `src/data/content-public.js`. Census reports
+  `translatedCards`/`translatedDecks` per language (0/0 today).
+- API (`backend/content.py`, `CONTENT_LANGS = ("fr","es")`):
+  `GET /content/deck/{id}?lang=fr|es` overlays per-card (+ puzzles +
+  deck title/summary) behind the same entitlement gate, and reports
+  `lang` (the requested language only when the deck is complete in it,
+  else `"en"`) plus `translatedCards`/`cardCount`, so a partial deck is
+  visible, never silent. `GET /content/exam/{cert}?lang=fr|es` is
+  **all-or-nothing per cert pool**: the whole pool is overlaid before
+  `build_exam` (fallback distractors come from other cards' answers, so
+  a half-translated pool would mix languages inside one question), and
+  until every pool card is translated the full English exam serves with
+  `"lang": "en"`.
+- Frontend (`src/lib/content.js`): `getDeckContent(deckId, lang)` /
+  `getDeckCards(deckId, lang)` / `resolveCards(stubs, lang)` /
+  `fetchExam(certId, lang)`, cache keyed per language; free decks read
+  `freeDeckContentI18n` from the bundle. Callers still default to
+  English — threading `useLanguage().lang` through AcademyPlay /
+  LessonPlayer / exam entry points lands with the first translations.
+
+### Labs
+
+- Overlay: `backend/labs/i18n.py` — `LAB_I18N` keyed
+  `{ fr|es: { '<lab-id>': { title, description, targets: {hostname: {role}}, objectives: { '<objective-id>': {label, description, hints} } } } }`,
+  empty today. `overlay_lab(view, lang)` is **all-or-nothing per lab**
+  (a lab is one sitting; partial = English whole, reported).
+  `validate_lab_i18n` runs at registry import: unknown lab/objective/
+  target ids or a hints-count mismatch fail at startup.
+- API: `GET /labs/definitions?lang=fr|es` overlays each lab, adds
+  top-level `lang` + per-lab `translated` (true when served in the
+  requested language) so the launcher can badge untranslated labs.
+  Entitlement is language-blind; definitions are public in every
+  language, starting a lab is what is gated.
+- Frontend: `labsApi.listDefinitions(lang)` (`src/api/labs.js`); callers
+  still default to English until lab translations land.
+- Not in this mechanism: validator feedback messages (need an
+  interpolation audit + session-pinned lang), shell banners, mission
+  written briefing/debrief text (spoken scripts already translated in
+  `missionsI18n.js`). Typed commands/prompts/simulated output are never
+  translated.
+
+Rollout order: free decks (57 cards) + free labs (`net-vlan-001`,
+`py-basics-001`) first, then Security+ decks, then CISSP decks (214
+cards; the CISSP exam flips only at pool completeness), labs aligned to
+translated lessons, validator messages last.

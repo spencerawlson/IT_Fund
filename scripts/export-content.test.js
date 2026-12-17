@@ -10,14 +10,16 @@ import { fileURLToPath } from 'node:url';
 import {
   buildContentJson,
   buildPublicData,
+  census,
   deriveLessonExcerpt,
+  flattenCardsI18n,
   normaliseTrack,
   FREE_LESSON_IDS as LIB_FREE_LESSONS,
   FREE_DECK_IDS as LIB_FREE_DECKS,
   allDecks,
 } from './export-content-lib.mjs';
 import { FREE_LESSON_IDS, FREE_DECKS } from '@/lib/subscription';
-import { tracks, freeLessonContent, freeCipherNotes, lessonExcerpts, freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public';
+import { tracks, freeLessonContent, freeCipherNotes, lessonExcerpts, freeLessonContentI18n, lessonExcerptsI18n, freeDeckContentI18n, deckTitlesI18n } from '@/data/content-public';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -52,13 +54,74 @@ describe('content export', () => {
 
   it('committed src/data/content-public.js matches a fresh build', () => {
     const fresh = buildPublicData();
-    expect({ tracks, freeLessonContent, freeCipherNotes, lessonExcerpts, freeLessonContentI18n, lessonExcerptsI18n }).toEqual({
+    expect({ tracks, freeLessonContent, freeCipherNotes, lessonExcerpts, freeLessonContentI18n, lessonExcerptsI18n, freeDeckContentI18n, deckTitlesI18n }).toEqual({
       tracks: fresh.tracks,
       freeLessonContent: fresh.freeLessonContent,
       freeCipherNotes: fresh.freeCipherNotes,
       lessonExcerpts: fresh.lessonExcerpts,
       freeLessonContentI18n: fresh.freeLessonContentI18n,
       lessonExcerptsI18n: fresh.lessonExcerptsI18n,
+      freeDeckContentI18n: fresh.freeDeckContentI18n,
+      deckTitlesI18n: fresh.deckTitlesI18n,
+    });
+  });
+
+  // Flashcards/exams i18n mechanism (2026-12-17): overlays keyed by card
+  // UUID (shared-UUID rule), premium translations gated like lessons
+  // (premium-bundle rule). No card translations yet — both languages are
+  // present and empty, and the census says so.
+  describe('cards i18n mechanism', () => {
+    it('exports empty fr/es overlays to backend + public, census 0', () => {
+      const full = buildContentJson();
+      expect(full.cardsI18n).toEqual({ fr: {}, es: {} });
+      expect(full.puzzlesI18n).toEqual({ fr: {}, es: {} });
+      expect(full.deckI18n).toEqual({ fr: {}, es: {} });
+      const fresh = buildPublicData();
+      expect(fresh.freeDeckContentI18n).toEqual({ fr: {}, es: {} });
+      expect(fresh.deckTitlesI18n).toEqual({ fr: {}, es: {} });
+      expect(census().translatedCards).toEqual({ fr: 0, es: 0 });
+      expect(census().translatedDecks).toEqual({ fr: 0, es: 0 });
+    });
+
+    it('flattens a valid overlay by UUID + deck id', () => {
+      const deck = allDecks.find((d) => d.id === 'net-osi');
+      const card = deck.cards[0];
+      const flat = flattenCardsI18n({
+        fr: {
+          'net-osi': {
+            title: 'Titre FR',
+            cards: {
+              [card.id]: { q: 'Q FR', a: 'A FR', x: 'X FR', wrong: card.wrong.map((_, i) => `W${i} FR`) },
+            },
+          },
+        },
+        es: {},
+      });
+      expect(flat.cardsI18n.fr[card.id]).toEqual({
+        q: 'Q FR', a: 'A FR', x: 'X FR', wrong: card.wrong.map((_, i) => `W${i} FR`),
+      });
+      expect(flat.deckI18n.fr['net-osi']).toEqual({ title: 'Titre FR' });
+      expect(flat.cardsI18n.es).toEqual({});
+    });
+
+    it('rejects unknown deck, unknown/wrong-deck UUID, wrong-length wrong[]', () => {
+      const deck = allDecks.find((d) => d.id === 'net-osi');
+      const other = allDecks.find((d) => d.id === 'cissp-d3');
+      const card = deck.cards[0];
+      const good = { q: 'Q', a: 'A', x: 'X', wrong: card.wrong.map(() => 'W') };
+      expect(() => flattenCardsI18n({ fr: { 'no-such-deck': {} }, es: {} })).toThrow(/unknown deck/);
+      expect(() => flattenCardsI18n({
+        fr: { 'net-osi': { cards: { '00000000-0000-4000-8000-000000000000': good } } }, es: {},
+      })).toThrow(/not in that deck/);
+      // A real UUID filed under the wrong deck is still a hard error.
+      expect(() => flattenCardsI18n({
+        fr: { 'cissp-d3': { cards: { [card.id]: good } } }, es: {},
+      })).toThrow(/not in that deck/);
+      expect(other).toBeDefined();
+      expect(() => flattenCardsI18n({
+        fr: { 'net-osi': { cards: { [card.id]: { ...good, wrong: ['only-one'] } } } }, es: {},
+      })).toThrow(/wrong\[\] must have/);
+      expect(() => flattenCardsI18n({ de: {}, fr: {}, es: {} })).toThrow(/unknown language/);
     });
   });
 

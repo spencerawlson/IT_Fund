@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T16:33:12.706Z",
+  "generatedAt": "2026-12-17T16:36:22.347Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -102331,6 +102331,18 @@
         ]
       }
     }
+  },
+  "cardsI18n": {
+    "fr": {},
+    "es": {}
+  },
+  "puzzlesI18n": {
+    "fr": {},
+    "es": {}
+  },
+  "deckI18n": {
+    "fr": {},
+    "es": {}
   },
   "notes": {
     "m2-1": {
