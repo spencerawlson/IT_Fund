@@ -71,8 +71,18 @@ export function primeBriefingAudioElement() {
     el.src = SILENT_CLIP;
     const p = el.play();
     if (p?.then) {
-      p.then(() => { sharedAudioElPrimed = true; try { el.pause(); } catch { /* ignore */ } })
-        .catch(() => { /* not activated; next gesture retries */ });
+      p.then(() => {
+        sharedAudioElPrimed = true;
+        // Only pause/unmute if the silent clip is still loaded. The
+        // summary/briefing may have already swapped src and started
+        // on this shared element before this promise resolved —
+        // pausing then killed the real voice while the UI showed
+        // playing (pause icon, no sound, 2026-12-17).
+        if (el.src === SILENT_CLIP) {
+          try { el.pause(); } catch { /* ignore */ }
+          el.muted = false;
+        }
+      }).catch(() => { /* not activated; next gesture retries */ });
     } else {
       sharedAudioElPrimed = true;
     }
