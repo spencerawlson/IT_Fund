@@ -6,9 +6,10 @@ import { freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public
 import { getLessonContent, getFreeLessonContentSync, clearContentCache } from '@/lib/content';
 import { getLessonExcerpt } from '@/data/academy';
 
-// Phase 2 lesson i18n: Security+ complete (9/9), CISSP started
-// (cissp-mindset + cissp-d1), fr-FR + es. Remaining CISSP is the queue.
-const TRANSLATED = [...Object.keys(securityEn), 'cissp-mindset', 'cissp-d1'];
+// Phase 2 lesson i18n: Security+ complete (9/9), CISSP in progress
+// (cissp-mindset, cissp-d1, cissp-d1b..cissp-d5), fr-FR + es.
+// Remaining CISSP is the queue.
+const TRANSLATED = [...Object.keys(securityEn), 'cissp-mindset', 'cissp-d1', 'cissp-d1b', 'cissp-d2', 'cissp-d2b', 'cissp-d3', 'cissp-d4', 'cissp-d5'];
 const EN = { ...securityEn, ...cisspEn };
 
 function shape(lesson) {
@@ -22,8 +23,8 @@ function shape(lesson) {
   };
 }
 
-describe('lesson i18n (Security+ complete + CISSP start, fr/es)', () => {
-  it('translates all Security+ plus first two CISSP lessons in fr and es', () => {
+describe('lesson i18n (Security+ complete + CISSP batch 2, fr/es)', () => {
+  it('translates all Security+ plus eight CISSP lessons in fr and es', () => {
     for (const lang of ['fr', 'es']) {
       expect(Object.keys(LESSON_CONTENT_I18N[lang]).sort()).toEqual([...TRANSLATED].sort());
     }
@@ -100,6 +101,6 @@ describe('lesson i18n (Security+ complete + CISSP start, fr/es)', () => {
   it('excerpt falls back to English for untranslated lessons', () => {
     expect(getLessonExcerpt('sec-malware', 'fr')).toContain('Les logiciels malveillants');
     expect(getLessonExcerpt('sec-crypto', 'fr')).not.toBe(getLessonExcerpt('sec-crypto', 'en'));
-    expect(getLessonExcerpt('cissp-d1b', 'fr')).toBe(getLessonExcerpt('cissp-d1b', 'en'));
+    expect(getLessonExcerpt('cissp-d6', 'fr')).toBe(getLessonExcerpt('cissp-d6', 'en'));
   });
 });
