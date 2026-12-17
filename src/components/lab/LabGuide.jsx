@@ -1,7 +1,7 @@
 import React from 'react';
 import DeviceIcon from '@/components/DeviceIcon';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { translate } from '@/i18n/locales';
+import { translate, translateOr } from '@/i18n/locales';
 
 // Visual Lab clarity guide (Spencer 2026-12-17: "make the Visual labs a
 // place that doesn't confuse people and everything is clear and
@@ -30,7 +30,9 @@ export function guideFor(meta = {}, lang = 'en') {
         : kind === 'flow' ? 'lab.guide.tryFlow'
           : 'lab.guide.tryAnim');
   return {
-    lookingAt: meta.blurb || tr('lab.guide.lookingAtFallback'),
+    lookingAt: (lang !== 'en' && meta.id && meta.blurb
+      ? translateOr(lang, `visual.subject.${meta.id}.blurb`, meta.blurb)
+      : meta.blurb) || tr('lab.guide.lookingAtFallback'),
     tryThis,
     notice: tr('lab.guide.notice'),
     showLegend: DEVICE_CATEGORIES.has(meta.category),

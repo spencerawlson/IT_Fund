@@ -13,6 +13,14 @@ import MissionStory from '@/components/missions/MissionStory';
 import MissionHandoff from '@/components/academy/lesson/MissionHandoff';
 import { SOC_DRESSING, makeSign } from '@/components/three/socDressing';
 import { WALKTHROUGH_VIDEO_IDS } from '@/pages/academy/LessonView';
+import LabGallery from '@/components/lab/LabGallery';
+import { SUBJECTS, displayLabel, isSimulator } from '@/pages/Lab';
+import Privacy from '@/pages/Privacy';
+import Terms from '@/pages/Terms';
+import Contact from '@/pages/Contact';
+import { AuthProvider } from '@/lib/AuthContext';
+import { ThemeProvider } from '@/components/ThemeProvider';
+import { detectMilestones, localizedRank } from '@/lib/milestones';
 
 const inLang = (lang, node) => renderToString(
   <LanguageProvider initialLang={lang}>{node}</LanguageProvider>,
@@ -136,5 +144,72 @@ describe('lesson video titles', () => {
         expect(MESSAGES.es[key], key).not.toBe(MESSAGES.en[key]);
       }
     }
+  });
+});
+
+describe('visual lab subject catalogue + legal/contact (2026-12-17 leak batch)', () => {
+  it('every gallery subject has FR/ES label and blurb', () => {
+    expect(SUBJECTS.length).toBeGreaterThan(40);
+    for (const s of SUBJECTS) {
+      for (const part of ['label', 'blurb']) {
+        const key = `visual.subject.${s.id}.${part}`;
+        expect(MESSAGES.en[key], key).toBeTruthy();
+        expect(MESSAGES.fr[key], key).toBeTruthy();
+        expect(MESSAGES.es[key], key).toBeTruthy();
+        if (part === 'blurb') {
+          expect(MESSAGES.fr[key], key).not.toBe(MESSAGES.en[key]);
+          expect(MESSAGES.es[key], key).not.toBe(MESSAGES.en[key]);
+        }
+      }
+    }
+  });
+
+  it('gallery renders French subject titles/blurbs, not English', () => {
+    const html = inLang('fr', (
+      <LabGallery subjects={SUBJECTS} categories={['Hardware', 'Networking']} onSelect={() => {}} isSimulator={isSimulator} displayLabel={displayLabel} />
+    ));
+    expect(html).toContain('Simulateur de commutateur réseau');
+    expect(html).toContain('table CAM');
+    expect(html).not.toContain('Network Switch Simulator');
+    expect(html).not.toContain('Drive a live 48-port switch');
+  });
+
+  it('gallery renders Spanish subject titles/blurbs, not English', () => {
+    const html = inLang('es', (
+      <LabGallery subjects={SUBJECTS} categories={['Hardware']} onSelect={() => {}} isSimulator={isSimulator} displayLabel={displayLabel} />
+    ));
+    expect(html).toContain('Simulador de switch de red');
+    expect(html).not.toContain('Network Switch Simulator');
+  });
+
+  const renderPublic = (lang, Page, path) => inLang(lang, (
+    <ThemeProvider>
+      <AuthProvider initialAuth={{ user: null, isLoadingAuth: false, authChecked: true }}>
+        <StaticRouter location={path}><Page /></StaticRouter>
+      </AuthProvider>
+    </ThemeProvider>
+  ));
+
+  it('privacy/terms/contact render in French and Spanish', () => {
+    const frPrivacy = renderPublic('fr', Privacy, '/privacy');
+    expect(frPrivacy).toContain('Politique de confidentialité');
+    expect(frPrivacy).toContain('ne vendons vos données personnelles');
+    expect(frPrivacy).not.toContain('What we do not do');
+    const esTerms = renderPublic('es', Terms, '/terms');
+    expect(esTerms).toContain('Términos del servicio');
+    expect(esTerms).toContain('nivel gratuito');
+    expect(esTerms).not.toContain('The free tier');
+    const frContact = renderPublic('fr', Contact, '/contact');
+    expect(frContact).toContain('Nous contacter');
+    expect(frContact).not.toContain('Before you write');
+  });
+
+  it('milestone celebrations and ranks localize', () => {
+    const fr = detectMilestones({ xp: 0, badges: [] }, { xp: 100, badges: ['first-steps'] }, 'fr');
+    expect(fr.map((m) => m.title).join(' ')).toContain('Niveau');
+    expect(fr.map((m) => m.title).join(' ')).toContain('Badge obtenu');
+    expect(fr.map((m) => m.title).join(' ')).not.toContain('Badge earned');
+    expect(localizedRank('Security Analyst', 'es')).toBe('Analista de seguridad');
+    expect(localizedRank('Security Analyst', 'en')).toBe('Security Analyst');
   });
 });

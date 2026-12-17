@@ -4,7 +4,7 @@ import { Repeat, Crown, ArrowRight, Zap, Award, Play, Crosshair, Shield, Waves, 
 import { Button, Card, IconTile, PageContainer, PageHeader, ProgressBar, SectionHeader } from '@/components/ui-glass';
 import { ContinueLearning, LearningPathCard } from '@/components/academy/ui/cards';
 import { StreakFlame } from '@/components/Celebration';
-import { STREAK_MILESTONES } from '@/lib/milestones';
+import { STREAK_MILESTONES, localizedRank } from '@/lib/milestones';
 import LandingView from '@/components/academy/LandingView';
 import { PATHS, pathsForCourse } from '@/data/catalog';
 import { DAILY_GOAL_XP, levelInfo, liveStreak, useAcademy, xpToday } from '@/lib/academy';
@@ -18,7 +18,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
  *  `compact` renders one quiet line under the next lesson instead of the full
  *  stats card — the dashboard hero is the lesson, not the streak. */
 function StreakWidget({ state, compact }) {
-  const { t, tn } = useLanguage();
+  const { t, tn, lang } = useLanguage();
   const streak = liveStreak(state);
   const today = xpToday(state);
   const { rank } = levelInfo(state.xp || 0);
@@ -33,7 +33,7 @@ function StreakWidget({ state, compact }) {
         <span aria-hidden="true">·</span>
         <span>{t('academy.xpToday', { today, goal: DAILY_GOAL_XP })}</span>
         <span aria-hidden="true">·</span>
-        <span>{rank}</span>
+        <span>{localizedRank(rank, lang)}</span>
         <span aria-hidden="true">·</span>
         <Link to="/academy/badges" className="font-semibold text-ink-2 transition hover:text-ink-1">
           {t('academy.badges')}
@@ -64,7 +64,7 @@ function StreakWidget({ state, compact }) {
         <div className="flex items-center gap-3">
           <IconTile icon={Award} color="#f59e0b" />
           <div>
-            <p className="text-heading text-ink-1">{rank}</p>
+            <p className="text-heading text-ink-1">{localizedRank(rank, lang)}</p>
             <p className="text-caption text-ink-2">{t('academy.currentRank')}</p>
           </div>
         </div>

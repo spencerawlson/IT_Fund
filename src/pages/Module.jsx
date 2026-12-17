@@ -12,17 +12,19 @@ import ProgressRing from '@/components/ProgressRing';
 import LevelBadge from '@/components/LevelBadge';
 import ModuleSources from '@/components/ui/ModuleSources';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const icons = { Cpu, HardDrive, Network, Share2, Cloud, Boxes, Database, ShieldCheck, Workflow, Terminal, Lock, GitBranch, Trophy };
 
 const TABS = [
-  { id: 'browse', label: 'Browse', icon: BookOpen },
-  { id: 'flashcards', label: 'Flashcards', icon: Layers },
-  { id: 'quiz', label: 'Quiz', icon: HelpCircle },
+  { id: 'browse', labelKey: 'module.tab.browse', icon: BookOpen },
+  { id: 'flashcards', labelKey: 'module.tab.flashcards', icon: Layers },
+  { id: 'quiz', labelKey: 'module.tab.quiz', icon: HelpCircle },
 ];
 
 export default function Module() {
-  useDocumentTitle('Module · Road to CISSP');
+  const { t } = useLanguage();
+  useDocumentTitle(t('module.documentTitle'));
   const { moduleId: rawId } = useParams();
   // Merged duplicate modules keep their old URLs working.
   const moduleId = resolveModuleId(rawId);
@@ -46,9 +48,9 @@ export default function Module() {
     return (
       <div className="flex min-h-screen items-center justify-center text-center text-ink-2">
         <div>
-          <p className="text-lg font-semibold text-ink-1">Module not found</p>
+          <p className="text-lg font-semibold text-ink-1">{t('module.notFound')}</p>
           <Link to="/library" className="mt-3 inline-block text-sm text-blue-400 hover:underline">
-            ← Back to the library
+            {t('module.backLibrary')}
           </Link>
         </div>
       </div>
@@ -79,7 +81,7 @@ export default function Module() {
 
       <div className="relative mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-10">
         <Link to="/library" className="mb-6 inline-flex items-center gap-1.5 text-sm text-ink-2 transition hover:text-ink-1">
-          <ArrowLeft size={15} /> Library
+          <ArrowLeft size={15} /> {t('module.library')}
         </Link>
 
         {/* Header */}
@@ -103,19 +105,19 @@ export default function Module() {
         {/* Progress detail */}
         <div className="mt-5 flex flex-wrap gap-3 text-caption">
           <div className="rounded-lg border border-black/10 bg-black/[0.08] px-3 py-2">
-            <span className="text-ink-2">Flashcards: </span>
+            <span className="text-ink-2">{t('module.flashcards')} </span>
             <span className="font-semibold text-ink-1">
-              {progress.flashcards ? `${progress.flashcards.known}/${progress.flashcards.total}` : 'Not started'}
+              {progress.flashcards ? `${progress.flashcards.known}/${progress.flashcards.total}` : t('module.notStarted')}
             </span>
           </div>
           <div className="rounded-lg border border-black/10 bg-black/[0.08] px-3 py-2">
-            <span className="text-ink-2">Quiz best: </span>
+            <span className="text-ink-2">{t('module.quizBest')} </span>
             <span className="font-semibold text-ink-1">
-              {progress.quiz ? `${progress.quiz.bestScore}/${progress.quiz.total}` : 'Not attempted'}
+              {progress.quiz ? `${progress.quiz.bestScore}/${progress.quiz.total}` : t('module.notAttempted')}
             </span>
           </div>
           <div className="rounded-lg border border-black/10 bg-black/[0.08] px-3 py-2">
-            <span className="text-ink-2">Concepts: </span>
+            <span className="text-ink-2">{t('module.concepts')} </span>
             <span className="font-semibold text-ink-1">{module.concepts.length}</span>
           </div>
         </div>
@@ -126,7 +128,7 @@ export default function Module() {
           if (!labs.length) return null;
           return (
             <div className="mt-5 rounded-xl glass-1 p-4">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">See it in the Visual Lab</p>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{t('module.seeVisual')}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {labs.map((l) => (
                   <Link
@@ -147,18 +149,18 @@ export default function Module() {
 
         {/* Tabs */}
         <div className="mt-7 flex gap-1 rounded-xl glass-1 p-1">
-          {TABS.map((t) => {
-            const TabIcon = t.icon;
-            const active = tab === t.id;
+          {TABS.map((tabDef) => {
+            const TabIcon = tabDef.icon;
+            const active = tab === tabDef.id;
             return (
               <button
-                key={t.id}
-                onClick={() => setTab(t.id)}
+                key={tabDef.id}
+                onClick={() => setTab(tabDef.id)}
                 className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-1 py-2.5 text-xs font-semibold transition sm:gap-2 sm:text-sm ${
                   active ? 'bg-black/[0.04] text-ink-1 shadow-sm' : 'text-ink-2 hover:text-ink-1'
                 }`}
               >
-                <TabIcon size={16} /> {t.label}
+                <TabIcon size={16} /> {t(tabDef.labelKey)}
               </button>
             );
           })}

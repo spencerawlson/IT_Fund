@@ -184,9 +184,14 @@ export const isSimulator = (id) => SIMULATOR_IDS.has(resolveId(id));
 // titles flip with it, matching the Simulator tag they already carry;
 // their simulators arrive with their PRs. Subjects with no trailing
 // " Blueprint" (e.g. the load balancer) are unchanged.
-export const displayLabel = (subject) => {
-  if (!subject || !isSimulator(subject.id)) return subject?.label ?? '';
-  return (subject.label || '').replace(/ Blueprint$/, ' Simulator');
+export const displayLabel = (subject, tOr) => {
+  if (!subject) return '';
+  const english = !isSimulator(subject.id)
+    ? (subject.label ?? '')
+    : (subject.label || '').replace(/ Blueprint$/, ' Simulator');
+  // Localized subject title (visual.subject.<id>.label); the stored
+  // English label stays the fallback for non-gallery deep-link ids.
+  return tOr ? tOr(`visual.subject.${subject.id}.label`, english) : english;
 };
 
 // Visual Lab scenario -> the Interactive Lab(s) where you build/configure it ("See → Build").
@@ -210,7 +215,7 @@ function metaFor(id) {
 // The way back to the subject list is the "← Visual Lab" link at the top of
 // the page (and the browser Back button); the stage has no back button of its own.
 function Stage({ id }) {
-  const { t } = useLanguage();
+  const { t, tOr, lang } = useLanguage();
   const meta = metaFor(id);
   const k = SIMULATOR_IDS.has(id) ? KINDS.simulator : (KINDS[meta.kind] || KINDS.anim);
   const Icon = meta.icon;
@@ -225,12 +230,12 @@ function Stage({ id }) {
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-xl font-bold text-ink-1">{displayLabel(meta)}</h2>
+            <h2 className="text-xl font-bold text-ink-1">{displayLabel(meta, lang === 'en' ? undefined : tOr)}</h2>
             <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${k.pill}`}>
               <span className={`h-1.5 w-1.5 rounded-full ${k.dot}`} /> {t(k.label)}
             </span>
           </div>
-          {meta.blurb && <p className="mt-1 text-small text-ink-2">{meta.blurb}</p>}
+          {meta.blurb && <p className="mt-1 text-small text-ink-2">{lang === 'en' ? meta.blurb : tOr(`visual.subject.${meta.id}.blurb`, meta.blurb)}</p>}
         </div>
       </div>
 

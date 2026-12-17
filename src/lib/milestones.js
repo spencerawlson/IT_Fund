@@ -9,6 +9,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BADGES, levelInfo, markCelebrationSeen, useAcademy } from './academy';
 import { getLabProgress } from './labProgress';
+import { translate, translateOr } from '@/i18n/locales';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 export const STREAK_MILESTONES = [3, 7, 30, 60, 100];
 
@@ -24,12 +26,31 @@ const EXAM_LABELS = {
 
 const prettify = (key) => (EXAM_LABELS[key] || String(key).replace(/-/g, ' '));
 
+// Rank titles from academy.js RANKS -> catalogue keys (academy.rank.*).
+const RANK_KEYS = {
+  Recruit: 'academy.rank.recruit',
+  'Help Desk Hero': 'academy.rank.help-desk-hero',
+  'Junior Analyst': 'academy.rank.junior-analyst',
+  'Network Technician': 'academy.rank.network-technician',
+  'Security Analyst': 'academy.rank.security-analyst',
+  'Security Engineer': 'academy.rank.security-engineer',
+  'Cloud Security Architect': 'academy.rank.cloud-security-architect',
+  'Security Manager': 'academy.rank.security-manager',
+  'CISSP-Ready': 'academy.rank.cissp-ready',
+};
+
+/** Localized rank title; unknown ranks fall back to the raw title. */
+export function localizedRank(rank, lang = 'en') {
+  return RANK_KEYS[rank] ? translateOr(lang, RANK_KEYS[rank], rank) : rank;
+}
+
 /**
  * Pure diff: which celebrations did `next` earn that `prev` had not?
  * Returns descriptors in show order: exam-pass, levelup, streak, badge.
  * Each descriptor: { id, kind, title, subtitle, accent }.
  */
-export function detectMilestones(prev, next) {
+export function detectMilestones(prev, next, lang = 'en') {
+  const tr = (key, vars) => translate(lang, key, vars);
   const out = [];
   const p = prev || {};
   const n = next || {};
@@ -46,8 +67,8 @@ export function detectMilestones(prev, next) {
       out.push({
         id: `exam-pass-${key}-${nextExam.id}`,
         kind: 'exam-pass',
-        title: 'You passed!',
-        subtitle: `${prettify(key)} practice exam — ${pct}%`,
+        title: tr('milestone.examPassTitle'),
+        subtitle: tr('milestone.examPassSub', { exam: prettify(key), pct }),
         accent: '#10b981',
       });
     }
@@ -61,8 +82,8 @@ export function detectMilestones(prev, next) {
     out.push({
       id: `levelup-${nextLevel}`,
       kind: 'levelup',
-      title: `Level ${nextLevel} — ${rank}!`,
-      subtitle: 'Your XP just ranked you up. The grind is paying off.',
+      title: tr('milestone.levelTitle', { n: nextLevel, rank: localizedRank(rank, lang) }),
+      subtitle: tr('milestone.levelSub'),
       accent: '#8b5cf6',
     });
   }
@@ -75,10 +96,8 @@ export function detectMilestones(prev, next) {
       out.push({
         id: `streak-${m}`,
         kind: 'streak',
-        title: `${m}-day streak!`,
-        subtitle: m >= 30
-          ? 'A full month of showing up. That is how CISSPs are made.'
-          : 'Consistency beats intensity. Keep the flame lit.',
+        title: tr('milestone.streakTitle', { n: m }),
+        subtitle: tr(m >= 30 ? 'milestone.streakLong' : 'milestone.streakShort'),
         accent: '#f97316',
       });
     }
@@ -91,8 +110,8 @@ export function detectMilestones(prev, next) {
       out.push({
         id: `badge-${id}`,
         kind: 'badge',
-        title: `Badge earned: ${BADGES[id].title}`,
-        subtitle: BADGES[id].desc,
+        title: tr('milestone.badgeTitle', { title: translateOr(lang, `badge.${id}.title`, BADGES[id].title) }),
+        subtitle: translateOr(lang, `badge.${id}.desc`, BADGES[id].desc),
         accent: '#f59e0b',
       });
     }
@@ -105,7 +124,7 @@ export function detectMilestones(prev, next) {
  * Pure lab check: first completion of each lab earns one celebration.
  * `progressMap` is the shape from getLabProgress(); `seenIds` a Set of ids.
  */
-export function detectLabMilestones(progressMap, seenIds) {
+export function detectLabMilestones(progressMap, seenIds, lang = 'en') {
   const out = [];
   for (const [labId, entry] of Object.entries(progressMap || {})) {
     const id = `lab-complete-${labId}`;
@@ -113,8 +132,8 @@ export function detectLabMilestones(progressMap, seenIds) {
       out.push({
         id,
         kind: 'lab-complete',
-        title: 'Lab complete!',
-        subtitle: `You finished ${prettify(labId)}. Every objective validated.`,
+        title: translate(lang, 'milestone.labTitle'),
+        subtitle: translate(lang, 'milestone.labSub', { lab: prettify(labId) }),
         accent: '#3b82f6',
       });
     }
@@ -149,9 +168,9 @@ function isEmptyBaseline(s) {
  * more than one from an empty baseline means the progress was loaded, not
  * earned, and nothing queues.
  */
-export function nextCelebrations(prev, next, seenIds) {
+export function nextCelebrations(prev, next, seenIds, lang = 'en') {
   const seen = new Set(seenIds || []);
-  const fresh = detectMilestones(prev || {}, next || {}).filter((m) => !seen.has(m.id));
+  const fresh = detectMilestones(prev || {}, next || {}, lang).filter((m) => !seen.has(m.id));
   if (!fresh.length) return [];
   if (isEmptyBaseline(prev) && fresh.length > 1) return [];
   return fresh;
@@ -164,6 +183,7 @@ export function nextCelebrations(prev, next, seenIds) {
  * not on refresh, not on remount.
  */
 export function useMilestoneCelebrations() {
+  const { lang } = useLanguage();
   const state = useAcademy();
   const prevRef = useRef(null);
   const seenRef = useRef(null);
@@ -191,22 +211,22 @@ export function useMilestoneCelebrations() {
     const prev = prevRef.current;
     prevRef.current = state;
     if (!prev) return; // first paint: baseline only, never a flood
-    enqueue(nextCelebrations(prev, state, seenRef.current));
-  }, [state, enqueue]);
+    enqueue(nextCelebrations(prev, state, seenRef.current, lang));
+  }, [state, enqueue, lang]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     const onLab = (e) => {
       if (!e?.detail?.labId) return;
       try {
-        enqueue(detectLabMilestones(getLabProgress(), seenRef.current || new Set()));
+        enqueue(detectLabMilestones(getLabProgress(), seenRef.current || new Set(), lang));
       } catch {
         // Lab progress unreadable: skip the celebration, never crash the app.
       }
     };
     window.addEventListener('itfund-lab-complete', onLab);
     return () => window.removeEventListener('itfund-lab-complete', onLab);
-  }, [enqueue]);
+  }, [enqueue, lang]);
 
   const dismiss = useCallback(() => setQueue((q) => q.slice(1)), []);
   return { current: queue[0] || null, dismiss, pending: queue.length };
