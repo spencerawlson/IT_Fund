@@ -299,6 +299,7 @@ def _get_or_create_customer(stripe, user_id: str, email: str | None) -> str:
                 status=row.status if row else "incomplete",
                 stripe_subscription_id=row.stripe_subscription_id if row else None,
                 current_period_end=row.current_period_end if row else None,
+                cancel_at_period_end=row.cancel_at_period_end if row else False,
             )
         )
         s.commit()
@@ -326,6 +327,10 @@ def _sync_from_subscription(user_id: str, sub, event_created: datetime | None = 
         row.stripe_customer_id = sub["customer"]
         row.stripe_subscription_id = sub["id"]
         row.status = sub["status"]
+        # Cancelled-but-paid-up: status stays "active" until the period
+        # ends; this flag is what the account page reads to say "access
+        # until <date>" (and offer Resume) instead of "renews <date>".
+        row.cancel_at_period_end = bool(sub.get("cancel_at_period_end"))
         # A Stripe event is the latest writer: the row's provider is Stripe
         # again (an Apple purchase earlier flips it to "apple"; the Stripe
         # fields themselves are never cleared, so a later Apple purchase
@@ -647,7 +652,7 @@ def subscription_status(user_id: str = Depends(require_user_id)) -> dict:
     A local DB read only — it must not depend on Stripe being configured
     or reachable."""
     if is_owner(user_id):
-        return {"subscribed": True, "status": "owner", "provider": None, "plan": None, "current_period_end": None}
+        return {"subscribed": True, "status": "owner", "provider": None, "plan": None, "current_period_end": None, "cancel_at_period_end": False}
     with db.SessionLocal() as s:
         row = s.get(Subscription, user_id)
     subscribed = _row_is_subscribed(row)
@@ -674,6 +679,9 @@ def subscription_status(user_id: str = Depends(require_user_id)) -> dict:
         # None there — the portal is the same either way.
         "plan": plan,
         "current_period_end": row.current_period_end.isoformat() if row and row.current_period_end else None,
+        # True after an in-app/portal cancel: access runs to
+        # current_period_end, then stops — no renewal charge.
+        "cancel_at_period_end": bool(row.cancel_at_period_end) if row else False,
     }
 
 
@@ -705,6 +713,55 @@ def customer_portal(user_id: str = Depends(require_user_id)) -> dict:
         return_url=f"{app_url}/signin",
     )
     return {"portal_url": session.url}
+
+
+def _set_cancel_at_period_end(user_id: str, cancel: bool) -> dict:
+    """Cancel (at period end) or resume the caller's Stripe subscription.
+
+    In-app, one click — the Customer Portal stays for payment-method
+    updates, but cancelling must not depend on the portal's dashboard
+    configuration. Access continues until current_period_end either way:
+    cancel only stops the renewal charge, resume re-enables it. The
+    returned Stripe object is synced locally at once (the webhook that
+    follows writes the same state)."""
+    stripe = _require_stripe()
+    with db.SessionLocal() as s:
+        row = s.get(Subscription, user_id)
+        sub_id = row.stripe_subscription_id if row else None
+        provider = row.provider if row else None
+        row_status = row.status if row else None
+    if provider == "apple":
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="This subscription is billed through the App Store — cancel or resume it in iOS Settings.",
+        )
+    if not sub_id or row_status not in ("active", "trialing", "past_due"):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="No active subscription to cancel or resume.",
+        )
+    try:
+        updated = stripe.Subscription.modify(sub_id, cancel_at_period_end=cancel)
+    except Exception as exc:  # noqa: BLE001 — Stripe error shape varies by version
+        log.exception("cancel/resume failed for user %s", user_id)
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Stripe could not update the subscription. Please try again.",
+        ) from exc
+    _sync_from_subscription(user_id, updated)
+    return subscription_status(user_id)
+
+
+@router.post("/cancel")
+def cancel_at_period_end(user_id: str = Depends(require_user_id)) -> dict:
+    """Cancel renewal; full access continues until the period ends."""
+    return _set_cancel_at_period_end(user_id, True)
+
+
+@router.post("/resume")
+def resume_subscription(user_id: str = Depends(require_user_id)) -> dict:
+    """Undo a pending cancellation before the period ends."""
+    return _set_cancel_at_period_end(user_id, False)
 
 
 def _event_created_dt(event: dict) -> datetime | None:

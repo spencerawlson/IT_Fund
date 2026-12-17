@@ -47,6 +47,23 @@ class _FakeSubscription:
             "metadata": {},
         }
 
+    modify_calls = []
+    modify_mode = "ok"  # "ok" | "fail"
+
+    @staticmethod
+    def modify(sub_id, **kwargs):
+        _FakeSubscription.modify_calls.append((sub_id, kwargs))
+        if _FakeSubscription.modify_mode == "fail":
+            raise RuntimeError("stripe down")
+        return {
+            "id": sub_id,
+            "customer": "cus_test_1",
+            "status": "active",
+            "current_period_end": 1893456000,  # 2030-01-01
+            "cancel_at_period_end": kwargs.get("cancel_at_period_end", False),
+            "metadata": {},
+        }
+
     @staticmethod
     def cancel(sub_id):
         _FakeSubscription.cancel_calls.append(sub_id)
@@ -121,6 +138,8 @@ def setup_function():
     _FakeWebhook.mode = "ok"
     _FakeSubscription.cancel_calls = []
     _FakeSubscription.cancel_mode = "ok"
+    _FakeSubscription.modify_calls = []
+    _FakeSubscription.modify_mode = "ok"
     _FakeInvoice.subscription = "sub_test_1"
     for k, v in KEYS.items():
         os.environ[k] = v
@@ -251,7 +270,7 @@ def test_status_works_without_stripe_key():
     os.environ.pop("STRIPE_SECRET_KEY")
     r = client.get("/api/billing/status", cookies=cookies)
     assert r.status_code == 200
-    assert r.json() == {"subscribed": False, "status": "none", "provider": None, "plan": None, "current_period_end": None}
+    assert r.json() == {"subscribed": False, "status": "none", "provider": None, "plan": None, "current_period_end": None, "cancel_at_period_end": False}
     _set_sub(uid, "active")
     r = client.get("/api/billing/status", cookies=cookies)
     assert r.status_code == 200
@@ -560,7 +579,7 @@ def test_status_none_when_never_subscribed():
     cookies, _ = _signed_in()
     r = client.get("/api/billing/status", cookies=cookies)
     assert r.status_code == 200
-    assert r.json() == {"subscribed": False, "status": "none", "provider": None, "plan": None, "current_period_end": None}
+    assert r.json() == {"subscribed": False, "status": "none", "provider": None, "plan": None, "current_period_end": None, "cancel_at_period_end": False}
 
 
 def test_status_reflects_row():
@@ -601,6 +620,65 @@ def test_portal_returns_url():
     assert r.status_code == 200
     assert r.json()["portal_url"].startswith("https://billing.stripe.test/")
     assert _calls["portal_create"]["customer"] == "cus_test_1"
+
+
+# ---------- cancel / resume (in-app, at period end) ----------
+
+
+def test_cancel_sets_cancel_at_period_end_and_keeps_access():
+    cookies, uid = _signed_in()
+    _set_sub(uid, "active", current_period_end=datetime(2030, 1, 1, tzinfo=timezone.utc))
+    r = client.post("/api/billing/cancel", cookies=cookies)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["cancel_at_period_end"] is True
+    # Access continues until the period ends — still subscribed.
+    assert body["subscribed"] is True
+    assert body["current_period_end"].startswith("2030-01-01")
+    assert _FakeSubscription.modify_calls == [("sub_test_1", {"cancel_at_period_end": True})]
+    # Persisted for the account page.
+    r = client.get("/api/billing/status", cookies=cookies)
+    assert r.json()["cancel_at_period_end"] is True
+
+
+def test_resume_clears_cancel_at_period_end():
+    cookies, uid = _signed_in()
+    _set_sub(uid, "active", current_period_end=datetime(2030, 1, 1, tzinfo=timezone.utc))
+    client.post("/api/billing/cancel", cookies=cookies)
+    r = client.post("/api/billing/resume", cookies=cookies)
+    assert r.status_code == 200
+    assert r.json()["cancel_at_period_end"] is False
+    assert r.json()["subscribed"] is True
+    assert _FakeSubscription.modify_calls[-1] == ("sub_test_1", {"cancel_at_period_end": False})
+
+
+def test_cancel_409_without_active_subscription():
+    cookies, _ = _signed_in()
+    r = client.post("/api/billing/cancel", cookies=cookies)
+    assert r.status_code == 409
+    assert _FakeSubscription.modify_calls == []
+
+
+def test_cancel_409_for_apple_subscription():
+    cookies, uid = _signed_in()
+    with db.SessionLocal() as s:
+        s.merge(Subscription(user_id=uid, status="active", provider="apple",
+                             apple_product_id="com.road2cissp.app.premium.monthly"))
+        s.commit()
+    r = client.post("/api/billing/cancel", cookies=cookies)
+    assert r.status_code == 409
+    assert "App Store" in r.json()["detail"]
+    assert _FakeSubscription.modify_calls == []
+
+
+def test_cancel_502_when_stripe_fails_and_state_unchanged():
+    cookies, uid = _signed_in()
+    _set_sub(uid, "active", current_period_end=datetime(2030, 1, 1, tzinfo=timezone.utc))
+    _FakeSubscription.modify_mode = "fail"
+    r = client.post("/api/billing/cancel", cookies=cookies)
+    assert r.status_code == 502
+    r = client.get("/api/billing/status", cookies=cookies)
+    assert r.json()["cancel_at_period_end"] is False
 
 
 # ---------- webhook ----------

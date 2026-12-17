@@ -867,3 +867,83 @@ describe('SignIn subscription card in the iOS shell (IAP, mounted)', () => {
     }
   });
 });
+
+// In-app cancel/resume (2026-12-17): a Stripe subscriber cancels from the
+// account page (access until period end), then can resume. The portal is
+// no longer the only cancel path.
+describe('SignIn cancel/resume (mounted)', () => {
+  const BASE = {
+    subscribed: true, status: 'active', provider: 'stripe', plan: null,
+    currentPeriodEnd: '2026-12-11T12:00:00Z', loading: false, refresh: () => {},
+  };
+  afterEach(() => {
+    subscriptionMocks.subscription = {
+      subscribed: false, status: 'none', provider: null, plan: null,
+      currentPeriodEnd: null, loading: false, refresh: () => {},
+    };
+    vi.unstubAllGlobals();
+  });
+
+  function stubCancelFetch(calls) {
+    vi.stubGlobal('fetch', vi.fn(async (url) => {
+      if (String(url).includes('/billing/plans')) {
+        return { ok: true, json: async () => ({ monthly: { configured: true, unit_amount: 2900, currency: 'usd', interval: 'month', display: '$29' }, annual: { configured: true, unit_amount: 25000, currency: 'usd', interval: 'year', display: '$250' } }) };
+      }
+      if (String(url).includes('/billing/cancel') || String(url).includes('/billing/resume')) {
+        calls.push(String(url));
+        return { ok: true, json: async () => ({ subscribed: true, cancel_at_period_end: String(url).includes('cancel') }) };
+      }
+      throw new Error(`unexpected fetch: ${url}`);
+    }));
+    const location = stubWindow();
+    globalThis.window.confirm = () => true;
+    return location;
+  }
+
+  it('active subscriber sees Cancel, confirms, posts /billing/cancel', async () => {
+    subscriptionMocks.subscription = { ...BASE, cancelAtPeriodEnd: false };
+    const calls = [];
+    stubCancelFetch(calls);
+    const renderer = await renderSection();
+    try {
+      expect(textOf(renderer.toJSON())).toContain('renews December 11, 2026');
+      const btn = renderer.root.findAllByType('button').find((b) => textOf(b.children).includes('Cancel subscription'));
+      expect(btn).toBeTruthy();
+      await click(btn);
+      expect(calls).toHaveLength(1);
+      expect(calls[0]).toContain('/billing/cancel');
+    } finally {
+      TestRenderer.act(() => { renderer.unmount(); });
+    }
+  });
+
+  it('cancelled subscriber sees access-until date and Resume, posts /billing/resume', async () => {
+    subscriptionMocks.subscription = { ...BASE, cancelAtPeriodEnd: true };
+    const calls = [];
+    stubCancelFetch(calls);
+    const renderer = await renderSection();
+    try {
+      const text = textOf(renderer.toJSON());
+      expect(text).toContain('cancelled, full access until December 11, 2026');
+      expect(text).not.toContain('renews December');
+      const btn = renderer.root.findAllByType('button').find((b) => textOf(b.children).includes('Resume subscription'));
+      expect(btn).toBeTruthy();
+      await click(btn);
+      expect(calls).toHaveLength(1);
+      expect(calls[0]).toContain('/billing/resume');
+    } finally {
+      TestRenderer.act(() => { renderer.unmount(); });
+    }
+  });
+
+  it('apple subscriber gets no in-app cancel button', async () => {
+    subscriptionMocks.subscription = { ...BASE, provider: 'apple', cancelAtPeriodEnd: false };
+    stubCancelFetch([]);
+    const renderer = await renderSection();
+    try {
+      expect(textOf(renderer.toJSON())).not.toContain('Cancel subscription');
+    } finally {
+      TestRenderer.act(() => { renderer.unmount(); });
+    }
+  });
+});

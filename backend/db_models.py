@@ -176,6 +176,12 @@ class Subscription(Base):
     # current_period_end, which Stripe advances to the end of the new
     # (unpaid) period on a failed renewal. NULL unless status is past_due.
     past_due_since: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # True when the subscriber cancelled but keeps access until
+    # current_period_end (Stripe cancel_at_period_end, set in-app or in
+    # the Customer Portal; synced from every subscription webhook).
+    # Status stays "active" until the period ends, so without this flag
+    # the account page would wrongly say the plan renews.
+    cancel_at_period_end: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
 
 
