@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import securityEn from '@/data/catalog/lessons/security';
+import cisspEn from '@/data/catalog/lessons/cissp';
 import { LESSON_CONTENT_I18N, LESSON_I18N_QUEUE } from '@/data/catalog/lessonContentI18n';
 import { freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public';
 import { getLessonContent, getFreeLessonContentSync, clearContentCache } from '@/lib/content';
 import { getLessonExcerpt } from '@/data/academy';
 
-// Phase 2 lesson i18n: Security+ first, fr-FR + es. The first three lessons
-// are translated; the remaining six are the queue with exact counts.
-const TRANSLATED = ['sec-concepts', 'sec-threats', 'sec-malware'];
+// Phase 2 lesson i18n: Security+ complete (9/9), CISSP started
+// (cissp-mindset + cissp-d1), fr-FR + es. Remaining CISSP is the queue.
+const TRANSLATED = [...Object.keys(securityEn), 'cissp-mindset', 'cissp-d1'];
+const EN = { ...securityEn, ...cisspEn };
 
 function shape(lesson) {
   return {
@@ -20,8 +22,8 @@ function shape(lesson) {
   };
 }
 
-describe('lesson i18n (Security+ fr/es)', () => {
-  it('translates exactly the first three Security+ lessons in fr and es', () => {
+describe('lesson i18n (Security+ complete + CISSP start, fr/es)', () => {
+  it('translates all Security+ plus first two CISSP lessons in fr and es', () => {
     for (const lang of ['fr', 'es']) {
       expect(Object.keys(LESSON_CONTENT_I18N[lang]).sort()).toEqual([...TRANSLATED].sort());
     }
@@ -30,23 +32,23 @@ describe('lesson i18n (Security+ fr/es)', () => {
   it('translated bodies are structurally parallel to English', () => {
     for (const lang of ['fr', 'es']) {
       for (const id of TRANSLATED) {
-        expect(shape(LESSON_CONTENT_I18N[lang][id]), `${lang}:${id}`).toEqual(shape(securityEn[id]));
+        expect(shape(LESSON_CONTENT_I18N[lang][id]), `${lang}:${id}`).toEqual(shape(EN[id]));
         // No paragraph left in English by accident (headings may share
         // proper nouns, bodies may not be verbatim copies).
-        const enParas = securityEn[id].learn.flatMap((s) => s.body.filter((p) => typeof p === 'string'));
+        const enParas = EN[id].learn.flatMap((s) => s.body.filter((p) => typeof p === 'string'));
         const trParas = LESSON_CONTENT_I18N[lang][id].learn.flatMap((s) => s.body.filter((p) => typeof p === 'string'));
         trParas.forEach((p, i) => expect(p, `${lang}:${id} para ${i}`).not.toBe(enParas[i]));
-        expect(LESSON_CONTENT_I18N[lang][id].overview[0]).not.toBe(securityEn[id].overview[0]);
+        expect(LESSON_CONTENT_I18N[lang][id].overview[0]).not.toBe(EN[id].overview[0]);
       }
     }
   });
 
   it('queue manifest counts match the English sources exactly', () => {
-    expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual([
-      'sec-crypto', 'sec-iam', 'sec-architecture', 'sec-ops', 'sec-governance', 'sec-ai-apps',
-    ]);
+    expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual(
+      Object.keys(cisspEn).filter((id) => !TRANSLATED.includes(id)),
+    );
     for (const q of LESSON_I18N_QUEUE) {
-      const lesson = securityEn[q.lessonId];
+      const lesson = cisspEn[q.lessonId];
       const stacks = lesson.learn.flatMap((s) => s.body.filter((p) => typeof p === 'object'));
       expect(q.langs).toEqual(['fr', 'es']);
       expect(q.overview).toBe(lesson.overview.length);
@@ -64,9 +66,10 @@ describe('lesson i18n (Security+ fr/es)', () => {
       expect(LESSON_CONTENT_I18N.fr[q.lessonId]).toBeUndefined();
       expect(LESSON_CONTENT_I18N.es[q.lessonId]).toBeUndefined();
     }
-    // Every Security+ lesson is either translated or queued, never both/neither.
-    const covered = [...TRANSLATED, ...LESSON_I18N_QUEUE.map((q) => q.lessonId)].sort();
-    expect(covered).toEqual(Object.keys(securityEn).sort());
+    // Every CISSP lesson is either translated or queued, never both/neither.
+    const covered = [...TRANSLATED.filter((id) => id in cisspEn),
+      ...LESSON_I18N_QUEUE.map((q) => q.lessonId)].sort();
+    expect(covered).toEqual(Object.keys(cisspEn).sort());
   });
 
   it('public bundle carries only the free lesson translation + excerpts', () => {
@@ -96,6 +99,7 @@ describe('lesson i18n (Security+ fr/es)', () => {
 
   it('excerpt falls back to English for untranslated lessons', () => {
     expect(getLessonExcerpt('sec-malware', 'fr')).toContain('Les logiciels malveillants');
-    expect(getLessonExcerpt('sec-crypto', 'fr')).toBe(getLessonExcerpt('sec-crypto', 'en'));
+    expect(getLessonExcerpt('sec-crypto', 'fr')).not.toBe(getLessonExcerpt('sec-crypto', 'en'));
+    expect(getLessonExcerpt('cissp-d1b', 'fr')).toBe(getLessonExcerpt('cissp-d1b', 'en'));
   });
 });

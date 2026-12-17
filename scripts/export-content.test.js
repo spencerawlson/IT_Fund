@@ -73,8 +73,8 @@ describe('content export', () => {
     const full = buildContentJson();
     expect(JSON.stringify(full.lessonsI18n.fr['sec-malware'])).toContain(frPremium);
     expect(JSON.stringify(full.lessonsI18n.es['sec-malware'])).toContain(esPremium);
-    expect(Object.keys(full.lessonsI18n.fr).sort()).toEqual(['sec-concepts', 'sec-malware', 'sec-threats']);
-    expect(Object.keys(full.lessonsI18n.es).sort()).toEqual(['sec-concepts', 'sec-malware', 'sec-threats']);
+    expect(Object.keys(full.lessonsI18n.fr).sort()).toEqual(['cissp-d1', 'cissp-mindset', 'sec-ai-apps', 'sec-architecture', 'sec-concepts', 'sec-crypto', 'sec-governance', 'sec-iam', 'sec-malware', 'sec-ops', 'sec-threats']);
+    expect(Object.keys(full.lessonsI18n.es).sort()).toEqual(['cissp-d1', 'cissp-mindset', 'sec-ai-apps', 'sec-architecture', 'sec-concepts', 'sec-crypto', 'sec-governance', 'sec-iam', 'sec-malware', 'sec-ops', 'sec-threats']);
     // Translated slides derive from the translated body, localized title.
     expect(full.lessonsI18n.fr['sec-concepts'].slides[0].title).toBe("Vue d'ensemble");
     expect(full.lessonsI18n.es['sec-concepts'].slides[0].title).toBe('Resumen');

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T12:27:34.217Z",
+  "generatedAt": "2026-12-17T16:33:12.706Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -98282,6 +98282,1692 @@
             }
           }
         ]
+      },
+      "sec-crypto": {
+        "overview": [
+          "La cryptographie sous-tend presque tous les autres contrôles : HTTPS, les VPN, le chiffrement de disque, le stockage des mots de passe, la signature de code. Vous n'avez pas besoin des mathématiques, mais vous devez savoir quel outil fait quel travail et quelles clés vont où.",
+          "Cette leçon couvre le chiffrement symétrique et asymétrique, les signatures numériques, le hachage, les sels (salts) et l'étirement de clé (key stretching), les certificats et l'infrastructure à clés publiques (PKI), la confidentialité persistante parfaite (perfect forward secrecy) et la cryptographie post-quantique."
+        ],
+        "learn": [
+          {
+            "heading": "Chiffrement symétrique et asymétrique",
+            "body": [
+              "Le chiffrement symétrique utilise une seule clé partagée pour chiffrer et déchiffrer. Il est rapide, et AES (AES-256 en particulier) est la norme ; DES et 3DES sont dépréciés. La partie difficile, c'est de distribuer la clé en toute sécurité.",
+              "Le chiffrement asymétrique utilise une paire de clés : une clé publique que vous pouvez partager avec n'importe qui et une clé privée que vous ne partagez jamais. RSA et la cryptographie sur courbes elliptiques (ECC) sont les familles courantes. La cryptographie asymétrique est plus lente, donc elle sert à l'échange de clés et aux signatures, tandis que les données en masse sont chiffrées de façon symétrique. TLS fait exactement cela."
+            ]
+          },
+          {
+            "heading": "Quelle clé pour quel travail",
+            "body": [
+              "Pour envoyer un message confidentiel à quelqu'un, chiffrez-le avec la clé publique du destinataire : seule sa clé privée peut le déchiffrer.",
+              "Pour signer, vous utilisez votre propre clé privée. N'importe qui peut vérifier la signature avec votre clé publique, ce qui prouve l'intégrité (le message n'a pas été modifié), l'authentification (il vient bien de vous) et la non-répudiation (vous ne pouvez pas le nier)."
+            ]
+          },
+          {
+            "heading": "Hachage et stockage des mots de passe",
+            "body": [
+              "Le hachage produit une empreinte (hash) à sens unique des données. MD5 ne convient pas à la sécurité car des collisions pratiques existent (deux entrées différentes avec la même empreinte) ; utilisez SHA-256 ou SHA-3.",
+              "Pour les mots de passe, ajoutez un sel, des données aléatoires stockées avec chaque empreinte pour que des mots de passe identiques donnent des empreintes différentes, ce qui défait les tables arc-en-ciel (rainbow tables) précalculées. Ajoutez aussi l'étirement de clé, qui rend chaque hachage délibérément lent avec PBKDF2, bcrypt ou Argon2, de sorte qu'une attaque par force brute contre une base de données volée devient impraticable."
+            ]
+          },
+          {
+            "heading": "Certificats et PKI",
+            "body": [
+              "Un certificat numérique lie une clé publique à une identité, signé par une autorité de certification (Certificate Authority, CA). La confiance suit une chaîne depuis une CA racine, en passant par des CA intermédiaires, jusqu'au certificat feuille que présente un serveur.",
+              "Pour obtenir un certificat, vous générez une paire de clés et envoyez à la CA une demande de signature de certificat (certificate signing request, CSR) contenant votre clé publique et les détails du sujet ; la clé privée ne vous quitte jamais. La révocation se vérifie rapidement avec OCSP, souvent via l'agrafage OCSP (OCSP stapling), où le serveur joint une réponse récente ; les CRL sont l'ancienne méthode fondée sur des listes."
+            ]
+          },
+          {
+            "heading": "Confidentialité persistante et avenir quantique",
+            "body": [
+              "La confidentialité persistante parfaite (perfect forward secrecy, PFS) utilise des clés de session éphémères (échange de clés DHE ou ECDHE), de sorte qu'une clé privée à long terme d'un serveur volée plus tard ne peut pas déchiffrer les sessions passées enregistrées. TLS 1.3 la rend obligatoire.",
+              "La cryptographie post-quantique désigne des algorithmes conçus pour résister aux attaques de futurs ordinateurs quantiques. Le NIST a normalisé ML-KEM (FIPS 203) pour l'établissement de clés et ML-DSA (FIPS 204) pour les signatures en 2024."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Hacher un fichier et générer une clé et une CSR (OpenSSL)",
+            "code": "sha256sum installer.iso                          # comparer avec l'empreinte publiée par le fournisseur\n\nopenssl req -new -newkey rsa:3072 -nodes \\\n  -keyout server.key -out server.csr \\\n  -subj \"/CN=www.example.com\"\n# envoyez server.csr à la CA ; server.key ne quitte jamais cette machine",
+            "explanation": "La CSR ne contient que la clé publique et le sujet ; en retour, la CA délivre un certificat signé correspondant."
+          },
+          {
+            "title": "Inspecter une chaîne de certificats en direct",
+            "code": "openssl s_client -connect example.com:443 -servername example.com -showcerts </dev/null",
+            "explanation": "Affiche les certificats feuille et intermédiaires que le serveur envoie et indique si la chaîne se vérifie."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Symétrique",
+            "Une clé partagée ; rapide ; AES-256"
+          ],
+          [
+            "Asymétrique",
+            "Paire publique/privée ; RSA, ECC"
+          ],
+          [
+            "Message confidentiel",
+            "Chiffrer avec la clé publique du destinataire"
+          ],
+          [
+            "Signature numérique",
+            "Signer avec votre clé privée"
+          ],
+          [
+            "MD5",
+            "Collisions : pas pour la sécurité"
+          ],
+          [
+            "Sel",
+            "Unique par mot de passe ; défait les tables arc-en-ciel"
+          ],
+          [
+            "Étirement de clé",
+            "PBKDF2, bcrypt, Argon2"
+          ],
+          [
+            "CA / CSR",
+            "Délivre les certificats / demande avec votre clé publique"
+          ],
+          [
+            "OCSP (agrafage)",
+            "Vérification rapide de révocation (CRL plus ancien)"
+          ],
+          [
+            "PFS",
+            "DHE/ECDHE éphémères ; obligatoire dans TLS 1.3"
+          ],
+          [
+            "PQC",
+            "ML-KEM (FIPS 203), ML-DSA (FIPS 204)"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "RFC 8446 : The Transport Layer Security (TLS) Protocol Version 1.3",
+            "url": "https://www.rfc-editor.org/info/rfc8446/"
+          },
+          {
+            "title": "NIST — Normes et lignes directrices cryptographiques",
+            "url": "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines"
+          },
+          {
+            "title": "Comment ça marche — Let's Encrypt",
+            "url": "https://letsencrypt.org/how-it-works/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "La cryptographie sous-tend presque tous les autres contrôles : HTTPS, les VPN, le chiffrement de disque, le stockage des mots de passe, la signature de code. Vous n'avez pas besoin des mathématiques, mais vous devez savoir quel outil fait quel travail et quelles clés vont où.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Chiffrement symétrique et asymétrique",
+            "caption": "Le chiffrement symétrique utilise une seule clé partagée pour chiffrer et déchiffrer. Il est rapide, et AES (AES-256 en particulier) est la norme ; DES et 3DES sont dépréciés. La partie difficile, c'est de distribuer la clé en toute sécurité.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Symétrique",
+                "Asymétrique"
+              ],
+              "items": [
+                {
+                  "term": "Symétrique",
+                  "def": "Une clé partagée ; rapide ; AES-256"
+                },
+                {
+                  "term": "Asymétrique",
+                  "def": "Paire publique/privée ; RSA, ECC"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Quelle clé pour quel travail",
+            "caption": "Pour envoyer un message confidentiel à quelqu'un, chiffrez-le avec la clé publique du destinataire : seule sa clé privée peut le déchiffrer.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Message confidentiel"
+              ],
+              "items": [
+                {
+                  "term": "Message confidentiel",
+                  "def": "Chiffrer avec la clé publique du destinataire"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Hachage et stockage des mots de passe",
+            "caption": "Le hachage produit une empreinte (hash) à sens unique des données. MD5 ne convient pas à la sécurité car des collisions pratiques existent (deux entrées différentes avec la même empreinte) ; utilisez SHA-256 ou SHA-3.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "MD5",
+                "Sel",
+                "Étirement de clé"
+              ],
+              "items": [
+                {
+                  "term": "MD5",
+                  "def": "Collisions : pas pour la sécurité"
+                },
+                {
+                  "term": "Sel",
+                  "def": "Unique par mot de passe ; défait les tables arc-en-ciel"
+                },
+                {
+                  "term": "Étirement de clé",
+                  "def": "PBKDF2, bcrypt, Argon2"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Certificats et PKI",
+            "caption": "Un certificat numérique lie une clé publique à une identité, signé par une autorité de certification (Certificate Authority, CA). La confiance suit une chaîne depuis une CA racine, en passant par des CA intermédiaires, jusqu'au certificat feuille que présente un serveur.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Signature numérique",
+                "CA / CSR",
+                "OCSP (agrafage)"
+              ],
+              "items": [
+                {
+                  "term": "Signature numérique",
+                  "def": "Signer avec votre clé privée"
+                },
+                {
+                  "term": "CA / CSR",
+                  "def": "Délivre les certificats / demande avec votre clé publique"
+                },
+                {
+                  "term": "OCSP (agrafage)",
+                  "def": "Vérification rapide de révocation (CRL plus ancien)"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sec-iam": {
+        "overview": [
+          "L'identité est le nouveau périmètre. La plupart des violations impliquent des identifiants volés ou mal utilisés, donc une authentification forte, des modèles d'autorisation sensés et des cycles de vie de comptes disciplinés comptent parmi les contrôles à plus forte valeur que vous puissiez mettre en œuvre.",
+          "Cette leçon couvre les facteurs de l'authentification multifacteur (MFA) et les authentificateurs résistants au hameçonnage (phishing), l'authentification unique (single sign-on, SSO) et la fédération (SAML, OAuth, OpenID Connect), les quatre modèles de contrôle d'accès, la gestion des accès privilégiés et le cycle de vie des comptes."
+        ],
+        "learn": [
+          {
+            "heading": "Authentification multifacteur",
+            "body": [
+              "Les facteurs sont des catégories : quelque chose que vous savez (mot de passe, code PIN), quelque chose que vous avez (téléphone, clé matérielle), quelque chose que vous êtes (empreinte digitale, visage), plus quelque part où vous êtes (lieu) comme attribut. La MFA exige des facteurs de catégories différentes, donc deux mots de passe restent un seul facteur.",
+              "Toutes les MFA ne se valent pas. Les codes SMS peuvent être interceptés par échange de carte SIM (SIM swapping), et les invites push peuvent être bombardées jusqu'à la fatigue. FIDO2 et les clés d'accès (passkeys), qui utilisent des authentificateurs matériels ou de plateforme, résistent le mieux au hameçonnage car l'identifiant est lié au domaine du vrai site et n'est jamais saisi."
+            ]
+          },
+          {
+            "heading": "SSO et fédération",
+            "body": [
+              "L'authentification unique permet à une seule authentification de donner accès à de nombreuses applications, ce qui réduit la fatigue des mots de passe. Elle concentre aussi le risque, donc le fournisseur d'identité (identity provider, IdP) a besoin de la protection la plus forte dont vous disposez.",
+              "SAML est une norme fondée sur XML pour le SSO web fédéré : l'IdP émet des assertions signées auxquelles un fournisseur de services fait confiance. OAuth 2.0 sert à l'autorisation déléguée, en laissant une application agir en votre nom avec une portée limitée, sans votre mot de passe. OpenID Connect ajoute l'authentification par-dessus OAuth avec un jeton d'identité (ID token), ce qu'utilise « Se connecter avec Google »."
+            ]
+          },
+          {
+            "heading": "Modèles de contrôle d'accès",
+            "body": [
+              "Le contrôle d'accès obligatoire (Mandatory Access Control, MAC) utilise des étiquettes et des habilitations définies par le système, et les utilisateurs ne peuvent pas changer les permissions ; il est utilisé dans les systèmes militaires et gouvernementaux. Le contrôle d'accès discrétionnaire (Discretionary Access Control, DAC) laisse le propriétaire des données définir les permissions, comme sur les partages de fichiers NTFS.",
+              "Le contrôle d'accès fondé sur les rôles (Role-Based Access Control, RBAC) accorde les permissions selon la fonction : attribuez les permissions aux rôles et les utilisateurs aux rôles. Le contrôle d'accès fondé sur les attributs (Attribute-Based Access Control, ABAC) évalue des attributs comme le service, l'heure, l'appareil et la sensibilité des données, et c'est le plus granulaire ; les politiques IAM cloud relèvent largement de l'ABAC."
+            ]
+          },
+          {
+            "heading": "Privilèges et cycle de vie des comptes",
+            "body": [
+              "Le moindre privilège signifie ne donner que l'accès nécessaire pour faire le travail. Associez-le à des revues d'accès régulières pour repérer l'accumulation de privilèges (privilege creep), l'accumulation lente de droits au fil des changements de poste.",
+              "La gestion des accès privilégiés (privileged access management, PAM) met les identifiants administrateurs en coffre, fournit une élévation juste-à-temps plutôt qu'un privilège permanent, et enregistre les sessions privilégiées.",
+              "Le provisionnement crée les comptes à l'embauche ; le déprovisionnement retire l'accès au départ. Les comptes orphelins laissés par les partants sont l'un des constats d'audit les plus courants."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Flux de code d'autorisation OAuth avec PKCE",
+            "code": "1. L'application crée code_verifier (aléatoire) et code_challenge = SHA256(verifier)\n2. Navigateur -> IdP /authorize?response_type=code&code_challenge=...\n3. L'utilisateur se connecte (MFA) -> l'IdP redirige avec ?code=abc123\n4. Application -> IdP /token  { code=abc123, code_verifier=... }\n5. L'IdP vérifie SHA256(verifier) == challenge -> renvoie les jetons d'accès et d'identité",
+            "explanation": "PKCE prouve que celui qui échange le code est le même client que celui qui a commencé le flux, donc un code intercepté est inutile. La RFC 9700 recommande ce flux pour chaque client."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Facteurs",
+            "Savoir, avoir, être (+ quelque part où vous êtes)"
+          ],
+          [
+            "Deux mots de passe",
+            "Toujours un seul facteur"
+          ],
+          [
+            "MFA résistante au hameçonnage",
+            "FIDO2 / clés d'accès"
+          ],
+          [
+            "Codes SMS",
+            "Vulnérables à l'échange de carte SIM"
+          ],
+          [
+            "SAML",
+            "SSO web fédéré en XML (assertions IdP → SP)"
+          ],
+          [
+            "OAuth 2.0",
+            "Autorisation déléguée"
+          ],
+          [
+            "OpenID Connect",
+            "Authentification (jeton d'identité) sur OAuth"
+          ],
+          [
+            "MAC / DAC",
+            "Étiquettes et habilitations / le propriétaire décide"
+          ],
+          [
+            "RBAC / ABAC",
+            "Rôle professionnel / attributs (le plus granulaire)"
+          ],
+          [
+            "PAM",
+            "Coffre, juste-à-temps, enregistrement des sessions"
+          ],
+          [
+            "Déprovisionnement",
+            "Retirer l'accès au départ ; aucun orphelin"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-63B : Digital Identity Guidelines — Authentication and Lifecycle Management",
+            "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+          },
+          {
+            "title": "Fiche de synthèse OWASP sur l'authentification",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+          },
+          {
+            "title": "Présentation des méthodes d'authentification Microsoft Entra",
+            "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/overview-authentication"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "L'identité est le nouveau périmètre. La plupart des violations impliquent des identifiants volés ou mal utilisés, donc une authentification forte, des modèles d'autorisation sensés et des cycles de vie de comptes disciplinés comptent parmi les contrôles à plus forte valeur que vous puissiez mettre en œuvre.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Authentification multifacteur",
+            "caption": "Les facteurs sont des catégories : quelque chose que vous savez (mot de passe, code PIN), quelque chose que vous avez (téléphone, clé matérielle), quelque chose que vous êtes (empreinte digitale, visage), plus quelque part où vous êtes (lieu) comme attribut. La MFA exige des facteurs de catégories différentes, donc deux mots de passe restent un seul facteur.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Facteurs",
+                "Deux mots de passe",
+                "MFA résistante au hameçonnage"
+              ],
+              "items": [
+                {
+                  "term": "Facteurs",
+                  "def": "Savoir, avoir, être (+ quelque part où vous êtes)"
+                },
+                {
+                  "term": "Deux mots de passe",
+                  "def": "Toujours un seul facteur"
+                },
+                {
+                  "term": "MFA résistante au hameçonnage",
+                  "def": "FIDO2 / clés d'accès"
+                }
+              ]
+            }
+          },
+          {
+            "title": "SSO et fédération",
+            "caption": "L'authentification unique permet à une seule authentification de donner accès à de nombreuses applications, ce qui réduit la fatigue des mots de passe. Elle concentre aussi le risque, donc le fournisseur d'identité (identity provider, IdP) a besoin de la protection la plus forte dont vous disposez.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "SAML",
+                "OAuth 2.0",
+                "OpenID Connect"
+              ],
+              "items": [
+                {
+                  "term": "SAML",
+                  "def": "SSO web fédéré en XML (assertions IdP → SP)"
+                },
+                {
+                  "term": "OAuth 2.0",
+                  "def": "Autorisation déléguée"
+                },
+                {
+                  "term": "OpenID Connect",
+                  "def": "Authentification (jeton d'identité) sur OAuth"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Modèles de contrôle d'accès",
+            "caption": "Le contrôle d'accès obligatoire (Mandatory Access Control, MAC) utilise des étiquettes et des habilitations définies par le système, et les utilisateurs ne peuvent pas changer les permissions ; il est utilisé dans les systèmes militaires et gouvernementaux. Le contrôle d'accès discrétionnaire (Discretionary Access Control, DAC) laisse le propriétaire des données définir les permissions, comme sur les partages de fichiers NTFS.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "MAC / DAC",
+                "RBAC / ABAC"
+              ],
+              "items": [
+                {
+                  "term": "MAC / DAC",
+                  "def": "Étiquettes et habilitations / le propriétaire décide"
+                },
+                {
+                  "term": "RBAC / ABAC",
+                  "def": "Rôle professionnel / attributs (le plus granulaire)"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Privilèges et cycle de vie des comptes",
+            "caption": "Le moindre privilège signifie ne donner que l'accès nécessaire pour faire le travail. Associez-le à des revues d'accès régulières pour repérer l'accumulation de privilèges (privilege creep), l'accumulation lente de droits au fil des changements de poste.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "PAM",
+                "Déprovisionnement"
+              ],
+              "items": [
+                {
+                  "term": "PAM",
+                  "def": "Coffre, juste-à-temps, enregistrement des sessions"
+                },
+                {
+                  "term": "Déprovisionnement",
+                  "def": "Retirer l'accès au départ ; aucun orphelin"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sec-architecture": {
+        "overview": [
+          "Une bonne architecture fait du chemin sécurisé le chemin par défaut. Au lieu d'ajouter des contrôles après coup, vous décidez dès le départ comment les données sont protégées dans chaque état, où les systèmes sont séparés, et comment l'ensemble continue de fonctionner quand des éléments tombent en panne.",
+          "Cette leçon couvre les états des données et les techniques de protection, la DLP, les ICS/SCADA, l'infrastructure as code, les WAF, les IDS et IPS, l'échec ouvert par opposition à l'échec fermé, la haute disponibilité, la règle de sauvegarde 3-2-1 et le SASE."
+        ],
+        "learn": [
+          {
+            "heading": "Protéger les données",
+            "body": [
+              "Les données ont trois états : au repos (sur le disque ; utilisez le chiffrement intégral du disque ou de la base de données), en transit (sur le réseau ; utilisez TLS ou un VPN) et en cours d'utilisation (en mémoire pendant le traitement ; protégées par des enclaves sécurisées et l'informatique confidentielle).",
+              "La tokenisation remplace une donnée sensible par un jeton non sensible et conserve la vraie valeur dans un coffre sécurisé ; elle est courante pour les numéros de carte. Le masquage des données cache une partie de la donnée, comme `****-1234`, pour l'affichage et les environnements hors production. La prévention de la perte de données (data loss prevention, DLP) détecte et bloque les données sensibles qui quittent l'organisation, sur les postes, sur le réseau et dans les services cloud."
+            ]
+          },
+          {
+            "heading": "Environnements spéciaux et infrastructure as code",
+            "body": [
+              "Les systèmes de contrôle industriel (ICS/SCADA) font fonctionner l'électricité, l'eau et la fabrication. Ils sont souvent anciens et difficiles à corriger, et la disponibilité y est critique : segmentez donc les réseaux de technologie opérationnelle (OT) des réseaux informatiques et contrôlez strictement ce qui passe entre les deux.",
+              "L'infrastructure as code donne une configuration cohérente, relisible et reproductible. Analysez les modèles à la recherche de mauvaises configurations (stockage ouvert, groupes de sécurité permissifs) avant le déploiement, afin que les erreurs soient repérées en revue plutôt qu'en production."
+            ]
+          },
+          {
+            "heading": "Dispositifs d'inspection et modes de défaillance",
+            "body": [
+              "Un pare-feu applicatif web (web application firewall, WAF) protège les applications web à la couche 7, en bloquant l'injection SQL, le XSS et les attaques similaires. Un IDS surveille le trafic et alerte ; un IPS se place en ligne et peut bloquer. Les deux détectent par signatures, par écarts par rapport à une référence d'anomalie ou par analyse comportementale.",
+              "Quand un dispositif tombe en panne, il peut échouer en mode ouvert (fail open, laisser passer le trafic) ou en mode fermé (fail closed, le bloquer). Les dispositifs de sécurité échouent en général en mode fermé pour protéger la confidentialité ; les systèmes de sécurité des personnes, comme les portes de sortie de secours, échouent en mode ouvert pour protéger les gens."
+            ]
+          },
+          {
+            "heading": "Résilience et accès moderne",
+            "body": [
+              "La haute disponibilité conçoit les systèmes pour qu'ils continuent de fonctionner malgré les pannes, grâce à la redondance, au clustering, à la répartition de charge et au basculement. Les sauvegardes suivent la règle 3-2-1 : trois copies, sur deux types de supports, dont une hors site, et gardez une copie hors ligne ou immuable pour que les rançongiciels ne puissent pas la chiffrer.",
+              "Le SASE (Secure Access Service Edge) fournit le réseau et la sécurité depuis le cloud, ensemble : passerelle web sécurisée (secure web gateway, SWG), CASB, accès réseau zero trust (zero trust network access, ZTNA) et SD-WAN. Le SSE (Security Service Edge) est le sous-ensemble limité à la sécurité."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Tokeniser un numéro de carte",
+            "code": "Le paiement reçoit le PAN  4111 1111 1111 1111\nLe coffre stocke           tok_8f3a29 -> 4111 1111 1111 1111\nLa base des commandes garde tok_8f3a29  (affiché **** **** **** 1111)\nLes remboursements appellent le coffre tok_8f3a29 -> PAN, dans le périmètre PCI uniquement",
+            "explanation": "Seul le coffre voit le vrai numéro de carte, donc la base des commandes et l'analytique sortent du périmètre PCI. Le masquage (****1111) sert à l'affichage ; la tokenisation retire la donnée."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Au repos / en transit / en cours d'utilisation",
+            "Chiffrement du disque / TLS / enclaves sécurisées"
+          ],
+          [
+            "Tokenisation",
+            "Échange contre un jeton ; vraie valeur dans un coffre"
+          ],
+          [
+            "Masquage",
+            "Cache partiel : ****-1234"
+          ],
+          [
+            "DLP",
+            "Empêcher les données sensibles de sortir"
+          ],
+          [
+            "ICS/SCADA",
+            "Anciens, disponibilité critique : segmenter l'OT"
+          ],
+          [
+            "WAF",
+            "Protection web à la couche 7"
+          ],
+          [
+            "IDS et IPS",
+            "Alertes / blocage en ligne"
+          ],
+          [
+            "Échec fermé / ouvert",
+            "Dispositifs de sécurité / sécurité des personnes"
+          ],
+          [
+            "Sauvegardes 3-2-1",
+            "3 copies, 2 supports, 1 hors site (+ copie hors ligne)"
+          ],
+          [
+            "SASE / SSE",
+            "Réseau + sécurité depuis le cloud / sécurité uniquement"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-41 Rev. 1 : Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "AWS Well-Architected Framework — Pilier sécurité",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+          },
+          {
+            "title": "CISA Zero Trust Maturity Model",
+            "url": "https://www.cisa.gov/zero-trust-maturity-model"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Une bonne architecture fait du chemin sécurisé le chemin par défaut. Au lieu d'ajouter des contrôles après coup, vous décidez dès le départ comment les données sont protégées dans chaque état, où les systèmes sont séparés, et comment l'ensemble continue de fonctionner quand des éléments tombent en panne.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Protéger les données",
+            "caption": "Les données ont trois états : au repos (sur le disque ; utilisez le chiffrement intégral du disque ou de la base de données), en transit (sur le réseau ; utilisez TLS ou un VPN) et en cours d'utilisation (en mémoire pendant le traitement ; protégées par des enclaves sécurisées et l'informatique confidentielle).",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Au repos / en transit / en cours d'utilisation",
+                "Tokenisation",
+                "Masquage"
+              ],
+              "items": [
+                {
+                  "term": "Au repos / en transit / en cours d'utilisation",
+                  "def": "Chiffrement du disque / TLS / enclaves sécurisées"
+                },
+                {
+                  "term": "Tokenisation",
+                  "def": "Échange contre un jeton ; vraie valeur dans un coffre"
+                },
+                {
+                  "term": "Masquage",
+                  "def": "Cache partiel : ****-1234"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Environnements spéciaux et infrastructure as code",
+            "caption": "Les systèmes de contrôle industriel (ICS/SCADA) font fonctionner l'électricité, l'eau et la fabrication. Ils sont souvent anciens et difficiles à corriger, et la disponibilité y est critique : segmentez donc les réseaux de technologie opérationnelle (OT) des réseaux informatiques et contrôlez strictement ce qui passe entre les deux.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "ICS/SCADA"
+              ],
+              "items": [
+                {
+                  "term": "ICS/SCADA",
+                  "def": "Anciens, disponibilité critique : segmenter l'OT"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Dispositifs d'inspection et modes de défaillance",
+            "caption": "Un pare-feu applicatif web (web application firewall, WAF) protège les applications web à la couche 7, en bloquant l'injection SQL, le XSS et les attaques similaires. Un IDS surveille le trafic et alerte ; un IPS se place en ligne et peut bloquer. Les deux détectent par signatures, par écarts par rapport à une référence d'anomalie ou par analyse comportementale.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "WAF",
+                "IDS et IPS",
+                "Échec fermé / ouvert"
+              ],
+              "items": [
+                {
+                  "term": "WAF",
+                  "def": "Protection web à la couche 7"
+                },
+                {
+                  "term": "IDS et IPS",
+                  "def": "Alertes / blocage en ligne"
+                },
+                {
+                  "term": "Échec fermé / ouvert",
+                  "def": "Dispositifs de sécurité / sécurité des personnes"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Résilience et accès moderne",
+            "caption": "La haute disponibilité conçoit les systèmes pour qu'ils continuent de fonctionner malgré les pannes, grâce à la redondance, au clustering, à la répartition de charge et au basculement. Les sauvegardes suivent la règle 3-2-1 : trois copies, sur deux types de supports, dont une hors site, et gardez une copie hors ligne ou immuable pour que les rançongiciels ne puissent pas la chiffrer.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Sauvegardes 3-2-1",
+                "SASE / SSE"
+              ],
+              "items": [
+                {
+                  "term": "Sauvegardes 3-2-1",
+                  "def": "3 copies, 2 supports, 1 hors site (+ copie hors ligne)"
+                },
+                {
+                  "term": "SASE / SSE",
+                  "def": "Réseau + sécurité depuis le cloud / sécurité uniquement"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sec-ops": {
+        "overview": [
+          "Les opérations de sécurité sont l'endroit où les contrôles rencontrent la réalité : trouver et hiérarchiser les vulnérabilités, surveiller les attaques, et répondre quand l'une d'elles réussit. C'est le plus grand domaine de Security+, avec 28 % de l'examen.",
+          "Cette leçon couvre les CVE et le CVSS, l'analyse de vulnérabilités, le SIEM, le SOAR et l'EDR, le cycle de vie de la réponse aux incidents du NIST, le traitement des preuves, la chasse aux menaces et les exercices sur table."
+        ],
+        "learn": [
+          {
+            "heading": "Gestion des vulnérabilités",
+            "body": [
+              "Un CVE est un identifiant public unique pour une vulnérabilité connue, sous la forme CVE-YYYY-NNNNN. Le CVSS note la gravité de 0 à 10. Hiérarchisez avec le contexte, pas seulement la note : est-elle exploitée dans la nature (par exemple, figure-t-elle dans le catalogue Known Exploited Vulnerabilities de la CISA), et quelle est la valeur et l'exposition de l'actif touché ?",
+              "Une analyse authentifiée (credentialed scan) se connecte aux hôtes et voit beaucoup plus de choses (correctifs manquants, configuration locale) ; une analyse non authentifiée montre la vue extérieure qu'obtiendrait un attaquant. Un faux positif signale une vulnérabilité qui n'existe pas et fait perdre du temps ; un faux négatif en manque une vraie, ce qui est pire."
+            ]
+          },
+          {
+            "heading": "Outils de surveillance",
+            "body": [
+              "Un SIEM agrège et corrèle les journaux de tout l'environnement pour détecter les incidents. Le SOAR ajoute des playbooks de réponse automatisés, par exemple enrichir une alerte et isoler un hôte automatiquement. L'EDR surveille le comportement des postes et permet aux intervenants d'enquêter et de contenir ; le XDR étend la détection au réseau, au cloud et à l'identité."
+            ]
+          },
+          {
+            "heading": "Réponse aux incidents",
+            "body": [
+              "Le NIST SP 800-61r2 définit quatre phases de réponse aux incidents.",
+              {
+                "stack": {
+                  "title": "Cycle de vie de la réponse aux incidents du NIST (SP 800-61r2)",
+                  "items": [
+                    {
+                      "badge": "1",
+                      "name": "Préparation",
+                      "does": "Plans, playbooks, outils, formation et contacts, prêts avant que quoi que ce soit n'arrive."
+                    },
+                    {
+                      "badge": "2",
+                      "name": "Détection et analyse",
+                      "does": "Repérer l'incident, le confirmer et en délimiter l'impact."
+                    },
+                    {
+                      "badge": "3",
+                      "name": "Confinement, éradication et reprise",
+                      "does": "Arrêter la propagation, retirer la cause, restaurer les systèmes."
+                    },
+                    {
+                      "badge": "4",
+                      "name": "Activité post-incident",
+                      "does": "Leçons tirées, et réinjecter les correctifs dans la préparation."
+                    }
+                  ]
+                }
+              },
+              "La révision de 2025, SP 800-61r3, rattache la réponse aux incidents aux fonctions du NIST CSF 2.0.",
+              "Après la détection d'un rançongiciel sur un hôte, la première priorité est le confinement : isolez l'hôte du réseau pour arrêter la propagation. Préservez les preuves, et ne vous contentez pas de l'éteindre si l'analyse forensique de la mémoire compte, car la RAM est perdue."
+            ]
+          },
+          {
+            "heading": "Traitement des preuves",
+            "body": [
+              "Suivez l'ordre de volatilité : recueillez d'abord les preuves les plus volatiles. Le cache du processeur et la RAM viennent avant les fichiers temporaires, puis le disque, puis les journaux distants, les archives en dernier.",
+              "La chaîne de traçabilité (chain of custody) documente qui a manipulé les preuves, quand et comment. Sans elle, les preuves peuvent être irrecevables."
+            ]
+          },
+          {
+            "heading": "Travail proactif",
+            "body": [
+              "La chasse aux menaces (threat hunting) recherche de façon proactive les menaces qui ont échappé à la détection. Elle part d'une hypothèse (« si un attaquant avait utilisé des identifiants VPN volés, nous verrions... ») et est souvent rattachée aux techniques MITRE ATT&CK. Un exercice sur table (tabletop exercise) est un passage en revue, sous forme de discussion, d'un scénario d'incident : une façon peu coûteuse et efficace de tester les plans, les rôles et la communication."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Hiérarchiser trois constats",
+            "code": "Constat                       CVSS  KEV  Exposition        Priorité\n----------------------------  ----  ---  ----------------  --------\nRCE VPN (CVE-2024-xxxx)       9.8   Oui  Face à Internet   1 (aujourd'hui)\nInjection SQL appli RH        8.6   Non  Interne seulement 2 (ce sprint)\nFaille navigateur portable dev 6.5  Non  Utilisateurs      3 (cycle de correctifs)",
+            "explanation": "Le CVSS seul mettrait les deux premiers à égalité. L'exploitation connue (KEV) et l'exposition à Internet font du VPN l'urgence du jour."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "CVE",
+            "Identifiant public d'une vulnérabilité connue"
+          ],
+          [
+            "CVSS",
+            "Gravité de 0 à 10 ; ajouter exploitabilité + contexte de l'actif"
+          ],
+          [
+            "CISA KEV",
+            "Exploitée connue : corriger en premier"
+          ],
+          [
+            "Analyse authentifiée",
+            "Vue intérieure, beaucoup plus de détails"
+          ],
+          [
+            "Faux positif / négatif",
+            "Constat inexistant / vraie vulnérabilité manquée"
+          ],
+          [
+            "SIEM / SOAR",
+            "Corréler les journaux / automatiser la réponse"
+          ],
+          [
+            "EDR / XDR",
+            "Poste / tous les domaines"
+          ],
+          [
+            "Phases IR du NIST",
+            "Préparation ; Détection et analyse ; Confinement, éradication, reprise ; Post-incident"
+          ],
+          [
+            "Première étape face à un rançongiciel",
+            "Confiner : isoler l'hôte"
+          ],
+          [
+            "Ordre de volatilité",
+            "RAM avant disque ; archives en dernier"
+          ],
+          [
+            "Chaîne de traçabilité",
+            "Qui, quand, comment : recevabilité"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-61 Rev. 3 : Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+          },
+          {
+            "title": "Common Vulnerability Scoring System (CVSS) — FIRST",
+            "url": "https://www.first.org/cvss/"
+          },
+          {
+            "title": "National Vulnerability Database (NVD)",
+            "url": "https://nvd.nist.gov/vuln"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Les opérations de sécurité sont l'endroit où les contrôles rencontrent la réalité : trouver et hiérarchiser les vulnérabilités, surveiller les attaques, et répondre quand l'une d'elles réussit. C'est le plus grand domaine de Security+, avec 28 % de l'examen.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Gestion des vulnérabilités",
+            "caption": "Un CVE est un identifiant public unique pour une vulnérabilité connue, sous la forme CVE-YYYY-NNNNN. Le CVSS note la gravité de 0 à 10. Hiérarchisez avec le contexte, pas seulement la note : est-elle exploitée dans la nature (par exemple, figure-t-elle dans le catalogue Known Exploited Vulnerabilities de la CISA), et quelle est la valeur et l'exposition de l'actif touché ?",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "CVE",
+                "CVSS",
+                "CISA KEV"
+              ],
+              "items": [
+                {
+                  "term": "CVE",
+                  "def": "Identifiant public d'une vulnérabilité connue"
+                },
+                {
+                  "term": "CVSS",
+                  "def": "Gravité de 0 à 10 ; ajouter exploitabilité + contexte de l'actif"
+                },
+                {
+                  "term": "CISA KEV",
+                  "def": "Exploitée connue : corriger en premier"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Outils de surveillance",
+            "caption": "Un SIEM agrège et corrèle les journaux de tout l'environnement pour détecter les incidents. Le SOAR ajoute des playbooks de réponse automatisés, par exemple enrichir une alerte et isoler un hôte automatiquement. L'EDR surveille le comportement des postes et permet aux intervenants d'enquêter et de contenir ; le XDR étend la détection au réseau, au cloud et à l'identité.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "SIEM / SOAR",
+                "EDR / XDR"
+              ],
+              "items": [
+                {
+                  "term": "SIEM / SOAR",
+                  "def": "Corréler les journaux / automatiser la réponse"
+                },
+                {
+                  "term": "EDR / XDR",
+                  "def": "Poste / tous les domaines"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Réponse aux incidents",
+            "caption": "Le NIST SP 800-61r2 définit quatre phases de réponse aux incidents.",
+            "diagram": {
+              "template": "layers",
+              "labels": [
+                "Préparation",
+                "Détection et analyse",
+                "Confinement, éradication et reprise",
+                "Activité post-incident"
+              ]
+            }
+          },
+          {
+            "title": "Traitement des preuves",
+            "caption": "Suivez l'ordre de volatilité : recueillez d'abord les preuves les plus volatiles. Le cache du processeur et la RAM viennent avant les fichiers temporaires, puis le disque, puis les journaux distants, les archives en dernier.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Ordre de volatilité",
+                "Chaîne de traçabilité"
+              ],
+              "items": [
+                {
+                  "term": "Ordre de volatilité",
+                  "def": "RAM avant disque ; archives en dernier"
+                },
+                {
+                  "term": "Chaîne de traçabilité",
+                  "def": "Qui, quand, comment : recevabilité"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sec-governance": {
+        "overview": [
+          "La gouvernance, le risque et la conformité transforment la sécurité d'un passe-temps technique en fonction d'entreprise : décider quels risques comptent, écrire les règles, respecter les obligations légales et le prouver aux auditeurs.",
+          "Cette leçon couvre le risque quantitatif (SLE, ARO, ALE), les réponses au risque et l'appétence pour le risque, la hiérarchie des politiques, les contrats avec les tiers, les principales réglementations et normes, les rôles liés aux données, les rapports d'audit et l'analyse d'impact sur l'activité."
+        ],
+        "learn": [
+          {
+            "heading": "Le risque quantitatif",
+            "body": [
+              "La perte unitaire attendue (Single Loss Expectancy, SLE) est le coût d'une seule occurrence : SLE = valeur de l'actif × facteur d'exposition, où le facteur d'exposition est la fraction de l'actif perdue. Un actif d'une valeur de 100 000 $ avec un facteur d'exposition de 25 % a une SLE de 25 000 $.",
+              "La perte annuelle attendue (Annualized Loss Expectancy, ALE) est le coût annuel attendu : ALE = SLE × ARO, où l'ARO est la fréquence annuelle d'occurrence. Si cet événement se produit une fois tous les deux ans (ARO de 0,5), l'ALE est de 12 500 $, ce qui vous dit qu'un contrôle coûtant plus que cela par an ne vaut pas la peine pour ce seul risque."
+            ]
+          },
+          {
+            "heading": "Gérer le risque",
+            "body": [
+              "Il existe quatre réponses : accepter (vivre avec), éviter (arrêter l'activité risquée), transférer (déplacer l'impact financier, par exemple avec une cyberassurance) et atténuer (réduire la probabilité ou l'impact avec des contrôles).",
+              "L'appétence pour le risque est la quantité de risque qu'une organisation est prête à accepter pour atteindre ses objectifs ; la tolérance est la variation acceptable autour de celle-ci. Un registre des risques consigne les risques identifiés avec leurs responsables, leurs évaluations et les réponses choisies, et il est revu régulièrement."
+            ]
+          },
+          {
+            "heading": "Politiques et tiers",
+            "body": [
+              "Une politique énonce le quoi et le pourquoi à un haut niveau. Une norme (standard) fixe des exigences précises et obligatoires (par exemple, AES-256 pour les données au repos). Une procédure est le comment, étape par étape. Les lignes directrices sont des recommandations, pas des obligations.",
+              "Les contrats : un contrat-cadre de services (Master Service Agreement, MSA) fixe les conditions générales d'une relation, et un énoncé des travaux (Statement of Work, SOW) définit le travail précis dans ce cadre. Un accord de niveau de service (Service Level Agreement, SLA) fixe les niveaux de service, un accord de confidentialité (Non-Disclosure Agreement, NDA) protège la confidentialité, et un protocole d'entente (Memorandum of Understanding, MOU) est une déclaration d'intention moins formelle."
+            ]
+          },
+          {
+            "heading": "Réglementations, rôles et assurance",
+            "body": [
+              "Le RGPD (GDPR) réglemente les données personnelles des personnes dans l'UE : les violations doivent être signalées à l'autorité de contrôle dans les 72 heures, et les amendes peuvent atteindre 4 % du chiffre d'affaires annuel mondial. PCI DSS protège les données de cartes de paiement ; c'est une norme sectorielle imposée par les contrats avec les réseaux de cartes, pas une loi.",
+              "Le propriétaire des données est responsable des données et les classifie ; le dépositaire des données met en œuvre les protections. En droit de la protection des données, le responsable du traitement décide pourquoi et comment les données personnelles sont traitées, et le sous-traitant les traite pour le compte du responsable du traitement.",
+              "Un rapport SOC 2 de type I vérifie que les contrôles sont bien conçus à un instant donné ; le type II montre qu'ils ont fonctionné efficacement sur une période, généralement de 6 à 12 mois. Une analyse d'impact sur l'activité (Business Impact Analysis, BIA) identifie les fonctions critiques et l'impact de leur perte, en fixant le RTO et le RPO ; c'est le fondement de la planification de la continuité d'activité."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Exemple chiffré : le contrôle vaut-il la peine ?",
+            "code": "Valeur de l'actif (AV)      100 000 $\nFacteur d'exposition (EF)   25 %\nSLE = AV x EF               25 000 $\nARO                         0,5   (une fois tous les deux ans)\nALE = SLE x ARO             12 500 $ par an\n\nLe contrôle coûte 4 000 $/an et ramène l'ARO à 0,1 :\nNouvelle ALE = 25 000 x 0,1 2 500 $\nValeur = 12 500 - 2 500 - 4 000 = 6 000 $ économisés par an",
+            "explanation": "Un contrôle est justifié quand la réduction de l'ALE dépasse son coût annuel."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "SLE",
+            "AV × EF"
+          ],
+          [
+            "ALE",
+            "SLE × ARO"
+          ],
+          [
+            "Réponses au risque",
+            "Accepter, éviter, transférer, atténuer"
+          ],
+          [
+            "Cyberassurance",
+            "Transférer"
+          ],
+          [
+            "Appétence / tolérance au risque",
+            "Combien de risque / variation acceptable"
+          ],
+          [
+            "Politique / norme / procédure",
+            "Quoi et pourquoi / exigences obligatoires / comment"
+          ],
+          [
+            "MSA / SOW / SLA",
+            "Conditions générales / travail précis / niveaux de service"
+          ],
+          [
+            "RGPD (GDPR)",
+            "Données personnelles dans l'UE ; notification sous 72 h ; jusqu'à 4 % du chiffre d'affaires"
+          ],
+          [
+            "PCI DSS",
+            "Données de cartes ; norme sectorielle, pas une loi"
+          ],
+          [
+            "Propriétaire / dépositaire",
+            "Responsable, classifie / met en œuvre les contrôles"
+          ],
+          [
+            "SOC 2 type I / II",
+            "Conception à un instant / fonctionnement dans le temps"
+          ],
+          [
+            "BIA",
+            "Fonctions critiques, impact, RTO/RPO"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST Risk Management Framework (RMF)",
+            "url": "https://csrc.nist.gov/projects/risk-management"
+          },
+          {
+            "title": "CIS Critical Security Controls",
+            "url": "https://www.cisecurity.org/controls"
+          },
+          {
+            "title": "NIST Privacy Framework",
+            "url": "https://www.nist.gov/privacy-framework"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "La gouvernance, le risque et la conformité transforment la sécurité d'un passe-temps technique en fonction d'entreprise : décider quels risques comptent, écrire les règles, respecter les obligations légales et le prouver aux auditeurs.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Le risque quantitatif",
+            "caption": "La perte unitaire attendue (Single Loss Expectancy, SLE) est le coût d'une seule occurrence : SLE = valeur de l'actif × facteur d'exposition, où le facteur d'exposition est la fraction de l'actif perdue. Un actif d'une valeur de 100 000 $ avec un facteur d'exposition de 25 % a une SLE de 25 000 $.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "SLE",
+                "ALE"
+              ],
+              "items": [
+                {
+                  "term": "SLE",
+                  "def": "AV × EF"
+                },
+                {
+                  "term": "ALE",
+                  "def": "SLE × ARO"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Gérer le risque",
+            "caption": "Il existe quatre réponses : accepter (vivre avec), éviter (arrêter l'activité risquée), transférer (déplacer l'impact financier, par exemple avec une cyberassurance) et atténuer (réduire la probabilité ou l'impact avec des contrôles).",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Réponses au risque",
+                "Cyberassurance",
+                "Appétence / tolérance au risque"
+              ],
+              "items": [
+                {
+                  "term": "Réponses au risque",
+                  "def": "Accepter, éviter, transférer, atténuer"
+                },
+                {
+                  "term": "Cyberassurance",
+                  "def": "Transférer"
+                },
+                {
+                  "term": "Appétence / tolérance au risque",
+                  "def": "Combien de risque / variation acceptable"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Politiques et tiers",
+            "caption": "Une politique énonce le quoi et le pourquoi à un haut niveau. Une norme (standard) fixe des exigences précises et obligatoires (par exemple, AES-256 pour les données au repos). Une procédure est le comment, étape par étape. Les lignes directrices sont des recommandations, pas des obligations.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Politique / norme / procédure",
+                "MSA / SOW / SLA"
+              ],
+              "items": [
+                {
+                  "term": "Politique / norme / procédure",
+                  "def": "Quoi et pourquoi / exigences obligatoires / comment"
+                },
+                {
+                  "term": "MSA / SOW / SLA",
+                  "def": "Conditions générales / travail précis / niveaux de service"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Réglementations, rôles et assurance",
+            "caption": "Le RGPD (GDPR) réglemente les données personnelles des personnes dans l'UE : les violations doivent être signalées à l'autorité de contrôle dans les 72 heures, et les amendes peuvent atteindre 4 % du chiffre d'affaires annuel mondial. PCI DSS protège les données de cartes de paiement ; c'est une norme sectorielle imposée par les contrats avec les réseaux de cartes, pas une loi.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "RGPD (GDPR)",
+                "PCI DSS",
+                "Propriétaire / dépositaire"
+              ],
+              "items": [
+                {
+                  "term": "RGPD (GDPR)",
+                  "def": "Données personnelles dans l'UE ; notification sous 72 h ; jusqu'à 4 % du chiffre d'affaires"
+                },
+                {
+                  "term": "PCI DSS",
+                  "def": "Données de cartes ; norme sectorielle, pas une loi"
+                },
+                {
+                  "term": "Propriétaire / dépositaire",
+                  "def": "Responsable, classifie / met en œuvre les contrôles"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sec-ai-apps": {
+        "overview": [
+          "Les applications sont l'endroit où les attaquants rencontrent directement vos données, et les fonctions d'IA ajoutent une nouvelle catégorie d'entrées capable de vous répondre. Les bases du code sécurisé arrêtent encore la plupart des attaques, tandis que les systèmes d'IA exigent quelques habitudes nouvelles qui leur sont propres.",
+          "Cette leçon couvre l'injection et d'autres failles web classiques, la sécurité mémoire, la validation des entrées, la signature de code, SAST et DAST, les SBOM, et les menaces liées à l'IA : injection de prompt, empoisonnement des données, autonomie excessive et hypertrucages (deepfakes)."
+        ],
+        "learn": [
+          {
+            "heading": "Attaques classiques contre les applications",
+            "body": [
+              "L'injection SQL insère du SQL par l'entrée de l'utilisateur pour que la base de données l'exécute. Corrigez-la avec des requêtes paramétrées, qui envoient les valeurs séparément du SQL, plus des comptes de base de données au moindre privilège pour limiter les dégâts si quelque chose passe malgré tout.",
+              "Le cross-site scripting (XSS) injecte un script qui s'exécute dans le navigateur des autres utilisateurs. Corrigez-le en encodant la sortie selon le contexte où elle apparaît, et ajoutez une Content Security Policy (CSP). La falsification de requête intersite (cross-site request forgery, CSRF) pousse le navigateur d'un utilisateur connecté à envoyer une requête non souhaitée ; les jetons anti-CSRF et les cookies SameSite l'arrêtent.",
+              "Un dépassement de tampon (buffer overflow) écrit au-delà des limites d'un tampon mémoire, ce qui peut permettre à un attaquant d'exécuter du code. Les langages à gestion mémoire sûre l'empêchent, et ASLR et DEP rendent l'exploitation beaucoup plus difficile."
+            ]
+          },
+          {
+            "heading": "Développer en sécurité",
+            "body": [
+              "La validation des entrées vérifie que l'entrée correspond au type, à la longueur et au format attendus, et elle doit avoir lieu côté serveur ; les contrôles côté client servent à l'expérience utilisateur et se contournent trivialement.",
+              "La signature de code prouve que le logiciel vient bien de l'éditeur et n'a pas été modifié en transit, protégeant les utilisateurs et la chaîne d'approvisionnement. SAST analyse le code source de façon statique ; DAST teste l'application en fonctionnement depuis l'extérieur. Utilisez les deux dans la CI/CD, car chacun trouve des choses que l'autre ne peut pas trouver.",
+              "Un SBOM (Software Bill of Materials, nomenclature logicielle) est un inventaire de chaque composant de votre logiciel. Quand une vulnérabilité de bibliothèque est annoncée, il vous permet de trouver les systèmes touchés en quelques minutes au lieu de quelques semaines."
+            ]
+          },
+          {
+            "heading": "Menaces liées à l'IA",
+            "body": [
+              "L'injection de prompt (prompt injection) est une entrée qui écrase les instructions d'un modèle de langage (OWASP LLM01). L'injection directe vient de l'utilisateur ; l'injection indirecte cache des instructions dans des documents, des e-mails ou des pages web que le modèle lit. Traitez la sortie du modèle comme non fiable et gardez les actions sensibles hors du contrôle du modèle.",
+              "L'empoisonnement des données (data poisoning) corrompt les données d'entraînement pour manipuler le comportement d'un modèle : contrôlez donc la provenance et l'intégrité des données d'entraînement. L'autonomie excessive (excessive agency) est le risque qu'un agent doté d'outils étendus mène des actions nuisibles quand il est manipulé : limitez ses outils et ses autorisations, et exigez une approbation humaine pour les actions à fort impact.",
+              "Les attaquants utilisent aussi l'IA : voix et vidéos hypertruquées, et du phishing convaincant à grande échelle. Vérifiez les demandes inhabituelles hors bande, et formez le personnel à s'attendre à des médias synthétiques."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Injection SQL et sa correction",
+            "code": "# Vulnérable : l'entrée devient une partie du SQL\nquery = f\"SELECT * FROM users WHERE name = '{name}'\"\n#   name = \"x' OR '1'='1\"  ->  renvoie tous les utilisateurs\n\n# Corrigé : requête paramétrée, valeur envoyée séparément\ncursor.execute(\"SELECT * FROM users WHERE name = %s\", (name,))",
+            "explanation": "Avec des paramètres, la base de données traite toute l'entrée comme une valeur, jamais comme du SQL."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Injection SQL",
+            "Requêtes paramétrées + base de données au moindre privilège"
+          ],
+          [
+            "XSS",
+            "Encodage de la sortie + CSP"
+          ],
+          [
+            "CSRF",
+            "Jetons anti-CSRF + cookies SameSite"
+          ],
+          [
+            "Dépassement de tampon",
+            "Langages à gestion mémoire sûre, ASLR, DEP"
+          ],
+          [
+            "Validation des entrées",
+            "Côté serveur : type, longueur, format"
+          ],
+          [
+            "Signature de code",
+            "Identité de l'éditeur + intégrité"
+          ],
+          [
+            "SAST / DAST",
+            "Code source / application en fonctionnement"
+          ],
+          [
+            "SBOM",
+            "Inventaire des composants pour réagir vite aux CVE"
+          ],
+          [
+            "Injection de prompt",
+            "OWASP LLM01 ; indirecte via les documents"
+          ],
+          [
+            "Empoisonnement des données",
+            "Données d'entraînement corrompues"
+          ],
+          [
+            "Autonomie excessive",
+            "Limiter les outils ; approbation humaine"
+          ],
+          [
+            "Hypertrucages (deepfakes)",
+            "Vérifier hors bande"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "OWASP Top Ten",
+            "url": "https://owasp.org/projects/top-ten"
+          },
+          {
+            "title": "OWASP Top 10 for Large Language Model Applications",
+            "url": "https://owasp.org/projects/top-10-for-large-language-model-applications"
+          },
+          {
+            "title": "NIST AI Risk Management Framework (AI RMF)",
+            "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Les applications sont l'endroit où les attaquants rencontrent directement vos données, et les fonctions d'IA ajoutent une nouvelle catégorie d'entrées capable de vous répondre. Les bases du code sécurisé arrêtent encore la plupart des attaques, tandis que les systèmes d'IA exigent quelques habitudes nouvelles qui leur sont propres.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Attaques classiques contre les applications",
+            "caption": "L'injection SQL insère du SQL par l'entrée de l'utilisateur pour que la base de données l'exécute. Corrigez-la avec des requêtes paramétrées, qui envoient les valeurs séparément du SQL, plus des comptes de base de données au moindre privilège pour limiter les dégâts si quelque chose passe malgré tout.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Injection SQL",
+                "XSS",
+                "CSRF"
+              ],
+              "items": [
+                {
+                  "term": "Injection SQL",
+                  "def": "Requêtes paramétrées + base de données au moindre privilège"
+                },
+                {
+                  "term": "XSS",
+                  "def": "Encodage de la sortie + CSP"
+                },
+                {
+                  "term": "CSRF",
+                  "def": "Jetons anti-CSRF + cookies SameSite"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Développer en sécurité",
+            "caption": "La validation des entrées vérifie que l'entrée correspond au type, à la longueur et au format attendus, et elle doit avoir lieu côté serveur ; les contrôles côté client servent à l'expérience utilisateur et se contournent trivialement.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Validation des entrées",
+                "Signature de code",
+                "SAST / DAST"
+              ],
+              "items": [
+                {
+                  "term": "Validation des entrées",
+                  "def": "Côté serveur : type, longueur, format"
+                },
+                {
+                  "term": "Signature de code",
+                  "def": "Identité de l'éditeur + intégrité"
+                },
+                {
+                  "term": "SAST / DAST",
+                  "def": "Code source / application en fonctionnement"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Menaces liées à l'IA",
+            "caption": "L'injection de prompt (prompt injection) est une entrée qui écrase les instructions d'un modèle de langage (OWASP LLM01). L'injection directe vient de l'utilisateur ; l'injection indirecte cache des instructions dans des documents, des e-mails ou des pages web que le modèle lit. Traitez la sortie du modèle comme non fiable et gardez les actions sensibles hors du contrôle du modèle.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Injection de prompt",
+                "Empoisonnement des données",
+                "Autonomie excessive"
+              ],
+              "items": [
+                {
+                  "term": "Injection de prompt",
+                  "def": "OWASP LLM01 ; indirecte via les documents"
+                },
+                {
+                  "term": "Empoisonnement des données",
+                  "def": "Données d'entraînement corrompues"
+                },
+                {
+                  "term": "Autonomie excessive",
+                  "def": "Limiter les outils ; approbation humaine"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-mindset": {
+        "overview": [
+          "Le CISSP n'est pas un examen technique déguisé en examen de management ; il vous demande réellement de penser comme un responsable de la sécurité qui conseille l'entreprise. Beaucoup de candidats aux solides compétences techniques échouent parce qu'ils choisissent la réponse d'un ingénieur, pas celle d'un conseiller en risques.",
+          "Cette leçon couvre les priorités derrière les réponses du CISSP, la responsabilité ultime, le devoir de prudence et la diligence raisonnable, le Code d'éthique de l'ISC2, les mesures de sécurité justifiées par leur coût, la défense en profondeur, ainsi que le format de l'examen et les exigences d'expérience."
+        ],
+        "learn": [
+          {
+            "heading": "Les priorités derrière chaque réponse",
+            "body": [
+              "La sécurité des personnes passe en premier, toujours. La protection de la vie prime sur les données, les systèmes et l'argent dans tous les scénarios, et c'est pourquoi les sorties de secours s'ouvrent en cas de panne.",
+              "La direction générale porte en dernier ressort la responsabilité ultime (accountability) de la sécurité. La responsabilité d'exécution peut être déléguée aux équipes de sécurité ; la responsabilité ultime, non. Les réponses du CISSP privilégient le point de vue d'un conseiller en risques auprès de l'entreprise, pas celui d'un technicien : choisissez l'option qui aligne la sécurité sur les objectifs de l'entreprise.",
+              "Avant de choisir la moindre mesure, comprenez le risque et les exigences de l'entreprise : évaluez, puis traitez. La technologie est rarement la première réponse. Dans la plupart des scénarios, la meilleure « première étape » consiste à recueillir les faits ou à consulter les politiques et les parties prenantes, pas à prendre une mesure drastique et unilatérale."
+            ]
+          },
+          {
+            "heading": "Devoir de prudence, éthique et coût",
+            "body": [
+              "Le devoir de prudence (due care) consiste à faire ce qu'il faut, à agir comme une personne prudente le ferait ; la diligence raisonnable (due diligence) consiste à vérifier que c'est bien fait. Manquer au devoir de prudence, c'est de la négligence.",
+              "Le Code d'éthique de l'ISC2 compte quatre canons, appliqués dans l'ordre en cas de conflit : protéger la société, le bien commun, la confiance publique nécessaire et l'infrastructure ; agir honorablement, honnêtement, justement, de façon responsable et légale ; fournir un service diligent et compétent à ses mandants ; faire progresser et protéger la profession.",
+              "Une mesure de sécurité ne devrait jamais coûter plus que la valeur de l'actif qu'elle protège. Plus précisément, son coût annuel devrait être inférieur à la réduction de la perte annuelle attendue (annualised loss expectancy, ALE) qu'elle apporte. La défense en profondeur superpose des mesures administratives, techniques et physiques pour qu'aucune défaillance unique ne soit fatale."
+            ]
+          },
+          {
+            "heading": "L'examen et la certification",
+            "body": [
+              "L'examen CISSP en anglais utilise le test adaptatif informatisé (computerised adaptive testing, CAT) : de 100 à 150 questions en 3 heures, avec un seuil de réussite de 700 sur 1 000. La certification complète exige 5 ans d'expérience rémunérée dans au moins 2 des 8 domaines ; un diplôme pertinent ou une certification approuvée peut en dispenser 1 an. Si vous réussissez sans l'expérience, vous devenez Associate of ISC2 le temps de l'acquérir."
+            ]
+          },
+          {
+            "heading": "Penser en risques, pas en outils",
+            "body": [
+              "Quand deux réponses semblent toutes deux techniquement correctes, l'examen attend celle qui réduit le plus le risque au moindre coût et qui suit le processus établi. Une correction techniquement élégante qui saute l'évaluation des risques, ignore les politiques ou agit sans l'autorisation du propriétaire est habituellement le distracteur. Demandez-vous : que choisirait un manager prudent, responsable des personnes, des obligations légales et de l'entreprise — et non ce vers quoi un ingénieur se tournerait en premier ?",
+              "Le même instinct répond aux questions « que faire en premier ». La première étape consiste presque toujours à recueillir les faits, à vérifier ce qui s'est passé et à consulter les politiques et les parties prenantes — pas à reconfigurer un système, à aviser un régulateur ou à sanctionner quelqu'un sur un soupçon. Agir avant de comprendre transforme un incident gérable en un second incident, et l'examen le sanctionne systématiquement.",
+              "La certification elle-même récompense cette même vision à long terme. Elle doit être maintenue par de la formation professionnelle continue — 120 crédits CPE par cycle de trois ans — plus des frais annuels de maintien, et chaque titulaire du CISSP atteste du Code d'éthique comme condition de détention de la certification. Considérez l'examen comme le début de l'obligation professionnelle, pas comme sa fin."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Choisir la réponse CISSP",
+            "code": "Scénario : une alarme incendie retentit pendant que vous êtes\nen train d'imager un serveur compromis pour les preuves.\n\nA. Terminer l'image, puis partir     (protège les preuves)\nB. Éteindre le serveur et partir     (protège les données)\nC. Partir immédiatement              (protège les personnes)  <- réponse\nD. Appeler le RSSI pour décider      (reporte la décision)",
+            "explanation": "La protection de la vie prime sur les preuves, les données et les systèmes, à chaque fois. Quand plusieurs options sont techniquement sensées, choisissez celle qu'un manager responsable des personnes et de l'entreprise choisirait."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Première priorité",
+            "La sécurité des personnes"
+          ],
+          [
+            "Responsabilité ultime",
+            "La direction générale ; ne se délègue pas"
+          ],
+          [
+            "Point de vue",
+            "Conseiller en risques auprès de l'entreprise"
+          ],
+          [
+            "Avant toute mesure",
+            "Comprendre le risque et les exigences"
+          ],
+          [
+            "Meilleure première étape",
+            "Recueillir les faits, consulter politiques et parties prenantes"
+          ],
+          [
+            "Devoir de prudence / diligence",
+            "Faire ce qu'il faut / vérifier que c'est fait"
+          ],
+          [
+            "Canons éthiques (ordre)",
+            "Société ; honorablement ; mandants ; profession"
+          ],
+          [
+            "Coût d'une mesure",
+            "Inférieur à la réduction de l'ALE"
+          ],
+          [
+            "Défense en profondeur",
+            "Couches administratives, techniques, physiques"
+          ],
+          [
+            "Examen",
+            "CAT, 100 à 150 questions, 3 h, 700/1 000"
+          ],
+          [
+            "Expérience",
+            "5 ans dans au moins 2 domaines (dispense de 1 an possible)"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "Certification CISSP",
+            "url": "https://www.isc2.org/certifications/cissp"
+          },
+          {
+            "title": "Code d'éthique de l'ISC2",
+            "url": "https://www.isc2.org/ethics"
+          },
+          {
+            "title": "NIST Cybersecurity Framework",
+            "url": "https://www.nist.gov/cyberframework"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Le CISSP n'est pas un examen technique déguisé en examen de management ; il vous demande réellement de penser comme un responsable de la sécurité qui conseille l'entreprise. Beaucoup de candidats aux solides compétences techniques échouent parce qu'ils choisissent la réponse d'un ingénieur, pas celle d'un conseiller en risques.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Les priorités derrière chaque réponse",
+            "caption": "La sécurité des personnes passe en premier, toujours. La protection de la vie prime sur les données, les systèmes et l'argent dans tous les scénarios, et c'est pourquoi les sorties de secours s'ouvrent en cas de panne.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Première priorité",
+                "Responsabilité ultime",
+                "Point de vue"
+              ],
+              "items": [
+                {
+                  "term": "Première priorité",
+                  "def": "La sécurité des personnes"
+                },
+                {
+                  "term": "Responsabilité ultime",
+                  "def": "La direction générale ; ne se délègue pas"
+                },
+                {
+                  "term": "Point de vue",
+                  "def": "Conseiller en risques auprès de l'entreprise"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Devoir de prudence, éthique et coût",
+            "caption": "Le devoir de prudence (due care) consiste à faire ce qu'il faut, à agir comme une personne prudente le ferait ; la diligence raisonnable (due diligence) consiste à vérifier que c'est bien fait. Manquer au devoir de prudence, c'est de la négligence.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Devoir de prudence / diligence",
+                "Canons éthiques (ordre)",
+                "Coût d'une mesure"
+              ],
+              "items": [
+                {
+                  "term": "Devoir de prudence / diligence",
+                  "def": "Faire ce qu'il faut / vérifier que c'est fait"
+                },
+                {
+                  "term": "Canons éthiques (ordre)",
+                  "def": "Société ; honorablement ; mandants ; profession"
+                },
+                {
+                  "term": "Coût d'une mesure",
+                  "def": "Inférieur à la réduction de l'ALE"
+                }
+              ]
+            }
+          },
+          {
+            "title": "L'examen et la certification",
+            "caption": "L'examen CISSP en anglais utilise le test adaptatif informatisé (computerised adaptive testing, CAT) : de 100 à 150 questions en 3 heures, avec un seuil de réussite de 700 sur 1 000. La certification complète exige 5 ans d'expérience rémunérée dans au moins 2 des 8 domaines ; un diplôme pertinent ou une certification approuvée peut en dispenser 1 an. Si vous réussissez sans l'expérience, vous devenez Associate of ISC2 le temps de l'acquérir.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Examen",
+                "Expérience"
+              ],
+              "items": [
+                {
+                  "term": "Examen",
+                  "def": "CAT, 100 à 150 questions, 3 h, 700/1 000"
+                },
+                {
+                  "term": "Expérience",
+                  "def": "5 ans dans au moins 2 domaines (dispense de 1 an possible)"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Penser en risques, pas en outils",
+            "caption": "Quand deux réponses semblent toutes deux techniquement correctes, l'examen attend celle qui réduit le plus le risque au moindre coût et qui suit le processus établi. Une correction techniquement élégante qui saute l'évaluation des risques, ignore les politiques ou agit sans l'autorisation du propriétaire est habituellement le distracteur. Demandez-vous : que choisirait un manager prudent, responsable des personnes, des obligations légales et de l'entreprise — et non ce vers quoi un ingénieur se tournerait en premier ?",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          }
+        ]
+      },
+      "cissp-d1": {
+        "overview": [
+          "Le domaine 1 est le plus important, avec 16 % de l'examen, et il encadre tout le reste : la façon dont les organisations gouvernent la sécurité, analysent et acceptent le risque, respectent leurs obligations légales, poursuivent leur activité malgré les perturbations et gèrent les personnes.",
+          "Cette leçon couvre l'analyse des risques et le cadre de gestion des risques du NIST (Risk Management Framework), le risque résiduel, la continuité d'activité et le MTD, le droit de la propriété intellectuelle, les mesures relatives au personnel, le risque lié à la chaîne d'approvisionnement, l'ISO 27001 et la modélisation des menaces STRIDE."
+        ],
+        "learn": [
+          {
+            "heading": "Risque",
+            "body": [
+              "L'analyse quantitative des risques utilise des valeurs monétaires (SLE, ARO, ALE) ; l'analyse qualitative utilise des appréciations comme élevé, moyen et faible. La plupart des organisations combinent les deux.",
+              "Le cadre de gestion des risques du NIST (SP 800-37) compte sept étapes. L'autorisation est la décision de la direction d'accepter le risque résiduel, le risque qui subsiste après l'application des mesures. Une personne ayant l'autorité nécessaire doit l'accepter explicitement.",
+              {
+                "stack": {
+                  "title": "Cadre de gestion des risques du NIST (SP 800-37)",
+                  "items": [
+                    {
+                      "badge": "1",
+                      "name": "Préparer (Prepare)",
+                      "does": "Définir le contexte, les rôles et la stratégie de risque avant tout travail sur le système."
+                    },
+                    {
+                      "badge": "2",
+                      "name": "Catégoriser (Categorize)",
+                      "does": "Évaluer le système selon l'impact d'une perte de confidentialité, d'intégrité ou de disponibilité."
+                    },
+                    {
+                      "badge": "3",
+                      "name": "Sélectionner (Select)",
+                      "does": "Choisir une base de mesures de sécurité et l'adapter."
+                    },
+                    {
+                      "badge": "4",
+                      "name": "Mettre en œuvre (Implement)",
+                      "does": "Déployer les mesures et les documenter."
+                    },
+                    {
+                      "badge": "5",
+                      "name": "Évaluer (Assess)",
+                      "does": "Tester que les mesures fonctionnent comme prévu."
+                    },
+                    {
+                      "badge": "6",
+                      "name": "Autoriser (Authorize)",
+                      "does": "Un haut responsable accepte explicitement le risque résiduel."
+                    },
+                    {
+                      "badge": "7",
+                      "name": "Surveiller (Monitor)",
+                      "does": "Suivre en continu les mesures et le risque, et réévaluer en cas de changement."
+                    }
+                  ]
+                }
+              },
+              "La modélisation des menaces (threat modelling) révèle les défauts de conception avant leur réalisation. STRIDE, de Microsoft, couvre l'usurpation d'identité (Spoofing), l'altération (Tampering), la répudiation (Repudiation), la divulgation d'informations (Information disclosure), le déni de service (Denial of service) et l'élévation de privilèges (Elevation of privilege)."
+            ]
+          },
+          {
+            "heading": "Continuité",
+            "body": [
+              "Un plan de continuité d'activité (business continuity plan, BCP) maintient les fonctions critiques de l'entreprise pendant une perturbation ; le plan de reprise après sinistre (disaster recovery plan, DRP) est le sous-ensemble axé sur l'informatique qui restaure les systèmes. Le temps d'arrêt maximal tolérable (maximum tolerable downtime, MTD) est la durée la plus longue pendant laquelle une fonction peut être interrompue avant des dommages inacceptables, et le RTO doit être inférieur ou égal au MTD."
+            ]
+          },
+          {
+            "heading": "Droit et propriété intellectuelle",
+            "body": [
+              "Un secret commercial est protégé en le gardant secret au moyen de mesures raisonnables (accords de confidentialité, contrôle d'accès) ; il n'y a aucun enregistrement, et la protection dure aussi longtemps qu'il reste secret. Un brevet d'utilité américain dure généralement 20 ans à compter du dépôt. Le droit d'auteur dure toute la vie de l'auteur plus 70 ans. Les marques peuvent être renouvelées indéfiniment tant qu'elles sont utilisées."
+            ]
+          },
+          {
+            "heading": "Personnes, fournisseurs et normes",
+            "body": [
+              "La séparation des tâches répartit les tâches critiques pour qu'aucune personne ne puisse commettre une fraude seule ; la collusion devient nécessaire. La rotation des postes et les congés obligatoires aident à détecter la fraude. Quand quelqu'un part, les RH et l'informatique agissent ensemble, en révoquant les accès au moment de l'annonce ou avant, et en récupérant les actifs.",
+              "La gestion des risques liés à la chaîne d'approvisionnement évalue et surveille les fournisseurs, y compris leurs propres fournisseurs, au moyen de nomenclatures logicielles (SBOM), d'exigences de sécurité contractuelles et de clauses de droit d'audit. L'ISO/IEC 27001 spécifie les exigences d'un système de management de la sécurité de l'information (SMSI) ; l'ISO/IEC 27002 fournit les lignes directrices relatives aux mesures de sécurité."
+            ]
+          },
+          {
+            "heading": "Traitements du risque et structure de gouvernance",
+            "body": [
+              "Une fois un risque évalué, il reçoit l'un de quatre traitements : l'éviter en supprimant l'activité, le transférer par l'assurance ou l'externalisation, l'atténuer par des mesures de sécurité, ou l'accepter formellement avec un propriétaire et une date de révision. Le transfert ne transfère jamais la responsabilité ultime : si un fournisseur échoue, l'organisation conserve le risque, et c'est pourquoi les contrats, les niveaux de service et les clauses de droit d'audit comptent. L'appétit pour le risque est la quantité de risque que la direction est prête à prendre pour atteindre ses objectifs ; la tolérance au risque est la variation acceptable autour de cet appétit.",
+              "La gouvernance transforme ces décisions en structure. La direction générale approuve les politiques et accepte le risque ; un comité de pilotage de la sécurité aligne la sécurité sur les priorités de l'entreprise dans tous les services ; le RSSI conseille et met en œuvre, mais ne détient pas le risque de l'entreprise. Les politiques énoncent l'intention obligatoire, les normes donnent les précisions, les procédures donnent les étapes et les lignes directrices recommandent. Quand un scénario demande qui décide, la réponse est presque toujours le propriétaire métier, pas l'équipe de sécurité."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Risque quantitatif : la mesure vaut-elle le coup ?",
+            "code": "Valeur de l'actif (AV)            500 000 $\nFacteur d'exposition (EF)         40 %\nSLE = AV x EF                     200 000 $\nARO (une fois tous les 4 ans)     0,25\nALE = SLE x ARO                   50 000 $ par an\n\nCoût de la mesure                 30 000 $ par an\nALE après la mesure               10 000 $ par an\nValeur = 50 000 - 10 000 - 30 000 = 10 000 $ par an  -> justifiée",
+            "explanation": "Une mesure vaut la peine d'être achetée quand la réduction de l'ALE dépasse son coût annuel. Présentez-la à la direction exactement en ces termes."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Quantitatif ou qualitatif",
+            "Argent (ALE) ou élevé/moyen/faible"
+          ],
+          [
+            "Étapes du RMF du NIST",
+            "Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor"
+          ],
+          [
+            "Autoriser",
+            "La direction accepte le risque résiduel"
+          ],
+          [
+            "Risque résiduel",
+            "Ce qui subsiste après les mesures"
+          ],
+          [
+            "BCP ou DRP",
+            "Fonctions de l'entreprise ou restauration informatique"
+          ],
+          [
+            "MTD",
+            "Temps d'arrêt maximal tolérable ; RTO ≤ MTD"
+          ],
+          [
+            "Secret commercial",
+            "Protégé tant qu'il reste secret"
+          ],
+          [
+            "Brevet / droit d'auteur",
+            "20 ans à compter du dépôt / vie + 70"
+          ],
+          [
+            "Séparation des tâches",
+            "La fraude exige une collusion"
+          ],
+          [
+            "ISO 27001 / 27002",
+            "Exigences du SMSI / lignes directrices des mesures"
+          ],
+          [
+            "STRIDE",
+            "Spoofing, Tampering, Repudiation, Info disclosure, DoS, EoP"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-37, Risk Management Framework",
+            "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final"
+          },
+          {
+            "title": "NIST SP 800-30, Guide for Conducting Risk Assessments",
+            "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final"
+          },
+          {
+            "title": "NIST SP 800-39, Managing Information Security Risk",
+            "url": "https://csrc.nist.gov/pubs/sp/800/39/final"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Le domaine 1 est le plus important, avec 16 % de l'examen, et il encadre tout le reste : la façon dont les organisations gouvernent la sécurité, analysent et acceptent le risque, respectent leurs obligations légales, poursuivent leur activité malgré les perturbations et gèrent les personnes.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Risque",
+            "caption": "L'analyse quantitative des risques utilise des valeurs monétaires (SLE, ARO, ALE) ; l'analyse qualitative utilise des appréciations comme élevé, moyen et faible. La plupart des organisations combinent les deux.",
+            "diagram": {
+              "template": "layers",
+              "labels": [
+                "Préparer (Prepare)",
+                "Catégoriser (Categorize)",
+                "Sélectionner (Select)",
+                "Mettre en œuvre (Implement)",
+                "Évaluer (Assess)",
+                "Autoriser (Authorize)",
+                "Surveiller (Monitor)"
+              ]
+            }
+          },
+          {
+            "title": "Continuité",
+            "caption": "Un plan de continuité d'activité (business continuity plan, BCP) maintient les fonctions critiques de l'entreprise pendant une perturbation ; le plan de reprise après sinistre (disaster recovery plan, DRP) est le sous-ensemble axé sur l'informatique qui restaure les systèmes. Le temps d'arrêt maximal tolérable (maximum tolerable downtime, MTD) est la durée la plus longue pendant laquelle une fonction peut être interrompue avant des dommages inacceptables, et le RTO doit être inférieur ou égal au MTD.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "BCP ou DRP",
+                "MTD"
+              ],
+              "items": [
+                {
+                  "term": "BCP ou DRP",
+                  "def": "Fonctions de l'entreprise ou restauration informatique"
+                },
+                {
+                  "term": "MTD",
+                  "def": "Temps d'arrêt maximal tolérable ; RTO ≤ MTD"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Droit et propriété intellectuelle",
+            "caption": "Un secret commercial est protégé en le gardant secret au moyen de mesures raisonnables (accords de confidentialité, contrôle d'accès) ; il n'y a aucun enregistrement, et la protection dure aussi longtemps qu'il reste secret. Un brevet d'utilité américain dure généralement 20 ans à compter du dépôt. Le droit d'auteur dure toute la vie de l'auteur plus 70 ans. Les marques peuvent être renouvelées indéfiniment tant qu'elles sont utilisées.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Secret commercial",
+                "Brevet / droit d'auteur"
+              ],
+              "items": [
+                {
+                  "term": "Secret commercial",
+                  "def": "Protégé tant qu'il reste secret"
+                },
+                {
+                  "term": "Brevet / droit d'auteur",
+                  "def": "20 ans à compter du dépôt / vie + 70"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Personnes, fournisseurs et normes",
+            "caption": "La séparation des tâches répartit les tâches critiques pour qu'aucune personne ne puisse commettre une fraude seule ; la collusion devient nécessaire. La rotation des postes et les congés obligatoires aident à détecter la fraude. Quand quelqu'un part, les RH et l'informatique agissent ensemble, en révoquant les accès au moment de l'annonce ou avant, et en récupérant les actifs.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Séparation des tâches",
+                "ISO 27001 / 27002"
+              ],
+              "items": [
+                {
+                  "term": "Séparation des tâches",
+                  "def": "La fraude exige une collusion"
+                },
+                {
+                  "term": "ISO 27001 / 27002",
+                  "def": "Exigences du SMSI / lignes directrices des mesures"
+                }
+              ]
+            }
+          }
+        ]
       }
     },
     "es": {
@@ -98952,6 +100638,1692 @@
                 {
                   "term": "Cadena de suministro",
                   "def": "SolarWinds 2020, xz Utils 2024"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sec-crypto": {
+        "overview": [
+          "La criptografía sustenta casi todos los demás controles: HTTPS, las VPN, el cifrado de disco, el almacenamiento de contraseñas, la firma de código. No necesitas las matemáticas, pero debes saber qué herramienta hace qué trabajo y qué claves van dónde.",
+          "Esta lección cubre el cifrado simétrico y asimétrico, las firmas digitales, el hash, las sales (salts) y el estiramiento de clave (key stretching), los certificados y la infraestructura de clave pública (PKI), el secreto hacia adelante perfecto (perfect forward secrecy) y la criptografía poscuántica."
+        ],
+        "learn": [
+          {
+            "heading": "Cifrado simétrico y asimétrico",
+            "body": [
+              "El cifrado simétrico usa una sola clave compartida para cifrar y descifrar. Es rápido, y AES (AES-256 en particular) es el estándar; DES y 3DES están obsoletos. La parte difícil es distribuir la clave de forma segura.",
+              "El cifrado asimétrico usa un par de claves: una clave pública que puedes compartir con cualquiera y una clave privada que nunca compartes. RSA y la criptografía de curva elíptica (ECC) son las familias comunes. La criptografía asimétrica es más lenta, así que se usa para el intercambio de claves y las firmas, mientras que los datos en masa se cifran de forma simétrica. TLS hace exactamente eso."
+            ]
+          },
+          {
+            "heading": "Qué clave para qué trabajo",
+            "body": [
+              "Para enviarle a alguien un mensaje confidencial, cífralo con la clave pública del destinatario: solo su clave privada puede descifrarlo.",
+              "Para firmar, usas tu propia clave privada. Cualquiera puede verificar la firma con tu clave pública, lo que demuestra integridad (no fue modificado), autenticación (vino de ti) y no repudio (no puedes negarlo)."
+            ]
+          },
+          {
+            "heading": "Hash y almacenamiento de contraseñas",
+            "body": [
+              "Un hash es una huella unidireccional de los datos. MD5 no es apto para seguridad porque existen colisiones prácticas (dos entradas distintas con el mismo hash); usa SHA-256 o SHA-3.",
+              "Para las contraseñas, añade una sal, datos aleatorios almacenados con cada hash para que las contraseñas idénticas den hashes distintos, lo que derrota las tablas arcoíris (rainbow tables) precalculadas. Añade también estiramiento de clave, que hace cada hash deliberadamente lento con PBKDF2, bcrypt o Argon2, de modo que forzar por fuerza bruta una base de datos robada se vuelve inviable."
+            ]
+          },
+          {
+            "heading": "Certificados y PKI",
+            "body": [
+              "Un certificado digital vincula una clave pública a una identidad, firmado por una autoridad de certificación (Certificate Authority, CA). La confianza fluye por una cadena desde una CA raíz, pasando por CA intermedias, hasta el certificado hoja que presenta un servidor.",
+              "Para obtener un certificado generas un par de claves y envías a la CA una solicitud de firma de certificado (certificate signing request, CSR) con tu clave pública y los datos del sujeto; la clave privada nunca sale de ti. La revocación se comprueba rápidamente con OCSP, a menudo mediante OCSP stapling, donde el servidor adjunta una respuesta reciente; las CRL son el método antiguo basado en listas."
+            ]
+          },
+          {
+            "heading": "Secreto hacia adelante y el futuro cuántico",
+            "body": [
+              "El secreto hacia adelante perfecto (perfect forward secrecy, PFS) usa claves de sesión efímeras (intercambio de claves DHE o ECDHE), de modo que una clave privada de largo plazo de un servidor robada después no puede descifrar sesiones pasadas grabadas. TLS 1.3 lo hace obligatorio.",
+              "La criptografía poscuántica son algoritmos diseñados para resistir ataques de futuras computadoras cuánticas. El NIST estandarizó ML-KEM (FIPS 203) para el establecimiento de claves y ML-DSA (FIPS 204) para firmas en 2024."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Hashear un archivo y generar una clave y una CSR (OpenSSL)",
+            "code": "sha256sum installer.iso                          # compáralo con el hash publicado por el proveedor\n\nopenssl req -new -newkey rsa:3072 -nodes \\\n  -keyout server.key -out server.csr \\\n  -subj \"/CN=www.example.com\"\n# envía server.csr a la CA; server.key nunca sale de esta máquina",
+            "explanation": "La CSR lleva solo la clave pública y el sujeto; la CA devuelve un certificado firmado para ella."
+          },
+          {
+            "title": "Inspeccionar una cadena de certificados en vivo",
+            "code": "openssl s_client -connect example.com:443 -servername example.com -showcerts </dev/null",
+            "explanation": "Muestra los certificados hoja e intermedios que envía el servidor y si la cadena se verifica."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Simétrico",
+            "Una clave compartida; rápido; AES-256"
+          ],
+          [
+            "Asimétrico",
+            "Par pública/privada; RSA, ECC"
+          ],
+          [
+            "Mensaje confidencial",
+            "Cifrar con la clave pública del destinatario"
+          ],
+          [
+            "Firma digital",
+            "Firmar con tu clave privada"
+          ],
+          [
+            "MD5",
+            "Colisiones: no para seguridad"
+          ],
+          [
+            "Sal",
+            "Única por contraseña; derrota las tablas arcoíris"
+          ],
+          [
+            "Estiramiento de clave",
+            "PBKDF2, bcrypt, Argon2"
+          ],
+          [
+            "CA / CSR",
+            "Emite certificados / solicitud con tu clave pública"
+          ],
+          [
+            "OCSP (stapling)",
+            "Comprobación rápida de revocación (CRL es más antiguo)"
+          ],
+          [
+            "PFS",
+            "DHE/ECDHE efímeros; obligatorio en TLS 1.3"
+          ],
+          [
+            "PQC",
+            "ML-KEM (FIPS 203), ML-DSA (FIPS 204)"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+            "url": "https://www.rfc-editor.org/info/rfc8446/"
+          },
+          {
+            "title": "NIST — Estándares y guías criptográficas",
+            "url": "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines"
+          },
+          {
+            "title": "Cómo funciona — Let's Encrypt",
+            "url": "https://letsencrypt.org/how-it-works/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "La criptografía sustenta casi todos los demás controles: HTTPS, las VPN, el cifrado de disco, el almacenamiento de contraseñas, la firma de código. No necesitas las matemáticas, pero debes saber qué herramienta hace qué trabajo y qué claves van dónde.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Cifrado simétrico y asimétrico",
+            "caption": "El cifrado simétrico usa una sola clave compartida para cifrar y descifrar. Es rápido, y AES (AES-256 en particular) es el estándar; DES y 3DES están obsoletos. La parte difícil es distribuir la clave de forma segura.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Simétrico",
+                "Asimétrico"
+              ],
+              "items": [
+                {
+                  "term": "Simétrico",
+                  "def": "Una clave compartida; rápido; AES-256"
+                },
+                {
+                  "term": "Asimétrico",
+                  "def": "Par pública/privada; RSA, ECC"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Qué clave para qué trabajo",
+            "caption": "Para enviarle a alguien un mensaje confidencial, cífralo con la clave pública del destinatario: solo su clave privada puede descifrarlo.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Mensaje confidencial"
+              ],
+              "items": [
+                {
+                  "term": "Mensaje confidencial",
+                  "def": "Cifrar con la clave pública del destinatario"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Hash y almacenamiento de contraseñas",
+            "caption": "Un hash es una huella unidireccional de los datos. MD5 no es apto para seguridad porque existen colisiones prácticas (dos entradas distintas con el mismo hash); usa SHA-256 o SHA-3.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "MD5",
+                "Sal",
+                "Estiramiento de clave"
+              ],
+              "items": [
+                {
+                  "term": "MD5",
+                  "def": "Colisiones: no para seguridad"
+                },
+                {
+                  "term": "Sal",
+                  "def": "Única por contraseña; derrota las tablas arcoíris"
+                },
+                {
+                  "term": "Estiramiento de clave",
+                  "def": "PBKDF2, bcrypt, Argon2"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Certificados y PKI",
+            "caption": "Un certificado digital vincula una clave pública a una identidad, firmado por una autoridad de certificación (Certificate Authority, CA). La confianza fluye por una cadena desde una CA raíz, pasando por CA intermedias, hasta el certificado hoja que presenta un servidor.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Firma digital",
+                "CA / CSR",
+                "OCSP (stapling)"
+              ],
+              "items": [
+                {
+                  "term": "Firma digital",
+                  "def": "Firmar con tu clave privada"
+                },
+                {
+                  "term": "CA / CSR",
+                  "def": "Emite certificados / solicitud con tu clave pública"
+                },
+                {
+                  "term": "OCSP (stapling)",
+                  "def": "Comprobación rápida de revocación (CRL es más antiguo)"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sec-iam": {
+        "overview": [
+          "La identidad es el nuevo perímetro. La mayoría de las brechas implican credenciales robadas o mal usadas, así que una autenticación fuerte, modelos de autorización sensatos y ciclos de vida de cuentas disciplinados están entre los controles de mayor valor que puedes implementar.",
+          "Esta lección cubre los factores de la autenticación multifactor (MFA) y los autenticadores resistentes al phishing, el inicio de sesión único (single sign-on, SSO) y la federación (SAML, OAuth, OpenID Connect), los cuatro modelos de control de acceso, la gestión de acceso privilegiado y el ciclo de vida de las cuentas."
+        ],
+        "learn": [
+          {
+            "heading": "Autenticación multifactor",
+            "body": [
+              "Los factores son categorías: algo que sabes (contraseña, PIN), algo que tienes (celular, llave de hardware), algo que eres (huella dactilar, rostro), más algún lugar donde estás (ubicación) como atributo. La MFA necesita factores de categorías distintas, así que dos contraseñas siguen siendo un solo factor.",
+              "No toda MFA es igual. Los códigos SMS pueden interceptarse mediante intercambio de SIM (SIM swapping), y las notificaciones push pueden bombardearse hasta la fatiga. FIDO2 y las passkeys, con autenticadores de hardware o de plataforma, resisten mejor el phishing porque la credencial está vinculada al dominio del sitio real y nunca se teclea."
+            ]
+          },
+          {
+            "heading": "SSO y federación",
+            "body": [
+              "El inicio de sesión único permite que una sola autenticación dé acceso a muchas aplicaciones, reduciendo la fatiga de contraseñas. También concentra el riesgo, así que el proveedor de identidad (identity provider, IdP) necesita la protección más fuerte que tengas.",
+              "SAML es un estándar basado en XML para SSO web federado: el IdP emite aserciones firmadas en las que confía un proveedor de servicios. OAuth 2.0 es para autorización delegada, permitiendo que una aplicación actúe en tu nombre con un alcance limitado, sin tu contraseña. OpenID Connect añade autenticación sobre OAuth con un token de identidad (ID token), que es lo que usa «Iniciar sesión con Google»."
+            ]
+          },
+          {
+            "heading": "Modelos de control de acceso",
+            "body": [
+              "El control de acceso obligatorio (Mandatory Access Control, MAC) usa etiquetas y autorizaciones fijadas por el sistema, y los usuarios no pueden cambiar los permisos; se usa en sistemas militares y gubernamentales. El control de acceso discrecional (Discretionary Access Control, DAC) deja que el propietario de los datos fije los permisos, como en los recursos compartidos de archivos NTFS.",
+              "El control de acceso basado en roles (Role-Based Access Control, RBAC) concede permisos por función laboral: asigna permisos a roles y usuarios a roles. El control de acceso basado en atributos (Attribute-Based Access Control, ABAC) evalúa atributos como departamento, hora del día, dispositivo y sensibilidad de los datos, y es el más granular; las políticas IAM en la nube son en gran parte ABAC."
+            ]
+          },
+          {
+            "heading": "Privilegios y ciclo de vida de las cuentas",
+            "body": [
+              "El privilegio mínimo significa dar solo el acceso necesario para hacer el trabajo. Combínalo con revisiones de acceso regulares para detectar la acumulación de privilegios (privilege creep), la acumulación lenta de derechos a medida que las personas cambian de rol.",
+              "La gestión de acceso privilegiado (privileged access management, PAM) guarda las credenciales de administrador en una bóveda, proporciona elevación justo a tiempo en lugar de privilegio permanente y graba las sesiones privilegiadas.",
+              "El aprovisionamiento crea las cuentas al contratar; el desaprovisionamiento retira el acceso al salir. Las cuentas huérfanas que dejan quienes se van son uno de los hallazgos de auditoría más comunes."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Flujo de código de autorización OAuth con PKCE",
+            "code": "1. La aplicación crea code_verifier (aleatorio) y code_challenge = SHA256(verifier)\n2. Navegador -> IdP /authorize?response_type=code&code_challenge=...\n3. El usuario inicia sesión (MFA) -> el IdP redirige con ?code=abc123\n4. Aplicación -> IdP /token  { code=abc123, code_verifier=... }\n5. El IdP comprueba SHA256(verifier) == challenge -> devuelve token de acceso y de identidad",
+            "explanation": "PKCE demuestra que quien canjea el código es el mismo cliente que inició el flujo, así que un código interceptado no sirve. RFC 9700 recomienda este flujo para todo cliente."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Factores",
+            "Sabes, tienes, eres (+ algún lugar donde estás)"
+          ],
+          [
+            "Dos contraseñas",
+            "Sigue siendo un solo factor"
+          ],
+          [
+            "MFA resistente al phishing",
+            "FIDO2 / passkeys"
+          ],
+          [
+            "Códigos SMS",
+            "Vulnerables al intercambio de SIM"
+          ],
+          [
+            "SAML",
+            "SSO web federado en XML (aserciones IdP → SP)"
+          ],
+          [
+            "OAuth 2.0",
+            "Autorización delegada"
+          ],
+          [
+            "OpenID Connect",
+            "Autenticación (token de identidad) sobre OAuth"
+          ],
+          [
+            "MAC / DAC",
+            "Etiquetas y autorizaciones / decide el propietario"
+          ],
+          [
+            "RBAC / ABAC",
+            "Rol laboral / atributos (el más granular)"
+          ],
+          [
+            "PAM",
+            "Bóveda, justo a tiempo, grabación de sesiones"
+          ],
+          [
+            "Desaprovisionamiento",
+            "Retirar el acceso al salir; sin huérfanas"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-63B: Digital Identity Guidelines — Authentication and Lifecycle Management",
+            "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+          },
+          {
+            "title": "Hoja de resumen de OWASP sobre autenticación",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+          },
+          {
+            "title": "Descripción general de los métodos de autenticación de Microsoft Entra",
+            "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/overview-authentication"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "La identidad es el nuevo perímetro. La mayoría de las brechas implican credenciales robadas o mal usadas, así que una autenticación fuerte, modelos de autorización sensatos y ciclos de vida de cuentas disciplinados están entre los controles de mayor valor que puedes implementar.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Autenticación multifactor",
+            "caption": "Los factores son categorías: algo que sabes (contraseña, PIN), algo que tienes (celular, llave de hardware), algo que eres (huella dactilar, rostro), más algún lugar donde estás (ubicación) como atributo. La MFA necesita factores de categorías distintas, así que dos contraseñas siguen siendo un solo factor.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Factores",
+                "Dos contraseñas",
+                "MFA resistente al phishing"
+              ],
+              "items": [
+                {
+                  "term": "Factores",
+                  "def": "Sabes, tienes, eres (+ algún lugar donde estás)"
+                },
+                {
+                  "term": "Dos contraseñas",
+                  "def": "Sigue siendo un solo factor"
+                },
+                {
+                  "term": "MFA resistente al phishing",
+                  "def": "FIDO2 / passkeys"
+                }
+              ]
+            }
+          },
+          {
+            "title": "SSO y federación",
+            "caption": "El inicio de sesión único permite que una sola autenticación dé acceso a muchas aplicaciones, reduciendo la fatiga de contraseñas. También concentra el riesgo, así que el proveedor de identidad (identity provider, IdP) necesita la protección más fuerte que tengas.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "SAML",
+                "OAuth 2.0",
+                "OpenID Connect"
+              ],
+              "items": [
+                {
+                  "term": "SAML",
+                  "def": "SSO web federado en XML (aserciones IdP → SP)"
+                },
+                {
+                  "term": "OAuth 2.0",
+                  "def": "Autorización delegada"
+                },
+                {
+                  "term": "OpenID Connect",
+                  "def": "Autenticación (token de identidad) sobre OAuth"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Modelos de control de acceso",
+            "caption": "El control de acceso obligatorio (Mandatory Access Control, MAC) usa etiquetas y autorizaciones fijadas por el sistema, y los usuarios no pueden cambiar los permisos; se usa en sistemas militares y gubernamentales. El control de acceso discrecional (Discretionary Access Control, DAC) deja que el propietario de los datos fije los permisos, como en los recursos compartidos de archivos NTFS.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "MAC / DAC",
+                "RBAC / ABAC"
+              ],
+              "items": [
+                {
+                  "term": "MAC / DAC",
+                  "def": "Etiquetas y autorizaciones / decide el propietario"
+                },
+                {
+                  "term": "RBAC / ABAC",
+                  "def": "Rol laboral / atributos (el más granular)"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Privilegios y ciclo de vida de las cuentas",
+            "caption": "El privilegio mínimo significa dar solo el acceso necesario para hacer el trabajo. Combínalo con revisiones de acceso regulares para detectar la acumulación de privilegios (privilege creep), la acumulación lenta de derechos a medida que las personas cambian de rol.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "PAM",
+                "Desaprovisionamiento"
+              ],
+              "items": [
+                {
+                  "term": "PAM",
+                  "def": "Bóveda, justo a tiempo, grabación de sesiones"
+                },
+                {
+                  "term": "Desaprovisionamiento",
+                  "def": "Retirar el acceso al salir; sin huérfanas"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sec-architecture": {
+        "overview": [
+          "Una buena arquitectura hace que el camino seguro sea el predeterminado. En lugar de añadir controles después, decides desde el principio cómo se protegen los datos en cada estado, dónde se separan los sistemas y cómo sigue funcionando todo cuando algunas partes fallan.",
+          "Esta lección cubre los estados de los datos y las técnicas de protección, DLP, ICS/SCADA, infraestructura como código, WAF, IDS e IPS, fallo abierto frente a fallo cerrado, alta disponibilidad, la regla de copias de seguridad 3-2-1 y SASE."
+        ],
+        "learn": [
+          {
+            "heading": "Proteger los datos",
+            "body": [
+              "Los datos tienen tres estados: en reposo (en disco; usa cifrado de disco completo o de base de datos), en tránsito (en la red; usa TLS o una VPN) y en uso (en memoria mientras se procesan; protegidos por enclaves seguros y computación confidencial).",
+              "La tokenización reemplaza un dato sensible con un token no sensible y guarda el valor real en una bóveda segura; es común para los números de tarjeta. El enmascaramiento de datos oculta parte del dato, como `****-1234`, para su visualización y para entornos que no son de producción. La prevención de pérdida de datos (data loss prevention, DLP) detecta y bloquea los datos sensibles que salen de la organización, en los endpoints, en la red y en los servicios en la nube."
+            ]
+          },
+          {
+            "heading": "Entornos especiales e infraestructura como código",
+            "body": [
+              "Los sistemas de control industrial (ICS/SCADA) hacen funcionar la energía, el agua y la manufactura. A menudo son antiguos y difíciles de parchear, y la disponibilidad es crítica, así que segmenta las redes de tecnología operativa (OT) de las redes de TI y controla estrictamente lo que cruza entre ellas.",
+              "La infraestructura como código da una configuración coherente, revisable y repetible. Escanea las plantillas en busca de malas configuraciones (almacenamiento abierto, grupos de seguridad permisivos) antes del despliegue, para que los errores se detecten en la revisión y no en producción."
+            ]
+          },
+          {
+            "heading": "Dispositivos de inspección y modos de fallo",
+            "body": [
+              "Un cortafuegos de aplicaciones web (web application firewall, WAF) protege las aplicaciones web en la capa 7, bloqueando la inyección SQL, el XSS y ataques similares. Un IDS vigila el tráfico y alerta; un IPS se sitúa en línea y puede bloquear. Ambos detectan con firmas, líneas base de anomalías o análisis de comportamiento.",
+              "Cuando un dispositivo falla, puede fallar en modo abierto (fail open, dejar pasar el tráfico) o en modo cerrado (fail closed, bloquearlo). Los dispositivos de seguridad suelen fallar en modo cerrado para proteger la confidencialidad; los sistemas de seguridad de las personas, como las puertas de salida de emergencia, fallan en modo abierto para proteger a la gente."
+            ]
+          },
+          {
+            "heading": "Resiliencia y acceso moderno",
+            "body": [
+              "La alta disponibilidad diseña los sistemas para que sigan funcionando a pesar de los fallos, mediante redundancia, clústeres, balanceo de carga y conmutación por error. Las copias de seguridad siguen la regla 3-2-1: tres copias, en dos tipos de medios, con una fuera del sitio, y mantén una copia sin conexión o inmutable para que el ransomware no pueda cifrarla.",
+              "SASE (Secure Access Service Edge) entrega la red y la seguridad desde la nube, juntas: puerta de enlace web segura (secure web gateway, SWG), CASB, acceso a la red de confianza cero (zero trust network access, ZTNA) y SD-WAN. SSE (Security Service Edge) es el subconjunto solo de seguridad."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Tokenizar un número de tarjeta",
+            "code": "El pago recibe el PAN      4111 1111 1111 1111\nLa bóveda guarda           tok_8f3a29 -> 4111 1111 1111 1111\nLa base de pedidos guarda  tok_8f3a29   (se muestra **** **** **** 1111)\nLos reembolsos llaman a la bóveda tok_8f3a29 -> PAN, solo dentro del alcance PCI",
+            "explanation": "Solo la bóveda ve el número de tarjeta real, así que la base de datos de pedidos y la analítica quedan fuera del alcance PCI. El enmascaramiento (****1111) es para mostrar; la tokenización elimina el dato."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "En reposo / en tránsito / en uso",
+            "Cifrado de disco / TLS / enclaves seguros"
+          ],
+          [
+            "Tokenización",
+            "Intercambio por un token; valor real en una bóveda"
+          ],
+          [
+            "Enmascaramiento",
+            "Ocultación parcial: ****-1234"
+          ],
+          [
+            "DLP",
+            "Impedir que salgan datos sensibles"
+          ],
+          [
+            "ICS/SCADA",
+            "Heredados, disponibilidad crítica: segmentar OT"
+          ],
+          [
+            "WAF",
+            "Protección web en la capa 7"
+          ],
+          [
+            "IDS frente a IPS",
+            "Alertas / bloqueo en línea"
+          ],
+          [
+            "Fallo cerrado / abierto",
+            "Dispositivos de seguridad / seguridad de las personas"
+          ],
+          [
+            "Copias 3-2-1",
+            "3 copias, 2 medios, 1 fuera del sitio (+ copia sin conexión)"
+          ],
+          [
+            "SASE / SSE",
+            "Red + seguridad desde la nube / solo seguridad"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "AWS Well-Architected Framework — Pilar de seguridad",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+          },
+          {
+            "title": "CISA Zero Trust Maturity Model",
+            "url": "https://www.cisa.gov/zero-trust-maturity-model"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Una buena arquitectura hace que el camino seguro sea el predeterminado. En lugar de añadir controles después, decides desde el principio cómo se protegen los datos en cada estado, dónde se separan los sistemas y cómo sigue funcionando todo cuando algunas partes fallan.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Proteger los datos",
+            "caption": "Los datos tienen tres estados: en reposo (en disco; usa cifrado de disco completo o de base de datos), en tránsito (en la red; usa TLS o una VPN) y en uso (en memoria mientras se procesan; protegidos por enclaves seguros y computación confidencial).",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "En reposo / en tránsito / en uso",
+                "Tokenización",
+                "Enmascaramiento"
+              ],
+              "items": [
+                {
+                  "term": "En reposo / en tránsito / en uso",
+                  "def": "Cifrado de disco / TLS / enclaves seguros"
+                },
+                {
+                  "term": "Tokenización",
+                  "def": "Intercambio por un token; valor real en una bóveda"
+                },
+                {
+                  "term": "Enmascaramiento",
+                  "def": "Ocultación parcial: ****-1234"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Entornos especiales e infraestructura como código",
+            "caption": "Los sistemas de control industrial (ICS/SCADA) hacen funcionar la energía, el agua y la manufactura. A menudo son antiguos y difíciles de parchear, y la disponibilidad es crítica, así que segmenta las redes de tecnología operativa (OT) de las redes de TI y controla estrictamente lo que cruza entre ellas.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "ICS/SCADA"
+              ],
+              "items": [
+                {
+                  "term": "ICS/SCADA",
+                  "def": "Heredados, disponibilidad crítica: segmentar OT"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Dispositivos de inspección y modos de fallo",
+            "caption": "Un cortafuegos de aplicaciones web (web application firewall, WAF) protege las aplicaciones web en la capa 7, bloqueando la inyección SQL, el XSS y ataques similares. Un IDS vigila el tráfico y alerta; un IPS se sitúa en línea y puede bloquear. Ambos detectan con firmas, líneas base de anomalías o análisis de comportamiento.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "WAF",
+                "IDS frente a IPS",
+                "Fallo cerrado / abierto"
+              ],
+              "items": [
+                {
+                  "term": "WAF",
+                  "def": "Protección web en la capa 7"
+                },
+                {
+                  "term": "IDS frente a IPS",
+                  "def": "Alertas / bloqueo en línea"
+                },
+                {
+                  "term": "Fallo cerrado / abierto",
+                  "def": "Dispositivos de seguridad / seguridad de las personas"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Resiliencia y acceso moderno",
+            "caption": "La alta disponibilidad diseña los sistemas para que sigan funcionando a pesar de los fallos, mediante redundancia, clústeres, balanceo de carga y conmutación por error. Las copias de seguridad siguen la regla 3-2-1: tres copias, en dos tipos de medios, con una fuera del sitio, y mantén una copia sin conexión o inmutable para que el ransomware no pueda cifrarla.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Copias 3-2-1",
+                "SASE / SSE"
+              ],
+              "items": [
+                {
+                  "term": "Copias 3-2-1",
+                  "def": "3 copias, 2 medios, 1 fuera del sitio (+ copia sin conexión)"
+                },
+                {
+                  "term": "SASE / SSE",
+                  "def": "Red + seguridad desde la nube / solo seguridad"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sec-ops": {
+        "overview": [
+          "Las operaciones de seguridad son donde los controles se encuentran con la realidad: encontrar y priorizar vulnerabilidades, vigilar los ataques y responder cuando uno tiene éxito. Es el dominio más grande de Security+, con el 28 % del examen.",
+          "Esta lección cubre CVE y CVSS, el escaneo de vulnerabilidades, SIEM, SOAR y EDR, el ciclo de vida de respuesta a incidentes de NIST, el manejo de evidencia, la caza de amenazas y los ejercicios de mesa."
+        ],
+        "learn": [
+          {
+            "heading": "Gestión de vulnerabilidades",
+            "body": [
+              "Un CVE es un identificador público único para una vulnerabilidad conocida, con el formato CVE-YYYY-NNNNN. CVSS puntúa la gravedad de 0 a 10. Prioriza con contexto, no solo con la puntuación: ¿se está explotando en el mundo real (por ejemplo, está en el catálogo Known Exploited Vulnerabilities de CISA) y qué tan valioso y expuesto está el activo afectado?",
+              "Un escaneo con credenciales (credentialed scan) inicia sesión en los equipos y ve mucho más (parches faltantes, configuración local); un escaneo sin credenciales muestra la vista exterior que obtendría un atacante. Un falso positivo reporta una vulnerabilidad que no existe y hace perder tiempo; un falso negativo pasa por alto una real, lo que es peor."
+            ]
+          },
+          {
+            "heading": "Herramientas de monitoreo",
+            "body": [
+              "Un SIEM agrega y correlaciona registros de todo el entorno para detectar incidentes. SOAR añade playbooks de respuesta automatizada, por ejemplo enriquecer una alerta y aislar un equipo automáticamente. EDR monitorea el comportamiento del endpoint y permite a los respondedores investigar y contener; XDR extiende la detección a la red, la nube y la identidad."
+            ]
+          },
+          {
+            "heading": "Respuesta a incidentes",
+            "body": [
+              "NIST SP 800-61r2 define cuatro fases de respuesta a incidentes.",
+              {
+                "stack": {
+                  "title": "Ciclo de vida de respuesta a incidentes de NIST (SP 800-61r2)",
+                  "items": [
+                    {
+                      "badge": "1",
+                      "name": "Preparación",
+                      "does": "Planes, playbooks, herramientas, formación y contactos, listos antes de que pase algo."
+                    },
+                    {
+                      "badge": "2",
+                      "name": "Detección y análisis",
+                      "does": "Detectar el incidente, confirmarlo y delimitar su impacto."
+                    },
+                    {
+                      "badge": "3",
+                      "name": "Contención, erradicación y recuperación",
+                      "does": "Detener la propagación, eliminar la causa, restaurar los sistemas."
+                    },
+                    {
+                      "badge": "4",
+                      "name": "Actividad posterior al incidente",
+                      "does": "Lecciones aprendidas, y devolver las correcciones a la preparación."
+                    }
+                  ]
+                }
+              },
+              "La revisión de 2025, SP 800-61r3, mapea la respuesta a incidentes sobre las funciones de NIST CSF 2.0.",
+              "Tras detectar ransomware en un equipo, la primera prioridad es la contención: aísla el equipo de la red para detener la propagación. Preserva la evidencia y no lo apagues sin más si importa el análisis forense de la memoria, porque la RAM se pierde."
+            ]
+          },
+          {
+            "heading": "Manejo de evidencia",
+            "body": [
+              "Sigue el orden de volatilidad: recoge primero la evidencia más volátil. La caché de la CPU y la RAM van antes que los archivos temporales, luego el disco, luego los registros remotos, con los archivos históricos al final.",
+              "La cadena de custodia documenta quién manejó la evidencia, cuándo y cómo. Sin ella, la evidencia puede ser inadmisible."
+            ]
+          },
+          {
+            "heading": "Trabajo proactivo",
+            "body": [
+              "La caza de amenazas (threat hunting) busca de forma proactiva amenazas que evadieron la detección. Se basa en hipótesis («si un atacante usó credenciales VPN robadas, veríamos...») y a menudo se mapea a técnicas de MITRE ATT&CK. Un ejercicio de mesa (tabletop exercise) es un recorrido basado en discusión de un escenario de incidente: una forma barata y eficaz de probar planes, roles y comunicación."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Priorizar tres hallazgos",
+            "code": "Hallazgo                      CVSS  KEV  Exposición        Prioridad\n----------------------------  ----  ---  ----------------  --------\nRCE en VPN (CVE-2024-xxxx)    9.8   Sí   Frente a Internet 1 (hoy)\nInyección SQL app. de RR. HH. 8.6   No   Solo interno      2 (este sprint)\nFallo navegador portátil dev  6.5   No   Solo usuarios     3 (ciclo de parches)",
+            "explanation": "CVSS por sí solo empataría los dos primeros. La explotación conocida (KEV) y la exposición a Internet hacen del VPN la emergencia de hoy."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "CVE",
+            "ID público de una vulnerabilidad conocida"
+          ],
+          [
+            "CVSS",
+            "Gravedad 0–10; añade explotabilidad + contexto del activo"
+          ],
+          [
+            "CISA KEV",
+            "Explotada conocida: parchear primero"
+          ],
+          [
+            "Escaneo con credenciales",
+            "Vista interior, mucho más detalle"
+          ],
+          [
+            "Falso positivo / negativo",
+            "Hallazgo inexistente / real pasado por alto"
+          ],
+          [
+            "SIEM / SOAR",
+            "Correlacionar registros / automatizar la respuesta"
+          ],
+          [
+            "EDR / XDR",
+            "Endpoint / entre dominios"
+          ],
+          [
+            "Fases IR de NIST",
+            "Preparación; Detección y análisis; Contención, erradicación, recuperación; Posterior al incidente"
+          ],
+          [
+            "Primer paso ante ransomware",
+            "Contener: aislar el equipo"
+          ],
+          [
+            "Orden de volatilidad",
+            "RAM antes que disco; archivos históricos al final"
+          ],
+          [
+            "Cadena de custodia",
+            "Quién, cuándo, cómo: admisibilidad"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+            "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+          },
+          {
+            "title": "Common Vulnerability Scoring System (CVSS) — FIRST",
+            "url": "https://www.first.org/cvss/"
+          },
+          {
+            "title": "National Vulnerability Database (NVD)",
+            "url": "https://nvd.nist.gov/vuln"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Las operaciones de seguridad son donde los controles se encuentran con la realidad: encontrar y priorizar vulnerabilidades, vigilar los ataques y responder cuando uno tiene éxito. Es el dominio más grande de Security+, con el 28 % del examen.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Gestión de vulnerabilidades",
+            "caption": "Un CVE es un identificador público único para una vulnerabilidad conocida, con el formato CVE-YYYY-NNNNN. CVSS puntúa la gravedad de 0 a 10. Prioriza con contexto, no solo con la puntuación: ¿se está explotando en el mundo real (por ejemplo, está en el catálogo Known Exploited Vulnerabilities de CISA) y qué tan valioso y expuesto está el activo afectado?",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "CVE",
+                "CVSS",
+                "CISA KEV"
+              ],
+              "items": [
+                {
+                  "term": "CVE",
+                  "def": "ID público de una vulnerabilidad conocida"
+                },
+                {
+                  "term": "CVSS",
+                  "def": "Gravedad 0–10; añade explotabilidad + contexto del activo"
+                },
+                {
+                  "term": "CISA KEV",
+                  "def": "Explotada conocida: parchear primero"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Herramientas de monitoreo",
+            "caption": "Un SIEM agrega y correlaciona registros de todo el entorno para detectar incidentes. SOAR añade playbooks de respuesta automatizada, por ejemplo enriquecer una alerta y aislar un equipo automáticamente. EDR monitorea el comportamiento del endpoint y permite a los respondedores investigar y contener; XDR extiende la detección a la red, la nube y la identidad.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "SIEM / SOAR",
+                "EDR / XDR"
+              ],
+              "items": [
+                {
+                  "term": "SIEM / SOAR",
+                  "def": "Correlacionar registros / automatizar la respuesta"
+                },
+                {
+                  "term": "EDR / XDR",
+                  "def": "Endpoint / entre dominios"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Respuesta a incidentes",
+            "caption": "NIST SP 800-61r2 define cuatro fases de respuesta a incidentes.",
+            "diagram": {
+              "template": "layers",
+              "labels": [
+                "Preparación",
+                "Detección y análisis",
+                "Contención, erradicación y recuperación",
+                "Actividad posterior al incidente"
+              ]
+            }
+          },
+          {
+            "title": "Manejo de evidencia",
+            "caption": "Sigue el orden de volatilidad: recoge primero la evidencia más volátil. La caché de la CPU y la RAM van antes que los archivos temporales, luego el disco, luego los registros remotos, con los archivos históricos al final.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Orden de volatilidad",
+                "Cadena de custodia"
+              ],
+              "items": [
+                {
+                  "term": "Orden de volatilidad",
+                  "def": "RAM antes que disco; archivos históricos al final"
+                },
+                {
+                  "term": "Cadena de custodia",
+                  "def": "Quién, cuándo, cómo: admisibilidad"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sec-governance": {
+        "overview": [
+          "La gobernanza, el riesgo y el cumplimiento convierten la seguridad de un pasatiempo técnico en una función del negocio: decidir qué riesgos importan, escribir las reglas, cumplir las obligaciones legales y demostrarlo a los auditores.",
+          "Esta lección cubre el riesgo cuantitativo (SLE, ARO, ALE), las respuestas al riesgo y el apetito de riesgo, la jerarquía de políticas, los contratos con terceros, las principales regulaciones y estándares, los roles sobre los datos, los informes de auditoría y el análisis de impacto en el negocio."
+        ],
+        "learn": [
+          {
+            "heading": "Riesgo cuantitativo",
+            "body": [
+              "La pérdida única esperada (Single Loss Expectancy, SLE) es el costo de una sola ocurrencia: SLE = valor del activo × factor de exposición, donde el factor de exposición es la fracción del activo que se pierde. Un activo valorado en $100.000 con un factor de exposición del 25 % tiene una SLE de $25.000.",
+              "La pérdida anual esperada (Annualized Loss Expectancy, ALE) es el costo anual esperado: ALE = SLE × ARO, donde el ARO es la tasa anual de ocurrencia. Si ese evento ocurre una vez cada dos años (ARO de 0,5), la ALE es de $12.500, lo que te dice que un control que cueste más que eso al año no vale la pena solo por este riesgo."
+            ]
+          },
+          {
+            "heading": "Gestionar el riesgo",
+            "body": [
+              "Hay cuatro respuestas: aceptar (vivir con él), evitar (detener la actividad riesgosa), transferir (trasladar el impacto financiero, por ejemplo con un ciberseguro) y mitigar (reducir la probabilidad o el impacto con controles).",
+              "El apetito de riesgo es la cantidad de riesgo que una organización está dispuesta a aceptar para alcanzar sus objetivos; la tolerancia es la variación aceptable en torno a él. Un registro de riesgos anota los riesgos identificados con sus responsables, sus calificaciones y las respuestas elegidas, y se revisa con regularidad."
+            ]
+          },
+          {
+            "heading": "Políticas y terceros",
+            "body": [
+              "Una política indica el qué y el porqué en un nivel alto. Un estándar fija requisitos concretos y obligatorios (por ejemplo, AES-256 para los datos en reposo). Un procedimiento es el cómo, paso a paso. Las directrices son recomendaciones, no obligaciones.",
+              "Los contratos: un acuerdo marco de servicios (Master Service Agreement, MSA) fija las condiciones generales de una relación, y una declaración de trabajo (Statement of Work, SOW) define el trabajo concreto dentro de él. Un acuerdo de nivel de servicio (Service Level Agreement, SLA) fija los niveles de servicio, un acuerdo de confidencialidad (Non-Disclosure Agreement, NDA) protege la confidencialidad, y un memorando de entendimiento (Memorandum of Understanding, MOU) es una declaración de intención menos formal."
+            ]
+          },
+          {
+            "heading": "Regulaciones, roles y aseguramiento",
+            "body": [
+              "El RGPD (GDPR) regula los datos personales de las personas en la UE: las brechas deben notificarse a la autoridad reguladora en un plazo de 72 horas, y las multas pueden llegar hasta el 4 % de los ingresos anuales globales. PCI DSS protege los datos de tarjetas de pago; es un estándar del sector impuesto por contratos con las marcas de tarjetas, no una ley.",
+              "El propietario de los datos es responsable de los datos y los clasifica; el custodio de los datos implementa las protecciones. En la legislación de privacidad, el responsable del tratamiento decide por qué y cómo se tratan los datos personales, y el encargado del tratamiento los maneja en nombre del responsable.",
+              "Un informe SOC 2 Tipo I comprueba que los controles están bien diseñados en un momento concreto; el Tipo II muestra que funcionaron con eficacia durante un período, normalmente de 6 a 12 meses. Un análisis de impacto en el negocio (Business Impact Analysis, BIA) identifica las funciones críticas y el impacto de perderlas, fijando el RTO y el RPO; es la base de la planificación de la continuidad del negocio."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Ejemplo resuelto: ¿vale la pena el control?",
+            "code": "Valor del activo (AV)       $100.000\nFactor de exposición (EF)   25 %\nSLE = AV x EF               $25.000\nARO                         0,5   (una vez cada dos años)\nALE = SLE x ARO             $12.500 al año\n\nEl control cuesta $4.000/año y baja el ARO a 0,1:\nNueva ALE = 25.000 x 0,1    $2.500\nValor = 12.500 - 2.500 - 4.000 = $6.000 ahorrados al año",
+            "explanation": "Un control se justifica cuando la reducción de la ALE supera su costo anual."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "SLE",
+            "AV × EF"
+          ],
+          [
+            "ALE",
+            "SLE × ARO"
+          ],
+          [
+            "Respuestas al riesgo",
+            "Aceptar, evitar, transferir, mitigar"
+          ],
+          [
+            "Ciberseguro",
+            "Transferir"
+          ],
+          [
+            "Apetito / tolerancia al riesgo",
+            "Cuánto riesgo / variación aceptable"
+          ],
+          [
+            "Política / estándar / procedimiento",
+            "Qué y porqué / requisitos obligatorios / cómo"
+          ],
+          [
+            "MSA / SOW / SLA",
+            "Condiciones generales / trabajo concreto / niveles de servicio"
+          ],
+          [
+            "RGPD (GDPR)",
+            "Datos personales en la UE; aviso en 72 h; hasta el 4 % de los ingresos"
+          ],
+          [
+            "PCI DSS",
+            "Datos de tarjetas; estándar del sector, no una ley"
+          ],
+          [
+            "Propietario / custodio",
+            "Responsable, clasifica / implementa los controles"
+          ],
+          [
+            "SOC 2 Tipo I / II",
+            "Diseño en un momento / funcionamiento en el tiempo"
+          ],
+          [
+            "BIA",
+            "Funciones críticas, impacto, RTO/RPO"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST Risk Management Framework (RMF)",
+            "url": "https://csrc.nist.gov/projects/risk-management"
+          },
+          {
+            "title": "CIS Critical Security Controls",
+            "url": "https://www.cisecurity.org/controls"
+          },
+          {
+            "title": "NIST Privacy Framework",
+            "url": "https://www.nist.gov/privacy-framework"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "La gobernanza, el riesgo y el cumplimiento convierten la seguridad de un pasatiempo técnico en una función del negocio: decidir qué riesgos importan, escribir las reglas, cumplir las obligaciones legales y demostrarlo a los auditores.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Riesgo cuantitativo",
+            "caption": "La pérdida única esperada (Single Loss Expectancy, SLE) es el costo de una sola ocurrencia: SLE = valor del activo × factor de exposición, donde el factor de exposición es la fracción del activo que se pierde. Un activo valorado en $100.000 con un factor de exposición del 25 % tiene una SLE de $25.000.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "SLE",
+                "ALE"
+              ],
+              "items": [
+                {
+                  "term": "SLE",
+                  "def": "AV × EF"
+                },
+                {
+                  "term": "ALE",
+                  "def": "SLE × ARO"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Gestionar el riesgo",
+            "caption": "Hay cuatro respuestas: aceptar (vivir con él), evitar (detener la actividad riesgosa), transferir (trasladar el impacto financiero, por ejemplo con un ciberseguro) y mitigar (reducir la probabilidad o el impacto con controles).",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Respuestas al riesgo",
+                "Ciberseguro",
+                "Apetito / tolerancia al riesgo"
+              ],
+              "items": [
+                {
+                  "term": "Respuestas al riesgo",
+                  "def": "Aceptar, evitar, transferir, mitigar"
+                },
+                {
+                  "term": "Ciberseguro",
+                  "def": "Transferir"
+                },
+                {
+                  "term": "Apetito / tolerancia al riesgo",
+                  "def": "Cuánto riesgo / variación aceptable"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Políticas y terceros",
+            "caption": "Una política indica el qué y el porqué en un nivel alto. Un estándar fija requisitos concretos y obligatorios (por ejemplo, AES-256 para los datos en reposo). Un procedimiento es el cómo, paso a paso. Las directrices son recomendaciones, no obligaciones.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Política / estándar / procedimiento",
+                "MSA / SOW / SLA"
+              ],
+              "items": [
+                {
+                  "term": "Política / estándar / procedimiento",
+                  "def": "Qué y porqué / requisitos obligatorios / cómo"
+                },
+                {
+                  "term": "MSA / SOW / SLA",
+                  "def": "Condiciones generales / trabajo concreto / niveles de servicio"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Regulaciones, roles y aseguramiento",
+            "caption": "El RGPD (GDPR) regula los datos personales de las personas en la UE: las brechas deben notificarse a la autoridad reguladora en un plazo de 72 horas, y las multas pueden llegar hasta el 4 % de los ingresos anuales globales. PCI DSS protege los datos de tarjetas de pago; es un estándar del sector impuesto por contratos con las marcas de tarjetas, no una ley.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "RGPD (GDPR)",
+                "PCI DSS",
+                "Propietario / custodio"
+              ],
+              "items": [
+                {
+                  "term": "RGPD (GDPR)",
+                  "def": "Datos personales en la UE; aviso en 72 h; hasta el 4 % de los ingresos"
+                },
+                {
+                  "term": "PCI DSS",
+                  "def": "Datos de tarjetas; estándar del sector, no una ley"
+                },
+                {
+                  "term": "Propietario / custodio",
+                  "def": "Responsable, clasifica / implementa los controles"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sec-ai-apps": {
+        "overview": [
+          "Las aplicaciones son donde los atacantes se encuentran directamente con tus datos, y las funciones de IA añaden una nueva clase de entrada que puede responderte. Los fundamentos del código seguro siguen deteniendo la mayoría de los ataques, mientras que los sistemas de IA necesitan algunos hábitos nuevos propios.",
+          "Esta lección cubre la inyección y otros fallos web clásicos, la seguridad de memoria, la validación de entradas, la firma de código, SAST y DAST, los SBOM, y las amenazas de la IA: inyección de prompts, envenenamiento de datos, agencia excesiva y deepfakes."
+        ],
+        "learn": [
+          {
+            "heading": "Ataques clásicos a las aplicaciones",
+            "body": [
+              "La inyección SQL inserta SQL a través de la entrada del usuario para que la base de datos lo ejecute. Corrígela con consultas parametrizadas, que envían los valores por separado del SQL, más cuentas de base de datos con privilegio mínimo para limitar el daño si algo se cuela.",
+              "El cross-site scripting (XSS) inyecta un script que se ejecuta en los navegadores de otros usuarios. Corrígelo codificando la salida según el contexto en el que aparece, y añade una Content Security Policy (CSP). La falsificación de solicitud entre sitios (cross-site request forgery, CSRF) engaña al navegador de un usuario que inició sesión para que envíe una solicitud no deseada; los tokens anti-CSRF y las cookies SameSite la detienen.",
+              "Un desbordamiento de búfer (buffer overflow) escribe más allá de los límites de un búfer de memoria, lo que puede permitir que un atacante ejecute código. Los lenguajes seguros en memoria lo impiden, y ASLR y DEP hacen la explotación mucho más difícil."
+            ]
+          },
+          {
+            "heading": "Construir con seguridad",
+            "body": [
+              "La validación de entradas comprueba la entrada contra el tipo, la longitud y el formato esperados, y debe hacerse en el servidor; las comprobaciones del lado del cliente son para la experiencia de usuario y se saltan con facilidad.",
+              "La firma de código demuestra que el software vino del editor y no fue alterado en tránsito, protegiendo a los usuarios y a la cadena de suministro. SAST analiza el código fuente de forma estática; DAST prueba la aplicación en ejecución desde fuera. Usa ambos en CI/CD, porque cada uno encuentra cosas que el otro no puede.",
+              "Un SBOM (Software Bill of Materials, lista de materiales de software) es un inventario de cada componente de tu software. Cuando se anuncia una vulnerabilidad en una biblioteca, te permite encontrar los sistemas afectados en minutos en lugar de semanas."
+            ]
+          },
+          {
+            "heading": "Amenazas de la IA",
+            "body": [
+              "La inyección de prompts (prompt injection) es una entrada que anula las instrucciones de un modelo de lenguaje (OWASP LLM01). La inyección directa viene del usuario; la indirecta esconde instrucciones en documentos, correos o páginas web que el modelo lee. Trata la salida del modelo como no confiable y mantén las acciones sensibles fuera del control del modelo.",
+              "El envenenamiento de datos (data poisoning) corrompe los datos de entrenamiento para manipular el comportamiento de un modelo, así que controla la procedencia y la integridad de los datos de entrenamiento. La agencia excesiva (excessive agency) es el riesgo de que un agente con herramientas amplias lleve a cabo acciones dañinas cuando se lo manipula: limita sus herramientas y permisos, y exige aprobación humana para las acciones de alto impacto.",
+              "Los atacantes también usan la IA: voces y videos deepfake, y phishing convincente a gran escala. Verifica las solicitudes inusuales por un canal alternativo y capacita al personal para esperar medios sintéticos."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Inyección SQL y la corrección",
+            "code": "# Vulnerable: la entrada se vuelve parte del SQL\nquery = f\"SELECT * FROM users WHERE name = '{name}'\"\n#   name = \"x' OR '1'='1\"  ->  devuelve todos los usuarios\n\n# Corregido: consulta parametrizada, valor enviado por separado\ncursor.execute(\"SELECT * FROM users WHERE name = %s\", (name,))",
+            "explanation": "Con parámetros, la base de datos trata toda la entrada como un valor, nunca como SQL."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Inyección SQL",
+            "Consultas parametrizadas + base de datos con privilegio mínimo"
+          ],
+          [
+            "XSS",
+            "Codificación de salida + CSP"
+          ],
+          [
+            "CSRF",
+            "Tokens anti-CSRF + cookies SameSite"
+          ],
+          [
+            "Desbordamiento de búfer",
+            "Lenguajes seguros en memoria, ASLR, DEP"
+          ],
+          [
+            "Validación de entradas",
+            "En el servidor: tipo, longitud, formato"
+          ],
+          [
+            "Firma de código",
+            "Identidad del editor + integridad"
+          ],
+          [
+            "SAST / DAST",
+            "Código fuente / aplicación en ejecución"
+          ],
+          [
+            "SBOM",
+            "Inventario de componentes para responder rápido a los CVE"
+          ],
+          [
+            "Inyección de prompts",
+            "OWASP LLM01; indirecta a través de documentos"
+          ],
+          [
+            "Envenenamiento de datos",
+            "Datos de entrenamiento corrompidos"
+          ],
+          [
+            "Agencia excesiva",
+            "Limitar herramientas; aprobación humana"
+          ],
+          [
+            "Deepfakes",
+            "Verificar por un canal alternativo"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "OWASP Top Ten",
+            "url": "https://owasp.org/projects/top-ten"
+          },
+          {
+            "title": "OWASP Top 10 for Large Language Model Applications",
+            "url": "https://owasp.org/projects/top-10-for-large-language-model-applications"
+          },
+          {
+            "title": "NIST AI Risk Management Framework (AI RMF)",
+            "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Las aplicaciones son donde los atacantes se encuentran directamente con tus datos, y las funciones de IA añaden una nueva clase de entrada que puede responderte. Los fundamentos del código seguro siguen deteniendo la mayoría de los ataques, mientras que los sistemas de IA necesitan algunos hábitos nuevos propios.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Ataques clásicos a las aplicaciones",
+            "caption": "La inyección SQL inserta SQL a través de la entrada del usuario para que la base de datos lo ejecute. Corrígela con consultas parametrizadas, que envían los valores por separado del SQL, más cuentas de base de datos con privilegio mínimo para limitar el daño si algo se cuela.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Inyección SQL",
+                "XSS",
+                "CSRF"
+              ],
+              "items": [
+                {
+                  "term": "Inyección SQL",
+                  "def": "Consultas parametrizadas + base de datos con privilegio mínimo"
+                },
+                {
+                  "term": "XSS",
+                  "def": "Codificación de salida + CSP"
+                },
+                {
+                  "term": "CSRF",
+                  "def": "Tokens anti-CSRF + cookies SameSite"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Construir con seguridad",
+            "caption": "La validación de entradas comprueba la entrada contra el tipo, la longitud y el formato esperados, y debe hacerse en el servidor; las comprobaciones del lado del cliente son para la experiencia de usuario y se saltan con facilidad.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Validación de entradas",
+                "Firma de código",
+                "SAST / DAST"
+              ],
+              "items": [
+                {
+                  "term": "Validación de entradas",
+                  "def": "En el servidor: tipo, longitud, formato"
+                },
+                {
+                  "term": "Firma de código",
+                  "def": "Identidad del editor + integridad"
+                },
+                {
+                  "term": "SAST / DAST",
+                  "def": "Código fuente / aplicación en ejecución"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Amenazas de la IA",
+            "caption": "La inyección de prompts (prompt injection) es una entrada que anula las instrucciones de un modelo de lenguaje (OWASP LLM01). La inyección directa viene del usuario; la indirecta esconde instrucciones en documentos, correos o páginas web que el modelo lee. Trata la salida del modelo como no confiable y mantén las acciones sensibles fuera del control del modelo.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Inyección de prompts",
+                "Envenenamiento de datos",
+                "Agencia excesiva"
+              ],
+              "items": [
+                {
+                  "term": "Inyección de prompts",
+                  "def": "OWASP LLM01; indirecta a través de documentos"
+                },
+                {
+                  "term": "Envenenamiento de datos",
+                  "def": "Datos de entrenamiento corrompidos"
+                },
+                {
+                  "term": "Agencia excesiva",
+                  "def": "Limitar herramientas; aprobación humana"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-mindset": {
+        "overview": [
+          "El CISSP no es un examen técnico disfrazado de examen de gestión; realmente te pide pensar como un líder de seguridad que asesora al negocio. Muchos candidatos con sólidas habilidades técnicas reprueban porque eligen la respuesta que daría un ingeniero, no la que daría un asesor de riesgos.",
+          "Esta lección cubre las prioridades detrás de las respuestas del CISSP, la responsabilidad última, el debido cuidado y la diligencia debida, el Código de Ética de ISC2, los controles justificados por su costo, la defensa en profundidad, y el formato del examen y los requisitos de experiencia."
+        ],
+        "learn": [
+          {
+            "heading": "Las prioridades detrás de cada respuesta",
+            "body": [
+              "La seguridad de las personas va primero, siempre. La protección de la vida supera a los datos, los sistemas y el dinero en todo escenario, y por eso las salidas de emergencia se abren ante una falla.",
+              "La alta dirección es, en última instancia, responsable de la seguridad (accountability). La responsabilidad operativa puede delegarse a los equipos de seguridad; la responsabilidad última no. Las respuestas del CISSP favorecen el punto de vista de un asesor de riesgos del negocio, no el de un técnico: elige la opción que alinea la seguridad con los objetivos del negocio.",
+              "Antes de elegir cualquier control, comprende el riesgo y los requisitos del negocio: evalúa y luego trata. La tecnología rara vez es la primera respuesta. En la mayoría de los escenarios, el mejor «primer paso» es recopilar hechos o consultar las políticas y a las partes interesadas, no tomar una medida drástica y unilateral."
+            ]
+          },
+          {
+            "heading": "Debido cuidado, ética y costo",
+            "body": [
+              "El debido cuidado (due care) es hacer lo correcto, actuar como lo haría una persona prudente; la diligencia debida (due diligence) es verificar que se está haciendo. Faltar al debido cuidado es negligencia.",
+              "El Código de Ética de ISC2 tiene cuatro cánones, que se aplican en orden cuando entran en conflicto: proteger a la sociedad, el bien común, la confianza pública necesaria y la infraestructura; actuar con honor, honestidad, justicia, responsabilidad y legalidad; prestar un servicio diligente y competente a los mandantes; promover y proteger la profesión.",
+              "Un control nunca debería costar más que el valor del activo que protege. Más precisamente, su costo anual debería ser menor que la reducción de la pérdida anual esperada (annualised loss expectancy, ALE) que aporta. La defensa en profundidad combina capas de controles administrativos, técnicos y físicos para que ninguna falla única sea fatal."
+            ]
+          },
+          {
+            "heading": "El examen y la certificación",
+            "body": [
+              "El examen CISSP en inglés usa pruebas adaptativas por computadora (computerised adaptive testing, CAT): de 100 a 150 preguntas en 3 horas, con una puntuación aprobatoria de 700 sobre 1000. La certificación completa exige 5 años de trabajo remunerado en 2 o más de los 8 dominios; un título pertinente o una certificación aprobada puede eximir 1 año. Si apruebas sin la experiencia, te conviertes en Associate of ISC2 mientras la adquieres."
+            ]
+          },
+          {
+            "heading": "Pensar en riesgos, no en herramientas",
+            "body": [
+              "Cuando dos respuestas parecen técnicamente correctas, el examen busca la que más reduce el riesgo al menor costo y sigue el proceso establecido. Una corrección técnicamente elegante que se salta la evaluación de riesgos, ignora las políticas o actúa sin la autoridad del propietario suele ser el distractor. Pregúntate: ¿qué elegiría un gerente prudente, responsable de las personas, las obligaciones legales y el negocio?, no qué tomaría primero un ingeniero.",
+              "El mismo instinto responde las preguntas de «qué hacer primero». El primer paso casi siempre es recopilar hechos, verificar qué ocurrió y consultar las políticas y a las partes interesadas, no reconfigurar un sistema, avisar a un regulador o sancionar a alguien por una sospecha. Actuar antes de comprender convierte un incidente manejable en un segundo incidente, y el examen lo castiga sistemáticamente.",
+              "La propia certificación recompensa esa misma visión a largo plazo. Debe mantenerse con educación profesional continua —120 créditos CPE por cada ciclo de tres años— más una cuota anual de mantenimiento, y todo titular del CISSP atestigua el Código de Ética como condición para conservar la certificación. Trata el examen como el inicio de la obligación profesional, no como su fin."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Elige la respuesta CISSP",
+            "code": "Escenario: suena una alarma de incendio mientras estás\ncreando una imagen de un servidor comprometido como evidencia.\n\nA. Terminar la imagen y salir      (protege la evidencia)\nB. Apagar el servidor y salir      (protege los datos)\nC. Salir de inmediato              (protege a las personas)  <- respuesta\nD. Llamar al CISO para que decida  (aplaza la decisión)",
+            "explanation": "La protección de la vida supera a la evidencia, los datos y los sistemas, siempre. Cuando varias opciones son técnicamente sensatas, elige la que elegiría un gerente responsable de las personas y del negocio."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Primera prioridad",
+            "La seguridad de las personas"
+          ],
+          [
+            "Responsabilidad última",
+            "La alta dirección; no se puede delegar"
+          ],
+          [
+            "Punto de vista",
+            "Asesor de riesgos del negocio"
+          ],
+          [
+            "Antes de cualquier control",
+            "Comprender el riesgo y los requisitos"
+          ],
+          [
+            "Mejor primer paso",
+            "Recopilar hechos, consultar políticas y partes interesadas"
+          ],
+          [
+            "Debido cuidado / diligencia debida",
+            "Hacer lo correcto / verificar que se haga"
+          ],
+          [
+            "Cánones éticos (orden)",
+            "Sociedad; con honor; mandantes; profesión"
+          ],
+          [
+            "Costo de un control",
+            "Menor que la reducción de la ALE"
+          ],
+          [
+            "Defensa en profundidad",
+            "Capas administrativas, técnicas y físicas"
+          ],
+          [
+            "Examen",
+            "CAT, 100 a 150 preguntas, 3 h, 700/1000"
+          ],
+          [
+            "Experiencia",
+            "5 años en 2 o más dominios (exención de 1 año posible)"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "Certificación CISSP",
+            "url": "https://www.isc2.org/certifications/cissp"
+          },
+          {
+            "title": "Código de Ética de ISC2",
+            "url": "https://www.isc2.org/ethics"
+          },
+          {
+            "title": "NIST Cybersecurity Framework",
+            "url": "https://www.nist.gov/cyberframework"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "El CISSP no es un examen técnico disfrazado de examen de gestión; realmente te pide pensar como un líder de seguridad que asesora al negocio. Muchos candidatos con sólidas habilidades técnicas reprueban porque eligen la respuesta que daría un ingeniero, no la que daría un asesor de riesgos.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Las prioridades detrás de cada respuesta",
+            "caption": "La seguridad de las personas va primero, siempre. La protección de la vida supera a los datos, los sistemas y el dinero en todo escenario, y por eso las salidas de emergencia se abren ante una falla.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Primera prioridad",
+                "Responsabilidad última",
+                "Punto de vista"
+              ],
+              "items": [
+                {
+                  "term": "Primera prioridad",
+                  "def": "La seguridad de las personas"
+                },
+                {
+                  "term": "Responsabilidad última",
+                  "def": "La alta dirección; no se puede delegar"
+                },
+                {
+                  "term": "Punto de vista",
+                  "def": "Asesor de riesgos del negocio"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Debido cuidado, ética y costo",
+            "caption": "El debido cuidado (due care) es hacer lo correcto, actuar como lo haría una persona prudente; la diligencia debida (due diligence) es verificar que se está haciendo. Faltar al debido cuidado es negligencia.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Debido cuidado / diligencia debida",
+                "Cánones éticos (orden)",
+                "Costo de un control"
+              ],
+              "items": [
+                {
+                  "term": "Debido cuidado / diligencia debida",
+                  "def": "Hacer lo correcto / verificar que se haga"
+                },
+                {
+                  "term": "Cánones éticos (orden)",
+                  "def": "Sociedad; con honor; mandantes; profesión"
+                },
+                {
+                  "term": "Costo de un control",
+                  "def": "Menor que la reducción de la ALE"
+                }
+              ]
+            }
+          },
+          {
+            "title": "El examen y la certificación",
+            "caption": "El examen CISSP en inglés usa pruebas adaptativas por computadora (computerised adaptive testing, CAT): de 100 a 150 preguntas en 3 horas, con una puntuación aprobatoria de 700 sobre 1000. La certificación completa exige 5 años de trabajo remunerado en 2 o más de los 8 dominios; un título pertinente o una certificación aprobada puede eximir 1 año. Si apruebas sin la experiencia, te conviertes en Associate of ISC2 mientras la adquieres.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Examen",
+                "Experiencia"
+              ],
+              "items": [
+                {
+                  "term": "Examen",
+                  "def": "CAT, 100 a 150 preguntas, 3 h, 700/1000"
+                },
+                {
+                  "term": "Experiencia",
+                  "def": "5 años en 2 o más dominios (exención de 1 año posible)"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Pensar en riesgos, no en herramientas",
+            "caption": "Cuando dos respuestas parecen técnicamente correctas, el examen busca la que más reduce el riesgo al menor costo y sigue el proceso establecido. Una corrección técnicamente elegante que se salta la evaluación de riesgos, ignora las políticas o actúa sin la autoridad del propietario suele ser el distractor. Pregúntate: ¿qué elegiría un gerente prudente, responsable de las personas, las obligaciones legales y el negocio?, no qué tomaría primero un ingeniero.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          }
+        ]
+      },
+      "cissp-d1": {
+        "overview": [
+          "El dominio 1 es el más grande, con el 16 % del examen, y enmarca todo lo demás: cómo las organizaciones gobiernan la seguridad, analizan y aceptan el riesgo, cumplen sus obligaciones legales, siguen operando durante una interrupción y gestionan a las personas.",
+          "Esta lección cubre el análisis de riesgos y el marco de gestión de riesgos del NIST (Risk Management Framework), el riesgo residual, la continuidad del negocio y el MTD, el derecho de propiedad intelectual, los controles de personal, el riesgo de la cadena de suministro, ISO 27001 y el modelado de amenazas STRIDE."
+        ],
+        "learn": [
+          {
+            "heading": "Riesgo",
+            "body": [
+              "El análisis cuantitativo de riesgos usa valores monetarios (SLE, ARO, ALE); el análisis cualitativo usa calificaciones como alto, medio y bajo. La mayoría de las organizaciones combina ambos.",
+              "El marco de gestión de riesgos del NIST (SP 800-37) tiene siete pasos. La autorización es la decisión de la dirección de aceptar el riesgo residual, el riesgo que queda después de aplicar los controles. Alguien con la autoridad necesaria debe aceptarlo explícitamente.",
+              {
+                "stack": {
+                  "title": "Marco de gestión de riesgos del NIST (SP 800-37)",
+                  "items": [
+                    {
+                      "badge": "1",
+                      "name": "Preparar (Prepare)",
+                      "does": "Definir el contexto, los roles y la estrategia de riesgo antes de cualquier trabajo en el sistema."
+                    },
+                    {
+                      "badge": "2",
+                      "name": "Categorizar (Categorize)",
+                      "does": "Clasificar el sistema según el impacto de perder confidencialidad, integridad o disponibilidad."
+                    },
+                    {
+                      "badge": "3",
+                      "name": "Seleccionar (Select)",
+                      "does": "Elegir una línea base de controles y adaptarla."
+                    },
+                    {
+                      "badge": "4",
+                      "name": "Implementar (Implement)",
+                      "does": "Poner los controles en práctica y documentarlos."
+                    },
+                    {
+                      "badge": "5",
+                      "name": "Evaluar (Assess)",
+                      "does": "Probar que los controles funcionan como se espera."
+                    },
+                    {
+                      "badge": "6",
+                      "name": "Autorizar (Authorize)",
+                      "does": "Un alto funcionario acepta explícitamente el riesgo residual."
+                    },
+                    {
+                      "badge": "7",
+                      "name": "Monitorear (Monitor)",
+                      "does": "Vigilar continuamente los controles y el riesgo, y reevaluar ante cambios."
+                    }
+                  ]
+                }
+              },
+              "El modelado de amenazas (threat modelling) encuentra fallas de diseño antes de que se construyan. STRIDE, de Microsoft, cubre la suplantación de identidad (Spoofing), la alteración (Tampering), el repudio (Repudiation), la divulgación de información (Information disclosure), la denegación de servicio (Denial of service) y la elevación de privilegios (Elevation of privilege)."
+            ]
+          },
+          {
+            "heading": "Continuidad",
+            "body": [
+              "Un plan de continuidad del negocio (business continuity plan, BCP) mantiene en marcha las funciones críticas del negocio durante una interrupción; el plan de recuperación ante desastres (disaster recovery plan, DRP) es el subconjunto centrado en TI que restaura los sistemas. El tiempo máximo de inactividad tolerable (maximum tolerable downtime, MTD) es el período más largo que una función puede estar caída antes de sufrir un daño inaceptable, y el RTO debe ser menor o igual que el MTD."
+            ]
+          },
+          {
+            "heading": "Derecho y propiedad intelectual",
+            "body": [
+              "Un secreto comercial se protege manteniéndolo en secreto con medidas razonables (acuerdos de confidencialidad, control de acceso); no hay registro, y la protección dura mientras se mantenga secreto. Una patente de utilidad de EE. UU. dura generalmente 20 años desde su presentación. Los derechos de autor duran toda la vida del autor más 70 años. Las marcas pueden renovarse indefinidamente mientras estén en uso."
+            ]
+          },
+          {
+            "heading": "Personas, proveedores y normas",
+            "body": [
+              "La separación de funciones divide las tareas críticas para que ninguna persona pueda cometer fraude por sí sola; la colusión se vuelve necesaria. La rotación de puestos y las vacaciones obligatorias ayudan a detectar el fraude. Cuando alguien se va, RR. HH. y TI actúan juntos, revocando el acceso en el momento de la notificación o antes, y recuperando los activos.",
+              "La gestión de riesgos de la cadena de suministro evalúa y monitorea a los proveedores, incluidos sus propios proveedores, mediante listas de materiales de software (SBOM), requisitos de seguridad contractuales y cláusulas de derecho de auditoría. ISO/IEC 27001 especifica los requisitos de un sistema de gestión de seguridad de la información (SGSI); ISO/IEC 27002 proporciona la guía de controles."
+            ]
+          },
+          {
+            "heading": "Tratamientos del riesgo y estructura de gobierno",
+            "body": [
+              "Una vez evaluado un riesgo, recibe uno de cuatro tratamientos: evitarlo eliminando la actividad, transferirlo mediante seguros o externalización, mitigarlo con controles, o aceptarlo formalmente con un propietario y una fecha de revisión. Transferir nunca transfiere la responsabilidad última: si un proveedor falla, la organización sigue siendo dueña del riesgo, y por eso importan los contratos, los niveles de servicio y las cláusulas de derecho de auditoría. El apetito de riesgo es cuánto riesgo está dispuesta a asumir la dirección en busca de sus objetivos; la tolerancia al riesgo es la variación aceptable alrededor de ese apetito.",
+              "El gobierno convierte estas decisiones en estructura. La alta dirección aprueba las políticas y acepta el riesgo; un comité directivo de seguridad alinea la seguridad con las prioridades del negocio en todos los departamentos; el CISO asesora e implementa, pero no es dueño del riesgo del negocio. Las políticas expresan la intención obligatoria, las normas dan los detalles, los procedimientos dan los pasos y las directrices recomiendan. Cuando un escenario pregunta quién decide, la respuesta casi siempre es el propietario del negocio, no el equipo de seguridad."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Riesgo cuantitativo: ¿vale la pena el control?",
+            "code": "Valor del activo (AV)             500.000 $\nFactor de exposición (EF)         40 %\nSLE = AV x EF                     200.000 $\nARO (una vez cada 4 años)         0,25\nALE = SLE x ARO                   50.000 $ al año\n\nCosto del control                 30.000 $ al año\nALE después del control           10.000 $ al año\nValor = 50.000 - 10.000 - 30.000 = 10.000 $ al año  -> justificado",
+            "explanation": "Un control vale la pena comprarlo cuando la reducción de la ALE supera su costo anual. Preséntalo a la dirección exactamente en estos términos."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Cuantitativo o cualitativo",
+            "Dinero (ALE) o alto/medio/bajo"
+          ],
+          [
+            "Pasos del RMF del NIST",
+            "Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor"
+          ],
+          [
+            "Autorizar",
+            "La dirección acepta el riesgo residual"
+          ],
+          [
+            "Riesgo residual",
+            "Lo que queda después de los controles"
+          ],
+          [
+            "BCP o DRP",
+            "Funciones del negocio o restauración de TI"
+          ],
+          [
+            "MTD",
+            "Tiempo máximo de inactividad tolerable; RTO ≤ MTD"
+          ],
+          [
+            "Secreto comercial",
+            "Protegido mientras se mantenga secreto"
+          ],
+          [
+            "Patente / derechos de autor",
+            "20 años desde la presentación / vida + 70"
+          ],
+          [
+            "Separación de funciones",
+            "El fraude requiere colusión"
+          ],
+          [
+            "ISO 27001 / 27002",
+            "Requisitos del SGSI / guía de controles"
+          ],
+          [
+            "STRIDE",
+            "Spoofing, Tampering, Repudiation, Info disclosure, DoS, EoP"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-37, Risk Management Framework",
+            "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final"
+          },
+          {
+            "title": "NIST SP 800-30, Guide for Conducting Risk Assessments",
+            "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final"
+          },
+          {
+            "title": "NIST SP 800-39, Managing Information Security Risk",
+            "url": "https://csrc.nist.gov/pubs/sp/800/39/final"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "El dominio 1 es el más grande, con el 16 % del examen, y enmarca todo lo demás: cómo las organizaciones gobiernan la seguridad, analizan y aceptan el riesgo, cumplen sus obligaciones legales, siguen operando durante una interrupción y gestionan a las personas.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Riesgo",
+            "caption": "El análisis cuantitativo de riesgos usa valores monetarios (SLE, ARO, ALE); el análisis cualitativo usa calificaciones como alto, medio y bajo. La mayoría de las organizaciones combina ambos.",
+            "diagram": {
+              "template": "layers",
+              "labels": [
+                "Preparar (Prepare)",
+                "Categorizar (Categorize)",
+                "Seleccionar (Select)",
+                "Implementar (Implement)",
+                "Evaluar (Assess)",
+                "Autorizar (Authorize)",
+                "Monitorear (Monitor)"
+              ]
+            }
+          },
+          {
+            "title": "Continuidad",
+            "caption": "Un plan de continuidad del negocio (business continuity plan, BCP) mantiene en marcha las funciones críticas del negocio durante una interrupción; el plan de recuperación ante desastres (disaster recovery plan, DRP) es el subconjunto centrado en TI que restaura los sistemas. El tiempo máximo de inactividad tolerable (maximum tolerable downtime, MTD) es el período más largo que una función puede estar caída antes de sufrir un daño inaceptable, y el RTO debe ser menor o igual que el MTD.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "BCP o DRP",
+                "MTD"
+              ],
+              "items": [
+                {
+                  "term": "BCP o DRP",
+                  "def": "Funciones del negocio o restauración de TI"
+                },
+                {
+                  "term": "MTD",
+                  "def": "Tiempo máximo de inactividad tolerable; RTO ≤ MTD"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Derecho y propiedad intelectual",
+            "caption": "Un secreto comercial se protege manteniéndolo en secreto con medidas razonables (acuerdos de confidencialidad, control de acceso); no hay registro, y la protección dura mientras se mantenga secreto. Una patente de utilidad de EE. UU. dura generalmente 20 años desde su presentación. Los derechos de autor duran toda la vida del autor más 70 años. Las marcas pueden renovarse indefinidamente mientras estén en uso.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Secreto comercial",
+                "Patente / derechos de autor"
+              ],
+              "items": [
+                {
+                  "term": "Secreto comercial",
+                  "def": "Protegido mientras se mantenga secreto"
+                },
+                {
+                  "term": "Patente / derechos de autor",
+                  "def": "20 años desde la presentación / vida + 70"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Personas, proveedores y normas",
+            "caption": "La separación de funciones divide las tareas críticas para que ninguna persona pueda cometer fraude por sí sola; la colusión se vuelve necesaria. La rotación de puestos y las vacaciones obligatorias ayudan a detectar el fraude. Cuando alguien se va, RR. HH. y TI actúan juntos, revocando el acceso en el momento de la notificación o antes, y recuperando los activos.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Separación de funciones",
+                "ISO 27001 / 27002"
+              ],
+              "items": [
+                {
+                  "term": "Separación de funciones",
+                  "def": "El fraude requiere colusión"
+                },
+                {
+                  "term": "ISO 27001 / 27002",
+                  "def": "Requisitos del SGSI / guía de controles"
                 }
               ]
             }
