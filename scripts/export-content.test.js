@@ -17,7 +17,7 @@ import {
   allDecks,
 } from './export-content-lib.mjs';
 import { FREE_LESSON_IDS, FREE_DECKS } from '@/lib/subscription';
-import { tracks, freeLessonContent, freeCipherNotes, lessonExcerpts } from '@/data/content-public';
+import { tracks, freeLessonContent, freeCipherNotes, lessonExcerpts, freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -52,12 +52,32 @@ describe('content export', () => {
 
   it('committed src/data/content-public.js matches a fresh build', () => {
     const fresh = buildPublicData();
-    expect({ tracks, freeLessonContent, freeCipherNotes, lessonExcerpts }).toEqual({
+    expect({ tracks, freeLessonContent, freeCipherNotes, lessonExcerpts, freeLessonContentI18n, lessonExcerptsI18n }).toEqual({
       tracks: fresh.tracks,
       freeLessonContent: fresh.freeLessonContent,
       freeCipherNotes: fresh.freeCipherNotes,
       lessonExcerpts: fresh.lessonExcerpts,
+      freeLessonContentI18n: fresh.freeLessonContentI18n,
+      lessonExcerptsI18n: fresh.lessonExcerptsI18n,
     });
+  });
+
+  it('premium translated bodies stay out of the public module (i18n canary)', () => {
+    const source = readFileSync(join(ROOT, 'src', 'data', 'content-public.js'), 'utf8');
+    // sec-malware is premium: its fr/es bodies are gated like English.
+    // Only the translated excerpt (overview first paragraph) is public.
+    const frPremium = "Le credential stuffing essaie des paires identifiant/mot de passe";
+    const esPremium = 'El credential stuffing prueba pares de usuario';
+    expect(source).not.toContain(frPremium);
+    expect(source).not.toContain(esPremium);
+    const full = buildContentJson();
+    expect(JSON.stringify(full.lessonsI18n.fr['sec-malware'])).toContain(frPremium);
+    expect(JSON.stringify(full.lessonsI18n.es['sec-malware'])).toContain(esPremium);
+    expect(Object.keys(full.lessonsI18n.fr).sort()).toEqual(['sec-concepts', 'sec-malware', 'sec-threats']);
+    expect(Object.keys(full.lessonsI18n.es).sort()).toEqual(['sec-concepts', 'sec-malware', 'sec-threats']);
+    // Translated slides derive from the translated body, localized title.
+    expect(full.lessonsI18n.fr['sec-concepts'].slides[0].title).toBe("Vue d'ensemble");
+    expect(full.lessonsI18n.es['sec-concepts'].slides[0].title).toBe('Resumen');
   });
 
   it('public module contains zero premium content (audit canary set)', () => {

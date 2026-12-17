@@ -57,6 +57,7 @@ import {
   AWS_SECURITY_DOMAINS,
 } from '../src/data/academy/meta.js';
 import { LESSON_CONTENT } from '../src/data/catalog/lessonContent.js';
+import { LESSON_CONTENT_I18N } from '../src/data/catalog/lessonContentI18n.js';
 import { MODULE_NOTES } from '../src/data/moduleNotes/index.js';
 import { CYPHER_NOTES } from '../src/data/cypherNotes.js';
 import { readFileSync } from 'node:fs';
@@ -196,7 +197,7 @@ const STOP = new Set(
   + 'first last next code file files type types name names list lists').split(' '),
 );
 
-const normText = (s) => ` ${String(s || '').toLowerCase().replace(/[`*_]/g, '').replace(/[^a-z0-9.+#/-]+/g, ' ').trim()} `;
+const normText = (s) => ` ${String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[`*_]/g, '').replace(/[^a-z0-9.+#/-]+/g, ' ').trim()} `;
 const tokensOf = (s) => [...new Set(normText(s).trim().split(/\s+/).map((w) => w.replace(/^[.\-/]+|[.\-/]+$/g, '')))]
   .filter((w) => w.length >= 3 && !STOP.has(w));
 
@@ -251,7 +252,7 @@ function inlineCodeTerms(section) {
  *  ["now", "at boot"]; ", and convergence" tails are dropped. Else null. */
 function compareSides(heading) {
   const core = String(heading || '').replace(/^[^:]*:\s*/, '').split(/,\s*(?:and|or)\b/)[0];
-  const m = /^(.+?)\s+(?:vs\.?|versus)\s+(.+)$/i.exec(core.trim());
+  const m = /^(.+?)\s+(?:vs\.?|versus|ou|frente a|contra)\s+(.+)$/i.exec(core.trim());
   return m ? [m[1].trim(), m[2].trim()] : null;
 }
 
@@ -275,8 +276,11 @@ export function deriveLessonExcerpt(lesson) {
   return first.replace(/`/g, '').replace(/\s+/g, ' ').trim();
 }
 
-export function deriveLessonSlides(lessonId, lesson) {
-  if (slideCache.has(lessonId)) return slideCache.get(lessonId);
+const OVERVIEW_SLIDE_TITLE = { en: 'Overview', fr: "Vue d'ensemble", es: 'Resumen' };
+
+export function deriveLessonSlides(lessonId, lesson, lang = 'en') {
+  const cacheKey = `${lang}:${lessonId}`;
+  if (slideCache.has(cacheKey)) return slideCache.get(cacheKey);
   const slides = [];
   if (lesson && typeof lesson === 'object') {
     const overview = (lesson.overview || []).filter((p) => typeof p === 'string' && p.trim());
@@ -289,7 +293,7 @@ export function deriveLessonSlides(lessonId, lesson) {
       // panel, never inside a slide card — the Overview slide is title +
       // caption, and the carousel gives the caption the stage.
       slides.push({
-        title: 'Overview',
+        title: OVERVIEW_SLIDE_TITLE[lang] || OVERVIEW_SLIDE_TITLE.en,
         caption: overview[0],
         diagram: { template: 'text', labels: [] },
       });
@@ -309,7 +313,7 @@ export function deriveLessonSlides(lessonId, lesson) {
       slides.push({ title: section.heading, caption, diagram });
     });
   }
-  slideCache.set(lessonId, slides);
+  slideCache.set(cacheKey, slides);
   return slides;
 }
 
@@ -331,6 +335,18 @@ export function buildContentJson() {
     tracks,
     lessons: Object.fromEntries(
       Object.entries(LESSON_CONTENT).map(([id, lesson]) => [id, { ...lesson, slides: deriveLessonSlides(id, lesson) }]),
+    ),
+    // Translated lesson bodies (phase 2 i18n): { fr: {id: body}, es: {...} }.
+    // Premium translations live ONLY here, behind the entitled API
+    // (?lang=fr|es); the public build carries free lessons' translations
+    // plus translated public excerpts, nothing more.
+    lessonsI18n: Object.fromEntries(
+      Object.entries(LESSON_CONTENT_I18N).map(([lang, lessons]) => [
+        lang,
+        Object.fromEntries(
+          Object.entries(lessons).map(([id, lesson]) => [id, { ...lesson, slides: deriveLessonSlides(id, lesson, lang) }]),
+        ),
+      ]),
     ),
     notes: MODULE_NOTES,
     cipherNotes: CYPHER_NOTES,
@@ -386,12 +402,35 @@ export function buildPublicData() {
   const lessonExcerpts = Object.fromEntries(
     Object.entries(LESSON_CONTENT).map(([id, lesson]) => [id, deriveLessonExcerpt(lesson)]),
   );
+  // Translated public subset: FREE lessons' full translated bodies (they are
+  // free in every language) + translated excerpts (overview first paragraph
+  // only, same public decision (b) as English). Premium translated bodies
+  // never enter this file.
+  const freeLessonContentI18n = Object.fromEntries(
+    Object.entries(LESSON_CONTENT_I18N).map(([lang, lessons]) => [
+      lang,
+      Object.fromEntries(
+        FREE_LESSON_IDS.filter((id) => lessons[id]).map((id) => [
+          id,
+          { ...lessons[id], slides: deriveLessonSlides(id, lessons[id], lang) },
+        ]),
+      ),
+    ]),
+  );
+  const lessonExcerptsI18n = Object.fromEntries(
+    Object.entries(LESSON_CONTENT_I18N).map(([lang, lessons]) => [
+      lang,
+      Object.fromEntries(Object.entries(lessons).map(([id, lesson]) => [id, deriveLessonExcerpt(lesson)])),
+    ]),
+  );
   return {
     version: 2,
     tracks: publicTracks,
     freeLessonContent: freeLessons,
     freeCipherNotes: freeCypherNotes,
     lessonExcerpts,
+    freeLessonContentI18n,
+    lessonExcerptsI18n,
   };
 }
 
@@ -419,5 +458,8 @@ export function census() {
       .filter((d) => FREE_DECKS.has(d.id))
       .reduce((s, d) => s + d.cards.length, 0),
     freeLessons: FREE_LESSON_IDS.length,
+    translatedLessons: Object.fromEntries(
+      Object.entries(LESSON_CONTENT_I18N).map(([lang, lessons]) => [lang, Object.keys(lessons).length]),
+    ),
   };
 }

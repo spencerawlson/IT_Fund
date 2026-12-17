@@ -368,3 +368,41 @@ def test_domain_quotas_match_weights_and_sum():
         assert sum(quotas.values()) == count
     cissp = content_mod.domain_quotas(data["domains"]["cissp"], 100)
     assert cissp == {d["id"]: d["weight"] for d in data["domains"]["cissp"]}
+
+
+# ---------- lesson i18n (phase 2: Security+ fr/es) ----------
+
+
+def test_free_lesson_serves_french_and_spanish():
+    r = client.get("/api/content/lesson/sec-concepts?lang=fr")
+    assert r.status_code == 200
+    data = r.json()
+    assert data["lang"] == "fr"
+    assert data["content"]["overview"][0].startswith("Chaque décision de sécurité")
+    assert data["content"]["slides"][0]["title"] == "Vue d'ensemble"
+    r = client.get("/api/content/lesson/sec-concepts?lang=es")
+    assert r.json()["lang"] == "es"
+    assert r.json()["content"]["overview"][0].startswith("Toda decisión de seguridad")
+
+
+def test_premium_translated_lesson_stays_gated():
+    # sec-malware is premium in every language.
+    assert client.get("/api/content/lesson/sec-malware?lang=fr").status_code == 401
+    cookies, _ = _signed_in()
+    assert client.get("/api/content/lesson/sec-malware?lang=es", cookies=cookies).status_code == 402
+    cookies, _ = _subscriber()
+    r = client.get("/api/content/lesson/sec-malware?lang=fr", cookies=cookies)
+    assert r.status_code == 200
+    assert r.json()["lang"] == "fr"
+    assert "Les logiciels malveillants sont le moyen" in r.text
+
+
+def test_untranslated_lesson_falls_back_to_english_and_says_so():
+    cookies, _ = _subscriber()
+    r = client.get("/api/content/lesson/sec-crypto?lang=fr", cookies=cookies)
+    assert r.status_code == 200
+    assert r.json()["lang"] == "en"
+    # Unknown language values also serve English, never an error.
+    r = client.get("/api/content/lesson/sec-concepts?lang=de")
+    assert r.status_code == 200
+    assert r.json()["lang"] == "en"

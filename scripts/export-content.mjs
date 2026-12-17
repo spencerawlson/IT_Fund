@@ -44,13 +44,15 @@ function main() {
     `export const tracks = ${JSON.stringify(pub.tracks, null, 2)};\n\n` +
     `export const freeLessonContent = ${JSON.stringify(pub.freeLessonContent, null, 2)};\n\n` +
     `export const freeCipherNotes = ${JSON.stringify(pub.freeCipherNotes, null, 2)};\n\n` +
-    `export const lessonExcerpts = ${JSON.stringify(pub.lessonExcerpts, null, 2)};\n`;
+    `export const lessonExcerpts = ${JSON.stringify(pub.lessonExcerpts, null, 2)};\n\n` +
+    `export const freeLessonContentI18n = ${JSON.stringify(pub.freeLessonContentI18n, null, 2)};\n\n` +
+    `export const lessonExcerptsI18n = ${JSON.stringify(pub.lessonExcerptsI18n, null, 2)};\n`;
   writeFileSync(join(ROOT, 'src', 'data', 'content-public.js'), pubSource, 'utf8');
 
   const c = census();
   // eslint-disable-next-line no-console
   console.log(
-    `content export: ${c.tracks} tracks, ${c.decks} decks, ${c.cards} cards, ` +
+    `content export: ${c.tracks} tracks, translated lessons ${JSON.stringify(c.translatedLessons)}, ${c.decks} decks, ${c.cards} cards, ` +
       `${c.lessonsWithContent}/${c.lessons} lessons with content, ${c.lessonsWithSlides} with slide decks (${c.slides} slides), ${c.notes} notes, ` +
       `${c.puzzles} puzzles — free tier: ${c.freeDecks} decks (${c.freeCards} cards), ` +
       `${c.freeLessons} lessons`,
