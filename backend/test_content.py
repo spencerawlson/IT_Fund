@@ -486,6 +486,31 @@ def test_security_deck_serves_french_and_spanish_complete():
         assert all(len(c["wrong"]) == 3 for c in data["cards"])
 
 
+def test_cissp_deck_serves_french_and_spanish_complete():
+    # Third tranche: cissp-d5 (premium, 26 cards) is complete in fr and
+    # es behind the same entitlement gate, on the same UUIDs/revs. The
+    # CISSP exam still serves English: its cert pool spans 136 decks /
+    # 2,296 cards across tracks (all-or-nothing per pool).
+    assert client.get("/api/content/deck/cissp-d5?lang=fr").status_code == 401
+    cookies, _ = _subscriber()
+    en = client.get("/api/content/deck/cissp-d5", cookies=cookies).json()
+    for lang, title in (("fr", "Domaine 5 : Gestion des identités et des accès (13 %)"),
+                        ("es", "Dominio 5: Gestión de identidades y accesos (13 %)")):
+        r = client.get(f"/api/content/deck/cissp-d5?lang={lang}", cookies=cookies)
+        assert r.status_code == 200
+        data = r.json()
+        assert data["lang"] == lang
+        assert data["translatedCards"] == data["cardCount"] == 26
+        assert data["deck"]["title"] == title
+        assert [c["id"] for c in data["cards"]] == [c["id"] for c in en["cards"]]
+        assert [c["rev"] for c in data["cards"]] == [c["rev"] for c in en["cards"]]
+        assert all(len(c["wrong"]) == 3 for c in data["cards"])
+    for lang in ("fr", "es"):
+        r = client.get(f"/api/content/exam/cissp?count=5&lang={lang}", cookies=cookies)
+        assert r.status_code == 200
+        assert r.json()["lang"] == "en"
+
+
 def test_deck_partial_overlay_per_card_counts_and_gate(monkeypatch):
     data = content_mod.load_data()
     deck = content_mod._deck_index(data)["sec-threats"]

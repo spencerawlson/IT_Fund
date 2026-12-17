@@ -404,3 +404,28 @@ France French (fr-FR, `vous`); Spanish is neutral (`tú`).
    `StudySheet` (module page) still render English chrome; they are
    legacy surfaces slated for replacement, so they were left rather than
    translated in place.
+
+## Phase 2 — third card content: CISSP decks (2026-12-17)
+
+- **CISSP decks complete**: all nineteen decks (`cissp-mindset`,
+  `cissp-d1`…`cissp-d8` incl. `cissp-d1b`/`cissp-d2b`, capstones
+  `cissp-cap-d1`…`cissp-cap-d8`) — 214/214 cards + 5/5 puzzles + deck
+  titles/summaries per language, authored in
+  `src/data/academy/i18n/cissp.<lang>.js`, keyed by the shared
+  card/puzzle UUIDs (progress/rev untouched). Census:
+  `translatedCards` 395/395 (57 free + 124 Security+ + 214 CISSP),
+  `translatedDecks` 33/33, puzzles 18/18. Every CISSP deck now serves
+  whole in fr/es behind the same entitlement gate; only the translated
+  deck titles/summaries join the public bundle (already-public
+  structure), card bodies stay behind the entitled API (canary-checked).
+- **Exams still serve English** (reported `lang: "en"`): exam pools are
+  all-or-nothing per cert and span tracks — the CISSP pool is 136 decks /
+  2,296 cards (373 translated so far) and the Security+ pool is
+  43 decks / 1,069 cards (124 translated), so neither flips until the
+  cyber/network/cloud/etc. decks in those pools are translated too.
+- **Remaining**: 189/222 decks (2,834/3,229 cards, 58/76 puzzles) —
+  next the remaining tracks (cyber first: it carries most of both the
+  Security+ and CISSP exam pools); 41/61 labs (networking 17, devops 10,
+  linux 9, python 5); validator messages last. Untranslated content
+  keeps serving English and reporting it (`lang: "en"`, per-lab
+  `translated: false`).

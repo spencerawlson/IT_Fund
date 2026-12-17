@@ -48,11 +48,14 @@
 // fr-FR + es (57/57 cards, 7/7 puzzles, deck titles/summaries —
 // free-decks.<lang>.js). Second tranche (2026-12-17): the nine Security+
 // decks (124/124 cards, 6/6 puzzles — security.<lang>.js), so every
-// Security+ deck serves whole in fr/es. Rollout next
-// (docs/LOCALIZATION.md): CISSP decks; an exam flips to fr/es only when
-// its whole cert pool is translated (all-or-nothing — see
-// backend/content.py; the secplus pool also spans cyber-track decks), so
-// exams still serve English and report it.
+// Security+ deck serves whole in fr/es. Third tranche (2026-12-17): the
+// nineteen CISSP decks (214/214 cards, 5/5 puzzles — cissp.<lang>.js), so
+// every CISSP deck serves whole in fr/es. Rollout next
+// (docs/LOCALIZATION.md): the remaining tracks; an exam flips to fr/es
+// only when its whole cert pool is translated (all-or-nothing — see
+// backend/content.py; the cissp pool spans 136 decks / 2,296 cards across
+// tracks and the secplus pool also spans cyber-track decks), so exams
+// still serve English and report it.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
@@ -62,8 +65,10 @@ import freeDecksFr from './free-decks.fr.js';
 import freeDecksEs from './free-decks.es.js';
 import securityFr from './security.fr.js';
 import securityEs from './security.es.js';
+import cisspFr from './cissp.fr.js';
+import cisspEs from './cissp.es.js';
 
 export const CARDS_I18N = {
-  fr: { ...freeDecksFr, ...securityFr },
-  es: { ...freeDecksEs, ...securityEs },
+  fr: { ...freeDecksFr, ...securityFr, ...cisspFr },
+  es: { ...freeDecksEs, ...securityEs, ...cisspEs },
 };
