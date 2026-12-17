@@ -410,6 +410,28 @@ export function socFovForAspect(aspect) {
   return Math.min(SOC_MAX_FOV, (2 * Math.atan(halfH) * 180) / Math.PI);
 }
 
+/**
+ * Portrait pull-back: the FOV cap (SOC_MAX_FOV) means a phone-portrait
+ * frame (~0.46) keeps only about half the horizontal coverage the shots
+ * were framed with — the R2C DATA CENTER wall (west wall) and Patch's
+ * bench cropped off the sides. Widening the lens further would distort,
+ * so instead dolly the camera back along its own axis by the missing
+ * horizontal-coverage ratio (capped), restoring the framed width.
+ * Landscape/design aspects return the shot untouched.
+ */
+export function socShotForAspect(shot, aspect) {
+  if (!(aspect > 0) || aspect >= SOC_DESIGN_ASPECT) return shot;
+  const designHalfH = Math.tan(((SOC_CAMERA_FOV / 2) * Math.PI) / 180) * SOC_DESIGN_ASPECT;
+  const halfH = Math.tan((socFovForAspect(aspect) / 2) * Math.PI / 180) * aspect;
+  const pull = Math.min(2.2, Math.max(1, designHalfH / halfH));
+  if (pull <= 1.01) return shot;
+  const [px, py, pz] = shot.pos; const [tx, ty, tz] = shot.target;
+  return {
+    pos: [tx + (px - tx) * pull, ty + (py - ty) * (1 + (pull - 1) * 0.5), tz + (pz - tz) * pull],
+    target: [tx, ty, tz],
+  };
+}
+
 // Device tags during the equipment tour: drawn at a large font so they stay
 // crisp close up, shown at a modest size, and NOT enlarged for the device on
 // camera — the caption bar under the 3D view already names it.

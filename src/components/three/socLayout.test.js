@@ -28,6 +28,7 @@ import {
   SOC_DESIGN_ASPECT,
   SOC_MAX_FOV,
   socFovForAspect,
+  socShotForAspect,
   SOC_DEVICE_LABEL_Y,
   SHOWCASE_TARGET_Y,
   ROBOT_SPEAK_FACING,
@@ -374,6 +375,14 @@ describe('socFovForAspect', () => {
     expect(socFovForAspect(0.46)).toBe(SOC_MAX_FOV);
     expect(socFovForAspect(0)).toBe(SOC_CAMERA_FOV);
     expect(socFovForAspect(Number.NaN)).toBe(SOC_CAMERA_FOV);
+  });
+
+  it('dollies portrait shots back so the R2C wall stays in frame', () => {
+    const wide = CAMERA_SHOTS.wide;
+    expect(socShotForAspect(wide, SOC_DESIGN_ASPECT)).toBe(wide);
+    const portrait = socShotForAspect(wide, 0.46);
+    expect(portrait.target).toEqual(wide.target);
+    expect(portrait.pos[2]).toBeGreaterThan(wide.pos[2] * 1.8);
   });
 });
 
