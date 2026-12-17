@@ -11,6 +11,8 @@ import {
   runCommandSequence,
   withR1Connect,
 } from './firewallCommands';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { translate } from '@/i18n/locales';
 
 // Firewall console for Operation Broken Shield: buttons that issue the
 // canonical IOS commands through onExec (one exec call per command, in
@@ -28,14 +30,17 @@ import {
 // leave the console on a PC, and IOS commands on a PC console fail.
 
 // findings.config keys (validators) -> human-readable rule lines.
+// deny/permit lines are IOS code and stay English; the applied line is
+// prose and localizes.
 const RULE_LINES = [
   ['acl_denies_guest', 'deny host 192.168.1.20 (GUEST)'],
   ['acl_permits_others', 'permit any'],
-  ['acl_applied', 'applied outbound on Gi0/1'],
+  ['acl_applied', 'applied outbound on Gi0/1', 'firewall.appliedOutbound'],
 ];
 
-export function rulesSummary(config = {}) {
-  return RULE_LINES.filter(([key]) => config[key]).map(([, label]) => label);
+export function rulesSummary(config = {}, lang = 'en') {
+  return RULE_LINES.filter(([key]) => config[key])
+    .map(([, label, labelKey]) => (labelKey ? translate(lang, labelKey) : label));
 }
 
 export default function FirewallConsole({
@@ -46,6 +51,7 @@ export default function FirewallConsole({
   busy = false,
   disabled = false,
 }) {
+  const { t, lang } = useLanguage();
   const [running, setRunning] = useState(null);
   // Synchronous guard: React state does not land before the next tap, so a
   // second rapid tap would still see `running` as null and start a second
@@ -67,7 +73,7 @@ export default function FirewallConsole({
       const results = await runCommandSequence(onExec, withR1Connect(commands));
       setLastOutput(results.map((r) => r.output).filter(Boolean).join('\n'));
     } catch (e) {
-      setError(e.message || 'Command failed.');
+      setError(e.message || t('common.commandFailed'));
     } finally {
       runningRef.current = null;
       setRunning(null);
@@ -79,18 +85,19 @@ export default function FirewallConsole({
   // in-flight sequence to finish.
   const consoleBusy = busy || disabled || running !== null;
 
-  const active = rulesSummary(rules);
+  const active = rulesSummary(rules, lang);
   const isRunning = (name) => running === name;
 
   return (
     <div className="space-y-3">
       <div className="rounded-xl border border-black/10 bg-white/60 p-3">
-        <h3 className="text-small font-semibold text-ink-1">Current rules — access-list 10 on R1</h3>
-        <p className="mt-0.5 text-caption text-ink-2">First match wins — rules are checked top to bottom.</p>
+        <h3 className="text-small font-semibold text-ink-1">{t('firewall.currentRules')}</h3>
+        <p className="mt-0.5 text-caption text-ink-2">{t('firewall.firstMatch')}</p>
         {active.length > 0 ? (
-          <ol className="mt-2 space-y-2" aria-label="Access-list 10 rules in order">
+          <ol className="mt-2 space-y-2" aria-label={t('firewall.rulesAria')}>
             {active.map((line, i) => {
               const kind = line.startsWith('deny') ? 'DENY' : line.startsWith('permit') ? 'PERMIT' : 'APPLY';
+              const chipLabel = t(`firewall.chip.${kind.toLowerCase()}`);
               const chip = kind === 'DENY'
                 ? 'bg-red-500/15 text-red-600'
                 : kind === 'PERMIT'
@@ -100,53 +107,50 @@ export default function FirewallConsole({
               return (
                 <li key={line} className={`flex items-center gap-2 rounded-lg border border-black/10 border-l-4 ${edge} bg-white/70 px-2.5 py-2`}>
                   <span className="text-caption font-bold text-ink-2">{String(i + 1).padStart(2, '0')}</span>
-                  <span className={`rounded px-1.5 py-0.5 text-caption font-bold ${chip}`}>{kind}</span>
+                  <span className={`rounded px-1.5 py-0.5 text-caption font-bold ${chip}`}>{chipLabel}</span>
                   <span className="min-w-0 flex-1 break-words font-mono text-small text-ink-1">{line}</span>
                 </li>
               );
             })}
           </ol>
         ) : (
-          <p className="mt-2 text-small text-ink-2">No ACL rules configured yet. The list is empty — all traffic passes.</p>
+          <p className="mt-2 text-small text-ink-2">{t('firewall.noRules')}</p>
         )}
       </div>
 
       <div className="flex flex-wrap gap-2">
         <Button size="sm" icon={ShieldCheck} onClick={() => run('deny-guest', buildDenyGuestCommands({ rebuild: rules.acl_permits_others && !rules.acl_denies_guest }))} loading={isRunning('deny-guest')} disabled={consoleBusy}>
-          Deny guest
+          {t('firewall.denyGuest')}
         </Button>
         <Button size="sm" variant="secondary" onClick={() => run('permit-any', buildPermitAnyCommands())} loading={isRunning('permit-any')} disabled={consoleBusy}>
-          Permit any
+          {t('firewall.permitAny')}
         </Button>
         <Button size="sm" variant="secondary" onClick={() => run('apply', buildApplyCommands())} loading={isRunning('apply')} disabled={consoleBusy}>
-          Apply to Gi0/1 out
+          {t('firewall.applyOut')}
         </Button>
         <Button size="sm" variant="ghost" onClick={() => run('show', buildShowAccessListsCommands())} loading={isRunning('show')} disabled={consoleBusy}>
-          Show access-lists
+          {t('firewall.showLists')}
         </Button>
         {onInspectFirewall && (
           <Button size="sm" variant="ghost" icon={Eye} onClick={onInspectFirewall} disabled={consoleBusy}>
-            Inspect firewall
+            {t('firewall.inspect')}
           </Button>
         )}
       </div>
 
       <div className="rounded-xl border border-warning/30 bg-warning/5 p-3">
-        <p className="text-small font-semibold text-ink-1">Deliberate wrong move — try it, watch the consequence, recover</p>
-        <p className="mt-1 text-small text-ink-2">
-          Deny-any blocks <em>everyone</em>, including the trusted PC. Run it, ping from PC1 to see the
-          outage, then recover with a corrected list 20 — or reset the lab to start over.
-        </p>
+        <p className="text-small font-semibold text-ink-1">{t('firewall.wrongMoveTitle')}</p>
+        <p className="mt-1 text-small text-ink-2">{t('firewall.wrongMoveBody')}</p>
         <div className="mt-2 flex flex-wrap gap-2">
           <Button size="sm" variant="secondary" onClick={() => run('deny-any', [...buildDenyAnyCommands(), ...buildApplyCommands()])} loading={isRunning('deny-any')} disabled={consoleBusy}>
-            Try deny-any
+            {t('firewall.tryDenyAny')}
           </Button>
           <Button size="sm" variant="secondary" onClick={() => run('recover-acl20', buildRecoverAcl20Commands())} loading={isRunning('recover-acl20')} disabled={consoleBusy}>
-            Recover with ACL 20
+            {t('firewall.recoverAcl20')}
           </Button>
           {onReset && (
             <Button size="sm" variant="ghost" icon={RotateCcw} onClick={onReset} disabled={consoleBusy}>
-              Reset the lab
+              {t('firewall.resetLab')}
             </Button>
           )}
         </div>

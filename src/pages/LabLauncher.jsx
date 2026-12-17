@@ -19,7 +19,7 @@ import { useLanguage, LanguageSwitcher } from '@/i18n/LanguageContext';
 
 export default function LabLauncher() {
   const { t } = useLanguage();
-  useDocumentTitle('Labs · Road to CISSP');
+  useDocumentTitle(t('lab.practiceSeoTitle'));
   const [params] = useSearchParams();
   const startHint = params.get('start');
   const { banner, runner, readyKey } = useLabConsole({ startHint });
@@ -30,8 +30,8 @@ export default function LabLauncher() {
   return (
     <div className="min-h-[100dvh] bg-white text-ink-1">
       <Seo
-        title="Interactive labs — hands-on terminals · Road to CISSP"
-        description="Hands-on labs in real terminals: networking, Linux, Python, and cloud. Type labs to browse the tracks and lab start <#> to begin."
+        title={t('lab.launcherSeoTitle')}
+        description={t('lab.launcherSeoDesc')}
         path="/labs"
       />
       <header className="sticky top-safe z-30 px-3 pt-3 sm:px-6 sm:pt-5">

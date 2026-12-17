@@ -1,5 +1,6 @@
 import React from 'react';
 import { DeviceGlyph, deviceKindFor } from '../DeviceIcon';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Same format for every mission (Spencer, 2026-12-17): story topology
 // first with vector devices, then Cypher head, then terminal. Curated
@@ -13,21 +14,27 @@ export function storyDevices(targets = [], title = '') {
     role: t.role || '',
     kind: deviceKindFor(`${t.hostname || ''} ${t.role || ''} ${t.kind || ''}`),
   })).filter((d) => d.label);
-  if (list.length) return [{ id: 'you', label: 'YOU', role: 'Analyst PC', kind: 'pc' }, ...list];
+  if (list.length) return [{ id: 'you', label: 'YOU', labelKey: 'topology.you', role: 'Analyst PC', roleKey: 'topology.role.analystPc', kind: 'pc' }, ...list];
   return [
-    { id: 'you', label: 'YOU', role: 'Analyst PC', kind: 'pc' },
-    { id: 'net', label: 'NETWORK', role: 'Mission network', kind: 'router' },
-    { id: 'target', label: 'TARGET', role: title || 'Mission target', kind: 'server' },
+    { id: 'you', label: 'YOU', labelKey: 'topology.you', role: 'Analyst PC', roleKey: 'topology.role.analystPc', kind: 'pc' },
+    { id: 'net', label: 'NETWORK', labelKey: 'topology.network', role: 'Mission network', roleKey: 'topology.role.missionNetwork', kind: 'router' },
+    { id: 'target', label: 'TARGET', labelKey: 'topology.target', role: title || 'Mission target', roleKey: title ? undefined : 'topology.role.missionTarget', kind: 'server' },
   ];
 }
 
 export default function MissionStory({ targets, title, beats }) {
-  const devices = storyDevices(targets, title);
-  const story = beats?.length ? beats : ['Incident detected', 'Investigate in the terminal', 'Fix it, then report'];
+  const { t, tOr } = useLanguage();
+  const devices = storyDevices(targets, title).map((d) => ({
+    ...d,
+    label: d.labelKey ? tOr(d.labelKey, d.label) : d.label,
+    role: d.roleKey ? tOr(d.roleKey, d.role) : d.role,
+  }));
+  const story = (beats?.length ? beats : ['topology.beat.generic.1', 'topology.beat.generic.2', 'topology.beat.generic.3'])
+    .map((b) => tOr(b, b));
   const pos = devices.map((_, i) => ({ x: devices.length === 1 ? 320 : 90 + i * (460 / (devices.length - 1)), y: 95 }));
   return (
-    <div role="group" aria-label="Mission story topology" data-mission-story="true">
-      <ol className="mb-3 grid grid-cols-3 gap-2" aria-label="Incident story">
+    <div role="group" aria-label={t('topology.storyTopologyAria')} data-mission-story="true">
+      <ol className="mb-3 grid grid-cols-3 gap-2" aria-label={t('topology.storyAria')}>
         {story.slice(0, 3).map((beat, i) => (
           <li key={beat} className="flex items-start gap-1.5 text-caption text-ink-2">
             <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white ${i === 0 ? 'bg-red-500' : i === 1 ? 'bg-amber-500' : 'bg-sky-500'}`}>{i + 1}</span>
@@ -35,7 +42,7 @@ export default function MissionStory({ targets, title, beats }) {
           </li>
         ))}
       </ol>
-      <svg viewBox="0 0 640 190" className="w-full" role="img" aria-label={`Network diagram: ${devices.map((d) => d.label).join(' to ')}`}>
+      <svg viewBox="0 0 640 190" className="w-full" role="img" aria-label={t('topology.diagram', { path: devices.map((d) => d.label).join(' to ') })}>
         {pos.slice(1).map((p, i) => (
           <line key={i} x1={pos[i].x} y1={pos[i].y} x2={p.x} y2={p.y} stroke="#94a3b8" strokeWidth="2" />
         ))}

@@ -1,6 +1,7 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { labsApi } from '@/api/labs';
 import { friendlyErrorMessage } from '@/lib/errors';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // A shell for a lab session. The learner types real tools (nmap, Cisco IOS config, dig,
 // ping...) and the backend answers through the LabProvider `exec` seam. Simulated labs return
@@ -18,6 +19,7 @@ const LabTerminal = forwardRef(function LabTerminal(
 ) {
   // How a command is executed: a caller-supplied runner (e.g. the local lab launcher) or, by default,
   // the backend lab session's exec endpoint. Both return { output, exit_code, clear, prompt, session? }.
+  const { t } = useLanguage();
   const exec = runner || ((cmd) => labsApi.exec(sessionId, cmd));
   // lines: { kind: 'sys' | 'cmd' | 'out' | 'err', text, prompt? }
   const [lines, setLines] = useState(() => banner.map((text) => ({ kind: 'sys', text })));
@@ -73,7 +75,7 @@ const LabTerminal = forwardRef(function LabTerminal(
       // leak verbatim here and, on the mission page, up to a page-level
       // banner that stayed after recovery (2026-11-16 live report); map
       // it to plain language at the source.
-      const message = friendlyErrorMessage(err, { fallback: 'Command failed.' });
+      const message = friendlyErrorMessage(err, { network: t('common.errorNetwork'), fallback: t('common.commandFailed') });
       append([{ kind: 'err', text: message }]);
       if (onError) onError(message);
     } finally {
@@ -127,7 +129,7 @@ const LabTerminal = forwardRef(function LabTerminal(
       onClick={() => inputRef.current?.focus()}
       role="log"
       aria-live="polite"
-      aria-label="Lab terminal"
+      aria-label={t('lab.terminalAria')}
     >
       {lines.map((l, i) => (
         <div key={i} className={`whitespace-pre-wrap break-words ${colour(l.kind)}`}>
@@ -153,12 +155,12 @@ const LabTerminal = forwardRef(function LabTerminal(
             autoComplete="off"
             autoCapitalize="off"
             autoCorrect="off"
-            aria-label="Terminal command"
+            aria-label={t('lab.terminalCommandAria')}
             className="ml-1 min-w-0 flex-1 bg-transparent text-[16px] text-terminal-bright caret-terminal-bright outline-none disabled:opacity-60"
           />
         </form>
       ) : (
-        <div className="text-terminal-muted">— session ended —</div>
+        <div className="text-terminal-muted">{t('lab.sessionEnded')}</div>
       )}
       <div ref={endRef} />
     </div>

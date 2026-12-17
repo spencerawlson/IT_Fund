@@ -5,6 +5,8 @@ import { useCypherVoice, unlockVoiceAudio } from '@/api/voice';
 import { logCypherEvent } from '@/api/analytics';
 import { Button, Card } from '@/components/ui-glass';
 import { pillClass } from '@/components/academy/tutor/TutorAssist';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { CLOSING_I18N } from '@/data/missionsI18n';
 
 // Cypher's mission handoff, shown when the student finishes the practice
 // at the end of a lesson that has a mission (today: net-security /
@@ -33,6 +35,8 @@ import { pillClass } from '@/components/academy/tutor/TutorAssist';
 export const HANDOFF_LINE = "Excellent work, Agent. Now that you've learned and practiced, I have a mission for you. Click the 'Launch Mission' button on your right to begin.";
 
 export default function MissionHandoff({ missionId, lessonId }) {
+  const { t, lang } = useLanguage();
+  const line = CLOSING_I18N[lang]?.handoff || HANDOFF_LINE;
   const voiceRef = useRef({ talking: false, level: 0 });
   const voice = useCypherVoice(voiceRef);
   const [showLine, setShowLine] = useState(false);
@@ -53,7 +57,7 @@ export default function MissionHandoff({ missionId, lessonId }) {
     if (autoPlayedRef.current) return;
     autoPlayedRef.current = true;
     setSpoken(true);
-    voice.play(HANDOFF_LINE);
+    voice.play(line, 'cypher', 'lesson', lang);
   }, [voice.play]);
 
   return (
@@ -68,37 +72,37 @@ export default function MissionHandoff({ missionId, lessonId }) {
             // Voice unavailable or muted: listening can't happen, so the
             // line is shown as text with the Hear button, as before.
             // Same when the student asked to read it.
-            <p className="mt-2 text-body text-ink-1">{HANDOFF_LINE}</p>
+            <p className="mt-2 text-body text-ink-1">{line}</p>
           ) : null}
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {voice.loading ? (
               <button type="button" disabled className={pillClass}>
-                <Volume2 size={15} className="text-action" /> Loading voice…
+                <Volume2 size={15} className="text-action" /> {t('mission.loadingVoice')}
               </button>
             ) : voice.playing ? (
               <>
                 <button type="button" disabled className={pillClass}>
-                  <Volume2 size={15} className="text-action" /> Speaking…
+                  <Volume2 size={15} className="text-action" /> {t('mission.speaking')}
                 </button>
-                <button type="button" onClick={voice.stop} className={pillClass} aria-label="Stop Cypher speaking">
-                  <Square size={13} className="fill-current" /> Stop
+                <button type="button" onClick={voice.stop} className={pillClass} aria-label={t('mission.stopSpeaking')}>
+                  <Square size={13} className="fill-current" /> {t('common.stop')}
                 </button>
               </>
             ) : voice.fallback || !spoken ? (
               <button
                 type="button"
-                onClick={() => { setSpoken(true); voice.play(HANDOFF_LINE); }}
+                onClick={() => { setSpoken(true); voice.play(line, 'cypher', 'lesson', lang); }}
                 className={pillClass}
               >
-                <Volume2 size={15} className="text-action" /> Hear Cypher say it
+                <Volume2 size={15} className="text-action" /> {t('mission.hearSay')}
               </button>
             ) : (
               <button
                 type="button"
-                onClick={() => voice.play(HANDOFF_LINE)}
+                onClick={() => voice.play(line, 'cypher', 'lesson', lang)}
                 className={pillClass}
               >
-                <Volume2 size={15} className="text-action" /> Hear again
+                <Volume2 size={15} className="text-action" /> {t('mission.hearAgain')}
               </button>
             )}
             {!voice.fallback && (
@@ -108,7 +112,7 @@ export default function MissionHandoff({ missionId, lessonId }) {
                 className={pillClass}
                 aria-expanded={showLine}
               >
-                {showLine ? 'Hide message' : 'Read message'}
+                {showLine ? t('mission.hideMessage') : t('mission.readMessage')}
               </button>
             )}
           </div>
@@ -116,7 +120,7 @@ export default function MissionHandoff({ missionId, lessonId }) {
         </div>
         <div className="shrink-0 sm:self-center">
           <Button to={`/missions/${missionId}`} variant="primary" size="sm" onClick={() => unlockVoiceAudio()}>
-            Launch Mission
+            {t('mission.launch')}
           </Button>
         </div>
       </div>

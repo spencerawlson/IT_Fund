@@ -29,8 +29,8 @@ function fmtClock(ms) {
 
 export default function PracticeExam() {
   const state = useAcademy();
-  const { lang } = useLanguage();
-  useDocumentTitle('Practice Exam · Road to CISSP');
+  const { lang, t, tOr, locale } = useLanguage();
+  useDocumentTitle(t('exam.documentTitle'));
   const { subscribed, loading } = useSubscription();
   const exam = state.exam;
   // The exam is built server-side (entitled content API), so starting is
@@ -53,18 +53,18 @@ export default function PracticeExam() {
     return (
       <main className="min-h-screen text-ink-1">
         <Seo
-          title="CISSP practice exam — test-day simulator · Road to CISSP"
-          description="100 questions sampled from every track, weighted by the official CISSP domain weights. 3 hours on the clock — the timer survives a refresh."
+          title={t('exam.seoTitle', { title: 'CISSP' })}
+          description={t('exam.seoDescCissp')}
           path="/academy/exam"
         />
         <div className="mx-auto max-w-3xl px-4 py-6 sm:px-8 sm:py-10">
           {/* Same heading as the start screen: the page needs its <h1> in
               the paywalled state too (prerender renders this branch for
               anonymous visitors). */}
-          <div className="text-small font-semibold text-ink-2">Test-day simulator</div>
-          <h1 className="mt-1 text-title text-ink-1">CISSP practice exam</h1>
+          <div className="text-small font-semibold text-ink-2">{t('exam.eyebrow')}</div>
+          <h1 className="mt-1 text-title text-ink-1">{t('exam.heading', { title: 'CISSP' })}</h1>
           <div className="mt-6">
-            <UpgradePrompt what="The CISSP practice exam" />
+            <UpgradePrompt what={t('exam.upgradeWhat', { title: 'CISSP' })} />
           </div>
         </div>
       </main>
@@ -74,8 +74,8 @@ export default function PracticeExam() {
   return (
     <main className="min-h-screen text-ink-1">
       <Seo
-        title="CISSP practice exam — test-day simulator · Road to CISSP"
-        description="100 questions sampled from every track, weighted by the official CISSP domain weights. 3 hours on the clock — the timer survives a refresh."
+        title={t('exam.seoTitle', { title: 'CISSP' })}
+        description={t('exam.seoDescCissp')}
         path="/academy/exam"
       />
       <div className="mx-auto max-w-3xl px-4 py-6 sm:px-8 sm:py-10">
@@ -92,30 +92,31 @@ export default function PracticeExam() {
 // -------------------------------------------------------------------------------------------------
 
 function StartScreen({ history, onStart, starting, startError }) {
+  const { t, tOr, locale } = useLanguage();
   const recent = history.slice(0, 3);
   return (
     <div>
-      <Button to="/app" variant="ghost" size="sm" icon={ArrowLeft} className="-ml-3 mb-6">Home</Button>
-      <div className="text-small font-semibold text-ink-2">Test-day simulator</div>
-      <h1 className="mt-1 text-title text-ink-1">CISSP practice exam</h1>
+      <Button to="/app" variant="ghost" size="sm" icon={ArrowLeft} className="-ml-3 mb-6">{t('common.home')}</Button>
+      <div className="text-small font-semibold text-ink-2">{t('exam.eyebrow')}</div>
+      <h1 className="mt-1 text-title text-ink-1">{t('exam.heading', { title: 'CISSP' })}</h1>
 
       <Card level={2} padding="lg" className="mt-6">
         <ul className="space-y-3 text-body text-ink-1">
-          <li className="flex gap-3"><ListChecks size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{EXAM_QUESTION_COUNT} questions, sampled from every track and weighted by the official CISSP domain weights.</li>
-          <li className="flex gap-3"><Clock size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{EXAM_DURATION_MIN / 60} hours on the clock. The timer survives a refresh — closing the tab does not buy you time.</li>
-          <li className="flex gap-3"><Award size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{EXAM_PASS_PCT}% proficiency to pass this simulator, with a per-domain breakdown so you know exactly what to study next. (The real CISSP passes at a 700/1000 scaled score, not a percentage.)</li>
-          <li className="flex gap-3"><Info size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />Fixed-length practice: the real CISSP is computer-adaptive (it adjusts difficulty as you answer). Treat this as a knowledge check, not a test-day prediction.</li>
+          <li className="flex gap-3"><ListChecks size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{t('exam.questionsCissp', { count: EXAM_QUESTION_COUNT })}</li>
+          <li className="flex gap-3"><Clock size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{t('exam.hoursClock', { hours: EXAM_DURATION_MIN / 60 })}</li>
+          <li className="flex gap-3"><Award size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{t('exam.passCissp', { pct: EXAM_PASS_PCT })}</li>
+          <li className="flex gap-3"><Info size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{t('exam.adaptiveNote')}</li>
         </ul>
         <div className="mt-6">
-          <Button size="lg" icon={Play} onClick={onStart} disabled={starting} className="w-full sm:w-auto">{starting ? 'Building your exam…' : 'Start the exam'}</Button>
-          {startError && <p className="mt-3 text-small text-red-600">Couldn’t start the exam — check your connection and try again.</p>}
+          <Button size="lg" icon={Play} onClick={onStart} disabled={starting} className="w-full sm:w-auto">{starting ? t('exam.building') : t('exam.start')}</Button>
+          {startError && <p className="mt-3 text-small text-red-600">{t('exam.startFailed')}</p>}
         </div>
-        <p className="mt-3 text-small text-ink-2">One sitting. Flag questions to revisit them before you finish.</p>
+        <p className="mt-3 text-small text-ink-2">{t('exam.oneSitting')}</p>
       </Card>
 
-      <h2 className="mt-10 text-heading text-ink-1">Previous attempts</h2>
+      <h2 className="mt-10 text-heading text-ink-1">{t('exam.previousAttempts')}</h2>
       {recent.length === 0 ? (
-        <p className="mt-3 text-body text-ink-2">No attempts yet. Your last three will appear here.</p>
+        <p className="mt-3 text-body text-ink-2">{t('exam.noAttempts')}</p>
       ) : (
         <ul className="mt-4 space-y-2">
           {recent.map((a) => (
@@ -123,14 +124,14 @@ function StartScreen({ history, onStart, starting, startError }) {
               <Card level={1} padding="md" className="flex items-center justify-between gap-4">
                 <div>
                   <p className="text-body font-semibold text-ink-1 tabular-nums">{a.pct}%</p>
-                  <p className="text-small text-ink-2">{new Date(a.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })} · {a.correct}/{a.total}</p>
+                  <p className="text-small text-ink-2">{new Date(a.at).toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' })} · {a.correct}/{a.total}</p>
                 </div>
                 <span className={cn(
                   'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-small font-semibold',
                   a.passed ? 'border-success/40 bg-success/15 text-success' : 'border-black/15 bg-black/[0.03] text-ink-2',
                 )}>
                   {a.passed ? <Check size={14} aria-hidden="true" /> : <X size={14} aria-hidden="true" />}
-                  {a.passed ? 'Passed' : 'Not yet'}
+                  {a.passed ? t('exam.passed') : t('exam.notYet')}
                 </span>
               </Card>
             </li>
@@ -148,6 +149,7 @@ function StartScreen({ history, onStart, starting, startError }) {
 const ANNOUNCE_AT_MIN = [30, 10, 5];
 
 function RunningExam({ exam }) {
+  const { t, tOr, locale } = useLanguage();
   const [now, setNow] = useState(Date.now());
   const [confirming, setConfirming] = useState(false);
   const [announce, setAnnounce] = useState('');
@@ -177,7 +179,7 @@ function RunningExam({ exam }) {
     for (const m of ANNOUNCE_AT_MIN) {
       if (remaining <= m * 60 * 1000 && remaining > 0 && !announcedRef.current.has(m)) {
         announcedRef.current.add(m);
-        setAnnounce(`${m} minutes remaining in the exam.`);
+        setAnnounce(t('exam.minutesRemainingAnnounce', { m }));
       }
     }
   }, [remaining]);
@@ -198,14 +200,14 @@ function RunningExam({ exam }) {
       <div className="sticky top-safe z-10 -mx-4 bg-[var(--bg-base)]/90 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8">
         <div className="flex items-center justify-between gap-3">
           <p className="text-small font-semibold text-ink-2 tabular-nums">
-            Question {exam.index + 1} <span className="text-ink-3">of {exam.questions.length}</span>
+            {t('exam.questionOf', { i: exam.index + 1, total: exam.questions.length })}
           </p>
           <p className={cn('flex items-center gap-1.5 text-small font-semibold tabular-nums', urgent ? 'text-danger' : 'text-ink-1')}>
             <Clock size={14} aria-hidden="true" />
-            <span aria-label={`${Math.ceil(remaining / 60000)} minutes remaining`}>{fmtClock(remaining)}</span>
+            <span aria-label={t('exam.minutesRemaining', { m: Math.ceil(remaining / 60000) })}>{fmtClock(remaining)}</span>
           </p>
         </div>
-        <ProgressBar className="mt-2" value={((exam.index + 1) / exam.questions.length) * 100} label="Exam progress" showValue={false} size="sm" />
+        <ProgressBar className="mt-2" value={((exam.index + 1) / exam.questions.length) * 100} label={t('exam.progress')} showValue={false} size="sm" />
         <div className="mt-2 flex items-center justify-between gap-2">
           <button
             type="button"
@@ -216,17 +218,17 @@ function RunningExam({ exam }) {
               flagged ? 'bg-warning/15 text-warning' : 'text-ink-2 hover:bg-black/[0.03] hover:text-ink-1',
             )}
           >
-            <Flag size={14} aria-hidden="true" />{flagged ? 'Flagged' : 'Flag for review'}
+            <Flag size={14} aria-hidden="true" />{flagged ? t('exam.flagged') : t('exam.flagReview')}
           </button>
-          <p className="text-small text-ink-2 tabular-nums">{answeredCount} answered</p>
+          <p className="text-small text-ink-2 tabular-nums">{t('exam.answeredCount', { count: answeredCount })}</p>
           {confirming ? (
             <span className="inline-flex items-center gap-2">
-              <button type="button" onClick={() => setConfirming(false)} className="rounded-control min-h-11 px-3 py-1.5 text-small font-semibold text-ink-2 hover:text-ink-1">Keep going</button>
-              <Button size="sm" variant="secondary" onClick={() => finishPracticeExam()}>Submit exam</Button>
+              <button type="button" onClick={() => setConfirming(false)} className="rounded-control min-h-11 px-3 py-1.5 text-small font-semibold text-ink-2 hover:text-ink-1">{t('exam.keepGoing')}</button>
+              <Button size="sm" variant="secondary" onClick={() => finishPracticeExam()}>{t('exam.submit')}</Button>
             </span>
           ) : (
             <button type="button" onClick={() => setConfirming(true)} className="rounded-control min-h-11 px-3 py-1.5 text-small font-semibold text-ink-2 hover:text-danger">
-              Finish early
+              {t('exam.finishEarly')}
             </button>
           )}
         </div>
@@ -235,12 +237,12 @@ function RunningExam({ exam }) {
       {/* Question card */}
       <Card level={2} padding="lg" className="mt-4">
         <p className="text-caption font-semibold uppercase tracking-wider" style={{ color: domainById[q.domain].color }}>
-          Domain {q.domain} · {domainById[q.domain].title}
+          {t('exam.domainLabel', { id: q.domain, title: tOr('exam.domain.cissp.' + q.domain, domainById[q.domain].title) })}
         </p>
         <h2 className="mt-2 text-heading text-ink-1">{q.card.q}</h2>
 
         <fieldset className="mt-5">
-          <legend className="sr-only">Answer choices for question {exam.index + 1}</legend>
+          <legend className="sr-only">{t('exam.answerChoices', { n: exam.index + 1 })}</legend>
           <div className="space-y-2">
             {q.options.map((opt, i) => {
               const selected = exam.answers[q.id] === i;
@@ -271,20 +273,20 @@ function RunningExam({ exam }) {
 
       {/* Prev / next */}
       <div className="mt-4 flex items-center justify-between gap-2">
-        <Button variant="secondary" icon={ChevronLeft} disabled={exam.index === 0} onClick={() => go(exam.index - 1)}>Previous</Button>
+        <Button variant="secondary" icon={ChevronLeft} disabled={exam.index === 0} onClick={() => go(exam.index - 1)}>{t('common.previous')}</Button>
         {exam.index < exam.questions.length - 1 ? (
-          <Button iconAfter={ChevronRight} onClick={() => go(exam.index + 1)}>Next</Button>
+          <Button iconAfter={ChevronRight} onClick={() => go(exam.index + 1)}>{t('common.next')}</Button>
         ) : (
-          <Button onClick={() => setConfirming(true)}>Review & finish</Button>
+          <Button onClick={() => setConfirming(true)}>{t('exam.reviewFinish')}</Button>
         )}
       </div>
 
       {/* Question navigator */}
       <details className="group mt-6">
         <summary className="cursor-pointer list-none text-small font-semibold text-ink-2 hover:text-ink-1">
-          Question navigator <span className="text-ink-3">({answeredCount}/{exam.questions.length} answered{exam.flagged.length > 0 && `, ${exam.flagged.length} flagged`})</span>
+          {t('exam.navigator')} <span className="text-ink-3">{t('exam.navigatorCounts', { answered: answeredCount, total: exam.questions.length, flagged: exam.flagged.length > 0 ? t('exam.navigatorFlagged', { count: exam.flagged.length }) : '' })}</span>
         </summary>
-        <div className="mt-3 grid grid-cols-10 gap-1.5 sm:grid-cols-20" role="group" aria-label="Jump to a question">
+        <div className="mt-3 grid grid-cols-10 gap-1.5 sm:grid-cols-20" role="group" aria-label={t('exam.jumpQuestion')}>
           {exam.questions.map((qq, i) => {
             const answered = exam.answers[qq.id] !== undefined;
             const isFlagged = exam.flagged.includes(qq.id);
@@ -293,7 +295,7 @@ function RunningExam({ exam }) {
                 key={qq.id}
                 type="button"
                 onClick={() => go(i)}
-                aria-label={`Question ${i + 1}${answered ? ', answered' : ', unanswered'}${isFlagged ? ', flagged' : ''}${i === exam.index ? ', current' : ''}`}
+                aria-label={t('exam.navAria', { n: i + 1, state: `${answered ? t('exam.navAnswered') : t('exam.navUnanswered')}${isFlagged ? t('exam.navFlagged') : ''}${i === exam.index ? t('exam.navCurrent') : ''}` })}
                 aria-current={i === exam.index ? 'true' : undefined}
                 className={cn(
                   'flex h-8 items-center justify-center rounded text-caption font-semibold tabular-nums transition-colors',
@@ -312,8 +314,8 @@ function RunningExam({ exam }) {
         </div>
       </details>
 
-      <button type="button" onClick={() => { if (window.confirm('Abandon this exam? Your answers will not be recorded.')) clearPracticeExam(); }} className="mt-8 text-small text-ink-3 hover:text-ink-2">
-        Abandon exam (nothing is recorded)
+      <button type="button" onClick={() => { if (window.confirm(t('exam.abandonConfirm'))) clearPracticeExam(); }} className="mt-8 text-small text-ink-3 hover:text-ink-2">
+        {t('exam.abandon')}
       </button>
     </div>
   );
@@ -324,11 +326,12 @@ function RunningExam({ exam }) {
 // -------------------------------------------------------------------------------------------------
 
 function ReportScreen({ exam, onStart, starting, startError }) {
+  const { t, tOr, locale } = useLanguage();
   const { result } = exam;
   return (
     <div>
-      <p className="text-small font-semibold text-ink-2">Exam report</p>
-      <h1 className="mt-1 text-title text-ink-1">{result.passed ? 'You passed' : 'Not yet — keep going'}</h1>
+      <p className="text-small font-semibold text-ink-2">{t('exam.report')}</p>
+      <h1 className="mt-1 text-title text-ink-1">{result.passed ? t('exam.youPassed') : t('exam.notYetKeepGoing')}</h1>
 
       <Card level={2} padding="lg" className="mt-6 text-center">
         <span className={cn(
@@ -338,14 +341,14 @@ function ReportScreen({ exam, onStart, starting, startError }) {
           {result.passed ? <Check size={32} aria-hidden="true" /> : <X size={30} aria-hidden="true" />}
         </span>
         <p className="mt-4 text-title tabular-nums text-ink-1">{result.pct}%</p>
-        <p className="mt-1 text-small text-ink-2">{result.correct} / {result.total} correct · {EXAM_PASS_PCT}% needed to pass</p>
+        <p className="mt-1 text-small text-ink-2">{t('exam.reportScore', { correct: result.correct, total: result.total, pct: EXAM_PASS_PCT })}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <Button icon={RotateCcw} onClick={onStart} disabled={starting}>{starting ? 'Building your exam…' : 'Retake exam'}</Button>
-          <Button to="/app" variant="secondary" icon={Home}>Back to home</Button>
+          <Button icon={RotateCcw} onClick={onStart} disabled={starting}>{starting ? t('exam.building') : t('exam.retake')}</Button>
+          <Button to="/app" variant="secondary" icon={Home}>{t('exam.backHome')}</Button>
         </div>
       </Card>
 
-      <h2 className="mt-10 text-heading text-ink-1">Per-domain breakdown</h2>
+      <h2 className="mt-10 text-heading text-ink-1">{t('exam.perDomain')}</h2>
       <Card level={2} padding="md" className="mt-4">
         <ul className="divide-y divide-black/[0.06]">
           {CISSP_DOMAINS.map((d) => {
@@ -355,14 +358,14 @@ function ReportScreen({ exam, onStart, starting, startError }) {
                 <div className="flex items-baseline justify-between gap-4">
                   <p className="min-w-0 text-body font-semibold text-ink-1">
                     <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full" style={{ background: d.color }} aria-hidden="true" />
-                    <span className="tabular-nums text-ink-2">{d.id}.</span> {d.title}
+                    <span className="tabular-nums text-ink-2">{d.id}.</span> {tOr('exam.domain.cissp.' + d.id, d.title)}
                   </p>
                   <p className="flex shrink-0 items-center gap-1.5 text-small tabular-nums text-ink-2">
-                    {!pd.passed && <TriangleAlert size={14} className="text-warning" aria-label="Below target" />}
+                    {!pd.passed && <TriangleAlert size={14} className="text-warning" aria-label={t('exam.belowTarget')} />}
                     {pd.pct}% <span className="text-ink-3">({pd.correct}/{pd.total})</span>
                   </p>
                 </div>
-                <ProgressBar className="mt-2" value={pd.pct} label={`Domain ${d.id}: ${d.title}`} showValue={false} size="sm" />
+                <ProgressBar className="mt-2" value={pd.pct} label={`Domain ${d.id}: ${tOr('exam.domain.cissp.' + d.id, d.title)}`} showValue={false} size="sm" />
               </li>
             );
           })}
@@ -371,7 +374,7 @@ function ReportScreen({ exam, onStart, starting, startError }) {
 
       {result.missed.length > 0 && (
         <section aria-labelledby="missed-heading" className="mt-10">
-          <h2 id="missed-heading" className="text-heading text-ink-1">Review missed questions ({result.missed.length})</h2>
+          <h2 id="missed-heading" className="text-heading text-ink-1">{t('exam.reviewMissed', { count: result.missed.length })}</h2>
           <ul className="mt-4 space-y-3">
             {result.missed.map((mq) => {
               const chosen = exam.answers[mq.id];
@@ -379,14 +382,14 @@ function ReportScreen({ exam, onStart, starting, startError }) {
                 <li key={mq.id}>
                   <Card level={1} padding="md">
                     <p className="text-caption font-semibold uppercase tracking-wider" style={{ color: domainById[mq.domain].color }}>
-                      Domain {mq.domain} · {domainById[mq.domain].title}
+                      {t('exam.domainLabel', { id: mq.domain, title: tOr('exam.domain.cissp.' + mq.domain, domainById[mq.domain].title) })}
                     </p>
                     <p className="mt-1 text-body font-semibold text-ink-1">{mq.card.q}</p>
                     <p className="mt-2 text-small text-ink-2">
-                      Your answer: <span className="text-danger">{chosen === undefined ? 'Not answered' : mq.options[chosen]}</span>
+                      {t('exam.yourAnswer')} <span className="text-danger">{chosen === undefined ? t('exam.notAnswered') : mq.options[chosen]}</span>
                     </p>
                     <p className="mt-1 text-small text-ink-2">
-                      Correct: <span className="font-semibold text-success">{mq.options[mq.correct]}</span>
+                      {t('exam.correctAnswer')} <span className="font-semibold text-success">{mq.options[mq.correct]}</span>
                     </p>
                     {mq.card.x && <p className="mt-2 text-small leading-relaxed text-ink-1">{mq.card.x}</p>}
                   </Card>
@@ -398,7 +401,7 @@ function ReportScreen({ exam, onStart, starting, startError }) {
       )}
 
       {result.missed.length === 0 && (
-        <EmptyState icon={Award} title="Flawless run" text="Every single question correct. The real exam should feel familiar." />
+        <EmptyState icon={Award} title={t('exam.flawlessTitle')} text={t('exam.flawlessText')} />
       )}
     </div>
   );

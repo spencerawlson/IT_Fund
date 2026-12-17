@@ -3,12 +3,14 @@ import { Check, X, RotateCw } from 'lucide-react';
 import { gradeCard, cardState, useAcademy, MAX_BOX } from '@/lib/academy';
 import RichText from './RichText';
 import TutorAssist from './tutor/TutorAssist';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Cards answered "Again" come back this many cards later in the same session.
 const REQUEUE_GAP = 3;
 
 /** Spaced-repetition flashcards. Calls onDone({ known, total }) when the queue is empty. */
 export default function FlashDeck({ cards, color = '#3B82F6', onGrade, onDone, meta }) {
+  const { lang, t } = useLanguage();
   const state = useAcademy();
   const [queue, setQueue] = useState(cards);
   const [flipped, setFlipped] = useState(false);
@@ -56,10 +58,10 @@ export default function FlashDeck({ cards, color = '#3B82F6', onGrade, onDone, m
     <div className="mx-auto max-w-xl">
       <div className="mb-3 flex items-center justify-between text-caption text-ink-2">
         <span>
-          {done} / {cards.length} cleared
+          {t('flash.cleared', { done, total: cards.length })}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          Box
+          {t('flash.box')}
           {Array.from({ length: MAX_BOX }, (_, i) => (
             <span key={i} className="h-2 w-2 rounded-full" style={{ backgroundColor: i < box ? color : 'rgba(255,255,255,0.12)' }} />
           ))}
@@ -73,23 +75,23 @@ export default function FlashDeck({ cards, color = '#3B82F6', onGrade, onDone, m
         type="button"
         onClick={() => setFlipped((f) => !f)}
         className="flip-card block h-[22rem] w-full text-left sm:h-80"
-        aria-label={flipped ? 'Show question' : 'Reveal answer'}
+        aria-label={flipped ? t('flash.showQuestion') : t('flash.revealAnswer')}
       >
         <div className={`flip-inner relative h-full w-full ${flipped ? 'flipped' : ''}`}>
           <div className="flip-front absolute inset-0 flex flex-col items-center justify-center gap-4 glass-2 rounded-control p-7 text-center">
-            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Question</p>
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{t('common.question')}</p>
             <h2 className="text-xl font-bold leading-snug text-ink-1 sm:text-2xl">
               <RichText text={current.q} />
             </h2>
             <p className="inline-flex items-center gap-1 text-caption text-ink-2">
-              <RotateCw size={12} /> Tap or press Space to flip
+              <RotateCw size={12} /> {t('flash.flipHint')}
             </p>
           </div>
           <div
             className="flip-back absolute inset-0 flex flex-col justify-center gap-3 overflow-y-auto rounded-control border p-7"
             style={{ borderColor: `${color}55`, background: `linear-gradient(135deg, ${color}1f, transparent)` }}
           >
-            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Answer</p>
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{t('common.answer')}</p>
             <p className="text-xl font-bold leading-snug text-ink-1">
               <RichText text={current.a} />
             </p>
@@ -105,8 +107,8 @@ export default function FlashDeck({ cards, color = '#3B82F6', onGrade, onDone, m
       {flipped && (
         <TutorAssist
           key={current.id}
-          actions={[{ mode: 'simplify', label: 'Explain simply' }, { mode: 'example', label: 'Real example' }]}
-          context={{ ...meta, question: current.q, answer: current.a, explanation: current.x }}
+          actions={[{ mode: 'simplify', label: t('flash.explainSimply') }, { mode: 'example', label: t('flash.realExample') }]}
+          context={{ ...meta, lang, question: current.q, answer: current.a, explanation: current.x }}
           className="mt-4"
         />
       )}
@@ -117,18 +119,18 @@ export default function FlashDeck({ cards, color = '#3B82F6', onGrade, onDone, m
           disabled={!flipped}
           className="flex items-center justify-center gap-2 glass-2 rounded-xl py-3 text-sm font-semibold text-ink-2 transition hover:bg-rose-500/10 hover:text-danger disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <X size={16} /> Again <kbd className="ml-1 text-caption text-ink-2">1</kbd>
+          <X size={16} /> {t('flash.again')} <kbd className="ml-1 text-caption text-ink-2">1</kbd>
         </button>
         <button
           onClick={() => answer(true)}
           disabled={!flipped}
           className="glass-btn flex min-h-11 items-center justify-center gap-2 rounded-control text-body font-semibold"
         >
-          <Check size={16} /> Got it <kbd className="ml-1 text-caption opacity-70">2</kbd>
+          <Check size={16} /> {t('flash.gotIt')} <kbd className="ml-1 text-caption opacity-70">2</kbd>
         </button>
       </div>
       <p className="mt-3 text-center text-caption text-ink-2">
-        Be honest: "Again" brings the card back soon; "Got it" pushes it to a later review day.
+        {t('flash.honesty', { again: t('flash.again'), gotIt: t('flash.gotIt') })}
       </p>
     </div>
   );

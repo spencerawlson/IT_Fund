@@ -22,6 +22,7 @@ import { recordMissionCompletion, recordVerifiedLabCompletion } from '@/lib/acad
 import { LESSONS_FOR_LAB } from '@/data/labLessons';
 import UpgradePrompt from '@/components/UpgradePrompt';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
+import { translate, translateOr } from '@/i18n/locales';
 
 // The draft autosave debounce: keystrokes are saved 750ms after the last
 // one, and immediately on blur, so a reload restores what was typed.
@@ -46,6 +47,18 @@ const MISSION_OBJECTIVE_LABELS = {
   document: 'Write up the incident report',
   report: 'File the incident report',
 };
+const MISSION_OBJECTIVE_LABEL_KEYS = {
+  topology: 'mission.objective.topology',
+  'firewall-inspect': 'mission.objective.firewallInspect',
+  'flood-source': 'mission.objective.floodSource',
+  document: 'mission.objective.document',
+  report: 'mission.objective.report',
+};
+// Server labels win; the fallback label localizes.
+const objectiveLabel = (o, lang = 'en') => o.label
+  || (MISSION_OBJECTIVE_LABEL_KEYS[o.id]
+    ? translateOr(lang, MISSION_OBJECTIVE_LABEL_KEYS[o.id], MISSION_OBJECTIVE_LABELS[o.id])
+    : o.id);
 
 // Lab objective ids per lab, for the completion dossier (which lists the
 // lab's objectives only) and the terminal workspace's attestation list.
@@ -65,13 +78,12 @@ function titleCase(callsign) {
  *  The objectives panel mirrors the same list on the page (approved
  *  redesign); this listing is what the runner prints, and the unit test
  *  asserts it matches the page's state. */
-export function formatObjectives(objectives = []) {
-  const count = `${objectives.filter((o) => o.passed).length}/${objectives.length} objectives complete`;
-  const lines = objectives.map((o) => {
-    const label = o.label || MISSION_OBJECTIVE_LABELS[o.id] || o.id;
-    return `  [${o.passed ? 'x' : ' '}] ${label}`;
+export function formatObjectives(objectives = [], lang = 'en') {
+  const count = translate(lang, 'mission.objectivesComplete', {
+    passed: objectives.filter((o) => o.passed).length, total: objectives.length,
   });
-  return `Mission objectives (${count}):\n${lines.join('\n')}`;
+  const lines = objectives.map((o) => `  [${o.passed ? 'x' : ' '}] ${objectiveLabel(o, lang)}`);
+  return `${translate(lang, 'mission.objectivesList', { count })}\n${lines.join('\n')}`;
 }
 
 /** Lab objectives with live pass/fail from the last validation, for
@@ -80,6 +92,7 @@ export function formatObjectives(objectives = []) {
  *  finding and re-validates — the same contract as LabWorkspace's
  *  LabObjectives, trimmed to this page (no device tabs, no draft). */
 function MissionLabObjectives({ objectives, results, onAttest, busy = false }) {
+  const { t } = useLanguage();
   const resultFor = (id) => (results || []).find((r) => r.objective_id === id);
   return (
     <ol className="space-y-2">
@@ -98,17 +111,17 @@ function MissionLabObjectives({ objectives, results, onAttest, busy = false }) {
             <span className="min-w-0 flex-1">
               <span className="block text-body text-ink-1">{o.label}</span>
               {r && !passed && <span className="block text-small text-ink-2">{r.message}</span>}
-              {!r && o.hints?.[0] && <span className="block text-small text-ink-2">Hint: {o.hints[0]}</span>}
+              {!r && o.hints?.[0] && <span className="block text-small text-ink-2">{t('mission.hintFor', { hint: o.hints[0] })}</span>}
             </span>
             {!passed && (
               <button
                 type="button"
                 onClick={() => onAttest(o)}
                 disabled={busy}
-                title="You ran this step for real — record it as done"
+                title={t('mission.attestTitle')}
                 className="shrink-0 self-start rounded-control border border-black/10 px-2 py-1 text-caption font-semibold text-ink-2 transition hover:border-black/25 hover:text-ink-1 disabled:opacity-50"
               >
-                I did this
+                {t('mission.didThis')}
               </button>
             )}
           </li>
@@ -173,7 +186,10 @@ export async function execWithSessionRecovery({ sessionId, exec, refreshSession,
  *  never loads it. */
 export default function MissionWorkspace() {
   const { lang, t } = useLanguage();
-  useDocumentTitle('Cyber Mission · Road to CISSP');
+  const friendly = (e, opts = {}) => friendlyErrorMessage(e, {
+    network: t('common.errorNetwork'), fallback: t('common.errorGeneric'), ...opts,
+  });
+  useDocumentTitle(t('mission.documentTitle'));
   const { missionId } = useParams();
   const isSocMission = missionId === SOC_MISSION_ID;
   const navigate = useNavigate();
@@ -252,9 +268,9 @@ export default function MissionWorkspace() {
         if (!live) return;
         if (e.status === 401 || e.status === 402) {
           setEntitled(false);
-          setError(friendlyErrorMessage(e));
+          setError(friendly(e));
         } else {
-          setError(friendlyErrorMessage(e, { fallback: 'Mission unavailable.' }));
+          setError(friendly(e, { fallback: t('mission.unavailablePeriod') }));
         }
       }
     })();
@@ -292,7 +308,7 @@ export default function MissionWorkspace() {
       applyAttemptState(res);
       return res;
     } catch (e) {
-      setError(friendlyErrorMessage(e));
+      setError(friendly(e));
       throw e;
     } finally {
       setBusy(false);
@@ -320,7 +336,7 @@ export default function MissionWorkspace() {
       if (attempt) applyAttemptState(await missionsApi.getAttempt(attempt.id));
       return true;
     } catch (e) {
-      setError(friendlyErrorMessage(e));
+      setError(friendly(e));
       return false;
     } finally {
       setBusy(false);
@@ -383,7 +399,7 @@ export default function MissionWorkspace() {
           // Fall through to the original error below.
         }
       }
-      setError(friendlyErrorMessage(e));
+      setError(friendly(e));
     } finally {
       setBusy(false);
     }
@@ -396,24 +412,24 @@ export default function MissionWorkspace() {
     const [cmd, ...args] = trimmed.split(/\s+/);
     const c = cmd.toLowerCase();
     const sub = (args[0] || '').toLowerCase();
-    const count = () => `${objectives.filter((o) => o.passed).length}/${objectives.length} objectives complete`;
+    const count = () => t('mission.objectivesComplete', { passed: objectives.filter((o) => o.passed).length, total: objectives.length });
 
-    if (c === 'objectives') return { output: formatObjectives(objectives) };
+    if (c === 'objectives') return { output: formatObjectives(objectives, lang) };
     const allDone = objectives.length > 0 && objectives.every((o) => o.passed);
     if (c === 'progress' || (c === 'lab' && sub === 'status') || (c === 'status')) {
-      return { output: allDone ? `${count()} — type \`complete\` (or click Mission complete) to finish the mission.` : count() };
+      return { output: allDone ? `${count()} — ${t('mission.term.typeComplete')}` : count() };
     }
     // Finish from the console (Spencer, 2026-11-18): same as the Mission
     // complete button -- once every objective (the incident report included)
     // passes, it completes the mission and the SOC room takes over.
     if (c === 'complete' || c === 'completed') {
-      if (!allDone) return { output: `Not yet: ${count()}. Run \`objectives\` to see what is left.` };
+      if (!allDone) return { output: t('mission.term.notYet', { count: count() }) };
       completeRef.current?.();
-      return { output: 'Mission complete — heading back to the SOC…' };
+      return { output: t('mission.term.completeSoc') };
     }
     if (c === 'hint') {
       const open = objectives.find((o) => !o.passed);
-      if (!open) return { output: 'Every objective is complete — file the incident report.' };
+      if (!open) return { output: t('mission.term.everyCompleteReport') };
       logCypherEvent({ event: 'hint_viewed', mission_id: missionId, meta: { objective_id: open.id } });
       // The written hints live on the mission definition (getMission's
       // public_dict covers lab + mission objectives) — the attempt
@@ -424,8 +440,8 @@ export default function MissionWorkspace() {
       // definition has no hint for the objective.
       const written = (missionDef?.objectives || []).find((o) => o.id === open.id)?.hints;
       const hints = Array.isArray(written) ? written.filter(Boolean) : [];
-      const body = hints.length ? hints.join('\n  ') : (open.message || 'Work through the mission step by step.');
-      return { output: `Hint for "${open.label || MISSION_OBJECTIVE_LABELS[open.id] || open.id}":\n  ${body}` };
+      const body = hints.length ? hints.join('\n  ') : (open.message || t('mission.term.stepByStep'));
+      return { output: `${t('mission.term.hintFor', { label: objectiveLabel(open, lang) })}\n  ${body}` };
     }
     if (c === 'check') {
       try {
@@ -440,29 +456,29 @@ export default function MissionWorkspace() {
             const view = await missionsApi.getAttempt(attempt.id);
             applyAttemptState(view);
             const passed = (view.objectives || []).filter((o) => o.passed).length;
-            missionCount = ` ${passed}/${(view.objectives || []).length} mission objectives complete.`;
+            missionCount = t('mission.term.checkedMission', { passed, total: (view.objectives || []).length });
           } catch { /* keep the lab-only count */ }
         }
-        return { output: `Checked. ${Object.values(s.progress || {}).filter(Boolean).length} lab objectives complete.${missionCount}`, session: s };
-      } catch (e) { return { output: friendlyErrorMessage(e, { fallback: 'The check could not run.' }), exit_code: 1 }; }
+        return { output: `${t('mission.term.checked', { labPassed: Object.values(s.progress || {}).filter(Boolean).length })}${missionCount}`, session: s };
+      } catch (e) { return { output: friendly(e, { fallback: t('mission.term.checkFailed') }), exit_code: 1 }; }
     }
-    if (c === 'lab' && sub === 'reset') { reset(); return { output: 'Resetting the lab environment...' }; }
+    if (c === 'lab' && sub === 'reset') { reset(); return { output: t('mission.term.resetting') }; }
     if (c === 'lab' && sub === 'exit') {
       setTimeout(() => navigate('/labs'), 300);
-      return { output: 'Leaving the mission. Back to the lab menu...' };
+      return { output: t('mission.term.leaving') };
     }
-    if (c === 'lab') return { output: 'Usage: lab reset | lab exit   (while in a mission)' };
+    if (c === 'lab') return { output: t('mission.term.usageLab') };
     if (c === 'help' || c === '?') {
       const meta = [
-        'Mission commands:',
-        '  objectives        show the mission objectives and your progress',
-        '  hint              a hint for the next unfinished objective',
-        '  check             re-check your work now',
-        '  progress          how many objectives are complete',
-        '  lab reset         start the lab over',
-        '  lab exit          leave to the lab menu',
+        t('mission.term.commandsTitle'),
+        `  objectives        ${t('mission.term.helpObjectives')}`,
+        `  hint              ${t('mission.term.helpHint')}`,
+        `  check             ${t('mission.term.helpCheck')}`,
+        `  progress          ${t('mission.term.helpProgress')}`,
+        `  lab reset         ${t('mission.term.helpReset')}`,
+        `  lab exit          ${t('mission.term.helpExit')}`,
         '',
-        'This mission\'s tools:',
+        t('mission.term.toolsTitle'),
       ].join('\n');
       try {
         const res = await labsApi.exec(session.id, 'help');
@@ -470,7 +486,7 @@ export default function MissionWorkspace() {
       } catch { return { output: meta }; }
     }
     return labsApi.exec(session.id, raw);
-  }, [session, objectives, attempt, applyAttemptState, reset, navigate, missionDef]);
+  }, [session, objectives, attempt, applyAttemptState, reset, navigate, missionDef, t, lang]);
 
   // Traffic test: ping the server from a host, then re-validate so the
   // blocked/allowed display comes from the latest validation state — never
@@ -491,7 +507,7 @@ export default function MissionWorkspace() {
       setTraffic({ host, output: output.trim() });
       applyAttemptState(await missionsApi.getAttempt(attempt.id));
     } catch (e) {
-      setError(friendlyErrorMessage(e));
+      setError(friendly(e));
     } finally {
       setTrafficBusy(false);
     }
@@ -523,7 +539,7 @@ export default function MissionWorkspace() {
     } catch (e) {
       // The server gates submit_report on the other objectives; surface its
       // missing-objectives error verbatim.
-      setReportError(friendlyErrorMessage(e, { fallback: 'The report could not be filed yet.' }));
+      setReportError(friendly(e, { fallback: t('mission.reportFileFailedYet') }));
       throw e;
     }
   }, [doAction]);
@@ -554,7 +570,7 @@ export default function MissionWorkspace() {
       }
       setShowClosing(true);
     } catch (e) {
-      setError(friendlyErrorMessage(e));
+      setError(friendly(e));
     } finally {
       setBusy(false);
     }
@@ -623,7 +639,7 @@ export default function MissionWorkspace() {
   if (error && !missionDef && !entitled) {
     return (
       <div className="flex min-h-[100dvh] items-center justify-center px-4 text-ink-1">
-        <UpgradePrompt what="This mission" />
+        <UpgradePrompt what={t('mission.this')} />
       </div>
     );
   }
@@ -632,21 +648,21 @@ export default function MissionWorkspace() {
       <div className="flex min-h-[100dvh] items-center justify-center px-4 text-ink-1">
         <EmptyState
           icon={error.toLowerCase().includes('unauth') ? Lock : SearchX}
-          title={error.toLowerCase().includes('unauth') ? 'Sign in to start missions' : 'Mission unavailable'}
+          title={error.toLowerCase().includes('unauth') ? t('mission.signInStart') : t('mission.unavailable')}
           text={error}
           to="/labs"
-          action="Back to Labs"
+          action={t('mission.backLabs')}
         />
       </div>
     );
   }
   if (!missionDef || !attempt || !session) {
-    return <div className="flex min-h-[100dvh] items-center justify-center text-ink-2">Starting mission…</div>;
+    return <div className="flex min-h-[100dvh] items-center justify-center text-ink-2">{t('mission.starting')}</div>;
   }
   if (!entitled) {
     return (
       <div className="flex min-h-[100dvh] items-center justify-center px-4 text-ink-1">
-        <UpgradePrompt what="This mission" />
+        <UpgradePrompt what={t('mission.this')} />
       </div>
     );
   }
@@ -659,14 +675,14 @@ export default function MissionWorkspace() {
   const missionForBrief = {
     callsign,
     brief: briefLines,
-    summary: hasMission(labId) ? getMission({ id: labId }, lang).summary : summaryWithObjectives(briefLines.join(' '), objectives.map((o) => ({ label: o.label || MISSION_OBJECTIVE_LABELS[o.id] || o.id })), lang),
+    summary: hasMission(labId) ? getMission({ id: labId }, lang).summary : summaryWithObjectives(briefLines.join(' '), objectives.map((o) => ({ label: objectiveLabel(o, lang) })), lang),
   };
   const done = attempt.status === 'COMPLETED' || !!debrief;
   const labObjectiveIds = LAB_OBJECTIVE_IDS_BY_LAB[labId] || [];
   const labObjectives = objectives.filter((o) => labObjectiveIds.includes(o.id));
   const labLike = {
     id: labId,
-    objectives: labObjectives.map((o) => ({ id: o.id, label: o.label || MISSION_OBJECTIVE_LABELS[o.id] || o.id })),
+    objectives: labObjectives.map((o) => ({ id: o.id, label: objectiveLabel(o, lang) })),
   };
   // Lab objectives as the definition serves them (with hints) for the
   // terminal workspace's attestation list; pass/fail comes from the last
@@ -723,12 +739,8 @@ export default function MissionWorkspace() {
         <section className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1" aria-label={t('mission.story')}>
           {isSocMission && (
           <Card level={2}>
-            <h2 className="text-heading text-ink-1">Topology — inspect the devices</h2>
-            <p className="mt-1 text-small text-ink-2">
-              The diagram follows the incident: unauthorized traffic from GUEST reaches the
-              server until your ACL stops it at R1. Click each device to inspect it — the
-              topology objective passes once all four are inspected.
-            </p>
+            <h2 className="text-heading text-ink-1">{t('mission.topologyInspectTitle')}</h2>
+            <p className="mt-1 text-small text-ink-2">{t('mission.topologyInspectBody')}</p>
             <div className="mt-4">
               <MissionTopology
                 devices={MISSION_TOPOLOGY_DEVICES}
@@ -743,25 +755,18 @@ export default function MissionWorkspace() {
           )}
           {!isSocMission && (
           <Card level={2}>
-            <h2 className="text-heading text-ink-1">Topology — follow the incident</h2>
-            <div className="mt-4"><MissionStory title={title} beats={['Link saturated', 'Find the flooding host', 'Stop it, then report']} /></div>
+            <h2 className="text-heading text-ink-1">{t('mission.topologyIncidentTitle')}</h2>
+            <div className="mt-4"><MissionStory title={title} beats={['topology.beat.flood.1', 'topology.beat.flood.2', 'topology.beat.flood.3']} /></div>
           </Card>
           )}
           {!isSocMission && (
           <Card level={2} className="mission-console">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <TerminalSquare size={18} className="text-terminal-bright" aria-hidden="true" />
-              <h2 className="font-mono text-heading text-terminal-bright">Your evidence</h2>
-              <span className="hidden text-caption text-terminal-muted sm:inline">
-                flood.pcap is in your home directory — read it with tshark, tcpdump, or Wireshark
-              </span>
+              <h2 className="font-mono text-heading text-terminal-bright">{t('mission.evidenceTitle')}</h2>
+              <span className="hidden text-caption text-terminal-muted sm:inline">{t('mission.evidenceFlood')}</span>
             </div>
-            <p className="text-small leading-relaxed text-terminal-muted">
-              The flood is in <code>flood.pcap</code>: a little ordinary traffic, then a burst of
-              packets against the web server from a single internal host. <code>capture.pcap</code> and{' '}
-              <code>dns-exfil.pcap</code> are there too, from the lab&apos;s earlier objectives.
-              Any tool works — the mission checks your finding, not your tool.
-            </p>
+            <p className="text-small leading-relaxed text-terminal-muted">{t('mission.evidenceBody')}</p>
             <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-black/10 bg-terminal-bg p-3 font-mono text-[12px] leading-relaxed text-terminal-text">
 {`tshark -r flood.pcap -q -z io,phs
 tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
@@ -772,12 +777,12 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
         </section>
 
         {/* 2 — Terminal before objectives (mobile and desktop centre). */}
-        <section className="min-w-0 lg:col-start-2 lg:row-start-1" aria-label="Mission console">
+        <section className="min-w-0 lg:col-start-2 lg:row-start-1" aria-label={t('mission.consoleAria')}>
           <Card level={2} className="mission-console">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <TerminalSquare size={18} className="text-terminal-bright" aria-hidden="true" />
-              <h2 className="font-mono text-heading text-terminal-bright">Mission Console</h2>
-              <span className="hidden text-caption text-terminal-muted sm:inline">type `help` for available operations — run `objectives` to see where you stand</span>
+              <h2 className="font-mono text-heading text-terminal-bright">{t('mission.consoleTitle')}</h2>
+              <span className="hidden text-caption text-terminal-muted sm:inline">{t('mission.consoleHint')}</span>
             </div>
             <div className="crt crt-flicker overflow-hidden rounded-xl">
               {/* Command errors show inline in the terminal (red line)
@@ -787,8 +792,8 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
                 sessionId={session.id}
                 runner={runner}
                 banner={isSocMission
-                  ? ['[ MISSION CONSOLE v1 ]', 'establishing uplink ............ OK', 'routing to R1 ............ ONLINE', `objectives: ${total} · callsign: ${callsign}`, 'type `help` for available operations', '']
-                  : ['[ MISSION CONSOLE v1 ]', 'analyst workstation ............ ONLINE', `objectives: ${total} · callsign: ${callsign}`, 'capture: flood.pcap is in your home directory', 'type `help` for available operations', '']}
+                  ? [t('mission.bannerTitle'), t('mission.bannerUplink'), t('mission.bannerRouting', { target: 'R1' }), t('mission.bannerObjectivesCallsign', { total, callsign }), t('mission.bannerHelp'), '']
+                  : [t('mission.bannerTitle'), t('mission.bannerWorkstation'), t('mission.bannerObjectivesCallsign', { total, callsign }), t('mission.bannerCapture'), t('mission.bannerHelp'), '']}
                 prompt={isSocMission ? 'R1# ' : 'analyst@analyst-ws:~$ '}
                 disabled={session.status === 'EXPIRED'}
                 onSession={setSession}
@@ -799,13 +804,11 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
 
         {/* 3 — Hands-on tools under the terminal: the ACL visual +
             firewall console (SOC), or packet analysis attestation. */}
-        <section className="min-w-0 lg:col-start-2 lg:row-start-2" aria-label="Mission tools">
+        <section className="min-w-0 lg:col-start-2 lg:row-start-2" aria-label={t('mission.toolsAria')}>
           {isSocMission && (
           <Card level={2}>
-            <h2 className="text-heading text-ink-1">Firewall console — R1, access-list 10</h2>
-            <p className="mt-1 text-small text-ink-2">
-              The buttons issue the real IOS commands on R1. Check the rules read-back after each step.
-            </p>
+            <h2 className="text-heading text-ink-1">{t('mission.firewallTitle')}</h2>
+            <p className="mt-1 text-small text-ink-2">{t('mission.firewallBody')}</p>
             <div className="mt-4">
               <FirewallConsole
                 rules={config}
@@ -820,11 +823,8 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
           )}
           {!isSocMission && (
             <Card level={2}>
-              <h2 className="text-heading text-ink-1">Packet analysis</h2>
-              <p className="mt-1 text-small text-ink-2">
-                Work the capture in the Mission Console, then record each step — “I did this” is
-                how this lab&apos;s objectives are checked.
-              </p>
+              <h2 className="text-heading text-ink-1">{t('mission.packetAnalysis')}</h2>
+              <p className="mt-1 text-small text-ink-2">{t('mission.packetBody')}</p>
               <div className="mt-4">
                 <MissionLabObjectives
                   objectives={labDefObjectives}
@@ -839,24 +839,21 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
 
         {/* 5 — Traffic test under the topology (SOC only). */}
         {isSocMission && (
-        <section className="min-w-0 lg:col-start-1 lg:row-start-2" aria-label="Traffic test">
+        <section className="min-w-0 lg:col-start-1 lg:row-start-2" aria-label={t('mission.trafficTitle')}>
           <Card level={2}>
-            <h2 className="text-heading text-ink-1">Traffic test</h2>
-            <p className="mt-1 text-small text-ink-2">
-              Ping the server from each host and read the replies. To check whether the
-              traffic checks pass, run <code>objectives</code> in the Mission Console.
-            </p>
+            <h2 className="text-heading text-ink-1">{t('mission.trafficTitle')}</h2>
+            <p className="mt-1 text-small text-ink-2">{t('mission.trafficBody')}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button size="sm" variant="secondary" onClick={() => pingTest('GUEST')} loading={trafficBusy} disabled={trafficBusy || session.status === 'EXPIRED'}>
-                Ping SRV from GUEST
+                {t('mission.pingFrom', { host: 'GUEST' })}
               </Button>
               <Button size="sm" variant="secondary" onClick={() => pingTest('PC1')} loading={trafficBusy} disabled={trafficBusy || session.status === 'EXPIRED'}>
-                Ping SRV from PC1
+                {t('mission.pingFrom', { host: 'PC1' })}
               </Button>
             </div>
             {traffic && (
               <pre className="mt-3 max-h-40 overflow-y-auto whitespace-pre-wrap break-words rounded-xl border border-black/10 bg-terminal-bg p-3 font-mono text-[12px] leading-relaxed text-terminal-text">
-                {`$ ping from ${traffic.host}\n${traffic.output}`}
+                {`${t('mission.pingOutputFrom', { host: traffic.host })}\n${traffic.output}`}
               </pre>
             )}
           </Card>
@@ -864,14 +861,11 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
         )}
 
         {/* 6 — Report cluster under the objectives. */}
-        <section className="flex min-w-0 flex-col gap-4 lg:col-start-3 lg:row-start-2" aria-label="Mission report">
+        <section className="flex min-w-0 flex-col gap-4 lg:col-start-3 lg:row-start-2" aria-label={t('mission.reportAria')}>
           {!isSocMission && !done && (
             <Card level={2}>
-              <h2 className="text-heading text-ink-1">Report the flooder</h2>
-              <p className="mt-1 text-small text-ink-2">
-                Name the flooding host and the kind of flood. Any tool works — tshark, tcpdump,
-                Wireshark — this checks your finding, not your tool.
-              </p>
+              <h2 className="text-heading text-ink-1">{t('mission.reportFlooderTitle')}</h2>
+              <p className="mt-1 text-small text-ink-2">{t('mission.reportFlooderBody')}</p>
               <div className="mt-4">
                 <FloodReportForm
                   initial={missionFindings?.flood || {}}
@@ -887,11 +881,8 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
 
           {!done && (
             <Card level={2} className="flex flex-col">
-              <h2 className="text-heading text-ink-1">Incident report</h2>
-              <p className="mt-1 text-small text-ink-2">
-                Write up what happened, why, and the fix — then file it. The server files it only
-                once the other objectives pass.
-              </p>
+              <h2 className="text-heading text-ink-1">{t('mission.incidentReportTitle')}</h2>
+              <p className="mt-1 text-small text-ink-2">{t('mission.incidentReportBody')}</p>
               <div className="mt-4 flex flex-1 flex-col">
                 <IncidentReportForm
                   initial={reportDraftInitial}
@@ -903,11 +894,11 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
                   disabled={session.status === 'EXPIRED'}
                   serverError={reportError}
                   {...(!isSocMission ? {
-                    gateHint: 'Finish the other objectives first — the report files once the flood is identified and the capture work is done.',
+                    gateHint: t('mission.floodGateHint'),
                     placeholders: {
-                      summary: 'e.g. The intranet barely responded — one internal host was flooding the web server with SYNs.',
-                      root_cause: 'e.g. One internal host sent a burst of SYNs with no handshake; the server’s backlog filled and it stopped answering.',
-                      fix: 'e.g. Blocked the flooding host and rate-limited SYNs, then verified the intranet responds.',
+                      summary: t('mission.floodPlaceholderWhat'),
+                      root_cause: t('mission.floodPlaceholderCause'),
+                      fix: t('mission.floodPlaceholderFix'),
                     },
                   } : {})}
                 />
@@ -915,10 +906,10 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
               {reportSubmitted && (
                 <div className="mt-4">
                   <p className="flex items-center gap-2 text-body font-semibold text-success">
-                    <Check size={18} aria-hidden="true" /> Incident report filed.
+                    <Check size={18} aria-hidden="true" /> {t('mission.reportFiled')}
                   </p>
                   <Button size="lg" icon={ShieldCheck} onClick={completeMission} loading={busy} className="mt-3 w-full">
-                    Mission complete
+                    {t('mission.completeButton')}
                   </Button>
                 </div>
               )}
@@ -931,11 +922,11 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
           {done && debrief && (
             <Card level={2} className="border-success/30">
               <p className="flex items-center gap-2 text-body font-semibold text-success">
-                <Check size={18} aria-hidden="true" /> Mission complete.
+                <Check size={18} aria-hidden="true" /> {t('mission.completeOutcome')}
               </p>
               <p className="mt-2 text-body text-ink-1">
-                Score: <strong>{debrief.score}</strong>
-                {typeof debrief.xp_awarded === 'number' && <> · XP awarded: <strong>{debrief.xp_awarded}</strong></>}
+                {t('common.score', { score: debrief.score })}
+                {typeof debrief.xp_awarded === 'number' && <> · {t('mission.xpAwarded', { xp: debrief.xp_awarded })}</>}
               </p>
               {debrief.debrief && <p className="mt-2 whitespace-pre-wrap text-body text-ink-2">{debrief.debrief}</p>}
             </Card>
@@ -945,7 +936,7 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
           )}
           {session.status === 'EXPIRED' && (
             <Card level={2}>
-              <p className="text-body font-semibold text-warning">This session expired. Reset to continue.</p>
+              <p className="text-body font-semibold text-warning">{t('mission.sessionExpired')}</p>
             </Card>
           )}
           {error && (

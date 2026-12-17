@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Button } from '@/components/ui-glass';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Incident report for a Cyber Mission: what happened, why, and the
 // fix. Submitting saves the report to the attempt (document action) and then
@@ -17,14 +18,8 @@ export function reportIsComplete({ summary = '', root_cause = '', fix = '' } = {
   return [summary, root_cause, fix].every((v) => v.trim().length > 0);
 }
 
-const DEFAULT_PLACEHOLDERS = {
-  summary: 'e.g. The guest host could reach the internal server — the firewall had no ACL.',
-  root_cause: 'e.g. No access list on R1, so nothing filtered guest traffic from the server LAN.',
-  fix: 'e.g. Standard ACL 10 denies 192.168.1.20, permits everything else, applied outbound on Gi0/1.',
-};
-
-const DEFAULT_GATE_HINT =
-  'Finish the other objectives first — the report files once the topology, firewall and traffic checks pass.';
+// Default copy describes Operation Broken Shield; localized via the
+// catalogue in the component (gateHint/placeholders props override).
 
 export default function IncidentReportForm({
   initial = {},
@@ -38,9 +33,16 @@ export default function IncidentReportForm({
   // Mission-specific copy: the defaults describe Operation Broken Shield.
   // Terminal missions pass their own gate hint + examples (see
   // MissionWorkspace — Operation Packet Flood).
-  gateHint = DEFAULT_GATE_HINT,
-  placeholders = DEFAULT_PLACEHOLDERS,
+  gateHint,
+  placeholders,
 }) {
+  const { t } = useLanguage();
+  const gateText = gateHint ?? t('report.gateHint');
+  const ph = placeholders ?? {
+    summary: t('report.placeholderSummary'),
+    root_cause: t('report.placeholderCause'),
+    fix: t('report.placeholderFix'),
+  };
   const [summary, setSummary] = useState(initial.summary || '');
   const [rootCause, setRootCause] = useState(initial.root_cause || '');
   const [fix, setFix] = useState(initial.fix || '');
@@ -77,7 +79,7 @@ export default function IncidentReportForm({
     try {
       await onSubmit({ summary: summary.trim(), root_cause: rootCause.trim(), fix: fix.trim() });
     } catch (err) {
-      setError(err.message || 'Could not file the report.');
+      setError(err.message || t('report.fileFailed'));
     }
   };
 
@@ -89,7 +91,7 @@ export default function IncidentReportForm({
     <form onSubmit={submit} className="flex h-full flex-col gap-3">
       <div>
         <label htmlFor="mission-report-summary" className="block text-small font-semibold text-ink-1">
-          What happened?
+          {t('report.whatHappened')}
         </label>
         <textarea
           id="mission-report-summary"
@@ -98,13 +100,13 @@ export default function IncidentReportForm({
           onBlur={flushDraft}
           rows={2}
           disabled={busy || disabled}
-          placeholder={placeholders.summary}
+          placeholder={ph.summary}
           className="mt-1 w-full rounded-control border border-black/15 bg-white/80 px-3 py-2 text-body text-ink-1 outline-none focus:border-violet-500"
         />
       </div>
       <div>
         <label htmlFor="mission-report-cause" className="block text-small font-semibold text-ink-1">
-          Root cause
+          {t('report.rootCause')}
         </label>
         <textarea
           id="mission-report-cause"
@@ -113,13 +115,13 @@ export default function IncidentReportForm({
           onBlur={flushDraft}
           rows={2}
           disabled={busy || disabled}
-          placeholder={placeholders.root_cause}
+          placeholder={ph.root_cause}
           className="mt-1 w-full rounded-control border border-black/15 bg-white/80 px-3 py-2 text-body text-ink-1 outline-none focus:border-violet-500"
         />
       </div>
       <div>
         <label htmlFor="mission-report-fix" className="block text-small font-semibold text-ink-1">
-          The fix
+          {t('report.fix')}
         </label>
         <textarea
           id="mission-report-fix"
@@ -128,14 +130,14 @@ export default function IncidentReportForm({
           onBlur={flushDraft}
           rows={2}
           disabled={busy || disabled}
-          placeholder={placeholders.fix}
+          placeholder={ph.fix}
           className="mt-1 w-full rounded-control border border-black/15 bg-white/80 px-3 py-2 text-body text-ink-1 outline-none focus:border-violet-500"
         />
       </div>
       {!canSubmit && (
         <p className="text-small text-ink-2">
-          {gateHint}
-          {' '}Run <code>objectives</code> in the Mission Console to see what is still open.
+          {gateText}
+          {' '}{t('report.gateSuffix')}
         </p>
       )}
       {(error || serverError) && (
@@ -148,7 +150,7 @@ export default function IncidentReportForm({
           when the card is stretched (see the note on the form above). */}
       <div className="mt-auto pt-3">
         <Button type="submit" size="lg" loading={busy} disabled={blocked} className="w-full">
-          File incident report
+          {t('report.file')}
         </Button>
       </div>
     </form>

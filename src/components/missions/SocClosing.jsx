@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ClipboardList, LayoutGrid } from 'lucide-react';
 import { Button } from '@/components/ui-glass';
 import { useCypherVoice, unlockVoiceAudio } from '@/api/voice';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // The SOC room is three.js: it loads only when a mission is completed, never
 // while the learner works the terminal.
@@ -34,6 +35,7 @@ export const LABS_REDIRECT_S = 6;
  */
 export default function SocClosing({ turns, nextMission, onReview, background = '#F8F7FF' }) {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const voiceRef = useRef({ talking: false, level: 0 });
   const voice = useCypherVoice(voiceRef);
   const speakerRef = useRef('wide');
@@ -135,10 +137,10 @@ export default function SocClosing({ turns, nextMission, onReview, background = 
 
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-black text-ink-1" role="dialog" aria-modal="true" aria-label="Mission complete">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-black text-ink-1" role="dialog" aria-modal="true" aria-label={t('mission.complete')}>
       <div className="flex h-full w-full items-center justify-center">
         <div className="h-full w-full portrait:h-auto portrait:aspect-square">
-          <React.Suspense fallback={<div className="flex h-full items-center justify-center text-white/70">Loading SOC room…</div>}>
+          <React.Suspense fallback={<div className="flex h-full items-center justify-center text-white/70">{t('mission.loadingSoc')}</div>}>
             <MissionSocScene
               devices={NO_DEVICES}
               incidentActive={false}
@@ -153,32 +155,32 @@ export default function SocClosing({ turns, nextMission, onReview, background = 
       </div>
       {!ended && (
         <button type="button" onClick={finish} className="absolute right-4 top-4 z-30 rounded-control border border-white/20 bg-black/60 px-2.5 py-1 text-caption font-semibold text-white">
-          Skip
+          {t('common.skip')}
         </button>
       )}
       {voice.needsGesture && !ended && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/70">
           <button type="button" onClick={hearTurn} className="rounded-control bg-white px-5 py-3 font-semibold text-black">
-            Tap to hear the debrief
+            {t('mission.tapHearDebrief')}
           </button>
         </div>
       )}
       {ended && (
         <div className="absolute inset-x-0 bottom-0 z-20 px-4 pb-6 pt-10 sm:pb-10" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0))' }}>
           <div className="mx-auto max-w-xl rounded-card bg-white/95 p-5 text-center shadow-xl sm:p-6">
-            <p className="text-title font-semibold text-ink-1">Mission complete — well done!</p>
+            <p className="text-title font-semibold text-ink-1">{t('mission.completeWellDone')}</p>
             <p className="mt-1 text-body text-ink-2">
-              {nextMission ? <>Next up: <strong>{nextMission.title}</strong>. See you on the next mission!</> : 'More missions are on the way. See you on the next mission!'}
+              {nextMission ? t('mission.nextUp', { title: nextMission.title }) : t('mission.moreComing')}
             </p>
             {countdown !== null && (
-              <p className="mt-2 text-small text-ink-2" aria-live="polite">Taking you to the interactive labs in {countdown}…</p>
+              <p className="mt-2 text-small text-ink-2" aria-live="polite">{t('mission.takingToLabs', { countdown })}</p>
             )}
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {nextMission && (
-                <Button to={`/missions/${nextMission.id}`} size="lg" iconAfter={ArrowRight} onClick={() => unlockVoiceAudio()}>Start next mission</Button>
+                <Button to={`/missions/${nextMission.id}`} size="lg" iconAfter={ArrowRight} onClick={() => unlockVoiceAudio()}>{t('mission.startNext')}</Button>
               )}
-              <Button size="lg" variant="secondary" icon={ClipboardList} onClick={review}>Review my results</Button>
-              <Button to="/labs" size="lg" variant="ghost" icon={LayoutGrid}>Go to the labs now</Button>
+              <Button size="lg" variant="secondary" icon={ClipboardList} onClick={review}>{t('mission.reviewResults')}</Button>
+              <Button to="/labs" size="lg" variant="ghost" icon={LayoutGrid}>{t('mission.goLabsNow')}</Button>
             </div>
           </div>
         </div>

@@ -142,7 +142,7 @@ export default function Academy() {
   const state = useAcademy();
   const { isAuthenticated, isLoadingAuth } = useAuth();
   const studied = Object.keys(state.lessons || {}).length > 0;
-  useDocumentTitle(studied ? 'Academy · Road to CISSP' : LANDING_TITLE);
+  useDocumentTitle(studied ? t('academy.documentTitle') : LANDING_TITLE);
   // The first-run marketing landing (with "Free to start · No account needed") is for logged-OUT
   // visitors only. A signed-in user with no progress yet gets the dashboard's "Welcome to Road to
   // CISSP" state instead — showing them "no account needed" while they're logged in is wrong.

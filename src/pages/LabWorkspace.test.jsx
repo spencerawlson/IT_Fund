@@ -43,8 +43,8 @@ describe('LabWorkspace', () => {
     // A visitor must be able to tell at a glance that this lab needs no
     // plan. The badge keys off the free set in @/lib/subscription, never a
     // hardcoded list, so it follows the entitlement if it ever changes.
-    expect(SRC).toContain('isLabFree(labId) && <Badge>Free</Badge>');
-    expect(SRC).toContain('Free — no plan needed.');
+    expect(SRC).toContain("isLabFree(labId) && <Badge>{t('common.free')}</Badge>");
+    expect(SRC).toContain("t('lab.freeNoPlanPeriod')");
   });
 
   it('in mission mode the page shows no objectives checklist, hints, count or progress bar — the terminal is the only place to check', () => {
@@ -52,16 +52,16 @@ describe('LabWorkspace', () => {
     // checks where they stand with `objectives` / `progress` / `hint` in the
     // Mission Console. The Objectives card must only render for plain labs.
     expect(SRC).not.toContain('Mission Objectives');
-    expect(SRC).toContain('Objectives</h2>');
-    expect(SRC).toMatch(/\{\!gameMode && \(\s*<Card level=\{2\}>[\s\S]*?Objectives<\/h2>/);
+    expect(SRC).toContain("t('lab.objectives')");
+    expect(SRC).toMatch(/\{\!gameMode && \(\s*<Card level=\{2\}>[\s\S]*?t\('lab\.objectives'\)/);
     // No progress bar or count may leak onto the page in mission mode.
     expect(SRC).not.toMatch(/gameMode[\s\S]{0,200}ProgressBar/);
   });
 
   it('the mission-mode banner tells the student to check via the terminal', () => {
-    expect(SRC).toContain('run `objectives` for the list');
-    expect(SRC).toContain('`progress` for the count');
-    expect(SRC).toContain('`hint` when stuck');
+    // Banner prose is localized; the typed commands inside it stay English
+    // (pinned in englishLeakage.test.jsx against the catalogue).
+    expect(SRC).toContain("t('mission.bannerRun')");
   });
 
   it('terminal objectives / progress / hint exist and are not mission-mode gated', () => {
@@ -75,25 +75,25 @@ describe('LabWorkspace', () => {
 
   it('live labs can attest from the terminal in mission mode (the hidden card held the only "I did this" buttons)', () => {
     expect(SRC).toContain("if (c === 'attest')");
-    expect(SRC).toContain('nothing to attest here');
-    expect(SRC).toContain('Usage: attest [n]');
+    expect(SRC).toContain("t('mission.term.attestAuto')");
+    expect(SRC).toContain("t('mission.term.attestUsage')");
     expect(SRC).toContain('await attest(target)');
-    expect(SRC).toContain('attest [n]         record a step you ran for real');
+    expect(SRC).toContain("t('mission.term.helpAttest')");
     // The command wires into the same flow as the button: record the
     // attestation as a finding, then re-validate.
     expect(SRC).toContain('recordFindings(session.id, { [objective.validator]: { attested: true } })');
     // ...and it reports honestly whether the record landed.
-    expect(SRC).toContain('Recorded "${target.label}" as done.');
+    expect(SRC).toContain("t('mission.term.recorded'");
   });
 
   it('the under-console caption points at the terminal in mission mode and keeps the card wording for plain labs', () => {
-    // The captions are JSX, so the command names sit inside <code> elements.
-    expect(SRC).toContain('>objectives</code> to see where you stand');
-    expect(SRC).toContain('>attest</code> in the console to record it');
-    // Plain (non-mission) labs are unchanged: the button and the help hint stay.
-    expect(SRC).toContain('press');
-    expect(SRC).toContain('I did this');
-    expect(SRC).toContain('>help</code> for the command list');
+    // Captions are localized catalogue strings; typed command names inside
+    // them (attest/objectives/help) stay English in every locale.
+    expect(SRC).toContain("t('lab.captionAttest')");
+    expect(SRC).toContain("t('lab.captionAutoObjectives')");
+    // Plain (non-mission) labs keep the button wording and the help hint.
+    expect(SRC).toContain("t('lab.captionDidThis')");
+    expect(SRC).toContain("t('lab.captionAutoHelp')");
   });
 
   it('the completion dossier still renders in mission mode (the debrief stays)', () => {

@@ -3,6 +3,7 @@ import { Check, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { beatFor, intelFrom } from '@/data/missions';
 import CypherFace from '@/components/academy/tutor/CypherFace';
 import { hasVoiceGesture, subscribeVoiceUnlock, useCypherVoice } from '@/api/voice';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Phase 2 of the game layer (docs/GAME_LAB_DESIGN.md): story framing over the
 // real lab. MissionBrief types out the briefing; MissionDossier is the
@@ -17,6 +18,7 @@ import { hasVoiceGesture, subscribeVoiceUnlock, useCypherVoice } from '@/api/voi
  *  Autoplays only when a tap already unlocked audio in this tab (iOS);
  *  otherwise one tap on the play icon. */
 export function MissionBrief({ mission, voice, voiceRef }) {
+  const { t, lang } = useLanguage();
   const ownRef = useRef({ talking: false, level: 0 });
   const ownVoice = useCypherVoice(voiceRef || ownRef);
   const v = voice || ownVoice;
@@ -44,7 +46,7 @@ export function MissionBrief({ mission, voice, voiceRef }) {
       if (el.paused) el.play()?.catch?.(() => {});
     } catch { /* music is garnish; never break the mission */ }
   }, [v.muted, v.playing, v.paused]);
-  const play = useCallback(() => { if (summary) v.play(summary, 'cypher', 'briefing'); startMusic(); }, [summary, v, startMusic]);
+  const play = useCallback(() => { if (summary) v.play(summary, 'cypher', 'briefing', lang); startMusic(); }, [summary, v, startMusic, lang]);
   useEffect(() => { // duck / mute live
     const el = musicRef.current; if (!el) return;
     el.muted = !!v.muted;
@@ -79,7 +81,7 @@ export function MissionBrief({ mission, voice, voiceRef }) {
       <div className="flex flex-col items-center gap-3">
         <button
           type="button"
-          aria-label={talking ? 'Pause Cypher' : 'Hear Cypher sum up the mission'}
+          aria-label={talking ? t('mission.pauseCypher') : t('mission.hearSumUp')}
           onClick={() => {
             // Tapping the head plays the summary synchronously inside
             // the gesture — the one path iOS always allows, primed or
@@ -98,14 +100,14 @@ export function MissionBrief({ mission, voice, voiceRef }) {
         </button>
         <div className="flex items-center gap-2">
           {v.paused ? (
-            <button type="button" aria-label="Resume Cypher" onClick={() => v.resume()} className={`${btn} bg-ink-1 text-white border-transparent`}><Play size={18} /></button>
+            <button type="button" aria-label={t('mission.resumeCypher')} onClick={() => v.resume()} className={`${btn} bg-ink-1 text-white border-transparent`}><Play size={18} /></button>
           ) : talking || v.loading ? (
-            <button type="button" aria-label="Pause Cypher" onClick={() => v.pause()} className={`${btn} bg-ink-1 text-white border-transparent`}><Pause size={18} /></button>
+            <button type="button" aria-label={t('mission.pauseCypher')} onClick={() => v.pause()} className={`${btn} bg-ink-1 text-white border-transparent`}><Pause size={18} /></button>
           ) : (
-            <button type="button" aria-label="Hear Cypher sum up the mission" onClick={() => { if (v.muted) v.setMuted(false); v.unlock?.(); play(); }} disabled={!summary} className={`${btn} bg-ink-1 text-white border-transparent disabled:opacity-50`}><Play size={18} /></button>
+            <button type="button" aria-label={t('mission.hearSumUp')} onClick={() => { if (v.muted) v.setMuted(false); v.unlock?.(); play(); }} disabled={!summary} className={`${btn} bg-ink-1 text-white border-transparent disabled:opacity-50`}><Play size={18} /></button>
           )}
-          <button type="button" aria-label="Replay Cypher" onClick={() => { v.unlock?.(); v.stop(); play(); }} disabled={!summary} className={`${btn} disabled:opacity-50`}><RotateCcw size={18} /></button>
-          <button type="button" aria-label={v.muted ? 'Unmute Cypher' : 'Mute Cypher'} aria-pressed={v.muted} onClick={() => v.setMuted(!v.muted)} className={btn}>{v.muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
+          <button type="button" aria-label={t('mission.replayCypher')} onClick={() => { v.unlock?.(); v.stop(); play(); }} disabled={!summary} className={`${btn} disabled:opacity-50`}><RotateCcw size={18} /></button>
+          <button type="button" aria-label={v.muted ? t('mission.unmuteCypher') : t('mission.muteCypher')} aria-pressed={v.muted} onClick={() => v.setMuted(!v.muted)} className={btn}>{v.muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
         </div>
       </div>
     </div>
@@ -114,13 +116,14 @@ export function MissionBrief({ mission, voice, voiceRef }) {
 
 /** Completion dossier: every objective as a cleared beat + recovered intel. */
 export function MissionDossier({ lab, mission, results = [], findings }) {
+  const { t } = useLanguage();
   const passed = (id) => results.some((r) => r.objective_id === id && r.passed);
   const intel = intelFrom(mission, findings);
   return (
     <div className="mission-console">
       <div className="crt rounded-card border border-terminal-border bg-terminal-bg p-5 font-mono">
-        <div className="text-caption font-semibold tracking-[0.2em] text-terminal-muted">// MISSION REPORT</div>
-        <div className="mt-1 text-heading font-bold text-terminal-bright">{mission.callsign} — COMPLETE</div>
+        <div className="text-caption font-semibold tracking-[0.2em] text-terminal-muted">{t('mission.reportEyebrow')}</div>
+        <div className="mt-1 text-heading font-bold text-terminal-bright">{t('mission.completeSuffix', { callsign: mission.callsign })}</div>
 
         <ol className="mt-4 space-y-1.5">
           {(lab.objectives || []).map((o) => (
@@ -133,7 +136,7 @@ export function MissionDossier({ lab, mission, results = [], findings }) {
 
         {intel.length > 0 && (
           <div className="mt-5">
-            <div className="text-caption font-semibold tracking-[0.2em] text-terminal-muted">// INTEL EXFILTRATED</div>
+            <div className="text-caption font-semibold tracking-[0.2em] text-terminal-muted">{t('mission.intelEyebrow')}</div>
             <ul className="mt-2 space-y-1">
               {intel.map((it, i) => (
                 <li key={i} className="flex flex-wrap items-baseline gap-2 text-small">

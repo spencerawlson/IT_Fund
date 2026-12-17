@@ -14,21 +14,25 @@ import { Link } from 'react-router-dom';
 import { Sparkles, Square } from 'lucide-react';
 import { TutorText, useTutor, useTutorEnabled } from './TutorAssist';
 import { useOptionalAuth } from '@/lib/AuthContext';
+import { useLanguage } from '@/i18n/LanguageContext';
+import { translate } from '@/i18n/locales';
 
 const LESSON_TEXT_MAX = 6000;
 
 /** The tutor request for one slide (exported for tests). */
-export function slideExplainRequest(slide, lessonTitle) {
+export function slideExplainRequest(slide, lessonTitle, lang = 'en') {
   const title = String(slide?.title || '').slice(0, 120);
   return {
     mode: 'explain',
     topic: String(lessonTitle || title).slice(0, 120),
-    question: `Explain the slide "${title}" from this lesson in plain words, with a short example.`.slice(0, 600),
+    lang,
+    question: translate(lang, 'tutor.slidePrompt', { title }).slice(0, 600),
     lesson_text: `${title}\n\n${slide?.caption || ''}`.slice(0, LESSON_TEXT_MAX),
   };
 }
 
 export default function CypherSlideExplain({ slide, lessonTitle, standalone = false }) {
+  const { lang, t } = useLanguage();
   const enabled = useTutorEnabled();
   const auth = useOptionalAuth();
   const signedOut = Boolean(auth && auth.authChecked && !auth.isAuthenticated);
@@ -42,17 +46,17 @@ export default function CypherSlideExplain({ slide, lessonTitle, standalone = fa
     <>
       <p className="flex items-center gap-2 text-small font-bold text-[var(--sd-accent)]">
         <Sparkles size={15} aria-hidden="true" />
-        Cypher AI Tutor
+        {t('tutor.cypherAiTutor')}
       </p>
       {signedOut ? (
         <p className="text-small text-[var(--sd-muted)]">
-          <Link to="/signin" className="font-semibold text-[var(--sd-text)] underline underline-offset-2">Sign in</Link>{' '}
-          to ask Cypher to explain this slide.
+          <Link to="/signin" className="font-semibold text-[var(--sd-text)] underline underline-offset-2">{t('common.signIn')}</Link>{' '}
+          {t('tutor.slideSignInSuffix')}
         </p>
       ) : (
         <>
           {!text && !loading && (
-            <p className="text-small text-[var(--sd-muted)]">Need it explained another way? Ask about this slide.</p>
+            <p className="text-small text-[var(--sd-muted)]">{t('tutor.slideNeedAnother')}</p>
           )}
           {text && (
             <div className="max-h-72 overflow-y-auto rounded-lg bg-[var(--sd-panel)] p-3 text-small leading-relaxed text-[var(--sd-text)]" aria-live="polite">
@@ -66,16 +70,16 @@ export default function CypherSlideExplain({ slide, lessonTitle, standalone = fa
               onClick={stop}
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--sd-border)] bg-[var(--sd-panel)] px-3 text-small font-bold text-[var(--sd-text)]"
             >
-              <Square size={14} aria-hidden="true" /> Stop
+              <Square size={14} aria-hidden="true" /> {t('common.stop')}
             </button>
           ) : (
             <button
               type="button"
-              onClick={() => ask(slideExplainRequest(slide, lessonTitle))}
+              onClick={() => ask(slideExplainRequest(slide, lessonTitle, lang))}
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[var(--sd-accent-line)] bg-[var(--sd-accent-soft)] px-3 text-small font-bold text-[var(--sd-text)] hover:border-[var(--sd-accent)]"
             >
               <Sparkles size={15} aria-hidden="true" />
-              {text ? 'Explain it again' : 'Explain this slide'}
+              {text ? t('tutor.explainAgain') : t('tutor.explainSlide')}
             </button>
           )}
         </>

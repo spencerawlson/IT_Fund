@@ -4,6 +4,7 @@ import {
   H_PARTITION_Y_M,
   SOC_H_PARTITION_Y_M,
 } from '@/components/three/socLayout';
+import { translate } from '@/i18n/locales';
 
 // The concept look (Spencer's render, 2026-11-14) on top of PR #63's
 // rooms: glass walls, nameplate signs, the "R2C DATA CENTER" screen.
@@ -48,9 +49,9 @@ export const SOC_DRESSING = {
   signs: [
     // Positions follow the enlarged SOC (2026-11-17): Cypher's plate moved
     // with his desk, the others along the H glass with the plan (1.5x).
-    { key: 'cypher', title: 'Cypher', sub: 'AI Learning Agent', x: -0.97, y: -0.51, zM: 0.45, wM: 0.46, hM: 0.15 },
-    { key: 'sentinel', title: 'Sentinel', sub: 'Infrastructure & Security', x: -1.02, y: SOC_H_PARTITION_Y_M - 0.03, zM: 2.45, wM: 0.9, hM: 0.28 },
-    { key: 'patch', title: 'Patch', sub: 'Lab & Printing (3D / Fabrication)', x: 3.0, y: SOC_H_PARTITION_Y_M - 0.03, zM: 2.45, wM: 0.78, hM: 0.25 },
+    { key: 'cypher', title: 'Cypher', sub: 'AI Learning Agent', subKey: 'soc.cypher.role', x: -0.97, y: -0.51, zM: 0.45, wM: 0.46, hM: 0.15 },
+    { key: 'sentinel', title: 'Sentinel', sub: 'Infrastructure & Security', subKey: 'soc.sentinel.role', x: -1.02, y: SOC_H_PARTITION_Y_M - 0.03, zM: 2.45, wM: 0.9, hM: 0.28 },
+    { key: 'patch', title: 'Patch', sub: 'Lab & Printing (3D / Fabrication)', subKey: 'soc.patch.role', x: 3.0, y: SOC_H_PARTITION_Y_M - 0.03, zM: 2.45, wM: 0.78, hM: 0.25 },
   ],
   signPlateM: { w: 0.9, h: 0.28 },
   // Equipment labels (Spencer 2026-12-17: "I see some boxes where Patch
@@ -60,10 +61,10 @@ export const SOC_DRESSING = {
   // Cypher's monitor bank, Sentinel's north-wall racks, Patch's east
   // bench with its two 3D printers, and his pegboard / parts shelf.
   equipment: [
-    { key: 'monitoring-desk', title: 'Monitoring desk', sub: 'Live alerts • network map', x: -1.8, y: -0.62, zM: 1.98, wM: 1.15, hM: 0.3 },
-    { key: 'server-racks', title: 'Server racks', sub: 'Servers • storage • network gear', x: -2.0, y: 2.82, zM: 2.34, wM: 1.25, hM: 0.32 },
-    { key: 'workbench', title: 'Workbench', sub: '3D printers • repairs', x: 3.28, y: 0.78, zM: 1.78, wM: 1.0, hM: 0.3 },
-    { key: 'tool-wall', title: 'Tool wall', sub: 'Parts bins • hand tools', x: 3.28, y: 2.58, zM: 2.24, wM: 1.0, hM: 0.3 },
+    { key: 'monitoring-desk', title: 'Monitoring desk', titleKey: 'soc.monitoring.title', sub: 'Live alerts • network map', subKey: 'soc.monitoring.sub', x: -1.8, y: -0.62, zM: 1.98, wM: 1.15, hM: 0.3 },
+    { key: 'server-racks', title: 'Server racks', titleKey: 'soc.racks.title', sub: 'Servers • storage • network gear', subKey: 'soc.racks.sub', x: -2.0, y: 2.82, zM: 2.34, wM: 1.25, hM: 0.32 },
+    { key: 'workbench', title: 'Workbench', titleKey: 'soc.workbench.title', sub: '3D printers • repairs', subKey: 'soc.workbench.sub', x: 3.28, y: 0.78, zM: 1.78, wM: 1.0, hM: 0.3 },
+    { key: 'tool-wall', title: 'Tool wall', titleKey: 'soc.toolwall.title', sub: 'Parts bins • hand tools', subKey: 'soc.toolwall.sub', x: 3.28, y: 2.58, zM: 2.24, wM: 1.0, hM: 0.3 },
   ],
   signCentreZM: 2.0,
   // North-wall screen (Blender metres): hung high (centre 2.15 m) so
@@ -90,15 +91,25 @@ function drawSign(ctx, w, h, title, sub) {
   ctx.strokeRect(3 * s, 3 * s, w - 6 * s, h - 6 * s);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
+  // Shrink-to-fit: localized sign text (fr-FR/ES) can run longer than the
+  // English original and must stay inside the plate.
+  const fit = (text, weight, size) => {
+    let px = Math.round(size * s);
+    ctx.font = `${weight} ${px}px Inter, system-ui, sans-serif`;
+    while (px > 20 && ctx.measureText(text).width > w * 0.92) {
+      px -= 4;
+      ctx.font = `${weight} ${px}px Inter, system-ui, sans-serif`;
+    }
+  };
   ctx.fillStyle = '#e0f2fe';
-  ctx.font = `800 ${Math.round(120 * s)}px Inter, system-ui, sans-serif`;
+  fit(title, 800, 120);
   ctx.fillText(title, w / 2, h * 0.36);
   ctx.fillStyle = '#38bdf8';
-  ctx.font = `600 ${Math.round(56 * s)}px Inter, system-ui, sans-serif`;
+  fit(sub, 600, 56);
   ctx.fillText(sub, w / 2, h * 0.74);
 }
 
-function drawScreen(ctx, w, h) {
+function drawScreen(ctx, w, h, lang = 'en') {
   const s = w / SCREEN_CANVAS_W;
   ctx.fillStyle = '#0b1220';
   ctx.fillRect(0, 0, w, h);
@@ -114,10 +125,10 @@ function drawScreen(ctx, w, h) {
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#38bdf8';
   ctx.font = `800 ${Math.round(110 * s)}px Inter, system-ui, sans-serif`;
-  ctx.fillText('R2C DATA CENTER', w / 2, h * 0.42);
+  ctx.fillText(translate(lang, 'soc.dataCenterBrand'), w / 2, h * 0.42);
   ctx.fillStyle = '#94a3b8';
   ctx.font = `600 ${Math.round(48 * s)}px Inter, system-ui, sans-serif`;
-  ctx.fillText('OPERATION BROKEN SHIELD  •  LIVE', w / 2, h * 0.68);
+  ctx.fillText(translate(lang, 'soc.operationLive', { operation: 'OPERATION BROKEN SHIELD', live: translate(lang, 'soc.live') }), w / 2, h * 0.68);
 }
 
 function canvasTexture(createCanvas, w, h, draw) {
@@ -149,9 +160,11 @@ function plateMesh(texture, wUnits, hUnits, name) {
 }
 
 /** A wall-mounted nameplate sign (one glowing plate), or null without a canvas. */
-export function makeSign(sign, { createCanvas } = {}) {
+export function makeSign(sign, { createCanvas, lang = 'en' } = {}) {
+  const title = sign.titleKey ? translate(lang, sign.titleKey) : sign.title;
+  const sub = sign.subKey ? translate(lang, sign.subKey) : sign.sub;
   const texture = canvasTexture(createCanvas, SIGN_CANVAS_W, SIGN_CANVAS_H,
-    (ctx, w, h) => drawSign(ctx, w, h, sign.title, sign.sub));
+    (ctx, w, h) => drawSign(ctx, w, h, title, sub));
   if (!texture) return null;
   const group = new THREE.Group();
   group.name = `soc-sign-${sign.key}`;
@@ -171,8 +184,9 @@ export function makeSign(sign, { createCanvas } = {}) {
 }
 
 /** The north-wall "R2C DATA CENTER" screen, or null without a canvas. */
-export function makeScreen({ createCanvas } = {}) {
-  const texture = canvasTexture(createCanvas, SCREEN_CANVAS_W, SCREEN_CANVAS_H, drawScreen);
+export function makeScreen({ createCanvas, lang = 'en' } = {}) {
+  const texture = canvasTexture(createCanvas, SCREEN_CANVAS_W, SCREEN_CANVAS_H,
+    (ctx, w, h) => drawScreen(ctx, w, h, lang));
   if (!texture) return null;
   const mesh = plateMesh(
     texture,
@@ -277,7 +291,7 @@ function propLabel(group, name, text, cx, cy, cz, wM, createCanvas, facing = 'so
   return mesh;
 }
 
-function buildPatchTools(createCanvas) {
+function buildPatchTools(createCanvas, lang = 'en') {
   const g = new THREE.Group();
   g.name = 'soc-patch-tools';
   const benchZ = 0.9;
@@ -324,9 +338,11 @@ function buildPatchTools(createCanvas) {
   const binMats = [MAT.teal, MAT.orange, MAT.blue, MAT.teal];
   SOC_PROPS.binLabels.forEach((label, i) => {
     const y = [1.1, 1.5, 1.9, 2.35][i];
+    // Object names keep the stable English id; only the printed label localizes.
     propBox(bins, `parts-bin-${label.toLowerCase()}`, 3.48, y, 1.97, 0.24, 0.2, 0.18, binMats[i]);
     propBox(bins, `parts-bin-opening-${label.toLowerCase()}`, 3.355, y, 2.0, 0.012, 0.16, 0.1, MAT.black);
-    propLabel(bins, `parts-bin-label-${label.toLowerCase()}`, label, 3.345, y, 1.93, 0.17, createCanvas, 'west');
+    propLabel(bins, `parts-bin-label-${label.toLowerCase()}`,
+      translate(lang, `soc.bin.${label.toLowerCase()}`), 3.345, y, 1.93, 0.17, createCanvas, 'west');
   });
   // Pegboard tools (east wall, y 3.1): hanging screwdrivers + pliers shapes.
   [MAT.red, MAT.orange].forEach((m, i) => {
@@ -381,10 +397,10 @@ function buildSentinelServers(createCanvas) {
 }
 
 /** Patch's real tools + Sentinel's defined servers, as one group. */
-export function buildSocProps({ createCanvas } = {}) {
+export function buildSocProps({ createCanvas, lang = 'en' } = {}) {
   const group = new THREE.Group();
   group.name = 'soc-props';
-  group.add(buildPatchTools(createCanvas));
+  group.add(buildPatchTools(createCanvas, lang));
   group.add(buildSentinelServers(createCanvas));
   return group;
 }
@@ -425,7 +441,7 @@ function drawMonitor(ctx, w, h, kind) {
     ctx.stroke();
   }
 }
-export function buildSocVision({ createCanvas } = {}) {
+export function buildSocVision({ createCanvas, lang = 'en' } = {}) {
   const g = new THREE.Group(); g.name = 'soc-vision';
   const led = ledStripMat();
   // LED strips: glass partition head + sill (H and V), ceiling coves,
@@ -458,7 +474,7 @@ export function buildSocVision({ createCanvas } = {}) {
       ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(40 + (((i + 7) * 97) % (w - 80)), 40 + (((i + 7) * 61) % (h - 80))); ctx.stroke(); }
     ctx.textAlign = 'center'; ctx.fillStyle = '#f0f9ff';
     ctx.font = '900 190px Inter, system-ui, sans-serif'; ctx.fillText('R2C', w / 2, h * 0.46);
-    ctx.font = '800 92px Inter, system-ui, sans-serif'; ctx.fillText('DATA CENTER', w / 2, h * 0.68);
+    ctx.font = '800 92px Inter, system-ui, sans-serif'; ctx.fillText(translate(lang, 'soc.dataCenter'), w / 2, h * 0.68);
   });
   if (wallTex) {
     const wall = plateMesh(wallTex, 1.5 * ROOM_SCALE, 0.95 * ROOM_SCALE, 'soc-vision-r2c-wall');
@@ -491,7 +507,7 @@ export function buildSocVision({ createCanvas } = {}) {
     part.name = `printer-${i}-part`; part.position.copy(P(3.38, y, 1.05)); unit.add(part);
     propCyl(unit, `printer-${i}-spool`, [3.52, y + 0.18, 1.5], [3.52, y + 0.18, 1.62], 0.07, MAT.teal);
     propTube(unit, `printer-${i}-filament`, [[3.52, y + 0.18, 1.58], [3.4, y + 0.05, 1.45], [3.3, y - 0.05, 1.33]], 0.006, MAT.teal);
-    propLabel(unit, `printer-${i}-label`, label, x0 - 0.02, y, 1.52, 0.4, createCanvas, 'west');
+    propLabel(unit, `printer-${i}-label`, translate(lang, 'soc.printer', { n: i + 1 }), x0 - 0.02, y, 1.52, 0.4, createCanvas, 'west');
   });
   // Toolbox in the lab foreground (vision: orange/teal by Patch).
   const tb = new THREE.Group(); tb.name = 'soc-vision-toolbox'; g.add(tb);
@@ -516,7 +532,7 @@ export function buildSocVision({ createCanvas } = {}) {
  * group (never null — the glass needs no canvas; a missing canvas only
  * drops the signs/screen).
  */
-export function buildSocDressing({ createCanvas } = {}) {
+export function buildSocDressing({ createCanvas, lang = 'en' } = {}) {
   // Since the Blender-built room (soc-room.glb, 2026-11-16) the glass
   // partitions and the R2C wall display are part of the room itself, so
   // the dressing is just the three nameplate signs (canvas textures;
@@ -524,10 +540,10 @@ export function buildSocDressing({ createCanvas } = {}) {
   const group = new THREE.Group();
   group.name = 'soc-dressing';
   for (const sign of [...SOC_DRESSING.signs, ...SOC_DRESSING.equipment]) {
-    const built = makeSign(sign, { createCanvas });
+    const built = makeSign(sign, { createCanvas, lang });
     if (built) group.add(built);
   }
-  group.add(buildSocProps({ createCanvas }));
-  group.add(buildSocVision({ createCanvas }));
+  group.add(buildSocProps({ createCanvas, lang }));
+  group.add(buildSocVision({ createCanvas, lang }));
   return group;
 }

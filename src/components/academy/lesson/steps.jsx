@@ -3,6 +3,7 @@ import { shuffle } from '@/lib/academy';
 import RichText from '../RichText';
 import FeedbackBar, { useAttempts } from './FeedbackBar';
 import { WIDGETS, goalMet } from './widgets';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 function Prompt({ kicker, children }) {
   return (
@@ -15,6 +16,7 @@ function Prompt({ kicker, children }) {
 
 /** Multiple choice built from a flashcard. Wrong picks are eliminated; two misses reveal the answer. */
 export function ChoiceStep({ step, color, onComplete, meta }) {
+  const { lang, t } = useLanguage();
   const { card, options, correct } = step;
   const { status, check, retry, reveal, firstTry } = useAttempts(2);
   const [picked, setPicked] = useState(null);
@@ -43,7 +45,7 @@ export function ChoiceStep({ step, color, onComplete, meta }) {
 
   return (
     <>
-      <Prompt kicker={step.review ? 'Let’s try that again' : step.warmup ? `Review · ${step.fromDeck}` : 'Question'}>
+      <Prompt kicker={step.review ? t('lesson.step.tryAgainKicker') : step.warmup ? t('lesson.step.reviewKicker', { deck: step.fromDeck }) : t('common.question')}>
         <RichText text={card.q} />
       </Prompt>
       <div className="space-y-2.5 sm:space-y-3">
@@ -89,7 +91,7 @@ export function ChoiceStep({ step, color, onComplete, meta }) {
         answer={card.a}
         explanation={card.x}
         color={color}
-        tutor={{ ...meta, question: card.q, answer: card.a, explanation: card.x, options, user_answer: options[picked ?? eliminated[eliminated.length - 1]] }}
+        tutor={{ ...meta, lang, question: card.q, answer: card.a, explanation: card.x, options, user_answer: options[picked ?? eliminated[eliminated.length - 1]] }}
       />
     </>
   );
@@ -97,6 +99,7 @@ export function ChoiceStep({ step, color, onComplete, meta }) {
 
 /** Tap items from the bank to build a sequence. Misplaced items bounce back on retry. */
 export function OrderStep({ step, color, onComplete, meta }) {
+  const { lang, t } = useLanguage();
   const { status, check, retry, reveal, firstTry } = useAttempts(3);
   const initialBank = useMemo(() => {
     let s = shuffle(step.items);
@@ -129,7 +132,7 @@ export function OrderStep({ step, color, onComplete, meta }) {
 
   return (
     <>
-      <Prompt kicker="Put in order">
+      <Prompt kicker={t('lesson.step.putInOrder')}>
         <RichText text={step.prompt} />
       </Prompt>
       <ol className="space-y-2">
@@ -158,7 +161,7 @@ export function OrderStep({ step, color, onComplete, meta }) {
       </ol>
       {!locked && bank.length > 0 && (
         <div className="mt-6">
-          <p className="mb-2 text-caption font-semibold uppercase tracking-wider text-ink-2">Tap to place</p>
+          <p className="mb-2 text-caption font-semibold uppercase tracking-wider text-ink-2">{t('lesson.step.tapPlace')}</p>
           <div className="flex flex-wrap gap-2">
             {bank.map((item) => (
               <button
@@ -182,7 +185,7 @@ export function OrderStep({ step, color, onComplete, meta }) {
         onContinue={() => onComplete(firstTry)}
         explanation={step.x}
         color={color}
-        tutor={{ ...meta, question: step.prompt, answer: step.items.map((x) => x.trim()).join(' → '), explanation: step.x, user_answer: placed.length ? placed.map((x) => x.trim()).join(' → ') : undefined }}
+        tutor={{ ...meta, lang, question: step.prompt, answer: step.items.map((x) => x.trim()).join(' → '), explanation: step.x, user_answer: placed.length ? placed.map((x) => x.trim()).join(' → ') : undefined }}
       />
     </>
   );
@@ -192,6 +195,7 @@ const parseNumber = (s) => Number(String(s).replace(/[$,%\s]|min/gi, ''));
 
 /** Type a number; tolerance allows rounding. */
 export function NumericStep({ step, color, onComplete, meta }) {
+  const { lang, t } = useLanguage();
   const { status, check, retry, reveal, firstTry } = useAttempts(3);
   const [value, setValue] = useState('');
   const n = parseNumber(value);
@@ -199,7 +203,7 @@ export function NumericStep({ step, color, onComplete, meta }) {
 
   return (
     <>
-      <Prompt kicker="Work it out">
+      <Prompt kicker={t('lesson.step.workOut')}>
         <RichText text={step.prompt} />
       </Prompt>
       <div className={`glass-2 flex items-center gap-2 rounded-card px-5 py-4 ${status === 'wrong' ? 'animate-shake' : ''}`}
@@ -214,8 +218,8 @@ export function NumericStep({ step, color, onComplete, meta }) {
             setValue(e.target.value);
             if (status === 'wrong') retry();
           }}
-          placeholder="Your answer"
-          aria-label="Your answer"
+          placeholder={t('lesson.step.yourAnswer')}
+          aria-label={t('lesson.step.yourAnswer')}
           className="w-full min-w-0 bg-transparent text-3xl font-bold text-ink-1 outline-none placeholder:text-ink-3"
         />
         {step.unit && step.unit !== '$' && <span className="text-xl font-bold text-ink-2">{step.unit}</span>}
@@ -230,7 +234,7 @@ export function NumericStep({ step, color, onComplete, meta }) {
         answer={`${step.unit === '$' ? '$' : ''}${step.answer.toLocaleString()}${step.unit && step.unit !== '$' ? ` ${step.unit}` : ''}`}
         explanation={step.x}
         color={color}
-        tutor={{ ...meta, question: step.prompt, answer: `${step.answer}${step.unit ? ` ${step.unit}` : ''}`, explanation: step.x, user_answer: value || undefined }}
+        tutor={{ ...meta, lang, question: step.prompt, answer: `${step.answer}${step.unit ? ` ${step.unit}` : ''}`, explanation: step.x, user_answer: value || undefined }}
       />
     </>
   );
@@ -238,6 +242,7 @@ export function NumericStep({ step, color, onComplete, meta }) {
 
 /** Explore an interactive widget until its goal is met. */
 export function WidgetStep({ step, color, onComplete, meta }) {
+  const { lang, t } = useLanguage();
   const { status, check, retry, reveal, firstTry } = useAttempts(3);
   const [value, setValue] = useState(null);
   const Widget = WIDGETS[step.widget];
@@ -245,7 +250,7 @@ export function WidgetStep({ step, color, onComplete, meta }) {
 
   return (
     <>
-      <Prompt kicker="Try it">
+      <Prompt kicker={t('lesson.step.tryIt')}>
         <RichText text={step.prompt} />
       </Prompt>
       <Widget color={color} onValue={onValue} />
@@ -256,10 +261,10 @@ export function WidgetStep({ step, color, onComplete, meta }) {
         onRetry={retry}
         onReveal={reveal}
         onContinue={() => onComplete(firstTry)}
-        answer={step.goal.value !== undefined ? `Target: ${step.goal.value}` : step.goal.prefix !== undefined ? `Target: /${step.goal.prefix}` : 'Change any character in the message.'}
+        answer={step.goal.value !== undefined ? t('lesson.step.target', { value: step.goal.value }) : step.goal.prefix !== undefined ? t('lesson.step.targetPrefix', { prefix: step.goal.prefix }) : t('lesson.step.changeChar')}
         explanation={step.x}
         color={color}
-        tutor={{ ...meta, question: step.prompt, answer: step.goal.value !== undefined ? String(step.goal.value) : step.goal.prefix !== undefined ? `/${step.goal.prefix}` : 'Change any character', explanation: step.x, user_answer: value === null ? undefined : String(value) }}
+        tutor={{ ...meta, lang, question: step.prompt, answer: step.goal.value !== undefined ? String(step.goal.value) : step.goal.prefix !== undefined ? `/${step.goal.prefix}` : t('lesson.step.changeCharShort'), explanation: step.x, user_answer: value === null ? undefined : String(value) }}
       />
     </>
   );

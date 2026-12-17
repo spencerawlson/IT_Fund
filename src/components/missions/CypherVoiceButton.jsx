@@ -3,6 +3,7 @@ import { Volume2, VolumeX, Square } from 'lucide-react';
 import { useCypherVoice } from '@/api/voice';
 import { logCypherEvent } from '@/api/analytics';
 import { pillClass, TutorText } from '@/components/academy/tutor/TutorAssist';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /**
  * A "Listen" control for a block of text (mission briefing, debrief):
@@ -26,7 +27,8 @@ import { pillClass, TutorText } from '@/components/academy/tutor/TutorAssist';
  * reachable and unobtrusive). onPlayingChange still fires, so the page
  * still tracks playback.
  */
-export default function CypherVoiceButton({ text, label = 'Listen', voice, voiceRef, eventContext = {}, onPlayingChange, controlsOnly = false }) {
+export default function CypherVoiceButton({ text, label, voice, voiceRef, eventContext = {}, onPlayingChange, controlsOnly = false }) {
+  const { t } = useLanguage();
   const ownVoice = useCypherVoice(voiceRef);
   const { play, stop, playing, error, subtitle, muted, setMuted, volume, setVolume } = voice || ownVoice;
 
@@ -47,26 +49,26 @@ export default function CypherVoiceButton({ text, label = 'Listen', voice, voice
     <div>
       <div className="flex flex-wrap items-center gap-2">
         {!controlsOnly && (playing ? (
-          <button type="button" onClick={stop} className={pillClass} aria-label="Stop Cypher speaking">
-            <Square size={13} className="fill-current" /> Stop
+          <button type="button" onClick={stop} className={pillClass} aria-label={t('mission.stopSpeaking')}>
+            <Square size={13} className="fill-current" /> {t('common.stop')}
           </button>
         ) : (
           <button type="button" onClick={listen} className={pillClass} disabled={!text}>
-            <Volume2 size={15} className="text-action" /> {label}
+            <Volume2 size={15} className="text-action" /> {label || t('common.listen')}
           </button>
         ))}
         <button
           type="button"
           onClick={() => setMuted(!muted)}
           className={pillClass}
-          aria-label={muted ? 'Unmute Cypher’s voice' : 'Mute Cypher’s voice'}
+          aria-label={muted ? t('mission.unmuteVoice') : t('mission.muteVoice')}
           aria-pressed={muted}
         >
           {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-          {muted ? 'Muted' : 'Sound on'}
+          {muted ? t('mission.muted') : t('mission.soundOn')}
         </button>
         <label className="flex items-center gap-1.5 text-small text-ink-2">
-          Volume
+          {t('common.volume')}
           <input
             type="range"
             min="0"
@@ -74,7 +76,7 @@ export default function CypherVoiceButton({ text, label = 'Listen', voice, voice
             step="0.05"
             value={volume}
             onChange={(e) => setVolume(parseFloat(e.target.value))}
-            aria-label="Cypher voice volume"
+            aria-label={t('mission.voiceVolume')}
             className="w-24 accent-violet-700"
           />
         </label>

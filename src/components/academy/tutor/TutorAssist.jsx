@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import ReactMarkdown from 'react-markdown';
 import { Sparkles, Square } from 'lucide-react';
 import { fetchTutorStatus, streamTutor } from '@/api/tutor';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /**
  * True only when the backend reports a configured tutor; any failure hides AI buttons.
@@ -22,6 +23,7 @@ export function useTutorEnabled() {
 
 /** Streams one tutor answer at a time; a new ask() cancels the previous stream. */
 export function useTutor() {
+  const { lang, t } = useLanguage();
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -53,10 +55,10 @@ export function useTutor() {
     setError('');
     setLoading(true);
     try {
-      const full = await streamTutor(body, { signal: controller.signal, onToken: (_t, sofar) => setText(sofar) });
+      const full = await streamTutor({ lang, ...body }, { signal: controller.signal, onToken: (_t, sofar) => setText(sofar) });
       return full;
     } catch (e) {
-      if (e.name !== 'AbortError') setError(e.message || 'The tutor couldn’t answer.');
+      if (e.name !== 'AbortError') setError(e.message || t('tutor.couldNotAnswer'));
       return '';
     } finally {
       if (abortRef.current === controller) {
@@ -64,7 +66,7 @@ export function useTutor() {
         setLoading(false);
       }
     }
-  }, []);
+  }, [lang, t]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
   return { text, loading, error, ask, stop, reset };
@@ -89,8 +91,9 @@ export function TutorText({ text }) {
 }
 
 export function Thinking() {
+  const { t } = useLanguage();
   return (
-    <span className="inline-flex items-center gap-1" aria-label="Tutor is thinking">
+    <span className="inline-flex items-center gap-1" aria-label={t('tutor.thinkingAria')}>
       {[0, 1, 2].map((i) => (
         <span key={i} className="h-1.5 w-1.5 animate-pulse rounded-full bg-action" style={{ animationDelay: `${i * 0.2}s` }} />
       ))}
@@ -106,6 +109,7 @@ export const pillClass =
  * with every request. Renders nothing when the tutor isn't available.
  */
 export default function TutorAssist({ actions, context, className = '', answerClassName = '' }) {
+  const { lang, t } = useLanguage();
   const enabled = useTutorEnabled();
   const { text, loading, error, ask, stop } = useTutor();
   const [active, setActive] = useState(null);
@@ -114,7 +118,7 @@ export default function TutorAssist({ actions, context, className = '', answerCl
 
   const run = (mode) => {
     setActive(mode);
-    ask({ ...context, mode });
+    ask({ ...context, lang, mode });
   };
 
   return (
@@ -135,15 +139,15 @@ export default function TutorAssist({ actions, context, className = '', answerCl
           </button>
         ))}
         {loading && (
-          <button type="button" onClick={stop} className={pillClass} aria-label="Stop the tutor">
-            <Square size={13} className="fill-current" /> Stop
+          <button type="button" onClick={stop} className={pillClass} aria-label={t('tutor.stopTutor')}>
+            <Square size={13} className="fill-current" /> {t('common.stop')}
           </button>
         )}
       </div>
       {active && (
         <div className={`animate-rise mt-3 rounded-control border border-violet-700/20 bg-violet-50 p-3.5 text-sm leading-relaxed text-ink-1 ${answerClassName}`} aria-live="polite">
           <p className="mb-1.5 flex items-center gap-1.5 text-caption font-bold uppercase tracking-[0.14em] text-action-hover">
-            <Sparkles size={12} /> AI tutor
+            <Sparkles size={12} /> {t('tutor.aiTutor')}
           </p>
           {error ? <p className="text-danger">{error}</p> : text ? <TutorText text={text} /> : <Thinking />}
         </div>

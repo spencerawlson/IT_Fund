@@ -66,112 +66,69 @@ const WALKTHROUGH_VIDEO_FOR = {
     // which iOS Safari showed as a black player that would not start.
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-malware-verbatim-16x9-faststart.mp4',
     poster: '/sec-malware-video-poster.jpg',
-    title: 'Watch: Malware & Attack Indicators — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section: malware families, indicators of compromise, and the cheat sheet — 7m20s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   // Verbatim full-lesson videos, public R2 bucket road2cissp-videos
   // (Spencer approved public, Dec 16 2026). MP4s not committed to git.
   'net-osi': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-osi-verbatim-16x9-faststart.mp4',
     poster: '/net-osi-video-poster.jpg',
-    title: 'Watch: OSI & TCP/IP Models — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 6m41s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   'net-ports': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ports-verbatim-16x9-faststart.mp4',
     poster: '/net-ports-video-poster.jpg',
-    title: 'Watch: Ports & Protocols — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 11m34s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   'net-devices-media': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-devices-media-verbatim-16x9-faststart.mp4',
     poster: '/net-devices-media-video-poster.jpg',
-    title: 'Watch: Devices, Media & Topologies — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 6m31s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   'net-ip-subnet': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ip-subnet-verbatim-16x9-faststart.mp4',
     poster: '/net-ip-subnet-video-poster.jpg',
-    title: 'Watch: IPv4, IPv6 & Subnetting — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 5m23s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   'net-switch-route': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-switch-route-verbatim-16x9-faststart.mp4',
     poster: '/net-switch-route-video-poster.jpg',
-    title: 'Watch: Switching & Routing — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 5m56s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   'net-services-wireless': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-services-wireless-verbatim-16x9-faststart.mp4',
     poster: '/net-services-wireless-video-poster.jpg',
-    title: 'Watch: Network Services & Wireless — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 12m16s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   'net-troubleshoot': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-troubleshoot-verbatim-16x9.mp4',
     poster: '/net-troubleshoot-video-poster.jpg',
-    title: 'Watch: Troubleshooting Methodology & Tools — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 5m29s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   'net-ops': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ops-verbatim-16x9.mp4',
     poster: '/net-ops-video-poster.jpg',
-    title: 'Watch: Network Operations & Resilience — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 6m30s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   'net-security': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-security-verbatim-16x9.mp4',
     poster: '/net-security-video-poster.jpg',
-    title: 'Watch: Network Security & Attacks — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 6m44s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   'rt-routing-security': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-security-verbatim-16x9.mp4',
     poster: '/rt-routing-security-video-poster.jpg',
-    title: 'Watch: Routing Security — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 4m47s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   'it-what-is-it': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-what-is-it-verbatim-16x9.mp4',
     poster: '/it-what-is-it-video-poster.jpg',
-    title: 'Watch: What Information Technology Is — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 3m59s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   // Dec 17 batch, Spencer approved. Faststart MP4s (moov first).
   'sec-ops': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ops-verbatim-16x9.mp4',
     poster: '/sec-ops-video-poster.jpg',
-    title: 'Watch: Security Operations — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 5m01s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   'sec-governance': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-governance-verbatim-16x9.mp4',
     poster: '/sec-governance-video-poster.jpg',
-    title: 'Watch: Governance, Risk & Compliance — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 5m06s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
   'sec-ai-apps': {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-verbatim-16x9.mp4',
     poster: '/sec-ai-apps-video-poster.jpg',
-    title: 'Watch: Application & AI Security — full lesson video',
-    blurb: 'The complete lesson, word for word, animated section by section — 4m33s, 1080p, subtitles burned in.',
-    comingSoon: 'Coming soon — the lesson video is being uploaded. The reading and hands-on lab on this page are ready now.',
   },
 };
+
+export const WALKTHROUGH_VIDEO_IDS = Object.keys(WALKTHROUGH_VIDEO_FOR);
 
 const isDirectVideo = (url) => /\.(mp4|webm|mov)(\?|#|$)/i.test(url || '');
 
@@ -182,7 +139,7 @@ const isDirectVideo = (url) => /\.(mp4|webm|mov)(\?|#|$)/i.test(url || '');
 // shows the first frame instead of black, and once playback starts the
 // overlay unmounts and native controls take over. A load/play error
 // swaps the overlay for a direct link so the video is never a dead box.
-function LessonVideo({ url, poster }) {
+function LessonVideo({ url, poster, title }) {
   const { t } = useLanguage();
   const videoRef = useRef(null);
   const [started, setStarted] = useState(false);
@@ -208,6 +165,7 @@ function LessonVideo({ url, poster }) {
         playsInline
         poster={poster}
         src={url}
+        title={title}
         onPlay={() => setStarted(true)}
         onError={() => setFailed(true)}
         className="aspect-video h-full w-full bg-black"
@@ -216,7 +174,7 @@ function LessonVideo({ url, poster }) {
         <button
           type="button"
           onClick={play}
-          aria-label={t('lesson.playVideo')}
+          aria-label={title ? t('video.playTitle', { title }) : t('lesson.playVideo')}
           className="absolute inset-0 flex items-center justify-center"
         >
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-black/70 text-white shadow-lg transition-transform hover:scale-105">
@@ -278,8 +236,8 @@ export default function LessonView() {
         {/* Unknown lesson ids serve HTTP 200 from the SPA shell (soft 404),
             so this state must at least tell crawlers not to index it. */}
         <Seo
-          title="Lesson not found · Road to CISSP"
-          description="This lesson does not exist on Road to CISSP. Browse all courses to find the lesson you were looking for."
+          title={t('lesson.notFoundSeoTitle')}
+          description={t('lesson.notFoundSeoDesc')}
           path={`/academy/lessons/${lessonId}`}
           robots="noindex"
         />
@@ -371,8 +329,8 @@ export default function LessonView() {
   // lesson before it, and the module it assumes. Two items at most, and none once it is passed.
   const prereq = lessonPrerequisites(state, lesson);
   const prereqItems = (status === 'completed' ? [] : [
-    ...(prereq.previous ? [{ label: `Lesson ${prereq.previous.number}: ${prereq.previous.title}`, to: lessonHref(prereq.previous) }] : []),
-    ...prereq.modules.map((m) => ({ label: `${getCourse(m.courseSlug).title} · Module ${m.number}`, to: moduleHref(m) })),
+    ...(prereq.previous ? [{ label: t('lesson.prereqLesson', { n: prereq.previous.number, title: prereq.previous.title }), to: lessonHref(prereq.previous) }] : []),
+    ...prereq.modules.map((m) => ({ label: t('lesson.prereqModule', { course: getCourse(m.courseSlug).title, n: m.number }), to: moduleHref(m) })),
   ]).slice(0, 2);
   const puzzles = content?.puzzles?.length ?? lesson.deck.puzzles.length;
   const practiceLabel = resume ? t('lesson.resumePractice') : status === 'completed' ? t('lesson.practiseAgain') : t('lesson.startPractice');
@@ -455,11 +413,11 @@ export default function LessonView() {
           player with native controls/duration. Renders only once a real
           URL exists; no fake player, no coming-soon card. */}
       {walkthrough?.url && (
-        <section id="watch" aria-label={t('lesson.watch')} className="mb-8 scroll-mt-28">
+        <section id="watch" aria-label={t(`video.${lesson.id}.title`)} className="mb-8 scroll-mt-28">
           {isDirectVideo(walkthrough.url) ? (
-            <LessonVideo url={walkthrough.url} poster={walkthrough.poster} />
+            <LessonVideo url={walkthrough.url} poster={walkthrough.poster} title={t(`video.${lesson.id}.title`)} />
           ) : (
-            <Button href={walkthrough.url} size="lg" icon={Play} aria-label={t('lesson.watch')} />
+            <Button href={walkthrough.url} size="lg" icon={Play} aria-label={t(`video.${lesson.id}.title`)} />
           )}
         </section>
       )}

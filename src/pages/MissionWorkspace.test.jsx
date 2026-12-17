@@ -185,7 +185,7 @@ describe('MissionWorkspace', () => {
     // here anymore (there is no renderer to fail).
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).toContain('<MissionTopology');
-    expect(src).toContain('Topology — inspect the devices');
+    expect(src).toContain("t('mission.topologyInspectTitle')");
     expect(src).toContain('onInspect={onInspect}');
     expect(src).not.toContain('handleRendererFailed');
     expect(src).not.toContain('SOC Room');
@@ -200,7 +200,7 @@ describe('MissionWorkspace', () => {
     expect(src).not.toContain('aria-label="Mission objectives"');
     // Mobile DOM order: story topology, then terminal.
     const story = src.indexOf("aria-label={t('mission.story')}");
-    const terminal = src.indexOf('aria-label="Mission console"');
+    const terminal = src.indexOf("aria-label={t('mission.consoleAria')}");
     expect(story).toBeGreaterThan(0);
     expect(terminal).toBeGreaterThan(story);
   });
@@ -222,7 +222,7 @@ describe('MissionWorkspace', () => {
     expect(src).toContain('MissionLabObjectives');
     expect(src).toContain('attestLabObjective');
     expect(src).toContain('report_flooder');
-    expect(src).toContain('Your evidence');
+    expect(src).toContain("t('mission.evidenceTitle')");
   });
 
   it('never awards lab XP for an attested-only completion', () => {
@@ -271,7 +271,7 @@ describe('MissionWorkspace', () => {
     expect(src).toContain('summaryWithObjectives(briefLines.join');
     expect(src).toContain('<MissionStory'); // every mission: story topology
     // The terminal listing still works and matches the panel.
-    expect(src).toContain('run `objectives` to see where you stand');
+    expect(src).toContain("t('mission.consoleHint')");
     // Vector Cypher is the only character on the page: no other robot
     // is rendered by the workspace itself.
     expect(src).not.toMatch(/<Sentinel|<Patch|SentinelCharacter|PatchCharacter/);
@@ -280,7 +280,7 @@ describe('MissionWorkspace', () => {
   it('refreshes the mission objectives on check, so the terminal list never goes stale', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).toContain('missionsApi.getAttempt(attempt.id)');
-    expect(src).toContain('mission objectives complete');
+    expect(src).toContain("t('mission.term.checkedMission'");
   });
 
   it('refreshes the session from firewall exec responses, so the rules read-back stays current', () => {
@@ -332,7 +332,7 @@ describe('MissionWorkspace', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).not.toContain('onError={setError}');
     expect(src).toContain('{error && (');
-    expect(src).toContain("setError(friendlyErrorMessage(e))");
+    expect(src).toContain("setError(friendly(e");
   });
 
   it('places tools under the terminal, traffic under the topology, report under objectives', () => {

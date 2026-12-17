@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const PLACES = [128, 64, 32, 16, 8, 4, 2, 1];
 
 /** Eight toggleable bits with live decimal, hex and binary readouts. */
 export function BitsWidget({ color, onValue }) {
+  const { t } = useLanguage();
   const [bits, setBits] = useState(Array(8).fill(0));
   const value = bits.reduce((sum, b, i) => sum + b * PLACES[i], 0);
 
@@ -17,7 +19,7 @@ export function BitsWidget({ color, onValue }) {
             <span className="text-caption font-medium text-ink-2 sm:text-caption">{place}</span>
             <button
               type="button"
-              aria-label={`Bit worth ${place}: ${bits[i] ? 'on' : 'off'}`}
+              aria-label={t('lesson.widget.bitAria', { place, state: bits[i] ? t('lesson.widget.on') : t('lesson.widget.off') })}
               aria-pressed={!!bits[i]}
               onClick={() => setBits((b) => b.map((v, j) => (j === i ? 1 - v : v)))}
               className="aspect-[3/4] w-full rounded-xl border text-lg font-bold transition active:scale-95 sm:text-2xl"
@@ -33,9 +35,9 @@ export function BitsWidget({ color, onValue }) {
         ))}
       </div>
       <div className="mt-5 grid grid-cols-3 gap-2 text-center">
-        <Readout label="Decimal" value={value} big />
-        <Readout label="Hex" value={`0x${value.toString(16).toUpperCase().padStart(2, '0')}`} />
-        <Readout label="Binary" value={bits.join('')} mono />
+        <Readout label={t('lesson.widget.decimal')} value={value} big />
+        <Readout label={t('lesson.widget.hex')} value={`0x${value.toString(16).toUpperCase().padStart(2, '0')}`} />
+        <Readout label={t('lesson.widget.binary')} value={bits.join('')} mono />
       </div>
     </div>
   );
@@ -43,6 +45,7 @@ export function BitsWidget({ color, onValue }) {
 
 /** Prefix slider showing network vs host bits, the mask, and address counts. */
 export function CidrWidget({ color, onValue }) {
+  const { t, locale } = useLanguage();
   const [prefix, setPrefix] = useState(24);
   const hostBits = 32 - prefix;
   const total = 2 ** hostBits;
@@ -68,8 +71,8 @@ export function CidrWidget({ color, onValue }) {
         ))}
       </div>
       <div className="mt-1.5 flex justify-between text-caption text-ink-2">
-        <span style={{ color }}>{prefix} network bits</span>
-        <span>{hostBits} host bits</span>
+        <span style={{ color }}>{t('lesson.widget.networkBits', { n: prefix })}</span>
+        <span>{t('lesson.widget.hostBits', { n: hostBits })}</span>
       </div>
       <input
         type="range"
@@ -77,19 +80,17 @@ export function CidrWidget({ color, onValue }) {
         max={30}
         value={prefix}
         onChange={(e) => setPrefix(Number(e.target.value))}
-        aria-label="Prefix length"
+        aria-label={t('lesson.widget.prefixLength')}
         className="mt-5 h-8 w-full cursor-pointer"
         style={{ accentColor: color }}
       />
       <div className="mt-3 grid grid-cols-2 gap-2 text-center">
-        <Readout label="Addresses" value={total.toLocaleString()} big />
-        <Readout label="Usable hosts" value={usable.toLocaleString()} big />
+        <Readout label={t('lesson.widget.addresses')} value={total.toLocaleString(locale)} big />
+        <Readout label={t('lesson.widget.usableHosts')} value={usable.toLocaleString(locale)} big />
       </div>
     </div>
   );
 }
-
-const HASH_SEED = 'Transfer $100 to Alice';
 
 async function sha256(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -98,13 +99,15 @@ async function sha256(text) {
 
 /** Live SHA-256 of editable text, highlighting hex digits that changed from the original. */
 export function HashWidget({ color, onValue }) {
-  const [text, setText] = useState(HASH_SEED);
+  const { t } = useLanguage();
+  const [seed] = useState(() => t('lesson.widget.hashSeed'));
+  const [text, setText] = useState(seed);
   const [original, setOriginal] = useState('');
   const [hash, setHash] = useState('');
 
   useEffect(() => {
-    sha256(HASH_SEED).then(setOriginal);
-  }, []);
+    sha256(seed).then(setOriginal);
+  }, [seed]);
   useEffect(() => {
     let live = true;
     sha256(text).then((h) => live && setHash(h));
@@ -112,13 +115,13 @@ export function HashWidget({ color, onValue }) {
       live = false;
     };
   }, [text]);
-  useEffect(() => onValue(text !== HASH_SEED), [text, onValue]);
+  useEffect(() => onValue(text !== seed), [text, seed, onValue]);
 
   const changed = hash && original ? [...hash].filter((c, i) => c !== original[i]).length : 0;
 
   return (
     <div className="glass-2 rounded-card p-4 sm:p-6">
-      <label className="text-caption font-semibold uppercase tracking-wider text-ink-2" htmlFor="hash-input">Message</label>
+      <label className="text-caption font-semibold uppercase tracking-wider text-ink-2" htmlFor="hash-input">{t('lesson.widget.message')}</label>
       <input
         id="hash-input"
         value={text}
@@ -132,7 +135,7 @@ export function HashWidget({ color, onValue }) {
         ))}
       </p>
       <p className="mt-2 text-caption text-ink-2">
-        {text === HASH_SEED ? 'Original message.' : `${changed} of 64 hex digits changed.`}
+        {text === seed ? t('lesson.widget.originalMessage') : t('lesson.widget.hexChanged', { changed })}
       </p>
     </div>
   );

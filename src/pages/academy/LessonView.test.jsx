@@ -262,8 +262,11 @@ describe('LessonView net-troubleshoot labs + Watch', () => {
     expect(videos).toHaveLength(1);
     expect(videos[0].props.src).toContain('net-troubleshoot-verbatim-16x9.mp4');
     expect(videos[0].props.poster).toBe('/net-troubleshoot-video-poster.jpg');
-    expect(json).not.toContain('full lesson video');
+    // Bare player: no visible title/blurb/coming-soon card text. The
+    // localized title lives only in accessible naming (aria-label/title).
+    expect(json).not.toContain('word for word');
     expect(json).not.toContain('Coming soon');
+    expect(videos[0].props.title).toBe('Watch: Troubleshooting Methodology & Tools — full lesson video');
   });
 
   it('renders the Malware video as a bare player above Launch Lab, no title/blurb text', async () => {
@@ -276,11 +279,12 @@ describe('LessonView net-troubleshoot labs + Watch', () => {
     expect(videos[0].props.src).toContain('sec-malware-verbatim-16x9-faststart.mp4');
     expect(videos[0].props.poster).toBe('/sec-malware-video-poster.jpg');
     expect(videos[0].props.className).toContain('aspect-video');
-    expect(json).not.toContain('full lesson video');
+    expect(json).not.toContain('word for word');
+    expect(videos[0].props.title).toBe('Watch: Malware & Attack Indicators — full lesson video');
     expect(json.indexOf('sec-malware-verbatim-16x9-faststart.mp4')).toBeLessThan(json.indexOf('Launch Lab'));
     // Explicit tap-to-play overlay (iOS needs play() in the gesture);
     // native controls only appear once playback has started.
-    const playButton = root.root.findAllByType('button').find((b) => b.props['aria-label'] === 'Play lesson video');
+    const playButton = root.root.findAllByType('button').find((b) => b.props['aria-label'] === 'Play lesson video: Watch: Malware & Attack Indicators — full lesson video');
     expect(playButton).toBeTruthy();
     expect(videos[0].props.controls).toBe(false);
   });

@@ -4,6 +4,7 @@ import { gradeCard, recordCombo, XP } from '@/lib/academy';
 import RichText from './RichText';
 import TutorAssist from './tutor/TutorAssist';
 import CypherFace from './tutor/CypherFace';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const multiplier = (combo) => (combo >= 6 ? 2 : combo >= 3 ? 1.5 : 1);
 
@@ -13,6 +14,7 @@ const multiplier = (combo) => (combo >= 6 ? 2 : combo >= 3 ? 1.5 : 1);
  * `meta` ({ track, topic }) gives the AI tutor context.
  */
 export default function QuizRun({ questions, lives = null, color = '#3B82F6', onFinish, meta }) {
+  const { lang, t } = useLanguage();
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState(null);
   const [correct, setCorrect] = useState(0);
@@ -83,11 +85,11 @@ export default function QuizRun({ questions, lives = null, color = '#3B82F6', on
     <div className="mx-auto max-w-2xl">
       <div className="mb-3 flex items-center justify-between text-caption text-ink-2">
         <span>
-          Question {index + 1} / {questions.length}
+          {t('quiz.questionOf', { i: index + 1, total: questions.length })}
         </span>
         <div className="flex items-center gap-3">
           {hearts !== null && (
-            <span className="inline-flex items-center gap-1" aria-label={`${hearts} of ${lives} lives left`} title="Lives: a wrong answer costs one">
+            <span className="inline-flex items-center gap-1" aria-label={t('quiz.livesLeft', { hearts, lives })} title={t('quiz.livesTitle')}>
               {Array.from({ length: lives }, (_, i) => (
                 <Heart key={i} size={15} aria-hidden="true" className={i < hearts ? 'fill-current text-ink-1' : 'text-ink-3'} />
               ))}
@@ -100,7 +102,7 @@ export default function QuizRun({ questions, lives = null, color = '#3B82F6', on
       </div>
 
       <div className="glass-2 rounded-control p-6">
-        {q.earlier && <p className="mb-2 text-caption font-semibold uppercase tracking-wider text-ink-2">From an earlier module · {q.earlier}</p>}
+        {q.earlier && <p className="mb-2 text-caption font-semibold uppercase tracking-wider text-ink-2">{t('quiz.earlierModule', { deck: q.earlier })}</p>}
         <h2 className="text-lg font-bold leading-snug text-ink-1 sm:text-xl">
           <RichText text={q.card.q} />
         </h2>
@@ -132,11 +134,11 @@ export default function QuizRun({ questions, lives = null, color = '#3B82F6', on
           <div className={`mt-5 rounded-xl border p-4 text-sm ${answeredRight ? 'border-success/30 bg-success/5' : 'border-danger/30 bg-danger/5'}`}>
             <p className={`flex items-center gap-2 font-semibold ${answeredRight ? 'text-success' : 'text-danger'}`}>
               {answeredRight ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
-              {answeredRight ? 'Correct' : 'Not quite'}
+              {answeredRight ? t('common.correct') : t('common.notQuite')}
             </p>
             {!answeredRight && (
               <p className="mt-1 text-ink-2">
-                Answer: <RichText text={q.card.a} className="font-semibold" />
+                {t('quiz.answerLabel')} <RichText text={q.card.a} className="font-semibold" />
               </p>
             )}
             {q.card.x && (
@@ -149,8 +151,8 @@ export default function QuizRun({ questions, lives = null, color = '#3B82F6', on
         {picked !== null && !answeredRight && (
           <TutorAssist
             key={q.card.id}
-            actions={[{ mode: 'explain', label: 'Help me understand' }]}
-            context={{ ...meta, question: q.card.q, answer: q.card.a, explanation: q.card.x, options: q.options, user_answer: q.options[picked] }}
+            actions={[{ mode: 'explain', label: t('quiz.helpUnderstand') }]}
+            context={{ ...meta, lang, question: q.card.q, answer: q.card.a, explanation: q.card.x, options: q.options, user_answer: q.options[picked] }}
             className="mt-4"
           />
         )}
@@ -167,10 +169,10 @@ export default function QuizRun({ questions, lives = null, color = '#3B82F6', on
           disabled={picked === null}
           className="glass-btn inline-flex min-h-11 items-center gap-2 rounded-control px-5 text-body font-semibold"
         >
-          {index + 1 >= questions.length || (hearts !== null && hearts <= 0) ? 'See results' : 'Next'} <ArrowRight size={15} />
+          {index + 1 >= questions.length || (hearts !== null && hearts <= 0) ? t('quiz.seeResults') : t('common.next')} <ArrowRight size={15} />
         </button>
       </div>
-      <p className="mt-2 text-right text-caption text-ink-2">Keys: 1-4 to answer, Enter for next</p>
+      <p className="mt-2 text-right text-caption text-ink-2">{t('quiz.keysHint')}</p>
     </div>
   );
 }

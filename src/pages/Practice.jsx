@@ -4,12 +4,13 @@ import { Card, IconTile, PageContainer, PageHeader, SectionHeader, Badge } from 
 import LabConsole from '@/components/labs/LabConsole';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import Seo from '@/components/Seo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Hands-on practice beside the lesson path. Nothing here changes lesson progress.
 // Reference material (the modules) lives under Learn -> Concept library.
 const PRACTICE = [
-  { to: '/lab', icon: Box, title: 'Visual Lab' },
-  { to: '/challenge', icon: Timer, title: 'Timed challenges' },
+  { to: '/lab', icon: Box, titleKey: 'lab.visualLab' },
+  { to: '/challenge', icon: Timer, titleKey: 'lab.timedChallenges' },
 ];
 
 function Tile({ to, href, icon, title }) {
@@ -29,38 +30,37 @@ function Tile({ to, href, icon, title }) {
 }
 
 export default function Practice() {
-  useDocumentTitle('Labs · Road to CISSP');
+  const { t } = useLanguage();
+  useDocumentTitle(t('lab.practiceSeoTitle'));
   return (
     <PageContainer>
       <Seo
-        title="Labs — hands-on labs, drills and flashcards · Road to CISSP"
-        description="Hands-on labs to use alongside your lessons. Nothing here changes your lesson path."
+        title={t('lab.practiceSeoTitle')}
+        description={t('lab.practiceDesc')}
         path="/practice"
       />
       <PageHeader
-        title="Labs"
-        description="Hands-on labs to use alongside your lessons. Nothing here changes your lesson path."
+        title={t('lab.labs')}
+        description={t('lab.practiceDesc')}
       />
 
       <section aria-labelledby="practice-hands-on">
-        <SectionHeader id="practice-hands-on" title="Hands-on" />
+        <SectionHeader id="practice-hands-on" title={t('lab.handsOn')} />
         <div className="grid gap-4 md:grid-cols-2">
-          {PRACTICE.map((t) => <Tile key={t.to} {...t} />)}
+          {PRACTICE.map((tile) => <Tile key={tile.to} {...tile} title={t(tile.titleKey)} />)}
         </div>
       </section>
 
       <section aria-labelledby="practice-ranges" className="mt-12">
         <SectionHeader
           id="practice-ranges"
-          title="Interactive labs"
-          action={<Badge>beta</Badge>}
+          title={t('lab.interactiveLabs')}
+          action={<Badge>{t('lab.beta')}</Badge>}
         />
         <div className="glass-2 rounded-card p-2 shadow-xl sm:p-3">
           <LabConsole />
         </div>
-        <p className="mt-3 text-caption text-ink-3">
-          New here? Type <code className="font-mono text-ink-2">help</code> to see every command.
-        </p>
+        <p className="mt-3 text-caption text-ink-3">{t('lab.newHereHelp')}</p>
       </section>
     </PageContainer>
   );
