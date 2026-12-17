@@ -99,6 +99,18 @@ describe('SOC_DRESSING', () => {
     expect(screen.hM).toBe(0.7);
   });
 
+  it('labels every equipment group so no box is a mystery (2026-12-17)', () => {
+    expect(SOC_DRESSING.equipment.map((e) => e.key)).toEqual(
+      ['monitoring-desk', 'server-racks', 'workbench', 'tool-wall']);
+    const patch = SOC_DRESSING.equipment.filter((e) => e.x > SOC_V_PARTITION_X_M);
+    expect(patch.map((e) => e.title)).toEqual(['Workbench', 'Tool wall']);
+    expect(patch[0].sub).toContain('3D printers');
+    const group = buildSocDressing({ createCanvas: fakeCanvasFactory() });
+    for (const e of SOC_DRESSING.equipment) {
+      expect(named(group, `soc-sign-plate-${e.key}`)).toHaveLength(1);
+    }
+  });
+
   it('carries no LED strips — the partition tops vary, so a straight strip floats', () => {
     expect(SOC_DRESSING.leds).toBeUndefined();
   });

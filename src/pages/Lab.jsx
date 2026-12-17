@@ -54,6 +54,7 @@ import PacketBuilder from '@/components/lab/PacketBuilder';
 import { getProtocolJourney } from '@/data/protocolJourneys';
 import RoutingScenario from '@/components/viz/RoutingScenario';
 import LabGallery, { KINDS } from '@/components/lab/LabGallery';
+import LabGuide from '@/components/lab/LabGuide';
 import { LAB_FLOWS } from '@/data/labFlows';
 import { ROUTING_SCENARIOS } from '@/data/routingScenarios';
 import { getModulesForLab, NOTES, LAB_LABELS } from '@/data/labLinks';
@@ -231,6 +232,8 @@ function Stage({ id }) {
         </div>
       </div>
 
+      <LabGuide meta={meta} />
+
       {NOTES[id] && (
         <div className="mb-4 rounded-xl border border-black/10 bg-black/[0.06] px-4 py-2.5 text-caption text-ink-2">
           {NOTES[id]}
@@ -369,7 +372,7 @@ export default function Lab() {
               <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Visual Lab</h1>
               <p className="mt-2 max-w-xl text-body leading-relaxed text-ink-2">
                 Equipment blueprints, interactive 3D models, animated protocols, and hands-on tools.
-                Pick a subject to explore — study, rotate, play, and step through how each one works.
+                Start here: pick one subject. Each one opens with what you're looking at, what to try first, and a labelled device legend — nothing on screen is a mystery box.
               </p>
             </div>
             <Link to="/challenge" className="inline-flex items-center gap-2 glass-btn rounded-control px-4 py-2 text-small font-semibold">
