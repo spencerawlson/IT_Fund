@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Volume2, Square } from 'lucide-react';
 import CypherFace from '@/components/academy/tutor/CypherFace';
-import { useCypherVoice } from '@/api/voice';
+import { useCypherVoice, unlockVoiceAudio } from '@/api/voice';
 import { logCypherEvent } from '@/api/analytics';
 import { Button, Card } from '@/components/ui-glass';
 import { pillClass } from '@/components/academy/tutor/TutorAssist';
@@ -115,7 +115,7 @@ export default function MissionHandoff({ missionId, lessonId }) {
           {voice.error && <p className="mt-2 text-small text-danger">{voice.error}</p>}
         </div>
         <div className="shrink-0 sm:self-center">
-          <Button to={`/missions/${missionId}`} variant="primary" size="sm">
+          <Button to={`/missions/${missionId}`} variant="primary" size="sm" onClick={() => unlockVoiceAudio()}>
             Launch Mission
           </Button>
         </div>

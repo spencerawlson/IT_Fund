@@ -26,6 +26,8 @@ vi.mock('@/api/voice', async () => {
   }
   return {
     useCypherVoice,
+    unlockVoiceAudio: () => {},
+    isVoiceAudioUnlocked: () => false,
     // Sentinel's and Patch's voices are configured on the server.
     fetchVoiceStatus: async () => ({ characters: { cypher: true, sentinel: true, patch: true } }),
   };

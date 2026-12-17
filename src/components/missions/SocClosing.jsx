@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ClipboardList, LayoutGrid } from 'lucide-react';
 import { Button } from '@/components/ui-glass';
-import { useCypherVoice } from '@/api/voice';
+import { useCypherVoice, unlockVoiceAudio } from '@/api/voice';
 
 // The SOC room is three.js: it loads only when a mission is completed, never
 // while the learner works the terminal.
@@ -202,7 +202,7 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
             )}
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {nextMission && (
-                <Button to={`/missions/${nextMission.id}`} size="lg" iconAfter={ArrowRight}>Start next mission</Button>
+                <Button to={`/missions/${nextMission.id}`} size="lg" iconAfter={ArrowRight} onClick={() => unlockVoiceAudio()}>Start next mission</Button>
               )}
               <Button size="lg" variant="secondary" icon={ClipboardList} onClick={review}>Review my results</Button>
               <Button to="/labs" size="lg" variant="ghost" icon={LayoutGrid}>Go to the labs now</Button>

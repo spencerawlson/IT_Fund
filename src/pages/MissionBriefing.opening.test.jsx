@@ -72,7 +72,7 @@ const START_RESPONSE = {
 // one stash per test is enough) — reset in beforeEach, because the
 // hoisted object persists across tests in the file.
 const voiceControl = vi.hoisted(() => ({
-  playCalls: [], playChars: [], stall: false, neverPlay: false, setPlaying: null, setLoading: null,
+  playCalls: [], playChars: [], stall: false, neverPlay: false, setPlaying: null, setLoading: null, unlocked: false,
 }));
 const startControl = vi.hoisted(() => ({ resumed: false }));
 const defControl = vi.hoisted(() => ({ def: null }));
@@ -138,7 +138,7 @@ vi.mock('@/api/voice', async () => {
       muted: false, setMuted: () => {}, volume: 0.9, setVolume: () => {},
     };
   }
-  return { useCypherVoice, __clearVoiceCache: () => {}, fetchVoiceStatus: () => Promise.resolve({ configured: true, characters: voiceStatusControl.characters }) };
+  return { useCypherVoice, __clearVoiceCache: () => {}, unlockVoiceAudio: () => {}, isVoiceAudioUnlocked: () => voiceControl.unlocked, fetchVoiceStatus: () => Promise.resolve({ configured: true, characters: voiceStatusControl.characters }) };
 });
 
 vi.mock('@/api/analytics', () => ({ logCypherEvent: vi.fn() }));
@@ -288,6 +288,7 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
     voiceControl.playChars.length = 0;
     voiceControl.stall = false;
     voiceControl.neverPlay = false;
+    voiceControl.unlocked = false;
     voiceControl.setPlaying = null;
     voiceControl.setLoading = null;
     voiceStatusControl.characters = { cypher: true, sentinel: false, patch: false };
@@ -307,6 +308,18 @@ describe('MissionBriefing opening — briefing, showcase, redirect', () => {
       }
       matchMediaStubbed = false;
     }
+  });
+
+  it('autoplays with no tap gate when the entry click unlocked audio', async () => {
+    voiceControl.unlocked = true;
+    let renderer;
+    await act(async () => { renderer = renderBriefing(); });
+    await flush();
+    const root = renderer.root;
+    await advance(2000);
+    expect(gateButton(root)).toBeNull();
+    expect(voiceControl.playCalls).toHaveLength(1);
+    expect(voiceControl.playCalls[0]).toContain('Orion Technologies');
   });
 
   it('runs the full opening on a fresh attempt, then redirects to the terminal page', async () => {

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Lock, SearchX } from 'lucide-react';
 import { EmptyState } from '@/components/ui-glass';
-import { useCypherVoice } from '@/api/voice';
+import { useCypherVoice, isVoiceAudioUnlocked } from '@/api/voice';
 import { splitBriefing } from '@/data/missions';
 import { missionsApi } from '@/api/missions';
 import { friendlyErrorMessage } from '@/lib/errors';
@@ -119,13 +119,13 @@ export default function MissionBriefing() {
   // button); the speaker ref is what the scene tick reads every frame.
   const [openingPhase, setOpeningPhase] = useState('open');
   const [briefingTurnIdx, setBriefingTurnIdx] = useState(0);
-  // Tap gate BEFORE any briefing turn plays (2026-12-16 live, twice):
-  // auto-playing turn 1 on entry left the AudioContext suspended on
-  // iOS, and every recovery path (gate replay of a cached turn, a
-  // stray tap clearing needsGesture, a play() error) could advance
-  // turns unheard. No turn starts — and none can advance — until the
-  // learner taps "Tap to hear the briefing", which unlocks audio
-  // inside the gesture. Skip intro bypasses the gate entirely.
+  // Autoplay (Spencer, 2026-12-16): the mission-entry click
+  // (Continue / Replay / Launch / Start) unlocks the shared
+  // AudioContext synchronously before navigation, so the briefing
+  // starts on its own — no tap gate. The gate below is only a
+  // fallback for entries with no prior gesture (direct URL, refresh)
+  // where iOS keeps audio suspended: no turn starts or advances
+  // until the tap. Skip intro bypasses it entirely.
   const [briefingStarted, setBriefingStarted] = useState(false);
   // Index of the turn actually seen playing. The phase machine only
   // advances a turn it saw play (or silent-talk while muted), so an
@@ -182,7 +182,13 @@ export default function MissionBriefing() {
         setOpeningPhase('done');
         return undefined;
       }
-      // Gate first: hold here, camera on Cypher, until the tap.
+      // Entry click already unlocked audio: start automatically.
+      if (!briefingStarted && isVoiceAudioUnlocked()) {
+        cypherVoice.setMuted(false);
+        setBriefingStarted(true);
+        return undefined;
+      }
+      // No unlock (direct entry): hold here until the fallback tap.
       if (!briefingStarted) return undefined;
       const turn = turns[briefingTurnIdx];
       if (briefingTurnSpokenRef.current !== briefingTurnIdx) {

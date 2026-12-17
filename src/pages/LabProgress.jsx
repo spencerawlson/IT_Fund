@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/AuthContext';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import { FreeLabBadge } from '@/components/labs/FreeLabBadge';
 import { isLabFree } from '@/lib/subscription';
+import { unlockVoiceAudio } from '@/api/voice';
 
 /** Callsign for a mission id, via the mission -> lab map (missions.js). */
 function missionCallsign(missionId) {
@@ -197,7 +198,7 @@ export default function LabProgress() {
                           {missionDate(attempt) && <span>{missionDate(attempt)}</span>}
                         </p>
                       </div>
-                      <Button size="sm" variant="secondary" to={`/missions/${attempt.mission_id}`} icon={Play}>
+                      <Button size="sm" variant="secondary" to={`/missions/${attempt.mission_id}`} icon={Play} onClick={() => unlockVoiceAudio()}>
                         Replay
                       </Button>
                     </Card>

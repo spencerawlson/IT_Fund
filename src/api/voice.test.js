@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import TestRenderer from 'react-test-renderer';
-import { speakVoice, fetchVoiceStatus, useCypherVoice, warmVoice, __clearVoiceCache } from './voice';
+import { speakVoice, fetchVoiceStatus, useCypherVoice, warmVoice, __clearVoiceCache, unlockVoiceAudio, isVoiceAudioUnlocked, __resetSharedVoiceAudio } from './voice';
 
 // react-test-renderer needs the act environment flag in a DOM-less run.
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -138,6 +138,7 @@ describe('useCypherVoice loading', () => {
     FakeSourceNode.instances = [];
     globalThis.window = { AudioContext: FakeAudioContext };
     __clearVoiceCache(); // the cache is a module singleton — isolate each test
+    __resetSharedVoiceAudio();
   });
 
   afterEach(() => {
@@ -198,10 +199,28 @@ describe('useCypherVoice loading', () => {
     expect(unlocked.closed).toBeUndefined();
     await TestRenderer.act(async () => { await latest.play('Hello.'); });
     expect(FakeAudioContext.instances.length).toBe(1);
-    // ...and it is closed only when the component goes away.
+    // ...and unmount keeps it open: it is the shared tab-wide context
+    // the next screen's autoplay adopts (mission entry -> briefing).
     TestRenderer.act(() => { root.unmount(); });
     root = null;
-    expect(unlocked.closed).toBe(true);
+    expect(unlocked.closed).toBeUndefined();
+    expect(isVoiceAudioUnlocked()).toBe(true);
+  });
+
+  it('unlockVoiceAudio() on the entry click carries into a later-mounted hook (briefing autoplay)', async () => {
+    // Mission entry click, before navigation / before the briefing
+    // hook exists: unlock synchronously inside the gesture.
+    const ctx = unlockVoiceAudio();
+    expect(ctx).toBe(FakeAudioContext.instances[0]);
+    expect(isVoiceAudioUnlocked()).toBe(true);
+    expect(FakeSourceNode.instances.some((n) => n.started)).toBe(true);
+    // Briefing screen mounts later; play() adopts the same context.
+    globalThis.fetch = vi.fn(async () => jsonResponse(audioEnvelope));
+    mount();
+    await TestRenderer.act(async () => { await latest.play('Hello.', 'cypher', 'briefing'); });
+    expect(FakeAudioContext.instances.length).toBe(1);
+    expect(latest.playing).toBe(true);
+    expect(latest.needsGesture).toBe(false);
   });
 
   it('unlock() asks iOS to treat the audio as media playback (not muted by the silent switch)', () => {
@@ -775,6 +794,7 @@ describe('warmVoice', () => {
     FakeSourceNode.instances = [];
     globalThis.window = { AudioContext: FakeAudioContext };
     __clearVoiceCache();
+    __resetSharedVoiceAudio();
   });
 
   afterEach(() => {
