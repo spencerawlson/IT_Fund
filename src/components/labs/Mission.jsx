@@ -27,6 +27,9 @@ export function MissionBrief({ mission, voice, voiceRef }) {
   // track for lesson videos; no mission music existed before).
   // Separate HTMLAudioElement (iOS media playback, ignores silent
   // switch), ducked while Cypher talks, tied to the same mute.
+  // Spencer 2026-12-17: too loud — the MP3 itself is attenuated
+  // -12 dB (iOS ignores element.volume, so constants alone would
+  // not quieten his iPhone) and the constants are lowered too.
   const startMusic = useCallback(() => {
     try {
       if (!musicRef.current) {
@@ -37,7 +40,7 @@ export function MissionBrief({ mission, voice, voiceRef }) {
       }
       const el = musicRef.current;
       el.muted = !!v.muted;
-      el.volume = v.playing && !v.paused ? 0.07 : 0.18;
+      el.volume = v.playing && !v.paused ? 0.04 : 0.10;
       if (el.paused) el.play()?.catch?.(() => {});
     } catch { /* music is garnish; never break the mission */ }
   }, [v.muted, v.playing, v.paused]);
@@ -45,7 +48,7 @@ export function MissionBrief({ mission, voice, voiceRef }) {
   useEffect(() => { // duck / mute live
     const el = musicRef.current; if (!el) return;
     el.muted = !!v.muted;
-    el.volume = v.playing && !v.paused ? 0.07 : 0.18;
+    el.volume = v.playing && !v.paused ? 0.04 : 0.10;
   }, [v.muted, v.playing, v.paused]);
   useEffect(() => { // start on first tap anywhere if autoplay was refused
     if (hasVoiceGesture()) startMusic();
