@@ -15,7 +15,6 @@ const EXPLAIN_CAP_S = 90; // a long spoken explanation
 // When the scene ends the learner is taken to the interactive labs on their
 // own (Spencer, 2026-11-18), after a short countdown on the end card.
 export const LABS_REDIRECT_S = 6;
-const SPEAKER_LABEL = { cypher: 'Cypher', sentinel: 'Sentinel — server room', patch: 'Patch — workshop' };
 
 /**
  * The mission closing scene (Spencer, 2026-11-18): as soon as a mission is
@@ -31,6 +30,7 @@ const SPEAKER_LABEL = { cypher: 'Cypher', sentinel: 'Sentinel — server room', 
  * text is the mission's scripted closingExplain, pre-rendered in
  * Cypher's voice — no tutor text and no backend voice, whose text-only
  * fallback left the script on screen silent (Spencer, 2026-12-17).
+ * No captions (Spencer, 2026-12-17): voices only.
  */
 export default function SocClosing({ turns, nextMission, onReview, background = '#F8F7FF' }) {
   const navigate = useNavigate();
@@ -133,10 +133,6 @@ export default function SocClosing({ turns, nextMission, onReview, background = 
     setEnded(true);
   };
 
-  const turn = idx >= 0 && idx < turns.length ? turns[idx] : null;
-  const caption = ended ? null
-    : idx < 0 ? 'Back to the SOC…'
-      : (voice.subtitle || (turn ? SPEAKER_LABEL[turn.speaker] : null));
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-black text-ink-1" role="dialog" aria-modal="true" aria-label="Mission complete">
@@ -155,9 +151,6 @@ export default function SocClosing({ turns, nextMission, onReview, background = 
           </React.Suspense>
         </div>
       </div>
-      {caption && (
-        <p className="absolute inset-x-0 bottom-0 z-10 max-h-[40vh] overflow-y-auto bg-black/60 px-4 py-3 text-center text-body text-white" aria-live="polite">{caption}</p>
-      )}
       {!ended && (
         <button type="button" onClick={finish} className="absolute right-4 top-4 z-30 rounded-control border border-white/20 bg-black/60 px-2.5 py-1 text-caption font-semibold text-white">
           Skip

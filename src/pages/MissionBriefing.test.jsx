@@ -159,8 +159,8 @@ describe('MissionBriefing — smoke + split pins', () => {
     // Standing structure rule (2026-11-16): the briefing page is just
     // the 3D lab with the three robots talking. The transmission text
     // lives on the terminal page, the 2D topology is the terminal page's
-    // inspection tool, and there is no header bar at all — the caption
-    // (bottom of the screen) is the only text, plus Skip intro.
+    // inspection tool, and there is no header bar at all — no captions,
+    // voices only, plus Skip intro.
     let renderer;
     await act(async () => {
       renderer = TestRenderer.create(
@@ -179,8 +179,8 @@ describe('MissionBriefing — smoke + split pins', () => {
     expect(text).not.toContain('SOC Room');
     expect(text).not.toContain('2D view');
     expect(text).not.toContain('3D view');
-    // The opening plays: the caption is up, and Skip intro is offered.
-    expect(text).toContain('Opening the SOC…');
+    // No captions — voices only (2026-12-17); Skip intro is offered.
+    expect(text).not.toContain('Opening the SOC…');
     expect(text).toContain('Skip intro');
 
     await act(async () => { renderer.unmount(); });
