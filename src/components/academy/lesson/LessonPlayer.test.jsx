@@ -77,7 +77,7 @@ describe('LessonPlayer', () => {
     // from the bundle, premium from the API, gated upstream by
     // AcademyLesson), and renders between the deck summary and the info
     // card — never on a fetch failure (no carousel).
-    expect(SRC).toContain('getLessonContent(deck.id)');
+    expect(SRC).toContain('getLessonContent(deck.id, lang)');
     expect(SRC).toContain('<LessonSlideCarousel slides={slides} />');
     const summaryAt = SRC.indexOf('{deck.summary}');
     const carouselAt = SRC.indexOf('<LessonSlideCarousel slides={slides} />');

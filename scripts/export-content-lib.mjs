@@ -58,6 +58,7 @@ import {
 } from '../src/data/academy/meta.js';
 import { LESSON_CONTENT } from '../src/data/catalog/lessonContent.js';
 import { LESSON_CONTENT_I18N } from '../src/data/catalog/lessonContentI18n.js';
+import { CARDS_I18N, CARDS_I18N_LANGS } from '../src/data/academy/i18n/cardsI18n.js';
 import { MODULE_NOTES } from '../src/data/moduleNotes/index.js';
 import { CYPHER_NOTES } from '../src/data/cypherNotes.js';
 import { readFileSync } from 'node:fs';
@@ -160,6 +161,121 @@ const RAW_TRACKS = [
 export const tracks = RAW_TRACKS.map(normaliseTrack);
 export const allDecks = tracks.flatMap((t) => t.tiers.flatMap((tier) => tier.decks));
 export const allCards = allDecks.flatMap((d) => d.cards);
+
+// ---- Flashcard / puzzle / deck-title i18n overlays (mechanism, 2026-12-17) ----
+// Authoring shape (src/data/academy/i18n/cardsI18n.js, exporter-only):
+//   { fr: { '<deck-id>': { title?, summary?,
+//                          cards:   { '<card-uuid>':   { q, a, x, wrong[] } },
+//                          puzzles: { '<puzzle-uuid>': { prompt?, x?, items? } } } },
+//     es: { … } }
+// The shared-UUID rule: a translation overlays the SAME card UUID progress is
+// keyed by — never a new card/UUID/rev. The premium-bundle rule: flattened
+// premium card bodies go only to backend/data/content.json (cardsI18n /
+// puzzlesI18n, flat by UUID so the deck endpoint and the exam pool both look
+// up by card id); the public bundle gets free decks' translations
+// (freeDeckContentI18n) plus translated deck titles/summaries for ALL decks
+// (deckTitlesI18n — titles are already public structure in English, so this
+// leaks nothing). Validation is a hard export error, never a silent drop:
+// an unknown deck/UUID (typo guard — including a UUID filed under the wrong
+// deck) or a wrong-length `wrong`/`items` array aborts the export.
+const isText = (s) => typeof s === 'string' && s.trim().length > 0;
+
+/**
+ * Validate + flatten card overlays. Returns
+ * { cardsI18n, puzzlesI18n, deckI18n } keyed { lang: { uuid|deckId: overlay } }
+ * with every language in CARDS_I18N_LANGS present (possibly empty), so the
+ * backend/frontend fallback never has to guess whether a language exists.
+ */
+export function flattenCardsI18n(raw = CARDS_I18N) {
+  const deckById = new Map(allDecks.map((d) => [d.id, d]));
+  const cardsI18n = {};
+  const puzzlesI18n = {};
+  const deckI18n = {};
+  for (const lang of Object.keys(raw || {})) {
+    if (!CARDS_I18N_LANGS.includes(lang)) {
+      throw new Error(`export-content: cardsI18n has unknown language "${lang}" (expected ${CARDS_I18N_LANGS.join('/')})`);
+    }
+  }
+  for (const lang of CARDS_I18N_LANGS) {
+    cardsI18n[lang] = {};
+    puzzlesI18n[lang] = {};
+    deckI18n[lang] = {};
+    for (const [deckId, overlay] of Object.entries(raw?.[lang] || {})) {
+      const deck = deckById.get(deckId);
+      if (!deck) throw new Error(`export-content: cardsI18n.${lang} names unknown deck "${deckId}"`);
+      if (!overlay || typeof overlay !== 'object') {
+        throw new Error(`export-content: cardsI18n.${lang}.${deckId} must be an object`);
+      }
+      const titleOverlay = {};
+      for (const field of ['title', 'summary']) {
+        if (overlay[field] !== undefined) {
+          if (!isText(overlay[field])) {
+            throw new Error(`export-content: cardsI18n.${lang}.${deckId}.${field} must be non-empty text`);
+          }
+          titleOverlay[field] = overlay[field];
+        }
+      }
+      if (Object.keys(titleOverlay).length) deckI18n[lang][deckId] = titleOverlay;
+
+      const cardById = new Map(deck.cards.map((c) => [c.id, c]));
+      for (const [uuid, card] of Object.entries(overlay.cards || {})) {
+        const english = cardById.get(uuid);
+        if (!english) {
+          throw new Error(`export-content: cardsI18n.${lang}.${deckId} names card UUID ${uuid} which is not in that deck`);
+        }
+        for (const field of ['q', 'a', 'x']) {
+          if (!isText(card?.[field])) {
+            throw new Error(`export-content: cardsI18n.${lang}.${deckId} card ${uuid} needs non-empty ${field}`);
+          }
+        }
+        if (!Array.isArray(card.wrong) || card.wrong.length !== (english.wrong || []).length
+          || !card.wrong.every(isText)) {
+          throw new Error(
+            `export-content: cardsI18n.${lang}.${deckId} card ${uuid} wrong[] must have `
+            + `${(english.wrong || []).length} non-empty entries (the English count)`,
+          );
+        }
+        cardsI18n[lang][uuid] = { q: card.q, a: card.a, x: card.x, wrong: [...card.wrong] };
+      }
+
+      const puzzleById = new Map((deck.puzzles || []).map((p) => [p.id, p]));
+      for (const [uuid, puzzle] of Object.entries(overlay.puzzles || {})) {
+        const english = puzzleById.get(uuid);
+        if (!english) {
+          throw new Error(`export-content: cardsI18n.${lang}.${deckId} names puzzle UUID ${uuid} which is not in that deck`);
+        }
+        const out = {};
+        for (const field of ['prompt', 'x']) {
+          if (puzzle?.[field] !== undefined) {
+            if (!isText(puzzle[field])) {
+              throw new Error(`export-content: cardsI18n.${lang}.${deckId} puzzle ${uuid} ${field} must be non-empty text`);
+            }
+            out[field] = puzzle[field];
+          }
+        }
+        if (puzzle?.items !== undefined) {
+          // `items` only for order puzzles, translated in the same correct
+          // order; answer/tolerance/goal/widget never travel in the overlay.
+          if (!Array.isArray(english.items) || !Array.isArray(puzzle.items)
+            || puzzle.items.length !== english.items.length || !puzzle.items.every(isText)) {
+            throw new Error(
+              `export-content: cardsI18n.${lang}.${deckId} puzzle ${uuid} items[] must have `
+              + `${Array.isArray(english.items) ? english.items.length : 0} non-empty entries (the English count)`,
+            );
+          }
+          out.items = [...puzzle.items];
+        }
+        if (!Object.keys(out).length) {
+          throw new Error(`export-content: cardsI18n.${lang}.${deckId} puzzle ${uuid} overlay is empty`);
+        }
+        puzzlesI18n[lang][uuid] = out;
+      }
+    }
+  }
+  return { cardsI18n, puzzlesI18n, deckI18n };
+}
+
+const FLAT_CARDS_I18N = flattenCardsI18n();
 
 // ---- Lesson slide decks (carousel, 2026-11-23) ----
 // Derived per lesson from its own body text: one Overview slide plus one
@@ -348,6 +464,14 @@ export function buildContentJson() {
         ),
       ]),
     ),
+    // Translated card/puzzle bodies + deck titles (flashcards/exams i18n
+    // mechanism): flat by UUID / deck id, { fr: {…}, es: {…} }. Premium
+    // translations live ONLY here, behind the entitled API (?lang=fr|es on
+    // deck/exam); the public build carries free decks' translations plus
+    // deck titles, nothing more. Empty until card translations land.
+    cardsI18n: FLAT_CARDS_I18N.cardsI18n,
+    puzzlesI18n: FLAT_CARDS_I18N.puzzlesI18n,
+    deckI18n: FLAT_CARDS_I18N.deckI18n,
     notes: MODULE_NOTES,
     cipherNotes: CYPHER_NOTES,
   };
@@ -423,6 +547,39 @@ export function buildPublicData() {
       Object.fromEntries(Object.entries(lessons).map(([id, lesson]) => [id, deriveLessonExcerpt(lesson)])),
     ]),
   );
+  // Translated card subset (flashcards i18n mechanism): FREE decks'
+  // translated cards/puzzles only (the freeLessonContentI18n analogue),
+  // grouped by deck so the bundled free-deck read can overlay by UUID.
+  // Premium translated q/a/x/wrong must never appear here (canary-tested).
+  // Deck titles/summaries are already public structure in English for every
+  // deck, so their translations for ALL decks are public too — that lets
+  // the catalogue/paywall render localized titles without an API call.
+  const freeDeckContentI18n = Object.fromEntries(
+    CARDS_I18N_LANGS.map((lang) => [
+      lang,
+      Object.fromEntries(
+        allDecks
+          .filter((deck) => FREE_DECKS.has(deck.id))
+          .map((deck) => {
+            const cards = Object.fromEntries(
+              deck.cards
+                .filter((c) => FLAT_CARDS_I18N.cardsI18n[lang][c.id])
+                .map((c) => [c.id, FLAT_CARDS_I18N.cardsI18n[lang][c.id]]),
+            );
+            const puzzles = Object.fromEntries(
+              (deck.puzzles || [])
+                .filter((p) => FLAT_CARDS_I18N.puzzlesI18n[lang][p.id])
+                .map((p) => [p.id, FLAT_CARDS_I18N.puzzlesI18n[lang][p.id]]),
+            );
+            return [deck.id, { cards, puzzles }];
+          })
+          .filter(([, v]) => Object.keys(v.cards).length || Object.keys(v.puzzles).length),
+      ),
+    ]),
+  );
+  const deckTitlesI18n = Object.fromEntries(
+    CARDS_I18N_LANGS.map((lang) => [lang, { ...FLAT_CARDS_I18N.deckI18n[lang] }]),
+  );
   return {
     version: 2,
     tracks: publicTracks,
@@ -431,6 +588,8 @@ export function buildPublicData() {
     lessonExcerpts,
     freeLessonContentI18n,
     lessonExcerptsI18n,
+    freeDeckContentI18n,
+    deckTitlesI18n,
   };
 }
 
@@ -460,6 +619,12 @@ export function census() {
     freeLessons: FREE_LESSON_IDS.length,
     translatedLessons: Object.fromEntries(
       Object.entries(LESSON_CONTENT_I18N).map(([lang, lessons]) => [lang, Object.keys(lessons).length]),
+    ),
+    translatedCards: Object.fromEntries(
+      CARDS_I18N_LANGS.map((lang) => [lang, Object.keys(FLAT_CARDS_I18N.cardsI18n[lang]).length]),
+    ),
+    translatedDecks: Object.fromEntries(
+      CARDS_I18N_LANGS.map((lang) => [lang, Object.keys(FLAT_CARDS_I18N.deckI18n[lang]).length]),
     ),
   };
 }

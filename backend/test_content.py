@@ -399,10 +399,144 @@ def test_premium_translated_lesson_stays_gated():
 
 def test_untranslated_lesson_falls_back_to_english_and_says_so():
     cookies, _ = _subscriber()
-    r = client.get("/api/content/lesson/sec-crypto?lang=fr", cookies=cookies)
+    # cissp-d2 is still in LESSON_I18N_QUEUE (Security+ is fully translated,
+    # so the old sec-crypto example now correctly serves French).
+    r = client.get("/api/content/lesson/cissp-d2?lang=fr", cookies=cookies)
     assert r.status_code == 200
     assert r.json()["lang"] == "en"
     # Unknown language values also serve English, never an error.
     r = client.get("/api/content/lesson/sec-concepts?lang=de")
     assert r.status_code == 200
     assert r.json()["lang"] == "en"
+
+
+# ---------- flashcards/exams i18n (mechanism PR #263; first content) ----------
+# The five free decks ship fully translated fr+es (57 cards); premium decks
+# are still English. Injected-overlay tests prove the contract on premium
+# decks: per-card overlay with counts reported, exams all-or-nothing per
+# cert pool, entitlement gate identical in every language.
+
+
+def _inject_cards_i18n(monkeypatch, fr_cards, fr_decks=None):
+    data = content_mod.load_data()
+    fake = {
+        **data,
+        "cardsI18n": {"fr": fr_cards, "es": {}},
+        "puzzlesI18n": {"fr": {}, "es": {}},
+        "deckI18n": {"fr": fr_decks or {}, "es": {}},
+    }
+    monkeypatch.setattr(content_mod, "_data", fake)
+    return fake
+
+
+def _fr_overlay(card):
+    return {
+        "q": f"FR-Q {card['id']}",
+        "a": f"FR-A {card['id']}",
+        "x": f"FR-X {card['id']}",
+        "wrong": [f"FR-W{i} {card['id']}" for i in range(len(card["wrong"]))],
+    }
+
+
+def test_free_deck_serves_french_and_spanish_complete():
+    # First content tranche: net-osi (free) is 12/12 in fr and es, on the
+    # same card UUIDs/revs as English (shared-UUID rule).
+    en = client.get("/api/content/deck/net-osi").json()
+    for lang, title in (("fr", "Modèles OSI et TCP/IP"), ("es", "Modelos OSI y TCP/IP")):
+        r = client.get(f"/api/content/deck/net-osi?lang={lang}")
+        assert r.status_code == 200
+        data = r.json()
+        assert data["lang"] == lang
+        assert data["translatedCards"] == data["cardCount"] == 12
+        assert data["deck"]["title"] == title
+        assert [c["id"] for c in data["cards"]] == [c["id"] for c in en["cards"]]
+        assert [c["rev"] for c in data["cards"]] == [c["rev"] for c in en["cards"]]
+    # Unknown language values serve English, never an error.
+    r = client.get("/api/content/deck/net-osi?lang=de")
+    assert r.json()["lang"] == "en"
+    assert r.json()["translatedCards"] == 0
+
+
+def test_deck_partial_overlay_per_card_counts_and_gate(monkeypatch):
+    data = content_mod.load_data()
+    deck = content_mod._deck_index(data)["sec-threats"]
+    first = deck["cards"][0]
+    _inject_cards_i18n(
+        monkeypatch,
+        {first["id"]: _fr_overlay(first)},
+        fr_decks={"sec-threats": {"title": "Titre FR", "summary": "Résumé FR"}},
+    )
+    # Premium in French is still premium: 401 anonymous, 402 free user.
+    assert client.get("/api/content/deck/sec-threats?lang=fr").status_code == 401
+    cookies, _ = _signed_in()
+    assert client.get("/api/content/deck/sec-threats?lang=fr", cookies=cookies).status_code == 402
+    cookies, _ = _subscriber()
+    r = client.get("/api/content/deck/sec-threats?lang=fr", cookies=cookies)
+    assert r.status_code == 200
+    body = r.json()
+    # Partial deck: translated card overlaid on the SAME id, the rest
+    # English, counts reported, lang still "en" (deck not complete).
+    assert body["lang"] == "en"
+    assert body["translatedCards"] == 1
+    assert body["cardCount"] == len(deck["cards"])
+    assert body["deck"]["title"] == "Titre FR"
+    overlaid = [c for c in body["cards"] if c["id"] == first["id"]][0]
+    assert overlaid["q"] == f"FR-Q {first['id']}"
+    assert overlaid["rev"] == first["rev"]  # translation never bumps rev
+    others = [c for c in body["cards"] if c["id"] != first["id"]]
+    assert all(not c["q"].startswith("FR-Q") for c in others)
+
+
+def test_deck_complete_overlay_reports_served_lang(monkeypatch):
+    data = content_mod.load_data()
+    deck = content_mod._deck_index(data)["net-osi"]
+    _inject_cards_i18n(monkeypatch, {c["id"]: _fr_overlay(c) for c in deck["cards"]})
+    r = client.get("/api/content/deck/net-osi?lang=fr")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["lang"] == "fr"
+    assert body["translatedCards"] == body["cardCount"] == 12
+    assert all(c["q"].startswith("FR-Q") for c in body["cards"])
+    # Spanish has no overlay: English, reported.
+    r = client.get("/api/content/deck/net-osi?lang=es")
+    assert r.json()["lang"] == "en"
+    assert r.json()["translatedCards"] == 0
+
+
+def test_exam_lang_fallback_until_pool_complete(monkeypatch):
+    cookies, _ = _subscriber()
+    # Pool not fully translated yet: full English exam, reported.
+    r = client.get("/api/content/exam/secplus?count=5&lang=fr", cookies=cookies)
+    assert r.status_code == 200
+    assert r.json()["lang"] == "en"
+    assert len(r.json()["questions"]) == 5
+    # Unknown language: English, never an error.
+    r = client.get("/api/content/exam/secplus?count=5&lang=de", cookies=cookies)
+    assert r.json()["lang"] == "en"
+    # One translated pool card is not enough: all-or-nothing per cert.
+    data = content_mod.load_data()
+    pool = content_mod._cert_pool_cards(data, "secplus")
+    _inject_cards_i18n(monkeypatch, {pool[0]["id"]: _fr_overlay(pool[0])})
+    r = client.get("/api/content/exam/secplus?count=5&lang=fr", cookies=cookies)
+    assert r.json()["lang"] == "en"
+    assert all(not q["card"]["q"].startswith("FR-Q") for q in r.json()["questions"])
+
+
+def test_exam_complete_pool_serves_french_with_consistent_options(monkeypatch):
+    cookies, _ = _subscriber()
+    data = content_mod.load_data()
+    pool = content_mod._cert_pool_cards(data, "secplus")
+    _inject_cards_i18n(monkeypatch, {c["id"]: _fr_overlay(c) for c in pool})
+    r = client.get("/api/content/exam/secplus?count=10&lang=fr", cookies=cookies)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["lang"] == "fr"
+    assert len(body["questions"]) == 10
+    for q in body["questions"]:
+        assert q["card"]["q"].startswith("FR-Q")
+        # Every option is French (answer + own wrongs): no language mix
+        # inside a question, and `correct` still indexes the answer.
+        assert all(o.startswith("FR-") for o in q["options"])
+        assert q["options"][q["correct"]] == q["card"]["a"]
+    # The cached English dataset was not mutated by the overlay.
+    assert not pool[0]["q"].startswith("FR-Q")

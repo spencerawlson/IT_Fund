@@ -1,0 +1,64 @@
+// Translated flashcard / puzzle / deck-title overlays, keyed by language,
+// then deck id, then card (or puzzle) UUID.
+// AUTHORING SOURCE ONLY: read by scripts/export-content.mjs, which ships
+// premium translations behind the entitled content API (backend/content.py,
+// ?lang=fr|es on /content/deck and /content/exam) and bundles only the FREE
+// decks' translations plus translated deck titles/summaries (already-public
+// structure) into src/data/content-public.js. The app must never import this
+// module directly — it would bundle every premium translated answer for
+// anonymous visitors (audit P0-1, the premium-bundle rule, same as
+// lessonContentI18n.js). Frontend reads cards via src/lib/content.js with a
+// lang argument.
+//
+// THE SHARED-UUID RULE: a card's identity is its UUID (tuple element 0 in
+// src/data/academy/<track>.js); progress (Leitner box, mastery, review
+// queue) is keyed by that UUID. A translation is an overlay ON THE SAME
+// UUID — never a new card, never a new UUID, never a bumped `rev` for
+// translation alone — so switching language mid-deck keeps progress
+// untouched. Same for puzzles (uuid in src/data/academy/interactive.js).
+// Keying by UUID (not position) means reordering/inserting English cards
+// never misaligns a translation, and a missing UUID simply means "not
+// translated yet" (detectable, reported — never a silent mix).
+//
+// Shape per language (all fields optional except a card's q/a/x/wrong,
+// which travel together):
+//   {
+//     '<deck-id>': {
+//       title: '…', summary: '…',              // structure overlay (public)
+//       cards:   { '<card-uuid>':   { q, a, x, wrong: [/* same count as EN */] } },
+//       puzzles: { '<puzzle-uuid>': { prompt, x, items? } },
+//     },
+//   }
+// Puzzle `items` is only for `order` puzzles, translated IN THE SAME
+// correct order; answer/tolerance/unit/goal/widget are language-neutral
+// and are never duplicated here.
+//
+// Adding a translation: author src/data/academy/i18n/<track>.<lang>.js in
+// the shape above, spread it into the language below, then run
+// node scripts/export-content.mjs. The exporter validates every UUID
+// exists in its deck and every `wrong`/`items` array has the English
+// length — an unknown UUID or a wrong-length array is a hard export error
+// (typo guard), so a translation can never silently attach to the wrong
+// card. Fallback contract (same as lessons): unknown/absent lang, or
+// content not yet translated, serves English and the response names the
+// language actually served ("lang": "en").
+//
+// Mechanism landed 2026-12-17 (PR #263) with empty overlays. First
+// content tranche (2026-12-17): the five FREE decks are fully translated
+// fr-FR + es (57/57 cards, 7/7 puzzles, deck titles/summaries —
+// free-decks.<lang>.js). Rollout next (docs/LOCALIZATION.md): Security+
+// decks, then CISSP; an exam flips to fr/es only when its whole cert pool
+// is translated (all-or-nothing — see backend/content.py), so exams still
+// serve English and report it.
+
+/** Languages with card overlays (English is the source). */
+export const CARDS_I18N_LANGS = ['fr', 'es'];
+
+/** @type {Record<string, Record<string, {title?: string, summary?: string, cards?: Record<string, {q: string, a: string, x: string, wrong: string[]}>, puzzles?: Record<string, {prompt?: string, x?: string, items?: string[]}>}>>} */
+import freeDecksFr from './free-decks.fr.js';
+import freeDecksEs from './free-decks.es.js';
+
+export const CARDS_I18N = {
+  fr: { ...freeDecksFr },
+  es: { ...freeDecksEs },
+};

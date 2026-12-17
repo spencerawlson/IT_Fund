@@ -15,6 +15,7 @@ import { useSubscription } from '@/lib/subscription';
 import UpgradePrompt from '@/components/UpgradePrompt';
 import Seo from '@/components/Seo';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const domainById = Object.fromEntries(CISSP_DOMAINS.map((d) => [d.id, d]));
 
@@ -28,6 +29,7 @@ function fmtClock(ms) {
 
 export default function PracticeExam() {
   const state = useAcademy();
+  const { lang } = useLanguage();
   useDocumentTitle('Practice Exam · Road to CISSP');
   const { subscribed, loading } = useSubscription();
   const exam = state.exam;
@@ -39,7 +41,7 @@ export default function PracticeExam() {
     setStarting(true);
     setStartError(null);
     try {
-      await startPracticeExam();
+      await startPracticeExam(lang);
     } catch (err) {
       setStartError(err);
     } finally {

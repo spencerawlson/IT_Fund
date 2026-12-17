@@ -10,13 +10,18 @@ memory (it is static per deploy; a redeploy picks up a regenerated file).
 
 Endpoints (mounted on both /content/* and /api/content/*, like the other routers):
   GET /content/catalog            public structure (no bodies) — anyone
-  GET /content/deck/{deck_id}     cards + puzzles for one deck
+  GET /content/deck/{deck_id}     cards + puzzles for one deck;
+                                  ?lang=fr|es overlays translated cards
+                                  per-card (shared UUIDs) and reports
+                                  `lang` + `translatedCards`/`cardCount`
   GET /content/lesson/{lesson_id} reading body (+ cypher note) for one lesson;
                                   ?lang=fr|es serves the translated body
                                   when one exists, else English — the
                                   response `lang` names what was served
   GET /content/note/{key}         one module study note
-  GET /content/exam/{cert_id}     a freshly built timed exam (server-side pool)
+  GET /content/exam/{cert_id}     a freshly built timed exam (server-side pool);
+                                  ?lang=fr|es is all-or-nothing per cert
+                                  pool (see build_exam), else English
 
 Gating (same semantics as the AI tutor, backend/ai_tutor.py):
   - free deck / free lesson: 200 for anyone, no sign-in needed.
@@ -96,6 +101,72 @@ def _deck_index(data: dict) -> dict[str, dict]:
 
 def _all_cards(data: dict) -> list[dict]:
     return [c for t in data["tracks"] for tier in t["tiers"] for d in tier["decks"] for c in d["cards"]]
+
+
+#: Content languages beyond English (phase 2 i18n: lessons, then the
+#: flashcards/exams mechanism). A request for any other value, or for
+#: content not yet translated, serves English and says so in `lang` —
+#: never a silent mix, never an error for a study read.
+CONTENT_LANGS = ("fr", "es")
+#: Back-compat alias (the lesson mechanism named it first).
+LESSON_LANGS = CONTENT_LANGS
+
+
+def _overlay_card(card: dict, overlay: dict | None) -> dict:
+    """One card with its translated q/a/x/wrong overlaid on the SAME id.
+
+    The shared-UUID rule: progress is keyed by card id, so a translation
+    never mints a new card — only the learner-facing strings change, and
+    `rev` is untouched. Returns the original dict when untranslated.
+    """
+    if not overlay:
+        return card
+    return {
+        **card,
+        "q": overlay.get("q", card["q"]),
+        "a": overlay.get("a", card["a"]),
+        "x": overlay.get("x", card.get("x")),
+        "wrong": list(overlay.get("wrong") or card.get("wrong") or []),
+    }
+
+
+def _overlay_puzzle(puzzle: dict, overlay: dict | None) -> dict:
+    """One puzzle with translated prompt/x/items overlaid on the same id.
+
+    answer/tolerance/unit/goal/widget are language-neutral and never
+    duplicated in the overlay, so they ride through unchanged.
+    """
+    if not overlay:
+        return puzzle
+    out = {**puzzle}
+    for field in ("prompt", "x", "items"):
+        if overlay.get(field) is not None:
+            out[field] = list(overlay[field]) if field == "items" else overlay[field]
+    return out
+
+
+def _data_with_card_overlay(data: dict, lang: str) -> dict:
+    """A shallow copy of the dataset with every translated card overlaid.
+
+    Used by the exam builder, which must overlay the WHOLE pool before
+    sampling: build_questions draws fallback distractors from other cards'
+    answers, so a half-overlaid pool would mix languages inside one
+    question's options. The cached dataset is never mutated.
+    """
+    overlays = (data.get("cardsI18n") or {}).get(lang) or {}
+    if not overlays:
+        return data
+    tracks = []
+    for track in data["tracks"]:
+        tiers = []
+        for tier in track["tiers"]:
+            decks = [
+                {**deck, "cards": [_overlay_card(c, overlays.get(c["id"])) for c in deck["cards"]]}
+                for deck in tier["decks"]
+            ]
+            tiers.append({**tier, "decks": decks})
+        tracks.append({**track, "tiers": tiers})
+    return {**data, "tracks": tracks}
 
 
 def _public_tracks(data: dict) -> list[dict]:
@@ -194,19 +265,32 @@ def content_catalog(request: Request):
 
 
 @router.get("/deck/{deck_id}")
-def content_deck(deck_id: str, request: Request):
+def content_deck(deck_id: str, request: Request, lang: str = "en"):
     data = load_data()
     deck = _deck_index(data).get(deck_id)
     if deck is None:
         raise HTTPException(status_code=404, detail="Unknown deck.")
+    # Entitlement is language-blind: a premium deck is premium in fr/es too.
     user_id = _require_entitled(request, deck_id in data["freeDecks"])
     _check_rate(_rate_key(request, user_id))
+    # Per-card overlay: a partially translated deck serves its translated
+    # cards (same UUIDs, progress untouched) and reports the count, so the
+    # mix is visible and honest rather than silent. `lang` names the
+    # requested language only when the deck is complete in it; otherwise
+    # it reports "en" and the UI shows the not-translated-yet note.
+    card_overlays = (data.get("cardsI18n") or {}).get(lang) or {} if lang in CONTENT_LANGS else {}
+    puzzle_overlays = (data.get("puzzlesI18n") or {}).get(lang) or {} if lang in CONTENT_LANGS else {}
+    title_overlay = ((data.get("deckI18n") or {}).get(lang) or {}).get(deck_id) or {} \
+        if lang in CONTENT_LANGS else {}
+    cards = [_overlay_card(c, card_overlays.get(c["id"])) for c in deck["cards"]]
+    translated_cards = sum(1 for c in deck["cards"] if c["id"] in card_overlays)
+    served_lang = lang if translated_cards and translated_cards == len(deck["cards"]) else "en"
     return _json(
         {
             "deck": {
                 "id": deck["id"],
-                "title": deck["title"],
-                "summary": deck.get("summary"),
+                "title": title_overlay.get("title", deck["title"]),
+                "summary": title_overlay.get("summary", deck.get("summary")),
                 "trackId": deck["trackId"],
                 "tierId": deck["tierId"],
                 "cissp": deck.get("cissp"),
@@ -217,17 +301,16 @@ def content_deck(deck_id: str, request: Request):
                 "resources": deck.get("resources", []),
                 "cardCount": len(deck["cards"]),
             },
-            "cards": deck["cards"],
-            "puzzles": deck.get("puzzles", []),
+            "cards": cards,
+            "puzzles": [
+                _overlay_puzzle(p, puzzle_overlays.get(p["id"])) for p in deck.get("puzzles", [])
+            ],
+            "lang": served_lang,
+            "translatedCards": translated_cards,
+            "cardCount": len(deck["cards"]),
         },
         cache="private, max-age=60",
     )
-
-
-#: Lesson-body languages beyond English (phase 2 i18n). A request for any
-#: other value, or for a lesson not yet translated, serves English and says
-#: so in `lang` — never a silent mix, never an error for a study read.
-LESSON_LANGS = ("fr", "es")
 
 
 @router.get("/lesson/{lesson_id}")
@@ -239,7 +322,7 @@ def content_lesson(lesson_id: str, request: Request, lang: str = "en"):
     user_id = _require_entitled(request, lesson_id in data["freeLessons"])
     _check_rate(_rate_key(request, user_id))
     served_lang = "en"
-    if lang in LESSON_LANGS:
+    if lang in CONTENT_LANGS:
         translated = (data.get("lessonsI18n") or {}).get(lang, {}).get(lesson_id)
         if translated is not None:
             content = translated
@@ -330,14 +413,57 @@ def build_questions(cards: list[dict], pool: list[dict], count: int, rng: random
     return questions
 
 
-def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.Random | None = None) -> dict:
+def _cert_pool_cards(data: dict, cert_id: str) -> list[dict]:
+    """Every card that can be sampled for this cert: cards in decks tagged
+    with one of the cert's domains (the by_domain pools in build_exam)."""
+    tag_key, _, _ = CERTS[cert_id]
+    decks = _deck_index(data)
+    return [
+        c for c in _all_cards(data)
+        if (decks[c["deckId"]].get(tag_key) or [None])[0]
+    ]
+
+
+def _exam_served_lang(data: dict, cert_id: str, lang: str) -> str:
+    """All-or-nothing per cert pool: `lang` only when EVERY card in the
+    cert's domain pool is translated, else English. build_questions draws
+    fallback distractors from other cards' answers, so a half-translated
+    pool would mix languages inside one question's options — a broken
+    question, unlike a flashcard deck where per-card overlay is visible.
+    If any pool card lacks 3 usable own distractors, fallback answers can
+    come from anywhere in the dataset, so then every card must be
+    translated before the exam flips."""
+    if lang not in CONTENT_LANGS:
+        return "en"
+    overlays = (data.get("cardsI18n") or {}).get(lang) or {}
+    pool = _cert_pool_cards(data, cert_id)
+    if not pool or any(c["id"] not in overlays for c in pool):
+        return "en"
+    needs_fallback = any(
+        len({w for w in (c.get("wrong") or []) if w != c["a"]}) < 3 for c in pool
+    )
+    if needs_fallback and any(c["id"] not in overlays for c in _all_cards(data)):
+        return "en"
+    return lang
+
+
+def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.Random | None = None,
+               lang: str = "en") -> dict:
     """Build one timed exam: domain-weighted sampling without replacement, option
-    order and question order shuffled. Returns { questions, quotas, shortfalls }
-    where each question is { id, domain, card, options, correct }. The card in
-    each question carries q/a/x but NOT its `wrong` list (the server already
-    built the options). Mirrors the JS builders in src/lib/academy.js."""
+    order and question order shuffled. Returns { questions, quotas, shortfalls,
+    lang } where each question is { id, domain, card, options, correct }. The
+    card in each question carries q/a/x but NOT its `wrong` list (the server
+    already built the options). Mirrors the JS builders in src/lib/academy.js.
+
+    `lang` fr/es overlays the WHOLE pool before sampling (all-or-nothing
+    per cert — see _exam_served_lang); until the pool is complete the full
+    English exam is served with lang "en". The `correct` index logic is
+    untouched: it indexes options built from the overlaid strings."""
     if cert_id not in CERTS:
         raise KeyError(f"unknown cert exam: {cert_id}")
+    served_lang = _exam_served_lang(data, cert_id, lang)
+    if served_lang != "en":
+        data = _data_with_card_overlay(data, served_lang)
     tag_key, domain_key, default_count = CERTS[cert_id]
     total = count or default_count
     domains = data["domains"][domain_key]
@@ -389,11 +515,11 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
                 "correct": q["correct"],
             }
         )
-    return {"questions": questions, "quotas": quotas, "shortfalls": shortfalls}
+    return {"questions": questions, "quotas": quotas, "shortfalls": shortfalls, "lang": served_lang}
 
 
 @router.get("/exam/{cert_id}")
-def content_exam(cert_id: str, request: Request, count: int | None = None):
+def content_exam(cert_id: str, request: Request, count: int | None = None, lang: str = "en"):
     data = load_data()
     if cert_id not in CERTS:
         raise HTTPException(status_code=404, detail="Unknown exam.")
@@ -402,5 +528,5 @@ def content_exam(cert_id: str, request: Request, count: int | None = None):
     _, _, default_count = CERTS[cert_id]
     if count is not None:
         count = max(1, min(count, default_count))
-    exam = build_exam(data, cert_id, count)
+    exam = build_exam(data, cert_id, count, lang=lang)
     return _json({"cert": cert_id, **exam}, cache="no-store")

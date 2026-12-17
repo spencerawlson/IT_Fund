@@ -392,8 +392,8 @@ export function scoreExam(questions, answers) {
 // ---------- exam session (persisted in academy state, so a refresh resumes) ----------
 
 /** Start a new exam. The deadline timestamp is persisted: refreshes don't reset the clock. */
-export async function startPracticeExam() {
-  const { questions, quotas } = await fetchExam('cissp');
+export async function startPracticeExam(lang = 'en') {
+  const { questions, quotas } = await fetchExam('cissp', lang);
   const now = Date.now(); // one timestamp: deadline - startedAt is then exactly the duration
   const exam = {
     id: `exam-${now}`,
@@ -505,8 +505,8 @@ export function scoreSecplusExam(questions, answers) {
 // ---------- Security+ exam session (persisted separately from the CISSP exam) ----------
 
 /** Start a new Security+ exam. Stored as state.secplusExam so both exams can coexist. */
-export async function startSecplusPracticeExam() {
-  const { questions, quotas } = await fetchExam('secplus');
+export async function startSecplusPracticeExam(lang = 'en') {
+  const { questions, quotas } = await fetchExam('secplus', lang);
   const now = Date.now(); // one timestamp: deadline - startedAt is then exactly the duration
   const exam = {
     id: `secplus-exam-${now}`,
@@ -662,10 +662,10 @@ function certExamMutate(certId, fn) {
 }
 
 /** Start a new practice exam for a cert. */
-export async function startCertPracticeExam(certId) {
+export async function startCertPracticeExam(certId, lang = 'en') {
   const cfg = CERT_EXAMS[certId];
   if (!cfg) throw new Error(`unknown cert exam: ${certId}`);
-  const { questions, quotas } = await fetchExam(certId);
+  const { questions, quotas } = await fetchExam(certId, lang);
   const now = Date.now(); // one timestamp: deadline - startedAt is then exactly the duration
   const exam = {
     id: `${certId}-exam-${now}`,

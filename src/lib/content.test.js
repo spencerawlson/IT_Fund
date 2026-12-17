@@ -105,6 +105,37 @@ describe('getDeckCards / getDeckContent', () => {
     const cards = await getDeckCards('cissp-d3');
     expect(cards).toHaveLength(2);
   });
+
+  // Flashcards i18n: lang threads to the API, cache is per-lang, and the
+  // served lang/counts come back. Premium decks are untranslated (English
+  // reported); the free decks ship complete fr/es in the bundle.
+  it('threads lang to the premium deck API and caches per language', async () => {
+    mockFetch(okJson({ ...premiumDeck, lang: 'en', translatedCards: 0, cardCount: 2 }));
+    const fr = await getDeckContent('cissp-d3', 'fr');
+    expect(fetch).toHaveBeenCalledWith('/api/content/deck/cissp-d3?lang=fr', { credentials: 'include' });
+    expect(fr.lang).toBe('en');
+    expect(fr.translatedCards).toBe(0);
+    await getDeckContent('cissp-d3', 'fr');
+    expect(fetch).toHaveBeenCalledTimes(1); // same lang: cached
+    await getDeckContent('cissp-d3');
+    expect(fetch).toHaveBeenCalledTimes(2); // English is a separate entry
+    expect(fetch).toHaveBeenLastCalledWith('/api/content/deck/cissp-d3', { credentials: 'include' });
+  });
+
+  it('free deck serves bundled fr/es complete, same card UUIDs', async () => {
+    mockFetch(vi.fn());
+    const fr = await getDeckContent('net-osi', 'fr');
+    expect(fetch).not.toHaveBeenCalled(); // free decks never hit the API
+    expect(fr.lang).toBe('fr');
+    expect(fr.translatedCards).toBe(fr.cardCount);
+    expect(fr.cardCount).toBe(12);
+    expect(fr.cards[0].q).toBe('La couche 1 du modèle OSI est la…');
+    expect(fr.cards.map((c) => c.id)).toEqual(getDeck('net-osi').cards.map((c) => c.id));
+    const es = await getDeckContent('net-osi', 'es');
+    expect(es.lang).toBe('es');
+    expect(es.translatedCards).toBe(12);
+    expect(es.cards[0].q).toBe('La capa 1 de OSI es la…');
+  });
 });
 
 describe('getLessonContent', () => {
@@ -148,6 +179,14 @@ describe('fetchExam', () => {
     const result = await fetchExam('secplus');
     expect(fetch).toHaveBeenCalledWith('/api/content/exam/secplus', { credentials: 'include' });
     expect(result.questions).toHaveLength(1);
+  });
+
+  it('threads lang to the exam API (all-or-nothing server-side)', async () => {
+    const payload = { questions: [], quotas: {}, shortfalls: [], lang: 'en' };
+    mockFetch(okJson(payload));
+    const result = await fetchExam('secplus', 'fr');
+    expect(fetch).toHaveBeenCalledWith('/api/content/exam/secplus?lang=fr', { credentials: 'include' });
+    expect(result.lang).toBe('en');
   });
 });
 
