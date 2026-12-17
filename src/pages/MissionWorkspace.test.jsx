@@ -250,13 +250,14 @@ describe('MissionWorkspace', () => {
 
   it('explains the outcome in the SOC room automatically — no explain button on the terminal', () => {
     // Spencer (2026-11-18): no "Ask Cypher to explain the outcome" button on
-    // a card. Completing the mission requests the explanation at once and
-    // the SOC closing scene speaks it, nobody has to ask. Behaviour is
+    // a card. The SOC closing scene speaks the scripted closingExplain
+    // (pre-rendered, no tutor/backend voice), nobody has to ask. Behaviour is
     // covered by MissionWorkspace.debrief.test.jsx; this pins the wiring.
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).not.toContain('Ask Cypher to explain the outcome');
     expect(src).not.toContain('Hear Cypher say it');
-    expect(src).toContain('if (tutorEnabled) askOutcome(res, res.objectives || objectives);');
+    expect(src).toContain('closingExplain');
+    expect(src).not.toContain('askOutcome');
     expect(src).toContain('<SocClosing');
     // The console can finish the mission too.
     expect(src).toContain("if (c === 'complete' || c === 'completed')");

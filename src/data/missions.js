@@ -7,10 +7,17 @@
 // sensible mission generated from their own metadata, so game mode works for
 // every lab, not just the curated ones.
 
+/** Scripted closing explanation for missions without a hand-written one.
+ *  Pre-rendered in Cypher's voice (briefingAudio.js): the closing explain
+ *  must never depend on the backend voice, whose text-only fallback left
+ *  Cypher's script on screen with no voice (Spencer, 2026-12-17). */
+export const GENERIC_CLOSING_EXPLAIN = "In this incident, you worked the problem step by step. You investigated before changing anything, applied the fix with least privilege, and verified that the result actually held. Then you documented what happened and filed your report, so the next person on shift can see exactly what was done and why. That is the whole job in miniature: understand first, change carefully, prove it worked, and write it down.";
+
 /** Explicit, hand-written missions keyed by lab id. */
 export const MISSIONS = {
   'sec-pentest-web-001': {
     callsign: 'OPERATION GLASSHOUSE',
+    closingExplain: "In this incident, you broke into the ACME intranet the way a real attacker would. You started with recon, then bypassed the login with SQL injection and used a UNION attack to extract the secrets table. You proved reflected cross-site scripting, used IDOR to read the admin account, and landed command execution. Each step chained a small weakness into deeper access, which is why input validation, parameterized queries, and checking authorization on every request matter. You finished by writing the findings report, so the team can fix every hole you found.",
     summary: "Here's the mission in short: break into the ACME intranet at target dot lab, prove how deep you can get, and bring back the intel. Your objectives, in order. One: recon the target's web service. Two: bypass login with SQL injection. Three: extract the secrets table with UNION SQL injection. Four: prove reflected cross-site scripting. Five: exploit IDOR to read the admin account. Six: land command execution. Seven: write the findings report.",
     brief: [
       'Target: the ACME intranet at target.lab — an internet-facing app with a soft centre.',
@@ -32,6 +39,7 @@ export const MISSIONS = {
   },
   'net-acl-001': {
     callsign: 'OPERATION BROKEN SHIELD',
+    closingExplain: "In this incident, an unauthorized access path allowed a guest host into the network. You implemented an Access Control List, an ACL, to deny traffic from the guest host while permitting all other necessary traffic. Next, you applied this ACL to the appropriate path in the network, ensuring that the guest was effectively blocked from accessing resources. You confirmed that trusted hosts could still communicate freely, and you reviewed the network topology and firewall policies to understand how the opening happened. Then you documented the incident and filed your report. That is least privilege in practice: block only what must be blocked, and keep legitimate work flowing.",
     summary: "Here's the mission in short: unauthorized traffic is crossing between two network segments at Orion Technologies, and sensitive resources may be exposed. Your objectives, in order. One: deny the guest host in an ACL. Two: permit all other traffic. Three: apply the ACL to the path. Four: confirm the guest is blocked. Five: confirm trusted hosts still pass. Six: examine the network topology. Seven: inspect the firewall policies. Eight: document the incident. Nine: submit the mission report.",
     brief: [
       'Orion Technologies — unauthorized traffic detected between two network segments. Sensitive resources may be exposed.',
@@ -56,6 +64,7 @@ export const MISSIONS = {
   },
   'tools-wireshark-001': {
     callsign: 'OPERATION PACKET FLOOD',
+    closingExplain: "In this incident, the Orion Technologies intranet was barely responding because one host was flooding the link. You opened the capture, identified the protocols, and followed the HTTP login stream to find credentials travelling in cleartext. You spotted data being exfiltrated over DNS, then named the flooding host and the type of flood. Stopping the flood at its source brought the network back, and your write-up and report gave the team the evidence to prevent a repeat. That is troubleshooting in practice: capture first, theorise from evidence, then fix and document.",
     summary: "Here's the mission in short: the Orion Technologies intranet barely responds because the link is saturated, and nobody knows why yet. Your objectives, in order. One: open the capture and list its packets. Two: identify the protocols in the capture. Three: follow the HTTP login TCP stream. Four: find the cleartext credentials. Five: spot the DNS exfiltration. Six: write up your findings. Seven: name the flooding host and the flood type. Eight: document the incident. Nine: submit the mission report.",
     // Must match backend/labs/missions.py (PACKET_FLOOD) line for line —
     // the splitBriefing test asserts the split on both wordings.
@@ -177,6 +186,7 @@ export function getMission(lab) {
       lab.description || `Here's the mission in short: complete every objective in ${lab.title}, then file your report.`,
       lab.objectives,
     ),
+    closingExplain: GENERIC_CLOSING_EXPLAIN,
     beats: {},
     intelKeys: ['flags'],
   };
@@ -224,17 +234,20 @@ export function intelFrom(mission, findings) {
  * 2026-11-18): the robots explain what happened and what the learner did --
  * automatically, nobody has to ask -- then congratulate them ("you passed,
  * and you helped us with the problem we had") and send them off to the next
- * mission. [{ speaker, text } | { speaker, explain: true }], in order; the
- * explain turn is filled at play time with Cypher's explanation of this
- * learner's result (SocClosing). The scripted lines never include the score
+ * mission. [{ speaker, text } | { speaker, explain: true, text }], in
+ * order; the explain turn carries the mission's scripted closing
+ * explanation (closingExplain, pre-rendered in Cypher's voice) — never
+ * tutor-generated text, which needed the backend voice and fell silent
+ * when it returned its text-only fallback (Spencer, 2026-12-17). The
+ * scripted lines never include the score
  * (it is on the end card), so they are generated once and replayed from the
  * voice cache for every learner.
  */
-export function closingTurns(missionTitle, nextTitle) {
+export function closingTurns(missionTitle, nextTitle, explainText = GENERIC_CLOSING_EXPLAIN) {
   const name = missionTitle || 'this mission';
   return [
     { speaker: 'cypher', text: `Mission complete! Great work on ${name}. Let me walk you through what you did.` },
-    { speaker: 'cypher', explain: true },
+    { speaker: 'cypher', explain: true, text: explainText || GENERIC_CLOSING_EXPLAIN },
     { speaker: 'sentinel', text: 'Thanks to you, the network is secure and the logs are clean.' },
     { speaker: 'patch', text: 'Everything is fixed and running smoothly. Thank you for the help.' },
     {

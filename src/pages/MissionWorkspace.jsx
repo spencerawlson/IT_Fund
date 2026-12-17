@@ -8,7 +8,6 @@ import MissionTopology, { MISSION_TOPOLOGY_DEVICES } from '@/components/missions
 import FirewallConsole from '@/components/missions/FirewallConsole';
 import IncidentReportForm from '@/components/missions/IncidentReportForm';
 import FloodReportForm from '@/components/missions/FloodReportForm';
-import { useTutor, useTutorEnabled } from '@/components/academy/tutor/TutorAssist';
 import { useCypherVoice, unlockVoiceAudio } from '@/api/voice';
 import { logCypherEvent } from '@/api/analytics';
 import { getMission, hasMission, closingTurns } from '@/data/missions';
@@ -210,11 +209,6 @@ export default function MissionWorkspace() {
   const lessonId = missionDef?.lesson_id || (isSocMission ? 'net-security' : null);
   const callsign = missionDef?.callsign || 'OPERATION BROKEN SHIELD';
   const title = missionDef?.title || titleCase(callsign);
-  const tutorEnabled = useTutorEnabled();
-  const {
-    text: explainText, loading: explainLoading, error: explainError,
-    ask: askExplain,
-  } = useTutor();
   const debriefLoggedRef = useRef(false);
   // The latest completeMission, for the console's `complete` command (the
   // runner is defined before it).
@@ -273,28 +267,11 @@ export default function MissionWorkspace() {
     }
   }, [debrief, missionId]);
 
-  // "Cypher explains the outcome" (Spencer, 2026-11-18): no button any more.
-  // When the mission completes, the explanation is requested at once and
-  // spoken in the SOC room (SocClosing), without the learner asking. The
-  // question is built from the server-validated state (score + passed/open
-  // objectives + debrief text) -- nothing is re-graded client-side.
-  const askOutcome = useCallback((res, objs) => {
-    const passedList = objs.filter((o) => o.passed).map((o) => o.label || o.id);
-    const open = objs.filter((o) => !o.passed).map((o) => o.label || o.id);
-    const q = `I just completed ${title} with a score of ${res?.score ?? '—'} out of 100. `
-      + `Objectives passed (${passedList.length}/${objs.length}): ${passedList.join('; ') || 'none'}. `
-      + `Still open: ${open.join('; ') || 'none'}. `
-      + `The debrief says: ${res?.debrief || '—'}. `
-      + 'Explain, speaking to me directly, what happened in this incident and what I did to resolve it, step by step, '
-      + 'in a few short spoken sentences with no lists or headings. Do not re-grade my work.';
-    askExplain({
-      mode: 'chat',
-      track: lessonId || 'net-security',
-      topic: `${title} — mission debrief`,
-      level: 'intermediate',
-      messages: [{ role: 'user', content: q }],
-    });
-  }, [askExplain, title, lessonId]);
+  // "Cypher explains the outcome" (Spencer, 2026-11-18): spoken in the
+  // SOC room (SocClosing) without the learner asking. The text is the
+  // mission's scripted closingExplain, pre-rendered in Cypher's voice —
+  // the old tutor-generated text needed the backend voice, whose
+  // text-only fallback left it silent (Spencer, 2026-12-17).
 
   const applyAttemptState = useCallback((res) => {
     if (!res) return;
@@ -555,9 +532,6 @@ export default function MissionWorkspace() {
     try {
       const res = await missionsApi.complete(attempt.id);
       setDebrief(res);
-      // Start the explanation now, while the SOC room loads, so it is ready
-      // to be spoken right after Cypher's opening line.
-      if (tutorEnabled) askOutcome(res, res.objectives || objectives);
       if (res.attempt) setAttempt(res.attempt);
       if (res.objectives) setObjectives(res.objectives);
       // The server's xp_awarded is the mission's first-completion award
@@ -581,7 +555,7 @@ export default function MissionWorkspace() {
     } finally {
       setBusy(false);
     }
-  }, [attempt, missionId, tutorEnabled, askOutcome, objectives]);
+  }, [attempt, missionId]);
   completeRef.current = completeMission;
 
   const total = objectives.length;
@@ -709,13 +683,7 @@ export default function MissionWorkspace() {
     <div className="min-h-[100dvh] text-ink-1">
       {showClosing && (
         <SocClosing
-          turns={closingTurns(title, nextMission?.title)}
-          explanation={{
-            text: explainText,
-            loading: explainLoading,
-            failed: !tutorEnabled || !!explainError,
-            fallback: debrief?.debrief || '',
-          }}
+          turns={closingTurns(title, nextMission?.title, getMission({ id: labId })?.closingExplain)}
           nextMission={nextMission}
           onReview={() => setShowClosing(false)}
         />

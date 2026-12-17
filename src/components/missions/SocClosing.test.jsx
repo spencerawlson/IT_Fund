@@ -3,7 +3,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import SocClosing from './SocClosing';
-import { closingTurns } from '@/data/missions';
+import { closingTurns, MISSIONS } from '@/data/missions';
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -55,13 +55,13 @@ describe('SocClosing', () => {
   const NEXT = { id: 'op-packet-flood', title: 'Operation Packet Flood' };
   let path = null;
   function Capture() { path = useLocation().pathname; return null; }
-  const render = async (explanation, onReview = () => {}) => {
+  const render = async (onReview = () => {}) => {
     let r;
     await act(async () => {
       r = TestRenderer.create(
         <MemoryRouter initialEntries={['/missions/op-broken-shield/terminal']}>
           <Capture />
-          <SocClosing turns={closingTurns('Operation Broken Shield', 'Operation Packet Flood')} explanation={explanation} nextMission={NEXT} onReview={onReview} />
+          <SocClosing turns={closingTurns('Operation Broken Shield', 'Operation Packet Flood', MISSIONS['net-acl-001'].closingExplain)} nextMission={NEXT} onReview={onReview} />
         </MemoryRouter>,
       );
     });
@@ -69,13 +69,13 @@ describe('SocClosing', () => {
   };
 
   it('explains the result automatically, then each robot speaks in his own voice, then the end card', async () => {
-    const r = await render({ text: 'You found the open path and closed it with least privilege.', loading: false, failed: false, fallback: 'debrief' });
+    const r = await render();
     expect(hasText(r.root, 'Back to the SOC')).toBe(true);
     // 1.8 s establishing shot, then five turns of 2 s audio + 0.4 s gap.
     await advance(2000 + 5 * 2600);
     expect(voiceControl.plays.map((p) => p.character)).toEqual(['cypher', 'cypher', 'sentinel', 'patch', 'cypher']);
     // Nobody asked: the explanation is the second thing Cypher says.
-    expect(voiceControl.plays[1].text).toBe('You found the open path and closed it with least privilege.');
+    expect(voiceControl.plays[1].text).toBe(MISSIONS['net-acl-001'].closingExplain);
     expect(voiceControl.plays[1].purpose).toBe('briefing'); // explain is reserve-protected + element-routed (2026-12-17)
     expect(voiceControl.plays.filter((p, i) => i !== 1).every((p) => p.purpose === 'briefing')).toBe(true);
     expect(voiceControl.plays[4].text).toContain('you helped us solve the problem we had');
@@ -86,7 +86,7 @@ describe('SocClosing', () => {
   });
 
   it('ends on its own: the end card counts down, then the interactive labs', async () => {
-    const r = await render({ text: 'Explained.', loading: false, failed: false, fallback: '' });
+    const r = await render();
     await act(async () => { buttonWithText(r.root, 'Skip').props.onClick(); });
     expect(hasText(r.root, 'Taking you to the interactive labs in')).toBe(true);
     expect(path).toBe('/missions/op-broken-shield/terminal');
@@ -97,7 +97,7 @@ describe('SocClosing', () => {
 
   it('stays put when the learner chooses to review their results', async () => {
     const onReview = vi.fn();
-    const r = await render({ text: 'Explained.', loading: false, failed: false, fallback: '' }, onReview);
+    const r = await render(onReview);
     await act(async () => { buttonWithText(r.root, 'Skip').props.onClick(); });
     const review = buttonWithText(r.root, 'Review my results');
     await act(async () => { review.props.onClick(); });
@@ -107,10 +107,10 @@ describe('SocClosing', () => {
     await act(async () => { r.unmount(); });
   });
 
-  it('speaks the server debrief when the tutor is off', async () => {
-    const r = await render({ text: '', loading: false, failed: true, fallback: 'Great job completing Operation Broken Shield.' });
+  it('speaks the scripted closing explanation with no tutor/backend text', async () => {
+    const r = await render();
     await advance(2000 + 2 * 2600);
-    expect(voiceControl.plays[1].text).toBe('Great job completing Operation Broken Shield.');
+    expect(voiceControl.plays[1].text).toContain('unauthorized access path');
     await act(async () => { r.unmount(); });
   });
 });
