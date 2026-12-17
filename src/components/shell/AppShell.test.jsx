@@ -20,17 +20,17 @@ const SIGNED_IN_AVATAR_AUTH = {
   authChecked: true,
 };
 
-function renderShell(auth) {
+function renderShell(auth, location = '/app') {
   const queryClient = new QueryClient();
   return renderToString(
     <ThemeProvider>
       <AuthProvider initialAuth={auth}>
         <QueryClientProvider client={queryClient}>
           <TutorProvider>
-            <StaticRouter location="/app">
+            <StaticRouter location={location}>
               <Routes>
                 <Route element={<AppShell />}>
-                  <Route path="/app" element={<div>Home</div>} />
+                  <Route path="*" element={<div>Home</div>} />
                 </Route>
               </Routes>
             </StaticRouter>
@@ -113,5 +113,17 @@ describe('AppShell mobile top bar sign-in (2026-11-23)', () => {
     const html = renderShell(SIGNED_IN_AVATAR_AUTH);
     expect(html).toContain('avatar.png');
     expect(html).not.toContain('>Sign in<');
+  });
+});
+
+describe('AppShell floating pill tab bar (2026-12-17)', () => {
+  it('renders a floating pill with a solid active tab and safe-area padding', () => {
+    const html = renderShell(SIGNED_IN_AUTH, '/practice');
+    expect(html).toContain('rounded-[2rem]');
+    expect(html).toContain('pb-[max(0.75rem,env(safe-area-inset-bottom))]');
+    expect(html).toContain('min-h-[3.75rem]');
+    expect(html).toContain('bg-slate-900 text-white');
+    expect(html).toContain('aria-current="page"');
+    for (const label of ['Home', 'Courses', 'Review', 'Labs', 'CISSP']) expect(html).toContain(label);
   });
 });

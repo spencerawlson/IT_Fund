@@ -239,18 +239,21 @@ export default function AppShell() {
         <Outlet />
       </main>
 
-      {/* Mobile bottom tab bar: flat white with a hairline top border, full
-          width (AWS-style shell, 2026-12-07) — no glass pill.
+      {/* Mobile bottom tab bar: a floating pill (Spencer, 2026-12-17 — the
+          flat full-width strip looked plain). Opaque white so scrolling
+          content cannot ghost through it, lifted off the bottom edge with
+          the safe-area inset honoured, active tab a solid dark pill.
           Slides out of the way while scrolling down (see shouldHideTabBar),
-          so it never covers the controls at the viewport's bottom edge. */}
+          so it never covers the controls at the viewport's bottom edge.
+          The wrapper lets taps pass through beside the pill. */}
       <nav
         aria-label="Main"
         className={cn(
-          'fixed inset-x-0 bottom-0 z-40 pb-safe transition-transform duration-300 motion-reduce:transition-none lg:hidden',
+          'pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 motion-reduce:transition-none lg:hidden',
           tabBarHidden && 'translate-y-[calc(100%+1rem)]',
         )}
       >
-        <div className="grid grid-cols-5 border-t border-slate-200 bg-white">
+        <div className="pointer-events-auto mx-auto grid max-w-md grid-cols-5 gap-1 rounded-[2rem] border border-slate-200/90 bg-white/95 p-1.5 shadow-[0_16px_40px_-12px_rgba(15,23,42,0.35)] ring-1 ring-black/[0.03] backdrop-blur-xl">
           {items.filter((item) => !item.sidebarOnly).map(({ to, label, short, icon: Icon, match }) => {
             const active = match(pathname);
             return (
@@ -259,12 +262,15 @@ export default function AppShell() {
                 to={to}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-14 flex-col items-center justify-center gap-1 rounded-control text-caption font-semibold transition-colors',
-                  active ? 'bg-black/[0.05] text-ink-1' : 'text-ink-2 hover:text-ink-1',
+                  'flex min-h-[3.75rem] touch-manipulation select-none flex-col items-center justify-center gap-0.5 rounded-full text-caption font-semibold leading-none transition-all duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/70 focus-visible:ring-offset-2 active:scale-95',
+                  active
+                    ? 'bg-slate-900 text-white shadow-[0_8px_20px_-8px_rgba(15,23,42,0.7)]'
+                    : 'text-ink-2 hover:bg-black/[0.04] hover:text-ink-1',
                 )}
               >
-                <Icon size={20} aria-hidden="true" />
-                {short || label}
+                <Icon size={21} strokeWidth={active ? 2.4 : 2} aria-hidden="true" />
+                <span>{short || label}</span>
+                <span aria-hidden="true" className={cn('h-1 w-1 rounded-full transition-opacity', active ? 'bg-white opacity-100' : 'opacity-0')} />
               </Link>
             );
           })}
