@@ -206,9 +206,12 @@ identical to English; anything else identical is flagged untranslated.
   BIOS, UEFI, CPU, RAM, SSD, API, URL, HTTP, HTTPS, SSH, FTP, RDP, SMB.
   Expand once in the localized language on first lesson mention, then
   use the acronym.
-- **Character and operation names:** Cypher, Sentinel, Patch; mission
-  callsigns (`OPERATION …`) stay English — operation names, per
-  `docs/LOCALIZATION.md`.
+- **Character names:** Cypher, Sentinel, Patch stay as-is. Mission
+  titles/callsigns translate (Spencer, 2026-12-17): Operation Glasshouse
+  → FR « Opération Maison de verre » / ES « Operación Casa de cristal »;
+  Operation Broken Shield → FR « Opération Bouclier brisé » / ES
+  « Operación Escudo roto »; Operation Packet Flood → FR « Opération
+  Inondation de paquets » / ES « Operación Inundación de paquetes ».
 - **Typed reality:** terminal/lab commands (`objectives`, `progress`,
   `hint`, `check`), shell commands, flags, file paths, hostnames
   (`target.lab`), code, config keys, HTTP status text, log lines shown

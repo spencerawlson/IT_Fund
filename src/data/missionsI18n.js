@@ -3,7 +3,17 @@
 // summary (with objectives read in order), closing explain, beats.
 // Every line here is pre-rendered in its speaker's voice and registered
 // in briefingAudio.js; a text edit without a re-render falls back silent,
-// never to the wrong words. Callsigns stay English (operation names).
+// never to the wrong words. Mission titles/callsigns are translated too
+// (Spencer, 2026-12-17: "Title not translated") — only commands/code stay English.
+// Mission titles per language (Spencer, 2026-12-17). Keyed by lab id;
+// localizedMissionTitle() in missions.js also resolves route ids,
+// English titles and ALL-CAPS callsigns to these.
+export const MISSION_TITLES = {
+  'sec-pentest-web-001': { en: 'Operation Glasshouse', fr: 'Opération Maison de verre', es: 'Operación Casa de cristal' },
+  'net-acl-001': { en: 'Operation Broken Shield', fr: 'Opération Bouclier brisé', es: 'Operación Escudo roto' },
+  'tools-wireshark-001': { en: 'Operation Packet Flood', fr: 'Opération Inondation de paquets', es: 'Operación Inundación de paquetes' },
+};
+
 export const GENERIC_CLOSING_EXPLAIN_I18N = {
   fr: "Dans cet incident, vous avez traité le problème étape par étape. Vous avez enquêté avant de changer quoi que ce soit, appliqué la correction avec le moindre privilège, et vérifié que le résultat tenait vraiment. Ensuite, vous avez documenté ce qui s'est passé et déposé votre rapport, pour que la prochaine personne de garde voie exactement ce qui a été fait et pourquoi. C'est tout le métier en miniature : comprendre d'abord, changer avec soin, prouver que ça marche, et l'écrire.",
   es: "En este incidente, trabajaste el problema paso a paso. Investigaste antes de cambiar nada, aplicaste la corrección con privilegio mínimo y verificaste que el resultado realmente se mantenía. Después documentaste lo ocurrido y presentaste tu informe, para que la siguiente persona de guardia vea exactamente qué se hizo y por qué. Ese es todo el trabajo en miniatura: entender primero, cambiar con cuidado, probar que funcionó y dejarlo por escrito.",
@@ -83,7 +93,7 @@ export const MISSIONS_I18N = {
 };
 
 // Closing-scene templates + hand-off lines, per language. {name}/{next}
-// are filled with the (English) operation names.
+// are filled with the localized operation names (MISSION_TITLES).
 export const CLOSING_I18N = {
   fr: {
     complete: 'Mission terminée ! Beau travail sur {name}. Laissez-moi vous expliquer ce que vous avez fait.',

@@ -13,6 +13,7 @@ import { useAuth } from '@/lib/AuthContext';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import { unlockVoiceAudio } from '@/api/voice';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { localizedMissionTitle } from '@/data/missions';
 
 /** Streak flame, today's XP vs the daily goal, and current rank. Read-only over the game engine.
  *  `compact` renders one quiet line under the next lesson instead of the full
@@ -138,7 +139,7 @@ const HOME_MISSIONS = [
 ];
 
 export default function Academy() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const state = useAcademy();
   const { isAuthenticated, isLoadingAuth } = useAuth();
   const studied = Object.keys(state.lessons || {}).length > 0;
@@ -224,7 +225,7 @@ export default function Academy() {
           {HOME_MISSIONS.map(({ to, icon: Icon, title, textKey, metaKey }) => (
             <Card key={title} to={to} variant="flat" tone="peach" padding="lg" onClick={() => unlockVoiceAudio()}>
               <IconTile icon={Icon} />
-              <h3 className="mt-3 text-heading font-semibold text-ink-1">{title}</h3>
+              <h3 className="mt-3 text-heading font-semibold text-ink-1">{localizedMissionTitle(title, lang)}</h3>
               <p className="mt-2 text-body text-ink-2">{t(textKey)}</p>
               {metaKey && <p className="mt-3 text-small font-semibold text-ink-2">{t(metaKey)}</p>}
             </Card>

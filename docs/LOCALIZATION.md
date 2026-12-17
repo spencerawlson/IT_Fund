@@ -21,7 +21,7 @@ introduction and conclusion — speech is translated, not just text.
   (`<speaker>-<lang>-<hash>.mp3`). No captions (Spencer, 2026-12-17):
   the voice is the content, so a line without audio is a bug — the
   briefingAudio test pins coverage for every FR/ES scripted line.
-- Callsigns stay English (operation names). Terminal commands
+- Mission titles/callsigns translate like everything else (Spencer, 2026-12-17: FR « Opération Bouclier brisé », ES « Operación Escudo roto »; see MISSION_TITLES in src/data/missionsI18n.js). Terminal commands
   (`objectives`, `progress`, `hint`, `check`) stay English — they are
   typed commands, and the spoken script says so.
 
@@ -243,7 +243,7 @@ First translations on the #263 mechanism, fr-FR (`vous`) + neutral es
 ## English-leakage chrome pass (2026-12-17)
 
 Chrome/framing only — no content translation. The rule for every surface
-below: **only typed commands, code, and callsigns stay English** (plus
+below: **only typed commands and code stay English** (plus
 brand/certification names, hostnames, IPs, paths, acronyms, device IDs,
 operation callsigns, and the robot names Cypher/Sentinel/Patch). French
 is France French (fr-FR, `vous`); Spanish is neutral (`tú`).

@@ -30,7 +30,8 @@ describe('i18n phase 1', () => {
         expect(m.summary).toBeTruthy();
         expect(m.closingExplain).toBeTruthy();
         expect(Object.keys(m.beats).length).toBeGreaterThan(5);
-        expect(m.callsign).toMatch(/^OPERATION /);
+        expect(m.callsign).toMatch(/^(OPÉRATION|OPERACIÓN) /);
+        expect(m.title).not.toMatch(/^Operation /);
       }
     }
     expect(getMission({ id: 'net-acl-001' }, 'fr').brief[0]).toContain('trafic non autorisé');
