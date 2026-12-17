@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import TestRenderer from 'react-test-renderer';
-import { speakVoice, fetchVoiceStatus, useCypherVoice, warmVoice, __clearVoiceCache, unlockVoiceAudio, isVoiceAudioUnlocked, hasVoiceGesture, installVoiceUnlockListeners, __resetSharedVoiceAudio } from './voice';
+import { speakVoice, fetchVoiceStatus, useCypherVoice, warmVoice, __clearVoiceCache, unlockVoiceAudio, isVoiceAudioUnlocked, hasVoiceGesture, installVoiceUnlockListeners, getSharedBriefingAudioElement, __resetSharedVoiceAudio } from './voice';
 
 // react-test-renderer needs the act environment flag in a DOM-less run.
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -797,6 +797,127 @@ describe('useCypherVoice loading', () => {
     TestRenderer.act(() => { FakeSourceNode.instances[1].onended(); });
     expect(latest.playing).toBe(false);
     expect(latest.progress).toEqual({ elapsed: 0, total: 0 });
+  });
+
+  // Scripted briefing lines play through a shared HTMLAudioElement,
+  // not WebAudio: iOS mutes ambient-category WebAudio with the
+  // silent switch / a never-running context, which left Spencer
+  // with no briefing sound after PRs #232-#236 (2026-12-16).
+  class FakeAudioElement {
+    constructor() {
+      FakeAudioElement.instances.push(this);
+      this.src = ''; this.muted = false; this.volume = 1;
+      this.preload = ''; this.playsInline = false;
+      this.paused = true; this.currentTime = 0; this.duration = 6;
+      this.playCalls = 0; this.rejectWith = null;
+    }
+    setAttribute() {}
+    play() {
+      this.playCalls += 1;
+      if (this.rejectWith) return Promise.reject(this.rejectWith);
+      this.paused = false;
+      return Promise.resolve();
+    }
+    pause() { this.paused = true; }
+  }
+  const BRIEFING_LINE = 'Orion Technologies \u2014 unauthorized traffic detected between two network segments. Sensitive resources may be exposed.';
+
+  it('scripted briefing line plays via HTMLAudioElement: no fetch, no WebAudio, ended advances', async () => {
+    FakeAudioElement.instances = [];
+    globalThis.Audio = FakeAudioElement;
+    try {
+      mount();
+      await TestRenderer.act(async () => { await latest.play(BRIEFING_LINE, 'cypher', 'briefing'); });
+      expect(globalThis.fetch).not.toHaveBeenCalled();
+      expect(FakeAudioContext.instances.length).toBe(0);
+      const el = FakeAudioElement.instances[0];
+      expect(el.src).toBe('/audio/briefing/cypher-24f977584b91808c.mp3');
+      expect(el.playsInline).toBe(true);
+      expect(el.preload).toBe('auto');
+      expect(el.muted).toBe(false);
+      expect(el.volume).toBe(0.9);
+      expect(el.playCalls).toBe(1);
+      expect(latest.playing).toBe(true);
+      expect(latest.loading).toBe(false);
+      expect(latest.needsGesture).toBe(false);
+      expect(latest.subtitle).toBe(BRIEFING_LINE);
+      // Mouth level is faked from the element clock (no analyser —
+      // that would route back through WebAudio).
+      expect(voiceRefOut.current.talking).toBe(true);
+      expect(voiceRefOut.current.level).toBeGreaterThan(0);
+      expect(voiceRefOut.current.bands).toHaveLength(24);
+      // 'ended' is what advances the briefing turn.
+      TestRenderer.act(() => { el.onended(); });
+      expect(latest.playing).toBe(false);
+      expect(latest.subtitle).toBe('');
+      expect(voiceRefOut.current.talking).toBe(false);
+    } finally { delete globalThis.Audio; }
+  });
+
+  it('briefing element primed inside a gesture, then reused for turns', async () => {
+    FakeAudioElement.instances = [];
+    globalThis.Audio = FakeAudioElement;
+    try {
+      unlockVoiceAudio(); // entry tap: primes element + context
+      await Promise.resolve();
+      expect(FakeAudioElement.instances.length).toBe(1);
+      const el = FakeAudioElement.instances[0];
+      expect(el.playCalls).toBe(1); // silent muted prime
+      mount();
+      await TestRenderer.act(async () => { await latest.play(BRIEFING_LINE, 'cypher', 'briefing'); });
+      expect(FakeAudioElement.instances.length).toBe(1); // same element
+      expect(el.src).toBe('/audio/briefing/cypher-24f977584b91808c.mp3');
+      expect(el.muted).toBe(false);
+      expect(latest.playing).toBe(true);
+      expect(getSharedBriefingAudioElement()).toBe(el);
+    } finally { delete globalThis.Audio; }
+  });
+
+  it('autoplay refusal (NotAllowedError) holds for the tap gate, never silent-advances', async () => {
+    FakeAudioElement.instances = [];
+    globalThis.Audio = FakeAudioElement;
+    try {
+      mount();
+      const el = getSharedBriefingAudioElement();
+      const err = new Error('blocked'); err.name = 'NotAllowedError';
+      el.rejectWith = err;
+      await TestRenderer.act(async () => { await latest.play(BRIEFING_LINE, 'cypher', 'briefing'); });
+      expect(latest.needsGesture).toBe(true);
+      expect(latest.playing).toBe(false);
+      // Gate tap: element now allowed, replay plays.
+      el.rejectWith = null;
+      await TestRenderer.act(async () => { await latest.play(BRIEFING_LINE, 'cypher', 'briefing'); });
+      expect(latest.needsGesture).toBe(false);
+      expect(latest.playing).toBe(true);
+    } finally { delete globalThis.Audio; }
+  });
+
+  it('scripted line pause/resume/stop ride the element; mute+volume apply live', async () => {
+    FakeAudioElement.instances = [];
+    globalThis.Audio = FakeAudioElement;
+    try {
+      mount();
+      await TestRenderer.act(async () => { await latest.play(BRIEFING_LINE, 'cypher', 'briefing'); });
+      const el = FakeAudioElement.instances[0];
+      el.currentTime = 2.5;
+      TestRenderer.act(() => { latest.pause(); });
+      expect(el.paused).toBe(true);
+      expect(latest.paused).toBe(true);
+      expect(latest.playing).toBe(false);
+      expect(latest.progress).toEqual({ elapsed: 2.5, total: 6 });
+      TestRenderer.act(() => { latest.resume(); });
+      expect(el.paused).toBe(false);
+      expect(latest.playing).toBe(true);
+      expect(el.currentTime).toBe(2.5); // resumed in place, not restarted
+      TestRenderer.act(() => { latest.setVolume(0.4); });
+      expect(el.volume).toBe(0.4);
+      TestRenderer.act(() => { latest.setMuted(true); });
+      expect(el.muted).toBe(true);
+      TestRenderer.act(() => { latest.stop(); });
+      expect(el.paused).toBe(true);
+      expect(latest.playing).toBe(false);
+      expect(el.onended).toBeNull();
+    } finally { delete globalThis.Audio; }
   });
 
   it('reports no total when there is no audio — the player shows elapsed only, never a fake total', async () => {

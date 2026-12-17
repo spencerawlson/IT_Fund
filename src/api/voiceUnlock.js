@@ -32,6 +32,58 @@ let sharedCtxFromGesture = false;
 let gestureSeen = false;
 const unlockSubscribers = new Set();
 
+// One shared HTMLAudioElement for scripted briefing lines.
+// WebAudio on iOS is ambient-category audio: the ring/silent
+// switch mutes it and a context that never reached 'running'
+// plays into the void — Spencer heard no briefing sound at all
+// after PRs #232-#236 (2026-12-16). An <audio> element is media
+// playback: it ignores the silent switch, and once it has played
+// inside a gesture iOS lets later play() calls on the SAME
+// element start without a fresh gesture (src may change). So the
+// element is primed (muted silent clip) inside the first tap
+// anywhere, and every briefing turn reuses it.
+let sharedAudioEl = null;
+let sharedAudioElPrimed = false;
+// ~0.05 s of silence, for priming only.
+const SILENT_CLIP = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+
+export function getSharedBriefingAudioElement() {
+  if (sharedAudioEl) return sharedAudioEl;
+  try {
+    if (typeof Audio === 'undefined') return null;
+    sharedAudioEl = new Audio();
+    sharedAudioEl.preload = 'auto';
+    sharedAudioEl.playsInline = true;
+    sharedAudioEl.setAttribute?.('playsinline', '');
+  } catch { sharedAudioEl = null; }
+  return sharedAudioEl;
+}
+
+// Call inside a gesture: play the silent clip muted so iOS marks
+// this element user-activated. Never interrupts a briefing turn
+// already playing on it, and a no-op once primed.
+export function primeBriefingAudioElement() {
+  const el = getSharedBriefingAudioElement();
+  if (!el || sharedAudioElPrimed) return el;
+  if (!el.paused) return el; // a turn is playing; it is activated already
+  try {
+    el.muted = true;
+    el.src = SILENT_CLIP;
+    const p = el.play();
+    if (p?.then) {
+      p.then(() => { sharedAudioElPrimed = true; try { el.pause(); } catch { /* ignore */ } })
+        .catch(() => { /* not activated; next gesture retries */ });
+    } else {
+      sharedAudioElPrimed = true;
+    }
+  } catch { /* ignore */ }
+  return el;
+}
+
+export function isBriefingAudioElementPrimed() {
+  return sharedAudioElPrimed;
+}
+
 function notifyUnlockSubscribers() {
   unlockSubscribers.forEach((cb) => { try { cb(); } catch { /* ignore */ } });
 }
@@ -67,6 +119,7 @@ export function unlockVoiceAudio() {
     gestureSeen = true;
     notifyUnlockSubscribers();
   }
+  primeBriefingAudioElement();
   try {
     if (typeof navigator !== 'undefined' && navigator.audioSession) {
       navigator.audioSession.type = 'playback';
@@ -138,6 +191,8 @@ export function installVoiceUnlockListeners() {
 
 // Test-only: drop the shared context between cases.
 export function __resetSharedVoiceAudio() {
+  sharedAudioEl = null;
+  sharedAudioElPrimed = false;
   sharedAudioCtx = null;
   sharedCtxFromGesture = false;
   gestureSeen = false;

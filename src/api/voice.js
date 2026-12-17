@@ -14,6 +14,8 @@ import {
   subscribeVoiceUnlock,
   installVoiceUnlockListeners,
   ensureSharedVoiceContext,
+  getSharedBriefingAudioElement,
+  primeBriefingAudioElement,
   __resetSharedVoiceAudio,
 } from './voiceUnlock';
 
@@ -26,6 +28,8 @@ export {
   hasVoiceGesture,
   subscribeVoiceUnlock,
   installVoiceUnlockListeners,
+  getSharedBriefingAudioElement,
+  primeBriefingAudioElement,
   __resetSharedVoiceAudio,
 };
 
@@ -250,6 +254,8 @@ export function useCypherVoice(voiceRef) {
   const audioBuffersRef = React.useRef(null); // decoded buffers of the current play, for resume()
   const playSegmentRef = React.useRef(null); // playSegment of the current play (its closure)
   const bandsRef = React.useRef(null); // Float32Array(24) frequency bands, mutated in place
+  const htmlAudioRef = React.useRef(null); // shared <audio> element while a scripted line plays
+  const htmlAudioTickRef = React.useRef(null); // interval: fake mouth level + progress for <audio>
   const [progress, setProgress] = React.useState({ elapsed: 0, total: 0 });
   const progressTimerRef = React.useRef(null); // setInterval id ticking progress while playing
   const PROGRESS_TICK_MS = 250;
@@ -341,8 +347,24 @@ export function useCypherVoice(voiceRef) {
     loop();
   }, [voiceRef]);
 
+  const stopHtmlAudioTick = React.useCallback(() => {
+    if (htmlAudioTickRef.current) {
+      clearInterval(htmlAudioTickRef.current);
+      htmlAudioTickRef.current = null;
+    }
+  }, []);
+
   const stop = React.useCallback(() => {
     playIdRef.current += 1;
+    stopHtmlAudioTick();
+    if (htmlAudioRef.current) {
+      const el = htmlAudioRef.current;
+      htmlAudioRef.current = null;
+      el.onended = null;
+      el.onerror = null;
+      el.ontimeupdate = null;
+      try { el.pause(); } catch { /* ignore */ }
+    }
     pauseRef.current = null;
     audioBuffersRef.current = null;
     playSegmentRef.current = null;
@@ -370,7 +392,7 @@ export function useCypherVoice(voiceRef) {
     setLoading(false);
     setNeedsGesture(false);
     setSubtitle('');
-  }, [stopLevelLoop, stopProgressTick]);
+  }, [stopLevelLoop, stopProgressTick, stopHtmlAudioTick]);
 
   // Freeze playback at the exact spot: stop the current source and
   // remember which segment and how far into it (buffer sources cannot be
@@ -379,6 +401,20 @@ export function useCypherVoice(voiceRef) {
   // gesture and no re-fetch. While paused the level goes flat (the mouth
   // settles, the waveform idles). A no-op when nothing is playing.
   const pause = React.useCallback(() => {
+    if (htmlAudioRef.current) {
+      const el = htmlAudioRef.current;
+      if (el.paused) return;
+      try { el.pause(); } catch { /* ignore */ }
+      stopHtmlAudioTick();
+      stopLevelLoop();
+      setProgress({
+        elapsed: Math.round((el.currentTime || 0) * 10) / 10,
+        total: Number.isFinite(el.duration) ? Math.round(el.duration * 10) / 10 : 0,
+      });
+      setPlaying(false);
+      setPaused(true);
+      return;
+    }
     const source = sourceNodeRef.current;
     const ctx = audioCtxRef.current;
     if (!source || !ctx || pauseRef.current) return;
@@ -398,13 +434,48 @@ export function useCypherVoice(voiceRef) {
     stopLevelLoop();
     setPlaying(false);
     setPaused(true);
-  }, [stopLevelLoop, stopProgressTick, progressAt]);
+  }, [stopLevelLoop, stopProgressTick, progressAt, stopHtmlAudioTick]);
 
   // Continue from the paused spot: restart the analyser loop and the
   // segment chain at the remembered segment + offset — not from the
   // start. If the pause landed exactly at a segment's end, start the
   // next one instead. A no-op when nothing is paused.
+  // Mouth + progress for <audio> playback. Routing the element
+  // through a WebAudio analyser would put it back under the
+  // silent switch / suspended-context failure this path exists
+  // to escape, so the level is a speech-like fake driven by the
+  // element's clock (timeupdate + this tick); progress is real.
+  const startHtmlAudioTick = React.useCallback((el) => {
+    stopHtmlAudioTick();
+    if (!bandsRef.current) bandsRef.current = new Float32Array(24);
+    const tick = () => {
+      const t = el.currentTime || 0;
+      const level = 0.16 + 0.24 * Math.abs(Math.sin(t * 7.3) + 0.4 * Math.sin(t * 17.7)) / 1.4;
+      const bands = bandsRef.current;
+      for (let b = 0; b < bands.length; b++) {
+        bands[b] = Math.max(0, level * (1 - b / bands.length) * (0.7 + 0.3 * Math.sin(t * 11 + b)));
+      }
+      if (voiceRef) voiceRef.current = { talking: true, level, bands };
+      setProgress({
+        elapsed: Math.round(t * 10) / 10,
+        total: Number.isFinite(el.duration) ? Math.round(el.duration * 10) / 10 : 0,
+      });
+    };
+    tick();
+    htmlAudioTickRef.current = setInterval(tick, 100);
+  }, [stopHtmlAudioTick, voiceRef]);
+
   const resume = React.useCallback(() => {
+    if (htmlAudioRef.current) {
+      const el = htmlAudioRef.current;
+      if (!el.paused) return;
+      setPaused(false);
+      setPlaying(true);
+      startHtmlAudioTick(el);
+      const p = el.play();
+      if (p?.catch) p.catch(() => { stopHtmlAudioTick(); stopLevelLoop(); setPlaying(false); setPaused(true); });
+      return;
+    }
     const pausedAt = pauseRef.current;
     const ctx = audioCtxRef.current;
     if (!pausedAt || !ctx) return;
@@ -417,12 +488,13 @@ export function useCypherVoice(voiceRef) {
     }
     startLevelLoop();
     playSegmentRef.current?.(segmentIndex, offset);
-  }, [startLevelLoop]);
+  }, [startLevelLoop, startHtmlAudioTick, stopHtmlAudioTick, stopLevelLoop]);
 
   const setMuted = React.useCallback((next) => {
     setMutedState(next);
     try { localStorage.setItem(MUTE_KEY, next ? '1' : '0'); } catch { /* ignore */ }
     if (gainNodeRef.current) gainNodeRef.current.gain.value = next ? 0 : volume;
+    if (htmlAudioRef.current) htmlAudioRef.current.muted = next;
   }, [volume]);
 
   const setVolume = React.useCallback((next) => {
@@ -430,6 +502,7 @@ export function useCypherVoice(voiceRef) {
     setVolumeState(v);
     try { localStorage.setItem(VOLUME_KEY, String(v)); } catch { /* ignore */ }
     if (gainNodeRef.current && !muted) gainNodeRef.current.gain.value = v;
+    if (htmlAudioRef.current) htmlAudioRef.current.volume = v;
   }, [muted]);
 
   // The hook's one AudioContext, created on first need and kept open for
@@ -463,6 +536,7 @@ export function useCypherVoice(voiceRef) {
     // the gated turn is actually replayed. A context playing/paused
     // here is left alone; otherwise the shared unlock runs.
     if (sourceNodeRef.current || pauseRef.current) return;
+    primeBriefingAudioElement();
     const c = unlockVoiceAudio();
     if (c) audioCtxRef.current = c;
   }, []);
@@ -551,6 +625,102 @@ export function useCypherVoice(voiceRef) {
         holdForGesture();
       }
     };
+
+    // Pre-registered scripted line (mission briefing / closing /
+    // hand-off): play the static MP3 through the shared
+    // HTMLAudioElement, NOT WebAudio. WebAudio on iOS is
+    // ambient-category — the silent switch mutes it and a context
+    // that never reached 'running' is inaudible — which is why
+    // Spencer heard no briefing sound after PRs #232-#236
+    // (2026-12-16). An <audio> element is media playback: it
+    // ignores the silent switch, and the element primed inside
+    // the entry tap (voiceUnlock.js) may start later turns with
+    // no fresh gesture. Turn advance rides the element's 'ended'
+    // event (playing true -> false), exactly as the phase
+    // machines already expect. No fetch/decode, no backend, no
+    // ElevenLabs, no sign-in gate. Dynamic lesson text below
+    // keeps WebAudio: its ~25 s synthesis fetch outlives a
+    // gesture, which an element play() would not survive cold.
+    const staticUrl = briefingAudioUrl(character, text);
+    if (staticUrl) {
+      const spoken = text.replace(/`/g, '');
+      setSubtitle(spoken);
+      if (muted) {
+        startSilentTimer(spoken);
+        return spoken;
+      }
+      const el = getSharedBriefingAudioElement();
+      if (!el) {
+        holdOrSilent(spoken);
+        return spoken;
+      }
+      htmlAudioRef.current = el;
+      el.muted = false;
+      // iOS ignores element.volume (hardware buttons only);
+      // set it anyway for desktop/Android.
+      try { el.volume = volume; } catch { /* ignore */ }
+      el.preload = 'auto';
+      el.playsInline = true;
+      if (el.src !== staticUrl && !el.src?.endsWith(staticUrl)) el.src = staticUrl;
+      try { el.currentTime = 0; } catch { /* metadata not loaded yet */ }
+      el.onended = () => {
+        if (playIdRef.current !== playId) return;
+        htmlAudioRef.current = null;
+        el.onerror = null;
+        stopHtmlAudioTick();
+        stopLevelLoop();
+        setProgress({ elapsed: 0, total: 0 });
+        setPlaying(false);
+        setSubtitle('');
+      };
+      el.onerror = () => {
+        if (playIdRef.current !== playId) return;
+        htmlAudioRef.current = null;
+        el.onended = null;
+        stopHtmlAudioTick();
+        stopLevelLoop();
+        setPlaying(false);
+        holdOrSilent(spoken);
+      };
+      setLoading(true);
+      setPlaying(true);
+      setPaused(false);
+      startHtmlAudioTick(el);
+      try {
+        const played = el.play();
+        if (played?.then) {
+          played.then(() => {
+            if (playIdRef.current !== playId) return;
+            setLoading(false);
+          }).catch((err) => {
+            if (playIdRef.current !== playId) return;
+            stopHtmlAudioTick();
+            stopLevelLoop();
+            setPlaying(false);
+            if (err?.name === 'NotAllowedError') {
+              // Autoplay refused (no primed element yet): hold
+              // for the tap gate — that tap primes the element
+              // and replays this turn inside the gesture, where
+              // play() succeeds. Never silent-advance unheard.
+              htmlAudioRef.current = null;
+              holdForGesture();
+            } else {
+              htmlAudioRef.current = null;
+              holdOrSilent(spoken);
+            }
+          });
+        } else {
+          setLoading(false);
+        }
+      } catch {
+        stopHtmlAudioTick();
+        stopLevelLoop();
+        setPlaying(false);
+        htmlAudioRef.current = null;
+        holdOrSilent(spoken);
+      }
+      return spoken;
+    }
     // Resume the AudioContext here, synchronously, before the speak fetch:
     // this is still inside the click's user gesture. Once resumed, the
     // context stays unlocked for as long as it's open, so the real audio
@@ -575,26 +745,6 @@ export function useCypherVoice(voiceRef) {
       // ElevenLabs/OpenAI cost it could trigger server-side) entirely.
       envelope = cached.envelope;
       audioBuffers = cached.audioBuffers;
-    } else if (briefingAudioUrl(character, text)) {
-      // Pre-registered scripted line (mission briefing / closing /
-      // hand-off, Spencer 2026-12-16): static audio shipped with the
-      // site, in the character's chosen voice. No backend, no
-      // ElevenLabs, no sign-in/subscription gate. A failed fetch
-      // degrades to the silent text timer below, never to synthesis.
-      setLoading(true);
-      try {
-        const res = await fetch(briefingAudioUrl(character, text));
-        if (!res.ok) throw new Error(`static briefing audio ${res.status}`);
-        const bytes = new Uint8Array(await res.arrayBuffer());
-        let b64 = '';
-        for (let i = 0; i < bytes.length; i += 0x8000) {
-          b64 += btoa(String.fromCharCode(...bytes.subarray(i, i + 0x8000)));
-        }
-        envelope = { character, text: text.replace(/`/g, ''), audio_segments: [b64], fallback: false };
-      } catch {
-        envelope = { character, text: text.replace(/`/g, ''), audio_segments: [], fallback: true };
-      }
-      cacheVoice(cacheKey, { envelope, audioBuffers: null });
     } else {
       // Dynamic text (Ask Cypher answers): the speak fetch (ElevenLabs
       // synthesis) can take ~25 s for a long answer. `loading` is true
@@ -786,7 +936,7 @@ export function useCypherVoice(voiceRef) {
       setSubtitle('');
       return envelope.text;
     }
-  }, [muted, volume, voiceRef, stop, stopLevelLoop, startLevelLoop, startProgressTick, stopProgressTick, ensureContext]);
+  }, [muted, volume, voiceRef, stop, stopLevelLoop, startLevelLoop, startProgressTick, stopProgressTick, ensureContext, startHtmlAudioTick, stopHtmlAudioTick]);
 
   React.useEffect(() => stop, [stop]);
 
