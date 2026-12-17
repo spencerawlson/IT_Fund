@@ -962,6 +962,43 @@ describe('useCypherVoice loading', () => {
     } finally { vi.useRealTimers(); delete globalThis.Audio; }
   });
 
+  it('dynamic briefing text (closing explain) plays backend segments via the element, in order', async () => {
+    FakeAudioElement.instances = [];
+    globalThis.Audio = FakeAudioElement;
+    const created = [];
+    const origCreate = URL.createObjectURL;
+    const origRevoke = URL.revokeObjectURL;
+    URL.createObjectURL = (blob) => { const u = `blob:seg-${created.length}`; created.push(u); return u; };
+    URL.revokeObjectURL = () => {};
+    globalThis.fetch = vi.fn(async () => jsonResponse({
+      character: 'cypher', text: 'In this incident, you secured the network.',
+      audio_b64: 'QUJDREVG', audio_segments: ['QUJD', 'REVG'],
+      mime: 'audio/mpeg', cached: false, fallback: false,
+    }));
+    try {
+      mount();
+      await TestRenderer.act(async () => {
+        await latest.play('In this incident, you secured the network.', 'cypher', 'briefing');
+      });
+      const el = FakeAudioElement.instances[0];
+      expect(created).toEqual(['blob:seg-0', 'blob:seg-1']);
+      expect(el.src).toBe('blob:seg-0');
+      expect(el.muted).toBe(false);
+      expect(latest.playing).toBe(true);
+      // Segment 1 ends -> segment 2 on the same element.
+      await TestRenderer.act(async () => { el.onended?.(); });
+      expect(el.src).toBe('blob:seg-1');
+      expect(latest.playing).toBe(true);
+      await TestRenderer.act(async () => { el.onended?.(); });
+      expect(latest.playing).toBe(false);
+      expect(latest.subtitle).toBe('');
+    } finally {
+      URL.createObjectURL = origCreate;
+      URL.revokeObjectURL = origRevoke;
+      delete globalThis.Audio;
+    }
+  });
+
   it('reports no total when there is no audio — the player shows elapsed only, never a fake total', async () => {
     const gate = deferred();
     globalThis.fetch = vi.fn(() => gate.promise);

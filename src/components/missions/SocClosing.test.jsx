@@ -76,7 +76,7 @@ describe('SocClosing', () => {
     expect(voiceControl.plays.map((p) => p.character)).toEqual(['cypher', 'cypher', 'sentinel', 'patch', 'cypher']);
     // Nobody asked: the explanation is the second thing Cypher says.
     expect(voiceControl.plays[1].text).toBe('You found the open path and closed it with least privilege.');
-    expect(voiceControl.plays[1].purpose).toBe('lesson');
+    expect(voiceControl.plays[1].purpose).toBe('briefing'); // explain is reserve-protected + element-routed (2026-12-17)
     expect(voiceControl.plays.filter((p, i) => i !== 1).every((p) => p.purpose === 'briefing')).toBe(true);
     expect(voiceControl.plays[4].text).toContain('you helped us solve the problem we had');
     expect(hasText(r.root, 'Mission complete — well done!')).toBe(true);
