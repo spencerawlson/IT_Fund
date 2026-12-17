@@ -5,6 +5,12 @@ import '@fontsource-variable/inter'
 import '@/index.css'
 import { installNativeFetch } from '@/lib/native'
 import { initIap } from '@/lib/iap'
+import { installVoiceUnlockListeners } from '@/api/voiceUnlock'
+
+// First tap/click/key anywhere in the tab unlocks voice audio, so a
+// mission briefing reached by any route autoplays — no "Tap to hear
+// the briefing" gate after a prior gesture (Spencer, 2026-12-16).
+installVoiceUnlockListeners();
 
 // iOS/Android apps: attach the session token and guest id to API calls (no-op on the website).
 installNativeFetch();

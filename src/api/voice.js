@@ -7,6 +7,27 @@
 // older response shape with only audio_b64 is read as a single segment.
 import React from 'react';
 import { briefingAudioUrl } from '@/data/briefingAudio';
+import {
+  unlockVoiceAudio,
+  isVoiceAudioUnlocked,
+  hasVoiceGesture,
+  subscribeVoiceUnlock,
+  installVoiceUnlockListeners,
+  ensureSharedVoiceContext,
+  __resetSharedVoiceAudio,
+} from './voiceUnlock';
+
+// Re-exported so existing callers/tests keep importing the unlock
+// API from voice.js; the implementation lives in voiceUnlock.js
+// (small enough for main.jsx to install at boot).
+export {
+  unlockVoiceAudio,
+  isVoiceAudioUnlocked,
+  hasVoiceGesture,
+  subscribeVoiceUnlock,
+  installVoiceUnlockListeners,
+  __resetSharedVoiceAudio,
+};
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
@@ -106,57 +127,6 @@ export function __clearVoiceCache() {
   voiceCache.clear();
 }
 
-// One shared AudioContext for the whole tab. Mission entry clicks
-// (Continue / Replay / Launch / Start) call unlockVoiceAudio()
-// synchronously inside the click, BEFORE navigation; the briefing
-// screen mounts later and its voice hook adopts this same context,
-// so the briefing autoplays with no tap gate (Spencer, 2026-12-16:
-// "why doesn't it play automatically?"). iOS Safari only unlocks
-// audio created/resumed inside a user gesture — a context created
-// on the briefing screen itself is born suspended.
-let sharedAudioCtx = null;
-
-export function isVoiceAudioUnlocked() {
-  return !!sharedAudioCtx && sharedAudioCtx.state === 'running';
-}
-
-// Call synchronously inside a tap/click handler (before any await or
-// navigation). Creates/resumes the shared context while the gesture
-// is live and plays a one-sample silent buffer (the iOS unlock).
-// Safe to call repeatedly; never throws. Returns the context or null.
-export function unlockVoiceAudio() {
-  try {
-    if (typeof navigator !== 'undefined' && navigator.audioSession) {
-      navigator.audioSession.type = 'playback';
-    }
-  } catch { /* not supported */ }
-  try {
-    // A context created outside a gesture can stay 'suspended' even
-    // when resume() is later called inside a tap (iOS): discard a
-    // non-running one and create fresh here, inside the gesture.
-    if (sharedAudioCtx && sharedAudioCtx.state !== 'running') {
-      try { sharedAudioCtx.close().catch(() => {}); } catch { /* ignore */ }
-      sharedAudioCtx = null;
-    }
-    if (!sharedAudioCtx) {
-      sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (sharedAudioCtx.state !== 'running') sharedAudioCtx.resume().catch(() => {});
-    const buf = sharedAudioCtx.createBuffer(1, 1, 22050);
-    const src = sharedAudioCtx.createBufferSource();
-    src.buffer = buf;
-    src.connect(sharedAudioCtx.destination);
-    src.start(0);
-    return sharedAudioCtx;
-  } catch {
-    return null;
-  }
-}
-
-// Test-only: drop the shared context between cases.
-export function __resetSharedVoiceAudio() {
-  sharedAudioCtx = null;
-}
 
 // Warm the voice caches for `text` without playing anything: fetch the
 // audio (the backend disk cache serves repeats) and decode it into the
@@ -467,13 +437,12 @@ export function useCypherVoice(voiceRef) {
   // born suspended on iOS and stays silent).
   const ensureContext = React.useCallback(() => {
     let c = audioCtxRef.current;
-    if (!c || c.state === 'closed') {
-      // Adopt the shared context an entry click unlocked; only create
-      // (and share) a new one when none exists.
-      c = sharedAudioCtx && sharedAudioCtx.state !== 'closed'
-        ? sharedAudioCtx
-        : new (window.AudioContext || window.webkitAudioContext)();
-      sharedAudioCtx = c;
+    if (!c || c.state === 'closed' || c.state !== 'running') {
+      // Adopt the shared context a tap unlocked (voiceUnlock.js);
+      // only create (and share) a new one when none exists. The
+      // not-running case also drops a stale context a later tap
+      // discarded and replaced.
+      c = ensureSharedVoiceContext();
       audioCtxRef.current = c;
     }
     if (c.state !== 'running') c.resume().catch(() => {});
@@ -498,21 +467,15 @@ export function useCypherVoice(voiceRef) {
     if (c) audioCtxRef.current = c;
   }, []);
 
-  // Unlock on the first tap/click/key anywhere on the page, so audio that
-  // starts later without a gesture of its own (the lesson panel's answer
-  // when it arrives, a mission briefing that auto-plays) can still be
-  // heard on phones. touchend, not touchstart: iOS only unlocks audio on
-  // touchend. One-shot; listeners are removed after the first gesture.
+  // Unlock on any tap/click/key anywhere in the tab (app-wide,
+  // permanent — see installVoiceUnlockListeners), so audio that
+  // starts later without a gesture of its own (the lesson panel's
+  // answer when it arrives, a mission briefing that auto-plays)
+  // can still be heard on phones. main.jsx installs this at boot;
+  // installing here too covers surfaces mounted without it.
   React.useEffect(() => {
-    if (typeof document === 'undefined') return undefined;
-    const events = ['touchend', 'click', 'keydown'];
-    const onGesture = () => {
-      unlock();
-      events.forEach((ev) => document.removeEventListener(ev, onGesture, true));
-    };
-    events.forEach((ev) => document.addEventListener(ev, onGesture, true));
-    return () => events.forEach((ev) => document.removeEventListener(ev, onGesture, true));
-  }, [unlock]);
+    installVoiceUnlockListeners();
+  }, []);
 
   // The context is shared tab-wide (unlocked by the mission-entry
   // click, adopted here) — never close it on unmount, or the next
@@ -573,6 +536,21 @@ export function useCypherVoice(voiceRef) {
       setPlaying(false);
       setNeedsGesture(true);
     };
+    // Once any gesture has happened in this tab, the tap gate must
+    // never show again (Spencer, 2026-12-16) — a briefing turn that
+    // still cannot produce audio degrades to the words-paced silent
+    // timer (subtitles up, turn advances at reading speed) instead
+    // of holding for a second tap. The gate is only for a document
+    // with no gesture yet (direct URL / refresh), where iOS truly
+    // has not unlocked audio.
+    const holdOrSilent = (spokenText) => {
+      if (hasVoiceGesture()) {
+        setSubtitle(spokenText || '');
+        startSilentTimer(spokenText || text);
+      } else {
+        holdForGesture();
+      }
+    };
     // Resume the AudioContext here, synchronously, before the speak fetch:
     // this is still inside the click's user gesture. Once resumed, the
     // context stays unlocked for as long as it's open, so the real audio
@@ -628,7 +606,7 @@ export function useCypherVoice(voiceRef) {
       } catch (e) {
         setError(e.message || `${voiceDisplayName(character)}’s voice isn’t available right now.`);
         if (purpose === 'briefing' && !muted) {
-          holdForGesture();
+          holdOrSilent(text);
           return '';
         }
         setLoading(false);
@@ -657,7 +635,7 @@ export function useCypherVoice(voiceRef) {
         // fallback so the tap retries the fetch instead of replaying
         // the failure forever. Skip intro remains the escape.
         voiceCache.delete(cacheKey);
-        holdForGesture();
+        holdOrSilent(envelope.text);
         return envelope.text;
       }
       // Text-only fallback (voice not configured, or muted): Cypher still
@@ -671,7 +649,7 @@ export function useCypherVoice(voiceRef) {
       // degrade to text, same as any other playback failure below.
       setError(`${voiceDisplayName(character)}’s voice couldn’t play here.`);
       if (purpose === 'briefing' && !muted) {
-        holdForGesture();
+        holdOrSilent(envelope.text);
         return envelope.text;
       }
       setLoading(false);
@@ -694,28 +672,39 @@ export function useCypherVoice(voiceRef) {
       // A stop() while decoding must not start audio for a play that is
       // no longer current.
       if (playIdRef.current !== playId) return '';
-      // Safari auto-play: the context may still be suspended — the
-      // opening auto-plays with no user gesture, so the resume() above
-      // cannot unlock it. Give resume() 1 s, then fall back to silent
-      // speech so the sequence always advances.
+      // Safari auto-play: the context may still be suspended.
+      // resume() is async — after a gesture it can take a beat to
+      // flip state to 'running', so wait for the statechange (up to
+      // 3 s when a gesture already happened in this tab, 1 s with
+      // none) before deciding the turn cannot be heard. Checking
+      // state synchronously raced the pending resume and held the
+      // tap gate on audio that was about to unlock (2026-12-16).
       if (ctx.state !== 'running') {
         try {
           await Promise.race([
             ctx.resume(),
-            new Promise((resolve) => setTimeout(resolve, 1000)),
+            new Promise((resolve) => {
+              const done = () => { cleanup(); resolve(); };
+              const cleanup = () => {
+                clearTimeout(timer);
+                try { ctx.removeEventListener?.('statechange', onState); } catch { /* ignore */ }
+              };
+              const onState = () => { if (ctx.state === 'running') done(); };
+              const timer = setTimeout(done, hasVoiceGesture() ? 3000 : 1000);
+              try { ctx.addEventListener?.('statechange', onState); } catch { /* ignore */ }
+            }),
           ]);
         } catch { /* resume rejected: fall through to the check below */ }
       }
       if (ctx.state !== 'running') {
         if (purpose === 'briefing' && !muted) {
-          // Briefing auto-plays on entry, often with no user gesture yet:
-          // browsers keep the AudioContext suspended, so silent-timer
-          // fallback would advance every turn unheard (2026-12-16 live:
-          // Broken Shield / Packet Flood intro auto-advanced to
-          // "connecting" with no voice). Hold here instead — the briefing
-          // screen shows a tap-to-hear gate, whose tap unlocks audio and
-          // replays this turn.
-          holdForGesture();
+          // Briefing auto-plays on entry. With no gesture yet in
+          // this document (direct URL / refresh) browsers keep the
+          // AudioContext suspended, so hold for the tap gate rather
+          // than advancing every turn unheard (2026-12-16 live).
+          // After any gesture, holdOrSilent degrades to the
+          // words-paced silent timer — no second tap, ever.
+          holdOrSilent(envelope.text);
           return envelope.text;
         }
         startSilentTimer(envelope.text);
@@ -788,7 +777,7 @@ export function useCypherVoice(voiceRef) {
       stopLevelLoop();
       setError(`${voiceDisplayName(character)}’s voice couldn’t play here.`);
       if (purpose === 'briefing' && !muted) {
-        holdForGesture();
+        holdOrSilent(envelope.text);
         return envelope.text;
       }
       setLoading(false);

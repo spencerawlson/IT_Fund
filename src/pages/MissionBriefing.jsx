@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Lock, SearchX } from 'lucide-react';
 import { EmptyState } from '@/components/ui-glass';
-import { useCypherVoice, isVoiceAudioUnlocked } from '@/api/voice';
+import { useCypherVoice, isVoiceAudioUnlocked, hasVoiceGesture, subscribeVoiceUnlock } from '@/api/voice';
 import { splitBriefing } from '@/data/missions';
 import { missionsApi } from '@/api/missions';
 import { friendlyErrorMessage } from '@/lib/errors';
@@ -119,14 +119,22 @@ export default function MissionBriefing() {
   // button); the speaker ref is what the scene tick reads every frame.
   const [openingPhase, setOpeningPhase] = useState('open');
   const [briefingTurnIdx, setBriefingTurnIdx] = useState(0);
-  // Autoplay (Spencer, 2026-12-16): the mission-entry click
-  // (Continue / Replay / Launch / Start) unlocks the shared
-  // AudioContext synchronously before navigation, so the briefing
-  // starts on its own — no tap gate. The gate below is only a
-  // fallback for entries with no prior gesture (direct URL, refresh)
+  // Autoplay (Spencer, 2026-12-16): any prior gesture in this tab
+  // (the app-wide unlock listener in voice.js — entry click, nav,
+  // anything) means the briefing starts on its own and the tap
+  // gate NEVER shows. Initialized from the gesture flag so the
+  // gate does not even flash for a frame. The gate below is only
+  // for a document with no gesture yet (direct URL, refresh)
   // where iOS keeps audio suspended: no turn starts or advances
   // until the tap. Skip intro bypasses it entirely.
-  const [briefingStarted, setBriefingStarted] = useState(false);
+  const [briefingStarted, setBriefingStarted] = useState(
+    () => hasVoiceGesture() || isVoiceAudioUnlocked(),
+  );
+  // resume() is async: if the gate is showing and a gesture lands
+  // (or the context reaches 'running') while it waits, re-run the
+  // phase machine instead of holding the gate on unlocked audio.
+  const [unlockTick, setUnlockTick] = useState(0);
+  useEffect(() => subscribeVoiceUnlock(() => setUnlockTick((t) => t + 1)), []);
   // Index of the turn actually seen playing. The phase machine only
   // advances a turn it saw play (or silent-talk while muted), so an
   // all-flags-false moment mid-fetch/decode/error can never read as
@@ -182,8 +190,10 @@ export default function MissionBriefing() {
         setOpeningPhase('done');
         return undefined;
       }
-      // Entry click already unlocked audio: start automatically.
-      if (!briefingStarted && isVoiceAudioUnlocked()) {
+      // A prior gesture in this tab (or unlocked audio): start
+      // automatically — the gate never shows after a gesture, even
+      // while resume() is still flipping the context to 'running'.
+      if (!briefingStarted && (hasVoiceGesture() || isVoiceAudioUnlocked())) {
         cypherVoice.setMuted(false);
         setBriefingStarted(true);
         return undefined;
@@ -192,6 +202,9 @@ export default function MissionBriefing() {
       if (!briefingStarted) return undefined;
       const turn = turns[briefingTurnIdx];
       if (briefingTurnSpokenRef.current !== briefingTurnIdx) {
+        // Autoplay means hear it: a mute persisted from an earlier
+        // visit must not silence turn 1 (the gate tap unmuted too).
+        if (briefingTurnIdx === 0) cypherVoice.setMuted(false);
         briefingTurnSpokenRef.current = briefingTurnIdx;
         briefingSawPlayingRef.current = -1;
         // Pre-registered static audio per speaker (briefingAudio.js).
@@ -216,7 +229,7 @@ export default function MissionBriefing() {
       return undefined;
     }
     return undefined;
-  }, [openingPhase, missionDef, briefingTurns, briefingTurnIdx, briefingStarted, cypherVoice.loading, cypherVoice.playing, cypherVoice.needsGesture]);
+  }, [openingPhase, missionDef, briefingTurns, briefingTurnIdx, briefingStarted, unlockTick, cypherVoice.loading, cypherVoice.playing, cypherVoice.needsGesture]);
   // Briefing safety-cap cleanup: the cap guards one turn, so it is
   // cleared when the turn advances or the briefing ends (a new turn
   // sets its own). Without this the cap would fire into a later turn
