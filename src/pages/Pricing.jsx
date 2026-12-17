@@ -11,6 +11,7 @@ import { COUNTS } from '@/data/counts';
 import Seo from '@/components/Seo';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useLanguage, LanguageSwitcher } from '@/i18n/LanguageContext';
+import { seoFor, localizeJsonLd, localizedPath } from '@/seo/localizedSeo';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
@@ -75,7 +76,7 @@ function PlanCard({ label, badge, price, perLine, buttonLabel, disabled, disable
 }
 
 export default function Pricing() {
-  const { t, tOr } = useLanguage();
+  const { t, tOr, lang } = useLanguage();
   const { isAuthenticated } = useAuth();
   const { subscribed, refresh: refreshSubscription } = useSubscription();
   const [busy, setBusy] = useState(false);
@@ -244,13 +245,18 @@ export default function Pricing() {
   return (
     <div className="min-h-screen text-ink-1">
       <Seo
-        title={`Pricing — Road to CISSP membership, ${monthly.display}/${monthlyShort}`}
-        description={`One subscription unlocks every track, ${COUNTS.labs} hands-on labs, and Security+ & CISSP exam simulators. ${monthly.display}/${monthlyShort} or ${annual.display}/${annualShort}, cancel anytime. Free tier with no account needed.`}
-        path="/pricing"
-        jsonLd={jsonLd}
+        {...seoFor(lang, '/pricing', {
+          title: `Pricing — Road to CISSP membership, ${monthly.display}/${monthlyShort}`,
+          description: `One subscription unlocks every track, ${COUNTS.labs} hands-on labs, and Security+ & CISSP exam simulators. ${monthly.display}/${monthlyShort} or ${annual.display}/${annualShort}, cancel anytime. Free tier with no account needed.`,
+        }, {
+          labs: COUNTS.labs,
+          monthly: monthly.display, monthlyShort,
+          annual: annual.display, annualShort,
+        })}
+        jsonLd={localizeJsonLd(jsonLd, lang, '/pricing')}
       />
       <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
-        <Link to="/" className="text-body font-bold tracking-tight">Road to CISSP</Link>
+        <Link to={localizedPath(lang, '/')} className="text-body font-bold tracking-tight">Road to CISSP</Link>
         <div className="flex items-center gap-2">
           <LanguageSwitcher className="hidden sm:flex" />
           <ThemeToggle />

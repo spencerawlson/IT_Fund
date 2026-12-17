@@ -26,8 +26,22 @@
 - [Learning path](https://www.road2cissp.com/learning-path): Six mental models every module, lab, and PDF is tagged to.
 - [Sign in](https://www.road2cissp.com/signin): Sign in to save progress across devices. Optional — everything works without an account.
 
+## Pages en français (fr-FR)
+
+- [Accueil](https://www.road2cissp.com/fr) : Ce qu'est Road to CISSP, le parcours de certifications et son fonctionnement — en français, pour le Canada, la France, Haïti et l'Afrique francophone.
+- [Tarifs](https://www.road2cissp.com/fr/pricing) : Un seul abonnement — Pro à 29 $/mois débloque tous les parcours, les laboratoires pratiques et les simulateurs Security+ et CISSP. Niveau gratuit, sans compte.
+- [Cours](https://www.road2cissp.com/fr/academy/courses) : Chaque cours est une suite de modules, chaque module une suite de leçons. Tous les cours sont ouverts à tous les niveaux.
+- [Parcours professionnels](https://www.road2cissp.com/fr/academy/paths) : Des routes par métier — chaque parcours enchaîne les bons cours, laboratoires et exercices dans un seul plan.
+
+## Páginas en español
+
+- [Inicio](https://www.road2cissp.com/es): Qué es Road to CISSP, la ruta de certificaciones y cómo funciona — en español, para América Latina, España y Estados Unidos.
+- [Precios](https://www.road2cissp.com/es/pricing): Una sola suscripción — Pro por 29 $/mes desbloquea todas las rutas, los laboratorios prácticos y los simuladores de Security+ y CISSP. Nivel gratuito, sin cuenta.
+- [Cursos](https://www.road2cissp.com/es/academy/courses): Cada curso es una secuencia de módulos y cada módulo una secuencia de lecciones. Todos los cursos están abiertos en todos los niveles.
+- [Rutas profesionales](https://www.road2cissp.com/es/academy/paths): Rutas por rol — cada una encadena los cursos, laboratorios y ejercicios adecuados en un solo plan.
+
 ## Notes
 
 - The site is a single-page app; every page above is also served as static prerendered HTML.
-- The full sitemap is at https://www.road2cissp.com/sitemap.xml.
+- The full sitemap is at https://www.road2cissp.com/sitemap.xml (350 URLs, including the /fr and /es front-door pages with hreflang alternates: en, fr-FR, es).
 - The free tier is real — start without an account or a credit card. Pro ($29/month or $250/year) unlocks every track, 61 hands-on labs, and the exam simulators.

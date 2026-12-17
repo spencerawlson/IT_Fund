@@ -75,6 +75,31 @@ function injectHead(shell, route, seo) {
   html = replaceOnce(html, /<meta name="twitter:description" content="[^"]*" \/>/,
     `<meta name="twitter:description" content="${esc(seo.description)}" />`,
     'twitter:description');
+  // Localized cluster (2026-12-17): <html lang>, og:locale (+ alternates)
+  // and the hreflang link set come from the page's seoFor() props. The
+  // shell carries the home cluster as its default; every prerendered page
+  // rewrites it — non-cluster pages end up with no alternate links at all,
+  // never with the home page's.
+  if (seo.htmlLang) {
+    html = replaceOnce(html, /<html lang="[^"]*">/,
+      `<html lang="${esc(seo.htmlLang)}">`, '<html lang>');
+  }
+  if (seo.ogLocale) {
+    html = replaceOnce(html, /<meta property="og:locale" content="[^"]*" \/>/,
+      `<meta property="og:locale" content="${esc(seo.ogLocale)}" />`, 'og:locale');
+  }
+  html = html.replace(/\s*<meta property="og:locale:alternate" content="[^"]*" \/>/g, '');
+  html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, '');
+  const alternateTags = [
+    ...(seo.ogLocaleAlternates || []).map(
+      (locale) => `<meta property="og:locale:alternate" content="${esc(locale)}" />`),
+    ...(seo.alternates || []).map(
+      (alt) => `<link rel="alternate" hreflang="${esc(alt.hreflang)}" href="${esc(alt.href)}" />`),
+  ];
+  if (alternateTags.length > 0) {
+    html = replaceOnce(html, /<\/head>/,
+      `    ${alternateTags.join('\n    ')}\n  </head>`, '</head>');
+  }
   if (seo.jsonLd) {
     // One top-level block per node: consumers that only read a top-level
     // @type (including the GEO audit) miss types nested in an @graph, so

@@ -58,6 +58,14 @@
     <title>Road to CISSP — Networking, Security & Cloud Training</title>
     <meta name="description" content="Road to CISSP — the go-to platform for networking, security, Python, cloud, and cybersecurity training. Thousands of flashcards, guided lessons, hands-on labs, and 3D visual explainers, from IT foundations to the CISSP." />
     <link rel="canonical" href="https://www.road2cissp.com/" />
+    <!-- hreflang cluster for the home page (en / fr-FR / es + x-default).
+         This shell is the English home default; scripts/prerender.mjs
+         rewrites this set per route from src/seo/localizedSeo.js, and
+         removes it entirely on pages outside the localized cluster. -->
+    <link rel="alternate" hreflang="en" href="https://www.road2cissp.com/" />
+    <link rel="alternate" hreflang="fr-FR" href="https://www.road2cissp.com/fr" />
+    <link rel="alternate" hreflang="es" href="https://www.road2cissp.com/es" />
+    <link rel="alternate" hreflang="x-default" href="https://www.road2cissp.com/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
 
     <!-- Open Graph -->
@@ -65,6 +73,8 @@
     <meta property="og:site_name" content="Road to CISSP" />
     <meta property="og:url" content="https://www.road2cissp.com/" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="es_ES" />
     <meta property="og:title" content="Road to CISSP — Networking, Security, Python, Cloud & Cybersecurity Training" />
     <meta property="og:description" content="Master networking, security, Python, cloud, and cybersecurity — flashcards, guided lessons, hands-on labs, and 3D visual explainers, from IT foundations to the CISSP." />
     <meta property="og:image" content="https://www.road2cissp.com/og-image.png" />
@@ -95,7 +105,7 @@
         "url": "https://www.road2cissp.com/",
         "name": "Road to CISSP",
         "description": "Networking, security, Python, cloud, and cybersecurity training from IT foundations to the CISSP.",
-        "inLanguage": "en",
+        "inLanguage": ["en", "fr-FR", "es"],
         "publisher": {
           "@type": "Organization",
           "@id": "https://www.road2cissp.com/#org",

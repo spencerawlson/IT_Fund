@@ -78,25 +78,64 @@ function upsertLink(rel, href) {
  * @param {object} [jsonLd]     optional schema.org object injected as ld+json
  * @param {string} [robots]     robots meta content, e.g. "noindex" for 404
  *                              states (defaults to the site-wide index rule)
+ * @param {Array}  [alternates] hreflang cluster [{hreflang, href}] from
+ *                              src/seo/localizedSeo.js seoFor(); pages outside
+ *                              the localized cluster pass none and any stale
+ *                              alternate links are removed
+ * @param {string} [htmlLang]   <html lang> for this page (fr-FR / es / en)
+ * @param {string} [ogLocale]   og:locale, e.g. "fr_FR"
+ * @param {Array}  [ogLocaleAlternates] og:locale:alternate values
  */
-export default function Seo({ title, description, path = '/', jsonLd, robots }) {
+export default function Seo({
+  title, description, path = '/', jsonLd, robots,
+  alternates, htmlLang, ogLocale, ogLocaleAlternates,
+}) {
   const collector = useContext(SeoCollectorContext);
   if (typeof window === 'undefined' && collector) {
-    collector.register({ title, description, path, jsonLd, robots: robots || DEFAULT_ROBOTS });
+    collector.register({
+      title, description, path, jsonLd, robots: robots || DEFAULT_ROBOTS,
+      alternates: alternates || [], htmlLang, ogLocale,
+      ogLocaleAlternates: ogLocaleAlternates || [],
+    });
   }
 
   useEffect(() => {
     if (typeof document === 'undefined') return undefined;
     const url = `${SITE}${path}`;
     if (title) document.title = title;
+    if (htmlLang) document.documentElement.lang = htmlLang;
     upsertMeta('name', 'description', description);
     upsertMeta('name', 'robots', robots || DEFAULT_ROBOTS);
     upsertLink('canonical', url);
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', url);
+    if (ogLocale) upsertMeta('property', 'og:locale', ogLocale);
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
+
+    // hreflang + og:locale:alternate are multi-valued: rebuild the whole
+    // set each navigation so a localized page never leaves its alternates
+    // behind on the next (English-only) page.
+    const managed = [];
+    document.head.querySelectorAll?.(
+      'link[rel="alternate"][hreflang], meta[property="og:locale:alternate"]',
+    ).forEach((el) => el.remove());
+    for (const alt of alternates || []) {
+      const el = document.createElement('link');
+      el.setAttribute('rel', 'alternate');
+      el.setAttribute('hreflang', alt.hreflang);
+      el.setAttribute('href', alt.href);
+      document.head.appendChild(el);
+      managed.push(el);
+    }
+    for (const locale of ogLocaleAlternates || []) {
+      const el = document.createElement('meta');
+      el.setAttribute('property', 'og:locale:alternate');
+      el.setAttribute('content', locale);
+      document.head.appendChild(el);
+      managed.push(el);
+    }
 
     let script;
     if (jsonLd) {
@@ -106,8 +145,11 @@ export default function Seo({ title, description, path = '/', jsonLd, robots }) 
       script.textContent = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-    return () => { if (script) script.remove(); };
-  }, [title, description, path, jsonLd, robots]);
+    return () => {
+      if (script) script.remove();
+      managed.forEach((el) => el.remove());
+    };
+  }, [title, description, path, jsonLd, robots, alternates, htmlLang, ogLocale, ogLocaleAlternates]);
 
   return null;
 }

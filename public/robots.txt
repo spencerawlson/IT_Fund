@@ -1,6 +1,11 @@
 User-agent: *
 Allow: /
 
+# Localized front door (2026-12-17): /fr and /es variants of /, /pricing,
+# /academy/courses and /academy/paths are indexable and listed in the
+# sitemap with hreflang alternates (en / fr-FR / es). Nothing to disallow
+# there; the Allow above covers them.
+
 # App surfaces: signed-in only, nothing indexable behind them.
 Disallow: /app
 Disallow: /admin
