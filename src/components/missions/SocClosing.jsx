@@ -79,8 +79,13 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
         const ready = explanation && !explanation.loading && (explanation.text || explanation.failed);
         if (!ready && !waitedOut) return undefined;
         text = (explanation?.text || explanation?.fallback || '').trim();
-        // Personal and long: it must not eat the briefing reserve.
-        purpose = 'lesson';
+        // Briefing purpose: this is the mission closing, and with
+        // 'lesson' the credit reserve could return a text-only
+        // fallback — Cypher's script showed with no voice at all
+        // (Spencer, 2026-12-17). Briefing also routes the dynamic
+        // MP3 through the primed <audio> element (audible on iOS)
+        // and holds for a tap instead of silent-advancing.
+        purpose = 'briefing';
         if (!text) {
           setIdx((i) => i + 1);
           return undefined;
@@ -118,7 +123,7 @@ export default function SocClosing({ turns, nextMission, onReview, explanation =
     sawPlayingRef.current = -1;
     playRef.current?.(last.text, last.character, last.purpose);
     if (capRef.current) clearTimeout(capRef.current);
-    capRef.current = setTimeout(() => setIdx((i) => i + 1), TURN_CAP_S * 1000);
+    capRef.current = setTimeout(() => setIdx((i) => i + 1), (turns[idx]?.explain ? EXPLAIN_CAP_S : TURN_CAP_S) * 1000);
   };
 
   useEffect(() => () => { if (capRef.current) clearTimeout(capRef.current); }, [idx]);

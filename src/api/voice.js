@@ -839,6 +839,83 @@ export function useCypherVoice(voiceRef) {
       startSilentTimer(envelope.text);
       return envelope.text;
     }
+    // Dynamic briefing-purpose text (the SOC closing explain turn:
+    // personal, long, not pre-renderable) plays the backend MP3
+    // segments through the shared primed <audio> element, same as
+    // scripted lines. WebAudio here was silent on Spencer's iPhone
+    // (2026-12-17): ambient category, silent switch, suspended
+    // context. The element was primed inside an earlier tap, so it
+    // may start after the synthesis fetch with no fresh gesture;
+    // NotAllowedError holds for the tap gate. Lesson text keeps
+    // WebAudio (analyser waveform in the panel).
+    if (purpose === 'briefing') {
+      const el = getSharedBriefingAudioElement();
+      if (el && typeof URL !== 'undefined' && URL.createObjectURL) {
+        const urls = segments.map((b64) => {
+          const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+          return URL.createObjectURL(new Blob([bytes], { type: envelope.mime || 'audio/mpeg' }));
+        });
+        const spoken = envelope.text || text;
+        htmlAudioRef.current = el;
+        el.muted = false;
+        try { el.volume = Math.max(volume, 0.9); } catch { /* ignore */ }
+        el.preload = 'auto';
+        el.playsInline = true;
+        setLoading(true);
+        setPaused(false);
+        let seg = 0;
+        let watchdog = null;
+        const cleanup = () => {
+          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+          urls.forEach((u) => { try { URL.revokeObjectURL(u); } catch { /* ignore */ } });
+        };
+        const finishAll = () => {
+          cleanup();
+          htmlAudioRef.current = null;
+          el.onerror = null; el.onplaying = null; el.onended = null;
+          stopHtmlAudioTick(); stopLevelLoop();
+          setProgress({ elapsed: 0, total: 0 });
+          setPlaying(false); setSubtitle('');
+        };
+        const fail = (err) => {
+          if (playIdRef.current !== playId) return;
+          cleanup();
+          htmlAudioRef.current = null;
+          stopHtmlAudioTick(); stopLevelLoop();
+          setPlaying(false);
+          if (err?.name === 'NotAllowedError') holdForGesture();
+          else holdOrSilent(spoken);
+        };
+        const playSeg = () => {
+          if (playIdRef.current !== playId) { cleanup(); return; }
+          if (seg >= urls.length) { finishAll(); return; }
+          el.src = urls[seg];
+          try { el.currentTime = 0; } catch { /* ignore */ }
+          el.onended = () => { seg += 1; playSeg(); };
+          el.onerror = () => fail(null);
+          el.onplaying = () => {
+            if (playIdRef.current !== playId) return;
+            if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+            el.muted = false;
+            setLoading(false); setPlaying(true); setPaused(false);
+            startHtmlAudioTick(el);
+          };
+          if (watchdog) clearTimeout(watchdog);
+          watchdog = setTimeout(() => {
+            if (playIdRef.current !== playId || !el.paused || el.ended) return;
+            cleanup(); htmlAudioRef.current = null;
+            stopHtmlAudioTick(); stopLevelLoop();
+            setPlaying(false); holdForGesture();
+          }, 4000);
+          try {
+            const p = el.play();
+            if (p?.then) p.then(() => { if (!el.paused && !el.ended) el.onplaying?.(); }).catch(fail);
+          } catch (e) { fail(e); }
+        };
+        playSeg();
+        return spoken;
+      }
+    }
     if (!ctx) {
       // No AudioContext available at all (very old or locked-down browser):
       // degrade to text, same as any other playback failure below.
