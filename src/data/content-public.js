@@ -32456,6 +32456,171 @@ export const freeLessonContentI18n = {
           }
         }
       ]
+    },
+    "lx-cli": {
+      "overview": [
+        "La ligne de commande est l'interface native de chaque serveur Linux, conteneur et machine virtuelle cloud que vous toucherez un jour. Les outils graphiques vont et viennent ; le shell est toujours là, scriptable et identique partout. Cette leçon forge les réflexes : savoir où vous êtes, vous déplacer, créer et détruire des fichiers, retrouver des éléments et obtenir de l'aide.",
+        "Vous apprendrez les dix commandes qui couvrent quatre-vingt-dix pour cent du travail quotidien — `pwd`, `ls`, `cd`, `cp`, `mv`, `rm`, `mkdir`, `touch`, `find` et `man` — ainsi que les habitudes du shell (complétion par Tab, historique, `sudo !!`) qui distinguent les débutants des opérateurs."
+      ],
+      "learn": [
+        {
+          "heading": "Où vous êtes et ce qui vous entoure",
+          "body": [
+            "`pwd` affiche votre répertoire de travail sous forme de chemin absolu, à partir de `/` (la racine). Un chemin absolu comme `/etc/ssh/sshd_config` fonctionne depuis n'importe où ; un chemin relatif comme `../logs` ou `docs/report.txt` s'interprète à partir de l'endroit où vous vous trouvez.",
+            "`ls` liste le contenu d'un répertoire. Les options que vous utiliserez chaque jour : `-l` pour le format long (permissions, propriétaire, taille, date), `-a` pour afficher les fichiers cachés (dotfiles) et `-h` pour des tailles lisibles par un humain. `cd ~` (ou `cd` tout court) vous ramène chez vous ; `cd -` vous renvoie au répertoire précédent."
+          ]
+        },
+        {
+          "heading": "Créer, déplacer et détruire",
+          "body": [
+            "`mkdir -p projects/2026/q1` crée toute la chaîne d'un coup, `touch file` crée un fichier vide ou met à jour ses horodatages, `cp -r` copie des arborescences et `mv` déplace aussi bien qu'il renomme. `rm -rf` supprime récursivement sans rien demander et sans corbeille — la commande la plus redoutée, et pour cause : vérifiez le chemin deux fois avant d'appuyer sur Entrée.",
+            "`find /var -name \"app.log\"` parcourt le système de fichiers à la recherche du nom indiqué. Mettez le motif entre guillemets pour que le shell ne le développe pas en premier. Quand vous oubliez une option, `man <command>` ouvre le manuel intégré (q pour quitter, / pour rechercher) ; pour des exemples rapides, `tldr <command>` se parcourt plus vite."
+          ]
+        },
+        {
+          "heading": "Trouver des fichiers et obtenir de l'aide",
+          "body": [
+            "Deux commandes répondent à la plupart des questions du type « où est-il ? ». `find /var/log -name '*.log' -mtime -1` parcourt une arborescence de répertoires par nom, type, taille ou date de modification et peut agir sur ce qu'il trouve (`-exec`, ou `-delete` avec prudence). `locate` interroge un index préconstruit et est beaucoup plus rapide, mais ne connaît que les fichiers qui existaient lors de la dernière exécution de `updatedb`. `which python3` montre quel exécutable votre shell lancera réellement.",
+            "Quand vous rencontrez une commande inconnue, la documentation est déjà sur le système. `man ls` ouvre la page de manuel, `ls --help` affiche un résumé court et `apropos compress` recherche un mot-clé dans les descriptions des pages de manuel. La complétion par Tab fait gagner de la saisie et rattrape les fautes de frappe : appuyez une fois sur Tab pour compléter un chemin, deux fois pour lister les possibilités. `history` et Ctrl+R vous permettent de retrouver et de relancer des commandes antérieures au lieu de les retaper."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "title": "Navigation quotidienne",
+          "code": "pwd                      # /home/ana — où suis-je ?\nls -la                   # détails + fichiers cachés\ncd /var/log && ls -lh   # y aller et inspecter\ncd -                     # retour où j'étais",
+          "explanation": "Cette boucle de quatre commandes couvre l'essentiel de l'exploration du système de fichiers que vous ferez un jour."
+        },
+        {
+          "title": "La récupération classique après un « permission denied »",
+          "code": "mkdir /opt/app           # permission refusée\nsudo !!                  # relancer la dernière commande avec sudo",
+          "explanation": "`!!` se développe en la commande précédente — le correctif le plus rapide pour un sudo oublié."
+        }
+      ],
+      "cheatSheet": [
+        [
+          "pwd",
+          "Afficher le répertoire de travail (chemin absolu)"
+        ],
+        [
+          "ls -la",
+          "Liste détaillée, fichiers cachés inclus"
+        ],
+        [
+          "cd ~ / cd -",
+          "Rentrer chez soi / revenir au répertoire précédent"
+        ],
+        [
+          "mkdir -p a/b/c",
+          "Créer des répertoires imbriqués en une étape"
+        ],
+        [
+          "cp -r / mv",
+          "Copier des arborescences / déplacer ou renommer"
+        ],
+        [
+          "rm -rf dir/",
+          "Supprimer récursivement, sans confirmation ni retour en arrière"
+        ],
+        [
+          "find /var -name \"x\"",
+          "Rechercher dans le système de fichiers par nom"
+        ],
+        [
+          "man <cmd> / tldr <cmd>",
+          "Manuel complet / exemples rapides"
+        ],
+        [
+          "Tab",
+          "Compléter automatiquement commandes, chemins et options"
+        ],
+        [
+          "sudo !!",
+          "Relancer la commande précédente avec sudo"
+        ]
+      ],
+      "further_reading": [
+        {
+          "title": "Manuel GNU Bash",
+          "url": "https://www.gnu.org/software/bash/manual/bash.html"
+        },
+        {
+          "title": "Manuel GNU Coreutils",
+          "url": "https://www.gnu.org/software/coreutils/manual/html_node/index.html"
+        },
+        {
+          "title": "Projet Linux man-pages",
+          "url": "https://man7.org/linux/man-pages/"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Vue d'ensemble",
+          "caption": "La ligne de commande est l'interface native de chaque serveur Linux, conteneur et machine virtuelle cloud que vous toucherez un jour. Les outils graphiques vont et viennent ; le shell est toujours là, scriptable et identique partout. Cette leçon forge les réflexes : savoir où vous êtes, vous déplacer, créer et détruire des fichiers, retrouver des éléments et obtenir de l'aide.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "Où vous êtes et ce qui vous entoure",
+          "caption": "`pwd` affiche votre répertoire de travail sous forme de chemin absolu, à partir de `/` (la racine). Un chemin absolu comme `/etc/ssh/sshd_config` fonctionne depuis n'importe où ; un chemin relatif comme `../logs` ou `docs/report.txt` s'interprète à partir de l'endroit où vous vous trouvez.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "pwd"
+            ],
+            "items": [
+              {
+                "term": "pwd",
+                "def": "Afficher le répertoire de travail (chemin absolu)"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Créer, déplacer et détruire",
+          "caption": "`mkdir -p projects/2026/q1` crée toute la chaîne d'un coup, `touch file` crée un fichier vide ou met à jour ses horodatages, `cp -r` copie des arborescences et `mv` déplace aussi bien qu'il renomme. `rm -rf` supprime récursivement sans rien demander et sans corbeille — la commande la plus redoutée, et pour cause : vérifiez le chemin deux fois avant d'appuyer sur Entrée.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "mkdir -p a/b/c",
+              "find /var -name \"x\"",
+              "man <cmd> / tldr <cmd>"
+            ],
+            "items": [
+              {
+                "term": "mkdir -p a/b/c",
+                "def": "Créer des répertoires imbriqués en une étape"
+              },
+              {
+                "term": "find /var -name \"x\"",
+                "def": "Rechercher dans le système de fichiers par nom"
+              },
+              {
+                "term": "man <cmd> / tldr <cmd>",
+                "def": "Manuel complet / exemples rapides"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Trouver des fichiers et obtenir de l'aide",
+          "caption": "Deux commandes répondent à la plupart des questions du type « où est-il ? ». `find /var/log -name '*.log' -mtime -1` parcourt une arborescence de répertoires par nom, type, taille ou date de modification et peut agir sur ce qu'il trouve (`-exec`, ou `-delete` avec prudence). `locate` interroge un index préconstruit et est beaucoup plus rapide, mais ne connaît que les fichiers qui existaient lors de la dernière exécution de `updatedb`. `which python3` montre quel exécutable votre shell lancera réellement.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Tab"
+            ],
+            "items": [
+              {
+                "term": "Tab",
+                "def": "Compléter automatiquement commandes, chemins et options"
+              }
+            ]
+          }
+        }
+      ]
     }
   },
   "es": {
@@ -32945,6 +33110,176 @@ export const freeLessonContentI18n = {
           }
         }
       ]
+    },
+    "lx-cli": {
+      "overview": [
+        "La línea de comandos es la interfaz nativa de cada servidor Linux, contenedor y máquina virtual en la nube que tocarás en tu vida. Las herramientas gráficas van y vienen; el shell siempre está ahí, se puede automatizar con scripts y es idéntico en todas partes. Esta lección crea la memoria muscular: saber dónde estás, moverte, crear y destruir archivos, encontrar cosas y obtener ayuda.",
+        "Aprenderás los diez comandos que cubren el noventa por ciento del trabajo diario —`pwd`, `ls`, `cd`, `cp`, `mv`, `rm`, `mkdir`, `touch`, `find` y `man`—, además de los hábitos del shell (completado con Tab, historial, `sudo !!`) que separan a los principiantes de los operadores."
+      ],
+      "learn": [
+        {
+          "heading": "Dónde estás y qué te rodea",
+          "body": [
+            "`pwd` imprime tu directorio de trabajo como una ruta absoluta, a partir de `/` (la raíz). Una ruta absoluta como `/etc/ssh/sshd_config` funciona desde cualquier lugar; una ruta relativa como `../logs` o `docs/report.txt` se interpreta desde tu ubicación actual.",
+            "`ls` lista el contenido de un directorio. Las opciones que usarás a diario: `-l` para el formato largo (permisos, propietario, tamaño, fecha), `-a` para mostrar los archivos ocultos (dotfiles) y `-h` para tamaños legibles para personas. `cd ~` (o `cd` a secas) te lleva a tu directorio personal; `cd -` salta de vuelta al directorio anterior."
+          ]
+        },
+        {
+          "heading": "Crear, mover y destruir",
+          "body": [
+            "`mkdir -p projects/2026/q1` crea toda la cadena de una vez, `touch file` crea un archivo vacío o actualiza sus marcas de tiempo, `cp -r` copia árboles y `mv` mueve y también renombra. `rm -rf` borra de forma recursiva sin preguntar y sin papelera: es el comando más temido, y con razón; revisa la ruta dos veces antes de pulsar Enter.",
+            "`find /var -name \"app.log\"` recorre el sistema de archivos buscando un nombre. Pon el patrón entre comillas para que el shell no lo expanda primero. Cuando olvides una opción, `man <command>` abre el manual integrado (q para salir, / para buscar); para ejemplos rápidos, `tldr <command>` se hojea más rápido."
+          ]
+        },
+        {
+          "heading": "Encontrar archivos y obtener ayuda",
+          "body": [
+            "Dos comandos responden a la mayoría de las preguntas del tipo «¿dónde está?». `find /var/log -name '*.log' -mtime -1` recorre un árbol de directorios por nombre, tipo, tamaño o fecha de modificación y puede actuar sobre lo que encuentra (`-exec`, o `-delete` con cuidado). `locate` busca en un índice ya construido y es mucho más rápido, pero solo conoce los archivos que existían en la última ejecución de `updatedb`. `which python3` muestra qué ejecutable lanzará realmente tu shell.",
+            "Cuando te encuentres con un comando desconocido, la documentación ya está en el sistema. `man ls` abre la página del manual, `ls --help` imprime un resumen corto y `apropos compress` busca una palabra clave en las descripciones de las páginas del manual. El completado con Tab ahorra tecleo y detecta errores: pulsa Tab una vez para completar una ruta y dos veces para listar las opciones. `history` y Ctrl+R te permiten encontrar y volver a ejecutar comandos anteriores en lugar de reescribirlos."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "title": "Navegación diaria",
+          "code": "pwd                      # /home/ana — ¿dónde estoy?\nls -la                   # detalles + archivos ocultos\ncd /var/log && ls -lh   # saltar e inspeccionar\ncd -                     # de vuelta a donde estaba",
+          "explanation": "Este ciclo de cuatro comandos cubre la mayor parte de la exploración del sistema de archivos que harás en tu vida."
+        },
+        {
+          "title": "La recuperación clásica ante un «permission denied»",
+          "code": "mkdir /opt/app           # permiso denegado\nsudo !!                  # volver a ejecutar el último comando con sudo",
+          "explanation": "`!!` se expande al comando anterior: la solución más rápida para un sudo olvidado."
+        }
+      ],
+      "cheatSheet": [
+        [
+          "pwd",
+          "Imprimir el directorio de trabajo (ruta absoluta)"
+        ],
+        [
+          "ls -la",
+          "Listado largo, incluidos los archivos ocultos"
+        ],
+        [
+          "cd ~ / cd -",
+          "Ir al directorio personal / saltar al directorio anterior"
+        ],
+        [
+          "mkdir -p a/b/c",
+          "Crear directorios anidados en un paso"
+        ],
+        [
+          "cp -r / mv",
+          "Copiar árboles / mover o renombrar"
+        ],
+        [
+          "rm -rf dir/",
+          "Borrar recursivamente, sin confirmación ni deshacer"
+        ],
+        [
+          "find /var -name \"x\"",
+          "Buscar en el sistema de archivos por nombre"
+        ],
+        [
+          "man <cmd> / tldr <cmd>",
+          "Manual completo / ejemplos rápidos"
+        ],
+        [
+          "Tab",
+          "Autocompletar comandos, rutas y opciones"
+        ],
+        [
+          "sudo !!",
+          "Volver a ejecutar el comando anterior con sudo"
+        ]
+      ],
+      "further_reading": [
+        {
+          "title": "Manual de GNU Bash",
+          "url": "https://www.gnu.org/software/bash/manual/bash.html"
+        },
+        {
+          "title": "Manual de GNU Coreutils",
+          "url": "https://www.gnu.org/software/coreutils/manual/html_node/index.html"
+        },
+        {
+          "title": "Proyecto Linux man-pages",
+          "url": "https://man7.org/linux/man-pages/"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Resumen",
+          "caption": "La línea de comandos es la interfaz nativa de cada servidor Linux, contenedor y máquina virtual en la nube que tocarás en tu vida. Las herramientas gráficas van y vienen; el shell siempre está ahí, se puede automatizar con scripts y es idéntico en todas partes. Esta lección crea la memoria muscular: saber dónde estás, moverte, crear y destruir archivos, encontrar cosas y obtener ayuda.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "Dónde estás y qué te rodea",
+          "caption": "`pwd` imprime tu directorio de trabajo como una ruta absoluta, a partir de `/` (la raíz). Una ruta absoluta como `/etc/ssh/sshd_config` funciona desde cualquier lugar; una ruta relativa como `../logs` o `docs/report.txt` se interpreta desde tu ubicación actual.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "pwd",
+              "rm -rf dir/"
+            ],
+            "items": [
+              {
+                "term": "pwd",
+                "def": "Imprimir el directorio de trabajo (ruta absoluta)"
+              },
+              {
+                "term": "rm -rf dir/",
+                "def": "Borrar recursivamente, sin confirmación ni deshacer"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Crear, mover y destruir",
+          "caption": "`mkdir -p projects/2026/q1` crea toda la cadena de una vez, `touch file` crea un archivo vacío o actualiza sus marcas de tiempo, `cp -r` copia árboles y `mv` mueve y también renombra. `rm -rf` borra de forma recursiva sin preguntar y sin papelera: es el comando más temido, y con razón; revisa la ruta dos veces antes de pulsar Enter.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "mkdir -p a/b/c",
+              "find /var -name \"x\"",
+              "man <cmd> / tldr <cmd>"
+            ],
+            "items": [
+              {
+                "term": "mkdir -p a/b/c",
+                "def": "Crear directorios anidados en un paso"
+              },
+              {
+                "term": "find /var -name \"x\"",
+                "def": "Buscar en el sistema de archivos por nombre"
+              },
+              {
+                "term": "man <cmd> / tldr <cmd>",
+                "def": "Manual completo / ejemplos rápidos"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Encontrar archivos y obtener ayuda",
+          "caption": "Dos comandos responden a la mayoría de las preguntas del tipo «¿dónde está?». `find /var/log -name '*.log' -mtime -1` recorre un árbol de directorios por nombre, tipo, tamaño o fecha de modificación y puede actuar sobre lo que encuentra (`-exec`, o `-delete` con cuidado). `locate` busca en un índice ya construido y es mucho más rápido, pero solo conoce los archivos que existían en la última ejecución de `updatedb`. `which python3` muestra qué ejecutable lanzará realmente tu shell.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Tab"
+            ],
+            "items": [
+              {
+                "term": "Tab",
+                "def": "Autocompletar comandos, rutas y opciones"
+              }
+            ]
+          }
+        }
+      ]
     }
   }
 };
@@ -32993,7 +33328,17 @@ export const lessonExcerptsI18n = {
     "net-troubleshoot": "Le diagnostic est la compétence pour laquelle les employeurs paient réellement, et c'est un quart de l'examen Network+. Une méthode constante vous empêche de changer trois choses à la fois sans jamais apprendre laquelle a corrigé le problème.",
     "net-ops": "Un réseau qui fonctionne aujourd'hui doit quand même être surveillé, documenté, changé en sécurité et récupéré quand quelque chose tombe. L'exploitation est ce qui le garde ainsi, et c'est là que la plupart des pannes réelles sont soit évitées, soit causées.",
     "net-security": "Les attaquants qui entrent sur un réseau, même comme invités, commencent souvent à la couche 2, où beaucoup de commutateurs font confiance par défaut. Une bonne sécurité réseau retire cette confiance, segmente ce qui reste et n'autorise que le trafic nécessaire.",
-    "net-switch-route": "Les commutateurs déplacent les trames à l'intérieur d'un réseau ; les routeurs déplacent les paquets entre réseaux. Presque chaque problème de connectivité que vous diagnostiquerez se ramène à l'une de ces deux décisions qui tourne mal."
+    "net-switch-route": "Les commutateurs déplacent les trames à l'intérieur d'un réseau ; les routeurs déplacent les paquets entre réseaux. Presque chaque problème de connectivité que vous diagnostiquerez se ramène à l'une de ces deux décisions qui tourne mal.",
+    "lx-cli": "La ligne de commande est l'interface native de chaque serveur Linux, conteneur et machine virtuelle cloud que vous toucherez un jour. Les outils graphiques vont et viennent ; le shell est toujours là, scriptable et identique partout. Cette leçon forge les réflexes : savoir où vous êtes, vous déplacer, créer et détruire des fichiers, retrouver des éléments et obtenir de l'aide.",
+    "lx-perms": "La sécurité Linux commence par trois lettres : r, w, x. Chaque fichier et chaque répertoire porte neuf bits de permission — lecture, écriture, exécution pour le propriétaire, le groupe et tous les autres — et la plupart des mystères « permission denied » (et la plupart des constats d'élévation de privilèges) remontent jusqu'à eux.",
+    "lx-users": "Chaque processus sur une machine Linux tourne sous un utilisateur, et chaque utilisateur est une ligne dans /etc/passwd. L'identité est le socle sur lequel reposent les permissions, sudo et SSH — et les comptes mal configurés comptent parmi les constats les plus fréquents des audits réels.",
+    "lx-text": "Sous Linux, tout ce qui compte est du texte : journaux, configurations, sortie des commandes. Les opérateurs qui trouvent les réponses le plus vite sont ceux qui maîtrisent les pipelines : enchaîner de petits outils spécialisés avec des tubes et des redirections jusqu'à ce que les données livrent leurs secrets.",
+    "lx-packages": "Les logiciels sous Linux proviennent de dépôts — des collections signées et versionnées qui résolvent les dépendances à votre place. Le gestionnaire de paquets fait la différence entre un système que vous pouvez corriger en une commande et un serveur « flocon de neige » que personne n'ose toucher.",
+    "lx-systemd": "systemd est le PID 1 de pratiquement toutes les distributions Linux modernes : il démarre le système, supervise les services et collecte leurs journaux. Que vous déployiez une application ou cherchiez pourquoi elle refuse de démarrer, systemctl et journalctl sont les deux commandes qui comptent le plus.",
+    "lx-network": "Quand l’application ne peut pas joindre la base de données, les outils réseau vous disent si le problème vient du DNS, du routage, du pare-feu ou du service lui-même. Linux a abandonné depuis longtemps les anciens outils net-tools : cette leçon enseigne la boîte à outils moderne iproute2 et les compétences SSH que tout administrateur à distance utilise au quotidien.",
+    "lx-bash": "Si vous le faites deux fois, scriptez-le. Bash transforme vos connaissances de la ligne de commande, durement acquises, en automatisation répétable : sauvegardes, analyse de journaux, provisionnement, contrôles de santé. C’est aussi le premier langage de la réponse aux incidents, celui vers lequel vous vous tournerez à 3 h du matin.",
+    "lx-logs": "Quand quelque chose casse, le système a déjà écrit pourquoi : votre travail est de savoir où regarder. Les journaux sont les boîtes noires de Linux : messages de démarrage, événements d’authentification, sortie des services et avertissements du noyau, tous horodatés et en attente.",
+    "lx-secure": "Une installation Linux par défaut n’est pas un serveur durci. Cette leçon est la liste de contrôle minimale viable avant qu’une machine touche à Internet : SSH fait correctement, un pare-feu qui refuse par défaut, une protection anti-force brute, des correctifs appliqués promptement et le principe du moindre privilège appliqué aux comptes et aux services."
   },
   "es": {
     "sec-concepts": "Toda decisión de seguridad, desde comprar un cortafuegos hasta redactar una política de contraseñas, se remonta a un puñado de ideas fundamentales. Domínalas con precisión y el resto de Security+ se convierte en una simple cuestión de aplicarlas.",
@@ -33038,7 +33383,17 @@ export const lessonExcerptsI18n = {
     "net-troubleshoot": "Diagnosticar es la habilidad por la que los empleadores realmente pagan, y es una cuarta parte del examen Network+. Un método constante te impide cambiar tres cosas a la vez y nunca aprender cuál lo arregló.",
     "net-ops": "Una red que funciona hoy igual tiene que ser vigilada, documentada, cambiada con seguridad y recuperada cuando algo falla. La operación es lo que la mantiene así, y es donde la mayoría de las interrupciones reales se previenen o se causan.",
     "net-security": "Los atacantes que entran a una red, incluso como invitados, a menudo empiezan en la capa 2, donde muchos switches confían por defecto. Una buena seguridad de red elimina esa confianza, segmenta lo que queda y solo permite el tráfico necesario.",
-    "net-switch-route": "Los switches mueven tramas dentro de una red; los routers mueven paquetes entre redes. Casi cada problema de conectividad que diagnosticarás se reduce a una de esas dos decisiones saliendo mal."
+    "net-switch-route": "Los switches mueven tramas dentro de una red; los routers mueven paquetes entre redes. Casi cada problema de conectividad que diagnosticarás se reduce a una de esas dos decisiones saliendo mal.",
+    "lx-cli": "La línea de comandos es la interfaz nativa de cada servidor Linux, contenedor y máquina virtual en la nube que tocarás en tu vida. Las herramientas gráficas van y vienen; el shell siempre está ahí, se puede automatizar con scripts y es idéntico en todas partes. Esta lección crea la memoria muscular: saber dónde estás, moverte, crear y destruir archivos, encontrar cosas y obtener ayuda.",
+    "lx-perms": "La seguridad de Linux empieza con tres letras: r, w, x. Cada archivo y directorio lleva nueve bits de permiso —lectura, escritura y ejecución para el propietario, el grupo y todos los demás—, y la mayoría de los misterios de «permission denied» (y la mayoría de los hallazgos de escalada de privilegios) se remontan a ellos.",
+    "lx-users": "Cada proceso en una máquina Linux se ejecuta como algún usuario, y cada usuario es una línea en /etc/passwd. La identidad es la base sobre la que se construyen los permisos, sudo y SSH, y las cuentas mal configuradas están entre los hallazgos más comunes en las auditorías reales.",
+    "lx-text": "En Linux, todo lo interesante es texto: registros, configuraciones y la salida de los comandos. Los operadores que encuentran las respuestas más rápido son los que dominan las canalizaciones (pipelines): encadenar pequeñas herramientas de propósito único con tuberías y redirecciones hasta que los datos confiesan.",
+    "lx-packages": "El software en Linux proviene de repositorios: colecciones firmadas y versionadas que resuelven las dependencias por ti. El gestor de paquetes es la diferencia entre un sistema que puedes actualizar con un solo comando y un servidor «copo de nieve» que nadie se atreve a tocar.",
+    "lx-systemd": "systemd es el PID 1 en prácticamente todas las distribuciones modernas de Linux: arranca el sistema, supervisa los servicios y recopila sus registros. Ya sea que despliegues una aplicación o investigues por qué no arranca, systemctl y journalctl son los dos comandos que más importan.",
+    "lx-network": "Cuando la aplicación no puede llegar a la base de datos, las herramientas de red te dicen si el problema es el DNS, el enrutamiento, el cortafuegos o el propio servicio. Linux abandonó hace tiempo las antiguas herramientas net-tools: esta lección enseña el conjunto moderno iproute2 y las habilidades de SSH que todo administrador remoto usa a diario.",
+    "lx-bash": "Si lo haces dos veces, automatízalo con un script. Bash convierte tus conocimientos de la línea de comandos, ganados con esfuerzo, en automatización repetible: copias de seguridad, análisis de registros, aprovisionamiento, comprobaciones de estado. También es el primer lenguaje de la respuesta a incidentes, el que buscarás a las 3 de la mañana.",
+    "lx-logs": "Cuando algo se rompe, el sistema ya escribió por qué: tu trabajo es saber dónde mirar. Los registros son las cajas negras de Linux: mensajes de arranque, eventos de autenticación, salida de servicios y advertencias del kernel, todo con marca de tiempo y esperando.",
+    "lx-secure": "Una instalación de Linux por defecto no es un servidor reforzado. Esta lección es la lista de comprobación mínima viable antes de que cualquier máquina toque Internet: SSH bien hecho, un cortafuegos que deniega por defecto, protección contra fuerza bruta, parches puntuales y el principio de mínimo privilegio aplicado a cuentas y servicios."
   }
 };
 
