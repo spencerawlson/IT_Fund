@@ -64,8 +64,23 @@ export default function MissionTopology({
     return null;
   };
 
+  // The topology follows the incident story (approved redesign): three
+  // beats over the diagram, and a packet that travels the unauthorized
+  // GUEST -> R1 -> SRV path until the ACL blocks it, when it stops at R1.
+  const storyBeats = guestBlocked
+    ? ['Unauthorized path found', 'Guest blocked at R1', 'Trusted path stays open']
+    : ['Unauthorized traffic', 'Sensitive server exposed', 'Follow the path, then lock it'];
+
   return (
     <div role="group" aria-label="Mission network topology">
+      <ol className="mb-3 grid grid-cols-3 gap-2" aria-label="Incident story">
+        {storyBeats.map((beat, i) => (
+          <li key={beat} className="flex items-start gap-1.5 text-caption text-ink-2">
+            <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white ${guestBlocked ? 'bg-emerald-500' : i === 0 ? 'bg-red-500' : i === 1 ? 'bg-amber-500' : 'bg-sky-500'}`}>{i + 1}</span>
+            <span className="min-w-0 font-medium text-ink-1">{beat}</span>
+          </li>
+        ))}
+      </ol>
       <svg viewBox="0 0 640 300" className="w-full" role="img" aria-label="Network diagram: PC1 and GUEST connect through router R1 to server SRV">
         {MISSION_TOPOLOGY_LINKS.map(([a, b]) => {
           const pa = pos[a];
@@ -90,6 +105,21 @@ export default function MissionTopology({
             </g>
           );
         })}
+        {/* Story packet: rides the unauthorized path while it is open;
+            once blocked it dies at R1 (red X), never reaching SRV. */}
+        {guestBlocked ? (
+          <g aria-hidden="true">
+            <circle cx={pos.R1.x - 62} cy={pos.R1.y + 30} r="5" fill="#dc2626" />
+            <text x={pos.R1.x - 62} y={pos.R1.y + 52} textAnchor="middle" fontSize="11" fontWeight="700" fill="#dc2626">✕ stopped at R1</text>
+          </g>
+        ) : (
+          <circle r="5" fill="#dc2626" aria-hidden="true">
+            <animateMotion dur="3.2s" repeatCount="indefinite" path={`M ${pos.GUEST.x} ${pos.GUEST.y} L ${pos.R1.x} ${pos.R1.y} L ${pos.SRV.x} ${pos.SRV.y}`} />
+          </circle>
+        )}
+        <circle r="4" fill="#16a34a" aria-hidden="true">
+          <animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path={`M ${pos.PC1.x} ${pos.PC1.y} L ${pos.R1.x} ${pos.R1.y} L ${pos.SRV.x} ${pos.SRV.y}`} />
+        </circle>
         {devices.map((d) => {
           const p = pos[d.id];
           if (!p) return null;
@@ -130,6 +160,11 @@ export default function MissionTopology({
           <text key={text} x={x} y={y} textAnchor="middle" fontSize="11" fill="#64748b">{text}</text>
         ))}
       </svg>
+      <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-caption text-ink-2" aria-hidden="true">
+        <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-emerald-500" />Trusted path</span>
+        <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-red-500" />Unauthorized path</span>
+        <span>Tap a device to inspect it</span>
+      </p>
       <ul className="mt-2 space-y-1 text-small text-ink-2">
         {devices.map((d) => (
           <li key={d.id} className="flex items-center gap-2">

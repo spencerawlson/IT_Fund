@@ -86,12 +86,26 @@ export default function FirewallConsole({
     <div className="space-y-3">
       <div className="rounded-xl border border-black/10 bg-white/60 p-3">
         <h3 className="text-small font-semibold text-ink-1">Current rules — access-list 10 on R1</h3>
+        <p className="mt-0.5 text-caption text-ink-2">First match wins — rules are checked top to bottom.</p>
         {active.length > 0 ? (
-          <ul className="mt-2 space-y-1 text-small text-ink-2">
-            {active.map((line) => (
-              <li key={line} className="font-mono">• {line}</li>
-            ))}
-          </ul>
+          <ol className="mt-2 space-y-2" aria-label="Access-list 10 rules in order">
+            {active.map((line, i) => {
+              const kind = line.startsWith('deny') ? 'DENY' : line.startsWith('permit') ? 'PERMIT' : 'APPLY';
+              const chip = kind === 'DENY'
+                ? 'bg-red-500/15 text-red-600'
+                : kind === 'PERMIT'
+                  ? 'bg-emerald-500/15 text-emerald-600'
+                  : 'bg-sky-500/15 text-sky-600';
+              const edge = kind === 'DENY' ? 'border-l-red-500' : kind === 'PERMIT' ? 'border-l-emerald-500' : 'border-l-sky-500';
+              return (
+                <li key={line} className={`flex items-center gap-2 rounded-lg border border-black/10 border-l-4 ${edge} bg-white/70 px-2.5 py-2`}>
+                  <span className="text-caption font-bold text-ink-2">{String(i + 1).padStart(2, '0')}</span>
+                  <span className={`rounded px-1.5 py-0.5 text-caption font-bold ${chip}`}>{kind}</span>
+                  <span className="min-w-0 flex-1 break-words font-mono text-small text-ink-1">{line}</span>
+                </li>
+              );
+            })}
+          </ol>
         ) : (
           <p className="mt-2 text-small text-ink-2">No ACL rules configured yet. The list is empty — all traffic passes.</p>
         )}
