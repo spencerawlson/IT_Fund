@@ -30,7 +30,8 @@ export const LESSON_CONTENT_I18N = {
 };
 
 // Translation queue: CISSP lessons not yet translated (Security+ complete
-// 2026-12-17; cissp-mindset + cissp-d1 translated), in lesson order,
+// 2026-12-17; cissp-mindset, cissp-d1 and cissp-d1b..cissp-d5 translated),
+// in lesson order,
 // with exact English-source counts (verified by lessonI18n.test.js against
 // src/data/catalog/lessons/cissp.js — update both together). Counts are
 // per lesson, per language: fr and es each need this much work.
@@ -39,12 +40,6 @@ export const LESSON_CONTENT_I18N = {
 //   examples/cheatSheet/furtherReading: example blocks, cheat rows, links
 //   sourceChars/sourceWords: JSON size of the English lesson body
 export const LESSON_I18N_QUEUE = [
-  { lessonId: 'cissp-d1b', langs: ['fr', 'es'], overview: 2, learnSections: 5, learnParagraphs: 13, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 11, furtherReading: 3, sourceChars: 6423, sourceWords: 806 },
-  { lessonId: 'cissp-d2', langs: ['fr', 'es'], overview: 2, learnSections: 5, learnParagraphs: 10, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 11, furtherReading: 3, sourceChars: 5083, sourceWords: 610 },
-  { lessonId: 'cissp-d2b', langs: ['fr', 'es'], overview: 2, learnSections: 5, learnParagraphs: 12, stacks: 1, stackItems: 6, examples: 1, cheatSheet: 13, furtherReading: 3, sourceChars: 6703, sourceWords: 825 },
-  { lessonId: 'cissp-d3', langs: ['fr', 'es'], overview: 2, learnSections: 5, learnParagraphs: 12, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 12, furtherReading: 3, sourceChars: 5440, sourceWords: 675 },
-  { lessonId: 'cissp-d4', langs: ['fr', 'es'], overview: 2, learnSections: 5, learnParagraphs: 10, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 12, furtherReading: 3, sourceChars: 4790, sourceWords: 590 },
-  { lessonId: 'cissp-d5', langs: ['fr', 'es'], overview: 2, learnSections: 5, learnParagraphs: 10, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 11, furtherReading: 3, sourceChars: 5264, sourceWords: 630 },
   { lessonId: 'cissp-d6', langs: ['fr', 'es'], overview: 2, learnSections: 4, learnParagraphs: 10, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 11, furtherReading: 3, sourceChars: 5044, sourceWords: 628 },
   { lessonId: 'cissp-d7', langs: ['fr', 'es'], overview: 2, learnSections: 5, learnParagraphs: 10, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 11, furtherReading: 3, sourceChars: 5159, sourceWords: 617 },
   { lessonId: 'cissp-d8', langs: ['fr', 'es'], overview: 2, learnSections: 5, learnParagraphs: 9, stacks: 1, stackItems: 5, examples: 1, cheatSheet: 11, furtherReading: 3, sourceChars: 5402, sourceWords: 617 },
