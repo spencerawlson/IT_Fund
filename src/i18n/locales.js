@@ -1603,6 +1603,11 @@ export const MESSAGES = {
     "module.tab.browse": "Browse",
     "module.tab.flashcards": "Flashcards",
     "module.tab.quiz": "Quiz",
+    "video.sec-concepts.blurb": "The complete lesson, word for word, animated section by section: security concepts, controls, and the cheat sheet.",
+    "video.sec-threats.blurb": "The complete lesson, word for word, animated section by section: threats, attacks, and the cheat sheet.",
+    "video.sec-crypto.blurb": "The complete lesson, word for word, animated section by section: cryptography, certificates, and the cheat sheet.",
+    "video.sec-iam.blurb": "The complete lesson, word for word, animated section by section: identity, access management, and the cheat sheet.",
+    "video.sec-architecture.blurb": "The complete lesson, word for word, animated section by section: security architecture, design principles, and the cheat sheet.",
   },
   fr: {
     "nav.home": "Accueil",
@@ -3188,6 +3193,11 @@ export const MESSAGES = {
     "module.tab.browse": "Parcourir",
     "module.tab.flashcards": "Cartes mémoire",
     "module.tab.quiz": "Quiz",
+    "video.sec-concepts.blurb": "La leçon complète, mot pour mot, animée section par section : concepts de sécurité, contrôles et aide-mémoire.",
+    "video.sec-threats.blurb": "La leçon complète, mot pour mot, animée section par section : menaces, attaques et aide-mémoire.",
+    "video.sec-crypto.blurb": "La leçon complète, mot pour mot, animée section par section : cryptographie, certificats et aide-mémoire.",
+    "video.sec-iam.blurb": "La leçon complète, mot pour mot, animée section par section : identité, gestion des accès et aide-mémoire.",
+    "video.sec-architecture.blurb": "La leçon complète, mot pour mot, animée section par section : architecture de sécurité, principes de conception et aide-mémoire.",
   },
   es: {
     "nav.home": "Inicio",
@@ -4773,6 +4783,11 @@ export const MESSAGES = {
     "module.tab.browse": "Explorar",
     "module.tab.flashcards": "Tarjetas",
     "module.tab.quiz": "Cuestionario",
+    "video.sec-concepts.blurb": "La lección completa, palabra por palabra, animada sección por sección: conceptos de seguridad, controles y la hoja de referencia.",
+    "video.sec-threats.blurb": "La lección completa, palabra por palabra, animada sección por sección: amenazas, ataques y la hoja de referencia.",
+    "video.sec-crypto.blurb": "La lección completa, palabra por palabra, animada sección por sección: criptografía, certificados y la hoja de referencia.",
+    "video.sec-iam.blurb": "La lección completa, palabra por palabra, animada sección por sección: identidad, gestión de accesos y la hoja de referencia.",
+    "video.sec-architecture.blurb": "La lección completa, palabra por palabra, animada sección por sección: arquitectura de seguridad, principios de diseño y la hoja de referencia.",
   },
 };
 
