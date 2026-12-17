@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/AuthContext';
 import { useTutorEnabled } from '@/components/academy/tutor/TutorAssist';
 import { cn } from '@/lib/utils';
 import { useTutorPanel } from './TutorContext';
+import { useLanguage, LanguageSwitcher } from '@/i18n/LanguageContext';
 
 // Which URLs light up each item. Lessons, courses and paths all count as "Courses".
 const COURSES = /^\/academy\/(courses|lessons|paths)(\/|$)|^\/academy\/(?!roadmap|review)[^/]+$/;
@@ -14,15 +15,16 @@ const LABS = /^\/(practice|lab|challenge|library|tracks|learning-path|roadmap|mo
 
 function useNavItems() {
   const { isAuthenticated } = useAuth();
+  const { t } = useLanguage();
   // Courses always opens the courses index — a learner must be able to reach
   // every course from the main nav, not just the one they last opened
   // (Spencer, 2026-11-18). Resume lives on the Home dashboard instead.
   const learnTo = '/academy/courses';
   return [
-    { to: '/', label: 'Home', icon: Home, match: (p) => p === '/' || p === '/academy' },
-    { to: learnTo, label: 'Courses', icon: BookOpen, match: (p) => COURSES.test(p) },
-    { to: '/academy/review', label: 'Review', icon: Repeat, match: (p) => p === '/academy/review' },
-    { to: '/practice', label: 'Labs', icon: FlaskConical, match: (p) => LABS.test(p) },
+    { to: '/', label: t('nav.home'), icon: Home, match: (p) => p === '/' || p === '/academy' },
+    { to: learnTo, label: t('nav.courses'), icon: BookOpen, match: (p) => COURSES.test(p) },
+    { to: '/academy/review', label: t('nav.review'), icon: Repeat, match: (p) => p === '/academy/review' },
+    { to: '/practice', label: t('nav.labs'), icon: FlaskConical, match: (p) => LABS.test(p) },
     { to: '/academy/roadmap', label: 'Road to CISSP', short: 'CISSP', icon: Crown, match: (p) => p === '/academy/roadmap' },
     // Sidebar only: the mobile tab bar is a fixed 5-column grid, so Pricing
     // lives in the desktop sidebar (and the Landing header/footer) instead.
@@ -30,12 +32,13 @@ function useNavItems() {
     // signed-out visitors; signed-in users manage their subscription from
     // their account page.
     ...(!isAuthenticated
-      ? [{ to: '/pricing', label: 'Pricing', icon: Tag, match: (p) => p === '/pricing', sidebarOnly: true }]
+      ? [{ to: '/pricing', label: t('nav.pricing'), icon: Tag, match: (p) => p === '/pricing', sidebarOnly: true }]
       : []),
   ];
 }
 
 function SearchForm({ onDone, autoFocus = false, className }) {
+  const { t } = useLanguage();
   const [q, setQ] = useState('');
   const navigate = useNavigate();
   const submit = (e) => {
@@ -54,8 +57,8 @@ function SearchForm({ onDone, autoFocus = false, className }) {
         value={q}
         autoFocus={autoFocus}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Search concepts"
-        aria-label="Search concepts"
+        placeholder={t('nav.search')}
+        aria-label={t('nav.search')}
         className="h-10 w-full rounded-control border border-slate-200 bg-white pl-9 pr-3 text-small text-ink-1 outline-none placeholder:text-ink-2 focus:border-black/20"
       />
     </form>
@@ -63,12 +66,13 @@ function SearchForm({ onDone, autoFocus = false, className }) {
 }
 
 function TutorButton({ compact = false }) {
+  const { t } = useLanguage();
   const enabled = useTutorEnabled();
   const { open, setOpen } = useTutorPanel();
   if (!enabled) return null;
   if (compact) {
     return (
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Ask the tutor" className="flex h-10 w-10 items-center justify-center rounded-control text-ink-1 hover:bg-black/[0.04]">
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={t('nav.askTutor')} className="flex h-10 w-10 items-center justify-center rounded-control text-ink-1 hover:bg-black/[0.04]">
         <Sparkles size={20} aria-hidden="true" />
       </button>
     );
@@ -80,13 +84,14 @@ function TutorButton({ compact = false }) {
       aria-expanded={open}
       className="flex w-full items-center gap-3 rounded-control px-3 py-2.5 text-small font-semibold text-ink-2 transition-colors hover:bg-black/[0.04] hover:text-ink-1"
     >
-      <Sparkles size={18} aria-hidden="true" /> Ask the tutor
+      <Sparkles size={18} aria-hidden="true" /> {t('nav.askTutor')}
     </button>
   );
 }
 
 /** Account entry: avatar + name when signed in, "Sign in to sync" otherwise. Links to /signin. */
 function AccountMenu({ compact = false }) {
+  const { t } = useLanguage();
   const { isAuthenticated, user } = useAuth();
   const avatar = isAuthenticated && user?.avatar_url;
   if (compact) {
@@ -96,12 +101,12 @@ function AccountMenu({ compact = false }) {
       return (
         <Link to="/signin" className="flex h-10 items-center gap-2 rounded-control px-3 text-small font-semibold text-ink-1 hover:bg-black/[0.04]">
           <LogIn size={18} aria-hidden="true" />
-          <span>Sign in</span>
+          <span>{t('nav.signIn')}</span>
         </Link>
       );
     }
     return (
-      <Link to="/signin" aria-label="Your account" className="flex h-10 w-10 items-center justify-center rounded-control text-ink-1 hover:bg-black/[0.04]">
+      <Link to="/signin" aria-label={t('nav.account')} className="flex h-10 w-10 items-center justify-center rounded-control text-ink-1 hover:bg-black/[0.04]">
         {avatar ? <img src={user.avatar_url} alt="" className="h-7 w-7 rounded-full border border-black/10" /> : <LogIn size={20} aria-hidden="true" />}
       </Link>
     );
@@ -109,7 +114,7 @@ function AccountMenu({ compact = false }) {
   return (
     <Link to="/signin" className="flex items-center gap-3 rounded-control px-3 py-2.5 text-small font-semibold text-ink-2 transition-colors hover:bg-black/[0.04] hover:text-ink-1">
       {avatar ? <img src={user.avatar_url} alt="" className="h-6 w-6 shrink-0 rounded-full border border-black/10" /> : <User size={18} aria-hidden="true" />}
-      <span className="min-w-0 truncate">{isAuthenticated ? user.display_name || 'Your account' : 'Sign in to sync'}</span>
+      <span className="min-w-0 truncate">{isAuthenticated ? user.display_name || t('nav.account') : t('nav.signInSync')}</span>
     </Link>
   );
 }
@@ -132,6 +137,7 @@ export function shouldHideTabBar({ scrollY, lastScrollY, viewportHeight, scrollH
  * Lessons, quizzes and sign-in pages render outside it (full-screen focus mode).
  */
 export default function AppShell() {
+  const { t } = useLanguage();
   const items = useNavItems();
   const { pathname } = useLocation();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -163,7 +169,7 @@ export default function AppShell() {
   return (
     <div className="min-h-screen text-ink-1">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-control focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-white">
-        Skip to content
+        {t('nav.skip')}
       </a>
 
       {/* Desktop sidebar: the site header (logo, search, navigation). Hidden below lg, where the top bar takes over.
@@ -174,7 +180,7 @@ export default function AppShell() {
             <Logo size={30} />
           </Link>
           <SearchForm className="mb-4" />
-          <nav aria-label="Main" className="space-y-1">
+          <nav aria-label={t('nav.main')} className="space-y-1">
             {items.map(({ to, label, icon: Icon, match }) => {
               const active = match(pathname);
               return (
@@ -194,11 +200,12 @@ export default function AppShell() {
             })}
           </nav>
           <div className="mt-auto space-y-1 border-t border-slate-200 pt-3">
+            <div className="px-3 py-2"><LanguageSwitcher /></div>
             <TutorButton />
             <AccountMenu />
             <div className="flex items-center gap-3 rounded-control px-3 py-2.5 text-small font-semibold text-ink-2">
               <ThemeToggle />
-              <span>Theme</span>
+              <span>{t('nav.theme')}</span>
             </div>
           </div>
         </div>
@@ -212,7 +219,7 @@ export default function AppShell() {
           {searchOpen ? (
             <>
               <SearchForm autoFocus onDone={() => setSearchOpen(false)} className="flex-1" />
-              <button type="button" onClick={() => setSearchOpen(false)} aria-label="Close search" className="flex h-10 w-10 items-center justify-center rounded-control text-ink-1 hover:bg-black/[0.04]">
+              <button type="button" onClick={() => setSearchOpen(false)} aria-label={t('nav.closeSearch')} className="flex h-10 w-10 items-center justify-center rounded-control text-ink-1 hover:bg-black/[0.04]">
                 <X size={20} aria-hidden="true" />
               </button>
             </>
@@ -222,9 +229,10 @@ export default function AppShell() {
                 <Logo size={28} />
               </Link>
               <div className="flex items-center">
-                <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search concepts" className="flex h-10 w-10 items-center justify-center rounded-control text-ink-1 hover:bg-black/[0.04]">
+                <button type="button" onClick={() => setSearchOpen(true)} aria-label={t('nav.search')} className="flex h-10 w-10 items-center justify-center rounded-control text-ink-1 hover:bg-black/[0.04]">
                   <Search size={20} aria-hidden="true" />
                 </button>
+                <LanguageSwitcher />
                 <ThemeToggle />
                 <TutorButton compact />
                 <AccountMenu compact />
@@ -247,7 +255,7 @@ export default function AppShell() {
           so it never covers the controls at the viewport's bottom edge.
           The wrapper lets taps pass through beside the pill. */}
       <nav
-        aria-label="Main"
+        aria-label={t('nav.main')}
         className={cn(
           'pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 motion-reduce:transition-none lg:hidden',
           tabBarHidden && 'translate-y-[calc(100%+1rem)]',

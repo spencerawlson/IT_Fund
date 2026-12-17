@@ -3,7 +3,8 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Lock, SearchX } from 'lucide-react';
 import { EmptyState } from '@/components/ui-glass';
 import { useCypherVoice, isVoiceAudioUnlocked, hasVoiceGesture, subscribeVoiceUnlock } from '@/api/voice';
-import { splitBriefing } from '@/data/missions';
+import { splitBriefing, getMission, LAB_FOR_MISSION_ROUTE } from '@/data/missions';
+import { useLanguage } from '@/i18n/LanguageContext';
 import { missionsApi } from '@/api/missions';
 import { friendlyErrorMessage } from '@/lib/errors';
 import UpgradePrompt from '@/components/UpgradePrompt';
@@ -59,7 +60,8 @@ const ESTABLISHED_S = 0.8;
  * page anymore — the learner goes straight to the terminal, where the
  * topology is. */
 export default function MissionBriefing() {
-  useDocumentTitle('Mission Briefing · Road to CISSP');
+  const { lang, t } = useLanguage();
+  useDocumentTitle(t('mission.briefingTitle'));
   const { missionId } = useParams();
   const navigate = useNavigate();
   // Sent here by the terminal page because the learner opened a mission's
@@ -92,7 +94,12 @@ export default function MissionBriefing() {
   // (Computed here, before the opening effects below, because the turn
   // split feeds them.) The backend serves them under `briefing`; the
   // frontend copy under `brief`.
-  const briefLines = missionDef?.brief || missionDef?.briefing || missionDef?.lines
+  // Localized SOC script: FR/ES brief lines (pre-rendered voices) when
+  // the mission has them; English API lines otherwise.
+  const localizedBrief = lang !== 'en'
+    ? getMission({ id: missionDef?.lab_id || LAB_FOR_MISSION_ROUTE[missionId] }, lang)?.brief
+    : null;
+  const briefLines = localizedBrief || missionDef?.brief || missionDef?.briefing || missionDef?.lines
     || (missionDef?.description ? [missionDef.description] : []);
   // The briefing, split into spoken turns — one per robot, from the
   // existing text only (see splitBriefing in src/data/missions.js):
@@ -371,16 +378,16 @@ export default function MissionBriefing() {
       <div className="flex min-h-[100dvh] items-center justify-center px-4 text-ink-1">
         <EmptyState
           icon={error.toLowerCase().includes('unauth') ? Lock : SearchX}
-          title={error.toLowerCase().includes('unauth') ? 'Sign in to start missions' : 'Mission unavailable'}
+          title={error.toLowerCase().includes('unauth') ? t('mission.signInStart') : t('mission.unavailable')}
           text={error}
           to="/labs"
-          action="Back to Labs"
+          action={t('mission.backLabs')}
         />
       </div>
     );
   }
   if (!missionDef || !attempt) {
-    return <div className="flex min-h-[100dvh] items-center justify-center text-ink-2">Starting mission…</div>;
+    return <div className="flex min-h-[100dvh] items-center justify-center text-ink-2">{t('mission.starting')}</div>;
   }
   if (!entitled) {
     return (
@@ -404,7 +411,7 @@ export default function MissionBriefing() {
           view showed mostly floor. The lens widens to match (socFovForAspect). */}
       <div className="flex h-full w-full items-center justify-center">
       <div className="h-full w-full portrait:h-auto portrait:aspect-square">
-      <React.Suspense fallback={<div className="flex h-full items-center justify-center text-ink-2">Loading SOC room…</div>}>
+      <React.Suspense fallback={<div className="flex h-full items-center justify-center text-ink-2">{t('mission.loadingSoc')}</div>}>
         <MissionSocScene
           devices={NO_DEVICES}
           incidentActive={incidentActive}
@@ -420,20 +427,20 @@ export default function MissionBriefing() {
       </div>
       {openingActive && (
         <button type="button" onClick={skipOpening} className="absolute right-4 top-4 z-30 rounded-control border border-black/10 bg-white/85 px-2.5 py-1 text-caption font-semibold text-ink-1">
-          Skip intro
+          {t('mission.skipIntro')}
         </button>
       )}
       {openingPhase === 'briefing' && (!briefingStarted || cypherVoice.needsGesture) && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/70">
           <button type="button" onClick={hearBriefing} className="rounded-control bg-white px-5 py-3 font-semibold text-black">
-            Tap to hear the briefing
+            {t('mission.tapHear')}
           </button>
         </div>
       )}
       {connectStep && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/70">
           <p className="px-4 text-center text-title font-semibold text-white" aria-live="polite">
-            {connectStep === 'connecting' ? 'Connecting to the mission portal…' : 'Connection established'}
+            {connectStep === 'connecting' ? t('mission.connecting') : t('mission.connected')}
           </p>
         </div>
       )}

@@ -1,3 +1,5 @@
+import { MISSIONS_I18N, GENERIC_CLOSING_EXPLAIN_I18N, CLOSING_I18N, OBJECTIVE_NUMBERS, OBJECTIVES_INTRO } from './missionsI18n';
+
 // Mission framing for game mode (see docs/GAME_LAB_DESIGN.md, Phase 2).
 //
 // This is pure PRESENTATION over the real lab. A mission does not change what
@@ -113,8 +115,8 @@ export const MISSIONS = {
  * Returns [{ speaker: 'cypher' | 'sentinel' | 'patch', text }] in order.
  * Every turn's text is one of the original lines, verbatim.
  */
-const PATCH_LINE_RE = /least privilege|block the intruder|correct the configuration/i;
-const SENTINEL_LINE_RE = /topology|network segment|unauthorized path|firewall polic/i;
+const PATCH_LINE_RE = /least privilege|block the intruder|correct the configuration|moindre privilège|bloquez l'intrus|corrigez la configuration|privilegio mínimo|bloquea al intruso|corrige la configuración/i;
+const SENTINEL_LINE_RE = /topology|network segment|unauthorized path|firewall polic|topologie|segment de réseau|chemin non autorisé|politiques du pare-feu|topología|segmento de red|ruta no autorizada|políticas del firewall/i;
 
 export function splitBriefing(brief) {
   const lines = Array.isArray(brief) ? brief.filter(Boolean) : [];
@@ -175,18 +177,22 @@ function fallbackCallsign(lab) {
  * The mission for a lab: the explicit one if defined, else one generated from
  * the lab's own title/description/objectives. Always returns a usable mission.
  */
-export function getMission(lab) {
+export function getMission(lab, lang = 'en') {
   if (!lab) return null;
   const explicit = MISSIONS[lab.id];
-  if (explicit) return explicit;
+  if (explicit) {
+    const loc = MISSIONS_I18N[lab.id]?.[lang];
+    return loc ? { ...explicit, ...loc } : explicit;
+  }
   return {
     callsign: fallbackCallsign(lab),
     brief: [lab.description || `Complete every objective in ${lab.title}.`],
     summary: summaryWithObjectives(
       lab.description || `Here's the mission in short: complete every objective in ${lab.title}, then file your report.`,
       lab.objectives,
+      lang,
     ),
-    closingExplain: GENERIC_CLOSING_EXPLAIN,
+    closingExplain: GENERIC_CLOSING_EXPLAIN_I18N[lang] || GENERIC_CLOSING_EXPLAIN,
     beats: {},
     intelKeys: ['flags'],
   };
@@ -194,12 +200,12 @@ export function getMission(lab) {
 
 /** Spoken summary + objectives read in order (Spencer, 2026-12-17:
  *  no objectives block on the page — Cypher reads them). */
-export function summaryWithObjectives(summary, objectives = []) {
+export function summaryWithObjectives(summary, objectives = [], lang = 'en') {
   const labels = (objectives || []).map((o) => o?.label).filter(Boolean);
   if (!labels.length) return summary;
-  const nums = ['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
+  const nums = OBJECTIVE_NUMBERS[lang] || OBJECTIVE_NUMBERS.en;
   const list = labels.map((l, i) => `${nums[i] || i + 1}: ${l.charAt(0).toLowerCase()}${l.slice(1)}.`).join(' ');
-  return `${summary} Your objectives, in order. ${list}`;
+  return `${summary} ${OBJECTIVES_INTRO[lang] || OBJECTIVES_INTRO.en} ${list}`;
 }
 
 /** The story beat for an objective, falling back to its plain label. */
@@ -243,8 +249,18 @@ export function intelFrom(mission, findings) {
  * (it is on the end card), so they are generated once and replayed from the
  * voice cache for every learner.
  */
-export function closingTurns(missionTitle, nextTitle, explainText = GENERIC_CLOSING_EXPLAIN) {
+export function closingTurns(missionTitle, nextTitle, explainText = GENERIC_CLOSING_EXPLAIN, lang = 'en') {
   const name = missionTitle || 'this mission';
+  const loc = CLOSING_I18N[lang];
+  if (loc) {
+    return [
+      { speaker: 'cypher', text: loc.complete.replace('{name}', name) },
+      { speaker: 'cypher', explain: true, text: explainText || GENERIC_CLOSING_EXPLAIN_I18N[lang] },
+      { speaker: 'sentinel', text: loc.sentinel },
+      { speaker: 'patch', text: loc.patch },
+      { speaker: 'cypher', text: nextTitle ? loc.congratsNext.replace('{next}', nextTitle) : loc.congratsMore },
+    ];
+  }
   return [
     { speaker: 'cypher', text: `Mission complete! Great work on ${name}. Let me walk you through what you did.` },
     { speaker: 'cypher', explain: true, text: explainText || GENERIC_CLOSING_EXPLAIN },
@@ -258,3 +274,10 @@ export function closingTurns(missionTitle, nextTitle, explainText = GENERIC_CLOS
     },
   ];
 }
+
+/** Lab id behind a mission route, for localized scripts in the SOC room. */
+export const LAB_FOR_MISSION_ROUTE = {
+  'op-broken-shield': 'net-acl-001',
+  'op-packet-flood': 'tools-wireshark-001',
+  'op-glasshouse': 'sec-pentest-web-001',
+};

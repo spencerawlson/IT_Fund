@@ -6,6 +6,7 @@ import LabTerminal from '@/components/labs/LabTerminal';
 import { MissionBrief, MissionDossier } from '@/components/labs/Mission';
 import TopologyBuilder from '@/components/labs/TopologyBuilder';
 import { getMission, hasMission, MISSION_ONLY_LABS } from '@/data/missions';
+import { useLanguage } from '@/i18n/LanguageContext';
 import { labsApi } from '@/api/labs';
 import { recordLabCompletion } from '@/lib/labProgress';
 import { recordVerifiedLabCompletion } from '@/lib/academy';
@@ -105,6 +106,7 @@ function NetworkWorkbench({ draft, setDraft }) {
 /** Full-screen lab workspace: instructions and objectives, a workbench (simulated shell for
  * cyber labs, config recorder for networking), and live validation. */
 export default function LabWorkspace() {
+  const { lang } = useLanguage();
   useDocumentTitle('Interactive Lab · Road to CISSP');
   const { labId } = useParams();
   const navigate = useNavigate();
@@ -433,7 +435,7 @@ export default function LabWorkspace() {
   const prompt = lab.terminal?.prompt || 'student@lab:~$ ';
   // In mission mode the banner is a short boot log; otherwise the lab's own banner.
   const target0 = lab.targets?.[0]?.hostname || 'target.lab';
-  const mission = getMission(lab);
+  const mission = getMission(lab, lang);
   const banner = gameMode
     ? ['[ MISSION CONSOLE v1 ]', 'establishing uplink ............ OK',
        `routing to ${target0} ............ ONLINE`,
