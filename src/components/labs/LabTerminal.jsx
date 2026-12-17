@@ -100,7 +100,21 @@ const LabTerminal = forwardRef(function LabTerminal(
   };
 
   const onKeyDown = (e) => {
-    if (e.key === 'ArrowUp') {
+    if (e.key === ' ' || e.code === 'Space') {
+      // Insert the space ourselves and stop it travelling: page-level Space
+      // handlers (flashcard flip, button activation, scroll) were swallowing
+      // it, so multi-word commands lost their spaces live (2026-12-17).
+      e.preventDefault();
+      e.stopPropagation();
+      const el = e.currentTarget;
+      const start = el.selectionStart ?? input.length;
+      const end = el.selectionEnd ?? input.length;
+      const next = `${input.slice(0, start)} ${input.slice(end)}`;
+      setInput(next);
+      requestAnimationFrame(() => {
+        try { el.setSelectionRange(start + 1, start + 1); } catch { /* input unmounted */ }
+      });
+    } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       if (!history.length) return;
       const idx = histIdx === -1 ? history.length - 1 : Math.max(0, histIdx - 1);
