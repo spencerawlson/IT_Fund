@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef } from 'react';
 import { Check, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { beatFor, intelFrom } from '@/data/missions';
 import CypherFace from '@/components/academy/tutor/CypherFace';
-import { hasVoiceGesture, useCypherVoice } from '@/api/voice';
+import { hasVoiceGesture, subscribeVoiceUnlock, useCypherVoice } from '@/api/voice';
 
 // Phase 2 of the game layer (docs/GAME_LAB_DESIGN.md): story framing over the
 // real lab. MissionBrief types out the briefing; MissionDossier is the
@@ -41,7 +41,7 @@ export function MissionBrief({ mission, voice, voiceRef }) {
       if (el.paused) el.play()?.catch?.(() => {});
     } catch { /* music is garnish; never break the mission */ }
   }, [v.muted, v.playing, v.paused]);
-  const play = useCallback(() => { startMusic(); if (summary) v.play(summary, 'cypher', 'briefing'); }, [summary, v, startMusic]);
+  const play = useCallback(() => { if (summary) v.play(summary, 'cypher', 'briefing'); startMusic(); }, [summary, v, startMusic]);
   useEffect(() => { // duck / mute live
     const el = musicRef.current; if (!el) return;
     el.muted = !!v.muted;
@@ -55,9 +55,16 @@ export function MissionBrief({ mission, voice, voiceRef }) {
   }, []);
 
   useEffect(() => {
-    if (autoRef.current || !summary) return;
-    autoRef.current = true;
-    if (hasVoiceGesture()) play();
+    if (!summary) return undefined;
+    const tryAuto = () => {
+      if (autoRef.current || !hasVoiceGesture()) return;
+      autoRef.current = true;
+      play();
+    };
+    tryAuto();
+    // Direct load / refresh: no gesture yet, so autoplay would be
+    // refused. The first tap anywhere unlocks audio — start then.
+    return subscribeVoiceUnlock(tryAuto);
   }, [summary, play]);
 
   if (!mission) return null;
@@ -66,14 +73,32 @@ export function MissionBrief({ mission, voice, voiceRef }) {
   return (
     <div className="rounded-card border border-black/10 bg-white p-4" data-cypher-summary="true">
       <div className="flex flex-col items-center gap-3">
-        <CypherFace emotion="happy" talking={talking} levelRef={voiceRef || ownRef} className="h-28 w-28 sm:h-32 sm:w-32" />
+        <button
+          type="button"
+          aria-label={talking ? 'Pause Cypher' : 'Hear Cypher sum up the mission'}
+          onClick={() => {
+            // Tapping the head plays the summary synchronously inside
+            // the gesture — the one path iOS always allows, primed or
+            // not. A tap that asks to hear him also unmutes a persisted
+            // mute. Tapping while he talks pauses.
+            if (talking) { v.pause(); return; }
+            if (v.paused) { v.resume(); return; }
+            if (v.muted) v.setMuted(false);
+            v.unlock?.();
+            play();
+          }}
+          disabled={!summary}
+          className="rounded-full disabled:opacity-50"
+        >
+          <CypherFace emotion="happy" talking={talking} levelRef={voiceRef || ownRef} className="h-28 w-28 sm:h-32 sm:w-32" />
+        </button>
         <div className="flex items-center gap-2">
           {v.paused ? (
             <button type="button" aria-label="Resume Cypher" onClick={() => v.resume()} className={`${btn} bg-ink-1 text-white border-transparent`}><Play size={18} /></button>
           ) : talking || v.loading ? (
             <button type="button" aria-label="Pause Cypher" onClick={() => v.pause()} className={`${btn} bg-ink-1 text-white border-transparent`}><Pause size={18} /></button>
           ) : (
-            <button type="button" aria-label="Hear Cypher sum up the mission" onClick={() => { v.unlock?.(); play(); }} disabled={!summary} className={`${btn} bg-ink-1 text-white border-transparent disabled:opacity-50`}><Play size={18} /></button>
+            <button type="button" aria-label="Hear Cypher sum up the mission" onClick={() => { if (v.muted) v.setMuted(false); v.unlock?.(); play(); }} disabled={!summary} className={`${btn} bg-ink-1 text-white border-transparent disabled:opacity-50`}><Play size={18} /></button>
           )}
           <button type="button" aria-label="Replay Cypher" onClick={() => { v.unlock?.(); v.stop(); play(); }} disabled={!summary} className={`${btn} disabled:opacity-50`}><RotateCcw size={18} /></button>
           <button type="button" aria-label={v.muted ? 'Unmute Cypher' : 'Mute Cypher'} aria-pressed={v.muted} onClick={() => v.setMuted(!v.muted)} className={btn}>{v.muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>

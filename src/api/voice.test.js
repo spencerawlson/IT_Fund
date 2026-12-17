@@ -816,6 +816,7 @@ describe('useCypherVoice loading', () => {
       this.playCalls += 1;
       if (this.rejectWith) return Promise.reject(this.rejectWith);
       this.paused = false;
+      this.onplaying?.();
       return Promise.resolve();
     }
     pause() { this.paused = true; }
@@ -940,6 +941,25 @@ describe('useCypherVoice loading', () => {
       expect(latest.playing).toBe(false);
       expect(el.onended).toBeNull();
     } finally { delete globalThis.Audio; }
+  });
+
+  it('playing state only on actual playing event; never-starting element holds for tap', async () => {
+    FakeAudioElement.instances = [];
+    globalThis.Audio = FakeAudioElement;
+    vi.useFakeTimers();
+    try {
+      mount();
+      const el = getSharedBriefingAudioElement();
+      // iOS leaves element paused despite resolved play() promise.
+      el.play = function () { this.playCalls += 1; return Promise.resolve(); };
+      await TestRenderer.act(async () => { await latest.play(BRIEFING_LINE, 'cypher', 'briefing'); });
+      expect(latest.playing).toBe(false); // no pause-icon-over-silence
+      expect(latest.loading).toBe(true);
+      await TestRenderer.act(async () => { vi.advanceTimersByTime(4000); });
+      expect(latest.playing).toBe(false);
+      expect(latest.loading).toBe(false);
+      expect(latest.needsGesture).toBe(true);
+    } finally { vi.useRealTimers(); delete globalThis.Audio; }
   });
 
   it('reports no total when there is no audio — the player shows elapsed only, never a fake total', async () => {

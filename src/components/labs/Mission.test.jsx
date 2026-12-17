@@ -23,6 +23,7 @@ describe('MissionBrief — just Cypher head, spoken summary', () => {
   it('every curated mission has a summary with pre-rendered Cypher audio', () => {
     for (const m of Object.values(MISSIONS)) {
       expect(m.summary).toContain('mission in short');
+      expect(m.summary).toContain('Your objectives, in order. One:');
       expect(briefingAudioUrl('cypher', m.summary)).toMatch(/^\/audio\/briefing\/cypher-[0-9a-f]{16}\.mp3$/);
     }
   });
