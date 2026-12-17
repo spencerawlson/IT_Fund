@@ -3,7 +3,7 @@ import { FlaskConical, Timer, Trophy, RotateCcw, Play } from 'lucide-react';
 import { Button, Card } from '@/components/ui-glass';
 import { labsApi } from '@/api/labs';
 import { missionsApi } from '@/api/missions';
-import { MISSIONS, MISSION_ONLY_LABS, labForMission } from '@/data/missions';
+import { MISSIONS, MISSION_ONLY_LABS, labForMission, localizedCallsign } from '@/data/missions';
 import { getLabProgress, aggregateServerHistory, mergeProgress, formatDuration } from '@/lib/labProgress';
 import { useAuth } from '@/lib/AuthContext';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
@@ -13,10 +13,11 @@ import { unlockVoiceAudio } from '@/api/voice';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 /** Callsign for a mission id, via the mission -> lab map (missions.js). */
-function missionCallsign(missionId) {
+function missionCallsign(missionId, lang) {
   const mission = MISSIONS[labForMission(missionId)];
-  if (mission) return mission.callsign;
-  return missionId.replace(/[-_]+/g, ' ').toUpperCase();
+  if (mission) return localizedCallsign(mission.callsign, lang);
+  return localizedCallsign(missionId, lang)
+    || missionId.replace(/[-_]+/g, ' ').toUpperCase();
 }
 
 function missionDate(attempt, locale) {
@@ -190,7 +191,7 @@ export default function LabProgress() {
                   {missions.map((attempt) => (
                     <Card key={attempt.id ?? `${attempt.mission_id}-${attempt.started_at}`} level={2} className="flex flex-wrap items-center gap-3">
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-body font-semibold text-ink-1">{missionCallsign(attempt.mission_id)}</p>
+                        <p className="truncate text-body font-semibold text-ink-1">{missionCallsign(attempt.mission_id, lang)}</p>
                         <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-ink-2">
                           <span>{tOr(`lab.status.${String(attempt.status || '').toLowerCase().replace(/[-_ ]+(.)/g, (_, c) => c.toUpperCase())}`, attempt.status)}</span>
                           {attempt.score !== undefined && attempt.score !== null && <span>{t('common.score', { score: attempt.score })}</span>}

@@ -1,4 +1,4 @@
-import { MISSIONS_I18N, GENERIC_CLOSING_EXPLAIN_I18N, CLOSING_I18N, OBJECTIVE_NUMBERS, OBJECTIVES_INTRO } from './missionsI18n';
+import { MISSIONS_I18N, MISSION_TITLES, GENERIC_CLOSING_EXPLAIN_I18N, CLOSING_I18N, OBJECTIVE_NUMBERS, OBJECTIVES_INTRO } from './missionsI18n';
 
 // Mission framing for game mode (see docs/GAME_LAB_DESIGN.md, Phase 2).
 //
@@ -18,6 +18,7 @@ export const GENERIC_CLOSING_EXPLAIN = "In this incident, you worked the problem
 /** Explicit, hand-written missions keyed by lab id. */
 export const MISSIONS = {
   'sec-pentest-web-001': {
+    title: 'Operation Glasshouse',
     callsign: 'OPERATION GLASSHOUSE',
     closingExplain: "In this incident, you broke into the ACME intranet the way a real attacker would. You started with recon, then bypassed the login with SQL injection and used a UNION attack to extract the secrets table. You proved reflected cross-site scripting, used IDOR to read the admin account, and landed command execution. Each step chained a small weakness into deeper access, which is why input validation, parameterized queries, and checking authorization on every request matter. You finished by writing the findings report, so the team can fix every hole you found.",
     summary: "Here's the mission in short: break into the ACME intranet at target dot lab, prove how deep you can get, and bring back the intel. Your objectives, in order. One: recon the target's web service. Two: bypass login with SQL injection. Three: extract the secrets table with UNION SQL injection. Four: prove reflected cross-site scripting. Five: exploit IDOR to read the admin account. Six: land command execution. Seven: write the findings report.",
@@ -40,6 +41,7 @@ export const MISSIONS = {
     intelKeys: ['flags'],
   },
   'net-acl-001': {
+    title: 'Operation Broken Shield',
     callsign: 'OPERATION BROKEN SHIELD',
     closingExplain: "In this incident, an unauthorized access path allowed a guest host into the network. You implemented an Access Control List, an ACL, to deny traffic from the guest host while permitting all other necessary traffic. Next, you applied this ACL to the appropriate path in the network, ensuring that the guest was effectively blocked from accessing resources. You confirmed that trusted hosts could still communicate freely, and you reviewed the network topology and firewall policies to understand how the opening happened. Then you documented the incident and filed your report. That is least privilege in practice: block only what must be blocked, and keep legitimate work flowing.",
     summary: "Here's the mission in short: unauthorized traffic is crossing between two network segments at Orion Technologies, and sensitive resources may be exposed. Your objectives, in order. One: deny the guest host in an ACL. Two: permit all other traffic. Three: apply the ACL to the path. Four: confirm the guest is blocked. Five: confirm trusted hosts still pass. Six: examine the network topology. Seven: inspect the firewall policies. Eight: document the incident. Nine: submit the mission report.",
@@ -65,6 +67,7 @@ export const MISSIONS = {
     intelKeys: ['flags'],
   },
   'tools-wireshark-001': {
+    title: 'Operation Packet Flood',
     callsign: 'OPERATION PACKET FLOOD',
     closingExplain: "In this incident, the Orion Technologies intranet was barely responding because one host was flooding the link. You opened the capture, identified the protocols, and followed the HTTP login stream to find credentials travelling in cleartext. You spotted data being exfiltrated over DNS, then named the flooding host and the type of flood. Stopping the flood at its source brought the network back, and your write-up and report gave the team the evidence to prevent a repeat. That is troubleshooting in practice: capture first, theorise from evidence, then fix and document.",
     summary: "Here's the mission in short: the Orion Technologies intranet barely responds because the link is saturated, and nobody knows why yet. Your objectives, in order. One: open the capture and list its packets. Two: identify the protocols in the capture. Three: follow the HTTP login TCP stream. Four: find the cleartext credentials. Five: spot the DNS exfiltration. Six: write up your findings. Seven: name the flooding host and the flood type. Eight: document the incident. Nine: submit the mission report.",
@@ -167,6 +170,46 @@ export function labForMission(missionId) {
   return Object.entries(MISSION_ONLY_LABS).find(([, m]) => m === missionId)?.[0];
 }
 
+const TITLE_ALIASES = {
+  'op-glasshouse': 'sec-pentest-web-001',
+  'op-broken-shield': 'net-acl-001',
+  'op-packet-flood': 'tools-wireshark-001',
+};
+// Every known spelling (lab id, route id, EN/FR/ES title, callsign) -> lab id,
+// so a name arriving from the API in any form localizes to the same title.
+const TITLE_LOOKUP = {};
+for (const [labId, titles] of Object.entries(MISSION_TITLES)) {
+  TITLE_LOOKUP[labId] = labId;
+  for (const title of Object.values(titles)) {
+    TITLE_LOOKUP[title.toLowerCase()] = labId;
+    TITLE_LOOKUP[title.toUpperCase()] = labId;
+  }
+}
+for (const [routeId, labId] of Object.entries(TITLE_ALIASES)) TITLE_LOOKUP[routeId] = labId;
+
+const OPERATION_WORD = { en: 'Operation', fr: 'Opération', es: 'Operación' };
+
+/**
+ * A mission's title in `lang` (Spencer, 2026-12-17: titles translate like
+ * everything else; only commands/code stay English). Accepts a lab id,
+ * route id, English title, ALL-CAPS callsign, or an already-localized
+ * title. Unknown names keep their text with only the Operation prefix
+ * localized, so a future mission never renders a bare English "Operation".
+ */
+export function localizedMissionTitle(name, lang = 'en') {
+  if (!name) return name;
+  const labId = TITLE_LOOKUP[name] || TITLE_LOOKUP[String(name).toLowerCase()];
+  if (labId) return MISSION_TITLES[labId][lang] || MISSION_TITLES[labId].en;
+  const word = OPERATION_WORD[lang] || OPERATION_WORD.en;
+  return String(name).replace(/^(OPERATION|Operation|Opération|Operación)\b/, word);
+}
+
+/** The ALL-CAPS callsign form of a mission title, in `lang`. */
+export function localizedCallsign(name, lang = 'en') {
+  const title = localizedMissionTitle(name, lang);
+  return title ? title.toUpperCase() : title;
+}
+
 /** The callsign for a lab with no explicit mission: slug -> SPACED CAPS. */
 function fallbackCallsign(lab) {
   const base = (lab.slug || lab.id || 'operation').replace(/[-_]+/g, ' ').trim();
@@ -182,10 +225,17 @@ export function getMission(lab, lang = 'en') {
   const explicit = MISSIONS[lab.id];
   if (explicit) {
     const loc = MISSIONS_I18N[lab.id]?.[lang];
-    return loc ? { ...explicit, ...loc } : explicit;
+    if (!loc) return explicit;
+    return {
+      ...explicit,
+      ...loc,
+      title: localizedMissionTitle(lab.id, lang),
+      callsign: localizedCallsign(lab.id, lang),
+    };
   }
   return {
-    callsign: fallbackCallsign(lab),
+    title: localizedMissionTitle(fallbackCallsign(lab), lang),
+    callsign: localizedCallsign(fallbackCallsign(lab), lang),
     brief: [lab.description || `Complete every objective in ${lab.title}.`],
     summary: summaryWithObjectives(
       lab.description || `Here's the mission in short: complete every objective in ${lab.title}, then file your report.`,
@@ -261,8 +311,10 @@ function spokenName(name) {
 }
 
 export function closingTurns(missionTitle, nextTitle, explainText = GENERIC_CLOSING_EXPLAIN, lang = 'en') {
-  const name = spokenName(missionTitle) || 'this mission';
-  nextTitle = spokenName(nextTitle);
+  // Speak the localized title (Spencer, 2026-12-17) — the FR/ES closing
+  // lines are pre-rendered with these names in briefingAudio.js.
+  const name = localizedMissionTitle(spokenName(missionTitle), lang) || 'this mission';
+  nextTitle = nextTitle ? localizedMissionTitle(spokenName(nextTitle), lang) : nextTitle;
   const loc = CLOSING_I18N[lang];
   if (loc) {
     return [

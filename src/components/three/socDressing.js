@@ -5,6 +5,7 @@ import {
   SOC_H_PARTITION_Y_M,
 } from '@/components/three/socLayout';
 import { translate } from '@/i18n/locales';
+import { localizedCallsign } from '@/data/missions';
 
 // The concept look (Spencer's render, 2026-11-14) on top of PR #63's
 // rooms: glass walls, nameplate signs, the "R2C DATA CENTER" screen.
@@ -128,7 +129,7 @@ function drawScreen(ctx, w, h, lang = 'en') {
   ctx.fillText(translate(lang, 'soc.dataCenterBrand'), w / 2, h * 0.42);
   ctx.fillStyle = '#94a3b8';
   ctx.font = `600 ${Math.round(48 * s)}px Inter, system-ui, sans-serif`;
-  ctx.fillText(translate(lang, 'soc.operationLive', { operation: 'OPERATION BROKEN SHIELD', live: translate(lang, 'soc.live') }), w / 2, h * 0.68);
+  ctx.fillText(translate(lang, 'soc.operationLive', { operation: localizedCallsign('OPERATION BROKEN SHIELD', lang), live: translate(lang, 'soc.live') }), w / 2, h * 0.68);
 }
 
 function canvasTexture(createCanvas, w, h, draw) {

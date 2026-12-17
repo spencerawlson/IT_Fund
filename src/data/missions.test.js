@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { MISSIONS, MISSION_FOR_LESSON, MISSION_ONLY_LABS, labForMission, getMission, hasMission, beatFor, splitBriefing, closingTurns } from './missions';
+import { MISSIONS, MISSION_FOR_LESSON, MISSION_ONLY_LABS, labForMission, getMission, hasMission, beatFor, splitBriefing, closingTurns, localizedMissionTitle, localizedCallsign } from './missions';
 
 const BROKEN_SHIELD_OBJECTIVES = [
   'topology',
@@ -83,6 +83,24 @@ describe('missions', () => {
 
   it('keeps the existing Glasshouse mission intact', () => {
     expect(getMission({ id: 'sec-pentest-web-001' }).callsign).toBe('OPERATION GLASSHOUSE');
+  });
+
+  it('translates mission titles and callsigns FR/ES (Spencer, 2026-12-17)', () => {
+    expect(localizedMissionTitle('Operation Glasshouse', 'fr')).toBe('Opération Maison de verre');
+    expect(localizedMissionTitle('Operation Broken Shield', 'fr')).toBe('Opération Bouclier brisé');
+    expect(localizedMissionTitle('OPERATION PACKET FLOOD', 'fr')).toBe('Opération Inondation de paquets');
+    expect(localizedMissionTitle('Operation Glasshouse', 'es')).toBe('Operación Casa de cristal');
+    expect(localizedMissionTitle('op-broken-shield', 'es')).toBe('Operación Escudo roto');
+    expect(localizedMissionTitle('tools-wireshark-001', 'es')).toBe('Operación Inundación de paquetes');
+    expect(localizedMissionTitle('Operation Glasshouse', 'en')).toBe('Operation Glasshouse');
+    expect(localizedCallsign('OPERATION BROKEN SHIELD', 'fr')).toBe('OPÉRATION BOUCLIER BRISÉ');
+    expect(getMission({ id: 'net-acl-001' }, 'fr').title).toBe('Opération Bouclier brisé');
+    expect(getMission({ id: 'tools-wireshark-001' }, 'es').callsign).toBe('OPERACIÓN INUNDACIÓN DE PAQUETES');
+    // Spoken closing lines carry the localized name, never the English one.
+    expect(closingTurns('OPERATION BROKEN SHIELD', 'OPERATION PACKET FLOOD', undefined, 'fr')[0].text)
+      .toContain('Opération Bouclier brisé');
+    expect(closingTurns('OPERATION BROKEN SHIELD', 'OPERATION PACKET FLOOD', undefined, 'es').at(-1).text)
+      .toContain('Operación Inundación de paquetes');
   });
 
   it('still falls back to a generated mission for unmapped labs', () => {

@@ -11,7 +11,7 @@ import IncidentReportForm from '@/components/missions/IncidentReportForm';
 import FloodReportForm from '@/components/missions/FloodReportForm';
 import { useCypherVoice, unlockVoiceAudio } from '@/api/voice';
 import { logCypherEvent } from '@/api/analytics';
-import { getMission, hasMission, closingTurns, summaryWithObjectives } from '@/data/missions';
+import { getMission, hasMission, closingTurns, summaryWithObjectives, localizedMissionTitle, localizedCallsign } from '@/data/missions';
 import SocClosing from '@/components/missions/SocClosing';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { buildPingCommands } from '@/components/missions/firewallCommands';
@@ -226,8 +226,9 @@ export default function MissionWorkspace() {
   // is the fallback — and the only fallback, for test stubs).
   const labId = missionDef?.lab_id || session?.lab_id || (isSocMission ? 'net-acl-001' : null);
   const lessonId = missionDef?.lesson_id || (isSocMission ? 'net-security' : null);
-  const callsign = missionDef?.callsign || 'OPERATION BROKEN SHIELD';
-  const title = missionDef?.title || titleCase(callsign);
+  const rawCallsign = missionDef?.callsign || 'OPERATION BROKEN SHIELD';
+  const callsign = localizedCallsign(rawCallsign, lang);
+  const title = localizedMissionTitle(missionDef?.title || titleCase(rawCallsign), lang);
   const debriefLoggedRef = useRef(false);
   // The latest completeMission, for the console's `complete` command (the
   // runner is defined before it).
@@ -564,7 +565,7 @@ export default function MissionWorkspace() {
         const { missions = [] } = await missionsApi.listDefinitions();
         const i = missions.findIndex((m) => m.id === missionId);
         const next = i >= 0 ? missions[i + 1] : null;
-        setNextMission(next ? { id: next.id, title: next.title || titleCase(next.callsign) || next.id } : null);
+        setNextMission(next ? { id: next.id, title: localizedMissionTitle(next.title || titleCase(next.callsign) || next.id, lang) } : null);
       } catch {
         setNextMission(null);
       }
@@ -574,7 +575,7 @@ export default function MissionWorkspace() {
     } finally {
       setBusy(false);
     }
-  }, [attempt, missionId]);
+  }, [attempt, missionId, lang]);
   completeRef.current = completeMission;
 
   const total = objectives.length;
