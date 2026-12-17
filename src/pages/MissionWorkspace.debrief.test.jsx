@@ -97,12 +97,12 @@ const DEBRIEF = {
   objectives: OBJECTIVES,
 };
 
-const EXPLANATION = 'You blocked the guest while keeping trusted traffic flowing — least privilege done right. Next, review ACL ordering.';
+const EXPLANATION = 'You blocked the guest while keeping trusted traffic flowing — least privilege in practice. Next, review ACL ordering.';
 
 const voiceControl = vi.hoisted(() => ({
   playCalls: [], setPlaying: null, setLoading: null,
 }));
-const tutorControl = vi.hoisted(() => ({ explanation: 'You blocked the guest while keeping trusted traffic flowing — least privilege done right. Next, review ACL ordering.' }));
+const tutorControl = vi.hoisted(() => ({ explanation: 'You blocked the guest while keeping trusted traffic flowing — least privilege in practice. Next, review ACL ordering.' }));
 
 vi.mock('@/api/missions', () => ({
   missionsApi: {
@@ -295,7 +295,7 @@ describe('MissionWorkspace — debrief auto-play (perfect score)', () => {
     await advance(2000 + 300 + 2300 + 500);
     expect(voiceControl.playCalls[0]).toContain('Let me walk you through what you did');
     await advance(300 + 2300 + 500);
-    expect(voiceControl.playCalls[1]).toContain('least privilege done right');
+    expect(voiceControl.playCalls[1]).toContain('least privilege in practice');
 
     // Skip to the end card: it names the next mission; Review my results
     // closes the SOC layer and the score card + debrief are underneath.

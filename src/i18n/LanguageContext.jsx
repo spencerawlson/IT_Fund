@@ -57,7 +57,7 @@ export function LanguageSwitcher({ className = '' }) {
           aria-label={label}
           aria-pressed={lang === code}
           onClick={() => setLang(code)}
-          className={`min-h-9 min-w-9 touch-manipulation rounded-full px-2 text-caption font-bold transition-colors ${lang === code ? 'bg-slate-900 text-white' : 'text-ink-2 hover:bg-black/[0.04]'}`}
+          className={`min-h-9 min-w-9 touch-manipulation rounded-full px-2 text-caption font-bold transition-colors ${lang === code ? 'bg-slate-900 text-white' : 'text-ink-2 hover:bg-slate-100'}`}
         >
           {short}
         </button>

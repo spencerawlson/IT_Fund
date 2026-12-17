@@ -133,9 +133,9 @@ describe('dashboard card layouts (2026-11-08, phone screenshot)', () => {
   it('spaced-repetition hero stacks on phones with a full-width button', () => {
     const s = src('src/pages/Academy.jsx');
     expect(s).toContain('flex flex-col gap-4 sm:flex-row sm:items-center');
-    expect(s).toContain('className="w-full justify-center sm:w-auto">Start review');
+    expect(s).toContain('className="w-full justify-center sm:w-auto">{t(\'academy.startReview\')}');
     // Copy untouched by the layout fix.
-    expect(s).toContain('Quick reps now beat relearning later. It only takes a few minutes.');
+    expect(s).toContain("t('academy.dueText')");
   });
 
   it('logo wordmark opts out of the acronym glossary (WebKit blanks gradient text under a highlight)', () => {
@@ -162,8 +162,8 @@ describe('dashboard card layouts (2026-11-08, phone screenshot)', () => {
     // One wrapping row holding both buttons; full-width on phones, side by side from sm up.
     const row = s.match(/<div className="mb-8 flex flex-wrap gap-3">([\s\S]*?)<\/div>/);
     expect(row).not.toBeNull();
-    expect(row[1]).toContain('Open in Visual Lab');
-    expect(row[1]).toContain('Launch Lab');
+    expect(row[1]).toContain("t('lesson.openVisualLab')");
+    expect(row[1]).toContain("t('lesson.launchLab')");
     expect(s.match(/className="w-full justify-center sm:w-auto"/g)?.length).toBe(2);
   });
 
@@ -200,14 +200,14 @@ describe('dashboard card layouts (2026-11-08, phone screenshot)', () => {
   it('landing header shows Sign in on phones and shortens the signup label (2026-11-23)', () => {
     const s = src('src/pages/Landing.jsx');
     expect(s).not.toContain('hidden sm:inline-flex');
-    expect(s).toContain('>Sign up<');
+    expect(s).toContain("t('landing.signUp')");
     expect(s).toContain('sm:hidden');
     expect(s).toContain('hidden sm:inline');
   });
 
   it('mobile top bar shows a labeled Sign in pill for signed-out visitors (2026-11-23)', () => {
     const s = src('src/components/shell/AppShell.jsx');
-    expect(s).toContain('<span>Sign in</span>');
+    expect(s).toContain("<span>{t('nav.signIn')}</span>");
   });
 
   it('the "Up next" hero card is a flat white card with one solid black CTA (AWS-style shell, 2026-12-07)', () => {
