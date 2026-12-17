@@ -5,12 +5,13 @@ import { Button, Card, EmptyState } from '@/components/ui-glass';
 import LabTerminal from '@/components/labs/LabTerminal';
 import { MissionBrief, MissionDossier } from '@/components/labs/Mission';
 import MissionTopology, { MISSION_TOPOLOGY_DEVICES } from '@/components/missions/MissionTopology';
+import MissionStory from '@/components/missions/MissionStory';
 import FirewallConsole from '@/components/missions/FirewallConsole';
 import IncidentReportForm from '@/components/missions/IncidentReportForm';
 import FloodReportForm from '@/components/missions/FloodReportForm';
 import { useCypherVoice, unlockVoiceAudio } from '@/api/voice';
 import { logCypherEvent } from '@/api/analytics';
-import { getMission, hasMission, closingTurns } from '@/data/missions';
+import { getMission, hasMission, closingTurns, summaryWithObjectives } from '@/data/missions';
 import SocClosing from '@/components/missions/SocClosing';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { buildPingCommands } from '@/components/missions/firewallCommands';
@@ -658,7 +659,7 @@ export default function MissionWorkspace() {
   const missionForBrief = {
     callsign,
     brief: briefLines,
-    summary: hasMission(labId) ? getMission({ id: labId }, lang).summary : undefined,
+    summary: hasMission(labId) ? getMission({ id: labId }, lang).summary : summaryWithObjectives(briefLines.join(' '), objectives.map((o) => ({ label: o.label || MISSION_OBJECTIVE_LABELS[o.id] || o.id })), lang),
   };
   const done = attempt.status === 'COMPLETED' || !!debrief;
   const labObjectiveIds = LAB_OBJECTIVE_IDS_BY_LAB[labId] || [];
@@ -738,6 +739,12 @@ export default function MissionWorkspace() {
                 activeDevice={null}
               />
             </div>
+          </Card>
+          )}
+          {!isSocMission && (
+          <Card level={2}>
+            <h2 className="text-heading text-ink-1">Topology — follow the incident</h2>
+            <div className="mt-4"><MissionStory title={title} beats={['Link saturated', 'Find the flooding host', 'Stop it, then report']} /></div>
           </Card>
           )}
           {!isSocMission && (

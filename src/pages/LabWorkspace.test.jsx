@@ -120,7 +120,7 @@ describe('LabWorkspace', () => {
     expect(SRC).toContain('<LabUsageMeter usage={labUsage} compact />');
     const headerClose = SRC.indexOf('</header>');
     const meter = SRC.indexOf('<LabUsageMeter usage={labUsage} compact />');
-    const main = SRC.indexOf('<main className="mx-auto grid');
+    const main = SRC.indexOf('<main className={`mx-auto grid');
     expect(headerClose).toBeGreaterThan(-1);
     expect(meter).toBeGreaterThan(headerClose);
     expect(main).toBeGreaterThan(meter);
