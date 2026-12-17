@@ -217,6 +217,9 @@ function readStored(key, fallback) {
  */
 export function useCypherVoice(voiceRef) {
   const [muted, setMutedState] = React.useState(() => readStored(MUTE_KEY, '0') === '1');
+  // Synchronous mirror: a tap that unmutes and plays in the same
+  // handler must not read the stale muted closure and silent-timer.
+  const mutedRef = React.useRef(muted);
   const [volume, setVolumeState] = React.useState(() => {
     const v = parseFloat(readStored(VOLUME_KEY, '0.9'));
     return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.9;
@@ -362,6 +365,7 @@ export function useCypherVoice(voiceRef) {
       htmlAudioRef.current = null;
       el.onended = null;
       el.onerror = null;
+      el.onplaying = null;
       el.ontimeupdate = null;
       try { el.pause(); } catch { /* ignore */ }
     }
@@ -470,10 +474,11 @@ export function useCypherVoice(voiceRef) {
       const el = htmlAudioRef.current;
       if (!el.paused) return;
       setPaused(false);
-      setPlaying(true);
-      startHtmlAudioTick(el);
+      // Playing state only on the element's actual 'playing' event —
+      // a resume iOS refuses must not show a pause icon over silence.
+      el.onplaying = () => { setPlaying(true); startHtmlAudioTick(el); };
       const p = el.play();
-      if (p?.catch) p.catch(() => { stopHtmlAudioTick(); stopLevelLoop(); setPlaying(false); setPaused(true); });
+      if (p?.then) p.then(() => { if (!el.paused) el.onplaying?.(); }).catch(() => { stopHtmlAudioTick(); stopLevelLoop(); setPlaying(false); setPaused(true); });
       return;
     }
     const pausedAt = pauseRef.current;
@@ -491,6 +496,7 @@ export function useCypherVoice(voiceRef) {
   }, [startLevelLoop, startHtmlAudioTick, stopHtmlAudioTick, stopLevelLoop]);
 
   const setMuted = React.useCallback((next) => {
+    mutedRef.current = next;
     setMutedState(next);
     try { localStorage.setItem(MUTE_KEY, next ? '1' : '0'); } catch { /* ignore */ }
     if (gainNodeRef.current) gainNodeRef.current.gain.value = next ? 0 : volume;
@@ -562,6 +568,7 @@ export function useCypherVoice(voiceRef) {
   // ElevenLabs credits the backend keeps in reserve; everything else is
   // 'lesson' and gets text-only once the balance reaches that reserve.
   const play = React.useCallback(async (text, character = 'cypher', purpose = 'lesson') => {
+    const muted = mutedRef.current;
     stop();
     // This play's generation: stop() (above) bumped the counter, and any
     // later stop() invalidates this play — checked after each await and
@@ -658,7 +665,7 @@ export function useCypherVoice(voiceRef) {
       el.muted = false;
       // iOS ignores element.volume (hardware buttons only);
       // set it anyway for desktop/Android.
-      try { el.volume = volume > 0 ? volume : 0.9; } catch { /* ignore */ }
+      try { el.volume = Math.max(volume, 0.9); } catch { /* ignore */ }
       el.preload = 'auto';
       el.playsInline = true;
       if (el.src !== staticUrl && !el.src?.endsWith(staticUrl)) el.src = staticUrl;
@@ -667,6 +674,7 @@ export function useCypherVoice(voiceRef) {
         if (playIdRef.current !== playId) return;
         htmlAudioRef.current = null;
         el.onerror = null;
+        el.onplaying = null;
         stopHtmlAudioTick();
         stopLevelLoop();
         setProgress({ elapsed: 0, total: 0 });
@@ -677,15 +685,43 @@ export function useCypherVoice(voiceRef) {
         if (playIdRef.current !== playId) return;
         htmlAudioRef.current = null;
         el.onended = null;
+        el.onplaying = null;
         stopHtmlAudioTick();
         stopLevelLoop();
         setPlaying(false);
         holdOrSilent(spoken);
       };
       setLoading(true);
-      setPlaying(true);
       setPaused(false);
-      startHtmlAudioTick(el);
+      // Visible playing state ONLY on the element's actual 'playing'
+      // event. Setting it optimistically before play() settled showed
+      // Spencer a pause icon over silence when iOS never started the
+      // element (2026-12-17, after PR #243). Loading stays true until
+      // then, so briefing phase machines still hold the turn.
+      let watchdog = null;
+      const onPlaying = () => {
+        if (playIdRef.current !== playId) return;
+        if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+        el.muted = false;
+        try { el.volume = Math.max(volume, 0.9); } catch { /* ignore */ }
+        setLoading(false);
+        setPlaying(true);
+        setPaused(false);
+        startHtmlAudioTick(el);
+      };
+      el.onplaying = onPlaying;
+      // If the element never actually starts (play() promise resolves
+      // but iOS leaves it paused — interruption, unprimed autoplay),
+      // hold for a tap instead of pretending to talk.
+      watchdog = setTimeout(() => {
+        if (playIdRef.current !== playId) return;
+        if (!el.paused || el.ended) return;
+        stopHtmlAudioTick();
+        stopLevelLoop();
+        setPlaying(false);
+        htmlAudioRef.current = null;
+        holdForGesture();
+      }, 4000);
       try {
         const played = el.play();
         if (played?.then) {
@@ -694,10 +730,14 @@ export function useCypherVoice(voiceRef) {
             // Re-assert audibility: a late priming callback must
             // never leave the real line muted/paused.
             el.muted = false;
-            try { el.volume = volume > 0 ? volume : 0.9; } catch { /* ignore */ }
-            if (el.paused && !el.ended) { try { el.play()?.catch?.(() => {}); } catch { /* ignore */ } }
-            setLoading(false);
+            try { el.volume = Math.max(volume, 0.9); } catch { /* ignore */ }
+            if (el.paused && !el.ended) {
+              try { el.play()?.then?.(() => { if (!el.paused) onPlaying(); })?.catch?.(() => {}); } catch { /* watchdog holds */ }
+            } else if (!el.ended) {
+              onPlaying();
+            }
           }).catch((err) => {
+            if (watchdog) { clearTimeout(watchdog); watchdog = null; }
             if (playIdRef.current !== playId) return;
             stopHtmlAudioTick();
             stopLevelLoop();

@@ -11,7 +11,7 @@
 export const MISSIONS = {
   'sec-pentest-web-001': {
     callsign: 'OPERATION GLASSHOUSE',
-    summary: "Here's the mission in short: break into the ACME intranet at target dot lab, prove how deep you can get, and bring back the intel. Start with recon, then make the app betray itself. Everything you run is real, so finish with a report.",
+    summary: "Here's the mission in short: break into the ACME intranet at target dot lab, prove how deep you can get, and bring back the intel. Your objectives, in order. One: recon the target's web service. Two: bypass login with SQL injection. Three: extract the secrets table with UNION SQL injection. Four: prove reflected cross-site scripting. Five: exploit IDOR to read the admin account. Six: land command execution. Seven: write the findings report.",
     brief: [
       'Target: the ACME intranet at target.lab — an internet-facing app with a soft centre.',
       'Your job: get in, prove how deep it goes, and bring back the intel. Recon first,',
@@ -32,7 +32,7 @@ export const MISSIONS = {
   },
   'net-acl-001': {
     callsign: 'OPERATION BROKEN SHIELD',
-    summary: "Here's the mission in short: unauthorized traffic is crossing between two network segments at Orion Technologies, and sensitive resources may be exposed. Find the unauthorized path in the topology and firewall rules, block the intruder with least privilege while keeping legitimate traffic flowing, then document the incident and file your report. Use the Mission Console to check your objectives and progress, and ask for a hint if you get stuck.",
+    summary: "Here's the mission in short: unauthorized traffic is crossing between two network segments at Orion Technologies, and sensitive resources may be exposed. Your objectives, in order. One: deny the guest host in an ACL. Two: permit all other traffic. Three: apply the ACL to the path. Four: confirm the guest is blocked. Five: confirm trusted hosts still pass. Six: examine the network topology. Seven: inspect the firewall policies. Eight: document the incident. Nine: submit the mission report.",
     brief: [
       'Orion Technologies — unauthorized traffic detected between two network segments. Sensitive resources may be exposed.',
       'Investigate the topology, inspect the firewall policies, and find the unauthorized path.',
@@ -56,7 +56,7 @@ export const MISSIONS = {
   },
   'tools-wireshark-001': {
     callsign: 'OPERATION PACKET FLOOD',
-    summary: "Here's the mission in short: the Orion Technologies intranet barely responds because the link is saturated, and nobody knows why yet. Capture the traffic, find which host is flooding the segment and what kind of flood it is, then stop it at its source while keeping legitimate traffic flowing. Document the incident, file your report, and use the Mission Console to check your objectives and progress.",
+    summary: "Here's the mission in short: the Orion Technologies intranet barely responds because the link is saturated, and nobody knows why yet. Your objectives, in order. One: open the capture and list its packets. Two: identify the protocols in the capture. Three: follow the HTTP login TCP stream. Four: find the cleartext credentials. Five: spot the DNS exfiltration. Six: write up your findings. Seven: name the flooding host and the flood type. Eight: document the incident. Nine: submit the mission report.",
     // Must match backend/labs/missions.py (PACKET_FLOOD) line for line —
     // the splitBriefing test asserts the split on both wordings.
     brief: [
@@ -173,10 +173,23 @@ export function getMission(lab) {
   return {
     callsign: fallbackCallsign(lab),
     brief: [lab.description || `Complete every objective in ${lab.title}.`],
-    summary: lab.description || `Here's the mission in short: complete every objective in ${lab.title}, then file your report.`,
+    summary: summaryWithObjectives(
+      lab.description || `Here's the mission in short: complete every objective in ${lab.title}, then file your report.`,
+      lab.objectives,
+    ),
     beats: {},
     intelKeys: ['flags'],
   };
+}
+
+/** Spoken summary + objectives read in order (Spencer, 2026-12-17:
+ *  no objectives block on the page — Cypher reads them). */
+export function summaryWithObjectives(summary, objectives = []) {
+  const labels = (objectives || []).map((o) => o?.label).filter(Boolean);
+  if (!labels.length) return summary;
+  const nums = ['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];
+  const list = labels.map((l, i) => `${nums[i] || i + 1}: ${l.charAt(0).toLowerCase()}${l.slice(1)}.`).join(' ');
+  return `${summary} Your objectives, in order. ${list}`;
 }
 
 /** The story beat for an objective, falling back to its plain label. */

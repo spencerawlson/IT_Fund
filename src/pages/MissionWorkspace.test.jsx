@@ -190,20 +190,18 @@ describe('MissionWorkspace', () => {
     expect(src).not.toContain('SOC Room');
   });
 
-  it('desktop is three columns: story/topology left, terminal centre, objectives + Cypher right (approved redesign)', () => {
+  it('desktop is three columns: story/topology left, terminal centre, tools right; no objectives block (Cypher reads them)', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).toContain('lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_minmax(0,4fr)]');
     expect(src).toContain('lg:col-start-1 lg:row-start-1');
     expect(src).toContain('lg:col-start-2 lg:row-start-1');
-    expect(src).toContain('lg:col-start-3 lg:row-start-1');
-    expect(src).toContain('<MissionObjectives');
-    // Mobile DOM order: story topology, then terminal, then objectives.
+    expect(src).not.toContain('<MissionObjectives');
+    expect(src).not.toContain('aria-label="Mission objectives"');
+    // Mobile DOM order: story topology, then terminal.
     const story = src.indexOf('aria-label="Mission story"');
     const terminal = src.indexOf('aria-label="Mission console"');
-    const objectives = src.indexOf('aria-label="Mission objectives"');
     expect(story).toBeGreaterThan(0);
     expect(terminal).toBeGreaterThan(story);
-    expect(objectives).toBeGreaterThan(terminal);
   });
 
   it('generalizes beyond Broken Shield: only the SOC mission gets the topology + firewall', () => {
@@ -264,10 +262,10 @@ describe('MissionWorkspace', () => {
     expect(src).toContain("if (c === 'complete' || c === 'completed')");
   });
 
-  it('shows the objectives checklist with vector Cypher after the terminal (approved redesign)', () => {
+  it('no objectives block: Cypher summary (with objectives) reaches MissionBrief', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
-    expect(src).toContain('<MissionObjectives');
-    expect(src).toContain('objectives={objectives}');
+    expect(src).not.toContain('<MissionObjectives');
+    expect(src).toContain('summary: hasMission(labId) ? getMission({ id: labId }).summary : undefined');
     // The terminal listing still works and matches the panel.
     expect(src).toContain('run `objectives` to see where you stand');
     // Vector Cypher is the only character on the page: no other robot
@@ -303,7 +301,7 @@ describe('MissionWorkspace', () => {
   it('shows the mission XP from the definition before completion', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).toContain('missionDef.xp');
-    expect(src).toContain('xp={typeof missionDef.xp');
+    expect(src).toContain('{missionDef.xp} XP');
   });
 
   it('autosaves the incident-report draft server-side and restores it on resume (defect: draft lost on reload)', () => {

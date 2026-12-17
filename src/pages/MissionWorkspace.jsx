@@ -8,11 +8,10 @@ import MissionTopology, { MISSION_TOPOLOGY_DEVICES } from '@/components/missions
 import FirewallConsole from '@/components/missions/FirewallConsole';
 import IncidentReportForm from '@/components/missions/IncidentReportForm';
 import FloodReportForm from '@/components/missions/FloodReportForm';
-import MissionObjectives from '@/components/missions/MissionObjectives';
 import { useTutor, useTutorEnabled } from '@/components/academy/tutor/TutorAssist';
 import { useCypherVoice, unlockVoiceAudio } from '@/api/voice';
 import { logCypherEvent } from '@/api/analytics';
-import { getMission, closingTurns } from '@/data/missions';
+import { getMission, hasMission, closingTurns } from '@/data/missions';
 import SocClosing from '@/components/missions/SocClosing';
 import { buildPingCommands } from '@/components/missions/firewallCommands';
 import { missionsApi } from '@/api/missions';
@@ -675,7 +674,16 @@ export default function MissionWorkspace() {
     );
   }
 
-  const missionForBrief = { callsign, brief: briefLines };
+  // Cypher sums up the mission and reads the objectives in order —
+  // there is no objectives block on the page (Spencer, 2026-12-17).
+  // The curated summary (with objectives) is pre-rendered audio; it
+  // must reach MissionBrief or it falls back to the joined brief
+  // lines, which have no static audio and play silent.
+  const missionForBrief = {
+    callsign,
+    brief: briefLines,
+    summary: hasMission(labId) ? getMission({ id: labId }).summary : undefined,
+  };
   const done = attempt.status === 'COMPLETED' || !!debrief;
   const labObjectiveIds = LAB_OBJECTIVE_IDS_BY_LAB[labId] || [];
   const labObjectives = objectives.filter((o) => labObjectiveIds.includes(o.id));
@@ -716,6 +724,9 @@ export default function MissionWorkspace() {
         <div className="glass-1 nav-solid mx-auto flex max-w-6xl flex-wrap items-center gap-2 rounded-card px-3 py-2 sm:px-4 lg:max-w-[110rem]">
           <ShieldCheck size={18} className="shrink-0 text-ink-2" aria-hidden="true" />
           <span className="min-w-0 flex-1 truncate text-body font-semibold">{callsign} — {title}</span>
+          {typeof missionDef.xp === 'number' && (
+            <span className="shrink-0 text-caption font-semibold text-ink-2">{missionDef.xp} XP</span>
+          )}
           <Button size="sm" variant="secondary" icon={Play} to={`/missions/${missionId}?replay=1`} onClick={() => unlockVoiceAudio()}>Replay briefing</Button>
           <Button size="sm" variant="ghost" icon={RotateCcw} onClick={reset} disabled={busy}>Reset</Button>
           <Button size="sm" variant="secondary" to={lessonId ? `/academy/lessons/${lessonId}` : '/labs'}>Lesson</Button>
@@ -809,21 +820,7 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
           </Card>
         </section>
 
-        {/* 3 — Objectives + vector Cypher (right rail on desktop). */}
-        <section className="min-w-0 lg:col-start-3 lg:row-start-1" aria-label="Mission objectives">
-          <Card level={2}>
-            <h2 className="text-heading text-ink-1">Objectives</h2>
-            <div className="mt-3">
-              <MissionObjectives
-                objectives={objectives}
-                labels={MISSION_OBJECTIVE_LABELS}
-                xp={typeof missionDef.xp === 'number' ? missionDef.xp : null}
-              />
-            </div>
-          </Card>
-        </section>
-
-        {/* 4 — Hands-on tools under the terminal: the ACL visual +
+        {/* 3 — Hands-on tools under the terminal: the ACL visual +
             firewall console (SOC), or packet analysis attestation. */}
         <section className="min-w-0 lg:col-start-2 lg:row-start-2" aria-label="Mission tools">
           {isSocMission && (
