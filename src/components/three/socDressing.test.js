@@ -4,6 +4,8 @@ import {
   buildSocDressing,
   makeSign,
   makeScreen,
+  SOC_PROPS,
+  buildSocProps,
 } from './socDressing';
 import { CYPHER_SEAT_M, ROOM_SCALE, SOC_H_PARTITION_Y_M, SOC_V_PARTITION_X_M } from './socLayout';
 
@@ -117,11 +119,12 @@ describe('SOC_DRESSING', () => {
 });
 
 describe('buildSocDressing', () => {
-  it('builds nothing without a canvas — the glass and the R2C display are part of the room now', () => {
+  it('builds only the props without a canvas — signs need one, tools/servers do not', () => {
     const group = buildSocDressing();
     expect(group).toBeTruthy();
     expect(group.name).toBe('soc-dressing');
-    expect(group.children).toHaveLength(0);
+    expect(group.children).toHaveLength(1);
+    expect(named(group, 'soc-props')).toHaveLength(1);
     expect(named(group, 'soc-glass-pane')).toHaveLength(0);
     expect(named(group, 'soc-screen')).toHaveLength(0);
     expect(named(group, 'soc-led-strip')).toHaveLength(0);
@@ -151,5 +154,44 @@ describe('makeSign / makeScreen', () => {
     expect(makeSign(SOC_DRESSING.signs[0], { createCanvas: () => null })).toBeNull();
     expect(makeScreen()).toBeNull();
     expect(makeScreen({ createCanvas: () => { throw new Error('no canvas'); } })).toBeNull();
+  });
+});
+
+describe('buildSocProps (real tools + defined servers, 2026-12-17)', () => {
+  it('gives Patch recognisable tools in his workshop (east of the partition)', () => {
+    const group = buildSocProps({ createCanvas: fakeCanvasFactory() });
+    for (const tool of SOC_PROPS.patchTools) {
+      expect(named(group, `soc-tool-${tool}`)).toHaveLength(1);
+    }
+    expect(named(group, 'screwdriver-handle-0')).toHaveLength(1);
+    expect(named(group, 'wrench-head')).toHaveLength(1);
+    expect(named(group, 'multimeter-screen')).toHaveLength(1);
+    expect(named(group, 'multimeter-lead-red')).toHaveLength(1);
+    expect(named(group, 'soldering-iron-tip')).toHaveLength(1);
+    for (const label of SOC_PROPS.binLabels) {
+      expect(named(group, `parts-bin-label-${label.toLowerCase()}`)).toHaveLength(1);
+    }
+    // Patch's bench is east: every tool sits at scene x > partition.
+    const tools = named(group, 'soc-patch-tools')[0];
+    tools.traverse((o) => {
+      if (o.isMesh && o.position.x !== 0) expect(o.position.x).toBeGreaterThan(SOC_V_PARTITION_X_M * ROOM_SCALE);
+    });
+  });
+
+  it('gives Sentinel defined server units with LEDs, vents, cables and labels', () => {
+    const group = buildSocProps({ createCanvas: fakeCanvasFactory() });
+    for (const label of SOC_PROPS.sentinelServers) {
+      expect(named(group, `soc-server-${label.toLowerCase()}`)).toHaveLength(1);
+      expect(named(group, `${label}-label`)).toHaveLength(1);
+      expect(named(group, `${label}-unit-0`)).toHaveLength(1);
+      expect(named(group, `${label}-led-0`)).toHaveLength(1);
+      expect(named(group, `${label}-vent-0-0`)).toHaveLength(1);
+      expect(named(group, `${label}-cable-blue`)).toHaveLength(1);
+      expect(named(group, `${label}-cable-orange`)).toHaveLength(1);
+    }
+    const servers = named(group, 'soc-sentinel-servers')[0];
+    servers.traverse((o) => {
+      if (o.isMesh && o.position.x !== 0) expect(o.position.x).toBeLessThan(SOC_V_PARTITION_X_M * ROOM_SCALE);
+    });
   });
 });
