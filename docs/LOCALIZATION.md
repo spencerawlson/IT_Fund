@@ -43,6 +43,18 @@ introduction and conclusion — speech is translated, not just text.
 6. Native-speaker QA pass for ES before marketing spend; FR is France French (fr-FR) in text and voice;
    reviewed by Spencer (fluent).
 
+## Phase 2C — glossary, QA, video queue (2026-12-17)
+
+- `docs/LOCALIZATION-GLOSSARY.md` — FR-FR/ES cybersecurity terminology,
+  do-not-translate list, native voice casting (Cypher/Sentinel/Patch +
+  lesson narrator), pronunciation notes.
+- `docs/LOCALIZATION-QA.md` + `scripts/locale-qa.mjs` — human checklist
+  and the automated gate (missing/extra keys, placeholder mismatch,
+  untranslated strings, mission parity).
+- `docs/LOCALIZATION-VIDEO-QUEUE.md` + `docs/localization-video-queue.json`
+  — FR/ES lesson video render queue, Security+ first, verbatim script,
+  R2 paths, 3 renders/day.
+
 ## Adding a string
 
 Add the key to all three catalogues in `locales.js`, use `t('key')`.
