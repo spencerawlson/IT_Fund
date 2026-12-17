@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Check, X, Lock, RotateCcw, SearchX, TerminalSquare, ShieldCheck } from 'lucide-react';
+import { Check, X, Lock, Play, RotateCcw, SearchX, TerminalSquare, ShieldCheck } from 'lucide-react';
 import { Button, Card, EmptyState } from '@/components/ui-glass';
 import LabTerminal from '@/components/labs/LabTerminal';
 import { MissionBrief, MissionDossier } from '@/components/labs/Mission';
@@ -716,6 +716,7 @@ export default function MissionWorkspace() {
         <div className="glass-1 nav-solid mx-auto flex max-w-6xl flex-wrap items-center gap-2 rounded-card px-3 py-2 sm:px-4 min-[1810px]:max-w-[112rem]">
           <ShieldCheck size={18} className="shrink-0 text-ink-2" aria-hidden="true" />
           <span className="min-w-0 flex-1 truncate text-body font-semibold">{callsign} — {title}</span>
+          <Button size="sm" variant="secondary" icon={Play} to={`/missions/${missionId}?replay=1`}>Replay briefing</Button>
           <Button size="sm" variant="ghost" icon={RotateCcw} onClick={reset} disabled={busy}>Reset</Button>
           <Button size="sm" variant="secondary" to={lessonId ? `/academy/lessons/${lessonId}` : '/labs'}>Lesson</Button>
           <Button size="sm" variant="secondary" to="/labs">Exit</Button>
