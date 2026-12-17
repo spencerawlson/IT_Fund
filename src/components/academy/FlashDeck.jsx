@@ -38,7 +38,7 @@ export default function FlashDeck({ cards, color = '#3B82F6', onGrade, onDone, m
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
       if (e.code === 'Space' || e.key === 'Enter') {
         e.preventDefault();
         setFlipped((f) => !f);

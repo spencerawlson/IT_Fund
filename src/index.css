@@ -184,9 +184,25 @@
   .flip-back {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
+    /* WebKit ignores backface-visibility on backdrop-filtered elements, and the
+       glass faces carry backdrop blur — the mirrored front ghosted through the
+       translucent back, overlapping the answer (live report 2026-12-17). Flip
+       faces never frost; the visibility swap at the flip midpoint (0.3s of the
+       0.6s turn, when the card is edge-on) guarantees only one face paints even
+       where backface culling fails. */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: visibility 0s linear 0.3s;
   }
   .flip-back {
     transform: rotateY(180deg);
+    visibility: hidden;
+  }
+  .flip-inner.flipped .flip-front {
+    visibility: hidden;
+  }
+  .flip-inner.flipped .flip-back {
+    visibility: visible;
   }
 }
 /* ---------- Mission Console (game mode for labs) ----------
