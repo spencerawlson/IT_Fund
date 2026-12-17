@@ -25,7 +25,7 @@ const CATEGORY_KEY = {
 const FILTERS = [['all', 'visual.filter.all'], ['3d', 'visual.filter.3d'], ['blueprint', 'visual.filter.blueprint'], ['anim', 'visual.filter.anim'], ['tool', 'visual.filter.tool'], ['flow', 'visual.filter.flow']];
 
 function Tile({ subject, onSelect, isSimulator, displayLabel }) {
-  const { t } = useLanguage();
+  const { t, tOr, lang } = useLanguage();
   const k = isSimulator(subject.id) ? KINDS.simulator : (KINDS[subject.kind] || KINDS.anim);
   const Icon = subject.icon;
   return (
@@ -43,8 +43,8 @@ function Tile({ subject, onSelect, isSimulator, displayLabel }) {
           <span className={`h-1.5 w-1.5 rounded-full ${k.dot}`} /> {t(k.label)}
         </span>
       </div>
-      <h3 className="relative mt-3 text-heading text-ink-1">{displayLabel(subject)}</h3>
-      <p className="relative mt-1 text-small leading-relaxed text-ink-2">{subject.blurb}</p>
+      <h3 className="relative mt-3 text-heading text-ink-1">{displayLabel(subject, lang === 'en' ? undefined : tOr)}</h3>
+      <p className="relative mt-1 text-small leading-relaxed text-ink-2">{lang === 'en' ? subject.blurb : tOr(`visual.subject.${subject.id}.blurb`, subject.blurb)}</p>
       <span className="relative mt-3 inline-flex items-center gap-1 text-caption font-semibold text-ink-2 transition group-hover:gap-2 group-hover:text-ink-1">
         {t('visual.open')} <ArrowRight size={14} aria-hidden="true" />
       </span>

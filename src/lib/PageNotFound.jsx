@@ -1,11 +1,13 @@
 import { useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import Seo from '@/components/Seo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Hosted backend target; same-origin /api fallback for local dev.
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
 export default function PageNotFound({}) {
+  const { t } = useLanguage();
   const location = useLocation();
   const pageName = location.pathname.substring(1);
 
@@ -36,8 +38,8 @@ export default function PageNotFound({}) {
           fallback for in-app navigation to an unknown path — still noindex,
           since a crawler should never index a URL that doesn't exist. */}
       <Seo
-        title="Page not found · Road to CISSP"
-        description="This page does not exist on Road to CISSP. Head back to the learning tracks, labs, or practice exams."
+        title={t('notFound.seoTitle')}
+        description={t('notFound.seoDesc')}
         path={location.pathname}
         robots="noindex"
       />
@@ -50,10 +52,10 @@ export default function PageNotFound({}) {
 
           <div className="space-y-3">
             <h2 className="text-2xl font-medium text-ink-1">
-              Page Not Found
+              {t('notFound.title')}
             </h2>
             <p className="text-ink-2 leading-relaxed">
-              The page <span className="font-medium text-ink-2">"{pageName}"</span> could not be found in this application.
+              {t('notFound.bodyA')} <span className="font-medium text-ink-2">"{pageName}"</span> {t('notFound.bodyB')}
             </p>
           </div>
 
@@ -64,9 +66,9 @@ export default function PageNotFound({}) {
                   <div className="w-2 h-2 rounded-full bg-orange-400"></div>
                 </div>
                 <div className="text-left space-y-1">
-                  <p className="text-sm font-medium text-ink-2">Admin Note</p>
+                  <p className="text-sm font-medium text-ink-2">{t('notFound.adminNote')}</p>
                   <p className="text-sm text-ink-2 leading-relaxed">
-                    This could mean that the AI hasn't implemented this page yet. Ask it to implement it in the chat.
+                    {t('notFound.adminBody')}
                   </p>
                 </div>
               </div>
@@ -81,7 +83,7 @@ export default function PageNotFound({}) {
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
               </svg>
-              Go Home
+              {t('notFound.goHome')}
             </button>
           </div>
         </div>

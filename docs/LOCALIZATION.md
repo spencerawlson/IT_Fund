@@ -328,3 +328,79 @@ is France French (fr-FR, `vous`); Spanish is neutral (`tú`).
   41/61 labs (networking 17, devops 10, linux 9, python 5);
   validator messages last. Untranslated content keeps serving English
   and reporting it (`lang: "en"`, per-lab `translated: false`).
+
+## English-leakage batch 2 — visual catalogue, legal, celebrations (2026-12-17)
+
+Base: fresh `main` (not stacked). Catalogue grew 1,403 → 1,583 keys/locale (180 new keys; rebased onto the Security+ video merge before push).
+Rule unchanged: only typed commands/code/callsigns (plus brand/certification
+and provider names, hostnames, paths, acronyms) stay English. French is
+France French (fr-FR, `vous`); Spanish is neutral (`tú`).
+
+- **Visual Lab catalogue**: all 43 gallery subjects now have
+  `visual.subject.<id>.label` + `.blurb` in EN/FR/ES, rendered in the
+  gallery cards, the stage heading/blurb, and the LabGuide "what am I
+  looking at" card. The stored English `SUBJECTS` label/blurb remains the
+  fallback for non-gallery deep-link ids. Simulator titles read
+  "Simulateur de… / Simulador de…" (not a literal "Blueprint" swap).
+- **Legal/contact**: Privacy, Terms and Contact are fully localized
+  (headings, bodies, SEO title/description, header Labs/Sign-in) and now
+  carry the EN|FR|ES switcher like Landing/Pricing. Prices, provider
+  names (Stripe, Apple, Plausible, Ventoryn) and the support address are
+  unchanged in every language; the English text is byte-for-byte the
+  previous copy, so the audit F-06 assertions still pin it.
+- **Celebrations/ranks**: milestone titles/subtitles (exam pass, level-up,
+  streak, badge, lab complete) localize via `milestone.*`; badge
+  title/description reuse the existing `badge.<id>.*` keys; academy rank
+  titles localize via `academy.rank.*` on the dashboard and in the
+  level-up celebration. `detectMilestones`/`detectLabMilestones`/
+  `nextCelebrations` take an optional `lang` (default `en`).
+- **Module chrome + 404**: module page tabs, progress labels, "See it in
+  the Visual Lab", not-found state and document title; the client-side
+  404 page (including the admin note).
+- **locale-qa back to 0 errors**: fresh main had 30 `untranslated` errors
+  from the previous chrome pass (FR/ES cognates and loanwords identical
+  to English — Volume, Question, Terminal, Normal, Quiz, Badges, ES
+  Cables/Router/Switch…). Each is now allowlisted in
+  `scripts/locale-qa.mjs` with its reason (cognate/loanword, proper noun,
+  or placeholder-only template); no string was changed to game the check.
+  Warnings (128, pre-existing edge-whitespace/double-space in console
+  prose) are unchanged.
+
+### Remaining English (audited 2026-12-17, in impact order)
+
+1. **Catalogue titles/summaries** — course/module/lesson/deck titles and
+   summaries still serve English (authoring in `src/data/catalog/` +
+   generated `content-public.js`/`backend/data/content.json`). This is
+   the largest learner-visible leak and belongs to the content pipeline
+   (exporter + entitled API), not chrome keys; it must not be hand-edited
+   in generated files. Lesson/deck/lab *bodies* are the parallel content
+   batches (see phases above) — untouched here to avoid conflicts.
+2. **Visual simulator interiors** — the 12 `src/components/viz/*Simulator.jsx`
+   (switch, router, NAS, NGFW, cloud, Git workflow, …), 18 animation
+   components, PacketBuilder/PacketJourney, flow/journey/scenario data
+   (`labFlows.js`, `protocolJourneys.js`, `routingScenarios.js`), tools
+   (subnet/number converters, terminal simulators' prose) and most
+   `src/components/three/*` blueprint/part labels are still English
+   inside the stage. Subject titles/blurbs (this batch) are the frame;
+   interiors are per-simulator batches — each needs its own keys because
+   labels are interleaved with simulated device output, which stays
+   English where it is typed commands/code.
+3. **Backend user-facing prose** — lab validator/feedback messages and
+   server error `detail` strings (≈118 `detail=` sites in `backend/`)
+   still serve English. Typed shell commands and simulated tool output
+   stay English by rule; validator *prose* should translate, but it needs
+   a session-pinned `lang` (the lab session, not just the request) plus
+   an interpolation audit — deliberately not bolted on here.
+4. **FAQ, guides, reviews, roadmap** — `src/data/faqs.js` (397 lines) +
+   FAQ page chrome, the four `src/pages/guides/*` marketing guides,
+   Reviews, Roadmap/LearningPath content (ROADMAP steps/milestones,
+   exam-facts) remain English. SEO body copy beyond the localized
+   landing/pricing/legal surfaces is in the same bucket.
+5. **Admin/internal** — `src/pages/admin/*` (Admin ≈1,000 lines,
+   AdminGate), RegistryEditor and DesignSystem remain English. Lowest
+   learner impact (operator-only); localize only if a non-English
+   operator needs it.
+6. **Dead legacy components** — `FlashcardSession`, `QuizSession`,
+   `StudySheet` (module page) still render English chrome; they are
+   legacy surfaces slated for replacement, so they were left rather than
+   translated in place.
