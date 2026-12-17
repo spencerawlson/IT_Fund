@@ -3,6 +3,7 @@ import securityEn from '@/data/catalog/lessons/security';
 import cisspEn from '@/data/catalog/lessons/cissp';
 import introItEn from '@/data/catalog/lessons/intro-it';
 import networkEn from '@/data/catalog/lessons/network';
+import linuxEn from '@/data/catalog/lessons/linux';
 import { LESSON_CONTENT_I18N, LESSON_I18N_QUEUE } from '@/data/catalog/lessonContentI18n';
 import { freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public';
 import { getLessonContent, getFreeLessonContentSync, clearContentCache } from '@/lib/content';
@@ -10,12 +11,13 @@ import { getLessonExcerpt } from '@/data/academy';
 
 // Phase 2 lesson i18n: Security+ complete (9/9), CISSP complete
 // (19/19: cissp-mindset, cissp-d1, cissp-d1b..cissp-d8,
-// cissp-cap-d1..cissp-cap-d8), Introduction to IT complete (6/6) and
-// Networking complete (9/9), fr-FR + es — 43 lessons per language.
+// cissp-cap-d1..cissp-cap-d8), Introduction to IT complete (6/6),
+// Networking complete (9/9) and Linux complete (10/10), fr-FR + es —
+// 53 lessons per language.
 // LESSON_I18N_QUEUE is empty.
 const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn),
-  ...Object.keys(introItEn), ...Object.keys(networkEn)];
-const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn };
+  ...Object.keys(introItEn), ...Object.keys(networkEn), ...Object.keys(linuxEn)];
+const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn };
 
 function shape(lesson) {
   return {
@@ -29,8 +31,8 @@ function shape(lesson) {
   };
 }
 
-describe('lesson i18n (Security+ + CISSP + Intro IT + Networking complete, fr/es)', () => {
-  it('translates all Security+, CISSP, Intro IT and Networking lessons in fr and es', () => {
+describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux complete, fr/es)', () => {
+  it('translates all Security+, CISSP, Intro IT, Networking and Linux lessons in fr and es', () => {
     for (const lang of ['fr', 'es']) {
       expect(Object.keys(LESSON_CONTENT_I18N[lang]).sort()).toEqual([...TRANSLATED].sort());
     }
@@ -81,10 +83,11 @@ describe('lesson i18n (Security+ + CISSP + Intro IT + Networking complete, fr/es
 
   it('public bundle carries only the free lesson translation + excerpts', () => {
     for (const lang of ['fr', 'es']) {
-      // sec-concepts (Security+) and net-osi (Networking) are the free
-      // translated lessons; sec-threats/sec-malware and every Intro IT
-      // lesson are premium and must never be bundled, in any language.
-      expect(Object.keys(freeLessonContentI18n[lang]).sort()).toEqual(['net-osi', 'sec-concepts']);
+      // sec-concepts (Security+), net-osi (Networking) and lx-cli
+      // (Linux) are the free translated lessons; sec-threats/sec-malware,
+      // every Intro IT lesson and the other Linux lessons are premium and
+      // must never be bundled, in any language.
+      expect(Object.keys(freeLessonContentI18n[lang]).sort()).toEqual(['lx-cli', 'net-osi', 'sec-concepts']);
       expect(freeLessonContentI18n[lang]['sec-concepts'].overview[0])
         .toBe(LESSON_CONTENT_I18N[lang]['sec-concepts'].overview[0]);
       expect(Object.keys(lessonExcerptsI18n[lang]).sort()).toEqual([...TRANSLATED].sort());
@@ -114,6 +117,8 @@ describe('lesson i18n (Security+ + CISSP + Intro IT + Networking complete, fr/es
     expect(getLessonExcerpt('it-what-is-it', 'fr')).toContain("L'informatique est la discipline");
     expect(getLessonExcerpt('net-osi', 'es')).toContain('Cada conversación de red');
     expect(getLessonExcerpt('net-switch-route', 'fr')).toContain('Les commutateurs déplacent les trames');
+    expect(getLessonExcerpt('lx-cli', 'fr')).toContain("La ligne de commande est l'interface native");
+    expect(getLessonExcerpt('lx-secure', 'es')).toContain('Una instalación de Linux por defecto');
     expect(getLessonExcerpt('no-such-lesson', 'fr')).toBe('');
     expect(LESSON_I18N_QUEUE).toEqual([]);
   });

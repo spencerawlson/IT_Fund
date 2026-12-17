@@ -463,3 +463,34 @@ eight are premium/API-only). Translated-lesson census: 43 per language
 - Not yet: lesson titles/summaries in the catalogue, Cypher notes,
   lesson videos for these tracks, remaining tracks' lessons (Linux &
   Systems Administration is the next path), remaining decks/labs.
+## Phase 2 — lessons: Linux & Systems Administration complete (2026-12-17)
+
+Next track after Introduction to IT + Networking, in path order. Linux &
+Systems Administration is fully translated fr-FR + es (10/10: `lx-cli` …
+`lx-secure`; `lx-cli` is a free lesson, so its translated body joins the
+public bundle like `sec-concepts`/`net-osi`, the other nine are
+premium/API-only). Translated-lesson census: 53 per language
+(9 Security+ + 19 CISSP + 6 Intro IT + 9 Networking + 10 Linux);
+`LESSON_I18N_QUEUE` stays empty, pinned by test.
+
+- Authoring: `src/data/catalog/lessons/i18n/linux.<lang>.js`, registered
+  in `lessonContentI18n.js`, structure strictly parallel to English —
+  headings, prose, example titles/explanations, code comments,
+  cheat-sheet descriptions and descriptive further-reading titles
+  translated. Typed commands, code, paths, hostnames and acronyms stay
+  English (Spencer's rule: only commands are not translated); literal
+  system output (`Failed password`, `permission denied`) is kept verbatim
+  so it matches what learners see on a real box.
+- Exporter regenerated `backend/data/content.json` (full bodies under
+  `lessonsI18n`, slides derived) and `src/data/content-public.js`
+  (free bodies `sec-concepts` + `net-osi` + `lx-cli`, translated excerpts
+  for all 53). Premium Linux bodies never enter the public bundle
+  (canary assertions extended in `scripts/export-content.test.js`).
+- Serving is unchanged: `GET /content/lesson/{id}?lang=fr|es` behind
+  the same entitlement gate, language actually served always reported.
+  Deploy: FedServ pull + restart `itfund-backend` for the premium
+  bodies in `content.json`; the frontend (free `lx-cli` body +
+  excerpts) ships via Vercel.
+- Not yet: lesson titles/summaries in the catalogue, Cypher notes,
+  lesson videos for this track, remaining tracks' lessons, remaining
+  decks/labs.
