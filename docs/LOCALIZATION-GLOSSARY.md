@@ -146,6 +146,26 @@ second rendering in a lesson.
 | privilege creep / orphaned account | accumulation de privilèges / compte orphelin | acumulación de privilegios / cuenta huérfana | |
 | passkey | clé d'accès (passkey) | llave de acceso (passkey) | FIDO2 stays |
 
+## CISSP terminology (added with cissp-d6..d8 + capstones, 2026-12-17)
+
+| English | Français (fr-FR) | Español (es) | Note |
+| --- | --- | --- | --- |
+| compensating control | mesure compensatoire | control compensatorio | |
+| risk register / residual risk | registre des risques / risque résiduel | registro de riesgos / riesgo residual | |
+| due care / due diligence | devoir de prudence / diligence raisonnable | cuidado debido / diligencia debida | English in parentheses at first lesson mention |
+| spoliation | spoliation | expoliación | destroying data under legal hold |
+| fail-secure (fail closed) / fail safe | échouer en sécurité (fail closed) / se déverrouiller en cas de défaillance (fail safe) | fallar de forma segura (fail closed) / desbloquearse ante una falla (fail safe) | life-safety doors fail safe |
+| defence in depth | défense en profondeur | defensa en profundidad | layer different functions, not duplicates |
+| complete mediation / economy of mechanism | médiation complète / économie de mécanisme | mediación completa / economía de mecanismo | Saltzer–Schroeder principles |
+| chain of custody / order of volatility | chaîne de possession / ordre de volatilité | cadena de custodia / orden de volatilidad | |
+| entrapment / enticement | provocation / appât | incitación / tentación | honeypot = pot de miel / honeypot |
+| lessons learned | leçons apprises | lecciones aprendidas | |
+| shift left / threat modelling | shift left / modélisation des menaces | shift left / modelado de amenazas | STRIDE / DREAD stay |
+| software bill of materials | nomenclature logicielle | lista de materiales de software | SBOM stays |
+| code escrow | séquestre de code | depósito de código en custodia | |
+| breach and attack simulation | simulation de brèches et d'attaques | simulación de brechas y ataques | BAS stays |
+| vulnerability assessment | évaluation de vulnérabilités | evaluación de vulnerabilidades | vs test d'intrusion / prueba de penetración |
+
 ## Do-not-translate list
 
 These stay byte-identical in FR and ES. QA (`scripts/locale-qa.mjs`)

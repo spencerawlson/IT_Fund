@@ -88,12 +88,13 @@ For a new spoken line: add text to `missionsI18n.js`, render it in the
 speaker's voice, register it in `briefingAudio.js` — the coverage test
 fails until the audio exists.
 
-## Phase 2 — lessons: Security+ complete + CISSP in progress (2026-12-17)
+## Phase 2 — lessons: Security+ + CISSP complete (2026-12-17)
 
 Lesson-body mechanism is live. Security+ is fully translated fr-FR + es
-(9/9); CISSP is in progress (cissp-mindset, cissp-d1, cissp-d1b..cissp-d5
-— 8/19); the remaining 11 CISSP lessons are the queue in
-LESSON_I18N_QUEUE (exact counts, pinned by test).
+(9/9) and CISSP is fully translated fr-FR + es (19/19: cissp-mindset,
+cissp-d1, cissp-d1b..cissp-d8, cissp-cap-d1..cissp-cap-d8).
+LESSON_I18N_QUEUE is empty (pinned by test). Commands and code stay
+English; illustrative record labels are translated.
 
 - Authoring: `src/data/catalog/lessons/i18n/<track>.<lang>.js`, registered
   in `src/data/catalog/lessonContentI18n.js` (authoring-only, like
@@ -119,13 +120,14 @@ LESSON_I18N_QUEUE (exact counts, pinned by test).
   the translated paywall excerpt, and shows a "not translated yet" note
   when the served language differs from the UI language.
 - Translated now (fr + es, complete bodies): all 9 Security+ lessons
-  (`sec-concepts` free + 8 premium) and CISSP `cissp-mindset`, `cissp-d1`,
-  `cissp-d1b`, `cissp-d2`, `cissp-d2b`, `cissp-d3`, `cissp-d4`, `cissp-d5`.
+  (`sec-concepts` free + 8 premium) and all 19 CISSP lessons
+  (`cissp-mindset` + domains 1–8, all premium/API-only, +
+  capstones `cissp-cap-d1`..`cissp-cap-d8`).
 - Not yet: lesson titles/summaries in the catalogue, flashcard/exam/lab
   translations (mechanism below, overlays empty), Cypher notes, lesson
   videos, marketing/SEO routes — later phase-2 items above, unchanged.
 
-CISSP queue: 11 lessons remaining per language (cissp-d6 … cissp-cap-d8), counts in `LESSON_I18N_QUEUE`.
+CISSP queue: empty — 0 lessons remaining per language; `LESSON_I18N_QUEUE` is `[]`.
 
 ## Phase 2 — labs + flashcards/exams mechanism (2026-12-17)
 
