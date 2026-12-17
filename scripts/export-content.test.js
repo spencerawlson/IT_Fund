@@ -68,32 +68,41 @@ describe('content export', () => {
 
   // Flashcards/exams i18n (mechanism PR #263; first content 2026-12-17):
   // overlays keyed by card UUID (shared-UUID rule), premium translations
-  // gated like lessons (premium-bundle rule). The five FREE decks are
-  // fully translated fr+es (57 cards, 7 puzzles each language); every
-  // other deck is still English and the census says exactly that.
+  // gated like lessons (premium-bundle rule). The five FREE decks (57
+  // cards, 7 puzzles) and the nine Security+ decks (124 cards, 6 puzzles,
+  // second tranche 2026-12-17) are fully translated fr+es; every other
+  // deck is still English and the census says exactly that. Public bundle:
+  // free decks' bodies + translated deck titles (already-public
+  // structure) — Security+ card bodies stay behind the entitled API.
   describe('cards i18n mechanism', () => {
-    it('exports the free decks fr/es to backend + public, census 57/5', () => {
+    const SECURITY_DECKS = [
+      'sec-concepts', 'sec-threats', 'sec-malware', 'sec-crypto', 'sec-iam',
+      'sec-architecture', 'sec-ops', 'sec-governance', 'sec-ai-apps',
+    ];
+    const TRANSLATED_DECKS = [...LIB_FREE_DECKS, ...SECURITY_DECKS];
+    it('exports free + Security+ decks fr/es, census 181/14', () => {
       const full = buildContentJson();
       for (const lang of ['fr', 'es']) {
-        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(57);
-        expect(Object.keys(full.puzzlesI18n[lang])).toHaveLength(7);
-        expect(Object.keys(full.deckI18n[lang]).sort()).toEqual([...LIB_FREE_DECKS].sort());
+        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(181);
+        expect(Object.keys(full.puzzlesI18n[lang])).toHaveLength(13);
+        expect(Object.keys(full.deckI18n[lang]).sort()).toEqual([...TRANSLATED_DECKS].sort());
       }
-      // Shared-UUID rule: every translated key is a real free-deck card id.
-      const freeCardIds = new Set(
-        allDecks.filter((d) => LIB_FREE_DECKS.includes(d.id)).flatMap((d) => d.cards.map((c) => c.id)),
+      // Shared-UUID rule: every translated key is a real card id from a
+      // translated deck, and each translated deck is complete.
+      const translatedCardIds = new Set(
+        allDecks.filter((d) => TRANSLATED_DECKS.includes(d.id)).flatMap((d) => d.cards.map((c) => c.id)),
       );
-      expect(freeCardIds.size).toBe(57);
+      expect(translatedCardIds.size).toBe(181);
       for (const lang of ['fr', 'es']) {
-        expect(new Set(Object.keys(full.cardsI18n[lang]))).toEqual(freeCardIds);
+        expect(new Set(Object.keys(full.cardsI18n[lang]))).toEqual(translatedCardIds);
       }
       const fresh = buildPublicData();
       for (const lang of ['fr', 'es']) {
         expect(Object.keys(fresh.freeDeckContentI18n[lang]).sort()).toEqual([...LIB_FREE_DECKS].sort());
-        expect(Object.keys(fresh.deckTitlesI18n[lang]).sort()).toEqual([...LIB_FREE_DECKS].sort());
+        expect(Object.keys(fresh.deckTitlesI18n[lang]).sort()).toEqual([...TRANSLATED_DECKS].sort());
       }
-      expect(census().translatedCards).toEqual({ fr: 57, es: 57 });
-      expect(census().translatedDecks).toEqual({ fr: 5, es: 5 });
+      expect(census().translatedCards).toEqual({ fr: 181, es: 181 });
+      expect(census().translatedDecks).toEqual({ fr: 14, es: 14 });
     });
 
     it('flattens a valid overlay by UUID + deck id', () => {

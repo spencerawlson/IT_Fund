@@ -1,8 +1,10 @@
 """Translated lab overlays (first content tranche, 2026-12-17).
 
 Complete fr-FR + es overlays for the 14 cybersecurity-category labs
-(including PortBlast, which the console merges into that track) plus the
-two free labs (net-vlan-001, py-basics-001) — 16 labs, every title,
+(including PortBlast, which the console merges into that track), the two
+free labs (net-vlan-001, py-basics-001) and the four cloud-category labs
+(cloud-aws-audit-001, cloud-terraform-001, aws-cli-001, aws-iam-001,
+added 2026-12-17) — 20 labs, every title,
 description, target role, objective label/description and hint, so each
 lab passes overlay_lab's all-or-nothing completeness check and serves
 whole in fr/es. Keyed by lab id / objective id / target hostname (the
@@ -869,6 +871,241 @@ LAB_I18N = {
                     ]
                 }
             }
+        },
+        "cloud-aws-audit-001": {
+            "title": "Audit de sécurité cloud avec l'AWS CLI",
+            "description": "Vous avez un accès en lecture seule pour auditer un compte AWS de dev à la recherche des erreurs de configuration cloud classiques. Utilisez l'AWS CLI pour trouver un bucket S3 exposé publiquement, un groupe de sécurité avec SSH ouvert au monde entier, un utilisateur IAM avec AdministratorAccess et une clé d'accès ancienne jamais renouvelée.",
+            "targets": {
+                "globomantics-dev": {
+                    "role": "Compte AWS en cours d'audit"
+                }
+            },
+            "objectives": {
+                "list-buckets": {
+                    "label": "Lister les buckets S3 du compte",
+                    "hints": [
+                        "aws s3 ls"
+                    ]
+                },
+                "public-bucket": {
+                    "label": "Trouver le bucket exposé publiquement",
+                    "hints": [
+                        "Vérifiez l'ACL de chaque bucket : aws s3api get-bucket-acl --bucket <name> — cherchez le groupe AllUsers."
+                    ]
+                },
+                "open-ssh": {
+                    "label": "Trouver le groupe de sécurité avec SSH ouvert au monde entier",
+                    "hints": [
+                        "aws ec2 describe-security-groups — quel groupe autorise 0.0.0.0/0 sur le port 22 ?"
+                    ]
+                },
+                "admin-user": {
+                    "label": "Trouver l'utilisateur IAM sur-privilégié",
+                    "hints": [
+                        "Listez les utilisateurs (aws iam list-users), puis leurs politiques : aws iam list-attached-user-policies --user-name <u>."
+                    ]
+                },
+                "stale-key": {
+                    "label": "Trouver la clé d'accès ancienne, jamais renouvelée",
+                    "hints": [
+                        "aws iam list-access-keys --user-name <u> — vérifiez la CreateDate ; une clé a plus d'un an."
+                    ]
+                }
+            }
+        },
+        "cloud-terraform-001": {
+            "title": "Terraform : provisionner et sécuriser l'infrastructure",
+            "description": "Apprenez le flux de travail Terraform — init, validate, plan — sur une configuration AWS de départ, et attrapez le défaut non sécurisé (SSH ouvert à 0.0.0.0/0) avec une analyse tfsec avant même de l'appliquer. Le bac à sable n'a pas d'accès à l'API AWS, donc le flux s'arrête à un plan enregistré et revu : la dernière porte humaine avant un vrai apply. L'infrastructure en tant que code, avec un œil de sécurité cloud.",
+            "targets": {
+                "infra": {
+                    "role": "Répertoire de travail Terraform"
+                }
+            },
+            "objectives": {
+                "review-config": {
+                    "label": "Revoir la définition de l'infrastructure",
+                    "hints": [
+                        "cat main.tf — notez l'aws_security_group et ses règles ingress."
+                    ]
+                },
+                "init": {
+                    "label": "Initialiser le répertoire de travail",
+                    "hints": [
+                        "terraform init — télécharge le fournisseur AWS."
+                    ]
+                },
+                "scan": {
+                    "label": "Attraper le défaut non sécurisé avant d'appliquer",
+                    "hints": [
+                        "tfsec analyse la configuration statiquement et signale un problème HIGH (SSH ouvert à 0.0.0.0/0)."
+                    ]
+                },
+                "plan": {
+                    "label": "Prévisualiser le plan d'exécution",
+                    "hints": [
+                        "terraform plan (après init) — 3 ressources à ajouter."
+                    ]
+                },
+                "apply": {
+                    "label": "Verrouiller un plan prêt à déployer",
+                    "description": "Pas d'API AWS ici, donc apply s'arrête à un plan enregistré — l'artefact qu'un vrai pipeline transmettrait à l'étape apply.",
+                    "hints": [
+                        "terraform plan -out=tfplan — le plan enregistré est l'artefact déployable.",
+                        "terraform show tfplan — lisez ce qui serait créé avant de l'approuver."
+                    ]
+                }
+            }
+        },
+        "aws-cli-001": {
+            "title": "Fondamentaux de l'AWS CLI",
+            "description": "Apprenez l'AWS CLI comme l'utilisent les architectes solutions : confirmez votre identité, inventoriez EC2, lancez une instance, créez un bucket S3 et téléversez-y un fichier, construisez un VPC avec un sous-réseau, inspectez la santé des cibles du répartiteur de charge applicatif, revoyez les alarmes CloudWatch et nettoyez ce que vous avez construit. Aligné sur l'examen AWS Solutions Architect Associate (SAA-C03). Tout est simulé.",
+            "targets": {
+                "aws-account": {
+                    "role": "Compte AWS 123456789012 (simulé)"
+                }
+            },
+            "objectives": {
+                "whoami": {
+                    "label": "Prouver votre identité",
+                    "description": "Avant de toucher quoi que ce soit, confirmez qui vous êtes dans ce compte AWS.",
+                    "hints": [
+                        "aws sts get-caller-identity renvoie votre ARN et l'id du compte.",
+                        "Les vrais architectes lancent ceci en premier dans chaque nouveau shell — cela attrape les mauvais profils."
+                    ]
+                },
+                "list-instances": {
+                    "label": "Inventorier le parc EC2",
+                    "description": "Listez chaque instance EC2 du compte et notez leurs états.",
+                    "hints": [
+                        "aws ec2 describe-instances montre toutes les instances, types, états et sous-réseaux.",
+                        "Une instance est arrêtée — les instances arrêtées coûtent encore pour EBS, pas pour le calcul."
+                    ]
+                },
+                "launch-instance": {
+                    "label": "Lancer une instance EC2",
+                    "description": "Lancez une instance t3.micro dans le sous-réseau public.",
+                    "hints": [
+                        "aws ec2 run-instances --image-id ami-0abc123 --instance-type t3.micro --subnet-id subnet-pub1",
+                        "La commande renvoie le nouvel id d'instance — gardez-le, il vous faudra pour le nettoyage."
+                    ]
+                },
+                "s3-storage": {
+                    "label": "Créer un bucket et téléverser",
+                    "description": "Créez votre propre bucket S3 et téléversez-y un fichier.",
+                    "hints": [
+                        "aws s3 mb s3://<your-bucket-name> — les noms de bucket sont uniques au niveau mondial.",
+                        "aws s3 cp notes.txt s3://<your-bucket-name> téléverse ; aws s3 ls s3://<name> liste les objets."
+                    ]
+                },
+                "vpc-network": {
+                    "label": "Construire un VPC avec un sous-réseau",
+                    "description": "Créez un VPC, puis découpez-y un sous-réseau — le fondement de chaque réseau AWS.",
+                    "hints": [
+                        "aws ec2 create-vpc --cidr-block 10.1.0.0/16 renvoie un id vpc-.",
+                        "aws ec2 create-subnet --vpc-id <vpc-id> --cidr-block 10.1.1.0/24 place un sous-réseau dedans."
+                    ]
+                },
+                "alb-health": {
+                    "label": "Inspecter le répartiteur de charge",
+                    "description": "Trouvez le répartiteur de charge applicatif et vérifiez que ses cibles sont en bonne santé.",
+                    "hints": [
+                        "aws elbv2 describe-load-balancers montre l'ALB et son nom DNS.",
+                        "aws elbv2 describe-target-groups donne l'ARN du groupe de cibles.",
+                        "aws elbv2 describe-target-health --target-group-arn <arn> — les deux cibles devraient être en bonne santé."
+                    ]
+                },
+                "cloudwatch-alarms": {
+                    "label": "Revoir les alarmes CloudWatch",
+                    "description": "Listez les alarmes CloudWatch et identifiez celle qui demande attention.",
+                    "hints": [
+                        "aws cloudwatch describe-alarms montre chaque alarme et son état.",
+                        "Une alarme est en état ALARM — en production, cela appellerait quelqu'un."
+                    ]
+                },
+                "cleanup": {
+                    "label": "Nettoyer ce que vous avez construit",
+                    "description": "Terminez l'instance que vous avez lancée. Les architectes nettoient : les ressources en marche coûtent de l'argent.",
+                    "hints": [
+                        "aws ec2 terminate-instances --instance-ids <your-instance-id>",
+                        "aws ec2 describe-instances ensuite devrait la montrer comme terminée."
+                    ]
+                }
+            }
+        },
+        "aws-iam-001": {
+            "title": "Politiques IAM et moindre privilège",
+            "description": "Travaillez dans l'atelier de politiques IAM : lisez les utilisateurs, rôles et politiques du compte, prouvez ce qu'ils autorisent avec le simulateur de politiques, trouvez le rôle de déploiement sur-privilégié, réécrivez sa politique au moindre privilège, verrouillez sa politique de confiance, plafonnez un utilisateur avec une limite de permissions et vérifiez le tout avec le simulateur. Aligné sur SCS-C03 (IAM vaut 20 % de l'examen).",
+            "targets": {
+                "iam-workbench": {
+                    "role": "Atelier simulé de politiques IAM"
+                }
+            },
+            "objectives": {
+                "list-identities": {
+                    "label": "Inventorier les utilisateurs et rôles IAM",
+                    "description": "Voyez qui existe dans le compte avant de toucher une politique.",
+                    "hints": [
+                        "iam list-users montre les utilisateurs, politiques attachées et limites.",
+                        "iam list-roles montre les deux rôles et leurs politiques."
+                    ]
+                },
+                "read-policies": {
+                    "label": "Lire les documents des politiques gérées",
+                    "description": "Lisez le JSON d'au moins trois politiques gérées — les politiques sont du code, lisez-les.",
+                    "hints": [
+                        "iam get-policy <name> affiche le document complet.",
+                        "Comparez DevS3Scoped (ciblée) avec PowerUserFlawed (suspecte)."
+                    ]
+                },
+                "simulate-allow": {
+                    "label": "Simuler : confirmer que dev peut lire le bucket",
+                    "description": "Utilisez le simulateur de politiques pour prouver un chemin d'accès légitime.",
+                    "hints": [
+                        "iam simulate user/dev s3:GetObject arn:aws:s3:::dev-bucket/report.csv",
+                        "Le simulateur montre ALLOW/DENY et exactement quelle déclaration a correspondu."
+                    ]
+                },
+                "find-flaw": {
+                    "label": "Trouver la politique sur-privilégiée",
+                    "description": "Un rôle peut faire bien plus que ce que son travail demande. Prouvez-le avec le simulateur.",
+                    "hints": [
+                        "Quel rôle utiliserait un travail de déploiement ? Vérifiez d'abord le JSON de sa politique attachée.",
+                        "iam simulate role/DeployRole iam:CreateUser * — un rôle de déploiement ne devrait jamais autoriser cela."
+                    ]
+                },
+                "fix-policy": {
+                    "label": "Réécrire la politique fautive (moindre privilège)",
+                    "description": "Remplacez le joker de PowerUserFlawed par les actions de déploiement ciblées dont le rôle a besoin.",
+                    "hints": [
+                        "iam put-policy PowerUserFlawed '<json>' — gardez les actions de déploiement (ec2, s3 ciblée), retirez \"*\" et iam:*.",
+                        "Les actions d'écriture doivent viser des ressources précises, pas \"*\". Les actions de lecture peuvent rester larges."
+                    ]
+                },
+                "fix-trust": {
+                    "label": "Verrouiller la politique de confiance du rôle",
+                    "description": "La politique de confiance de DeployRole laisse n'importe quel compte AWS l'assumer. Limitez-la à un principal avec des conditions.",
+                    "hints": [
+                        "iam set-trust-policy DeployRole '<json>' avec Principal AWS = un ARN de rôle précis.",
+                        "Ajoutez une Condition (par exemple Bool aws:MultiFactorAuthPresent true) comme l'a AnalyticsRole."
+                    ]
+                },
+                "set-boundary": {
+                    "label": "Plafonner l'utilisateur dev avec une limite de permissions",
+                    "description": "Les limites fixent les permissions maximales — une défense en profondeur par-dessus les politiques d'identité.",
+                    "hints": [
+                        "iam set-boundary --user dev --policy <name> — choisissez une politique qui plafonne dev sensément.",
+                        "Relancez le simulateur ensuite : même un Allow peut être refusé par la limite."
+                    ]
+                },
+                "verify": {
+                    "label": "Vérifier le moindre privilège avec le simulateur",
+                    "description": "Prouvez l'état final : l'accès légitime marche, l'escalade est refusée.",
+                    "hints": [
+                        "iam simulate user/dev s3:GetObject arn:aws:s3:::dev-bucket/report.csv → ALLOW",
+                        "iam simulate user/dev iam:CreateUser * → DENY"
+                    ]
+                }
+            }
         }
     },
     "es": {
@@ -1721,6 +1958,241 @@ LAB_I18N = {
                     "label": "Ejecutar tu script",
                     "hints": [
                         "python3 count.py: debería imprimir 5"
+                    ]
+                }
+            }
+        },
+        "cloud-aws-audit-001": {
+            "title": "Auditoría de seguridad en la nube con AWS CLI",
+            "description": "Tienes acceso de solo lectura para auditar una cuenta AWS de desarrollo en busca de las configuraciones incorrectas clásicas de la nube. Usa AWS CLI para encontrar un bucket S3 expuesto públicamente, un grupo de seguridad con SSH abierto al mundo, un usuario IAM con AdministratorAccess y una clave de acceso antigua que nunca se rotó.",
+            "targets": {
+                "globomantics-dev": {
+                    "role": "Cuenta AWS bajo auditoría"
+                }
+            },
+            "objectives": {
+                "list-buckets": {
+                    "label": "Enumerar los buckets S3 de la cuenta",
+                    "hints": [
+                        "aws s3 ls"
+                    ]
+                },
+                "public-bucket": {
+                    "label": "Encontrar el bucket expuesto públicamente",
+                    "hints": [
+                        "Revisa la ACL de cada bucket: aws s3api get-bucket-acl --bucket <name> — busca el grupo AllUsers."
+                    ]
+                },
+                "open-ssh": {
+                    "label": "Encontrar el grupo de seguridad con SSH abierto al mundo",
+                    "hints": [
+                        "aws ec2 describe-security-groups — ¿qué grupo permite 0.0.0.0/0 en el puerto 22?"
+                    ]
+                },
+                "admin-user": {
+                    "label": "Encontrar el usuario IAM con privilegios excesivos",
+                    "hints": [
+                        "Enumera los usuarios (aws iam list-users) y luego sus políticas: aws iam list-attached-user-policies --user-name <u>."
+                    ]
+                },
+                "stale-key": {
+                    "label": "Encontrar la clave de acceso antigua, nunca rotada",
+                    "hints": [
+                        "aws iam list-access-keys --user-name <u> — revisa CreateDate; una clave tiene más de un año."
+                    ]
+                }
+            }
+        },
+        "cloud-terraform-001": {
+            "title": "Terraform: aprovisionar y asegurar infraestructura",
+            "description": "Aprende el flujo de trabajo de Terraform — init, validate, plan — en una configuración AWS inicial, y atrapa el valor inseguro por defecto (SSH abierto a 0.0.0.0/0) con un escaneo tfsec antes de aplicarlo. El entorno aislado no tiene acceso a la API de AWS, así que el flujo se detiene en un plan guardado y revisado: la última puerta humana antes de un apply real. Infraestructura como código, con ojo de seguridad en la nube.",
+            "targets": {
+                "infra": {
+                    "role": "Directorio de trabajo de Terraform"
+                }
+            },
+            "objectives": {
+                "review-config": {
+                    "label": "Revisar la definición de infraestructura",
+                    "hints": [
+                        "cat main.tf — nota el aws_security_group y sus reglas ingress."
+                    ]
+                },
+                "init": {
+                    "label": "Inicializar el directorio de trabajo",
+                    "hints": [
+                        "terraform init — descarga el proveedor de AWS."
+                    ]
+                },
+                "scan": {
+                    "label": "Atrapar el valor inseguro antes de aplicar",
+                    "hints": [
+                        "tfsec escanea la configuración estáticamente y marca un problema HIGH (SSH abierto a 0.0.0.0/0)."
+                    ]
+                },
+                "plan": {
+                    "label": "Previsualizar el plan de ejecución",
+                    "hints": [
+                        "terraform plan (después de init) — 3 recursos por agregar."
+                    ]
+                },
+                "apply": {
+                    "label": "Bloquear un plan listo para desplegar",
+                    "description": "Aquí no hay API de AWS, así que apply se detiene en un plan guardado: el artefacto que un pipeline real entregaría a la etapa apply.",
+                    "hints": [
+                        "terraform plan -out=tfplan — el plan guardado es el artefacto desplegable.",
+                        "terraform show tfplan — lee qué se crearía antes de aprobarlo."
+                    ]
+                }
+            }
+        },
+        "aws-cli-001": {
+            "title": "Fundamentos de AWS CLI",
+            "description": "Aprende AWS CLI como lo usan los arquitectos de soluciones: confirma tu identidad, inventaría EC2, lanza una instancia, crea un bucket S3 y sube un archivo, construye una VPC con una subred, inspecciona la salud de los objetivos del balanceador de carga de aplicación, revisa las alarmas de CloudWatch y limpia lo que construiste. Alineado con el examen AWS Solutions Architect Associate (SAA-C03). Todo es simulado.",
+            "targets": {
+                "aws-account": {
+                    "role": "Cuenta AWS 123456789012 (simulada)"
+                }
+            },
+            "objectives": {
+                "whoami": {
+                    "label": "Probar tu identidad",
+                    "description": "Antes de tocar nada, confirma quién eres en esta cuenta AWS.",
+                    "hints": [
+                        "aws sts get-caller-identity devuelve tu ARN y el id de la cuenta.",
+                        "Los arquitectos reales ejecutan esto primero en cada shell nueva: atrapa perfiles equivocados."
+                    ]
+                },
+                "list-instances": {
+                    "label": "Inventariar la flota EC2",
+                    "description": "Enumera cada instancia EC2 de la cuenta y nota sus estados.",
+                    "hints": [
+                        "aws ec2 describe-instances muestra todas las instancias, tipos, estados y subredes.",
+                        "Una instancia está detenida: las instancias detenidas aún cuestan por EBS, no por cómputo."
+                    ]
+                },
+                "launch-instance": {
+                    "label": "Lanzar una instancia EC2",
+                    "description": "Lanza una instancia t3.micro en la subred pública.",
+                    "hints": [
+                        "aws ec2 run-instances --image-id ami-0abc123 --instance-type t3.micro --subnet-id subnet-pub1",
+                        "El comando devuelve el nuevo id de instancia: guárdalo, lo necesitarás para la limpieza."
+                    ]
+                },
+                "s3-storage": {
+                    "label": "Crear un bucket y subir",
+                    "description": "Crea tu propio bucket S3 y sube un archivo a él.",
+                    "hints": [
+                        "aws s3 mb s3://<your-bucket-name> — los nombres de bucket son globalmente únicos.",
+                        "aws s3 cp notes.txt s3://<your-bucket-name> sube; aws s3 ls s3://<name> enumera objetos."
+                    ]
+                },
+                "vpc-network": {
+                    "label": "Construir una VPC con una subred",
+                    "description": "Crea una VPC y luego recorta una subred de ella: la base de cada red AWS.",
+                    "hints": [
+                        "aws ec2 create-vpc --cidr-block 10.1.0.0/16 devuelve un id vpc-.",
+                        "aws ec2 create-subnet --vpc-id <vpc-id> --cidr-block 10.1.1.0/24 pone una subred dentro."
+                    ]
+                },
+                "alb-health": {
+                    "label": "Inspeccionar el balanceador de carga",
+                    "description": "Encuentra el balanceador de carga de aplicación y verifica que sus objetivos estén sanos.",
+                    "hints": [
+                        "aws elbv2 describe-load-balancers muestra el ALB y su nombre DNS.",
+                        "aws elbv2 describe-target-groups da el ARN del grupo de objetivos.",
+                        "aws elbv2 describe-target-health --target-group-arn <arn> — ambos objetivos deberían estar sanos."
+                    ]
+                },
+                "cloudwatch-alarms": {
+                    "label": "Revisar alarmas de CloudWatch",
+                    "description": "Enumera las alarmas de CloudWatch e identifica cuál necesita atención.",
+                    "hints": [
+                        "aws cloudwatch describe-alarms muestra cada alarma y su estado.",
+                        "Una alarma está en estado ALARM: en producción eso llamaría a alguien."
+                    ]
+                },
+                "cleanup": {
+                    "label": "Limpiar lo que construiste",
+                    "description": "Termina la instancia que lanzaste. Los arquitectos limpian: los recursos en ejecución cuestan dinero.",
+                    "hints": [
+                        "aws ec2 terminate-instances --instance-ids <your-instance-id>",
+                        "aws ec2 describe-instances después debería mostrarla como terminada."
+                    ]
+                }
+            }
+        },
+        "aws-iam-001": {
+            "title": "Políticas IAM y privilegio mínimo",
+            "description": "Trabaja en el banco de políticas IAM: lee los usuarios, roles y políticas de la cuenta, prueba lo que permiten con el simulador de políticas, encuentra el rol de despliegue con privilegios excesivos, reescribe su política a privilegio mínimo, bloquea su política de confianza, limita a un usuario con un límite de permisos y verifica todo con el simulador. Alineado con SCS-C03 (IAM es el 20 % del examen).",
+            "targets": {
+                "iam-workbench": {
+                    "role": "Banco simulado de políticas IAM"
+                }
+            },
+            "objectives": {
+                "list-identities": {
+                    "label": "Inventariar los usuarios y roles IAM",
+                    "description": "Mira quién existe en la cuenta antes de tocar cualquier política.",
+                    "hints": [
+                        "iam list-users muestra usuarios, políticas adjuntas y límites.",
+                        "iam list-roles muestra los dos roles y sus políticas."
+                    ]
+                },
+                "read-policies": {
+                    "label": "Leer los documentos de políticas administradas",
+                    "description": "Lee el JSON de al menos tres políticas administradas: las políticas son código, léelas.",
+                    "hints": [
+                        "iam get-policy <name> imprime el documento completo.",
+                        "Compara DevS3Scoped (acotada) con PowerUserFlawed (sospechosa)."
+                    ]
+                },
+                "simulate-allow": {
+                    "label": "Simular: confirmar que dev puede leer el bucket",
+                    "description": "Usa el simulador de políticas para probar una ruta de acceso legítima.",
+                    "hints": [
+                        "iam simulate user/dev s3:GetObject arn:aws:s3:::dev-bucket/report.csv",
+                        "El simulador muestra ALLOW/DENY y exactamente qué declaración coincidió."
+                    ]
+                },
+                "find-flaw": {
+                    "label": "Encontrar la política con privilegios excesivos",
+                    "description": "Un rol puede hacer mucho más de lo que su trabajo necesita. Pruébalo con el simulador.",
+                    "hints": [
+                        "¿Qué rol usaría un trabajo de despliegue? Revisa primero el JSON de su política adjunta.",
+                        "iam simulate role/DeployRole iam:CreateUser * — un rol de despliegue nunca debería permitir eso."
+                    ]
+                },
+                "fix-policy": {
+                    "label": "Reescribir la política defectuosa (privilegio mínimo)",
+                    "description": "Reemplaza el comodín de PowerUserFlawed con las acciones de despliegue acotadas que el rol necesita.",
+                    "hints": [
+                        "iam put-policy PowerUserFlawed '<json>' — mantén acciones de despliegue (ec2, s3 acotado), elimina \"*\" e iam:*.",
+                        "Las acciones de escritura deben apuntar a recursos específicos, no a \"*\". Las acciones de lectura pueden seguir amplias."
+                    ]
+                },
+                "fix-trust": {
+                    "label": "Bloquear la política de confianza del rol",
+                    "description": "La política de confianza de DeployRole permite que cualquier cuenta AWS lo asuma. Acótala a un principal con condiciones.",
+                    "hints": [
+                        "iam set-trust-policy DeployRole '<json>' con Principal AWS = un ARN de rol específico.",
+                        "Agrega una Condition (por ejemplo Bool aws:MultiFactorAuthPresent true) como tiene AnalyticsRole."
+                    ]
+                },
+                "set-boundary": {
+                    "label": "Limitar al usuario dev con un límite de permisos",
+                    "description": "Los límites fijan los permisos máximos: defensa en profundidad sobre las políticas de identidad.",
+                    "hints": [
+                        "iam set-boundary --user dev --policy <name> — elige una política que limite a dev sensatamente.",
+                        "Vuelve a ejecutar el simulador después: incluso un Allow puede ser denegado por el límite."
+                    ]
+                },
+                "verify": {
+                    "label": "Verificar privilegio mínimo con el simulador",
+                    "description": "Prueba el estado final: el acceso legítimo funciona, la escalación se deniega.",
+                    "hints": [
+                        "iam simulate user/dev s3:GetObject arn:aws:s3:::dev-bucket/report.csv → ALLOW",
+                        "iam simulate user/dev iam:CreateUser * → DENY"
                     ]
                 }
             }

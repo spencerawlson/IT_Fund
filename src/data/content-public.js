@@ -33769,6 +33769,42 @@ export const deckTitlesI18n = {
     "lx-cli": {
       "title": "Ligne de commande et système de fichiers",
       "summary": "Naviguer, créer, déplacer et trouver des fichiers depuis le shell."
+    },
+    "sec-concepts": {
+      "title": "Concepts de sécurité",
+      "summary": "CIA, AAA, contrôles, confiance zéro (zero trust) et gestion des changements. (Domaine 1.0)"
+    },
+    "sec-threats": {
+      "title": "Acteurs de la menace et ingénierie sociale",
+      "summary": "Qui attaque, pourquoi, et comment on trompe les gens. (Objectifs 2.1, 2.2)"
+    },
+    "sec-malware": {
+      "title": "Logiciels malveillants et indicateurs d'attaque",
+      "summary": "Types de logiciels malveillants et signes de compromission. (Objectif 2.4)"
+    },
+    "sec-crypto": {
+      "title": "Cryptographie et PKI",
+      "summary": "Symétrique, asymétrique, hachage, certificats. (Objectif 1.4)"
+    },
+    "sec-iam": {
+      "title": "Gestion des identités et des accès",
+      "summary": "MFA, SSO, fédération et modèles d'accès. (Objectif 4.6)"
+    },
+    "sec-architecture": {
+      "title": "Architecture de sécurité",
+      "summary": "Conception sécurisée, cloud, IoT/OT et protection des données. (Domaine 3.0)"
+    },
+    "sec-ops": {
+      "title": "Opérations de sécurité",
+      "summary": "Durcissement, gestion des vulnérabilités, surveillance et réponse aux incidents. (Domaine 4.0, 28 %)"
+    },
+    "sec-governance": {
+      "title": "Gouvernance, risque et conformité",
+      "summary": "Gestion des risques, politiques, tiers et audits. (Domaine 5.0, 20 %)"
+    },
+    "sec-ai-apps": {
+      "title": "Sécurité des applications et de l'IA",
+      "summary": "Codage sécurisé, attaques web et menaces IA (nouveau dans SY0-801)."
     }
   },
   "es": {
@@ -33791,6 +33827,42 @@ export const deckTitlesI18n = {
     "lx-cli": {
       "title": "Línea de comandos y sistema de archivos",
       "summary": "Navegar, crear, mover y encontrar archivos desde el shell."
+    },
+    "sec-concepts": {
+      "title": "Conceptos de seguridad",
+      "summary": "CIA, AAA, controles, confianza cero (zero trust) y gestión de cambios. (Dominio 1.0)"
+    },
+    "sec-threats": {
+      "title": "Actores de amenaza e ingeniería social",
+      "summary": "Quién ataca, por qué y cómo se engaña a las personas. (Objetivos 2.1, 2.2)"
+    },
+    "sec-malware": {
+      "title": "Malware e indicadores de ataque",
+      "summary": "Tipos de malware y señales de compromiso. (Objetivo 2.4)"
+    },
+    "sec-crypto": {
+      "title": "Criptografía y PKI",
+      "summary": "Simétrico, asimétrico, hashing, certificados. (Objetivo 1.4)"
+    },
+    "sec-iam": {
+      "title": "Gestión de identidades y accesos",
+      "summary": "MFA, SSO, federación y modelos de acceso. (Objetivo 4.6)"
+    },
+    "sec-architecture": {
+      "title": "Arquitectura de seguridad",
+      "summary": "Diseño seguro, nube, IoT/OT y protección de datos. (Dominio 3.0)"
+    },
+    "sec-ops": {
+      "title": "Operaciones de seguridad",
+      "summary": "Endurecimiento, gestión de vulnerabilidades, monitorización y respuesta a incidentes. (Dominio 4.0, 28 %)"
+    },
+    "sec-governance": {
+      "title": "Gobernanza, riesgo y cumplimiento",
+      "summary": "Gestión de riesgos, políticas, terceros y auditorías. (Dominio 5.0, 20 %)"
+    },
+    "sec-ai-apps": {
+      "title": "Seguridad de aplicaciones e IA",
+      "summary": "Codificación segura, ataques web y amenazas de IA (nuevo en SY0-801)."
     }
   }
 };
