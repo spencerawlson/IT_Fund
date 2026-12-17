@@ -873,6 +873,28 @@ describe('useCypherVoice loading', () => {
     } finally { delete globalThis.Audio; }
   });
 
+  it('late priming resolution never pauses/mutes the real summary line', async () => {
+    FakeAudioElement.instances = [];
+    globalThis.Audio = FakeAudioElement;
+    try {
+      const el = getSharedBriefingAudioElement();
+      let resolvePrime;
+      el.play = function () { this.playCalls += 1; this.paused = false; return new Promise((r) => { resolvePrime = r; }); };
+      unlockVoiceAudio(); // prime starts, promise pending
+      expect(el.muted).toBe(true);
+      mount();
+      // Summary swaps src and plays before prime resolves.
+      el.play = FakeAudioElement.prototype.play;
+      await TestRenderer.act(async () => { await latest.play(BRIEFING_LINE, 'cypher', 'briefing'); });
+      expect(el.paused).toBe(false);
+      resolvePrime();
+      await Promise.resolve(); await Promise.resolve();
+      expect(el.paused).toBe(false); // prime did not kill the voice
+      expect(el.muted).toBe(false);
+      expect(latest.playing).toBe(true);
+    } finally { delete globalThis.Audio; }
+  });
+
   it('autoplay refusal (NotAllowedError) holds for the tap gate, never silent-advances', async () => {
     FakeAudioElement.instances = [];
     globalThis.Audio = FakeAudioElement;

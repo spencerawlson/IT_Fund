@@ -658,7 +658,7 @@ export function useCypherVoice(voiceRef) {
       el.muted = false;
       // iOS ignores element.volume (hardware buttons only);
       // set it anyway for desktop/Android.
-      try { el.volume = volume; } catch { /* ignore */ }
+      try { el.volume = volume > 0 ? volume : 0.9; } catch { /* ignore */ }
       el.preload = 'auto';
       el.playsInline = true;
       if (el.src !== staticUrl && !el.src?.endsWith(staticUrl)) el.src = staticUrl;
@@ -691,6 +691,11 @@ export function useCypherVoice(voiceRef) {
         if (played?.then) {
           played.then(() => {
             if (playIdRef.current !== playId) return;
+            // Re-assert audibility: a late priming callback must
+            // never leave the real line muted/paused.
+            el.muted = false;
+            try { el.volume = volume > 0 ? volume : 0.9; } catch { /* ignore */ }
+            if (el.paused && !el.ended) { try { el.play()?.catch?.(() => {}); } catch { /* ignore */ } }
             setLoading(false);
           }).catch((err) => {
             if (playIdRef.current !== playId) return;

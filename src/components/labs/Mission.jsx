@@ -22,7 +22,37 @@ export function MissionBrief({ mission, voice, voiceRef }) {
   const v = voice || ownVoice;
   const summary = mission?.summary || (mission?.brief || []).filter(Boolean).join(' ');
   const autoRef = useRef(false);
-  const play = useCallback(() => { if (summary) v.play(summary, 'cypher', 'briefing'); }, [summary, v]);
+  const musicRef = useRef(null);
+  // Midnight Protocol loop under the mission (Spencer supplied the
+  // track for lesson videos; no mission music existed before).
+  // Separate HTMLAudioElement (iOS media playback, ignores silent
+  // switch), ducked while Cypher talks, tied to the same mute.
+  const startMusic = useCallback(() => {
+    try {
+      if (!musicRef.current) {
+        const el = new Audio('/audio/midnight-protocol.mp3');
+        el.loop = true; el.preload = 'auto'; el.playsInline = true;
+        el.setAttribute?.('playsinline', '');
+        musicRef.current = el;
+      }
+      const el = musicRef.current;
+      el.muted = !!v.muted;
+      el.volume = v.playing && !v.paused ? 0.07 : 0.18;
+      if (el.paused) el.play()?.catch?.(() => {});
+    } catch { /* music is garnish; never break the mission */ }
+  }, [v.muted, v.playing, v.paused]);
+  const play = useCallback(() => { startMusic(); if (summary) v.play(summary, 'cypher', 'briefing'); }, [summary, v, startMusic]);
+  useEffect(() => { // duck / mute live
+    const el = musicRef.current; if (!el) return;
+    el.muted = !!v.muted;
+    el.volume = v.playing && !v.paused ? 0.07 : 0.18;
+  }, [v.muted, v.playing, v.paused]);
+  useEffect(() => { // start on first tap anywhere if autoplay was refused
+    if (hasVoiceGesture()) startMusic();
+    const onTap = () => startMusic();
+    document.addEventListener('pointerdown', onTap, true);
+    return () => { document.removeEventListener('pointerdown', onTap, true); musicRef.current?.pause?.(); };
+  }, []);
 
   useEffect(() => {
     if (autoRef.current || !summary) return;
