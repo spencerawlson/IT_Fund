@@ -46,10 +46,13 @@
 // Mechanism landed 2026-12-17 (PR #263) with empty overlays. First
 // content tranche (2026-12-17): the five FREE decks are fully translated
 // fr-FR + es (57/57 cards, 7/7 puzzles, deck titles/summaries —
-// free-decks.<lang>.js). Rollout next (docs/LOCALIZATION.md): Security+
-// decks, then CISSP; an exam flips to fr/es only when its whole cert pool
-// is translated (all-or-nothing — see backend/content.py), so exams still
-// serve English and report it.
+// free-decks.<lang>.js). Second tranche (2026-12-17): the nine Security+
+// decks (124/124 cards, 6/6 puzzles — security.<lang>.js), so every
+// Security+ deck serves whole in fr/es. Rollout next
+// (docs/LOCALIZATION.md): CISSP decks; an exam flips to fr/es only when
+// its whole cert pool is translated (all-or-nothing — see
+// backend/content.py; the secplus pool also spans cyber-track decks), so
+// exams still serve English and report it.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
@@ -57,8 +60,10 @@ export const CARDS_I18N_LANGS = ['fr', 'es'];
 /** @type {Record<string, Record<string, {title?: string, summary?: string, cards?: Record<string, {q: string, a: string, x: string, wrong: string[]}>, puzzles?: Record<string, {prompt?: string, x?: string, items?: string[]}>}>>} */
 import freeDecksFr from './free-decks.fr.js';
 import freeDecksEs from './free-decks.es.js';
+import securityFr from './security.fr.js';
+import securityEs from './security.es.js';
 
 export const CARDS_I18N = {
-  fr: { ...freeDecksFr },
-  es: { ...freeDecksEs },
+  fr: { ...freeDecksFr, ...securityFr },
+  es: { ...freeDecksEs, ...securityEs },
 };

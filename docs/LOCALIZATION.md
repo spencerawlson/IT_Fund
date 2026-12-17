@@ -300,3 +300,31 @@ is France French (fr-FR, `vous`); Spanish is neutral (`tú`).
   `lang` now sent with every request); dead legacy session components
   (`FlashcardSession`, `QuizSession`, `StudySheet`) and admin surfaces
   were left untouched.
+
+## Phase 2 — second card/lab content: Security+ decks + cloud labs (2026-12-17)
+
+- **Security+ decks complete**: all nine decks (`sec-concepts` …
+  `sec-ai-apps`) — 124/124 cards + 6/6 puzzles + deck titles/summaries
+  per language, authored in `src/data/academy/i18n/security.<lang>.js`,
+  keyed by the shared card/puzzle UUIDs (progress/rev untouched).
+  Census: `translatedCards` 181/181 (57 free + 124 Security+),
+  `translatedDecks` 14/14. Every Security+ deck now serves whole in
+  fr/es behind the same entitlement gate; only the translated deck
+  titles/summaries join the public bundle (already-public structure),
+  card bodies stay behind the entitled API. The Security+ **exam still
+  serves English**: the secplus cert pool also spans cyber-track decks
+  (all-or-nothing per pool), so it flips only when those are translated
+  too.
+- **Cloud labs complete**: the four cloud-category labs
+  (`cloud-aws-audit-001`, `cloud-terraform-001`, `aws-cli-001`,
+  `aws-iam-001`) — every title/description/target role/objective
+  label+description/hint in `backend/labs/i18n_data.py` (26 objectives,
+  44 hints per language), so each passes the all-or-nothing check and
+  serves whole in fr/es. Commands, hostnames, paths and ARNs stay
+  English. Lab total: 20/61 translated.
+- **Remaining**: 208/222 decks (3,048/3,229 cards, 63/76 puzzles) —
+  next CISSP decks (19 decks, 214 cards, 5 puzzles; the CISSP exam
+  flips only at pool completeness), then the remaining tracks;
+  41/61 labs (networking 17, devops 10, linux 9, python 5);
+  validator messages last. Untranslated content keeps serving English
+  and reporting it (`lang: "en"`, per-lab `translated: false`).

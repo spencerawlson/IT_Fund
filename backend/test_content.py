@@ -420,8 +420,9 @@ def test_unknown_language_falls_back_to_english_and_says_so():
 
 
 # ---------- flashcards/exams i18n (mechanism PR #263; first content) ----------
-# The five free decks ship fully translated fr+es (57 cards); premium decks
-# are still English. Injected-overlay tests prove the contract on premium
+# The five free decks (57 cards) and the nine Security+ decks (124 cards,
+# second tranche 2026-12-17) ship fully translated fr+es; other premium
+# decks are still English. Injected-overlay tests prove the contract on premium
 # decks: per-card overlay with counts reported, exams all-or-nothing per
 # cert pool, entitlement gate identical in every language.
 
@@ -464,6 +465,25 @@ def test_free_deck_serves_french_and_spanish_complete():
     r = client.get("/api/content/deck/net-osi?lang=de")
     assert r.json()["lang"] == "en"
     assert r.json()["translatedCards"] == 0
+
+
+def test_security_deck_serves_french_and_spanish_complete():
+    # Second tranche: sec-iam (premium, 27 cards) is complete in fr and
+    # es behind the same entitlement gate, on the same UUIDs/revs.
+    assert client.get("/api/content/deck/sec-iam?lang=fr").status_code == 401
+    cookies, _ = _subscriber()
+    en = client.get("/api/content/deck/sec-iam", cookies=cookies).json()
+    for lang, title in (("fr", "Gestion des identités et des accès"),
+                        ("es", "Gestión de identidades y accesos")):
+        r = client.get(f"/api/content/deck/sec-iam?lang={lang}", cookies=cookies)
+        assert r.status_code == 200
+        data = r.json()
+        assert data["lang"] == lang
+        assert data["translatedCards"] == data["cardCount"] == 27
+        assert data["deck"]["title"] == title
+        assert [c["id"] for c in data["cards"]] == [c["id"] for c in en["cards"]]
+        assert [c["rev"] for c in data["cards"]] == [c["rev"] for c in en["cards"]]
+        assert all(len(c["wrong"]) == 3 for c in data["cards"])
 
 
 def test_deck_partial_overlay_per_card_counts_and_gate(monkeypatch):
