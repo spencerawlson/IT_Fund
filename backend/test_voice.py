@@ -553,3 +553,18 @@ def test_elevenlabs_payload_carries_settings(monkeypatch):
     assert seen["url"].endswith("/voice-sentinel-test")
     assert seen["json"]["voice_settings"] == settings
     assert seen["json"]["model_id"] == voice.MODEL
+
+
+def test_elevenlabs_failure_uses_openai_fallback_fr(monkeypatch):
+    class Boom:
+        def synthesize(self, *a, **k): raise RuntimeError("credits")
+    class FakeOpenAI:
+        def synthesize(self, voice_id, text, settings=None, lang="en", character="cypher"):
+            assert lang == "fr" and character == "cypher"
+            return FAKE_AUDIO
+    monkeypatch.setattr(voice, "get_provider", lambda: Boom())
+    monkeypatch.setattr(voice, "get_fallback_provider", lambda: FakeOpenAI())
+    monkeypatch.setenv("CYPHER_VOICE_ID", "voice-cypher-test")
+    _signed_in_user("voice-test", "v@example.com")
+    r = client.post("/api/voice/speak", json={"character": "cypher", "text": "Bonjour.", "lang": "fr-FR"})
+    assert r.json()["fallback"] is False

@@ -9,6 +9,7 @@ import { useOptionalAuth } from '@/lib/AuthContext';
 import { useCypherVoice, fetchVoiceStatus, warmVoice } from '@/api/voice';
 import { streamTutor } from '@/api/tutor';
 import { logCypherEvent } from '@/api/analytics';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const LEVELS = [
   { id: 'beginner', label: 'Beginner' },
@@ -78,6 +79,7 @@ const WARM_UP_MODES = ['explain', 'example', 'simplify'];
 // see "Sign in to ask Cypher" instead of the controls. Nothing about the
 // mission shows here: it lives in the handoff at the end of practice.
 export default function CypherLessonPanel({ lesson, missionId, lessonText, furtherReading }) {
+  const { lang } = useLanguage();
   const tutorEnabled = useTutorEnabled();
   const auth = useOptionalAuth();
   // Unknown (no auth context, or not checked yet) counts as signed in, so
@@ -134,6 +136,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
   }, [open, lesson.id, missionId]);
 
   const context = {
+    lang,
     track: lesson.trackId,
     topic: lesson.title,
     level,
@@ -152,8 +155,8 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
     if (!text || tutorLoading || tutorError) return;
     if (autoPlayedRef.current === text) return;
     autoPlayedRef.current = text;
-    voice.play(text);
-  }, [text, tutorLoading, tutorError, voice.play]);
+    voice.play(text, 'cypher', 'lesson', lang);
+  }, [text, tutorLoading, tutorError, voice.play, lang]);
 
   // Is Cypher's voice actually set up on this server? Asked once on
   // mount; a "no" disables the play button and the presets with the
@@ -188,6 +191,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
         try {
           const answer = await streamTutor(
             {
+              lang,
               track: lesson.trackId,
               topic: lesson.title,
               level,
@@ -201,7 +205,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
             { signal: controller.signal },
           );
           if (controller.signal.aborted || !answer) continue;
-          const warmed = await warmVoice(answer);
+          const warmed = await warmVoice(answer, lang);
           if (!warmed) return;
         } catch {
           return;
@@ -238,6 +242,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
     autoPlayedRef.current = '';
     setFollowUp('');
     ask({
+      lang,
       mode: 'chat',
       track: (lesson.title || lesson.trackId || '').slice(0, 80),
       level,
