@@ -34833,6 +34833,30 @@ export const deckTitlesI18n = {
     "cissp-cap-d8": {
       "title": "Capstone D8 : Jugement en scénario",
       "summary": "Décisions de développement sécurisé : chaîne d'approvisionnement, secrets et shift-left."
+    },
+    "cy-frameworks": {
+      "title": "Référentiels : ATT&CK, Kill Chain, CSF",
+      "summary": "Les cartes communes que les défenseurs utilisent pour raisonner sur les attaques."
+    },
+    "cy-crypto": {
+      "title": "La cryptographie en profondeur",
+      "summary": "Échange de clés, certificats, PKI et types de chiffrement. (Domaine 1.4)"
+    },
+    "cy-concepts": {
+      "title": "Concepts fondamentaux de sécurité",
+      "summary": "CIA, AAA, confiance zéro (zero trust), sécurité physique et principes de conception. (Domaines 1.1 à 1.3)"
+    },
+    "cy-soc": {
+      "title": "Fondamentaux de l'analyste SOC",
+      "summary": "Triage, journaux, alertes et analyse du hameçonnage (phishing)."
+    },
+    "cy-threat-actors": {
+      "title": "Acteurs de la menace et vecteurs d'attaque",
+      "summary": "Qui attaque, pourquoi, et l'ingénierie sociale qu'ils utilisent."
+    },
+    "cy-malware": {
+      "title": "Types de logiciels malveillants (malware)",
+      "summary": "Du rançongiciel aux rootkits : ce que chacun fait et comment il se propage."
     }
   },
   "es": {
@@ -34967,6 +34991,30 @@ export const deckTitlesI18n = {
     "cissp-cap-d8": {
       "title": "Capstone D8: Juicio en escenarios",
       "summary": "Decisiones de desarrollo seguro: cadena de suministro, secretos y shift-left."
+    },
+    "cy-frameworks": {
+      "title": "Marcos de referencia: ATT&CK, Kill Chain, CSF",
+      "summary": "Los mapas compartidos que usan los defensores para razonar sobre los ataques."
+    },
+    "cy-crypto": {
+      "title": "Criptografía a fondo",
+      "summary": "Intercambio de claves, certificados, PKI y tipos de cifrado. (Dominio 1.4)"
+    },
+    "cy-concepts": {
+      "title": "Conceptos fundamentales de seguridad",
+      "summary": "CIA, AAA, confianza cero (zero trust), seguridad física y principios de diseño. (Dominios 1.1 a 1.3)"
+    },
+    "cy-soc": {
+      "title": "Fundamentos del analista SOC",
+      "summary": "Triage, registros, alertas y análisis de phishing."
+    },
+    "cy-threat-actors": {
+      "title": "Actores de amenaza y vectores de ataque",
+      "summary": "Quién ataca, por qué, y la ingeniería social que usan."
+    },
+    "cy-malware": {
+      "title": "Tipos de malware",
+      "summary": "Del ransomware a los rootkits: qué hace cada uno y cómo se propaga."
     }
   }
 };

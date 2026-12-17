@@ -86,12 +86,16 @@ describe('content export', () => {
       'cissp-cap-d1', 'cissp-cap-d2', 'cissp-cap-d3', 'cissp-cap-d4',
       'cissp-cap-d5', 'cissp-cap-d6', 'cissp-cap-d7', 'cissp-cap-d8',
     ];
-    const TRANSLATED_DECKS = [...LIB_FREE_DECKS, ...SECURITY_DECKS, ...CISSP_DECKS];
-    it('exports free + Security+ + CISSP decks fr/es, census 395/33', () => {
+    const CYBER_BEGINNER_DECKS = [
+      'cy-frameworks', 'cy-crypto', 'cy-concepts',
+      'cy-soc', 'cy-threat-actors', 'cy-malware',
+    ];
+    const TRANSLATED_DECKS = [...LIB_FREE_DECKS, ...SECURITY_DECKS, ...CISSP_DECKS, ...CYBER_BEGINNER_DECKS];
+    it('exports free + Security+ + CISSP + Cyber beginner decks fr/es, census 577/39', () => {
       const full = buildContentJson();
       for (const lang of ['fr', 'es']) {
-        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(395);
-        expect(Object.keys(full.puzzlesI18n[lang])).toHaveLength(18);
+        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(577);
+        expect(Object.keys(full.puzzlesI18n[lang])).toHaveLength(19);
         expect(Object.keys(full.deckI18n[lang]).sort()).toEqual([...TRANSLATED_DECKS].sort());
       }
       // Shared-UUID rule: every translated key is a real card id from a
@@ -99,7 +103,7 @@ describe('content export', () => {
       const translatedCardIds = new Set(
         allDecks.filter((d) => TRANSLATED_DECKS.includes(d.id)).flatMap((d) => d.cards.map((c) => c.id)),
       );
-      expect(translatedCardIds.size).toBe(395);
+      expect(translatedCardIds.size).toBe(577);
       for (const lang of ['fr', 'es']) {
         expect(new Set(Object.keys(full.cardsI18n[lang]))).toEqual(translatedCardIds);
       }
@@ -108,8 +112,8 @@ describe('content export', () => {
         expect(Object.keys(fresh.freeDeckContentI18n[lang]).sort()).toEqual([...LIB_FREE_DECKS].sort());
         expect(Object.keys(fresh.deckTitlesI18n[lang]).sort()).toEqual([...TRANSLATED_DECKS].sort());
       }
-      expect(census().translatedCards).toEqual({ fr: 395, es: 395 });
-      expect(census().translatedDecks).toEqual({ fr: 33, es: 33 });
+      expect(census().translatedCards).toEqual({ fr: 577, es: 577 });
+      expect(census().translatedDecks).toEqual({ fr: 39, es: 39 });
     });
 
     it('flattens a valid overlay by UUID + deck id', () => {

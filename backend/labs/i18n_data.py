@@ -4,7 +4,9 @@ Complete fr-FR + es overlays for the 14 cybersecurity-category labs
 (including PortBlast, which the console merges into that track), the two
 free labs (net-vlan-001, py-basics-001) and the four cloud-category labs
 (cloud-aws-audit-001, cloud-terraform-001, aws-cli-001, aws-iam-001,
-added 2026-12-17) — 20 labs, every title,
+added 2026-12-17) and the nine linux-category labs
+(linux-terminal-001 … linux-hardening-001, added 2026-12-17) — 29 labs,
+every title,
 description, target role, objective label/description and hint, so each
 lab passes overlay_lab's all-or-nothing completeness check and serves
 whole in fr/es. Keyed by lab id / objective id / target hostname (the
@@ -1106,6 +1108,435 @@ LAB_I18N = {
                     ]
                 }
             }
+        },
+        "linux-terminal-001": {
+            "title": "Essentiels du terminal Linux",
+            "description": "Apprenez la ligne de commande Linux telle qu'elle est réellement utilisée : naviguez dans le système de fichiers, copiez et déplacez des fichiers, verrouillez les permissions, recherchez dans les journaux avec grep, gérez les processus, diagnostiquez un service nginx en échec à partir de ses journaux, inspectez les ports en écoute et gérez les utilisateurs. Tout est simulé — rien ne s'exécute sur un hôte réel. Aligné sur les objectifs CompTIA Linux+ (XK0-005).",
+            "targets": {
+                "linux-lab": {
+                    "role": "Poste de travail Ubuntu 24.04 (simulé)"
+                }
+            },
+            "objectives": {
+                "navigate": {
+                    "label": "Trouvez vos repères",
+                    "description": "Orientez-vous : vérifiez où vous êtes, listez les fichiers et déplacez-vous dans /var/log.",
+                    "hints": [
+                        "pwd affiche votre répertoire courant ; ls -la montre aussi les fichiers cachés.",
+                        "cd /var/log vous y déplace ; cd ~ vous ramène à votre répertoire personnel."
+                    ]
+                },
+                "backup-files": {
+                    "label": "Sauvegardez vos notes",
+                    "description": "Créez un répertoire de sauvegarde sous ~/projects et copiez-y notes.txt.",
+                    "hints": [
+                        "mkdir ~/projects/backup crée le répertoire.",
+                        "cp ~/notes.txt ~/projects/backup/ copie le fichier dedans."
+                    ]
+                },
+                "harden-permissions": {
+                    "label": "Verrouillez vos notes privées",
+                    "description": "Votre notes.txt est lisible par tous. Limitez-le à la lecture/écriture pour le propriétaire uniquement.",
+                    "hints": [
+                        "ls -l ~/notes.txt affiche le mode actuel.",
+                        "chmod 600 ~/notes.txt vous donne rw et rien à personne d'autre."
+                    ]
+                },
+                "extract-errors": {
+                    "label": "Extrayez les erreurs des journaux",
+                    "description": "Trouvez chaque ligne contenant ERROR dans /var/log/syslog et enregistrez-les dans ~/errors.txt.",
+                    "hints": [
+                        "grep ERROR /var/log/syslog affiche les lignes correspondantes.",
+                        "Ajoutez > ~/errors.txt pour rediriger la sortie vers un fichier."
+                    ]
+                },
+                "kill-runaway": {
+                    "label": "Arrêtez le processus incontrôlé",
+                    "description": "Quelque chose consomme presque tout le CPU. Trouvez-le et terminez-le.",
+                    "hints": [
+                        "ps aux ou top affiche l'utilisation du CPU par processus — cherchez la valeur aberrante.",
+                        "kill <pid> le termine. Ne tuez ni le PID 1 ni votre propre shell."
+                    ]
+                },
+                "fix-nginx": {
+                    "label": "Sauvez le serveur web",
+                    "description": "nginx n'a pas démarré. Diagnostiquez-le à partir des journaux du service, réparez la configuration et remettez le service en marche.",
+                    "hints": [
+                        "systemctl status nginx confirme l'échec ; journalctl -u nginx en montre la cause.",
+                        "Le journal pointe vers une directive invalide dans /etc/nginx/nginx.conf — comparez-la au fichier .bak.",
+                        "Copiez la sauvegarde par-dessus la configuration cassée, puis systemctl start nginx."
+                    ]
+                },
+                "find-ssh-port": {
+                    "label": "Sur quel port écoute sshd ?",
+                    "description": "Déterminez sur quel port TCP le démon SSH écoute et notez-le dans ~/ssh_port.txt.",
+                    "hints": [
+                        "ss -tuln liste les sockets en écoute — cherchez la ligne ssh.",
+                        "echo 22 > ~/ssh_port.txt note votre réponse (remplacez 22 par ce que vous trouvez)."
+                    ]
+                },
+                "create-user": {
+                    "label": "Intégrez un nouvel utilisateur",
+                    "description": "Créez un utilisateur deploy avec un répertoire personnel et définissez son mot de passe.",
+                    "hints": [
+                        "useradd -m deploy crée le compte et son répertoire personnel.",
+                        "passwd deploy définit le mot de passe (simulé — rien de réel n'est stocké)."
+                    ]
+                }
+            }
+        },
+        "linux-users-001": {
+            "title": "Utilisateurs, groupes et sudo sous Linux",
+            "description": "Créez des utilisateurs et des groupes et déléguez un accès sudo selon le moindre privilège — comme le fait un administrateur système dès le premier jour. Ce conteneur n'est pas privilégié : les commandes useradd/groupadd/usermod gèrent ici une racine d'entraînement à ~/sysroot (formats /etc/passwd, /etc/group et sudoers.d identiques octet pour octet) ; sur un hôte réel, vous exécuteriez les mêmes commandes en tant que root. Vous validerez aussi un vrai fichier sudoers drop-in avec visudo et listerez vos propres privilèges sudo réels avec sudo -l.",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Poste d'administration Linux"
+                }
+            },
+            "objectives": {
+                "create-user": {
+                    "label": "Créez un utilisateur deploy",
+                    "hints": [
+                        "useradd -m -s /bin/bash deploy",
+                        "Vérifiez : cat ~/sysroot/etc/passwd"
+                    ]
+                },
+                "create-group": {
+                    "label": "Créez un groupe deployers",
+                    "hints": [
+                        "groupadd deployers",
+                        "Vérifiez : cat ~/sysroot/etc/group"
+                    ]
+                },
+                "add-to-group": {
+                    "label": "Ajoutez deploy au groupe deployers",
+                    "hints": [
+                        "usermod -aG deployers deploy",
+                        "Vérifiez : grep deployers ~/sysroot/etc/group"
+                    ]
+                },
+                "sudoers-dropin": {
+                    "label": "Rédigez un fichier sudoers drop-in selon le moindre privilège",
+                    "hints": [
+                        "Modifiez ~/sysroot/etc/sudoers.d/deploy — autorisez uniquement /usr/bin/systemctl restart app, sans ALL général."
+                    ]
+                },
+                "sudoers-syntax": {
+                    "label": "Validez la syntaxe sudoers avec visudo",
+                    "hints": [
+                        "visudo -c -f ~/sysroot/etc/sudoers.d/deploy — cherchez « parsed OK »."
+                    ]
+                },
+                "sudo-list": {
+                    "label": "Listez vos propres privilèges sudo",
+                    "hints": [
+                        "sudo -l — notez qu'il liste les privilèges même si sudo ne peut pas élever les droits dans ce conteneur."
+                    ]
+                }
+            }
+        },
+        "linux-permissions-001": {
+            "title": "Permissions et ACL",
+            "description": "Maîtrisez le modèle de permissions sur de vrais fichiers : bits de mode classiques, propriété, bits spéciaux setgid/sticky et ACL POSIX avec setfacl/getfacl. Tout s'exécute ici pour de vrai en tant qu'utilisateur student. (chown vers un autre utilisateur nécessite root : les changements de propriété se pratiquent donc avec chgrp vers des groupes auxquels vous appartenez ; la syntaxe est identique.) Les objectifs sont vérifiés par rapport à l'état réel des fichiers dans votre conteneur — faites le travail et ils se cochent ; aucune attestation.",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Poste d'administration Linux"
+                }
+            },
+            "objectives": {
+                "lock-secret": {
+                    "label": "Verrouillez secret.txt pour le propriétaire uniquement",
+                    "hints": [
+                        "chmod 600 ~/permissions-lab/secret.txt",
+                        "Vérifiez : stat -c %a ~/permissions-lab/secret.txt"
+                    ]
+                },
+                "exec-script": {
+                    "label": "Rendez deploy.sh exécutable",
+                    "hints": [
+                        "chmod 755 ~/permissions-lab/deploy.sh",
+                        "Vérifiez : ls -l ~/permissions-lab/deploy.sh"
+                    ]
+                },
+                "shared-dir": {
+                    "label": "Créez un répertoire de collaboration setgid",
+                    "hints": [
+                        "chgrp devs ~/permissions-lab/shared && chmod 2770 ~/permissions-lab/shared"
+                    ]
+                },
+                "acl-entry": {
+                    "label": "Accordez à alice un accès en lecture seule avec une ACL",
+                    "hints": [
+                        "setfacl -m u:alice:r-- ~/permissions-lab/report.txt",
+                        "Vérifiez : getfacl ~/permissions-lab/report.txt"
+                    ]
+                },
+                "sticky-dropbox": {
+                    "label": "Créez une boîte de dépôt avec sticky bit",
+                    "hints": [
+                        "chmod 1777 ~/permissions-lab/dropbox — comme /tmp : tout le monde peut écrire, seuls les propriétaires suppriment."
+                    ]
+                }
+            }
+        },
+        "linux-ssh-001": {
+            "title": "Durcissement SSH",
+            "description": "Durcissez un vrai serveur OpenSSH : générez une paire de clés, déplacez le démon vers un port élevé, désactivez l'authentification par mot de passe, interdisez la connexion root et prouvez qu'une connexion par clé uniquement fonctionne. Le sshd d'ici s'exécute en tant qu'utilisateur non privilégié student sur le port 2222 — un sshd non-root ne peut pas se lier au port 22, ce qui est précisément la raison pour laquelle le durcissement le déplace hors du port par défaut.",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Poste d'administration Linux"
+                }
+            },
+            "objectives": {
+                "review-config": {
+                    "label": "Examinez le sshd_config de départ",
+                    "hints": [
+                        "cat ~/ssh-lab/sshd_config — notez Port 22, PasswordAuthentication yes, PermitRootLogin yes."
+                    ]
+                },
+                "keypair": {
+                    "label": "Générez une paire de clés ed25519",
+                    "hints": [
+                        "ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N ''",
+                        "Ajoutez ensuite le .pub à ~/.ssh/authorized_keys."
+                    ]
+                },
+                "harden-config": {
+                    "label": "Durcissez le sshd_config",
+                    "hints": [
+                        "Modifiez ~/ssh-lab/sshd_config : Port 2222, PasswordAuthentication no, PermitRootLogin no.",
+                        "Vérifiez la configuration effective : sshd -T -f ~/ssh-lab/sshd_config | grep -Ei 'port|passwordauth|permitroot'."
+                    ]
+                },
+                "start-sshd": {
+                    "label": "Démarrez sshd et confirmez qu'il écoute",
+                    "hints": [
+                        "/usr/sbin/sshd -f ~/ssh-lab/sshd_config -E ~/ssh-lab/sshd.log",
+                        "Vérifiez : ss -tlnp | grep 2222"
+                    ]
+                },
+                "key-login": {
+                    "label": "Connectez-vous avec votre clé (sans mot de passe)",
+                    "hints": [
+                        "ssh -p 2222 -o StrictHostKeyChecking=no student@localhost 'echo SSH_LOGIN_OK'"
+                    ]
+                }
+            }
+        },
+        "linux-firewall-001": {
+            "title": "Pare-feu (firewall) de l'hôte",
+            "description": "Rédigez une politique de pare-feu d'hôte — en toute honnêteté. iptables/nft nécessitent CAP_NET_ADMIN, que le fournisseur durci interdit : le noyau n'appliquera donc RIEN de ce que vous écrivez ici. Ce labo est plutôt un exercice d'écriture et de vérification : vous rédigez ~/firewall/rules.nft avec une politique de refus par défaut, et l'outil check-firewall valide la syntaxe et la sémantique (y compris une simulation de paquet), exactement comme un administrateur senior relit un jeu de règles avant de l'appliquer sur un hôte réel.",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Poste d'administration Linux"
+                }
+            },
+            "objectives": {
+                "write-rules": {
+                    "label": "Rédigez le jeu de règles",
+                    "hints": [
+                        "Modifiez ~/firewall/rules.nft — partez du squelette TODO et de la politique du README."
+                    ]
+                },
+                "checker-pass": {
+                    "label": "Passez la revue check-firewall",
+                    "hints": [
+                        "check-firewall — corrigez chaque FAIL jusqu'à voir ALL CHECKS PASSED.",
+                        "Essayez : check-firewall --test-packet 'dport=2222 src=10.0.2.5' pour simuler."
+                    ]
+                },
+                "default-deny": {
+                    "label": "Appliquez le refus par défaut",
+                    "hints": [
+                        "Votre chaîne input a besoin de 'policy drop' — le trafic sans correspondance ne doit pas passer."
+                    ]
+                },
+                "allow-ssh": {
+                    "label": "Autorisez explicitement SSH pour la gestion",
+                    "hints": [
+                        "Un accept explicite pour tcp dport 2222 depuis le réseau de gestion — le refus par défaut signifie que rien n'est ouvert par accident."
+                    ]
+                }
+            }
+        },
+        "linux-services-001": {
+            "title": "Diagnostic de services",
+            "description": "Trois services sont en panne et l'astreinte est pour vous. Diagnostiquez chaque échec à partir de ses journaux, réparez les configurations supervisord cassées et remettez tout en état RUNNING. Note honnête : systemd ne peut pas s'exécuter en tant que PID 1 dans un conteneur non privilégié, ce labo utilise donc supervisord — le flux de diagnostic (status -> logs -> fix config -> reread/update) est la même discipline que celle enseignée par systemd. Astuce : supervisorctl nécessite -c ~/supervisord.conf, ou utilisez le wrapper (supervisorctl seul fonctionne).",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Poste d'administration Linux"
+                }
+            },
+            "objectives": {
+                "read-logs": {
+                    "label": "Lisez les journaux des services en échec",
+                    "hints": [
+                        "supervisorctl status — puis supervisorctl tail web stderr (essayez chaque service)."
+                    ]
+                },
+                "fix-web": {
+                    "label": "Remettez le service web en marche",
+                    "hints": [
+                        "Le journal montre la vraie cause — vérifiez le chemin command= dans ~/services/conf.d/web.conf.",
+                        "Après la correction : supervisorctl reread && supervisorctl update."
+                    ]
+                },
+                "fix-worker": {
+                    "label": "Remettez le service worker en marche",
+                    "hints": [
+                        "worker.py se termine quand une variable d'environnement requise est manquante — le journal la nomme."
+                    ]
+                },
+                "fix-cache": {
+                    "label": "Remettez le service cache en marche",
+                    "hints": [
+                        "cache.py ne trouve pas son fichier de configuration — vérifiez le chemin --config dans cache.conf."
+                    ]
+                },
+                "root-causes": {
+                    "label": "Notez la cause racine de chaque échec",
+                    "hints": [
+                        "Une ligne chacun : ce qui n'allait pas et ce que vous avez changé."
+                    ]
+                }
+            }
+        },
+        "linux-cron-001": {
+            "title": "Cron et automatisation",
+            "description": "Planifiez de vraies tâches récurrentes avec une vraie syntaxe cron. Le démon cron du système nécessite root, qu'un conteneur non privilégié n'a pas : les tâches s'exécutent donc sous supercronic — un planificateur compatible crontab qui s'exécute en tant que votre utilisateur. Le format à cinq champs, les pièges (@reboot, PATH, gestion de %) et la discipline de vérification par la sortie sont identiques à ceux du cron système.",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Poste d'administration Linux"
+                }
+            },
+            "objectives": {
+                "write-crontab": {
+                    "label": "Rédigez un crontab avec deux tâches",
+                    "hints": [
+                        "Modifiez ~/cron/jobs.cron : un heartbeat chaque minute et un rapport toutes les 5 minutes.",
+                        "Format : * * * * * /home/student/cron/heartbeat.sh >> /home/student/cron/out/heartbeat.log 2>&1"
+                    ]
+                },
+                "valid-syntax": {
+                    "label": "Prouvez que chaque ligne s'analyse",
+                    "hints": [
+                        "Cinq champs de temps puis une commande — minutes heures dom month dow. Aucun raccourci tant que ça ne s'analyse pas."
+                    ]
+                },
+                "start-scheduler": {
+                    "label": "Démarrez le planificateur",
+                    "hints": [
+                        "supercronic ~/cron/jobs.cron > ~/cron/supercronic.log 2>&1 &",
+                        "Vérifiez : ps aux | grep supercronic"
+                    ]
+                },
+                "job-output": {
+                    "label": "Confirmez qu'une tâche s'est vraiment exécutée",
+                    "hints": [
+                        "Attendez ~70 secondes, puis cat ~/cron/out/heartbeat.log — cron se vérifie par sa sortie, pas par la foi."
+                    ]
+                }
+            }
+        },
+        "linux-audit-001": {
+            "title": "Journaux d'audit et fail2ban",
+            "description": "Quelqu'un martèle SSH. Travaillez le journal d'authentification prérempli comme un analyste : trouvez la source de l'attaque par force brute, comptez les tentatives, prouvez que le vrai filtre sshd correspond avec fail2ban-regex et rédigez un vrai jail.local qui bannirait l'attaquant. Note honnête : fail2ban-server nécessite root pour appliquer les bannissements, donc rien n'est réellement banni ici — votre jail.local est validé pour son exactitude, et la liste de bannissement est calculée à partir de vos réglages findtime/maxretry.",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Poste d'administration Linux"
+                }
+            },
+            "objectives": {
+                "view-log": {
+                    "label": "Ouvrez le journal d'authentification",
+                    "hints": [
+                        "cat ~/audit/auth.log — ou tail -30 pour la fenêtre récente."
+                    ]
+                },
+                "top-offender": {
+                    "label": "Identifiez l'adresse IP source de la force brute",
+                    "hints": [
+                        "grep -c 'Failed password' ~/audit/auth.log par IP — une adresse domine."
+                    ]
+                },
+                "count-attempts": {
+                    "label": "Comptez ses tentatives échouées",
+                    "hints": [
+                        "grep 'Failed password' ~/audit/auth.log | grep -c 203.0.113.66"
+                    ]
+                },
+                "filter-test": {
+                    "label": "Prouvez que le filtre sshd correspond",
+                    "hints": [
+                        "fail2ban-regex ~/audit/auth.log /etc/fail2ban/filter.d/sshd.conf — vérifiez « Matched lines »."
+                    ]
+                },
+                "jail-local": {
+                    "label": "Rédigez un jail.local",
+                    "hints": [
+                        "Écrivez ~/audit/jail.local : [sshd] avec bantime, findtime, maxretry."
+                    ]
+                },
+                "would-ban": {
+                    "label": "Confirmez qui votre jail bannirait",
+                    "hints": [
+                        "Avec maxretry 5 en 10 minutes, quelle IP déclenche le bannissement ?"
+                    ]
+                }
+            }
+        },
+        "linux-hardening-001": {
+            "title": "Épreuve finale de durcissement",
+            "description": "Un hôte a été provisionné n'importe comment et quelque chose y vit peut-être déjà. Lancez le vérificateur de posture, corrigez chaque FAIL — configuration SSH, délégation sudoers, permissions de fichiers, jeu de règles du pare-feu et une entrée cron malveillante plantée — jusqu'à ce qu'il rapporte POSTURE: HARDENED. C'est l'épreuve finale de tout le parcours Linux & Systems.",
+            "targets": {
+                "bastion": {
+                    "role": "Hôte bastion mal configuré (cible de durcissement)"
+                }
+            },
+            "objectives": {
+                "run-check": {
+                    "label": "Lancez le vérificateur de posture",
+                    "hints": [
+                        "~/posture-check — lisez chaque FAIL avant de corriger quoi que ce soit."
+                    ]
+                },
+                "fix-ssh": {
+                    "label": "Durcissez la configuration du démon SSH",
+                    "hints": [
+                        "~/ssh-lab/sshd_config : PasswordAuthentication no, Port 2222."
+                    ]
+                },
+                "fix-sudoers": {
+                    "label": "Limitez le fichier sudoers drop-in des contractors",
+                    "hints": [
+                        "~/sysroot/etc/sudoers.d/contractors : moindre privilège, sans NOPASSWD: ALL général."
+                    ]
+                },
+                "fix-perms": {
+                    "label": "Verrouillez le fichier secret et l'outil auxiliaire",
+                    "hints": [
+                        "secret.txt à 0600 ; ~/bin/tool ne doit pas être inscriptible par tous."
+                    ]
+                },
+                "fix-firewall": {
+                    "label": "Rédigez un jeu de règles de pare-feu qui passe",
+                    "hints": [
+                        "Corrigez ~/firewall/rules.nft, puis /usr/local/bin/check-firewall doit dire ALL CHECKS PASSED."
+                    ]
+                },
+                "fix-cron": {
+                    "label": "Supprimez l'entrée cron faible",
+                    "hints": [
+                        "~/cron/jobs.cron appelle un script depuis /tmp inscriptible par tous — supprimez-la ou déplacez-la."
+                    ]
+                },
+                "all-green": {
+                    "label": "Atteignez POSTURE: HARDENED",
+                    "hints": [
+                        "Relancez ~/posture-check jusqu'à ce que les six vérifications affichent PASS."
+                    ]
+                }
+            }
         }
     },
     "es": {
@@ -2193,6 +2624,435 @@ LAB_I18N = {
                     "hints": [
                         "iam simulate user/dev s3:GetObject arn:aws:s3:::dev-bucket/report.csv → ALLOW",
                         "iam simulate user/dev iam:CreateUser * → DENY"
+                    ]
+                }
+            }
+        },
+        "linux-terminal-001": {
+            "title": "Fundamentos de la terminal de Linux",
+            "description": "Aprende la línea de comandos de Linux tal como se usa de verdad: navega por el sistema de archivos, copia y mueve archivos, bloquea permisos, busca en los registros con grep, gestiona procesos, diagnostica un servicio nginx que falló a partir de sus registros, inspecciona los puertos en escucha y gestiona usuarios. Todo es simulado: nada se ejecuta en un host real. Alineado con los objetivos de CompTIA Linux+ (XK0-005).",
+            "targets": {
+                "linux-lab": {
+                    "role": "Estación de trabajo Ubuntu 24.04 (simulada)"
+                }
+            },
+            "objectives": {
+                "navigate": {
+                    "label": "Oriéntate en el sistema",
+                    "description": "Ubícate: comprueba dónde estás, lista los archivos y entra en /var/log.",
+                    "hints": [
+                        "pwd imprime tu directorio actual; ls -la también muestra los archivos ocultos.",
+                        "cd /var/log te lleva ahí; cd ~ te lleva a tu directorio personal."
+                    ]
+                },
+                "backup-files": {
+                    "label": "Haz una copia de seguridad de tus notas",
+                    "description": "Crea un directorio de copia de seguridad bajo ~/projects y copia notes.txt en él.",
+                    "hints": [
+                        "mkdir ~/projects/backup crea el directorio.",
+                        "cp ~/notes.txt ~/projects/backup/ copia el archivo ahí dentro."
+                    ]
+                },
+                "harden-permissions": {
+                    "label": "Bloquea tus notas privadas",
+                    "description": "Tu notes.txt puede leerlo cualquiera. Limítalo a lectura/escritura solo para el propietario.",
+                    "hints": [
+                        "ls -l ~/notes.txt muestra el modo actual.",
+                        "chmod 600 ~/notes.txt te da rw a ti y nada a nadie más."
+                    ]
+                },
+                "extract-errors": {
+                    "label": "Extrae los errores de los registros",
+                    "description": "Encuentra cada línea que contenga ERROR en /var/log/syslog y guárdalas en ~/errors.txt.",
+                    "hints": [
+                        "grep ERROR /var/log/syslog imprime las líneas coincidentes.",
+                        "Agrega > ~/errors.txt para redirigir la salida a un archivo."
+                    ]
+                },
+                "kill-runaway": {
+                    "label": "Detén el proceso descontrolado",
+                    "description": "Algo está consumiendo casi toda la CPU. Encuéntralo y termínalo.",
+                    "hints": [
+                        "ps aux o top muestra el uso de CPU por proceso: busca el valor fuera de lo normal.",
+                        "kill <pid> lo termina. No mates el PID 1 ni tu propia shell."
+                    ]
+                },
+                "fix-nginx": {
+                    "label": "Rescata el servidor web",
+                    "description": "nginx no arrancó. Diagnostica el problema a partir de los registros del servicio, repara la configuración y vuelve a levantar el servicio.",
+                    "hints": [
+                        "systemctl status nginx confirma el fallo; journalctl -u nginx muestra el motivo.",
+                        "El registro apunta a una directiva inválida en /etc/nginx/nginx.conf: compárala con el archivo .bak.",
+                        "Copia la copia de seguridad sobre la configuración dañada y luego ejecuta systemctl start nginx."
+                    ]
+                },
+                "find-ssh-port": {
+                    "label": "¿En qué puerto escucha sshd?",
+                    "description": "Determina en qué puerto TCP escucha el demonio SSH y regístralo en ~/ssh_port.txt.",
+                    "hints": [
+                        "ss -tuln lista los sockets en escucha: busca la fila de ssh.",
+                        "echo 22 > ~/ssh_port.txt registra tu respuesta (reemplaza 22 por lo que encuentres)."
+                    ]
+                },
+                "create-user": {
+                    "label": "Incorpora un usuario nuevo",
+                    "description": "Crea un usuario deploy con directorio personal y establece su contraseña.",
+                    "hints": [
+                        "useradd -m deploy crea la cuenta y su directorio personal.",
+                        "passwd deploy establece la contraseña (simulado: no se guarda nada real)."
+                    ]
+                }
+            }
+        },
+        "linux-users-001": {
+            "title": "Usuarios, grupos y sudo en Linux",
+            "description": "Crea usuarios y grupos y delega acceso sudo con privilegio mínimo, como lo hace un administrador de sistemas desde el primer día. Este contenedor no tiene privilegios, así que los comandos useradd/groupadd/usermod aquí gestionan una raíz de práctica en ~/sysroot (formatos /etc/passwd, /etc/group y sudoers.d idénticos byte a byte); en un host real ejecutarías los mismos comandos como root. También validarás un archivo sudoers drop-in real con visudo y listarás tus propios privilegios sudo reales con sudo -l.",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Estación de administración de Linux"
+                }
+            },
+            "objectives": {
+                "create-user": {
+                    "label": "Crea un usuario deploy",
+                    "hints": [
+                        "useradd -m -s /bin/bash deploy",
+                        "Verifica: cat ~/sysroot/etc/passwd"
+                    ]
+                },
+                "create-group": {
+                    "label": "Crea un grupo deployers",
+                    "hints": [
+                        "groupadd deployers",
+                        "Verifica: cat ~/sysroot/etc/group"
+                    ]
+                },
+                "add-to-group": {
+                    "label": "Agrega deploy al grupo deployers",
+                    "hints": [
+                        "usermod -aG deployers deploy",
+                        "Verifica: grep deployers ~/sysroot/etc/group"
+                    ]
+                },
+                "sudoers-dropin": {
+                    "label": "Escribe un archivo sudoers drop-in con privilegio mínimo",
+                    "hints": [
+                        "Edita ~/sysroot/etc/sudoers.d/deploy: concede solo /usr/bin/systemctl restart app, sin un ALL general."
+                    ]
+                },
+                "sudoers-syntax": {
+                    "label": "Valida la sintaxis de sudoers con visudo",
+                    "hints": [
+                        "visudo -c -f ~/sysroot/etc/sudoers.d/deploy: busca 'parsed OK'."
+                    ]
+                },
+                "sudo-list": {
+                    "label": "Lista tus propios privilegios sudo",
+                    "hints": [
+                        "sudo -l: nota que lista los privilegios aunque sudo no pueda escalar en este contenedor."
+                    ]
+                }
+            }
+        },
+        "linux-permissions-001": {
+            "title": "Permisos y ACL",
+            "description": "Domina el modelo de permisos en archivos reales: bits de modo clásicos, propiedad, bits especiales setgid/sticky y ACL POSIX con setfacl/getfacl. Todo aquí se ejecuta de verdad como el usuario student. (chown a otro usuario requiere root, así que los cambios de propiedad se practican con chgrp a grupos a los que perteneces; la sintaxis es idéntica.) Los objetivos se verifican contra el estado real de los archivos en tu contenedor: haz el trabajo y se marcan solos; sin atestiguaciones.",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Estación de administración de Linux"
+                }
+            },
+            "objectives": {
+                "lock-secret": {
+                    "label": "Bloquea secret.txt solo para el propietario",
+                    "hints": [
+                        "chmod 600 ~/permissions-lab/secret.txt",
+                        "Verifica: stat -c %a ~/permissions-lab/secret.txt"
+                    ]
+                },
+                "exec-script": {
+                    "label": "Haz ejecutable deploy.sh",
+                    "hints": [
+                        "chmod 755 ~/permissions-lab/deploy.sh",
+                        "Verifica: ls -l ~/permissions-lab/deploy.sh"
+                    ]
+                },
+                "shared-dir": {
+                    "label": "Crea un directorio de colaboración setgid",
+                    "hints": [
+                        "chgrp devs ~/permissions-lab/shared && chmod 2770 ~/permissions-lab/shared"
+                    ]
+                },
+                "acl-entry": {
+                    "label": "Concede a alice acceso de solo lectura con una ACL",
+                    "hints": [
+                        "setfacl -m u:alice:r-- ~/permissions-lab/report.txt",
+                        "Verifica: getfacl ~/permissions-lab/report.txt"
+                    ]
+                },
+                "sticky-dropbox": {
+                    "label": "Crea un buzón de depósito con sticky bit",
+                    "hints": [
+                        "chmod 1777 ~/permissions-lab/dropbox, como /tmp: cualquiera puede escribir, solo los propietarios borran."
+                    ]
+                }
+            }
+        },
+        "linux-ssh-001": {
+            "title": "Endurecimiento (hardening) de SSH",
+            "description": "Endurece un servidor OpenSSH real: genera un par de claves, mueve el demonio a un puerto alto, desactiva la autenticación por contraseña, prohíbe el inicio de sesión de root y demuestra que un inicio de sesión solo con clave funciona. El sshd de aquí se ejecuta como el usuario sin privilegios student en el puerto 2222: un sshd que no es root no puede enlazarse al puerto 22, que es exactamente la razón por la que el endurecimiento lo saca del puerto por defecto.",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Estación de administración de Linux"
+                }
+            },
+            "objectives": {
+                "review-config": {
+                    "label": "Revisa el sshd_config inicial",
+                    "hints": [
+                        "cat ~/ssh-lab/sshd_config: nota Port 22, PasswordAuthentication yes, PermitRootLogin yes."
+                    ]
+                },
+                "keypair": {
+                    "label": "Genera un par de claves ed25519",
+                    "hints": [
+                        "ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N ''",
+                        "Luego agrega el .pub a ~/.ssh/authorized_keys."
+                    ]
+                },
+                "harden-config": {
+                    "label": "Endurece el sshd_config",
+                    "hints": [
+                        "Edita ~/ssh-lab/sshd_config: Port 2222, PasswordAuthentication no, PermitRootLogin no.",
+                        "Verifica la configuración efectiva: sshd -T -f ~/ssh-lab/sshd_config | grep -Ei 'port|passwordauth|permitroot'."
+                    ]
+                },
+                "start-sshd": {
+                    "label": "Inicia sshd y confirma que escucha",
+                    "hints": [
+                        "/usr/sbin/sshd -f ~/ssh-lab/sshd_config -E ~/ssh-lab/sshd.log",
+                        "Verifica: ss -tlnp | grep 2222"
+                    ]
+                },
+                "key-login": {
+                    "label": "Inicia sesión con tu clave (sin contraseña)",
+                    "hints": [
+                        "ssh -p 2222 -o StrictHostKeyChecking=no student@localhost 'echo SSH_LOGIN_OK'"
+                    ]
+                }
+            }
+        },
+        "linux-firewall-001": {
+            "title": "Cortafuegos (firewall) del host",
+            "description": "Escribe una política de cortafuegos del host, con honestidad. iptables/nft necesitan CAP_NET_ADMIN, que el proveedor endurecido prohíbe, así que el kernel NO aplicará nada de lo que escribas aquí. En cambio, este laboratorio es de escribir y verificar: redactas ~/firewall/rules.nft con una política de denegación por defecto, y la herramienta check-firewall valida la sintaxis y la semántica (incluida una simulación de paquetes), exactamente como un administrador senior revisa un conjunto de reglas antes de aplicarlo en un host real.",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Estación de administración de Linux"
+                }
+            },
+            "objectives": {
+                "write-rules": {
+                    "label": "Redacta el conjunto de reglas",
+                    "hints": [
+                        "Edita ~/firewall/rules.nft: parte del esqueleto TODO y de la política del README."
+                    ]
+                },
+                "checker-pass": {
+                    "label": "Pasa la revisión de check-firewall",
+                    "hints": [
+                        "check-firewall: corrige cada FAIL hasta ver ALL CHECKS PASSED.",
+                        "Prueba: check-firewall --test-packet 'dport=2222 src=10.0.2.5' para simular."
+                    ]
+                },
+                "default-deny": {
+                    "label": "Aplica la denegación por defecto",
+                    "hints": [
+                        "Tu cadena input necesita 'policy drop': el tráfico sin coincidencia no debe colarse."
+                    ]
+                },
+                "allow-ssh": {
+                    "label": "Permite explícitamente SSH de gestión",
+                    "hints": [
+                        "Un accept explícito para tcp dport 2222 desde la red de gestión: la denegación por defecto significa que nada queda abierto por accidente."
+                    ]
+                }
+            }
+        },
+        "linux-services-001": {
+            "title": "Diagnóstico de servicios",
+            "description": "Tres servicios están caídos y la guardia es tuya. Diagnostica cada fallo a partir de sus registros, repara las configuraciones de supervisord dañadas y deja todo de nuevo en RUNNING. Nota honesta: systemd no puede ejecutarse como PID 1 en un contenedor sin privilegios, así que este laboratorio usa supervisord: el flujo de diagnóstico (status -> logs -> fix config -> reread/update) es la misma disciplina que enseña systemd. Consejo: supervisorctl necesita -c ~/supervisord.conf, o usa el wrapper (supervisorctl a secas funciona).",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Estación de administración de Linux"
+                }
+            },
+            "objectives": {
+                "read-logs": {
+                    "label": "Lee los registros de los servicios que fallan",
+                    "hints": [
+                        "supervisorctl status, luego supervisorctl tail web stderr (prueba cada servicio)."
+                    ]
+                },
+                "fix-web": {
+                    "label": "Vuelve a levantar el servicio web",
+                    "hints": [
+                        "El registro muestra la causa real: revisa la ruta command= en ~/services/conf.d/web.conf.",
+                        "Después de corregir: supervisorctl reread && supervisorctl update."
+                    ]
+                },
+                "fix-worker": {
+                    "label": "Vuelve a levantar el servicio worker",
+                    "hints": [
+                        "worker.py termina cuando falta una variable de entorno requerida: el registro la nombra."
+                    ]
+                },
+                "fix-cache": {
+                    "label": "Vuelve a levantar el servicio cache",
+                    "hints": [
+                        "cache.py no encuentra su archivo de configuración: revisa la ruta --config en cache.conf."
+                    ]
+                },
+                "root-causes": {
+                    "label": "Registra la causa raíz de cada fallo",
+                    "hints": [
+                        "Una línea por cada uno: qué estaba mal y qué cambiaste."
+                    ]
+                }
+            }
+        },
+        "linux-cron-001": {
+            "title": "Cron y automatización",
+            "description": "Programa tareas recurrentes reales con sintaxis cron real. El demonio cron del sistema requiere root, que un contenedor sin privilegios no tiene, así que las tareas se ejecutan bajo supercronic, un programador compatible con crontab que se ejecuta como tu usuario. El formato de cinco campos, las trampas (@reboot, PATH, el manejo de %) y la disciplina de verificar por la salida son idénticos a los del cron del sistema.",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Estación de administración de Linux"
+                }
+            },
+            "objectives": {
+                "write-crontab": {
+                    "label": "Escribe un crontab con dos tareas",
+                    "hints": [
+                        "Edita ~/cron/jobs.cron: un heartbeat cada minuto y un informe cada 5 minutos.",
+                        "Formato: * * * * * /home/student/cron/heartbeat.sh >> /home/student/cron/out/heartbeat.log 2>&1"
+                    ]
+                },
+                "valid-syntax": {
+                    "label": "Demuestra que cada línea se analiza",
+                    "hints": [
+                        "Cinco campos de tiempo y luego un comando: minutes hours dom month dow. Sin atajos hasta que se analice."
+                    ]
+                },
+                "start-scheduler": {
+                    "label": "Inicia el programador",
+                    "hints": [
+                        "supercronic ~/cron/jobs.cron > ~/cron/supercronic.log 2>&1 &",
+                        "Verifica: ps aux | grep supercronic"
+                    ]
+                },
+                "job-output": {
+                    "label": "Confirma que una tarea realmente se ejecutó",
+                    "hints": [
+                        "Espera ~70 segundos y luego cat ~/cron/out/heartbeat.log: cron se verifica por su salida, no por fe."
+                    ]
+                }
+            }
+        },
+        "linux-audit-001": {
+            "title": "Registros de auditoría y fail2ban",
+            "description": "Alguien está martillando SSH. Trabaja el registro de autenticación precargado como un analista: encuentra la fuente de fuerza bruta, cuenta los intentos, demuestra que el filtro sshd real coincide con fail2ban-regex y redacta un jail.local real que banearía al atacante. Nota honesta: fail2ban-server necesita root para aplicar baneos, así que aquí no se banea nada de verdad: tu jail.local se valida por corrección, y la lista de baneos se calcula a partir de tus ajustes findtime/maxretry.",
+            "targets": {
+                "sysadmin01": {
+                    "role": "Estación de administración de Linux"
+                }
+            },
+            "objectives": {
+                "view-log": {
+                    "label": "Abre el registro de autenticación",
+                    "hints": [
+                        "cat ~/audit/auth.log, o tail -30 para la ventana reciente."
+                    ]
+                },
+                "top-offender": {
+                    "label": "Identifica la IP de origen de la fuerza bruta",
+                    "hints": [
+                        "grep -c 'Failed password' ~/audit/auth.log por IP: una dirección domina."
+                    ]
+                },
+                "count-attempts": {
+                    "label": "Cuenta sus intentos fallidos",
+                    "hints": [
+                        "grep 'Failed password' ~/audit/auth.log | grep -c 203.0.113.66"
+                    ]
+                },
+                "filter-test": {
+                    "label": "Demuestra que el filtro sshd coincide",
+                    "hints": [
+                        "fail2ban-regex ~/audit/auth.log /etc/fail2ban/filter.d/sshd.conf: revisa 'Matched lines'."
+                    ]
+                },
+                "jail-local": {
+                    "label": "Redacta un jail.local",
+                    "hints": [
+                        "Escribe ~/audit/jail.local: [sshd] con bantime, findtime, maxretry."
+                    ]
+                },
+                "would-ban": {
+                    "label": "Confirma a quién banearía tu jail",
+                    "hints": [
+                        "Con maxretry 5 en 10 minutos, ¿qué IP activa el baneo?"
+                    ]
+                }
+            }
+        },
+        "linux-hardening-001": {
+            "title": "Proyecto final de endurecimiento",
+            "description": "Un host fue aprovisionado mal y algo ya podría estar viviendo en él. Ejecuta el verificador de postura, corrige cada FAIL (configuración de SSH, delegación sudoers, permisos de archivos, conjunto de reglas del cortafuegos y una entrada cron maliciosa plantada) hasta que reporte POSTURE: HARDENED. Este es el proyecto final de toda la ruta Linux & Systems.",
+            "targets": {
+                "bastion": {
+                    "role": "Host bastión mal configurado (objetivo de endurecimiento)"
+                }
+            },
+            "objectives": {
+                "run-check": {
+                    "label": "Ejecuta el verificador de postura",
+                    "hints": [
+                        "~/posture-check: lee cada FAIL antes de corregir nada."
+                    ]
+                },
+                "fix-ssh": {
+                    "label": "Endurece la configuración del demonio SSH",
+                    "hints": [
+                        "~/ssh-lab/sshd_config: PasswordAuthentication no, Port 2222."
+                    ]
+                },
+                "fix-sudoers": {
+                    "label": "Limita el archivo sudoers drop-in de contractors",
+                    "hints": [
+                        "~/sysroot/etc/sudoers.d/contractors: privilegio mínimo, sin un NOPASSWD: ALL general."
+                    ]
+                },
+                "fix-perms": {
+                    "label": "Bloquea el archivo secreto y la herramienta auxiliar",
+                    "hints": [
+                        "secret.txt a 0600; ~/bin/tool no debe poder escribirlo cualquiera."
+                    ]
+                },
+                "fix-firewall": {
+                    "label": "Escribe un conjunto de reglas de cortafuegos que pase",
+                    "hints": [
+                        "Corrige ~/firewall/rules.nft y luego /usr/local/bin/check-firewall debe decir ALL CHECKS PASSED."
+                    ]
+                },
+                "fix-cron": {
+                    "label": "Elimina la entrada cron débil",
+                    "hints": [
+                        "~/cron/jobs.cron llama un script desde /tmp, donde cualquiera puede escribir: elimínala o muévela."
+                    ]
+                },
+                "all-green": {
+                    "label": "Alcanza POSTURE: HARDENED",
+                    "hints": [
+                        "Vuelve a ejecutar ~/posture-check hasta que las seis verificaciones den PASS."
                     ]
                 }
             }
