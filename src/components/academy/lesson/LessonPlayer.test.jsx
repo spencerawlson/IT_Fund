@@ -81,7 +81,7 @@ describe('LessonPlayer', () => {
     expect(SRC).toContain('<LessonSlideCarousel slides={slides} />');
     const summaryAt = SRC.indexOf('{deck.summary}');
     const carouselAt = SRC.indexOf('<LessonSlideCarousel slides={slides} />');
-    const cardAt = SRC.indexOf('<Card level={2} className="mt-4">', summaryAt);
+    const cardAt = SRC.indexOf('<Card level={2} className="mt-4 max-w-3xl">', summaryAt);
     expect(summaryAt).toBeGreaterThan(-1);
     expect(carouselAt).toBeGreaterThan(summaryAt);
     expect(cardAt).toBeGreaterThan(carouselAt);

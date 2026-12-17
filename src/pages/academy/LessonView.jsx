@@ -275,7 +275,7 @@ export default function LessonView() {
 
   if (!lesson) {
     return (
-      <PageContainer>
+      <PageContainer wide>
         {/* Unknown lesson ids serve HTTP 200 from the SPA shell (soft 404),
             so this state must at least tell crawlers not to index it. */}
         <Seo
@@ -322,7 +322,7 @@ export default function LessonView() {
     const excerpt = getLessonExcerpt(lessonId, lang);
     const puzzles = lesson.deck.puzzles.length;
     return (
-      <PageContainer>
+      <PageContainer wide>
         <Seo
           title={`${lesson.title} · ${course.title} · Road to CISSP`}
           description={truncateDescription(excerpt || lesson.summary)}
@@ -380,7 +380,7 @@ export default function LessonView() {
 
   if (!content) {
     return (
-      <PageContainer>
+      <PageContainer wide>
         <Seo
           title={`${lesson.title} · ${course.title} · Road to CISSP`}
           description={lesson.summary}
@@ -428,7 +428,7 @@ export default function LessonView() {
   ].filter(Boolean);
 
   return (
-    <PageContainer>
+    <PageContainer wide>
       <Seo
         title={`${lesson.title} · ${course.title} · Road to CISSP`}
         description={lesson.summary}

@@ -63,7 +63,7 @@ export default function FeedbackBar({ status, canCheck, onCheck, onRetry, onReve
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-safe sm:px-6">
-      <div className={`glass-3 mx-auto max-w-2xl rounded-card border p-4 sm:p-5 ${tone} ${status !== 'idle' ? 'animate-rise' : ''}`}>
+      <div className={`glass-3 mx-auto w-full max-w-2xl rounded-card lg:max-w-3xl border p-4 sm:p-5 ${tone} ${status !== 'idle' ? 'animate-rise' : ''}`}>
         {status !== 'idle' && (
           <div className="mb-3 max-h-[34vh] overflow-y-auto">
             {status === 'correct' && (
