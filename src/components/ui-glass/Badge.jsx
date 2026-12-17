@@ -2,6 +2,7 @@ import React from 'react';
 import { Check, CircleDot, Circle, Clock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { STATUS } from '@/lib/progress/engine';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Badges carry a fixed meaning. Tone is never decorative: neutral for facts (difficulty,
 // duration), the status tones only for state.
@@ -37,10 +38,11 @@ const STATUS_BADGE = {
 
 /** Progress status (completed, in-progress, available...): icon + word, never colour alone. */
 export function StatusBadge({ status, className }) {
+  const { tOr } = useLanguage();
   const { tone, icon } = STATUS_BADGE[status] || STATUS_BADGE['not-started'];
   return (
     <Badge tone={tone} icon={icon} className={className}>
-      {STATUS[status] || status}
+      {tOr(`common.status.${status}`, STATUS[status] || status)}
     </Badge>
   );
 }

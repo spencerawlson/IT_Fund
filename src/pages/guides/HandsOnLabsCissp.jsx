@@ -1,4 +1,5 @@
 import React from 'react';
+import SiteFooter from '@/components/SiteFooter';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
 import { Button, Card } from '@/components/ui-glass';
@@ -138,22 +139,7 @@ export default function HandsOnLabsCissp() {
         <FaqSection faqs={FAQS} id="labs-faq" />
       </main>
 
-      <footer className="border-t border-black/10 py-6">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
-          <span className="text-caption text-ink-3">Road to CISSP — learn IT by doing it.</span>
-          <div className="flex gap-4 text-caption text-ink-3">
-            <Link to="/faq" className="hover:text-ink-1">FAQ</Link>
-            {isAuthenticated ? (
-              <Link to="/signin" className="hover:text-ink-1">Account</Link>
-            ) : (
-              <Link to="/pricing" className="hover:text-ink-1">Pricing</Link>
-            )}
-            <Link to="/privacy" className="hover:text-ink-1">Privacy</Link>
-            <Link to="/terms" className="hover:text-ink-1">Terms</Link>
-            <Link to="/contact" className="hover:text-ink-1">Contact</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter isAuthenticated={isAuthenticated} />
     </div>
   );
 }

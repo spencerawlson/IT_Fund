@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from './Button';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /** Standard content column inside the app shell. `wide` for grids, default for reading pages. */
 export function PageContainer({ wide = false, className, children }) {
@@ -36,8 +37,9 @@ export function SectionHeader({ title, description, action, id, className }) {
 }
 
 export function Breadcrumbs({ items }) {
+  const { t } = useLanguage();
   return (
-    <nav aria-label="Breadcrumb" className="mb-4">
+    <nav aria-label={t('common.breadcrumb')} className="mb-4">
       <ol className="flex flex-wrap items-center gap-1 text-small text-ink-2">
         {items.map((item, i) => (
           <li key={item.label} className="inline-flex items-center gap-1">
@@ -104,6 +106,7 @@ export function IconTile({ icon: Icon, color, size = 'md' }) {
  * `to` for in-app routes, `href` for external links (new tab, marked with an icon).
  */
 export function ListLink({ to, href, title, text, meta }) {
+  const { t } = useLanguage();
   const classes = 'block rounded-control px-3 py-3 transition-colors hover:bg-black/[0.04]';
   const body = (
     <>
@@ -122,7 +125,7 @@ export function ListLink({ to, href, title, text, meta }) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
         {body}
-        <span className="sr-only">(opens in a new tab)</span>
+        <span className="sr-only">{t('common.opensNewTab')}</span>
       </a>
     );
   }

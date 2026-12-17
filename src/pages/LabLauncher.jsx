@@ -8,6 +8,7 @@ import LabUsageMeter from '@/components/LabUsageMeter';
 import { useLabUsage } from '@/lib/subscription';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import Seo from '@/components/Seo';
+import { useLanguage, LanguageSwitcher } from '@/i18n/LanguageContext';
 
 // Terminal-first lab selection: the learner discovers and launches Interactive Labs by typing
 // (`tracks`, `labs`, `search <word>`, `lab start <name|NN>`, `lab info <name>`, `help`) rather
@@ -17,6 +18,7 @@ import Seo from '@/components/Seo';
 // Practice-page embed (LabConsole) can never drift apart from this launcher.
 
 export default function LabLauncher() {
+  const { t } = useLanguage();
   useDocumentTitle('Labs · Road to CISSP');
   const [params] = useSearchParams();
   const startHint = params.get('start');
@@ -35,16 +37,17 @@ export default function LabLauncher() {
       <header className="sticky top-safe z-30 px-3 pt-3 sm:px-6 sm:pt-5">
         <div className="glass-1 nav-solid mx-auto flex max-w-5xl items-center gap-3 rounded-card px-3 py-2 shadow-lg sm:px-4">
           <FlaskConical size={18} className="shrink-0 text-action" aria-hidden="true" />
-          <span className="min-w-0 flex-1 truncate text-body font-semibold">Interactive Lab</span>
-          <Button size="sm" variant="ghost" to="/labs/progress">My progress</Button>
-          <Button size="sm" variant="secondary" to="/practice">Exit</Button>
+          <span className="min-w-0 flex-1 truncate text-body font-semibold">{t('labs.interactive')}</span>
+          <Button size="sm" variant="ghost" to="/labs/progress">{t('labs.myProgress')}</Button>
+          <Button size="sm" variant="secondary" to="/practice">{t('labs.exit')}</Button>
+          <LanguageSwitcher className="hidden sm:flex" />
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-3 py-4 sm:px-6">
         {/* The terminal is the page for sighted users; give screen readers
             (and search) the same heading and description. */}
-        <h1 className="sr-only">Interactive labs — hands-on terminals for networking, security, Linux, Python and cloud</h1>
-        <p className="sr-only">Hands-on labs in real terminals: networking, Linux, Python, and cloud. Type labs to browse the tracks and lab start &lt;#&gt; to begin.</p>
+        <h1 className="sr-only">{t('labs.srTitle')}</h1>
+        <p className="sr-only">{t('labs.srText')}</p>
         <div className="mb-3">
           <LabUsageMeter usage={labUsage} compact />
         </div>
@@ -57,7 +60,7 @@ export default function LabLauncher() {
           />
         </div>
         <p className="mt-3 text-caption text-ink-3">
-          Type <code className="font-mono text-ink-1">labs</code> to browse the tracks, <code className="font-mono text-ink-1">lab start &lt;#&gt;</code> to begin. This is how real lab environments work — the terminal is your way in.
+          {t('labs.typeHintA')}<code className="font-mono text-ink-1">labs</code>{t('labs.typeHintB')}<code className="font-mono text-ink-1">lab start &lt;#&gt;</code>{t('labs.typeHintC')}
         </p>
 
       </main>

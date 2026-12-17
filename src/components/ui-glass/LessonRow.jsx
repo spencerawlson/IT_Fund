@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const STATUS_TEXT = { completed: 'Completed', 'in-progress': 'In progress', available: 'Ready to start' };
 
@@ -19,6 +20,10 @@ function Marker({ status }) {
  * row links whenever `to` is given. `current` highlights the recommended next lesson.
  */
 export function LessonRow({ number, title, status, minutes, to, current = false }) {
+  const { t, tOr } = useLanguage();
+  const statusText = status === 'available'
+    ? t('common.status.ready')
+    : tOr(`common.status.${status}`, STATUS_TEXT[status]);
   const body = (
     <>
       <Marker status={status} />
@@ -29,8 +34,8 @@ export function LessonRow({ number, title, status, minutes, to, current = false 
           {title}
         </span>
         <span className="block text-small text-ink-2">
-          {STATUS_TEXT[status]}
-          {minutes ? ` · ${minutes} min` : ''}
+          {statusText}
+          {minutes ? ` · ${t('common.minutes', { n: minutes })}` : ''}
         </span>
       </span>
       <ChevronRight size={18} className="shrink-0 text-ink-2" aria-hidden="true" />

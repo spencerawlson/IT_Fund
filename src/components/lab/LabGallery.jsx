@@ -1,23 +1,31 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Visual gallery for the Visual Lab. Replaces the old single dropdown: subjects are shown as
 // premium cards grouped by category, with a kind filter. Selecting a card opens it in the stage.
 
 export const KINDS = {
-  '3d': { label: '3D model', dot: 'bg-teal-400', pill: 'border-teal-400/30 bg-teal-400/10 text-teal-700', grad: 'from-teal-500/30 to-cyan-500/10', icon: 'text-teal-700' },
-  blueprint: { label: 'Blueprint', dot: 'bg-sky-400', pill: 'border-sky-400/30 bg-sky-400/10 text-sky-700', grad: 'from-sky-500/30 to-blue-500/10', icon: 'text-sky-700' },
-  anim: { label: 'Animated', dot: 'bg-blue-400', pill: 'border-blue-400/30 bg-blue-400/10 text-blue-700', grad: 'from-blue-500/30 to-indigo-500/10', icon: 'text-blue-700' },
-  tool: { label: 'Interactive', dot: 'bg-amber-400', pill: 'border-amber-400/30 bg-amber-400/10 text-amber-700', grad: 'from-amber-500/30 to-orange-500/10', icon: 'text-amber-700' },
+  '3d': { label: 'visual.kind.3d', dot: 'bg-teal-400', pill: 'border-teal-400/30 bg-teal-400/10 text-teal-700', grad: 'from-teal-500/30 to-cyan-500/10', icon: 'text-teal-700' },
+  blueprint: { label: 'visual.kind.blueprint', dot: 'bg-sky-400', pill: 'border-sky-400/30 bg-sky-400/10 text-sky-700', grad: 'from-sky-500/30 to-blue-500/10', icon: 'text-sky-700' },
+  anim: { label: 'visual.kind.anim', dot: 'bg-blue-400', pill: 'border-blue-400/30 bg-blue-400/10 text-blue-700', grad: 'from-blue-500/30 to-indigo-500/10', icon: 'text-blue-700' },
+  tool: { label: 'visual.kind.tool', dot: 'bg-amber-400', pill: 'border-amber-400/30 bg-amber-400/10 text-amber-700', grad: 'from-amber-500/30 to-orange-500/10', icon: 'text-amber-700' },
   // An interactive simulator: same amber family as the Interactive tools, but labelled
   // Simulator so a card that drives a live model never reads as a static sheet.
-  simulator: { label: 'Simulator', dot: 'bg-amber-400', pill: 'border-amber-400/30 bg-amber-400/10 text-amber-700', grad: 'from-amber-500/30 to-orange-500/10', icon: 'text-amber-700' },
-  flow: { label: 'Walkthrough', dot: 'bg-violet-400', pill: 'border-violet-400/30 bg-violet-400/10 text-violet-700', grad: 'from-violet-500/30 to-fuchsia-500/10', icon: 'text-violet-700' },
+  simulator: { label: 'visual.kind.simulator', dot: 'bg-amber-400', pill: 'border-amber-400/30 bg-amber-400/10 text-amber-700', grad: 'from-amber-500/30 to-orange-500/10', icon: 'text-amber-700' },
+  flow: { label: 'visual.kind.flow', dot: 'bg-violet-400', pill: 'border-violet-400/30 bg-violet-400/10 text-violet-700', grad: 'from-violet-500/30 to-fuchsia-500/10', icon: 'text-violet-700' },
 };
 
-const FILTERS = [['all', 'All'], ['3d', '3D'], ['blueprint', 'Blueprints'], ['anim', 'Animated'], ['tool', 'Interactive'], ['flow', 'Walkthroughs']];
+const CATEGORY_KEY = {
+  Hardware: 'visual.category.hardware', Networking: 'visual.category.networking',
+  Routing: 'visual.category.routing', 'Cloud & Scale': 'visual.category.cloud',
+  Security: 'visual.category.security', 'Data & Systems': 'visual.category.data',
+  DevOps: 'visual.category.devops',
+};
+const FILTERS = [['all', 'visual.filter.all'], ['3d', 'visual.filter.3d'], ['blueprint', 'visual.filter.blueprint'], ['anim', 'visual.filter.anim'], ['tool', 'visual.filter.tool'], ['flow', 'visual.filter.flow']];
 
 function Tile({ subject, onSelect, isSimulator, displayLabel }) {
+  const { t } = useLanguage();
   const k = isSimulator(subject.id) ? KINDS.simulator : (KINDS[subject.kind] || KINDS.anim);
   const Icon = subject.icon;
   return (
@@ -32,19 +40,20 @@ function Tile({ subject, onSelect, isSimulator, displayLabel }) {
           {Icon ? <Icon size={20} className={k.icon} aria-hidden="true" /> : null}
         </span>
         <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${k.pill}`}>
-          <span className={`h-1.5 w-1.5 rounded-full ${k.dot}`} /> {k.label}
+          <span className={`h-1.5 w-1.5 rounded-full ${k.dot}`} /> {t(k.label)}
         </span>
       </div>
       <h3 className="relative mt-3 text-heading text-ink-1">{displayLabel(subject)}</h3>
       <p className="relative mt-1 text-small leading-relaxed text-ink-2">{subject.blurb}</p>
       <span className="relative mt-3 inline-flex items-center gap-1 text-caption font-semibold text-ink-2 transition group-hover:gap-2 group-hover:text-ink-1">
-        Open <ArrowRight size={14} aria-hidden="true" />
+        {t('visual.open')} <ArrowRight size={14} aria-hidden="true" />
       </span>
     </button>
   );
 }
 
 export default function LabGallery({ subjects, categories, onSelect, isSimulator = () => false, displayLabel = (s) => s.label }) {
+  const { t, tOr } = useLanguage();
   const [filter, setFilter] = useState('all');
 
   // The Interactive filter shows the hands-on tools AND the simulators: a
@@ -67,7 +76,7 @@ export default function LabGallery({ subjects, categories, onSelect, isSimulator
     <div>
       {/* Kind filter */}
       <div className="mb-6 flex flex-wrap gap-2">
-        {FILTERS.map(([id, label]) => (
+        {FILTERS.map(([id, labelKey]) => (
           <button
             key={id}
             type="button"
@@ -76,7 +85,7 @@ export default function LabGallery({ subjects, categories, onSelect, isSimulator
               filter === id ? 'border-black/25 bg-black/[0.04] text-ink-1' : 'border-black/10 text-ink-2 hover:border-black/20 hover:text-ink-1'
             }`}
           >
-            {label}
+            {t(labelKey)}
           </button>
         ))}
       </div>
@@ -85,7 +94,7 @@ export default function LabGallery({ subjects, categories, onSelect, isSimulator
         {byCategory.map(([cat, list]) => (
           <section key={cat} aria-labelledby={`cat-${cat}`}>
             <div className="mb-3 flex items-center gap-3">
-              <h2 id={`cat-${cat}`} className="text-caption font-semibold uppercase tracking-wider text-ink-2">{cat}</h2>
+              <h2 id={`cat-${cat}`} className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tOr(CATEGORY_KEY[cat] || '', cat)}</h2>
               <span className="h-px flex-1 bg-black/[0.04]" />
               <span className="text-caption text-ink-3">{list.length}</span>
             </div>

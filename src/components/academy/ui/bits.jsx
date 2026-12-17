@@ -15,6 +15,7 @@ import {
   SectionHeader,
   StatusBadge as KitStatusBadge,
 } from '@/components/ui-glass';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 /** Progress bar. `color` is ignored: progress is always amber, green when complete. */
 // eslint-disable-next-line no-unused-vars
@@ -41,22 +42,20 @@ export function SectionHeading({ children, action }) {
 
 // Prerequisites are recommendations, never access requirements: every course is open at every
 // level, so each kind reads as advice about the background the material assumes.
-const PREREQ_KIND = {
-  required: { label: 'Recommended first', note: 'The ground this material assumes.' },
-  recommended: { label: 'Recommended', note: 'Strongly advised, but not required.' },
-  optional: { label: 'Optional', note: 'Helpful background.' },
-};
+const PREREQ_KIND = ['required', 'recommended', 'optional'];
 
 /**
  * Prerequisites grouped by kind, as a plain list. items: { required: [{label, to, met}], recommended, optional }
  */
 export function Prerequisites({ items }) {
-  const kinds = Object.keys(PREREQ_KIND).filter((k) => items[k]?.length);
-  if (!kinds.length) return <p className="text-body text-ink-2">None. You can start right away.</p>;
+  const { t } = useLanguage();
+  const kinds = PREREQ_KIND.filter((k) => items[k]?.length);
+  if (!kinds.length) return <p className="text-body text-ink-2">{t('common.prereq.none')}</p>;
   return (
     <div className="space-y-5">
       {kinds.map((kind) => {
-        const { label, note } = PREREQ_KIND[kind];
+        const label = t(`common.prereq.${kind}`);
+        const note = t(`common.prereq.${kind}Note`);
         return (
           <div key={kind}>
             <p className="text-small font-semibold text-ink-1">
@@ -73,7 +72,7 @@ export function Prerequisites({ items }) {
                   <Link to={p.to} className="text-ink-1 underline decoration-black/30 underline-offset-4 hover:decoration-black/30">
                     {p.label}
                   </Link>
-                  <span className="sr-only">{p.met ? '(completed)' : '(not completed)'}</span>
+                  <span className="sr-only">{p.met ? t('common.prereq.completed') : t('common.prereq.notCompleted')}</span>
                 </li>
               ))}
             </ul>
@@ -86,9 +85,10 @@ export function Prerequisites({ items }) {
 
 /** "A", "A and B", "A, B and C", with every item linked. */
 function LinkList({ items }) {
+  const { t } = useLanguage();
   return items.map((item, i) => (
     <React.Fragment key={item.to}>
-      {i > 0 && (i === items.length - 1 ? ' and ' : ', ')}
+      {i > 0 && (i === items.length - 1 ? t('common.prereq.and') : ', ')}
       <Link to={item.to} className="font-semibold text-ink-1 underline decoration-black/30 underline-offset-4 hover:decoration-black/30">
         {item.label}
       </Link>
@@ -103,14 +103,15 @@ function LinkList({ items }) {
  * `variant="flat"` renders the AWS-style flat card (academy shell, 2026-12-07);
  * the default glass note is unchanged for the lesson pages.
  */
-export function PrereqNotice({ items, subject = 'This lesson', className, variant }) {
+export function PrereqNotice({ items, subject, className, variant }) {
+  const { t } = useLanguage();
   if (!items?.length) return null;
+  const subjectText = subject || t('common.thisLesson');
   return (
     <Card level={3} padding="sm" variant={variant} role="note" className={cn('flex items-start gap-2.5', className)}>
       <Info size={16} className="mt-0.5 shrink-0 text-ink-2" aria-hidden="true" />
       <p className="text-small text-ink-2">
-        {subject} builds on <LinkList items={items} />. You can carry on anyway — or cover that
-        first and come back.
+        {t('common.prereq.buildsOn', { subject: subjectText })} <LinkList items={items} />{t('common.prereq.carryOn')}
       </p>
     </Card>
   );
@@ -119,6 +120,7 @@ export function PrereqNotice({ items, subject = 'This lesson', className, varian
 /** Not-found / empty state with a way back. `buttonVariant="plain"` is the
  *  AWS-style outline action (academy shell, 2026-12-07); the default stays
  *  the secondary button everywhere else. */
-export function EmptyState({ title, text, to = '/', action = 'Back to Home', buttonVariant }) {
-  return <KitEmptyState title={title} text={text} to={to} action={action} buttonVariant={buttonVariant} />;
+export function EmptyState({ title, text, to = '/', action, buttonVariant }) {
+  const { t } = useLanguage();
+  return <KitEmptyState title={title} text={text} to={to} action={action || t('common.backHome')} buttonVariant={buttonVariant} />;
 }

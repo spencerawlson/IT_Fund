@@ -122,10 +122,10 @@ describe('SignIn account page subscription card (2026-11-13)', () => {
 describe('SignIn account page billing-period toggle (2026-11-23)', () => {
   it('renders a monthly/annual toggle with the decided prices, monthly selected by default', () => {
     const html = renderAccount();
-    // SSR renders the price expression as `<!-- -->$29<!-- -->` (React
-    // comment node), same as Pricing's `/ <!-- -->month` assertions.
-    expect(html).toMatch(/Monthly —\s*<!-- -->\s*\$29\s*<!-- -->\s*\/mo/);
-    expect(html).toMatch(/Annual —\s*<!-- -->\s*\$250\s*<!-- -->\s*\/yr/);
+    // The label is one translated string now (i18n phase 2A), so SSR
+    // renders it without React comment nodes between the parts.
+    expect(html).toContain('Monthly — $29/mo');
+    expect(html).toContain('Annual — $250/yr');
     // The Subscribe button follows the selected plan (monthly by default).
     expect(html).toContain('Subscribe — $29/mo');
     // Monthly is the selected radio; annual is not.

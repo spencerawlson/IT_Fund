@@ -6,6 +6,7 @@ import { getOverallProgress } from '@/lib/progress';
 import ModuleCard from '@/components/ModuleCard';
 import { Button, Card, EmptyState, ListLink, PageContainer, PageHeader, SectionHeader } from '@/components/ui-glass';
 import Seo from '@/components/Seo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const LEVELS = ['All', ...levelOrder];
 const MAX_RESULTS = 40;
@@ -26,6 +27,7 @@ function searchConcepts(query) {
 
 /** The concept library (the original module material), with search. Lives under Practice. */
 export default function Home() {
+  const { t, tn, tOr } = useLanguage();
   const [params, setParams] = useSearchParams();
   const query = params.get('q') || '';
   const [level, setLevel] = useState('All');
@@ -45,25 +47,25 @@ export default function Home() {
         path="/library"
       />
       <PageHeader
-        breadcrumbs={[{ label: 'Courses', to: '/academy/courses' }, { label: 'Concept library' }]}
-        title="Concept library"
-        description="Every module and concept, with study notes, flashcards and quizzes. Use it for reference alongside your lessons."
+                breadcrumbs={[{ label: t('nav.courses'), to: '/academy/courses' }, { label: t('library.title') }]}
+        title={t('library.title')}
+        description={t('library.text')}
       />
 
       {query && (
         <section aria-labelledby="search-heading" className="mb-12">
           <SectionHeader
             id="search-heading"
-            title={`Results for “${query}”`}
+            title={t('library.resultsFor', { q: query })}
             description={
               searchResults.length > MAX_RESULTS
-                ? `Showing the first ${MAX_RESULTS} of ${searchResults.length} concepts`
-                : `${searchResults.length} ${searchResults.length === 1 ? 'concept' : 'concepts'}`
+                ? t('library.showingFirst', { max: MAX_RESULTS, total: searchResults.length })
+                : tn('common.concepts', searchResults.length)
             }
-            action={<Button variant="ghost" size="sm" icon={X} onClick={() => setParams({})}>Clear search</Button>}
+            action={<Button variant="ghost" size="sm" icon={X} onClick={() => setParams({})}>{t('common.clearSearch')}</Button>}
           />
           {searchResults.length === 0 ? (
-            <EmptyState icon={SearchX} title="No concepts found" text="Try a shorter or different term, like “subnet” or “IAM”." />
+            <EmptyState icon={SearchX} title={t('library.noConcepts')} text={t('library.noConceptsText')} />
           ) : (
             <Card level={2} padding="sm">
               <ul className="divide-y divide-black/[0.06]">
@@ -81,7 +83,7 @@ export default function Home() {
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <BookOpen size={16} className="text-ink-2" />
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-ink-2">All Modules</h2>
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-ink-2">{t('library.allModules')}</h2>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {LEVELS.map((lvl) => (
@@ -92,7 +94,7 @@ export default function Home() {
                   level === lvl ? 'bg-black/[0.05] text-ink-1' : 'bg-black/[0.06] text-ink-2 hover:text-ink-1'
                 }`}
               >
-                {lvl}
+                {lvl === 'All' ? t('common.all') : tOr(`common.level.${String(lvl).toLowerCase()}`, lvl)}
               </button>
             ))}
           </div>
@@ -105,7 +107,7 @@ export default function Home() {
         </div>
 
         <footer className="mt-12 border-t border-black/5 pt-6 text-center text-caption text-ink-2">
-          Course 420-ZX6-UM · {modules.length} modules available · More coming soon
+          {t('library.footer', { n: modules.length })}
         </footer>
 
     </PageContainer>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Trash2 } from 'lucide-react';
 import { Button, Card, CardHeader } from '@/components/ui-glass';
 import { deleteOwnAccount } from '@/api/account';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Self-service account deletion (App Store Guideline 5.1.1(v)).
 // Two-step confirm, following the admin DeleteAccountConfirm pattern: the
@@ -17,6 +18,7 @@ import { deleteOwnAccount } from '@/api/account';
 // user to cancel in Settings first, so Apple does not charge them again
 // after the account is gone.
 export function DeleteAccountSection({ onDeleted } = {}) {
+  const { t } = useLanguage();
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -29,7 +31,7 @@ export function DeleteAccountSection({ onDeleted } = {}) {
       if (onDeleted) onDeleted();
       else window.location.assign('/');
     } catch (err) {
-      setError(err.detail || err.message || 'Delete failed. Please try again.');
+      setError(err.detail || err.message || t('settings.deleteFailed'));
       setBusy(false);
     }
   };
@@ -37,32 +39,28 @@ export function DeleteAccountSection({ onDeleted } = {}) {
   return (
     <Card level={2} padding="lg" className="mt-6">
       <CardHeader
-        title="Delete account"
-        description="Permanently remove your account, progress, and lab history."
+        title={t('settings.deleteTitle')}
+        description={t('settings.deleteDesc')}
       />
       {!confirming ? (
         <>
           <p className="mt-3 text-body text-ink-2">
-            Deleting your account permanently removes your progress, lab history, and sign-in sessions,
-            and cancels your Stripe subscription so you are not charged again. This cannot be undone.
+            {t('settings.deleteText')}
           </p>
           <div className="mt-5">
             <Button variant="secondary" icon={Trash2} className="text-red-700" onClick={() => setConfirming(true)}>
-              Delete account
+              {t('settings.deleteTitle')}
             </Button>
           </div>
         </>
       ) : (
         <>
-          <p className="mt-3 font-semibold text-ink-1">Delete your account?</p>
+          <p className="mt-3 font-semibold text-ink-1">{t('settings.deleteConfirmTitle')}</p>
           <p className="mt-2 text-body text-ink-2">
-            Your progress, lab history, and sign-in sessions will be permanently removed, and your
-            subscription will be canceled. This cannot be undone.
+            {t('settings.deleteConfirmText')}
           </p>
           <p className="mt-2 text-body text-ink-2">
-            If you subscribed through the App Store, cancel that subscription in iOS Settings first —
-            open Settings, tap your name, then Subscriptions. Deleting your account here does not
-            cancel an Apple subscription.
+            {t('settings.deleteAppleText')}
           </p>
           {error && (
             <p role="alert" className="mt-3 text-small text-danger">
@@ -78,10 +76,10 @@ export function DeleteAccountSection({ onDeleted } = {}) {
               disabled={busy}
               onClick={handleDelete}
             >
-              {busy ? 'Deleting…' : 'Yes, delete my account'}
+              {busy ? t('settings.deleting') : t('settings.yesDelete')}
             </Button>
             <Button variant="ghost" disabled={busy} onClick={() => { setConfirming(false); setError(null); }}>
-              Cancel
+              {t('common.cancel')}
             </Button>
           </div>
         </>

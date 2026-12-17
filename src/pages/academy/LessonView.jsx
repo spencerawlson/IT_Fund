@@ -26,6 +26,7 @@ import CypherNote from '@/components/academy/lesson/CypherNote';
 import { getLessonExcerpt } from '@/data/academy';
 import { getLessonContent, getDeckContent, getFreeLessonContentSync, lessonTextFromContent } from '@/lib/content';
 import Seo, { breadcrumbLd, truncateDescription } from '@/components/Seo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const SAMPLE_QUESTIONS = 4;
 
@@ -160,6 +161,7 @@ const isDirectVideo = (url) => /\.(mp4|webm|mov)(\?|#|$)/i.test(url || '');
 // overlay unmounts and native controls take over. A load/play error
 // swaps the overlay for a direct link so the video is never a dead box.
 function LessonVideo({ url, poster }) {
+  const { t } = useLanguage();
   const videoRef = useRef(null);
   const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -192,7 +194,7 @@ function LessonVideo({ url, poster }) {
         <button
           type="button"
           onClick={play}
-          aria-label="Play lesson video"
+          aria-label={t('lesson.playVideo')}
           className="absolute inset-0 flex items-center justify-center"
         >
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-black/70 text-white shadow-lg transition-transform hover:scale-105">
@@ -202,7 +204,7 @@ function LessonVideo({ url, poster }) {
       )}
       {failed && !started && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <Button href={url} size="lg" icon={Play}>Open video</Button>
+          <Button href={url} size="lg" icon={Play}>{t('lesson.openVideo')}</Button>
         </div>
       )}
     </div>
@@ -211,6 +213,7 @@ function LessonVideo({ url, poster }) {
 
 /** One lesson: reading on a glass-2 surface, then practice (the interactive lesson). */
 export default function LessonView() {
+  const { t, tn } = useLanguage();
   const { lessonId } = useParams();
   const state = useAcademy();
   const { subscribed, loading: subLoading } = useSubscription();
@@ -258,7 +261,7 @@ export default function LessonView() {
           path={`/academy/lessons/${lessonId}`}
           robots="noindex"
         />
-        <EmptyState icon={SearchX} title="Lesson not found" text="It may have moved. Your progress is safe." to="/academy/courses" action="Browse courses" />
+        <EmptyState icon={SearchX} title={t('lesson.notFound')} text={t('lesson.notFoundText')} to="/academy/courses" action={t('lesson.browseCourses')} />
       </PageContainer>
     );
   }
@@ -268,11 +271,11 @@ export default function LessonView() {
   // public catalogue navigation, not lesson content, so the paywall shows it.
   const module = getModule(lesson.moduleKey);
   const crumbs = [
-    { label: 'Home', to: '/' },
-    { label: 'Courses', to: '/academy/courses' },
+    { label: t('nav.home'), to: '/' },
+    { label: t('catalog.courses'), to: '/academy/courses' },
     { label: course.title, to: courseHref(course) },
-    { label: `Module ${module.number}`, to: moduleHref(module) },
-    { label: `Lesson ${lesson.number}` },
+    { label: t('common.module', { n: module.number }), to: moduleHref(module) },
+    { label: t('common.lesson', { n: lesson.number }) },
   ];
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -305,12 +308,12 @@ export default function LessonView() {
         />
         <PageHeader breadcrumbs={crumbs} eyebrow={lesson.summary} title={lesson.title} description={excerpt} />
         <div className="-mt-4 mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-ink-2">
-          <span>{lesson.minutes} min</span>
-          <span>{lesson.deck.cards.length} questions{puzzles ? ` · ${puzzles} hands-on ${puzzles === 1 ? 'puzzle' : 'puzzles'}` : ''}</span>
+          <span>{t('common.minutes', { n: lesson.minutes })}</span>
+          <span>{t('lesson.questionsPuzzles', { q: lesson.deck.cards.length, puzzles: puzzles ? tn('lesson.puzzles', puzzles) : '' })}</span>
         </div>
         {lesson.resources.length > 0 && (
           <section id="resources" aria-labelledby="resources-title" className="mt-10 scroll-mt-28">
-            <h2 id="resources-title" className="text-heading text-ink-1">Resources</h2>
+            <h2 id="resources-title" className="text-heading text-ink-1">{t('lesson.resources')}</h2>
             <Card level={2} padding="sm" className="mt-4">
               <ul className="divide-y divide-black/[0.06]">
                 {lesson.resources.map((r) => (
@@ -320,12 +323,12 @@ export default function LessonView() {
             </Card>
           </section>
         )}
-        <UpgradePrompt what={`The “${lesson.title}” lesson`} />
-        <nav aria-label="Lesson navigation" className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-6">
+        <UpgradePrompt what={t('lesson.premiumWhat', { title: lesson.title })} />
+        <nav aria-label={t('lesson.nav')} className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-6">
           {prev ? (
-            <Button to={lessonHref(prev)} variant="ghost" icon={ArrowLeft}>Lesson {prev.number}</Button>
+            <Button to={lessonHref(prev)} variant="ghost" icon={ArrowLeft}>{t('common.lesson', { n: prev.number })}</Button>
           ) : <span />}
-          {next && <Button to={lessonHref(next)} variant="ghost" iconAfter={ArrowRight}>Lesson {next.number}</Button>}
+          {next && <Button to={lessonHref(next)} variant="ghost" iconAfter={ArrowRight}>{t('common.lesson', { n: next.number })}</Button>}
         </nav>
       </PageContainer>
     );
@@ -338,7 +341,7 @@ export default function LessonView() {
   // primary's link never moves). One Launch Lab button per lab.
   const lessonLabs = labsForLesson(lesson.id);
   const walkthrough = WALKTHROUGH_VIDEO_FOR[lesson.id];
-  const title = <>Lesson {lesson.number}: <RichText text={lesson.title} /></>;
+  const title = <>{t('lesson.titleN', { n: lesson.number })}<RichText text={lesson.title} /></>;
   const c = content?.content || {};
   const resume = state.resume?.deckId === lesson.id ? state.resume : null;
   const best = state.lessons?.[lesson.id]?.best;
@@ -350,7 +353,7 @@ export default function LessonView() {
     ...prereq.modules.map((m) => ({ label: `${getCourse(m.courseSlug).title} · Module ${m.number}`, to: moduleHref(m) })),
   ]).slice(0, 2);
   const puzzles = content?.puzzles?.length ?? lesson.deck.puzzles.length;
-  const practiceLabel = resume ? 'Resume practice' : status === 'completed' ? 'Practise again' : 'Start practice';
+  const practiceLabel = resume ? t('lesson.resumePractice') : status === 'completed' ? t('lesson.practiseAgain') : t('lesson.startPractice');
 
   if (!content) {
     return (
@@ -360,17 +363,17 @@ export default function LessonView() {
           description={lesson.summary}
           path={lessonHref(lesson)}
         />
-        <PageHeader breadcrumbs={crumbs} eyebrow={`${course.title} · Module ${module.number}: ${module.title}`} title={title} />
+        <PageHeader breadcrumbs={crumbs} eyebrow={t('lesson.eyebrow', { course: course.title, n: module.number, module: module.title })} title={title} />
         {loadFailed ? (
           <div className="flex flex-col items-center py-16 text-center">
-            <p className="text-title font-bold text-ink-1">Couldn’t load this lesson</p>
-            <p className="mt-2 text-body text-ink-2">Check your connection and try again.</p>
-            <Button variant="secondary" size="lg" className="mt-6" onClick={() => setReloadKey((k) => k + 1)}>Retry</Button>
+            <p className="text-title font-bold text-ink-1">{t('lesson.loadFailed')}</p>
+            <p className="mt-2 text-body text-ink-2">{t('lesson.loadFailedText')}</p>
+            <Button variant="secondary" size="lg" className="mt-6" onClick={() => setReloadKey((k) => k + 1)}>{t('common.retry')}</Button>
           </div>
         ) : (
           <div className="flex flex-col items-center py-16 text-center">
             <Loader2 size={28} className="animate-spin text-action" aria-hidden="true" />
-            <p className="mt-4 text-body text-ink-2">Loading lesson…</p>
+            <p className="mt-4 text-body text-ink-2">{t('lesson.loading')}</p>
           </div>
         )}
       </PageContainer>
@@ -388,17 +391,17 @@ export default function LessonView() {
   const hasSlides = c.slides?.length > 0 && !walkthrough?.url;
   const showSlides = hasSlides && lessonView === 'slides';
   const sections = [
-    walkthrough?.url && { id: 'watch', label: 'Watch' },
-    showSlides && { id: 'slides', label: 'Slides' },
-    !showSlides && c.learn?.length && { id: 'learn', label: 'Learn' },
+    walkthrough?.url && { id: 'watch', label: t('lesson.watch') },
+    showSlides && { id: 'slides', label: t('lesson.slides') },
+    !showSlides && c.learn?.length && { id: 'learn', label: t('lesson.learn') },
     // A lesson with blueprint sheets gets an Architecture section even
     // without an ASCII diagram — the sheet is the architecture reference.
-    (c.architecture || (BLUEPRINTS_FOR_LESSON[lesson.id]?.length ?? 0) > 0) && { id: 'architecture', label: 'Architecture' },
-    c.examples?.length && { id: 'examples', label: 'Examples' },
-    c.cheatSheet?.length && { id: 'cheat-sheet', label: 'Cheat sheet' },
-    c.further_reading?.length && { id: 'further-reading', label: 'Further reading' },
-    { id: 'practice', label: 'Practice' },
-    lesson.resources.length && { id: 'resources', label: 'Resources' },
+    (c.architecture || (BLUEPRINTS_FOR_LESSON[lesson.id]?.length ?? 0) > 0) && { id: 'architecture', label: t('lesson.architecture') },
+    c.examples?.length && { id: 'examples', label: t('lesson.examples') },
+    c.cheatSheet?.length && { id: 'cheat-sheet', label: t('lesson.cheatSheet') },
+    c.further_reading?.length && { id: 'further-reading', label: t('lesson.furtherReading') },
+    { id: 'practice', label: t('lesson.practice') },
+    lesson.resources.length && { id: 'resources', label: t('lesson.resources') },
   ].filter(Boolean);
 
   return (
@@ -409,12 +412,12 @@ export default function LessonView() {
         path={lessonHref(lesson)}
         jsonLd={breadcrumbJsonLd}
       />
-      <PageHeader breadcrumbs={crumbs} eyebrow={`${course.title} · Module ${module.number}: ${module.title}`} title={title} />
+      <PageHeader breadcrumbs={crumbs} eyebrow={t('lesson.eyebrow', { course: course.title, n: module.number, module: module.title })} title={title} />
       <div className="-mt-4 mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-ink-2">
         <StatusBadge status={status} />
-        <span>{lesson.minutes} min</span>
-        <span>{lesson.deck.cards.length} questions{puzzles ? ` · ${puzzles} hands-on ${puzzles === 1 ? 'puzzle' : 'puzzles'}` : ''}</span>
-        {best !== undefined && <span>Best score {best}%</span>}
+        <span>{t('common.minutes', { n: lesson.minutes })}</span>
+        <span>{t('lesson.questionsPuzzles', { q: lesson.deck.cards.length, puzzles: puzzles ? tn('lesson.puzzles', puzzles) : '' })}</span>
+        {best !== undefined && <span>{t('lesson.bestScore', { pct: best })}</span>}
       </div>
 
       <PrereqNotice className="mb-8" items={prereqItems} />
@@ -424,11 +427,11 @@ export default function LessonView() {
           player with native controls/duration. Renders only once a real
           URL exists; no fake player, no coming-soon card. */}
       {walkthrough?.url && (
-        <section id="watch" aria-label="Watch" className="mb-8 scroll-mt-28">
+        <section id="watch" aria-label={t('lesson.watch')} className="mb-8 scroll-mt-28">
           {isDirectVideo(walkthrough.url) ? (
             <LessonVideo url={walkthrough.url} poster={walkthrough.poster} />
           ) : (
-            <Button href={walkthrough.url} size="lg" icon={Play} aria-label="Watch" />
+            <Button href={walkthrough.url} size="lg" icon={Play} aria-label={t('lesson.watch')} />
           )}
         </section>
       )}
@@ -437,13 +440,13 @@ export default function LessonView() {
         <div className="mb-8 flex flex-wrap gap-3">
           {VISUAL_LAB_FOR[lesson.id] && (
             <Button to={`/lab?item=${VISUAL_LAB_FOR[lesson.id]}`} variant="secondary" size="sm" icon={Eye} className="w-full justify-center sm:w-auto">
-              Open in Visual Lab
+              {t('lesson.openVisualLab')}
             </Button>
           )}
           {lessonLabs.map((labId) => (
             <span key={labId} className="inline-flex flex-wrap items-center gap-3">
               <Button to={`/labs/${labId}`} variant="primary" size="sm" icon={TerminalSquare} className="w-full justify-center sm:w-auto">
-                {lessonLabs.length > 1 ? `Launch Lab: ${labTitle(labId)}` : 'Launch Lab'}
+                {lessonLabs.length > 1 ? t('lesson.launchLabNamed', { title: labTitle(labId) }) : t('lesson.launchLab')}
               </Button>
               {isLabFree(labId) && <FreeLabBadge />}
             </span>
@@ -461,7 +464,7 @@ export default function LessonView() {
       <CypherLessonPanel lesson={lesson} missionId={missionId} lessonText={lessonTextFromContent(c)} furtherReading={c.further_reading} />
 
       {sections.length > 2 && (
-        <nav aria-label="On this page" className="mb-6 flex flex-wrap gap-x-5 gap-y-2 text-small">
+        <nav aria-label={t('lesson.onThisPage')} className="mb-6 flex flex-wrap gap-x-5 gap-y-2 text-small">
           {sections.map((s) => (
             <a key={s.id} href={`#${s.id}`} className="font-semibold text-ink-2 hover:text-ink-1">{s.label}</a>
           ))}
@@ -483,28 +486,28 @@ export default function LessonView() {
               id="slides"
               outlineFirst
               slides={c.slides}
-              eyebrow={`${course.title} · Module ${module.number}`}
+              eyebrow={t('lesson.eyebrowShort', { course: course.title, n: module.number })}
               renderExplain={(slide, opts) => <CypherSlideExplain slide={slide} lessonTitle={lesson.title} standalone={opts?.standalone} />}
             />
             <p className="text-small text-ink-2">
-              The slides summarise each section.{' '}
+              {t('lesson.slidesSummary')}{' '}
               <button
                 type="button"
                 onClick={() => setLessonView('read')}
                 className="font-semibold text-action underline-offset-2 hover:underline"
               >
-                Read the full lesson
+                {t('lesson.readFull')}
               </button>
             </p>
           </div>
         )}
 
         {!showSlides && (
-        <Section id="overview" title="Overview">
+        <Section id="overview" title={t('lesson.overview')}>
           {(c.overview || [lesson.summary]).map((p) => <Para key={p} text={p} />)}
           {!content.content && (
             <div className="mt-2">
-              <p className="text-body text-ink-2">This lesson is taught through practice. You’ll work through questions like these:</p>
+              <p className="text-body text-ink-2">{t('lesson.taughtThroughPractice')}</p>
               <ul className="mt-3 space-y-2">
                 {(content.deckCards || []).slice(0, SAMPLE_QUESTIONS).map((card) => (
                   <li key={card.id} className="flex gap-3 text-lesson text-ink-1">
@@ -519,7 +522,7 @@ export default function LessonView() {
         )}
 
         {!showSlides && c.learn?.length > 0 && (
-          <Section id="learn" title="Learn">
+          <Section id="learn" title={t('lesson.learn')}>
             {c.learn.map((part) => (
               <div key={part.heading} className="space-y-3">
                 <h3 className="text-heading text-ink-1">{part.heading}</h3>
@@ -532,7 +535,7 @@ export default function LessonView() {
         )}
 
         {(c.architecture || (BLUEPRINTS_FOR_LESSON[lesson.id]?.length ?? 0) > 0) && (
-          <Section id="architecture" title="Architecture">
+          <Section id="architecture" title={t('lesson.architecture')}>
             {c.architecture && (
               <figure>
                 <pre className="overflow-x-auto rounded-control border border-terminal-border bg-terminal-bg p-5 font-mono text-small leading-relaxed text-terminal-text">{c.architecture.diagram}</pre>
@@ -546,7 +549,7 @@ export default function LessonView() {
         )}
 
         {c.examples?.length > 0 && (
-          <Section id="examples" title="Examples">
+          <Section id="examples" title={t('lesson.examples')}>
             {c.examples.map((ex) => (
               <div key={ex.title}>
                 <h3 className="text-heading text-ink-1">{ex.title}</h3>
@@ -560,11 +563,11 @@ export default function LessonView() {
         {c.cheatSheet?.length > 0 && (
           <>
             <CypherNote text={content.cipherNote} />
-            <Section id="cheat-sheet" title="Cheat sheet">
+            <Section id="cheat-sheet" title={t('lesson.cheatSheet')}>
             <div className="overflow-x-auto">
             <table className="w-full text-left text-body">
               <thead className="sr-only">
-                <tr><th scope="col">Term</th><th scope="col">Meaning</th></tr>
+                <tr><th scope="col">{t('lesson.term')}</th><th scope="col">{t('lesson.meaning')}</th></tr>
               </thead>
               <tbody className="divide-y divide-black/[0.08]">
                 {c.cheatSheet.map(([term, meaning]) => (
@@ -589,9 +592,9 @@ export default function LessonView() {
           (by topic, never by URL). */}
       {c.further_reading?.length > 0 && (
         <section id="further-reading" aria-labelledby="further-reading-title" className="mt-10 scroll-mt-28">
-          <h2 id="further-reading-title" className="text-heading text-ink-1">Further reading</h2>
+          <h2 id="further-reading-title" className="text-heading text-ink-1">{t('lesson.furtherReading')}</h2>
           <p className="mt-2 text-body text-ink-2">
-            This lesson only touches these topics — these free public pages go deeper.
+            {t('lesson.furtherText')}
           </p>
           <Card level={2} padding="sm" className="mt-4">
             <ul className="divide-y divide-black/[0.06]">
@@ -604,28 +607,26 @@ export default function LessonView() {
       )}
 
       <Card as="section" id="practice" aria-labelledby="practice-title" padding="lg" className="mt-6 scroll-mt-28">
-        <h2 id="practice-title" className="text-heading text-ink-1">Practice</h2>
+        <h2 id="practice-title" className="text-heading text-ink-1">{t('lesson.practice')}</h2>
         <p className="mt-2 max-w-reading text-body text-ink-2">
-          Starts with a few questions from earlier lessons, then this lesson’s {lesson.deck.cards.length} questions
-          {puzzles ? ` and ${puzzles} hands-on ${puzzles === 1 ? 'puzzle' : 'puzzles'}` : ''}. Score {PASS_PCT}% on first tries to
-          pass the lesson — passing every lesson opens the module assessment.
+          {t('lesson.practiceText', { q: lesson.deck.cards.length, puzzles: puzzles ? tn('lesson.puzzles', puzzles) : '', pct: PASS_PCT })}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button to={playerHref(lesson)} size="lg" icon={resume ? RotateCcw : Play}>{practiceLabel}</Button>
           {status === 'completed' && (
             <Button to={`/academy/${lesson.trackId}/deck/${lesson.id}?mode=quiz`} size="lg" variant="secondary" icon={Zap}>
-              Quick quiz (10 questions)
+              {t('lesson.quickQuiz')}
             </Button>
           )}
         </div>
         {status === 'completed' && (
-          <p className="mt-3 text-small text-ink-2">A quick quiz refreshes this lesson without replaying it; your results feed your review schedule.</p>
+          <p className="mt-3 text-small text-ink-2">{t('lesson.quickQuizText')}</p>
         )}
       </Card>
 
       {lesson.resources.length > 0 && (
         <section id="resources" aria-labelledby="resources-title" className="mt-10 scroll-mt-28">
-          <h2 id="resources-title" className="text-heading text-ink-1">Resources</h2>
+          <h2 id="resources-title" className="text-heading text-ink-1">{t('lesson.resources')}</h2>
           <Card level={2} padding="sm" className="mt-4">
             <ul className="divide-y divide-black/[0.06]">
               {lesson.resources.map((r) => (
@@ -639,11 +640,11 @@ export default function LessonView() {
         </section>
       )}
 
-      <nav aria-label="Lesson navigation" className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-6">
+      <nav aria-label={t('lesson.nav')} className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-6">
         {prev ? (
-          <Button to={lessonHref(prev)} variant="ghost" icon={ArrowLeft}>Lesson {prev.number}</Button>
+          <Button to={lessonHref(prev)} variant="ghost" icon={ArrowLeft}>{t('common.lesson', { n: prev.number })}</Button>
         ) : <span />}
-        {next && <Button to={lessonHref(next)} variant="ghost" iconAfter={ArrowRight}>Lesson {next.number}</Button>}
+        {next && <Button to={lessonHref(next)} variant="ghost" iconAfter={ArrowRight}>{t('common.lesson', { n: next.number })}</Button>}
       </nav>
     </PageContainer>
   );
@@ -665,6 +666,7 @@ const Para = ({ text }) => (
 );
 
 function CodeBlock({ code }) {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -685,7 +687,7 @@ function CodeBlock({ code }) {
           className="inline-flex min-h-11 items-center gap-1.5 rounded-control px-3 text-small font-semibold text-terminal-muted transition-colors hover:bg-white/10 hover:text-terminal-bright"
         >
           {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-          {copied ? 'Copied' : 'Copy code'}
+          {copied ? t('lesson.copied') : t('lesson.copyCode')}
         </button>
       </div>
       <pre className="overflow-x-auto p-4 font-mono text-small leading-relaxed text-terminal-text">{code}</pre>

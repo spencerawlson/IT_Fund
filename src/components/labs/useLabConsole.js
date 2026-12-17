@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { labsApi } from '@/api/labs';
 import { MISSION_ONLY_LABS } from '@/data/missions';
 import { isLabFree } from '@/lib/subscription';
+import { translate, translateCount, translateOr } from '@/i18n/locales';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Shared command interpreter for the terminal-first Interactive Lab consoles.
 // Used by both the standalone /labs launcher (LabLauncher) and the Practice-page
@@ -18,14 +20,15 @@ import { isLabFree } from '@/lib/subscription';
 // Slugs and ids always work globally: `lab start terraform-aws-001`.
 
 const CATEGORY_ORDER = ['networking', 'cloud', 'devops', 'cybersecurity', 'python', 'linux'];
-const CATEGORY_LABEL = {
-  networking: 'Networking & Routing',
-  cloud: 'Cloud & IaC',
-  devops: 'DevOps & IaC',
-  cybersecurity: 'Security & Blue Team',
-  python: 'Python Automation',
-  linux: 'Linux',
+const CATEGORY_LABEL_KEY = {
+  networking: 'console.track.networking',
+  cloud: 'console.track.cloud',
+  devops: 'console.track.devops',
+  cybersecurity: 'console.track.cybersecurity',
+  python: 'console.track.python',
+  linux: 'console.track.linux',
 };
+const categoryLabel = (lang, c) => translateOr(lang, CATEGORY_LABEL_KEY[c] || '', c);
 
 // PortBlast is a flavour of the Security & Blue Team track, not its own track:
 // every grouping below merges it into 'cybersecurity' so the console shows one
@@ -67,27 +70,27 @@ export function standaloneLabs(labs) {
  * can try without a plan. Keyed by lab id, never by title, so it follows the
  * free set in @/lib/subscription wherever it is listed.
  */
-export function freeLabel(lab) {
-  return isLabFree(lab.id) ? '  [Free — no plan needed]' : '';
+export function freeLabel(lab, lang = 'en') {
+  return isLabFree(lab.id) ? translate(lang, 'console.freeMarker') : '';
 }
 
-export function buildTrackList(labs, categories) {
-  const lines = ['LAB TRACKS', '==========', ''];
+export function buildTrackList(labs, categories, lang = 'en') {
+  const lines = [translate(lang, 'console.labTracks'), '==========', ''];
   categories.forEach((c, i) => {
     const n = labs.filter((l) => trackKey(l.category) === c).length;
     const free = labs.filter((l) => trackKey(l.category) === c && isLabFree(l.id)).length;
-    lines.push(`  [${i + 1}] ${CATEGORY_LABEL[c] || c}   (${n} lab${n === 1 ? '' : 's'}${free ? ` · ${free} free` : ''})`);
+    lines.push(`  [${i + 1}] ${categoryLabel(lang, c)}   (${translateCount(lang, 'console.labsCount', n)}${free ? translate(lang, 'console.freeCount', { n: free }) : ''})`);
   });
-  lines.push('', 'Type  labs <#>  to open a track (e.g. labs 1).');
+  lines.push('', translate(lang, 'console.openTrackHint'));
   return lines.join('\n');
 }
 
-export function buildTrackLabs(labs, category) {
+export function buildTrackLabs(labs, category, lang = 'en') {
   const list = labs.filter((l) => trackKey(l.category) === trackKey(category));
-  const label = CATEGORY_LABEL[trackKey(category)] || category;
+  const label = categoryLabel(lang, trackKey(category));
   const lines = [label.toUpperCase(), '='.repeat(label.length), ''];
-  list.forEach((l, i) => lines.push(`  [${i + 1}] ${l.title}${freeLabel(l)}`));
-  lines.push('', 'Type  lab info <#>  for details,  lab start <#>  to begin,  back  for tracks.');
+  list.forEach((l, i) => lines.push(`  [${i + 1}] ${l.title}${freeLabel(l, lang)}`));
+  lines.push('', translate(lang, 'console.trackHint'));
   return lines.join('\n');
 }
 
@@ -99,7 +102,9 @@ export function resolveTrack(categories, token) {
   // Match the merged track key, its label, or a raw category inside the track
   // (e.g. `labs portblast` still opens Security & Blue Team).
   return categories.find((c) =>
-    c.includes(q) || (CATEGORY_LABEL[c] || '').toLowerCase().includes(q) || trackKey(q) === c,
+    c.includes(q) || categoryLabel('en', c).toLowerCase().includes(q)
+      || categoryLabel('fr', c).toLowerCase().includes(q)
+      || categoryLabel('es', c).toLowerCase().includes(q) || trackKey(q) === c,
   ) || null;
 }
 
@@ -117,27 +122,33 @@ export function buildSearchResults(labs, term) {
  * lab py-basics-001, which stays free and unmetered by design) keep only
  * the "Free — no plan needed." line — they never count toward usage.
  */
-export function buildLabInfo(l) {
-  if (!l) return "No such lab. Type 'labs' to browse tracks.";
+export function buildLabInfo(l, lang = 'en') {
+  if (!l) return translate(lang, 'console.noSuchLabBrowse');
   const usageLine = isLabFree(l.id)
     ? null
     : l.environment?.live
-      ? 'Counts toward your 20 included Docker lab-hours.'
-      : "Free — doesn't use your Docker hours.";
+      ? translate(lang, 'console.countsHours')
+      : translate(lang, 'console.noHours');
   return [
     l.title,
     '-'.repeat(l.title.length),
-    `Difficulty: ${l.difficulty}   ·   ~${l.estimated_minutes} min   ·   ${l.objectives.length} objectives`,
-    ...(isLabFree(l.id) ? ['Free — no plan needed.'] : []),
+    translate(lang, 'console.difficulty', {
+      level: translateOr(lang, `common.level.${String(l.difficulty).toLowerCase()}`, l.difficulty),
+      min: l.estimated_minutes,
+      n: l.objectives.length,
+    }),
+    ...(isLabFree(l.id) ? [translate(lang, 'console.freeLine')] : []),
     ...(usageLine ? [usageLine] : []),
     '',
     l.description,
     '',
-    `To begin, type:  lab start ${l.slug}`,
+    translate(lang, 'console.toBegin', { slug: l.slug }),
   ].join('\n');
 }
 
 export function useLabConsole({ startHint = null } = {}) {
+  const { lang } = useLanguage();
+  const t = (key, vars) => translate(lang, key, vars);
   const navigate = useNavigate();
   const [labs, setLabs] = useState(null);
   const [error, setError] = useState('');
@@ -171,59 +182,59 @@ export function useLabConsole({ startHint = null } = {}) {
   }, [labs]);
 
   const trackListText = () => {
-    const lines = ['LAB TRACKS', '==========', ''];
+    const lines = [t('console.labTracks'), '==========', ''];
     categories.forEach((c, i) => {
       const n = labs.filter((l) => l.category === c).length;
       const free = labs.filter((l) => l.category === c && isLabFree(l.id)).length;
-      lines.push(`  [${i + 1}] ${CATEGORY_LABEL[c] || c}   (${n} lab${n === 1 ? '' : 's'}${free ? ` · ${free} free` : ''})`);
+      lines.push(`  [${i + 1}] ${categoryLabel(lang, c)}   (${translateCount(lang, 'console.labsCount', n)}${free ? t('console.freeCount', { n: free }) : ''})`);
     });
-    lines.push('', 'Type  labs <#>  to open a track (e.g. labs 1).');
+    lines.push('', t('console.openTrackHint'));
     return { output: lines.join('\n'), clear: true };
   };
 
   const trackLabsText = (category) => {
     const list = labs.filter((l) => l.category === category);
-    const label = CATEGORY_LABEL[category] || category;
+    const label = categoryLabel(lang, category);
     const lines = [label.toUpperCase(), '='.repeat(label.length), ''];
-    list.forEach((l, i) => lines.push(`  [${i + 1}] ${l.title}${freeLabel(l)}`));
-    lines.push('', 'Type  lab info <#>  for details,  lab start <#>  to begin,  back  for tracks.');
+    list.forEach((l, i) => lines.push(`  [${i + 1}] ${l.title}${freeLabel(l, lang)}`));
+    lines.push('', t('console.trackHint'));
     return { output: lines.join('\n'), clear: true };
   };
 
   const searchText = (term) => {
     const q = (term || '').toLowerCase().trim();
-    if (!q) return { output: `Usage: search <keyword> — e.g. search terraform` };
+    if (!q) return { output: t('console.searchUsage') };
     const hits = (labs || []).filter((l) =>
       l.title.toLowerCase().includes(q) || l.slug.toLowerCase().includes(q) || (l.description || '').toLowerCase().includes(q),
     );
-    if (!hits.length) return { output: `No labs match "${term}". Type 'labs' to browse tracks.` };
-    const lines = [`${hits.length} match${hits.length === 1 ? '' : 'es'} for "${term}":`, ''];
-    hits.forEach((l) => lines.push(`  ${l.title}   (${l.slug})${freeLabel(l)}`));
-    lines.push('', `Type  lab start <slug>  to begin (e.g. lab start ${hits[0].slug}).`);
+    if (!hits.length) return { output: t('console.noMatch', { term }) };
+    const lines = [translateCount(lang, 'console.matches', hits.length, { term }), ''];
+    hits.forEach((l) => lines.push(`  ${l.title}   (${l.slug})${freeLabel(l, lang)}`));
+    lines.push('', t('console.searchHint', { slug: hits[0].slug }));
     return { output: lines.join('\n'), clear: true };
   };
 
-  const infoText = (l) => ({ output: buildLabInfo(l) });
+  const infoText = (l) => ({ output: buildLabInfo(l, lang) });
 
   const helpText = (topic) => {
-    const t = (topic || '').toLowerCase().replace('lab', '').trim();
-    if (t === 'start') return { output: 'lab start <#> — start the Nth lab in the current view.\n  lab start <slug> also works from anywhere (e.g. lab start terraform-aws-001).' };
-    if (t === 'info') return { output: 'lab info <#> — details for the Nth lab in the current view.' };
-    if (t === 'list' || t === 'labs') return { output: 'labs          — clear screen, list the lab tracks.\nlabs <#>       — clear screen, list that track\'s labs only.' };
+    const topicKey = (topic || '').toLowerCase().replace('lab', '').trim();
+    if (topicKey === 'start') return { output: t('console.helpStart') };
+    if (topicKey === 'info') return { output: t('console.helpInfo') };
+    if (topicKey === 'list' || topicKey === 'labs') return { output: t('console.helpList') };
     return {
       output: [
-        'Interactive Lab — commands',
-        '  labs            clear screen, list the lab tracks',
-        '  labs <#>        clear screen, list that track\'s labs only',
-        '  lab <#>         same as labs <#>',
-        '  lab info <#>    details for the Nth lab in the current view',
-        '  lab start <#>   start the Nth lab (or: lab start <slug>)',
-        '  search <word>   find labs by title or topic',
-        '  back            back to the track list',
-        '  clear           clear the screen',
-        '  help [command]  this help, or help for one command',
+        t('console.helpTitle'),
+        t('console.helpLabs'),
+        t('console.helpLabsN'),
+        t('console.helpLabN'),
+        t('console.helpLabInfo'),
+        t('console.helpLabStart'),
+        t('console.helpSearch'),
+        t('console.helpBack'),
+        t('console.helpClear'),
+        t('console.helpHelp'),
         '',
-        'Inside a lab you also get: objectives · hint · check · topology · lab reset · lab exit · help',
+        t('console.helpInside'),
       ].join('\n'),
     };
   };
@@ -244,44 +255,44 @@ export function useLabConsole({ startHint = null } = {}) {
       setView({ type: 'track', category });
       return trackLabsText(category);
     }
-    return { output: `No track "${token}". Type 'labs' to see them.`, exit_code: 1 };
+    return { output: t('console.noTrack', { token }), exit_code: 1 };
   };
 
   const banner = useMemo(() => {
-    if (error) return [`Could not load labs: ${error}`];
-    if (!labs) return ['Road to CISSP — Interactive Labs', 'Loading lab catalogue...'];
+    if (error) return [t('console.loadFailed', { error })];
+    if (!labs) return [t('console.bannerTitle'), t('console.loadingCatalogue')];
     // Name the free labs up front: a visitor who wants to try a lab should
     // know exactly which ones need no plan before typing anything.
     const freeLabs = labs.filter((l) => isLabFree(l.id));
     const lines = [
-      'Road to CISSP — Interactive Labs',
+      t('console.bannerTitle'),
       '=================================',
       '',
-      `${labs.length} hands-on labs across ${categories.length} tracks.`,
-      ...(freeLabs.length ? [`Free with no plan needed: ${freeLabs.map((l) => l.title).join(' · ')}.`] : []),
+      t('console.bannerCount', { labs: labs.length, tracks: categories.length }),
+      ...(freeLabs.length ? [t('console.bannerFree', { titles: freeLabs.map((l) => l.title).join(' · ') })] : []),
       '',
-      'The terminal is your way in. Type labs to browse the tracks,',
-      'labs <#> to open one, then lab start <#> to begin. Labs run',
-      'on real containers where the host supports it, and an',
-      'identical simulation everywhere else.',
+      t('console.bannerWay1'),
+      t('console.bannerWay2'),
+      t('console.bannerWay3'),
+      t('console.bannerWay4'),
       '',
-      `Type  labs          to browse the tracks`,
-      `Type  search <word> to find a lab (e.g. search terraform)`,
-      `Type  help          for all commands`,
+      t('console.bannerTypeLabs'),
+      t('console.bannerTypeSearch'),
+      t('console.bannerTypeHelp'),
     ];
     if (startHint) {
       const l = bySlug[startHint.toLowerCase()];
-      if (l) lines.push('', `Selected lab:  ${l.title}`, '', `To begin, type:  lab start ${l.slug}`);
-      else lines.push('', `No lab matches "${startHint}". Type 'labs' to browse.`);
+      if (l) lines.push('', t('console.selected', { title: l.title }), '', t('console.toBegin', { slug: l.slug }));
+      else lines.push('', t('console.noLabMatch', { hint: startHint }));
     }
     return lines;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [labs, error, startHint]);
+  }, [labs, error, startHint, lang]);
 
   const runner = async (raw) => {
     const parts = raw.trim().split(/\s+/);
     const cmd = (parts[0] || '').toLowerCase();
-    if (!labs) return { output: 'Still loading the lab catalogue — try again in a moment.' };
+    if (!labs) return { output: t('console.stillLoading') };
     if (cmd === 'help' || cmd === '?') return helpText(parts.slice(1).join(' '));
     if (cmd === 'back') {
       setView({ type: 'tracks' });
@@ -309,7 +320,7 @@ export function useLabConsole({ startHint = null } = {}) {
       if (sub === 'info') {
         const tok = parts[2] || '';
         if (/^\d+$/.test(tok) && view.type !== 'track') {
-          return { output: `Pick a track first: labs <#>, then lab info <#> within it.`, exit_code: 1 };
+          return { output: t('console.pickTrack'), exit_code: 1 };
         }
         return infoText(resolveLab(tok));
       }
@@ -322,15 +333,15 @@ export function useLabConsole({ startHint = null } = {}) {
           return { output: `No track "${tok}". Type 'labs' to see them.`, exit_code: 1 };
         }
         const l = resolveLab(tok);
-        if (!l) return { output: `No such lab: "${tok}". Type 'labs' to browse.`, exit_code: 1 };
+        if (!l) return { output: t('console.noSuchLab', { token: tok }), exit_code: 1 };
         setTimeout(() => navigate(`/labs/${l.id}`), 350);
-        return { output: `Loading lab: ${l.title}...` };
+        return { output: t('console.loadingLab', { title: l.title }) };
       }
       // `lab <N>` with no subcommand opens track N (his flow).
       if (sub && !['info', 'start', 'list'].includes(sub)) return openTrack(sub);
-      return { output: 'Usage: lab <#> | lab info <#> | lab start <#|slug>', exit_code: 1 };
+      return { output: t('console.usageLab'), exit_code: 1 };
     }
-    return { output: `${cmd}: command not found. Type 'help'.`, exit_code: 127 };
+    return { output: t('console.notFound', { cmd }), exit_code: 127 };
   };
 
   return { labs, error, banner, runner, readyKey: labs ? 'ready' : 'loading' };

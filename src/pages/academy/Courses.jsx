@@ -16,6 +16,7 @@ import {
   pathPrerequisites, lessonStatus,
 } from '@/lib/progress/engine';
 import Seo, { breadcrumbLd } from '@/components/Seo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const SITE = 'https://www.road2cissp.com';
 
@@ -25,19 +26,20 @@ const passed = (state, lessons) => lessons.filter((l) => lessonStatus(state, l) 
 
 // Reference material: the original modules, kept alongside the courses under Learn.
 const LIBRARY = [
-  { to: '/library', icon: Library, title: 'All modules', text: 'Every module and concept, with detailed study notes and search.' },
-  { to: '/tracks', icon: RouteIcon, title: 'Career tracks', text: 'The original track view: modules and labs chained into practical routes.' },
-  { to: '/learning-path', icon: MapIcon, title: 'Learning principles', text: 'The six mental models every module and lab is tagged to.' },
+  { to: '/library', icon: Library, titleKey: 'catalog.lib.allModules', textKey: 'catalog.lib.allModulesText' },
+  { to: '/tracks', icon: RouteIcon, titleKey: 'catalog.lib.tracks', textKey: 'catalog.lib.tracksText' },
+  { to: '/learning-path', icon: MapIcon, titleKey: 'catalog.lib.principles', textKey: 'catalog.lib.principlesText' },
 ];
 
-function LibraryTile({ to, icon: Icon, title, text }) {
+function LibraryTile({ to, icon: Icon, titleKey, textKey }) {
+  const { t } = useLanguage();
   return (
     <Card to={to} variant="flat">
       <div className="flex items-start gap-4">
         <KitIconTile icon={Icon} />
         <span className="min-w-0 flex-1">
-          <span className="block text-heading text-ink-1">{title}</span>
-          <span className="mt-1 block text-small text-ink-2">{text}</span>
+          <span className="block text-heading text-ink-1">{t(titleKey)}</span>
+          <span className="mt-1 block text-small text-ink-2">{t(textKey)}</span>
         </span>
         <ArrowRight size={18} className="mt-1 shrink-0 text-ink-2" aria-hidden="true" />
       </div>
@@ -59,6 +61,7 @@ const matchesQuery = (course, q) => {
 };
 
 export function CoursesIndex() {
+  const { t, tn } = useLanguage();
   const state = useAcademy();
   const [searchParams, setSearchParams] = useSearchParams();
   const q = (searchParams.get('q') || '').trim();
@@ -72,14 +75,14 @@ export function CoursesIndex() {
         path="/academy/courses"
       />
       <PageHeader
-        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Courses' }]}
-        title="Courses"
-        description="Each course is a sequence of modules, and each module a sequence of lessons. Every course is open at every level: follow the recommended order, or start where you need to."
+        breadcrumbs={[{ label: t('nav.home'), to: '/' }, { label: t('catalog.courses') }]}
+        title={t('catalog.courses')}
+        description={t('catalog.coursesText')}
       />
       {/* The landing search lands here with ?q=: live-filter the real
           catalogue by title, cert, and skills. */}
-      <form role="search" aria-label="Search courses" onSubmit={(e) => e.preventDefault()} className="mb-4">
-        <label htmlFor="courses-search" className="sr-only">Search courses</label>
+      <form role="search" aria-label={t('catalog.searchCourses')} onSubmit={(e) => e.preventDefault()} className="mb-4">
+        <label htmlFor="courses-search" className="sr-only">{t('catalog.searchCourses')}</label>
         <div className="relative max-w-md">
           <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" aria-hidden="true" />
           <input
@@ -87,7 +90,7 @@ export function CoursesIndex() {
             type="search"
             value={q}
             onChange={(e) => setSearchParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
-            placeholder="Search courses, certs, and skills"
+            placeholder={t('catalog.searchPlaceholder')}
             className="w-full rounded-control border border-slate-200 bg-white py-2 pl-9 pr-3 text-body text-ink-1 placeholder:text-ink-3 focus:outline-none"
           />
         </div>
@@ -95,15 +98,15 @@ export function CoursesIndex() {
       {q && (
         <p className="mb-4 text-small text-ink-2" role="status">
           {courses.length === 0
-            ? `No courses match “${q}”.`
-            : `${courses.length} course${courses.length === 1 ? '' : 's'} matching “${q}”.`}{' '}
+            ? t('catalog.noMatch', { q })
+            : tn('catalog.match', courses.length, { q })}{' '}
           <button type="button" onClick={() => setSearchParams({}, { replace: true })} className="font-semibold text-ink-1 underline underline-offset-2">
-            Clear search
+            {t('common.clearSearch')}
           </button>
         </p>
       )}
       {courses.length === 0 ? (
-        <EmptyState icon={SearchX} title="No courses found" text={`Nothing matches “${q}”. Try a cert name, a skill, or a broader term.`} to="/academy/courses" action="See all courses" buttonVariant="plain" />
+        <EmptyState icon={SearchX} title={t('catalog.noCourses')} text={t('catalog.noCoursesText', { q })} to="/academy/courses" action={t('common.seeAllCourses')} buttonVariant="plain" />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {courses.map((course) => (
@@ -113,7 +116,7 @@ export function CoursesIndex() {
       )}
 
       <section aria-labelledby="course-library" className="mt-12">
-        <SectionHeader id="course-library" title="Concept library" description="The original module material, kept for reference." />
+        <SectionHeader id="course-library" title={t('catalog.conceptLibrary')} description={t('catalog.libraryText')} />
         <div className="grid gap-4 md:grid-cols-2">
           {LIBRARY.map((t) => <LibraryTile key={t.to} {...t} />)}
         </div>
@@ -124,6 +127,7 @@ export function CoursesIndex() {
 }
 
 function CourseNotFound() {
+  const { t } = useLanguage();
   return (
     <PageContainer>
       {/* Unknown course slugs serve HTTP 200 from the SPA shell (soft 404),
@@ -134,12 +138,13 @@ function CourseNotFound() {
         path="/academy/courses"
         robots="noindex"
       />
-      <EmptyState icon={SearchX} title="Course not found" text="It may have been renamed." to="/academy/courses" action="See all courses" buttonVariant="plain" />
+      <EmptyState icon={SearchX} title={t('catalog.courseNotFound')} text={t('catalog.renamed')} to="/academy/courses" action={t('common.seeAllCourses')} buttonVariant="plain" />
     </PageContainer>
   );
 }
 
 export function CourseDetail() {
+  const { t, tOr } = useLanguage();
   const { courseSlug } = useParams();
   const state = useAcademy();
   const course = getCourse(courseSlug);
@@ -184,8 +189,8 @@ export function CourseDetail() {
         jsonLd={courseLd}
       />
       <PageHeader
-        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/academy/courses' }, { label: course.title }]}
-        eyebrow={`${course.difficulty} course`}
+        breadcrumbs={[{ label: t('nav.home'), to: '/' }, { label: t('catalog.courses'), to: '/academy/courses' }, { label: course.title }]}
+        eyebrow={t('catalog.difficultyCourse', { level: tOr(`common.level.${String(course.difficulty).toLowerCase()}`, course.difficulty) })}
         title={course.title}
         description={course.description}
       />
@@ -193,30 +198,30 @@ export function CourseDetail() {
       <PrereqNotice
         className="-mt-4 mb-8"
         variant="flat"
-        subject="This course"
+        subject={t('common.thisCourse')}
         items={recommendedFirst.filter((p) => !p.met).map(({ label, to }) => ({ label, to }))}
       />
 
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         {/* Progress and the next step: first on phones, a sticky sidebar on desktop. */}
-        <aside aria-label="Course progress" className="lg:sticky lg:top-6 lg:order-last">
+        <aside aria-label={t('catalog.courseProgress')} className="lg:sticky lg:top-6 lg:order-last">
           <Card variant="flat">
             <div className="flex items-start justify-between gap-3">
               <IconTile icon={course.icon} color={course.color} />
               <StatusBadge status={status} />
             </div>
-            <p className="mt-4 text-small text-ink-2">{passed(state, course.lessons)} of {course.lessons.length} lessons complete</p>
-            <ProgressBar className="mt-2" value={courseProgress(state, course)} label={`${course.title} progress`} tone="ink" />
+            <p className="mt-4 text-small text-ink-2">{t('common.lessonsComplete', { done: passed(state, course.lessons), total: course.lessons.length })}</p>
+            <ProgressBar className="mt-2" value={courseProgress(state, course)} label={t('common.progressOf', { title: course.title })} tone="ink" />
             <dl className="mt-4 space-y-1 text-small">
-              <div className="flex justify-between gap-3"><dt className="text-ink-2">Modules</dt><dd className="text-ink-1">{course.modules.length}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-ink-2">Total time</dt><dd className="text-ink-1">{formatMinutes(course.minutes)}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-ink-2">{t('catalog.modules')}</dt><dd className="text-ink-1">{course.modules.length}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-ink-2">{t('catalog.totalTime')}</dt><dd className="text-ink-1">{formatMinutes(course.minutes)}</dd></div>
               {status !== 'completed' && (
-                <div className="flex justify-between gap-3"><dt className="text-ink-2">Time left</dt><dd className="text-ink-1">{formatMinutes(courseMinutesLeft(state, course))}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-ink-2">{t('catalog.timeLeft')}</dt><dd className="text-ink-1">{formatMinutes(courseMinutesLeft(state, course))}</dd></div>
               )}
             </dl>
             {next && (
               <Button to={playerHref(next)} variant="navy" icon={Play} className="mt-5 w-full">
-                {status === 'not-started' ? 'Start' : 'Continue'}: Lesson {next.number}
+                {status === 'not-started' ? t('catalog.startLessonN', { n: next.number }) : t('catalog.continueLessonN', { n: next.number })}
               </Button>
             )}
           </Card>
@@ -227,23 +232,23 @@ export function CourseDetail() {
             <section aria-labelledby="secplus-exam-heading">
               <Card variant="flat" padding="md" className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <h2 id="secplus-exam-heading" className="text-heading text-ink-1">Security+ practice exam</h2>
-                  <p className="mt-1 text-small text-ink-2">90 questions, 90 minutes, weighted by the official SY0-701 domain weights. 83% to pass.</p>
+                  <h2 id="secplus-exam-heading" className="text-heading text-ink-1">{t('catalog.secplusExam')}</h2>
+                  <p className="mt-1 text-small text-ink-2">{t('catalog.secplusExamText')}</p>
                 </div>
                 {/* Outline, not solid: the aside's Start/Continue is this
                     page's one solid black CTA (R-11). */}
-                <Button to="/academy/security-plus/exam" variant="plain" icon={Timer} className="w-full shrink-0 justify-center sm:w-auto">Start practice exam</Button>
+                <Button to="/academy/security-plus/exam" variant="plain" icon={Timer} className="w-full shrink-0 justify-center sm:w-auto">{t('catalog.startExam')}</Button>
               </Card>
             </section>
           )}
 
           <section aria-labelledby="modules-heading">
-            <SectionHeader id="modules-heading" title="Syllabus" description={`${course.modules.length} modules · ${course.lessons.length} lessons`} />
+            <SectionHeader id="modules-heading" title={t('catalog.syllabus')} description={t('catalog.syllabusMeta', { modules: course.modules.length, lessons: course.lessons.length })} />
             <ModuleList state={state} course={course} />
           </section>
 
           <section aria-labelledby="learn-heading">
-            <SectionHeader id="learn-heading" title="What you’ll learn" />
+            <SectionHeader id="learn-heading" title={t('catalog.whatYouLearn')} />
             <ul className="grid gap-3 sm:grid-cols-2">
               {course.objectives.map((o) => (
                 <li key={o} className="flex gap-3 text-body text-ink-1">
@@ -254,18 +259,18 @@ export function CourseDetail() {
           </section>
 
           <section aria-labelledby="prereq-heading">
-            <SectionHeader id="prereq-heading" title="Before you start" />
+            <SectionHeader id="prereq-heading" title={t('common.beforeYouStart')} />
             <Prerequisites items={{ required: recommendedFirst, recommended: [...recommended.values()] }} />
           </section>
 
           <section aria-labelledby="outcomes-heading" className="grid gap-8 sm:grid-cols-2">
             <div>
-              <h2 id="outcomes-heading" className="text-heading text-ink-1">Skills</h2>
+              <h2 id="outcomes-heading" className="text-heading text-ink-1">{t('catalog.skills')}</h2>
               <p className="mt-2 text-body text-ink-2">{course.skills.map((s) => SKILLS[s] || s).join(', ')}</p>
             </div>
             {certifications.length > 0 && (
               <div>
-                <h2 className="text-heading text-ink-1">Prepares you for</h2>
+                <h2 className="text-heading text-ink-1">{t('catalog.preparesFor')}</h2>
                 <ul className="mt-2 space-y-1 text-body text-ink-2">
                   {certifications.map((c) => <li key={c.id}>{c.vendor} {c.name}</li>)}
                 </ul>
@@ -275,7 +280,7 @@ export function CourseDetail() {
 
           {resources.length > 0 && (
             <section aria-labelledby="resources-heading">
-              <SectionHeader id="resources-heading" title="Free resources" description="The lessons summarise these sources. Go deeper with the originals." />
+              <SectionHeader id="resources-heading" title={t('catalog.freeResources')} description={t('catalog.freeResourcesText')} />
               <Card variant="flat" padding="sm">
                 <ul className="divide-y divide-slate-200">
                   {resources.map((r) => <li key={r.id}><ListLink href={r.url} title={r.title} /></li>)}
@@ -290,6 +295,7 @@ export function CourseDetail() {
 }
 
 export function ModuleDetail() {
+  const { t, tn, tOr } = useLanguage();
   const { courseSlug, moduleSlug } = useParams();
   const state = useAcademy();
   const course = getCourse(courseSlug);
@@ -316,7 +322,7 @@ export function ModuleDetail() {
           path={`/academy/courses/${courseSlug}`}
           robots="noindex"
         />
-        <EmptyState icon={SearchX} title="Module not found" to={course ? courseHref(course) : '/academy/courses'} action="Back to the course" buttonVariant="plain" />
+        <EmptyState icon={SearchX} title={t('catalog.moduleNotFound')} to={course ? courseHref(course) : '/academy/courses'} action={t('catalog.backToCourse')} buttonVariant="plain" />
       </PageContainer>
     );
   }
@@ -336,37 +342,36 @@ export function ModuleDetail() {
         jsonLd={moduleLd}
       />
       <PageHeader
-        breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Courses', to: '/academy/courses' }, { label: course.title, to: courseHref(course) }, { label: `Module ${module.number}` }]}
-        eyebrow={`Module ${module.number} · ${module.level}`}
+        breadcrumbs={[{ label: t('nav.home'), to: '/' }, { label: t('catalog.courses'), to: '/academy/courses' }, { label: course.title, to: courseHref(course) }, { label: t('common.module', { n: module.number }) }]}
+        eyebrow={t('catalog.moduleEyebrow', { n: module.number, level: tOr(`common.level.${String(module.level).toLowerCase()}`, module.level) })}
         title={module.title}
         description={module.summary}
       />
       <div className="-mt-4 mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-small text-ink-2">
         <StatusBadge status={moduleStatus(state, module)} />
-        <span>{module.lessons.length} lessons</span>
+        <span>{tn('common.lessons', module.lessons.length)}</span>
         <span>{formatMinutes(module.minutes)}</span>
       </div>
 
       <Card variant="flat" padding="md">
-        <ProgressBar value={moduleProgress(state, module)} label={`Module ${module.number} progress`} tone="ink" />
-        <PrereqNotice className="mt-4" variant="flat" subject="This module" items={prereqs} />
+        <ProgressBar value={moduleProgress(state, module)} label={t('catalog.moduleProgress', { n: module.number })} tone="ink" />
+        <PrereqNotice className="mt-4" variant="flat" subject={t('common.thisModule')} items={prereqs} />
         <div className="-mx-2 mt-4">
           <LessonList state={state} module={module} />
         </div>
       </Card>
 
       <Card as="section" aria-labelledby="assessment-heading" variant="flat" className="mt-6">
-        <h2 id="assessment-heading" className="text-heading text-ink-1">Module assessment</h2>
+        <h2 id="assessment-heading" className="text-heading text-ink-1">{t('catalog.assessment')}</h2>
         <p className="mt-1 max-w-reading text-body text-ink-2">
-          15 questions with 3 lives: 12 from this module, plus up to 3 of your weakest from earlier modules so
-          nothing fades. Score {BOSS_PASS_PCT}% to pass.
-          {bestBoss ? ` Best so far: ${bestBoss}%.` : ''}
+          {t('catalog.assessmentText', { pct: BOSS_PASS_PCT })}
+          {bestBoss ? t('catalog.bestSoFar', { pct: bestBoss }) : ''}
         </p>
         {complete ? (
-          <Button to={`/academy/${course.trackId}/boss/${module.slug}`} variant="navy" icon={Swords} className="mt-5">Take the assessment</Button>
+          <Button to={`/academy/${course.trackId}/boss/${module.slug}`} variant="navy" icon={Swords} className="mt-5">{t('catalog.takeAssessment')}</Button>
         ) : (
           <p className="mt-4 inline-flex items-center gap-2 text-small text-ink-2">
-            <Lock size={14} aria-hidden="true" /> Opens when every lesson in this module is passed
+            <Lock size={14} aria-hidden="true" /> {t('catalog.assessmentLocked')}
           </p>
         )}
       </Card>

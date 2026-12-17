@@ -61,6 +61,7 @@ import { getModulesForLab, NOTES, LAB_LABELS } from '@/data/labLinks';
 import { isLabFree } from '@/lib/subscription';
 import { FreeLabBadge } from '@/components/labs/FreeLabBadge';
 import Seo from '@/components/Seo';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 // Ordered categories for the gallery.
 const CATEGORIES = ['Hardware', 'Networking', 'Routing', 'Cloud & Scale', 'Security', 'Data & Systems', 'DevOps'];
@@ -209,6 +210,7 @@ function metaFor(id) {
 // The way back to the subject list is the "← Visual Lab" link at the top of
 // the page (and the browser Back button); the stage has no back button of its own.
 function Stage({ id }) {
+  const { t } = useLanguage();
   const meta = metaFor(id);
   const k = SIMULATOR_IDS.has(id) ? KINDS.simulator : (KINDS[meta.kind] || KINDS.anim);
   const Icon = meta.icon;
@@ -225,7 +227,7 @@ function Stage({ id }) {
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-xl font-bold text-ink-1">{displayLabel(meta)}</h2>
             <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${k.pill}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${k.dot}`} /> {k.label}
+              <span className={`h-1.5 w-1.5 rounded-full ${k.dot}`} /> {t(k.label)}
             </span>
           </div>
           {meta.blurb && <p className="mt-1 text-small text-ink-2">{meta.blurb}</p>}
@@ -243,13 +245,13 @@ function Stage({ id }) {
       {/* The visualization renders on a white stage that matches the page. Only the
           terminals keep their Solarized dark surface; everything else is light. */}
       <div className="rounded-2xl border border-black/10 bg-white p-4 text-ink-1 shadow-[0_18px_50px_-18px_rgba(76,29,149,0.35)] sm:p-6">
-        <ErrorBoundary key={id} label="This visualization">
+        <ErrorBoundary key={id} label={t('visual.vizLabel')}>
           {is3D(id) ? (
             <div className="h-[440px] w-full sm:h-[560px]">
               <React.Suspense fallback={(
-                <div className="flex h-full flex-col items-center justify-center gap-3 text-ink-3" role="status" aria-label="Loading 3D scene">
+                <div className="flex h-full flex-col items-center justify-center gap-3 text-ink-3" role="status" aria-label={t('visual.loading3d')}>
                   <div className="h-8 w-8 animate-spin rounded-full border-2 border-ink-3 border-t-ink-1" />
-                  <p className="text-sm">Loading 3D scene…</p>
+                  <p className="text-sm">{t('visual.loading3d')}</p>
                 </div>
               )}>
                 {Renderer ? <Renderer /> : null}
@@ -269,13 +271,13 @@ function Stage({ id }) {
 
       {BUILD_IN_LAB[id]?.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl glass-1 p-4">
-          <p className="text-small text-ink-2">Now make it happen yourself — configure this topology in the terminal.</p>
+          <p className="text-small text-ink-2">{t('visual.buildText')}</p>
           <div className="flex flex-wrap gap-2">
             {BUILD_IN_LAB[id].map((labId) => (
               // Terminal-first: hand the lab context to the launcher (?start=) which shows
               // "To begin, type: lab start <name>". The learner types it — we never auto-launch.
               <Link key={labId} to={`/labs?start=${labId}`} className="inline-flex flex-wrap items-center gap-2 glass-btn rounded-control px-4 py-2 text-small font-semibold">
-                Build this in the Interactive Lab <ArrowRight size={16} aria-hidden="true" />
+                {t('visual.build')} <ArrowRight size={16} aria-hidden="true" />
                 {isLabFree(labId) && <FreeLabBadge />}
               </Link>
             ))}
@@ -285,7 +287,7 @@ function Stage({ id }) {
 
       {refs.length > 0 && (
         <div className="mt-6 rounded-xl glass-1 p-4">
-          <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Related flashcards</p>
+          <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{t('visual.related')}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {refs.map((r) => (
               <Link key={r.moduleId + r.concept} to={`/module/${r.moduleId}`} className="flex items-center gap-2 rounded-lg border border-black/10 bg-black/[0.06] px-3 py-1.5 text-caption transition hover:border-black/25 hover:bg-black/[0.12]">
@@ -302,6 +304,7 @@ function Stage({ id }) {
 }
 
 export default function Lab() {
+  const { t } = useLanguage();
   const [active, setActive] = useState(() => {
     // Deep-link (?item=…) only exists in a browser; the server renders
     // the subject list.
@@ -358,25 +361,24 @@ export default function Lab() {
       <div ref={topRef} className="relative mx-auto max-w-6xl scroll-mt-28 px-5 py-8 sm:px-8 sm:py-10">
         {active ? (
           <button type="button" onClick={back} className="mb-6 inline-flex items-center gap-1.5 text-sm text-ink-2 transition hover:text-ink-1">
-            <ArrowLeft size={15} /> Visual Lab
+            <ArrowLeft size={15} /> {t('visual.title')}
           </button>
         ) : (
           <Link to="/practice" className="mb-6 inline-flex items-center gap-1.5 text-sm text-ink-2 transition hover:text-ink-1">
-            <ArrowLeft size={15} /> Practice
+            <ArrowLeft size={15} /> {t('visual.practice')}
           </Link>
         )}
 
         <header className="mb-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Visual Lab</h1>
+              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t('visual.title')}</h1>
               <p className="mt-2 max-w-xl text-body leading-relaxed text-ink-2">
-                Equipment blueprints, interactive 3D models, animated protocols, and hands-on tools.
-                Start here: pick one subject. Each one opens with what you're looking at, what to try first, and a labelled device legend — nothing on screen is a mystery box.
+                {t('visual.intro')}
               </p>
             </div>
             <Link to="/challenge" className="inline-flex items-center gap-2 glass-btn rounded-control px-4 py-2 text-small font-semibold">
-              <Zap size={16} /> Challenge Mode
+              <Zap size={16} /> {t('visual.challenge')}
             </Link>
           </div>
         </header>
