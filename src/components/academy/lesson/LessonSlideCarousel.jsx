@@ -56,7 +56,7 @@ function Slide({ slide, index, count, active }) {
       inert={active ? undefined : ''}
       className={`col-start-1 row-start-1 ${active ? 'sd-slide-active flex flex-col' : 'hidden'}`}
     >
-      <h3 className="text-[1.5rem] font-bold leading-tight tracking-[-0.02em] text-[var(--sd-text)] sm:text-[2rem]">
+      <h3 className="text-[1.5rem] font-bold leading-tight tracking-[-0.02em] text-[var(--sd-text)] sm:text-[2rem] lg:text-[2.25rem]">
         {slide.title}
       </h3>
       {visual && (
@@ -153,7 +153,7 @@ export default function LessonSlideCarousel({ slides, id, eyebrow, renderExplain
   // On wide screens the outline stays the narrow 17rem column, so only its
   // side changes, never its size.
   const stage = (
-    <div key="stage" className="sd-stage flex min-w-0 flex-col rounded-2xl border border-[var(--sd-border)] p-4 shadow-sm sm:p-7">
+    <div key="stage" className="sd-stage flex min-w-0 flex-col rounded-2xl border border-[var(--sd-border)] p-4 shadow-sm sm:p-7 lg:p-9">
       <header className="flex items-center justify-between gap-3 text-caption">
         <p className="truncate font-bold uppercase tracking-[0.14em] text-[var(--sd-accent)]">{eyebrow || t('lesson.slide.eyebrow')}</p>
         <p className="shrink-0 font-mono tabular-nums text-[var(--sd-muted)]" aria-live="polite">
@@ -229,7 +229,7 @@ export default function LessonSlideCarousel({ slides, id, eyebrow, renderExplain
       style={{ touchAction: 'pan-y' }}
       className="slide-deck scroll-mt-28 overflow-hidden rounded-card p-2 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-action sm:p-3"
     >
-      <div className={`grid items-start gap-3 ${outlineFirst ? 'lg:grid-cols-[17rem_minmax(0,1fr)]' : 'lg:grid-cols-[minmax(0,1fr)_17rem]'}`}>
+      <div className={`grid items-start gap-3 lg:gap-5 ${outlineFirst ? 'lg:grid-cols-[17rem_minmax(0,1fr)]' : 'lg:grid-cols-[minmax(0,1fr)_17rem]'}`}>
         {columns}
       </div>
     </section>

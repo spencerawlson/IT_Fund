@@ -207,7 +207,7 @@ export default function LessonPlayer({ track: rawTrack, deck: rawDeck }) {
     <div className="flex min-h-[100dvh] flex-col">
       {/* Top bar: exit, progress, position. No site navigation in a lesson. */}
       <header className="sticky top-safe z-30 px-3 pt-3 sm:px-6 sm:pt-5">
-        <div className="glass-1 nav-solid mx-auto flex max-w-2xl items-center gap-3 rounded-card px-2 py-2 sm:px-3">
+        <div className="glass-1 nav-solid mx-auto flex w-full max-w-2xl items-center gap-3 rounded-card px-2 py-2 sm:px-3 lg:max-w-6xl">
           <Button to="/app" variant="ghost" icon={X} aria-label={t('lesson.exitSavedAria')} title={t('lesson.placeSaved')} className="w-10 shrink-0 px-0" />
           <ProgressBar value={progress} label={t('lesson.progress')} showValue={false} className="flex-1" />
           <span className="w-16 shrink-0 text-right text-small tabular-nums text-ink-2">
@@ -216,13 +216,17 @@ export default function LessonPlayer({ track: rawTrack, deck: rawDeck }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-72 pt-6 sm:px-6 sm:pt-10">
+      {/* Adapt to the client (Spencer, 2026-12-17 photo): phones/tablets
+          stay one focused column; on desktop the lesson intro's slide
+          stage + outline need the monitor's width — capping the player
+          at max-w-2xl squeezed the stage to ~380px beside the outline. */}
+      <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-72 pt-6 sm:px-6 sm:pt-10 lg:max-w-6xl lg:px-8">
         {done ? (
           <Complete deck={deck} state={state} tries={tries} onRetry={restart} />
         ) : index < 0 ? (
           <Intro deck={deck} track={track} steps={steps} resumeAt={session.resumeAt} onStart={start} onRestart={restart} />
         ) : (
-          <div key={step.id} className="animate-rise">
+          <div key={step.id} className="animate-rise mx-auto w-full max-w-3xl">
             <StepComponent step={step} color={color} onComplete={onComplete} meta={{ track: track.title, topic: deck.title, lang }} />
           </div>
         )}
@@ -235,7 +239,7 @@ export default function LessonPlayer({ track: rawTrack, deck: rawDeck }) {
 function ActionBar({ children }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-safe sm:px-6">
-      <div className="mx-auto flex max-w-2xl gap-2">{children}</div>
+      <div className="mx-auto flex w-full max-w-2xl gap-2 lg:max-w-3xl">{children}</div>
     </div>
   );
 }
@@ -267,7 +271,7 @@ function Intro({ deck, track, steps, resumeAt, onStart, onRestart }) {
     <div className="animate-rise">
       <p className="text-small font-semibold text-ink-2">{track.title} · {track.tiers.find((t) => t.id === deck.tierId)?.label || deck.tierId}</p>
       <h1 className="mt-1 text-title text-ink-1">{deck.title}</h1>
-      <p className="mt-3 text-lesson text-ink-2">{deck.summary}</p>
+      <p className="mt-3 max-w-3xl text-lesson text-ink-2">{deck.summary}</p>
 
       {slides?.length > 0 && (
         <div className="mt-4">
@@ -275,7 +279,7 @@ function Intro({ deck, track, steps, resumeAt, onStart, onRestart }) {
         </div>
       )}
 
-      <Card level={2} className="mt-4">
+      <Card level={2} className="mt-4 max-w-3xl">
         <ul className="space-y-3 text-body text-ink-1">
           <li className="flex gap-3">
             <Check size={18} className="mt-1 shrink-0 text-ink-2" aria-hidden="true" />
@@ -326,7 +330,7 @@ function Complete({ deck: rawDeck, state, tries, onRetry }) {
   const missionId = MISSION_FOR_LESSON[deck.id];
 
   return (
-    <div className="animate-pop text-center">
+    <div className="animate-pop mx-auto w-full max-w-2xl text-center">
       <span
         className={`mx-auto flex h-20 w-20 items-center justify-center rounded-full border ${
           passed ? 'border-success/40 bg-success/15 text-success' : 'border-black/15 bg-black/[0.04] text-ink-1'

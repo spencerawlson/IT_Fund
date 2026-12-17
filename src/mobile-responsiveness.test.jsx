@@ -225,4 +225,24 @@ describe('dashboard card layouts (2026-11-08, phone screenshot)', () => {
     const tokens = src('src/lib/design/tokens.js');
     expect(tokens).not.toContain('CONTINUE_SURFACE');
   });
+
+  it('lesson player adapts to the client: single column on phones, wide on desktop (2026-12-17)', () => {
+    // Spencer's desktop photo: the guided lesson intro (slide stage +
+    // 17rem outline) was capped at max-w-2xl, squeezing the stage to
+    // ~380px on a monitor. Phones keep the one focused column; desktop
+    // (lg+) widens the player, while question steps and the feedback bar
+    // keep a readable measure instead of stretching full-width.
+    const player = src('src/components/academy/lesson/LessonPlayer.jsx');
+    expect(player).toContain('mx-auto w-full max-w-2xl flex-1 px-4 pb-72 pt-6 sm:px-6 sm:pt-10 lg:max-w-6xl lg:px-8');
+    expect(player).toContain('animate-rise mx-auto w-full max-w-3xl');
+    expect(player).not.toContain('<main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-72 pt-6 sm:px-6 sm:pt-10">');
+    const feedback = src('src/components/academy/lesson/FeedbackBar.jsx');
+    expect(feedback).toContain('mx-auto w-full max-w-2xl rounded-card');
+    expect(feedback).toContain('lg:max-w-3xl');
+    // Reading/slides page uses the wide container too (prose keeps
+    // max-w-reading, so text lines do not stretch).
+    const view = src('src/pages/academy/LessonView.jsx');
+    expect(view).toContain('<PageContainer wide>');
+    expect(view).not.toContain('<PageContainer>');
+  });
 });
