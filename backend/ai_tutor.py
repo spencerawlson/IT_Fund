@@ -197,6 +197,7 @@ class FurtherReadingLink(BaseModel):
 
 class TutorReq(BaseModel):
     mode: Mode
+    lang: Optional[str] = Field(default="en", max_length=8)
     level: Optional[Literal["beginner", "intermediate", "advanced"]] = None
     track: Optional[str] = Field(default=None, max_length=80)
     topic: Optional[str] = Field(default=None, max_length=120)
@@ -308,6 +309,9 @@ def _card(req: TutorReq, include_answer: bool = True) -> str:
     return "\n".join(lines)
 
 
+LANG_NOTE = {"fr": " Answer entirely in native France French (fr-FR); only technical commands stay in English.",
+ "es": " Answer entirely in native neutral Spanish; only technical commands stay in English.", "en": ""}
+def _lang_note(req): return LANG_NOTE.get((req.lang or "en").lower().split("-")[0], "")
 def build_messages(req: TutorReq) -> list[dict]:
     if req.mode == "chat":
         # Only the learner's own turns are trusted. Client-supplied
@@ -318,7 +322,7 @@ def build_messages(req: TutorReq) -> list[dict]:
         user_turns = [m for m in req.messages if m.role == "user"]
         if not user_turns:
             raise HTTPException(status_code=400, detail="chat needs a final user message")
-        context = f"The learner is studying: {req.track or 'the Road to CISSP curriculum'}." + _level_note(req)
+        context = f"The learner is studying: {req.track or 'the Road to CISSP curriculum'}." + _level_note(req) + _lang_note(req)
         return [{"role": "system", "content": SYSTEM_PROMPT + "\n\n" + context}] + [m.model_dump() for m in user_turns]
 
     if req.mode == "weakspots":
@@ -360,7 +364,7 @@ def build_messages(req: TutorReq) -> list[dict]:
             task += _lesson_grounding(req)
             task += _further_reading_note(req)
 
-    return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": task}]
+    return [{"role": "system", "content": SYSTEM_PROMPT + _lang_note(req)}, {"role": "user", "content": task}]
 
 
 # ---------- rate limiting & caching (in-memory, per process) ----------
@@ -402,7 +406,7 @@ def cache_key(req: TutorReq) -> Optional[str]:
     # too: an answer generated without them must never serve a request
     # that lists them (it would lack the mention), or vice versa.
     links = [[link.title, link.url] for link in req.further_reading]
-    raw = json.dumps([req.mode, PROMPT_VERSION, MAX_TOKENS[req.mode], req.level, req.question, req.answer, req.user_answer, req.options, req.lesson_text, links], sort_keys=True)
+    raw = json.dumps([req.lang, req.mode, PROMPT_VERSION, MAX_TOKENS[req.mode], req.level, req.question, req.answer, req.user_answer, req.options, req.lesson_text, links], sort_keys=True)
     return hashlib.sha256(raw.encode()).hexdigest()
 
 

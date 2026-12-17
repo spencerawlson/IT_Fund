@@ -106,6 +106,18 @@ CREDITS_TTL = 300  # seconds
 
 #: What a /voice/speak request is for. Briefings are protected by the reserve.
 PURPOSES = ("lesson", "briefing")
+LANGS = ("en", "fr", "es")
+# Working fallback when ElevenLabs is out of credits / payment failed
+# (2026-12-17: tutor showed "Voice unavailable"): OpenAI TTS, key already
+# on the backend for the tutor. Native-accent instructions per language;
+# commands stay English (Spencer: only commands are not translated).
+OPENAI_TTS_MODEL = os.getenv("OPENAI_TTS_MODEL", "gpt-4o-mini-tts")
+OPENAI_TTS_VOICE = {"cypher": os.getenv("CYPHER_OPENAI_VOICE", "alloy"), "sentinel": "onyx", "patch": "echo"}
+LANG_INSTRUCTIONS = {
+ "en": "Warm, friendly male instructor voice, clear North American English.",
+ "fr": "Voix masculine chaleureuse d'instructeur, français de France natif (fr-FR). Les commandes techniques restent en anglais.",
+ "es": "Voz masculina cálida de instructor, español nativo neutro. Los comandos técnicos quedan en inglés.",
+}
 
 #: Character -> env var holding that character's ElevenLabs voice ID.
 CHARACTER_VOICE_ENV = {
@@ -142,7 +154,7 @@ def voice_settings_for(character: str) -> dict:
     return CHARACTER_VOICE_SETTINGS[character]
 
 
-def cache_key(character: str, text: str, voice_id: Optional[str] = None) -> str:
+def cache_key(character: str, text: str, voice_id: Optional[str] = None, lang: str = "en", provider: str = "elevenlabs") -> str:
     """Cache identity of one synthesized chunk.
 
     The voice ID is in the key: without it, swapping a character's
@@ -154,7 +166,7 @@ def cache_key(character: str, text: str, voice_id: Optional[str] = None) -> str:
     """
     settings = voice_settings_for(character)
     fingerprint = ",".join(f"{k}={settings[k]}" for k in sorted(settings))
-    raw = f"{character}|{voice_id or ''}|{MODEL}|{fingerprint}|{text}"
+    raw = f"{provider}|{lang}|{character}|{voice_id or ''}|{MODEL}|{fingerprint}|{text}"
     return hashlib.sha256(raw.encode()).hexdigest()
 
 
@@ -412,6 +424,24 @@ def _spend_credits(chars: int) -> None:
             _credits["value"] = max(0, _credits["value"] - chars)
 
 
+class OpenAIProvider:
+    """Fallback TTS via OpenAI (same key as the tutor)."""
+    def __init__(self, api_key: str):
+        self.api_key = api_key
+    def synthesize(self, voice_id: str, text: str, settings: Optional[dict] = None, lang: str = "en", character: str = "cypher") -> bytes:
+        import httpx
+        resp = httpx.post("https://api.openai.com/v1/audio/speech",
+            headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
+            json={"model": OPENAI_TTS_MODEL, "voice": OPENAI_TTS_VOICE.get(character, "alloy"),
+                  "input": text, "instructions": LANG_INSTRUCTIONS.get(lang, LANG_INSTRUCTIONS["en"]),
+                  "response_format": "mp3"}, timeout=60)
+        resp.raise_for_status()
+        return resp.content
+
+def get_fallback_provider() -> Optional[OpenAIProvider]:
+    key = os.getenv("OPENAI_API_KEY")
+    return OpenAIProvider(key) if key else None
+
 def get_provider() -> Optional[ElevenLabsProvider]:
     """Returns a provider, or None when no key is configured. Tests replace this."""
     key = os.getenv("ELEVENLABS_API_KEY")
@@ -428,6 +458,7 @@ class SpeakReq(BaseModel):
     #: "briefing" for mission briefing turns (protected by the credit
     #: reserve), "lesson" for everything else (the default).
     purpose: str = Field(default="lesson", max_length=16)
+    lang: str = Field(default="en", max_length=8)
 
 
 @router.get("/voice/status")
@@ -435,13 +466,13 @@ def voice_status():
     """Which characters have a voice configured. Booleans only — no key
     material and no voice IDs ever leave the backend."""
     return {
-        "configured": bool(os.getenv("ELEVENLABS_API_KEY")),
+        "configured": bool(os.getenv("ELEVENLABS_API_KEY") or os.getenv("OPENAI_API_KEY")),
         "model": MODEL,
-        "characters": {c: bool(voice_id_for(c)) for c in CHARACTER_VOICE_ENV},
+        "characters": {c: bool(voice_id_for(c) or os.getenv("OPENAI_API_KEY")) for c in CHARACTER_VOICE_ENV},
     }
 
 
-def _synthesize_missing(provider, voice_id: str, character: str, chunks: list[str], cached_audios: list) -> list[bytes]:
+def _synthesize_missing(provider, voice_id: str, character: str, chunks: list[str], cached_audios: list, lang: str = "en", provider_name: str = "elevenlabs") -> list[bytes]:
     """Synthesize the chunks the cache did not have, in parallel.
 
     Returns the audio bytes per chunk, in order. A failure in any chunk
@@ -454,8 +485,8 @@ def _synthesize_missing(provider, voice_id: str, character: str, chunks: list[st
 
     def _one(index: int) -> None:
         chunk = chunks[index]
-        audio = provider.synthesize(voice_id, chunk, voice_settings_for(character))
-        _cache_write(cache_key(character, chunk, voice_id), audio)
+        audio = provider.synthesize(voice_id, chunk, voice_settings_for(character), lang=lang, character=character) if provider_name == "openai" else provider.synthesize(voice_id, chunk, voice_settings_for(character))
+        _cache_write(cache_key(character, chunk, voice_id, lang, provider_name), audio)
         audios[index] = audio
 
     missing = [i for i, a in enumerate(audios) if a is None]
@@ -505,6 +536,9 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
     if character not in CHARACTER_VOICE_ENV:
         raise HTTPException(status_code=400, detail=f"Unknown character: {body.character}")
     purpose = body.purpose.lower()
+    lang = body.lang.lower().split("-")[0]
+    if lang not in LANGS:
+        raise HTTPException(status_code=400, detail=f"Unknown lang: {body.lang}")
     if purpose not in PURPOSES:
         raise HTTPException(status_code=400, detail=f"Unknown purpose: {body.purpose}")
     # Paywall: voice generation spends real money, so it is a subscriber (or
@@ -529,7 +563,7 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
     # cache read: after an env-file voice swap the old voice's cached
     # audio simply never matches, and the new voice synthesizes fresh.
     voice_id = voice_id_for(character)
-    cached_audios = [_cache_read(cache_key(character, c, voice_id)) for c in chunks]
+    cached_audios = [_cache_read(cache_key(character, c, voice_id, lang)) or _cache_read(cache_key(character, c, voice_id, lang, "openai")) for c in chunks]
     if all(a is not None for a in cached_audios):
         # Full hit: serve without a provider or a key, exactly as the old
         # whole-text cache did — a lesson already spoken once still speaks
@@ -544,6 +578,14 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
 
     provider = get_provider()
     if provider is None or voice_id is None:
+        fb = get_fallback_provider()
+        if fb is not None:
+            try:
+                audios = _synthesize_missing(fb, voice_id or "", character, chunks, cached_audios, lang, "openai")
+                _log_call(user_id, character, len(speakable), cached=False, error=False)
+                return _audio_envelope(character, speakable, audios, cached=False)
+            except Exception:
+                log.warning("OpenAI TTS fallback failed", exc_info=True)
         # No key or no voice ID yet (Spencer supplies both himself, portal
         # -> server env file). Text-only fallback: the frontend shows the
         # subtitles and Cypher still animates; nothing here is an error.
@@ -558,6 +600,14 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
         left = remaining_credits(provider)
         if left is not None and left - cost < LESSON_RESERVE_CREDITS:
             log.info("lesson voice held back: %s credits left, reserve %s", left, LESSON_RESERVE_CREDITS)
+            fb = get_fallback_provider()
+            if fb is not None:
+                try:
+                    audios = _synthesize_missing(fb, voice_id or "", character, chunks, cached_audios, lang, "openai")
+                    _log_call(user_id, character, len(speakable), cached=False, error=False)
+                    return _audio_envelope(character, speakable, audios, cached=False)
+                except Exception:
+                    log.warning("OpenAI TTS fallback failed", exc_info=True)
             _log_call(user_id, character, len(speakable), cached=False, error=False)
             return _fallback_envelope(character, speakable, "voice_budget_reserved")
 
@@ -567,6 +617,14 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
         # Upstream failure degrades to the same text-only fallback — a
         # voice outage must never 500 the lesson or the mission.
         log.warning("ElevenLabs synthesis failed for character %s", character, exc_info=True)
+        fb = get_fallback_provider()
+        if fb is not None:
+            try:
+                audios = _synthesize_missing(fb, voice_id or "", character, chunks, cached_audios, lang, "openai")
+                _log_call(user_id, character, len(speakable), cached=False, error=False)
+                return _audio_envelope(character, speakable, audios, cached=False)
+            except Exception:
+                log.warning("OpenAI TTS fallback failed", exc_info=True)
         _log_call(user_id, character, len(speakable), cached=False, error=True)
         return _fallback_envelope(character, speakable, "voice_unavailable")
 

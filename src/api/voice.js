@@ -68,13 +68,13 @@ function voiceDisplayName(character) {
   return String(character || 'cypher').charAt(0).toUpperCase() + String(character || 'cypher').slice(1);
 }
 
-export async function speakVoice({ character, text, purpose = 'lesson' }) {
+export async function speakVoice({ character, text, purpose = 'lesson', lang = 'en' }) {
   const name = voiceDisplayName(character);
   const res = await fetch(`${API_BASE}/voice/speak`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include', // session cookie: voice requires a signed-in learner
-    body: JSON.stringify({ character, text, purpose }),
+    body: JSON.stringify({ character, text, purpose, lang }),
   });
   if (!res.ok) {
     let detail = '';
@@ -142,15 +142,15 @@ export function __clearVoiceCache() {
 // — never throws, so warm-up can stop quietly. It does spend voice budget
 // (the backend checks the rate limit before the cache), so callers warm
 // only a lesson at a time, never the catalog.
-export async function warmVoice(text) {
+export async function warmVoice(text, lang = 'en') {
   if (!text || !text.trim()) return false;
   if (typeof window === 'undefined') return false;
-  const cacheKey = `cypher|${text}`;
+  const cacheKey = `cypher|${lang}|${text}`;
   const cached = voiceCache.get(cacheKey);
   if (cached?.audioBuffers?.length) return true;
   let envelope;
   try {
-    envelope = await speakVoice({ character: 'cypher', text });
+    envelope = await speakVoice({ character: 'cypher', text, lang });
   } catch {
     return false;
   }
@@ -567,7 +567,7 @@ export function useCypherVoice(voiceRef) {
   // purpose: 'briefing' for mission briefing turns, which may spend the
   // ElevenLabs credits the backend keeps in reserve; everything else is
   // 'lesson' and gets text-only once the balance reaches that reserve.
-  const play = React.useCallback(async (text, character = 'cypher', purpose = 'lesson') => {
+  const play = React.useCallback(async (text, character = 'cypher', purpose = 'lesson', lang = 'en') => {
     const muted = mutedRef.current;
     stop();
     // This play's generation: stop() (above) bumped the counter, and any
@@ -779,7 +779,7 @@ export function useCypherVoice(voiceRef) {
     } catch {
       ctx = null;
     }
-    const cacheKey = `${character}|${text}`;
+    const cacheKey = `${character}|${lang}|${text}`;
     const cached = voiceCache.get(cacheKey);
     let envelope;
     // Decoded audio, one AudioBuffer per segment, aligned with the
@@ -797,7 +797,7 @@ export function useCypherVoice(voiceRef) {
       // instead of silence.
       setLoading(true);
       try {
-        envelope = await speakVoice({ character, text, purpose });
+        envelope = await speakVoice({ character, text, purpose, lang });
       } catch (e) {
         setError(e.message || `${voiceDisplayName(character)}’s voice isn’t available right now.`);
         if (purpose === 'briefing' && !muted) {
@@ -848,7 +848,7 @@ export function useCypherVoice(voiceRef) {
     // may start after the synthesis fetch with no fresh gesture;
     // NotAllowedError holds for the tap gate. Lesson text keeps
     // WebAudio (analyser waveform in the panel).
-    if (purpose === 'briefing') {
+    {
       const el = getSharedBriefingAudioElement();
       if (el && typeof URL !== 'undefined' && URL.createObjectURL) {
         const urls = segments.map((b64) => {
@@ -883,7 +883,7 @@ export function useCypherVoice(voiceRef) {
           htmlAudioRef.current = null;
           stopHtmlAudioTick(); stopLevelLoop();
           setPlaying(false);
-          if (err?.name === 'NotAllowedError') holdForGesture();
+          if (err?.name === 'NotAllowedError' && purpose === 'briefing') holdForGesture();
           else holdOrSilent(spoken);
         };
         const playSeg = () => {
