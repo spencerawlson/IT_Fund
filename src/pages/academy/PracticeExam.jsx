@@ -392,6 +392,15 @@ function ReportScreen({ exam, onStart, starting, startError }) {
                       {t('exam.correctAnswer')} <span className="font-semibold text-success">{mq.options[mq.correct]}</span>
                     </p>
                     {mq.card.x && <p className="mt-2 text-small leading-relaxed text-ink-1">{mq.card.x}</p>}
+                    {/* Reviewed judgment questions carry a rationale per
+                        option; show why the chosen and correct options
+                        land where they do. */}
+                    {Array.isArray(mq.optionRationales) && chosen !== undefined && mq.optionRationales[chosen] && (
+                      <p className="mt-2 text-small leading-relaxed text-ink-2">{mq.optionRationales[chosen]}</p>
+                    )}
+                    {Array.isArray(mq.optionRationales) && mq.optionRationales[mq.correct] && (
+                      <p className="mt-1 text-small leading-relaxed text-ink-2">{mq.optionRationales[mq.correct]}</p>
+                    )}
                   </Card>
                 </li>
               );

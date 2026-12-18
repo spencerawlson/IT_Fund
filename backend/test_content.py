@@ -612,3 +612,72 @@ def test_exam_complete_pool_serves_french_with_consistent_options(monkeypatch):
         assert q["options"][q["correct"]] == q["card"]["a"]
     # The cached English dataset was not mutated by the overlay.
     assert not pool[0]["q"].startswith("FR-Q")
+
+
+# ---------- CISSP Phase 2: objective map, relevance tiers, judgment questions ----------
+
+def test_cissp_phase2_map_is_premium_and_versions_stay_separate():
+    assert client.get("/api/content/cissp-phase2").status_code == 401
+    cookies, _ = _signed_in()
+    assert client.get("/api/content/cissp-phase2", cookies=cookies).status_code == 402
+    cookies, _ = _subscriber()
+    r = client.get("/api/content/cissp-phase2", cookies=cookies)
+    assert r.status_code == 200
+    data = r.json()
+    current = data["objectiveMap"]["current"]
+    upcoming = data["objectiveMap"]["upcoming2027"]
+    assert current["version"] == "2024-04-15" and current["production"] is True
+    assert upcoming["version"] == "2027-04-15" and upcoming["production"] is False
+    # Production weights are the current outline's, unchanged by this slice;
+    # the 2027 reweighting is recorded separately, not switched on.
+    assert {d["id"]: d["weight"] for d in current["domains"]} == {
+        1: 16, 2: 10, 3: 13, 4: 13, 5: 13, 6: 12, 7: 13, 8: 10}
+    assert {d["id"]: d["weight"] for d in upcoming["domains"]}[1] == 13.6
+    assert sum(d["weight"] for d in upcoming["domains"]) == 100
+    assert data["relevance"]["weightsUnchanged"] is True
+    assert data["judgmentQuestionCount"] == 6
+    assert len(data["scenarioBacklog"]) == 18
+    assert all(b["status"] == "backlog" for b in data["scenarioBacklog"])
+    # Judgment bodies never ride the map endpoint.
+    assert "Harborline" not in r.text
+
+
+def test_cissp_exam_includes_judgment_questions_and_core_floor():
+    import random as _random
+
+    data = content_mod.load_data()
+    for seed in range(5):
+        exam = content_mod.build_exam(data, "cissp", rng=_random.Random(seed))
+        assert len(exam["questions"]) == 100
+        assert exam["quotas"] == {1: 16, 2: 10, 3: 13, 4: 13, 5: 13, 6: 12, 7: 13, 8: 10}
+        judgment = [q for q in exam["questions"] if q.get("judgment")]
+        assert len(judgment) == 6
+        assert sorted(q["domain"] for q in judgment) == [2, 2, 5, 5, 6, 6]
+        for q in judgment:
+            assert len(q["options"]) == 4
+            assert len(q["optionRationales"]) == 4
+            assert q["objectiveId"].startswith(f"{q['domain']}.")
+            assert q["outlineVersion"] == "2024-04-15"
+            assert q["relevanceTier"] == "core"
+            assert q["translationsPending"] == ["fr", "es"]
+            assert q["options"][q["correct"]] == q["card"]["a"]
+        # Varied correct positions survive (authored order preserved).
+        assert len({q["correct"] for q in judgment}) >= 3
+        # Core floor: at least half of every domain quota is core.
+        for domain, quota in exam["quotas"].items():
+            core = [q for q in exam["questions"]
+                    if q["domain"] == domain and q.get("relevanceTier") == "core"]
+            assert len(core) * 2 >= quota, (domain, len(core), quota)
+        # No duplicate questions.
+        assert len({q["id"] for q in exam["questions"]}) == 100
+
+
+def test_cissp_exam_french_request_serves_english_honestly_with_judgment():
+    # The CISSP pool is not fully translated, so fr serves the English exam
+    # labelled "en" — judgment questions included, never falsely labelled.
+    cookies, _ = _subscriber()
+    r = client.get("/api/content/exam/cissp?lang=fr", cookies=cookies)
+    assert r.status_code == 200
+    data = r.json()
+    assert data["lang"] == "en"
+    assert len([q for q in data["questions"] if q.get("judgment")]) == 6

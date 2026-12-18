@@ -9,6 +9,7 @@ import MissionStory from '@/components/missions/MissionStory';
 import FirewallConsole from '@/components/missions/FirewallConsole';
 import IncidentReportForm from '@/components/missions/IncidentReportForm';
 import FloodReportForm from '@/components/missions/FloodReportForm';
+import DecisionBoard from '@/components/missions/DecisionBoard';
 import { useCypherVoice, unlockVoiceAudio } from '@/api/voice';
 import { logCypherEvent } from '@/api/analytics';
 import { getMission, hasMission, closingTurns, summaryWithObjectives, localizedMissionTitle, localizedCallsign } from '@/data/missions';
@@ -28,13 +29,12 @@ import { translate, translateOr } from '@/i18n/locales';
 // one, and immediately on blur, so a reload restores what was typed.
 const DRAFT_SAVE_DELAY_MS = 750;
 
-// Mission shapes. Operation Broken Shield is the SOC mission: it runs the
-// net-acl-001 lab in the 3D SOC room, with a topology to inspect and a
-// firewall console. Every other mission runs the terminal-only workspace:
-// the lab's real shell, attestation buttons, and the report form — no SOC
-// room, because there is no topology to walk. The mission id (from the
-// route) is the switch: the shape is a property of the mission, not of the
-// lab underneath it.
+// Mission shapes, dispatched explicitly by the definition's `shape`
+// field (backend/labs/missions.py): "lab-soc" (Broken Shield: topology +
+// firewall + terminal), "lab-terminal" (Packet Flood: lab shell +
+// attestation + report), "decision-board" (CISSP Phase 2: evidence cards
+// + gated decisions + report, NO lab session). The route id is only a
+// fallback for test stubs that predate the shape field.
 const SOC_MISSION_ID = 'op-broken-shield';
 
 // The mission objectives (the lab's own objectives come from the attempt).
@@ -191,7 +191,7 @@ export default function MissionWorkspace() {
   });
   useDocumentTitle(t('mission.documentTitle'));
   const { missionId } = useParams();
-  const isSocMission = missionId === SOC_MISSION_ID;
+  const isSocRoute = missionId === SOC_MISSION_ID;
   const navigate = useNavigate();
   // Arrived from the SOC briefing (see the start effect below). A ref: it
   // only matters on mount, and the effect must not re-run when it changes.
@@ -206,6 +206,10 @@ export default function MissionWorkspace() {
   const [busy, setBusy] = useState(false);
   const [debrief, setDebrief] = useState(null);
   const [reportError, setReportError] = useState('');
+  const shape = missionDef?.shape || (isSocRoute ? 'lab-soc' : 'lab-terminal');
+  const isSocMission = shape === 'lab-soc';
+  const isDecisionMission = shape === 'decision-board';
+  const isFloodMission = shape === 'lab-terminal';
   const [traffic, setTraffic] = useState(null); // { host, output }
   const [trafficBusy, setTrafficBusy] = useState(false);
   const termRef = useRef(null);
@@ -349,6 +353,15 @@ export default function MissionWorkspace() {
   // validator's message comes back on the objective (see FloodReportForm).
   const reportFlooder = useCallback(async ({ source_ip, flood_type }) => {
     await doAction({ type: 'report_flooder', source_ip, flood_type });
+  }, [doAction]);
+
+  // Decision-board missions: inspect evidence, then decide (server gates
+  // decisions on full evidence inspection).
+  const inspectEvidence = useCallback((evidenceId) => {
+    doAction({ type: 'inspect_evidence', evidence_id: evidenceId }).catch(() => {});
+  }, [doAction]);
+  const makeDecision = useCallback((decisionId, optionId) => {
+    doAction({ type: 'make_decision', decision_id: decisionId, option_id: optionId }).catch(() => {});
   }, [doAction]);
 
   // Lab session reached COMPLETED (server-verified): award the lab's own XP
@@ -657,7 +670,7 @@ export default function MissionWorkspace() {
       </div>
     );
   }
-  if (!missionDef || !attempt || !session) {
+  if (!missionDef || !attempt || (!isDecisionMission && !session)) {
     return <div className="flex min-h-[100dvh] items-center justify-center text-ink-2">{t('mission.starting')}</div>;
   }
   if (!entitled) {
@@ -689,7 +702,9 @@ export default function MissionWorkspace() {
   // terminal workspace's attestation list; pass/fail comes from the last
   // lab validation (see MissionLabObjectives).
   const labDefObjectives = (missionDef?.objectives || []).filter((o) => labObjectiveIds.includes(o.id));
-  const results = session.validation_results || [];
+  const results = isDecisionMission
+    ? objectives.map((o) => ({ objective_id: o.id, passed: o.passed }))
+    : (session?.validation_results || []);
   // The dossier's beats + intel come from the frontend mission framing for
   // this lab. The flood mission's intel is the reported flooder, which lives
   // in the ATTEMPT findings, not the lab session's — so the dossier reads
@@ -697,7 +712,10 @@ export default function MissionWorkspace() {
   const missionForDossier = getMission({ id: labId }, lang) || { callsign, brief: briefLines, beats: {}, intelKeys: ['flags'] };
   const dossierFindings = isSocMission
     ? session.findings
-    : { ...(session.findings || {}), flood: missionFindings?.flood };
+    : { ...(session?.findings || {}), flood: missionFindings?.flood };
+  if (isDecisionMission) {
+    labLike.objectives = objectives.map((o) => ({ id: o.id, label: objectiveLabel(o, lang) }));
+  }
 
   return (
     <div className="min-h-[100dvh] text-ink-1">
@@ -716,7 +734,9 @@ export default function MissionWorkspace() {
             <span className="shrink-0 text-caption font-semibold text-ink-2">{missionDef.xp} XP</span>
           )}
           <Button size="sm" variant="secondary" icon={Play} to={`/missions/${missionId}?replay=1`} onClick={() => unlockVoiceAudio()}>{t('mission.replay')}</Button>
-          <Button size="sm" variant="ghost" icon={RotateCcw} onClick={reset} disabled={busy}>{t('mission.reset')}</Button>
+          {!isDecisionMission && (
+            <Button size="sm" variant="ghost" icon={RotateCcw} onClick={reset} disabled={busy}>{t('mission.reset')}</Button>
+          )}
           <Button size="sm" variant="secondary" to={lessonId ? `/academy/lessons/${lessonId}` : '/labs'}>{t('mission.lesson')}</Button>
           <Button size="sm" variant="secondary" to="/labs">{t('mission.exit')}</Button>
         </div>
@@ -754,13 +774,13 @@ export default function MissionWorkspace() {
             </div>
           </Card>
           )}
-          {!isSocMission && (
+          {isFloodMission && (
           <Card level={2}>
             <h2 className="text-heading text-ink-1">{t('mission.topologyIncidentTitle')}</h2>
             <div className="mt-4"><MissionStory title={title} beats={['topology.beat.flood.1', 'topology.beat.flood.2', 'topology.beat.flood.3']} /></div>
           </Card>
           )}
-          {!isSocMission && (
+          {isFloodMission && (
           <Card level={2} className="mission-console">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <TerminalSquare size={18} className="text-terminal-bright" aria-hidden="true" />
@@ -777,7 +797,24 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
           <MissionBrief mission={missionForBrief} voice={cypherVoice} voiceRef={cypherVoiceRef} />
         </section>
 
-        {/* 2 — Terminal before objectives (mobile and desktop centre). */}
+        {/* 2 — Terminal before objectives (mobile and desktop centre);
+            decision-board missions get the evidence/decision board in
+            the same slot — there is no lab terminal to run. */}
+        {isDecisionMission ? (
+          <section className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2" aria-label={t('mission.boardDecisionsTitle')}>
+            <DecisionBoard
+              board={missionDef.board}
+              evidenceInspected={missionFindings?.evidence_inspected || []}
+              decisions={missionFindings?.decisions || {}}
+              objectives={objectives}
+              onInspectEvidence={inspectEvidence}
+              onMakeDecision={makeDecision}
+              busy={busy || done}
+              language={missionDef.language || 'en'}
+              translationsPending={missionDef.translations_pending || []}
+            />
+          </section>
+        ) : (
         <section className="min-w-0 lg:col-start-2 lg:row-start-1" aria-label={t('mission.consoleAria')}>
           <Card level={2} className="mission-console">
             <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -802,6 +839,7 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
             </div>
           </Card>
         </section>
+        )}
 
         {/* 3 — Hands-on tools under the terminal: the ACL visual +
             firewall console (SOC), or packet analysis attestation. */}
@@ -822,7 +860,7 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
             </div>
           </Card>
           )}
-          {!isSocMission && (
+          {isFloodMission && (
             <Card level={2}>
               <h2 className="text-heading text-ink-1">{t('mission.packetAnalysis')}</h2>
               <p className="mt-1 text-small text-ink-2">{t('mission.packetBody')}</p>
@@ -863,7 +901,7 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
 
         {/* 6 — Report cluster under the objectives. */}
         <section className="flex min-w-0 flex-col gap-4 lg:col-start-3 lg:row-start-2" aria-label={t('mission.reportAria')}>
-          {!isSocMission && !done && (
+          {isFloodMission && !done && (
             <Card level={2}>
               <h2 className="text-heading text-ink-1">{t('mission.reportFlooderTitle')}</h2>
               <p className="mt-1 text-small text-ink-2">{t('mission.reportFlooderBody')}</p>
@@ -892,9 +930,17 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
                   onDraftBlur={flushDraft}
                   canSubmit={canSubmitReport}
                   busy={busy}
-                  disabled={session.status === 'EXPIRED'}
+                  disabled={session?.status === 'EXPIRED'}
                   serverError={reportError}
-                  {...(!isSocMission ? {
+                  {...(isDecisionMission ? {
+                    gateHint: t('mission.decisionGateHint'),
+                    gateSuffix: t('mission.decisionGateSuffix'),
+                    placeholders: {
+                      summary: t('mission.decisionPlaceholderWhat'),
+                      root_cause: t('mission.decisionPlaceholderCause'),
+                      fix: t('mission.decisionPlaceholderFix'),
+                    },
+                  } : isFloodMission ? {
                     gateHint: t('mission.floodGateHint'),
                     placeholders: {
                       summary: t('mission.floodPlaceholderWhat'),
@@ -935,7 +981,7 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
           {done && (
             <MissionDossier lab={labLike} mission={missionForDossier} results={results} findings={dossierFindings} />
           )}
-          {session.status === 'EXPIRED' && (
+          {session?.status === 'EXPIRED' && (
             <Card level={2}>
               <p className="text-body font-semibold text-warning">{t('mission.sessionExpired')}</p>
             </Card>

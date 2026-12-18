@@ -217,7 +217,9 @@ def test_definitions_hide_validator_internals():
     r = client.get("/api/missions/definitions", cookies=h)
     assert r.status_code == 200
     missions = r.json()["missions"]
-    assert {m["id"] for m in missions} == {MISSION_ID, "op-packet-flood"}
+    assert {m["id"] for m in missions} == {MISSION_ID, "op-packet-flood",
+                                            "op-access-after-transfer",
+                                            "op-restore-before-signoff"}
     shield = next(m for m in missions if m["id"] == MISSION_ID)
     assert shield["callsign"] == "OPERATION BROKEN SHIELD"
     assert "validator" not in r.text

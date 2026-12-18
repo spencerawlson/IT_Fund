@@ -349,8 +349,9 @@ class MissionAttempt(Base):
     user, so a real user id is always present, but no FK constraint is enforced.
     `findings` is the versioned mission-findings schema (see
     labs/missions.py initial_findings, v1); `objectives_passed` is the list of
-    the 9 objective ids passing at the last evaluation; `choices` is the
-    append-only log of mission actions the learner took.
+    objective ids passing at the last evaluation; `choices` is the
+    append-only log of mission actions the learner took. `lab_session_id`
+    is NULL for lab-optional decision-board missions (CISSP Phase 2).
     """
     __tablename__ = "mission_attempts"
 
@@ -358,7 +359,7 @@ class MissionAttempt(Base):
     user_id: Mapped[str] = mapped_column(String(32), index=True)
     mission_id: Mapped[str] = mapped_column(String(64), index=True)
     definition_version: Mapped[int] = mapped_column(Integer)
-    lab_session_id: Mapped[str] = mapped_column(String(64))
+    lab_session_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     status: Mapped[str] = mapped_column(String(32), default="in_progress")
     score: Mapped[int | None] = mapped_column(Integer, nullable=True)
     objectives_passed: Mapped[list] = mapped_column(JSON, default=list)

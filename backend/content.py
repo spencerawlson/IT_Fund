@@ -447,6 +447,43 @@ def _exam_served_lang(data: dict, cert_id: str, lang: str) -> str:
     return lang
 
 
+def _cissp_relevance_tier(card: dict) -> str:
+    """CISSP Phase 2 relevance tier: CISSP-track cards are core; cards from
+    other tracks tagged for a domain are supplementary. Tiering never
+    changes domain quotas/weights — only which cards fill them."""
+    return "core" if card.get("trackId") == "cissp" else "supplementary"
+
+
+def _judgment_question_view(q: dict) -> dict:
+    """One reviewed judgment question in the exam question shape. Authored
+    option order is preserved (correct positions are deliberately varied
+    across the set), and every option's rationale rides along for review."""
+    options = [o["text"] for o in q["options"]]
+    return {
+        "id": q["id"],
+        "domain": q["domain"],
+        "card": {
+            "id": q["id"],
+            "deckId": "cissp-judgment",
+            "trackId": "cissp",
+            "q": q["stem"],
+            "a": options[q["correctIndex"]],
+            "x": q["takeaway"],
+        },
+        "options": options,
+        "correct": q["correctIndex"],
+        "relevanceTier": "core",
+        "judgment": True,
+        "objectiveId": q["objectiveId"],
+        "outlineVersion": q["outlineVersion"],
+        "difficulty": q["difficulty"],
+        "takeaway": q["takeaway"],
+        "optionRationales": [o["rationale"] for o in q["options"]],
+        "language": q.get("language", "en"),
+        "translationsPending": list(q.get("translationsPending") or []),
+    }
+
+
 def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.Random | None = None,
                lang: str = "en") -> dict:
     """Build one timed exam: domain-weighted sampling without replacement, option
@@ -479,43 +516,103 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
         if dom:
             by_domain.setdefault(dom, []).append(card)
 
+    # CISSP Phase 2: relevance-tiered sampling + reviewed judgment
+    # questions. Quotas above come from the CURRENT production weights and
+    # are not touched; within a quota, at least half (coreFloorFraction)
+    # comes from core when supply allows. Judgment questions are core and
+    # are included first within their domain quota. They are English-first,
+    # so they only join an English-served exam — a future fr/es exam must
+    # not silently mix them in untranslated.
+    phase2 = data.get("cisspPhase2") or {}
+    judgment_by_domain: dict[int, list[dict]] = {}
+    core_floor_fraction = 0.5
+    if cert_id == "cissp" and served_lang == "en":
+        core_floor_fraction = float((phase2.get("relevance") or {}).get("coreFloorFraction", 0.5))
+        for q in phase2.get("judgmentQuestions") or []:
+            judgment_by_domain.setdefault(q["domain"], []).append(q)
+
     picked: list[tuple[dict, int]] = []
+    picked_judgment: list[dict] = []
     shortfalls: list[int] = []
     for d in domains:
+        quota = quotas[d["id"]]
         pool = list(by_domain.get(d["id"], []))
-        rng.shuffle(pool)
-        take = pool[: quotas[d["id"]]]
-        picked.extend((c, d["id"]) for c in take)
-        if len(take) < quotas[d["id"]]:
-            shortfalls.append(d["id"])
+        if cert_id == "cissp":
+            judgment = list(judgment_by_domain.get(d["id"], []))
+            rng.shuffle(judgment)
+            take_judgment = judgment[:quota]
+            picked_judgment.extend(take_judgment)
+            remaining = quota - len(take_judgment)
+            core = [c for c in pool if _cissp_relevance_tier(c) == "core"]
+            supplementary = [c for c in pool if _cissp_relevance_tier(c) != "core"]
+            rng.shuffle(core)
+            rng.shuffle(supplementary)
+            core_target = min(remaining, max(0, math.ceil(quota * core_floor_fraction) - len(take_judgment)))
+            take = core[:core_target]
+            take += supplementary[: remaining - len(take)]
+            if len(take) < remaining:  # supplementary short: core remainder fills
+                take += core[core_target : core_target + (remaining - len(take))]
+            picked.extend((c, d["id"]) for c in take)
+            if len(take) + len(take_judgment) < quota:
+                shortfalls.append(d["id"])
+        else:
+            rng.shuffle(pool)
+            take = pool[:quota]
+            picked.extend((c, d["id"]) for c in take)
+            if len(take) < quota:
+                shortfalls.append(d["id"])
     if shortfalls:
         seen = {c["id"] for c, _ in picked}
-        missing = total - len(picked)
+        missing = total - len(picked) - len(picked_judgment)
         rest = [c for c in cards if c["id"] not in seen]
         rng.shuffle(rest)
         for card in rest[:missing]:
             picked.append((card, deck_domain.get(card["deckId"]) or shortfalls[0]))
 
     questions = []
-    for card, domain in rng.sample(picked, len(picked)) if picked else []:
+    for card, domain in picked:
         q = build_questions([card], cards, 1, rng)[0]
-        questions.append(
-            {
+        question = {
+            "id": card["id"],
+            "domain": domain,
+            "card": {
                 "id": card["id"],
-                "domain": domain,
-                "card": {
-                    "id": card["id"],
-                    "deckId": card["deckId"],
-                    "trackId": card["trackId"],
-                    "q": card["q"],
-                    "a": card["a"],
-                    "x": card.get("x"),
-                },
-                "options": q["options"],
-                "correct": q["correct"],
-            }
-        )
+                "deckId": card["deckId"],
+                "trackId": card["trackId"],
+                "q": card["q"],
+                "a": card["a"],
+                "x": card.get("x"),
+            },
+            "options": q["options"],
+            "correct": q["correct"],
+        }
+        if cert_id == "cissp":
+            question["relevanceTier"] = _cissp_relevance_tier(card)
+        questions.append(question)
+    questions.extend(_judgment_question_view(q) for q in picked_judgment)
+    rng.shuffle(questions)
     return {"questions": questions, "quotas": quotas, "shortfalls": shortfalls, "lang": served_lang}
+
+
+@router.get("/cissp-phase2")
+def content_cissp_phase2(request: Request):
+    """CISSP Phase 2 map for subscribers: versioned objective map (current
+    production outline vs 15 April 2027, kept separate), relevance tiers
+    and the scenario backlog. Judgment-question bodies are NOT served
+    here — they arrive only inside a built exam."""
+    data = load_data()
+    user_id = _require_entitled(request, False)
+    _check_rate(_rate_key(request, user_id))
+    phase2 = data.get("cisspPhase2") or {}
+    return _json(
+        {
+            "objectiveMap": phase2.get("objectiveMap"),
+            "relevance": phase2.get("relevance"),
+            "scenarioBacklog": phase2.get("scenarioBacklog") or [],
+            "judgmentQuestionCount": len(phase2.get("judgmentQuestions") or []),
+        },
+        cache="private, max-age=60",
+    )
 
 
 @router.get("/exam/{cert_id}")

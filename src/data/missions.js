@@ -137,6 +137,9 @@ export function splitBriefing(brief) {
 export const MISSION_FOR_LESSON = {
   'net-security': 'op-broken-shield',
   'net-troubleshoot': 'op-packet-flood',
+  // CISSP Phase 2 decision-board missions (English-first, FR/ES pending).
+  'cissp-d5': 'op-access-after-transfer',
+  'cissp-d6': 'op-restore-before-signoff',
 };
 
 /**

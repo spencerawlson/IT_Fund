@@ -529,3 +529,35 @@ def flood_source_identified(args, findings):
             None,
         )
     return True, f"You identified the flood: {reported_ip}, {reported_type}.", {"source_ip": reported_ip, "flood_type": reported_type}
+
+
+# ---- Cyber Missions: decision-board validators (CISSP Phase 2) ----
+# Run over the mission attempt's findings: evidence_inspected (list of card
+# ids) and decisions ({decision_id: chosen option_id}). The correct options
+# live only in the objective args (server-side); feedback reports counts,
+# never which specific decision is wrong, so the board cannot be brute-
+# forced one answer at a time from validator messages.
+
+@validator("evidence_inspected")
+def evidence_inspected(args, findings):
+    required = list((args or {}).get("evidence", []))
+    inspected = set((findings or {}).get("evidence_inspected", []) or [])
+    missing = [e for e in required if e not in inspected]
+    if not missing:
+        return True, "Every evidence card has been inspected.", {"inspected": sorted(inspected)}
+    return False, f"Inspect the remaining evidence card(s): {len(missing)} to go.", None
+
+
+@validator("decision_board_correct")
+def decision_board_correct(args, findings):
+    answers = dict((args or {}).get("answers", {}) or {})
+    decisions = (findings or {}).get("decisions", {}) or {}
+    correct = sum(1 for decision_id, option_id in answers.items()
+                  if decisions.get(decision_id) == option_id)
+    if answers and correct == len(answers):
+        return True, "Every decision is correct.", {"correct": correct, "total": len(answers)}
+    return (
+        False,
+        f"{correct} of {len(answers)} decisions are correct — re-read the evidence and reconsider.",
+        None,
+    )

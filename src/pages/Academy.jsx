@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Repeat, Crown, ArrowRight, Zap, Award, Play, Crosshair, Shield, Waves, FlaskConical } from 'lucide-react';
+import { Repeat, Crown, ArrowRight, Zap, Award, Play, Crosshair, Shield, Waves, FlaskConical, KeyRound, ArchiveRestore } from 'lucide-react';
 import { Button, Card, IconTile, PageContainer, PageHeader, ProgressBar, SectionHeader } from '@/components/ui-glass';
 import { ContinueLearning, LearningPathCard } from '@/components/academy/ui/cards';
 import { StreakFlame } from '@/components/Celebration';
@@ -135,6 +135,21 @@ const HOME_MISSIONS = [
     title: 'Operation Packet Flood',
     textKey: 'academy.mission.packetFlood',
     metaKey: 'academy.meta.intermediate',
+  },
+  // CISSP Phase 2 decision-board missions (no lab; English-first).
+  {
+    to: '/missions/op-access-after-transfer',
+    icon: KeyRound,
+    title: 'Access After the Transfer',
+    textKey: 'academy.mission.accessTransfer',
+    metaKey: 'academy.meta.decision',
+  },
+  {
+    to: '/missions/op-restore-before-signoff',
+    icon: ArchiveRestore,
+    title: 'Restore Before You Sign Off',
+    textKey: 'academy.mission.restoreSignoff',
+    metaKey: 'academy.meta.decision',
   },
 ];
 

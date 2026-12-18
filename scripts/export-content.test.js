@@ -13,6 +13,7 @@ import {
   census,
   deriveLessonExcerpt,
   flattenCardsI18n,
+  validateCisspPhase2,
   normaliseTrack,
   FREE_LESSON_IDS as LIB_FREE_LESSONS,
   FREE_DECK_IDS as LIB_FREE_DECKS,
@@ -790,5 +791,64 @@ describe('lesson slide decks (carousel)', () => {
         }
       }
     }
+  });
+});
+
+
+describe('CISSP Phase 2 first slice (exporter)', () => {
+  it('objective map keeps current production weights separate from 2027', () => {
+    const full = buildContentJson();
+    const { objectiveMap, relevance, judgmentQuestions, scenarioBacklog } = full.cisspPhase2;
+    expect(objectiveMap.current.production).toBe(true);
+    expect(objectiveMap.current.version).toBe('2024-04-15');
+    expect(objectiveMap.upcoming2027.production).toBe(false);
+    expect(objectiveMap.upcoming2027.version).toBe('2027-04-15');
+    expect(objectiveMap.current.domains.map((d) => d.weight))
+      .toEqual([16, 10, 13, 13, 13, 12, 13, 10]);
+    expect(objectiveMap.upcoming2027.domains.reduce((s, d) => s + d.weight, 0)).toBe(100);
+    expect(relevance.weightsUnchanged).toBe(true);
+    expect(scenarioBacklog).toHaveLength(18);
+    expect(scenarioBacklog.every((b) => b.status === 'backlog')).toBe(true);
+    expect(judgmentQuestions).toHaveLength(6);
+  });
+
+  it('six judgment questions: 2 each D2/D5/D6, complete, varied positions', () => {
+    const { judgmentQuestions } = buildContentJson().cisspPhase2;
+    const perDomain = {};
+    for (const q of judgmentQuestions) {
+      perDomain[q.domain] = (perDomain[q.domain] || 0) + 1;
+      expect(q.options).toHaveLength(4);
+      expect(q.options.every((o) => o.text && o.rationale)).toBe(true);
+      expect(q.objectiveId.startsWith(`${q.domain}.`)).toBe(true);
+      expect(q.outlineVersion).toBe('2024-04-15');
+      expect(q.difficulty).toBeTruthy();
+      expect(q.takeaway).toBeTruthy();
+      expect(q.translationsPending).toEqual(['fr', 'es']);
+    }
+    expect(perDomain).toEqual({ 2: 2, 5: 2, 6: 2 });
+    expect(new Set(judgmentQuestions.map((q) => q.correctIndex)).size).toBeGreaterThanOrEqual(3);
+    expect(new Set(judgmentQuestions.map((q) => q.id)).size).toBe(6);
+  });
+
+  it('judgment bodies are API-only: absent from the public build (canary)', () => {
+    const pubText = JSON.stringify(buildPublicData());
+    const committedText = readFileSync(join(ROOT, 'src', 'data', 'content-public.js'), 'utf8');
+    for (const canary of ['Harborline Insurance', 'Northgate Outfitters', 'Cedarline Freight', 'Valebridge Pay', 'cisspPhase2']) {
+      expect(pubText).not.toContain(canary);
+      expect(committedText).not.toContain(canary);
+    }
+    expect(JSON.stringify(buildContentJson())).toContain('Harborline Insurance');
+  });
+
+  it('validation rejects a 2027 production switch and broken questions', () => {
+    const full = buildContentJson().cisspPhase2;
+    const switched = structuredClone(full.objectiveMap);
+    switched.upcoming2027.production = true;
+    expect(() => validateCisspPhase2(switched, full.relevance, full.judgmentQuestions, full.scenarioBacklog))
+      .toThrow(/2027/);
+    const broken = structuredClone(full.judgmentQuestions);
+    broken[0].options = broken[0].options.slice(0, 3);
+    expect(() => validateCisspPhase2(full.objectiveMap, full.relevance, broken, full.scenarioBacklog))
+      .toThrow(/4 options/);
   });
 });

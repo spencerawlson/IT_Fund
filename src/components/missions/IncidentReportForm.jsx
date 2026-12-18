@@ -34,6 +34,7 @@ export default function IncidentReportForm({
   // Terminal missions pass their own gate hint + examples (see
   // MissionWorkspace — Operation Packet Flood).
   gateHint,
+  gateSuffix,
   placeholders,
 }) {
   const { t } = useLanguage();
@@ -137,7 +138,7 @@ export default function IncidentReportForm({
       {!canSubmit && (
         <p className="text-small text-ink-2">
           {gateText}
-          {' '}{t('report.gateSuffix')}
+          {' '}{gateSuffix ?? t('report.gateSuffix')}
         </p>
       )}
       {(error || serverError) && (
