@@ -311,6 +311,12 @@ function LessonVideo({ url, poster, title }) {
   const [twinMissing, setTwinMissing] = useState(false);
   const resumeRef = useRef(null);
   const src = musicOn || twinMissing ? url : musiclessVideoUrl(url);
+  // What the learner actually hears. If the twin 404s we fall back to
+  // the music version — the button must say so, never show "off"
+  // while music plays (Spencer hit exactly that, Dec 17).
+  const effectiveMusicOn = musicOn || twinMissing;
+  // A missing twin on one lesson must not poison the next lesson.
+  useEffect(() => { setTwinMissing(false); setStarted(false); setFailed(false); }, [url]);
 
   const play = () => {
     const video = videoRef.current;
@@ -396,13 +402,13 @@ function LessonVideo({ url, poster, title }) {
       <button
         type="button"
         onClick={toggleMusic}
-        aria-pressed={musicOn}
-        aria-label={musicOn ? t('lesson.musicOff') : t('lesson.musicOn')}
-        title={musicOn ? t('lesson.musicOff') : t('lesson.musicOn')}
+        aria-pressed={effectiveMusicOn}
+        aria-label={twinMissing && !musicOn ? t('lesson.musicOnly') : effectiveMusicOn ? t('lesson.musicOff') : t('lesson.musicOn')}
+        title={twinMissing && !musicOn ? t('lesson.musicOnly') : effectiveMusicOn ? t('lesson.musicOff') : t('lesson.musicOn')}
         className="absolute right-3 top-3 z-10 flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full bg-black/70 px-3 text-sm font-medium text-white shadow-lg transition-transform hover:scale-105"
       >
-        {musicOn ? <Music size={18} aria-hidden="true" /> : <VolumeX size={18} aria-hidden="true" />}
-        <span>{t('lesson.music')}</span>
+        {effectiveMusicOn ? <Music size={18} aria-hidden="true" /> : <VolumeX size={18} aria-hidden="true" />}
+        <span>{twinMissing && !musicOn ? t('lesson.musicOnly') : t('lesson.music')}</span>
       </button>
     </div>
   );
