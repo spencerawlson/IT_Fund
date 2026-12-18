@@ -24,7 +24,7 @@ import db  # noqa: E402
 import main  # noqa: E402
 from auth.identity import OAuthIdentity, upsert_identity  # noqa: E402
 from auth.sessions import COOKIE_NAME, create_session  # noqa: E402
-from db_models import Subscription  # noqa: E402
+from db_models import Progress, Subscription  # noqa: E402
 
 client = TestClient(main.app)
 
@@ -635,11 +635,12 @@ def test_cissp_phase2_map_is_premium_and_versions_stay_separate():
     assert {d["id"]: d["weight"] for d in upcoming["domains"]}[1] == 13.6
     assert sum(d["weight"] for d in upcoming["domains"]) == 100
     assert data["relevance"]["weightsUnchanged"] is True
-    assert data["judgmentQuestionCount"] == 6
-    assert len(data["scenarioBacklog"]) == 18
+    assert data["judgmentQuestionCount"] == 12
+    assert len(data["scenarioBacklog"]) == 12
     assert all(b["status"] == "backlog" for b in data["scenarioBacklog"])
     # Judgment bodies never ride the map endpoint.
     assert "Harborline" not in r.text
+    assert "Aldergrove" not in r.text
 
 
 def test_cissp_exam_includes_judgment_questions_and_core_floor():
@@ -681,3 +682,55 @@ def test_cissp_exam_french_request_serves_english_honestly_with_judgment():
     data = r.json()
     assert data["lang"] == "en"
     assert len([q for q in data["questions"] if q.get("judgment")]) == 6
+
+
+def test_cissp_exam_seen_ids_are_deprioritised_not_excluded():
+    import random as _random
+
+    data = content_mod.load_data()
+    first = content_mod.build_exam(data, "cissp", rng=_random.Random(7))
+    seen = {q["id"] for q in first["questions"]}
+    second = content_mod.build_exam(data, "cissp", rng=_random.Random(8), seen_ids=seen)
+    assert len(second["questions"]) == 100
+    assert second["quotas"] == first["quotas"]
+    # Unseen supply is ample in every domain/tier, so nothing recycles —
+    # including judgment questions, which rotate to the unseen pair.
+    assert not (seen & {q["id"] for q in second["questions"]})
+    assert sorted(q["domain"] for q in second["questions"] if q.get("judgment")) == [2, 2, 5, 5, 6, 6]
+    # Deprioritised, never excluded: with everything seen the exam still
+    # fills every quota with unique questions.
+    everything = {c["id"] for c in content_mod._all_cards(data)} | {
+        q["id"] for q in data["cisspPhase2"]["judgmentQuestions"]}
+    third = content_mod.build_exam(data, "cissp", rng=_random.Random(9), seen_ids=everything)
+    assert len(third["questions"]) == 100
+    assert len({q["id"] for q in third["questions"]}) == 100
+
+
+def test_seen_question_ids_reads_progress_state_defensively():
+    state = {
+        "exam": {"questions": [{"id": "a"}, {"id": "b"}, {"nope": 1}, "junk"]},
+        "exams": [{"questionIds": ["c", "d"]}, {"questionIds": "junk"}, "junk"],
+        "secplusExam": {"questions": [{"id": "s1"}]},
+        "certExams": {"aws-saa": {"questions": [{"id": "w1"}]}},
+        "aws-saaExams": [{"questionIds": ["w2"]}],
+    }
+    assert content_mod._seen_question_ids(state, "cissp") == {"a", "b", "c", "d"}
+    assert content_mod._seen_question_ids(state, "secplus") == {"s1"}
+    assert content_mod._seen_question_ids(state, "aws-saa") == {"w1", "w2"}
+    assert content_mod._seen_question_ids(None, "cissp") == set()
+    assert content_mod._seen_question_ids({"exam": "junk"}, "cissp") == set()
+
+
+def test_exam_endpoint_deprioritises_prior_exam_from_progress():
+    cookies, uid = _subscriber()
+    first = client.get("/api/content/exam/cissp", cookies=cookies).json()
+    seen = {q["id"] for q in first["questions"]}
+    with db.SessionLocal() as s:
+        s.add(Progress(user_id=uid, state={
+            "exam": {"questions": [{"id": qid} for qid in seen]},
+            "exams": [{"id": "exam-1", "questionIds": sorted(seen)}],
+        }, version=1))
+        s.commit()
+    second = client.get("/api/content/exam/cissp", cookies=cookies).json()
+    assert len(second["questions"]) == 100
+    assert not (seen & {q["id"] for q in second["questions"]})

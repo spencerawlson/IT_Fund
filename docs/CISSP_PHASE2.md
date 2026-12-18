@@ -1,19 +1,19 @@
-# CISSP Phase 2 — first slice
+# CISSP Phase 2 — first slice + queue-1 batch
 
-Status: implemented in this PR; not merged/deployed by the author.
+Status: first slice merged in PR #294; queue-1 batch implemented in its own
+PR, not merged/deployed by the author.
 Marketing copy is unchanged: the platform still "covers all 8 CISSP domains".
 
-## What shipped in this slice
+## What shipped in the first slice (PR #294)
 
 1. **Versioned objective map** (`src/data/academy/cisspPhase2.js`, exporter-only):
    the current ISC2 outline (effective 15 April 2024) is the production map;
    the outline effective 15 April 2027 (Domain 1 renamed, all domains
    reweighted) is recorded separately with `production: false`. Production
-   exam weights do **not** switch to 2027 in this slice. 2027 objective
-   wording is carried forward and marked
-   `carried-forward-pending-verification` — verify against the published
-   2027 outline before any switch. Served to subscribers only at
-   `GET /api/content/cissp-phase2` (no judgment-question bodies there).
+   exam weights do **not** switch to 2027. 2027 objective wording is carried
+   forward and marked `carried-forward-pending-verification` — verify against
+   the published 2027 outline before any switch. Served to subscribers only
+   at `GET /api/content/cissp-phase2` (no judgment-question bodies there).
 2. **Relevance tiers**: CISSP-track cards + reviewed judgment questions are
    `core`; other tracks' domain-tagged cards are `supplementary`. The exam
    sampler fills at least half of each domain quota from core when supply
@@ -42,38 +42,71 @@ Marketing copy is unchanged: the platform still "covers all 8 CISSP domains".
    and XP parity (80 XP on first completion only, replay 0). Operation
    Broken Shield and Operation Packet Flood are unchanged in behaviour.
 
-## Backlog — remaining 18 scenarios (not implemented)
+## Queue-1 batch (this PR)
+
+5. **Six more reviewed judgment questions** (the next 2 each in Domains
+   2, 5, 6 from the backlog below), same format as the first six — 12 in
+   total, 4 per domain:
+   - Domain 2: The acquisition data room (objective 2.1); Labels nobody
+     applied (2.5).
+   - Domain 5: Dormant service accounts (5.5); MFA fatigue at the help
+     desk (5.2).
+   - Domain 6: The pentest scope argument (6.2); Metrics that hide the
+     breach (6.5).
+
+   Original fictional wording, per-option rationales, difficulty, takeaway,
+   fresh stable UUIDs (no existing UUID reused or edited), varied correct
+   positions, premium bodies API-only via the exporter (public-bundle
+   canary-tested), English-first with FR/ES `translationsPending`.
+   The sampler now serves **2 judgment questions per domain per exam**
+   (rotating through the pool of 4) instead of repeating the whole set
+   every attempt; exam length, domain quotas and the core floor are
+   unchanged.
+6. **Seen-card deprioritisation** in the exam sampler (all certs): cards
+   and judgment questions from a learner's prior exams are deprioritised
+   — unseen first within every pool (judgment, core, supplementary,
+   other certs, shortfall filler), seen only as filler. Never excluded:
+   with everything seen, quotas still fill. No DB migration and no
+   billing/auth/access change: the seen set is read server-side from the
+   learner's existing progress JSON (the current/last exam session's
+   questions plus `questionIds` now recorded on finished attempts,
+   kept on the 3 newest attempts per cert to bound the progress payload;
+   merge strips them from older attempts). Any progress-read failure
+   degrades to no deprioritisation, never a failed exam. Caveat: the
+   server reads the synced progress copy, so an attempt finished seconds
+   earlier on a device that has not synced yet (2s debounce) may not be
+   reflected — the following exam will be.
+
+## Backlog — remaining 12 scenarios (not implemented)
 
 Titles/domains only, mirrored in `CISSP_SCENARIO_BACKLOG`
 (`src/data/academy/cisspPhase2.js`). None is served as a question or
-mission in this slice.
+mission yet. Done in queue-1: The acquisition data room, Labels nobody
+applied, Dormant service accounts, MFA fatigue at the help desk, The
+pentest scope argument, Metrics that hide the breach.
 
 | # | Scenario | Domain |
 |---|----------|--------|
 | 1 | The executive exception that never expires | 1 |
 | 2 | Risk acceptance signed by the wrong owner | 1 |
-| 3 | The acquisition data room | 2 |
-| 4 | Labels nobody applied | 2 |
-| 5 | The key ceremony shortcut | 3 |
-| 6 | Fail-open by design | 3 |
-| 7 | The flat network merger | 4 |
-| 8 | DNS as the exfiltration road | 4 |
-| 9 | Dormant service accounts | 5 |
-| 10 | MFA fatigue at the help desk | 5 |
-| 11 | The pentest scope argument | 6 |
-| 12 | Metrics that hide the breach | 6 |
-| 13 | The incident nobody declared | 7 |
-| 14 | Evidence handled like IT tickets | 7 |
-| 15 | Change freeze, emergency patch | 7 |
-| 16 | The dependency nobody vetted | 8 |
-| 17 | Secrets in the build pipeline | 8 |
-| 18 | The AI feature with no owner | 8 |
+| 3 | The key ceremony shortcut | 3 |
+| 4 | Fail-open by design | 3 |
+| 5 | The flat network merger | 4 |
+| 6 | DNS as the exfiltration road | 4 |
+| 7 | The incident nobody declared | 7 |
+| 8 | Evidence handled like IT tickets | 7 |
+| 9 | Change freeze, emergency patch | 7 |
+| 10 | The dependency nobody vetted | 8 |
+| 11 | Secrets in the build pipeline | 8 |
+| 12 | The AI feature with no owner | 8 |
 
 ## Follow-ups (explicit, not silently assumed done)
 
-- FR/ES translation of the six judgment questions and both missions
+- FR/ES translation of the twelve judgment questions and both missions
   (briefing voices included) — until then they are labelled English-first.
 - Verify 2027 objective wording against the published outline; switch
   production weights only on/after 15 April 2027 as its own change.
 - Signed-in + phone visual verification of the decision board after merge
-  (unit tests cover rendering/gating; no live check was done in this PR).
+  (unit tests cover rendering/gating; no live check was done in PR #294).
+- Next scenario batch from the 12 above (Domains 1/3/4/7/8 have no
+  judgment questions yet).

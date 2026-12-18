@@ -543,11 +543,11 @@ export function validateCisspPhase2(
     }
   }
   for (const domain of [2, 5, 6]) {
-    if (perDomain[domain] !== 2) fail(`expected 2 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
+    if (perDomain[domain] !== 4) fail(`expected 4 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
   }
-  if (questions.length !== 6) fail(`expected 6 judgment questions, got ${questions.length}`);
-  if (!Array.isArray(backlog) || backlog.length !== 18 || backlog.some((b) => b.status !== 'backlog')) {
-    fail('scenario backlog must hold exactly 18 backlog-only entries');
+  if (questions.length !== 12) fail(`expected 12 judgment questions, got ${questions.length}`);
+  if (!Array.isArray(backlog) || backlog.length !== 12 || backlog.some((b) => b.status !== 'backlog')) {
+    fail('scenario backlog must hold exactly 12 backlog-only entries');
   }
   return { objectiveMap, relevance, judgmentQuestions: questions, scenarioBacklog: backlog };
 }
@@ -596,7 +596,7 @@ export function buildContentJson() {
     cipherNotes: CYPHER_NOTES,
     // CISSP Phase 2 first slice (premium, API-only): versioned objective
     // map (current production vs 2027, kept separate), relevance tiers,
-    // six reviewed judgment questions, 18-scenario backlog. Deliberately
+    // twelve reviewed judgment questions, 12-scenario backlog. Deliberately
     // absent from buildPublicData below.
     cisspPhase2: CISSP_PHASE2,
   };
