@@ -5,7 +5,9 @@ Complete fr-FR + es overlays for the 14 cybersecurity-category labs
 free labs (net-vlan-001, py-basics-001) and the four cloud-category labs
 (cloud-aws-audit-001, cloud-terraform-001, aws-cli-001, aws-iam-001,
 added 2026-12-17) and the nine linux-category labs
-(linux-terminal-001 … linux-hardening-001, added 2026-12-17) — 29 labs,
+(linux-terminal-001 … linux-hardening-001, added 2026-12-17) and four networking labs (net-subnetting-001,
+net-static-routing-001, net-dns-connectivity-001, net-acl-001,
+added 2026-12-18) — 33 labs,
 every title,
 description, target role, objective label/description and hint, so each
 lab passes overlay_lab's all-or-nothing completeness check and serves
@@ -1537,7 +1539,113 @@ LAB_I18N = {
                     ]
                 }
             }
-        }
+        },
+        "net-subnetting-001": {'title': 'Maîtrise du découpage en sous-réseaux',
+             'description': 'Un atelier de calcul pour le découpage en sous-réseaux de CompTIA Network+ '
+                            '(N10-009) : huit problèmes guidés, de la notation CIDR à une analyse complète de '
+                            'sous-réseau, y compris la conception VLSM, la synthèse de routes et le découpage '
+                            'IPv6. Utilisez `practice` pour voir chaque problème, `solve <ip>/<cidr>` pour '
+                            'étudier la méthode binaire, et `answer k=v ...` pour soumettre vos calculs.',
+             'targets': {'netlab': {'role': 'Poste de travail de découpage en sous-réseaux (aucun équipement '
+                                            'requis)'}},
+             'objectives': {'cidr': {'label': 'Convertir entre CIDR et masques en notation décimale pointée',
+                                     'hints': ['Comptez les bits à 1 : /20 = 8+8+4 bits à 1 → 255.255.240.0',
+                                               "255.255.255.192 en binaire, c'est 8+8+8+2 bits à 1"]},
+                            'net-bcast': {'label': 'Trouver les adresses réseau et de diffusion '
+                                                   '(192.168.10.77/26)',
+                                          'hints': ['/26 découpe en blocs de 64 adresses : .0, .64, .128, .192 '
+                                                    '— quel bloc contient .77 ?',
+                                                    "L'adresse de diffusion est la dernière adresse du bloc"]},
+                            'host-range': {'label': "Trouver la plage d'hôtes utilisables (10.20.30.45/21)",
+                                           'hints': ['/21 → blocs de 8 dans le troisième octet : .24 est le '
+                                                     'réseau',
+                                                     'Premier hôte utilisable = réseau + 1 ; dernier '
+                                                     'utilisable = diffusion - 1']},
+                            'host-count': {'label': 'Compter les hôtes utilisables dans des sous-réseaux /27, '
+                                                    '/30 et /16',
+                                           'hints': ["Hôtes utilisables = 2^(bits d'hôte) - 2",
+                                                     '/30 est la taille classique des liens point à point']},
+                            'vlsm': {'label': 'Découper 192.168.1.0/24 en VLSM (50/25/12/6 hôtes)',
+                                     'hints': ['Allouez toujours du plus grand au plus petit : /26, puis /27, '
+                                               'puis /28, puis /29',
+                                               '50 hôtes exigent 64 adresses (/26) ; 6 hôtes exigent 8 '
+                                               'adresses (/29)']},
+                            'supernet': {'label': 'Synthétiser des routes (192.168.0-3.0/24 et 10.1-2.0.0/16)',
+                                         'hints': ['Trouvez le plus long préfixe commun de la plage',
+                                                   '192.168.0-3 → le troisième octet partage 6 bits']},
+                            'ipv6': {'label': 'Découper IPv6 : des /64 à partir de 2001:db8:abcd::/48',
+                                     'hints': ['Chaque chiffre hexadécimal supplémentaire du 4e hextet donne '
+                                               'un /64 de plus',
+                                               'Nombre = 2^(nouveau préfixe - ancien préfixe)']},
+                            'final': {'label': 'Analyse complète de 172.20.14.99/23',
+                                      'hints': ['/23 → blocs de 2 dans le troisième octet',
+                                                'Combinez toutes les techniques des problèmes 1 à 7']}}},
+        "net-static-routing-001": {'title': 'Routage statique entre deux sites',
+             'description': 'Deux sites, deux routeurs, un lien WAN. Adressez les interfaces LAN et WAN de '
+                            'chaque routeur, puis ajoutez les routes statiques qui permettent de joindre le '
+                            'LAN distant — et confirmez de bout en bout avec ping. Topologie : LAN1(PC1) - R1 '
+                            '=10.0.0.0/30= R2 - LAN2(PC2).',
+             'targets': {'R1': {'role': 'Routeur du site 1'},
+                         'R2': {'role': 'Routeur du site 2'},
+                         'PC1': {'role': 'Hôte dans LAN1'},
+                         'PC2': {'role': 'Hôte dans LAN2'}},
+             'objectives': {'r1-if': {'label': 'Activer les interfaces de R1',
+                                      'hints': ['interface gi0/0 → ip address 192.168.1.1 255.255.255.0 → no '
+                                                'shutdown ; Gi0/1 → 10.0.0.1 /30']},
+                            'r2-if': {'label': 'Activer les interfaces de R2',
+                                      'hints': ['connect R2 ; Gi0/0 → 192.168.2.1 /24, Gi0/1 → 10.0.0.2 /30, '
+                                                'no shutdown']},
+                            'r1-route': {'label': 'Ajouter la route de R1 vers LAN2',
+                                         'hints': ['Sur R1 : ip route 192.168.2.0 255.255.255.0 10.0.0.2']},
+                            'r2-route': {'label': 'Ajouter la route de R2 vers LAN1',
+                                         'hints': ['Sur R2 : ip route 192.168.1.0 255.255.255.0 10.0.0.1']},
+                            'connectivity': {'label': 'Prouver que PC1 peut joindre PC2',
+                                             'hints': ['connect PC1 → ping 192.168.2.10 ; vérifiez les routes '
+                                                       'avec show ip route']}}},
+        "net-dns-connectivity-001": {'title': 'Dépannage DNS et connectivité',
+             'description': 'Un poste de travail ne peut pas joindre une application web interne. Parcourez '
+                            'les couches dans un shell Linux — adressage local, résolution de noms, '
+                            'joignabilité de la passerelle, chemin vers le serveur, puis le service HTTP — '
+                            'pour confirmer chaque maillon de la chaîne. Outils : ip, dig, ping, traceroute, '
+                            'curl.',
+             'targets': {'workstation': {'role': 'Poste client depuis lequel diagnostiquer'}},
+             'objectives': {'inspect-ip': {'label': 'Inspecter la configuration IP du poste de travail',
+                                           'hints': ['ip addr (ou ifconfig)']},
+                            'resolve-dns': {'label': "Résoudre le nom d'hôte de l'application",
+                                            'hints': ['dig app.corp.example (ou nslookup) — renvoie-t-il un '
+                                                      'enregistrement A ?']},
+                            'reach-gateway': {'label': 'Confirmer que la passerelle par défaut est joignable',
+                                              'hints': ['Trouvez la passerelle avec ip route, puis '
+                                                        'pinguez-la']},
+                            'trace-path': {'label': "Tracer le chemin vers l'application",
+                                           'hints': ['traceroute app.corp.example']},
+                            'verify-service': {'label': 'Confirmer que le service web répond',
+                                               'hints': ['curl -I http://app.corp.example — cherchez 200 OK']}}},
+        "net-acl-001": {'title': 'Filtrer le trafic avec des ACL',
+             'description': "R1 assure déjà le routage d'un LAN d'utilisateurs vers un LAN de serveurs. "
+                            "Écrivez une liste d'accès standard qui bloque un hôte non fiable (GUEST, "
+                            '192.168.1.20) vers le serveur tout en laissant tous les autres connectés — puis '
+                            "prouvez-le avec ping depuis l'invité et depuis un PC de confiance. Topologie : "
+                            'PC1(.10) et GUEST(.20) - R1 - SRV(192.168.2.10).',
+             'targets': {'R1': {'role': 'Routeur entre les deux LAN'},
+                         'PC1': {'role': 'Hôte de confiance (192.168.1.10)'},
+                         'GUEST': {'role': 'Hôte non fiable (192.168.1.20)'},
+                         'SRV': {'role': 'Serveur (192.168.2.10)'}},
+             'objectives': {'deny-guest': {'label': "Refuser l'hôte invité dans une ACL",
+                                           'hints': ['conf t → access-list 10 deny host 192.168.1.20']},
+                            'permit-others': {'label': 'Autoriser tout le reste du trafic',
+                                              'hints': ['access-list 10 permit any  (une ACL se termine par un '
+                                                        "refus implicite, donc c'est requis)"]},
+                            'apply': {'label': "Appliquer l'ACL sur le chemin",
+                                      'hints': ['Les ACL standard se placent près de la destination : '
+                                                'interface gi0/1 → ip access-group 10 out']},
+                            'guest-blocked': {'label': "Confirmer que l'invité est bloqué",
+                                              'hints': ['connect GUEST → ping 192.168.2.10 — cela devrait '
+                                                        'échouer maintenant']},
+                            'trusted-allowed': {'label': 'Confirmer que les hôtes de confiance passent '
+                                                         'toujours',
+                                                'hints': ['connect PC1 → ping 192.168.2.10 — cela devrait '
+                                                          'toujours réussir']}}},
     },
     "es": {
         "cyber-nmap-001": {
@@ -3056,6 +3164,110 @@ LAB_I18N = {
                     ]
                 }
             }
-        }
+        },
+        "net-subnetting-001": {'title': 'Dominio de las subredes',
+             'description': 'Un banco de cálculo para el subnetting de CompTIA Network+ (N10-009): ocho '
+                            'problemas guiados, desde la notación CIDR hasta un análisis completo de subred, '
+                            'incluyendo diseño VLSM, resumen de rutas y subnetting IPv6. Usa `practice` para '
+                            'ver cada problema, `solve <ip>/<cidr>` para estudiar el método binario y `answer '
+                            'k=v ...` para enviar tus cálculos.',
+             'targets': {'netlab': {'role': 'Estación de trabajo de subnetting (no se necesitan '
+                                            'dispositivos)'}},
+             'objectives': {'cidr': {'label': 'Convertir entre CIDR y máscaras en notación decimal con puntos',
+                                     'hints': ['Cuenta los bits en 1: /20 = 8+8+4 bits en 1 → 255.255.240.0',
+                                               '255.255.255.192 en binario es 8+8+8+2 bits en 1']},
+                            'net-bcast': {'label': 'Encontrar las direcciones de red y de difusión '
+                                                   '(192.168.10.77/26)',
+                                          'hints': ['/26 crea bloques de 64 direcciones: .0, .64, .128, .192 — '
+                                                    '¿qué bloque contiene .77?',
+                                                    'La dirección de difusión es la última dirección del '
+                                                    'bloque']},
+                            'host-range': {'label': 'Encontrar el rango de hosts utilizables (10.20.30.45/21)',
+                                           'hints': ['/21 → bloques de 8 en el tercer octeto: .24 es la red',
+                                                     'Primer host utilizable = red + 1; último utilizable = '
+                                                     'difusión - 1']},
+                            'host-count': {'label': 'Contar los hosts utilizables en subredes /27, /30 y /16',
+                                           'hints': ['Hosts utilizables = 2^(bits de host) - 2',
+                                                     '/30 es el tamaño clásico de los enlaces punto a punto']},
+                            'vlsm': {'label': 'Dividir 192.168.1.0/24 con VLSM (50/25/12/6 hosts)',
+                                     'hints': ['Asigna siempre de mayor a menor: /26, luego /27, luego /28, '
+                                               'luego /29',
+                                               '50 hosts necesitan 64 direcciones (/26); 6 hosts necesitan 8 '
+                                               'direcciones (/29)']},
+                            'supernet': {'label': 'Resumir rutas (192.168.0-3.0/24 y 10.1-2.0.0/16)',
+                                         'hints': ['Encuentra el prefijo común más largo del rango',
+                                                   '192.168.0-3 → el tercer octeto comparte 6 bits']},
+                            'ipv6': {'label': 'Subnetting IPv6: /64 desde 2001:db8:abcd::/48',
+                                     'hints': ['Cada dígito hexadecimal extra del 4.º hexteto es un /64 más',
+                                               'Cantidad = 2^(nuevo prefijo - prefijo anterior)']},
+                            'final': {'label': 'Análisis completo de 172.20.14.99/23',
+                                      'hints': ['/23 → bloques de 2 en el tercer octeto',
+                                                'Combina todas las técnicas de los problemas 1 a 7']}}},
+        "net-static-routing-001": {'title': 'Enrutamiento estático entre dos sitios',
+             'description': 'Dos sitios, dos routers, un enlace WAN. Asigna direcciones a las interfaces LAN y '
+                            'WAN de cada router y luego agrega las rutas estáticas que permiten alcanzar la '
+                            'LAN lejana — y confírmalo de extremo a extremo con ping. Topología: LAN1(PC1) - '
+                            'R1 =10.0.0.0/30= R2 - LAN2(PC2).',
+             'targets': {'R1': {'role': 'Router del sitio 1'},
+                         'R2': {'role': 'Router del sitio 2'},
+                         'PC1': {'role': 'Host en LAN1'},
+                         'PC2': {'role': 'Host en LAN2'}},
+             'objectives': {'r1-if': {'label': 'Activar las interfaces de R1',
+                                      'hints': ['interface gi0/0 → ip address 192.168.1.1 255.255.255.0 → no '
+                                                'shutdown; Gi0/1 → 10.0.0.1 /30']},
+                            'r2-if': {'label': 'Activar las interfaces de R2',
+                                      'hints': ['connect R2; Gi0/0 → 192.168.2.1 /24, Gi0/1 → 10.0.0.2 /30, no '
+                                                'shutdown']},
+                            'r1-route': {'label': 'Agregar la ruta de R1 hacia LAN2',
+                                         'hints': ['En R1: ip route 192.168.2.0 255.255.255.0 10.0.0.2']},
+                            'r2-route': {'label': 'Agregar la ruta de R2 hacia LAN1',
+                                         'hints': ['En R2: ip route 192.168.1.0 255.255.255.0 10.0.0.1']},
+                            'connectivity': {'label': 'Demostrar que PC1 alcanza PC2',
+                                             'hints': ['connect PC1 → ping 192.168.2.10; verifica las rutas '
+                                                       'con show ip route']}}},
+        "net-dns-connectivity-001": {'title': 'Resolución de problemas de DNS y conectividad',
+             'description': 'Una estación de trabajo no puede alcanzar una aplicación web interna. Recorre las '
+                            'capas en una shell de Linux — direccionamiento local, resolución de nombres, '
+                            'alcance de la pasarela, la ruta al servidor y por último el servicio HTTP — para '
+                            'confirmar cada eslabón de la cadena. Herramientas: ip, dig, ping, traceroute, '
+                            'curl.',
+             'targets': {'workstation': {'role': 'Cliente desde el que diagnosticar'}},
+             'objectives': {'inspect-ip': {'label': 'Inspeccionar la configuración IP de la estación de '
+                                                    'trabajo',
+                                           'hints': ['ip addr (o ifconfig)']},
+                            'resolve-dns': {'label': 'Resolver el nombre de host de la aplicación',
+                                            'hints': ['dig app.corp.example (o nslookup) — ¿devuelve un '
+                                                      'registro A?']},
+                            'reach-gateway': {'label': 'Confirmar que la pasarela predeterminada es alcanzable',
+                                              'hints': ['Encuentra la pasarela con ip route y luego hazle '
+                                                        'ping']},
+                            'trace-path': {'label': 'Trazar la ruta hacia la aplicación',
+                                           'hints': ['traceroute app.corp.example']},
+                            'verify-service': {'label': 'Confirmar que el servicio web responde',
+                                               'hints': ['curl -I http://app.corp.example — busca 200 OK']}}},
+        "net-acl-001": {'title': 'Filtrar el tráfico con ACL',
+             'description': 'R1 ya enruta una LAN de usuarios hacia una LAN de servidores. Escribe una lista '
+                            'de acceso estándar que bloquee a un host no confiable (GUEST, 192.168.1.20) hacia '
+                            'el servidor dejando a todos los demás conectados — y luego demuéstralo con ping '
+                            'desde el invitado y desde una PC de confianza. Topología: PC1(.10) y GUEST(.20) - '
+                            'R1 - SRV(192.168.2.10).',
+             'targets': {'R1': {'role': 'Router entre las dos LAN'},
+                         'PC1': {'role': 'Host de confianza (192.168.1.10)'},
+                         'GUEST': {'role': 'Host no confiable (192.168.1.20)'},
+                         'SRV': {'role': 'Servidor (192.168.2.10)'}},
+             'objectives': {'deny-guest': {'label': 'Denegar al host invitado en una ACL',
+                                           'hints': ['conf t → access-list 10 deny host 192.168.1.20']},
+                            'permit-others': {'label': 'Permitir todo el demás tráfico',
+                                              'hints': ['access-list 10 permit any  (una ACL termina con una '
+                                                        'denegación implícita, así que esto es obligatorio)']},
+                            'apply': {'label': 'Aplicar la ACL en la ruta',
+                                      'hints': ['Las ACL estándar van cerca del destino: interface gi0/1 → ip '
+                                                'access-group 10 out']},
+                            'guest-blocked': {'label': 'Confirmar que el invitado está bloqueado',
+                                              'hints': ['connect GUEST → ping 192.168.2.10 — ahora debería '
+                                                        'fallar']},
+                            'trusted-allowed': {'label': 'Confirmar que los hosts de confianza siguen pasando',
+                                                'hints': ['connect PC1 → ping 192.168.2.10 — debería seguir '
+                                                          'funcionando']}}},
     }
 }

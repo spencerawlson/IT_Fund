@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-18T11:40:40.574Z",
+  "generatedAt": "2026-12-18T13:36:36.268Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -108433,6 +108433,1644 @@
             }
           }
         ]
+      },
+      "cy-linux": {
+        "overview": [
+          "La plupart des serveurs, des outils de sécurité et de l'infrastructure des attaquants tournent sous Linux. Les analystes lisent ses journaux, les testeurs vivent dans son shell, et les deux doivent repérer d'un coup d'œil une permission dangereuse ou un processus suspect.",
+          "Cette leçon couvre la navigation et la recherche, les permissions et `chmod`, l'endroit où vivent les comptes et les empreintes de mots de passe, les journaux d'authentification, `sudo` et SUID, les processus et les sockets, les pipelines et base64."
+        ],
+        "learn": [
+          {
+            "heading": "Se déplacer et trouver des éléments",
+            "body": [
+              "`pwd` affiche le répertoire courant, `cd` en change et `ls` en liste le contenu. `ls -la` inclut les fichiers cachés, dont le nom commence par un point (comme `.bashrc` ou `.ssh`) — exactement là où la persistance et les secrets ont tendance à se cacher.",
+              "`grep` recherche un motif dans du texte : `grep -i \"failed\" /var/log/auth.log` trouve les échecs de connexion, sans tenir compte de la casse. Le pipe `|` envoie la sortie d'une commande dans l'entrée de la suivante, de sorte que de petits outils se combinent en one-liners puissants."
+            ]
+          },
+          {
+            "heading": "Permissions, comptes et privilèges",
+            "body": [
+              "Les permissions sont la lecture (4), l'écriture (2) et l'exécution (1), définies pour le propriétaire, le groupe et tous les autres. `chmod 600 key.pem` donne au propriétaire la lecture et l'écriture et à personne d'autre aucun accès ; SSH refuse d'utiliser une clé privée que d'autres peuvent lire.",
+              "`/etc/passwd` liste les comptes mais ne contient plus les empreintes de mots de passe. Les empreintes vivent dans `/etc/shadow`, lisible uniquement par root.",
+              "`sudo` exécute une commande en tant qu'un autre utilisateur, root par défaut. Des règles sudo trop larges (par exemple autoriser un éditeur ou un interpréteur en root) sont une voie d'élévation de privilèges : auditez donc sudoers. Un binaire SUID s'exécute avec les privilèges de son propriétaire plutôt que ceux de l'appelant ; les binaires SUID-root sont une cible classique d'escalade, cataloguée sur GTFOBins."
+            ]
+          },
+          {
+            "heading": "Journaux, processus et état du réseau",
+            "body": [
+              "Sous Debian et Ubuntu, les événements d'authentification SSH et sudo vont dans `/var/log/auth.log` ; les systèmes de la famille RHEL utilisent `/var/log/secure`, et les hôtes systemd exposent tout via `journalctl`.",
+              "`ps aux` (ou `top` et `htop`) montre les processus en cours d'exécution. Cherchez des parents inhabituels, des noms usurpant des processus système ou une consommation CPU élevée inexpliquée. `ss -tulpn` liste les sockets TCP et UDP en écoute avec le processus propriétaire.",
+              "Base64 est un encodage, pas un chiffrement : `base64 -d` l'inverse instantanément. Les attaquants l'utilisent pour faire passer des charges utiles au travers de filtres naïfs ; décodez donc tout ce qui vous semble suspect dans les journaux ou les scripts."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Principales sources d'échecs de connexion SSH",
+            "code": "grep \"Failed password\" /var/log/auth.log \\\n  | grep -oE \"from [0-9.]+\" | cut -d\" \" -f2 \\\n  | sort | uniq -c | sort -nr | head",
+            "explanation": "Extrayez l'IP source de chaque échec, comptez les doublons et listez d'abord les sources les plus bruyantes."
+          },
+          {
+            "title": "Vérifications rapides d'élévation de privilèges",
+            "code": "sudo -l                                   # que peut lancer cet utilisateur en root ?\nfind / -perm -4000 -type f 2>/dev/null    # binaires SUID\nls -la ~/.ssh                             # clés et authorized_keys\nss -tulpn                                 # écoutes inattendues",
+            "explanation": "Les défenseurs lancent ces vérifications pour trouver les faiblesses avant les attaquants ; comparez la liste SUID à GTFOBins."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "pwd / cd / ls -la",
+            "Où suis-je / me déplacer / lister, cachés inclus"
+          ],
+          [
+            "grep -i",
+            "Rechercher du texte, sans tenir compte de la casse"
+          ],
+          [
+            "|",
+            "Envoyer la sortie dans la commande suivante"
+          ],
+          [
+            "chmod 600",
+            "Lecture/écriture pour le propriétaire seul (r4 w2 x1)"
+          ],
+          [
+            "/etc/shadow",
+            "Empreintes de mots de passe (root seul)"
+          ],
+          [
+            "/var/log/auth.log",
+            "Auth SSH/sudo (RHEL : /var/log/secure)"
+          ],
+          [
+            "sudo",
+            "Exécuter en tant qu'un autre utilisateur ; auditer sudoers"
+          ],
+          [
+            "SUID",
+            "S'exécute en tant que propriétaire du fichier ; voir GTFOBins"
+          ],
+          [
+            "ps aux / ss -tulpn",
+            "Processus / sockets en écoute"
+          ],
+          [
+            "base64 -d",
+            "Décoder : encodage, pas chiffrement"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "Manuel Linux : chmod(1)",
+            "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+          },
+          {
+            "title": "Manuel Linux : journalctl(1)",
+            "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+          },
+          {
+            "title": "Introduction à Linux — The Linux Documentation Project",
+            "url": "https://tldp.org/LDP/intro-linux/html/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "La plupart des serveurs, des outils de sécurité et de l'infrastructure des attaquants tournent sous Linux. Les analystes lisent ses journaux, les testeurs vivent dans son shell, et les deux doivent repérer d'un coup d'œil une permission dangereuse ou un processus suspect.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Se déplacer et trouver des éléments",
+            "caption": "`pwd` affiche le répertoire courant, `cd` en change et `ls` en liste le contenu. `ls -la` inclut les fichiers cachés, dont le nom commence par un point (comme `.bashrc` ou `.ssh`) — exactement là où la persistance et les secrets ont tendance à se cacher.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "pwd / cd / ls -la",
+                "grep -i"
+              ],
+              "items": [
+                {
+                  "term": "pwd / cd / ls -la",
+                  "def": "Où suis-je / me déplacer / lister, cachés inclus"
+                },
+                {
+                  "term": "grep -i",
+                  "def": "Rechercher du texte, sans tenir compte de la casse"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Permissions, comptes et privilèges",
+            "caption": "Les permissions sont la lecture (4), l'écriture (2) et l'exécution (1), définies pour le propriétaire, le groupe et tous les autres. `chmod 600 key.pem` donne au propriétaire la lecture et l'écriture et à personne d'autre aucun accès ; SSH refuse d'utiliser une clé privée que d'autres peuvent lire.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "chmod 600",
+                "sudo",
+                "SUID"
+              ],
+              "items": [
+                {
+                  "term": "chmod 600",
+                  "def": "Lecture/écriture pour le propriétaire seul (r4 w2 x1)"
+                },
+                {
+                  "term": "sudo",
+                  "def": "Exécuter en tant qu'un autre utilisateur ; auditer sudoers"
+                },
+                {
+                  "term": "SUID",
+                  "def": "S'exécute en tant que propriétaire du fichier ; voir GTFOBins"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Journaux, processus et état du réseau",
+            "caption": "Sous Debian et Ubuntu, les événements d'authentification SSH et sudo vont dans `/var/log/auth.log` ; les systèmes de la famille RHEL utilisent `/var/log/secure`, et les hôtes systemd exposent tout via `journalctl`.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "ps aux / ss -tulpn",
+                "base64 -d"
+              ],
+              "items": [
+                {
+                  "term": "ps aux / ss -tulpn",
+                  "def": "Processus / sockets en écoute"
+                },
+                {
+                  "term": "base64 -d",
+                  "def": "Décoder : encodage, pas chiffrement"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cy-frameworks": {
+        "overview": [
+          "Les référentiels donnent aux défenseurs une carte commune du déroulement des attaques et de ce qu'un programme de sécurité doit couvrir. Ils permettent à un SOC de dire « nous n'avons aucune couverture du mouvement latéral » au lieu de « nous nous sentons exposés ».",
+          "Cette leçon couvre les tactiques et techniques de MITRE ATT&CK, la Cyber Kill Chain, le NIST CSF 2.0, le modèle en diamant (Diamond Model), la Pyramide de la douleur (Pyramid of Pain), STIX/TAXII, les équipes violettes (purple teams) et l'OSINT."
+        ],
+        "learn": [
+          {
+            "heading": "MITRE ATT&CK",
+            "body": [
+              "ATT&CK est une base de connaissances du comportement réel des adversaires. Les tactiques sont le pourquoi, l'objectif de l'attaquant à chaque étape ; les techniques sont le comment. L'accès initial (Initial Access) consiste à obtenir un premier point d'appui (hameçonnage (phishing), exploitation d'une application exposée, comptes valides). La persistance (Persistence) consiste à rester après un redémarrage (tâches planifiées, clés Run, nouveaux comptes). Le mouvement latéral (Lateral Movement) consiste à se déplacer vers d'autres hôtes (RDP, partages d'administration SMB, pass-the-hash).",
+              "Chaque technique a un identifiant, par exemple T1053 (Scheduled Task/Job), qui permet aux outils, aux détections et aux rapports de désigner exactement le même comportement."
+            ]
+          },
+          {
+            "heading": "Kill Chain, CSF et modèle en diamant",
+            "body": [
+              "La Cyber Kill Chain de Lockheed Martin compte sept phases. Briser un seul maillon arrête l'attaque.",
+              {
+                "stack": {
+                  "title": "La Cyber Kill Chain",
+                  "items": [
+                    {
+                      "badge": "1",
+                      "name": "Reconnaissance",
+                      "does": "Étudier la cible : personnes, systèmes, services exposés."
+                    },
+                    {
+                      "badge": "2",
+                      "name": "Armement (Weaponization)",
+                      "does": "Associer un exploit à une charge utile, par exemple un document malveillant."
+                    },
+                    {
+                      "badge": "3",
+                      "name": "Livraison (Delivery)",
+                      "does": "Envoyer l'arme : e-mail d'hameçonnage, lien malveillant, clé USB abandonnée."
+                    },
+                    {
+                      "badge": "4",
+                      "name": "Exploitation",
+                      "does": "Déclencher la vulnérabilité pour exécuter du code sur la cible."
+                    },
+                    {
+                      "badge": "5",
+                      "name": "Installation",
+                      "does": "Installer un logiciel malveillant (malware) ou une porte dérobée pour la persistance."
+                    },
+                    {
+                      "badge": "6",
+                      "name": "Commande et contrôle (Command and Control)",
+                      "does": "Ouvrir un canal pour que l'attaquant pilote l'hôte compromis."
+                    },
+                    {
+                      "badge": "7",
+                      "name": "Actions sur les objectifs (Actions on Objectives)",
+                      "does": "Faire ce pour quoi ils sont venus : voler, chiffrer ou détruire des données."
+                    }
+                  ]
+                }
+              },
+              "Le NIST CSF 2.0 (2024) organise tout un programme de sécurité en six fonctions.",
+              {
+                "stack": {
+                  "title": "Fonctions du NIST CSF 2.0",
+                  "items": [
+                    {
+                      "badge": "GV",
+                      "name": "Gouverner (Govern)",
+                      "tag": "Nouveau en 2.0",
+                      "does": "Contexte organisationnel, stratégie de risque, politique et supervision de la chaîne d'approvisionnement ; chapeaute les cinq autres."
+                    },
+                    {
+                      "badge": "ID",
+                      "name": "Identifier (Identify)",
+                      "does": "Comprendre les actifs, les risques et le contexte métier."
+                    },
+                    {
+                      "badge": "PR",
+                      "name": "Protéger (Protect)",
+                      "does": "Mesures de protection qui limitent ou contiennent un incident."
+                    },
+                    {
+                      "badge": "DE",
+                      "name": "Détecter (Detect)",
+                      "does": "Repérer rapidement les événements de cybersécurité."
+                    },
+                    {
+                      "badge": "RS",
+                      "name": "Répondre (Respond)",
+                      "does": "Agir sur un incident détecté."
+                    },
+                    {
+                      "badge": "RC",
+                      "name": "Récupérer (Recover)",
+                      "does": "Restaurer les capacités et les services."
+                    }
+                  ]
+                }
+              },
+              "Le modèle en diamant relie quatre caractéristiques de chaque intrusion (adversaire, capacité, infrastructure et victime), ce qui aide les analystes à pivoter depuis un élément connu pour découvrir les autres."
+            ]
+          },
+          {
+            "heading": "Pyramide de la douleur et partage de renseignement",
+            "body": [
+              "La Pyramide de la douleur classe les types d'indicateurs selon la douleur infligée aux attaquants quand vous les bloquez. Visez des détections aussi haut que possible.",
+              {
+                "stack": {
+                  "title": "La Pyramide de la douleur, du haut vers le bas",
+                  "items": [
+                    {
+                      "badge": "6",
+                      "name": "TTP",
+                      "tag": "Dur",
+                      "does": "Tactiques, techniques et procédures. Changer de comportement coûte cher : c'est ce qui fait le plus mal."
+                    },
+                    {
+                      "badge": "5",
+                      "name": "Outils (Tools)",
+                      "tag": "Exigeant",
+                      "does": "Force l'attaquant à trouver ou à construire un nouvel outillage."
+                    },
+                    {
+                      "badge": "4",
+                      "name": "Artefacts d'hôte et de réseau",
+                      "tag": "Agaçant",
+                      "does": "Clés de registre, chemins de fichiers, user agents, motifs d'URI."
+                    },
+                    {
+                      "badge": "3",
+                      "name": "Noms de domaine",
+                      "tag": "Simple",
+                      "does": "Peu coûteux à enregistrer, mais demandent un certain effort à remplacer."
+                    },
+                    {
+                      "badge": "2",
+                      "name": "Adresses IP",
+                      "tag": "Facile",
+                      "does": "Triviales à faire tourner via des proxies et des hôtes cloud."
+                    },
+                    {
+                      "badge": "1",
+                      "name": "Valeurs d'empreinte",
+                      "tag": "Trivial",
+                      "does": "Changez un octet et l'empreinte change."
+                    }
+                  ]
+                }
+              },
+              "STIX est un format standard pour décrire le renseignement sur les menaces, et TAXII est le transport pour l'échanger, de sorte que les outils peuvent partager les IoC automatiquement."
+            ]
+          },
+          {
+            "heading": "Équipes violettes et OSINT",
+            "body": [
+              "Une équipe violette, c'est l'équipe rouge et l'équipe bleue qui travaillent ensemble : attaquer, observer si la détection s'est déclenchée, régler, recommencer. Elle améliore la détection bien plus vite qu'un rapport livré des semaines plus tard.",
+              "L'OSINT est le renseignement issu de sources publiquement disponibles : moteurs de recherche, réseaux sociaux, enregistrements DNS et journaux de transparence des certificats. Les attaquants l'utilisent pour la reconnaissance ; les défenseurs devraient donc savoir ce qu'il révèle sur eux."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Cartographier une mesure dans plusieurs référentiels",
+            "code": "Besoin : authentification multifacteur pour l'accès distant\n\nNIST CSF 2.0     PR.AA  (Identity Management, Authentication and Access Control)\nISO/IEC 27001    Annexe A 5.17 Informations d'authentification, 8.5 Authentification sécurisée\nCIS Controls v8  6.4 Exiger le MFA pour l'accès réseau distant\nPCI DSS v4.0     8.4.3 MFA pour l'accès réseau distant",
+            "explanation": "Une mesure bien documentée peut satisfaire plusieurs référentiels à la fois. Une telle cartographie évite aux équipes de construire quatre fois la même mesure pour quatre audits."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Tactique vs technique ATT&CK",
+            "Objectif (pourquoi) vs méthode (comment)"
+          ],
+          [
+            "Accès initial (Initial Access)",
+            "Premier point d'appui : hameçonnage, applications publiques, comptes valides"
+          ],
+          [
+            "Persistance (Persistence)",
+            "Survivre au redémarrage : tâches, clés Run, comptes"
+          ],
+          [
+            "Mouvement latéral (Lateral Movement)",
+            "Autres hôtes : RDP, SMB, pass-the-hash"
+          ],
+          [
+            "Kill Chain",
+            "Recon → Armement → Livraison → Exploitation → Installation → C2 → Actions"
+          ],
+          [
+            "NIST CSF 2.0",
+            "Gouverner, Identifier, Protéger, Détecter, Répondre, Récupérer"
+          ],
+          [
+            "Modèle en diamant",
+            "Adversaire, capacité, infrastructure, victime"
+          ],
+          [
+            "Pyramide de la douleur",
+            "Empreintes/IP faciles pour les attaquants ; TTP les plus durs"
+          ],
+          [
+            "STIX / TAXII",
+            "Format / transport du renseignement"
+          ],
+          [
+            "Équipe violette",
+            "Rouge + bleue qui règlent ensemble"
+          ],
+          [
+            "OSINT",
+            "Renseignement de sources publiques"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "MITRE ATT&CK",
+            "url": "https://attack.mitre.org/"
+          },
+          {
+            "title": "Référentiel de cybersécurité du NIST (NIST Cybersecurity Framework)",
+            "url": "https://www.nist.gov/cyberframework"
+          },
+          {
+            "title": "Cyber Kill Chain — Lockheed Martin",
+            "url": "https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Les référentiels donnent aux défenseurs une carte commune du déroulement des attaques et de ce qu'un programme de sécurité doit couvrir. Ils permettent à un SOC de dire « nous n'avons aucune couverture du mouvement latéral » au lieu de « nous nous sentons exposés ».",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "MITRE ATT&CK",
+            "caption": "ATT&CK est une base de connaissances du comportement réel des adversaires. Les tactiques sont le pourquoi, l'objectif de l'attaquant à chaque étape ; les techniques sont le comment. L'accès initial (Initial Access) consiste à obtenir un premier point d'appui (hameçonnage (phishing), exploitation d'une application exposée, comptes valides). La persistance (Persistence) consiste à rester après un redémarrage (tâches planifiées, clés Run, nouveaux comptes). Le mouvement latéral (Lateral Movement) consiste à se déplacer vers d'autres hôtes (RDP, partages d'administration SMB, pass-the-hash).",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Tactique vs technique ATT&CK",
+                "Accès initial (Initial Access)",
+                "Persistance (Persistence)"
+              ],
+              "items": [
+                {
+                  "term": "Tactique vs technique ATT&CK",
+                  "def": "Objectif (pourquoi) vs méthode (comment)"
+                },
+                {
+                  "term": "Accès initial (Initial Access)",
+                  "def": "Premier point d'appui : hameçonnage, applications publiques, comptes valides"
+                },
+                {
+                  "term": "Persistance (Persistence)",
+                  "def": "Survivre au redémarrage : tâches, clés Run, comptes"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Kill Chain, CSF et modèle en diamant",
+            "caption": "La Cyber Kill Chain de Lockheed Martin compte sept phases. Briser un seul maillon arrête l'attaque.",
+            "diagram": {
+              "template": "layers",
+              "labels": [
+                "Reconnaissance",
+                "Armement (Weaponization)",
+                "Livraison (Delivery)",
+                "Exploitation",
+                "Installation",
+                "Commande et contrôle (Command and Control)",
+                "Actions sur les objectifs (Actions on Objectives)"
+              ]
+            }
+          },
+          {
+            "title": "Pyramide de la douleur et partage de renseignement",
+            "caption": "La Pyramide de la douleur classe les types d'indicateurs selon la douleur infligée aux attaquants quand vous les bloquez. Visez des détections aussi haut que possible.",
+            "diagram": {
+              "template": "layers",
+              "labels": [
+                "TTP",
+                "Outils (Tools)",
+                "Artefacts d'hôte et de réseau",
+                "Noms de domaine",
+                "Adresses IP",
+                "Valeurs d'empreinte"
+              ]
+            }
+          },
+          {
+            "title": "Équipes violettes et OSINT",
+            "caption": "Une équipe violette, c'est l'équipe rouge et l'équipe bleue qui travaillent ensemble : attaquer, observer si la détection s'est déclenchée, régler, recommencer. Elle améliore la détection bien plus vite qu'un rapport livré des semaines plus tard.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Équipe violette",
+                "OSINT"
+              ],
+              "items": [
+                {
+                  "term": "Équipe violette",
+                  "def": "Rouge + bleue qui règlent ensemble"
+                },
+                {
+                  "term": "OSINT",
+                  "def": "Renseignement de sources publiques"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cy-soc": {
+        "overview": [
+          "Un centre des opérations de sécurité (security operations center) transforme un flot d'alertes en quelques décisions confiantes. Les analystes qui connaissent les événements de journal clés, savent lire un en-tête d'e-mail et comprennent ce qu'une recherche d'empreinte prouve — et ne prouve pas — sont ceux qui escaladent les bonnes choses.",
+          "Cette leçon couvre les niveaux du SOC, les événements Windows Security que chaque analyste mémorise, Sysmon, l'authentification des e-mails, les bacs à sable (sandboxes) et les recherches d'empreintes, la qualité des alertes et la fatigue d'alerte."
+        ],
+        "learn": [
+          {
+            "heading": "Comment un SOC est organisé",
+            "body": [
+              "Le niveau 1 trie les alertes : les valider, les enrichir de contexte et escalader les vraies. Le niveau 2 enquête en profondeur ; le niveau 3 chasse et gère les incidents majeurs. Des critères d'escalade clairs maintiennent le niveau 1 rapide et cohérent.",
+              "Un vrai positif est une alerte déclenchée par une activité réellement malveillante ; un faux positif s'est déclenché sur une activité bénigne. Suivre les deux taux mesure la qualité de la détection. La fatigue d'alerte — des analystes submergés par le bruit qui manquent de vraies attaques — est le plus grand ennemi du SOC. Réglez les détections, supprimez l'activité connue comme bonne et automatisez l'enrichissement."
+            ]
+          },
+          {
+            "heading": "Événements Windows à connaître par numéro",
+            "body": [
+              "4624 est une ouverture de session réussie et 4625 une ouverture échouée ; le type d'ouverture de session vous dit comment (le type 10 est RemoteInteractive, c'est-à-dire RDP). 4672 signifie que des privilèges spéciaux ont été attribués à une nouvelle ouverture de session, ce qui signale un administrateur. 4720 signifie qu'un compte utilisateur a été créé, et un compte inattendu est un indicateur de persistance. 1102 signifie que le journal d'audit de sécurité a été effacé, un fort indicateur d'anti-forensique.",
+              "Sysmon est un outil Microsoft gratuit qui journalise des détails bien plus riches que les réglages par défaut. Son Event ID 1 enregistre la création de processus avec la ligne de commande complète, ce qui est inestimable pour attraper du PowerShell malveillant et l'activité « living off the land »."
+            ]
+          },
+          {
+            "heading": "Analyse d'hameçonnage",
+            "body": [
+              "Chaque serveur de messagerie qui traite un message ajoute un en-tête `Received` ; les lire de bas en haut retrace donc le chemin réellement emprunté par le message.",
+              "SPF liste les serveurs autorisés à envoyer pour un domaine, DKIM signe le message pour rendre toute altération détectable, et DMARC vérifie que ces résultats s'alignent sur l'adresse From visible et indique aux destinataires quoi faire en cas d'échec (none, quarantine, reject).",
+              "Un bac à sable est un environnement isolé où vous exécutez un fichier suspect et observez son comportement : fichiers déposés, clés de registre modifiées, appels réseau effectués. Une recherche d'empreinte sur un service comme VirusTotal vous dit si ce fichier exact est connu comme malveillant, mais changer un seul octet change l'empreinte, donc « aucun résultat » ne prouve pas grand-chose."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Note d'alerte de niveau 1",
+            "code": "Alerte :   Voyage impossible - j.smith (Lisbonne 08:02, Singapour 08:40)\nVérifié :  IP de Singapour = nœud de sortie d'un VPN commercial ; aucune invite MFA journalisée\n           L'ordinateur portable de j.smith montre le Wi-Fi du bureau de Lisbonne à 08:40\nVerdict :  Probable vol de jeton (réutilisation de session sans MFA)\nAction :   Sessions révoquées, mot de passe réinitialisé, escaladé au niveau 2 (P2)\nTicket :   INC-48213",
+            "explanation": "Une bonne note consigne ce qui a été vérifié, le verdict et l'action, pour que l'analyste suivant puisse continuer sans refaire le travail."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Niveau 1 / 2 / 3",
+            "Trier / enquêter / chasser et incidents majeurs"
+          ],
+          [
+            "4624 / 4625",
+            "Ouverture de session réussie / échouée (type 10 = RDP)"
+          ],
+          [
+            "4672",
+            "Privilèges spéciaux attribués"
+          ],
+          [
+            "4720",
+            "Compte utilisateur créé"
+          ],
+          [
+            "1102",
+            "Journal de sécurité effacé"
+          ],
+          [
+            "Sysmon ID 1",
+            "Création de processus avec ligne de commande"
+          ],
+          [
+            "En-têtes Received",
+            "À lire de bas en haut"
+          ],
+          [
+            "SPF / DKIM / DMARC",
+            "Expéditeurs autorisés / signature / alignement + politique"
+          ],
+          [
+            "Bac à sable",
+            "Exécuter en sécurité, observer le comportement"
+          ],
+          [
+            "Recherche d'empreinte",
+            "Fichier exact connu comme mauvais ; l'absence ne prouve pas grand-chose"
+          ],
+          [
+            "Fatigue d'alerte",
+            "Régler, supprimer le connu-bon, automatiser"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-61 Rev. 2 : Guide de traitement des incidents de sécurité informatique",
+            "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+          },
+          {
+            "title": "ID d'événements de sécurité Windows à surveiller — Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor"
+          },
+          {
+            "title": "SANS Internet Storm Center",
+            "url": "https://isc.sans.edu/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Un centre des opérations de sécurité (security operations center) transforme un flot d'alertes en quelques décisions confiantes. Les analystes qui connaissent les événements de journal clés, savent lire un en-tête d'e-mail et comprennent ce qu'une recherche d'empreinte prouve — et ne prouve pas — sont ceux qui escaladent les bonnes choses.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Comment un SOC est organisé",
+            "caption": "Le niveau 1 trie les alertes : les valider, les enrichir de contexte et escalader les vraies. Le niveau 2 enquête en profondeur ; le niveau 3 chasse et gère les incidents majeurs. Des critères d'escalade clairs maintiennent le niveau 1 rapide et cohérent.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Niveau 1 / 2 / 3",
+                "Fatigue d'alerte"
+              ],
+              "items": [
+                {
+                  "term": "Niveau 1 / 2 / 3",
+                  "def": "Trier / enquêter / chasser et incidents majeurs"
+                },
+                {
+                  "term": "Fatigue d'alerte",
+                  "def": "Régler, supprimer le connu-bon, automatiser"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Événements Windows à connaître par numéro",
+            "caption": "4624 est une ouverture de session réussie et 4625 une ouverture échouée ; le type d'ouverture de session vous dit comment (le type 10 est RemoteInteractive, c'est-à-dire RDP). 4672 signifie que des privilèges spéciaux ont été attribués à une nouvelle ouverture de session, ce qui signale un administrateur. 4720 signifie qu'un compte utilisateur a été créé, et un compte inattendu est un indicateur de persistance. 1102 signifie que le journal d'audit de sécurité a été effacé, un fort indicateur d'anti-forensique.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "4624 / 4625",
+                "4672",
+                "4720"
+              ],
+              "items": [
+                {
+                  "term": "4624 / 4625",
+                  "def": "Ouverture de session réussie / échouée (type 10 = RDP)"
+                },
+                {
+                  "term": "4672",
+                  "def": "Privilèges spéciaux attribués"
+                },
+                {
+                  "term": "4720",
+                  "def": "Compte utilisateur créé"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Analyse d'hameçonnage",
+            "caption": "Chaque serveur de messagerie qui traite un message ajoute un en-tête `Received` ; les lire de bas en haut retrace donc le chemin réellement emprunté par le message.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "En-têtes Received",
+                "SPF / DKIM / DMARC",
+                "Bac à sable"
+              ],
+              "items": [
+                {
+                  "term": "En-têtes Received",
+                  "def": "À lire de bas en haut"
+                },
+                {
+                  "term": "SPF / DKIM / DMARC",
+                  "def": "Expéditeurs autorisés / signature / alignement + politique"
+                },
+                {
+                  "term": "Bac à sable",
+                  "def": "Exécuter en sécurité, observer le comportement"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cy-web": {
+        "overview": [
+          "Les applications web sont la porte d'entrée de la plupart des organisations et la voie d'accès la plus courante pour les attaquants. L'OWASP Top 10 est la référence commune de ce qui tourne mal, et l'essentiel se résume à faire confiance aux entrées ou à sauter une vérification d'autorisation.",
+          "Cette leçon couvre le contrôle d'accès défaillant et l'IDOR, la SSRF, la traversée de chemin (path traversal), le XSS et les drapeaux de cookie, les pièges des JWT, l'injection de commandes, la mauvaise configuration, la désérialisation non sécurisée, la CSP et les outils utilisés pour les tester."
+        ],
+        "learn": [
+          {
+            "heading": "Contrôle d'accès et IDOR",
+            "body": [
+              "Le contrôle d'accès défaillant (Broken Access Control) est le numéro un de l'OWASP Top 10 (2021). L'exemple classique est l'IDOR (Insecure Direct Object Reference) : changer `/account?id=123` en `124` affiche le compte de quelqu'un d'autre parce que le serveur n'a jamais vérifié la propriété. Appliquez l'autorisation côté serveur à chaque requête, pour chaque objet."
+            ]
+          },
+          {
+            "heading": "Faire faire des choses au serveur : SSRF, traversée, injection de commandes",
+            "body": [
+              "La SSRF (server-side request forgery) fait envoyer au serveur des requêtes vers des cibles internes ou non prévues. Dans le cloud, le prix est le service de métadonnées d'instance à l'adresse `169.254.169.254`, qui peut distribuer des identifiants IAM. IMDSv2 sur AWS exige un jeton de session obtenu par une requête PUT, ce qui bloque la plupart des SSRF.",
+              "La traversée de chemin utilise des séquences `../` (souvent encodées en URL) pour lire des fichiers hors du dossier prévu. Canonicalisez les chemins et vérifiez-les par rapport à une liste d'autorisation. L'injection de commandes fait exécuter au serveur des commandes du système d'exploitation via une entrée, par exemple un formulaire ping acceptant `8.8.8.8; cat /etc/passwd`."
+            ]
+          },
+          {
+            "heading": "Attaquer les autres utilisateurs : XSS et sessions",
+            "body": [
+              "Le XSS stocké enregistre un script malveillant sur le serveur pour qu'il s'exécute pour chaque visiteur ; le XSS réfléchi rebondit sur une seule requête ; le XSS DOM vit entièrement dans le JavaScript côté client. Une Content Security Policy restreint les sources depuis lesquelles une page peut charger des scripts, une solide couche de défense en profondeur.",
+              "Les drapeaux de cookie comptent : HttpOnly empêche JavaScript de lire le cookie, Secure ne l'envoie qu'en HTTPS, et SameSite limite son envoi sur les requêtes cross-site. Avec les JWT, testez si le serveur accepte `alg: none` ou utilise une clé de signature faible et devinable. Vérifiez toujours les signatures avec un algorithme fixe et attendu."
+            ]
+          },
+          {
+            "heading": "Mauvaise configuration, désérialisation et outillage",
+            "body": [
+              "La mauvaise configuration de sécurité (Security Misconfiguration) couvre les réglages par défaut non sécurisés, les messages d'erreur verbeux, le stockage ouvert et les fonctionnalités inutiles ; durcissez avec des références de base (baselines) et une analyse de configuration automatisée. La désérialisation non sécurisée, transformer des données sérialisées non fiables en objets, peut mener à l'exécution de code ; la liste 2021 la regroupe sous Software and Data Integrity Failures.",
+              "Burp Suite (l'édition Community est gratuite) est le proxy d'interception standard pour les tests web ; OWASP ZAP est une alternative entièrement gratuite. Ne vous entraînez que sur des labos et des applications que vous êtes autorisé à tester."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Injection SQL et le correctif",
+            "code": "# Vulnérable : l'entrée est collée dans le texte de la requête\nq = \"SELECT * FROM users WHERE name = '\" + name + \"'\"\n# name = \"' OR '1'='1\"  ->  renvoie tous les utilisateurs\n\n# Corrigé : requête paramétrée ; l'entrée n'est jamais que des données\ncur.execute(\"SELECT * FROM users WHERE name = %s\", (name,))",
+            "explanation": "L'échappement et les listes de blocage sont fragiles. Les requêtes paramétrées séparent le code des données, de sorte qu'aucune entrée ne peut changer la structure de la requête."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "OWASP n° 1 (2021)",
+            "Contrôle d'accès défaillant"
+          ],
+          [
+            "IDOR",
+            "Changer un ID, voir les données d'autrui"
+          ],
+          [
+            "SSRF",
+            "Le serveur récupère des URL choisies par l'attaquant ; 169.254.169.254"
+          ],
+          [
+            "IMDSv2",
+            "Jeton de session (PUT) qui bloque la plupart des SSRF"
+          ],
+          [
+            "Traversée de chemin",
+            "../ (encodé) sort du dossier"
+          ],
+          [
+            "XSS stocké / réfléchi / DOM",
+            "Enregistré / par requête / JS côté client"
+          ],
+          [
+            "HttpOnly / Secure / SameSite",
+            "Pas d'accès JS / HTTPS seul / limites cross-site"
+          ],
+          [
+            "Pièges JWT",
+            "alg none, clé de signature faible"
+          ],
+          [
+            "Injection de commandes",
+            "L'entrée exécute des commandes du système"
+          ],
+          [
+            "CSP",
+            "Restreindre les sources de scripts ; défense en profondeur contre le XSS"
+          ],
+          [
+            "Burp Suite / ZAP",
+            "Proxies d'interception"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "OWASP Top 10",
+            "url": "https://owasp.org/www-project-top-ten/"
+          },
+          {
+            "title": "Série de fiches de synthèse OWASP (Cheat Sheet Series)",
+            "url": "https://cheatsheetseries.owasp.org/"
+          },
+          {
+            "title": "PortSwigger Web Security Academy",
+            "url": "https://portswigger.net/web-security"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Les applications web sont la porte d'entrée de la plupart des organisations et la voie d'accès la plus courante pour les attaquants. L'OWASP Top 10 est la référence commune de ce qui tourne mal, et l'essentiel se résume à faire confiance aux entrées ou à sauter une vérification d'autorisation.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Contrôle d'accès et IDOR",
+            "caption": "Le contrôle d'accès défaillant (Broken Access Control) est le numéro un de l'OWASP Top 10 (2021). L'exemple classique est l'IDOR (Insecure Direct Object Reference) : changer `/account?id=123` en `124` affiche le compte de quelqu'un d'autre parce que le serveur n'a jamais vérifié la propriété. Appliquez l'autorisation côté serveur à chaque requête, pour chaque objet.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "OWASP n° 1 (2021)",
+                "IDOR"
+              ],
+              "items": [
+                {
+                  "term": "OWASP n° 1 (2021)",
+                  "def": "Contrôle d'accès défaillant"
+                },
+                {
+                  "term": "IDOR",
+                  "def": "Changer un ID, voir les données d'autrui"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Faire faire des choses au serveur : SSRF, traversée, injection de commandes",
+            "caption": "La SSRF (server-side request forgery) fait envoyer au serveur des requêtes vers des cibles internes ou non prévues. Dans le cloud, le prix est le service de métadonnées d'instance à l'adresse `169.254.169.254`, qui peut distribuer des identifiants IAM. IMDSv2 sur AWS exige un jeton de session obtenu par une requête PUT, ce qui bloque la plupart des SSRF.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "SSRF",
+                "IMDSv2",
+                "Traversée de chemin"
+              ],
+              "items": [
+                {
+                  "term": "SSRF",
+                  "def": "Le serveur récupère des URL choisies par l'attaquant ; 169.254.169.254"
+                },
+                {
+                  "term": "IMDSv2",
+                  "def": "Jeton de session (PUT) qui bloque la plupart des SSRF"
+                },
+                {
+                  "term": "Traversée de chemin",
+                  "def": "../ (encodé) sort du dossier"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Attaquer les autres utilisateurs : XSS et sessions",
+            "caption": "Le XSS stocké enregistre un script malveillant sur le serveur pour qu'il s'exécute pour chaque visiteur ; le XSS réfléchi rebondit sur une seule requête ; le XSS DOM vit entièrement dans le JavaScript côté client. Une Content Security Policy restreint les sources depuis lesquelles une page peut charger des scripts, une solide couche de défense en profondeur.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "XSS stocké / réfléchi / DOM",
+                "HttpOnly / Secure / SameSite",
+                "Pièges JWT"
+              ],
+              "items": [
+                {
+                  "term": "XSS stocké / réfléchi / DOM",
+                  "def": "Enregistré / par requête / JS côté client"
+                },
+                {
+                  "term": "HttpOnly / Secure / SameSite",
+                  "def": "Pas d'accès JS / HTTPS seul / limites cross-site"
+                },
+                {
+                  "term": "Pièges JWT",
+                  "def": "alg none, clé de signature faible"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Mauvaise configuration, désérialisation et outillage",
+            "caption": "La mauvaise configuration de sécurité (Security Misconfiguration) couvre les réglages par défaut non sécurisés, les messages d'erreur verbeux, le stockage ouvert et les fonctionnalités inutiles ; durcissez avec des références de base (baselines) et une analyse de configuration automatisée. La désérialisation non sécurisée, transformer des données sérialisées non fiables en objets, peut mener à l'exécution de code ; la liste 2021 la regroupe sous Software and Data Integrity Failures.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Burp Suite / ZAP"
+              ],
+              "items": [
+                {
+                  "term": "Burp Suite / ZAP",
+                  "def": "Proxies d'interception"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cy-pentest": {
+        "overview": [
+          "Un test d'intrusion (penetration test) est une simulation autorisée et cadrée d'une vraie attaque, qui se termine par un rapport aidant l'organisation à corriger ce qui a été trouvé. La méthode compte autant que les exploits : sans autorisation, c'est un crime, et sans rapport clair, c'est de l'argent gaspillé.",
+          "Cette leçon couvre les règles d'engagement et les types de test, la reconnaissance et le scan nmap, l'exploitation avec Metasploit, l'élévation de privilèges, les attaques d'identifiants Windows, le cassage, le pivot et le rapport."
+        ],
+        "learn": [
+          {
+            "heading": "Avant le premier paquet",
+            "body": [
+              "Une autorisation écrite et un périmètre convenu, les règles d'engagement, doivent exister avant tout test : ce qui est dans le périmètre, ce qui est hors limites, les fenêtres de test et les contacts d'urgence. Sans eux, tester peut être un crime.",
+              "Dans un test en boîte noire, le testeur n'a aucune connaissance préalable de la cible ; boîte blanche signifie une connaissance complète (architecture, code source) ; boîte grise signifie une connaissance partielle, par exemple un compte utilisateur normal."
+            ]
+          },
+          {
+            "heading": "Reconnaissance et scan",
+            "body": [
+              "La reconnaissance passive recueille des informations sans toucher la cible : WHOIS, OSINT, transparence des certificats. La reconnaissance active interagit directement, comme le fait le scan de ports.",
+              "`nmap -sS` lance un scan TCP SYN (« half-open ») : il envoie SYN, lit SYN-ACK (ouvert) ou RST (fermé) et ne termine jamais la poignée de main. `-sV` ajoute la détection de service et de version, `-O` détecte le système d'exploitation, et `-A` active ensemble la détection d'OS, la détection de version, les scripts et le traceroute."
+            ]
+          },
+          {
+            "heading": "Exploitation et escalade",
+            "body": [
+              "Metasploit est un référentiel d'exploitation composé de modules et de charges utiles pilotés depuis `msfconsole` ; Meterpreter est sa charge utile avancée en mémoire. L'élévation de privilèges obtient des permissions supérieures à celles de départ : verticale, d'utilisateur à administrateur ; horizontale, d'un utilisateur à un autre.",
+              "Le pass-the-hash s'authentifie avec une empreinte NTLM au lieu du mot de passe ; atténuez-le avec LAPS, Credential Guard et un modèle d'administration en niveaux. Le Kerberoasting demande des tickets de service pour des comptes dotés de SPN et les casse hors ligne ; des mots de passe de comptes de service longs et aléatoires ou des comptes de service gérés de groupe (gMSA) le défont. Hashcat (ou John the Ripper) casse les empreintes hors ligne avec l'accélération GPU, et des empreintes fortes et lentes y résistent.",
+              "Le pivot utilise un hôte compromis pour atteindre des réseaux qui n'étaient pas directement accessibles, via des tunnels SSH, des proxies SOCKS ou des outils comme chisel."
+            ]
+          },
+          {
+            "heading": "Rapport",
+            "body": [
+              "Le rapport commence par une synthèse pour la direction en termes métier (ce qu'un attaquant pourrait accomplir et avec quelle urgence agir), suivie des constats avec leur gravité, leurs preuves et des étapes de remédiation précises. Le rapport est le produit pour lequel le client paie réellement."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Un premier scan typique d'une cible autorisée",
+            "code": "nmap -sS -p- --min-rate 1000 -oA full 10.10.10.5   # tous les ports TCP, half-open\nnmap -sV -sC -p 22,80,445 -oA services 10.10.10.5  # versions + scripts par défaut",
+            "explanation": "Trouvez d'abord tous les ports ouverts, puis ne prenez l'empreinte que de ceux-là. `-oA` enregistre les résultats dans tous les formats pour le rapport."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Règles d'engagement",
+            "Autorisation écrite + périmètre d'abord"
+          ],
+          [
+            "Boîte noire / grise / blanche",
+            "Aucune / partielle / complète connaissance"
+          ],
+          [
+            "Recon passive vs active",
+            "OSINT, WHOIS vs scan"
+          ],
+          [
+            "nmap -sS",
+            "Scan SYN half-open"
+          ],
+          [
+            "-sV / -O / -A",
+            "Versions / OS / tout"
+          ],
+          [
+            "Metasploit",
+            "Référentiel d'exploitation ; charge utile Meterpreter"
+          ],
+          [
+            "Escalade verticale vs horizontale",
+            "Utilisateur → administrateur vs utilisateur → utilisateur"
+          ],
+          [
+            "Pass-the-hash",
+            "Empreinte NTLM comme identifiant ; LAPS, Credential Guard"
+          ],
+          [
+            "Kerberoasting",
+            "Casser les tickets de service SPN ; gMSA"
+          ],
+          [
+            "Hashcat / John",
+            "Cassage GPU hors ligne"
+          ],
+          [
+            "Pivot",
+            "Tunnel via un hôte compromis"
+          ],
+          [
+            "Première page du rapport",
+            "Synthèse pour la direction en termes métier"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-115 : Guide technique des tests et de l'évaluation de la sécurité de l'information",
+            "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+          },
+          {
+            "title": "OWASP Web Security Testing Guide",
+            "url": "https://owasp.org/www-project-web-security-testing-guide/"
+          },
+          {
+            "title": "Documentation Kali Linux",
+            "url": "https://www.kali.org/docs/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Un test d'intrusion (penetration test) est une simulation autorisée et cadrée d'une vraie attaque, qui se termine par un rapport aidant l'organisation à corriger ce qui a été trouvé. La méthode compte autant que les exploits : sans autorisation, c'est un crime, et sans rapport clair, c'est de l'argent gaspillé.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Avant le premier paquet",
+            "caption": "Une autorisation écrite et un périmètre convenu, les règles d'engagement, doivent exister avant tout test : ce qui est dans le périmètre, ce qui est hors limites, les fenêtres de test et les contacts d'urgence. Sans eux, tester peut être un crime.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Règles d'engagement",
+                "Boîte noire / grise / blanche"
+              ],
+              "items": [
+                {
+                  "term": "Règles d'engagement",
+                  "def": "Autorisation écrite + périmètre d'abord"
+                },
+                {
+                  "term": "Boîte noire / grise / blanche",
+                  "def": "Aucune / partielle / complète connaissance"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Reconnaissance et scan",
+            "caption": "La reconnaissance passive recueille des informations sans toucher la cible : WHOIS, OSINT, transparence des certificats. La reconnaissance active interagit directement, comme le fait le scan de ports.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Recon passive vs active",
+                "nmap -sS"
+              ],
+              "items": [
+                {
+                  "term": "Recon passive vs active",
+                  "def": "OSINT, WHOIS vs scan"
+                },
+                {
+                  "term": "nmap -sS",
+                  "def": "Scan SYN half-open"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Exploitation et escalade",
+            "caption": "Metasploit est un référentiel d'exploitation composé de modules et de charges utiles pilotés depuis `msfconsole` ; Meterpreter est sa charge utile avancée en mémoire. L'élévation de privilèges obtient des permissions supérieures à celles de départ : verticale, d'utilisateur à administrateur ; horizontale, d'un utilisateur à un autre.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Metasploit",
+                "Escalade verticale vs horizontale",
+                "Pass-the-hash"
+              ],
+              "items": [
+                {
+                  "term": "Metasploit",
+                  "def": "Référentiel d'exploitation ; charge utile Meterpreter"
+                },
+                {
+                  "term": "Escalade verticale vs horizontale",
+                  "def": "Utilisateur → administrateur vs utilisateur → utilisateur"
+                },
+                {
+                  "term": "Pass-the-hash",
+                  "def": "Empreinte NTLM comme identifiant ; LAPS, Credential Guard"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Rapport",
+            "caption": "Le rapport commence par une synthèse pour la direction en termes métier (ce qu'un attaquant pourrait accomplir et avec quelle urgence agir), suivie des constats avec leur gravité, leurs preuves et des étapes de remédiation précises. Le rapport est le produit pour lequel le client paie réellement.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          }
+        ]
+      },
+      "cy-detection": {
+        "overview": [
+          "L'ingénierie de la détection, c'est écrire, tester et maintenir les règles qui transforment les journaux en alertes. Bien faite, c'est l'ingénierie logicielle appliquée au SOC : versionnée, testée et mesurée par rapport aux vraies techniques des attaquants.",
+          "Cette leçon couvre les règles Sigma, YARA et Snort/Suricata, la détection par signature versus par anomalie, la couverture ATT&CK, la détection comme code, les comportements à forte valeur à détecter et la validation que les détections se déclenchent."
+        ],
+        "learn": [
+          {
+            "heading": "Langages de règles",
+            "body": [
+              "Sigma est un format générique, agnostique du SIEM, pour les détections dans les journaux : écrivez la logique une fois en YAML, puis convertissez-la en requêtes Splunk, Elastic ou Microsoft Sentinel. Les règles YARA identifient les fichiers de logiciels malveillants avec des chaînes et des conditions, et sont utilisées par les scanners et les bacs à sable. Snort et Suricata sont des moteurs IDS/IPS réseau open source qui font correspondre des règles de signature au trafic.",
+              "La détection par signature fait correspondre des motifs connus comme mauvais : précise, mais aveugle aux attaques nouvelles. La détection par anomalie signale les écarts par rapport à une référence de base : elle attrape la nouveauté, mais elle est plus bruyante."
+            ]
+          },
+          {
+            "heading": "Couverture et discipline",
+            "body": [
+              "Cartographier chaque détection sur les techniques ATT&CK montre où vous avez une couverture et où vous êtes aveugle ; une carte thermique des techniques rend les trous évidents. La détection comme code stocke les règles dans git, les teste, les relit comme du code et les déploie via la CI.",
+              "Validez qu'une détection fonctionne en émulant la technique en sécurité, par exemple avec Atomic Red Team, et en confirmant que l'alerte se déclenche. Faites-le d'abord dans un labo ou un environnement contrôlé."
+            ]
+          },
+          {
+            "heading": "Comportements qui valent la peine d'être détectés",
+            "body": [
+              "L'abus de PowerShell montre souvent des commandes encodées (`-enc`) et des download cradles ; activez Script Block Logging (Event ID 4104) pour voir le script décodé. « Living off the land » signifie abuser d'outils intégrés comme `certutil` ou `rundll32` (LOLBins). Ils sont difficiles à bloquer : détectez donc les paires de processus parent/enfant et les arguments inhabituels.",
+              "Le beaconing, c'est un logiciel malveillant qui rappelle son C2 à intervalles réguliers, détectable par une régularité de timing et de taille de requêtes. Le tunnelling DNS cache des données ou du C2 dans des requêtes DNS ; cherchez des sous-domaines longs à forte entropie et des volumes de requêtes inhabituellement élevés vers un seul domaine."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Une règle Sigma pour PowerShell encodé",
+            "code": "title: Ligne de commande PowerShell encodée\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    Image|endswith: \\powershell.exe\n    CommandLine|contains:\n      - \" -enc \"\n      - \" -EncodedCommand \"\n  condition: selection\nlevel: medium\ntags:\n  - attack.execution\n  - attack.t1059.001",
+            "explanation": "Écrite une fois, convertie avec la CLI Sigma dans le langage de requête du SIEM que vous exploitez, et étiquetée vers ATT&CK pour la cartographie de couverture."
+          },
+          {
+            "title": "Une règle YARA minimale",
+            "code": "rule Suspicious_Downloader {\n  strings:\n    $a = \"certutil -urlcache -split -f\" nocase\n    $b = \"FromBase64String\" nocase\n  condition:\n    any of them\n}",
+            "explanation": "Des chaînes plus une condition ; les vraies règles ajoutent des chaînes plus précises et des vérifications de type de fichier pour éviter les faux positifs."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Sigma",
+            "Règles de journaux agnostiques du SIEM (YAML)"
+          ],
+          [
+            "YARA",
+            "Règles de motifs pour fichiers malveillants"
+          ],
+          [
+            "Snort / Suricata",
+            "Signatures IDS/IPS réseau"
+          ],
+          [
+            "Signature vs anomalie",
+            "Connu-mauvais (précise) vs écart (plus bruyante)"
+          ],
+          [
+            "Cartographie ATT&CK",
+            "Mesurer la couverture, trouver les trous"
+          ],
+          [
+            "Détection comme code",
+            "Git, tests, relecture, CI"
+          ],
+          [
+            "Événement 4104",
+            "PowerShell Script Block Logging"
+          ],
+          [
+            "LOLBins",
+            "certutil, rundll32 : surveiller parents et arguments"
+          ],
+          [
+            "Beaconing",
+            "Rappels C2 réguliers : timing et taille"
+          ],
+          [
+            "Tunnelling DNS",
+            "Sous-domaines longs à forte entropie"
+          ],
+          [
+            "Atomic Red Team",
+            "Émuler une technique pour tester une détection"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "Sigma — Format de signature générique pour les systèmes SIEM",
+            "url": "https://github.com/SigmaHQ/sigma"
+          },
+          {
+            "title": "Règles de détection Elastic",
+            "url": "https://github.com/elastic/detection-rules"
+          },
+          {
+            "title": "MITRE ATT&CK — Techniques Enterprise",
+            "url": "https://attack.mitre.org/techniques/enterprise/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "L'ingénierie de la détection, c'est écrire, tester et maintenir les règles qui transforment les journaux en alertes. Bien faite, c'est l'ingénierie logicielle appliquée au SOC : versionnée, testée et mesurée par rapport aux vraies techniques des attaquants.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Langages de règles",
+            "caption": "Sigma est un format générique, agnostique du SIEM, pour les détections dans les journaux : écrivez la logique une fois en YAML, puis convertissez-la en requêtes Splunk, Elastic ou Microsoft Sentinel. Les règles YARA identifient les fichiers de logiciels malveillants avec des chaînes et des conditions, et sont utilisées par les scanners et les bacs à sable. Snort et Suricata sont des moteurs IDS/IPS réseau open source qui font correspondre des règles de signature au trafic.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Sigma",
+                "YARA",
+                "Snort / Suricata"
+              ],
+              "items": [
+                {
+                  "term": "Sigma",
+                  "def": "Règles de journaux agnostiques du SIEM (YAML)"
+                },
+                {
+                  "term": "YARA",
+                  "def": "Règles de motifs pour fichiers malveillants"
+                },
+                {
+                  "term": "Snort / Suricata",
+                  "def": "Signatures IDS/IPS réseau"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Couverture et discipline",
+            "caption": "Cartographier chaque détection sur les techniques ATT&CK montre où vous avez une couverture et où vous êtes aveugle ; une carte thermique des techniques rend les trous évidents. La détection comme code stocke les règles dans git, les teste, les relit comme du code et les déploie via la CI.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Cartographie ATT&CK",
+                "Atomic Red Team"
+              ],
+              "items": [
+                {
+                  "term": "Cartographie ATT&CK",
+                  "def": "Mesurer la couverture, trouver les trous"
+                },
+                {
+                  "term": "Atomic Red Team",
+                  "def": "Émuler une technique pour tester une détection"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Comportements qui valent la peine d'être détectés",
+            "caption": "L'abus de PowerShell montre souvent des commandes encodées (`-enc`) et des download cradles ; activez Script Block Logging (Event ID 4104) pour voir le script décodé. « Living off the land » signifie abuser d'outils intégrés comme `certutil` ou `rundll32` (LOLBins). Ils sont difficiles à bloquer : détectez donc les paires de processus parent/enfant et les arguments inhabituels.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Événement 4104",
+                "LOLBins",
+                "Beaconing"
+              ],
+              "items": [
+                {
+                  "term": "Événement 4104",
+                  "def": "PowerShell Script Block Logging"
+                },
+                {
+                  "term": "LOLBins",
+                  "def": "certutil, rundll32 : surveiller parents et arguments"
+                },
+                {
+                  "term": "Beaconing",
+                  "def": "Rappels C2 réguliers : timing et taille"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cy-ir-forensics": {
+        "overview": [
+          "Quand la prévention échoue, la qualité de la réponse décide de l'ampleur des dégâts. Une bonne réponse aux incidents arrête la propagation, préserve les preuves nécessaires pour comprendre ce qui s'est passé et communique sans mettre la puce à l'oreille de l'attaquant.",
+          "Cette leçon couvre les preuves volatiles et les images mémoire, l'imagerie forensique et les bloqueurs d'écriture, les obligations de conservation légale, les chronologies et les artefacts Windows clés, le confinement versus l'éradication, la communication hors bande, les playbooks, la notification et les leçons apprises."
+        ],
+        "learn": [
+          {
+            "heading": "Préserver les preuves",
+            "body": [
+              "Prenez une image mémoire avant d'éteindre un système : la RAM contient les processus en cours, les connexions réseau, les clés de chiffrement et les logiciels malveillants sans fichier qui disparaissent à l'extinction. Capturez-la avec des outils comme WinPmem (Windows) ou LiME (Linux) et analysez-la avec Volatility.",
+              "Une image forensique est une copie bit à bit de tout le disque, y compris les fichiers supprimés et l'espace non alloué, contrairement à une copie de fichiers ordinaire. Calculez l'empreinte de la source et de l'image avant et après l'acquisition pour prouver l'intégrité, et utilisez un bloqueur d'écriture pour empêcher toute modification du support de preuve.",
+              "Une obligation de conservation légale (legal hold) ordonne à l'organisation de préserver les données pertinentes de la suppression, en passant outre les calendriers de conservation normaux."
+            ]
+          },
+          {
+            "heading": "Analyse",
+            "body": [
+              "L'analyse chronologique ordonne les artefacts par date pour reconstruire ce que l'attaquant a fait ; des outils comme Plaso construisent des « super-chronologies » à partir de dizaines de sources à la fois.",
+              "Sous Windows, les fichiers Prefetch, avec Amcache et ShimCache, montrent quels programmes se sont exécutés et quand, même après que l'attaquant a supprimé l'exécutable."
+            ]
+          },
+          {
+            "heading": "Mener la réponse",
+            "body": [
+              "Le confinement arrête la propagation (isoler les hôtes, désactiver les comptes, bloquer le C2) ; l'éradication retire la cause (logiciel malveillant, persistance, vulnérabilité exploitée). Puis récupérez, et surveillez de près toute réinfection.",
+              "Pendant un incident majeur, communiquez hors bande : l'attaquant lit peut-être les e-mails et les discussions habituels. Utilisez un canal séparé convenu à l'avance. Un playbook est une procédure prédéfinie, étape par étape, pour un type d'incident, comme l'hameçonnage, un rançongiciel ou un compte compromis, pour que personne n'improvise sous pression.",
+              "La direction décide, avec un conseil juridique, s'il faut notifier les régulateurs et les clients, et quand, selon les lois et contrats applicables. Les délais varient : le RGPD exige 72 heures pour le régulateur, et les entreprises américaines cotées doivent divulguer les incidents importants à la SEC dans les quatre jours ouvrés suivant la détermination de leur importance.",
+              "Terminez par une revue des leçons apprises sans blâme, puis mettez à jour les playbooks et les détections."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Ordre de volatilité en pratique",
+            "code": "1. Registres CPU, cache          (disparus en nanosecondes - rarement capturés)\n2. Mémoire, connexions réseau    (winpmem / netstat -ano)\n3. Processus en cours            (arbre de processus EDR)\n4. Disque                        (image forensique via bloqueur d'écriture)\n5. Journaux distants             (SIEM, pare-feu)\n6. Sauvegardes et archives",
+            "explanation": "Collectez d'abord les preuves les plus volatiles. Débrancher avant de capturer la mémoire détruit le logiciel malveillant en cours d'exécution, les clés et l'état du réseau."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Image mémoire d'abord",
+            "RAM : processus, connexions, clés, logiciel malveillant sans fichier"
+          ],
+          [
+            "WinPmem / LiME / Volatility",
+            "Capturer la RAM Windows / Linux / analyser"
+          ],
+          [
+            "Image forensique",
+            "Bit à bit, espace supprimé inclus ; en calculer l'empreinte"
+          ],
+          [
+            "Bloqueur d'écriture",
+            "Aucune modification du support de preuve"
+          ],
+          [
+            "Conservation légale",
+            "Préserver les données ; passe outre la conservation"
+          ],
+          [
+            "Chronologie (Plaso)",
+            "Reconstruire les actions par date"
+          ],
+          [
+            "Prefetch / Amcache / ShimCache",
+            "Ce qui s'est exécuté sous Windows, et quand"
+          ],
+          [
+            "Confinement vs éradication",
+            "Arrêter la propagation vs retirer la cause"
+          ],
+          [
+            "Communication hors bande",
+            "L'attaquant peut lire e-mails et discussions"
+          ],
+          [
+            "Notification",
+            "Direction + juridique ; RGPD 72 h, SEC 4 jours ouvrés"
+          ],
+          [
+            "Leçons apprises",
+            "Sans blâme ; mettre à jour playbooks et détections"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-61 Rev. 2 : Guide de traitement des incidents de sécurité informatique",
+            "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+          },
+          {
+            "title": "NIST SP 800-86 : Guide d'intégration des techniques forensiques à la réponse aux incidents",
+            "url": "https://csrc.nist.gov/pubs/sp/800/86/final"
+          },
+          {
+            "title": "Volatility Foundation — analyse forensique de la mémoire",
+            "url": "https://www.volatilityfoundation.org/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Quand la prévention échoue, la qualité de la réponse décide de l'ampleur des dégâts. Une bonne réponse aux incidents arrête la propagation, préserve les preuves nécessaires pour comprendre ce qui s'est passé et communique sans mettre la puce à l'oreille de l'attaquant.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Préserver les preuves",
+            "caption": "Prenez une image mémoire avant d'éteindre un système : la RAM contient les processus en cours, les connexions réseau, les clés de chiffrement et les logiciels malveillants sans fichier qui disparaissent à l'extinction. Capturez-la avec des outils comme WinPmem (Windows) ou LiME (Linux) et analysez-la avec Volatility.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Image mémoire d'abord",
+                "WinPmem / LiME / Volatility",
+                "Image forensique"
+              ],
+              "items": [
+                {
+                  "term": "Image mémoire d'abord",
+                  "def": "RAM : processus, connexions, clés, logiciel malveillant sans fichier"
+                },
+                {
+                  "term": "WinPmem / LiME / Volatility",
+                  "def": "Capturer la RAM Windows / Linux / analyser"
+                },
+                {
+                  "term": "Image forensique",
+                  "def": "Bit à bit, espace supprimé inclus ; en calculer l'empreinte"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Analyse",
+            "caption": "L'analyse chronologique ordonne les artefacts par date pour reconstruire ce que l'attaquant a fait ; des outils comme Plaso construisent des « super-chronologies » à partir de dizaines de sources à la fois.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Chronologie (Plaso)",
+                "Prefetch / Amcache / ShimCache"
+              ],
+              "items": [
+                {
+                  "term": "Chronologie (Plaso)",
+                  "def": "Reconstruire les actions par date"
+                },
+                {
+                  "term": "Prefetch / Amcache / ShimCache",
+                  "def": "Ce qui s'est exécuté sous Windows, et quand"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Mener la réponse",
+            "caption": "Le confinement arrête la propagation (isoler les hôtes, désactiver les comptes, bloquer le C2) ; l'éradication retire la cause (logiciel malveillant, persistance, vulnérabilité exploitée). Puis récupérez, et surveillez de près toute réinfection.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Confinement vs éradication",
+                "Communication hors bande",
+                "Leçons apprises"
+              ],
+              "items": [
+                {
+                  "term": "Confinement vs éradication",
+                  "def": "Arrêter la propagation vs retirer la cause"
+                },
+                {
+                  "term": "Communication hors bande",
+                  "def": "L'attaquant peut lire e-mails et discussions"
+                },
+                {
+                  "term": "Leçons apprises",
+                  "def": "Sans blâme ; mettre à jour playbooks et détections"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cy-ad-cloud-attacks": {
+        "overview": [
+          "Active Directory et les fournisseurs d'identité cloud sont les endroits où un seul compte compromis peut devenir le contrôle de tout. Les attaquants ont rarement besoin d'exploits exotiques : ils suivent les chemins de permissions et volent des jetons.",
+          "Cette leçon couvre les chemins d'attaque BloodHound, les Golden Tickets et DCSync, LAPS et le modèle d'administration en niveaux, la fatigue MFA et l'hameçonnage adversary-in-the-middle, et les attaques d'identité cloud, des clés divulguées au vol de jeton."
+        ],
+        "learn": [
+          {
+            "heading": "Chemins d'attaque Active Directory",
+            "body": [
+              "BloodHound cartographie les relations Active Directory (appartenances aux groupes, sessions, ACL) pour montrer les chemins d'attaque de n'importe quel compte vers les comptes privilégiés. Les défenseurs l'utilisent aussi, pour trouver et supprimer d'abord les chemins les plus risqués.",
+              "Un Golden Ticket est un ticket d'octroi de tickets Kerberos forgé avec l'empreinte du compte KRBTGT, qui donne un accès à tout le domaine. Remédiez en réinitialisant le mot de passe KRBTGT deux fois, car le mot de passe précédent reste valide. DCSync usurpe un contrôleur de domaine pour demander des empreintes de mots de passe via la réplication ; il faut des droits de réplication, surveillez donc l'Event ID 4662 pour les GUID de réplication provenant de comptes non-DC."
+            ]
+          },
+          {
+            "heading": "Durcir AD",
+            "body": [
+              "Des mots de passe d'administrateur local partagés permettent à une machine compromise de toutes les déverrouiller. Windows LAPS donne à chaque appareil un mot de passe d'administrateur local unique et rotatif.",
+              "Le modèle d'administration en niveaux sépare les comptes d'administration des contrôleurs de domaine, des serveurs et des postes de travail, de sorte que des identifiants volés sur un ordinateur portable ne peuvent jamais exposer un administrateur de domaine."
+            ]
+          },
+          {
+            "heading": "Déjouer le MFA",
+            "body": [
+              "La fatigue MFA (push bombing) inonde de demandes push jusqu'à ce qu'un utilisateur fatigué en approuve une ; la correspondance de nombre et le MFA résistant à l'hameçonnage l'arrêtent. Les kits d'hameçonnage adversary-in-the-middle comme Evilginx servent de proxy à la vraie page de connexion et volent le cookie de session après que l'utilisateur a terminé le MFA. FIDO2 et les clés d'accès (passkeys) y résistent parce que l'identifiant est lié au domaine authentique."
+            ]
+          },
+          {
+            "heading": "Attaques d'identité cloud",
+            "body": [
+              "L'accès initial cloud courant vient de clés d'accès divulguées (souvent dans des dépôts de code) et d'un stockage public mal configuré : analysez les dépôts à la recherche de secrets et bloquez les buckets publics par défaut. Un octroi de consentement OAuth illicite trompe un utilisateur pour lui faire approuver l'accès d'une application malveillante à ses données ; restreignez le consentement utilisateur et relisez régulièrement les permissions des applications.",
+              "Le plan de contrôle cloud (la couche IAM et API) est critique, car qui le contrôle contrôle chaque ressource. Protégez les comptes root et administrateur global par un MFA fort, des alertes et des procédures break-glass. Le vol de jeton dérobe des jetons de session ou d'actualisation pour agir en tant qu'utilisateur sans le mot de passe ni le MFA ; des durées de vie de jeton courtes, la liaison de jeton et l'accès conditionnel le limitent."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Repérer le Kerberoasting",
+            "code": "Événement 4769 (ticket de service Kerberos demandé)\n  Compte :        jdoe\n  Service :       MSSQLSvc/sql01.corp.local:1433\n  Chiffr. ticket : 0x17 (RC4-HMAC)\n  ...répété pour 46 comptes de service différents en 2 minutes",
+            "explanation": "Un utilisateur qui demande des tickets RC4 pour des dizaines de SPN est un motif classique de Kerberoasting : les tickets sont cassés hors ligne. Défendez-vous avec de longs mots de passe gMSA et un chiffrement AES uniquement."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "BloodHound",
+            "Graphe des chemins d'attaque AD (attaque et défense)"
+          ],
+          [
+            "Golden Ticket",
+            "TGT forgé depuis l'empreinte KRBTGT ; réinitialiser KRBTGT deux fois"
+          ],
+          [
+            "DCSync",
+            "Réplication pour voler les empreintes ; surveiller 4662"
+          ],
+          [
+            "Windows LAPS",
+            "Mots de passe d'administrateur local uniques et rotatifs"
+          ],
+          [
+            "Administration en niveaux",
+            "Administrateurs DC / serveur / poste séparés"
+          ],
+          [
+            "Fatigue MFA",
+            "Push bombing ; correspondance de nombre"
+          ],
+          [
+            "AiTM (Evilginx)",
+            "Vole le cookie de session ; FIDO2 résiste"
+          ],
+          [
+            "Clés divulguées / buckets publics",
+            "Premier accès initial cloud"
+          ],
+          [
+            "Octroi de consentement illicite",
+            "Application OAuth malveillante ; restreindre le consentement"
+          ],
+          [
+            "Plan de contrôle",
+            "La couche IAM/API contrôle tout"
+          ],
+          [
+            "Vol de jeton",
+            "Durées courtes, liaison, accès conditionnel"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "Documentation BloodHound",
+            "url": "https://bloodhound.readthedocs.io/"
+          },
+          {
+            "title": "HackTricks — Méthodologie Active Directory",
+            "url": "https://book.hacktricks.xyz/windows-hardening/active-directory-methodology"
+          },
+          {
+            "title": "Vue d'ensemble de l'accès conditionnel Microsoft Entra",
+            "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Active Directory et les fournisseurs d'identité cloud sont les endroits où un seul compte compromis peut devenir le contrôle de tout. Les attaquants ont rarement besoin d'exploits exotiques : ils suivent les chemins de permissions et volent des jetons.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Chemins d'attaque Active Directory",
+            "caption": "BloodHound cartographie les relations Active Directory (appartenances aux groupes, sessions, ACL) pour montrer les chemins d'attaque de n'importe quel compte vers les comptes privilégiés. Les défenseurs l'utilisent aussi, pour trouver et supprimer d'abord les chemins les plus risqués.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "BloodHound",
+                "Golden Ticket",
+                "DCSync"
+              ],
+              "items": [
+                {
+                  "term": "BloodHound",
+                  "def": "Graphe des chemins d'attaque AD (attaque et défense)"
+                },
+                {
+                  "term": "Golden Ticket",
+                  "def": "TGT forgé depuis l'empreinte KRBTGT ; réinitialiser KRBTGT deux fois"
+                },
+                {
+                  "term": "DCSync",
+                  "def": "Réplication pour voler les empreintes ; surveiller 4662"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Durcir AD",
+            "caption": "Des mots de passe d'administrateur local partagés permettent à une machine compromise de toutes les déverrouiller. Windows LAPS donne à chaque appareil un mot de passe d'administrateur local unique et rotatif.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Windows LAPS",
+                "Administration en niveaux"
+              ],
+              "items": [
+                {
+                  "term": "Windows LAPS",
+                  "def": "Mots de passe d'administrateur local uniques et rotatifs"
+                },
+                {
+                  "term": "Administration en niveaux",
+                  "def": "Administrateurs DC / serveur / poste séparés"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Déjouer le MFA",
+            "caption": "La fatigue MFA (push bombing) inonde de demandes push jusqu'à ce qu'un utilisateur fatigué en approuve une ; la correspondance de nombre et le MFA résistant à l'hameçonnage l'arrêtent. Les kits d'hameçonnage adversary-in-the-middle comme Evilginx servent de proxy à la vraie page de connexion et volent le cookie de session après que l'utilisateur a terminé le MFA. FIDO2 et les clés d'accès (passkeys) y résistent parce que l'identifiant est lié au domaine authentique.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Fatigue MFA",
+                "AiTM (Evilginx)"
+              ],
+              "items": [
+                {
+                  "term": "Fatigue MFA",
+                  "def": "Push bombing ; correspondance de nombre"
+                },
+                {
+                  "term": "AiTM (Evilginx)",
+                  "def": "Vole le cookie de session ; FIDO2 résiste"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Attaques d'identité cloud",
+            "caption": "L'accès initial cloud courant vient de clés d'accès divulguées (souvent dans des dépôts de code) et d'un stockage public mal configuré : analysez les dépôts à la recherche de secrets et bloquez les buckets publics par défaut. Un octroi de consentement OAuth illicite trompe un utilisateur pour lui faire approuver l'accès d'une application malveillante à ses données ; restreignez le consentement utilisateur et relisez régulièrement les permissions des applications.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Clés divulguées / buckets publics",
+                "Octroi de consentement illicite",
+                "Plan de contrôle"
+              ],
+              "items": [
+                {
+                  "term": "Clés divulguées / buckets publics",
+                  "def": "Premier accès initial cloud"
+                },
+                {
+                  "term": "Octroi de consentement illicite",
+                  "def": "Application OAuth malveillante ; restreindre le consentement"
+                },
+                {
+                  "term": "Plan de contrôle",
+                  "def": "La couche IAM/API contrôle tout"
+                }
+              ]
+            }
+          }
+        ]
       }
     },
     "es": {
@@ -119296,6 +120934,1644 @@
             "diagram": {
               "template": "text",
               "labels": []
+            }
+          }
+        ]
+      },
+      "cy-linux": {
+        "overview": [
+          "La mayoría de los servidores, las herramientas de seguridad y la infraestructura de los atacantes funcionan con Linux. Los analistas leen sus registros (logs), los evaluadores viven en su shell, y ambos necesitan detectar de un vistazo un permiso peligroso o un proceso sospechoso.",
+          "Esta lección cubre la navegación y la búsqueda, los permisos y `chmod`, dónde viven las cuentas y los hash de contraseñas, los registros de autenticación, `sudo` y SUID, los procesos y los sockets, las tuberías (pipelines) y base64."
+        ],
+        "learn": [
+          {
+            "heading": "Moverse y encontrar cosas",
+            "body": [
+              "`pwd` imprime el directorio actual, `cd` lo cambia y `ls` lo lista. `ls -la` incluye los archivos ocultos, cuyos nombres empiezan con un punto (como `.bashrc` o `.ssh`), que es justo donde suelen esconderse la persistencia y los secretos.",
+              "`grep` busca un patrón en el texto: `grep -i \"failed\" /var/log/auth.log` encuentra los inicios de sesión fallidos, sin distinguir mayúsculas de minúsculas. La tubería `|` envía la salida de un comando a la entrada del siguiente, de modo que herramientas pequeñas se combinan en comandos de una línea muy potentes."
+            ]
+          },
+          {
+            "heading": "Permisos, cuentas y privilegios",
+            "body": [
+              "Los permisos son lectura (4), escritura (2) y ejecución (1), definidos para el propietario, el grupo y todos los demás. `chmod 600 key.pem` da al propietario lectura y escritura y a nadie más ningún acceso; SSH se niega a usar una clave privada que otros puedan leer.",
+              "`/etc/passwd` lista las cuentas, pero ya no contiene los hash de contraseñas. Los hash viven en `/etc/shadow`, legible solo por root.",
+              "`sudo` ejecuta un comando como otro usuario, root por defecto. Las reglas de sudo demasiado amplias (por ejemplo, permitir un editor o un intérprete como root) son una vía de escalación de privilegios, así que audita sudoers. Un binario SUID se ejecuta con los privilegios de su propietario y no con los de quien lo llama; los binarios SUID de root son un objetivo clásico de escalación, catalogados en GTFOBins."
+            ]
+          },
+          {
+            "heading": "Registros, procesos y estado de la red",
+            "body": [
+              "En Debian y Ubuntu, los eventos de autenticación de SSH y sudo van a `/var/log/auth.log`; los sistemas de la familia RHEL usan `/var/log/secure`, y los equipos con systemd exponen todo a través de `journalctl`.",
+              "`ps aux` (o `top` y `htop`) muestra los procesos en ejecución. Busca procesos padre extraños, nombres que imitan procesos del sistema o un uso de CPU alto sin explicación. `ss -tulpn` lista los sockets TCP y UDP en escucha junto con el proceso propietario.",
+              "Base64 es una codificación, no cifrado: `base64 -d` lo revierte al instante. Los atacantes lo usan para colar cargas útiles (payloads) a través de filtros ingenuos, así que decodifica todo lo sospechoso que encuentres en registros o scripts."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Principales orígenes de inicios de sesión SSH fallidos",
+            "code": "grep \"Failed password\" /var/log/auth.log \\\n  | grep -oE \"from [0-9.]+\" | cut -d\" \" -f2 \\\n  | sort | uniq -c | sort -nr | head",
+            "explanation": "Extrae la IP de origen de cada fallo, cuenta los duplicados y lista primero los orígenes más ruidosos."
+          },
+          {
+            "title": "Comprobaciones rápidas de escalación de privilegios",
+            "code": "sudo -l                                   # ¿qué puede ejecutar este usuario como root?\nfind / -perm -4000 -type f 2>/dev/null    # binarios SUID\nls -la ~/.ssh                             # claves y authorized_keys\nss -tulpn                                 # puertos en escucha inesperados",
+            "explanation": "Los defensores ejecutan esto para encontrar debilidades antes que los atacantes; compara la lista SUID con GTFOBins."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "pwd / cd / ls -la",
+            "Dónde estoy / moverme / listar, incluidos los ocultos"
+          ],
+          [
+            "grep -i",
+            "Buscar texto, sin distinguir mayúsculas"
+          ],
+          [
+            "|",
+            "Enviar la salida al siguiente comando"
+          ],
+          [
+            "chmod 600",
+            "Solo lectura/escritura del propietario (r4 w2 x1)"
+          ],
+          [
+            "/etc/shadow",
+            "Hash de contraseñas (solo root)"
+          ],
+          [
+            "/var/log/auth.log",
+            "Autenticación SSH/sudo (RHEL: /var/log/secure)"
+          ],
+          [
+            "sudo",
+            "Ejecutar como otro usuario; auditar sudoers"
+          ],
+          [
+            "SUID",
+            "Se ejecuta como el propietario del archivo; ver GTFOBins"
+          ],
+          [
+            "ps aux / ss -tulpn",
+            "Procesos / sockets en escucha"
+          ],
+          [
+            "base64 -d",
+            "Decodificar: codificación, no cifrado"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "Manual de Linux: chmod(1)",
+            "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+          },
+          {
+            "title": "Manual de Linux: journalctl(1)",
+            "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+          },
+          {
+            "title": "Introduction to Linux — The Linux Documentation Project",
+            "url": "https://tldp.org/LDP/intro-linux/html/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "La mayoría de los servidores, las herramientas de seguridad y la infraestructura de los atacantes funcionan con Linux. Los analistas leen sus registros (logs), los evaluadores viven en su shell, y ambos necesitan detectar de un vistazo un permiso peligroso o un proceso sospechoso.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Moverse y encontrar cosas",
+            "caption": "`pwd` imprime el directorio actual, `cd` lo cambia y `ls` lo lista. `ls -la` incluye los archivos ocultos, cuyos nombres empiezan con un punto (como `.bashrc` o `.ssh`), que es justo donde suelen esconderse la persistencia y los secretos.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "pwd / cd / ls -la",
+                "grep -i"
+              ],
+              "items": [
+                {
+                  "term": "pwd / cd / ls -la",
+                  "def": "Dónde estoy / moverme / listar, incluidos los ocultos"
+                },
+                {
+                  "term": "grep -i",
+                  "def": "Buscar texto, sin distinguir mayúsculas"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Permisos, cuentas y privilegios",
+            "caption": "Los permisos son lectura (4), escritura (2) y ejecución (1), definidos para el propietario, el grupo y todos los demás. `chmod 600 key.pem` da al propietario lectura y escritura y a nadie más ningún acceso; SSH se niega a usar una clave privada que otros puedan leer.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "chmod 600",
+                "sudo",
+                "SUID"
+              ],
+              "items": [
+                {
+                  "term": "chmod 600",
+                  "def": "Solo lectura/escritura del propietario (r4 w2 x1)"
+                },
+                {
+                  "term": "sudo",
+                  "def": "Ejecutar como otro usuario; auditar sudoers"
+                },
+                {
+                  "term": "SUID",
+                  "def": "Se ejecuta como el propietario del archivo; ver GTFOBins"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Registros, procesos y estado de la red",
+            "caption": "En Debian y Ubuntu, los eventos de autenticación de SSH y sudo van a `/var/log/auth.log`; los sistemas de la familia RHEL usan `/var/log/secure`, y los equipos con systemd exponen todo a través de `journalctl`.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "ps aux / ss -tulpn",
+                "base64 -d"
+              ],
+              "items": [
+                {
+                  "term": "ps aux / ss -tulpn",
+                  "def": "Procesos / sockets en escucha"
+                },
+                {
+                  "term": "base64 -d",
+                  "def": "Decodificar: codificación, no cifrado"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cy-frameworks": {
+        "overview": [
+          "Los marcos de referencia (frameworks) dan a los defensores un mapa compartido de cómo se desarrollan los ataques y de qué debe cubrir un programa de seguridad. Permiten a un SOC decir «no tenemos cobertura para el movimiento lateral» en lugar de «nos sentimos expuestos».",
+          "Esta lección cubre las tácticas y técnicas de MITRE ATT&CK, la Cyber Kill Chain, NIST CSF 2.0, el Modelo Diamante (Diamond Model), la Pirámide del Dolor (Pyramid of Pain), STIX/TAXII, el equipo púrpura (purple teaming) y OSINT."
+        ],
+        "learn": [
+          {
+            "heading": "MITRE ATT&CK",
+            "body": [
+              "ATT&CK es una base de conocimiento del comportamiento real de los adversarios. Las tácticas son el porqué, el objetivo del atacante en cada etapa; las técnicas son el cómo. El acceso inicial (Initial Access) es conseguir un primer punto de apoyo (phishing, explotar una aplicación expuesta a Internet, cuentas válidas). La persistencia (Persistence) es quedarse después de un reinicio (tareas programadas, claves run, cuentas nuevas). El movimiento lateral (Lateral Movement) es pasar a otros equipos (RDP, recursos compartidos administrativos SMB, pass-the-hash).",
+              "Cada técnica tiene un ID como T1053 (Scheduled Task/Job), lo que permite que herramientas, detecciones e informes se refieran exactamente al mismo comportamiento."
+            ]
+          },
+          {
+            "heading": "Kill Chain, CSF y el Modelo Diamante",
+            "body": [
+              "La Cyber Kill Chain de Lockheed Martin tiene siete fases. Romper cualquier eslabón detiene el ataque.",
+              {
+                "stack": {
+                  "title": "La Cyber Kill Chain",
+                  "items": [
+                    {
+                      "badge": "1",
+                      "name": "Reconocimiento",
+                      "does": "Investigar el objetivo: personas, sistemas, servicios expuestos."
+                    },
+                    {
+                      "badge": "2",
+                      "name": "Armamentización",
+                      "does": "Combinar un exploit con una carga útil, como un documento malicioso."
+                    },
+                    {
+                      "badge": "3",
+                      "name": "Entrega",
+                      "does": "Enviar el arma: correo de phishing, enlace malicioso, USB abandonado."
+                    },
+                    {
+                      "badge": "4",
+                      "name": "Explotación",
+                      "does": "Activar la vulnerabilidad para ejecutar código en el objetivo."
+                    },
+                    {
+                      "badge": "5",
+                      "name": "Instalación",
+                      "does": "Instalar malware o una puerta trasera para la persistencia."
+                    },
+                    {
+                      "badge": "6",
+                      "name": "Comando y control",
+                      "does": "Abrir un canal para que el atacante dirija el equipo comprometido."
+                    },
+                    {
+                      "badge": "7",
+                      "name": "Acciones sobre los objetivos",
+                      "does": "Hacer lo que vinieron a hacer: robar, cifrar o destruir datos."
+                    }
+                  ]
+                }
+              },
+              "NIST CSF 2.0 (2024) organiza todo un programa de seguridad en seis funciones.",
+              {
+                "stack": {
+                  "title": "Funciones de NIST CSF 2.0",
+                  "items": [
+                    {
+                      "badge": "GV",
+                      "name": "Gobernar (Govern)",
+                      "tag": "Nuevo en 2.0",
+                      "does": "Contexto organizacional, estrategia de riesgos, políticas y supervisión de la cadena de suministro; se sitúa sobre las otras cinco."
+                    },
+                    {
+                      "badge": "ID",
+                      "name": "Identificar (Identify)",
+                      "does": "Comprender los activos, los riesgos y el contexto del negocio."
+                    },
+                    {
+                      "badge": "PR",
+                      "name": "Proteger (Protect)",
+                      "does": "Salvaguardas que limitan o contienen un incidente."
+                    },
+                    {
+                      "badge": "DE",
+                      "name": "Detectar (Detect)",
+                      "does": "Encontrar rápidamente los eventos de ciberseguridad."
+                    },
+                    {
+                      "badge": "RS",
+                      "name": "Responder (Respond)",
+                      "does": "Actuar ante un incidente detectado."
+                    },
+                    {
+                      "badge": "RC",
+                      "name": "Recuperar (Recover)",
+                      "does": "Restaurar capacidades y servicios."
+                    }
+                  ]
+                }
+              },
+              "El Modelo Diamante vincula cuatro características de cada intrusión (adversario, capacidad, infraestructura y víctima), lo que ayuda a los analistas a pivotar desde un elemento conocido para descubrir los demás."
+            ]
+          },
+          {
+            "heading": "Pirámide del Dolor y compartir inteligencia",
+            "body": [
+              "La Pirámide del Dolor clasifica los tipos de indicadores según cuánto les duele a los atacantes cuando los bloqueas. Apunta las detecciones lo más alto que puedas.",
+              {
+                "stack": {
+                  "title": "La Pirámide del Dolor, de arriba abajo",
+                  "items": [
+                    {
+                      "badge": "6",
+                      "name": "TTP",
+                      "tag": "Difícil",
+                      "does": "Tácticas, técnicas y procedimientos. Cambiar el comportamiento es caro, así que esto es lo que más duele."
+                    },
+                    {
+                      "badge": "5",
+                      "name": "Herramientas",
+                      "tag": "Desafiante",
+                      "does": "Obliga al atacante a encontrar o crear herramientas nuevas."
+                    },
+                    {
+                      "badge": "4",
+                      "name": "Artefactos de equipo y de red",
+                      "tag": "Molesto",
+                      "does": "Claves de registro, rutas de archivos, agentes de usuario, patrones de URI."
+                    },
+                    {
+                      "badge": "3",
+                      "name": "Nombres de dominio",
+                      "tag": "Simple",
+                      "does": "Baratos de registrar, pero requieren algo de esfuerzo para reemplazarlos."
+                    },
+                    {
+                      "badge": "2",
+                      "name": "Direcciones IP",
+                      "tag": "Fácil",
+                      "does": "Trivial rotarlas a través de proxies y equipos en la nube."
+                    },
+                    {
+                      "badge": "1",
+                      "name": "Valores hash",
+                      "tag": "Trivial",
+                      "does": "Cambia un byte y el hash cambia."
+                    }
+                  ]
+                }
+              },
+              "STIX es un formato estándar para describir inteligencia de amenazas, y TAXII es el transporte para intercambiarla, de modo que las herramientas pueden compartir IoC automáticamente."
+            ]
+          },
+          {
+            "heading": "Equipos púrpura y OSINT",
+            "body": [
+              "Un equipo púrpura es el equipo rojo y el azul trabajando juntos: atacar, observar si la detección se activó, ajustar, repetir. Mejora la detección mucho más rápido que un informe entregado semanas después.",
+              "OSINT es inteligencia de fuentes disponibles públicamente: motores de búsqueda, redes sociales, registros DNS y registros de transparencia de certificados. Los atacantes la usan para el reconocimiento, así que los defensores deberían saber qué revela sobre ellos."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Mapear un control entre marcos de referencia",
+            "code": "Necesidad: autenticación multifactor para el acceso remoto\n\nNIST CSF 2.0     PR.AA  (Gestión de identidades, autenticación y control de acceso)\nISO/IEC 27001    Anexo A 5.17 Información de autenticación, 8.5 Autenticación segura\nCIS Controls v8  6.4 Exigir MFA para el acceso remoto a la red\nPCI DSS v4.0     8.4.3 MFA para el acceso remoto a la red",
+            "explanation": "Un control bien documentado puede satisfacer varios marcos de referencia a la vez. Un mapeo como este evita que los equipos construyan el mismo control cuatro veces para cuatro auditorías."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Táctica vs. técnica en ATT&CK",
+            "Objetivo (porqué) vs. método (cómo)"
+          ],
+          [
+            "Acceso inicial",
+            "Primer punto de apoyo: phishing, aplicaciones públicas, cuentas válidas"
+          ],
+          [
+            "Persistencia",
+            "Sobrevivir al reinicio: tareas, claves run, cuentas"
+          ],
+          [
+            "Movimiento lateral",
+            "Otros equipos: RDP, SMB, pass-the-hash"
+          ],
+          [
+            "Kill Chain",
+            "Reconocer → Armar → Entregar → Explotar → Instalar → C2 → Acciones"
+          ],
+          [
+            "NIST CSF 2.0",
+            "Gobernar, Identificar, Proteger, Detectar, Responder, Recuperar"
+          ],
+          [
+            "Modelo Diamante",
+            "Adversario, capacidad, infraestructura, víctima"
+          ],
+          [
+            "Pirámide del Dolor",
+            "Hash/IP fáciles para los atacantes; TTP lo más difícil"
+          ],
+          [
+            "STIX / TAXII",
+            "Formato de inteligencia / transporte"
+          ],
+          [
+            "Equipo púrpura",
+            "Rojo + azul ajustando juntos"
+          ],
+          [
+            "OSINT",
+            "Inteligencia de fuentes públicas"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "MITRE ATT&CK",
+            "url": "https://attack.mitre.org/"
+          },
+          {
+            "title": "Marco de Ciberseguridad del NIST (NIST Cybersecurity Framework)",
+            "url": "https://www.nist.gov/cyberframework"
+          },
+          {
+            "title": "Cyber Kill Chain — Lockheed Martin",
+            "url": "https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Los marcos de referencia (frameworks) dan a los defensores un mapa compartido de cómo se desarrollan los ataques y de qué debe cubrir un programa de seguridad. Permiten a un SOC decir «no tenemos cobertura para el movimiento lateral» en lugar de «nos sentimos expuestos».",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "MITRE ATT&CK",
+            "caption": "ATT&CK es una base de conocimiento del comportamiento real de los adversarios. Las tácticas son el porqué, el objetivo del atacante en cada etapa; las técnicas son el cómo. El acceso inicial (Initial Access) es conseguir un primer punto de apoyo (phishing, explotar una aplicación expuesta a Internet, cuentas válidas). La persistencia (Persistence) es quedarse después de un reinicio (tareas programadas, claves run, cuentas nuevas). El movimiento lateral (Lateral Movement) es pasar a otros equipos (RDP, recursos compartidos administrativos SMB, pass-the-hash).",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Táctica vs. técnica en ATT&CK",
+                "Acceso inicial",
+                "Persistencia"
+              ],
+              "items": [
+                {
+                  "term": "Táctica vs. técnica en ATT&CK",
+                  "def": "Objetivo (porqué) vs. método (cómo)"
+                },
+                {
+                  "term": "Acceso inicial",
+                  "def": "Primer punto de apoyo: phishing, aplicaciones públicas, cuentas válidas"
+                },
+                {
+                  "term": "Persistencia",
+                  "def": "Sobrevivir al reinicio: tareas, claves run, cuentas"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Kill Chain, CSF y el Modelo Diamante",
+            "caption": "La Cyber Kill Chain de Lockheed Martin tiene siete fases. Romper cualquier eslabón detiene el ataque.",
+            "diagram": {
+              "template": "layers",
+              "labels": [
+                "Reconocimiento",
+                "Armamentización",
+                "Entrega",
+                "Explotación",
+                "Instalación",
+                "Comando y control",
+                "Acciones sobre los objetivos"
+              ]
+            }
+          },
+          {
+            "title": "Pirámide del Dolor y compartir inteligencia",
+            "caption": "La Pirámide del Dolor clasifica los tipos de indicadores según cuánto les duele a los atacantes cuando los bloqueas. Apunta las detecciones lo más alto que puedas.",
+            "diagram": {
+              "template": "layers",
+              "labels": [
+                "TTP",
+                "Herramientas",
+                "Artefactos de equipo y de red",
+                "Nombres de dominio",
+                "Direcciones IP",
+                "Valores hash"
+              ]
+            }
+          },
+          {
+            "title": "Equipos púrpura y OSINT",
+            "caption": "Un equipo púrpura es el equipo rojo y el azul trabajando juntos: atacar, observar si la detección se activó, ajustar, repetir. Mejora la detección mucho más rápido que un informe entregado semanas después.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Equipo púrpura",
+                "OSINT"
+              ],
+              "items": [
+                {
+                  "term": "Equipo púrpura",
+                  "def": "Rojo + azul ajustando juntos"
+                },
+                {
+                  "term": "OSINT",
+                  "def": "Inteligencia de fuentes públicas"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cy-soc": {
+        "overview": [
+          "Un centro de operaciones de seguridad (SOC) convierte una avalancha de alertas en unas pocas decisiones seguras. Los analistas que conocen los eventos de registro clave, saben leer un encabezado de correo y entienden qué prueba y qué no prueba una búsqueda de hash son los que escalan lo correcto.",
+          "Esta lección cubre los niveles del SOC, los eventos de seguridad de Windows que todo analista memoriza, Sysmon, la autenticación de correo, los entornos aislados (sandboxes) y las búsquedas de hash, la calidad de las alertas y la fatiga por alertas."
+        ],
+        "learn": [
+          {
+            "heading": "Cómo se organiza un SOC",
+            "body": [
+              "El Nivel 1 clasifica las alertas: validarlas, enriquecerlas con contexto y escalar las reales. El Nivel 2 investiga en profundidad; el Nivel 3 caza amenazas y maneja incidentes mayores. Unos criterios de escalación claros mantienen al Nivel 1 rápido y consistente.",
+              "Un verdadero positivo es una alerta que se activó ante actividad genuinamente maliciosa; un falso positivo se activó ante actividad benigna. Seguir ambas tasas mide la calidad de la detección. La fatiga por alertas, analistas abrumados por el ruido que pasan por alto ataques reales, es el mayor enemigo del SOC. Ajusta las detecciones, suprime la actividad conocida como buena y automatiza el enriquecimiento."
+            ]
+          },
+          {
+            "heading": "Eventos de Windows que debes saber por número",
+            "body": [
+              "4624 es un inicio de sesión exitoso y 4625 uno fallido; el tipo de inicio de sesión te dice cómo (el tipo 10 es RemoteInteractive, es decir, RDP). 4672 significa que se asignaron privilegios especiales a un nuevo inicio de sesión, lo que indica un administrador. 4720 significa que se creó una cuenta de usuario, y una inesperada es un indicador de persistencia. 1102 significa que se borró el registro de auditoría de seguridad, un fuerte indicador de antiforense.",
+              "Sysmon es una herramienta gratuita de Microsoft que registra mucho más detalle que los valores predeterminados. Su ID de evento 1 registra la creación de procesos con la línea de comandos completa, lo que es invaluable para atrapar PowerShell malicioso y actividad de vivir de la tierra (living-off-the-land)."
+            ]
+          },
+          {
+            "heading": "Análisis de phishing",
+            "body": [
+              "Cada servidor de correo que maneja un mensaje añade un encabezado `Received`, así que leerlos de abajo hacia arriba traza la ruta que el mensaje realmente tomó.",
+              "SPF lista qué servidores pueden enviar por un dominio, DKIM firma el mensaje para que la manipulación sea detectable, y DMARC comprueba que esos resultados se alineen con la dirección From visible y dice a los receptores qué hacer ante un fallo (none, quarantine, reject).",
+              "Un entorno aislado (sandbox) es un entorno separado donde ejecutas un archivo sospechoso y observas su comportamiento: archivos soltados, claves de registro cambiadas, llamadas de red realizadas. Una búsqueda de hash en un servicio como VirusTotal te dice si ese archivo exacto es conocido como malicioso, pero cambiar un solo byte cambia el hash, así que «sin resultados» prueba muy poco."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Nota de alerta de Nivel 1",
+            "code": "Alerta:    Viaje imposible - j.smith (Lisboa 08:02, Singapur 08:40)\nRevisado:  IP de Singapur = nodo de salida de VPN comercial; sin aviso MFA registrado\n           La computadora portátil de j.smith muestra el Wi-Fi de la oficina de Lisboa a las 08:40\nVeredicto: Probable robo de token (reutilización de sesión sin MFA)\nAcción:    Sesiones revocadas, contraseña restablecida, escalado a Nivel 2 (P2)\nTicket:    INC-48213",
+            "explanation": "Una buena nota registra qué se revisó, el veredicto y la acción, para que el siguiente analista pueda continuar sin rehacer el trabajo."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Nivel 1 / 2 / 3",
+            "Clasificar / investigar / cazar e incidentes mayores"
+          ],
+          [
+            "4624 / 4625",
+            "Inicio de sesión exitoso / fallido (tipo 10 = RDP)"
+          ],
+          [
+            "4672",
+            "Privilegios especiales asignados"
+          ],
+          [
+            "4720",
+            "Cuenta de usuario creada"
+          ],
+          [
+            "1102",
+            "Registro de seguridad borrado"
+          ],
+          [
+            "Sysmon ID 1",
+            "Creación de procesos con línea de comandos"
+          ],
+          [
+            "Encabezados Received",
+            "Leer de abajo hacia arriba"
+          ],
+          [
+            "SPF / DKIM / DMARC",
+            "Remitentes permitidos / firma / alineación + política"
+          ],
+          [
+            "Sandbox",
+            "Ejecutar de forma segura, observar el comportamiento"
+          ],
+          [
+            "Búsqueda de hash",
+            "Archivo exacto conocido como malo; la ausencia prueba poco"
+          ],
+          [
+            "Fatiga por alertas",
+            "Ajustar, suprimir lo conocido como bueno, automatizar"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-61 Rev. 2: Computer Security Incident Handling Guide",
+            "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+          },
+          {
+            "title": "ID de eventos de seguridad de Windows que debes monitorear — Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor"
+          },
+          {
+            "title": "SANS Internet Storm Center",
+            "url": "https://isc.sans.edu/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Un centro de operaciones de seguridad (SOC) convierte una avalancha de alertas en unas pocas decisiones seguras. Los analistas que conocen los eventos de registro clave, saben leer un encabezado de correo y entienden qué prueba y qué no prueba una búsqueda de hash son los que escalan lo correcto.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Cómo se organiza un SOC",
+            "caption": "El Nivel 1 clasifica las alertas: validarlas, enriquecerlas con contexto y escalar las reales. El Nivel 2 investiga en profundidad; el Nivel 3 caza amenazas y maneja incidentes mayores. Unos criterios de escalación claros mantienen al Nivel 1 rápido y consistente.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Nivel 1 / 2 / 3",
+                "Fatiga por alertas"
+              ],
+              "items": [
+                {
+                  "term": "Nivel 1 / 2 / 3",
+                  "def": "Clasificar / investigar / cazar e incidentes mayores"
+                },
+                {
+                  "term": "Fatiga por alertas",
+                  "def": "Ajustar, suprimir lo conocido como bueno, automatizar"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Eventos de Windows que debes saber por número",
+            "caption": "4624 es un inicio de sesión exitoso y 4625 uno fallido; el tipo de inicio de sesión te dice cómo (el tipo 10 es RemoteInteractive, es decir, RDP). 4672 significa que se asignaron privilegios especiales a un nuevo inicio de sesión, lo que indica un administrador. 4720 significa que se creó una cuenta de usuario, y una inesperada es un indicador de persistencia. 1102 significa que se borró el registro de auditoría de seguridad, un fuerte indicador de antiforense.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "4624 / 4625",
+                "4672",
+                "4720"
+              ],
+              "items": [
+                {
+                  "term": "4624 / 4625",
+                  "def": "Inicio de sesión exitoso / fallido (tipo 10 = RDP)"
+                },
+                {
+                  "term": "4672",
+                  "def": "Privilegios especiales asignados"
+                },
+                {
+                  "term": "4720",
+                  "def": "Cuenta de usuario creada"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Análisis de phishing",
+            "caption": "Cada servidor de correo que maneja un mensaje añade un encabezado `Received`, así que leerlos de abajo hacia arriba traza la ruta que el mensaje realmente tomó.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Encabezados Received",
+                "SPF / DKIM / DMARC",
+                "Sandbox"
+              ],
+              "items": [
+                {
+                  "term": "Encabezados Received",
+                  "def": "Leer de abajo hacia arriba"
+                },
+                {
+                  "term": "SPF / DKIM / DMARC",
+                  "def": "Remitentes permitidos / firma / alineación + política"
+                },
+                {
+                  "term": "Sandbox",
+                  "def": "Ejecutar de forma segura, observar el comportamiento"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cy-web": {
+        "overview": [
+          "Las aplicaciones web son la puerta principal de la mayoría de las organizaciones y la vía de entrada más común para los atacantes. El OWASP Top 10 es la referencia compartida de lo que sale mal, y la mayor parte se reduce a confiar en las entradas o a saltarse una comprobación de autorización.",
+          "Esta lección cubre el control de acceso roto e IDOR, SSRF, el recorrido de rutas (path traversal), XSS y los indicadores de cookies, las trampas de JWT, la inyección de comandos, la configuración incorrecta, la deserialización insegura, CSP y las herramientas usadas para probar todo eso."
+        ],
+        "learn": [
+          {
+            "heading": "Control de acceso e IDOR",
+            "body": [
+              "El control de acceso roto (Broken Access Control) es el número uno en el OWASP Top 10 (2021). El ejemplo clásico es IDOR (Insecure Direct Object Reference, referencia directa insegura a objetos): cambiar `/account?id=123` a `124` muestra la cuenta de otra persona porque el servidor nunca comprobó la propiedad. Aplica la autorización en el servidor en cada solicitud, para cada objeto."
+            ]
+          },
+          {
+            "heading": "Hacer que el servidor haga cosas: SSRF, recorrido de rutas, inyección de comandos",
+            "body": [
+              "SSRF (server-side request forgery, falsificación de solicitudes del lado del servidor) hace que el servidor envíe solicitudes a destinos internos o no previstos. En la nube, el premio es el servicio de metadatos de la instancia en `169.254.169.254`, que puede entregar credenciales de IAM. IMDSv2 en AWS requiere un token de sesión obtenido con una solicitud PUT, lo que bloquea la mayoría de los SSRF.",
+              "El recorrido de rutas usa secuencias `../` (a menudo codificadas en URL) para leer archivos fuera de la carpeta prevista. Canonicaliza las rutas y compáralas con una lista de permitidos. La inyección de comandos consigue que el servidor ejecute comandos del sistema operativo a través de una entrada, como un formulario de ping que acepta `8.8.8.8; cat /etc/passwd`."
+            ]
+          },
+          {
+            "heading": "Atacar a otros usuarios: XSS y sesiones",
+            "body": [
+              "El XSS almacenado guarda un script malicioso en el servidor para que se ejecute para cada visitante; el XSS reflejado rebota en una sola solicitud; el XSS de DOM vive por completo en el JavaScript del lado del cliente. Una política de seguridad de contenido (Content Security Policy, CSP) restringe desde dónde puede cargar scripts una página, una sólida capa de defensa en profundidad.",
+              "Los indicadores de cookies importan: HttpOnly impide que JavaScript lea la cookie, Secure la envía solo por HTTPS, y SameSite limita su envío en solicitudes entre sitios. Con los JWT, prueba si el servidor acepta `alg: none` o usa una clave de firma débil y adivinable. Verifica siempre las firmas con un algoritmo fijo y esperado."
+            ]
+          },
+          {
+            "heading": "Configuración incorrecta, deserialización y herramientas",
+            "body": [
+              "La configuración de seguridad incorrecta (Security Misconfiguration) cubre valores predeterminados inseguros, mensajes de error detallados, almacenamiento abierto y funciones innecesarias; endurece con líneas base (baselines) y escaneo automatizado de configuración. La deserialización insegura, convertir datos serializados no confiables en objetos, puede llevar a la ejecución de código; la lista de 2021 la agrupa bajo fallos de integridad de software y datos (Software and Data Integrity Failures).",
+              "Burp Suite (la edición Community es gratuita) es el proxy de interceptación estándar para pruebas web; OWASP ZAP es una alternativa totalmente gratuita. Practica solo en laboratorios y aplicaciones que estés autorizado a probar."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Inyección SQL y la solución",
+            "code": "# Vulnerable: la entrada se pega en el texto de la consulta\nq = \"SELECT * FROM users WHERE name = '\" + name + \"'\"\n# name = \"' OR '1'='1\"  ->  devuelve todos los usuarios\n\n# Corregido: consulta parametrizada; la entrada es solo datos\ncur.execute(\"SELECT * FROM users WHERE name = %s\", (name,))",
+            "explanation": "El escape y las listas de bloqueo son frágiles. Las consultas parametrizadas separan el código de los datos, de modo que ninguna entrada puede cambiar la estructura de la consulta."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "OWASP n.º 1 (2021)",
+            "Control de acceso roto"
+          ],
+          [
+            "IDOR",
+            "Cambiar un ID, ver datos de otros"
+          ],
+          [
+            "SSRF",
+            "El servidor obtiene URL elegidas por el atacante; 169.254.169.254"
+          ],
+          [
+            "IMDSv2",
+            "Token de sesión (PUT) bloquea la mayoría de los SSRF"
+          ],
+          [
+            "Recorrido de rutas",
+            "../ (codificado) escapa de la carpeta"
+          ],
+          [
+            "XSS almacenado / reflejado / DOM",
+            "Guardado / por solicitud / JS del lado del cliente"
+          ],
+          [
+            "HttpOnly / Secure / SameSite",
+            "Sin acceso JS / solo HTTPS / límites entre sitios"
+          ],
+          [
+            "Trampas de JWT",
+            "alg none, clave de firma débil"
+          ],
+          [
+            "Inyección de comandos",
+            "La entrada ejecuta comandos del SO"
+          ],
+          [
+            "CSP",
+            "Restringir orígenes de scripts; defensa en profundidad contra XSS"
+          ],
+          [
+            "Burp Suite / ZAP",
+            "Proxies de interceptación"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "OWASP Top 10",
+            "url": "https://owasp.org/www-project-top-ten/"
+          },
+          {
+            "title": "Serie de hojas de resumen de OWASP (Cheat Sheet Series)",
+            "url": "https://cheatsheetseries.owasp.org/"
+          },
+          {
+            "title": "PortSwigger Web Security Academy",
+            "url": "https://portswigger.net/web-security"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Las aplicaciones web son la puerta principal de la mayoría de las organizaciones y la vía de entrada más común para los atacantes. El OWASP Top 10 es la referencia compartida de lo que sale mal, y la mayor parte se reduce a confiar en las entradas o a saltarse una comprobación de autorización.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Control de acceso e IDOR",
+            "caption": "El control de acceso roto (Broken Access Control) es el número uno en el OWASP Top 10 (2021). El ejemplo clásico es IDOR (Insecure Direct Object Reference, referencia directa insegura a objetos): cambiar `/account?id=123` a `124` muestra la cuenta de otra persona porque el servidor nunca comprobó la propiedad. Aplica la autorización en el servidor en cada solicitud, para cada objeto.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "OWASP n.º 1 (2021)",
+                "IDOR"
+              ],
+              "items": [
+                {
+                  "term": "OWASP n.º 1 (2021)",
+                  "def": "Control de acceso roto"
+                },
+                {
+                  "term": "IDOR",
+                  "def": "Cambiar un ID, ver datos de otros"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Hacer que el servidor haga cosas: SSRF, recorrido de rutas, inyección de comandos",
+            "caption": "SSRF (server-side request forgery, falsificación de solicitudes del lado del servidor) hace que el servidor envíe solicitudes a destinos internos o no previstos. En la nube, el premio es el servicio de metadatos de la instancia en `169.254.169.254`, que puede entregar credenciales de IAM. IMDSv2 en AWS requiere un token de sesión obtenido con una solicitud PUT, lo que bloquea la mayoría de los SSRF.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "SSRF",
+                "IMDSv2",
+                "Recorrido de rutas"
+              ],
+              "items": [
+                {
+                  "term": "SSRF",
+                  "def": "El servidor obtiene URL elegidas por el atacante; 169.254.169.254"
+                },
+                {
+                  "term": "IMDSv2",
+                  "def": "Token de sesión (PUT) bloquea la mayoría de los SSRF"
+                },
+                {
+                  "term": "Recorrido de rutas",
+                  "def": "../ (codificado) escapa de la carpeta"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Atacar a otros usuarios: XSS y sesiones",
+            "caption": "El XSS almacenado guarda un script malicioso en el servidor para que se ejecute para cada visitante; el XSS reflejado rebota en una sola solicitud; el XSS de DOM vive por completo en el JavaScript del lado del cliente. Una política de seguridad de contenido (Content Security Policy, CSP) restringe desde dónde puede cargar scripts una página, una sólida capa de defensa en profundidad.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "XSS almacenado / reflejado / DOM",
+                "HttpOnly / Secure / SameSite",
+                "Trampas de JWT"
+              ],
+              "items": [
+                {
+                  "term": "XSS almacenado / reflejado / DOM",
+                  "def": "Guardado / por solicitud / JS del lado del cliente"
+                },
+                {
+                  "term": "HttpOnly / Secure / SameSite",
+                  "def": "Sin acceso JS / solo HTTPS / límites entre sitios"
+                },
+                {
+                  "term": "Trampas de JWT",
+                  "def": "alg none, clave de firma débil"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Configuración incorrecta, deserialización y herramientas",
+            "caption": "La configuración de seguridad incorrecta (Security Misconfiguration) cubre valores predeterminados inseguros, mensajes de error detallados, almacenamiento abierto y funciones innecesarias; endurece con líneas base (baselines) y escaneo automatizado de configuración. La deserialización insegura, convertir datos serializados no confiables en objetos, puede llevar a la ejecución de código; la lista de 2021 la agrupa bajo fallos de integridad de software y datos (Software and Data Integrity Failures).",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Burp Suite / ZAP"
+              ],
+              "items": [
+                {
+                  "term": "Burp Suite / ZAP",
+                  "def": "Proxies de interceptación"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cy-pentest": {
+        "overview": [
+          "Una prueba de penetración (penetration test) es una simulación autorizada y con alcance definido de un ataque real, que termina con un informe que ayuda a la organización a corregir lo que se encontró. El método importa tanto como los exploits: sin autorización es un delito, y sin un informe claro es dinero desperdiciado.",
+          "Esta lección cubre las reglas de compromiso y los tipos de prueba, el reconocimiento y el escaneo con nmap, la explotación con Metasploit, la escalación de privilegios, los ataques a credenciales de Windows, el crackeo, el pivoting y la elaboración de informes."
+        ],
+        "learn": [
+          {
+            "heading": "Antes del primer paquete",
+            "body": [
+              "La autorización escrita y un alcance acordado, las reglas de compromiso (rules of engagement), deben existir antes de cualquier prueba: qué está dentro del alcance, qué está fuera de límites, las ventanas de prueba y los contactos de emergencia. Sin ellas, probar puede ser un delito.",
+              "En una prueba de caja negra el evaluador no tiene conocimiento previo del objetivo; caja blanca significa conocimiento completo (arquitectura, código fuente); caja gris significa conocimiento parcial, como una cuenta de usuario normal."
+            ]
+          },
+          {
+            "heading": "Reconocimiento y escaneo",
+            "body": [
+              "El reconocimiento pasivo recopila información sin tocar el objetivo: WHOIS, OSINT, transparencia de certificados. El reconocimiento activo interactúa directamente, como hace el escaneo de puertos.",
+              "`nmap -sS` ejecuta un escaneo TCP SYN («medio abierto»): envía SYN, lee SYN-ACK (abierto) o RST (cerrado) y nunca completa el apretón de manos (handshake). `-sV` añade detección de servicios y versiones, `-O` detecta el sistema operativo, y `-A` activa juntos la detección del SO, la detección de versiones, los scripts y traceroute."
+            ]
+          },
+          {
+            "heading": "Explotación y escalación",
+            "body": [
+              "Metasploit es un marco de explotación de módulos y cargas útiles que se maneja desde `msfconsole`; Meterpreter es su carga útil avanzada en memoria. La escalación de privilegios obtiene permisos más altos de los que tenías al empezar: vertical es de usuario a administrador, horizontal es de un usuario a otro.",
+              "Pass-the-hash se autentica con un hash NTLM en lugar de la contraseña; mitígalo con LAPS, Credential Guard y un modelo de administración por niveles. Kerberoasting solicita tickets de servicio para cuentas con SPN y los crackea sin conexión; las contraseñas largas y aleatorias de cuentas de servicio o las cuentas de servicio administradas por grupo (gMSA) lo derrotan. Hashcat (o John the Ripper) crackea hash sin conexión con aceleración por GPU, y los hash fuertes y lentos se le resisten.",
+              "El pivoting usa un equipo comprometido para llegar a redes que no eran directamente accesibles, a través de túneles SSH, proxies SOCKS o herramientas como chisel."
+            ]
+          },
+          {
+            "heading": "Informe",
+            "body": [
+              "El informe empieza con un resumen ejecutivo en términos de negocio (qué podría lograr un atacante y con qué urgencia actuar), seguido de los hallazgos con severidad, evidencia y pasos específicos de remediación. El informe es el producto por el que el cliente realmente paga."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Un primer escaneo típico de un objetivo autorizado",
+            "code": "nmap -sS -p- --min-rate 1000 -oA full 10.10.10.5   # todos los puertos TCP, medio abierto\nnmap -sV -sC -p 22,80,445 -oA services 10.10.10.5  # versiones + scripts predeterminados",
+            "explanation": "Encuentra primero todos los puertos abiertos y luego toma la huella solo de esos. `-oA` guarda los resultados en todos los formatos para el informe."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Reglas de compromiso",
+            "Autorización escrita + alcance primero"
+          ],
+          [
+            "Caja negra / gris / blanca",
+            "Ningún / parcial / completo conocimiento"
+          ],
+          [
+            "Reconocimiento pasivo vs. activo",
+            "OSINT, WHOIS vs. escaneo"
+          ],
+          [
+            "nmap -sS",
+            "Escaneo SYN medio abierto"
+          ],
+          [
+            "-sV / -O / -A",
+            "Versiones / SO / todo"
+          ],
+          [
+            "Metasploit",
+            "Marco de explotación; carga útil Meterpreter"
+          ],
+          [
+            "Escalación vertical vs. horizontal",
+            "Usuario → administrador vs. usuario → usuario"
+          ],
+          [
+            "Pass-the-hash",
+            "Hash NTLM como credencial; LAPS, Credential Guard"
+          ],
+          [
+            "Kerberoasting",
+            "Crackear tickets de servicio SPN; gMSA"
+          ],
+          [
+            "Hashcat / John",
+            "Crackeo sin conexión por GPU"
+          ],
+          [
+            "Pivoting",
+            "Tunelizar a través de un equipo comprometido"
+          ],
+          [
+            "Primera página del informe",
+            "Resumen ejecutivo en términos de negocio"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment",
+            "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+          },
+          {
+            "title": "Guía de pruebas de seguridad web de OWASP (Web Security Testing Guide)",
+            "url": "https://owasp.org/www-project-web-security-testing-guide/"
+          },
+          {
+            "title": "Documentación de Kali Linux",
+            "url": "https://www.kali.org/docs/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Una prueba de penetración (penetration test) es una simulación autorizada y con alcance definido de un ataque real, que termina con un informe que ayuda a la organización a corregir lo que se encontró. El método importa tanto como los exploits: sin autorización es un delito, y sin un informe claro es dinero desperdiciado.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Antes del primer paquete",
+            "caption": "La autorización escrita y un alcance acordado, las reglas de compromiso (rules of engagement), deben existir antes de cualquier prueba: qué está dentro del alcance, qué está fuera de límites, las ventanas de prueba y los contactos de emergencia. Sin ellas, probar puede ser un delito.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Reglas de compromiso",
+                "Caja negra / gris / blanca"
+              ],
+              "items": [
+                {
+                  "term": "Reglas de compromiso",
+                  "def": "Autorización escrita + alcance primero"
+                },
+                {
+                  "term": "Caja negra / gris / blanca",
+                  "def": "Ningún / parcial / completo conocimiento"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Reconocimiento y escaneo",
+            "caption": "El reconocimiento pasivo recopila información sin tocar el objetivo: WHOIS, OSINT, transparencia de certificados. El reconocimiento activo interactúa directamente, como hace el escaneo de puertos.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Reconocimiento pasivo vs. activo",
+                "nmap -sS"
+              ],
+              "items": [
+                {
+                  "term": "Reconocimiento pasivo vs. activo",
+                  "def": "OSINT, WHOIS vs. escaneo"
+                },
+                {
+                  "term": "nmap -sS",
+                  "def": "Escaneo SYN medio abierto"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Explotación y escalación",
+            "caption": "Metasploit es un marco de explotación de módulos y cargas útiles que se maneja desde `msfconsole`; Meterpreter es su carga útil avanzada en memoria. La escalación de privilegios obtiene permisos más altos de los que tenías al empezar: vertical es de usuario a administrador, horizontal es de un usuario a otro.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Metasploit",
+                "Escalación vertical vs. horizontal",
+                "Pass-the-hash"
+              ],
+              "items": [
+                {
+                  "term": "Metasploit",
+                  "def": "Marco de explotación; carga útil Meterpreter"
+                },
+                {
+                  "term": "Escalación vertical vs. horizontal",
+                  "def": "Usuario → administrador vs. usuario → usuario"
+                },
+                {
+                  "term": "Pass-the-hash",
+                  "def": "Hash NTLM como credencial; LAPS, Credential Guard"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Informe",
+            "caption": "El informe empieza con un resumen ejecutivo en términos de negocio (qué podría lograr un atacante y con qué urgencia actuar), seguido de los hallazgos con severidad, evidencia y pasos específicos de remediación. El informe es el producto por el que el cliente realmente paga.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          }
+        ]
+      },
+      "cy-detection": {
+        "overview": [
+          "La ingeniería de detección es escribir, probar y mantener las reglas que convierten registros en alertas. Bien hecha, es ingeniería de software aplicada al SOC: con control de versiones, probada y medida frente a técnicas reales de atacantes.",
+          "Esta lección cubre las reglas Sigma, YARA y Snort/Suricata, la detección por firmas frente a la detección por anomalías, la cobertura de ATT&CK, la detección como código, los comportamientos de alto valor que conviene detectar y la validación de que las detecciones se activan."
+        ],
+        "learn": [
+          {
+            "heading": "Lenguajes de reglas",
+            "body": [
+              "Sigma es un formato genérico, independiente del SIEM, para detecciones en registros: escribe la lógica una vez en YAML y luego conviértela a consultas de Splunk, Elastic o Microsoft Sentinel. Las reglas YARA identifican archivos de malware con cadenas y condiciones, y las usan escáneres y entornos aislados. Snort y Suricata son motores IDS/IPS de red de código abierto que comparan reglas de firmas con el tráfico.",
+              "La detección por firmas coincide con patrones conocidos como malos: precisa, pero ciega ante ataques nuevos. La detección por anomalías marca desviaciones respecto a una línea base: atrapa lo nuevo, pero es más ruidosa."
+            ]
+          },
+          {
+            "heading": "Cobertura y disciplina",
+            "body": [
+              "Mapear cada detección a técnicas de ATT&CK muestra dónde tienes cobertura y dónde estás ciego; un mapa de calor de técnicas hace obvios los vacíos. La detección como código guarda las reglas en git, las prueba, las revisa como código y las despliega a través de CI.",
+              "Valida que una detección funciona emulando la técnica de forma segura, por ejemplo con Atomic Red Team, y confirmando que la alerta se activa. Hazlo primero en un laboratorio o entorno controlado."
+            ]
+          },
+          {
+            "heading": "Comportamientos que vale la pena detectar",
+            "body": [
+              "El abuso de PowerShell suele mostrar comandos codificados (`-enc`) y descargadores (download cradles); activa el registro de bloques de script (Script Block Logging, ID de evento 4104) para ver el script decodificado. Vivir de la tierra significa abusar de herramientas integradas como `certutil` o `rundll32` (LOLBins). Son difíciles de bloquear, así que detecta pares de procesos padre/hijo y argumentos inusuales.",
+              "El beaconing es malware que llama a su C2 a intervalos regulares, detectable por tiempos y tamaños de solicitud consistentes. La tunelización DNS esconde datos o C2 dentro de consultas DNS; busca subdominios largos y de alta entropía y volúmenes de consultas inusualmente altos hacia un dominio."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Una regla Sigma para PowerShell codificado",
+            "code": "title: Línea de comandos de PowerShell codificada\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    Image|endswith: \\powershell.exe\n    CommandLine|contains:\n      - \" -enc \"\n      - \" -EncodedCommand \"\n  condition: selection\nlevel: medium\ntags:\n  - attack.execution\n  - attack.t1059.001",
+            "explanation": "Escrita una vez, convertida con la CLI de Sigma al lenguaje de consulta del SIEM que uses, y etiquetada en ATT&CK para el mapeo de cobertura."
+          },
+          {
+            "title": "Una regla YARA mínima",
+            "code": "rule Suspicious_Downloader {\n  strings:\n    $a = \"certutil -urlcache -split -f\" nocase\n    $b = \"FromBase64String\" nocase\n  condition:\n    any of them\n}",
+            "explanation": "Cadenas más una condición; las reglas reales añaden cadenas más específicas y comprobaciones de tipo de archivo para evitar falsos positivos."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Sigma",
+            "Reglas de registro independientes del SIEM (YAML)"
+          ],
+          [
+            "YARA",
+            "Reglas de patrones para archivos de malware"
+          ],
+          [
+            "Snort / Suricata",
+            "Firmas IDS/IPS de red"
+          ],
+          [
+            "Firma vs. anomalía",
+            "Conocido como malo (precisa) vs. desviación (más ruidosa)"
+          ],
+          [
+            "Mapeo a ATT&CK",
+            "Medir cobertura, encontrar vacíos"
+          ],
+          [
+            "Detección como código",
+            "Git, pruebas, revisión, CI"
+          ],
+          [
+            "Evento 4104",
+            "Registro de bloques de script de PowerShell"
+          ],
+          [
+            "LOLBins",
+            "certutil, rundll32: vigilar padres y argumentos"
+          ],
+          [
+            "Beaconing",
+            "Llamadas regulares a C2: tiempo y tamaño"
+          ],
+          [
+            "Tunelización DNS",
+            "Subdominios largos y de alta entropía"
+          ],
+          [
+            "Atomic Red Team",
+            "Emular una técnica para probar una detección"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "Sigma — Formato genérico de firmas para sistemas SIEM",
+            "url": "https://github.com/SigmaHQ/sigma"
+          },
+          {
+            "title": "Reglas de detección de Elastic (Elastic Detection Rules)",
+            "url": "https://github.com/elastic/detection-rules"
+          },
+          {
+            "title": "MITRE ATT&CK — Técnicas empresariales",
+            "url": "https://attack.mitre.org/techniques/enterprise/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "La ingeniería de detección es escribir, probar y mantener las reglas que convierten registros en alertas. Bien hecha, es ingeniería de software aplicada al SOC: con control de versiones, probada y medida frente a técnicas reales de atacantes.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Lenguajes de reglas",
+            "caption": "Sigma es un formato genérico, independiente del SIEM, para detecciones en registros: escribe la lógica una vez en YAML y luego conviértela a consultas de Splunk, Elastic o Microsoft Sentinel. Las reglas YARA identifican archivos de malware con cadenas y condiciones, y las usan escáneres y entornos aislados. Snort y Suricata son motores IDS/IPS de red de código abierto que comparan reglas de firmas con el tráfico.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Sigma",
+                "YARA",
+                "Snort / Suricata"
+              ],
+              "items": [
+                {
+                  "term": "Sigma",
+                  "def": "Reglas de registro independientes del SIEM (YAML)"
+                },
+                {
+                  "term": "YARA",
+                  "def": "Reglas de patrones para archivos de malware"
+                },
+                {
+                  "term": "Snort / Suricata",
+                  "def": "Firmas IDS/IPS de red"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Cobertura y disciplina",
+            "caption": "Mapear cada detección a técnicas de ATT&CK muestra dónde tienes cobertura y dónde estás ciego; un mapa de calor de técnicas hace obvios los vacíos. La detección como código guarda las reglas en git, las prueba, las revisa como código y las despliega a través de CI.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Mapeo a ATT&CK",
+                "Atomic Red Team"
+              ],
+              "items": [
+                {
+                  "term": "Mapeo a ATT&CK",
+                  "def": "Medir cobertura, encontrar vacíos"
+                },
+                {
+                  "term": "Atomic Red Team",
+                  "def": "Emular una técnica para probar una detección"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Comportamientos que vale la pena detectar",
+            "caption": "El abuso de PowerShell suele mostrar comandos codificados (`-enc`) y descargadores (download cradles); activa el registro de bloques de script (Script Block Logging, ID de evento 4104) para ver el script decodificado. Vivir de la tierra significa abusar de herramientas integradas como `certutil` o `rundll32` (LOLBins). Son difíciles de bloquear, así que detecta pares de procesos padre/hijo y argumentos inusuales.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Evento 4104",
+                "LOLBins",
+                "Beaconing"
+              ],
+              "items": [
+                {
+                  "term": "Evento 4104",
+                  "def": "Registro de bloques de script de PowerShell"
+                },
+                {
+                  "term": "LOLBins",
+                  "def": "certutil, rundll32: vigilar padres y argumentos"
+                },
+                {
+                  "term": "Beaconing",
+                  "def": "Llamadas regulares a C2: tiempo y tamaño"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cy-ir-forensics": {
+        "overview": [
+          "Cuando la prevención falla, la calidad de la respuesta decide el tamaño del daño. Una buena respuesta a incidentes detiene la propagación, preserva la evidencia necesaria para entender qué pasó y se comunica sin alertar al atacante.",
+          "Esta lección cubre la evidencia volátil y las imágenes de memoria, las imágenes forenses y los bloqueadores de escritura, las retenciones legales (legal holds), las líneas de tiempo y los artefactos clave de Windows, la contención frente a la erradicación, la comunicación fuera de banda, los manuales de respuesta (playbooks), la notificación y las lecciones aprendidas."
+        ],
+        "learn": [
+          {
+            "heading": "Preservar la evidencia",
+            "body": [
+              "Toma una imagen de memoria antes de apagar un sistema: la RAM contiene procesos en ejecución, conexiones de red, claves de cifrado y malware sin archivos que desaparecen al cortar la energía. Captúrala con herramientas como WinPmem (Windows) o LiME (Linux) y analízala con Volatility.",
+              "Una imagen forense es una copia bit a bit de todo el disco, incluidos los archivos borrados y el espacio no asignado, a diferencia de una copia de archivos común. Calcula el hash del origen y de la imagen antes y después de la adquisición para probar la integridad, y usa un bloqueador de escritura para evitar cualquier cambio en el medio de evidencia.",
+              "Una retención legal (legal hold) ordena a la organización preservar los datos relevantes frente al borrado, anulando los calendarios normales de retención."
+            ]
+          },
+          {
+            "heading": "Análisis",
+            "body": [
+              "El análisis de línea de tiempo ordena los artefactos por hora para reconstruir lo que hizo el atacante; herramientas como Plaso construyen «superlíneas de tiempo» a partir de docenas de fuentes a la vez.",
+              "En Windows, los archivos Prefetch, junto con Amcache y ShimCache, muestran qué programas se ejecutaron y cuándo, incluso después de que el atacante borró el ejecutable."
+            ]
+          },
+          {
+            "heading": "Dirigir la respuesta",
+            "body": [
+              "La contención detiene la propagación (aislar equipos, deshabilitar cuentas, bloquear el C2); la erradicación elimina la causa (malware, persistencia, la vulnerabilidad explotada). Luego recupera y monitorea de cerca por si hay reinfección.",
+              "Durante un incidente mayor, comunícate fuera de banda: el atacante puede estar leyendo el correo y el chat normales. Usa un canal separado acordado de antemano. Un manual de respuesta (playbook) es un procedimiento predefinido, paso a paso, para un tipo de incidente, como phishing, ransomware o una cuenta comprometida, para que nadie improvise bajo presión.",
+              "La dirección decide, con asesoría legal, si notificar y cuándo a los reguladores y a los clientes, siguiendo las leyes y contratos aplicables. Los plazos varían: el GDPR exige 72 horas ante el regulador, y las empresas públicas de EE. UU. deben revelar los incidentes materiales a la SEC dentro de los cuatro días hábiles siguientes a determinar la materialidad.",
+              "Termina con una revisión de lecciones aprendidas sin culpas, y luego actualiza los manuales de respuesta y las detecciones."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Orden de volatilidad en la práctica",
+            "code": "1. Registros de CPU, caché      (se pierden en nanosegundos; rara vez se capturan)\n2. Memoria, conexiones de red   (winpmem / netstat -ano)\n3. Procesos en ejecución        (árbol de procesos del EDR)\n4. Disco                        (imagen forense mediante bloqueador de escritura)\n5. Registros remotos            (SIEM, cortafuegos)\n6. Copias de seguridad y archivos",
+            "explanation": "Recoge primero la evidencia más volátil. Desconectar la energía antes de capturar la memoria destruye el malware en ejecución, las claves y el estado de la red."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Imagen de memoria primero",
+            "RAM: procesos, conexiones, claves, malware sin archivos"
+          ],
+          [
+            "WinPmem / LiME / Volatility",
+            "Capturar RAM de Windows / Linux / analizar"
+          ],
+          [
+            "Imagen forense",
+            "Bit a bit, incluido el espacio borrado; calcular su hash"
+          ],
+          [
+            "Bloqueador de escritura",
+            "Sin cambios en el medio de evidencia"
+          ],
+          [
+            "Retención legal",
+            "Preservar datos; anula la retención"
+          ],
+          [
+            "Línea de tiempo (Plaso)",
+            "Reconstruir acciones por hora"
+          ],
+          [
+            "Prefetch / Amcache / ShimCache",
+            "Qué se ejecutó en Windows, y cuándo"
+          ],
+          [
+            "Contención vs. erradicación",
+            "Detener la propagación vs. eliminar la causa"
+          ],
+          [
+            "Comunicación fuera de banda",
+            "El atacante puede leer el correo y el chat"
+          ],
+          [
+            "Notificación",
+            "Dirección + legal; GDPR 72 h, SEC 4 días hábiles"
+          ],
+          [
+            "Lecciones aprendidas",
+            "Sin culpas; actualizar manuales y detecciones"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-61 Rev. 2: Computer Security Incident Handling Guide",
+            "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+          },
+          {
+            "title": "NIST SP 800-86: Guide to Integrating Forensic Techniques into Incident Response",
+            "url": "https://csrc.nist.gov/pubs/sp/800/86/final"
+          },
+          {
+            "title": "Volatility Foundation — análisis forense de memoria",
+            "url": "https://www.volatilityfoundation.org/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Cuando la prevención falla, la calidad de la respuesta decide el tamaño del daño. Una buena respuesta a incidentes detiene la propagación, preserva la evidencia necesaria para entender qué pasó y se comunica sin alertar al atacante.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Preservar la evidencia",
+            "caption": "Toma una imagen de memoria antes de apagar un sistema: la RAM contiene procesos en ejecución, conexiones de red, claves de cifrado y malware sin archivos que desaparecen al cortar la energía. Captúrala con herramientas como WinPmem (Windows) o LiME (Linux) y analízala con Volatility.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Imagen de memoria primero",
+                "WinPmem / LiME / Volatility",
+                "Imagen forense"
+              ],
+              "items": [
+                {
+                  "term": "Imagen de memoria primero",
+                  "def": "RAM: procesos, conexiones, claves, malware sin archivos"
+                },
+                {
+                  "term": "WinPmem / LiME / Volatility",
+                  "def": "Capturar RAM de Windows / Linux / analizar"
+                },
+                {
+                  "term": "Imagen forense",
+                  "def": "Bit a bit, incluido el espacio borrado; calcular su hash"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Análisis",
+            "caption": "El análisis de línea de tiempo ordena los artefactos por hora para reconstruir lo que hizo el atacante; herramientas como Plaso construyen «superlíneas de tiempo» a partir de docenas de fuentes a la vez.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Línea de tiempo (Plaso)",
+                "Prefetch / Amcache / ShimCache"
+              ],
+              "items": [
+                {
+                  "term": "Línea de tiempo (Plaso)",
+                  "def": "Reconstruir acciones por hora"
+                },
+                {
+                  "term": "Prefetch / Amcache / ShimCache",
+                  "def": "Qué se ejecutó en Windows, y cuándo"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Dirigir la respuesta",
+            "caption": "La contención detiene la propagación (aislar equipos, deshabilitar cuentas, bloquear el C2); la erradicación elimina la causa (malware, persistencia, la vulnerabilidad explotada). Luego recupera y monitorea de cerca por si hay reinfección.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Contención vs. erradicación",
+                "Comunicación fuera de banda",
+                "Lecciones aprendidas"
+              ],
+              "items": [
+                {
+                  "term": "Contención vs. erradicación",
+                  "def": "Detener la propagación vs. eliminar la causa"
+                },
+                {
+                  "term": "Comunicación fuera de banda",
+                  "def": "El atacante puede leer el correo y el chat"
+                },
+                {
+                  "term": "Lecciones aprendidas",
+                  "def": "Sin culpas; actualizar manuales y detecciones"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cy-ad-cloud-attacks": {
+        "overview": [
+          "Active Directory y los proveedores de identidad en la nube son donde una cuenta comprometida puede convertirse en el control de todo. Los atacantes rara vez necesitan exploits exóticos: siguen rutas de permisos y roban tokens.",
+          "Esta lección cubre las rutas de ataque de BloodHound, los Golden Tickets y DCSync, LAPS y el modelo de administración por niveles, la fatiga por MFA y el phishing de adversario en el medio (adversary-in-the-middle), y los ataques a la identidad en la nube, desde claves filtradas hasta el robo de tokens."
+        ],
+        "learn": [
+          {
+            "heading": "Rutas de ataque en Active Directory",
+            "body": [
+              "BloodHound mapea las relaciones de Active Directory (membresías de grupos, sesiones, ACL) para mostrar rutas de ataque desde cualquier cuenta hasta las privilegiadas. Los defensores también lo usan, para encontrar y eliminar primero las rutas más riesgosas.",
+              "Un Golden Ticket es un ticket de concesión de tickets Kerberos falsificado, hecho con el hash de la cuenta KRBTGT, que otorga acceso a todo el dominio. Remédialo restableciendo la contraseña de KRBTGT dos veces, porque la contraseña anterior sigue siendo válida. DCSync se hace pasar por un controlador de dominio para solicitar hash de contraseñas mediante replicación; necesita derechos de replicación, así que monitorea el ID de evento 4662 en busca de los GUID de replicación desde cuentas que no sean controladores de dominio."
+            ]
+          },
+          {
+            "heading": "Endurecer AD",
+            "body": [
+              "Las contraseñas de administrador local compartidas permiten que una máquina comprometida las desbloquee todas. Windows LAPS da a cada dispositivo una contraseña de administrador local única y rotativa.",
+              "El modelo de administración por niveles separa las cuentas de administrador para controladores de dominio, servidores y estaciones de trabajo, de modo que las credenciales robadas de una computadora portátil nunca puedan exponer a un administrador de dominio."
+            ]
+          },
+          {
+            "heading": "Vencer a MFA",
+            "body": [
+              "La fatiga por MFA (bombardeo de notificaciones push) inunda de avisos push hasta que un usuario cansado aprueba uno; la coincidencia de números y la MFA resistente al phishing lo detienen. Los kits de phishing de adversario en el medio, como Evilginx, actúan como proxy de la página de inicio de sesión real y roban la cookie de sesión después de que el usuario completa MFA. FIDO2 y las llaves de acceso (passkeys) se resisten a esto porque la credencial está vinculada al dominio genuino."
+            ]
+          },
+          {
+            "heading": "Ataques a la identidad en la nube",
+            "body": [
+              "El acceso inicial común en la nube proviene de claves de acceso filtradas (a menudo en repositorios de código) y almacenamiento público mal configurado: escanea los repositorios en busca de secretos y bloquea los buckets públicos por defecto. Una concesión ilícita de consentimiento OAuth engaña a un usuario para que apruebe el acceso de una aplicación maliciosa a sus datos; restringe el consentimiento de los usuarios y revisa los permisos de las aplicaciones con regularidad.",
+              "El plano de control de la nube (la capa de IAM y API) es crítico, porque quien lo controla controla cada recurso. Protege las cuentas raíz y de administrador global con MFA fuerte, alertas y procedimientos de emergencia (break-glass). El robo de tokens roba tokens de sesión o de actualización para actuar como el usuario sin la contraseña ni MFA; las vidas cortas de los tokens, la vinculación de tokens y el acceso condicional lo limitan."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Detectar Kerberoasting",
+            "code": "Evento 4769 (ticket de servicio Kerberos solicitado)\n  Cuenta:         jdoe\n  Servicio:       MSSQLSvc/sql01.corp.local:1433\n  Cifrado ticket: 0x17 (RC4-HMAC)\n  ...repetido para 46 cuentas de servicio diferentes en 2 minutos",
+            "explanation": "Un usuario que solicita tickets RC4 para docenas de SPN es un patrón clásico de Kerberoasting: los tickets se crackean sin conexión. Defiéndete con contraseñas gMSA largas y cifrado solo AES."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "BloodHound",
+            "Grafo de rutas de ataque en AD (ofensa y defensa)"
+          ],
+          [
+            "Golden Ticket",
+            "TGT falsificado desde el hash de KRBTGT; restablecer KRBTGT dos veces"
+          ],
+          [
+            "DCSync",
+            "Replicación para robar hash; vigilar 4662"
+          ],
+          [
+            "Windows LAPS",
+            "Contraseñas de administrador local únicas y rotativas"
+          ],
+          [
+            "Administración por niveles",
+            "Administradores separados de DC / servidores / estaciones"
+          ],
+          [
+            "Fatiga por MFA",
+            "Bombardeo push; coincidencia de números"
+          ],
+          [
+            "AiTM (Evilginx)",
+            "Roba la cookie de sesión; FIDO2 se resiste"
+          ],
+          [
+            "Claves filtradas / buckets públicos",
+            "Principal acceso inicial en la nube"
+          ],
+          [
+            "Concesión ilícita de consentimiento",
+            "Aplicación OAuth maliciosa; restringir el consentimiento"
+          ],
+          [
+            "Plano de control",
+            "La capa IAM/API controla todo"
+          ],
+          [
+            "Robo de tokens",
+            "Vidas cortas, vinculación, acceso condicional"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "Documentación de BloodHound",
+            "url": "https://bloodhound.readthedocs.io/"
+          },
+          {
+            "title": "HackTricks — Metodología de Active Directory",
+            "url": "https://book.hacktricks.xyz/windows-hardening/active-directory-methodology"
+          },
+          {
+            "title": "Descripción general del acceso condicional de Microsoft Entra",
+            "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Active Directory y los proveedores de identidad en la nube son donde una cuenta comprometida puede convertirse en el control de todo. Los atacantes rara vez necesitan exploits exóticos: siguen rutas de permisos y roban tokens.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Rutas de ataque en Active Directory",
+            "caption": "BloodHound mapea las relaciones de Active Directory (membresías de grupos, sesiones, ACL) para mostrar rutas de ataque desde cualquier cuenta hasta las privilegiadas. Los defensores también lo usan, para encontrar y eliminar primero las rutas más riesgosas.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "BloodHound",
+                "Golden Ticket",
+                "DCSync"
+              ],
+              "items": [
+                {
+                  "term": "BloodHound",
+                  "def": "Grafo de rutas de ataque en AD (ofensa y defensa)"
+                },
+                {
+                  "term": "Golden Ticket",
+                  "def": "TGT falsificado desde el hash de KRBTGT; restablecer KRBTGT dos veces"
+                },
+                {
+                  "term": "DCSync",
+                  "def": "Replicación para robar hash; vigilar 4662"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Endurecer AD",
+            "caption": "Las contraseñas de administrador local compartidas permiten que una máquina comprometida las desbloquee todas. Windows LAPS da a cada dispositivo una contraseña de administrador local única y rotativa.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Windows LAPS",
+                "Administración por niveles"
+              ],
+              "items": [
+                {
+                  "term": "Windows LAPS",
+                  "def": "Contraseñas de administrador local únicas y rotativas"
+                },
+                {
+                  "term": "Administración por niveles",
+                  "def": "Administradores separados de DC / servidores / estaciones"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Vencer a MFA",
+            "caption": "La fatiga por MFA (bombardeo de notificaciones push) inunda de avisos push hasta que un usuario cansado aprueba uno; la coincidencia de números y la MFA resistente al phishing lo detienen. Los kits de phishing de adversario en el medio, como Evilginx, actúan como proxy de la página de inicio de sesión real y roban la cookie de sesión después de que el usuario completa MFA. FIDO2 y las llaves de acceso (passkeys) se resisten a esto porque la credencial está vinculada al dominio genuino.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Fatiga por MFA",
+                "AiTM (Evilginx)"
+              ],
+              "items": [
+                {
+                  "term": "Fatiga por MFA",
+                  "def": "Bombardeo push; coincidencia de números"
+                },
+                {
+                  "term": "AiTM (Evilginx)",
+                  "def": "Roba la cookie de sesión; FIDO2 se resiste"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Ataques a la identidad en la nube",
+            "caption": "El acceso inicial común en la nube proviene de claves de acceso filtradas (a menudo en repositorios de código) y almacenamiento público mal configurado: escanea los repositorios en busca de secretos y bloquea los buckets públicos por defecto. Una concesión ilícita de consentimiento OAuth engaña a un usuario para que apruebe el acceso de una aplicación maliciosa a sus datos; restringe el consentimiento de los usuarios y revisa los permisos de las aplicaciones con regularidad.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Claves filtradas / buckets públicos",
+                "Concesión ilícita de consentimiento",
+                "Plano de control"
+              ],
+              "items": [
+                {
+                  "term": "Claves filtradas / buckets públicos",
+                  "def": "Principal acceso inicial en la nube"
+                },
+                {
+                  "term": "Concesión ilícita de consentimiento",
+                  "def": "Aplicación OAuth maliciosa; restringir el consentimiento"
+                },
+                {
+                  "term": "Plano de control",
+                  "def": "La capa IAM/API controla todo"
+                }
+              ]
             }
           }
         ]

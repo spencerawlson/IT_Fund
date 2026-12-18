@@ -4,7 +4,8 @@ Mechanism PR #263; first content 2026-12-17: 16 labs ship complete fr+es
 overlays (cybersecurity category incl. PortBlast + the two free labs);
 second tranche 2026-12-17 adds the four cloud-category labs, third
 tranche 2026-12-17 adds the nine linux-category labs (29 total),
-the other 32 serve English and report it. Injected overlays prove the
+fourth tranche 2026-12-18 adds four networking labs (33 total),
+the other 28 serve English and report it. Injected overlays prove the
 contract: per-lab all-or-nothing (partial = English whole), unknown lang
 = English, referential integrity fails loud, entitlement language-blind.
 """
@@ -20,6 +21,8 @@ TRANSLATED_LAB_IDS = {
     "linux-terminal-001", "linux-users-001", "linux-permissions-001",
     "linux-ssh-001", "linux-firewall-001", "linux-services-001",
     "linux-cron-001", "linux-audit-001", "linux-hardening-001",
+    "net-subnetting-001", "net-static-routing-001",
+    "net-dns-connectivity-001", "net-acl-001",
 }
 import os
 import sys
@@ -70,7 +73,7 @@ def _complete_overlay(lab_id):
 
 
 def test_overlay_shipped_coverage_and_unknown_lang():
-    # Shipped overlay: exactly the 29 translated labs, complete in both
+    # Shipped overlay: exactly the 33 translated labs, complete in both
     # languages (all-or-nothing check passes for each), ids unchanged.
     assert set(labs_i18n.LAB_I18N) == {"fr", "es"}
     for lang in ("fr", "es"):
@@ -82,7 +85,7 @@ def test_overlay_shipped_coverage_and_unknown_lang():
             assert out["title"] != view["title"] or lab_id == "sec-docker-siem-001"
             assert [o["id"] for o in out["objectives"]] == [o["id"] for o in view["objectives"]]
     # An untranslated lab and an unknown language serve English whole.
-    view = LABS["net-static-routing-001"].public_dict()
+    view = LABS["net-ospf-001"].public_dict()
     out, served = labs_i18n.overlay_lab(view, "fr")
     assert served == "en"
     assert out is view  # untouched English view
