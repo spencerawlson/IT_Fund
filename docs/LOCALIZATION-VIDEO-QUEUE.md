@@ -78,3 +78,15 @@ Recorded in each manifest entry; summarized in `LOCALIZATION-QA.md`:
 translation merged + `locale-qa` green → native voice check → verbatim
 script diff → subtitles match audio → faststart/iOS phone playback →
 manifest status + player entry updated in the same PR.
+
+## Background-music toggle (2026-12-17)
+
+Music is baked into each MP4's single AAC track, so the player cannot
+unmix it. Every lesson video therefore also ships a music-free twin on
+R2 — same video stream, voice stem only — keyed by inserting
+`-nomusic` before `.mp4` (e.g. `net-osi-fr-verbatim-16x9-nomusic.mp4`).
+Generate twins with `road2cissp-lessons/make_nomusic.py` (remux, no
+visual re-render) and upload them alongside the music version; future
+renders must produce both. The player toggle remembers the learner's
+choice in localStorage (`r2c-lesson-video-music`, default on) and
+falls back to the music version if a twin is missing.

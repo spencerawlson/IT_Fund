@@ -4,7 +4,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { StaticRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { AuthProvider } from '@/lib/AuthContext';
-import LessonView, { walkthroughVideoFor } from './LessonView';
+import LessonView, { walkthroughVideoFor, musiclessVideoUrl, readMusicPref, MUSIC_PREF_KEY } from './LessonView';
 
 // react-test-renderer needs the act environment flag in a DOM-less run.
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -194,5 +194,25 @@ describe('walkthroughVideoFor language selection', () => {
     expect(walkthroughVideoFor('sec-concepts', 'fr').url).toContain('sec-concepts-fr-');
     expect(walkthroughVideoFor('sec-malware', 'en').url).toContain('sec-malware-verbatim-16x9-faststart.mp4');
     expect(walkthroughVideoFor('net-osi', 'fr').url).toContain('net-osi-verbatim');
+  });
+});
+
+describe('background music toggle', () => {
+  it('derives the music-free twin key for EN and FR/ES videos', () => {
+    expect(musiclessVideoUrl('https://x.r2.dev/sec-malware-verbatim-16x9-faststart.mp4'))
+      .toBe('https://x.r2.dev/sec-malware-verbatim-16x9-faststart-nomusic.mp4');
+    expect(musiclessVideoUrl('https://x.r2.dev/net-osi-fr-verbatim-16x9.mp4'))
+      .toBe('https://x.r2.dev/net-osi-fr-verbatim-16x9-nomusic.mp4');
+    expect(musiclessVideoUrl('https://example.com/watch?v=1')).toBe('https://example.com/watch?v=1');
+  });
+  it('remembers the choice, defaulting to music on', () => {
+    const store = {};
+    globalThis.window = { localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } } };
+    expect(readMusicPref()).toBe(true);
+    store[MUSIC_PREF_KEY] = 'off';
+    expect(readMusicPref()).toBe(false);
+    store[MUSIC_PREF_KEY] = 'on';
+    expect(readMusicPref()).toBe(true);
+    delete globalThis.window;
   });
 });
