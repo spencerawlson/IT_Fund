@@ -188,11 +188,18 @@ describe('LessonView slide carousel', () => {
 });
 
 describe('walkthroughVideoFor language selection', () => {
-  it('picks native FR/ES Security+ videos with posters, EN fallback', () => {
+  it('picks native FR/ES videos with posters, EN fallback where one exists', () => {
     expect(walkthroughVideoFor('sec-malware', 'fr').url).toContain('sec-malware-fr-verbatim-16x9.mp4');
     expect(walkthroughVideoFor('sec-malware', 'es').poster).toBe('/sec-malware-es-video-poster.jpg');
     expect(walkthroughVideoFor('sec-concepts', 'fr').url).toContain('sec-concepts-fr-');
     expect(walkthroughVideoFor('sec-malware', 'en').url).toContain('sec-malware-verbatim-16x9-faststart.mp4');
-    expect(walkthroughVideoFor('net-osi', 'fr').url).toContain('net-osi-verbatim');
+    expect(walkthroughVideoFor('net-osi', 'fr').url).toContain('net-osi-fr-verbatim-16x9.mp4');
+    expect(walkthroughVideoFor('net-osi', 'fr').poster).toBe('/net-osi-fr-video-poster.jpg');
+    expect(walkthroughVideoFor('net-osi', 'en').url).toContain('net-osi-verbatim-16x9-faststart.mp4');
+    expect(walkthroughVideoFor('lx-cli', 'es').url).toContain('lx-cli-es-verbatim-16x9.mp4');
+    expect(walkthroughVideoFor('lx-cli', 'es').poster).toBe('/lx-cli-es-video-poster.jpg');
+    expect(walkthroughVideoFor('it-hardware', 'fr').url).toContain('it-hardware-fr-verbatim-16x9.mp4');
+    expect(walkthroughVideoFor('it-what-is-it', 'es').url).toContain('it-what-is-it-es-verbatim-16x9.mp4');
+    expect(walkthroughVideoFor('lx-cli', 'en')).toBeUndefined();
   });
 });

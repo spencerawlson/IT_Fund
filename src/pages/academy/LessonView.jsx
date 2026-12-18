@@ -128,7 +128,8 @@ const WALKTHROUGH_VIDEO_FOR = {
   },
 };
 
-// Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026),
+// Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
+// Intro IT, Networking and Linux batches added the same day),
 // public R2 bucket road2cissp-videos. Selected by UI language; English
 // entry above is the fallback. Only commands/code stay English in-script.
 const WALKTHROUGH_VIDEO_I18N = {
@@ -167,6 +168,106 @@ const WALKTHROUGH_VIDEO_I18N = {
   'sec-ai-apps': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-fr-verbatim-16x9.mp4', poster: '/sec-ai-apps-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-es-verbatim-16x9.mp4', poster: '/sec-ai-apps-es-video-poster.jpg' },
+  },
+  'it-what-is-it': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-what-is-it-fr-verbatim-16x9.mp4', poster: '/it-what-is-it-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-what-is-it-es-verbatim-16x9.mp4', poster: '/it-what-is-it-es-video-poster.jpg' },
+  },
+  'it-binary-basics': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-binary-basics-fr-verbatim-16x9.mp4', poster: '/it-binary-basics-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-binary-basics-es-verbatim-16x9.mp4', poster: '/it-binary-basics-es-video-poster.jpg' },
+  },
+  'it-hardware': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-hardware-fr-verbatim-16x9.mp4', poster: '/it-hardware-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-hardware-es-verbatim-16x9.mp4', poster: '/it-hardware-es-video-poster.jpg' },
+  },
+  'it-storage-memory': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-storage-memory-fr-verbatim-16x9.mp4', poster: '/it-storage-memory-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-storage-memory-es-verbatim-16x9.mp4', poster: '/it-storage-memory-es-video-poster.jpg' },
+  },
+  'it-os-boot': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-os-boot-fr-verbatim-16x9.mp4', poster: '/it-os-boot-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-os-boot-es-verbatim-16x9.mp4', poster: '/it-os-boot-es-video-poster.jpg' },
+  },
+  'it-files-cli': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-files-cli-fr-verbatim-16x9.mp4', poster: '/it-files-cli-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-files-cli-es-verbatim-16x9.mp4', poster: '/it-files-cli-es-video-poster.jpg' },
+  },
+  'net-osi': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-osi-fr-verbatim-16x9.mp4', poster: '/net-osi-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-osi-es-verbatim-16x9.mp4', poster: '/net-osi-es-video-poster.jpg' },
+  },
+  'net-ports': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ports-fr-verbatim-16x9.mp4', poster: '/net-ports-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ports-es-verbatim-16x9.mp4', poster: '/net-ports-es-video-poster.jpg' },
+  },
+  'net-devices-media': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-devices-media-fr-verbatim-16x9.mp4', poster: '/net-devices-media-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-devices-media-es-verbatim-16x9.mp4', poster: '/net-devices-media-es-video-poster.jpg' },
+  },
+  'net-ip-subnet': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ip-subnet-fr-verbatim-16x9.mp4', poster: '/net-ip-subnet-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ip-subnet-es-verbatim-16x9.mp4', poster: '/net-ip-subnet-es-video-poster.jpg' },
+  },
+  'net-switch-route': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-switch-route-fr-verbatim-16x9.mp4', poster: '/net-switch-route-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-switch-route-es-verbatim-16x9.mp4', poster: '/net-switch-route-es-video-poster.jpg' },
+  },
+  'net-services-wireless': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-services-wireless-fr-verbatim-16x9.mp4', poster: '/net-services-wireless-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-services-wireless-es-verbatim-16x9.mp4', poster: '/net-services-wireless-es-video-poster.jpg' },
+  },
+  'net-troubleshoot': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-troubleshoot-fr-verbatim-16x9.mp4', poster: '/net-troubleshoot-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-troubleshoot-es-verbatim-16x9.mp4', poster: '/net-troubleshoot-es-video-poster.jpg' },
+  },
+  'net-ops': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ops-fr-verbatim-16x9.mp4', poster: '/net-ops-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ops-es-verbatim-16x9.mp4', poster: '/net-ops-es-video-poster.jpg' },
+  },
+  'net-security': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-security-fr-verbatim-16x9.mp4', poster: '/net-security-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-security-es-verbatim-16x9.mp4', poster: '/net-security-es-video-poster.jpg' },
+  },
+  'lx-cli': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-cli-fr-verbatim-16x9.mp4', poster: '/lx-cli-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-cli-es-verbatim-16x9.mp4', poster: '/lx-cli-es-video-poster.jpg' },
+  },
+  'lx-perms': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-perms-fr-verbatim-16x9.mp4', poster: '/lx-perms-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-perms-es-verbatim-16x9.mp4', poster: '/lx-perms-es-video-poster.jpg' },
+  },
+  'lx-users': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-users-fr-verbatim-16x9.mp4', poster: '/lx-users-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-users-es-verbatim-16x9.mp4', poster: '/lx-users-es-video-poster.jpg' },
+  },
+  'lx-text': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-text-fr-verbatim-16x9.mp4', poster: '/lx-text-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-text-es-verbatim-16x9.mp4', poster: '/lx-text-es-video-poster.jpg' },
+  },
+  'lx-packages': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-packages-fr-verbatim-16x9.mp4', poster: '/lx-packages-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-packages-es-verbatim-16x9.mp4', poster: '/lx-packages-es-video-poster.jpg' },
+  },
+  'lx-systemd': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-systemd-fr-verbatim-16x9.mp4', poster: '/lx-systemd-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-systemd-es-verbatim-16x9.mp4', poster: '/lx-systemd-es-video-poster.jpg' },
+  },
+  'lx-network': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-network-fr-verbatim-16x9.mp4', poster: '/lx-network-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-network-es-verbatim-16x9.mp4', poster: '/lx-network-es-video-poster.jpg' },
+  },
+  'lx-bash': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-bash-fr-verbatim-16x9.mp4', poster: '/lx-bash-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-bash-es-verbatim-16x9.mp4', poster: '/lx-bash-es-video-poster.jpg' },
+  },
+  'lx-logs': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-logs-fr-verbatim-16x9.mp4', poster: '/lx-logs-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-logs-es-verbatim-16x9.mp4', poster: '/lx-logs-es-video-poster.jpg' },
+  },
+  'lx-secure': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-fr-verbatim-16x9.mp4', poster: '/lx-secure-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-es-verbatim-16x9.mp4', poster: '/lx-secure-es-video-poster.jpg' },
   },
 };
 
