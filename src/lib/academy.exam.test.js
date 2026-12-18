@@ -103,6 +103,9 @@ describe('practice exam session', () => {
     expect(history).toHaveLength(1);
     expect(history[0].pct).toBe(finished.result.pct);
     expect(history[0].perDomain[1]).toBe(finished.result.perDomain[1].pct);
+    // Seen-question ids ride on the attempt so the server sampler can
+    // deprioritise them in the next exam.
+    expect(history[0].questionIds).toEqual(exam.questions.map((q) => q.id));
     expect(store.load().xp).toBe((EXAM_QUESTION_COUNT - 1) * XP.examPerCorrect);
     expect(store.load().exam.finished).toBeUndefined(); // kept for the report, not re-finishable
     expect(finishPracticeExam().finishedAt).toBe(finished.finishedAt); // idempotent

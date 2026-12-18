@@ -194,6 +194,17 @@ describe('mergeProgress — field preservation (PR 1 regression)', () => {
     expect(capped.exams.map((x) => x.id)).toContain('t20'); // newest kept
   });
 
+  it('keeps seen questionIds only on the 3 newest merged attempts', () => {
+    const withIds = (id, at) => ({ ...attempt(id, at), questionIds: [`${id}-q1`, `${id}-q2`] });
+    const m = mergeProgress(
+      { exams: [withIds('a5', 50), withIds('a3', 30), withIds('a1', 10)] },
+      { exams: [withIds('a4', 40), withIds('a2', 20)] },
+    );
+    expect(m.exams.map((x) => x.id)).toEqual(['a5', 'a4', 'a3', 'a2', 'a1']);
+    expect(m.exams.slice(0, 3).every((x) => Array.isArray(x.questionIds))).toBe(true);
+    expect(m.exams.slice(3).every((x) => x.questionIds === undefined)).toBe(true);
+  });
+
   it('preserves per-cert exam histories, unioned by attempt id', () => {
     const m = mergeProgress(
       { 'aws-saaExams': [attempt('s1', 10)], cysaExams: [attempt('c1', 10)] },

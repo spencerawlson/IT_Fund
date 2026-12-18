@@ -484,8 +484,79 @@ def _judgment_question_view(q: dict) -> dict:
     }
 
 
+
+#: Reviewed judgment questions served per CISSP domain per exam. The pool
+#: holds 4 per domain (Domains 2/5/6); serving 2 rotates the set between
+#: attempts instead of repeating all 12 every exam, and seen-question
+#: deprioritisation (below) prefers the pair a learner has not just seen.
+JUDGMENT_PER_DOMAIN = 2
+
+
+def _deprioritise_seen(items: list, seen_ids: set, rng: random.Random) -> list:
+    """Shuffle, then stable-partition unseen before seen.
+
+    Seen items are deprioritised, never excluded: when a pool is smaller
+    than the quota (or everything is seen) they still fill the exam, so
+    quotas, relevance tiers and shortfall behaviour are unchanged."""
+    out = list(items)
+    rng.shuffle(out)
+    if not seen_ids:
+        return out
+    return [i for i in out if i["id"] not in seen_ids] + [i for i in out if i["id"] in seen_ids]
+
+
+def _seen_question_ids(state: dict, cert_id: str) -> set:
+    """Question ids a learner has seen in prior exams for this cert, read
+    from the existing progress JSON (no schema change): the current/last
+    exam session's questions plus `questionIds` recorded on recent history
+    attempts (frontend keeps them on the 3 newest attempts only, bounding
+    progress size). Defensive throughout — malformed state means no seen
+    ids, never an error."""
+    if not isinstance(state, dict):
+        return set()
+    if cert_id == "cissp":
+        session, history = state.get("exam"), state.get("exams")
+    elif cert_id == "secplus":
+        session, history = state.get("secplusExam"), state.get("secplusExams")
+    else:
+        cert_exams = state.get("certExams")
+        session = cert_exams.get(cert_id) if isinstance(cert_exams, dict) else None
+        history = state.get(f"{cert_id}Exams")
+    seen: set = set()
+    if isinstance(session, dict) and isinstance(session.get("questions"), list):
+        for q in session["questions"]:
+            if isinstance(q, dict) and isinstance(q.get("id"), str):
+                seen.add(q["id"])
+    if isinstance(history, list):
+        for attempt in history:
+            if isinstance(attempt, dict) and isinstance(attempt.get("questionIds"), list):
+                for qid in attempt["questionIds"]:
+                    if isinstance(qid, str):
+                        seen.add(qid)
+    return seen
+
+
+def _load_seen_question_ids(user_id: str | None, cert_id: str) -> set:
+    """Seen ids from the learner's stored progress row. Any failure
+    (no row, DB unavailable, malformed state) degrades to an empty set:
+    a progress problem must never break building an exam."""
+    if not user_id:
+        return set()
+    try:
+        import db
+        from db_models import Progress
+
+        with db.SessionLocal() as session:
+            row = session.get(Progress, user_id)
+            state = row.state if row else {}
+        return _seen_question_ids(state or {}, cert_id)
+    except Exception:
+        log.warning("seen-question lookup failed; building exam without it", exc_info=True)
+        return set()
+
+
 def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.Random | None = None,
-               lang: str = "en") -> dict:
+               lang: str = "en", seen_ids: set | None = None) -> dict:
     """Build one timed exam: domain-weighted sampling without replacement, option
     order and question order shuffled. Returns { questions, quotas, shortfalls,
     lang } where each question is { id, domain, card, options, correct }. The
@@ -495,7 +566,12 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
     `lang` fr/es overlays the WHOLE pool before sampling (all-or-nothing
     per cert — see _exam_served_lang); until the pool is complete the full
     English exam is served with lang "en". The `correct` index logic is
-    untouched: it indexes options built from the overlaid strings."""
+    untouched: it indexes options built from the overlaid strings.
+
+    `seen_ids` (cards/questions from the learner's prior exams) are
+    deprioritised within every pool — unseen first, seen only as filler —
+    so repeat exams recycle less. They are never excluded, and domain
+    quotas / relevance tiers are unchanged."""
     if cert_id not in CERTS:
         raise KeyError(f"unknown cert exam: {cert_id}")
     served_lang = _exam_served_lang(data, cert_id, lang)
@@ -505,6 +581,7 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
     total = count or default_count
     domains = data["domains"][domain_key]
     rng = rng or random.Random()
+    seen_ids = seen_ids or set()
     quotas = domain_quotas(domains, total)
 
     decks = _deck_index(data)
@@ -538,15 +615,14 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
         quota = quotas[d["id"]]
         pool = list(by_domain.get(d["id"], []))
         if cert_id == "cissp":
-            judgment = list(judgment_by_domain.get(d["id"], []))
-            rng.shuffle(judgment)
-            take_judgment = judgment[:quota]
+            judgment = _deprioritise_seen(judgment_by_domain.get(d["id"], []), seen_ids, rng)
+            take_judgment = judgment[: min(quota, JUDGMENT_PER_DOMAIN)]
             picked_judgment.extend(take_judgment)
             remaining = quota - len(take_judgment)
-            core = [c for c in pool if _cissp_relevance_tier(c) == "core"]
-            supplementary = [c for c in pool if _cissp_relevance_tier(c) != "core"]
-            rng.shuffle(core)
-            rng.shuffle(supplementary)
+            core = _deprioritise_seen(
+                [c for c in pool if _cissp_relevance_tier(c) == "core"], seen_ids, rng)
+            supplementary = _deprioritise_seen(
+                [c for c in pool if _cissp_relevance_tier(c) != "core"], seen_ids, rng)
             core_target = min(remaining, max(0, math.ceil(quota * core_floor_fraction) - len(take_judgment)))
             take = core[:core_target]
             take += supplementary[: remaining - len(take)]
@@ -556,7 +632,7 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
             if len(take) + len(take_judgment) < quota:
                 shortfalls.append(d["id"])
         else:
-            rng.shuffle(pool)
+            pool = _deprioritise_seen(pool, seen_ids, rng)
             take = pool[:quota]
             picked.extend((c, d["id"]) for c in take)
             if len(take) < quota:
@@ -564,8 +640,7 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
     if shortfalls:
         seen = {c["id"] for c, _ in picked}
         missing = total - len(picked) - len(picked_judgment)
-        rest = [c for c in cards if c["id"] not in seen]
-        rng.shuffle(rest)
+        rest = _deprioritise_seen([c for c in cards if c["id"] not in seen], seen_ids, rng)
         for card in rest[:missing]:
             picked.append((card, deck_domain.get(card["deckId"]) or shortfalls[0]))
 
@@ -625,5 +700,8 @@ def content_exam(cert_id: str, request: Request, count: int | None = None, lang:
     _, _, default_count = CERTS[cert_id]
     if count is not None:
         count = max(1, min(count, default_count))
-    exam = build_exam(data, cert_id, count, lang=lang)
+    # Deprioritise cards/questions from this learner's prior exams (read
+    # from their existing progress JSON; degrades to none on any failure).
+    exam = build_exam(data, cert_id, count, lang=lang,
+                      seen_ids=_load_seen_question_ids(user_id, cert_id))
     return _json({"cert": cert_id, **exam}, cache="no-store")

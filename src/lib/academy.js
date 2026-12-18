@@ -360,6 +360,24 @@ export const EXAM_QUESTION_COUNT = 100;
 export const EXAM_DURATION_MIN = 180;
 export const EXAM_PASS_PCT = 70;
 export const EXAM_HISTORY_LIMIT = 20;
+// Seen-question deprioritisation: a finished attempt records its question
+// ids so the server sampler can prefer unseen cards/questions next time
+// (backend/content.py reads them from the synced progress JSON — no schema
+// change). Ids are kept only on the newest few attempts to bound the
+// progress payload (20 attempts x 100 UUIDs would be ~78KB of the 256KB cap).
+export const SEEN_QUESTION_HISTORY_ATTEMPTS = 3;
+
+function capSeenQuestionIds(history) {
+  return history.map((attempt, i) => {
+    if (i < SEEN_QUESTION_HISTORY_ATTEMPTS || !attempt.questionIds) return attempt;
+    const { questionIds, ...rest } = attempt;
+    return rest;
+  });
+}
+
+function attemptQuestionIds(exam) {
+  return (exam.questions || []).map((q) => q.id).filter(Boolean);
+}
 
 // Exam questions are built server-side (see backend/content.py) so the client
 // never sees the pools. startPracticeExam fetches one; scoreExam stays pure.
@@ -447,8 +465,9 @@ export function finishPracticeExam() {
     pct: result.pct,
     passed: result.passed,
     perDomain: Object.fromEntries(CISSP_DOMAINS.map((d) => [d.id, result.perDomain[d.id].pct])),
+    questionIds: attemptQuestionIds(exam),
   };
-  const exams = [attempt, ...(state.exams || [])].slice(0, EXAM_HISTORY_LIMIT);
+  const exams = capSeenQuestionIds([attempt, ...(state.exams || [])].slice(0, EXAM_HISTORY_LIMIT));
   const finished = { ...exam, finishedAt: Date.now(), result };
   write(withBadges(withXp({ ...state, exams, exam: finished }, result.correct * XP.examPerCorrect)));
   return finished;
@@ -560,8 +579,9 @@ export function finishSecplusPracticeExam() {
     pct: result.pct,
     passed: result.passed,
     perDomain: Object.fromEntries(SECURITY_PLUS_DOMAINS.map((d) => [d.id, result.perDomain[d.id].pct])),
+    questionIds: attemptQuestionIds(exam),
   };
-  const secplusExams = [attempt, ...(state.secplusExams || [])].slice(0, SECPLUS_EXAM_HISTORY_LIMIT);
+  const secplusExams = capSeenQuestionIds([attempt, ...(state.secplusExams || [])].slice(0, SECPLUS_EXAM_HISTORY_LIMIT));
   const finished = { ...exam, finishedAt: Date.now(), result };
   write(withBadges(withXp({ ...state, secplusExams, secplusExam: finished }, result.correct * XP.examPerCorrect)));
   return finished;
@@ -716,9 +736,10 @@ export function finishCertPracticeExam(certId) {
     pct: result.pct,
     passed: result.passed,
     perDomain: Object.fromEntries(cfg.domains.map((d) => [d.id, result.perDomain[d.id].pct])),
+    questionIds: attemptQuestionIds(exam),
   };
   const key = `${certId}Exams`;
-  const history = [attempt, ...(state[key] || [])].slice(0, CERT_EXAM_HISTORY_LIMIT);
+  const history = capSeenQuestionIds([attempt, ...(state[key] || [])].slice(0, CERT_EXAM_HISTORY_LIMIT));
   const finished = { ...exam, finishedAt: Date.now(), result };
   write(withBadges(withXp(
     { ...state, [key]: history, certExams: { ...(state.certExams || {}), [certId]: finished } },

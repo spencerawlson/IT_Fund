@@ -139012,6 +139012,246 @@
         ],
         "correctIndex": 2,
         "takeaway": "Sample failures are findings, not noise: expand the sample, rate the deficiency honestly, and fix the shared-account root cause."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "2.1",
+          "upcoming2027": "2.1"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "e2cf0bad-2905-49af-904a-beacdb0717af",
+        "domain": 2,
+        "objectiveId": "2.1",
+        "difficulty": "advanced",
+        "stem": "Fictional manufacturer Aldergrove Components is being acquired. To speed due diligence, the deal team uploads customer contracts, product source code, payroll records and board minutes to a data room and gives every bidder full download access with no expiry. The data owners were not consulted. What is the BEST action?",
+        "options": [
+          {
+            "text": "Leave access as it is, because every bidder signed a non-disclosure agreement before entering the room.",
+            "rationale": "Wrong: an NDA is a legal remedy after disclosure, not a preventive control. It does not limit what each bidder can take or how long copies live."
+          },
+          {
+            "text": "Inventory and classify the contents, remove what due diligence does not need, and have each data owner approve bidder-specific, expiring, logged access to the rest.",
+            "rationale": "Correct: classification and owner approval come before sharing. Least-privilege, time-boxed access per bidder keeps the deal moving without handing every bidder everything."
+          },
+          {
+            "text": "Encrypt the data room at rest and keep the same access, since encryption protects the contents from misuse.",
+            "rationale": "Wrong: encryption at rest does not stop an authorised bidder from downloading and misusing plaintext they were given access to."
+          },
+          {
+            "text": "Close the data room until the acquisition completes, so no bidder sees anything sensitive beforehand.",
+            "rationale": "Wrong: due diligence is a legitimate business need. The managerial answer is proportionate control of the sharing, not blocking the transaction."
+          }
+        ],
+        "correctIndex": 1,
+        "takeaway": "A data room is a disclosure decision: classify first, minimise what is shared, and let data owners approve expiring, logged, per-recipient access."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "2.5",
+          "upcoming2027": "2.5"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "da414560-3894-4a69-8d00-49cfee10546b",
+        "domain": 2,
+        "objectiveId": "2.5",
+        "difficulty": "intermediate",
+        "stem": "At fictional clinic group Merrivale Health, a classification policy exists but staff rarely apply labels, and the data-loss-prevention tool only acts on labelled files. An audit finds unlabelled confidential documents in externally shared folders. What should the security manager do FIRST?",
+        "options": [
+          {
+            "text": "Discipline the staff who shared the unlabelled documents, to make the policy consequences clear.",
+            "rationale": "Wrong: punishment after the fact does not fix a workflow in which labelling is optional, easy to forget and invisible until audit."
+          },
+          {
+            "text": "Buy more DLP licences so the tool can scan a larger share of the file estate.",
+            "rationale": "Wrong: wider scanning of a label-dependent control still misses exactly the unlabelled material the audit found."
+          },
+          {
+            "text": "Relabel the archive once with a script, then report the classification programme as complete.",
+            "rationale": "Wrong: a one-time cleanup decays immediately while new documents are still created and shared without labels."
+          },
+          {
+            "text": "Make labelling the default in the workflow — automatic or default labels, owner attestation for external shares, and blocking or warning on unlabelled confidential material leaving.",
+            "rationale": "Correct: handling controls must work at the moment of sharing, not rely on memory. Defaults, automation and a guardrail on external sharing fix the root cause."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "A label nobody applies protects nothing: build classification into the workflow with defaults, automation and guardrails at the sharing point."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "5.5",
+          "upcoming2027": "5.5"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "edb83919-4cbd-4bc0-aaa3-ac189586baf7",
+        "domain": 5,
+        "objectiveId": "5.5",
+        "difficulty": "advanced",
+        "stem": "A fictional bank, Corvid Financial, finds 40 service accounts unused for over 180 days. Several hold privileged rights, their original owners have left, and application teams fear disabling them will break production jobs. What is the BEST approach?",
+        "options": [
+          {
+            "text": "Assign an owner to each account, monitor for use, then disable them in a staged, reversible window with alerting and rollback before removing them and rotating any shared secrets.",
+            "rationale": "Correct: ownership and evidence of non-use come first; staged, reversible disablement manages the breakage fear without leaving dormant privilege in place indefinitely."
+          },
+          {
+            "text": "Delete all 40 accounts tonight, because 180 days of non-use proves nothing depends on them.",
+            "rationale": "Wrong: non-use is strong evidence, not proof — a quarterly or annual job may still depend on one. Unstaged deletion risks an avoidable outage."
+          },
+          {
+            "text": "Leave the accounts alone, because service accounts are exempt from access reviews.",
+            "rationale": "Wrong: dormant privileged accounts with no owner are exactly what access reviews exist to catch; they are prime targets for misuse."
+          },
+          {
+            "text": "Change each account password and record the new passwords in the team password vault.",
+            "rationale": "Wrong: rotating secrets on accounts nobody owns or needs preserves the dormant privilege instead of removing it."
+          }
+        ],
+        "correctIndex": 0,
+        "takeaway": "Dormant service accounts need an owner, evidence of non-use, and staged reversible disablement — not indefinite exemption or a risky mass deletion."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "5.2",
+          "upcoming2027": "5.2"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "7df8add4-44bd-461d-9365-728b27108b04",
+        "domain": 5,
+        "objectiveId": "5.2",
+        "difficulty": "advanced",
+        "stem": "At fictional insurer Pellinore Mutual, attackers flood employees with MFA push prompts until one approves, and the help desk resets MFA for callers who know an employee ID and manager name. What is the BEST response?",
+        "options": [
+          {
+            "text": "Train employees never to approve unexpected prompts and close the finding once attendance is recorded.",
+            "rationale": "Wrong: training helps, but a control that fails when a tired employee taps once — and a reset process anyone can talk through — needs engineering, not just awareness."
+          },
+          {
+            "text": "Disable push MFA and rely on longer passwords until a replacement is budgeted.",
+            "rationale": "Wrong: removing the second factor trades a fixable weakness for a much larger exposure."
+          },
+          {
+            "text": "Move to number-matching or phishing-resistant MFA with push throttling and alerting, and require strong identity proofing with a controlled temporary-access process for help-desk resets.",
+            "rationale": "Correct: number matching and throttling break the fatigue attack, phishing-resistant factors resist relay, and the reset path — the real back door — gets proofing as strong as enrolment."
+          },
+          {
+            "text": "Add security questions to the help-desk reset script so callers must know more personal details.",
+            "rationale": "Wrong: personal details are widely available or guessable; knowledge questions do not prove the caller is the employee."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "MFA fatigue and weak resets are design flaws: number-matching or phishing-resistant factors, throttled prompts, and reset proofing as strong as enrolment."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "6.2",
+          "upcoming2027": "6.2"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "f4e21d98-c879-452a-9ad0-d620a2b855a5",
+        "domain": 6,
+        "objectiveId": "6.2",
+        "difficulty": "intermediate",
+        "stem": "During an authorised penetration test at fictional retailer Sable & Fern, the tester discovers a critical flaw in an adjacent payment system that is explicitly out of scope. The test lead wants to exploit it to prove impact before the report is written. What is the BEST action?",
+        "options": [
+          {
+            "text": "Exploit it quietly and include the proof in the report, since demonstrating impact is the point of the test.",
+            "rationale": "Wrong: authorisation defines the legal boundary of the test. Exploiting an out-of-scope payment system can create real harm and liability, however good the intent."
+          },
+          {
+            "text": "Delete the notes about the adjacent system, because out-of-scope findings do not belong in the report.",
+            "rationale": "Wrong: suppressing a known critical exposure leaves the organisation blind to a real risk the test legitimately observed."
+          },
+          {
+            "text": "Accept a verbal scope extension from the test lead and continue testing the payment system.",
+            "rationale": "Wrong: only the asset owner can authorise testing their system, and scope changes belong in writing before testing, not as a verbal aside."
+          },
+          {
+            "text": "Stop at observation, preserve minimal evidence, notify the scope and system owners, and test further only under a written scope amendment — reporting the exposure either way.",
+            "rationale": "Correct: the finding is reported and owned, further testing waits for proper authorisation, and nobody crosses the legal boundary to prove a point."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "Scope is authorisation, not paperwork: observe, preserve, notify, and get a written amendment before testing an out-of-scope system."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "6.5",
+          "upcoming2027": "6.5"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "e9e8d2c7-5491-4235-9a11-93fd93097821",
+        "domain": 6,
+        "objectiveId": "6.5",
+        "difficulty": "advanced",
+        "stem": "At fictional logistics firm Harrowgate Freight, the board dashboard shows detection time improving every quarter. You learn the metric counts only closed incident tickets, while serious cases reclassified as \"events\" are excluded, and one excluded case was a breach. What is the BEST next step?",
+        "options": [
+          {
+            "text": "Keep the definition unchanged, because changing it would break trend comparability for the board.",
+            "rationale": "Wrong: a consistently wrong metric is still wrong, and comparability with misleading history is worth less than a true picture."
+          },
+          {
+            "text": "Correct the metric definition to include reclassified cases, independently sample classifications, restate the trend honestly, and report the deficiency and the excluded breach to governance.",
+            "rationale": "Correct: assessment must surface uncomfortable truth. Fixing the definition, verifying classifications independently and restating the trend restores the board's ability to govern."
+          },
+          {
+            "text": "Add several new dashboard metrics so the board has more numbers to balance this one.",
+            "rationale": "Wrong: more metrics around a misleading one dilute attention without correcting the false assurance."
+          },
+          {
+            "text": "Remove the dashboard until the SOC can guarantee perfect incident classification.",
+            "rationale": "Wrong: perfection is not the standard; an honest, well-defined metric with known limits serves governance better than no reporting."
+          }
+        ],
+        "correctIndex": 1,
+        "takeaway": "Metrics that exclude the bad cases manufacture assurance: fix the definition, sample independently, restate the trend, and tell governance."
       }
     ],
     "scenarioBacklog": [
@@ -139023,16 +139263,6 @@
       {
         "title": "Risk acceptance signed by the wrong owner",
         "domain": 1,
-        "status": "backlog"
-      },
-      {
-        "title": "The acquisition data room",
-        "domain": 2,
-        "status": "backlog"
-      },
-      {
-        "title": "Labels nobody applied",
-        "domain": 2,
         "status": "backlog"
       },
       {
@@ -139053,26 +139283,6 @@
       {
         "title": "DNS as the exfiltration road",
         "domain": 4,
-        "status": "backlog"
-      },
-      {
-        "title": "Dormant service accounts",
-        "domain": 5,
-        "status": "backlog"
-      },
-      {
-        "title": "MFA fatigue at the help desk",
-        "domain": 5,
-        "status": "backlog"
-      },
-      {
-        "title": "The pentest scope argument",
-        "domain": 6,
-        "status": "backlog"
-      },
-      {
-        "title": "Metrics that hide the breach",
-        "domain": 6,
         "status": "backlog"
       },
       {

@@ -798,7 +798,7 @@ describe('lesson slide decks (carousel)', () => {
 });
 
 
-describe('CISSP Phase 2 first slice (exporter)', () => {
+describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
   it('objective map keeps current production weights separate from 2027', () => {
     const full = buildContentJson();
     const { objectiveMap, relevance, judgmentQuestions, scenarioBacklog } = full.cisspPhase2;
@@ -810,12 +810,12 @@ describe('CISSP Phase 2 first slice (exporter)', () => {
       .toEqual([16, 10, 13, 13, 13, 12, 13, 10]);
     expect(objectiveMap.upcoming2027.domains.reduce((s, d) => s + d.weight, 0)).toBe(100);
     expect(relevance.weightsUnchanged).toBe(true);
-    expect(scenarioBacklog).toHaveLength(18);
+    expect(scenarioBacklog).toHaveLength(12);
     expect(scenarioBacklog.every((b) => b.status === 'backlog')).toBe(true);
-    expect(judgmentQuestions).toHaveLength(6);
+    expect(judgmentQuestions).toHaveLength(12);
   });
 
-  it('six judgment questions: 2 each D2/D5/D6, complete, varied positions', () => {
+  it('twelve judgment questions: 4 each D2/D5/D6, complete, varied positions', () => {
     const { judgmentQuestions } = buildContentJson().cisspPhase2;
     const perDomain = {};
     for (const q of judgmentQuestions) {
@@ -828,19 +828,20 @@ describe('CISSP Phase 2 first slice (exporter)', () => {
       expect(q.takeaway).toBeTruthy();
       expect(q.translationsPending).toEqual(['fr', 'es']);
     }
-    expect(perDomain).toEqual({ 2: 2, 5: 2, 6: 2 });
+    expect(perDomain).toEqual({ 2: 4, 5: 4, 6: 4 });
     expect(new Set(judgmentQuestions.map((q) => q.correctIndex)).size).toBeGreaterThanOrEqual(3);
-    expect(new Set(judgmentQuestions.map((q) => q.id)).size).toBe(6);
+    expect(new Set(judgmentQuestions.map((q) => q.id)).size).toBe(12);
   });
 
   it('judgment bodies are API-only: absent from the public build (canary)', () => {
     const pubText = JSON.stringify(buildPublicData());
     const committedText = readFileSync(join(ROOT, 'src', 'data', 'content-public.js'), 'utf8');
-    for (const canary of ['Harborline Insurance', 'Northgate Outfitters', 'Cedarline Freight', 'Valebridge Pay', 'cisspPhase2']) {
+    for (const canary of ['Harborline Insurance', 'Northgate Outfitters', 'Cedarline Freight', 'Valebridge Pay', 'Aldergrove Components', 'Merrivale Health', 'Corvid Financial', 'Pellinore Mutual', 'Sable & Fern', 'Harrowgate Freight', 'cisspPhase2']) {
       expect(pubText).not.toContain(canary);
       expect(committedText).not.toContain(canary);
     }
     expect(JSON.stringify(buildContentJson())).toContain('Harborline Insurance');
+    expect(JSON.stringify(buildContentJson())).toContain('Aldergrove Components');
   });
 
   it('validation rejects a 2027 production switch and broken questions', () => {

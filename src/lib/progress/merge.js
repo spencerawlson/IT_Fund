@@ -107,7 +107,18 @@ function mergeExamHistory(a = [], b = []) {
     // iterated last) wins, so the result is deterministic.
     if (!prev || num(attempt.at) >= num(prev.at)) byId.set(attempt.id, attempt);
   }
-  return [...byId.values()].sort((x, y) => num(y.at) - num(x.at)).slice(0, EXAM_HISTORY_LIMIT);
+  // Seen-question ids (sampler deprioritisation) ride on the newest
+  // attempts only — strip them from older ones after a union so two
+  // devices can't re-inflate the progress payload (mirrors academy.js
+  // SEEN_QUESTION_HISTORY_ATTEMPTS).
+  return [...byId.values()]
+    .sort((x, y) => num(y.at) - num(x.at))
+    .slice(0, EXAM_HISTORY_LIMIT)
+    .map((attempt, i) => {
+      if (i < 3 || !attempt.questionIds) return attempt;
+      const { questionIds, ...rest } = attempt;
+      return rest;
+    });
 }
 
 function isFinishedExam(session) {
