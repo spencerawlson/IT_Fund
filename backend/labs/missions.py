@@ -1,9 +1,16 @@
-"""Cyber Missions: story framing over a real lab (vertical slice).
+"""Cyber Missions: story framing over a real lab, plus lab-optional
+decision-board missions (CISSP Phase 2).
 
-A mission wraps one lab: the same lab objectives, validated the same way,
-plus a small set of mission-only objectives (investigate, document, report)
-validated against the mission attempt's own findings dict. The mission never
-changes what runs or what validates in the lab itself.
+A lab mission wraps one lab: the same lab objectives, validated the same
+way, plus a small set of mission-only objectives (investigate, document,
+report) validated against the mission attempt's own findings dict. The
+mission never changes what runs or what validates in the lab itself.
+
+A decision-board mission wraps NO lab (lab_id is None, the attempt's
+lab_session_id is NULL): the learner inspects evidence cards, makes gated
+decisions, documents and files the same report. Shape dispatch is explicit
+(`shape`): "lab-soc" | "lab-terminal" | "decision-board" — the frontend
+renders by shape, never by guessing from the mission id.
 
 Registry: id -> definition, validated once at import (mirroring
 labs/registry.py) — every objective must reference a validator that exists,
@@ -31,10 +38,14 @@ class MissionObjective:
     hints: list[str] = field(default_factory=list)
 
 
+MISSION_SHAPES = ("lab-soc", "lab-terminal", "decision-board")
+
+
 @dataclass(frozen=True)
 class MissionDefinition:
     id: str
-    lab_id: str
+    #: Wrapped lab, or None for a lab-optional decision-board mission.
+    lab_id: str | None
     lesson_id: str
     cissp_domain: int
     version: int
@@ -54,8 +65,21 @@ class MissionDefinition:
     #: Mission-only objectives. The lab's own objectives (from the wrapped
     #: lab definition) come first in every combined view; see all_objectives().
     objectives: list[MissionObjective] = field(default_factory=list)
+    #: Explicit frontend/backend shape dispatch (see MISSION_SHAPES).
+    shape: str = "lab-terminal"
+    title: str = ""
+    #: Content language. Decision-board missions ship English-first with
+    #: FR/ES identified as pending follow-up — never labelled translated.
+    language: str = "en"
+    translations_pending: list[str] = field(default_factory=list)
+    #: Decision-board content: {"evidence": [{id,title,body}],
+    #: "decisions": [{id,prompt,options:[{id,label}]}]}. Correct answers
+    #: live only in the decisions objective's validator args, never here.
+    board: dict[str, Any] | None = None
 
     def lab_objectives(self) -> list:
+        if self.lab_id is None:
+            return []
         lab = get_lab(self.lab_id)
         if lab is None:
             raise ValueError(f"mission {self.id} references unknown lab {self.lab_id!r}")
@@ -70,6 +94,10 @@ class MissionDefinition:
             "id": self.id,
             "lab_id": self.lab_id,
             "callsign": self.callsign,
+            "title": self.title,
+            "shape": self.shape,
+            "language": self.language,
+            "translations_pending": list(self.translations_pending),
             "lesson_id": self.lesson_id,
             "cissp_domain": self.cissp_domain,
             "difficulty": self.difficulty,
@@ -79,7 +107,9 @@ class MissionDefinition:
 
     def public_dict(self) -> dict[str, Any]:
         """Full public view: briefing, objectives (id/label/hints only) and
-        scoring — no validator names or args, which are server-side."""
+        scoring — no validator names or args, which are server-side. The
+        decision board (evidence + decision options) is public to entitled
+        learners; which option is correct never leaves the server."""
         view = self.public_list_dict()
         view.update({
             "briefing": list(self.briefing),
@@ -90,6 +120,7 @@ class MissionDefinition:
             "scoring": dict(self.scoring),
             "debrief_win": self.debrief_win,
             "debrief_fail": self.debrief_fail,
+            "board": copy.deepcopy(self.board) if self.board else None,
         })
         return view
 
@@ -111,6 +142,11 @@ def initial_findings() -> dict[str, Any]:
         # learner reports it; the flood_source_identified validator checks
         # it against the ground truth in flood.pcap.
         "flood": {"source_ip": "", "flood_type": ""},
+        # Decision-board findings (CISSP Phase 2): evidence cards the
+        # learner has inspected, and the option chosen per decision.
+        # Decisions are gated server-side on full evidence inspection.
+        "evidence_inspected": [],
+        "decisions": {},
     }
 
 
@@ -131,6 +167,10 @@ def copy_findings(findings: dict[str, Any] | None) -> dict[str, Any]:
         out["incident_report"] = {"summary": "", "root_cause": "", "fix": "", "submitted": False}
     if not isinstance(out.get("flood"), dict):
         out["flood"] = {"source_ip": "", "flood_type": ""}
+    if not isinstance(out.get("evidence_inspected"), list):
+        out["evidence_inspected"] = []
+    if not isinstance(out.get("decisions"), dict):
+        out["decisions"] = {}
     return out
 
 
@@ -163,6 +203,8 @@ BROKEN_SHIELD = MissionDefinition(
     # rate + 30 XP lesson bonus the lab path pays — the mission pays its own
     # 80 on top, once per mission, even if the lab was done standalone first.
     xp=80,
+    shape="lab-soc",
+    title="Operation Broken Shield",
     objectives=[
         MissionObjective(
             id="topology",
@@ -225,6 +267,8 @@ PACKET_FLOOD = MissionDefinition(
     scoring={"per_objective": 10, "completion_bonus": 10},
     # Same XP rule as Broken Shield: 80 on first completion, replays 0.
     xp=80,
+    shape="lab-terminal",
+    title="Operation Packet Flood",
     objectives=[
         MissionObjective(
             id="flood-source",
@@ -256,14 +300,243 @@ PACKET_FLOOD = MissionDefinition(
     ],
 )
 
+def _decision_mission(*, evidence, decisions, answers, **kwargs) -> MissionDefinition:
+    """Build a lab-optional decision-board mission with the shared objective
+    set: inspect every evidence card, make every decision correctly,
+    document, file. Scoring is set so a complete run totals 100, matching
+    the lab missions (9 objectives x 10 + 10); XP is the same 80 on first
+    completion, 0 on replay."""
+    return MissionDefinition(
+        lab_id=None,
+        shape="decision-board",
+        language="en",
+        translations_pending=["fr", "es"],
+        scoring={"per_objective": 20, "completion_bonus": 20},
+        xp=80,
+        board={"evidence": evidence, "decisions": decisions},
+        objectives=[
+            MissionObjective(
+                id="evidence",
+                label="Inspect every evidence card",
+                validator="evidence_inspected",
+                args={"evidence": [e["id"] for e in evidence]},
+                hints=["Open each evidence card before deciding — decisions unlock once the evidence is complete"],
+            ),
+            MissionObjective(
+                id="decisions",
+                label="Make every decision correctly",
+                validator="decision_board_correct",
+                args={"answers": dict(answers)},
+                hints=["Re-read the evidence: the right call protects the business without keeping access or assurance nobody verified"],
+            ),
+            MissionObjective(
+                id="document",
+                label="Document the incident",
+                validator="incident_documented",
+                hints=["Write what happened, the root cause, and the fix you chose"],
+            ),
+            MissionObjective(
+                id="report",
+                label="Submit the mission report",
+                validator="incident_report_submitted",
+                hints=["File the report once every other objective passes"],
+            ),
+        ],
+        **kwargs,
+    )
+
+
+# CISSP Phase 2, Domain 5 (Identity and Access Management). Fictional
+# company and people; English-first, FR/ES follow-up pending.
+ACCESS_AFTER_TRANSFER = _decision_mission(
+    id="op-access-after-transfer",
+    lesson_id="cissp-d5",
+    cissp_domain=5,
+    version=1,
+    callsign="ACCESS AFTER THE TRANSFER",
+    title="Access After the Transfer",
+    difficulty="intermediate",
+    estimated_minutes=20,
+    briefing=[
+        "Orion Technologies — an internal transfer went through last week, and the access review just flagged what came with it.",
+        "Inspect the evidence: the transfer ticket, the entitlement report, and the approval log. Then decide what happens to the inherited access, the new role, and the approvals already made.",
+        "Correct the access with least privilege and separation of duties — keep legitimate work flowing — then document the incident and file your report.",
+        "This mission runs on the decision board below, not a lab terminal: inspect every evidence card first, then make each decision. Your objectives are listed on the board.",
+    ],
+    debrief_win=(
+        "Mission complete, Agent. The inherited approvals are gone, the new role holds only what "
+        "its owner approved, and the approvals made in the gap are accounted for. That is the "
+        "identity lifecycle in practice — a transfer removes the old job's access before it adds the new one."
+    ),
+    debrief_fail=(
+        "The mission is not complete yet, Agent. Review the open objectives — access is only "
+        "correct when the old role is removed, the new one is owner-approved, and the gap is reviewed."
+    ),
+    evidence=[
+        {
+            "id": "transfer-ticket",
+            "title": "Transfer ticket",
+            "body": "Maya R. moved from Payroll to Sales on Monday. The ticket says: 'Add Sales discount-approval role.' Nothing on the ticket removes her Payroll payment-approval role, and no data owner signed either side of the change.",
+        },
+        {
+            "id": "entitlement-report",
+            "title": "Entitlement report",
+            "body": "Maya currently holds BOTH payroll payment approval and sales discount approval. Either role alone is legitimate for its team; together they let one person approve a discounted sale and approve the payment that settles it.",
+        },
+        {
+            "id": "approval-log",
+            "title": "Approval log",
+            "body": "Since the transfer, Maya approved two payroll payments and one sales discount. All three look like ordinary business, but all were approved under a combination of rights she should never have held at once.",
+        },
+        {
+            "id": "manager-note",
+            "title": "Manager note",
+            "body": "Maya's new manager writes: 'She is trusted and busy — can we leave both roles until the annual review? Sales needs her discount approvals this week.'",
+        },
+    ],
+    decisions=[
+        {
+            "id": "inherited-access",
+            "prompt": "What happens to Maya's payroll payment-approval rights?",
+            "options": [
+                {"id": "keep-until-review", "label": "Leave them until the annual access review; she is trusted"},
+                {"id": "remove-now", "label": "Remove them now — the transfer ended that job's access"},
+                {"id": "manager-countersign", "label": "Keep them, but require her manager to countersign each approval"},
+            ],
+        },
+        {
+            "id": "new-role",
+            "prompt": "How should her Sales discount-approval access be handled?",
+            "options": [
+                {"id": "owner-approve-recertify", "label": "Have the Sales data owner approve only what the role needs, then recertify her entitlements"},
+                {"id": "ticket-is-enough", "label": "The transfer ticket already granted it, so nothing more is needed"},
+                {"id": "remove-sales", "label": "Remove the Sales role too, since the ticket was flawed"},
+            ],
+        },
+        {
+            "id": "gap-approvals",
+            "prompt": "What about the three approvals Maya made while holding both roles?",
+            "options": [
+                {"id": "ignore-ordinary", "label": "Ignore them — they look like ordinary business"},
+                {"id": "accuse-fraud", "label": "Treat them as fraud and suspend Maya immediately"},
+                {"id": "independent-review", "label": "Have them independently reviewed and document the outcome"},
+            ],
+        },
+    ],
+    answers={
+        "inherited-access": "remove-now",
+        "new-role": "owner-approve-recertify",
+        "gap-approvals": "independent-review",
+    },
+)
+
+# CISSP Phase 2, Domain 6 (Security Assessment and Testing). Fictional
+# company; English-first, FR/ES follow-up pending.
+RESTORE_BEFORE_SIGNOFF = _decision_mission(
+    id="op-restore-before-signoff",
+    lesson_id="cissp-d6",
+    cissp_domain=6,
+    version=1,
+    callsign="RESTORE BEFORE YOU SIGN OFF",
+    title="Restore Before You Sign Off",
+    difficulty="intermediate",
+    estimated_minutes=20,
+    briefing=[
+        "Orion Technologies — the backup dashboard has been green for 90 days, and the audit committee wants a signature saying recovery objectives are met.",
+        "Inspect the evidence: the backup report, the restore history, the recovery objectives, and the change log. Then decide what proof is enough, how to test safely, and what the sign-off may honestly say.",
+        "Verify before you assure — a green job is not a restored system — then document the incident and file your report.",
+        "This mission runs on the decision board below, not a lab terminal: inspect every evidence card first, then make each decision. Your objectives are listed on the board.",
+    ],
+    debrief_win=(
+        "Mission complete, Agent. Recovery is proven by a restore, not by a dashboard: integrity "
+        "checked, the application back, RTO and RPO measured against the objectives. That is "
+        "assessment in practice — evidence first, signature second."
+    ),
+    debrief_fail=(
+        "The mission is not complete yet, Agent. Review the open objectives — nobody signs off "
+        "recovery that has never been restored."
+    ),
+    evidence=[
+        {
+            "id": "backup-report",
+            "title": "Backup report",
+            "body": "Every nightly backup job has succeeded for 90 days. Job logs confirm data was written; nothing in the report reads it back or checks integrity.",
+        },
+        {
+            "id": "restore-history",
+            "title": "Restore history",
+            "body": "No restore of the order system has ever been tested. The last restore of any system was a single file, two years ago, by an engineer who has since left.",
+        },
+        {
+            "id": "recovery-objectives",
+            "title": "Recovery objectives",
+            "body": "The business requires the order system back within 4 hours (RTO) with at most 24 hours of data loss (RPO). Nobody has measured how long a full restore actually takes.",
+        },
+        {
+            "id": "change-log",
+            "title": "Change log",
+            "body": "Six weeks ago the backup agent was upgraded and the encryption keys were rotated. Backups since then use the new keys; whether the restore path has the right keys is untested.",
+        },
+    ],
+    decisions=[
+        {
+            "id": "signoff-now",
+            "prompt": "The committee wants the sign-off today. What do you do?",
+            "options": [
+                {"id": "sign-green", "label": "Sign — 90 days of green jobs is objective evidence"},
+                {"id": "sign-footnote", "label": "Sign with a footnote that restores are untested"},
+                {"id": "decline-until-restore", "label": "Decline until a restore test proves recovery"},
+            ],
+        },
+        {
+            "id": "test-method",
+            "prompt": "How should recovery be tested?",
+            "options": [
+                {"id": "isolated-restore", "label": "Restore into an isolated environment; verify integrity, application recovery and actual RTO/RPO"},
+                {"id": "production-failover", "label": "Fail production over tonight to prove it under real conditions"},
+                {"id": "read-logs", "label": "Re-read the backup job logs carefully and file them as evidence"},
+            ],
+        },
+        {
+            "id": "after-test",
+            "prompt": "The isolated restore works but takes 6 hours, past the 4-hour RTO. What goes in the report?",
+            "options": [
+                {"id": "round-down", "label": "Report the RTO as met — 6 hours is close enough"},
+                {"id": "honest-gap", "label": "Report the gap honestly with a remediation plan and retest date"},
+                {"id": "hide-result", "label": "Omit the timing; the restore succeeded, which is what matters"},
+            ],
+        },
+    ],
+    answers={
+        "signoff-now": "decline-until-restore",
+        "test-method": "isolated-restore",
+        "after-test": "honest-gap",
+    },
+)
+
 MISSION_DEFINITIONS: dict[str, MissionDefinition] = {}
 
-for _mission in (BROKEN_SHIELD, PACKET_FLOOD):
+for _mission in (BROKEN_SHIELD, PACKET_FLOOD, ACCESS_AFTER_TRANSFER, RESTORE_BEFORE_SIGNOFF):
     if _mission.id in MISSION_DEFINITIONS:
         raise ValueError(f"duplicate mission id: {_mission.id}")
-    lab = get_lab(_mission.lab_id)
-    if lab is None:
-        raise ValueError(f"mission {_mission.id} references unknown lab {_mission.lab_id!r}")
+    if _mission.shape not in MISSION_SHAPES:
+        raise ValueError(f"mission {_mission.id} has unknown shape {_mission.shape!r}")
+    if _mission.shape == "decision-board":
+        if _mission.lab_id is not None or not _mission.board:
+            raise ValueError(f"decision-board mission {_mission.id} must have no lab and a board")
+        _evidence_ids = [e["id"] for e in _mission.board["evidence"]]
+        _decision_ids = [d["id"] for d in _mission.board["decisions"]]
+        if len(set(_evidence_ids)) != len(_evidence_ids) or len(set(_decision_ids)) != len(_decision_ids):
+            raise ValueError(f"mission {_mission.id} board ids must be unique")
+        for _decision in _mission.board["decisions"]:
+            if len(_decision["options"]) < 2:
+                raise ValueError(f"mission {_mission.id} decision {_decision['id']} needs options")
+    else:
+        if _mission.lab_id is None:
+            raise ValueError(f"lab mission {_mission.id} must name a lab")
+        lab = get_lab(_mission.lab_id)
+        if lab is None:
+            raise ValueError(f"mission {_mission.id} references unknown lab {_mission.lab_id!r}")
     for _obj in _mission.all_objectives():
         if _obj.validator not in VALIDATORS:
             raise ValueError(

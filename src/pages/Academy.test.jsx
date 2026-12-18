@@ -28,7 +28,7 @@ function renderPage() {
 }
 
 describe('Academy home Missions section (audit B-25)', () => {
-  it('names and links all three missions below "Your progress", so a signed-in learner can find them from home', () => {
+  it('names and links all five missions below "Your progress", so a signed-in learner can find them from home', () => {
     const html = renderPage();
     // The section comes after the progress section — it used to not exist at all.
     expect(html.indexOf('Your progress')).toBeGreaterThan(-1);
@@ -38,6 +38,12 @@ describe('Academy home Missions section (audit B-25)', () => {
     expect(html).toContain('Operation Packet Flood');
     expect(html).toContain('href="/missions/op-broken-shield"');
     expect(html).toContain('href="/missions/op-packet-flood"');
+    // CISSP Phase 2 decision-board missions, English-first labelled.
+    expect(html).toContain('Access After the Transfer');
+    expect(html).toContain('Restore Before You Sign Off');
+    expect(html).toContain('href="/missions/op-access-after-transfer"');
+    expect(html).toContain('href="/missions/op-restore-before-signoff"');
+    expect(html).toContain('20 min');
     // Operation Glasshouse has no backend mission record and no /missions
     // page (no op-glasshouse anywhere in src or backend) — it links to its
     // lab instead of a mission page that would 404.

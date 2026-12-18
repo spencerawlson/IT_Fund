@@ -208,7 +208,8 @@ describe('MissionWorkspace', () => {
   it('generalizes beyond Broken Shield: only the SOC mission gets the topology + firewall', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     // No mission/lab/lesson id is hardcoded anymore — the shape comes from
-    // the route's mission id, the lab + lesson from the API.
+    // the definition's explicit `shape` field (route id only as a stub
+    // fallback), the lab + lesson from the API.
     expect(src).not.toContain('MISSION_LAB_ID');
     expect(src).not.toContain('MISSION_LESSON_ID');
     expect(src).toContain('missionId === SOC_MISSION_ID');
@@ -217,7 +218,10 @@ describe('MissionWorkspace', () => {
     // Terminal missions skip the topology, the firewall console and the
     // traffic test — and attest lab objectives + report the flooder
     // instead.
-    expect(src).toContain('!isSocMission');
+    expect(src).toContain("missionDef?.shape");
+    expect(src).toContain('isFloodMission');
+    expect(src).toContain('isDecisionMission');
+    expect(src).toContain('DecisionBoard');
     expect(src).toContain('FloodReportForm');
     expect(src).toContain('MissionLabObjectives');
     expect(src).toContain('attestLabObjective');

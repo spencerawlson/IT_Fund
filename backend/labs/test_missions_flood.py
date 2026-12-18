@@ -201,12 +201,14 @@ def test_mission_definition_references_only_registered_validators():
     assert "syn flood" in flood_obj.args["flood_types"]
 
 
-def test_definitions_list_both_missions_and_hide_validator_internals():
+def test_definitions_list_all_missions_and_hide_validator_internals():
     h = _user("cat-flood")
     r = client.get("/api/missions/definitions", cookies=h)
     assert r.status_code == 200
     missions = r.json()["missions"]
-    assert {m["id"] for m in missions} == {"op-broken-shield", MISSION_ID}
+    assert {m["id"] for m in missions} == {"op-broken-shield", MISSION_ID,
+                                            "op-access-after-transfer",
+                                            "op-restore-before-signoff"}
     flood = next(m for m in missions if m["id"] == MISSION_ID)
     assert flood["callsign"] == "OPERATION PACKET FLOOD"
     assert flood["lab_id"] == LAB_ID

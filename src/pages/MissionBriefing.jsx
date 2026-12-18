@@ -96,8 +96,13 @@ export default function MissionBriefing() {
   // frontend copy under `brief`.
   // Localized SOC script: FR/ES brief lines (pre-rendered voices) when
   // the mission has them; English API lines otherwise.
-  const localizedBrief = lang !== 'en'
-    ? getMission({ id: missionDef?.lab_id || LAB_FOR_MISSION_ROUTE[missionId] }, lang)?.brief
+  // Only lab missions with a curated localized brief get one. Decision-
+  // board missions are English-first (FR/ES pending): getMission would
+  // fabricate a generated brief for their missing lab id, falsely
+  // labelling the mission translated — serve the English API lines.
+  const localizedLabId = missionDef?.lab_id || LAB_FOR_MISSION_ROUTE[missionId];
+  const localizedBrief = lang !== 'en' && localizedLabId && missionDef?.shape !== 'decision-board'
+    ? getMission({ id: localizedLabId }, lang)?.brief
     : null;
   const briefLines = localizedBrief || missionDef?.brief || missionDef?.briefing || missionDef?.lines
     || (missionDef?.description ? [missionDef.description] : []);

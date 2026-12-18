@@ -1,0 +1,267 @@
+"""Tests for CISSP Phase 2 decision-board missions (lab-optional).
+
+Access After the Transfer (Domain 5) and Restore Before You Sign Off
+(Domain 6): no lab session, evidence-gated decisions, same report flow,
+score totals 100 and 80 XP on first completion only — parity with the lab
+missions. Broken Shield / Packet Flood behaviour is covered by
+test_missions.py / test_missions_flood.py and must keep passing.
+"""
+import os
+import sys
+from pathlib import Path
+from unittest import mock
+
+os.environ["COOKIE_INSECURE"] = "1"
+
+backend_dir = Path(__file__).resolve().parents[1]
+if str(backend_dir) not in sys.path:
+    sys.path.insert(0, str(backend_dir))
+
+from fastapi.testclient import TestClient
+import db
+import main
+import missions as missions_api
+from auth.sessions import COOKIE_NAME, create_session
+from db_models import MissionAttempt, User
+from labs import missions as mission_defs
+from labs.validators import VALIDATORS
+
+client = TestClient(main.app)
+
+DOC = {
+    "summary": "Inherited approvals survived an internal transfer for a week.",
+    "root_cause": "The transfer ticket added the new role without removing the old one.",
+    "fix": "Removed inherited approvals, owner-approved the new role, reviewed the gap.",
+}
+
+CORRECT = {
+    "op-access-after-transfer": {
+        "inherited-access": "remove-now",
+        "new-role": "owner-approve-recertify",
+        "gap-approvals": "independent-review",
+    },
+    "op-restore-before-signoff": {
+        "signoff-now": "decline-until-restore",
+        "test-method": "isolated-restore",
+        "after-test": "honest-gap",
+    },
+}
+
+
+def setup_function():
+    db.configure("sqlite+pysqlite:///:memory:")
+    db.init_db()
+    client.cookies.clear()
+    missions_api._check_start_rate.clear()
+    missions_api._check_action_rate.clear()
+    setup_function._patchers = [
+        mock.patch.object(missions_api, "is_subscribed", return_value=True),
+    ]
+    for p in setup_function._patchers:
+        p.start()
+
+
+def teardown_function():
+    for p in getattr(setup_function, "_patchers", []):
+        p.stop()
+    setup_function._patchers = []
+
+
+def _user(uid):
+    with db.SessionLocal() as s:
+        if s.get(User, uid) is None:
+            s.add(User(id=uid, display_name=uid, email=f"{uid}@example.com"))
+            s.flush()
+        raw = create_session(s, uid)
+        s.commit()
+    return {COOKIE_NAME: raw}
+
+
+def _start(cookies, mission_id):
+    r = client.post(f"/api/missions/{mission_id}/start", cookies=cookies)
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def _action(cookies, attempt_id, payload):
+    return client.post(f"/api/missions/attempts/{attempt_id}/action",
+                       json=payload, cookies=cookies)
+
+
+def _play_through(cookies, mission_id):
+    """Start (or resume) and drive a decision mission to completion."""
+    started = _start(cookies, mission_id)
+    attempt_id = started["attempt"]["id"]
+    board = started["mission"]["board"]
+    for card in board["evidence"]:
+        r = _action(cookies, attempt_id,
+                    {"type": "inspect_evidence", "evidence_id": card["id"]})
+        assert r.status_code == 200, r.text
+    for decision_id, option_id in CORRECT[mission_id].items():
+        r = _action(cookies, attempt_id,
+                    {"type": "make_decision", "decision_id": decision_id,
+                     "option_id": option_id})
+        assert r.status_code == 200, r.text
+    r = _action(cookies, attempt_id, {"type": "document", **DOC})
+    assert r.status_code == 200, r.text
+    r = _action(cookies, attempt_id, {"type": "submit_report"})
+    assert r.status_code == 200, r.text
+    r = client.post(f"/api/missions/attempts/{attempt_id}/complete", cookies=cookies)
+    assert r.status_code == 200, r.text
+    return attempt_id, r.json()
+
+
+def test_decision_mission_definitions_are_lab_optional_and_english_first():
+    for mission_id, domain in (("op-access-after-transfer", 5),
+                               ("op-restore-before-signoff", 6)):
+        definition = mission_defs.get_mission(mission_id)
+        assert definition is not None
+        assert definition.shape == "decision-board"
+        assert definition.lab_id is None
+        assert definition.cissp_domain == domain
+        assert definition.language == "en"
+        assert definition.translations_pending == ["fr", "es"]
+        assert definition.xp == 80
+        assert [o.id for o in definition.all_objectives()] == [
+            "evidence", "decisions", "document", "report"]
+        for obj in definition.all_objectives():
+            assert obj.validator in VALIDATORS
+        public = definition.public_dict()
+        # Board is served; correct answers and validator internals are not.
+        assert public["board"]["evidence"] and public["board"]["decisions"]
+        assert "answers" not in str(public)
+        assert "validator" not in str(public)
+
+
+def test_decision_board_validators():
+    findings = mission_defs.initial_findings()
+    passed, _m, _e = VALIDATORS["evidence_inspected"](
+        {"evidence": ["a", "b"]}, findings)
+    assert not passed
+    findings["evidence_inspected"] = ["a", "b"]
+    passed, _m, _e = VALIDATORS["evidence_inspected"](
+        {"evidence": ["a", "b"]}, findings)
+    assert passed
+    passed, msg, _e = VALIDATORS["decision_board_correct"](
+        {"answers": {"d1": "x", "d2": "y"}}, findings)
+    assert not passed and "0 of 2" in msg
+    findings["decisions"] = {"d1": "x", "d2": "z"}
+    passed, msg, _e = VALIDATORS["decision_board_correct"](
+        {"answers": {"d1": "x", "d2": "y"}}, findings)
+    assert not passed and "1 of 2" in msg
+    findings["decisions"] = {"d1": "x", "d2": "y"}
+    passed, _m, _e = VALIDATORS["decision_board_correct"](
+        {"answers": {"d1": "x", "d2": "y"}}, findings)
+    assert passed
+
+
+def test_start_has_no_lab_session_and_resumes():
+    cookies = _user("dec1")
+    started = _start(cookies, "op-access-after-transfer")
+    assert started["session"] is None
+    assert started["attempt"]["lab_session_id"] is None
+    assert started["mission"]["shape"] == "decision-board"
+    assert len(started["objectives"]) == 4
+    with db.SessionLocal() as s:
+        row = s.get(MissionAttempt, started["attempt"]["id"])
+        assert row.lab_session_id is None
+    resumed = _start(cookies, "op-access-after-transfer")
+    assert resumed.get("resumed") is True
+    assert resumed["attempt"]["id"] == started["attempt"]["id"]
+
+
+def test_decisions_gated_on_evidence_and_wrong_decision_is_stored_not_error():
+    cookies = _user("dec2")
+    started = _start(cookies, "op-restore-before-signoff")
+    attempt_id = started["attempt"]["id"]
+    # Decision before evidence: gated, with the missing list.
+    r = _action(cookies, attempt_id,
+                {"type": "make_decision", "decision_id": "signoff-now",
+                 "option_id": "decline-until-restore"})
+    assert r.status_code == 400
+    assert len(r.json()["missing_evidence"]) == 4
+    # Unknown evidence / decision / option are 400s.
+    assert _action(cookies, attempt_id,
+                   {"type": "inspect_evidence", "evidence_id": "nope"}).status_code == 400
+    for card in started["mission"]["board"]["evidence"]:
+        _action(cookies, attempt_id,
+                {"type": "inspect_evidence", "evidence_id": card["id"]})
+    assert _action(cookies, attempt_id,
+                   {"type": "make_decision", "decision_id": "nope",
+                    "option_id": "x"}).status_code == 400
+    assert _action(cookies, attempt_id,
+                   {"type": "make_decision", "decision_id": "signoff-now",
+                    "option_id": "nope"}).status_code == 400
+    # Wrong decision: stored, objective open, count-only feedback.
+    r = _action(cookies, attempt_id,
+                {"type": "make_decision", "decision_id": "signoff-now",
+                 "option_id": "sign-green"})
+    assert r.status_code == 200, r.text
+    objectives = {o["id"]: o for o in r.json()["objectives"]}
+    assert objectives["evidence"]["passed"] is True
+    assert objectives["decisions"]["passed"] is False
+    assert "0 of 3" in objectives["decisions"]["message"]
+    # Lab actions do not belong on a decision board.
+    assert _action(cookies, attempt_id,
+                   {"type": "inspect_device", "device": "R1"}).status_code == 400
+    assert _action(cookies, attempt_id,
+                   {"type": "inspect_firewall"}).status_code == 400
+
+
+def test_complete_score_xp_parity_and_replay_pays_zero():
+    cookies = _user("dec3")
+    _attempt_id, result = _play_through(cookies, "op-access-after-transfer")
+    assert result["score"] == 100
+    assert result["xp_awarded"] == 80
+    assert all(o["passed"] for o in result["objectives"])
+    # Replay: a fresh attempt completes for 0 XP (first completion only).
+    _attempt_id2, replay = _play_through(cookies, "op-access-after-transfer")
+    assert replay["score"] == 100
+    assert replay["xp_awarded"] == 0
+
+
+def test_restore_mission_completes_end_to_end():
+    cookies = _user("dec4")
+    _attempt_id, result = _play_through(cookies, "op-restore-before-signoff")
+    assert result["score"] == 100
+    assert result["xp_awarded"] == 80
+
+
+def test_report_and_complete_gated_on_objectives():
+    cookies = _user("dec5")
+    started = _start(cookies, "op-access-after-transfer")
+    attempt_id = started["attempt"]["id"]
+    _action(cookies, attempt_id, {"type": "document", **DOC})
+    r = _action(cookies, attempt_id, {"type": "submit_report"})
+    assert r.status_code == 400
+    assert set(r.json()["missing"]) == {"evidence", "decisions"}
+    r = client.post(f"/api/missions/attempts/{attempt_id}/complete", cookies=cookies)
+    assert r.status_code == 400
+    assert "evidence" in r.json()["missing"]
+
+
+def test_decision_missions_are_premium_only():
+    for p in setup_function._patchers:
+        p.stop()
+    setup_function._patchers = []
+    anon = TestClient(main.app)
+    assert anon.post("/api/missions/op-access-after-transfer/start").status_code == 401
+    cookies = _user("dec6")  # signed in, not subscribed
+    r = client.post("/api/missions/op-access-after-transfer/start", cookies=cookies)
+    assert r.status_code == 402
+    r = client.get("/api/missions/op-restore-before-signoff", cookies=cookies)
+    assert r.status_code == 402
+
+
+def test_catalogue_lists_all_four_missions_with_shapes():
+    cookies = _user("dec7")
+    r = client.get("/api/missions/definitions", cookies=cookies)
+    assert r.status_code == 200
+    by_id = {m["id"]: m for m in r.json()["missions"]}
+    assert set(by_id) == {"op-broken-shield", "op-packet-flood",
+                          "op-access-after-transfer", "op-restore-before-signoff"}
+    assert by_id["op-broken-shield"]["shape"] == "lab-soc"
+    assert by_id["op-packet-flood"]["shape"] == "lab-terminal"
+    assert by_id["op-access-after-transfer"]["shape"] == "decision-board"
+    assert by_id["op-access-after-transfer"]["lab_id"] is None
+    assert by_id["op-restore-before-signoff"]["translations_pending"] == ["fr", "es"]

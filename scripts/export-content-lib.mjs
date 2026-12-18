@@ -51,11 +51,21 @@ import {
   TIERS,
   RESOURCES,
   CISSP_DOMAINS,
+  CISSP_DOMAINS_2027,
   SECURITY_PLUS_DOMAINS,
   SAA_DOMAINS,
   CYSA_DOMAINS,
   AWS_SECURITY_DOMAINS,
 } from '../src/data/academy/meta.js';
+// CISSP Phase 2 (exporter-only authoring, premium bodies): versioned
+// objective map, relevance tiers, reviewed judgment questions, backlog.
+// Exported ONLY into backend/data/content.json — never the public bundle.
+import {
+  CISSP_OBJECTIVE_MAP,
+  CISSP_RELEVANCE,
+  CISSP_JUDGMENT_QUESTIONS,
+  CISSP_SCENARIO_BACKLOG,
+} from '../src/data/academy/cisspPhase2.js';
 import { LESSON_CONTENT } from '../src/data/catalog/lessonContent.js';
 import { LESSON_CONTENT_I18N } from '../src/data/catalog/lessonContentI18n.js';
 import { CARDS_I18N, CARDS_I18N_LANGS } from '../src/data/academy/i18n/cardsI18n.js';
@@ -475,6 +485,74 @@ export function deriveLessonSlides(lessonId, lesson, lang = 'en') {
   return slides;
 }
 
+/** Validate the CISSP Phase 2 slice. Hard export errors, never silent
+ *  drops: the objective map must keep current (production) and 2027
+ *  weights separate and matching meta.js, and every judgment question
+ *  must be a complete reviewed item mapped to a real objective. */
+export function validateCisspPhase2(
+  objectiveMap = CISSP_OBJECTIVE_MAP,
+  relevance = CISSP_RELEVANCE,
+  questions = CISSP_JUDGMENT_QUESTIONS,
+  backlog = CISSP_SCENARIO_BACKLOG,
+) {
+  const fail = (msg) => { throw new Error(`export-content: cisspPhase2 ${msg}`); };
+  const checkWeights = (domains, expected, label) => {
+    if (!Array.isArray(domains) || domains.length !== 8) fail(`${label} must list 8 domains`);
+    const total = domains.reduce((s, d) => s + d.weight, 0);
+    if (Math.abs(total - 100) > 0.001) fail(`${label} weights sum to ${total}, not 100`);
+    for (const exp of expected) {
+      const got = domains.find((d) => d.id === exp.id);
+      if (!got || got.weight !== exp.weight || got.title !== exp.title) {
+        fail(`${label} domain ${exp.id} drifted from meta.js (${JSON.stringify(got)})`);
+      }
+      if (!Array.isArray(got.objectives) || !got.objectives.length) {
+        fail(`${label} domain ${exp.id} has no objectives`);
+      }
+    }
+  };
+  if (objectiveMap.current?.production !== true) fail('current outline must be the production one');
+  if (objectiveMap.upcoming2027?.production !== false) fail('2027 outline must not be production yet');
+  if (objectiveMap.current.version === objectiveMap.upcoming2027.version) fail('outline versions must differ');
+  checkWeights(objectiveMap.current.domains, CISSP_DOMAINS, 'current outline');
+  checkWeights(objectiveMap.upcoming2027.domains, CISSP_DOMAINS_2027, '2027 outline');
+  if (relevance.weightsUnchanged !== true) fail('relevance tiering must not change exam weights');
+  if (!(relevance.coreFloorFraction > 0 && relevance.coreFloorFraction <= 1)) {
+    fail('coreFloorFraction must be in (0, 1]');
+  }
+  const objectiveIds = new Set(
+    objectiveMap.current.domains.flatMap((d) => d.objectives.map((o) => o.id)),
+  );
+  const seen = new Set();
+  const perDomain = {};
+  for (const q of questions) {
+    if (!UUID_V4.test(q.id || '')) fail(`judgment question ${q.id} needs a UUID v4 id`);
+    if (seen.has(q.id)) fail(`duplicate judgment question id ${q.id}`);
+    seen.add(q.id);
+    perDomain[q.domain] = (perDomain[q.domain] || 0) + 1;
+    if (!objectiveIds.has(q.objectiveId)) fail(`question ${q.id} maps to unknown objective ${q.objectiveId}`);
+    if (!String(q.objectiveId).startsWith(`${q.domain}.`)) fail(`question ${q.id} objective/domain mismatch`);
+    if (q.outlineVersion !== objectiveMap.current.version) fail(`question ${q.id} outlineVersion must be current`);
+    if (!isText(q.stem) || !isText(q.takeaway) || !isText(q.difficulty)) fail(`question ${q.id} needs stem/takeaway/difficulty`);
+    if (!Array.isArray(q.options) || q.options.length !== 4) fail(`question ${q.id} needs exactly 4 options`);
+    for (const opt of q.options) {
+      if (!isText(opt?.text) || !isText(opt?.rationale)) fail(`question ${q.id} option needs text + rationale`);
+    }
+    if (!(q.correctIndex >= 0 && q.correctIndex < 4)) fail(`question ${q.id} correctIndex out of range`);
+    if (q.language !== 'en' || JSON.stringify(q.translationsPending) !== JSON.stringify(['fr', 'es'])) {
+      fail(`question ${q.id} must be English-first with fr/es pending`);
+    }
+  }
+  for (const domain of [2, 5, 6]) {
+    if (perDomain[domain] !== 2) fail(`expected 2 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
+  }
+  if (questions.length !== 6) fail(`expected 6 judgment questions, got ${questions.length}`);
+  if (!Array.isArray(backlog) || backlog.length !== 18 || backlog.some((b) => b.status !== 'backlog')) {
+    fail('scenario backlog must hold exactly 18 backlog-only entries');
+  }
+  return { objectiveMap, relevance, judgmentQuestions: questions, scenarioBacklog: backlog };
+}
+const CISSP_PHASE2 = validateCisspPhase2();
+
 /** Full dataset for the backend (backend/data/content.json). */
 export function buildContentJson() {
   return {
@@ -516,6 +594,11 @@ export function buildContentJson() {
     deckI18n: FLAT_CARDS_I18N.deckI18n,
     notes: MODULE_NOTES,
     cipherNotes: CYPHER_NOTES,
+    // CISSP Phase 2 first slice (premium, API-only): versioned objective
+    // map (current production vs 2027, kept separate), relevance tiers,
+    // six reviewed judgment questions, 18-scenario backlog. Deliberately
+    // absent from buildPublicData below.
+    cisspPhase2: CISSP_PHASE2,
   };
 }
 
@@ -655,6 +738,8 @@ export function census() {
     slides: slideCount,
     notes: Object.keys(MODULE_NOTES).length,
     puzzles: allDecks.reduce((s, d) => s + (d.puzzles?.length || 0), 0),
+    cisspJudgmentQuestions: CISSP_PHASE2.judgmentQuestions.length,
+    cisspScenarioBacklog: CISSP_PHASE2.scenarioBacklog.length,
     freeDecks: FREE_DECK_IDS.length,
     freeCards: allDecks
       .filter((d) => FREE_DECKS.has(d.id))

@@ -1,4 +1,4 @@
-"""FastAPI routes for Cyber Missions (vertical slice: op-broken-shield).
+"""FastAPI routes for Cyber Missions (lab missions + decision boards).
 
 Thin HTTP layer only: it identifies the caller, enforces the subscription
 entitlement, then delegates the lab half to the labs SessionService and keeps
@@ -76,8 +76,9 @@ def _now() -> datetime:
 
 
 def _check_mission_entitlement(user_id: str) -> None:
-    """Missions are premium-only: every mission wraps a premium lab, so there
-    is no free-tier mission. Guests can never be subscribed."""
+    """Missions are premium-only (lab missions wrap a premium lab;
+    decision-board missions are premium content too), so there is no
+    free-tier mission. Guests can never be subscribed."""
     if is_subscribed(user_id):
         return
     raise HTTPException(
@@ -96,6 +97,8 @@ def _lab_objective_results(definition, lab_session) -> list[dict[str, Any]]:
     """Per-objective results for the wrapped lab, from the session's latest
     validation (no re-validation here — the caller decides when to refresh)."""
     results: list[dict[str, Any]] = []
+    if definition.lab_id is None:
+        return results  # decision-board mission: no lab objectives
     if lab_session is None:
         for obj in definition.lab_objectives():
             results.append({"id": obj.id, "label": obj.label, "passed": False,
@@ -136,7 +139,10 @@ def _objective_results(definition, lab_session, findings: dict[str, Any]) -> lis
 
 def _get_lab_session(attempt: MissionAttempt, user_id: str):
     """The wrapped lab session, or None when it is gone (expired/destroyed).
-    Never raises for a missing session — the attempt outlives it."""
+    Never raises for a missing session — the attempt outlives it. Always
+    None for lab-optional decision-board attempts (lab_session_id NULL)."""
+    if not attempt.lab_session_id:
+        return None
     try:
         return service.get(attempt.lab_session_id, user_id)
     except LabError:
@@ -286,11 +292,17 @@ async def start_mission(mission_id: str, user_id: str = Depends(require_user_id)
     if priors:
         latest = priors[0]
         lab_session = _get_lab_session(latest, user_id)
-        if lab_session is not None and lab_session.status in (RUNNING, COMPLETED):
+        # Decision-board attempts have no lab session to lose: any
+        # in-progress attempt is resumable as-is.
+        resumable = definition.lab_id is None or (
+            lab_session is not None and lab_session.status in (RUNNING, COMPLETED)
+        )
+        if resumable:
             with db.SessionLocal() as s:
                 attempt = _load_attempt(s, latest.id, user_id)
                 view = _attempt_view(attempt, user_id)
-            return {"attempt": view["attempt"], "session": lab_session.public_dict(),
+            return {"attempt": view["attempt"],
+                    "session": lab_session.public_dict() if lab_session is not None else None,
                     "objectives": view["objectives"], "mission": definition.public_dict(),
                     "resumed": True}
         with db.SessionLocal() as s:
@@ -300,16 +312,18 @@ async def start_mission(mission_id: str, user_id: str = Depends(require_user_id)
                     row.status = "abandoned"
             s.commit()
     _check_start_rate(user_id)
-    try:
-        lab_session = await service.start(definition.lab_id, user_id)
-    except LabError as err:
-        raise _http(err)
+    lab_session = None
+    if definition.lab_id is not None:
+        try:
+            lab_session = await service.start(definition.lab_id, user_id)
+        except LabError as err:
+            raise _http(err)
     with db.SessionLocal() as s:
         attempt = MissionAttempt(
             user_id=user_id,
             mission_id=definition.id,
             definition_version=definition.version,
-            lab_session_id=lab_session.id,
+            lab_session_id=lab_session.id if lab_session is not None else None,
             status="in_progress",
             score=None,
             objectives_passed=[],
@@ -325,7 +339,9 @@ async def start_mission(mission_id: str, user_id: str = Depends(require_user_id)
     with db.SessionLocal() as s:
         attempt = _load_attempt(s, attempt_id, user_id)
         view = _attempt_view(attempt, user_id)
-    return {"attempt": view["attempt"], "session": lab_session.public_dict(), "objectives": view["objectives"], "mission": definition.public_dict()}
+    return {"attempt": view["attempt"],
+            "session": lab_session.public_dict() if lab_session is not None else None,
+            "objectives": view["objectives"], "mission": definition.public_dict()}
 
 
 @router.post("/attempts/{attempt_id}/action")
@@ -350,7 +366,55 @@ async def mission_action(
         findings = copy_findings(attempt.findings)
         choices = list(attempt.choices or [])
 
-        if action_type == "inspect_device":
+        if action_type in ("inspect_evidence", "make_decision"):
+            # Decision-board actions (CISSP Phase 2). Findings gating:
+            # decisions stay locked until EVERY evidence card is inspected,
+            # enforced here server-side — the board UI disabling the
+            # buttons is only a hint. A wrong decision is stored, not an
+            # error: the decision_board_correct validator reports how many
+            # are right, never which one is wrong.
+            if definition.shape != "decision-board" or not definition.board:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="This mission has no decision board.",
+                )
+            evidence_ids = [e["id"] for e in definition.board["evidence"]]
+            if action_type == "inspect_evidence":
+                evidence_id = body.get("evidence_id")
+                if evidence_id not in evidence_ids:
+                    raise HTTPException(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        detail=f"evidence_id must be one of {', '.join(evidence_ids)}.",
+                    )
+                if evidence_id not in findings["evidence_inspected"]:
+                    findings["evidence_inspected"].append(evidence_id)
+                choices.append({"type": "inspect_evidence", "evidence_id": evidence_id})
+            else:
+                missing_evidence = [e for e in evidence_ids
+                                    if e not in findings["evidence_inspected"]]
+                if missing_evidence:
+                    return JSONResponse(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        content={"missing_evidence": missing_evidence},
+                    )
+                decision_id = body.get("decision_id")
+                option_id = body.get("option_id")
+                decision = next((d for d in definition.board["decisions"]
+                                 if d["id"] == decision_id), None)
+                if decision is None or option_id not in [o["id"] for o in decision["options"]]:
+                    raise HTTPException(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        detail="decision_id and option_id must name a decision and one of its options.",
+                    )
+                findings["decisions"][decision_id] = option_id
+                choices.append({"type": "make_decision", "decision_id": decision_id,
+                                "option_id": option_id})
+        elif action_type == "inspect_device":
+            if definition.shape != "lab-soc":
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="This mission has no topology to inspect.",
+                )
             device = body.get("device")
             if device not in TOPOLOGY_DEVICES:
                 raise HTTPException(
@@ -362,6 +426,11 @@ async def mission_action(
                 inspected.append(device)
             choices.append({"type": "inspect_device", "device": device})
         elif action_type == "inspect_firewall":
+            if definition.shape != "lab-soc":
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="This mission has no firewall to inspect.",
+                )
             findings["firewall"]["inspected"] = True
             choices.append({"type": "inspect_firewall"})
         elif action_type == "report_flooder":
@@ -467,15 +536,19 @@ async def complete_mission(attempt_id: str, user_id: str = Depends(require_user_
                 detail=f"Cannot complete a mission attempt that is {attempt.status}.",
             )
         lab_session = _get_lab_session(attempt, user_id)
-        if lab_session is None:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="The lab session is no longer available; start a new attempt.",
-            )
-        try:
-            lab_session = await service.validate(lab_session.id, user_id)
-        except LabError as err:
-            raise _http(err)
+        if definition.lab_id is not None:
+            if lab_session is None:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="The lab session is no longer available; start a new attempt.",
+                )
+            try:
+                lab_session = await service.validate(lab_session.id, user_id)
+            except LabError as err:
+                raise _http(err)
+        # Decision-board missions complete on findings alone; score and XP
+        # use the same rules as lab missions (definition scoring totals
+        # 100; 80 XP first completion only, replay 0 — _first_time_xp).
         findings = copy_findings(attempt.findings)
         objectives = _objective_results(definition, lab_session, findings)
         missing = [o["id"] for o in objectives if not o["passed"]]
