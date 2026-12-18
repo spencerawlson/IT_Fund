@@ -30,7 +30,9 @@ const mockContent = {
       { title: 'Layers', caption: 'Each layer adds its own header.', diagram: { template: 'flow', labels: [] } },
     ],
   },
-  'sec-concepts': {
+  // Premium lesson with no walkthrough video (sec-concepts gained an EN
+  // video Dec 18, which suppresses Slides): slides/paywall fixture.
+  'py-collections': {
     overview: ['Ports overview.'],
     learn: [{ heading: 'Well-known ports', body: ['Port 443 is HTTPS.'] }],
     architecture: null,
@@ -156,7 +158,7 @@ describe('LessonView slide carousel', () => {
 
   it('shows the deck on a premium lesson for a subscriber who picks Slides', async () => {
     mockSubscription.subscribed = true;
-    const root = await renderLesson('sec-concepts');
+    const root = await renderLesson('py-collections');
     chooseView(root, 'Slides');
     const out = JSON.stringify(root.toJSON());
     expect(out).toContain('Slide 1 of 2');
@@ -165,7 +167,7 @@ describe('LessonView slide carousel', () => {
 
   it('a non-subscriber on a premium lesson sees the paywall and NO slides', async () => {
     mockSubscription.subscribed = false;
-    const root = await renderLesson('sec-concepts');
+    const root = await renderLesson('py-collections');
     const out = JSON.stringify(root.toJSON());
     expect(out).toContain('Premium content');
     expect(out).not.toContain('Ports identify services.');
@@ -200,7 +202,13 @@ describe('walkthroughVideoFor language selection', () => {
     expect(walkthroughVideoFor('lx-cli', 'es').poster).toBe('/lx-cli-es-video-poster.jpg');
     expect(walkthroughVideoFor('it-hardware', 'fr').url).toContain('it-hardware-fr-verbatim-16x9.mp4');
     expect(walkthroughVideoFor('it-what-is-it', 'es').url).toContain('it-what-is-it-es-verbatim-16x9.mp4');
-    expect(walkthroughVideoFor('lx-cli', 'en')).toBeUndefined();
+    expect(walkthroughVideoFor('lx-cli', 'en').url).toContain('lx-cli-verbatim-16x9.mp4');
+    expect(walkthroughVideoFor('lx-cli', 'en').poster).toBe('/lx-cli-video-poster.jpg');
+    expect(walkthroughVideoFor('rt-routing-security', 'fr').url).toContain('rt-routing-security-fr-verbatim-16x9.mp4');
+    expect(walkthroughVideoFor('rt-routing-security', 'fr').poster).toBe('/rt-routing-security-fr-video-poster.jpg');
+    expect(walkthroughVideoFor('rt-routing-security', 'es').url).toContain('rt-routing-security-es-verbatim-16x9.mp4');
+    expect(walkthroughVideoFor('rt-routing-security', 'es').poster).toBe('/rt-routing-security-es-video-poster.jpg');
+    expect(walkthroughVideoFor('rt-routing-security', 'en').url).toContain('rt-routing-security-verbatim-16x9.mp4');
   });
 });
 

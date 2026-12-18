@@ -126,6 +126,88 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-verbatim-16x9.mp4',
     poster: '/sec-ai-apps-video-poster.jpg',
   },
+  // Dec 18 batch: EN verbatim videos matching the existing FR/ES set
+  // (Intro IT, Linux, Security+). Faststart MP4s (moov first), public R2.
+  'it-hardware': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-hardware-verbatim-16x9.mp4',
+    poster: '/it-hardware-video-poster.jpg',
+  },
+  'it-binary-basics': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-binary-basics-verbatim-16x9.mp4',
+    poster: '/it-binary-basics-video-poster.jpg',
+  },
+  'it-os-boot': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-os-boot-verbatim-16x9.mp4',
+    poster: '/it-os-boot-video-poster.jpg',
+  },
+  'it-storage-memory': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-storage-memory-verbatim-16x9.mp4',
+    poster: '/it-storage-memory-video-poster.jpg',
+  },
+  'it-files-cli': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-files-cli-verbatim-16x9.mp4',
+    poster: '/it-files-cli-video-poster.jpg',
+  },
+  'lx-cli': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-cli-verbatim-16x9.mp4',
+    poster: '/lx-cli-video-poster.jpg',
+  },
+  'lx-perms': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-perms-verbatim-16x9.mp4',
+    poster: '/lx-perms-video-poster.jpg',
+  },
+  'lx-users': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-users-verbatim-16x9.mp4',
+    poster: '/lx-users-video-poster.jpg',
+  },
+  'lx-text': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-text-verbatim-16x9.mp4',
+    poster: '/lx-text-video-poster.jpg',
+  },
+  'lx-packages': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-packages-verbatim-16x9.mp4',
+    poster: '/lx-packages-video-poster.jpg',
+  },
+  'lx-systemd': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-systemd-verbatim-16x9.mp4',
+    poster: '/lx-systemd-video-poster.jpg',
+  },
+  'lx-network': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-network-verbatim-16x9.mp4',
+    poster: '/lx-network-video-poster.jpg',
+  },
+  'lx-bash': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-bash-verbatim-16x9.mp4',
+    poster: '/lx-bash-video-poster.jpg',
+  },
+  'lx-logs': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-logs-verbatim-16x9.mp4',
+    poster: '/lx-logs-video-poster.jpg',
+  },
+  'lx-secure': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-verbatim-16x9.mp4',
+    poster: '/lx-secure-video-poster.jpg',
+  },
+  'sec-concepts': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-concepts-verbatim-16x9.mp4',
+    poster: '/sec-concepts-video-poster.jpg',
+  },
+  'sec-threats': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-threats-verbatim-16x9.mp4',
+    poster: '/sec-threats-video-poster.jpg',
+  },
+  'sec-crypto': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-crypto-verbatim-16x9.mp4',
+    poster: '/sec-crypto-video-poster.jpg',
+  },
+  'sec-iam': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-iam-verbatim-16x9.mp4',
+    poster: '/sec-iam-video-poster.jpg',
+  },
+  'sec-architecture': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-architecture-verbatim-16x9.mp4',
+    poster: '/sec-architecture-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -228,6 +310,11 @@ const WALKTHROUGH_VIDEO_I18N = {
   'net-security': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-security-fr-verbatim-16x9.mp4', poster: '/net-security-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-security-es-verbatim-16x9.mp4', poster: '/net-security-es-video-poster.jpg' },
+  },
+  // Dec 18: rt-routing-security FR/ES, matching its existing EN video.
+  'rt-routing-security': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-security-fr-verbatim-16x9.mp4', poster: '/rt-routing-security-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-security-es-verbatim-16x9.mp4', poster: '/rt-routing-security-es-video-poster.jpg' },
   },
   'lx-cli': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-cli-fr-verbatim-16x9.mp4', poster: '/lx-cli-fr-video-poster.jpg' },
