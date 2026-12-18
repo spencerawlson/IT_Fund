@@ -269,6 +269,10 @@ const WALKTHROUGH_VIDEO_I18N = {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-fr-verbatim-16x9.mp4', poster: '/lx-secure-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-es-verbatim-16x9.mp4', poster: '/lx-secure-es-video-poster.jpg' },
   },
+  'rt-routing-security': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-security-fr-verbatim-16x9.mp4', poster: '/rt-routing-security-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-security-es-verbatim-16x9.mp4', poster: '/rt-routing-security-es-video-poster.jpg' },
+  },
 };
 
 export const WALKTHROUGH_VIDEO_IDS = [...new Set([...Object.keys(WALKTHROUGH_VIDEO_FOR), ...Object.keys(WALKTHROUGH_VIDEO_I18N)])];
