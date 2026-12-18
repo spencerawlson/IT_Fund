@@ -27,21 +27,24 @@ import linuxFr from './lessons/i18n/linux.fr.js';
 import linuxEs from './lessons/i18n/linux.es.js';
 import routingFr from './lessons/i18n/routing.fr.js';
 import routingEs from './lessons/i18n/routing.es.js';
+import cyberFr from './lessons/i18n/cyber.fr.js';
+import cyberEs from './lessons/i18n/cyber.es.js';
 
 /** Languages with lesson-body translations (English is the source). */
 export const LESSON_I18N_LANGS = ['fr', 'es'];
 
 /** @type {Record<string, Record<string, import('./schema').LessonContent>>} */
 export const LESSON_CONTENT_I18N = {
-  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr },
-  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs },
+  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr },
+  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs },
 };
 
 // Translation queue: empty — Security+ (9/9), CISSP (19/19, incl.
 // cissp-d6..cissp-d8 and cissp-cap-d1..cissp-cap-d8), Introduction to IT
 // (6/6), Networking (9/9) and Linux & Systems Administration (10/10) are
 // fully translated fr-FR + es (2026-12-17), plus rt-routing-security
-// (2026-12-18; 54 lessons per language). Kept as the manifest a future
+// (2026-12-18), plus first 8 Cybersecurity Operations lessons
+// (cy-linux..cy-ad-cloud-attacks, 2026-12-18; 62 lessons per language). Kept as the manifest a future
 // track fills in:
 // lessons not yet translated, in lesson order, with exact English-source
 // counts (verified by lessonI18n.test.js). Counts are per lesson, per
