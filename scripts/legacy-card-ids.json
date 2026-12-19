@@ -19975,6 +19975,126 @@
       "id": "7f85ce29-3ff4-48a4-b0c3-9b156d60dd46",
       "deckId": "cissp-d8b",
       "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-0",
+      "id": "d09cb0dc-c865-4a01-af8f-349268dfc4f8",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-1",
+      "id": "1e16ce46-bf93-4831-939f-b7bff678f25b",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-2",
+      "id": "2239ed5a-5173-4416-baae-7e3839a5073c",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-3",
+      "id": "3e63ead6-c065-45b4-9b6e-7def08ce6a93",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-4",
+      "id": "d5f5d5f3-0938-422a-bab1-c919045a7f74",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-5",
+      "id": "4dcbcaaf-38dd-4ef5-bfd1-71fa07eb6400",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-6",
+      "id": "edac002a-492f-4a3f-837a-2547f797ba7d",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-7",
+      "id": "347b7391-415d-434a-bfcb-8d469dd1ca36",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-8",
+      "id": "03899ab0-af36-48ec-a555-aea56c7b4db6",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-9",
+      "id": "3d0aabd4-2453-4713-8a70-7d12d1fbb24a",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-10",
+      "id": "5bbc372b-128b-4604-aff6-b3412e59dd88",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-11",
+      "id": "a0f75651-da7e-4b56-9c3a-d9af2c7e7753",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-12",
+      "id": "2789fbf5-b8a6-4592-9b73-e9b5e342a9fe",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-13",
+      "id": "a0bb46fb-9781-4af5-b9bd-cf4881ad3650",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-14",
+      "id": "278ada1d-d619-4809-a8c9-7c083cd0d393",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-15",
+      "id": "9e0b9d6a-7394-4b25-8d8e-083478c693cf",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-16",
+      "id": "43706c67-b7e2-43d4-8745-322fe3c4296c",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-17",
+      "id": "5733f021-ddbc-459b-a6a5-4f83c4a6bf41",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-18",
+      "id": "fb61f6da-267f-46d0-ba56-221b2876dc4b",
+      "deckId": "cissp-d7b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d7b-19",
+      "id": "d5621f2a-8499-409b-8d66-28baabdea66b",
+      "deckId": "cissp-d7b",
+      "rev": 1
     }
   ],
   "puzzles": [

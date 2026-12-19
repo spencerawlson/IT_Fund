@@ -22229,6 +22229,181 @@ export const tracks = [
             ]
           },
           {
+            "id": "cissp-d7b",
+            "title": "Domain 7: Security Operations Deep Dive (13%)",
+            "summary": "Investigations and forensics, logging and monitoring, configuration and privileged operations, incident management, patching and change, recovery and disaster recovery, physical security, and personnel safety.",
+            "cissp": [
+              7
+            ],
+            "sources": [
+              "cissp-outline",
+              "nist-ir",
+              "destcert"
+            ],
+            "cards": [
+              {
+                "id": "d09cb0dc-c865-4a01-af8f-349268dfc4f8",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-0"
+              },
+              {
+                "id": "1e16ce46-bf93-4831-939f-b7bff678f25b",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-1"
+              },
+              {
+                "id": "2239ed5a-5173-4416-baae-7e3839a5073c",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-2"
+              },
+              {
+                "id": "3e63ead6-c065-45b4-9b6e-7def08ce6a93",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-3"
+              },
+              {
+                "id": "d5f5d5f3-0938-422a-bab1-c919045a7f74",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-4"
+              },
+              {
+                "id": "4dcbcaaf-38dd-4ef5-bfd1-71fa07eb6400",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-5"
+              },
+              {
+                "id": "edac002a-492f-4a3f-837a-2547f797ba7d",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-6"
+              },
+              {
+                "id": "347b7391-415d-434a-bfcb-8d469dd1ca36",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-7"
+              },
+              {
+                "id": "03899ab0-af36-48ec-a555-aea56c7b4db6",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-8"
+              },
+              {
+                "id": "3d0aabd4-2453-4713-8a70-7d12d1fbb24a",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-9"
+              },
+              {
+                "id": "5bbc372b-128b-4604-aff6-b3412e59dd88",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-10"
+              },
+              {
+                "id": "a0f75651-da7e-4b56-9c3a-d9af2c7e7753",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-11"
+              },
+              {
+                "id": "2789fbf5-b8a6-4592-9b73-e9b5e342a9fe",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-12"
+              },
+              {
+                "id": "a0bb46fb-9781-4af5-b9bd-cf4881ad3650",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-13"
+              },
+              {
+                "id": "278ada1d-d619-4809-a8c9-7c083cd0d393",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-14"
+              },
+              {
+                "id": "9e0b9d6a-7394-4b25-8d8e-083478c693cf",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-15"
+              },
+              {
+                "id": "43706c67-b7e2-43d4-8745-322fe3c4296c",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-16"
+              },
+              {
+                "id": "5733f021-ddbc-459b-a6a5-4f83c4a6bf41",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-17"
+              },
+              {
+                "id": "fb61f6da-267f-46d0-ba56-221b2876dc4b",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-18"
+              },
+              {
+                "id": "d5621f2a-8499-409b-8d66-28baabdea66b",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d7b-19"
+              }
+            ],
+            "trackId": "cissp",
+            "tierId": "advanced",
+            "resources": [
+              {
+                "id": "cissp-outline",
+                "title": "ISC2 CISSP exam outline",
+                "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+              },
+              {
+                "id": "nist-ir",
+                "title": "NIST SP 800-61 Incident Response",
+                "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+              },
+              {
+                "id": "destcert",
+                "title": "Destination Certification CISSP MindMaps (free videos + PDF)",
+                "url": "https://destcert.com/cissp-mindmaps/"
+              }
+            ],
+            "puzzles": []
+          },
+          {
             "id": "cissp-d8",
             "title": "Domain 8: Software Development Security (10%)",
             "summary": "SDLC, DevSecOps, secure coding, and software acquisition.",
@@ -32760,6 +32935,7 @@ export const lessonExcerpts = {
   "cissp-d6": "Domain 6 (12%) asks how you know your controls actually work. Assessment and testing range from automated scans to independent audits, and their results must reach leadership in terms the business understands.",
   "cissp-d6b": "Objectives covered (ISC2 outline, effective 15 April 2024): 6.1 assessment and testing strategies; 6.2 security control testing; 6.3 security process data; 6.4 analysing and reporting findings; 6.5 internal and third-party audits.",
   "cissp-d7": "Domain 7 (13%) is security operations: running investigations, handling incidents, patching, backing up and recovering, and keeping people safe. It is where policy meets the 3 a.m. phone call.",
+  "cissp-d7b": "Objectives covered (ISC2 outline, effective 15 April 2024): 7.1 investigations; 7.2 logging/monitoring; 7.3 configuration management; 7.4 foundational operations; 7.5 resource protection; 7.6 incident management; 7.7 detective/preventive measures; 7.8 patch/vulnerability management; 7.9 change management; 7.10 recovery strategies; 7.11 DR processes; 7.12 DRP testing; 7.13 business continuity; 7.14 physical security; 7.15 personnel safety.",
   "cissp-d8": "Domain 8 (10%) is software development security. Most vulnerabilities are written, not installed, so the cheapest place to fix them is in requirements and design, long before code reaches production.",
   "cissp-d8b": "Objectives covered (ISC2 outline, effective 15 April 2024): 8.1 security in the software development lifecycle; 8.2 security controls in development ecosystems; 8.3 assessing software security effectiveness; 8.4 security impact of acquired software; 8.5 secure coding guidelines and standards.",
   "cissp-cap-d1": "Domain 1 scenarios test whether you think like a risk advisor, not a technician. The exam rewards the answer that follows the risk process: assess, choose a treatment, document, and get the right owner to accept what remains.",
@@ -35609,6 +35785,10 @@ export const freeDeckContentI18n = {
 
 export const deckTitlesI18n = {
   "fr": {
+    "cissp-d7b": {
+      "title": "Domaine 7 : Opérations de sécurité en profondeur (13 %)",
+      "summary": "Enquêtes et criminalistique, journalisation et surveillance, configuration et opérations privilégiées, gestion des incidents, correctifs et changements, reprise et reprise après sinistre, sécurité physique et sécurité du personnel."
+    },
     "cissp-d8b": {
       "title": "Domaine 8 : Développement logiciel en profondeur (10 %)",
       "summary": "Cycle de développement sécurisé et DevSecOps, dépôts de code et chaîne d'approvisionnement, codage sécurisé et API, bases de données, code malveillant et sécurité de l'IA/ML."
@@ -36519,6 +36699,10 @@ export const deckTitlesI18n = {
     }
   },
   "es": {
+    "cissp-d7b": {
+      "title": "Dominio 7: Operaciones de seguridad en profundidad (13 %)",
+      "summary": "Investigaciones y forense, registro y monitoreo, configuración y operaciones privilegiadas, gestión de incidentes, parches y cambios, recuperación y recuperación ante desastres, seguridad física y seguridad del personal."
+    },
     "cissp-d8b": {
       "title": "Dominio 8: Desarrollo de software en profundidad (10 %)",
       "summary": "Ciclo de desarrollo seguro y DevSecOps, repositorios de código y cadena de suministro, codificación segura y API, bases de datos, código malicioso y seguridad de IA/ML."

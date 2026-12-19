@@ -27,8 +27,8 @@ describe('generate-counts', () => {
 
   it('pins the numbers the landing page claims', () => {
     // Totals across the catalogue.
-    expect(COUNTS.totalCards).toBe(3329);
-    expect(COUNTS.totalDecks).toBe(227);
+    expect(COUNTS.totalCards).toBe(3349);
+    expect(COUNTS.totalDecks).toBe(228);
     // Labs: 31 mock + 30 docker (backend/labs/registry.list_labs()).
     expect(COUNTS.labs).toBe(61);
     // The Security+ path is the cyber track: 37 lessons, 980 cards.
