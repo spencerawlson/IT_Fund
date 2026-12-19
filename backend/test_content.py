@@ -681,9 +681,9 @@ def test_cissp_phase2_map_is_premium_and_versions_stay_separate():
     assert {d["id"]: d["weight"] for d in upcoming["domains"]}[1] == 13.6
     assert sum(d["weight"] for d in upcoming["domains"]) == 100
     assert data["relevance"]["weightsUnchanged"] is True
-    assert data["judgmentQuestionCount"] == 24
+    assert data["judgmentQuestionCount"] == 34
     assert data["diagnosticQuestionCount"] == 40
-    assert len(data["scenarioBacklog"]) == 12
+    assert len(data["scenarioBacklog"]) == 2
     assert all(b["status"] == "backlog" for b in data["scenarioBacklog"])
     # Judgment bodies never ride the map endpoint.
     assert "Harborline" not in r.text
@@ -813,8 +813,8 @@ def test_cissp_exam_includes_judgment_questions_and_core_floor():
         assert len(exam["questions"]) == 100
         assert exam["quotas"] == {1: 16, 2: 10, 3: 13, 4: 13, 5: 13, 6: 12, 7: 13, 8: 10}
         judgment = [q for q in exam["questions"] if q.get("judgment")]
-        assert len(judgment) == 6
-        assert sorted(q["domain"] for q in judgment) == [2, 2, 5, 5, 6, 6]
+        assert len(judgment) == 16
+        assert sorted(q["domain"] for q in judgment) == [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8]
         for q in judgment:
             assert len(q["options"]) == 4
             assert len(q["optionRationales"]) == 4
@@ -843,14 +843,14 @@ def test_cissp_exam_french_request_serves_english_honestly_with_judgment():
     assert r.status_code == 200
     data = r.json()
     assert data["lang"] == "en"
-    assert len([q for q in data["questions"] if q.get("judgment")]) == 6
+    assert len([q for q in data["questions"] if q.get("judgment")]) == 16
 
 
 def test_cissp_judgment_translations_complete_in_dataset():
     data = content_mod.load_data()
     phase2 = data["cisspPhase2"]
     questions = phase2["judgmentQuestions"]
-    assert len(questions) == 24
+    assert len(questions) == 34
     for lang in ("fr", "es"):
         overlay = phase2["judgmentI18n"][lang]
         assert set(overlay) == {q["id"] for q in questions}
@@ -903,8 +903,8 @@ def test_cissp_exam_serves_translated_judgment_when_pool_complete(monkeypatch):
         assert body["lang"] == lang
         assert len(body["questions"]) == 100
         judgment = [q for q in body["questions"] if q.get("judgment")]
-        assert len(judgment) == 6
-        assert sorted(q["domain"] for q in judgment) == [2, 2, 5, 5, 6, 6]
+        assert len(judgment) == 16
+        assert sorted(q["domain"] for q in judgment) == [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8]
         for q in judgment:
             overlay = data["cisspPhase2"]["judgmentI18n"][lang][q["id"]]
             assert q["language"] == lang
@@ -937,7 +937,7 @@ def test_cissp_exam_stays_english_if_a_judgment_translation_is_missing(monkeypat
     body = client.get("/api/content/exam/cissp?lang=fr", cookies=cookies).json()
     assert body["lang"] == "en"
     judgment = [q for q in body["questions"] if q.get("judgment")]
-    assert len(judgment) == 6
+    assert len(judgment) == 16
     assert all(q["language"] == "en" for q in judgment)
 
 
@@ -950,10 +950,15 @@ def test_cissp_exam_seen_ids_are_deprioritised_not_excluded():
     second = content_mod.build_exam(data, "cissp", rng=_random.Random(8), seen_ids=seen)
     assert len(second["questions"]) == 100
     assert second["quotas"] == first["quotas"]
-    # Unseen supply is ample in every domain/tier, so nothing recycles —
-    # including judgment questions, which rotate to the unseen pair.
-    assert not (seen & {q["id"] for q in second["questions"]})
-    assert sorted(q["domain"] for q in second["questions"] if q.get("judgment")) == [2, 2, 5, 5, 6, 6]
+    # Unseen card supply is ample in every domain/tier, so no card
+    # recycles. Judgment pools in Domains 1/3/4/7/8 hold exactly the 2
+    # served per exam, so those 10 necessarily repeat (deprioritised,
+    # never excluded); Domains 2/5/6 rotate to unseen questions.
+    repeated = seen & {q["id"] for q in second["questions"]}
+    assert repeated == {q["id"] for q in first["questions"]
+                        if q.get("judgment") and q["domain"] in (1, 3, 4, 7, 8)}
+    assert len(repeated) == 10
+    assert sorted(q["domain"] for q in second["questions"] if q.get("judgment")) == [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8]
     # Deprioritised, never excluded: with everything seen the exam still
     # fills every quota with unique questions.
     everything = {c["id"] for c in content_mod._all_cards(data)} | {
@@ -990,4 +995,9 @@ def test_exam_endpoint_deprioritises_prior_exam_from_progress():
         s.commit()
     second = client.get("/api/content/exam/cissp", cookies=cookies).json()
     assert len(second["questions"]) == 100
-    assert not (seen & {q["id"] for q in second["questions"]})
+    # No card recycles; only the D1/D3/D4/D7/D8 judgment questions repeat
+    # (their pools hold exactly the 2 served per exam — audit P2 slice A).
+    repeated = seen & {q["id"] for q in second["questions"]}
+    assert repeated == {q["id"] for q in first["questions"]
+                        if q.get("judgment") and q["domain"] in (1, 3, 4, 7, 8)}
+    assert len(repeated) == 10

@@ -1,6 +1,6 @@
-// Traducción al español neutro (registro «tú») de las 24 preguntas de
+// Traducción al español neutro (registro «tú») de las 34 preguntas de
 // juicio CISSP revisadas (src/data/academy/cisspPhase2.js, dominios 2/5/6,
-// 8 cada uno). SOLO FUENTE DE AUTORÍA: la lee
+// 8 cada uno; dominios 1/3/4/7/8, 2 cada uno). SOLO FUENTE DE AUTORÍA: la lee
 // scripts/export-content-lib.mjs, que la coloca en backend/data/content.json
 // (cisspPhase2.judgmentI18n.es) detrás de la API de contenido para
 // suscriptores; nunca importarla desde el código de la aplicación, las
@@ -250,5 +250,105 @@ export default {
       { "text": "Mover el concentrador detrás del cortafuegos, mantenerlo en servicio y retirarlo del inventario de activos como equipo heredado antiguo.", "rationale": "Incorrecto: ocultar del inventario una vía de autenticación aún usada reduce la visibilidad sin reducir el riesgo." }
     ],
     "takeaway": "Frágil no significa fuera de alcance: adapta el método, mantén el activo evaluado y planifica el reemplazo."
+  },
+  "c1082522-3ecf-4ffd-bc06-274db89d1084": {
+    "stem": "En la aerolínea ficticia Skylark Air, un vicepresidente mantiene desde hace tres años una excepción a la política que exime a un sistema heredado de ventas del MFA y de los controles de endpoint. Se renueva automáticamente, sin controles compensatorios, y el sistema guarda muchos más datos de clientes que cuando se aprobó. ¿Cuál es la MEJOR acción?",
+    "options": [
+      { "text": "Renovar la excepción por un año más, porque el vicepresidente es dueño del sistema de ingresos y retirar el acceso afectaría las ventas trimestrales de la compañía.", "rationale": "Incorrecto: la antigüedad y los ingresos no renuevan la aceptación del riesgo. La exposición creció sin que la justificación se volviera a probar." },
+      { "text": "Terminar la renovación automática y exigir una excepción con plazo, controles compensatorios, propietario del riesgo nombrado y fecha de remediación.", "rationale": "Correcto: las excepciones son temporales, con dueño, compensadas y con fecha. El crecimiento de datos exige una decisión nueva, no una renovación silenciosa." },
+      { "text": "Transferir la excepción a todo el departamento de ventas, para que el riesgo lo comparta el equipo que se beneficia cada día del sistema heredado.", "rationale": "Incorrecto: ampliar la excepción amplía la población expuesta; un beneficio compartido no crea una responsabilidad clara." },
+      { "text": "Mantener la excepción pero añadir registro reforzado e informes mensuales al vicepresidente, para detectar pronto cualquier mal uso del sistema.", "rationale": "Incorrecto: detectar sin prevenir ni fijar un vencimiento deja el sistema sin protección en su sitio indefinidamente." }
+    ],
+    "takeaway": "Las excepciones vencen: ponles plazo, nombra al propietario del riesgo, añade controles compensatorios y fecha de remediación."
+  },
+  "94ea396d-c673-4de0-9246-02f5d4c5a8dc": {
+    "stem": "En el fabricante ficticio Aldergrove Components, el gerente de operaciones de IT firma una aceptación de riesgo que retrasa el parche de una falla explotada conocida en la puerta VPN expuesta a Internet. No se consultó al propietario del negocio del acceso remoto y no hay controles provisionales. ¿Cuál es la MEJOR acción?",
+    "options": [
+      { "text": "Aceptar la firma, porque operaciones de IT opera la puerta VPN cada día y entiende el riesgo técnico mejor que el propietario del negocio.", "rationale": "Incorrecto: operar un sistema no es ser dueño de su riesgo de negocio. Entender la técnica no da autoridad para aceptar la exposición." },
+      { "text": "Pedir al CISO que refrende la aceptación, porque la dirección de seguridad puede absorber el riesgo residual en nombre de cada unidad del negocio.", "rationale": "Incorrecto: el CISO asesora y cuestiona; el riesgo residual del negocio pertenece al propietario responsable, no a seguridad." },
+      { "text": "Transferir el riesgo a la aseguradora cibernética avisando al corredor y retrasar el parche hasta la próxima ventana de mantenimiento del trimestre siguiente.", "rationale": "Incorrecto: el seguro transfiere parte del impacto financiero, no la exposición misma, y una falla conocida sin parche puede anular la cobertura." },
+      { "text": "Escalar al propietario responsable del negocio para una decisión documentada, con controles provisionales, datos de exposición y fecha firme de parche.", "rationale": "Correcto: solo el propietario responsable puede aceptar el riesgo, informado de la exposición, con controles provisionales y remediación con fecha." }
+    ],
+    "takeaway": "La aceptación del riesgo es del propietario responsable del negocio: documentada, informada, compensada y con fecha."
+  },
+  "babe3f0c-b6e7-4d97-94e2-587efd41566a": {
+    "stem": "El banco ficticio Corvid Financial genera una nueva clave de CA raíz en un HSM. Uno de los tres custodios no está disponible y el responsable de la ceremonia propone generar la clave solo y enviar por correo las partes cifradas a los ausentes para cumplir la fecha. ¿Cuál es la MEJOR acción?",
+    "options": [
+      { "text": "Posponer o reconvocar con el quórum requerido, guion presenciado, conocimiento dividido y registros a prueba de manipulación antes de generar.", "rationale": "Correcto: generar una clave raíz exige quórum, doble control y procedimiento presenciado; una fecha nunca justifica una raíz de una sola persona." },
+      { "text": "Generar la clave solo bajo grabación en video, sellar la grabación con el registro de auditoría y que los custodios la refrenden después en el registro.", "rationale": "Incorrecto: una grabación documenta un control roto; no restaura el conocimiento dividido ni evita que un custodio solo copie la clave." },
+      { "text": "Generar la clave con los custodios presentes, cifrar la parte de cada ausente y enviarla por correo para su acuse posterior.", "rationale": "Incorrecto: las partes enviadas por correo pueden interceptarse, copiarse y reensamblarse fuera de la ceremonia, destruyendo la garantía buscada." },
+      { "text": "Usar en su lugar la generación de claves por defecto del proveedor cloud, porque su certificación HSM sustituye la necesidad de una ceremonia.", "rationale": "Incorrecto: la certificación del proveedor acredita el hardware, no quién controló la generación ni el reparto de partes de esta raíz." }
+    ],
+    "takeaway": "Una ceremonia de claves es quórum, conocimiento dividido y testigos: un atajo al generar envenena cada clave bajo la raíz."
+  },
+  "64ab6553-1136-47e1-b8bc-74c2053fe943": {
+    "stem": "En la empresa de pagos ficticia Valebridge Pay, la puerta API está configurada para dejar pasar las solicitudes sin autenticación cuando el servicio de identidad no responde, para proteger la disponibilidad del pago. El diseño se aprobó por disponibilidad. ¿Cuál es la MEJOR respuesta de diseño?",
+    "options": [
+      { "text": "Seguir fallando en abierto en horario comercial, alertar al SOC en cada caída y revisar el tráfico no autenticado el siguiente día laborable.", "rationale": "Incorrecto: alertar tras el paso de tráfico de pago no autenticado es detectar una brecha que el propio diseño invitó." },
+      { "text": "Fallar en abierto solo para direcciones IP de clientes conocidas, porque la ubicación de red da una garantía razonable sin identidad.", "rationale": "Incorrecto: las direcciones IP pueden suplantarse, compartirse y reasignarse; la ubicación no es autenticación para pagar." },
+      { "text": "Fallar en cerrado para las acciones sensibles, degradar a un servicio seguro de solo lectura y cachear la política por poco tiempo.", "rationale": "Correcto: el fallo seguro protege las acciones sensibles mientras un modo degradado preserva lo que puede seguir sin peligro." },
+      { "text": "Dar a soporte un token de emergencia compartido que salte los controles de identidad, rotarlo tras cada caída y registrar su uso.", "rationale": "Incorrecto: un token de bypass compartido es una puerta trasera permanente cuyo uso no se atribuye a ningún individuo." }
+    ],
+    "takeaway": "Diseña el modo de fallo: cerrado para acciones sensibles, degradación segura, nunca abierto para proteger la disponibilidad."
+  },
+  "d6f70b57-bc01-48db-a8d3-7c5537502e88": {
+    "stem": "El minorista ficticio Northgate Outfitters adquiere una cadena menor cuya red es plana, con contraseñas de administrador compartidas y sistemas de punto de venta sin parches. El negocio quiere una VPN sitio a sitio que una ambas redes por completo el lunes. ¿Cuál es el MEJOR enfoque?",
+    "options": [
+      { "text": "Conectar ambas redes por completo el lunes, porque la propiedad común hace que los sistemas adquiridos formen parte del mismo límite de confianza.", "rationale": "Incorrecto: la propiedad cambia el control legal, no la confianza técnica. Una red plana sin parches unida por completo exporta su riesgo." },
+      { "text": "Poner un firewall entre las redes pero dejar pasar todo el tráfico interno, para que exista segmentación sin romper las aplicaciones.", "rationale": "Incorrecto: un firewall que deja pasar todo es decoración, no segmentación; el movimiento lateral sigue libre." },
+      { "text": "Fusionar las redes pero exigir MFA para el acceso remoto, porque una autenticación fuerte compensa la conectividad interna plana.", "rationale": "Incorrecto: el MFA guarda una vía de entrada; no hace nada contra contraseñas compartidas y movimiento lateral interno." },
+      { "text": "Segmentar la red adquirida, permitir solo flujos inventariados con reglas de denegación por defecto y ampliar la confianza tras evaluar.", "rationale": "Correcto: la confianza se gana por sistema y flujo evaluados, con segmentación de denegación por defecto conteniendo lo desconocido." }
+    ],
+    "takeaway": "Una fusión une empresas, no límites de confianza: segmenta primero, permite flujos inventariados, amplía tras evaluar."
+  },
+  "19e32f33-54af-457c-94ad-cc972bcbcae6": {
+    "stem": "En el bufete ficticio Harrowgate Legal, una estación hace frecuentes consultas DNS TXT largas a un dominio externo raro, con respuestas inusualmente grandes. El usuario no nota nada raro y el DNS es esencial para el trabajo diario. ¿Cuál es la MEJOR respuesta?",
+    "options": [
+      { "text": "Bloquear ese único dominio en el resolver, cerrar la alerta como contenida y vigilar la estación siete días más antes de cerrar el ticket.", "rationale": "Incorrecto: bloquear un dominio deja el implante, los datos ya perdidos y cualquier canal alternativo sin examinar." },
+      { "text": "Aislar la estación, preservar evidencia, imponer resolvers aprobados con registro y filtrado DNS, y buscar consultas similares.", "rationale": "Correcto: trátalo como exfiltración sospechada: contiene, preserva, controla la vía DNS para todos y delimita la búsqueda." },
+      { "text": "Cambiar el bufete a otro proveedor público de DNS, porque cambiar de resolver rompe el canal de exfiltración del atacante en cada estación.", "rationale": "Incorrecto: las consultas pasarían simplemente por el nuevo resolver; el canal es el DNS mismo, no el proveedor." },
+      { "text": "Reinstalar de inmediato la estación y devolverla al usuario, porque retirar el malware termina la pérdida de datos por consultas DNS.", "rationale": "Incorrecto: reinstalar al instante destruye la evidencia de qué se tomó y de si hay otros sistemas implicados." }
+    ],
+    "takeaway": "El DNS es un canal de datos: aísla, preserva, impone resolvers aprobados con registro y filtrado, y busca el patrón."
+  },
+  "ca12e62a-b506-41e6-84ec-db7e43f1cffc": {
+    "stem": "Durante un fin de semana en la aseguradora ficticia Pellinore Mutual, la mesa de ayuda restablece varias contraseñas, dos buzones ganan reglas de reenvío externo y se disparan los avisos MFA. Cada equipo registra su ticket y nadie declara un incidente. ¿Cuál es el MEJOR paso siguiente?",
+    "options": [
+      { "text": "Esperar una pérdida de datos confirmada antes de declarar un incidente, porque declararlo antes distrae a los equipos y alarma a la dirección general.", "rationale": "Incorrecto: la declaración permite la contención coordinada; esperar la pérdida confirmada entrega la ventana para evitarla." },
+      { "text": "Dejar que cada equipo cierre su ticket —identidad, correo y mesa de ayuda— y unir los informes en la revisión mensual del servicio.", "rationale": "Incorrecto: los tickets fragmentados ocultan una sola campaña. La correlación y el mando no pueden esperar una revisión mensual." },
+      { "text": "Declarar un incidente, nombrar un comandante de incidente, preservar evidencia, contener las cuentas afectadas y coordinar la comunicación legal.", "rationale": "Correcto: señales ligadas entre identidad, correo y mesa de ayuda son un incidente hasta probar lo contrario; mando y preservación primero." },
+      { "text": "Enviar de inmediato a todo el personal los detalles técnicos completos, para que cada empleado revise su buzón en busca de reglas de reenvío.", "rationale": "Incorrecto: difundir los detalles avisa al atacante y esparce información sin verificar antes de la contención y la revisión legal." }
+    ],
+    "takeaway": "Señales ligadas son un incidente: declara pronto, nombra un comandante, preserva evidencia y contén; no esperes la prueba de pérdida."
+  },
+  "2f9265f0-0eff-4b1d-8ca8-ea6b53947651": {
+    "stem": "Al investigar a un presunto insider en el banco ficticio Corvid Financial, un analista reinstala el portátil del empleado, copia archivos a un USB personal y comparte capturas en un chat del equipo. No existe cadena de custodia. ¿Qué debe hacer el gerente de seguridad PRIMERO?",
+    "options": [
+      { "text": "Detener toda manipulación, aislar el dispositivo, tomar una imagen forense con hash y registrar la cadena de custodia antes de analizar.", "rationale": "Correcto: la integridad de la evidencia va antes del análisis; detén el daño, preserva lo que queda de forma verificable y documenta la custodia." },
+      { "text": "Seguir resolviendo para restaurar pronto el trabajo del empleado, porque la continuidad supera la calidad de la evidencia en casos internos.", "rationale": "Incorrecto: restaurar el servicio destruyendo evidencia cambia una investigación de personal por comodidad a corto plazo." },
+      { "text": "Copiar los archivos restantes a una unidad compartida para el equipo, anotar quién accedió y entrevistar al empleado sobre las capturas.", "rationale": "Incorrecto: más copias sin control y una entrevista temprana agravan los problemas de integridad y equidad." },
+      { "text": "Confiar en el historial de la consola EDR como registro de evidencia, porque la telemetría cloud hace innecesarias la imagen y la custodia.", "rationale": "Incorrecto: la telemetría complementa la preservación forense; no sustituye la cadena de custodia para uso disciplinario o legal." }
+    ],
+    "takeaway": "La evidencia no es un ticket: detén la manipulación, aísla, crea imagen con hashes y registra la cadena de custodia antes de analizar."
+  },
+  "38fdeca7-3274-4089-8d39-c4b4e40d18dd": {
+    "stem": "La compilación de una fintech ficticia actualiza automáticamente una biblioteca open source popular. El mantenedor cambió hace poco y la nueva versión añade un script de instalación que hace llamadas de red. Nadie revisa los cambios de dependencias. ¿Cuál es la MEJOR respuesta?",
+    "options": [
+      { "text": "Aceptar la actualización, porque una biblioteca muy usada con millones de descargas ya fue en la práctica validada por la comunidad con el tiempo.", "rationale": "Incorrecto: la popularidad no es validación; la toma de un paquete popular es una vía conocida de ataque a la cadena de suministro." },
+      { "text": "Fijar la versión conocida, verificar procedencia y firmas, revisar el diff en staging y actualizar mediante un registro privado aprobado.", "rationale": "Correcto: las dependencias son código que entregas: fija, verifica la procedencia, revisa cambios y controla la vía." },
+      { "text": "Prohibir todas las dependencias open source del producto, porque solo el código interno es fiable en un sistema de pago regulado.", "rationale": "Incorrecto: una prohibición total es inviable y olvida que el código interno también necesita revisión; gobierna las dependencias." },
+      { "text": "Ejecutar un escáner de vulnerabilidades sobre la nueva versión y desplegarla si no hay CVE conocidos contra el paquete esta semana.", "rationale": "Incorrecto: los escáneres coinciden con CVE conocidos; un script de instalación malicioso en una versión nueva aún no tiene CVE." }
+    ],
+    "takeaway": "Las dependencias son código entregado: fija versiones, verifica la procedencia, revisa los diffs y controla el registro."
+  },
+  "68c22920-2b69-41e5-8a5d-644e9292440b": {
+    "stem": "En el proveedor SaaS ficticio Brightpath Systems, el pipeline de CI guarda claves de administrador cloud de larga duración como variables. Las claves aparecieron en registros de compilación que mucho personal puede leer. ¿Cuál es la MEJOR respuesta?",
+    "options": [
+      { "text": "Mantener las claves pero rotarlas cada mes, restringir quién ve los registros y recordar a los desarrolladores no imprimir secretos.", "rationale": "Incorrecto: la rotación y los recordatorios dejan claves de administrador permanentes ya expuestas en registros legibles." },
+      { "text": "Mover las claves a un archivo cifrado en el repositorio, para que solo desarrolladores con acceso al repositorio puedan recuperarlas.", "rationale": "Incorrecto: los secretos en un repositorio se esparcen con cada clon y fork; el cifrado allí aún necesita una clave en algún sitio." },
+      { "text": "Dividir cada clave de administrador entre dos propietarios del pipeline, para que nadie tenga una credencial completa de la cuenta cloud de producción.", "rationale": "Incorrecto: el conocimiento dividido no ayuda cuando el propio pipeline reensambla e imprime la clave entera." },
+      { "text": "Revocar las claves expuestas, usar credenciales federadas de corta duración limitadas por trabajo y guardar el resto en una bóveda gestionada.", "rationale": "Correcto: los secretos expuestos se revocan, las claves permanentes pasan a federación breve y limitada, y el resto va a la bóveda." }
+    ],
+    "takeaway": "Secretos del pipeline: revoca lo filtrado, federa credenciales breves y limitadas, y guarda el resto en bóveda; nada de claves permanentes."
   }
 };

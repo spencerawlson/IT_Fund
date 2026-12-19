@@ -565,7 +565,10 @@ export function validateCisspPhase2(
   for (const domain of [2, 5, 6]) {
     if (perDomain[domain] !== 8) fail(`expected 8 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
   }
-  if (questions.length !== 24) fail(`expected 24 judgment questions, got ${questions.length}`);
+  for (const domain of [1, 3, 4, 7, 8]) {
+    if (perDomain[domain] !== 2) fail(`expected 2 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
+  }
+  if (questions.length !== 34) fail(`expected 34 judgment questions, got ${questions.length}`);
   // Translation overlays (judgment + diagnostic): complete fr + es for
   // EVERY question, keyed by the shared UUID, options in authored order
   // (correctIndex is language-neutral). A missing/extra UUID, a short
@@ -605,8 +608,8 @@ export function validateCisspPhase2(
     }
   };
   validateI18nOverlay(judgmentI18n, questions, 'judgmentI18n');
-  if (!Array.isArray(backlog) || backlog.length !== 12 || backlog.some((b) => b.status !== 'backlog')) {
-    fail('scenario backlog must hold exactly 12 backlog-only entries');
+  if (!Array.isArray(backlog) || backlog.length !== 2 || backlog.some((b) => b.status !== 'backlog')) {
+    fail('scenario backlog must hold exactly 2 backlog-only entries');
   }
   // Diagnostic pre-test: exactly 40 questions, 5 per domain, each mapped
   // to a real objective in its domain and routed to a lesson, with the

@@ -146,3 +146,23 @@ pentest scope argument, Metrics that hide the breach.
 - All 40 diagnostic questions translated fr-FR (`vous`) + neutral es (`tú`): stem, 4 options, 4 rationales and takeaway each, in exporter-only `src/data/academy/i18n/cissp-diagnostic.{fr,es}.js`, keyed by the shared question UUID with options in authored order (`correctIndex` unchanged). Commands/code and exam acronyms (MFA, DLP, SSD, BIA, SIEM, SBOM…) stay English.
 - Exporter validates completeness (40/40 per language, no extras, 4 options) and the length-bias guard in each translated language (correct never longest/tied, shortest ≥80% of longest); overlays ship only in `backend/data/content.json` (`cisspPhase2.diagnosticI18n`), never the public bundle (canary-tested). `translationsPending` is now `[]` for the diagnostic; census reports `cisspDiagnosticTranslated {fr: 40, es: 40}`.
 - Serving: `GET /content/cissp-diagnostic?lang=fr|es` and `POST .../score?lang=fr|es` serve the overlay (all-or-nothing per language, unknown language → English); the response `lang` names what was served. Answers stay withheld in the GET payload in every language; the subscriber missed review is translated, scoring unchanged. The page passes the UI language; domain titles localize via `exam.domain.cissp.*` and objective titles via `diagnostic.objectiveTitle.*` locale keys. The old "questions are in English" note is removed.
+
+## Audit P2 slice A — judgment D1/D3/D4/D7/D8 (Dec 19, 2026)
+- Ten more reviewed judgment questions (2 each D1/D3/D4/D7/D8) from the
+  backlog above: D1 executive exception (1.1), wrong-owner risk acceptance
+  (1.2); D3 key ceremony (3.2), fail-open (3.1); D4 flat-network merger
+  (4.1), DNS exfiltration (4.2); D7 undeclared incident (7.2), evidence
+  handling (7.4); D8 unvetted dependency (8.1), pipeline secrets (8.2).
+  34 total (8 each D2/D5/D6, 2 each D1/D3/D4/D7/D8), original fictional
+  scenarios, per-option rationales, length-balanced EN (correct never
+  longest, shortest ≥80% of longest).
+- All 10 translated fr-FR (`vous`) + neutral es (`tú`) in the same
+  exporter-only overlays, shared UUIDs, same option order, same length
+  guard; census `cisspJudgmentTranslated {fr: 34, es: 34}`.
+- Sampler: already domain-generic (2 judgment questions per domain quota),
+  so the new domains rotate in with no wiring change — a 100-question exam
+  now serves 16 judgment questions (2 per domain × 8 domains). Seen
+  deprioritisation still applies; D1/D3/D4/D7/D8 pools hold exactly the 2
+  served, so those repeat across attempts until the pools grow.
+- Remaining backlog: 2 scenarios (Change freeze, emergency patch — D7;
+  The AI feature with no owner — D8).

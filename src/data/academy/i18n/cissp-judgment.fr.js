@@ -1,6 +1,6 @@
-// Traduction fr-FR (français de France, registre « vous ») des 24 questions
+// Traduction fr-FR (français de France, registre « vous ») des 34 questions
 // de jugement CISSP révisées (src/data/academy/cisspPhase2.js, domaines
-// 2/5/6, 8 chacune). SOURCE D'AUTEUR UNIQUEMENT : lue par
+// 2/5/6, 8 chacune ; domaines 1/3/4/7/8, 2 chacune). SOURCE D'AUTEUR UNIQUEMENT : lue par
 // scripts/export-content-lib.mjs, qui la place dans backend/data/content.json
 // (cisspPhase2.judgmentI18n.fr) derrière l'API de contenu réservée aux
 // abonnés — ne jamais importer depuis le code de l'application, les
@@ -251,5 +251,105 @@ export default {
       { "text": "Déplacer le concentrateur derrière le pare-feu, le garder en service, et le retirer de l'inventaire des actifs comme équipement hérité ancien.", "rationale": "Incorrect : cacher une voie d'authentification encore utilisée hors de l'inventaire réduit la visibilité sans réduire le risque." }
     ],
     "takeaway": "Fragile ne veut pas dire hors périmètre : adaptez la méthode, gardez l'actif évalué, planifiez le remplacement."
+  },
+  "c1082522-3ecf-4ffd-bc06-274db89d1084": {
+    "stem": "Chez la compagnie aérienne fictive Skylark Air, un vice-président détient depuis trois ans une exception à la politique exemptant un système de ventes hérité du MFA et des mesures sur les postes. Elle se renouvelle automatiquement, sans mesures compensatoires, et le système contient bien plus de données clients qu'à son approbation. Quelle est la MEILLEURE action ?",
+    "options": [
+      { "text": "Renouveler l'exception pour un an, car le vice-président possède le système de revenus et retirer l'accès perturberait les ventes trimestrielles.", "rationale": "Incorrect : l'ancienneté et le revenu ne renouvellent pas l'acceptation du risque. L'exposition a crû sans que la justification soit retestée." },
+      { "text": "Mettre fin au renouvellement automatique, exiger une exception limitée, mesures compensatoires, propriétaire du risque nommé et date de remédiation.", "rationale": "Correct : les exceptions sont temporaires, prises en charge, compensées et datées. La croissance des données exige une décision fraîche, pas un renouvellement silencieux." },
+      { "text": "Transférer l'exception à tout le service des ventes, afin que le risque soit partagé par l'équipe qui bénéficie chaque jour du système hérité concerné.", "rationale": "Incorrect : élargir l'exception élargit la population exposée ; un bénéfice partagé ne crée pas de responsabilité claire." },
+      { "text": "Garder l'exception mais ajouter une journalisation renforcée et des rapports mensuels au vice-président, pour détecter vite tout mésusage du système.", "rationale": "Incorrect : détecter sans prévenir ni fixer d'expiration laisse le système non protégé en place indéfiniment." }
+    ],
+    "takeaway": "Les exceptions expirent : limitez-les dans le temps, nommez le propriétaire du risque, ajoutez des mesures compensatoires et une date de remédiation."
+  },
+  "94ea396d-c673-4de0-9246-02f5d4c5a8dc": {
+    "stem": "Chez le fabricant fictif Aldergrove Components, le responsable des opérations IT signe une acceptation de risque reportant le correctif d'une faille exploitée connue de la passerelle VPN exposée à Internet. Le propriétaire métier de l'accès distant n'a pas été consulté et aucune mesure provisoire n'est en place. Quelle est la MEILLEURE action ?",
+    "options": [
+      { "text": "Accepter la signature, car les opérations IT exploitent la passerelle VPN chaque jour et comprennent le risque technique mieux que le propriétaire métier concerné par le service.", "rationale": "Incorrect : exploiter un système n'est pas posséder son risque métier. La compréhension technique ne confère pas l'autorité d'accepter l'exposition." },
+      { "text": "Demander au CISO de contresigner l'acceptation, car la direction sécurité peut absorber le risque résiduel au nom de chaque unité métier de l'entreprise.", "rationale": "Incorrect : le CISO conseille et conteste ; le risque métier résiduel appartient au propriétaire métier responsable, pas à la sécurité." },
+      { "text": "Transférer le risque à l'assureur cyber en informant le courtier, puis reporter le correctif à la prochaine fenêtre de maintenance du trimestre suivant.", "rationale": "Incorrect : l'assurance transfère une partie de l'impact financier, pas l'exposition elle-même, et une faille connue non corrigée peut annuler la couverture." },
+      { "text": "Escalader vers le propriétaire métier responsable pour une décision documentée, avec mesures provisoires, données d'exposition et date ferme de correctif.", "rationale": "Correct : seul le propriétaire responsable peut accepter le risque, informé de l'exposition, avec des mesures provisoires et une remédiation datée." }
+    ],
+    "takeaway": "L'acceptation du risque appartient au propriétaire métier responsable — documentée, informée, compensée et datée."
+  },
+  "babe3f0c-b6e7-4d97-94e2-587efd41566a": {
+    "stem": "La banque fictive Corvid Financial génère une nouvelle clé d'autorité racine (root CA) dans un HSM. Un des trois dépositaires est indisponible, et le responsable de la cérémonie propose de générer la clé seul et d'envoyer par e-mail les parts chiffrées aux absents pour tenir la date de lancement. Quelle est la MEILLEURE action ?",
+    "options": [
+      { "text": "Reporter ou reconvoquer avec le quorum requis, un script attesté par témoins, la connaissance partagée et des registres inviolables avant de générer.", "rationale": "Correct : la génération d'une clé racine exige quorum, double contrôle et procédure attestée ; une date ne justifie jamais une racine à une seule personne." },
+      { "text": "Générer la clé seul sous enregistrement vidéo, sceller l'enregistrement avec le journal d'audit, et faire contresigner les dépositaires ensuite dans le registre.", "rationale": "Incorrect : un enregistrement documente une mesure brisée ; il ne restaure pas la connaissance partagée ni n'empêche une copie par un dépositaire seul." },
+      { "text": "Générer la clé avec les dépositaires présents, chiffrer la part de chaque absent, et l'envoyer par e-mail pour accusé de réception ultérieur.", "rationale": "Incorrect : des parts envoyées par e-mail peuvent être interceptées, copiées et réassemblées hors cérémonie, détruisant l'assurance recherchée." },
+      { "text": "Utiliser plutôt la génération de clé par défaut du fournisseur cloud, car sa certification HSM remplace le besoin d'une cérémonie formelle ici.", "rationale": "Incorrect : la certification du fournisseur atteste le matériel, pas qui a contrôlé la génération ni la distribution des parts de cette racine." }
+    ],
+    "takeaway": "Une cérémonie de clés, c'est quorum, connaissance partagée et témoins — un raccourci à la génération empoisonne toutes les clés sous la racine."
+  },
+  "64ab6553-1136-47e1-b8bc-74c2053fe943": {
+    "stem": "Chez l'entreprise de paiement fictive Valebridge Pay, la passerelle API est configurée pour laisser passer les requêtes sans authentification quand le service d'identité est injoignable, afin de protéger la disponibilité du paiement. La conception a été approuvée pour la disponibilité. Quelle est la MEILLEURE réponse de conception ?",
+    "options": [
+      { "text": "Continuer à échouer en mode ouvert aux heures d'activité, alerter le SOC à chaque panne, et revoir le trafic non authentifié le jour ouvrable suivant.", "rationale": "Incorrect : alerter après le passage d'un trafic de paiement non authentifié, c'est détecter une brèche que la conception elle-même a invitée." },
+      { "text": "Échouer en mode ouvert seulement pour les adresses IP clientes connues, car l'emplacement réseau donne une assurance raisonnable sans identité.", "rationale": "Incorrect : les adresses IP peuvent être usurpées, partagées et réattribuées ; l'emplacement n'est pas une authentification pour payer." },
+      { "text": "Échouer en mode fermé pour les actions sensibles, dégrader vers un service sûr en lecture seule, et mettre la politique en cache brièvement.", "rationale": "Correct : l'échec sûr protège les actions sensibles pendant qu'un mode dégradé préserve ce qui peut continuer sans danger." },
+      { "text": "Donner au support un jeton d'urgence partagé contournant les contrôles d'identité, le changer après chaque panne et journaliser son usage.", "rationale": "Incorrect : un jeton de contournement partagé est une porte dérobée permanente dont l'usage ne s'attribue à aucun individu." }
+    ],
+    "takeaway": "Concevez le mode d'échec : fermé pour les actions sensibles, dégradation sûre, jamais ouvert pour protéger la disponibilité."
+  },
+  "d6f70b57-bc01-48db-a8d3-7c5537502e88": {
+    "stem": "Le détaillant fictif Northgate Outfitters acquiert une chaîne plus petite dont le réseau est plat, avec des mots de passe administrateur partagés et des systèmes de point de vente non corrigés. L'entreprise veut un VPN site à site joignant pleinement les deux réseaux lundi. Quelle est la MEILLEURE approche ?",
+    "options": [
+      { "text": "Connecter pleinement les deux réseaux lundi, car la propriété commune fait des systèmes acquis une partie de la même frontière de confiance.", "rationale": "Incorrect : la propriété change le contrôle juridique, pas la confiance technique. Un réseau plat non corrigé joint pleinement exporte son risque." },
+      { "text": "Mettre un pare-feu entre les réseaux mais laisser passer tout le trafic interne, afin que la segmentation existe sans casser les applications métier en place.", "rationale": "Incorrect : un pare-feu qui laisse tout passer est une décoration, pas une segmentation ; le mouvement latéral reste libre." },
+      { "text": "Fusionner les réseaux mais exiger le MFA pour l'accès distant, car une authentification forte compense la connectivité interne plate.", "rationale": "Incorrect : le MFA garde une voie d'entrée ; il ne fait rien contre les mots de passe partagés et le mouvement latéral interne." },
+      { "text": "Segmenter le réseau acquis, n'autoriser que les flux inventoriés par des règles de refus par défaut, et élargir la confiance après évaluation.", "rationale": "Correct : la confiance se gagne par système et flux évalués, la segmentation en refus par défaut contenant le parc inconnu." }
+    ],
+    "takeaway": "Une fusion joint des entreprises, pas des frontières de confiance : segmentez d'abord, autorisez les flux inventoriés, élargissez après évaluation."
+  },
+  "19e32f33-54af-457c-94ad-cc972bcbcae6": {
+    "stem": "Au cabinet d'avocats fictif Harrowgate Legal, un poste émet de fréquentes requêtes DNS TXT longues vers un domaine externe rare, avec des réponses anormalement grandes. L'utilisateur ne signale rien d'inhabituel, et le DNS est essentiel au travail quotidien. Quelle est la MEILLEURE réponse ?",
+    "options": [
+      { "text": "Bloquer ce seul domaine au résolveur, fermer l'alerte comme contenue, et surveiller le poste sept jours de plus avant de fermer le ticket.", "rationale": "Incorrect : bloquer un domaine laisse l'implant, les données déjà perdues et tout canal de repli sans examen." },
+      { "text": "Isoler le poste, préserver les preuves, imposer des résolveurs approuvés avec journalisation et filtrage DNS, et chercher des requêtes semblables.", "rationale": "Correct : traitez-le comme une exfiltration présumée — contenez, préservez, contrôlez la voie DNS pour tous, et délimitez la recherche." },
+      { "text": "Passer le cabinet à un autre fournisseur DNS public, car changer de résolveur brise le canal d'exfiltration de l'attaquant pour chaque poste.", "rationale": "Incorrect : les requêtes passeraient simplement par le nouveau résolveur ; le canal est le DNS lui-même, pas le fournisseur." },
+      { "text": "Réimager immédiatement le poste et le rendre à l'utilisateur, car retirer le logiciel malveillant met fin à la perte de données par requêtes DNS de cette machine.", "rationale": "Incorrect : réimager aussitôt détruit les preuves de ce qui a été pris et de l'implication éventuelle d'autres systèmes." }
+    ],
+    "takeaway": "Le DNS est un canal de données : isolez, préservez, imposez des résolveurs approuvés journalisés et filtrés, et cherchez le motif."
+  },
+  "ca12e62a-b506-41e6-84ec-db7e43f1cffc": {
+    "stem": "Pendant un week-end chez l'assureur fictif Pellinore Mutual, le centre de services réinitialise plusieurs mots de passe, deux boîtes aux lettres gagnent des règles de transfert externe, et les invites MFA bondissent. Chaque équipe journalise son ticket et personne ne déclare d'incident. Quelle est la MEILLEURE étape suivante ?",
+    "options": [
+      { "text": "Attendre une perte de données confirmée avant de déclarer un incident, car une déclaration prématurée détourne les équipes et alarme la direction générale.", "rationale": "Incorrect : la déclaration permet le confinement coordonné ; attendre une perte confirmée abandonne la fenêtre pour l'empêcher." },
+      { "text": "Laisser chaque équipe fermer son ticket — identité, messagerie et centre de services — et fusionner les rapports à la revue mensuelle du service.", "rationale": "Incorrect : des tickets fragmentés cachent une seule campagne. La corrélation et le commandement ne peuvent attendre une revue mensuelle." },
+      { "text": "Déclarer un incident, nommer un commandant d'incident, préserver les preuves, contenir les comptes touchés et coordonner la communication juridique.", "rationale": "Correct : des signaux liés entre identité, messagerie et centre de services forment un incident jusqu'à preuve du contraire ; commandement et préservation d'abord." },
+      { "text": "Envoyer aussitôt à tout le personnel les détails techniques complets, afin que chaque employé vérifie sa boîte pour des règles de transfert externe.", "rationale": "Incorrect : diffuser les détails avertit l'attaquant et répand une information non vérifiée avant confinement et revue juridique." }
+    ],
+    "takeaway": "Des signaux liés forment un incident : déclarez tôt, nommez un commandant, préservez les preuves et contenez — n'attendez pas la preuve de perte."
+  },
+  "2f9265f0-0eff-4b1d-8ca8-ea6b53947651": {
+    "stem": "En enquêtant sur un initié présumé à la banque fictive Corvid Financial, un analyste réimage le portable de l'employé, copie des fichiers sur une clé USB personnelle et partage des captures dans une discussion d'équipe. Aucune chaîne de conservation n'existe. Que doit faire le responsable sécurité EN PREMIER ?",
+    "options": [
+      { "text": "Arrêter toute manipulation, isoler l'appareil, prendre une image forensique hachée, et enregistrer la chaîne de conservation avant d'analyser.", "rationale": "Correct : l'intégrité des preuves passe avant l'analyse ; arrêtez les dégâts, préservez ce qui reste de façon vérifiable, documentez la garde." },
+      { "text": "Continuer le dépannage pour restaurer vite le travail de l'employé, car la continuité d'activité prime sur la qualité des preuves dans un cas interne sensible.", "rationale": "Incorrect : restaurer le service en détruisant les preuves échange une enquête de personnel contre une commodité à court terme." },
+      { "text": "Copier les fichiers restants sur un lecteur partagé pour l'équipe, noter qui y a accédé, et interroger l'employé sur les captures d'écran.", "rationale": "Incorrect : plus de copies incontrôlées et un interrogatoire précoce aggravent les problèmes d'intégrité et d'équité." },
+      { "text": "Compter sur l'historique de la console EDR comme registre de preuves, car la télémétrie cloud rend l'imagerie et la garde inutiles.", "rationale": "Incorrect : la télémétrie complète la préservation forensique ; elle ne remplace pas la chaîne de conservation à usage disciplinaire ou juridique." }
+    ],
+    "takeaway": "Une preuve n'est pas un ticket : arrêtez les manipulations, isolez, imagez avec hachages, et enregistrez la chaîne de conservation avant d'analyser."
+  },
+  "38fdeca7-3274-4089-8d39-c4b4e40d18dd": {
+    "stem": "La compilation d'une fintech fictive met à jour automatiquement une bibliothèque open source populaire. Le mainteneur a récemment changé, et la nouvelle version ajoute un script d'installation qui fait des appels réseau. Personne ne revoit les changements de dépendances. Quelle est la MEILLEURE réponse ?",
+    "options": [
+      { "text": "Accepter la mise à jour, car une bibliothèque très utilisée avec des millions de téléchargements a été en fait validée par la communauté au fil du temps.", "rationale": "Incorrect : la popularité n'est pas une validation ; la reprise d'un paquet populaire est une voie d'attaque connue de la chaîne d'approvisionnement." },
+      { "text": "Épingler la version connue, vérifier la provenance et les signatures, revoir le diff en préproduction, et mettre à jour via un registre privé approuvé.", "rationale": "Correct : les dépendances sont du code que vous livrez — épinglez, vérifiez la provenance, revoyez les changements, contrôlez la voie." },
+      { "text": "Interdire toutes les dépendances open source du produit, car seul le code écrit en interne est fiable dans un système de paiement régulé.", "rationale": "Incorrect : une interdiction totale est inapplicable et oublie que le code interne exige aussi une revue ; gouvernez les dépendances." },
+      { "text": "Lancer un scanner de vulnérabilités sur la nouvelle version et la déployer si aucun CVE connu n'est signalé contre le paquet cette semaine.", "rationale": "Incorrect : les scanners apparient des CVE connus ; un script d'installation malveillant dans une version fraîche n'a pas encore de CVE." }
+    ],
+    "takeaway": "Les dépendances sont du code livré : épinglez les versions, vérifiez la provenance, revoyez les diffs et contrôlez le registre."
+  },
+  "68c22920-2b69-41e5-8a5d-644e9292440b": {
+    "stem": "Chez le fournisseur SaaS fictif Brightpath Systems, le pipeline CI détient des clés administrateur cloud de longue durée comme variables. Les clés sont apparues dans des journaux de compilation que beaucoup d'employés peuvent lire. Quelle est la MEILLEURE réponse ?",
+    "options": [
+      { "text": "Garder les clés mais les changer chaque mois, restreindre qui peut voir les journaux, et rappeler aux développeurs de ne jamais imprimer de secrets.", "rationale": "Incorrect : rotation et rappels laissent des clés administrateur permanentes déjà exposées dans des journaux lisibles." },
+      { "text": "Déplacer les clés dans un fichier chiffré du dépôt, afin que seuls les développeurs ayant accès au dépôt puissent les récupérer pour compiler.", "rationale": "Incorrect : les secrets dans un dépôt se répandent avec chaque clone et fork ; le chiffrement y exige encore une clé quelque part." },
+      { "text": "Partager chaque clé administrateur entre deux propriétaires du pipeline, afin qu'aucune personne ne détienne un identifiant complet du compte cloud.", "rationale": "Incorrect : la connaissance partagée n'aide pas quand le pipeline lui-même réassemble et imprime la clé entière." },
+      { "text": "Révoquer les clés exposées, utiliser des identifiants fédérés de courte durée limités par tâche, et stocker le reste dans un coffre géré.", "rationale": "Correct : les secrets exposés sont révoqués, les clés permanentes deviennent une fédération limitée et brève, le stockage va au coffre." }
+    ],
+    "takeaway": "Secrets du pipeline : révoquez ce qui a fuité, fédérez des identifiants brefs et limités, et mettez le reste au coffre — aucune clé permanente."
   }
 };
