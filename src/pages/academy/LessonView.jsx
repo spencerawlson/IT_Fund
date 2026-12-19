@@ -208,6 +208,20 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-architecture-verbatim-16x9.mp4',
     poster: '/sec-architecture-video-poster.jpg',
   },
+  // Dec 19 batch: first 3 Cybersecurity Operations lessons, EN/fr-FR/es
+  // together (3 new lessons/day, exact parity). Faststart MP4s, public R2.
+  'cy-linux': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-linux-verbatim-16x9.mp4',
+    poster: '/cy-linux-video-poster.jpg',
+  },
+  'cy-frameworks': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-frameworks-verbatim-16x9.mp4',
+    poster: '/cy-frameworks-video-poster.jpg',
+  },
+  'cy-soc': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-soc-verbatim-16x9.mp4',
+    poster: '/cy-soc-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -355,6 +369,18 @@ const WALKTHROUGH_VIDEO_I18N = {
   'lx-secure': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-fr-verbatim-16x9.mp4', poster: '/lx-secure-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-es-verbatim-16x9.mp4', poster: '/lx-secure-es-video-poster.jpg' },
+  },  // Dec 19 batch: Cybersecurity Operations cy-linux/cy-frameworks/cy-soc.
+  'cy-linux': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-linux-fr-verbatim-16x9.mp4', poster: '/cy-linux-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-linux-es-verbatim-16x9.mp4', poster: '/cy-linux-es-video-poster.jpg' },
+  },
+  'cy-frameworks': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-frameworks-fr-verbatim-16x9.mp4', poster: '/cy-frameworks-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-frameworks-es-verbatim-16x9.mp4', poster: '/cy-frameworks-es-video-poster.jpg' },
+  },
+  'cy-soc': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-soc-fr-verbatim-16x9.mp4', poster: '/cy-soc-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-soc-es-verbatim-16x9.mp4', poster: '/cy-soc-es-video-poster.jpg' },
   },
 };
 
