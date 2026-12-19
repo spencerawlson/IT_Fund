@@ -39,14 +39,13 @@ export const LESSON_CONTENT_I18N = {
   es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs },
 };
 
-// Translation queue: empty — Security+ (9/9), CISSP (19/19, incl.
-// cissp-d6..cissp-d8 and cissp-cap-d1..cissp-cap-d8), Introduction to IT
-// (6/6), Networking (9/9) and Linux & Systems Administration (10/10) are
-// fully translated fr-FR + es (2026-12-17), plus rt-routing-security
-// (2026-12-18), plus first 8 Cybersecurity Operations lessons
-// (cy-linux..cy-ad-cloud-attacks, 2026-12-18; 62 lessons per language). Kept as the manifest a future
-// track fills in:
-// lessons not yet translated, in lesson order, with exact English-source
-// counts (verified by lessonI18n.test.js). Counts are per lesson, per
-// language: fr and es each need this much work.
-export const LESSON_I18N_QUEUE = [{ lessonId: "cissp-d3b", langs: ["fr", "es"], overview: 2, learnSections: 5, learnParagraphs: 10, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 10, furtherReading: 3, sourceChars: 6805, sourceWords: 867 }, { lessonId: "cissp-d4b", langs: ["fr", "es"], overview: 2, learnSections: 6, learnParagraphs: 12, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 12, furtherReading: 3, sourceChars: 12727, sourceWords: 1690 }, { lessonId: "cissp-d5b", langs: ["fr", "es"], overview: 2, learnSections: 6, learnParagraphs: 14, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 12, furtherReading: 3, sourceChars: 14346, sourceWords: 2013 }, { lessonId: "cissp-d6b", langs: ["fr", "es"], overview: 2, learnSections: 6, learnParagraphs: 12, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 12, furtherReading: 3, sourceChars: 12225, sourceWords: 1683 }];
+// Translation queue: cissp-d4b deep dive (added 2026-12-19) — Security+
+// (9/9), CISSP (22/23, incl. cissp-d3b/d5b/d6b deep dives translated
+// 2026-12-19), Introduction to IT (6/6), Networking (9/9) and Linux &
+// Systems Administration (10/10) are fully translated fr-FR + es, plus
+// rt-routing-security, plus first 8 Cybersecurity Operations lessons
+// (65 lessons per language). Kept as the manifest a future track fills
+// in: lessons not yet translated, in lesson order, with exact
+// English-source counts (verified by lessonI18n.test.js). Counts are
+// per lesson, per language: fr and es each need this much work.
+export const LESSON_I18N_QUEUE = [{ lessonId: "cissp-d4b", langs: ["fr", "es"], overview: 2, learnSections: 6, learnParagraphs: 12, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 12, furtherReading: 3, sourceChars: 12727, sourceWords: 1690 }];

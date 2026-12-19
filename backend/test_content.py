@@ -399,8 +399,9 @@ def test_premium_translated_lesson_stays_gated():
 
 def test_translated_cissp_lesson_serves_french_and_spanish():
     cookies, _ = _subscriber()
-    # cissp-d6 was the head of LESSON_I18N_QUEUE; CISSP is now 19/19
-    # fr/es, so it serves the translation behind the entitlement gate.
+    # cissp-d6 was the head of LESSON_I18N_QUEUE; CISSP is now 22/23
+    # fr/es (deep dives cissp-d3b/d5b/d6b landed 2026-12-19; only
+    # cissp-d4b remains queued), so it serves the translation behind the entitlement gate.
     assert client.get("/api/content/lesson/cissp-d6?lang=fr").status_code == 401
     r = client.get("/api/content/lesson/cissp-d6?lang=fr", cookies=cookies)
     assert r.status_code == 200
@@ -410,6 +411,17 @@ def test_translated_cissp_lesson_serves_french_and_spanish():
     assert r.status_code == 200
     assert r.json()["lang"] == "es"
     assert r.json()["content"]["overview"][0].startswith("Los escenarios del dominio 8")
+    # Deep dives: bodies and 20/20 cards in both languages.
+    for deck_id in ("cissp-d3b", "cissp-d5b", "cissp-d6b"):
+        for lang, prefix in (("fr", "Objectifs couverts"), ("es", "Objetivos cubiertos")):
+            r = client.get(f"/api/content/lesson/{deck_id}?lang={lang}", cookies=cookies)
+            assert r.status_code == 200
+            assert r.json()["lang"] == lang
+            assert r.json()["content"]["overview"][0].startswith(prefix)
+            r = client.get(f"/api/content/deck/{deck_id}?lang={lang}", cookies=cookies)
+            assert r.status_code == 200
+            assert r.json()["lang"] == lang
+            assert r.json()["translatedCards"] == r.json()["cardCount"] == 20
 
 
 def test_translated_intro_and_network_lessons_serve_fr_es():

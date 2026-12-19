@@ -1,7 +1,8 @@
 // Traducción al español neutro, registro « tú », de los decks CISSP
 // (cissp-mindset, cissp-d1 … cissp-d8, capstones cissp-cap-d1…d8:
-// 19 decks, 214 tarjetas, 5 puzzles) — tercera tanda de contenido de
-// tarjetas (2026-12-17), tras los decks gratuitos y Security+. SOLO
+// 22 decks, 274 tarjetas, 5 puzzles) — tercera tanda de contenido de
+// tarjetas (2026-12-17), tras los decks gratuitos y Security+; los
+// tres decks en profundidad (60 tarjetas) añadidos el 2026-12-19. SOLO
 // FUENTE DE AUTORÍA: la lee scripts/export-content.mjs vía cardsI18n.js;
 // nunca importar desde el código de la aplicación (las respuestas premium
 // no deben entrar en el bundle público). Regla del UUID compartido: cada
@@ -988,6 +989,212 @@ export default {
       }
     }
   },
+  "cissp-d3b": {
+    "title": "Dominio 3: Arquitectura en profundidad (13 %)",
+    "summary": "Ciclo de vida criptográfico y HSM, modelos en profundidad, evaluación, sistemas industriales y diseño físico.",
+    "cards": {
+      "4828e07f-163c-4a0b-9e9e-0214dbb27756": {
+        "a": "Custodia HSM/KMS, separada de los datos",
+        "q": "Una plataforma de pagos guarda su clave maestra en la misma base de datos que los datos de tarjeta cifrados, protegida solo por una contraseña de aplicación. ¿Cuál es la MEJOR corrección?",
+        "wrong": [
+          "Usar una contraseña de aplicación más larga y rotarla cada mes",
+          "Cifrar la base dos veces con la misma clave",
+          "Esconder la tabla de claves detrás de otro nombre de esquema"
+        ],
+        "x": "Claves y datos juntos derrotan el cifrado; la custodia en hardware y el control dividido son la respuesta gerencial."
+      },
+      "5493dee1-079c-4a2d-9a00-af05d1faff5b": {
+        "a": "Control dual y conocimiento dividido",
+        "q": "Durante una ceremonia de clave, un administrador genera, respalda y guarda solo la clave raíz para ahorrar tiempo. ¿Qué principio se viola?",
+        "wrong": [
+          "Privilegio mínimo para las cuentas de servicio de las aplicaciones",
+          "Defensa en profundidad entre capas de red",
+          "Fallar de forma segura ante un error del sistema"
+        ],
+        "x": "Las ceremonias existen para que la compromisión o la coacción de una persona no pueda entregar la clave."
+      },
+      "b28af46e-5a72-4c4a-9d97-6c4bcb607003": {
+        "a": "Rechazarlo: usar algoritmos estándar, probados públicamente",
+        "q": "Un proveedor propone un cifrado propietario más rápido que AES pero nunca analizado públicamente. ¿Mejor decisión?",
+        "wrong": [
+          "Aceptarlo si el proveedor firma un acuerdo de confidencialidad",
+          "Aceptarlo solo para datos internos",
+          "Aceptarlo con una clave más larga"
+        ],
+        "x": "Kerckhoffs: la seguridad descansa en la clave, no en un diseño secreto; la criptografía no revisada no está probada."
+      },
+      "d1c27f80-42f4-4bb9-9cc7-a1f00e6da9b7": {
+        "a": "Agilidad criptográfica y migración poscuántica",
+        "q": "La recolección «cosechar ahora, descifrar después» preocupa para registros que deben permanecer secretos 25 años. ¿Qué debe incluir la planificación?",
+        "wrong": [
+          "Contraseñas más largas en las cuentas de archivo",
+          "Borrar los archivos después de un año sin importar la ley",
+          "Pasar de AES a DES por velocidad"
+        ],
+        "x": "Los datos capturados hoy podrán descifrarse después; las vidas de secreto largas impulsan una migración temprana."
+      },
+      "76fe61d8-18e7-425a-a620-e66001abac84": {
+        "a": "Celda segmentada, diodo de datos, lista de permitidos",
+        "q": "Un controlador ICS no se puede parchear y usa un protocolo no autenticado. ¿Qué arquitectura compensa mejor?",
+        "wrong": [
+          "Ponerlo en la LAN corporativa detrás de un antivirus",
+          "Dar a los operadores contraseñas de administrador compartidas",
+          "Habilitar acceso remoto desde Internet para el soporte del proveedor"
+        ],
+        "x": "Controles compensatorios OT: segmentación y flujos unidireccionales cuando los equipos no se pueden endurecer."
+      },
+      "a194b650-b595-4ae5-b652-86bf4c04a284": {
+        "a": "Las áreas sensibles pertenecen al núcleo protegido",
+        "q": "El diseño de un edificio pone el centro de datos en la planta baja, junto a un vestíbulo público con muros de vidrio. ¿Falla principal?",
+        "wrong": [
+          "Demasiada luz natural para los servidores",
+          "El personal del vestíbulo podría oír el ruido de los ventiladores",
+          "El vidrio es caro de limpiar"
+        ],
+        "x": "CPTED y la seguridad física en capas ponen las joyas de la corona en el núcleo, no en el perímetro."
+      },
+      "fcd2e459-ab4a-46e5-a2d5-c6c8d8f29f80": {
+        "a": "Más garantía de evaluación, no funciones más fuertes",
+        "q": "Producto Criterios Comunes EAL4 contra producto EAL2: ¿qué prueba realmente un EAL más alto?",
+        "wrong": [
+          "EAL4 cifra cuatro veces más fuerte",
+          "EAL4 está aprobado automáticamente para todos los gobiernos",
+          "Los productos EAL2 siempre son inseguros"
+        ],
+        "x": "El EAL mide la profundidad de garantía de la evaluación, no la fuerza de las funciones."
+      },
+      "2edfdb02-758c-4b3b-a4e3-8a6604df6c60": {
+        "a": "Fallar de forma segura hacia un estado predeterminado seguro",
+        "q": "Un sistema se abre ante una falla cuando su servidor de licencias es inalcanzable, concediendo derechos de administrador a todos. ¿Qué principio de diseño se rompe?",
+        "wrong": [
+          "Economía de mecanismo",
+          "Mediación completa",
+          "Diseño abierto"
+        ],
+        "x": "Abrirse ante una falla convierte una caída en una escalación de privilegios."
+      },
+      "1cfc65a8-7430-43a4-b869-bf4722299434": {
+        "a": "Lo bastante pequeño para verificarse / analizarse",
+        "q": "Las propiedades del monitor de referencia son: a prueba de manipulación, siempre invocado y…",
+        "wrong": [
+          "Lo bastante rápido para tráfico en tiempo real",
+          "Escrito en un lenguaje seguro en memoria",
+          "Respaldado cada noche en cinta"
+        ],
+        "x": "Las tres propiedades clásicas; un monitor enorme no puede ser confiable."
+      },
+      "57f958ef-d7b6-4838-9461-b7c6bc8f11ff": {
+        "a": "Almacén de claves de la plataforma, ligado a biometría, tokens de vida corta",
+        "q": "Una aplicación móvil guarda tokens de sesión en texto plano en el dispositivo. ¿Mejor corrección de arquitectura?",
+        "wrong": [
+          "Ofuscar el token con base64",
+          "Esconder el archivo en una carpeta de caché",
+          "Hacer los tokens más largos y permanentes"
+        ],
+        "x": "El almacenamiento respaldado por hardware y las vidas cortas limitan el impacto de un robo."
+      },
+      "ee1172ae-e952-47bf-8822-875f05390c3c": {
+        "a": "BLP es solo confidencialidad, no integridad",
+        "q": "Bell-LaPadula se elige para un sistema clasificado, pero los usuarios aún pueden corromper datos en su propio nivel. ¿Por qué?",
+        "wrong": [
+          "BLP se configuró con demasiados niveles",
+          "Los usuarios necesitan habilitaciones más altas",
+          "El monitor de referencia es demasiado pequeño"
+        ],
+        "x": "Los modelos resuelven una propiedad; los sistemas reales los combinan."
+      },
+      "9104588f-9624-4e32-a53a-d96a255cc91f": {
+        "a": "Conserva tu propia clave (HYOK) en un HSM del cliente",
+        "q": "Una carga de trabajo en la nube necesita claves a las que el proveedor no pueda acceder. ¿Qué opción encaja mejor?",
+        "wrong": [
+          "Claves gestionadas por el proveedor con una contraseña fuerte",
+          "Cifrar las claves con otras claves del proveedor",
+          "Guardar las claves en almacenamiento de objetos"
+        ],
+        "x": "HYOK mantiene la custodia fuera del proveedor; BYOK solo aún puede dejar que el proveedor use las claves."
+      },
+      "5afa4b2e-37a6-4a41-a2fa-d9fb0e82c6cf": {
+        "a": "Implementación de tiempo constante y enmascarada, reevaluada",
+        "q": "Se encuentra una fuga de canal lateral en una implementación de tarjeta inteligente. ¿Mejor respuesta?",
+        "wrong": [
+          "Aumentar solo la longitud de la clave",
+          "Cambiar la política de PIN de la tarjeta",
+          "Poner un cortafuegos frente al lector de tarjetas"
+        ],
+        "x": "Los canales laterales atacan la implementación, no las matemáticas."
+      },
+      "3859f639-6507-4700-aa50-22bbe9e75572": {
+        "a": "Riesgo de descarga accidental; usar preacción/agente limpio",
+        "q": "Un centro de datos usa rociadores de agua directamente sobre los bastidores, sin etapa de preacción. ¿Riesgo?",
+        "wrong": [
+          "El agua mejora la eficiencia de enfriamiento",
+          "Los rociadores atraen atacantes",
+          "La humedad ayuda a los discos duros"
+        ],
+        "x": "La seguridad de las personas primero, pero el diseño no debe hacer de la extinción la caída."
+      },
+      "9d31bc4c-3479-41e2-ac5f-466cf6893fd5": {
+        "a": "Reevaluarse por solicitud, con el dispositivo y el contexto",
+        "q": "Arquitectura de confianza cero: un usuario se autenticó esta mañana desde la oficina. La solicitud de la tarde a una aplicación sensible debería…",
+        "wrong": [
+          "Permitirse todo el día con el inicio de la mañana",
+          "Exigir solo una contraseña más larga",
+          "Permitirse porque la red de la oficina es confiable"
+        ],
+        "x": "Confianza cero: nunca confiar por ubicación o por una autenticación anterior sola."
+      },
+      "8ea578b0-e814-485c-8772-4899dd326ebc": {
+        "a": "Segmentar, monitorear y corregir los requisitos de compra",
+        "q": "Un dispositivo médico embebido tiene credenciales codificadas y una vida de 10 años. ¿Prioridad gerencial?",
+        "wrong": [
+          "Publicar las credenciales para que el personal pueda gestionarlo",
+          "Conectarlo directamente a Internet para actualizaciones",
+          "Ignorarlo porque no es una computadora"
+        ],
+        "x": "No puedes parchear tu salida; aísla ahora, corrige las reglas de compra después."
+      },
+      "607dd586-d16b-46ff-b89f-d6a09a240a4b": {
+        "a": "Verificar, resellar o investigar",
+        "q": "El arranque medido del TPM reporta un hash de firmware cambiado tras una actualización. ¿Manejo correcto?",
+        "wrong": [
+          "Desactivar el TPM permanentemente",
+          "Ignorar todos los cambios de hash",
+          "Reinstalar el sistema operativo en cada arranque"
+        ],
+        "x": "La atestación detecta el cambio; un cambio autorizado se vuelve a referenciar, uno inexplicado es un incidente."
+      },
+      "5021169f-8aca-41f5-bbe7-e02fcca80300": {
+        "a": "Rechazarlo: mediación completa, ninguna ruta de atajo",
+        "q": "Una revisión de diseño encuentra que un componente puede saltarse la verificación de acceso por rendimiento. ¿Veredicto?",
+        "wrong": [
+          "Aceptarlo si el atajo está documentado",
+          "Aceptarlo solo para usuarios internos",
+          "Aceptarlo si el registro está habilitado"
+        ],
+        "x": "Las excepciones por rendimiento se convierten en la ruta de ataque."
+      },
+      "1ffa3fb5-cb85-4563-9c1a-7412613ae70a": {
+        "a": "Tratarla como compromisión: rotar y reenvolver ahora",
+        "q": "La rotación de una clave está vencida y un administrador que se va pudo haber visto la clave. ¿Primera acción?",
+        "wrong": [
+          "Esperar la fecha de rotación anual",
+          "Cambiar solo la contraseña del administrador",
+          "Añadir monitoreo y conservar la clave"
+        ],
+        "x": "Una exposición sospechada termina la vida de la clave sin importar el calendario."
+      },
+      "51979844-2d3b-4a74-b3a8-2ae1b8d1d0f3": {
+        "a": "Una huella de desastre compartida derrota la supervivencia",
+        "q": "Elegir un sitio de respaldo justo al lado del sitio principal falla principalmente en qué objetivo?",
+        "wrong": [
+          "Menor latencia para la replicación",
+          "Personal más barato",
+          "Estacionamiento compartido"
+        ],
+        "x": "La distancia debe separar inundación, incendio, energía y eventos regionales."
+      }
+    }
+  },
   "cissp-d4": {
     "title": "Dominio 4: Seguridad de comunicaciones y redes (13 %)",
     "summary": "Arquitectura de red segura, protocolos y canales.",
@@ -1380,6 +1587,212 @@ export default {
       }
     }
   },
+  "cissp-d5b": {
+    "title": "Dominio 5: Identidad y acceso en profundidad (13 %)",
+    "summary": "Ciclo de vida de identidades y aprovisionamiento, modelos de acceso, federación y tokens, ataques a credenciales.",
+    "cards": {
+      "65127381-34d1-4c96-905f-db5633d7fe24": {
+        "a": "Acumulación de privilegios; los eventos de traslado deben disparar el retiro y la revisión del acceso anterior",
+        "q": "Una empleada se traslada de departamento y conserva el acceso de su equipo anterior mientras gana el del nuevo. Con los años, ¿cómo se llama este patrón y qué lo previene?",
+        "wrong": [
+          "Inactividad de cuenta; la rotación anual de contraseñas lo previene",
+          "Separación de funciones; un segundo aprobador lo previene",
+          "Deriva de federación; reemitir afirmaciones lo previene"
+        ],
+        "x": "El acceso añadido en cada traslado y nunca retirado se acumula muy por encima de la necesidad de saber. La corrección del ciclo de vida es el ajuste impulsado por eventos más la recertificación."
+      },
+      "0146bab8-d04a-42f5-baab-90dbf88604a1": {
+        "a": "El proceso de salida: la terminación de RR. HH. no disparó el desaprovisionamiento",
+        "q": "La cuenta de un administrador despedido se encuentra aún habilitada tres semanas después. ¿Qué control falló PRIMERO?",
+        "wrong": [
+          "La política de contraseñas, porque la contraseña no había vencido",
+          "El cortafuegos, porque la cuenta aún podía llegar a la red",
+          "El calendario de respaldos, porque la cuenta fue restaurada"
+        ],
+        "x": "El desaprovisionamiento debe impulsarlo la fuente autoritativa (RR. HH.), no alguien que recuerde avisar a TI. Las revisiones son la red de seguridad, no el control principal."
+      },
+      "42200286-68e7-4334-a4cf-a7115b88967c": {
+        "a": "Desactivarla y revocar sesiones y tokens activos",
+        "q": "Cuando un empleado se va, ¿cuál es el primer paso técnico correcto para su cuenta?",
+        "wrong": [
+          "Borrar la cuenta y su buzón de inmediato",
+          "Cambiar la contraseña y dársela a su gerente",
+          "Retirarla de todos los grupos pero dejarla habilitada"
+        ],
+        "x": "Desactivar detiene los inicios nuevos y revocar sesiones mata los existentes. Borrar primero puede destruir evidencia de auditoría y puede ser irreversible."
+      },
+      "23224b74-28d9-4671-9484-92844459c111": {
+        "a": "El propietario de la aplicación/los datos",
+        "q": "¿Quién debería aprobar el acceso de un usuario a una aplicación financiera?",
+        "wrong": [
+          "La mesa de ayuda de TI, ya que aprovisiona cuentas",
+          "El colega más cercano del usuario en finanzas",
+          "El CISO personalmente, para cada solicitud"
+        ],
+        "x": "Los propietarios autorizan el acceso a sus activos; TI implementa la decisión. La aprobación del gerente apoya la solicitud pero no reemplaza la autorización del propietario."
+      },
+      "7db16ddf-b048-4641-b22f-a5ed25b3230c": {
+        "a": "Control de acceso discrecional (DAC)",
+        "q": "Una propietaria de datos decide personalmente qué colegas pueden leer su carpeta de proyecto. ¿Qué modelo es este?",
+        "wrong": [
+          "Control de acceso obligatorio (MAC)",
+          "Control de acceso basado en roles (RBAC)",
+          "Control de acceso basado en atributos (ABAC)"
+        ],
+        "x": "En DAC el propietario concede acceso a su discreción. MAC impondría etiquetas centrales; RBAC decidiría por rol laboral."
+      },
+      "bc2d6a5c-b8ff-4343-94db-91c6c99c2a56": {
+        "a": "Control de acceso basado en atributos (ABAC)",
+        "q": "El acceso se concede solo si departamento = Finanzas, dispositivo gestionado, ubicación nacional y monto bajo un límite. ¿Qué modelo?",
+        "wrong": [
+          "Control de acceso basado en roles (RBAC)",
+          "Control de acceso discrecional (DAC)",
+          "Control de acceso obligatorio (MAC)"
+        ],
+        "x": "Las decisiones que sopesan atributos del sujeto, del recurso y del entorno son ABAC. RBAC solo no puede expresar dispositivo, lugar y monto."
+      },
+      "646fc4ac-1b39-4aa9-b92b-f20123d6d3ae": {
+        "a": "Control de acceso obligatorio (MAC)",
+        "q": "En un sistema clasificado, un usuario con habilitación Secreto no puede leer datos Alto Secreto aunque el propietario quiera compartirlos. ¿Qué modelo?",
+        "wrong": [
+          "Control de acceso discrecional (DAC)",
+          "Control de acceso basado en roles (RBAC)",
+          "Control de acceso basado en riesgo"
+        ],
+        "x": "Las etiquetas y habilitaciones centrales prevalecen sobre la discreción del propietario en MAC. Esa rigidez es el punto donde gobierna la clasificación."
+      },
+      "b0b0e2f6-472d-41ab-b5c5-d1b1095bbef2": {
+        "a": "Separación de funciones; rechazar la combinación tóxica al momento del aprovisionamiento",
+        "q": "La misma persona puede crear un proveedor y aprobar pagos a ese proveedor. ¿Qué principio se viola y dónde debe aplicarse?",
+        "wrong": [
+          "Privilegio mínimo; aplicarlo en la auditoría anual",
+          "Necesidad de saber; aplicarlo con etiquetas de datos",
+          "Defensa en profundidad; aplicarlo en el cortafuegos"
+        ],
+        "x": "Crear y pagar en las mismas manos habilita el fraude. Prevenir la combinación supera esperar que una revisión posterior lo note."
+      },
+      "c4c05df3-dc51-44cd-b4d3-50cdb34e4d20": {
+        "a": "Elevación justo a tiempo: temporal, ligada a la tarea, aprobada y registrada",
+        "q": "Los administradores poseen derechos permanentes de administrador de dominio «por si acaso». ¿Cuál es el MEJOR reemplazo?",
+        "wrong": [
+          "Una cuenta de administrador compartida con una contraseña muy larga",
+          "Derechos de administrador solo entre semana",
+          "Renombrar las cuentas de administrador con nombres oscuros"
+        ],
+        "x": "El privilegio permanente significa que cualquier cuenta robada es un dominio robado. El justo a tiempo concede derechos por una ventana acotada y luego los retira."
+      },
+      "3c806fa3-a460-41bc-95f0-6479d575d983": {
+        "a": "La recuperación de cuenta es más débil que la autenticación que reemplaza",
+        "q": "Una mesa de ayuda restablece la MFA tras pedir solo un número de empleado, impreso en las credenciales. ¿Cuál es la falla central?",
+        "wrong": [
+          "Los números de empleado deberían ser más largos",
+          "Los restablecimientos de MFA solo deberían ocurrir los lunes",
+          "Las credenciales no deberían mostrar fotografías"
+        ],
+        "x": "Los atacantes toman la ruta más fácil. La verificación de recuperación y restablecimiento debe ser al menos tan fuerte como la inscripción y el inicio."
+      },
+      "52bdcc65-9fc0-43bf-9b77-2122bd3a08ca": {
+        "a": "Coincidencia de número / mostrar contexto en el aviso, más reporte del usuario de avisos inesperados",
+        "q": "Los usuarios siguen aprobando avisos push de MFA que no iniciaron, tarde en la noche. ¿Qué corrección ataca el ataque real?",
+        "wrong": [
+          "Contraseñas más cortas y sesiones más largas para que los inicios nocturnos se sientan más rápidos y los avisos aparezcan menos",
+          "Más avisos push para que los usuarios practiquen",
+          "Retirar la MFA de los inicios nocturnos"
+        ],
+        "x": "Esto es fatiga de MFA. Exigir que el usuario ingrese un número mostrado en la pantalla de inicio rompe la aprobación ciega."
+      },
+      "dace576d-6fb3-4d1c-a5a9-da6756678a93": {
+        "a": "La respuesta está ligada al origen del sitio real, de modo que una página imitadora no recibe nada reutilizable",
+        "q": "¿Por qué las llaves de seguridad FIDO2 y las llaves de acceso resisten el phishing mejor que los códigos de un solo uso?",
+        "wrong": [
+          "Generan códigos de un solo uso mucho más largos que los SMS, de modo que adivinar o retransmitir un código tarda demasiado",
+          "Cambian cada 30 segundos",
+          "Exigen una huella digital cada vez"
+        ],
+        "x": "Un código puede escribirse en un sitio falso y retransmitirse. Una firma ligada al origen no puede reutilizarse hacia el servicio genuino."
+      },
+      "70b7cefd-d936-4015-8858-a5fc84228aea": {
+        "a": "OAuth delega autorización (qué puede hacer la app); los tokens ID de OIDC prueban autenticación (quién)",
+        "q": "Una aplicación acepta un token de acceso OAuth como prueba de quién es el usuario. ¿Cuál es el error de categoría?",
+        "wrong": [
+          "Los tokens OAuth vencen demasiado rápido para la identidad",
+          "OAuth solo funciona con SAML",
+          "Los tokens de acceso deben cifrarse con la contraseña del usuario"
+        ],
+        "x": "Los tokens de acceso son permiso con alcance para actuar, no afirmaciones de identidad. Usa OIDC para «quién», OAuth para «cuánto»."
+      },
+      "a6f7528d-563a-4347-abcb-e24904bb0e51": {
+        "a": "La verificación de audiencia (y emisor/vencimiento) por la parte que confía",
+        "q": "Una afirmación SAML emitida para el portal de RR. HH. se reutiliza con éxito contra el portal de finanzas. ¿Qué validación faltaba?",
+        "wrong": [
+          "La verificación de complejidad de contraseña",
+          "La coincidencia biométrica en el portal",
+          "La validación DNSSEC del nombre del portal"
+        ],
+        "x": "Las afirmaciones se emiten para una audiencia específica. Un servicio que se salta la validación de audiencia acepta tokens destinados a otra persona."
+      },
+      "34fa22d5-4923-41a9-a572-0e2da7d47b3b": {
+        "a": "Pulverización de contraseñas; limitación entre cuentas, filtrado de contraseñas filtradas/comunes y MFA",
+        "q": "Atacantes prueban tres contraseñas comunes contra 50 000 cuentas, manteniéndose bajo cada umbral de bloqueo. ¿Qué ataque es este y qué lo atenúa?",
+        "wrong": [
+          "Credential stuffing; nombres de usuario más largos lo atenúan",
+          "Pass-the-hash; desactivar SMB lo atenúa",
+          "Ticket dorado; la sincronización de relojes lo atenúa"
+        ],
+        "x": "El spraying reparte las adivinanzas para esquivar el bloqueo por cuenta. La detección debe vigilar entre cuentas, no una a la vez."
+      },
+      "4edcbeb5-d461-4500-8b47-db7be801eb63": {
+        "a": "Credential stuffing; filtrado de contraseñas filtradas más MFA, porque la reutilización es la causa raíz",
+        "q": "Pares usuario–contraseña filtrados de un sitio no relacionado se reutilizan a gran escala contra tu portal. ¿Qué ataque y qué control golpea su causa raíz?",
+        "wrong": [
+          "Pulverización de contraseñas; el bloqueo de cuenta golpea la causa raíz",
+          "Secuestro de sesión; cookies más cortas golpean la causa raíz",
+          "Seguir a alguien por la puerta; las esclusas golpean la causa raíz"
+        ],
+        "x": "El stuffing apuesta a que las contraseñas se reutilizan. Filtrar contraseñas nuevas contra listas de filtraciones y exigir MFA elimina el beneficio."
+      },
+      "3aeaab04-0057-4993-a14d-185228110867": {
+        "a": "El phishing con adversario en el medio robó la cookie de sesión después de la MFA",
+        "q": "Una usuaria completa la MFA en un sitio imitador convincente y el atacante actúa de inmediato en su sesión real. ¿Qué pasó?",
+        "wrong": [
+          "La semilla de MFA fue forzada por fuerza bruta",
+          "El desfase de reloj de Kerberos dejó entrar al atacante",
+          "La contraseña fue pulverizada con éxito"
+        ],
+        "x": "El proxy retransmitió el inicio real y conservó la sesión autenticada. La ligadura del token, las sesiones cortas y los factores resistentes al phishing defienden lo que sigue al inicio."
+      },
+      "7773efa2-27af-4af2-9686-092602e32b1f": {
+        "a": "Contraseñas únicas de administrador local por máquina y administración por niveles",
+        "q": "Una estación de trabajo comprometida entrega un hash que inicia sesión al atacante en cada servidor como administrador local. ¿Qué dos correcciones importan más?",
+        "wrong": [
+          "Nombres de host más largos e IP estáticas",
+          "Desactivar respaldos y habilitar Telnet",
+          "Cuentas de administrador compartidas con rotación mensual"
+        ],
+        "x": "El pass-the-hash se propaga porque la misma credencial es válida en todas partes. La unicidad y los niveles contienen una sola compromisión."
+      },
+      "4315763e-5779-45c9-82a0-169c14bd53a5": {
+        "a": "Asignar un propietario, limitar los derechos a la necesidad, rotar el secreto a custodia gestionada y revisarla como una identidad humana",
+        "q": "Una cuenta de servicio que opera un archivo crítico tiene una contraseña de cinco años, ningún propietario nombrado y derechos completos de base de datos. ¿Cuál es la respuesta gerencial?",
+        "wrong": [
+          "Dejar la cuenta sin cambios indefinidamente, porque rotar su contraseña podría romper las tareas del archivo",
+          "Compartir la contraseña con todo el equipo por resiliencia",
+          "Renombrar la cuenta para que los atacantes no puedan adivinarla"
+        ],
+        "x": "Las identidades no humanas son identidades. Las cuentas de servicio sin propietario, sin rotación y con privilegios excesivos son huérfanas con llaves."
+      },
+      "b71164d6-c8d0-4487-8cbb-495303609953": {
+        "a": "TACACS+",
+        "q": "Para administrar dispositivos de red con autorización por comando y cargas útiles cifradas, ¿qué protocolo encaja mejor?",
+        "wrong": [
+          "RADIUS, porque cifra todo",
+          "LDAP, porque los directorios administran dispositivos",
+          "SNMPv1, porque es simple"
+        ],
+        "x": "TACACS+ separa autenticación, autorización y registro y cifra toda la carga útil, lo que encaja en la administración de dispositivos. RADIUS se centra en el acceso a la red."
+      }
+    }
+  },
   "cissp-d6": {
     "title": "Dominio 6: Evaluación y pruebas de seguridad (12 %)",
     "summary": "Auditorías, evaluación de vulnerabilidades, pruebas de penetración y métricas.",
@@ -1643,6 +2056,212 @@ export default {
           "Una lista de cuentas desactivadas elegida y suministrada por TI",
           "Entrevistas con personal de TI sobre cómo funciona la salida"
         ]
+      }
+    }
+  },
+  "cissp-d6b": {
+    "title": "Dominio 6: Evaluación y pruebas en profundidad (12 %)",
+    "summary": "Estrategia de evaluación, pruebas de controles, auditorías, evidencia, métricas y remediación que realmente se cierra.",
+    "cards": {
+      "1f7c32c9-f0ac-4c16-9707-74fa778f6027": {
+        "a": "Solo garantía de diseño; la eficacia operativa no está probada hasta probarse",
+        "q": "Un control existe en papel y operó todo el año, pero nadie probó si funciona. ¿Qué garantía tienes realmente?",
+        "wrong": [
+          "Garantía completa, porque un control documentado y aprobado es por definición un control que opera",
+          "Ninguna garantía digna de reportar, porque la documentación nunca cuenta como evidencia de operación",
+          "Garantía de auditoría, porque los auditores aceptan la política como prueba de operación"
+        ],
+        "x": "La evaluación separa diseño de operación. Un control bien diseñado que nadie ejercitó, muestreó u observó pudo haber fallado en silencio el primer día."
+      },
+      "2888ee33-bb30-4691-9da5-624fa125144f": {
+        "a": "Muestrear transacciones reales a lo largo del periodo y rastrear cada una hasta la evidencia",
+        "q": "¿Qué método de evaluación da la evidencia más fuerte de que un control operó durante un periodo?",
+        "wrong": [
+          "Entrevistar al propietario del control y a su equipo sobre cómo suele funcionar el control en la práctica",
+          "Leer la política aprobada y confirmar que se revisó este año",
+          "Observar el control ejecutado una vez durante la visita de evaluación"
+        ],
+        "x": "La observación muestra hoy, la indagación muestra opinión, la inspección muestra diseño. Muestrear transacciones a lo largo del tiempo prueba la operación donde importa."
+      },
+      "b242c8d2-7d31-4646-b4f6-72bc5fa50a73": {
+        "a": "El alcance excluye el activo cuya compromisión define el riesgo",
+        "q": "Una prueba de penetración cubre solo la capa web, pero la base de datos joya de la corona está detrás sin probar. ¿Cuál es la falla?",
+        "wrong": [
+          "La prueba debería ser de caja negra, para que los probadores no sepan nada por adelantado",
+          "La prueba necesita más probadores trabajando la misma capa web en paralelo",
+          "El informe debería clasificar hallazgos por puntuación CVSS antes que por impacto de negocio"
+        ],
+        "x": "El alcance de la evaluación sigue el riesgo y el flujo de datos, no la conveniencia de red. Probar la puerta eximiendo la bóveda fabrica garantía."
+      },
+      "bb2db7b5-019a-4f64-a2ba-84919c427e97": {
+        "a": "Las verificaciones autenticadas leen directamente el software instalado y la configuración",
+        "q": "Los escaneos de vulnerabilidades con credenciales siguen encontrando brechas locales de parches que los escaneos externos pierden. ¿Por qué?",
+        "wrong": [
+          "Los escaneos con credenciales corren más seguido, así que atrapan más hallazgos en total",
+          "Los escaneos externos están bloqueados por el cortafuegos y no pueden llegar a ningún servidor detrás del perímetro de red",
+          "Las brechas locales de parches solo aparecen cuando un escáner inicia sesión como auditor"
+        ],
+        "x": "Una vista externa ve servicios expuestos; una vista con credenciales ve niveles de parches, cuentas locales y configuración que la red no puede revelar."
+      },
+      "57d8ef91-332d-48c9-ac58-ea3f6ce6a1ac": {
+        "a": "Validar el hallazgo contra la compilación y configuración reales, luego documentar",
+        "q": "Un escaneo marca una falla crítica, el proveedor dice que la versión no está afectada y el equipo quiere cerrarla. ¿Mejor siguiente paso?",
+        "wrong": [
+          "Cerrarla por la declaración del proveedor, anotar que el escáner se equivocó otra vez y pasar al siguiente hallazgo",
+          "Parchear de inmediato en horas de producción sin verificar aplicabilidad",
+          "Suprimir la verificación para que el hallazgo deje de aparecer en informes futuros"
+        ],
+        "x": "Ni el escáner ni el proveedor son evidencia por afirmación. La verificación —versión, retroportación, configuración, explotabilidad— decide, y el registro muestra por qué."
+      },
+      "e4a85716-21f6-48d2-9bd9-838078fb0e44": {
+        "a": "Basado en objetivo, sigiloso, probando detección y respuesta de extremo a extremo",
+        "q": "¿Qué distingue un ejercicio de equipo rojo de una prueba de penetración?",
+        "wrong": [
+          "Un equipo rojo solo prueba seguridad física y rutas de ingeniería social",
+          "Una prueba de penetración siempre es no anunciada y desconocida para los defensores",
+          "Un equipo rojo reemplaza la gestión de vulnerabilidades por todo el año"
+        ],
+        "x": "Una prueba de penetración enumera debilidades en alcance; un equipo rojo persigue una meta como un adversario y mide si los defensores notan y responden."
+      },
+      "be59c56f-4b78-4a49-9bda-5e0898e46856": {
+        "a": "Sin tiempo sincronizado, los eventos no pueden secuenciarse ni correlacionarse de forma confiable",
+        "q": "La revisión de registros encuentra registros perfectos en cada servidor, pero los relojes derivan hasta nueve minutos. ¿Por qué importa?",
+        "wrong": [
+          "La deriva solo importa para sistemas de facturación que cobran por minuto",
+          "Los registros perfectos compensan la deriva, porque la completitud del registro importa más que su tiempo",
+          "Los auditores exigen relojes atómicos en cada host servidor de producción"
+        ],
+        "x": "La investigación y la correlación dependen de una sola línea de tiempo. La deriva hace que la causa parezca efecto y rompe la evidencia entre sistemas."
+      },
+      "b48a74b8-9ebc-4623-aecc-d7ab04f53806": {
+        "a": "Ampliar la muestra, calificar la deficiencia y corregir la causa del desaprovisionamiento",
+        "q": "Una muestra de 25 salidas encuentra 3 cuyo acceso sobrevivió una semana. El propietario lo llama una tasa de error pequeña. ¿Mejor respuesta?",
+        "wrong": [
+          "Aceptar el resultado dentro de tolerancia, porque 22 de las 25 salidas muestreadas se manejaron correctamente",
+          "Sortear una muestra nueva y reportar el control eficaz si está limpia",
+          "Culpar a los tres gerentes y cerrar el hallazgo con un recordatorio"
+        ],
+        "x": "Tres fallas en 25 es un control que opera aproximadamente al 88 %, no un error de redondeo. Las fallas de muestra exigen una mirada más grande y reparación de causa raíz."
+      },
+      "c1d5424a-6ab7-4164-a12b-1039e6f24063": {
+        "a": "Tendencia de la tasa de clics en simulación y la tasa de reporte de empleados en el tiempo",
+        "q": "¿Qué métrica muestra mejor si el riesgo de phishing realmente está bajando?",
+        "wrong": [
+          "Porcentaje del personal que terminó el curso anual de concientización antes de la fecha límite cada año",
+          "Número de módulos de phishing publicados en la plataforma de aprendizaje",
+          "Puntuación promedio de cuestionario registrada al final de cada módulo de capacitación"
+        ],
+        "x": "La finalización mide actividad; el comportamiento mide resultado. Clics a la baja con reportes al alza es el riesgo moviéndose en la dirección correcta."
+      },
+      "e942dbac-e6d9-4860-9cab-fee132c647a4": {
+        "a": "Los datos se escribieron; la recuperación dentro de RTO/RPO no está probada",
+        "q": "Los respaldos reportan éxito cada noche, pero las restauraciones nunca se han probado. ¿Qué puede afirmar honestamente la gerencia?",
+        "wrong": [
+          "Los objetivos de recuperación se cumplen, porque trabajos en verde prueban restaurabilidad",
+          "Nada digno de afirmar, porque respaldos no probados deben suponerse vacíos o corruptos",
+          "El cumplimiento se logra, porque la política de retención se siguió cada noche"
+        ],
+        "x": "El éxito de respaldo es una métrica de entrada. Solo una restauración cronometrada y aislada prueba integridad, recuperación de la aplicación y los objetivos."
+      },
+      "7e5f45e3-ddea-4dda-b29c-73a777c95857": {
+        "a": "La independencia: los hallazgos pueden suavizarse por la línea de reporte",
+        "q": "Un equipo de auditoría interna reporta al CIO cuyos sistemas audita. ¿Qué está comprometido?",
+        "wrong": [
+          "La competencia, porque los auditores nunca deben entender los sistemas",
+          "La confidencialidad, porque el CIO leerá cada informe de auditoría",
+          "El muestreo, porque los equipos internos no pueden seleccionar muestras de auditoría"
+        ],
+        "x": "La garantía depende de la objetividad. La auditoría interna debería reportar al comité de auditoría o a la junta, no a la gerencia que evalúa."
+      },
+      "34147672-b570-4aee-b39a-28256081e320": {
+        "a": "El Tipo I cubre diseño en un momento dado, no operación durante un periodo",
+        "q": "Un proveedor ofrece un informe SOC 2 Tipo I cuando preguntaste si los controles operaron todo el año. ¿Qué falta?",
+        "wrong": [
+          "Los informes SOC 2 nunca cubren controles de seguridad en profundidad, solo controles de reporte financiero",
+          "El Tipo I es un borrador que debe firmar el auditor externo",
+          "El periodo del informe es demasiado corto porque el Tipo I cubre un trimestre"
+        ],
+        "x": "El Tipo II prueba la eficacia operativa durante meses. Aceptar Tipo I para una pregunta de operación responde una pregunta que nadie hizo."
+      },
+      "57023988-9cd4-41a6-baed-73921d7ed9aa": {
+        "a": "Remediación afirmada, cierre no probado hasta volver a probarse",
+        "q": "Los hallazgos de la prueba de penetración del año pasado están marcados corregidos, sin volver a probarse. ¿Cómo deben reportarse?",
+        "wrong": [
+          "Cerrados, porque el equipo propietario firmó la declaración de remediación",
+          "Vencidos, porque cada hallazgo necesita una prueba de penetración completa nueva",
+          "Riesgo aceptado, porque ha pasado un año desde la prueba original"
+        ],
+        "x": "Un estado de ticket es una afirmación. Volver a probar o reescanear dirigido convierte la afirmación en evidencia y atrapa correcciones que introdujeron fallas nuevas."
+      },
+      "39da3125-dce9-4e6e-b338-5bcf23aac80b": {
+        "a": "Excepción limitada en el tiempo, controles compensatorios, propietario y fecha de revisión",
+        "q": "Un hallazgo crítico no puede parchearse durante 90 días. ¿Qué hace defendible la posición interina?",
+        "wrong": [
+          "Retirar el activo del alcance del escaneo de vulnerabilidades hasta que el parche del proveedor esté disponible",
+          "Marcar el hallazgo como falso positivo para que las métricas sigan en verde",
+          "Esperar en silencio, porque anunciarlo atraería atacantes"
+        ],
+        "x": "Las excepciones de riesgo son decisiones gobernadas: propietario nombrado, vencimiento, controles compensatorios y monitoreo; no demora silenciosa."
+      },
+      "ce8131b1-3392-414a-914d-93843d86dcab": {
+        "a": "Si se probaron las interacciones entre componentes y los casos de abuso",
+        "q": "La cobertura de código es 92 %, pero las fallas de interfaz siguen llegando a producción. ¿Qué no está midiendo la cobertura?",
+        "wrong": [
+          "Si el código compila limpiamente con el compilador de producción",
+          "Cuántos desarrolladores revisaron cada cambio antes de fusionarse",
+          "Si las pruebas unitarias corren lo bastante rápido para la canalización de entrega"
+        ],
+        "x": "La cobertura cuenta líneas ejecutadas, no afirmaciones, interfaces ni comportamiento del atacante. Cobertura alta con pruebas débiles es comodidad medida."
+      },
+      "d6b6c4f7-0aee-4fc7-96f4-f310068332e8": {
+        "a": "Manejo de entrada mal formada: caídas y análisis inseguro, no corrección de la lógica",
+        "q": "¿Cuándo es el fuzzing la prueba correcta y qué prueba?",
+        "wrong": [
+          "Lógica de autorización: el fuzzing prueba que cada usuario solo puede ver sus propios datos de cliente",
+          "Rendimiento: el fuzzing prueba que el servicio sobrevive bien la carga pico",
+          "Cumplimiento: el fuzzing prueba que los controles coinciden con el texto regulatorio"
+        ],
+        "x": "El fuzzing explora un espacio de entrada que los humanos no cubren. Encuentra fallas de robustez; no puede decirte que la lógica de negocio es correcta."
+      },
+      "1bf35e83-5f8e-4ae7-abec-7c3d5f6d8466": {
+        "a": "Detección a respuesta: la prevención funcionó, el monitoreo y la clasificación no",
+        "q": "Una plataforma BAS muestra un control bloqueando ataques simulados, pero el SOC nunca vio las alertas. ¿Qué falló?",
+        "wrong": [
+          "Nada falló en la cadena, porque cada ataque simulado fue bloqueado antes de tener éxito",
+          "La simulación, porque la emulación segura no puede probar controles reales",
+          "El cortafuegos, porque los ataques bloqueados nunca deberían generar alertas"
+        ],
+        "x": "La simulación de brecha y ataque valida toda la cadena. Un ataque bloqueado que nadie notó es una brecha de registro o clasificación con insignia verde."
+      },
+      "4c93dc5d-a013-496a-a430-fd91e2d2cb22": {
+        "a": "Revisión sin acción: sin propietarios, plazos ni resultados seguidos",
+        "q": "Las actas de revisión gerencial muestran métricas de seguridad presentadas trimestralmente sin decisiones registradas. ¿Cuál es la brecha?",
+        "wrong": [
+          "Las métricas deben presentarse cada mes, o la revisión gerencial no cuenta como control",
+          "Las actas deben firmarlas cada ejecutivo que asistió a la revisión",
+          "Las métricas de seguridad pertenecen al SOC, nunca a la revisión gerencial"
+        ],
+        "x": "La revisión gerencial es un control solo cuando decide, asigna y da seguimiento. La presentación sola es teatro con gráficos."
+      },
+      "5bd85fb8-b253-47df-9659-8fdf7f9c8ebe": {
+        "a": "La población debe ser independiente, o el sesgo de selección esconde fallas",
+        "q": "Un auditor pide evidencia elegida por el equipo auditado. ¿Por qué rechazar esa muestra?",
+        "wrong": [
+          "Los auditores siempre deben revisar cada registro de la población, nunca una muestra sorteada de ella",
+          "La evidencia elegida por el equipo está bien si el equipo firma una atestación",
+          "El muestreo solo es válido para auditorías financieras, no de seguridad"
+        ],
+        "x": "Parte de una fuente independiente —salidas de RR. HH., el registro completo de cambios— y deja que el auditor muestree. La evidencia curada prueba curaduría."
+      },
+      "99a9271c-ad5a-465c-8332-afb1efd0c5e4": {
+        "a": "Resumen de riesgo de negocio al frente, evidencia técnica y correcciones detrás",
+        "q": "¿Qué estructura de informe sirve a ejecutivos e ingenieros desde una sola evaluación?",
+        "wrong": [
+          "Salida bruta del escáner primero en el informe, para que los ejecutivos vean la evidencia técnica sin filtrar",
+          "Pasos de explotación en el resumen, detalle técnico en un apéndice",
+          "Informes separados y contradictorios adaptados a cada grupo de audiencia"
+        ],
+        "x": "Los ejecutivos financian la reducción de riesgo; los ingenieros necesitan detalle de reproducción. Un informe, en capas, sirve a ambos sin diluir a ninguno."
       }
     }
   },
