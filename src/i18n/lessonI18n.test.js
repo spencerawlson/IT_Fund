@@ -6,6 +6,7 @@ import networkEn from '@/data/catalog/lessons/network';
 import linuxEn from '@/data/catalog/lessons/linux';
 import routingEn from '@/data/catalog/lessons/routing';
 import cyberEn from '@/data/catalog/lessons/cyber';
+import gitEn from '@/data/catalog/lessons/git';
 import { LESSON_CONTENT_I18N, LESSON_I18N_QUEUE } from '@/data/catalog/lessonContentI18n';
 import { freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public';
 import { getLessonContent, getFreeLessonContentSync, clearContentCache } from '@/lib/content';
@@ -16,17 +17,17 @@ import { getLessonExcerpt } from '@/data/academy';
 // cissp-d1b..cissp-d8b, cissp-cap-d1..cissp-cap-d8),
 // Introduction to IT complete (6/6), Networking complete (9/9),
 // Linux complete (10/10) and rt-routing-security and first 8
-// Cybersecurity Operations lessons (cy-linux..cy-ad-cloud-attacks),
-// fr-FR + es — 68 lessons per language.
+// Cybersecurity Operations lessons (cy-linux..cy-ad-cloud-attacks) and
+// Git complete (8/8), fr-FR + es — 76 lessons per language.
 // LESSON_I18N_QUEUE is empty.
 const CYBER8 = ['cy-linux', 'cy-frameworks', 'cy-soc', 'cy-web', 'cy-pentest',
   'cy-detection', 'cy-ir-forensics', 'cy-ad-cloud-attacks'];
 const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn),
   ...Object.keys(introItEn), ...Object.keys(networkEn), ...Object.keys(linuxEn),
-  'rt-routing-security', ...CYBER8];
+  'rt-routing-security', ...CYBER8, ...Object.keys(gitEn)];
 const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn,
   'rt-routing-security': routingEn['rt-routing-security'],
-  ...Object.fromEntries(CYBER8.map((id) => [id, cyberEn[id]])) };
+  ...Object.fromEntries(CYBER8.map((id) => [id, cyberEn[id]])), ...gitEn };
 
 function shape(lesson) {
   return {
@@ -40,8 +41,8 @@ function shape(lesson) {
   };
 }
 
-describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + rt-routing-security + Cyber 8, fr/es)', () => {
-  it('translates all Security+, CISSP, Intro IT, Networking, Linux, rt-routing-security and first 8 Cyber lessons in fr and es', () => {
+describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + rt-routing-security + Cyber 8 + Git, fr/es)', () => {
+  it('translates all Security+, CISSP, Intro IT, Networking, Linux, rt-routing-security, first 8 Cyber and all Git lessons in fr and es', () => {
     for (const lang of ['fr', 'es']) {
       expect(Object.keys(LESSON_CONTENT_I18N[lang]).sort()).toEqual([...TRANSLATED].sort());
     }
@@ -132,6 +133,9 @@ describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + rt-ro
     expect(getLessonExcerpt('rt-routing-security', 'es')).toContain('Los protocolos de enrutamiento');
     expect(getLessonExcerpt('cy-linux', 'fr')).not.toBe(getLessonExcerpt('cy-linux', 'en'));
     expect(getLessonExcerpt('cy-soc', 'es')).not.toBe(getLessonExcerpt('cy-soc', 'en'));
+    expect(getLessonExcerpt('git-basics', 'fr')).toContain('Tout projet sérieux');
+    expect(getLessonExcerpt('git-basics', 'es')).toContain('Todo proyecto serio');
+    expect(getLessonExcerpt('git-internals-hygiene', 'fr')).not.toBe(getLessonExcerpt('git-internals-hygiene', 'en'));
     expect(getLessonExcerpt('no-such-lesson', 'fr')).toBe('');
     expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual([]);
     // Deep dives serve translated excerpts in both languages.

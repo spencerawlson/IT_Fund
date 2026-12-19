@@ -560,3 +560,31 @@ The whole catalogue structure now renders fr-FR/es:
   `/tracks`, `/learning-path`, `/roadmap`, module notes), ROADMAP step
   titles/descriptions, exam domain titles beyond existing locale keys,
   resource titles.
+
+## Phase 2 — Git track complete (2026-12-19)
+
+Whole-track tranche, chosen over continuing Cyber Operations (whose
+next 8 lessons carry 149 untranslated cards and would still leave that
+track 16/37): Git is foundational for every other track and now serves
+whole in fr-FR (`vous`) + neutral es (`tú`), lessons and cards alike.
+
+- **Lesson bodies 8/8** (`git-basics` … `git-internals-hygiene`),
+  authored in `src/data/catalog/lessons/i18n/git.<lang>.js`, structure
+  strictly parallel to the English source (parity pinned by
+  `src/i18n/lessonI18n.test.js`). Census: 76/228 translated lessons
+  per language.
+- **Cards 80/80 + puzzles 2/2** (8 decks), authored in
+  `src/data/academy/i18n/git.<lang>.js`, keyed by the shared card/
+  puzzle UUIDs (progress/rev untouched), deck titles/summaries reused
+  from the catalogue tranche. Options are length-balanced: the correct
+  answer is never the longest and the shortest option is at least 80%
+  of the longest. Census: `translatedCards` 777/3,349,
+  `translatedDecks` 53/228, puzzles 21 per language.
+- Commands, code, paths and acronyms stay English; comments and labels
+  are translated. Premium bodies/card answers stay behind the entitled
+  content API; only excerpts and deck titles join the public bundle.
+- Remaining: 152/228 lesson bodies and 2,572/3,349 cards per language
+  (Cyber Operations 8/37 lessons is the largest partial track).
+  Untranslated content keeps serving English and reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium lesson/
+  card bodies; frontend (excerpts, deck titles) via Vercel.

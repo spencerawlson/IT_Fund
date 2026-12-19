@@ -29,22 +29,24 @@ import routingFr from './lessons/i18n/routing.fr.js';
 import routingEs from './lessons/i18n/routing.es.js';
 import cyberFr from './lessons/i18n/cyber.fr.js';
 import cyberEs from './lessons/i18n/cyber.es.js';
+import gitFr from './lessons/i18n/git.fr.js';
+import gitEs from './lessons/i18n/git.es.js';
 
 /** Languages with lesson-body translations (English is the source). */
 export const LESSON_I18N_LANGS = ['fr', 'es'];
 
 /** @type {Record<string, Record<string, import('./schema').LessonContent>>} */
 export const LESSON_CONTENT_I18N = {
-  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr },
-  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs },
+  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr, ...gitFr },
+  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs, ...gitEs },
 };
 
 // Translation queue: empty — Security+ (9/9), CISSP (25/25, incl. all
 // eight deep dives cissp-d1b..cissp-d8b translated 2026-12-19),
 // Introduction to IT (6/6), Networking (9/9) and Linux & Systems
 // Administration (10/10) are fully translated fr-FR + es, plus
-// rt-routing-security, plus first 8 Cybersecurity Operations lessons
-// (68 lessons per language). Kept as the manifest a future track fills
+// rt-routing-security, first 8 Cybersecurity Operations lessons and
+// Git complete (8/8, 2026-12-19) — 76 lessons per language. Kept as the manifest a future track fills
 // in: lessons not yet translated, in lesson order, with exact
 // English-source counts (verified by lessonI18n.test.js).
 // Counts are per lesson, per language: fr and es each need this much work.
