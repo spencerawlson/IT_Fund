@@ -480,8 +480,8 @@ export default function NgfwSimulator() {
 
       {/* Below the fold: lab brief, exercises, debrief */}
       <div className="mt-6 space-y-4">
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Lab brief — the next-gen firewall')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Lab brief — the next-gen firewall')}</summary>
           <p className="mt-1 text-[13px] leading-snug text-ink-2">
             {tr('A next-gen firewall is stateful inspection, deep packet inspection, application awareness and IPS in one box. It enforces zone-based policy between the inside LAN, the screened-subnet DMZ and the internet: rules are checked top-down, the first match wins, and anything not explicitly allowed is dropped by the implicit deny.')}
           </p>
@@ -505,10 +505,10 @@ export default function NgfwSimulator() {
               </ul>
             </div>
           </div>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Exercises — in order')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Exercises — in order')}</summary>
           <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[13px] leading-snug text-ink-2">
             <li>{tr('Send the SSH packet — it is denied by Rule 2. Add a broad “Allow inside → outside, any app” rule at the top and send SSH again: now it is allowed. Move the broad allow below Rule 2 and send once more: denied again.')}</li>
             <li>{tr('Send the web packet and watch a session open in the session table. Send the return-traffic packet: allowed, it belongs to the session. Close the session and send the return packet again: denied, no open session.')}</li>
@@ -516,10 +516,10 @@ export default function NgfwSimulator() {
             <li>{tr('Send the DMZ server → LAN database packet: denied by Rule 5. A compromised DMZ host cannot reach the LAN — the blast radius stops at the DMZ.')}</li>
             <li>{tr('Run the NAC check: unpatched PC-7 is quarantined and its web traffic is denied. Remediate PC-7 and send its web packet again: allowed.')}</li>
           </ol>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-snug text-ink-2">
             <li>{tr('First match wins: rule order is the policy — a broad allow above a deny disables the deny.')}</li>
             <li>{tr('Default deny: anything not explicitly allowed is blocked by the implicit deny at the end of the list.')}</li>
@@ -547,7 +547,7 @@ export default function NgfwSimulator() {
               answer="Zone-based policy: the DMZ → inside rule denies it. The DMZ is a screened subnet between two filtering points, so a DMZ compromise cannot reach the LAN."
             />
           </ul>
-        </section>
+        </details>
       </div>
     </div>
   );

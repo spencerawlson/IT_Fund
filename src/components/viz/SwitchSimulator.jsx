@@ -669,8 +669,8 @@ export default function SwitchSimulator() {
 
       {/* Below the fold: the lab itself — brief, exercises, debrief. */}
       <div className="mt-8 space-y-6">
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Lab brief — the managed switch')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Lab brief — the managed switch')}</summary>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">
             {tr('Two switches, four hosts, two VLANs and one trunk too many. Drive the topology above: send frames, watch the CAM table learn where every MAC lives, and see what spanning tree does with the redundant link.')}
           </p>
@@ -696,10 +696,10 @@ export default function SwitchSimulator() {
               </ul>
             </div>
           </div>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Exercises — in order')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Exercises — in order')}</summary>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             <li>
               <strong className="text-ink-1">{tr('Watch the CAM table learn.')}</strong> {tr('Send PC-A → PC-C. The first frame floods (SW1 has never seen PC-C); check the CLI panel — both switches have now learned PC-A. Send it again: this time it goes to one port.')}
@@ -717,10 +717,10 @@ export default function SwitchSimulator() {
               <strong className="text-ink-1">{tr('Force reconvergence.')}</strong> {tr('With STP on, drop the redundant P4 link — nothing changes, P3 still carries the traffic. Bring P4 back up, then drop the P3 link instead: SW2 P4 unblocks and becomes the root port. Or flip the priorities and watch SW2 become the root bridge.')}
             </li>
           </ol>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</summary>
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-2">
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('A first frame to a new MAC floods; the reply teaches both switches, and the second frame goes to one port.')}</li>
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('Flooding stays inside the VLAN — PC-B never sees VLAN 10 traffic.')}</li>
@@ -743,7 +743,7 @@ export default function SwitchSimulator() {
               </div>
             ))}
           </div>
-        </section>
+        </details>
       </div>
     </div>
   );

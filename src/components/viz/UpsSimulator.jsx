@@ -535,8 +535,8 @@ export default function UpsSimulator() {
 
       {/* Below the fold: the lab itself — brief, exercises, debrief. */}
       <div className="mt-8 space-y-6">
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr("Lab brief — the rack UPS")}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Lab brief — the rack UPS")}</summary>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">{tr("A 2U rack UPS sits between the mains and seven servers, with a PDU splitting the protected output across 8 IEC C13 outlets. Drive it above: load it up, cut the mains, and watch the runtime shrink — then hand off to the generator before the battery dies.")}</p>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             <div>
@@ -560,10 +560,10 @@ export default function UpsSimulator() {
               </ul>
             </div>
           </div>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr("Exercises — in order")}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Exercises — in order")}</summary>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             <li>
               <strong className="text-ink-1">{tr("Read the LCD.")}</strong> {tr("It starts at the lesson example: 32% load, 58 min. Push the extra load to 405 VA (50% load) and watch the runtime fall to about 37 min; at full load it is 18 min.")}</li>
@@ -580,10 +580,10 @@ export default function UpsSimulator() {
             <li>
               <strong className="text-ink-1">{tr("Feel the EPO.")}</strong> {tr("Hit emergency power off and everything dies at once — no graceful shutdown. That is why it is the last resort, and why the runtime exists.")}</li>
           </ol>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</summary>
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-2">
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr("Runtime falls as load rises: 58 min at 32%, about 37 min at 50%, 18 min at full load — same battery, faster drain.")}</li>
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr("The overload past 2,250 VA is blocked; the load never exceeds the rating.")}</li>
@@ -605,7 +605,7 @@ export default function UpsSimulator() {
               </div>
             ))}
           </div>
-        </section>
+        </details>
       </div>
     </div>
   );

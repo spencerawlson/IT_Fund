@@ -396,8 +396,8 @@ export default function RackServerSimulator() {
 
       {/* Below the fold: lab brief, exercises, debrief, check yourself. */}
       <div className="mt-6 space-y-4">
-        <section className="rounded-xl glass-1 p-4">
-          <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Lab brief — Rack Server")}</p>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Lab brief — Rack Server")}</summary>
           <p className="mt-1.5 text-sm leading-relaxed text-ink-1">{tr("A rack server is a desktop's parts in a flat 19-inch chassis: 2U tall, 8 hot-swap drive bays, redundant power, hot-swap fans, and a management port that stays reachable when the OS is down.")}</p>
           <p className="mt-2 text-sm font-semibold text-ink-1">{tr("Objectives")}</p>
           <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-ink-2">
@@ -407,10 +407,10 @@ export default function RackServerSimulator() {
           </ul>
           <p className="mt-2 text-sm font-semibold text-ink-1">{tr("Exam lens")}</p>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">{tr("Know the 2U numbers (88 × 482 × 710 mm, 1U = 44.45 mm), what hot-swap means for drives, PSUs and fans, and that the management port gives power + console with the OS down. Domains D2 / D3.")}</p>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Exercises — in order")}</p>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Exercises — in order")}</summary>
           <ol className="mt-2 space-y-3">
             {EXERCISES.map((exercise) => (
               <li key={exercise.title}>
@@ -423,10 +423,10 @@ export default function RackServerSimulator() {
               </li>
             ))}
           </ol>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Debrief — what you should have seen")}</p>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Debrief — what you should have seen")}</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-2">
             {DEBRIEF.map((item) => (
               <li key={item}>{tr(item)}</li>
@@ -449,7 +449,7 @@ export default function RackServerSimulator() {
               </div>
             ))}
           </div>
-        </section>
+        </details>
       </div>
     </div>
   );

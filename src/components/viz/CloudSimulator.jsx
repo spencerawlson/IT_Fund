@@ -539,8 +539,8 @@ export default function CloudSimulator() {
 
       {/* Below the fold: the lab itself — brief, exercises, debrief. */}
       <div className="mt-8 space-y-6">
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Lab brief — the cloud')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Lab brief — the cloud')}</summary>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">
             {tr('One VPC, two availability zones, a fleet that scales itself and a database that must never go down. Drive the cloud above: pick a service model, push traffic, burst the queue, kill an AZ — and watch the bill move with the fleet.')}
           </p>
@@ -569,10 +569,10 @@ export default function CloudSimulator() {
               </ul>
             </div>
           </div>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Exercises — in order')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Exercises — in order')}</summary>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             <li>
               <strong className="text-ink-1">{tr('Run the responsibility drill.')}</strong> {tr('With IaaS selected, assign the operating system (customer) and the hypervisor (provider). Switch to PaaS, then SaaS, and watch the boundary move — while data and access stay yours every time.')}
@@ -593,10 +593,10 @@ export default function CloudSimulator() {
               <strong className="text-ink-1">{tr('Probe the database.')}</strong> {tr('Hit Probe DB from the internet and confirm it is blocked. Find the security-group rule in the VPC config panel that stops it.')}
             </li>
           </ol>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</summary>
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-2">
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('The fleet scaled 2 → 8 at 360 req/s and back in when traffic fell — elasticity, not just scalability.')}</li>
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('Killing AZ-A moved traffic and promoted the sync standby — no data loss, because replication is synchronous.')}</li>
@@ -620,7 +620,7 @@ export default function CloudSimulator() {
               </div>
             ))}
           </div>
-        </section>
+        </details>
       </div>
     </div>
   );

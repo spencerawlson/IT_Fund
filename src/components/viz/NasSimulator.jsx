@@ -403,8 +403,8 @@ export default function NasSimulator() {
 
       {/* Below the fold: lab brief, exercises, debrief */}
       <div className="mt-6 space-y-4">
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr("Lab brief — NAS storage")}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Lab brief — NAS storage")}</summary>
           <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr("A NAS is shared storage on the network: one appliance with hot-swap bays, redundant power and fast network ports, serving files over SMB/NFS and block storage over iSCSI to VMs. The RAID level decides what a disk failure costs you — and whether the array survives the rebuild.")}</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div>
@@ -424,10 +424,10 @@ export default function NasSimulator() {
               </ul>
             </div>
           </div>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr("Exercises")}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Exercises")}</summary>
           <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[13px] leading-snug text-ink-2">
             <li>{tr("Switch through all five RAID levels. Note the usable capacity and fault tolerance of each on 8 × 4 TB disks.")}</li>
             <li>{tr("On RAID 5, fail one disk. The array goes DEGRADED but keeps serving. Hot-swap it and watch the rebuild return it to OPTIMAL.")}</li>
@@ -435,10 +435,10 @@ export default function NasSimulator() {
             <li>{tr("On RAID 10, fail two disks in different mirror pairs (rows) — the array survives. Reset, then fail both disks of one pair — the array is lost.")}</li>
             <li>{tr("Turn the NVMe cache off and watch the hit rate and throughput fall; turn it back on and watch them recover.")}</li>
           </ol>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-snug text-ink-2">
             <li>{tr("RAID 0 is the fastest and the most fragile: one disk loss loses everything.")}</li>
             <li>{tr("RAID 5 pays one disk for parity and survives one failure — but a second failure during the rebuild loses the array.")}</li>
@@ -465,7 +465,7 @@ export default function NasSimulator() {
               answer="RAID 1. Two 4 TB disks mirror each other, so 4 TB is usable."
             />
           </ul>
-        </section>
+        </details>
       </div>
     </div>
   );
