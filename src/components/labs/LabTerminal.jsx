@@ -19,8 +19,8 @@ const LabTerminal = forwardRef(function LabTerminal(
 ) {
   // How a command is executed: a caller-supplied runner (e.g. the local lab launcher) or, by default,
   // the backend lab session's exec endpoint. Both return { output, exit_code, clear, prompt, session? }.
-  const { t } = useLanguage();
-  const exec = runner || ((cmd) => labsApi.exec(sessionId, cmd));
+  const { lang, t } = useLanguage();
+  const exec = runner || ((cmd) => labsApi.exec(sessionId, cmd, lang));
   // lines: { kind: 'sys' | 'cmd' | 'out' | 'err', text, prompt? }
   const [lines, setLines] = useState(() => banner.map((text) => ({ kind: 'sys', text })));
   const [prompt, setPrompt] = useState(initialPrompt);

@@ -45,10 +45,16 @@ export const labsApi = {
     labRequest(`/definitions${lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : ''}`),
   history: () => labRequest('/history'),
   start: (labId) => labRequest(`/${labId}/start`, { method: 'POST' }),
-  getSession: (id) => labRequest(`/sessions/${id}`),
+  // ?lang=fr|es renders validator messages server-side in that language
+  // (backend/labs/validators_i18n.py); English sends no query, like
+  // listDefinitions above. Stored progress stays language-neutral.
+  getSession: (id, lang = 'en') =>
+    labRequest(`/sessions/${id}${lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : ''}`),
   recordFindings: (id, findings) => labRequest(`/sessions/${id}/findings`, { method: 'POST', body: { findings } }),
-  exec: (id, command) => labRequest(`/sessions/${id}/exec`, { method: 'POST', body: { command } }),
-  validate: (id) => labRequest(`/sessions/${id}/validate`, { method: 'POST' }),
+  exec: (id, command, lang = 'en') =>
+    labRequest(`/sessions/${id}/exec${lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : ''}`, { method: 'POST', body: { command } }),
+  validate: (id, lang = 'en') =>
+    labRequest(`/sessions/${id}/validate${lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : ''}`, { method: 'POST' }),
   reset: (id) => labRequest(`/sessions/${id}/reset`, { method: 'POST' }),
   destroy: (id) => labRequest(`/sessions/${id}`, { method: 'DELETE', keepalive: true }),
 };

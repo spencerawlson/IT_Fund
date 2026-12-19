@@ -71,4 +71,20 @@ describe('labsApi', () => {
     await labsApi.listDefinitions('en');
     expect(calls[2].url).toBe('/api/labs/definitions');
   });
+
+  it('threads lang to exec/validate/getSession for validator messages, English sends no query', async () => {
+    await labsApi.exec('sess-1', 'nmap -sV target.lab', 'fr');
+    expect(calls[0].url).toBe('/api/labs/sessions/sess-1/exec?lang=fr');
+    expect(JSON.parse(calls[0].opts.body)).toEqual({ command: 'nmap -sV target.lab' });
+    await labsApi.validate('sess-1', 'es');
+    expect(calls[1].url).toBe('/api/labs/sessions/sess-1/validate?lang=es');
+    await labsApi.getSession('sess-1', 'fr');
+    expect(calls[2].url).toBe('/api/labs/sessions/sess-1?lang=fr');
+    await labsApi.exec('sess-1', 'help');
+    expect(calls[3].url).toBe('/api/labs/sessions/sess-1/exec');
+    await labsApi.validate('sess-1', 'en');
+    expect(calls[4].url).toBe('/api/labs/sessions/sess-1/validate');
+    await labsApi.getSession('sess-1');
+    expect(calls[5].url).toBe('/api/labs/sessions/sess-1');
+  });
 });
