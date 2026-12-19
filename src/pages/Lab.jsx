@@ -14,7 +14,7 @@ const LoadBalancer3D = React.lazy(() => import('@/components/three/LoadBalancer3
 const Osi3D = React.lazy(() => import('@/components/three/Osi3D'));
 import PatchPanelSimulator from '@/components/viz/PatchPanelSimulator';
 import TcpAnimation from '@/components/viz/TcpAnimation';
-import SwitchSimulator from '@/components/viz/SwitchSimulator';
+import SwitchWorkbench from '@/components/viz/SwitchWorkbench';
 import UdpAnimation from '@/components/viz/UdpAnimation';
 import LoadBalancerAnimation from '@/components/viz/LoadBalancerAnimation';
 import NasSimulator from '@/components/viz/NasSimulator';
@@ -55,6 +55,8 @@ import { getProtocolJourney } from '@/data/protocolJourneys';
 import RoutingScenario from '@/components/viz/RoutingScenario';
 import LabGallery, { KINDS } from '@/components/lab/LabGallery';
 import LabGuide from '@/components/lab/LabGuide';
+import VisualExercise from '@/components/lab/VisualExercise';
+import { VISUAL_EXERCISES } from '@/components/lab/visualExercises';
 import { LAB_FLOWS } from '@/data/labFlows';
 import { ROUTING_SCENARIOS } from '@/data/routingScenarios';
 import { getModulesForLab, NOTES, LAB_LABELS } from '@/data/labLinks';
@@ -133,7 +135,7 @@ const ALIASES = {
 // Every renderable subject id -> how to render it. Superset of the gallery, so deep-links survive
 // curation. Flow subjects are data-driven via FlowDiagram.
 export const RENDERERS = {
-  motherboard: Motherboard3D, switch: () => <SwitchSimulator />, 'server-rack': () => <ServerRackSimulator />,
+  motherboard: Motherboard3D, switch: () => <SwitchWorkbench />, 'server-rack': () => <ServerRackSimulator />,
   'rack-server': () => <RackServerSimulator />, ups: () => <UpsSimulator />,
   router: () => <RouterSimulator />, 'access-point': () => <AccessPointSimulator />,
   cloud: () => <CloudSimulator />, 'firewall-3d': () => <NgfwSimulator />, nas: () => <NasSimulator />, 'patch-panel': () => <PatchPanelSimulator />,
@@ -205,7 +207,7 @@ const BUILD_IN_LAB = {
   'python-lab': ['py-basics-001', 'py-netauto-001', 'py-automation-001'],
 };
 
-const isWorkbench = (id) => id === 'motherboard' || id === 'server-rack';
+const isWorkbench = (id) => id === 'motherboard' || id === 'server-rack' || id === 'switch';
 const is3D = (id) => (SUBJECT_BY_ID[id]?.kind || '') === '3d';
 
 // Metadata for the stage header for any id, including non-featured deep-links.
@@ -224,6 +226,7 @@ function Stage({ id }) {
   const Icon = meta.icon;
   const refs = getModulesForLab(id);
   const Renderer = RENDERERS[id];
+  const exercise = VISUAL_EXERCISES[id];
 
   return (
     <div>
@@ -242,7 +245,8 @@ function Stage({ id }) {
         </div>
       </div>
 
-      {!isWorkbench(id) && <LabGuide meta={meta} />}
+      {exercise && <VisualExercise key={id} id={id} exercise={exercise} />}
+      {!isWorkbench(id) && !exercise && <LabGuide meta={meta} />}
 
       {NOTES[id] && (
         <div className="mb-4 rounded-xl border border-black/10 bg-black/[0.06] px-4 py-2.5 text-caption text-ink-2">
@@ -252,7 +256,7 @@ function Stage({ id }) {
 
       {/* The visualization renders on a white stage that matches the page. Only the
           terminals keep their Solarized dark surface; everything else is light. */}
-      <div className="rounded-2xl border border-black/10 bg-white p-4 text-ink-1 shadow-[0_18px_50px_-18px_rgba(76,29,149,0.35)] sm:p-6">
+      {!exercise && <div className="rounded-2xl border border-black/10 bg-white p-4 text-ink-1 shadow-[0_18px_50px_-18px_rgba(76,29,149,0.35)] sm:p-6">
         <ErrorBoundary key={id} label={t('visual.vizLabel')}>
           {is3D(id) ? (
             <div className={id === 'motherboard' ? 'w-full' : 'h-[440px] w-full sm:h-[560px]'}>
@@ -275,7 +279,7 @@ function Stage({ id }) {
             <div className={`mx-auto ${id === 'load-balancer' ? 'max-w-none' : 'max-w-3xl'}`}>{Renderer ? <Renderer /> : null}</div>
           )}
         </ErrorBoundary>
-      </div>
+      </div>}
 
       {BUILD_IN_LAB[id]?.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl glass-1 p-4">
