@@ -5,10 +5,9 @@ import {
 } from 'lucide-react';
 import { Button, Card, ProgressBar } from '@/components/ui-glass';
 import { CISSP_DOMAINS } from '@/data/academy';
-import { fetchDiagnostic } from '@/lib/content';
-import { scoreDiagnostic, objectiveTitlesFromMap } from '@/lib/cisspDiagnostic';
+import { fetchDiagnostic, submitDiagnostic } from '@/lib/content';
 import { cn } from '@/lib/utils';
-import { useSubscription } from '@/lib/subscription';
+import { useAuth } from '@/lib/AuthContext';
 import UpgradePrompt from '@/components/UpgradePrompt';
 import Seo from '@/components/Seo';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
@@ -16,14 +15,16 @@ import { useLanguage } from '@/i18n/LanguageContext';
 
 // CISSP diagnostic pre-test: 40 questions, 5 per domain, no timer and no
 // pass/fail. The report ranks weak domains/objectives and routes the
-// learner to the lesson that teaches each missed objective. Questions are
-// premium and built server-side (backend/content.py build_diagnostic);
+// learner to the lesson that teaches each missed objective. Free with a
+// signed-in account (Spencer, 2026-12-19): questions are built server-side
+// with answers withheld, scoring is server-side, the breakdown + study
+// plan are free, and the missed-question review is subscriber-only.
 // English-first, FR/ES pending — the page chrome is localized and the
 // served language is stated honestly.
 export default function CisspDiagnostic() {
   const { t } = useLanguage();
   useDocumentTitle(t('diagnostic.documentTitle'));
-  const { subscribed, loading } = useSubscription();
+  const { isAuthenticated, isLoadingAuth: authLoading } = useAuth();
   const [session, setSession] = useState(null);
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState(null);
@@ -47,12 +48,19 @@ export default function CisspDiagnostic() {
     }
   };
 
-  if (!loading && !subscribed) {
+  if (!authLoading && !isAuthenticated) {
     return (
       <main className="min-h-screen text-ink-1">
         <Seo title={t('diagnostic.seoTitle')} description={t('diagnostic.seoDesc')} path="/academy/cissp/diagnostic" />
         <div className="mx-auto max-w-3xl px-4 py-6 sm:px-8 sm:py-10">
-          <UpgradePrompt what={t('diagnostic.upgradeWhat')} />
+          <p className="text-small font-semibold text-ink-2">{t('diagnostic.eyebrow')}</p>
+          <h1 className="mt-1 text-title text-ink-1">{t('diagnostic.heading')}</h1>
+          <Card level={2} padding="lg" className="mt-6">
+            <p className="text-body text-ink-1">{t('diagnostic.freeAccount')}</p>
+            <div className="mt-6">
+              <Button size="lg" to="/signin" className="w-full sm:w-auto">{t('diagnostic.signInFree')}</Button>
+            </div>
+          </Card>
         </div>
       </main>
     );
@@ -100,15 +108,20 @@ function Running({ session, setSession }) {
   const answered = Object.keys(session.answers).length;
   const last = session.index === session.questions.length - 1;
 
-  const finish = () => {
-    const result = scoreDiagnostic(
-      session.questions,
-      session.answers,
-      CISSP_DOMAINS,
-      objectiveTitlesFromMap(session.objectiveMap),
-    );
-    setSession({ ...session, result });
-    window.scrollTo({ top: 0 });
+  const [finishing, setFinishing] = useState(false);
+  const [finishError, setFinishError] = useState(false);
+  const finish = async () => {
+    setFinishing(true);
+    setFinishError(false);
+    try {
+      const result = await submitDiagnostic(session.answers);
+      setSession({ ...session, result });
+      window.scrollTo({ top: 0 });
+    } catch {
+      setFinishError(true);
+    } finally {
+      setFinishing(false);
+    }
   };
 
   return (
@@ -167,7 +180,7 @@ function Running({ session, setSession }) {
           {t('common.previous')}
         </Button>
         {last ? (
-          <Button onClick={finish}>{t('diagnostic.finish')}</Button>
+          <Button onClick={finish} disabled={finishing}>{finishing ? t('diagnostic.building') : t('diagnostic.finish')}</Button>
         ) : (
           <Button iconAfter={ChevronRight} onClick={() => setSession({ ...session, index: session.index + 1 })}>
             {t('common.next')}
@@ -260,10 +273,20 @@ function Report({ session, onRestart, starting }) {
         </Card>
       )}
 
+      {!result.reviewEntitled && (result.missedCount ?? 0) > 0 && (
+        <section aria-labelledby="diag-review-locked-heading" className="mt-10">
+          <h2 id="diag-review-locked-heading" className="text-heading text-ink-1">
+            {t('exam.reviewMissed', { count: result.missedCount })}
+          </h2>
+          <div className="mt-4">
+            <UpgradePrompt what={t('diagnostic.reviewWhat')} />
+          </div>
+        </section>
+      )}
       {result.missed.length > 0 && (
         <section aria-labelledby="diag-missed-heading" className="mt-10">
           <h2 id="diag-missed-heading" className="text-heading text-ink-1">
-            {t('exam.reviewMissed', { count: result.missed.length })}
+            {t('exam.reviewMissed', { count: result.missedCount ?? result.missed.length })}
           </h2>
           <ul className="mt-4 space-y-3">
             {result.missed.map((mq) => {

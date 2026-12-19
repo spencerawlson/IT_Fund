@@ -217,9 +217,23 @@ export async function getModuleNote(key, fallbackDetail) {
  * the response `lang` says so. Not cached: every call is a fresh exam.
  */
 /** The 40-question CISSP diagnostic pre-test (5 per domain, objective-
- * mapped, routed to lessons). English-first; response lang says so. */
+ * mapped, routed to lessons). Free with a signed-in account; answers are
+ * withheld server-side. English-first; response lang says so. */
 export function fetchDiagnostic() {
   return fetchJson('/content/cissp-diagnostic');
+}
+
+/** Score the diagnostic server-side: breakdown is free for any signed-in
+ * account; the missed-question review rides along only for subscribers. */
+export async function submitDiagnostic(answers) {
+  const res = await fetch(`${API_BASE}/content/cissp-diagnostic/score`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ answers }),
+  });
+  if (!res.ok) throw new ContentError(res.status, `Content request failed: ${res.status} diagnostic score`);
+  return res.json();
 }
 
 export function fetchExam(certId, lang = 'en') {
