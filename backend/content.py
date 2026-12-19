@@ -14,6 +14,7 @@ Endpoints (mounted on both /content/* and /api/content/*, like the other routers
                                   ?lang=fr|es overlays translated cards
                                   per-card (shared UUIDs) and reports
                                   `lang` + `translatedCards`/`cardCount`
+                                  + `translatedPuzzles`/`puzzleCount`
   GET /content/lesson/{lesson_id} reading body (+ cypher note) for one lesson;
                                   ?lang=fr|es serves the translated body
                                   when one exists, else English — the
@@ -28,6 +29,11 @@ Endpoints (mounted on both /content/* and /api/content/*, like the other routers
                                   same flip: translated fr/es overlays
                                   (cisspPhase2.judgmentI18n) are served
                                   inside a fr/es exam, English otherwise
+  GET /content/exam/{cert_id}/lang
+                                  which language that cert's pool
+                                  currently serves in ?lang=fr|es,
+                                  without building an exam — the start
+                                  screen's English notice keys off it
 
 Gating (same semantics as the AI tutor, backend/ai_tutor.py):
   - free deck / free lesson: 200 for anyone, no sign-in needed.
@@ -298,6 +304,10 @@ def content_deck(deck_id: str, request: Request, lang: str = "en"):
         if lang in CONTENT_LANGS else {}
     cards = [_overlay_card(c, card_overlays.get(c["id"])) for c in deck["cards"]]
     translated_cards = sum(1 for c in deck["cards"] if c["id"] in card_overlays)
+    # Puzzles overlay per-puzzle like cards; report their counts too, so
+    # the practice warning covers puzzles, not just cards.
+    translated_puzzles = sum(
+        1 for pz in deck.get("puzzles", []) if pz["id"] in puzzle_overlays)
     served_lang = lang if translated_cards and translated_cards == len(deck["cards"]) else "en"
     return _json(
         {
@@ -322,6 +332,8 @@ def content_deck(deck_id: str, request: Request, lang: str = "en"):
             "lang": served_lang,
             "translatedCards": translated_cards,
             "cardCount": len(deck["cards"]),
+            "translatedPuzzles": translated_puzzles,
+            "puzzleCount": len(deck.get("puzzles", [])),
         },
         cache="private, max-age=60",
     )
@@ -857,3 +869,22 @@ def content_exam(cert_id: str, request: Request, count: int | None = None, lang:
     exam = build_exam(data, cert_id, count, lang=lang,
                       seen_ids=_load_seen_question_ids(user_id, cert_id))
     return _json({"cert": cert_id, **exam}, cache="no-store")
+
+
+@router.get("/exam/{cert_id}/lang")
+def content_exam_lang(cert_id: str, request: Request, lang: str = "en"):
+    """Served language for one cert's exam pool in `lang`, no exam built.
+
+    Same entitlement as the exam itself. The fr/es start screen shows its
+    English notice from this, so the notice is definitive before starting
+    and disappears on its own once the pool flips to translated."""
+    data = load_data()
+    if cert_id not in CERTS:
+        raise HTTPException(status_code=404, detail="Unknown exam.")
+    user_id = _require_entitled(request, False)
+    _check_rate(_rate_key(request, user_id))
+    return _json(
+        {"cert": cert_id, "requestedLang": lang,
+         "lang": _exam_served_lang(data, cert_id, lang)},
+        cache="private, max-age=60",
+    )

@@ -34,7 +34,7 @@ function fakeQuestions(n, domains = [1, 2, 3, 4, 5]) {
 }
 
 function mockFetchExam(questions) {
-  const payload = { questions, quotas: {}, shortfalls: [] };
+  const payload = { questions, quotas: {}, shortfalls: [], lang: 'en' };
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => payload })));
 }
 
@@ -101,6 +101,7 @@ describe('Security+ exam session', () => {
     expect(exam.id).toMatch(/^secplus-exam-/);
     expect(exam.questions).toHaveLength(SECPLUS_EXAM_QUESTION_COUNT);
     expect(exam.deadline - exam.startedAt).toBe(SECPLUS_EXAM_DURATION_MIN * 60 * 1000);
+    expect(exam.lang).toBe('en'); // served lang persists for the English notice
 
     const q0 = exam.questions[0];
     answerSecplusExamQuestion(q0.id, q0.correct);

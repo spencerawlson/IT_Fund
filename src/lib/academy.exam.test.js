@@ -33,7 +33,7 @@ function fakeQuestions(n, domains = [1, 2, 3, 4, 5, 6, 7, 8]) {
 }
 
 function mockFetchExam(questions) {
-  const payload = { questions, quotas: {}, shortfalls: [] };
+  const payload = { questions, quotas: {}, shortfalls: [], lang: 'en' };
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => payload })));
 }
 
@@ -86,6 +86,10 @@ describe('practice exam session', () => {
     expect(exam.questions).toHaveLength(EXAM_QUESTION_COUNT);
     // Simulate a refresh: the adapter still holds the same exam.
     expect(store.load().exam.deadline).toBe(exam.deadline);
+    // Served lang persists on the session: the fr/es English notice on
+    // the running exam and report keys off it.
+    expect(exam.lang).toBe('en');
+    expect(store.load().exam.lang).toBe('en');
   });
 
   it('records answers and flags, then finishes with history and XP', async () => {

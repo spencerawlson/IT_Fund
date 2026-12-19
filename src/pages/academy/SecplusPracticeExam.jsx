@@ -16,6 +16,7 @@ import UpgradePrompt from '@/components/UpgradePrompt';
 import Seo from '@/components/Seo';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { ExamEnglishNotice, ExamStartEnglishNotice } from '@/components/academy/EnglishContentNotice';
 
 const domainById = Object.fromEntries(SECURITY_PLUS_DOMAINS.map((d) => [d.id, d]));
 
@@ -97,6 +98,7 @@ function StartScreen({ history, onStart, starting, startError }) {
           <li className="flex gap-3"><Clock size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{t('exam.minutesClock', { minutes: SECPLUS_EXAM_DURATION_MIN })}</li>
           <li className="flex gap-3"><Award size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{t('exam.passGeneric', { pct: SECPLUS_EXAM_PASS_PCT })}</li>
         </ul>
+        <ExamStartEnglishNotice certId="secplus" className="mt-6" />
         <div className="mt-6">
           <Button size="lg" icon={Play} onClick={onStart} disabled={starting} className="w-full sm:w-auto">{starting ? t('exam.building') : t('exam.start')}</Button>
           {startError && <p className="mt-3 text-small text-red-600">{t('exam.startFailed')}</p>}
@@ -224,6 +226,8 @@ function RunningExam({ exam }) {
         </div>
       </div>
 
+      <ExamEnglishNotice servedLang={exam.lang} className="mt-4" />
+
       {/* Question card */}
       <Card level={2} padding="lg" className="mt-4">
         <p className="text-caption font-semibold uppercase tracking-wider" style={{ color: domainById[q.domain].color }}>
@@ -322,6 +326,8 @@ function ReportScreen({ exam, onStart, starting, startError }) {
     <div>
       <p className="text-small font-semibold text-ink-2">{t('exam.report')}</p>
       <h1 className="mt-1 text-title text-ink-1">{result.passed ? t('exam.youPassed') : t('exam.notYetKeepGoing')}</h1>
+
+      <ExamEnglishNotice servedLang={exam.lang} className="mt-6" />
 
       <Card level={2} padding="lg" className="mt-6 text-center">
         <span className={cn(

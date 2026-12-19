@@ -49,6 +49,32 @@ export function clearContentCache() {
   cache.clear();
 }
 
+/** A free deck's cards + puzzles with the bundled fr/es overlay applied,
+ * plus the served-lang counts. Shared by getDeckContent and the SSR sync
+ * path so both report (and serve) exactly the same practice language. */
+function freeDeckPractice(deck, lang) {
+  const overlay = lang !== 'en' ? freeDeckContentI18n?.[lang]?.[deck.id] : null;
+  const cards = deck.cards.map((card) => {
+    const t = overlay?.cards?.[card.id];
+    return t ? { ...card, q: t.q, a: t.a, x: t.x, wrong: [...t.wrong] } : card;
+  });
+  const puzzles = (deck.puzzles || []).map((puzzle) => {
+    const t = overlay?.puzzles?.[puzzle.id];
+    return t ? { ...puzzle, ...t, ...(t.items ? { items: [...t.items] } : {}) } : puzzle;
+  });
+  const translatedCards = cards.filter((c) => overlay?.cards?.[c.id]).length;
+  const translatedPuzzles = puzzles.filter((pz) => overlay?.puzzles?.[pz.id]).length;
+  return {
+    cards,
+    puzzles,
+    lang: translatedCards && translatedCards === cards.length ? lang : 'en',
+    translatedCards,
+    cardCount: cards.length,
+    translatedPuzzles,
+    puzzleCount: puzzles.length,
+  };
+}
+
 /**
  * Full cards + puzzles for one deck, in `lang` when translations exist
  * (flashcards i18n mechanism: fr/es overlays on the same card UUIDs, so
@@ -56,35 +82,23 @@ export function clearContentCache() {
  * the bundle (translated free cards are bundled too; no network); premium
  * decks come from the API with ?lang= (401 anonymous, 402 signed-in
  * non-subscriber — premium translations never enter the bundle).
- * Returns { deck, cards, puzzles, lang, translatedCards, cardCount }
- * where `lang` names the language actually served: a deck not yet fully
- * translated falls back per-card and reports `lang: 'en'` plus the
- * translated count, never a silent mix. Cache is per-language, so a
- * language switch refetches in the new language.
+ * Returns { deck, cards, puzzles, lang, translatedCards, cardCount,
+ * translatedPuzzles, puzzleCount } where `lang` names the language the
+ * cards are served in: a deck not yet fully translated falls back
+ * per-card and reports `lang: 'en'` plus the translated counts (cards
+ * and puzzles), never a silent mix — the UI warns from those counts
+ * (src/lib/englishNotice.js). Cache is per-language, so a language
+ * switch refetches in the new language.
  */
 export function getDeckContent(deckId, lang = 'en') {
   return cached(`deck:${deckId}:${lang}`, async () => {
     if (isDeckFree(deckId)) {
       const deck = getDeck(deckId);
       if (!deck) throw new ContentError(404, `Unknown deck: ${deckId}`);
-      const overlay = lang !== 'en' ? freeDeckContentI18n?.[lang]?.[deckId] : null;
       const titleOverlay = lang !== 'en' ? deckTitlesI18n?.[lang]?.[deckId] : null;
-      const cards = deck.cards.map((card) => {
-        const t = overlay?.cards?.[card.id];
-        return t ? { ...card, q: t.q, a: t.a, x: t.x, wrong: [...t.wrong] } : card;
-      });
-      const puzzles = (deck.puzzles || []).map((puzzle) => {
-        const t = overlay?.puzzles?.[puzzle.id];
-        return t ? { ...puzzle, ...t, ...(t.items ? { items: [...t.items] } : {}) } : puzzle;
-      });
-      const translatedCards = cards.filter((c) => overlay?.cards?.[c.id]).length;
       return {
         deck: titleOverlay ? { ...deck, ...titleOverlay } : deck,
-        cards,
-        puzzles,
-        lang: translatedCards && translatedCards === cards.length ? lang : 'en',
-        translatedCards,
-        cardCount: cards.length,
+        ...freeDeckPractice(deck, lang),
       };
     }
     const query = lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : '';
@@ -130,19 +144,28 @@ export function getLessonContent(lessonId, lang = 'en') {
  * be read during render — this is what lets prerender emit the full article
  * instead of the "Loading lesson…" branch (effects never run during SSR).
  * Returns the same shape the async path sets ({ content, cipherNote,
- * puzzles, deckCards }), or null for premium lessons. Never reads the API
+ * lang, puzzles, deckCards, deckLang, translatedCards, cardCount,
+ * translatedPuzzles, puzzleCount }), or null for premium lessons. The
+ * practice cards/puzzles carry the bundled overlay in `lang` (they used
+ * to stay English here even for translated free decks). Never reads the API
  * and never touches premium content: a premium lesson id returns null.
  */
 export function getFreeLessonContentSync(lessonId, lang = 'en') {
   if (!isLessonFree(lessonId)) return null;
   const deck = getDeck(lessonId);
   const translated = lang !== 'en' ? freeLessonContentI18n?.[lang]?.[lessonId] : null;
+  const practice = deck ? freeDeckPractice(deck, lang) : null;
   return {
     content: translated || freeLessonContent[lessonId] || null,
     cipherNote: freeCipherNotes[lessonId] || null,
     lang: translated ? lang : 'en',
-    puzzles: deck?.puzzles || [],
-    deckCards: deck?.cards || [],
+    puzzles: practice?.puzzles || [],
+    deckCards: practice?.cards || [],
+    deckLang: practice?.lang || 'en',
+    translatedCards: practice?.translatedCards || 0,
+    cardCount: practice?.cardCount || 0,
+    translatedPuzzles: practice?.translatedPuzzles || 0,
+    puzzleCount: practice?.puzzleCount || 0,
   };
 }
 
@@ -239,6 +262,17 @@ export async function submitDiagnostic(answers) {
 export function fetchExam(certId, lang = 'en') {
   const query = lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : '';
   return fetchJson(`/content/exam/${certId}${query}`);
+}
+
+/**
+ * Which language a cert's exam pool currently serves in `lang`, without
+ * building an exam — the start screen's English notice is dynamic on
+ * this, so it never claims a pool is English once it serves translated.
+ * Returns { cert, requestedLang, lang }.
+ */
+export function fetchExamLang(certId, lang = 'en') {
+  const query = lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : '';
+  return fetchJson(`/content/exam/${certId}/lang${query}`);
 }
 
 /**

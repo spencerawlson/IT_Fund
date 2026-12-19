@@ -6,7 +6,9 @@ import {
   saveLessonProgress, clearLessonProgress,
 } from '@/lib/academy';
 import { getDeck } from '@/data/academy';
-import { getDeckContent, getDeckCards, getLessonContent, resolveCards } from '@/lib/content';
+import { getDeckContent, getLessonContent, resolveCards } from '@/lib/content';
+import { aggregatePracticeLang } from '@/lib/englishNotice';
+import { PracticeEnglishNotice } from '@/components/academy/EnglishContentNotice';
 import { continueLearning, pastLessonCards, PASS_PCT } from '@/lib/progress/engine';
 import { playerHref, localizeTrack, localizeLesson } from '@/data/catalog';
 import { MISSION_FOR_LESSON } from '@/data/missions';
@@ -93,7 +95,8 @@ export default function LessonPlayer({ track: rawTrack, deck: rawDeck }) {
     setSession(null); // a new deck builds a new session; never reuse the old one
     (async () => {
       try {
-        const { cards, puzzles } = await getDeckContent(deck.id, lang);
+        const deckContent = await getDeckContent(deck.id, lang);
+        const { cards, puzzles } = deckContent;
         const fullDeck = { ...deck, cards, puzzles };
         // Warm-ups for a fresh plan, plus every card id a saved plan still
         // points at (plan steps carry deckId since PR 3 — the deck is never
@@ -104,11 +107,23 @@ export default function LessonPlayer({ track: rawTrack, deck: rawDeck }) {
         const extra = await resolveCards([...warmupStubs, ...savedStubs], lang);
         const cardsById = new Map(cards.map((c) => [c.id, c]));
         const cardsByDeck = new Map([[deck.id, cards]]);
+        // Practice language across this deck + every warm-up/saved deck
+        // the plan draws from, so the intro can warn instead of serving
+        // silent English under a translated UI.
+        const practiceDecks = [deckContent];
         for (const c of extra) {
           cardsById.set(c.id, c);
-          if (!cardsByDeck.has(c.deckId)) cardsByDeck.set(c.deckId, await getDeckCards(c.deckId, lang));
+          if (!cardsByDeck.has(c.deckId)) {
+            const source = await getDeckContent(c.deckId, lang);
+            cardsByDeck.set(c.deckId, source.cards);
+            practiceDecks.push(source);
+          }
         }
-        const next = { fullDeck, cardsById, cardsByDeck, warmupCards: extra.filter((c) => warmupStubs.some((w) => w.id === c.id)) };
+        const next = {
+          fullDeck, cardsById, cardsByDeck,
+          warmupCards: extra.filter((c) => warmupStubs.some((w) => w.id === c.id)),
+          practice: aggregatePracticeLang(practiceDecks),
+        };
         if (!live) return;
         setBundle(next);
         setSession((prev) => prev ?? (savedSession(state, next) || freshSession(state, next)));
@@ -224,7 +239,7 @@ export default function LessonPlayer({ track: rawTrack, deck: rawDeck }) {
         {done ? (
           <Complete deck={deck} state={state} tries={tries} onRetry={restart} />
         ) : index < 0 ? (
-          <Intro deck={deck} track={track} steps={steps} resumeAt={session.resumeAt} onStart={start} onRestart={restart} />
+          <Intro deck={deck} track={track} steps={steps} resumeAt={session.resumeAt} onStart={start} onRestart={restart} practice={bundle.practice} />
         ) : (
           <div key={step.id} className="animate-rise mx-auto w-full max-w-3xl">
             <StepComponent step={step} color={color} onComplete={onComplete} meta={{ track: track.title, topic: deck.title, lang }} />
@@ -244,7 +259,7 @@ function ActionBar({ children }) {
   );
 }
 
-function Intro({ deck, track, steps, resumeAt, onStart, onRestart }) {
+function Intro({ deck, track, steps, resumeAt, onStart, onRestart, practice }) {
   const { lang, t } = useLanguage();
   const puzzles = steps.filter((s) => s.type !== 'choice').length;
   const warmups = steps.filter((s) => s.warmup).length;
@@ -272,6 +287,7 @@ function Intro({ deck, track, steps, resumeAt, onStart, onRestart }) {
       <p className="text-small font-semibold text-ink-2">{track.title} · {track.tiers.find((t) => t.id === deck.tierId)?.label || deck.tierId}</p>
       <h1 className="mt-1 text-title text-ink-1">{deck.title}</h1>
       <p className="mt-3 max-w-3xl text-lesson text-ink-2">{deck.summary}</p>
+      <PracticeEnglishNotice practice={practice} className="mt-4 max-w-3xl" />
 
       {slides?.length > 0 && (
         <div className="mt-4">

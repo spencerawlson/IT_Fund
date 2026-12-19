@@ -27,7 +27,7 @@ function fakeQuestions(n, domains = [1, 2, 3, 4]) {
 }
 
 function mockFetchExam(questions) {
-  const payload = { questions, quotas: {}, shortfalls: [] };
+  const payload = { questions, quotas: {}, shortfalls: [], lang: 'en' };
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => payload })));
 }
 
@@ -56,6 +56,7 @@ describe('generic cert exams', () => {
       const exam = await startCertPracticeExam(certId);
       expect(exam.questions).toHaveLength(cfg.questionCount);
       expect(exam.questions[0].options).toHaveLength(4);
+      expect(exam.lang).toBe('en'); // served lang persists for the English notice
       answerCertExamQuestion(certId, exam.questions[0].id, exam.questions[0].correct);
       const finished = finishCertPracticeExam(certId);
       expect(finished.result.total).toBe(cfg.questionCount);

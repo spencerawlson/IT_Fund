@@ -411,7 +411,7 @@ export function scoreExam(questions, answers) {
 
 /** Start a new exam. The deadline timestamp is persisted: refreshes don't reset the clock. */
 export async function startPracticeExam(lang = 'en') {
-  const { questions, quotas } = await fetchExam('cissp', lang);
+  const { questions, quotas, lang: servedLang } = await fetchExam('cissp', lang);
   const now = Date.now(); // one timestamp: deadline - startedAt is then exactly the duration
   const exam = {
     id: `exam-${now}`,
@@ -419,6 +419,10 @@ export async function startPracticeExam(lang = 'en') {
     deadline: now + EXAM_DURATION_MIN * 60 * 1000,
     questions,
     quotas,
+    // Language the questions are actually served in (exams are
+    // all-or-nothing per cert pool): the fr/es English notice keys off
+    // this, on the running exam and the report alike.
+    lang: servedLang || 'en',
     answers: {},
     flagged: [],
     index: 0,
@@ -525,7 +529,7 @@ export function scoreSecplusExam(questions, answers) {
 
 /** Start a new Security+ exam. Stored as state.secplusExam so both exams can coexist. */
 export async function startSecplusPracticeExam(lang = 'en') {
-  const { questions, quotas } = await fetchExam('secplus', lang);
+  const { questions, quotas, lang: servedLang } = await fetchExam('secplus', lang);
   const now = Date.now(); // one timestamp: deadline - startedAt is then exactly the duration
   const exam = {
     id: `secplus-exam-${now}`,
@@ -533,6 +537,10 @@ export async function startSecplusPracticeExam(lang = 'en') {
     deadline: now + SECPLUS_EXAM_DURATION_MIN * 60 * 1000,
     questions,
     quotas,
+    // Language the questions are actually served in (exams are
+    // all-or-nothing per cert pool): the fr/es English notice keys off
+    // this, on the running exam and the report alike.
+    lang: servedLang || 'en',
     answers: {},
     flagged: [],
     index: 0,
@@ -685,7 +693,7 @@ function certExamMutate(certId, fn) {
 export async function startCertPracticeExam(certId, lang = 'en') {
   const cfg = CERT_EXAMS[certId];
   if (!cfg) throw new Error(`unknown cert exam: ${certId}`);
-  const { questions, quotas } = await fetchExam(certId, lang);
+  const { questions, quotas, lang: servedLang } = await fetchExam(certId, lang);
   const now = Date.now(); // one timestamp: deadline - startedAt is then exactly the duration
   const exam = {
     id: `${certId}-exam-${now}`,
@@ -694,6 +702,10 @@ export async function startCertPracticeExam(certId, lang = 'en') {
     deadline: now + cfg.durationMin * 60 * 1000,
     questions,
     quotas,
+    // Language the questions are actually served in (exams are
+    // all-or-nothing per cert pool): the fr/es English notice keys off
+    // this, on the running exam and the report alike.
+    lang: servedLang || 'en',
     answers: {},
     flagged: [],
     index: 0,
