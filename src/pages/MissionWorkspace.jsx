@@ -46,6 +46,8 @@ const MISSION_OBJECTIVE_LABELS = {
   'flood-source': 'Name the flooding host and the flood type',
   document: 'Write up the incident report',
   report: 'File the incident report',
+  evidence: 'Inspect every evidence card',
+  decisions: 'Make every decision correctly',
 };
 const MISSION_OBJECTIVE_LABEL_KEYS = {
   topology: 'mission.objective.topology',
@@ -53,6 +55,8 @@ const MISSION_OBJECTIVE_LABEL_KEYS = {
   'flood-source': 'mission.objective.floodSource',
   document: 'mission.objective.document',
   report: 'mission.objective.report',
+  evidence: 'mission.objective.evidence',
+  decisions: 'mission.objective.decisions',
 };
 // Server labels win; the fallback label localizes.
 const objectiveLabel = (o, lang = 'en') => o.label
@@ -254,8 +258,8 @@ export default function MissionWorkspace() {
     let live = true;
     (async () => {
       try {
-        const def = await missionsApi.getMission(missionId);
-        const started = await missionsApi.start(missionId);
+        const def = await missionsApi.getMission(missionId, lang);
+        const started = await missionsApi.start(missionId, lang);
         if (!live) return;
         // Every mission starts in the SOC room (Spencer, 2026-11-17). A
         // brand-new attempt that did not come through the briefing (a
@@ -309,7 +313,7 @@ export default function MissionWorkspace() {
     setBusy(true);
     setError('');
     try {
-      const res = await missionsApi.action(attempt.id, body);
+      const res = await missionsApi.action(attempt.id, body, lang);
       applyAttemptState(res);
       return res;
     } catch (e) {
@@ -338,7 +342,7 @@ export default function MissionWorkspace() {
     try {
       await labsApi.recordFindings(session.id, { [objective.validator]: { attested: true } });
       setSession(await labsApi.validate(session.id));
-      if (attempt) applyAttemptState(await missionsApi.getAttempt(attempt.id));
+      if (attempt) applyAttemptState(await missionsApi.getAttempt(attempt.id, lang));
       return true;
     } catch (e) {
       setError(friendly(e));
@@ -391,7 +395,7 @@ export default function MissionWorkspace() {
       const s = await labsApi.reset(session.id);
       setSession(s);
       setTraffic(null);
-      applyAttemptState(await missionsApi.getAttempt(attempt.id));
+      applyAttemptState(await missionsApi.getAttempt(attempt.id, lang));
     } catch (e) {
       if (isSessionGoneError(e)) {
         // The lab session is gone (e.g. the backend restarted and its
@@ -401,7 +405,7 @@ export default function MissionWorkspace() {
         // hands back a fresh session — the same recovery a page reload
         // performs, without making the student figure that out.
         try {
-          const started = await missionsApi.start(missionId);
+          const started = await missionsApi.start(missionId, lang);
           setAttempt(started.attempt || null);
           setSession(started.session || null);
           if (started.objectives) setObjectives(started.objectives);
@@ -467,7 +471,7 @@ export default function MissionWorkspace() {
         let missionCount = '';
         if (attempt) {
           try {
-            const view = await missionsApi.getAttempt(attempt.id);
+            const view = await missionsApi.getAttempt(attempt.id, lang);
             applyAttemptState(view);
             const passed = (view.objectives || []).filter((o) => o.passed).length;
             missionCount = t('mission.term.checkedMission', { passed, total: (view.objectives || []).length });
@@ -519,7 +523,7 @@ export default function MissionWorkspace() {
       const validated = await labsApi.validate(session.id);
       setSession(validated);
       setTraffic({ host, output: output.trim() });
-      applyAttemptState(await missionsApi.getAttempt(attempt.id));
+      applyAttemptState(await missionsApi.getAttempt(attempt.id, lang));
     } catch (e) {
       setError(friendly(e));
     } finally {
@@ -537,7 +541,7 @@ export default function MissionWorkspace() {
       sessionId: session.id,
       exec: (id, cmd) => labsApi.exec(id, cmd),
       refreshSession: async () => {
-        const view = await missionsApi.getAttempt(attempt.id);
+        const view = await missionsApi.getAttempt(attempt.id, lang);
         return view && view.session ? view.session : null;
       },
       onSession: setSession,
@@ -563,7 +567,7 @@ export default function MissionWorkspace() {
     setBusy(true);
     setError('');
     try {
-      const res = await missionsApi.complete(attempt.id);
+      const res = await missionsApi.complete(attempt.id, lang);
       setDebrief(res);
       if (res.attempt) setAttempt(res.attempt);
       if (res.objectives) setObjectives(res.objectives);
@@ -575,7 +579,7 @@ export default function MissionWorkspace() {
       // Which mission comes next (catalogue order). Best-effort: without it
       // the robots say more missions are on the way.
       try {
-        const { missions = [] } = await missionsApi.listDefinitions();
+        const { missions = [] } = await missionsApi.listDefinitions(lang);
         const i = missions.findIndex((m) => m.id === missionId);
         const next = i >= 0 ? missions[i + 1] : null;
         setNextMission(next ? { id: next.id, title: localizedMissionTitle(next.title || titleCase(next.callsign) || next.id, lang) } : null);
@@ -629,7 +633,7 @@ export default function MissionWorkspace() {
     if (draftSavingRef.current) { draftPendingRef.current = values; return; }
     draftSavingRef.current = true;
     try {
-      const view = await missionsApi.action(attempt.id, { type: 'save_draft', ...values });
+      const view = await missionsApi.action(attempt.id, { type: 'save_draft', ...values }, lang);
       applyAttemptState(view);
     } catch { /* draft saves are best-effort; the text stays in the form */ }
     finally {
@@ -721,7 +725,7 @@ export default function MissionWorkspace() {
     <div className="min-h-[100dvh] text-ink-1">
       {showClosing && (
         <SocClosing
-          turns={closingTurns(title, nextMission?.title, getMission({ id: labId }, lang)?.closingExplain, lang)}
+          turns={closingTurns(title, nextMission?.title, isDecisionMission ? missionDef.debrief_win : getMission({ id: labId }, lang)?.closingExplain, lang)}
           nextMission={nextMission}
           onReview={() => setShowClosing(false)}
         />

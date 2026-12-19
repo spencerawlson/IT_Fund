@@ -12,6 +12,8 @@ export const MISSION_TITLES = {
   'sec-pentest-web-001': { en: 'Operation Glasshouse', fr: 'Opération Maison de verre', es: 'Operación Casa de cristal' },
   'net-acl-001': { en: 'Operation Broken Shield', fr: 'Opération Bouclier brisé', es: 'Operación Escudo roto' },
   'tools-wireshark-001': { en: 'Operation Packet Flood', fr: 'Opération Inondation de paquets', es: 'Operación Inundación de paquetes' },
+  'op-access-after-transfer': { en: 'Access After the Transfer', fr: 'Accès après la mutation', es: 'Acceso después del traslado' },
+  'op-restore-before-signoff': { en: 'Restore Before You Sign Off', fr: 'Restaurer avant de signer', es: 'Restaurar antes de firmar' },
 };
 
 export const GENERIC_CLOSING_EXPLAIN_I18N = {

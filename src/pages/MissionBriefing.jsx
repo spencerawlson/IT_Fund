@@ -218,7 +218,7 @@ export default function MissionBriefing() {
         briefingTurnSpokenRef.current = briefingTurnIdx;
         briefingSawPlayingRef.current = -1;
         // Pre-registered static audio per speaker (briefingAudio.js).
-        voicePlayRef.current?.(turn.text, turn.speaker, 'briefing');
+        voicePlayRef.current?.(turn.text, turn.speaker, 'briefing', lang);
         // Safety cap: if the voice stalls, the opening still advances.
         // The cap lives in a ref, NOT in this effect's cleanup: the
         // effect re-runs on every voice flip, and a cleanup here cleared
@@ -282,8 +282,8 @@ export default function MissionBriefing() {
     let live = true;
     (async () => {
       try {
-        const def = await missionsApi.getMission(missionId);
-        const started = await missionsApi.start(missionId);
+        const def = await missionsApi.getMission(missionId, lang);
+        const started = await missionsApi.start(missionId, lang);
         if (!live) return;
         if (started.resumed && !fromTerminal && !replay) {
           navigate(terminalUrl, { replace: true, state: { briefed: true } });
@@ -361,7 +361,7 @@ export default function MissionBriefing() {
     const turn = briefingTurns[briefingTurnIdx];
     if (turn) {
       briefingTurnSpokenRef.current = briefingTurnIdx;
-      voicePlayRef.current?.(turn.text, turn.speaker, 'briefing');
+      voicePlayRef.current?.(turn.text, turn.speaker, 'briefing', lang);
       if (briefingCapRef.current) clearTimeout(briefingCapRef.current);
       briefingCapRef.current = setTimeout(() => setBriefingTurnIdx((i) => i + 1), OPEN_BRIEFING_CAP_S * 1000);
     }

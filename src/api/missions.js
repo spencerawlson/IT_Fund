@@ -33,12 +33,16 @@ async function missionRequest(path, { method = 'GET', body } = {}) {
   return data;
 }
 
+// ?lang=fr|es overlays translated mission text server-side
+// (backend/labs/missions_i18n.py), all-or-nothing per mission.
+const langQuery = (lang) => (lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : '');
+
 export const missionsApi = {
-  listDefinitions: () => missionRequest('/definitions'),
-  getMission: (id) => missionRequest(`/${id}`),
-  start: (id) => missionRequest(`/${id}/start`, { method: 'POST' }),
-  getAttempt: (id) => missionRequest(`/attempts/${id}`),
-  action: (id, body) => missionRequest(`/attempts/${id}/action`, { method: 'POST', body }),
-  complete: (id) => missionRequest(`/attempts/${id}/complete`, { method: 'POST' }),
+  listDefinitions: (lang = 'en') => missionRequest(`/definitions${langQuery(lang)}`),
+  getMission: (id, lang = 'en') => missionRequest(`/${id}${langQuery(lang)}`),
+  start: (id, lang = 'en') => missionRequest(`/${id}/start${langQuery(lang)}`, { method: 'POST' }),
+  getAttempt: (id, lang = 'en') => missionRequest(`/attempts/${id}${langQuery(lang)}`),
+  action: (id, body, lang = 'en') => missionRequest(`/attempts/${id}/action${langQuery(lang)}`, { method: 'POST', body }),
+  complete: (id, lang = 'en') => missionRequest(`/attempts/${id}/complete${langQuery(lang)}`, { method: 'POST' }),
   history: () => missionRequest('/history'),
 };
