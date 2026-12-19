@@ -22418,6 +22418,181 @@ export const tracks = [
             ]
           },
           {
+            "id": "cissp-d8b",
+            "title": "Domain 8: Software Development Deep Dive (10%)",
+            "summary": "Secure SDLC and DevSecOps, code repositories and supply chain, secure coding and APIs, databases, malicious code, and AI/ML security.",
+            "cissp": [
+              8
+            ],
+            "sources": [
+              "cissp-outline",
+              "owasp-top10",
+              "destcert"
+            ],
+            "cards": [
+              {
+                "id": "42a56e4b-97ee-4036-83f3-7e13229ac2ae",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-0"
+              },
+              {
+                "id": "4bbc28c8-6a7a-4d10-9c09-65f42dd718ac",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-1"
+              },
+              {
+                "id": "ef5b1093-ede6-4171-b799-0308ac841859",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-2"
+              },
+              {
+                "id": "992284b6-1467-45d1-80b0-4ed93801deb6",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-3"
+              },
+              {
+                "id": "002ad14f-e883-4485-b4ee-588460bb651e",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-4"
+              },
+              {
+                "id": "7062d4c9-28d0-4ff2-8979-86abff077bd1",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-5"
+              },
+              {
+                "id": "4f251e6f-6062-4ed2-b186-710e965107f9",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-6"
+              },
+              {
+                "id": "148336bc-7e98-47fe-9849-b86df5b36e26",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-7"
+              },
+              {
+                "id": "40072425-05d4-4679-9140-495ffb35d326",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-8"
+              },
+              {
+                "id": "642e2a07-1067-4ede-983f-a4c23efbbf2f",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-9"
+              },
+              {
+                "id": "e12c4a1f-acbf-4153-80a8-35af38085ae1",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-10"
+              },
+              {
+                "id": "bafa2c07-a272-4c11-b1bd-c98d46093921",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-11"
+              },
+              {
+                "id": "e8286e14-ee6b-4168-9c97-4f0c063dbf13",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-12"
+              },
+              {
+                "id": "61531c5f-ef1b-495b-9680-8fbd3f66d004",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-13"
+              },
+              {
+                "id": "14756f10-f955-4a14-a852-1661f8a66876",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-14"
+              },
+              {
+                "id": "17e25e68-dad2-40d8-80ed-349145082a6a",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-15"
+              },
+              {
+                "id": "de8ab2ae-b814-4421-9f86-bbe876572db6",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-16"
+              },
+              {
+                "id": "161f0222-fa40-4a37-bc50-9209b77ea123",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-17"
+              },
+              {
+                "id": "77e87ee4-86c6-4a96-8f4f-8dfaedfde7ab",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-18"
+              },
+              {
+                "id": "7f85ce29-3ff4-48a4-b0c3-9b156d60dd46",
+                "deckId": "cissp-d8b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d8b-19"
+              }
+            ],
+            "trackId": "cissp",
+            "tierId": "advanced",
+            "resources": [
+              {
+                "id": "cissp-outline",
+                "title": "ISC2 CISSP exam outline",
+                "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+              },
+              {
+                "id": "owasp-top10",
+                "title": "OWASP Top 10",
+                "url": "https://owasp.org/Top10/"
+              },
+              {
+                "id": "destcert",
+                "title": "Destination Certification CISSP MindMaps (free videos + PDF)",
+                "url": "https://destcert.com/cissp-mindmaps/"
+              }
+            ],
+            "puzzles": []
+          },
+          {
             "id": "cissp-cap-d1",
             "title": "D1 Capstone: Scenario Judgment",
             "summary": "Risk-first decisions: compensating controls, BIA gaps, and policy exceptions.",
@@ -32586,6 +32761,7 @@ export const lessonExcerpts = {
   "cissp-d6b": "Objectives covered (ISC2 outline, effective 15 April 2024): 6.1 assessment and testing strategies; 6.2 security control testing; 6.3 security process data; 6.4 analysing and reporting findings; 6.5 internal and third-party audits.",
   "cissp-d7": "Domain 7 (13%) is security operations: running investigations, handling incidents, patching, backing up and recovering, and keeping people safe. It is where policy meets the 3 a.m. phone call.",
   "cissp-d8": "Domain 8 (10%) is software development security. Most vulnerabilities are written, not installed, so the cheapest place to fix them is in requirements and design, long before code reaches production.",
+  "cissp-d8b": "Objectives covered (ISC2 outline, effective 15 April 2024): 8.1 security in the software development lifecycle; 8.2 security controls in development ecosystems; 8.3 assessing software security effectiveness; 8.4 security impact of acquired software; 8.5 secure coding guidelines and standards.",
   "cissp-cap-d1": "Domain 1 scenarios test whether you think like a risk advisor, not a technician. The exam rewards the answer that follows the risk process: assess, choose a treatment, document, and get the right owner to accept what remains.",
   "cissp-cap-d2": "Domain 2 scenarios revolve around one truth: data outlives every other asset in the story. The exam tests whether you protect the data through its whole lifecycle — including the awkward moments of departure, testing, and litigation.",
   "cissp-cap-d3": "Domain 3 scenarios test architectural principles under pressure: what the system does when it fails, how controls layer, and where the keys live. The exam loves designs that look reasonable until one principle is violated.",
@@ -35431,6 +35607,10 @@ export const freeDeckContentI18n = {
 
 export const deckTitlesI18n = {
   "fr": {
+    "cissp-d8b": {
+      "title": "Domaine 8 : Développement logiciel en profondeur (10 %)",
+      "summary": "Cycle de développement sécurisé et DevSecOps, dépôts de code et chaîne d'approvisionnement, codage sécurisé et API, bases de données, code malveillant et sécurité de l'IA/ML."
+    },
     "cissp-d4b": {
       "title": "Domaine 4 : Communication et réseaux en profondeur (13 %)",
       "summary": "Architecture et composants réseau sécurisés, canaux protégés, accès distant et tiers, et atténuation des attaques réseau."
@@ -36337,6 +36517,10 @@ export const deckTitlesI18n = {
     }
   },
   "es": {
+    "cissp-d8b": {
+      "title": "Dominio 8: Desarrollo de software en profundidad (10 %)",
+      "summary": "Ciclo de desarrollo seguro y DevSecOps, repositorios de código y cadena de suministro, codificación segura y API, bases de datos, código malicioso y seguridad de IA/ML."
+    },
     "cissp-d4b": {
       "title": "Dominio 4: Comunicación y redes en profundidad (13 %)",
       "summary": "Arquitectura y componentes de red seguros, canales protegidos, acceso remoto y de terceros, y mitigación de ataques de red."

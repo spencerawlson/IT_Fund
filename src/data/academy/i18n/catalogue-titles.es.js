@@ -3,6 +3,10 @@
 // English until their track tranche, and the deck API reports that. Spread
 // into cardsI18n.js; exporter emits deckTitlesI18n for all 222 decks.
 export default {
+  "cissp-d8b": {
+    "summary": "Ciclo de desarrollo seguro y DevSecOps, repositorios de código y cadena de suministro, codificación segura y API, bases de datos, código malicioso y seguridad de IA/ML.",
+    "title": "Dominio 8: Desarrollo de software en profundidad (10 %)"
+  },
   "cissp-d4b": {
     "summary": "Arquitectura y componentes de red seguros, canales protegidos, acceso remoto y de terceros, y mitigación de ataques de red.",
     "title": "Dominio 4: Comunicación y redes en profundidad (13 %)"
