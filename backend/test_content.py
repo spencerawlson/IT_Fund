@@ -96,12 +96,12 @@ def test_catalog_anonymous_has_no_premium_bodies():
     for canary in CANARIES:
         assert canary not in body
     data = r.json()
-    assert data["counts"] == {"decks": 225, "cards": 3289, "lessons": 225, "notes": 426}
+    assert data["counts"] == {"decks": 226, "cards": 3309, "lessons": 226, "notes": 426}
     assert data["freeDecks"] == ["net-osi", "cy-linux", "py-basics", "lx-cli", "cl-concepts"]
     assert data["freeLessons"] == ["net-osi", "sec-concepts", "py-basics", "lx-cli", "cl-concepts"]
     # Structure is complete (ids + counts) but premium decks carry stubs only.
     decks = [d for t in data["tracks"] for tier in t["tiers"] for d in tier["decks"]]
-    assert len(decks) == 225
+    assert len(decks) == 226
     premium = [d for d in decks if d["id"] not in data["freeDecks"]]
     assert all("q" not in c for d in premium for c in d["cards"])
     assert all(len(d["cards"]) > 0 for d in premium)  # ids + count still present
@@ -233,10 +233,10 @@ def test_premium_lesson_slides_are_gated():
     assert all(s["caption"] in paragraphs for s in slides)
 
 
-def test_catalog_counts_still_report_225_lessons():
+def test_catalog_counts_still_report_226_lessons():
     r = client.get("/api/content/catalog")
     assert r.status_code == 200
-    assert r.json()["counts"]["lessons"] == 225
+    assert r.json()["counts"]["lessons"] == 226
 
 
 # ---------- notes ----------

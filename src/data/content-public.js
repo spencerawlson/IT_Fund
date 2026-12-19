@@ -21155,6 +21155,181 @@ export const tracks = [
             "puzzles": []
           },
           {
+            "id": "cissp-d4b",
+            "title": "Domain 4: Communication & Network Deep Dive (13%)",
+            "summary": "Secure architecture and components, protected channels, remote and third-party access, and network attack mitigation.",
+            "cissp": [
+              4
+            ],
+            "sources": [
+              "cissp-outline",
+              "messer-net",
+              "destcert"
+            ],
+            "cards": [
+              {
+                "id": "737c0f0d-daaa-45db-ad36-6567fa99377c",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-0"
+              },
+              {
+                "id": "ea4bbe2a-1a34-47d8-878c-7c6d5e8c490b",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-1"
+              },
+              {
+                "id": "1db340b3-3f06-4ab1-8956-3b7abc13dc04",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-2"
+              },
+              {
+                "id": "ace09219-7412-4823-9a5a-911d4b46f609",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-3"
+              },
+              {
+                "id": "efe614d1-53ed-42fe-9626-546ba55a1c88",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-4"
+              },
+              {
+                "id": "492d0505-547a-43f6-b2fc-9ca5153b7800",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-5"
+              },
+              {
+                "id": "b8de8b4f-4bd7-437c-87fb-42ebf5fde85e",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-6"
+              },
+              {
+                "id": "a04804bd-2ee5-409e-88e9-c5b201eefc84",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-7"
+              },
+              {
+                "id": "98e7c801-767e-42e6-8120-97fd1354cb3b",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-8"
+              },
+              {
+                "id": "ec07a3ec-4c2e-48f3-bcdd-267a3f46bb72",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-9"
+              },
+              {
+                "id": "7ce6a830-4389-4d20-8745-436a64fa1bcb",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-10"
+              },
+              {
+                "id": "587d4432-8dfe-473c-9359-3cc9663ff406",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-11"
+              },
+              {
+                "id": "747fc0b6-47f2-4f60-a029-c9473099a926",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-12"
+              },
+              {
+                "id": "e49820c9-67ab-41a9-a08d-07c32bb47939",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-13"
+              },
+              {
+                "id": "429a005c-5763-4620-baee-7a2759a19c27",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-14"
+              },
+              {
+                "id": "e8fcfdd6-bee5-468b-a93d-4abc78816448",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-15"
+              },
+              {
+                "id": "70da1187-7b65-4843-9dd6-04954a563961",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-16"
+              },
+              {
+                "id": "6acb2346-e408-4f86-be50-4ad297e398ec",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-17"
+              },
+              {
+                "id": "13e4949b-6bdb-4dc3-8bba-d2fdb9f25932",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-18"
+              },
+              {
+                "id": "1086286a-95e0-4bd5-85b9-7002bbc2c846",
+                "deckId": "cissp-d4b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d4b-19"
+              }
+            ],
+            "trackId": "cissp",
+            "tierId": "intermediate",
+            "resources": [
+              {
+                "id": "cissp-outline",
+                "title": "ISC2 CISSP exam outline",
+                "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+              },
+              {
+                "id": "messer-net",
+                "title": "Professor Messer N10-009 Network+ course",
+                "url": "https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
+              },
+              {
+                "id": "destcert",
+                "title": "Destination Certification CISSP MindMaps (free videos + PDF)",
+                "url": "https://destcert.com/cissp-mindmaps/"
+              }
+            ],
+            "puzzles": []
+          },
+          {
             "id": "cissp-d5",
             "title": "Domain 5: Identity & Access Management (13%)",
             "summary": "Identification, authentication, authorisation, and lifecycle.",
@@ -32403,6 +32578,7 @@ export const lessonExcerpts = {
   "cissp-d3": "Domain 3 (13%) covers how secure systems are designed and built, from formal security models to hardware roots of trust, cryptography choices and the physical protection of facilities.",
   "cissp-d3b": "Objectives covered (ISC2 outline, effective 15 April 2024): 3.1 secure design principles and models; 3.2 cryptography and key management; 3.3 physical and site security design; 3.4 secure architecture for systems and cloud. This deep dive assumes Domain 3 core and goes where one lesson cannot: key custody, model limits, evaluation assurance, systems that cannot be patched, and buildings as a control.",
   "cissp-d4": "Domain 4 (13%) is secure network architecture: protecting data as it moves, isolating what should not talk, and giving users access to exactly what they need without trusting the network itself.",
+  "cissp-d4b": "Objectives covered (ISC2 outline, effective 15 April 2024): 4.1 secure design principles in network architectures; 4.2 secure network components; 4.3 secure communication channels; 4.4 preventing and mitigating network attacks.",
   "cissp-d5": "Domain 5 (13%) is identity and access management: making sure the right people, and only they, reach the right resources, and that everything they do is attributable to them.",
   "cissp-d5b": "Objectives covered (ISC2 outline, effective 15 April 2024): 5.1 access to assets; 5.2 identification and authentication; 5.3 federation; 5.4 authorisation mechanisms; 5.5 identity and access provisioning lifecycle; 5.6 authentication systems.",
   "cissp-d6": "Domain 6 (12%) asks how you know your controls actually work. Assessment and testing range from automated scans to independent audits, and their results must reach leadership in terms the business understands.",
@@ -35248,6 +35424,10 @@ export const freeDeckContentI18n = {
 
 export const deckTitlesI18n = {
   "fr": {
+    "cissp-d4b": {
+      "title": "Domaine 4 : Communication et réseaux en profondeur (13 %)",
+      "summary": "Architecture et composants réseau sécurisés, canaux protégés, accès distant et tiers, et atténuation des attaques réseau."
+    },
     "cissp-d6b": {
       "title": "Domaine 6 : Évaluation et tests en profondeur (12 %)",
       "summary": "Stratégie d’évaluation, tests de contrôles, audits, preuves, indicateurs et remédiation qui se referme vraiment."
@@ -36150,6 +36330,10 @@ export const deckTitlesI18n = {
     }
   },
   "es": {
+    "cissp-d4b": {
+      "title": "Dominio 4: Comunicación y redes en profundidad (13 %)",
+      "summary": "Arquitectura y componentes de red seguros, canales protegidos, acceso remoto y de terceros, y mitigación de ataques de red."
+    },
     "cissp-d6b": {
       "title": "Dominio 6: Evaluación y pruebas en profundidad (12 %)",
       "summary": "Estrategia de evaluación, pruebas de controles, auditorías, evidencia, métricas y remediación que realmente se cierra."
