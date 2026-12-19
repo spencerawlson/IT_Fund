@@ -34366,7 +34366,9 @@ export const lessonExcerptsI18n = {
     "cissp-d6": "Le domaine 6 (12 %) demande comment vous savez que vos mesures de sécurité fonctionnent réellement. L'évaluation et les tests vont des analyses automatisées aux audits indépendants, et leurs résultats doivent parvenir à la direction dans des termes que l'entreprise comprend.",
     "cissp-d6b": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 6.1 stratégies d'évaluation et de test ; 6.2 test des mesures de sécurité ; 6.3 données des processus de sécurité ; 6.4 analyse et rapport des constats ; 6.5 audits internes et tiers.",
     "cissp-d7": "Le domaine 7 (13 %) est celui des opérations de sécurité : mener les enquêtes, gérer les incidents, appliquer les correctifs, sauvegarder et restaurer, et protéger les personnes. C'est là que la politique rencontre l'appel téléphonique de 3 heures du matin.",
+    "cissp-d7b": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 7.1 enquêtes ; 7.2 journalisation et surveillance ; 7.3 gestion des configurations ; 7.4 opérations fondamentales ; 7.5 protection des ressources ; 7.6 gestion des incidents ; 7.7 mesures de détection et de prévention ; 7.8 gestion des correctifs et des vulnérabilités ; 7.9 gestion des changements ; 7.10 stratégies de reprise ; 7.11 processus de reprise après sinistre ; 7.12 tests du plan de reprise après sinistre ; 7.13 continuité d'activité ; 7.14 sécurité physique ; 7.15 sécurité des personnes.",
     "cissp-d8": "Le domaine 8 (10 %) est la sécurité du développement logiciel. La plupart des vulnérabilités sont écrites, pas installées ; l'endroit le moins coûteux pour les corriger est donc dans les exigences et la conception, bien avant que le code n'atteigne la production.",
+    "cissp-d8b": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 8.1 sécurité dans le cycle de développement logiciel ; 8.2 mesures de sécurité dans les écosystèmes de développement ; 8.3 évaluation de l'efficacité de la sécurité logicielle ; 8.4 impact de sécurité des logiciels acquis ; 8.5 lignes directrices et normes de codage sécurisé.",
     "cissp-cap-d1": "Les scénarios du domaine 1 testent si vous pensez comme un conseiller en risques, pas comme un technicien. L'examen récompense la réponse qui suit le processus de risque : évaluer, choisir un traitement, documenter et faire accepter ce qui reste par le bon propriétaire.",
     "cissp-cap-d2": "Les scénarios du domaine 2 tournent autour d'une vérité : les données survivent à tous les autres actifs de l'histoire. L'examen teste si vous protégez les données tout au long de leur cycle de vie — y compris les moments délicats du départ, des tests et du litige.",
     "cissp-cap-d3": "Les scénarios du domaine 3 testent les principes d'architecture sous pression : ce que fait le système quand il tombe en panne, comment les mesures se superposent et où vivent les clés. L'examen adore les conceptions qui semblent raisonnables jusqu'à ce qu'un principe soit violé.",
@@ -34434,7 +34436,9 @@ export const lessonExcerptsI18n = {
     "cissp-d6": "El dominio 6 (12 %) pregunta cómo sabes que tus controles realmente funcionan. La evaluación y las pruebas van desde escaneos automatizados hasta auditorías independientes, y sus resultados deben llegar a la dirección en términos que el negocio entienda.",
     "cissp-d6b": "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 6.1 estrategias de evaluación y pruebas; 6.2 pruebas de controles de seguridad; 6.3 datos de procesos de seguridad; 6.4 análisis y reporte de hallazgos; 6.5 auditorías internas y de terceros.",
     "cissp-d7": "El dominio 7 (13 %) es operaciones de seguridad: ejecutar investigaciones, manejar incidentes, aplicar parches, respaldar y recuperar, y mantener seguras a las personas. Es donde la política se encuentra con la llamada telefónica de las 3 a. m.",
+    "cissp-d7b": "Objetivos cubiertos (esquema ISC2, vigente desde el 15 de abril de 2024): 7.1 investigaciones; 7.2 registro/monitoreo; 7.3 gestión de configuración; 7.4 operaciones fundamentales; 7.5 protección de recursos; 7.6 gestión de incidentes; 7.7 medidas detectivas/preventivas; 7.8 gestión de parches/vulnerabilidades; 7.9 gestión de cambios; 7.10 estrategias de recuperación; 7.11 procesos de recuperación ante desastres; 7.12 pruebas del DRP; 7.13 continuidad del negocio; 7.14 seguridad física; 7.15 seguridad del personal.",
     "cissp-d8": "El dominio 8 (10 %) es seguridad en el desarrollo de software. La mayoría de las vulnerabilidades se escriben, no se instalan, así que el lugar más barato para corregirlas está en los requisitos y el diseño, mucho antes de que el código llegue a producción.",
+    "cissp-d8b": "Objetivos cubiertos (esquema ISC2, vigente desde el 15 de abril de 2024): 8.1 seguridad en el ciclo de vida de desarrollo de software; 8.2 controles de seguridad en ecosistemas de desarrollo; 8.3 evaluar la eficacia de la seguridad del software; 8.4 impacto de seguridad del software adquirido; 8.5 guías y estándares de codificación segura.",
     "cissp-cap-d1": "Los escenarios del dominio 1 prueban si piensas como un asesor de riesgos, no como un técnico. El examen recompensa la respuesta que sigue el proceso de riesgo: evaluar, elegir un tratamiento, documentar y hacer que el propietario correcto acepte lo que queda.",
     "cissp-cap-d2": "Los escenarios del dominio 2 giran en torno a una verdad: los datos sobreviven a todos los demás activos de la historia. El examen prueba si proteges los datos durante todo su ciclo de vida, incluidos los momentos incómodos de la salida, las pruebas y el litigio.",
     "cissp-cap-d3": "Los escenarios del dominio 3 prueban los principios de arquitectura bajo presión: qué hace el sistema cuando falla, cómo se superponen los controles y dónde viven las claves. Al examen le encantan los diseños que parecen razonables hasta que se viola un principio.",
@@ -35787,11 +35791,11 @@ export const deckTitlesI18n = {
   "fr": {
     "cissp-d7b": {
       "title": "Domaine 7 : Opérations de sécurité en profondeur (13 %)",
-      "summary": "Enquêtes et criminalistique, journalisation et surveillance, configuration et opérations privilégiées, gestion des incidents, correctifs et changements, reprise et reprise après sinistre, sécurité physique et sécurité du personnel."
+      "summary": "Enquêtes et criminalistique numérique, journalisation et surveillance, configuration et opérations privilégiées, gestion des incidents, correctifs et changements, reprise et reprise après sinistre, sécurité physique et sécurité des personnes."
     },
     "cissp-d8b": {
-      "title": "Domaine 8 : Développement logiciel en profondeur (10 %)",
-      "summary": "Cycle de développement sécurisé et DevSecOps, dépôts de code et chaîne d'approvisionnement, codage sécurisé et API, bases de données, code malveillant et sécurité de l'IA/ML."
+      "title": "Domaine 8 : Sécurité du développement logiciel en profondeur (10 %)",
+      "summary": "SDLC sécurisé et DevSecOps, dépôts de code et chaîne d'approvisionnement, codage sécurisé et API, bases de données, code malveillant et sécurité de l'IA et de l'apprentissage automatique."
     },
     "py-flow": {
       "title": "Contrôle de flux et fonctions",
@@ -36701,11 +36705,11 @@ export const deckTitlesI18n = {
   "es": {
     "cissp-d7b": {
       "title": "Dominio 7: Operaciones de seguridad en profundidad (13 %)",
-      "summary": "Investigaciones y forense, registro y monitoreo, configuración y operaciones privilegiadas, gestión de incidentes, parches y cambios, recuperación y recuperación ante desastres, seguridad física y seguridad del personal."
+      "summary": "Investigaciones y forense, registro y monitoreo, configuración y operaciones privilegiadas, gestión de incidentes, parcheo y cambio, recuperación y recuperación ante desastres, seguridad física y seguridad del personal."
     },
     "cissp-d8b": {
       "title": "Dominio 8: Desarrollo de software en profundidad (10 %)",
-      "summary": "Ciclo de desarrollo seguro y DevSecOps, repositorios de código y cadena de suministro, codificación segura y API, bases de datos, código malicioso y seguridad de IA/ML."
+      "summary": "SDLC seguro y DevSecOps, repositorios de código y cadena de suministro, codificación segura y API, bases de datos, código malicioso y seguridad de IA/ML."
     },
     "py-flow": {
       "title": "Control de flujo y funciones",

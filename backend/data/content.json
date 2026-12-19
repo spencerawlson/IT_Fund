@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-19T21:50:36.474Z",
+  "generatedAt": "2026-12-19T22:15:11.729Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -105855,6 +105855,221 @@
           }
         ]
       },
+      "cissp-d7b": {
+        "overview": [
+          "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 7.1 enquêtes ; 7.2 journalisation et surveillance ; 7.3 gestion des configurations ; 7.4 opérations fondamentales ; 7.5 protection des ressources ; 7.6 gestion des incidents ; 7.7 mesures de détection et de prévention ; 7.8 gestion des correctifs et des vulnérabilités ; 7.9 gestion des changements ; 7.10 stratégies de reprise ; 7.11 processus de reprise après sinistre ; 7.12 tests du plan de reprise après sinistre ; 7.13 continuité d'activité ; 7.14 sécurité physique ; 7.15 sécurité des personnes.",
+          "Cette leçon en profondeur suppose le socle du domaine 7 acquis et pose la question managériale derrière chaque appel téléphonique de 3 heures du matin : quand quelque chose casse, est attaqué ou brûle, quelles preuves, quel processus et quel chemin de reprise existent déjà — décidés au calme, avant d'en avoir besoin ? Les opérations sont l'endroit où la politique devient soit une capacité répétée, soit se révèle n'être que du papier. Lisez pour les choix que vous devez défendre : comment les enquêtes préservent les options, comment la surveillance voit les abus qui semblent autorisés, comment les changements et les correctifs restent maîtrisés sous pression, et comment la reprise se prouve au lieu de se promettre."
+        ],
+        "learn": [
+          {
+            "heading": "Objectifs 7.1–7.2 — Enquêtes, journalisation et surveillance : voir clairement, le prouver ensuite",
+            "body": [
+              "Les enquêtes sont de quatre types — administratives, pénales, civiles et réglementaires — et le type décide de la charge de la preuve, du pouvoir de perquisition et de qui doit être impliqué avant que quiconque ne touche un clavier. Les affaires pénales exigent une preuve au-delà du doute raisonnable, les affaires civiles une prépondérance des preuves, et une enquête interne qui piétine les preuves peut détruire des poursuites que l'entreprise souhaitera ensuite. Le service juridique est donc impliqué tôt, les preuves sont collectées par ordre de volatilité (registres et cache, mémoire, état du réseau et processus en cours, disque, puis journaux et archives distants), les images forensiques sont hachées à l'acquisition et à la vérification, et chaque transfert est consigné dans une chaîne de possession. Les artefacts diffèrent selon la source — ordinateur, réseau et appareil mobile laissent chacun des traces différentes — et le rapport documente ce qui a été trouvé, comment, et ce que cela ne prouve pas. La provocation (entrapment) incite à commettre un crime et est illégale ; l'appât (enticement) attire quelqu'un déjà décidé et est légal, et c'est pourquoi un pot de miel (honeypot) correctement utilisé est une mesure de sécurité et un employé provoqué une responsabilité.",
+              "La journalisation et la surveillance sont les sens qui rendent les enquêtes et la détection possibles. Un SIEM corrèle des événements apparentés de différentes sources en une seule alerte significative ; la détection et la prévention d'intrusion surveillent le trafic et les hôtes ; la surveillance continue suppose que l'environnement change chaque jour ; la surveillance des flux sortants observe les données qui partent, via le DLP, les journaux de proxy et NetFlow ; les flux de renseignement sur les menaces et la chasse aux menaces cherchent ce que les signatures n'ont pas encore nommé ; et l'analyse du comportement des utilisateurs et des entités (user and entity behaviour analytics, UEBA) établit une référence du comportement normal, de sorte que des identifiants valides se comportant anormalement déclenchent quand même une alerte. La gestion des journaux est le fondement peu glamour : centralisée hors des hôtes, à accès restreint, inviolable, aux horloges synchronisées, conservée plus longtemps que votre délai de détection réaliste, et ne contenant jamais de mots de passe ni de secrets — parce qu'un magasin de journaux plein d'identifiants est lui-même la violation. Des journaux locaux écrasés en sept jours, sur des machines qu'un attaquant contrôle, ne sont pas des preuves ; ce sont un compte à rebours."
+            ]
+          },
+          {
+            "heading": "Objectifs 7.3–7.5 — Configuration, opérations fondamentales, protection des ressources : le quotidien maîtrisé",
+            "body": [
+              "La gestion des configurations maintient le parc dans un état connu : provisionnement à partir de configurations de référence approuvées, automatisation pour que les constructions se répètent à l'identique, et détection de la dérive qui répond à quel réglage a changé, quand, et sous quel enregistrement de changement. Les concepts d'opérations fondamentales gouvernent les personnes qui l'exploitent. Le moindre privilège et le besoin d'en connaître limitent ce que chaque compte peut atteindre ; la séparation des tâches garantit que personne ne demande, n'approuve et n'exécute seul une action sensible ; la gestion des comptes privilégiés met les accès administratifs en coffre, les fait tourner et les enregistre au lieu de les partager ; la rotation des postes et les congés obligatoires brisent la dissimulation dont la fraude a besoin ; et les accords de niveau de service (SLA) énoncent, de façon mesurable, ce que les opérations doivent à l'entreprise. Le piège managérial est de traiter tout cela comme de la bureaucratie : chaque élément existe parce qu'un échec précis et répété — l'administrateur solitaire, le mot de passe root partagé, l'employé qui ne prend jamais de congé — a continué à coûter de l'argent aux organisations.",
+              "La protection des ressources applique la même discipline aux supports et aux actifs physiques. La gestion des supports inventorie les bandes, les disques et les supports amovibles, les marque selon leur classification, contrôle qui peut les manipuler, les chiffre en transit et au stockage, et les détruit ou les assainit de façon vérifiable en fin de vie. Les techniques de protection des supports sont en couches : transport verrouillé, environnements de stockage contrôlés, procédures de manipulation auxquelles le personnel est réellement formé, et registres de possession qui survivent à un audit. Le schéma de l'examen est constant — une mesure qui dépend de ce que tout le monde s'en souvienne, à chaque fois, sans inventaire ni vérification, n'est pas une mesure. Si les bandes de sauvegarde voyagent dans une fourgonnette non verrouillée, le chiffrement du serveur d'où elles viennent n'est que décoration."
+            ]
+          },
+          {
+            "heading": "Objectifs 7.6–7.7 — Gestion des incidents et mesures défensives : le mauvais jour, répété",
+            "body": [
+              "La gestion des incidents enchaîne détection, réponse, atténuation, signalement, reprise, correction et leçons apprises — dans cet ordre, et l'ordre est la leçon. La réponse commence par le confinement : arrêtez la propagation avant de restaurer quoi que ce soit, parce qu'une reprise dans un réseau non confiné réinfecte la reprise. L'atténuation réduit l'impact pendant que la cause est traitée ; le signalement satisfait aux obligations légales, réglementaires et contractuelles de notification selon leurs délais, pas ceux de l'équipe ; la reprise rétablit le service ; la correction élimine la cause racine ; et les leçons apprises modifient les mesures, la formation ou l'architecture pour que le même incident ne puisse pas se reproduire de la même façon. Fermer le ticket au rétablissement, la cause toujours en production, est l'échec que l'examen pénalise. Les rôles, le pouvoir de déclaration et les voies de communication sont nommés à l'avance, parce qu'un incident est le pire moment possible pour négocier qui commande.",
+              "Les mesures de détection et de prévention sont les défenses permanentes que ces incidents mettent à l'épreuve. Les pare-feu — réseau, nouvelle génération et applicatifs web — font respecter ce qui peut passer et inspectent ce qu'ils peuvent réellement voir ; un IDS détecte, un IPS prévient, et tous deux sont aveugles là où le trafic est chiffré au-delà de leur emplacement. Les listes d'autorisation ne permettent que les applications ou destinations approuvées, les listes de blocage bloquent le mal connu, et le choix entre les deux énonce quelle erreur vous préférez. Le bac à sable fait détoner le contenu non fiable loin de la production, les pots de miel et les réseaux de pots de miel transforment les adresses inutilisées en signal pur, l'anti-logiciels malveillants est une couche plutôt que la stratégie, les services de sécurité tiers étendent la couverture sans transférer la responsabilité ultime, et les outils d'apprentissage automatique trouvent des motifs à grande échelle tout en exigeant encore réglage, propriété et un humain qui répond de leurs alertes. Chaque mesure a besoin d'un propriétaire et d'un indicateur, sinon elle se dégrade en décoration qui rapporte du vert."
+            ]
+          },
+          {
+            "heading": "Objectifs 7.8–7.9 — Correctifs et changements : un mouvement maîtrisé sous pression",
+            "body": [
+              "La gestion des correctifs et des vulnérabilités commence par savoir ce que vous exploitez : un inventaire des actifs et des logiciels, l'analyse des vulnérabilités et leur admission, puis une priorisation selon l'exploitabilité et l'exposition plutôt que le seul score de gravité — une faille exposée à Internet avec un exploit public passe avant un score plus élevé derrière trois couches. Les correctifs sont évalués, testés de façon proportionnée, approuvés, déployés pendant des fenêtres de maintenance et vérifiés ensuite, avec des indicateurs qui suivent le temps d'exposition par gravité. Les cas difficiles définissent le programme : un correctif critique qui casse une application héritée n'est pas sauté en silence, il reçoit une solution de contournement, des mesures compensatoires, un propriétaire nommé et une date d'expiration, formellement acceptés par quelqu'un ayant le pouvoir de les accepter. Les correctifs d'urgence suivent tout de même un processus accéléré. Un analyseur dont personne ne possède les constats, comme une file de correctifs que personne ne priorise, produit des rapports plutôt qu'une réduction du risque.",
+              "La gestion des changements est la même discipline appliquée à toute modification, pas seulement aux correctifs : demande, évaluation de l'impact et du risque, tests, approbation par quelqu'un d'autre que le demandeur, plan de retour arrière, mise en œuvre planifiée, vérification et mise à jour de la documentation et des configurations de référence. Les changements standard sont préapprouvés parce qu'ils sont routiniers et à faible risque ; les changements normaux suivent le chemin complet ; les changements d'urgence sont accélérés, jamais sautés, la documentation étant complétée ensuite. Le but n'est pas la paperasse — c'est que la plupart des pannes sont auto-infligées, et qu'un processus de changement maîtrisé est la façon dont une organisation prouve qu'un changement était voulu, testé et réversible. Quand l'examen propose un ingénieur qui déploie seul à 2 heures du matin sans le dire à personne, ou qui attend une semaine pendant qu'une panne continue, la réponse défendable est le chemin d'urgence qui existe précisément pour cette nuit-là."
+            ]
+          },
+          {
+            "heading": "Objectifs 7.10–7.15 — Reprise, continuité, sécurité physique, personnes : survivre à la pire semaine",
+            "body": [
+              "Les stratégies de reprise se choisissent au regard des tolérances de temps et de perte de données fixées par l'entreprise, pas par les préférences de l'informatique. Le stockage des sauvegardes couvre des copies cloud, sur site et hors site, avec des copies immuables ou hors ligne que les rançongiciels ne peuvent pas atteindre et des tests de restauration qui prouvent que les copies fonctionnent ; les sauvegardes incrémentales se restaurent lentement, les différentielles plus vite, et les deux ne valent rien sans test. Les sites de reprise échangent coût contre vitesse : les sites froids sont de l'espace, les sites tièdes contiennent le matériel en attente des données, les sites chauds tournent en miroir et prêts, les accords réciproques empruntent la capacité d'un partenaire, et les sites de traitement multiples, avec haute disponibilité, qualité de service et tolérance aux pannes, maintiennent le service malgré les défaillances de composants. Les processus de reprise après sinistre gouvernent ensuite l'événement lui-même — réponse, sécurité des personnes, communications, évaluation, restauration, formation et sensibilisation — et les tests du plan de reprise montent de la relecture et de la revue sur table, en passant par la simulation et le test en parallèle, jusqu'à la rare et risquée interruption complète. La planification et les exercices de continuité d'activité élargissent la lentille au-delà de l'informatique : locaux alternatifs, travail à distance, défaillance des fournisseurs et disponibilité du personnel, parce que des systèmes restaurés que personne ne peut atteindre ne reprennent rien.",
+              "La sécurité physique et la sécurité des personnes ferment le domaine là où il a commencé : avec les personnes. Les mesures périmétriques — clôtures, éclairage, barrières, gardes, sas d'accès — et les mesures internes — serrures, sas anti-talonnage (mantraps), caméras, alarmes, gestion des visiteurs — se superposent pour que le talonnage, les portes calées ouvertes et les visiteurs non escortés soient empêchés, pas simplement enregistrés. La sécurité des personnes couvre la sécurité des déplacements, la formation de sensibilisation, la gestion des urgences et les procédures de contrainte, et sa règle prime sur tout autre objectif de ce domaine : en cas d'urgence, évacuez d'abord les personnes, les portes des voies d'évacuation se déverrouillent en cas de défaillance (fail safe), et les systèmes, les données et les preuves viennent ensuite. Le manager qui enferme le personnel avec un intrus pour protéger une salle de serveurs a échoué à l'examen et au travail. Les opérations, de bout en bout, sont la discipline de décider ces choses à l'avance, de les répéter et de pouvoir prouver qu'elles fonctionnent."
+            ]
+          },
+          {
+            "heading": "Essentiel de l'examen — récapitulatif à haut rendement",
+            "body": [
+              "Enquêtes : quatre types, charge de la preuve différente, service juridique tôt, ordre de volatilité, images hachées, chaîne de possession, appât légal et provocation non. Surveillance : corrélation SIEM, journaux centraux protégés conservés au-delà du délai de détection, surveillance des flux sortants, UEBA pour les abus d'apparence autorisée, chasse aux menaces pour ce qui n'a pas de nom. Maîtrise quotidienne : configurations de référence avec détection de la dérive, moindre privilège, séparation des tâches, accès privilégiés gérés, rotation des postes, supports chiffrés et suivis en transit. Incidents : détecter, répondre et confiner, atténuer, signaler, reprendre, corriger, leçons apprises — jamais restaurer dans un réseau non confiné, jamais fermer au rétablissement. Défenses : WAF pour les attaques applicatives, l'IDS détecte et l'IPS prévient, pots de miel comme signal pur, bac à sable, listes d'autorisation contre listes de blocage, les outils d'IA ont encore besoin de propriétaires. Correctifs et changements : prioriser selon l'exploitabilité et l'exposition, mesures compensatoires avec propriétaires et expirations, changement d'urgence accéléré et documenté, jamais sauté. Reprise : sauvegardes immuables ou hors ligne avec restaurations testées, sites froids, tièdes et chauds selon l'indisponibilité tolérée, tests du plan de reprise de la relecture à l'interruption complète, la continuité d'activité couvre les personnes et les locaux, les couches physiques empêchent le talonnage, et les personnes passent toujours en premier.",
+              "Scénario de labo écrit : une entreprise conserve sept jours de journaux locaux, partage un seul compte administrateur, envoie les bandes de sauvegarde dans une fourgonnette non verrouillée, restaure les victimes d'un rançongiciel avant de confiner la propagation, saute en silence un correctif critique parce qu'il casse une application héritée, déploie des correctifs d'urgence sans enregistrement de changement, n'a jamais testé une restauration et laisse le personnel talonner pour entrer dans le centre de données. Classez les corrections par rayon d'impact, nommez l'objectif derrière chacune et énoncez quelle preuve montrerait que chaque mesure fonctionne réellement."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Quel objectif, et qu'est-ce qui prouve que la mesure fonctionne ?",
+            "code": "Constat                          Objectif  Preuve de fonctionnement\n-------------------------------  --------  ------------------------------\nJournaux disparus avant détection 7.2      Conservation centrale au-delà du délai\nCompte administrateur partagé    7.4       Usage privilégié en coffre, enregistré\nBandes dans une fourgonnette ouverte 7.5   Supports chiffrés, registres de possession\nRestauration avant confinement   7.6       Chronologie d'incident, confiné d'abord\nCorrectif critique sauté en silence 7.8    Propriétaire, mesure compensatoire, expiration\nCorrectif d'urgence sans enregistrement 7.9 Approbation accélérée, documenté après\nSauvegardes jamais testées en restauration 7.10 Résultats de tests de restauration chronométrés\nTalonnage vers le centre de données 7.14   Portes verrouillées entre elles, journaux d'entrée",
+            "explanation": "Chaque constat opérationnel se rattache à un objectif nommé. Corrigez le processus derrière et exigez une preuve de fonctionnement, pas un nettoyage ponctuel."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Objectifs",
+            "7.1 enquêtes à 7.15 sécurité des personnes (15 objectifs)"
+          ],
+          [
+            "Ordre de volatilité",
+            "Registres, mémoire, état du réseau, disque, journaux distants"
+          ],
+          [
+            "Chaîne de possession",
+            "Qui a détenu la preuve, quand, hachée à chaque étape"
+          ],
+          [
+            "Règle des journaux",
+            "Centraux, protégés, conservés au-delà du délai de détection"
+          ],
+          [
+            "UEBA et flux sortants",
+            "Attrape les abus d'apparence autorisée et les données qui partent"
+          ],
+          [
+            "Séparation des tâches",
+            "Personne ne demande, n'approuve et n'exécute seul"
+          ],
+          [
+            "Ordre d'incident",
+            "Détecter, confiner, atténuer, signaler, reprendre, corriger, apprendre"
+          ],
+          [
+            "Pot de miel",
+            "Aucun utilisateur légitime : tout contact est un signal ; appât"
+          ],
+          [
+            "Exception de correctif",
+            "Mesures compensatoires, propriétaire, expiration — jamais en silence"
+          ],
+          [
+            "Changement d'urgence",
+            "Accéléré et documenté, jamais sauté"
+          ],
+          [
+            "Règle des sauvegardes",
+            "Copies immuables ou hors ligne, restaurations testées, hors site"
+          ],
+          [
+            "Les personnes d'abord",
+            "Évacuer d'abord ; les portes de secours se déverrouillent (fail safe)"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-61 Rev. 3, recommandations sur la réponse aux incidents",
+            "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+          },
+          {
+            "title": "NIST SP 800-34 Rev. 1, guide de planification de contingence",
+            "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/final"
+          },
+          {
+            "title": "MITRE ATT&CK",
+            "url": "https://attack.mitre.org/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 7.1 enquêtes ; 7.2 journalisation et surveillance ; 7.3 gestion des configurations ; 7.4 opérations fondamentales ; 7.5 protection des ressources ; 7.6 gestion des incidents ; 7.7 mesures de détection et de prévention ; 7.8 gestion des correctifs et des vulnérabilités ; 7.9 gestion des changements ; 7.10 stratégies de reprise ; 7.11 processus de reprise après sinistre ; 7.12 tests du plan de reprise après sinistre ; 7.13 continuité d'activité ; 7.14 sécurité physique ; 7.15 sécurité des personnes.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Objectifs 7.1–7.2 — Enquêtes, journalisation et surveillance : voir clairement, le prouver ensuite",
+            "caption": "Les enquêtes sont de quatre types — administratives, pénales, civiles et réglementaires — et le type décide de la charge de la preuve, du pouvoir de perquisition et de qui doit être impliqué avant que quiconque ne touche un clavier. Les affaires pénales exigent une preuve au-delà du doute raisonnable, les affaires civiles une prépondérance des preuves, et une enquête interne qui piétine les preuves peut détruire des poursuites que l'entreprise souhaitera ensuite. Le service juridique est donc impliqué tôt, les preuves sont collectées par ordre de volatilité (registres et cache, mémoire, état du réseau et processus en cours, disque, puis journaux et archives distants), les images forensiques sont hachées à l'acquisition et à la vérification, et chaque transfert est consigné dans une chaîne de possession. Les artefacts diffèrent selon la source — ordinateur, réseau et appareil mobile laissent chacun des traces différentes — et le rapport documente ce qui a été trouvé, comment, et ce que cela ne prouve pas. La provocation (entrapment) incite à commettre un crime et est illégale ; l'appât (enticement) attire quelqu'un déjà décidé et est légal, et c'est pourquoi un pot de miel (honeypot) correctement utilisé est une mesure de sécurité et un employé provoqué une responsabilité.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Objectifs",
+                "Ordre de volatilité",
+                "Chaîne de possession"
+              ],
+              "items": [
+                {
+                  "term": "Objectifs",
+                  "def": "7.1 enquêtes à 7.15 sécurité des personnes (15 objectifs)"
+                },
+                {
+                  "term": "Ordre de volatilité",
+                  "def": "Registres, mémoire, état du réseau, disque, journaux distants"
+                },
+                {
+                  "term": "Chaîne de possession",
+                  "def": "Qui a détenu la preuve, quand, hachée à chaque étape"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Objectifs 7.3–7.5 — Configuration, opérations fondamentales, protection des ressources : le quotidien maîtrisé",
+            "caption": "La gestion des configurations maintient le parc dans un état connu : provisionnement à partir de configurations de référence approuvées, automatisation pour que les constructions se répètent à l'identique, et détection de la dérive qui répond à quel réglage a changé, quand, et sous quel enregistrement de changement. Les concepts d'opérations fondamentales gouvernent les personnes qui l'exploitent. Le moindre privilège et le besoin d'en connaître limitent ce que chaque compte peut atteindre ; la séparation des tâches garantit que personne ne demande, n'approuve et n'exécute seul une action sensible ; la gestion des comptes privilégiés met les accès administratifs en coffre, les fait tourner et les enregistre au lieu de les partager ; la rotation des postes et les congés obligatoires brisent la dissimulation dont la fraude a besoin ; et les accords de niveau de service (SLA) énoncent, de façon mesurable, ce que les opérations doivent à l'entreprise. Le piège managérial est de traiter tout cela comme de la bureaucratie : chaque élément existe parce qu'un échec précis et répété — l'administrateur solitaire, le mot de passe root partagé, l'employé qui ne prend jamais de congé — a continué à coûter de l'argent aux organisations.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Séparation des tâches",
+                "Les personnes d'abord"
+              ],
+              "items": [
+                {
+                  "term": "Séparation des tâches",
+                  "def": "Personne ne demande, n'approuve et n'exécute seul"
+                },
+                {
+                  "term": "Les personnes d'abord",
+                  "def": "Évacuer d'abord ; les portes de secours se déverrouillent (fail safe)"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Objectifs 7.6–7.7 — Gestion des incidents et mesures défensives : le mauvais jour, répété",
+            "caption": "La gestion des incidents enchaîne détection, réponse, atténuation, signalement, reprise, correction et leçons apprises — dans cet ordre, et l'ordre est la leçon. La réponse commence par le confinement : arrêtez la propagation avant de restaurer quoi que ce soit, parce qu'une reprise dans un réseau non confiné réinfecte la reprise. L'atténuation réduit l'impact pendant que la cause est traitée ; le signalement satisfait aux obligations légales, réglementaires et contractuelles de notification selon leurs délais, pas ceux de l'équipe ; la reprise rétablit le service ; la correction élimine la cause racine ; et les leçons apprises modifient les mesures, la formation ou l'architecture pour que le même incident ne puisse pas se reproduire de la même façon. Fermer le ticket au rétablissement, la cause toujours en production, est l'échec que l'examen pénalise. Les rôles, le pouvoir de déclaration et les voies de communication sont nommés à l'avance, parce qu'un incident est le pire moment possible pour négocier qui commande.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Ordre d'incident"
+              ],
+              "items": [
+                {
+                  "term": "Ordre d'incident",
+                  "def": "Détecter, confiner, atténuer, signaler, reprendre, corriger, apprendre"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Objectifs 7.8–7.9 — Correctifs et changements : un mouvement maîtrisé sous pression",
+            "caption": "La gestion des correctifs et des vulnérabilités commence par savoir ce que vous exploitez : un inventaire des actifs et des logiciels, l'analyse des vulnérabilités et leur admission, puis une priorisation selon l'exploitabilité et l'exposition plutôt que le seul score de gravité — une faille exposée à Internet avec un exploit public passe avant un score plus élevé derrière trois couches. Les correctifs sont évalués, testés de façon proportionnée, approuvés, déployés pendant des fenêtres de maintenance et vérifiés ensuite, avec des indicateurs qui suivent le temps d'exposition par gravité. Les cas difficiles définissent le programme : un correctif critique qui casse une application héritée n'est pas sauté en silence, il reçoit une solution de contournement, des mesures compensatoires, un propriétaire nommé et une date d'expiration, formellement acceptés par quelqu'un ayant le pouvoir de les accepter. Les correctifs d'urgence suivent tout de même un processus accéléré. Un analyseur dont personne ne possède les constats, comme une file de correctifs que personne ne priorise, produit des rapports plutôt qu'une réduction du risque.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Exception de correctif",
+                "Changement d'urgence"
+              ],
+              "items": [
+                {
+                  "term": "Exception de correctif",
+                  "def": "Mesures compensatoires, propriétaire, expiration — jamais en silence"
+                },
+                {
+                  "term": "Changement d'urgence",
+                  "def": "Accéléré et documenté, jamais sauté"
+                }
+              ]
+            }
+          }
+        ]
+      },
       "cissp-d8": {
         "overview": [
           "Le domaine 8 (10 %) est la sécurité du développement logiciel. La plupart des vulnérabilités sont écrites, pas installées ; l'endroit le moins coûteux pour les corriger est donc dans les exigences et la conception, bien avant que le code n'atteigne la production.",
@@ -106087,6 +106302,211 @@
                 {
                   "term": "Logiciels acquis",
                   "def": "Exigences, pratiques du fournisseur, SOC 2"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d8b": {
+        "overview": [
+          "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 8.1 sécurité dans le cycle de développement logiciel ; 8.2 mesures de sécurité dans les écosystèmes de développement ; 8.3 évaluation de l'efficacité de la sécurité logicielle ; 8.4 impact de sécurité des logiciels acquis ; 8.5 lignes directrices et normes de codage sécurisé.",
+          "Cette leçon en profondeur suppose le socle du domaine 8 acquis et pose la question managériale derrière chaque publication : à quel moment de la vie de ce système la sécurité a-t-elle été décidée, et quelle preuve subsiste que la décision a tenu ? La plupart des défauts applicatifs ne sont pas installés par des attaquants ; ils sont écrits, relus, fusionnés et livrés par nous. Lisez pour les choix que vous devez défendre : les portes du cycle de vie, les mesures sur les dépôts et les pipelines, des tests qui prouvent quelque chose, l'évaluation des fournisseurs et des normes de codage qui survivent à la pression des échéances."
+        ],
+        "learn": [
+          {
+            "heading": "Objectif 8.1 — Le cycle de vie : la sécurité décidée tôt, ou payée tard",
+            "body": [
+              "Chaque méthodologie de développement a un endroit où la sécurité entre ou est plaquée après coup. Le modèle en cascade (waterfall) prend les exigences de sécurité et la modélisation des menaces dans les phases d'exigences et de conception, avec des portes qui doivent passer avant la construction. L'agile prend les mêmes décisions en plus petits morceaux : critères d'acceptation de sécurité dans les récits (stories), cas d'abus à côté des cas d'usage, et une définition du terminé (definition of done) qui inclut revue, analyse et tests, de sorte qu'aucun sprint n'est « terminé » avec la sécurité reportée à une phase de durcissement qui ne sera jamais planifiée. Les modèles en spirale et itératifs revisitent le risque à chaque cycle, ce qui convient aux systèmes à haut risque. La méthodologie n'est jamais l'excuse : quel que soit le modèle choisi par l'entreprise, le travail du responsable de la sécurité est de nommer les points de décision, de les doter d'une équipe de produit intégrée qui inclut la sécurité, et de refuser le schéma où la première revue de sécurité a lieu la semaine avant la publication, quand seules les corrections cosmétiques sont encore abordables.",
+              "Les modèles de maturité transforment cet argument en programme. OWASP SAMM donne une feuille de route ouverte et prescriptive couvrant gouvernance, conception, mise en œuvre, vérification et opérations ; BSIMM décrit ce que les entreprises réelles font réellement, donc il sert de référence comparative plutôt que de prescription ; CMMI évalue la maturité des processus, de l'ad hoc à l'optimisation, et ne dit rien par lui-même sur le code sécurisé. L'exploitation et la maintenance font partie du cycle de vie, pas une pensée après coup : cadence des correctifs, composants en fin de vie, gestion des changements avec analyse d'impact et retour arrière, et mise hors service sécurisée qui détruit les données et révoque les identifiants. Les environnements de test obéissent à la même discipline — les données de production sont masquées ou synthétisées avant d'atteindre les développeurs, parce qu'une copie de test avec de vrais dossiers clients est une violation de production en attente d'un mot de passe plus faible."
+            ]
+          },
+          {
+            "heading": "Objectif 8.2 — L'écosystème : dépôts, pipelines et chaîne d'approvisionnement",
+            "body": [
+              "Le logiciel moderne est assemblé, pas écrit : bibliothèques, cadres applicatifs, conteneurs, outils de construction et assistants par IA contribuent tous du code dont l'organisation répondra. Les mesures gardent donc l'écosystème. Les dépôts de code reçoivent protection des branches, revue indépendante obligatoire, commits signés quand le risque le justifie, analyse des secrets qui bloque les poussées (push), et jetons au moindre privilège qui expirent. Le pipeline CI/CD est une infrastructure de production dotée d'un pouvoir de production, il déploie donc avec sa propre identité auditée — jamais des identifiants de développeur partagés depuis des portables — et chaque étape fait échouer la construction comme un test qui échoue : analyse des secrets au commit, SAST et analyse de composition logicielle (SCA) à la construction, analyse des images et de l'infrastructure en tant que code à l'empaquetage, DAST contre l'application en cours d'exécution en préproduction (staging), et un artefact signé avec provenance à la publication. Un SBOM enregistre ce qu'il y a dedans, de sorte que la prochaine faille critique de bibliothèque devient une requête, pas un projet d'archéologie.",
+              "DevSecOps, c'est ce pipeline plus la rétroaction : la surveillance à l'exécution, l'admission des vulnérabilités et les leçons des incidents refluent vers les exigences et les priorités du carnet de produit (backlog). Les pièges managériaux sont constants. Un analyseur dont personne ne possède les constats est de la décoration ; donnez à chaque constat un propriétaire et une échéance selon la gravité. Épingler les dépendances pour toujours afin d'éviter les ruptures échange une vulnérabilité connue contre de la commodité. Laisser le serveur de construction approuver sa propre production, ou les développeurs approuver leurs propres changements, retire l'indépendance qui fait de la revue une preuve. Et le code généré par les assistants par IA est une entrée non fiable aux bonnes manières : il peut porter des motifs non sûrs, des fragments problématiques sur le plan des licences et des dépendances hallucinées, il passe donc la même revue, la même analyse et les mêmes tests que le code d'une nouvelle recrue — parce que la responsabilité en incombe à celui qui fusionne, pas au modèle."
+            ]
+          },
+          {
+            "heading": "Objectif 8.3 — Efficacité : des tests qui prouvent, des indicateurs qui disent vrai",
+            "body": [
+              "L'évaluation répond à une question : le logiciel est-il réellement sûr, et comment le saurions-nous ? Chaque technique prouve une tranche différente. Le SAST lit le source et trouve tôt les motifs dangereux, mais ne peut pas prouver la logique d'autorisation à l'exécution. Le DAST sonde l'application en cours d'exécution de l'extérieur. L'IAST l'instrumente de l'intérieur pendant les tests. Le fuzzing nourrit les analyseurs syntaxiques et les interfaces d'entrées mal formées pour trouver plantages et défauts de mémoire. La revue de code — humaine, indépendante, jamais auto-approuvée — attrape les erreurs de conception et de logique que les outils ne voient pas. Le test d'intrusion prouve l'exploitabilité en contexte. Une analyse propre est une affirmation sur ce qu'un outil a cherché, jamais un certificat que l'application est sûre ; l'examen adore le manager qui sait quelle preuve correspond à quelle affirmation.",
+              "L'audit, la journalisation et les indicateurs ferment la boucle. Les applications journalisent les événements de sécurité — authentification, échecs d'autorisation, actions administratives — vers un magasin central, à accès restreint et inviolable, et ne journalisent jamais mots de passe, jetons ni données de paiement complètes, parce que le magasin de journaux devient alors la violation. L'analyse des risques des constats pèse exploitabilité, exposition et impact d'affaires, et l'atténuation est suivie jusqu'au retest, pas jusqu'à la fermeture du ticket. Les indicateurs doivent résister aux manipulations : la vitesse de fermeture seule récompense les corrections superficielles, suivez donc les défauts échappés, les taux de réouverture, le temps moyen de correction par gravité et la part des publications qui passent les portes sans exception. Un processus d'exception existe — propriétaire, expiration, mesures compensatoires, acceptation formelle — parce qu'une porte sans contournement légitime sera contournée illégitimement à la première échéance."
+            ]
+          },
+          {
+            "heading": "Objectif 8.4 — Logiciels acquis : vous héritez du cycle de vie du fournisseur",
+            "body": [
+              "Les logiciels achetés, ouverts et gérés arrivent tous avec les pratiques de développement de quelqu'un d'autre à l'intérieur. L'évaluation commence avant la sélection : exigences de sécurité dans le contrat, preuves du cycle de développement sécurisé du fournisseur, engagements de divulgation des vulnérabilités et d'application des correctifs, droit d'audit ou rapports SOC 2 à jour pour les services, conditions de traitement des données et de sous-traitants, et clauses de sortie qui rendent les données sous une forme utilisable. Le séquestre de code (code escrow) protège la continuité si un fournisseur fait faillite ; il ne fait rien pour la sécurité du code tant que le fournisseur prospère. Un logiciel commercial sur étagère n'est pas sûr parce qu'il est commercial, et l'assurance verbale d'une équipe de vente n'est pas une preuve — le manager demande ce qui serait montré à un auditeur et intègre le prix de la réponse dans la décision.",
+              "Le logiciel libre exige la même discipline avec d'autres signaux : obligations de licence, nombre et activité des mainteneurs, cadence de publication, vulnérabilités connues et rapidité de leur correction, et si le projet est une dépendance porteuse maintenue par un seul bénévole fatigué. L'analyse de composition logicielle et le SBOM gardent cet inventaire à jour après l'adoption, parce que l'évaluation à l'achat se dégrade le jour où un mainteneur s'en va. Les services gérés et le SaaS déplacent les opérations, pas la responsabilité ultime : l'organisation possède toujours la classification, la configuration des accès, les identifiants d'intégration et la décision des données qui peuvent partir. Quand un fournisseur ne peut pas satisfaire l'exigence, les options honnêtes sont des mesures compensatoires avec acceptation formelle du risque, un autre fournisseur, ou ne pas adopter — abaisser l'exigence en silence est la façon dont les incidents de chaîne d'approvisionnement commencent."
+            ]
+          },
+          {
+            "heading": "Objectif 8.5 — Codage sécurisé : normes, API, bases de données, code malveillant, IA",
+            "body": [
+              "Les lignes directrices de codage sécurisé existent pour que les classes de défauts connues soient empêchées par construction, pas redécouvertes par les testeurs. Validez les entrées côté serveur contre une liste d'autorisation, encodez les sorties pour leur contexte, utilisez des requêtes paramétrées pour chaque appel de base de données, vérifiez l'autorisation pour chaque objet et chaque fonction côté serveur — l'autorisation défaillante au niveau de l'objet dans les API est exactement l'oubli de demander « cet appelant est-il propriétaire de cet enregistrement ? » — gérez les erreurs sans fuiter de traces d'appel ni de secrets, utilisez des bibliothèques cryptographiques éprouvées plutôt que d'inventer des schémas, et gérez sessions et jetons comme des identifiants. Les API ajoutent validation de schéma, limitation du débit, authentification sur chaque point de terminaison et un versionnement qui retire les anciennes versions plus faibles. Les bases de données ajoutent leur propre couche : transactions ACID pour l'intégrité, vues et limites d'agrégation contre les attaques par inférence qui déduisent des valeurs protégées de requêtes permises, et polyinstanciation là où le même enregistrement doit exister à différents niveaux de classification sans fuiter entre eux.",
+              "Le code malveillant est la même discipline vue du côté de l'attaquant : les virus s'attachent, les vers se propagent d'eux-mêmes, les chevaux de Troie se déguisent, les rançongiciels chiffrent pour extorsion, les bombes logiques attendent un déclencheur, les rootkits se cachent et les portes dérobées contournent. La défense est en couches — moindre privilège pour que le code tourne avec peu de pouvoir, bac à sable pour le code non fiable, listes d'autorisation d'applications, anti-logiciels malveillants comme une couche plutôt que la stratégie, et artefacts signés vérifiés avant installation pour qu'un serveur de mise à jour compromis ne puisse pas trojaniser le parc. Les fonctionnalités d'IA et d'apprentissage automatique étendent encore la surface : les données d'entraînement peuvent être empoisonnées, les modèles peuvent être extraits ou inversés pour fuiter ce qu'ils ont appris, les invites (prompts) peuvent être injectées via du contenu non fiable, et une fonctionnalité d'IA sans propriétaire nommé n'a personne qui en réponde. La norme est constante dans tout cela : entrées non fiables, moindre privilège, provenance vérifiée et un propriétaire nommé qui répond du résultat."
+            ]
+          },
+          {
+            "heading": "Essentiel de l'examen — récapitulatif à haut rendement",
+            "body": [
+              "Cycle de vie : exigences de sécurité et modélisation des menaces à la conception, critères de sécurité dans la définition du terminé, SAMM prescrit, BSIMM compare aux pairs, CMMI n'évalue que les processus, données de test masquées, mise hors service qui détruit données et accès. Écosystème : protection des branches et revue indépendante, secrets bloqués à la poussée, pipeline qui déploie avec sa propre identité auditée, portes SAST, SCA et DAST qui font échouer les constructions, SBOM pour l'inventaire, code généré relu comme non fiable. Efficacité : chaque test prouve une tranche différente, les analyses propres ne certifient rien, journaux centraux et sans secrets, indicateurs qui suivent défauts échappés et réouvertures, exceptions possédées et expirantes. Logiciels acquis : clauses contractuelles et preuves avant l'achat, le séquestre est de la continuité, pas de la sécurité, santé et licence du logiciel libre vérifiées, le SaaS déplace les opérations, pas la responsabilité ultime. Codage : valider les entrées, encoder les sorties, paramétrer les requêtes, autoriser chaque objet, inférence et polyinstanciation dans les bases de données, mises à jour signées contre les constructions trojanisées, les fonctionnalités d'IA ont besoin de propriétaires, de provenance et de défenses contre l'injection.",
+              "Scénario de labo écrit : une entreprise ne revoit la sécurité qu'avant la publication, déploie depuis des portables avec des identifiants partagés, a des secrets dans l'historique du dépôt, une bibliothèque non maintenue avec une faille critique, des données de production dans l'environnement de test, une API qui rend n'importe quel enregistrement par son identifiant, des mises à jour non signées et un assistant par IA dont le code fusionne sans revue. Classez les corrections par rayon d'impact, nommez l'objectif derrière chacune et énoncez quelle preuve montrerait que chaque mesure fonctionne réellement."
+            ]
+          }
+        ],
+        "examples": [
+          {
+            "title": "Où la sécurité a-t-elle été décidée, et qu'est-ce qui prouve qu'elle a tenu ?",
+            "code": "Constat                          Décidé à          Preuve de fonctionnement\n-------------------------------  ----------------  ------------------------------\nDéfaut de conception livré à chaque publication Exigences Modèle de menaces et critères de sécurité\nSecrets dans l'historique du dépôt Commit          Poussée bloquée ; clés renouvelées\nFaille critique de bibliothèque, sans propriétaire Construction Entrée SBOM, propriétaire, échéance\nDéploiement depuis des portables, identité partagée Publication Identité du pipeline au journal d'audit\nDonnées de production en test    Environnement     Données masquées ou synthétiques vérifiées\nAPI rendant tout enregistrement par identifiant Norme de codage Vérifications de propriété côté serveur\nMise à jour non signée trojanisée Publication      Signature vérifiée avant installation\nCode d'IA fusionné sans revue    Revue             Mêmes portes que le code humain",
+            "explanation": "Chaque constat se rattache à un point de décision du cycle de vie. Corrigez le point de décision et exigez une preuve de fonctionnement, pas un nettoyage ponctuel."
+          }
+        ],
+        "cheatSheet": [
+          [
+            "Objectifs",
+            "8.1 cycle de vie, 8.2 écosystème, 8.3 efficacité, 8.4 acquis, 8.5 codage"
+          ],
+          [
+            "Shift left",
+            "Exigences et conception, pas la semaine avant la publication"
+          ],
+          [
+            "Définition du terminé",
+            "Inclut revue, analyse et tests de sécurité"
+          ],
+          [
+            "SAMM / BSIMM / CMMI",
+            "Feuille de route / référence des pairs / maturité des processus seulement"
+          ],
+          [
+            "Règle du dépôt",
+            "Protection des branches, revue indépendante, secrets bloqués"
+          ],
+          [
+            "Identité du pipeline",
+            "CI/CD déploie de façon auditée ; jamais d'identifiants de portable partagés"
+          ],
+          [
+            "SBOM",
+            "Inventaire qui transforme la prochaine CVE en requête"
+          ],
+          [
+            "Analyse propre",
+            "Prouve ce que l'outil a vérifié, jamais que l'application est sûre"
+          ],
+          [
+            "Règle des journaux",
+            "Centraux, protégés et ne contenant jamais de secrets"
+          ],
+          [
+            "Logiciels acquis",
+            "Preuves et clauses contractuelles ; le séquestre n'est pas la sécurité"
+          ],
+          [
+            "Autorisation API",
+            "Vérifier la propriété de l'objet côté serveur, à chaque requête"
+          ],
+          [
+            "Code non fiable",
+            "Généré, acquis ou mis à jour : relire, analyser, vérifier la signature"
+          ]
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-218, cadre de développement logiciel sécurisé",
+            "url": "https://csrc.nist.gov/pubs/sp/800/218/final"
+          },
+          {
+            "title": "OWASP Application Security Verification Standard",
+            "url": "https://owasp.org/www-project-application-security-verification-standard/"
+          },
+          {
+            "title": "OWASP SAMM",
+            "url": "https://owaspsamm.org/"
+          }
+        ],
+        "slides": [
+          {
+            "title": "Vue d'ensemble",
+            "caption": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 8.1 sécurité dans le cycle de développement logiciel ; 8.2 mesures de sécurité dans les écosystèmes de développement ; 8.3 évaluation de l'efficacité de la sécurité logicielle ; 8.4 impact de sécurité des logiciels acquis ; 8.5 lignes directrices et normes de codage sécurisé.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Objectif 8.1 — Le cycle de vie : la sécurité décidée tôt, ou payée tard",
+            "caption": "Chaque méthodologie de développement a un endroit où la sécurité entre ou est plaquée après coup. Le modèle en cascade (waterfall) prend les exigences de sécurité et la modélisation des menaces dans les phases d'exigences et de conception, avec des portes qui doivent passer avant la construction. L'agile prend les mêmes décisions en plus petits morceaux : critères d'acceptation de sécurité dans les récits (stories), cas d'abus à côté des cas d'usage, et une définition du terminé (definition of done) qui inclut revue, analyse et tests, de sorte qu'aucun sprint n'est « terminé » avec la sécurité reportée à une phase de durcissement qui ne sera jamais planifiée. Les modèles en spirale et itératifs revisitent le risque à chaque cycle, ce qui convient aux systèmes à haut risque. La méthodologie n'est jamais l'excuse : quel que soit le modèle choisi par l'entreprise, le travail du responsable de la sécurité est de nommer les points de décision, de les doter d'une équipe de produit intégrée qui inclut la sécurité, et de refuser le schéma où la première revue de sécurité a lieu la semaine avant la publication, quand seules les corrections cosmétiques sont encore abordables.",
+            "diagram": {
+              "template": "compare",
+              "labels": [
+                "la sécurité décidée tôt,",
+                "payée tard"
+              ]
+            }
+          },
+          {
+            "title": "Objectif 8.2 — L'écosystème : dépôts, pipelines et chaîne d'approvisionnement",
+            "caption": "Le logiciel moderne est assemblé, pas écrit : bibliothèques, cadres applicatifs, conteneurs, outils de construction et assistants par IA contribuent tous du code dont l'organisation répondra. Les mesures gardent donc l'écosystème. Les dépôts de code reçoivent protection des branches, revue indépendante obligatoire, commits signés quand le risque le justifie, analyse des secrets qui bloque les poussées (push), et jetons au moindre privilège qui expirent. Le pipeline CI/CD est une infrastructure de production dotée d'un pouvoir de production, il déploie donc avec sa propre identité auditée — jamais des identifiants de développeur partagés depuis des portables — et chaque étape fait échouer la construction comme un test qui échoue : analyse des secrets au commit, SAST et analyse de composition logicielle (SCA) à la construction, analyse des images et de l'infrastructure en tant que code à l'empaquetage, DAST contre l'application en cours d'exécution en préproduction (staging), et un artefact signé avec provenance à la publication. Un SBOM enregistre ce qu'il y a dedans, de sorte que la prochaine faille critique de bibliothèque devient une requête, pas un projet d'archéologie.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Règle du dépôt",
+                "Identité du pipeline",
+                "SBOM"
+              ],
+              "items": [
+                {
+                  "term": "Règle du dépôt",
+                  "def": "Protection des branches, revue indépendante, secrets bloqués"
+                },
+                {
+                  "term": "Identité du pipeline",
+                  "def": "CI/CD déploie de façon auditée ; jamais d'identifiants de portable partagés"
+                },
+                {
+                  "term": "SBOM",
+                  "def": "Inventaire qui transforme la prochaine CVE en requête"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Objectif 8.3 — Efficacité : des tests qui prouvent, des indicateurs qui disent vrai",
+            "caption": "L'évaluation répond à une question : le logiciel est-il réellement sûr, et comment le saurions-nous ? Chaque technique prouve une tranche différente. Le SAST lit le source et trouve tôt les motifs dangereux, mais ne peut pas prouver la logique d'autorisation à l'exécution. Le DAST sonde l'application en cours d'exécution de l'extérieur. L'IAST l'instrumente de l'intérieur pendant les tests. Le fuzzing nourrit les analyseurs syntaxiques et les interfaces d'entrées mal formées pour trouver plantages et défauts de mémoire. La revue de code — humaine, indépendante, jamais auto-approuvée — attrape les erreurs de conception et de logique que les outils ne voient pas. Le test d'intrusion prouve l'exploitabilité en contexte. Une analyse propre est une affirmation sur ce qu'un outil a cherché, jamais un certificat que l'application est sûre ; l'examen adore le manager qui sait quelle preuve correspond à quelle affirmation.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Règle des journaux",
+                "Autorisation API"
+              ],
+              "items": [
+                {
+                  "term": "Règle des journaux",
+                  "def": "Centraux, protégés et ne contenant jamais de secrets"
+                },
+                {
+                  "term": "Autorisation API",
+                  "def": "Vérifier la propriété de l'objet côté serveur, à chaque requête"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Objectif 8.4 — Logiciels acquis : vous héritez du cycle de vie du fournisseur",
+            "caption": "Les logiciels achetés, ouverts et gérés arrivent tous avec les pratiques de développement de quelqu'un d'autre à l'intérieur. L'évaluation commence avant la sélection : exigences de sécurité dans le contrat, preuves du cycle de développement sécurisé du fournisseur, engagements de divulgation des vulnérabilités et d'application des correctifs, droit d'audit ou rapports SOC 2 à jour pour les services, conditions de traitement des données et de sous-traitants, et clauses de sortie qui rendent les données sous une forme utilisable. Le séquestre de code (code escrow) protège la continuité si un fournisseur fait faillite ; il ne fait rien pour la sécurité du code tant que le fournisseur prospère. Un logiciel commercial sur étagère n'est pas sûr parce qu'il est commercial, et l'assurance verbale d'une équipe de vente n'est pas une preuve — le manager demande ce qui serait montré à un auditeur et intègre le prix de la réponse dans la décision.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Logiciels acquis"
+              ],
+              "items": [
+                {
+                  "term": "Logiciels acquis",
+                  "def": "Preuves et clauses contractuelles ; le séquestre n'est pas la sécurité"
                 }
               ]
             }
@@ -119179,6 +119599,221 @@
           }
         ]
       },
+      "cissp-d7b": {
+        "cheatSheet": [
+          [
+            "Objetivos",
+            "7.1 investigaciones a 7.15 seguridad del personal (15 objetivos)"
+          ],
+          [
+            "Orden de volatilidad",
+            "Registros, memoria, estado de red, disco, registros remotos"
+          ],
+          [
+            "Cadena de custodia",
+            "Quién tuvo la evidencia, cuándo, con hash en cada paso"
+          ],
+          [
+            "Regla de registros",
+            "Centrales, protegidos, retenidos más allá del tiempo de detección"
+          ],
+          [
+            "UEBA y salida",
+            "Atrapa abuso que parece autorizado y datos que salen"
+          ],
+          [
+            "Separación de funciones",
+            "Nadie solicita, aprueba y ejecuta en solitario"
+          ],
+          [
+            "Orden de incidentes",
+            "Detectar, contener, mitigar, reportar, recuperar, remediar, aprender"
+          ],
+          [
+            "Honeypot",
+            "Sin usuarios legítimos: todo contacto es señal; incitación"
+          ],
+          [
+            "Excepción de parche",
+            "Controles compensatorios, responsable, vencimiento: nunca en silencio"
+          ],
+          [
+            "Cambio de emergencia",
+            "Acelerado y documentado, nunca omitido"
+          ],
+          [
+            "Regla de copias",
+            "Copias inmutables o fuera de línea, restauración probada, fuera del sitio"
+          ],
+          [
+            "Personas primero",
+            "Evacuar primero; las puertas de escape fallan de forma segura"
+          ]
+        ],
+        "examples": [
+          {
+            "code": "Hallazgo                         Objetivo  Evidencia de que opera\n-------------------------------  --------  ------------------------------\nRegistros perdidos antes de ver  7.2       Retención central tras detección\nCuenta administradora compartida 7.4       Uso privilegiado en bóveda, grabado\nCintas en una furgoneta abierta  7.5       Medios cifrados, registros de custodia\nRestaurar antes de contener      7.6       Línea de tiempo, contención primero\nParche crítico omitido en silencio 7.8     Responsable, control compensatorio, vencimiento\nArreglo urgente, sin cambio      7.9       Aprobación acelerada, documentada después\nCopias nunca restauradas         7.10      Resultados cronometrados de restauración\nColarse en el centro de datos   7.14      Puertas entrelazadas, registros de entrada",
+            "explanation": "Cada hallazgo operativo se remonta a un objetivo con nombre. Corrige el proceso detrás de él y exige evidencia de operación, no una limpieza única.",
+            "title": "¿Qué objetivo, y qué prueba que el control opera?"
+          }
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-61 Rev. 3, recomendaciones de respuesta a incidentes",
+            "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+          },
+          {
+            "title": "NIST SP 800-34 Rev. 1, guía de planificación de contingencias",
+            "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/final"
+          },
+          {
+            "title": "MITRE ATT&CK",
+            "url": "https://attack.mitre.org/"
+          }
+        ],
+        "learn": [
+          {
+            "body": [
+              "Las investigaciones son de cuatro tipos — administrativas, penales, civiles y regulatorias — y el tipo decide la carga de la prueba, la autoridad para registrar y quién debe participar antes de que nadie toque un teclado. Los casos penales exigen prueba más allá de duda razonable, los civiles una preponderancia de la evidencia, y una indagación interna que pisotea la evidencia puede destruir una acusación que el negocio luego quiera. Por eso el área legal participa temprano, la evidencia se recoge en orden de volatilidad (registros y caché, memoria, estado de red y procesos en ejecución, disco, luego registros remotos y archivos), las imágenes forenses reciben hash al adquirirlas y verificarlas, y cada entrega queda anotada en una cadena de custodia. Los artefactos difieren según la fuente — computadora, red y dispositivo móvil dejan rastros distintos — y el informe documenta qué se encontró, cómo, y qué no prueba. La provocación (entrapment) induce un delito y es ilegal; la incitación (enticement) atrae a alguien ya decidido y es legal, por lo que un honeypot bien gestionado es un control y un empleado provocado es una responsabilidad.",
+              "El registro y el monitoreo son los sentidos que hacen posibles las investigaciones y la detección. Un SIEM correlaciona eventos relacionados entre fuentes en una sola alerta con sentido; la detección y prevención de intrusiones vigilan tráfico y hosts; el monitoreo continuo supone que el entorno cambia a diario; el monitoreo de salida vigila los datos que salen mediante DLP, registros de proxy y NetFlow; las fuentes de inteligencia de amenazas y la caza de amenazas buscan lo que las firmas aún no han nombrado; y el análisis de comportamiento de usuarios y entidades (UEBA) establece una línea base de la conducta normal para que credenciales válidas comportándose de forma anormal sigan generando alerta. La gestión de registros es la base poco glamurosa: centralizada fuera del host, con acceso restringido, resistente a manipulación, con relojes sincronizados, retenida más tiempo que tu tiempo realista de detección, y sin contener nunca contraseñas ni secretos, porque un almacén de registros lleno de credenciales es en sí mismo la brecha. Registros locales sobrescritos en siete días, en máquinas que controla un atacante, no son evidencia; son una cuenta atrás."
+            ],
+            "heading": "Objetivos 7.1–7.2 — Investigaciones, registro y monitoreo: ver con claridad, probarlo después"
+          },
+          {
+            "body": [
+              "La gestión de configuración mantiene el parque en un estado conocido: aprovisionamiento desde líneas base aprobadas, automatización para que las construcciones se repitan idénticas, y detección de deriva que responde qué ajuste cambió, cuándo y bajo qué registro de cambio. Los conceptos de operaciones fundamentales gobiernan a las personas que lo ejecutan. El menor privilegio y la necesidad de saber limitan lo que cualquier cuenta puede alcanzar; la separación de funciones asegura que ninguna persona solicite, apruebe y ejecute sola una acción sensible; la gestión de cuentas privilegiadas guarda en bóveda, rota y registra el acceso administrativo en vez de compartirlo; la rotación de puestos y las vacaciones obligatorias rompen el encubrimiento que necesita el fraude; y los acuerdos de nivel de servicio declaran qué deben las operaciones al negocio, de forma medible. La trampa gerencial es tratar todo esto como burocracia: cada elemento existe porque un fallo específico y repetido — el administrador solitario, la contraseña raíz compartida, el empleado que nunca toma vacaciones — seguía costando dinero a las organizaciones.",
+              "La protección de recursos aplica la misma disciplina a los medios y activos físicos. La gestión de medios inventaría cintas, discos y medios extraíbles, los marca según su clasificación, controla quién puede manipularlos, los cifra en tránsito y almacenamiento, y los destruye o sanea de forma verificable al final de su vida. Las técnicas de protección de medios van en capas: transporte con llave, entornos de almacenamiento controlados, procedimientos de manipulación en los que el personal está realmente capacitado, y registros de custodia que sobreviven una auditoría. El patrón del examen es constante: un control que depende de que todos recuerden, siempre, sin inventario ni verificación, no es un control. Si las cintas de copia viajan en una furgoneta sin llave, el cifrado del servidor del que salieron es decoración."
+            ],
+            "heading": "Objetivos 7.3–7.5 — Configuración, operaciones fundamentales, protección de recursos: el día a día controlado"
+          },
+          {
+            "body": [
+              "La gestión de incidentes recorre detección, respuesta, mitigación, reporte, recuperación, remediación y lecciones aprendidas, en ese orden, y el orden es la lección. La respuesta empieza con la contención: detén la propagación antes de restaurar nada, porque recuperar en una red no contenida reinfecta la recuperación. La mitigación reduce el impacto mientras se aborda la causa; el reporte cumple los deberes legales, regulatorios y contractuales de notificación en sus plazos, no en los del equipo; la recuperación devuelve el servicio; la remediación elimina la causa raíz; y las lecciones aprendidas cambian controles, capacitación o arquitectura para que el mismo incidente no pueda repetirse de la misma forma. Cerrar el ticket al restaurar, con la causa aún en producción, es el fallo que penaliza el examen. Los roles, la autoridad para declarar y los caminos de comunicación se nombran de antemano, porque un incidente es el peor momento posible para negociar quién manda.",
+              "Las medidas detectivas y preventivas son las defensas permanentes que esos incidentes ponen a prueba. Los firewalls — de red, de próxima generación y de aplicaciones web — aplican qué puede pasar e inspeccionan lo que realmente pueden ver; un IDS detecta, un IPS previene, y ambos están ciegos donde el tráfico va cifrado más allá de su ubicación. Las listas de permitidos autorizan solo aplicaciones o destinos aprobados, las listas de denegados bloquean lo malo conocido, y elegir entre ambas es declarar qué error prefieres. El sandboxing detona contenido no confiable lejos de producción, los honeypots y honeynets convierten direcciones sin uso en señal pura, el antimalware es una capa y no la estrategia, los servicios de seguridad de terceros amplían la cobertura sin transferir la responsabilidad, y las herramientas de aprendizaje automático encuentran patrones a escala necesitando aún ajuste, responsable y un humano que responda por sus alertas. Cada medida necesita un responsable y una métrica, o decae en decoración que reporta en verde."
+            ],
+            "heading": "Objetivos 7.6–7.7 — Gestión de incidentes y medidas defensivas: el mal día, ensayado"
+          },
+          {
+            "body": [
+              "La gestión de parches y vulnerabilidades empieza por saber qué ejecutas: un inventario de activos y software, escaneo e ingreso de vulnerabilidades, luego priorización por explotabilidad y exposición más que solo por puntuación de severidad: una falla expuesta a internet con exploit público supera a una puntuación mayor tras tres capas. Los parches se evalúan, se prueban proporcionalmente, se aprueban, se despliegan en ventanas de mantenimiento y se verifican después, con métricas que siguen el tiempo de exposición por severidad. Los casos difíciles definen el programa: un parche crítico que rompe una aplicación heredada no se omite en silencio; recibe una solución alternativa, controles compensatorios, un responsable con nombre y una fecha de vencimiento, aceptados formalmente por alguien con autoridad para aceptarlos. Los parches de emergencia siguen aun así un proceso acelerado. Un escáner cuyos hallazgos nadie posee, como una cola de parches que nadie prioriza, produce informes en vez de reducción de riesgo.",
+              "La gestión de cambios es la misma disciplina aplicada a toda alteración, no solo a los parches: solicitud, evaluación de impacto y riesgo, pruebas, aprobación por alguien distinto del solicitante, plan de reversión, implementación programada, verificación y documentación y líneas base actualizadas. Los cambios estándar están preaprobados por rutinarios y de bajo riesgo; los cambios normales toman el camino completo; los cambios de emergencia se aceleran, nunca se omiten, con la documentación completada después. El propósito no es el papeleo: es que la mayoría de las caídas son autoinfligidas, y un proceso de cambio controlado es cómo una organización prueba que un cambio fue intencional, probado y reversible. Cuando el examen ofrece un ingeniero desplegando solo a las 2 a. m. sin decirle a nadie, o esperar una semana mientras continúa una caída, la respuesta defendible es el camino de emergencia que existe precisamente para esa noche."
+            ],
+            "heading": "Objetivos 7.8–7.9 — Parcheo y cambio: movimiento controlado bajo presión"
+          },
+          {
+            "body": [
+              "Las estrategias de recuperación se eligen según tolerancias de tiempo y pérdida de datos fijadas por el negocio, no por preferencia de TI. El almacenamiento de copias abarca copias en la nube, en el sitio y fuera del sitio, con copias inmutables o fuera de línea que el ransomware no pueda alcanzar y pruebas de restauración que prueben que las copias funcionan; las copias incrementales restauran despacio, las diferenciales restauran más rápido, y ambas no valen nada sin probar. Los sitios de recuperación intercambian costo por velocidad: los sitios fríos son espacio, los tibios guardan equipo esperando datos, los calientes funcionan espejados y listos, los acuerdos recíprocos toman prestada la capacidad de un socio, y los sitios de procesamiento múltiples con alta disponibilidad, calidad de servicio y tolerancia a fallas mantienen el servicio durante fallas de componentes. Los procesos de recuperación ante desastres gobiernan luego el evento mismo — respuesta, seguridad del personal, comunicaciones, evaluación, restauración, capacitación y concienciación — y las pruebas del DRP suben desde lectura y recorrido guiado, pasando por simulación y pruebas en paralelo, hasta la rara y riesgosa interrupción total. La planificación y los ejercicios de continuidad del negocio amplían la lente más allá de TI: locales alternos, trabajo remoto, falla de proveedores y disponibilidad del personal, porque sistemas restaurados a los que nadie puede llegar no recuperan nada.",
+              "La seguridad física y la seguridad del personal cierran el dominio donde empezó: con las personas. Los controles perimetrales — cercas, iluminación, barreras, guardias, vestíbulos de acceso — y los controles internos — cerraduras, mantraps, cámaras, alarmas, gestión de visitantes — se superponen para que colarse detrás de otro, puertas apuntaladas y visitantes sin escolta se prevengan, no solo se registren. La seguridad del personal cubre seguridad en viajes, capacitación de concienciación, gestión de emergencias y procedimientos de coacción, y su regla supera a todo otro objetivo de este dominio: en una emergencia, evacua a las personas primero, las puertas de las rutas de escape fallan de forma segura, y los sistemas, datos y evidencia van segundos. El gerente que encierra al personal con un intruso para proteger una sala de servidores ha reprobado el examen y el trabajo. Las operaciones, de principio a fin, son la disciplina de decidir estas cosas de antemano, ensayarlas y poder probar que funcionan."
+            ],
+            "heading": "Objetivos 7.10–7.15 — Recuperación, continuidad, seguridad física, personas: sobrevivir la peor semana"
+          },
+          {
+            "body": [
+              "Investigaciones: cuatro tipos, la carga de la prueba difiere, legal temprano, orden de volatilidad, imágenes con hash, cadena de custodia, incitación legal y provocación no. Monitoreo: correlación SIEM, registros centrales protegidos retenidos más allá del tiempo de detección, monitoreo de salida, UEBA para abuso que parece autorizado, caza de amenazas para lo aún sin nombre. Control cotidiano: líneas base con detección de deriva, menor privilegio, separación de funciones, acceso privilegiado gestionado, rotación de puestos, medios cifrados y rastreados en tránsito. Incidentes: detectar, responder y contener, mitigar, reportar, recuperar, remediar, lecciones aprendidas; nunca restaurar en una red no contenida, nunca cerrar al restaurar. Defensas: WAF para ataques de aplicación, el IDS detecta y el IPS previene, honeypots como señal pura, sandboxing, listas de permitidos frente a denegados, las herramientas de IA aún necesitan responsables. Parcheo y cambio: priorizar por explotabilidad y exposición, controles compensatorios con responsables y vencimientos, cambio de emergencia acelerado y documentado, nunca omitido. Recuperación: copias inmutables o fuera de línea con restauraciones probadas, sitios fríos/tibios/calientes según la caída tolerada, pruebas del DRP de lectura a interrupción total, la continuidad cubre personas y locales, las capas físicas previenen colarse, y las personas siempre van primero.",
+              "Escenario de laboratorio escrito: una firma guarda siete días de registros locales, comparte una cuenta administradora, envía cintas de copia en una furgoneta sin llave, restaura víctimas de ransomware antes de contener la propagación, omite en silencio un parche crítico porque rompe una aplicación heredada, despliega arreglos de emergencia sin registro de cambio, nunca ha probado una restauración, y deja que el personal se cuele en el centro de datos. Clasifica las correcciones por radio de impacto, nombra el objetivo detrás de cada una y di qué evidencia probaría que cada control realmente opera."
+            ],
+            "heading": "Esenciales del examen — resumen de alto rendimiento"
+          }
+        ],
+        "overview": [
+          "Objetivos cubiertos (esquema ISC2, vigente desde el 15 de abril de 2024): 7.1 investigaciones; 7.2 registro/monitoreo; 7.3 gestión de configuración; 7.4 operaciones fundamentales; 7.5 protección de recursos; 7.6 gestión de incidentes; 7.7 medidas detectivas/preventivas; 7.8 gestión de parches/vulnerabilidades; 7.9 gestión de cambios; 7.10 estrategias de recuperación; 7.11 procesos de recuperación ante desastres; 7.12 pruebas del DRP; 7.13 continuidad del negocio; 7.14 seguridad física; 7.15 seguridad del personal.",
+          "Esta lección en profundidad supone dominado el núcleo del dominio 7 y plantea la pregunta de gestión detrás de cada llamada a las 3 a. m.: cuando algo se rompe, es atacado o se quema, ¿qué evidencia, proceso y camino de recuperación ya existen, decididos en calma, antes de necesitarlos? Las operaciones son donde la política se convierte en capacidad ensayada o queda expuesta como papel. Lee buscando las decisiones que debes defender: cómo las investigaciones preservan opciones, cómo el monitoreo ve abuso que parece autorizado, cómo el cambio y el parcheo se mantienen controlados bajo presión, y cómo la recuperación se prueba en vez de prometerse."
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Objetivos cubiertos (esquema ISC2, vigente desde el 15 de abril de 2024): 7.1 investigaciones; 7.2 registro/monitoreo; 7.3 gestión de configuración; 7.4 operaciones fundamentales; 7.5 protección de recursos; 7.6 gestión de incidentes; 7.7 medidas detectivas/preventivas; 7.8 gestión de parches/vulnerabilidades; 7.9 gestión de cambios; 7.10 estrategias de recuperación; 7.11 procesos de recuperación ante desastres; 7.12 pruebas del DRP; 7.13 continuidad del negocio; 7.14 seguridad física; 7.15 seguridad del personal.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Objetivos 7.1–7.2 — Investigaciones, registro y monitoreo: ver con claridad, probarlo después",
+            "caption": "Las investigaciones son de cuatro tipos — administrativas, penales, civiles y regulatorias — y el tipo decide la carga de la prueba, la autoridad para registrar y quién debe participar antes de que nadie toque un teclado. Los casos penales exigen prueba más allá de duda razonable, los civiles una preponderancia de la evidencia, y una indagación interna que pisotea la evidencia puede destruir una acusación que el negocio luego quiera. Por eso el área legal participa temprano, la evidencia se recoge en orden de volatilidad (registros y caché, memoria, estado de red y procesos en ejecución, disco, luego registros remotos y archivos), las imágenes forenses reciben hash al adquirirlas y verificarlas, y cada entrega queda anotada en una cadena de custodia. Los artefactos difieren según la fuente — computadora, red y dispositivo móvil dejan rastros distintos — y el informe documenta qué se encontró, cómo, y qué no prueba. La provocación (entrapment) induce un delito y es ilegal; la incitación (enticement) atrae a alguien ya decidido y es legal, por lo que un honeypot bien gestionado es un control y un empleado provocado es una responsabilidad.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Objetivos",
+                "Orden de volatilidad",
+                "Cadena de custodia"
+              ],
+              "items": [
+                {
+                  "term": "Objetivos",
+                  "def": "7.1 investigaciones a 7.15 seguridad del personal (15 objetivos)"
+                },
+                {
+                  "term": "Orden de volatilidad",
+                  "def": "Registros, memoria, estado de red, disco, registros remotos"
+                },
+                {
+                  "term": "Cadena de custodia",
+                  "def": "Quién tuvo la evidencia, cuándo, con hash en cada paso"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Objetivos 7.3–7.5 — Configuración, operaciones fundamentales, protección de recursos: el día a día controlado",
+            "caption": "La gestión de configuración mantiene el parque en un estado conocido: aprovisionamiento desde líneas base aprobadas, automatización para que las construcciones se repitan idénticas, y detección de deriva que responde qué ajuste cambió, cuándo y bajo qué registro de cambio. Los conceptos de operaciones fundamentales gobiernan a las personas que lo ejecutan. El menor privilegio y la necesidad de saber limitan lo que cualquier cuenta puede alcanzar; la separación de funciones asegura que ninguna persona solicite, apruebe y ejecute sola una acción sensible; la gestión de cuentas privilegiadas guarda en bóveda, rota y registra el acceso administrativo en vez de compartirlo; la rotación de puestos y las vacaciones obligatorias rompen el encubrimiento que necesita el fraude; y los acuerdos de nivel de servicio declaran qué deben las operaciones al negocio, de forma medible. La trampa gerencial es tratar todo esto como burocracia: cada elemento existe porque un fallo específico y repetido — el administrador solitario, la contraseña raíz compartida, el empleado que nunca toma vacaciones — seguía costando dinero a las organizaciones.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Separación de funciones",
+                "Personas primero"
+              ],
+              "items": [
+                {
+                  "term": "Separación de funciones",
+                  "def": "Nadie solicita, aprueba y ejecuta en solitario"
+                },
+                {
+                  "term": "Personas primero",
+                  "def": "Evacuar primero; las puertas de escape fallan de forma segura"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Objetivos 7.6–7.7 — Gestión de incidentes y medidas defensivas: el mal día, ensayado",
+            "caption": "La gestión de incidentes recorre detección, respuesta, mitigación, reporte, recuperación, remediación y lecciones aprendidas, en ese orden, y el orden es la lección. La respuesta empieza con la contención: detén la propagación antes de restaurar nada, porque recuperar en una red no contenida reinfecta la recuperación. La mitigación reduce el impacto mientras se aborda la causa; el reporte cumple los deberes legales, regulatorios y contractuales de notificación en sus plazos, no en los del equipo; la recuperación devuelve el servicio; la remediación elimina la causa raíz; y las lecciones aprendidas cambian controles, capacitación o arquitectura para que el mismo incidente no pueda repetirse de la misma forma. Cerrar el ticket al restaurar, con la causa aún en producción, es el fallo que penaliza el examen. Los roles, la autoridad para declarar y los caminos de comunicación se nombran de antemano, porque un incidente es el peor momento posible para negociar quién manda.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Orden de incidentes"
+              ],
+              "items": [
+                {
+                  "term": "Orden de incidentes",
+                  "def": "Detectar, contener, mitigar, reportar, recuperar, remediar, aprender"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Objetivos 7.8–7.9 — Parcheo y cambio: movimiento controlado bajo presión",
+            "caption": "La gestión de parches y vulnerabilidades empieza por saber qué ejecutas: un inventario de activos y software, escaneo e ingreso de vulnerabilidades, luego priorización por explotabilidad y exposición más que solo por puntuación de severidad: una falla expuesta a internet con exploit público supera a una puntuación mayor tras tres capas. Los parches se evalúan, se prueban proporcionalmente, se aprueban, se despliegan en ventanas de mantenimiento y se verifican después, con métricas que siguen el tiempo de exposición por severidad. Los casos difíciles definen el programa: un parche crítico que rompe una aplicación heredada no se omite en silencio; recibe una solución alternativa, controles compensatorios, un responsable con nombre y una fecha de vencimiento, aceptados formalmente por alguien con autoridad para aceptarlos. Los parches de emergencia siguen aun así un proceso acelerado. Un escáner cuyos hallazgos nadie posee, como una cola de parches que nadie prioriza, produce informes en vez de reducción de riesgo.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Excepción de parche",
+                "Cambio de emergencia"
+              ],
+              "items": [
+                {
+                  "term": "Excepción de parche",
+                  "def": "Controles compensatorios, responsable, vencimiento: nunca en silencio"
+                },
+                {
+                  "term": "Cambio de emergencia",
+                  "def": "Acelerado y documentado, nunca omitido"
+                }
+              ]
+            }
+          }
+        ]
+      },
       "cissp-d8": {
         "overview": [
           "El dominio 8 (10 %) es seguridad en el desarrollo de software. La mayoría de las vulnerabilidades se escriben, no se instalan, así que el lugar más barato para corregirlas está en los requisitos y el diseño, mucho antes de que el código llegue a producción.",
@@ -119411,6 +120046,226 @@
                 {
                   "term": "Software adquirido",
                   "def": "Requisitos, prácticas del proveedor, SOC 2"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "cissp-d8b": {
+        "cheatSheet": [
+          [
+            "Objetivos",
+            "8.1 ciclo de vida, 8.2 ecosistema, 8.3 eficacia, 8.4 adquirido, 8.5 codificación"
+          ],
+          [
+            "Desplazar a la izquierda",
+            "Requisitos y diseño, no la semana antes del lanzamiento"
+          ],
+          [
+            "Definición de terminado",
+            "Incluye revisión, escaneo y pruebas de seguridad"
+          ],
+          [
+            "SAMM / BSIMM / CMMI",
+            "Hoja de ruta / comparación con pares / solo madurez de proceso"
+          ],
+          [
+            "Regla del repositorio",
+            "Protección de ramas, revisión independiente, secretos bloqueados"
+          ],
+          [
+            "Identidad del pipeline",
+            "CI/CD despliega auditado; nunca credenciales compartidas de portátil"
+          ],
+          [
+            "SBOM",
+            "Inventario que convierte el próximo CVE en una consulta"
+          ],
+          [
+            "Escaneo limpio",
+            "Prueba lo que la herramienta revisó, nunca que la app es segura"
+          ],
+          [
+            "Regla de registros",
+            "Centrales, protegidos, y sin contener nunca secretos"
+          ],
+          [
+            "Software adquirido",
+            "Evidencia y términos contractuales; el depósito no es seguridad"
+          ],
+          [
+            "Autorización de API",
+            "Comprobar propiedad del objeto en el servidor, cada solicitud"
+          ],
+          [
+            "Código no confiable",
+            "Generado, adquirido o actualizado: revisar, escanear, verificar firma"
+          ]
+        ],
+        "examples": [
+          {
+            "code": "Hallazgo                         Decidido en       Evidencia de que opera\n-------------------------------  ----------------  ------------------------------\nFalla de diseño en cada versión  Requisitos        Modelo de amenazas + criterios\nSecretos en el historial         Confirmación      Empuje bloqueado; claves rotadas\nFalla crítica de biblioteca      Construcción      Entrada SBOM, responsable, plazo\nDespliegue desde portátiles      Lanzamiento       Identidad del pipeline en auditoría\nDatos de producción en pruebas   Entorno           Datos enmascarados verificados\nAPI devuelve cualquier registro  Estándar código   Comprobación de propiedad servidor\nActualización sin firma troyanizada Lanzamiento     Firma verificada antes de instalar\nCódigo de IA fusionado sin revisar Revisión        Mismas puertas que código humano",
+            "explanation": "Cada hallazgo se remonta a un punto de decisión del ciclo de vida. Corrige el punto de decisión y exige evidencia de operación, no una limpieza única.",
+            "title": "¿Dónde se decidió la seguridad, y qué prueba que se sostuvo?"
+          }
+        ],
+        "further_reading": [
+          {
+            "title": "NIST SP 800-218, marco de desarrollo seguro de software",
+            "url": "https://csrc.nist.gov/pubs/sp/800/218/final"
+          },
+          {
+            "title": "OWASP Application Security Verification Standard",
+            "url": "https://owasp.org/www-project-application-security-verification-standard/"
+          },
+          {
+            "title": "OWASP SAMM",
+            "url": "https://owaspsamm.org/"
+          }
+        ],
+        "learn": [
+          {
+            "body": [
+              "Cada metodología de desarrollo tiene un lugar donde la seguridad entra o se atornilla después. El modelo en cascada toma los requisitos de seguridad y el modelado de amenazas en las fases de requisitos y diseño, con puertas que deben superarse antes de construir. Ágil toma las mismas decisiones en piezas más pequeñas: criterios de aceptación de seguridad dentro de las historias, casos de abuso junto a casos de uso, y una definición de terminado que incluye revisión, escaneo y pruebas, para que ningún sprint esté «terminado» con la seguridad diferida a una fase de endurecimiento que nunca se programa. Los modelos en espiral e iterativos revisitan el riesgo cada ciclo, lo que encaja con sistemas de alto riesgo. La metodología nunca es la excusa: sea cual sea el modelo que elija el negocio, el trabajo del gerente de seguridad es nombrar los puntos de decisión, dotarlos de un equipo de producto integrado que incluya seguridad, y rechazar el patrón donde la primera revisión de seguridad ocurre la semana antes del lanzamiento, cuando solo los arreglos cosméticos aún son asequibles.",
+              "Los modelos de madurez convierten ese argumento en un programa. OWASP SAMM da una hoja de ruta abierta y prescriptiva en gobernanza, diseño, implementación, verificación y operaciones; BSIMM describe lo que las firmas reales realmente hacen, así que compara en vez de prescribir; CMMI califica la madurez de proceso de improvisado a optimizado y por sí solo no dice nada sobre código seguro. La operación y el mantenimiento son parte del ciclo de vida, no una ocurrencia tardía: cadencia de parcheo, componentes al final de su vida, gestión de cambios con análisis de impacto y reversión, y desmantelamiento seguro que destruye datos y revoca credenciales. Los entornos de prueba obedecen la misma disciplina: los datos de producción se enmascaran o sintetizan antes de llegar a los desarrolladores, porque una copia de prueba con registros reales de clientes es una brecha de producción esperando una contraseña más débil."
+            ],
+            "heading": "Objetivo 8.1 — El ciclo de vida: seguridad decidida temprano, o pagada tarde"
+          },
+          {
+            "body": [
+              "El software moderno se ensambla, no se escribe: bibliotecas, frameworks, contenedores, herramientas de construcción y asistentes de IA aportan código del que la organización responderá. Los controles guardan por tanto el ecosistema. Los repositorios de código reciben protección de ramas, revisión independiente obligatoria, confirmaciones firmadas donde el riesgo lo justifica, escaneo de secretos que bloquea empujes, y tokens de menor privilegio que vencen. El pipeline CI/CD es infraestructura de producción con poder de producción, así que despliega con su propia identidad auditada — nunca credenciales compartidas de desarrolladores desde portátiles — y cada etapa hace fallar la construcción como una prueba fallida: escaneo de secretos al confirmar, SAST y análisis de composición de software al construir, escaneo de imágenes e infraestructura como código al empaquetar, DAST contra la aplicación en ejecución en preproducción, y un artefacto firmado con procedencia al lanzar. Un SBOM registra qué hay dentro, para que la próxima falla crítica de biblioteca se convierta en una consulta, no en un proyecto de arqueología.",
+              "DevSecOps es ese pipeline más retroalimentación: el monitoreo en ejecución, el ingreso de vulnerabilidades y las lecciones de incidentes fluyen de vuelta a los requisitos y prioridades del backlog. Las trampas gerenciales son constantes. Un escáner cuyos hallazgos nadie posee es decoración; da a cada hallazgo un responsable y un plazo por severidad. Fijar dependencias para siempre para evitar roturas intercambia una vulnerabilidad conocida por comodidad. Dejar que el servidor de construcción apruebe su propia salida, o que los desarrolladores aprueben sus propios cambios, elimina la independencia que hace de la revisión una evidencia. Y el código generado por asistentes de IA es entrada no confiable con buenos modales: puede cargar patrones inseguros, fragmentos problemáticos de licencia y dependencias alucinadas, así que pasa la misma revisión, escaneo y pruebas que el código de un recién contratado, porque la responsabilidad por él recae en quien lo fusiona, no en el modelo."
+            ],
+            "heading": "Objetivo 8.2 — El ecosistema: repositorios, pipelines y cadena de suministro"
+          },
+          {
+            "body": [
+              "La evaluación responde una pregunta: ¿el software es realmente seguro, y cómo lo sabríamos? Cada técnica prueba una porción distinta. SAST lee el código fuente y encuentra patrones peligrosos temprano, pero no puede probar la lógica de autorización en ejecución. DAST sondea desde fuera la aplicación en ejecución. IAST la instrumenta desde dentro durante las pruebas. El fuzzing alimenta entrada mal formada a analizadores e interfaces para encontrar caídas y fallas de memoria. La revisión de código — humana, independiente, nunca autoaprobada — atrapa errores de diseño y lógica que las herramientas no pueden ver. Las pruebas de penetración prueban la explotabilidad en contexto. Un escaneo limpio es una afirmación sobre lo que una herramienta buscó, nunca un certificado de que la aplicación es segura; al examen le encanta el gerente que sabe qué evidencia encaja con qué afirmación.",
+              "La auditoría, el registro y las métricas cierran el ciclo. Las aplicaciones registran eventos de seguridad — autenticación, fallos de autorización, acciones administrativas — en un almacén central, con acceso restringido y resistente a manipulación, y nunca registran contraseñas, tokens ni datos completos de pago, porque el almacén de registros se convierte entonces en la brecha. El análisis de riesgo de los hallazgos sopesa explotabilidad, exposición e impacto al negocio, y la mitigación se sigue hasta la reprueba, no hasta el cierre del ticket. Las métricas deben resistir la manipulación: la velocidad de cierre por sí sola recompensa arreglos superficiales, así que sigue defectos escapados, tasas de reapertura, tiempo medio de remediación por severidad, y la proporción de lanzamientos que pasan las puertas sin excepción. Un proceso de excepción existe — responsable, vencimiento, controles compensatorios, aceptación formal — porque una puerta sin desvío legítimo será desviada ilegítimamente en el primer plazo."
+            ],
+            "heading": "Objetivo 8.3 — Eficacia: pruebas que prueban, métricas que dicen la verdad"
+          },
+          {
+            "body": [
+              "El software comprado, de código abierto y gestionado llega todo con las prácticas de desarrollo de otro dentro. La evaluación empieza antes de la selección: requisitos de seguridad en el contrato, evidencia del ciclo de vida de desarrollo seguro del proveedor, compromisos de divulgación de vulnerabilidades y parcheo, derecho a auditar o informes SOC 2 vigentes para servicios, términos de manejo de datos y subprocesadores, y cláusulas de salida que devuelvan los datos en forma utilizable. El depósito de código (code escrow) protege la continuidad si un proveedor quiebra; no hace nada por la seguridad del código mientras el proveedor prospera. El software comercial listo para usar no es seguro por ser comercial, y la garantía verbal de un equipo de ventas no es evidencia: el gerente pregunta qué se mostraría a un auditor, y pone precio a la respuesta en la decisión.",
+              "El código abierto necesita la misma disciplina con señales distintas: obligaciones de licencia, cantidad y actividad de mantenedores, cadencia de lanzamientos, vulnerabilidades conocidas y qué tan rápido se corrigieron, y si el proyecto es una dependencia que sostiene peso mantenida por un voluntario cansado. El análisis de composición de software y el SBOM mantienen ese inventario vigente tras la adopción, porque la evaluación al comprar decae el día que un mantenedor se va. Los servicios gestionados y SaaS desplazan las operaciones, no la responsabilidad: la organización sigue poseyendo la clasificación, la configuración de acceso, las credenciales de integración y la decisión de qué datos pueden salir. Cuando un proveedor no puede cumplir el requisito, las opciones honestas son controles compensatorios con aceptación formal del riesgo, otro proveedor, o no adoptar; bajar el requisito en silencio es cómo los incidentes de cadena de suministro empiezan."
+            ],
+            "heading": "Objetivo 8.4 — Software adquirido: heredas el ciclo de vida del proveedor"
+          },
+          {
+            "body": [
+              "Las guías de codificación segura existen para que las clases conocidas de fallas se prevengan por construcción, no se redescubran por probadores. Valida la entrada en el servidor contra una lista de permitidos, codifica la salida para su contexto, usa consultas parametrizadas en cada llamada a la base de datos, comprueba la autorización de cada objeto y función en el servidor — la autorización a nivel de objeto rota en API es exactamente no preguntar «¿este llamante posee este registro?» — maneja errores sin filtrar trazas de pila ni secretos, usa bibliotecas criptográficas probadas en vez de inventar esquemas, y gestiona sesiones y tokens como credenciales. Las API añaden validación de esquema, limitación de velocidad, autenticación en cada extremo y versionado que retira versiones viejas y más débiles. Las bases de datos añaden su propia capa: transacciones ACID para integridad, vistas y límites de agregación contra ataques de inferencia que deducen valores protegidos desde consultas permitidas, e instanciación múltiple (polyinstantiation) donde el mismo registro debe existir en niveles de clasificación distintos sin filtrarse entre ellos.",
+              "El código malicioso es la misma disciplina vista desde el lado del atacante: los virus se adjuntan, los gusanos se autopropagan, los troyanos se disfrazan, el ransomware cifra para extorsionar, las bombas lógicas esperan un detonante, los rootkits se ocultan, y las puertas traseras evaden. La defensa va en capas: menor privilegio para que el código corra con poco poder, sandboxing para código no confiable, listas de permitidos de aplicaciones, antimalware como una capa y no la estrategia, y artefactos firmados verificados antes de instalar para que un servidor de actualizaciones comprometido no pueda troyanizar la flota. Las funciones de IA y aprendizaje automático amplían la superficie otra vez: los datos de entrenamiento pueden envenenarse, los modelos pueden extraerse o invertirse para filtrar lo que aprendieron, los prompts pueden inyectarse mediante contenido no confiable, y una función de IA sin responsable con nombre no tiene a nadie que responda por nada de eso. El estándar es constante en todo: entrada no confiable, menor privilegio, procedencia verificada, y un responsable con nombre que responda por el resultado."
+            ],
+            "heading": "Objetivo 8.5 — Codificación segura: estándares, API, bases de datos, código malicioso, IA"
+          },
+          {
+            "body": [
+              "Ciclo de vida: requisitos de seguridad y modelado de amenazas en el diseño, criterios de seguridad en la definición de terminado, SAMM prescribe, BSIMM compara, CMMI califica solo el proceso, datos de prueba enmascarados, el desmantelamiento destruye datos y acceso. Ecosistema: protección de ramas y revisión independiente, secretos bloqueados al empujar, el pipeline despliega con su propia identidad auditada, puertas SAST/SCA/DAST que hacen fallar construcciones, SBOM para inventario, código generado revisado como no confiable. Eficacia: cada prueba prueba una porción distinta, los escaneos limpios no certifican nada, registros centrales y sin secretos, las métricas siguen defectos escapados y reaperturas, excepciones con responsable y vencimiento. Software adquirido: términos contractuales y evidencia antes de comprar, el depósito es continuidad no seguridad, salud y licencia del código abierto comprobadas, SaaS desplaza operaciones no responsabilidad. Codificación: validar entrada, codificar salida, parametrizar consultas, autorizar cada objeto, inferencia e instanciación múltiple en bases de datos, actualizaciones firmadas contra construcciones troyanizadas, las funciones de IA necesitan responsables, procedencia y defensas contra inyección.",
+              "Escenario de laboratorio escrito: una firma revisa la seguridad solo antes del lanzamiento, despliega desde portátiles con credenciales compartidas, tiene secretos en el historial del repositorio, una biblioteca sin mantenimiento con una falla crítica, datos de producción en el entorno de prueba, una API que devuelve cualquier registro por ID, actualizaciones sin firma, y un asistente de IA cuyo código se fusiona sin revisar. Clasifica las correcciones por radio de impacto, nombra el objetivo detrás de cada una y di qué evidencia probaría que cada control realmente opera."
+            ],
+            "heading": "Esenciales del examen — resumen de alto rendimiento"
+          }
+        ],
+        "overview": [
+          "Objetivos cubiertos (esquema ISC2, vigente desde el 15 de abril de 2024): 8.1 seguridad en el ciclo de vida de desarrollo de software; 8.2 controles de seguridad en ecosistemas de desarrollo; 8.3 evaluar la eficacia de la seguridad del software; 8.4 impacto de seguridad del software adquirido; 8.5 guías y estándares de codificación segura.",
+          "Esta lección en profundidad supone dominado el núcleo del dominio 8 y plantea la pregunta de gestión detrás de cada lanzamiento: ¿dónde en la vida de este sistema se decidió la seguridad, y qué evidencia sobrevive de que la decisión se sostuvo? La mayoría de las fallas de aplicaciones no las instalan atacantes; las escribimos, revisamos, fusionamos y enviamos nosotros. Lee buscando las decisiones que debes defender: puertas del ciclo de vida, controles de repositorio y pipeline, pruebas que prueban algo, evaluación de proveedores, y estándares de codificación que sobreviven la presión de los plazos."
+        ],
+        "slides": [
+          {
+            "title": "Resumen",
+            "caption": "Objetivos cubiertos (esquema ISC2, vigente desde el 15 de abril de 2024): 8.1 seguridad en el ciclo de vida de desarrollo de software; 8.2 controles de seguridad en ecosistemas de desarrollo; 8.3 evaluar la eficacia de la seguridad del software; 8.4 impacto de seguridad del software adquirido; 8.5 guías y estándares de codificación segura.",
+            "diagram": {
+              "template": "text",
+              "labels": []
+            }
+          },
+          {
+            "title": "Objetivo 8.1 — El ciclo de vida: seguridad decidida temprano, o pagada tarde",
+            "caption": "Cada metodología de desarrollo tiene un lugar donde la seguridad entra o se atornilla después. El modelo en cascada toma los requisitos de seguridad y el modelado de amenazas en las fases de requisitos y diseño, con puertas que deben superarse antes de construir. Ágil toma las mismas decisiones en piezas más pequeñas: criterios de aceptación de seguridad dentro de las historias, casos de abuso junto a casos de uso, y una definición de terminado que incluye revisión, escaneo y pruebas, para que ningún sprint esté «terminado» con la seguridad diferida a una fase de endurecimiento que nunca se programa. Los modelos en espiral e iterativos revisitan el riesgo cada ciclo, lo que encaja con sistemas de alto riesgo. La metodología nunca es la excusa: sea cual sea el modelo que elija el negocio, el trabajo del gerente de seguridad es nombrar los puntos de decisión, dotarlos de un equipo de producto integrado que incluya seguridad, y rechazar el patrón donde la primera revisión de seguridad ocurre la semana antes del lanzamiento, cuando solo los arreglos cosméticos aún son asequibles.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Definición de terminado",
+                "SAMM / BSIMM / CMMI",
+                "Regla de registros"
+              ],
+              "items": [
+                {
+                  "term": "Definición de terminado",
+                  "def": "Incluye revisión, escaneo y pruebas de seguridad"
+                },
+                {
+                  "term": "SAMM / BSIMM / CMMI",
+                  "def": "Hoja de ruta / comparación con pares / solo madurez de proceso"
+                },
+                {
+                  "term": "Regla de registros",
+                  "def": "Centrales, protegidos, y sin contener nunca secretos"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Objetivo 8.2 — El ecosistema: repositorios, pipelines y cadena de suministro",
+            "caption": "El software moderno se ensambla, no se escribe: bibliotecas, frameworks, contenedores, herramientas de construcción y asistentes de IA aportan código del que la organización responderá. Los controles guardan por tanto el ecosistema. Los repositorios de código reciben protección de ramas, revisión independiente obligatoria, confirmaciones firmadas donde el riesgo lo justifica, escaneo de secretos que bloquea empujes, y tokens de menor privilegio que vencen. El pipeline CI/CD es infraestructura de producción con poder de producción, así que despliega con su propia identidad auditada — nunca credenciales compartidas de desarrolladores desde portátiles — y cada etapa hace fallar la construcción como una prueba fallida: escaneo de secretos al confirmar, SAST y análisis de composición de software al construir, escaneo de imágenes e infraestructura como código al empaquetar, DAST contra la aplicación en ejecución en preproducción, y un artefacto firmado con procedencia al lanzar. Un SBOM registra qué hay dentro, para que la próxima falla crítica de biblioteca se convierta en una consulta, no en un proyecto de arqueología.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Regla del repositorio",
+                "Identidad del pipeline",
+                "SBOM"
+              ],
+              "items": [
+                {
+                  "term": "Regla del repositorio",
+                  "def": "Protección de ramas, revisión independiente, secretos bloqueados"
+                },
+                {
+                  "term": "Identidad del pipeline",
+                  "def": "CI/CD despliega auditado; nunca credenciales compartidas de portátil"
+                },
+                {
+                  "term": "SBOM",
+                  "def": "Inventario que convierte el próximo CVE en una consulta"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Objetivo 8.3 — Eficacia: pruebas que prueban, métricas que dicen la verdad",
+            "caption": "La evaluación responde una pregunta: ¿el software es realmente seguro, y cómo lo sabríamos? Cada técnica prueba una porción distinta. SAST lee el código fuente y encuentra patrones peligrosos temprano, pero no puede probar la lógica de autorización en ejecución. DAST sondea desde fuera la aplicación en ejecución. IAST la instrumenta desde dentro durante las pruebas. El fuzzing alimenta entrada mal formada a analizadores e interfaces para encontrar caídas y fallas de memoria. La revisión de código — humana, independiente, nunca autoaprobada — atrapa errores de diseño y lógica que las herramientas no pueden ver. Las pruebas de penetración prueban la explotabilidad en contexto. Un escaneo limpio es una afirmación sobre lo que una herramienta buscó, nunca un certificado de que la aplicación es segura; al examen le encanta el gerente que sabe qué evidencia encaja con qué afirmación.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Escaneo limpio",
+                "Autorización de API"
+              ],
+              "items": [
+                {
+                  "term": "Escaneo limpio",
+                  "def": "Prueba lo que la herramienta revisó, nunca que la app es segura"
+                },
+                {
+                  "term": "Autorización de API",
+                  "def": "Comprobar propiedad del objeto en el servidor, cada solicitud"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Objetivo 8.4 — Software adquirido: heredas el ciclo de vida del proveedor",
+            "caption": "El software comprado, de código abierto y gestionado llega todo con las prácticas de desarrollo de otro dentro. La evaluación empieza antes de la selección: requisitos de seguridad en el contrato, evidencia del ciclo de vida de desarrollo seguro del proveedor, compromisos de divulgación de vulnerabilidades y parcheo, derecho a auditar o informes SOC 2 vigentes para servicios, términos de manejo de datos y subprocesadores, y cláusulas de salida que devuelvan los datos en forma utilizable. El depósito de código (code escrow) protege la continuidad si un proveedor quiebra; no hace nada por la seguridad del código mientras el proveedor prospera. El software comercial listo para usar no es seguro por ser comercial, y la garantía verbal de un equipo de ventas no es evidencia: el gerente pregunta qué se mostraría a un auditor, y pone precio a la respuesta en la decisión.",
+            "diagram": {
+              "template": "terms",
+              "labels": [
+                "Software adquirido"
+              ],
+              "items": [
+                {
+                  "term": "Software adquirido",
+                  "def": "Evidencia y términos contractuales; el depósito no es seguridad"
                 }
               ]
             }
@@ -127586,6 +128441,406 @@
   },
   "cardsI18n": {
     "fr": {
+      "d09cb0dc-c865-4a01-af8f-349268dfc4f8": {
+        "q": "Un portable suspect est encore allumé, son volume chiffré déverrouillé et un logiciel malveillant en cours d'exécution. Que doivent capturer d'abord les intervenants ?",
+        "a": "Capturer d'abord la mémoire volatile avant le disque ou l'arrêt",
+        "x": "Objectif 7.1 : collectez par ordre de volatilité — registres et cache, mémoire, état du réseau et processus, puis disque, puis journaux distants. La mémoire peut contenir des clés et un logiciel malveillant en cours d'exécution qui disparaissent à l'extinction.",
+        "wrong": [
+          "Débrancher le câble d'alimentation et imager ensuite le disque à la place",
+          "Lancer une analyse antivirus complète pour nettoyer d'abord la machine",
+          "Copier très vite les documents visibles sur une clé USB amovible"
+        ]
+      },
+      "1e16ce46-bf93-4831-939f-b7bff678f25b": {
+        "q": "Un employé est soupçonné de voler des données et le service juridique veut garder les poursuites possibles. Quel traitement protège cette option ?",
+        "a": "Préserver les preuves avec chaîne de possession ; impliquer tôt le juridique",
+        "x": "Objectif 7.1 : les enquêtes administratives, pénales, civiles et réglementaires diffèrent par la charge de la preuve et le pouvoir d'agir. L'implication précoce du juridique, une possession documentée et des images forensiques hachées gardent les preuves recevables.",
+        "wrong": [
+          "Confronter l'employé sur-le-champ et exiger des aveux complets et écrits sur place",
+          "Fouiller d'abord ses appareils personnels, puis demander au juridique",
+          "Supprimer le compte et reconstruire le portable avant d'enquêter vraiment"
+        ]
+      },
+      "2239ed5a-5173-4416-baae-7e3839a5073c": {
+        "q": "Chaque serveur conserve sept jours de journaux locaux, mais les incidents surgissent au dixième jour. Quelle est la meilleure correction ?",
+        "a": "Centraliser les journaux hors des hôtes, protégés et conservés plus longtemps",
+        "x": "Objectif 7.2 : la gestion des journaux signifie un stockage central, à accès restreint et inviolable, aux horloges synchronisées et à la conservation adaptée au délai de détection — les journaux locaux sont perdus, écrasés ou modifiés par les attaquants.",
+        "wrong": [
+          "Augmenter la taille du disque local de chaque serveur ce trimestre-ci",
+          "Demander aux administrateurs de relire les journaux locaux chaque jour ouvrable",
+          "Compresser les anciens journaux pour passer de sept à quatorze jours"
+        ]
+      },
+      "3e63ead6-c065-45b4-9b6e-7def08ce6a93": {
+        "q": "Des identifiants valides téléchargent bien plus de données que leurs pairs, à des heures inhabituelles, vers une nouvelle destination externe. Quelle capacité convient le mieux ?",
+        "a": "Référence UEBA, plus surveillance et alerte sur les flux sortants",
+        "x": "Objectif 7.2 : l'analyse du comportement des utilisateurs et des entités signale l'écart par rapport à une référence ; la surveillance des flux sortants (DLP, proxy, NetFlow) observe les données qui partent. Les signatures ne peuvent pas juger un abus d'apparence autorisée.",
+        "wrong": [
+          "Une analyse antivirus par signatures de chaque fichier, toutes les heures",
+          "Une formation de sensibilisation annuelle rappelant les règles de données",
+          "Des règles de pare-feu périmétrique bloquant les balayages de ports entrants"
+        ]
+      },
+      "d5f5d5f3-0938-422a-bab1-c919045a7f74": {
+        "q": "Les serveurs ont dérivé de la construction approuvée et personne ne peut dire quels réglages ont changé, ni quand. Quelle mesure y répond ?",
+        "a": "Références, provisionnement automatisé et détection de la dérive",
+        "x": "Objectif 7.3 : la gestion des configurations, c'est le provisionnement depuis une référence connue, l'automatisation pour que les constructions se répètent et la détection continue de la dérive — un tableur de réglages manuels ne prouve rien.",
+        "wrong": [
+          "Documenter chaque serveur à la main dans un fichier tableur partagé",
+          "Reconstruire chaque serveur de zéro une fois par an, selon le calendrier",
+          "Donner aux administrateurs des droits locaux pour régler les systèmes"
+        ]
+      },
+      "4dcbcaaf-38dd-4ef5-bfd1-71fa07eb6400": {
+        "q": "Un administrateur demande, approuve et exécute entièrement seul les changements de production. Quel principe est enfreint ?",
+        "a": "La séparation des tâches, avec accès privilégiés gérés et audités",
+        "x": "Objectif 7.4 : concepts d'opérations fondamentales — moindre privilège et besoin d'en connaître, séparation des tâches, gestion des comptes privilégiés, rotation des postes et SLA. Personne ne devrait maîtriser seul un processus sensible de bout en bout.",
+        "wrong": [
+          "La rotation des postes, car les tâches devraient changer chaque trimestre",
+          "Le besoin d'en connaître, car les administrateurs voient trop de systèmes",
+          "Les congés obligatoires, car les congés devraient être pris chaque année"
+        ]
+      },
+      "edac002a-492f-4a3f-837a-2547f797ba7d": {
+        "q": "Les bandes de sauvegarde voyagent chaque semaine vers un stockage hors site dans une fourgonnette non verrouillée, sans suivi. Quelle protection convient le mieux ?",
+        "a": "Chiffrer les supports, suivre la possession, transport verrouillé",
+        "x": "Objectif 7.5 : la protection des ressources couvre la gestion des supports et les techniques de protection — marquage, inventaire, transport chiffré et verrouillé, stockage contrôlé et destruction vérifiée en fin de vie.",
+        "wrong": [
+          "Étiqueter clairement les bandes pour que les conducteurs sachent leur valeur",
+          "Envoyer les bandes des jours variables pour déjouer les voleurs éventuels",
+          "Garder une seconde copie sur site, dans la même baie de la salle serveur"
+        ]
+      },
+      "347b7391-415d-434a-bfcb-8d469dd1ca36": {
+        "q": "Un rançongiciel se propage entre les serveurs de fichiers et la détection vient de se déclencher. Que vient-il en premier dans la gestion des incidents ?",
+        "a": "Confiner les systèmes touchés pour arrêter toute propagation ultérieure",
+        "x": "Objectif 7.6 : détection, réponse (confinement), atténuation, signalement, reprise, correction, leçons apprises. Restaurer dans un réseau non confiné réinfecte la reprise.",
+        "wrong": [
+          "Restaurer immédiatement chaque serveur depuis les sauvegardes ce matin",
+          "Publier d'abord un rapport de leçons apprises pour la direction aujourd'hui",
+          "Reconstruire entièrement un serveur et le remettre en production aussitôt"
+        ]
+      },
+      "03899ab0-af36-48ec-a555-aea56c7b4db6": {
+        "q": "Le service est rétabli après un incident, mais la cause racine est toujours présente en production. Que reste-t-il dû ?",
+        "a": "La correction et les leçons apprises, suivies jusqu'à fermeture",
+        "x": "Objectif 7.6 : la reprise rétablit le service ; la correction élimine la cause ; les leçons apprises modifient le système pour qu'il ne se reproduise pas. Fermer au seul rétablissement garantit une répétition.",
+        "wrong": [
+          "Un communiqué annonçant que les systèmes sont de nouveau en ligne partout",
+          "Fermer le ticket parce que les utilisateurs peuvent retravailler normalement",
+          "Faire tourner l'astreinte pour qu'une autre équipe prenne le relais ensuite"
+        ]
+      },
+      "3d0aabd4-2453-4713-8a70-7d12d1fbb24a": {
+        "q": "Vous voulez une alerte précoce des attaquants qui sondent des adresses inutilisées, sans mettre la production en danger. Qu'est-ce qui convient le mieux ?",
+        "a": "Un pot de miel ou un réseau de pots de miel isolé de la production",
+        "x": "Objectif 7.7 : les mesures de détection et de prévention incluent pare-feu, IDS/IPS, listes d'autorisation et de blocage, services tiers, bac à sable, pots de miel, anti-logiciels malveillants et outils fondés sur l'IA. Un pot de miel n'a aucun utilisateur légitime, donc tout contact est un signal — correctement utilisé, c'est un appât, pas une provocation.",
+        "wrong": [
+          "Un pare-feu applicatif web devant le vrai portail web de l'entreprise",
+          "Des agents anti-logiciels malveillants sur chaque serveur de production",
+          "Une liste d'autorisation ne permettant que les applications approuvées"
+        ]
+      },
+      "5bbc372b-128b-4604-aff6-b3412e59dd88": {
+        "q": "Des exploits visent l'application web publique pendant que le pare-feu réseau ne voit que du HTTPS autorisé. Quelle mesure faut-il ajouter ?",
+        "a": "Un WAF inspectant les requêtes applicatives à la recherche d'attaques",
+        "x": "Objectif 7.7 : un pare-feu réseau ou nouvelle génération ne peut pas juger les attaques de la couche applicative dans le trafic permis ; un pare-feu applicatif web inspecte les requêtes, et l'emplacement de l'IDS/IPS doit voir le texte clair pour détecter.",
+        "wrong": [
+          "Un IDS réseau regardant chaque jour passer le trafic chiffré en transit",
+          "Mettre en bac à sable les pièces jointes avant leur ouverture par les gens",
+          "Mettre sur liste de blocage les pays n'ayant jamais envoyé de clients"
+        ]
+      },
+      "a0f75651-da7e-4b56-9c3a-d9af2c7e7753": {
+        "q": "Un correctif critique casse une application héritée aux tests, et la faille est exposée à Internet. Quelle est la réponse managériale ?",
+        "a": "Accélérer un contournement, des mesures compensatoires, une échéance",
+        "x": "Objectif 7.8 : la gestion des correctifs et des vulnérabilités priorise selon l'exploitabilité et l'exposition, teste de façon proportionnée et ne saute jamais en silence — une exposition incorrigible reçoit des mesures compensatoires, un propriétaire et une expiration.",
+        "wrong": [
+          "Déployer sans test partout ce soir et accepter le risque de panne totale",
+          "Sauter le correctif pour toujours parce que l'application est héritée",
+          "Attendre la prochaine fenêtre trimestrielle sans rien dire entre-temps"
+        ]
+      },
+      "2789fbf5-b8a6-4592-9b73-e9b5e342a9fe": {
+        "q": "Un correctif d'urgence est nécessaire à 2 heures du matin et le comité des changements se réunit chaque semaine. Quelle est la bonne approche ?",
+        "a": "Utiliser le chemin de changement d'urgence accéléré, documenter après",
+        "x": "Objectif 7.9 : la gestion des changements s'applique même en urgence — impact évalué, approbation accélérée, retour arrière planifié, documentation complétée ensuite. Accéléré n'est jamais synonyme de sauté.",
+        "wrong": [
+          "Sauter entièrement la maîtrise des changements parce qu'il est tard",
+          "Attendre une semaine le comité pendant que la panne se poursuit encore",
+          "Laisser l'ingénieur déployer et ne le dire à personne avant le matin"
+        ]
+      },
+      "a0bb46fb-9781-4af5-b9bd-cf4881ad3650": {
+        "q": "Un rançongiciel a chiffré la production et les sauvegardes en ligne accessibles depuis elle. Quelle stratégie de sauvegarde aurait le plus aidé ?",
+        "a": "Des copies immuables ou hors ligne, restaurations testées, hors site",
+        "x": "Objectif 7.10 : les stratégies de reprise combinent stockage des sauvegardes (cloud, sur site, hors site), copies immuables ou hors ligne qu'un attaquant ne peut pas chiffrer, et tests de restauration — une sauvegarde non testée est un espoir, pas une mesure.",
+        "wrong": [
+          "Des tâches de sauvegarde plus rapides, chaque heure, sur le même stockage",
+          "Des disques de sauvegarde plus grands pour plus d'instantanés sur la baie",
+          "Ne sauvegarder que les serveurs de fichiers, en sautant les bases de données"
+        ]
+      },
+      "278ada1d-d619-4809-a8c9-7c083cd0d393": {
+        "q": "L'entreprise tolère des heures d'indisponibilité, pas des jours, mais ne peut pas financer un site entièrement en miroir. Quel site de reprise convient ?",
+        "a": "Un site tiède : matériel prêt, données restaurées à l'arrivée",
+        "x": "Objectif 7.10 : les sites froids sont de l'espace vide, les sites tièdes contiennent le matériel en attente des données et du personnel, les sites chauds tournent en miroir et prêts ; les accords réciproques et les sites de traitement multiples échangent coût contre temps de reprise, aux côtés de la haute disponibilité, de la qualité de service et de la tolérance aux pannes.",
+        "wrong": [
+          "Un site froid, espace vide sans aucun matériel encore installé dedans",
+          "Un site chaud entièrement en miroir, prêt pour un basculement instantané",
+          "Un accord réciproque avec un concurrent de l'autre côté de la rue"
+        ]
+      },
+      "9e0b9d6a-7394-4b25-8d8e-083478c693cf": {
+        "q": "Une inondation ferme le siège et les systèmes sont à l'arrêt. Qui déclare le sinistre, et qu'est-ce qui guide les premières heures ?",
+        "a": "La direction autorisée déclare ; sécurité, communications, évaluation d'abord",
+        "x": "Objectif 7.11 : les processus de reprise après sinistre enchaînent réponse, sécurité des personnes, communications, évaluation, restauration, formation et sensibilisation. Le pouvoir de déclaration est nommé à l'avance, et les personnes passent avant les systèmes.",
+        "wrong": [
+          "L'informatique déclare seule et restaure les serveurs avant de prévenir le personnel",
+          "Les installations déclarent et ne visent qu'à réparer le bâtiment touché",
+          "Les fournisseurs déclarent et décident des fonctions à reprendre d'abord"
+        ]
+      },
+      "43706c67-b7e2-43d4-8745-322fe3c4296c": {
+        "q": "La direction veut confiance dans le plan de reprise après sinistre sans risquer la production. Quelle séquence de tests est juste ?",
+        "a": "Relecture, revue sur table, simulation, puis test en parallèle seulement",
+        "x": "Objectif 7.12 : les tests du plan de reprise montent en réalisme et en perturbation — relecture (liste de contrôle), revue sur table, simulation, parallèle, et seulement rarement l'interruption complète, où la production bascule réellement.",
+        "wrong": [
+          "Interruption complète d'abord, puis revue sur table si des problèmes surgissent",
+          "Test en parallèle d'abord, puis lire le plan s'il reste du temps ensuite",
+          "Simulation seulement, répétée jusqu'à ce que l'équipe mémorise le plan"
+        ]
+      },
+      "5733f021-ddbc-459b-a6a5-4f83c4a6bf41": {
+        "q": "L'informatique peut restaurer les systèmes en quatre heures, mais aucun employé ne peut atteindre le bâtiment pour les utiliser. Qu'ajoute la continuité d'activité ?",
+        "a": "Des dispositions de travail alternatives pour les fonctions critiques",
+        "x": "Objectif 7.13 : la planification et les exercices de continuité d'activité maintiennent les fonctions critiques — personnes, locaux, fournisseurs et communications — pendant que la reprise après sinistre restaure l'informatique. Un système récupéré que personne ne peut atteindre ne récupère rien.",
+        "wrong": [
+          "Des serveurs plus rapides pour que les systèmes restaurés répondent vite",
+          "Plus de copies de sauvegarde stockées dans le même bâtiment du siège",
+          "Une politique de pare-feu plus stricte pour le segment réseau récupéré"
+        ]
+      },
+      "fb61f6da-267f-46d0-ba56-221b2876dc4b": {
+        "q": "Le talonnage à la porte du centre de données est fréquent au changement d'équipe. Quelle paire de mesures le traite directement ?",
+        "a": "Sas d'accès à portes verrouillées entre elles et contrôles par gardes",
+        "x": "Objectif 7.14 : la sécurité physique superpose mesures périmétriques (clôtures, éclairage, gardes, barrières) et mesures internes (serrures, sas anti-talonnage, caméras, alarmes). Enregistrer un talonneur est de la détection ; des portes verrouillées entre elles empêchent l'entrée.",
+        "wrong": [
+          "Une politique de mots de passe plus forte pour les comptes administrateurs",
+          "Des caméras filmant la porte, revues seulement après un incident survenu",
+          "Une signalétique demandant poliment de ne pas tenir les portes aux inconnus"
+        ]
+      },
+      "d5621f2a-8499-409b-8d66-28baabdea66b": {
+        "q": "Une alarme incendie retentit pendant une intrusion suspectée dans la salle des serveurs. Quelle est la première priorité ?",
+        "a": "Évacuer les personnes en sécurité ; systèmes et preuves ensuite",
+        "x": "Objectif 7.15 : sécurité des personnes — sécurité des déplacements, formation et sensibilisation, gestion des urgences et procédures de contrainte. La protection de la vie prime sur les systèmes, les données et les preuves ; les portes des voies d'évacuation se déverrouillent en cas de défaillance (fail safe).",
+        "wrong": [
+          "Enfermer le personnel jusqu'à ce que l'intrus soit identifié et arrêté",
+          "Éteindre d'abord les serveurs pour qu'aucune donnée ne soit volée",
+          "Faire taire l'alarme pour entendre l'intrus se déplacer dans la salle"
+        ]
+      },
+      "42a56e4b-97ee-4036-83f3-7e13229ac2ae": {
+        "q": "La revue de sécurité n'a lieu que la semaine avant la publication, et les défauts de conception continuent d'être livrés. Quel est le meilleur changement ?",
+        "a": "Déplacer modélisation des menaces et exigences de sécurité dans la conception",
+        "x": "Les défauts décidés à la conception sont les moins coûteux à y corriger. Une revue tardive ne peut se payer que des corrections cosmétiques ; les exigences de sécurité, les cas d'abus et la modélisation des menaces appartiennent donc aux exigences et à la conception.",
+        "wrong": [
+          "Ajouter un test d'intrusion plus long juste avant chaque date de publication prévue",
+          "Embaucher plus de testeurs pour vérifier plus durement le produit fini",
+          "Geler toutes les fonctionnalités plus tôt pour donner plus de temps aux tests"
+        ]
+      },
+      "4bbc28c8-6a7a-4d10-9c09-65f42dd718ac": {
+        "q": "Une équipe agile dit que la sécurité ralentit les sprints, et les récits ne portent aucun critère de sécurité. Quel est le meilleur geste managérial ?",
+        "a": "Ajouter des critères de sécurité à la définition du terminé",
+        "x": "L'agile prend la sécurité en petits morceaux : critères d'acceptation dans les récits et une définition du terminé qui inclut revue, analyse et tests. Un sprint de durcissement reporté est rarement planifié.",
+        "wrong": [
+          "Lancer un grand audit de sécurité à la fin de chaque trimestre complet",
+          "Laisser chaque développeur décider seul de la sécurité de chaque récit",
+          "Déplacer toutes les vérifications vers un sprint de durcissement séparé"
+        ]
+      },
+      "ef5b1093-ede6-4171-b799-0308ac841859": {
+        "q": "La direction veut une feuille de route de sécurité logicielle et une comparaison avec les entreprises pairs. Quelle paire convient ?",
+        "a": "SAMM pour la feuille de route, BSIMM pour comparer aux pairs",
+        "x": "OWASP SAMM est une feuille de route de maturité ouverte et prescriptive ; BSIMM décrit ce que les entreprises réelles font, donc il sert de référence comparative. CMMI évalue la maturité des processus et ne prouve rien par lui-même sur le code sécurisé.",
+        "wrong": [
+          "Utiliser le niveau cinq de CMMI comme preuve que le code est sûr",
+          "Compter chaque mois les vulnérabilités corrigées comme preuve de maturité",
+          "Demander aux auditeurs de noter les développeurs sur leur vitesse de code"
+        ]
+      },
+      "992284b6-1467-45d1-80b0-4ed93801deb6": {
+        "q": "Les développeurs copient la base de données de production dans l'environnement de test pour des données réalistes. Quelle est la meilleure réponse ?",
+        "a": "Masquer ou synthétiser les données de test ; production maîtrisée",
+        "x": "Une copie de test détenant de vrais dossiers clients est une violation de production derrière des mesures plus faibles. Le masquage ou les données synthétiques donnent du réalisme sans exposer les données de production.",
+        "wrong": [
+          "L'autoriser, puisque les développeurs ont déjà accès à la production",
+          "Chiffrer la copie et envoyer la clé par courriel au chef d'équipe",
+          "Ne copier que le vendredi et tout supprimer chaque lundi matin ensuite"
+        ]
+      },
+      "002ad14f-e883-4485-b4ee-588460bb651e": {
+        "q": "Des clés cloud codées en dur sont trouvées dans tout l'historique du dépôt. Quelle est la réponse correcte ?",
+        "a": "Révoquer et renouveler les secrets, puis purger et ajouter l'analyse",
+        "x": "Tout ce qui est commité doit être traité comme compromis : révoquez et renouvelez d'abord, puis purgez l'historique, déplacez les secrets dans un coffre et bloquez les poussées par l'analyse des secrets.",
+        "wrong": [
+          "Supprimer le fichier dans un nouveau commit et passer discrètement outre",
+          "Rendre le dépôt privé et continuer à utiliser les mêmes clés cloud",
+          "Renommer les variables pour que les analyseurs cessent de les signaler"
+        ]
+      },
+      "7062d4c9-28d0-4ff2-8979-86abff077bd1": {
+        "q": "Une dépendance avec une vulnérabilité critique connue n'a ni propriétaire ni date de correctif. Quelle est la meilleure mesure ?",
+        "a": "La suivre dans le SBOM, avec propriétaire et échéance de correctif",
+        "x": "L'analyse de composition logicielle plus un SBOM transforme les défauts de la chaîne d'approvisionnement en travail possédé et daté. Cacher l'alerte ou épingler pour toujours échange une vulnérabilité connue contre de la commodité.",
+        "wrong": [
+          "Attendre la prochaine version majeure pour tout mettre à jour en bloc",
+          "Retirer l'alerte de l'analyseur pour que le tableau de bord reste vert",
+          "Épingler l'ancienne version pour toujours afin d'éviter les ruptures"
+        ]
+      },
+      "4f251e6f-6062-4ed2-b186-710e965107f9": {
+        "q": "Le SAST rapporte propre, mais un test d'intrusion trouve un défaut d'autorisation à l'exécution. Quelle est la leçon ?",
+        "a": "L'analyse statique ne prouve pas la logique d'autorisation à l'exécution",
+        "x": "Chaque technique prouve une tranche différente : le SAST trouve les motifs dangereux dans le source, tandis que la logique d'autorisation, la configuration et le comportement à l'exécution exigent DAST, revue et test d'intrusion.",
+        "wrong": [
+          "Les outils SAST sont inutiles et devraient être entièrement retirés partout",
+          "Les testeurs d'intrusion ne devraient retester que ce que l'analyseur signale",
+          "Des analyses propres signifient que la publication n'exige plus de tests"
+        ]
+      },
+      "148336bc-7e98-47fe-9849-b86df5b36e26": {
+        "q": "Les développeurs déploient directement en production depuis des portables, avec des identifiants partagés. Quelle est la meilleure correction ?",
+        "a": "Ne déployer que via CI/CD, avec une identité individuelle et auditée",
+        "x": "Le pipeline est une infrastructure de production : il déploie avec sa propre identité auditée, gardé par les tests et les analyses. Des identifiants de portable partagés détruisent l'attribution et contournent chaque porte.",
+        "wrong": [
+          "Partager un mot de passe plus fort entre les seuls développeurs seniors",
+          "Autoriser les déploiements de portable le vendredi, trafic plus faible",
+          "Consigner les déploiements dans un tableur mis à jour chaque semaine"
+        ]
+      },
+      "40072425-05d4-4679-9140-495ffb35d326": {
+        "q": "Les journaux applicatifs contiennent mots de passe et jetons de session, stockés sur chaque serveur. Quelle est la meilleure réponse ?",
+        "a": "Cesser de journaliser les secrets ; protéger et centraliser le magasin",
+        "x": "Les journaux appartiennent à un magasin central, à accès restreint et inviolable, et ne doivent jamais contenir de secrets — sinon le magasin de journaux devient lui-même la violation.",
+        "wrong": [
+          "Conserver les journaux plus longtemps pour enquêter plus facilement ensuite",
+          "Restreindre l'accès aux journaux aux développeurs ayant écrit le code",
+          "Compresser les anciens journaux pour que les secrets prennent moins de place"
+        ]
+      },
+      "642e2a07-1067-4ede-983f-a4c23efbbf2f": {
+        "q": "Les tickets de vulnérabilité ferment vite mais se rouvrent sans cesse après la publication. Quel indicateur dit vrai ?",
+        "a": "Suivre réouvertures et défauts échappés, pas la vitesse de fermeture",
+        "x": "La vitesse de fermeture seule récompense les corrections superficielles. Les défauts échappés, les taux de réouverture et le temps de correction par gravité montrent si les corrections tiennent réellement.",
+        "wrong": [
+          "Récompenser les équipes qui ferment les tickets en un jour ouvrable",
+          "Ne rapporter chaque mois que les constats critiques à la haute direction",
+          "Fermer automatiquement les constats après trente jours calmes écoulés"
+        ]
+      },
+      "e12c4a1f-acbf-4153-80a8-35af38085ae1": {
+        "q": "À quoi sert réellement le test par fuzzing dans un programme de développement sécurisé ?",
+        "a": "Nourrir d'entrées mal formées pour trouver plantages et défauts d'analyseur",
+        "x": "Le fuzzing lance des entrées mal formées et inattendues sur les analyseurs syntaxiques et les interfaces pour faire surgir plantages, défauts de mémoire et cas non gérés que les tests normaux n'atteignent jamais.",
+        "wrong": [
+          "Chiffrer le trafic de test pour que les attaquants ne lisent pas les charges",
+          "Vérifier que chaque fonction a un cas de test unitaire correspondant",
+          "Mesurer le temps de réponse sous une lourde charge d'utilisateurs simulée"
+        ]
+      },
+      "bafa2c07-a272-4c11-b1bd-c98d46093921": {
+        "q": "Pour tenir une échéance, un développeur approuve et fusionne sa propre demande de tirage (pull request). Quelle est la meilleure réponse managériale ?",
+        "a": "Exiger une revue indépendante ; les auteurs n'approuvent jamais les leurs",
+        "x": "La preuve de revue dépend de l'indépendance. La protection des branches devrait imposer une seconde paire d'yeux ; la pression des échéances est exactement le moment où l'auto-approbation fait ses dégâts.",
+        "wrong": [
+          "Autoriser l'auto-approbation quand le changement semble petit et sûr",
+          "Laisser le serveur de construction approuver après des tests propres",
+          "Relire le code après la publication si les utilisateurs signalent des soucis"
+        ]
+      },
+      "e8286e14-ee6b-4168-9c97-4f0c063dbf13": {
+        "q": "Une bibliothèque libre populaire est maintenue par un seul bénévole et n'a rien publié depuis deux ans. Quelle est la meilleure approche ?",
+        "a": "Évaluer la maintenance, planifier remplacement ou bifurcation (fork)",
+        "x": "L'évaluation du logiciel libre pèse licence, activité des mainteneurs, cadence de publication et réponse aux vulnérabilités. Une dépendance porteuse sans mainteneur a besoin d'un plan de remplacement ou de bifurcation (fork).",
+        "wrong": [
+          "L'adopter quand même parce que la licence ne coûte rien à l'entreprise",
+          "Intégrer le code au produit et ne plus jamais le relire après adoption",
+          "Cacher son usage pour que les auditeurs ne posent pas de questions"
+        ]
+      },
+      "61531c5f-ef1b-495b-9680-8fbd3f66d004": {
+        "q": "Un fournisseur de logiciel commercial critique refuse de partager la moindre pratique de sécurité. Quelle est la meilleure décision ?",
+        "a": "Exiger preuves et clauses contractuelles, ou choisir un autre fournisseur",
+        "x": "Les logiciels acquis héritent du cycle de vie du fournisseur. Sans preuves, engagements de divulgation ni clauses contractuelles, les options honnêtes sont des mesures compensatoires avec acceptation formelle, ou un autre fournisseur.",
+        "wrong": [
+          "Accepter l'assurance verbale de l'équipe de vente et aller de l'avant sans preuve",
+          "L'acheter et ne compter que sur les mesures périmétriques de sécurité",
+          "Sauter l'évaluation parce qu'un logiciel commercial est toujours sûr"
+        ]
+      },
+      "14756f10-f955-4a14-a852-1661f8a66876": {
+        "q": "Un produit SaaS traitera des données clients. Que faut-il examiner avant l'adoption ?",
+        "a": "Examiner SOC 2, données, sous-traitants et conditions de sortie",
+        "x": "Les services gérés déplacent les opérations, pas la responsabilité ultime. Examinez les rapports d'assurance, le traitement des données, les sous-traitants, les identifiants d'intégration et la façon dont les données reviennent à la sortie.",
+        "wrong": [
+          "Vérifier la page des prix et le tableau comparatif complet des fonctions",
+          "Demander si l'interface prend en charge le mode sombre pour le personnel",
+          "Confirmer que le bureau du fournisseur est dans le même fuseau horaire"
+        ]
+      },
+      "17e25e68-dad2-40d8-80ed-349145082a6a": {
+        "q": "Un assistant de code par IA génère du code que les développeurs fusionnent sans revue. Quelle est la mesure contre ce risque ?",
+        "a": "Traiter le code généré comme non fiable : le relire, l'analyser, le tester",
+        "x": "Le code généré peut porter des motifs non sûrs, des problèmes de licence et des dépendances inventées. Il passe la même revue, la même analyse et les mêmes tests que le code humain ; la responsabilité incombe à celui qui fusionne.",
+        "wrong": [
+          "Lui faire confiance, car le modèle s'est entraîné sur des millions d'exemples",
+          "Fusionner plus vite et ne corriger que si les utilisateurs se plaignent",
+          "Interdire tout outillage et revenir à écrire le code uniquement à la main"
+        ]
+      },
+      "de8ab2ae-b814-4421-9f86-bbe876572db6": {
+        "q": "Quelle est la défense principale correcte contre l'injection SQL dans le code applicatif ?",
+        "a": "Utiliser des requêtes paramétrées pour chaque appel de base de données",
+        "x": "Les requêtes paramétrées séparent le code des données par construction. Les listes de blocage, les tables renommées et les erreurs cachées sont des couches cosmétiques qu'un attaquant contourne.",
+        "wrong": [
+          "Bloquer le mot SELECT dans chaque champ de saisie utilisateur, toujours",
+          "Cacher les erreurs de base de données derrière une page d'erreur générique",
+          "Renommer les tables pour que les attaquants ne devinent pas leurs noms"
+        ]
+      },
+      "161f0222-fa40-4a37-bc50-9209b77ea123": {
+        "q": "Changer l'identifiant d'enregistrement dans une URL d'API rend les enregistrements d'autres clients. Quel est le défaut, et la correction ?",
+        "a": "Vérifier la propriété de l'objet côté serveur, à chaque requête reçue",
+        "x": "C'est l'autorisation défaillante au niveau de l'objet : l'authentification a passé, mais le serveur n'a jamais vérifié que l'appelant est propriétaire de l'objet. Des identifiants impossibles à deviner relèvent de l'obscurité, pas de l'autorisation.",
+        "wrong": [
+          "Utiliser dans chaque URL des identifiants plus longs et difficiles à deviner",
+          "Cacher l'identifiant dans un témoin (cookie) plutôt que dans l'URL",
+          "Avertir les utilisateurs, dans les conditions, de ne pas toucher aux autres"
+        ]
+      },
+      "77e87ee4-86c6-4a96-8f4f-8dfaedfde7ab": {
+        "q": "Un analyste déduit des salaires individuels de requêtes de base de données agrégées permises. Quelles mesures conviennent ?",
+        "a": "Appliquer limites d'agrégation, vues restreintes et polyinstanciation",
+        "x": "Les attaques par inférence extraient des valeurs protégées de requêtes autorisées. Les seuils d'agrégation, les vues restreintes et la polyinstanciation entre niveaux de classification limitent ce qui peut être déduit.",
+        "wrong": [
+          "Chiffrer les fichiers de la base et renouveler les clés chaque trimestre",
+          "Donner aux analystes un accès direct aux tables pour rapporter plus vite",
+          "Sauvegarder la base chaque nuit vers une bibliothèque de bandes hors ligne"
+        ]
+      },
+      "7f85ce29-3ff4-48a4-b0c3-9b156d60dd46": {
+        "q": "Un serveur de mise à jour compromis pousse une construction trojanisée vers chaque poste de travail. Quelle mesure empêche cela ?",
+        "a": "Signer les artefacts et vérifier les signatures avant l'installation",
+        "x": "La signature de code avec vérification avant installation signifie qu'un point de distribution compromis ne peut pas substituer de code malveillant. Des sommes de contrôle hébergées à côté du téléchargement ne prouvent rien.",
+        "wrong": [
+          "Analyser les mises à jour par antivirus après leur installation par les gens",
+          "Publier les sommes de contrôle sur le même serveur que les téléchargements",
+          "Faire confiance aux mises à jour arrivant pendant les heures de bureau"
+        ]
+      },
       "f2d7509b-c0ed-40d9-b5c7-380d73ed8092": {
         "q": "Un rapport d'incident indique que l'attaquant a utilisé T1059.001 (PowerShell). Quel référentiel vous permet de retrouver la signification de cette technique ?",
         "a": "MITRE ATT&CK — une base de connaissances des tactiques, techniques et procédures des adversaires, chacune dotée d'un identifiant",
@@ -134158,6 +135413,406 @@
       }
     },
     "es": {
+      "d09cb0dc-c865-4a01-af8f-349268dfc4f8": {
+        "q": "Un portátil sospechoso sigue encendido, su volumen cifrado desbloqueado y malware en ejecución. ¿Qué deben capturar primero los respondedores?",
+        "a": "Capturar la memoria volátil antes del disco o el apagado",
+        "x": "Objetivo 7.1: recoger en orden de volatilidad: registros y caché, memoria, estado de red y procesos, luego disco, luego registros remotos. La memoria puede guardar claves y malware en ejecución que desaparecen al apagar.",
+        "wrong": [
+          "Desconectar el cable de energía e imaginar el disco después",
+          "Ejecutar un escaneo antivirus completo para limpiar el equipo",
+          "Copiar los documentos visibles a una memoria USB rápidamente"
+        ]
+      },
+      "1e16ce46-bf93-4831-939f-b7bff678f25b": {
+        "q": "Se sospecha que un empleado roba datos y el área legal quiere mantener posible la acusación. ¿Qué manejo protege esa opción?",
+        "a": "Preservar evidencia con cadena de custodia; legal temprano",
+        "x": "Objetivo 7.1: las investigaciones administrativas, penales, civiles y regulatorias difieren en carga de la prueba y autoridad. La participación legal temprana, la custodia documentada y las imágenes forenses con hash mantienen la evidencia admisible.",
+        "wrong": [
+          "Confrontar al empleado de inmediato y exigir una confesión total",
+          "Registrar dispositivos personales primero y preguntar luego a legal",
+          "Borrar la cuenta y reconstruir el portátil antes de investigar"
+        ]
+      },
+      "2239ed5a-5173-4416-baae-7e3839a5073c": {
+        "q": "Cada servidor guarda siete días de registros locales, pero los incidentes siguen apareciendo el día diez. ¿Cuál es la mejor corrección?",
+        "a": "Centralizar registros fuera del host, protegidos y retenidos",
+        "x": "Objetivo 7.2: la gestión de registros significa almacenamiento central, con acceso restringido y resistente a manipulación, relojes sincronizados y retención acorde con el tiempo de detección; los registros locales se pierden, sobrescriben o alteran.",
+        "wrong": [
+          "Aumentar el tamaño del disco local en cada servidor este trimestre",
+          "Pedir a los administradores que revisen los registros más a menudo",
+          "Comprimir registros viejos para que siete días sean catorce locales"
+        ]
+      },
+      "3e63ead6-c065-45b4-9b6e-7def08ce6a93": {
+        "q": "Credenciales válidas descargan muchos más datos que sus pares, a horas raras, a un destino externo nuevo. ¿Qué capacidad encaja mejor?",
+        "a": "Línea base UEBA más monitoreo y alerta de salida de datos",
+        "x": "Objetivo 7.2: el análisis de comportamiento de usuarios y entidades marca desviaciones de una línea base; el monitoreo de salida (DLP, proxy, NetFlow) vigila los datos que salen. Las firmas no pueden juzgar abuso que parece autorizado.",
+        "wrong": [
+          "Antivirus por firmas escaneando cada archivo del terminal a diario",
+          "Capacitación anual recordando al personal las reglas de los datos",
+          "Reglas de firewall perimetral bloqueando escaneos entrantes diarios"
+        ]
+      },
+      "d5f5d5f3-0938-422a-bab1-c919045a7f74": {
+        "q": "Los servidores se han desviado de la construcción aprobada y nadie puede decir qué ajustes cambiaron, ni cuándo. ¿Qué control responde esto?",
+        "a": "Configuraciones base, aprovisionar automático, detectar deriva",
+        "x": "Objetivo 7.3: la gestión de configuración es aprovisionar desde una línea base conocida, automatizar para que las construcciones se repitan, y detectar deriva continuamente; una hoja de ajustes manuales no prueba nada.",
+        "wrong": [
+          "Documentar cada servidor a mano en una hoja de cálculo compartida",
+          "Reconstruir cada servidor desde cero una vez al año, programado",
+          "Dar derechos locales a administradores para ajustar a su criterio"
+        ]
+      },
+      "4dcbcaaf-38dd-4ef5-bfd1-71fa07eb6400": {
+        "q": "Un administrador solicita, aprueba y ejecuta cambios de producción enteramente solo. ¿Qué principio se está rompiendo?",
+        "a": "Separación de funciones, con acceso privilegiado gestionado",
+        "x": "Objetivo 7.4: conceptos de operaciones fundamentales: menor privilegio y necesidad de saber, separación de funciones, gestión de cuentas privilegiadas, rotación de puestos y SLA. Ninguna persona debe controlar un proceso sensible de principio a fin.",
+        "wrong": [
+          "Rotación de puestos, porque las funciones deben cambiar cada trimestre",
+          "Necesidad de saber, porque los administradores ven demasiados sistemas",
+          "Vacaciones obligatorias, porque el descanso debe tomarse cada año"
+        ]
+      },
+      "edac002a-492f-4a3f-837a-2547f797ba7d": {
+        "q": "Las cintas de copia viajan semanalmente al almacenamiento externo en una furgoneta sin llave y sin rastreo. ¿Qué protección encaja mejor?",
+        "a": "Cifrar los medios, rastrear custodia, transporte con llave",
+        "x": "Objetivo 7.5: la protección de recursos cubre gestión de medios y técnicas de protección: marcado, inventario, transporte cifrado y con llave, almacenamiento controlado y destrucción verificada al final de su vida.",
+        "wrong": [
+          "Etiquetar las cintas claramente para que el conductor sepa su valor",
+          "Enviar las cintas en días variables para que nadie las prediga",
+          "Guardar una segunda copia en el sitio, en el mismo rack servidor"
+        ]
+      },
+      "347b7391-415d-434a-bfcb-8d469dd1ca36": {
+        "q": "El ransomware se está propagando entre servidores de archivos y la detección acaba de dispararse. ¿Qué va primero en la gestión de incidentes?",
+        "a": "Contener los sistemas afectados para detener la propagación",
+        "x": "Objetivo 7.6: detección, respuesta (contención), mitigación, reporte, recuperación, remediación, lecciones aprendidas. Restaurar en una red no contenida reinfecta la recuperación.",
+        "wrong": [
+          "Restaurar cada servidor desde las copias de inmediato esta mañana",
+          "Publicar un informe de lecciones aprendidas para la gerencia hoy",
+          "Reconstruir un servidor por completo y devolverlo a producción ya"
+        ]
+      },
+      "03899ab0-af36-48ec-a555-aea56c7b4db6": {
+        "q": "El servicio se restauró tras un incidente, pero la causa raíz sigue presente en producción. ¿Qué se sigue debiendo?",
+        "a": "Remediación y lecciones aprendidas, seguidas hasta cerrar",
+        "x": "Objetivo 7.6: la recuperación devuelve el servicio; la remediación elimina la causa; las lecciones aprendidas cambian el sistema para que no se repita. Cerrar solo al restaurar garantiza una repetición.",
+        "wrong": [
+          "Un comunicado anunciando que los sistemas están de nuevo en línea",
+          "Cerrar el ticket porque los usuarios ya pueden trabajar con normalidad",
+          "Rotar la guardia para que otro equipo se haga cargo a partir de ahora"
+        ]
+      },
+      "3d0aabd4-2453-4713-8a70-7d12d1fbb24a": {
+        "q": "Quieres aviso temprano de atacantes sondeando direcciones sin uso, sin poner producción en riesgo. ¿Qué encaja mejor?",
+        "a": "Un honeypot o honeynet aislado de los sistemas de producción",
+        "x": "Objetivo 7.7: las medidas detectivas y preventivas incluyen firewalls, IDS/IPS, listas de permitidos y denegados, servicios de terceros, sandboxing, honeypots, antimalware y herramientas de IA. Un honeypot no tiene usuarios legítimos, así que todo contacto es señal; bien gestionado, es incitación, no provocación.",
+        "wrong": [
+          "Un firewall de aplicaciones web frente al portal web real de la firma",
+          "Agentes antimalware instalados en cada servidor host de producción",
+          "Una lista de permitidos autorizando solo aplicaciones aprobadas ya"
+        ]
+      },
+      "5bbc372b-128b-4604-aff6-b3412e59dd88": {
+        "q": "Los exploits atacan la aplicación web pública mientras el firewall de red solo ve HTTPS permitido. ¿Qué control debe añadirse?",
+        "a": "Un WAF que inspeccione las solicitudes de aplicación buscando ataques",
+        "x": "Objetivo 7.7: un firewall de red o de próxima generación no puede juzgar ataques de capa de aplicación dentro del tráfico permitido; un firewall de aplicaciones web inspecciona solicitudes, y la ubicación del IDS/IPS debe ver texto plano para detectar.",
+        "wrong": [
+          "Un IDS de red vigilando pasar el tráfico cifrado cada día por la red hoy",
+          "Sandboxing de adjuntos de correo antes de que los usuarios los abran",
+          "Bloquear países que nunca han enviado ningún cliente a la empresa"
+        ]
+      },
+      "a0f75651-da7e-4b56-9c3a-d9af2c7e7753": {
+        "q": "Un parche crítico rompe una aplicación heredada en pruebas, y la falla está expuesta a internet. ¿Cuál es la respuesta gerencial?",
+        "a": "Acelerar solución alternativa, controles compensatorios, plazo",
+        "x": "Objetivo 7.8: la gestión de parches y vulnerabilidades prioriza por explotabilidad y exposición, prueba proporcionalmente y nunca omite en silencio; una exposición no parcheable recibe controles compensatorios, responsable y vencimiento.",
+        "wrong": [
+          "Desplegar sin probar en todas partes esta noche y aceptar la caída",
+          "Omitir el parche para siempre porque la aplicación es heredada ya",
+          "Esperar la próxima ventana trimestral y no decir nada mientras tanto"
+        ]
+      },
+      "2789fbf5-b8a6-4592-9b73-e9b5e342a9fe": {
+        "q": "Se necesita un arreglo de emergencia a las 2 a. m. y la junta de cambios se reúne semanalmente. ¿Cuál es el enfoque correcto?",
+        "a": "Usar el camino acelerado de cambio de emergencia, documentar después",
+        "x": "Objetivo 7.9: la gestión de cambios sigue aplicando en una emergencia: impacto evaluado, aprobación acelerada, reversión planificada, documentación completada después. Acelerado nunca es lo mismo que omitido.",
+        "wrong": [
+          "Omitir el control de cambios por completo porque la hora es tardía",
+          "Esperar una semana a la junta mientras la caída continúa sin parar",
+          "Dejar que el ingeniero despliegue y no decirle a nadie hasta mañana hoy"
+        ]
+      },
+      "a0bb46fb-9781-4af5-b9bd-cf4881ad3650": {
+        "q": "El ransomware cifró producción y las copias en línea alcanzables desde ella. ¿Qué estrategia de copias habría ayudado más?",
+        "a": "Copias inmutables o fuera de línea, restauraciones probadas, externas",
+        "x": "Objetivo 7.10: las estrategias de recuperación combinan almacenamiento de copias (nube, en el sitio, fuera del sitio), copias inmutables o fuera de línea que un atacante no puede cifrar, y pruebas de restauración; una copia sin probar es una esperanza, no un control.",
+        "wrong": [
+          "Trabajos de copia más rápidos cada hora hacia el mismo almacenamiento",
+          "Discos de copia más grandes para que quepan más instantáneas en el arreglo",
+          "Copiar solo servidores de archivos, omitiendo las bases de datos enteras"
+        ]
+      },
+      "278ada1d-d619-4809-a8c9-7c083cd0d393": {
+        "q": "El negocio tolera horas de caída, no días, pero no puede financiar un sitio totalmente espejado. ¿Qué sitio de recuperación encaja?",
+        "a": "Un sitio tibio: equipo listo, datos restaurados al llegar allí",
+        "x": "Objetivo 7.10: los sitios fríos son espacio vacío, los tibios guardan equipo esperando datos y personal, los calientes funcionan espejados y listos; los acuerdos recíprocos y sitios múltiples intercambian costo por tiempo de recuperación, junto a alta disponibilidad, QoS y tolerancia a fallas.",
+        "wrong": [
+          "Un sitio frío con espacio vacío y ningún equipo instalado todavía allí",
+          "Un sitio caliente totalmente espejado y listo para conmutación instantánea",
+          "Un acuerdo recíproco con un competidor al otro lado de la calle cercana"
+        ]
+      },
+      "9e0b9d6a-7394-4b25-8d8e-083478c693cf": {
+        "q": "Una inundación cierra la sede central y los sistemas están caídos. ¿Quién declara el desastre, y qué impulsa las primeras horas?",
+        "a": "Liderazgo autorizado declara; seguridad, comunicaciones, evaluación",
+        "x": "Objetivo 7.11: los procesos de recuperación ante desastres recorren respuesta, seguridad del personal, comunicaciones, evaluación, restauración, y capacitación y concienciación. La autoridad para declarar se nombra de antemano, y las personas van antes que los sistemas.",
+        "wrong": [
+          "TI declara en solitario y restaura servidores antes de contactar personal",
+          "Instalaciones declara y se centra solo en reparar el edificio afectado",
+          "Los proveedores declaran y deciden qué funciones del negocio se reanudan"
+        ]
+      },
+      "43706c67-b7e2-43d4-8745-322fe3c4296c": {
+        "q": "El liderazgo quiere confianza en el plan de recuperación ante desastres sin arriesgar producción. ¿Qué secuencia de pruebas es correcta?",
+        "a": "Lectura, recorrido guiado, simulación, luego prueba en paralelo",
+        "x": "Objetivo 7.12: las pruebas del DRP suben en realismo e interrupción: lectura (lista de verificación), recorrido guiado (mesa redonda), simulación, paralelo, y solo rara vez interrupción total, donde producción realmente conmuta.",
+        "wrong": [
+          "Interrupción total primero, luego mesa redonda si aparecen problemas",
+          "Prueba en paralelo primero, luego leer el plan si queda tiempo libre",
+          "Solo simulación, repetida hasta que el equipo memorice todo el plan"
+        ]
+      },
+      "5733f021-ddbc-459b-a6a5-4f83c4a6bf41": {
+        "q": "TI puede restaurar sistemas en cuatro horas, pero ningún empleado puede llegar al edificio para usarlos. ¿Qué añade la continuidad del negocio?",
+        "a": "Arreglos de trabajo alternos para funciones críticas del negocio",
+        "x": "Objetivo 7.13: la planificación y ejercicios de continuidad mantienen en marcha las funciones críticas — personas, locales, proveedores y comunicaciones — mientras la recuperación ante desastres restaura TI. Un sistema recuperado al que nadie puede llegar no recupera nada.",
+        "wrong": [
+          "Servidores más rápidos para que los sistemas restaurados respondan antes",
+          "Más copias de respaldo guardadas en el mismo edificio de la sede central",
+          "Una política de firewall más estricta para el segmento de red recuperado"
+        ]
+      },
+      "fb61f6da-267f-46d0-ba56-221b2876dc4b": {
+        "q": "Colarse por la puerta del centro de datos es común en el cambio de turno. ¿Qué par de controles lo aborda directamente?",
+        "a": "Vestíbulo de acceso con puertas entrelazadas y controles de guardia",
+        "x": "Objetivo 7.14: la seguridad física superpone controles perimetrales (cercas, iluminación, guardias, barreras) con controles internos (cerraduras, mantraps, cámaras, alarmas). Grabar a quien se cuela es detectivo; las puertas entrelazadas previenen la entrada.",
+        "wrong": [
+          "Una política de contraseñas más fuerte para cuentas administradoras allí",
+          "Cámaras grabando la puerta, revisadas solo después de un incidente ya",
+          "Letreros pidiendo amablemente al personal no sostener puertas a extraños"
+        ]
+      },
+      "d5621f2a-8499-409b-8d66-28baabdea66b": {
+        "q": "Suena una alarma de incendio durante una sospecha de intrusión en la sala de servidores. ¿Cuál es la primera prioridad?",
+        "a": "Evacuar a las personas con seguridad; sistemas y evidencia después",
+        "x": "Objetivo 7.15: seguridad y protección del personal: seguridad en viajes, capacitación y concienciación, gestión de emergencias y procedimientos de coacción. La seguridad de la vida supera a sistemas, datos y evidencia; las puertas de escape fallan de forma segura.",
+        "wrong": [
+          "Encerrar al personal dentro hasta identificar y atrapar al intruso ya",
+          "Apagar los servidores primero para que no se robe ningún dato mientras",
+          "Silenciar la alarma para que los respondedores oigan moverse al intruso"
+        ]
+      },
+      "42a56e4b-97ee-4036-83f3-7e13229ac2ae": {
+        "q": "La revisión de seguridad ocurre solo la semana antes del lanzamiento, y las fallas de diseño siguen enviándose. ¿Mejor cambio?",
+        "a": "Mover modelado de amenazas y requisitos de seguridad al diseño",
+        "x": "Las fallas decididas en el diseño son más baratas de corregir allí. Una revisión tardía solo puede pagar arreglos cosméticos, así que requisitos de seguridad, casos de abuso y modelado de amenazas pertenecen a requisitos y diseño.",
+        "wrong": [
+          "Añadir una prueba de penetración más larga justo antes de cada versión",
+          "Contratar más probadores para revisar el producto terminado con fuerza",
+          "Congelar todas las funciones antes para dar más tiempo a las pruebas"
+        ]
+      },
+      "4bbc28c8-6a7a-4d10-9c09-65f42dd718ac": {
+        "q": "Un equipo ágil dice que la seguridad frena los sprints, y las historias no llevan criterios de seguridad. ¿Mejor movimiento gerencial?",
+        "a": "Añadir criterios de seguridad a la definición de terminado",
+        "x": "Ágil toma la seguridad en piezas pequeñas: criterios de aceptación en las historias y una definición de terminado que incluye revisión, escaneo y pruebas. Un sprint de endurecimiento diferido rara vez se programa.",
+        "wrong": [
+          "Ejecutar una gran auditoría de seguridad al final de cada trimestre",
+          "Dejar que cada desarrollador decida la seguridad por historia solo",
+          "Mover todas las comprobaciones a un sprint separado de endurecimiento"
+        ]
+      },
+      "ef5b1093-ede6-4171-b799-0308ac841859": {
+        "q": "El liderazgo quiere una hoja de ruta de seguridad de software y una comparación con firmas pares. ¿Qué par encaja?",
+        "a": "Usar SAMM como hoja de ruta, BSIMM para comparar con pares",
+        "x": "OWASP SAMM es una hoja de ruta abierta y prescriptiva de madurez; BSIMM describe lo que las firmas reales hacen, así que compara. CMMI califica madurez de proceso y por sí solo no prueba nada sobre código seguro.",
+        "wrong": [
+          "Usar el nivel cinco de CMMI como prueba de que el código es seguro",
+          "Contar vulnerabilidades corregidas cada mes como prueba de madurez",
+          "Pedir a auditores que califiquen a desarrolladores por velocidad"
+        ]
+      },
+      "992284b6-1467-45d1-80b0-4ed93801deb6": {
+        "q": "Los desarrolladores copian la base de datos de producción al entorno de prueba para datos realistas. ¿Mejor respuesta?",
+        "a": "Enmascarar o sintetizar datos de prueba; producción controlada",
+        "x": "Una copia de prueba con registros reales de clientes es una brecha de producción tras controles más débiles. Enmascarar o datos sintéticos dan realismo sin exponer datos de producción.",
+        "wrong": [
+          "Permitirlo, ya que los desarrolladores ya tienen acceso a producción",
+          "Cifrar la copia y enviar la clave por correo al líder del equipo",
+          "Copiar solo los viernes y borrarla cada lunes por la mañana siempre"
+        ]
+      },
+      "002ad14f-e883-4485-b4ee-588460bb651e": {
+        "q": "Se encuentran claves de nube codificadas en todo el historial del repositorio. ¿Cuál es la respuesta correcta?",
+        "a": "Revocar y rotar los secretos, luego purgar y añadir escaneo",
+        "x": "Todo lo confirmado debe tratarse como comprometido: revocar y rotar primero, luego purgar el historial, mover secretos a una bóveda y bloquear empujes con escaneo de secretos.",
+        "wrong": [
+          "Borrar el archivo en una confirmación nueva y seguir adelante en silencio",
+          "Hacer privado el repositorio y seguir usando las mismas claves de nube",
+          "Renombrar las variables para que los escáneres dejen de marcarlas ya"
+        ]
+      },
+      "7062d4c9-28d0-4ff2-8979-86abff077bd1": {
+        "q": "Una dependencia con una vulnerabilidad crítica conocida no tiene responsable ni fecha de parche. ¿Mejor control?",
+        "a": "Rastrearla en el SBOM con un responsable y plazo de parche",
+        "x": "El análisis de composición de software más un SBOM convierte fallas de cadena de suministro en trabajo con responsable y fecha. Ocultar la alerta o fijar para siempre intercambia una vulnerabilidad conocida por comodidad.",
+        "wrong": [
+          "Esperar la próxima versión mayor para actualizar todo el conjunto ya",
+          "Quitar la alerta del escáner para que el panel se mantenga verde",
+          "Fijar la versión vieja para siempre y evitar cambios que rompan algo"
+        ]
+      },
+      "4f251e6f-6062-4ed2-b186-710e965107f9": {
+        "q": "SAST reporta limpio, pero una prueba de penetración encuentra una falla de autorización en ejecución. ¿Cuál es la lección?",
+        "a": "El análisis estático no puede probar la autorización en ejecución",
+        "x": "Cada técnica prueba una porción distinta: SAST encuentra patrones peligrosos en el código fuente, mientras la lógica de autorización, la configuración y el comportamiento en ejecución necesitan DAST, revisión y pruebas de penetración.",
+        "wrong": [
+          "Las herramientas SAST son inútiles y deben retirarse por completo ya",
+          "Los probadores solo deben reprobar lo que los escáneres ya reportaron",
+          "Escaneos limpios significan que la versión no necesita más pruebas"
+        ]
+      },
+      "148336bc-7e98-47fe-9849-b86df5b36e26": {
+        "q": "Los desarrolladores despliegan directo a producción desde portátiles usando credenciales compartidas. ¿Mejor corrección?",
+        "a": "Desplegar solo por CI/CD con identidad individual y auditada",
+        "x": "El pipeline es infraestructura de producción: despliega con su propia identidad auditada, con puertas de pruebas y escaneos. Las credenciales compartidas de portátil destruyen la atribución y evaden cada puerta.",
+        "wrong": [
+          "Compartir una contraseña más fuerte solo entre desarrolladores sénior",
+          "Permitir despliegues desde portátil los viernes con menos tráfico",
+          "Registrar despliegues en una hoja que el equipo actualiza semanalmente"
+        ]
+      },
+      "40072425-05d4-4679-9140-495ffb35d326": {
+        "q": "Los registros de aplicación contienen contraseñas y tokens de sesión, guardados en cada servidor. ¿Mejor respuesta?",
+        "a": "Dejar de registrar secretos; proteger y centralizar el almacén",
+        "x": "Los registros pertenecen a un almacén central, con acceso restringido y resistente a manipulación, y nunca deben contener secretos; de lo contrario, el propio almacén de registros se convierte en la brecha.",
+        "wrong": [
+          "Guardar los registros más tiempo para investigar incidentes pasados",
+          "Restringir el acceso a registros a quienes escribieron el código",
+          "Comprimir registros viejos para que los secretos ocupen menos disco"
+        ]
+      },
+      "642e2a07-1067-4ede-983f-a4c23efbbf2f": {
+        "q": "Los tickets de vulnerabilidad cierran rápido pero siguen reabriéndose tras el lanzamiento. ¿Qué métrica dice la verdad?",
+        "a": "Seguir reaperturas y defectos escapados, no velocidad de cierre",
+        "x": "La velocidad de cierre por sí sola recompensa arreglos superficiales. Defectos escapados, tasas de reapertura y tiempo de remediación por severidad muestran si los arreglos realmente se sostienen.",
+        "wrong": [
+          "Recompensar equipos por cerrar tickets en un día laborable siempre",
+          "Reportar solo hallazgos críticos a la alta gerencia cada mes ya",
+          "Cerrar hallazgos automáticamente tras treinta días tranquilos ya"
+        ]
+      },
+      "e12c4a1f-acbf-4153-80a8-35af38085ae1": {
+        "q": "¿Para qué es realmente el fuzzing en un programa de desarrollo seguro?",
+        "a": "Alimentar entrada mal formada para hallar caídas y fallas",
+        "x": "El fuzzing lanza entrada mal formada e inesperada a analizadores e interfaces para sacar caídas, fallas de memoria y casos no manejados que las pruebas normales nunca alcanzan.",
+        "wrong": [
+          "Cifrar el tráfico de prueba para que atacantes no lean las cargas",
+          "Comprobar que cada función tenga un caso de prueba unitaria igual",
+          "Medir el tiempo de respuesta bajo carga pesada simulada de usuarios"
+        ]
+      },
+      "bafa2c07-a272-4c11-b1bd-c98d46093921": {
+        "q": "Para cumplir un plazo, un desarrollador aprueba y fusiona su propia solicitud de cambios. ¿Mejor respuesta gerencial?",
+        "a": "Exigir revisión independiente; los autores nunca aprueban lo suyo",
+        "x": "La evidencia de revisión depende de la independencia. La protección de ramas debe exigir un segundo par de ojos; la presión de plazos es exactamente cuando la autoaprobación hace su daño.",
+        "wrong": [
+          "Permitir autoaprobación cuando el cambio parece pequeño y seguro ya",
+          "Dejar que el servidor de construcción apruebe tras pasar las pruebas",
+          "Revisar el código tras el lanzamiento si los usuarios reportan fallas"
+        ]
+      },
+      "e8286e14-ee6b-4168-9c97-4f0c063dbf13": {
+        "q": "Una biblioteca popular de código abierto la mantiene un voluntario y no ha lanzado en dos años. ¿Mejor enfoque?",
+        "a": "Evaluar la salud de mantenimiento y planear reemplazo o bifurcación",
+        "x": "La evaluación de código abierto sopesa licencia, actividad de mantenedores, cadencia de lanzamientos y respuesta a vulnerabilidades. Una dependencia que sostiene peso sin mantenedor necesita plan de reemplazo o bifurcación.",
+        "wrong": [
+          "Adoptarla igual porque la licencia no cuesta nada a la empresa hoy",
+          "Incorporar el código y nunca revisarlo de nuevo tras la adopción",
+          "Ocultar su uso para que los auditores nunca hagan preguntas difíciles"
+        ]
+      },
+      "61531c5f-ef1b-495b-9680-8fbd3f66d004": {
+        "q": "Un proveedor de software comercial crítico se niega a compartir ninguna práctica de seguridad. ¿Mejor decisión?",
+        "a": "Exigir evidencia y términos contractuales, o elegir otro proveedor",
+        "x": "El software adquirido hereda el ciclo de vida del proveedor. Sin evidencia, compromisos de divulgación y términos contractuales, las opciones honestas son controles compensatorios con aceptación formal u otro proveedor.",
+        "wrong": [
+          "Aceptar la garantía verbal del equipo de ventas y seguir adelante ya",
+          "Comprarlo y depender solo de controles perimetrales para la seguridad",
+          "Omitir la evaluación porque el software comercial siempre es seguro"
+        ]
+      },
+      "14756f10-f955-4a14-a852-1661f8a66876": {
+        "q": "Un producto SaaS procesará datos de clientes. ¿Qué debe revisarse antes de adoptarlo?",
+        "a": "Revisar SOC 2, términos, subprocesadores y salida/exportación",
+        "x": "Los servicios gestionados desplazan las operaciones, no la responsabilidad. Revisa informes de aseguramiento, manejo de datos, subprocesadores, credenciales de integración y cómo vuelven los datos al salir.",
+        "wrong": [
+          "Revisar la página de precios y la tabla completa de comparación ya",
+          "Preguntar si la interfaz admite modo oscuro para el personal de hoy",
+          "Confirmar que la oficina del proveedor esté en nuestra zona horaria"
+        ]
+      },
+      "17e25e68-dad2-40d8-80ed-349145082a6a": {
+        "q": "Un asistente de codificación de IA genera código que los desarrolladores fusionan sin revisar. ¿Cuál es el control del riesgo?",
+        "a": "Tratar el código generado como no confiable: revisar, escanear, probar",
+        "x": "El código generado puede cargar patrones inseguros, problemas de licencia y dependencias inventadas. Pasa la misma revisión, escaneo y pruebas que el código humano; la responsabilidad recae en quien lo fusiona.",
+        "wrong": [
+          "Confiar, ya que el modelo entrenó con millones de muestras de código hoy",
+          "Fusionar más rápido y corregir solo si los usuarios se quejan luego",
+          "Prohibir toda herramienta y volver a escribir código solo a mano ya"
+        ]
+      },
+      "de8ab2ae-b814-4421-9f86-bbe876572db6": {
+        "q": "¿Cuál es la defensa principal correcta contra la inyección SQL en código de aplicación?",
+        "a": "Usar consultas parametrizadas en cada llamada a la base de datos",
+        "x": "Las consultas parametrizadas separan código de datos por construcción. Listas de bloqueo, tablas renombradas y errores ocultos son capas cosméticas que un atacante rodea.",
+        "wrong": [
+          "Bloquear la palabra SELECT en cada campo de entrada de usuario ya",
+          "Ocultar errores de base de datos tras una página genérica de error",
+          "Renombrar tablas para que los atacantes no adivinen sus nombres ya"
+        ]
+      },
+      "161f0222-fa40-4a37-bc50-9209b77ea123": {
+        "q": "Cambiar el ID de registro en una URL de API devuelve registros de otros clientes. ¿Cuál es la falla y la corrección?",
+        "a": "Comprobar la propiedad del objeto en el servidor en cada solicitud",
+        "x": "Esto es autorización a nivel de objeto rota: la autenticación pasó, pero el servidor nunca comprobó que el llamante posee el objeto. ID inadivinables son oscuridad, no autorización.",
+        "wrong": [
+          "Usar identificadores de registro más largos y difíciles de adivinar",
+          "Ocultar el identificador dentro de una cookie en vez de la URL ya",
+          "Advertir en los términos que no se acceda a registros de otros ya"
+        ]
+      },
+      "77e87ee4-86c6-4a96-8f4f-8dfaedfde7ab": {
+        "q": "Un analista deduce salarios individuales desde consultas agregadas permitidas a la base de datos. ¿Qué controles encajan?",
+        "a": "Aplicar límites de agregación, vistas e instanciación múltiple",
+        "x": "Los ataques de inferencia extraen valores protegidos desde consultas permitidas. Umbrales de agregación, vistas restringidas e instanciación múltiple entre niveles de clasificación limitan lo que puede deducirse.",
+        "wrong": [
+          "Cifrar los archivos de base de datos y rotar claves cada trimestre",
+          "Dar a analistas acceso directo a tablas para informes más rápidos ya",
+          "Respaldar la base de datos cada noche a una biblioteca de cintas ya"
+        ]
+      },
+      "7f85ce29-3ff4-48a4-b0c3-9b156d60dd46": {
+        "q": "Un servidor de actualizaciones comprometido empuja una construcción troyanizada a cada estación. ¿Qué control lo previene?",
+        "a": "Firmar artefactos y verificar firmas antes de la instalación",
+        "x": "La firma de código con verificación antes de instalar significa que un punto de distribución comprometido no puede sustituir código malicioso. Las sumas alojadas junto a la descarga no prueban nada.",
+        "wrong": [
+          "Escanear actualizaciones con antivirus después de que se instalen ya",
+          "Publicar sumas de verificación en el mismo servidor de descargas ya",
+          "Confiar en actualizaciones que llegan en horario laboral normal hoy"
+        ]
+      },
       "f2d7509b-c0ed-40d9-b5c7-380d73ed8092": {
         "q": "Un informe de incidente dice que el atacante usó T1059.001 (PowerShell). ¿Qué marco te permite consultar qué significa esa técnica?",
         "a": "MITRE ATT&CK: una base de conocimiento de tácticas, técnicas y procedimientos de adversarios, cada uno con un identificador",
@@ -141038,11 +142693,11 @@
     "fr": {
       "cissp-d7b": {
         "title": "Domaine 7 : Opérations de sécurité en profondeur (13 %)",
-        "summary": "Enquêtes et criminalistique, journalisation et surveillance, configuration et opérations privilégiées, gestion des incidents, correctifs et changements, reprise et reprise après sinistre, sécurité physique et sécurité du personnel."
+        "summary": "Enquêtes et criminalistique numérique, journalisation et surveillance, configuration et opérations privilégiées, gestion des incidents, correctifs et changements, reprise et reprise après sinistre, sécurité physique et sécurité des personnes."
       },
       "cissp-d8b": {
-        "title": "Domaine 8 : Développement logiciel en profondeur (10 %)",
-        "summary": "Cycle de développement sécurisé et DevSecOps, dépôts de code et chaîne d'approvisionnement, codage sécurisé et API, bases de données, code malveillant et sécurité de l'IA/ML."
+        "title": "Domaine 8 : Sécurité du développement logiciel en profondeur (10 %)",
+        "summary": "SDLC sécurisé et DevSecOps, dépôts de code et chaîne d'approvisionnement, codage sécurisé et API, bases de données, code malveillant et sécurité de l'IA et de l'apprentissage automatique."
       },
       "py-flow": {
         "title": "Contrôle de flux et fonctions",
@@ -141952,11 +143607,11 @@
     "es": {
       "cissp-d7b": {
         "title": "Dominio 7: Operaciones de seguridad en profundidad (13 %)",
-        "summary": "Investigaciones y forense, registro y monitoreo, configuración y operaciones privilegiadas, gestión de incidentes, parches y cambios, recuperación y recuperación ante desastres, seguridad física y seguridad del personal."
+        "summary": "Investigaciones y forense, registro y monitoreo, configuración y operaciones privilegiadas, gestión de incidentes, parcheo y cambio, recuperación y recuperación ante desastres, seguridad física y seguridad del personal."
       },
       "cissp-d8b": {
         "title": "Dominio 8: Desarrollo de software en profundidad (10 %)",
-        "summary": "Ciclo de desarrollo seguro y DevSecOps, repositorios de código y cadena de suministro, codificación segura y API, bases de datos, código malicioso y seguridad de IA/ML."
+        "summary": "SDLC seguro y DevSecOps, repositorios de código y cadena de suministro, codificación segura y API, bases de datos, código malicioso y seguridad de IA/ML."
       },
       "py-flow": {
         "title": "Control de flujo y funciones",

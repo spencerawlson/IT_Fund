@@ -72,8 +72,8 @@ describe('content export', () => {
   // overlays keyed by card UUID (shared-UUID rule), premium translations
   // gated like lessons (premium-bundle rule). The five FREE decks (57
   // cards, 7 puzzles) and the nine Security+ decks (124 cards, 6 puzzles,
-  // second tranche 2026-12-17) and the twenty-three CISSP decks (294
-  // cards incl. the cissp-d3b/d4b/d5b/d6b deep dives 2026-12-19,
+  // second tranche 2026-12-17) and the twenty-five CISSP decks (334
+  // cards incl. all eight deep dives cissp-d1b..cissp-d8b 2026-12-19,
   // 5 puzzles) are fully translated fr+es; every
   // other deck's cards are still English and the census says exactly that;
   // deck titles/summaries are translated for all 228 decks (catalogue tranche). Public
@@ -87,7 +87,7 @@ describe('content export', () => {
     const CISSP_DECKS = [
       'cissp-mindset', 'cissp-d1', 'cissp-d1b', 'cissp-d2', 'cissp-d2b',
       'cissp-d3', 'cissp-d3b', 'cissp-d4', 'cissp-d4b', 'cissp-d5', 'cissp-d5b',
-      'cissp-d6', 'cissp-d6b', 'cissp-d7', 'cissp-d8',
+      'cissp-d6', 'cissp-d6b', 'cissp-d7', 'cissp-d7b', 'cissp-d8', 'cissp-d8b',
       'cissp-cap-d1', 'cissp-cap-d2', 'cissp-cap-d3', 'cissp-cap-d4',
       'cissp-cap-d5', 'cissp-cap-d6', 'cissp-cap-d7', 'cissp-cap-d8',
     ];
@@ -96,10 +96,10 @@ describe('content export', () => {
       'cy-soc', 'cy-threat-actors', 'cy-malware',
     ];
     const TRANSLATED_DECKS = [...LIB_FREE_DECKS, ...SECURITY_DECKS, ...CISSP_DECKS, ...CYBER_BEGINNER_DECKS];
-    it('exports free + Security+ + CISSP + Cyber beginner decks fr/es, census 657/43, all 228 deck titles', () => {
+    it('exports free + Security+ + CISSP + Cyber beginner decks fr/es, census 697/45, all 228 deck titles', () => {
       const full = buildContentJson();
       for (const lang of ['fr', 'es']) {
-        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(657);
+        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(697);
         expect(Object.keys(full.puzzlesI18n[lang])).toHaveLength(19);
         expect(Object.keys(full.deckI18n[lang]).sort()).toEqual(allDecks.map((d) => d.id).sort());
       }
@@ -108,7 +108,7 @@ describe('content export', () => {
       const translatedCardIds = new Set(
         allDecks.filter((d) => TRANSLATED_DECKS.includes(d.id)).flatMap((d) => d.cards.map((c) => c.id)),
       );
-      expect(translatedCardIds.size).toBe(657);
+      expect(translatedCardIds.size).toBe(697);
       for (const lang of ['fr', 'es']) {
         expect(new Set(Object.keys(full.cardsI18n[lang]))).toEqual(translatedCardIds);
       }
@@ -121,8 +121,8 @@ describe('content export', () => {
           expect(fresh.deckTitlesI18n[lang][d.id].summary, `${lang} ${d.id} summary`).toBeTruthy();
         }
       }
-      expect(census().translatedCards).toEqual({ fr: 657, es: 657 });
-      expect(census().translatedDecks).toEqual({ fr: 43, es: 43 });
+      expect(census().translatedCards).toEqual({ fr: 697, es: 697 });
+      expect(census().translatedDecks).toEqual({ fr: 45, es: 45 });
       expect(census().translatedDeckTitles).toEqual({ fr: 228, es: 228 });
       expect(census().translatedCatalogue).toEqual({
         fr: { paths: 13, courses: 21, tracks: 21 },
@@ -196,8 +196,8 @@ describe('content export', () => {
     const full = buildContentJson();
     expect(JSON.stringify(full.lessonsI18n.fr['sec-malware'])).toContain(frPremium);
     expect(JSON.stringify(full.lessonsI18n.es['sec-malware'])).toContain(esPremium);
-    expect(Object.keys(full.lessonsI18n.fr).sort()).toEqual(['cissp-cap-d1', 'cissp-cap-d2', 'cissp-cap-d3', 'cissp-cap-d4', 'cissp-cap-d5', 'cissp-cap-d6', 'cissp-cap-d7', 'cissp-cap-d8', 'cissp-d1', 'cissp-d1b', 'cissp-d2', 'cissp-d2b', 'cissp-d3', 'cissp-d3b', 'cissp-d4', 'cissp-d4b', 'cissp-d5', 'cissp-d5b', 'cissp-d6', 'cissp-d6b', 'cissp-d7', 'cissp-d8', 'cissp-mindset', 'cy-ad-cloud-attacks', 'cy-detection', 'cy-frameworks', 'cy-ir-forensics', 'cy-linux', 'cy-pentest', 'cy-soc', 'cy-web', 'it-binary-basics', 'it-files-cli', 'it-hardware', 'it-os-boot', 'it-storage-memory', 'it-what-is-it', 'lx-bash', 'lx-cli', 'lx-logs', 'lx-network', 'lx-packages', 'lx-perms', 'lx-secure', 'lx-systemd', 'lx-text', 'lx-users', 'net-devices-media', 'net-ip-subnet', 'net-ops', 'net-osi', 'net-ports', 'net-security', 'net-services-wireless', 'net-switch-route', 'net-troubleshoot', 'rt-routing-security', 'sec-ai-apps', 'sec-architecture', 'sec-concepts', 'sec-crypto', 'sec-governance', 'sec-iam', 'sec-malware', 'sec-ops', 'sec-threats']);
-    expect(Object.keys(full.lessonsI18n.es).sort()).toEqual(['cissp-cap-d1', 'cissp-cap-d2', 'cissp-cap-d3', 'cissp-cap-d4', 'cissp-cap-d5', 'cissp-cap-d6', 'cissp-cap-d7', 'cissp-cap-d8', 'cissp-d1', 'cissp-d1b', 'cissp-d2', 'cissp-d2b', 'cissp-d3', 'cissp-d3b', 'cissp-d4', 'cissp-d4b', 'cissp-d5', 'cissp-d5b', 'cissp-d6', 'cissp-d6b', 'cissp-d7', 'cissp-d8', 'cissp-mindset', 'cy-ad-cloud-attacks', 'cy-detection', 'cy-frameworks', 'cy-ir-forensics', 'cy-linux', 'cy-pentest', 'cy-soc', 'cy-web', 'it-binary-basics', 'it-files-cli', 'it-hardware', 'it-os-boot', 'it-storage-memory', 'it-what-is-it', 'lx-bash', 'lx-cli', 'lx-logs', 'lx-network', 'lx-packages', 'lx-perms', 'lx-secure', 'lx-systemd', 'lx-text', 'lx-users', 'net-devices-media', 'net-ip-subnet', 'net-ops', 'net-osi', 'net-ports', 'net-security', 'net-services-wireless', 'net-switch-route', 'net-troubleshoot', 'rt-routing-security', 'sec-ai-apps', 'sec-architecture', 'sec-concepts', 'sec-crypto', 'sec-governance', 'sec-iam', 'sec-malware', 'sec-ops', 'sec-threats']);
+    expect(Object.keys(full.lessonsI18n.fr).sort()).toEqual(['cissp-cap-d1', 'cissp-cap-d2', 'cissp-cap-d3', 'cissp-cap-d4', 'cissp-cap-d5', 'cissp-cap-d6', 'cissp-cap-d7', 'cissp-cap-d8', 'cissp-d1', 'cissp-d1b', 'cissp-d2', 'cissp-d2b', 'cissp-d3', 'cissp-d3b', 'cissp-d4', 'cissp-d4b', 'cissp-d5', 'cissp-d5b', 'cissp-d6', 'cissp-d6b', 'cissp-d7', 'cissp-d7b', 'cissp-d8', 'cissp-d8b', 'cissp-mindset', 'cy-ad-cloud-attacks', 'cy-detection', 'cy-frameworks', 'cy-ir-forensics', 'cy-linux', 'cy-pentest', 'cy-soc', 'cy-web', 'it-binary-basics', 'it-files-cli', 'it-hardware', 'it-os-boot', 'it-storage-memory', 'it-what-is-it', 'lx-bash', 'lx-cli', 'lx-logs', 'lx-network', 'lx-packages', 'lx-perms', 'lx-secure', 'lx-systemd', 'lx-text', 'lx-users', 'net-devices-media', 'net-ip-subnet', 'net-ops', 'net-osi', 'net-ports', 'net-security', 'net-services-wireless', 'net-switch-route', 'net-troubleshoot', 'rt-routing-security', 'sec-ai-apps', 'sec-architecture', 'sec-concepts', 'sec-crypto', 'sec-governance', 'sec-iam', 'sec-malware', 'sec-ops', 'sec-threats']);
+    expect(Object.keys(full.lessonsI18n.es).sort()).toEqual(['cissp-cap-d1', 'cissp-cap-d2', 'cissp-cap-d3', 'cissp-cap-d4', 'cissp-cap-d5', 'cissp-cap-d6', 'cissp-cap-d7', 'cissp-cap-d8', 'cissp-d1', 'cissp-d1b', 'cissp-d2', 'cissp-d2b', 'cissp-d3', 'cissp-d3b', 'cissp-d4', 'cissp-d4b', 'cissp-d5', 'cissp-d5b', 'cissp-d6', 'cissp-d6b', 'cissp-d7', 'cissp-d7b', 'cissp-d8', 'cissp-d8b', 'cissp-mindset', 'cy-ad-cloud-attacks', 'cy-detection', 'cy-frameworks', 'cy-ir-forensics', 'cy-linux', 'cy-pentest', 'cy-soc', 'cy-web', 'it-binary-basics', 'it-files-cli', 'it-hardware', 'it-os-boot', 'it-storage-memory', 'it-what-is-it', 'lx-bash', 'lx-cli', 'lx-logs', 'lx-network', 'lx-packages', 'lx-perms', 'lx-secure', 'lx-systemd', 'lx-text', 'lx-users', 'net-devices-media', 'net-ip-subnet', 'net-ops', 'net-osi', 'net-ports', 'net-security', 'net-services-wireless', 'net-switch-route', 'net-troubleshoot', 'rt-routing-security', 'sec-ai-apps', 'sec-architecture', 'sec-concepts', 'sec-crypto', 'sec-governance', 'sec-iam', 'sec-malware', 'sec-ops', 'sec-threats']);
     // Translated slides derive from the translated body, localized title.
     expect(full.lessonsI18n.fr['sec-concepts'].slides[0].title).toBe("Vue d'ensemble");
     expect(full.lessonsI18n.es['sec-concepts'].slides[0].title).toBe('Resumen');

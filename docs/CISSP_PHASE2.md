@@ -135,9 +135,9 @@ pentest scope argument, Metrics that hide the breach.
 - Serving: judgment questions join the CISSP exam in the served language. The exam flip stays all-or-nothing — a fr/es CISSP exam serves only when the whole card pool AND every judgment overlay are complete in that language; until the card pool completes (555/2,356 pool cards translated at this slice), a fr/es request still serves the English exam labelled `en`, judgment questions included in English. No language mixing, no silently dropped judgment questions.
 
 ## Game-plan slice 5 (Dec 19, 2026)
-- Domain 8 Deep Dive (`cissp-d8b`): objectives-first lesson (8.1–8.5) + 20 original cards (4 per objective, correct never longest). English-first; FR/ES title/summary only, body/cards queued (`LESSON_I18N_QUEUE`: cissp-d8b, after cissp-d4b FR/ES landed).
+- Domain 8 Deep Dive (`cissp-d8b`): objectives-first lesson (8.1–8.5) + 20 original cards (4 per objective, correct never longest). FR/ES body + cards translated 2026-12-19 (queue entry removed; CISSP 25/25, 68 translated lessons/lang, 697 translated cards/lang, queue empty).
 - Census: 227 decks/lessons, 3,329 cards, sitemap 361.
 
 ## Game-plan slice 6 (Dec 19, 2026)
-- Domain 7 Deep Dive (`cissp-d7b`): objectives-first lesson (7.1–7.15) + 20 original cards (covering all 15 objectives, correct never longest, shortest ≥80% of longest). English-first; FR/ES title/summary only, body/cards queued (`LESSON_I18N_QUEUE`: cissp-d7b, cissp-d8b; cissp-d4b FR/ES landed in #316).
+- Domain 7 Deep Dive (`cissp-d7b`): objectives-first lesson (7.1–7.15) + 20 original cards (covering all 15 objectives, correct never longest, shortest ≥80% of longest). FR/ES body + cards translated 2026-12-19 (queue entry removed; CISSP 25/25, queue empty).
 - Census: 228 decks/lessons, 3,349 cards, sitemap 362.
