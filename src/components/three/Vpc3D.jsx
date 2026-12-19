@@ -2,6 +2,15 @@ import React from 'react';
 import * as THREE from 'three';
 import ModelViewer from './ModelViewer';
 import { addLabel } from './labels';
+import { useVizT } from '../viz/vizI18n';
+import { useLanguage } from '@/i18n/LanguageContext';
+
+// Scene builders also run via deviceModels (no tr supplied there): fall back
+// to English with {placeholder} substitution, exactly as before.
+const identityT = (s, vars) => (vars
+  ? Object.entries(vars).reduce((a, [k, v]) => a.split(`{${k}}`).join(String(v)), s)
+  : s);
+const pickT = (opts) => (typeof opts === 'function' ? opts : (opts?.tr ?? identityT));
 
 function addBox(scene, parts, o) {
   const geo = new THREE.BoxGeometry(o.w, o.h, o.d);
@@ -68,7 +77,8 @@ function addLine(scene, a, b, color = 0x475569) {
   scene.add(mesh);
 }
 
-export function buildVpc(scene) {
+export function buildVpc(scene, opts) {
+  const tr = pickT(opts);
   const parts = [];
 
   // VPC boundary (wireframe only — visual, not clickable)
@@ -78,63 +88,63 @@ export function buildVpc(scene) {
   addBox(scene, parts, {
     w: 2.4, h: 1, d: 1, x: -12, y: 6.6, z: -7.5,
     color: 0x312e81, emissive: 0x4338ca, emissiveIntensity: 0.4,
-    label: 'VPC (Virtual Private Cloud)',
-    desc: 'Your isolated virtual network in the cloud. You define IP ranges, subnets, route tables, and gateways. Resources inside are private by default.',
+    label: tr('VPC (Virtual Private Cloud)'),
+    desc: tr('Your isolated virtual network in the cloud. You define IP ranges, subnets, route tables, and gateways. Resources inside are private by default.'),
   });
 
   // Public subnet floor
   addBox(scene, parts, {
     w: 12, h: 0.4, d: 14, x: -6.5, y: 0, z: 0,
     color: 0x064e3b, opacity: 0.85, metalness: 0.2,
-    label: 'Public Subnet',
-    desc: 'A subnet with a route to the internet via the Internet Gateway. Resources here (load balancers, web servers) can have public IPs.',
+    label: tr('Public Subnet'),
+    desc: tr('A subnet with a route to the internet via the Internet Gateway. Resources here (load balancers, web servers) can have public IPs.'),
   });
   // Private subnet floor
   addBox(scene, parts, {
     w: 12, h: 0.4, d: 14, x: 6.5, y: 0, z: 0,
     color: 0x1e3a8a, opacity: 0.85, metalness: 0.2,
-    label: 'Private Subnet',
-    desc: 'No direct internet route. Databases and app servers live here, reachable only through the load balancer or a NAT gateway for outbound traffic.',
+    label: tr('Private Subnet'),
+    desc: tr('No direct internet route. Databases and app servers live here, reachable only through the load balancer or a NAT gateway for outbound traffic.'),
   });
 
   // Internet Gateway
   addBox(scene, parts, {
     w: 2.4, h: 2.4, d: 2.4, x: -12.8, y: 2.6, z: 0,
     color: 0xf59e0b, metalness: 0.5, emissive: 0xb45309, emissiveIntensity: 0.3,
-    label: 'Internet Gateway',
-    desc: 'Connects the VPC to the public internet. It allows public-subnet resources to send and receive traffic to and from the outside world.',
+    label: tr('Internet Gateway'),
+    desc: tr('Connects the VPC to the public internet. It allows public-subnet resources to send and receive traffic to and from the outside world.'),
   });
 
   // Load Balancer (in public subnet)
   addBox(scene, parts, {
     w: 2.6, h: 2.6, d: 2.6, x: -6.5, y: 2.7, z: 0,
     color: 0x4f46e5, metalness: 0.4, emissive: 0x4338ca, emissiveIntensity: 0.45,
-    label: 'Load Balancer',
-    desc: 'Distributes incoming internet traffic across multiple targets. It lives in the public subnet and forwards requests to app servers in the private subnet.',
+    label: tr('Load Balancer'),
+    desc: tr('Distributes incoming internet traffic across multiple targets. It lives in the public subnet and forwards requests to app servers in the private subnet.'),
   });
 
   // Web server (public subnet)
   addBox(scene, parts, {
     w: 2.2, h: 2.2, d: 2.2, x: -6.5, y: 2.6, z: 5,
     color: 0x0ea5e9, metalness: 0.4,
-    label: 'Web Server',
-    desc: 'A public-facing instance in the public subnet. Can be reached directly from the internet for static content or APIs.',
+    label: tr('Web Server'),
+    desc: tr('A public-facing instance in the public subnet. Can be reached directly from the internet for static content or APIs.'),
   });
 
   // NAT Gateway (between subnets)
   addBox(scene, parts, {
     w: 2.2, h: 2.2, d: 2.2, x: 0, y: 2.6, z: 0,
     color: 0x14b8a6, metalness: 0.4, emissive: 0x0d9488, emissiveIntensity: 0.3,
-    label: 'NAT Gateway',
-    desc: 'Lets private-subnet instances reach the internet for updates/API calls while staying unreachable from inbound connections. Outbound only.',
+    label: tr('NAT Gateway'),
+    desc: tr('Lets private-subnet instances reach the internet for updates/API calls while staying unreachable from inbound connections. Outbound only.'),
   });
 
   // App servers (private subnet)
   addBox(scene, parts, {
     w: 2.2, h: 2.2, d: 2.2, x: 4.5, y: 2.6, z: -4,
     color: 0x2563eb, metalness: 0.4,
-    label: 'App Server',
-    desc: 'Application instance in the private subnet. It processes business logic and is reachable only via the load balancer — never directly from the internet.',
+    label: tr('App Server'),
+    desc: tr('Application instance in the private subnet. It processes business logic and is reachable only via the load balancer — never directly from the internet.'),
   });
   addBox(scene, parts, {
     w: 2.2, h: 2.2, d: 2.2, x: 4.5, y: 2.6, z: 4,
@@ -145,8 +155,8 @@ export function buildVpc(scene) {
   addCyl(scene, parts, {
     r: 1.4, h: 2.8, x: 9.8, y: 2.6, z: 0,
     color: 0x7c3aed, metalness: 0.5,
-    label: 'Database',
-    desc: 'Managed database in the private subnet. Only the app servers can reach it — no internet exposure, keeping data secure.',
+    label: tr('Database'),
+    desc: tr('Managed database in the private subnet. Only the app servers can reach it — no internet exposure, keeping data secure.'),
   });
 
   // Connectivity lines
@@ -161,18 +171,22 @@ export function buildVpc(scene) {
 
   // Floating annotations
   addLabel(scene, 'VPC', 0, 8.2, -7.5, { height: 1.1 });
-  addLabel(scene, 'Internet Gateway', -12.8, 4.6, 0);
-  addLabel(scene, 'Load Balancer', -6.5, 4.7, 0);
-  addLabel(scene, 'Web Server', -6.5, 4.6, 5);
-  addLabel(scene, 'NAT Gateway', 0, 4.6, 0);
-  addLabel(scene, 'App Servers', 4.5, 4.6, 0);
-  addLabel(scene, 'Database', 9.8, 4.9, 0);
-  addLabel(scene, 'Public Subnet', -6.5, 1.1, -6.2, { height: 0.75 });
-  addLabel(scene, 'Private Subnet', 6.5, 1.1, -6.2, { height: 0.75 });
+  addLabel(scene, tr('Internet Gateway'), -12.8, 4.6, 0);
+  addLabel(scene, tr('Load Balancer'), -6.5, 4.7, 0);
+  addLabel(scene, tr('Web Server'), -6.5, 4.6, 5);
+  addLabel(scene, tr('NAT Gateway'), 0, 4.6, 0);
+  addLabel(scene, tr('App Servers'), 4.5, 4.6, 0);
+  addLabel(scene, tr('Database'), 9.8, 4.9, 0);
+  addLabel(scene, tr('Public Subnet'), -6.5, 1.1, -6.2, { height: 0.75 });
+  addLabel(scene, tr('Private Subnet'), 6.5, 1.1, -6.2, { height: 0.75 });
 
   return parts;
 }
 
 export default function Vpc3D() {
-  return <ModelViewer buildScene={buildVpc} cameraPos={[20, 14, 24]} target={[0, 2, 0]} />;
+  const tr = useVizT();
+  const { lang } = useLanguage();
+  // key={lang}: ModelViewer builds the scene once, so remount to rebuild
+  // the floating labels / part info in the newly chosen language.
+  return <ModelViewer key={lang} buildScene={(scene, opts) => buildVpc(scene, { ...opts, tr })} cameraPos={[20, 14, 24]} target={[0, 2, 0]} />;
 }

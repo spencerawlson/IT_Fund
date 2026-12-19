@@ -1,6 +1,7 @@
 import React from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { useVizT } from '../viz/vizI18n';
 
 const ACCENT_CLS = {
   rose: 'border-rose-500/30 bg-rose-500/[0.06] text-rose-700',
@@ -20,6 +21,7 @@ export function useBreakScenarios(overrides = []) {
 
 export default function BreakItControls({ scenarios = BREAK_SCENARIOS, scenario, onScenarioChange, accent = 'rose' }) {
   const { t } = useLanguage();
+  const tr = useVizT();
   const cls = ACCENT_CLS[accent] ?? ACCENT_CLS.rose;
 
   return (
@@ -40,10 +42,10 @@ export default function BreakItControls({ scenarios = BREAK_SCENARIOS, scenario,
               className={`flex min-h-11 items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition ${
                 active ? 'border-black/20 bg-black/[0.04] text-ink-1' : 'border-black/10 bg-black/[0.06] text-ink-2 hover:bg-black/[0.03]'
               }`}
-              title={s.id === 'none' ? t('lab.breakBaseline') : s.description}
+              title={s.id === 'none' ? t('lab.breakBaseline') : tr(s.description)}
             >
               {Icon && <Icon size={12} />}
-              <span>{s.id === 'none' ? t('lab.breakNormal') : s.label}</span>
+              <span>{s.id === 'none' ? t('lab.breakNormal') : tr(s.label)}</span>
             </button>
           );
         })}

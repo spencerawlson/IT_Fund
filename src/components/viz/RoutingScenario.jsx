@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { DeviceGlyph, deviceKindFor } from '../DeviceIcon';
+import { useVizT } from './vizI18n';
 
 // A data-driven routing-protocol visualization for the Visual Lab ("show me what happens").
 // A scenario is a topology (nodes + links) plus a list of steps; each step can highlight nodes,
@@ -28,6 +29,7 @@ function nodeColor(node, step) {
 }
 
 export default function RoutingScenario({ scenario }) {
+  const tr = useVizT();
   const { nodes, links, steps } = scenario;
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -50,7 +52,7 @@ export default function RoutingScenario({ scenario }) {
   return (
     <div>
       <div className="rounded-xl border border-black/10 bg-white">
-        <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="h-auto w-full" role="img" aria-label={scenario.title}>
+        <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="h-auto w-full" role="img" aria-label={tr(scenario.title)}>
           {/* links */}
           {links.map((l) => {
             const a = pt(l.a); const b = pt(l.b);
@@ -82,8 +84,8 @@ export default function RoutingScenario({ scenario }) {
                 <g transform={`translate(${p.x},${p.y}) scale(0.72)`}>
                   <DeviceGlyph kind={n.kind || deviceKindFor(`${n.id} ${n.label}`)} accent={color} fill="#FFFFFF" />
                 </g>
-                <text x={p.x} y={p.y + 34} textAnchor="middle" fontSize="12" fontWeight="600" fill="#111111">{n.label}</text>
-                {n.sub && <text x={p.x} y={p.y + 48} textAnchor="middle" fontSize="10" fill="#64748b">{n.sub}</text>}
+                <text x={p.x} y={p.y + 34} textAnchor="middle" fontSize="12" fontWeight="600" fill="#111111">{tr(n.label)}</text>
+                {n.sub && <text x={p.x} y={p.y + 48} textAnchor="middle" fontSize="10" fill="#64748b">{tr(n.sub)}</text>}
               </g>
             );
           })}
@@ -95,23 +97,23 @@ export default function RoutingScenario({ scenario }) {
         <motion.div key={step} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
           className="rounded-lg border border-violet-400/30 bg-violet-400/10 px-4 py-3">
           <div className="flex items-center gap-2">
-            <p className="text-sm font-bold text-violet-700">{cur.title}</p>
-            <span className="ml-auto text-[11px] text-ink-3">Step {step + 1} / {steps.length}</span>
+            <p className="text-sm font-bold text-violet-700">{tr(cur.title)}</p>
+            <span className="ml-auto text-[11px] text-ink-3">{tr('Step {n} / {total}', { n: step + 1, total: steps.length })}</span>
           </div>
-          <p className="mt-1.5 text-sm leading-relaxed text-ink-1">{cur.text}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-ink-1">{tr(cur.text)}</p>
         </motion.div>
         <div className="flex items-center gap-2 sm:flex-col">
           <div className="flex gap-2">
-            <button onClick={() => { setPlaying(false); setStep((s) => Math.max(0, s - 1)); }} aria-label="Previous step"
+            <button onClick={() => { setPlaying(false); setStep((s) => Math.max(0, s - 1)); }} aria-label={tr('Previous step')}
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/10 text-ink-2 hover:bg-black/[0.04]"><ChevronLeft size={16} /></button>
-            <button onClick={toggle} className="flex h-9 w-9 items-center justify-center rounded-lg bg-black/[0.04] text-ink-1 hover:bg-black/[0.05]" aria-label={playing ? 'Pause' : 'Play'}>
+            <button onClick={toggle} className="flex h-9 w-9 items-center justify-center rounded-lg bg-black/[0.04] text-ink-1 hover:bg-black/[0.05]" aria-label={playing ? tr('Pause') : tr('Play')}>
               {step >= last ? <RotateCcw size={15} /> : playing ? <Pause size={15} /> : <Play size={15} />}
             </button>
-            <button onClick={() => { setPlaying(false); setStep((s) => Math.min(last, s + 1)); }} aria-label="Next step"
+            <button onClick={() => { setPlaying(false); setStep((s) => Math.min(last, s + 1)); }} aria-label={tr('Next step')}
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/10 text-ink-2 hover:bg-black/[0.04]"><ChevronRight size={16} /></button>
           </div>
           <button onClick={() => { setStep(0); setPlaying(true); }} className="flex items-center justify-center gap-2 rounded-lg border border-black/10 px-3 py-1.5 text-xs font-semibold text-ink-2 hover:bg-black/[0.03]">
-            <RotateCcw size={13} /> Restart
+            <RotateCcw size={13} /> {tr('Restart')}
           </button>
         </div>
       </div>
@@ -119,7 +121,7 @@ export default function RoutingScenario({ scenario }) {
       {/* step scrubber */}
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
         {steps.map((_, i) => (
-          <button key={i} onClick={() => { setPlaying(false); setStep(i); }} aria-label={`Go to step ${i + 1}`} className="flex h-6 items-center px-0.5">
+          <button key={i} onClick={() => { setPlaying(false); setStep(i); }} aria-label={tr('Go to step {n}', { n: i + 1 })} className="flex h-6 items-center px-0.5">
             <span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-violet-400' : 'w-1.5 bg-black/[0.06]'}`} />
           </button>
         ))}

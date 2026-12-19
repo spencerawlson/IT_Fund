@@ -62,6 +62,7 @@ import { isLabFree } from '@/lib/subscription';
 import { FreeLabBadge } from '@/components/labs/FreeLabBadge';
 import Seo from '@/components/Seo';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { useVizT } from '@/components/viz/vizI18n';
 
 // Ordered categories for the gallery.
 const CATEGORIES = ['Hardware', 'Networking', 'Routing', 'Cloud & Scale', 'Security', 'Data & Systems', 'DevOps'];
@@ -217,6 +218,7 @@ function metaFor(id) {
 // the page (and the browser Back button); the stage has no back button of its own.
 function Stage({ id }) {
   const { t, tOr, lang } = useLanguage();
+  const tr = useVizT();
   const meta = metaFor(id);
   const k = SIMULATOR_IDS.has(id) ? KINDS.simulator : (KINDS[meta.kind] || KINDS.anim);
   const Icon = meta.icon;
@@ -231,7 +233,7 @@ function Stage({ id }) {
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-xl font-bold text-ink-1">{displayLabel(meta, lang === 'en' ? undefined : tOr)}</h2>
+            <h2 className="text-xl font-bold text-ink-1">{tr(displayLabel(meta, lang === 'en' ? undefined : tOr))}</h2>
             <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${k.pill}`}>
               <span className={`h-1.5 w-1.5 rounded-full ${k.dot}`} /> {t(k.label)}
             </span>
@@ -244,7 +246,7 @@ function Stage({ id }) {
 
       {NOTES[id] && (
         <div className="mb-4 rounded-xl border border-black/10 bg-black/[0.06] px-4 py-2.5 text-caption text-ink-2">
-          {NOTES[id]}
+          {tr(NOTES[id])}
         </div>
       )}
 
@@ -297,8 +299,8 @@ function Stage({ id }) {
           <div className="mt-2 flex flex-wrap gap-2">
             {refs.map((r) => (
               <Link key={r.moduleId + r.concept} to={`/module/${r.moduleId}`} className="flex items-center gap-2 rounded-lg border border-black/10 bg-black/[0.06] px-3 py-1.5 text-caption transition hover:border-black/25 hover:bg-black/[0.12]">
-                <span className="font-semibold text-ink-1">{r.moduleTitle}</span>
-                <span className="text-ink-2">· {r.concept}</span>
+                <span className="font-semibold text-ink-1">{tr(r.moduleTitle)}</span>
+                <span className="text-ink-2">· {tr(r.concept)}</span>
                 <span className="text-blue-400">→</span>
               </Link>
             ))}

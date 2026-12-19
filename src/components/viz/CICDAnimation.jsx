@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, RotateCcw } from 'lucide-react';
+import { useVizT } from './vizI18n';
 
 const STAGES = [
   { left: 10, label: 'COMMIT', sub: 'Git push', note: 'A developer commits code and pushes to the repo. The pipeline triggers automatically on every push.' },
@@ -11,6 +12,7 @@ const STAGES = [
 ];
 
 export default function CICDAnimation() {
+  const tr = useVizT();
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
 
@@ -47,8 +49,8 @@ export default function CICDAnimation() {
               }`}
               style={{ left: `${s.left}%` }}
             >
-              <p className={`text-[11px] font-bold ${isActive ? 'text-green-700' : isDone ? 'text-blue-700' : 'text-ink-3'}`}>{s.label}</p>
-              <p className="text-[9px] text-ink-3">{s.sub}</p>
+              <p className={`text-[11px] font-bold ${isActive ? 'text-green-700' : isDone ? 'text-blue-700' : 'text-ink-3'}`}>{tr(s.label)}</p>
+              <p className="text-[9px] text-ink-3">{tr(s.sub)}</p>
             </div>
           );
         })}
@@ -66,14 +68,14 @@ export default function CICDAnimation() {
 
         {/* Step indicator */}
         <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[11px] text-ink-3">
-          Stage {step + 1} / {STAGES.length}
+          {tr('Stage {n} / {total}', { n: step + 1, total: STAGES.length })}
         </div>
       </div>
 
       {/* Note */}
       <div className="mt-4 rounded-lg border border-black/10 bg-black/[0.06] px-4 py-3 text-sm">
-        <p className="font-semibold text-ink-1">{current.label}: {current.sub}</p>
-        <p className="text-ink-3">{current.note}</p>
+        <p className="font-semibold text-ink-1">{tr(current.label)}: {tr(current.sub)}</p>
+        <p className="text-ink-3">{tr(current.note)}</p>
       </div>
 
       {/* Controls */}
@@ -83,7 +85,7 @@ export default function CICDAnimation() {
           className="flex items-center gap-2 rounded-lg bg-black/[0.04] px-4 py-2 text-sm font-semibold text-ink-1 transition hover:bg-black/[0.05]"
         >
           {playing && step < STAGES.length - 1 ? <Pause size={15} /> : <Play size={15} />}
-          {playing && step < STAGES.length - 1 ? 'Pause' : 'Play'}
+          {playing && step < STAGES.length - 1 ? tr('Pause') : tr('Play')}
         </button>
         <button
           onClick={reset}
@@ -96,7 +98,7 @@ export default function CICDAnimation() {
             <button
               key={i}
               onClick={() => setStep(i)}
-              aria-label={`Go to step ${i + 1}`}
+              aria-label={tr('Go to step {n}', { n: i + 1 })}
               className="flex h-8 items-center px-0.5"
             >
               <span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-green-400' : 'w-1.5 bg-black/[0.06]'}`} />

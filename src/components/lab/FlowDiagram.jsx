@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, RotateCcw, ArrowRight, Check } from 'lucide-react';
+import { useVizT } from '../viz/vizI18n';
 
 // An animated, step-through flow diagram. Replaces the old text-only step cards: a rail of icon
 // nodes with a progress line and a traveling pulse, plus a focus card that narrates the active
@@ -19,6 +20,7 @@ const accentOf = (name) => ACCENTS[name] || ACCENTS.slate;
 const STEP_MS = 2600;
 
 export default function FlowDiagram({ nodes, tags = [] }) {
+  const tr = useVizT();
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
   const last = nodes.length - 1;
@@ -64,7 +66,7 @@ export default function FlowDiagram({ nodes, tags = [] }) {
                 type="button"
                 onClick={() => { setStep(i); setPlaying(false); }}
                 className="relative z-10 flex w-0 flex-1 flex-col items-center gap-2 text-center outline-none"
-                aria-label={n.title}
+                aria-label={tr(n.title)}
               >
                 <span
                   className={`flex h-11 w-11 items-center justify-center rounded-full border bg-white transition-all duration-300 sm:h-14 sm:w-14 ${
@@ -87,7 +89,7 @@ export default function FlowDiagram({ nodes, tags = [] }) {
                   )}
                 </span>
                 <span className={`text-[10px] font-semibold leading-tight sm:text-xs ${isActive ? 'text-ink-1' : done ? 'text-ink-2' : 'text-ink-3'}`}>
-                  {n.title}
+                  {tr(n.title)}
                 </span>
               </button>
             );
@@ -106,19 +108,19 @@ export default function FlowDiagram({ nodes, tags = [] }) {
         >
           <div className="flex items-center gap-2">
             {active.icon ? <active.icon size={16} className={a.text} aria-hidden="true" /> : null}
-            <p className={`text-sm font-bold ${a.text}`}>{active.title}</p>
-            <span className="ml-auto text-[11px] text-ink-3">Step {step + 1} / {nodes.length}</span>
+            <p className={`text-sm font-bold ${a.text}`}>{tr(active.title)}</p>
+            <span className="ml-auto text-[11px] text-ink-3">{tr('Step {step} / {total}', { step: step + 1, total: nodes.length })}</span>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-ink-1">{active.body}</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-1">{tr(active.body)}</p>
         </motion.div>
 
         <div className="flex items-center gap-2 sm:flex-col">
           <button onClick={toggle} className="flex w-full items-center justify-center gap-2 rounded-lg bg-black/[0.04] px-3 py-2 text-xs font-semibold text-ink-1 transition hover:bg-black/[0.05]">
             {step >= last ? <RotateCcw size={14} /> : playing ? <Pause size={14} /> : <Play size={14} />}
-            {step >= last ? 'Replay' : playing ? 'Pause' : 'Play'}
+            {step >= last ? tr('Replay') : playing ? tr('Pause') : tr('Play')}
           </button>
           <button onClick={restart} className="flex w-full items-center justify-center gap-2 rounded-lg border border-black/10 px-3 py-2 text-xs font-semibold text-ink-2 transition hover:bg-black/[0.03]">
-            <RotateCcw size={14} /> Restart
+            <RotateCcw size={14} /> {tr('Restart')}
           </button>
         </div>
       </div>
@@ -127,7 +129,7 @@ export default function FlowDiagram({ nodes, tags = [] }) {
         <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-ink-3">
           <ArrowRight size={12} className="text-ink-3" aria-hidden="true" />
           {tags.map((t) => (
-            <span key={t} className="rounded-md border border-black/10 bg-black/[0.03] px-2 py-1">{t}</span>
+            <span key={t} className="rounded-md border border-black/10 bg-black/[0.03] px-2 py-1">{tr(t)}</span>
           ))}
         </div>
       )}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, RotateCcw } from 'lucide-react';
+import { useVizT } from './vizI18n';
 
 const NODES = {
   browser: { x: 8, y: 50 },
@@ -22,6 +23,7 @@ const STEPS = [
 ];
 
 export default function DnsAnimation() {
+  const tr = useVizT();
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
 
@@ -62,11 +64,11 @@ export default function DnsAnimation() {
           <line x1="42%" y1="50%" x2="86%" y2="82%" stroke="rgba(255,255,255,0.06)" />
         </svg>
 
-        <Node id="browser" label="BROWSER" sub="www.example.com" />
-        <Node id="resolver" label="RECURSIVE" sub="resolver" />
-        <Node id="root" label="ROOT" sub="." />
+        <Node id="browser" label={tr('BROWSER')} sub="www.example.com" />
+        <Node id="resolver" label={tr('RECURSIVE')} sub={tr('resolver')} />
+        <Node id="root" label={tr('ROOT')} sub="." />
         <Node id="tld" label="TLD" sub=".com" />
-        <Node id="auth" label="AUTHORITATIVE" sub="example.com" />
+        <Node id="auth" label={tr('AUTHORITATIVE')} sub="example.com" />
 
         <motion.div
           key={step}
@@ -76,31 +78,31 @@ export default function DnsAnimation() {
           transition={{ duration: 1.8, times: [0, 0.1, 0.5, 1], ease: 'easeInOut' }}
         >
           <div className="rounded-md border border-amber-500/60 bg-amber-500/15 px-2 py-1 text-[10px] font-bold text-amber-700 shadow">
-            {current.label}
+            {tr(current.label)}
           </div>
         </motion.div>
 
         <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[11px] text-ink-3">
-          Step {step + 1} / {STEPS.length}
+          {tr('Step {n} / {total}', { n: step + 1, total: STEPS.length })}
         </div>
       </div>
 
       <div className="mt-4 rounded-lg border border-black/10 bg-black/[0.06] px-4 py-3 text-sm">
-        <p className="font-semibold text-ink-1">{current.label}</p>
-        <p className="text-ink-3">{current.note}</p>
+        <p className="font-semibold text-ink-1">{tr(current.label)}</p>
+        <p className="text-ink-3">{tr(current.note)}</p>
       </div>
 
       <div className="mt-4 flex items-center gap-3">
         <button onClick={toggle} className="flex items-center gap-2 rounded-lg bg-black/[0.04] px-4 py-2 text-sm font-semibold text-ink-1 transition hover:bg-black/[0.05]">
           {playing && step < STEPS.length - 1 ? <Pause size={15} /> : <Play size={15} />}
-          {playing && step < STEPS.length - 1 ? 'Pause' : 'Play'}
+          {playing && step < STEPS.length - 1 ? tr('Pause') : tr('Play')}
         </button>
         <button onClick={reset} className="flex items-center gap-2 rounded-lg border border-black/10 px-4 py-2 text-sm font-semibold text-ink-2 transition hover:bg-black/[0.03]">
-          <RotateCcw size={15} /> Restart
+          <RotateCcw size={15} /> {tr('Restart')}
         </button>
         <div className="ml-auto flex gap-1.5">
           {STEPS.map((_, i) => (
-            <button key={i} onClick={() => setStep(i)} aria-label={`Go to step ${i + 1}`} className="flex h-8 items-center px-0.5"><span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-blue-400' : 'w-1.5 bg-black/[0.06]'}`} /></button>
+            <button key={i} onClick={() => setStep(i)} aria-label={tr('Go to step {n}', { n: i + 1 })} className="flex h-8 items-center px-0.5"><span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-blue-400' : 'w-1.5 bg-black/[0.06]'}`} /></button>
           ))}
         </div>
       </div>

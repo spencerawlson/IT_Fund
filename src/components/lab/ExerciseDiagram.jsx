@@ -1,6 +1,7 @@
 ﻿import React from 'react';
 import { Activity, ArrowDown, ArrowRight, Cable, CheckCircle2, Database, GitBranch, Monitor, Network, Server, Terminal } from 'lucide-react';
 import './exerciseDiagram.css';
+import { useVizT } from '../viz/vizI18n';
 
 const systems = {
   tcp: ['Client', 'TCP peer'], 'proto-tcp': ['Client', 'TCP peer'], udp: ['Sender', 'Receiver'],
@@ -24,6 +25,7 @@ const pipelines = {
 };
 
 export default function ExerciseDiagram({ id, exercise, values = [], complete }) {
+  const tr = useVizT();
   const system = systems[id];
   const terminal = id === 'terminal' || id === 'subnet';
   const title = terminal ? (id === 'terminal' ? 'Shell configuration' : 'Address worksheet')
@@ -33,16 +35,16 @@ export default function ExerciseDiagram({ id, exercise, values = [], complete })
   }));
   const Icon = terminal ? Terminal : system ? Network : id === 'database' ? Database : GitBranch;
   return <figure className="exercise-diagram">
-    <figcaption><Icon size={18} aria-hidden="true"/>{title}{complete && <span><CheckCircle2 size={14}/>Verified</span>}</figcaption>
+    <figcaption><Icon size={18} aria-hidden="true"/>{tr(title)}{complete && <span><CheckCircle2 size={14}/>{tr('Verified')}</span>}</figcaption>
     {system && <div className="exercise-nodes">{system.map((name, i) => {
       const Device = i === 0 ? Monitor : i === system.length - 1 ? Server : Cable;
       return <React.Fragment key={name}>{i > 0 && <ArrowRight size={16} aria-hidden="true"/>}
-        <div><Device aria-hidden="true"/><strong>{name}</strong></div></React.Fragment>;
+        <div><Device aria-hidden="true"/><strong>{tr(name)}</strong></div></React.Fragment>;
     })}</div>}
     <dl className={terminal ? 'exercise-console' : 'exercise-stages'}>
       {rows.map((row, i) => <div key={row.label}>
-        <dt>{terminal ? <b aria-hidden="true">›</b> : <Activity size={13} aria-hidden="true"/>}{row.label}</dt>
-        <dd>{row.value ?? 'Awaiting selection'}</dd>
+        <dt>{terminal ? <b aria-hidden="true">›</b> : <Activity size={13} aria-hidden="true"/>}{tr(row.label)}</dt>
+        <dd>{row.value != null ? tr(row.value) : tr('Awaiting selection')}</dd>
         {!terminal && <div className="exercise-choices" aria-hidden="true">{Array.from({length: row.count}, (_, option) =>
           <i key={option} className={option === row.position ? 'selected' : ''}/>)}</div>}
         {!system && !terminal && i < rows.length - 1 && <ArrowDown className="exercise-next" size={14} aria-hidden="true"/>}

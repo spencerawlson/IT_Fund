@@ -4,16 +4,18 @@
 import { useState } from 'react';
 import { ArrowRight, CheckCircle2, XCircle, FlaskConical, Info, Layers, Clock, Database } from 'lucide-react';
 import FlowDiagram from './FlowDiagram';
+import { useVizT } from '../viz/vizI18n';
 
 function EndpointStrip({ endpoints }) {
+  const tr = useVizT();
   return (
     <div className="flex flex-wrap items-center gap-2">
       {endpoints.map((ep, i) => (
         <div key={ep.label} className="flex flex-wrap items-center gap-2">
           <div className="glass-1 rounded-xl px-3 py-2 text-center">
-            <div className="text-sm font-bold text-[rgb(var(--ink-1-rgb))]">{ep.label}</div>
+            <div className="text-sm font-bold text-[rgb(var(--ink-1-rgb))]">{tr(ep.label)}</div>
             <div className="font-mono text-xs text-slate-600">{ep.ip}</div>
-            <div className="text-xs text-slate-500">{ep.role}</div>
+            <div className="text-xs text-slate-500">{tr(ep.role)}</div>
           </div>
           {i < endpoints.length - 1 && (
             <ArrowRight className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
@@ -25,6 +27,7 @@ function EndpointStrip({ endpoints }) {
 }
 
 function ProtocolCards({ protocols }) {
+  const tr = useVizT();
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {protocols.map((p) => (
@@ -34,18 +37,18 @@ function ProtocolCards({ protocols }) {
             <h4 className="text-base font-bold text-[rgb(var(--ink-1-rgb))]">{p.name}</h4>
           </div>
           <dl className="mt-2 space-y-1 text-sm">
-            <div className="flex justify-between gap-2"><dt className="text-slate-500">Layer</dt><dd className="text-right font-medium">{p.layer}</dd></div>
-            <div className="flex justify-between gap-2"><dt className="text-slate-500">Port</dt><dd className="text-right font-medium">{p.port}</dd></div>
-            <div className="flex justify-between gap-2"><dt className="text-slate-500">Transport</dt><dd className="text-right font-medium">{p.transport}</dd></div>
-            <div className="flex justify-between gap-2"><dt className="text-slate-500">Format</dt><dd className="text-right font-medium">{p.format}</dd></div>
+            <div className="flex justify-between gap-2"><dt className="text-slate-500">{tr('Layer')}</dt><dd className="text-right font-medium">{tr(p.layer)}</dd></div>
+            <div className="flex justify-between gap-2"><dt className="text-slate-500">{tr('Port')}</dt><dd className="text-right font-medium">{tr(p.port)}</dd></div>
+            <div className="flex justify-between gap-2"><dt className="text-slate-500">{tr('Transport')}</dt><dd className="text-right font-medium">{tr(p.transport)}</dd></div>
+            <div className="flex justify-between gap-2"><dt className="text-slate-500">{tr('Format')}</dt><dd className="text-right font-medium">{tr(p.format)}</dd></div>
             <div className="flex justify-between gap-2">
-              <dt className="text-slate-500">Spec</dt>
+              <dt className="text-slate-500">{tr('Spec')}</dt>
               <dd className="text-right font-medium">
                 <a className="text-violet-700 underline underline-offset-2" href={p.href} target="_blank" rel="noreferrer">{p.rfc}</a>
               </dd>
             </div>
           </dl>
-          <p className="mt-2 text-sm text-slate-600">{p.blurb}</p>
+          <p className="mt-2 text-sm text-slate-600">{tr(p.blurb)}</p>
         </article>
       ))}
     </div>
@@ -53,6 +56,7 @@ function ProtocolCards({ protocols }) {
 }
 
 function PacketTable({ packets, selected, onSelect }) {
+  const tr = useVizT();
   return (
     <div>
       {/* Desktop: real table */}
@@ -60,13 +64,13 @@ function PacketTable({ packets, selected, onSelect }) {
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
-              <th className="px-3 py-2">No.</th>
-              <th className="px-3 py-2">Time</th>
-              <th className="px-3 py-2">Source</th>
-              <th className="px-3 py-2">Destination</th>
-              <th className="px-3 py-2">Protocol</th>
-              <th className="px-3 py-2">Info</th>
-              <th className="px-3 py-2 text-right">Size</th>
+              <th className="px-3 py-2">{tr('No.')}</th>
+              <th className="px-3 py-2">{tr('Time')}</th>
+              <th className="px-3 py-2">{tr('Source')}</th>
+              <th className="px-3 py-2">{tr('Destination')}</th>
+              <th className="px-3 py-2">{tr('Protocol')}</th>
+              <th className="px-3 py-2">{tr('Info')}</th>
+              <th className="px-3 py-2 text-right">{tr('Size')}</th>
             </tr>
           </thead>
           <tbody>
@@ -81,7 +85,7 @@ function PacketTable({ packets, selected, onSelect }) {
                 <td className="px-3 py-2 font-mono text-xs">{pkt.source}</td>
                 <td className="px-3 py-2 font-mono text-xs">{pkt.dest}</td>
                 <td className="px-3 py-2"><span className="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-800">{pkt.protocol}</span></td>
-                <td className="px-3 py-2">{pkt.info}</td>
+                <td className="px-3 py-2">{tr(pkt.info)}</td>
                 <td className="px-3 py-2 text-right font-mono text-xs">{pkt.size}</td>
               </tr>
             ))}
@@ -107,36 +111,37 @@ function PacketTable({ packets, selected, onSelect }) {
               <span className="font-mono text-xs text-slate-500">{pkt.size}</span>
             </div>
             <div className="mt-2 font-mono text-xs text-slate-600">{pkt.source} → {pkt.dest}</div>
-            <div className="mt-1 text-sm font-medium text-[rgb(var(--ink-1-rgb))]">{pkt.info}</div>
+            <div className="mt-1 text-sm font-medium text-[rgb(var(--ink-1-rgb))]">{tr(pkt.info)}</div>
           </button>
         ))}
       </div>
-      <p className="mt-2 text-xs text-slate-500">Tap a packet to decode it, byte by byte, below.</p>
+      <p className="mt-2 text-xs text-slate-500">{tr('Tap a packet to decode it, byte by byte, below.')}</p>
     </div>
   );
 }
 
 function DecodePanel({ packet }) {
+  const tr = useVizT();
   if (!packet) return null;
   const { decode } = packet;
   return (
     <section className="glass-1 rounded-2xl p-4" aria-live="polite">
-      <h4 className="text-base font-bold text-[rgb(var(--ink-1-rgb))]">Packet {packet.no} — {decode.title}</h4>
+      <h4 className="text-base font-bold text-[rgb(var(--ink-1-rgb))]">{tr('Packet {no} — {title}', { no: packet.no, title: tr(decode.title) })}</h4>
       <div className="mt-3 space-y-3">
         {decode.fields.map((f) => (
           <div key={f.name} className="rounded-xl bg-white/70 px-3 py-2">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-              <span className="text-sm font-semibold text-[rgb(var(--ink-1-rgb))]">{f.name}</span>
-              <span className="font-mono text-sm font-bold text-violet-800">{f.value}</span>
+              <span className="text-sm font-semibold text-[rgb(var(--ink-1-rgb))]">{tr(f.name)}</span>
+              <span className="font-mono text-sm font-bold text-violet-800">{tr(f.value)}</span>
             </div>
-            <p className="mt-0.5 text-sm text-slate-600">{f.meaning}</p>
+            <p className="mt-0.5 text-sm text-slate-600">{tr(f.meaning)}</p>
           </div>
         ))}
       </div>
       {decode.note && (
         <p className="mt-3 flex items-start gap-2 text-sm text-slate-600">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" aria-hidden="true" />
-          {decode.note}
+          {tr(decode.note)}
         </p>
       )}
     </section>
@@ -144,21 +149,22 @@ function DecodePanel({ packet }) {
 }
 
 function RecordTypes({ records }) {
+  const tr = useVizT();
   return (
     <section className="glass-1 rounded-2xl p-4">
       <h4 className="flex items-center gap-2 text-base font-bold text-[rgb(var(--ink-1-rgb))]">
         <Database className="h-4 w-4 text-[rgb(var(--action-rgb))]" aria-hidden="true" />
-        Record types you will meet
+        {tr('Record types you will meet')}
       </h4>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         {records.map((r) => (
           <div key={r.type} className="rounded-xl bg-white/70 px-3 py-2">
             <div className="flex items-baseline gap-2">
               <span className="font-mono text-sm font-bold text-violet-800">{r.type}</span>
-              <span className="text-sm font-semibold">{r.name}</span>
+              <span className="text-sm font-semibold">{tr(r.name)}</span>
             </div>
-            <p className="text-sm text-slate-600">{r.meaning}</p>
-            <p className="font-mono text-xs text-slate-500">{r.example}</p>
+            <p className="text-sm text-slate-600">{tr(r.meaning)}</p>
+            <p className="font-mono text-xs text-slate-500">{tr(r.example)}</p>
           </div>
         ))}
       </div>
@@ -167,17 +173,18 @@ function RecordTypes({ records }) {
 }
 
 function CheckQuestions({ questions }) {
+  const tr = useVizT();
   const [picked, setPicked] = useState({});
   return (
-    <section aria-label="Check your understanding">
-      <h3 className="text-lg font-bold text-[rgb(var(--ink-1-rgb))]">Check your understanding</h3>
+    <section aria-label={tr('Check your understanding')}>
+      <h3 className="text-lg font-bold text-[rgb(var(--ink-1-rgb))]">{tr('Check your understanding')}</h3>
       <div className="mt-3 space-y-3">
         {questions.map((q, qi) => {
           const chosen = picked[qi];
           const answered = typeof chosen === 'number';
           return (
             <div key={qi} className="glass-1 rounded-2xl p-4">
-              <p className="font-semibold text-[rgb(var(--ink-1-rgb))]">{qi + 1}. {q.q}</p>
+              <p className="font-semibold text-[rgb(var(--ink-1-rgb))]">{qi + 1}. {tr(q.q)}</p>
               <div className="mt-2 grid gap-2">
                 {q.options.map((opt, oi) => {
                   const isAnswer = oi === q.answer;
@@ -195,14 +202,14 @@ function CheckQuestions({ questions }) {
                     >
                       {answered && isAnswer && <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-600" aria-hidden="true" />}
                       {answered && isChosen && !isAnswer && <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-500" aria-hidden="true" />}
-                      <span>{opt}</span>
+                      <span>{tr(opt)}</span>
                     </button>
                   );
                 })}
               </div>
               {answered && (
                 <p className={`mt-2 text-sm ${chosen === q.answer ? 'text-green-700' : 'text-slate-700'}`}>
-                  {chosen === q.answer ? 'Correct. ' : 'Not quite — the correct answer is highlighted. '}{q.explain}
+                  {chosen === q.answer ? tr('Correct. ') : tr('Not quite — the correct answer is highlighted. ')}{tr(q.explain)}
                 </p>
               )}
             </div>
@@ -214,36 +221,37 @@ function CheckQuestions({ questions }) {
 }
 
 export default function PacketJourney({ journey }) {
+  const tr = useVizT();
   const [selectedNo, setSelectedNo] = useState(journey.packets[0]?.no ?? null);
   const selected = journey.packets.find((p) => p.no === selectedNo) ?? null;
   return (
     <div className="space-y-6">
       <p className="flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
         <FlaskConical className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-        <span><strong>Simulated walkthrough.</strong> {journey.simulatedNote}</span>
+        <span><strong>{tr('Simulated walkthrough.')}</strong> {tr(journey.simulatedNote)}</span>
       </p>
 
-      <section aria-label="Who is talking">
-        <h3 className="mb-2 text-lg font-bold text-[rgb(var(--ink-1-rgb))]">Who is talking</h3>
+      <section aria-label={tr('Who is talking')}>
+        <h3 className="mb-2 text-lg font-bold text-[rgb(var(--ink-1-rgb))]">{tr('Who is talking')}</h3>
         <EndpointStrip endpoints={journey.endpoints} />
       </section>
 
-      <section aria-label="The journey">
-        <h3 className="mb-2 text-lg font-bold text-[rgb(var(--ink-1-rgb))]">The journey</h3>
+      <section aria-label={tr('The journey')}>
+        <h3 className="mb-2 text-lg font-bold text-[rgb(var(--ink-1-rgb))]">{tr('The journey')}</h3>
         <FlowDiagram nodes={journey.nodes} />
       </section>
 
-      <section aria-label="Protocols involved">
-        <h3 className="mb-2 text-lg font-bold text-[rgb(var(--ink-1-rgb))]">Protocols involved</h3>
+      <section aria-label={tr('Protocols involved')}>
+        <h3 className="mb-2 text-lg font-bold text-[rgb(var(--ink-1-rgb))]">{tr('Protocols involved')}</h3>
         <ProtocolCards protocols={journey.protocols} />
       </section>
 
       {journey.records && <RecordTypes records={journey.records} />}
 
-      <section aria-label="Packet capture">
+      <section aria-label={tr('Packet capture')}>
         <h3 className="mb-2 flex items-center gap-2 text-lg font-bold text-[rgb(var(--ink-1-rgb))]">
           <Clock className="h-4 w-4 text-[rgb(var(--action-rgb))]" aria-hidden="true" />
-          Packet capture
+          {tr('Packet capture')}
         </h3>
         <PacketTable packets={journey.packets} selected={selectedNo} onSelect={setSelectedNo} />
       </section>
@@ -251,11 +259,11 @@ export default function PacketJourney({ journey }) {
       <DecodePanel packet={selected} />
 
       {journey.callouts && (
-        <section aria-label="Worth knowing" className="space-y-2">
+        <section aria-label={tr('Worth knowing')} className="space-y-2">
           {journey.callouts.map((c) => (
             <div key={c.title} className="glass-1 rounded-2xl p-4">
-              <h4 className="font-bold text-[rgb(var(--ink-1-rgb))]">{c.title}</h4>
-              <p className="mt-1 text-sm text-slate-600">{c.body}</p>
+              <h4 className="font-bold text-[rgb(var(--ink-1-rgb))]">{tr(c.title)}</h4>
+              <p className="mt-1 text-sm text-slate-600">{tr(c.body)}</p>
             </div>
           ))}
         </section>

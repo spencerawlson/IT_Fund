@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useVizT } from './vizI18n';
 import { HelpCircle, Pause, Play, RotateCcw } from 'lucide-react';
 
 const STEPS = [
@@ -27,6 +28,7 @@ const PATHS = [
 ];
 
 export default function SecurityIncidentAnimation() {
+  const tr = useVizT();
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
   const pxRef = useRef(0);
@@ -85,7 +87,7 @@ export default function SecurityIncidentAnimation() {
                 }}
               >
                 <div className="relative -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] text-ink-2 sm:text-[10px]">
-                  {node.label}
+                  {tr(node.label)}
                 </div>
               </div>
             );
@@ -93,33 +95,33 @@ export default function SecurityIncidentAnimation() {
         </div>
 
         <div className="absolute left-1/2 top-[14px] -translate-x-1/2 text-[11px] text-ink-3">
-          Step {step + 1} / {STEPS.length}
+          {tr('Step {n} / {total}', { n: step + 1, total: STEPS.length })}
         </div>
       </div>
 
       <div className="mt-4 rounded-lg border border-black/10 bg-black/[0.06] px-4 py-3 text-sm">
-        <p className="font-semibold text-ink-1">{current.label}</p>
-        <p className="text-ink-3">{current.note}</p>
+        <p className="font-semibold text-ink-1">{tr(current.label)}</p>
+        <p className="text-ink-3">{tr(current.note)}</p>
       </div>
 
       <div className="mt-4 flex items-center gap-3">
         <button onClick={toggle} className="flex items-center gap-2 rounded-lg bg-black/[0.04] px-4 py-2 text-sm font-semibold text-ink-1 transition hover:bg-black/[0.05]">
           {playing && step < STEPS.length - 1 ? <Pause size={15} /> : <Play size={15} />}
-          {playing && step < STEPS.length - 1 ? 'Pause' : 'Play'}
+          {playing && step < STEPS.length - 1 ? tr('Pause') : tr('Play')}
         </button>
         <button onClick={reset} className="flex items-center gap-2 rounded-lg border border-black/10 px-4 py-2 text-sm font-semibold text-ink-2 transition hover:bg-black/[0.03]">
-          <RotateCcw size={15} /> Restart
+          <RotateCcw size={15} /> {tr('Restart')}
         </button>
         <div className="ml-auto flex gap-1.5">
           {STEPS.map((_, i) => (
-            <button key={i} onClick={() => setStep(i)} aria-label={`Go to step ${i + 1}`} className="flex h-8 items-center px-0.5"><span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-rose-400' : 'w-1.5 bg-black/[0.06]'}`} /></button>
+            <button key={i} onClick={() => setStep(i)} aria-label={tr('Go to step {n}', { n: i + 1 })} className="flex h-8 items-center px-0.5"><span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-rose-400' : 'w-1.5 bg-black/[0.06]'}`} /></button>
           ))}
         </div>
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px] text-ink-3">
-        <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1"><HelpCircle size={10}/> Phishing → endpoint → C2</span>
-        <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1">Identity + Zero Trust + SOC response</span>
+        <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1"><HelpCircle size={10}/> {tr('Phishing → endpoint → C2')}</span>
+        <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1">{tr('Identity + Zero Trust + SOC response')}</span>
       </div>
     </div>
   );

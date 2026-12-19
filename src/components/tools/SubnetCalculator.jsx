@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useVizT } from '../viz/vizI18n';
 
 function ipToInt(o) {
   return (((o[0] << 24) >>> 0) + (o[1] << 16) + (o[2] << 8) + o[3]) >>> 0;
@@ -18,6 +19,7 @@ function parseOctets(str) {
 const PRESETS = [8, 16, 20, 24, 25, 26, 27, 28, 30];
 
 export default function SubnetCalculator() {
+  const tr = useVizT();
   const [ip, setIp] = useState('192.168.1.150');
   const [prefix, setPrefix] = useState(24);
 
@@ -48,7 +50,7 @@ export default function SubnetCalculator() {
       {/* Inputs */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">IP Address</label>
+          <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('IP Address')}</label>
           <input
             type="text"
             value={ip}
@@ -58,7 +60,7 @@ export default function SubnetCalculator() {
           />
         </div>
         <div>
-          <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">CIDR Prefix — /{prefix}</label>
+          <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('CIDR Prefix — /{prefix}', { prefix })}</label>
           <input
             type="range"
             min={0}
@@ -83,31 +85,31 @@ export default function SubnetCalculator() {
 
       {!result ? (
         <div className="mt-6 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-700">
-          Enter a valid IPv4 address — four octets, each 0–255.
+          {tr('Enter a valid IPv4 address — four octets, each 0–255.')}
         </div>
       ) : (
         <>
           <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
-            <Row label="Network Address" value={intToIp(result.network)} accent="text-blue-700" />
-            <Row label="Broadcast Address" value={intToIp(result.broadcast)} accent="text-rose-700" />
-            <Row label="Subnet Mask" value={intToIp(result.mask)} />
-            <Row label="Wildcard Mask" value={intToIp(result.wildcard)} />
-            <Row label="First Usable Host" value={intToIp(result.firstHost)} accent="text-teal-700" />
-            <Row label="Last Usable Host" value={intToIp(result.lastHost)} accent="text-teal-700" />
-            <Row label="Total Addresses" value={result.totalHosts.toLocaleString()} />
-            <Row label="Usable Hosts" value={result.usableHosts.toLocaleString()} accent="text-amber-700" />
+            <Row label={tr('Network Address')} value={intToIp(result.network)} accent="text-blue-700" />
+            <Row label={tr('Broadcast Address')} value={intToIp(result.broadcast)} accent="text-rose-700" />
+            <Row label={tr('Subnet Mask')} value={intToIp(result.mask)} />
+            <Row label={tr('Wildcard Mask')} value={intToIp(result.wildcard)} />
+            <Row label={tr('First Usable Host')} value={intToIp(result.firstHost)} accent="text-teal-700" />
+            <Row label={tr('Last Usable Host')} value={intToIp(result.lastHost)} accent="text-teal-700" />
+            <Row label={tr('Total Addresses')} value={result.totalHosts.toLocaleString()} />
+            <Row label={tr('Usable Hosts')} value={result.usableHosts.toLocaleString()} accent="text-amber-700" />
           </div>
 
           <div className="mt-6 rounded-lg border border-black/10 bg-black/[0.06] p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">Binary Breakdown</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('Binary Breakdown')}</p>
             <div className="mt-3 space-y-1.5 font-mono text-[11px] leading-relaxed">
-              <p><span className="text-ink-3">IP        </span><span className="text-ink-1">{toBinary(result.ipInt)}</span></p>
-              <p><span className="text-ink-3">Mask      </span><span className="text-blue-700">{toBinary(result.mask)}</span></p>
-              <p><span className="text-ink-3">Network   </span><span className="text-teal-700">{toBinary(result.network)}</span></p>
-              <p><span className="text-ink-3">Broadcast </span><span className="text-rose-700">{toBinary(result.broadcast)}</span></p>
+              <p><span className="inline-block w-[4.5rem] text-ink-3">IP</span><span className="text-ink-1">{toBinary(result.ipInt)}</span></p>
+              <p><span className="inline-block w-[4.5rem] text-ink-3">{tr('Mask')}</span><span className="text-blue-700">{toBinary(result.mask)}</span></p>
+              <p><span className="inline-block w-[4.5rem] text-ink-3">{tr('Network')}</span><span className="text-teal-700">{toBinary(result.network)}</span></p>
+              <p><span className="inline-block w-[4.5rem] text-ink-3">{tr('Broadcast')}</span><span className="text-rose-700">{toBinary(result.broadcast)}</span></p>
             </div>
             <p className="mt-3 text-[11px] leading-relaxed text-ink-3">
-              The first <span className="text-blue-700">{prefix}</span> bits define the network portion; the remaining <span className="text-amber-700">{32 - prefix}</span> bits identify individual hosts within it.
+              {tr('The first')} <span className="text-blue-700">{prefix}</span> {tr('bits define the network portion; the remaining')} <span className="text-amber-700">{32 - prefix}</span> {tr('bits identify individual hosts within it.')}
             </p>
           </div>
         </>

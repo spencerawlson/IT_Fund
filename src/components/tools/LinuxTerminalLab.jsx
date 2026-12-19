@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useVizT } from '../viz/vizI18n';
 
 const COMMANDS = [
   { cmd: 'ls -la', out: 'total 12\ndrwxr-xr-x  2 user user 4096 Jul 16 10:00 .\ndrwxr-xr-x  3 user user 4096 Jul 16 09:58 ..\n-rw-r--r--  1 user user  220 Jul 16 09:58 .bashrc\n-rw-r--r--  1 user user  3771 Jul 16 09:58 .profile' },
@@ -12,6 +13,7 @@ const COMMANDS = [
 ];
 
 export default function LinuxTerminalLab() {
+  const tr = useVizT();
   const [history, setHistory] = useState([{ type: 'info', text: 'Try Linux commands. Suggested: ls -la, pwd, whoami, ps aux | grep nginx' }]);
   const [input, setInput] = useState('');
   const doneRef = React.useRef(null);
@@ -42,14 +44,14 @@ export default function LinuxTerminalLab() {
           <span className="h-2 w-2 rounded-full bg-red-500/80" />
           <span className="h-2 w-2 rounded-full bg-amber-500/80" />
           <span className="h-2 w-2 rounded-full bg-emerald-500/80" />
-          <span className="ml-2 text-[11px] text-terminal-muted">bash — Linux terminal</span>
+          <span className="ml-2 text-[11px] text-terminal-muted">{tr('bash — Linux terminal')}</span>
         </div>
         <div className="h-72 space-y-2 overflow-y-auto pr-2">
           {history.map((row, i) => (
             <div key={i} className={row.type === 'cmd' ? 'text-terminal-bright' : row.type === 'out' ? 'whitespace-pre text-terminal-text' : 'text-terminal-muted'}>
               {row.type === 'cmd' && <span>{'user@linux:~$ ' + row.text}</span>}
               {row.type === 'out' && <span>{row.text}</span>}
-              {row.type === 'info' && <span>{row.text}</span>}
+              {row.type === 'info' && <span>{tr(row.text)}</span>}
             </div>
           ))}
           <div ref={doneRef} />
@@ -60,7 +62,7 @@ export default function LinuxTerminalLab() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             className="flex-1 bg-transparent text-terminal-bright caret-terminal-bright outline-none"
-            placeholder="Type a command…"
+            placeholder={tr('Type a command…')}
             autoFocus
           />
         </form>
