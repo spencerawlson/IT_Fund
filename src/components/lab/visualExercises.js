@@ -9,11 +9,6 @@ function choice(task, label, options, outcomes, target) {
 }
 
 export const VISUAL_EXERCISES = {
-  'switch': choice(
-    'Restore connectivity from a desk to printers on VLAN 20.',
-    'Desk access VLAN', ["10","20"],
-    ["Frames remain in the office broadcast domain.","Printer discovery reaches the printer VLAN."], 1,
-  ),
   'rack-server': choice(
     'Keep the running server online after either power feed fails.',
     'PSU connections', ["Separate A and B feeds","Both on feed A"],
