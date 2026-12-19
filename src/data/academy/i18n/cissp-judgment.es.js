@@ -1,0 +1,254 @@
+// Traducción al español neutro (registro «tú») de las 24 preguntas de
+// juicio CISSP revisadas (src/data/academy/cisspPhase2.js, dominios 2/5/6,
+// 8 cada uno). SOLO FUENTE DE AUTORÍA: la lee
+// scripts/export-content-lib.mjs, que la coloca en backend/data/content.json
+// (cisspPhase2.judgmentI18n.es) detrás de la API de contenido para
+// suscriptores; nunca importarla desde el código de la aplicación, las
+// preguntas de juicio son contenido premium de examen (misma regla que
+// cissp.es.js / cardsI18n.js).
+// Regla del UUID compartido: cada traducción recubre el UUID en inglés de
+// la misma pregunta, opciones en el mismo orden (correctIndex intacto),
+// nunca un UUID nuevo. Comandos, código y siglas de examen (MFA, DLP, SSD,
+// RTO, RPO, ABAC…) se quedan en inglés (docs/LOCALIZATION-GLOSSARY.md).
+export default {
+  "a9c6a9c2-aa81-4e05-8b5b-98d7e432b92d": {
+    "stem": "Harborline Insurance (aseguradora ficticia) está bajo una retención legal (legal hold) que cubre los mensajes de reclamos de los últimos dos años. Un trabajo de retención debe eliminar esta noche los conjuntos de copia de seguridad de más de 90 días, y algunos contienen mensajes dentro del alcance. El equipo de copias propone pausar la eliminación solo para el buzón activo. ¿Cuál es la MEJOR acción?",
+    "options": [
+      { "text": "Dejar que el trabajo se ejecute sobre las copias y conservar solo el buzón activo, porque las copias son copias operativas fuera del alcance de la retención.", "rationale": "Incorrecto: una retención legal se extiende a las copias y archivos que guardan datos dentro del alcance. Eliminarlos puede tratarse como destrucción de evidencia aunque sobreviva la copia activa." },
+      { "text": "Restaurar esta noche cada conjunto de copia en un servidor aislado nuevo y avisar a Legal y al propietario de los datos cuando la conservación termine.", "rationale": "Incorrecto: restaurarlo todo es desproporcionado, crea copias sensibles nuevas y actúa antes de confirmar el alcance con Legal y el propietario." },
+      { "text": "Suspender la eliminación de los conjuntos dentro del alcance, confirmar el alcance con Legal y el propietario de los datos, y documentar lo conservado.", "rationale": "Correcto: la conservación debe cubrir cada copia dentro del alcance, la decisión de alcance es de Legal y del propietario, y el registro prueba la debida diligencia." },
+      { "text": "Cifrar los conjuntos de copia, mantener las cintas en rotación en el parque, y dejar que la retención destruya las claves de cifrado en el calendario original esta noche.", "rationale": "Incorrecto: destruir las claves destruye la evidencia conservada con la misma seguridad que eliminar los datos mismos." }
+    ],
+    "takeaway": "Una retención legal sigue los datos hasta las copias y los archivos: suspende la destrucción de cada copia dentro del alcance y documenta el alcance con Legal."
+  },
+  "13b3bc35-a1fa-45f8-9076-3e3f475a4200": {
+    "stem": "En el minorista ficticio Northgate Outfitters, el equipo de QA pide una copia completa de la base de clientes de producción —nombres, direcciones, tokens de pago e historial de pedidos— para probar un cambio en el pago. No se consultó al propietario de los datos. ¿Qué debe recomendar el gerente de seguridad PRIMERO?",
+    "options": [
+      { "text": "Entregar un subconjunto minimizado, enmascarado o sintético aprobado por el propietario de los datos para este fin, con vencimiento para la copia.", "rationale": "Correcto: la minimización de datos y la limitación de finalidad van primero; el propietario aprueba el uso y la copia vence en vez de quedarse en QA." },
+      { "text": "Copiar la base completa a QA, restringirla al segmento de red de QA y recordar a los probadores que los datos de clientes se quedan dentro de la empresa.", "rationale": "Incorrecto: la ubicación en la red no reduce la sensibilidad de los datos ni sustituye la aprobación del propietario ni la minimización." },
+      { "text": "Copiar solo nombres, direcciones y tokens de pago, porque los tokens no son números reales de tarjeta y el historial no se necesita para la prueba.", "rationale": "Incorrecto: los tokens vinculados a identidades siguen siendo sensibles, y el pedido era de mucho más de lo que la prueba necesita." },
+      { "text": "Rechazar la prueba del pago hasta rediseñarla por completo, porque cualquier uso de datos de producción en QA es un riesgo inaceptable.", "rationale": "Incorrecto: la necesidad del negocio es legítima; la respuesta gerencial es un control proporcionado, no bloquear el trabajo por completo." }
+    ],
+    "takeaway": "Minimiza primero: subconjuntos sintéticos o enmascarados, aprobación del propietario para la finalidad y vencimiento; nunca una copia completa de producción por defecto."
+  },
+  "f6117d1b-3ab1-4651-8bef-284e1a15885a": {
+    "stem": "Maya, empleada ficticia, pasa de Nómina a Ventas. Su revisión de acceso muestra que conservó sus derechos de aprobación de pagos de nómina y también recibió derechos de aprobación de descuentos de ventas, porque el ticket de transferencia solo agregó el rol nuevo. ¿Cuál es la MEJOR acción correctiva?",
+    "options": [
+      { "text": "Dejar ambos roles de aprobación hasta la revisión anual de acceso, porque Maya es de confianza y el solapamiento puede ayudar en la entrega del puesto.", "rationale": "Incorrecto: la confianza no cura un conflicto de separación de funciones, y esperar un año deja la exposición abierta." },
+      { "text": "Retirar la aprobación de nómina, hacer que el propietario de Ventas apruebe solo lo que el rol nuevo necesita, y recertificar sus derechos de acceso.", "rationale": "Correcto: una transferencia es retirar más otorgar. Las aprobaciones heredadas deben salir, el acceso nuevo necesita aprobación del propietario y la recertificación prueba el resultado." },
+      { "text": "Retirar la aprobación de descuentos de ventas y conservar la de nómina, porque ese acceso se otorgó primero y es más difícil de reemplazar.", "rationale": "Incorrecto: la antigüedad del otorgamiento es irrelevante; su puesto actual define el acceso que debe tener." },
+      { "text": "Conservar ambos roles un trimestre, pero exigir que su gerente refrende cada aprobación de nómina y de descuento que ella haga en ese tiempo.", "rationale": "Incorrecto: un rodeo con refrendo preserva la combinación tóxica en vez de retirarla, y depende de un cumplimiento humano perfecto." }
+    ],
+    "takeaway": "Las transferencias acumulan acceso si no retiras el rol anterior: retira las aprobaciones heredadas, haz aprobar el rol nuevo y luego recertifica."
+  },
+  "5f5d4f06-b353-4e45-a39a-e11a8f12182f": {
+    "stem": "Un proveedor ficticio, Brightpath Systems, necesita acceso elevado para aplicar un parche en un servidor de producción y estima el trabajo en dos horas. Pide una cuenta de administrador permanente «para evitar demoras la próxima vez». ¿Cuál es la MEJOR respuesta?",
+    "options": [
+      { "text": "Crear la cuenta permanente, deshabilitarla entre visitas y reactivarla cada vez que el proveedor llame a la mesa de servicio para intervenir.", "rationale": "Incorrecto: una cuenta privilegiada permanente que cualquiera puede reactivar con una llamada es riesgo permanente con pasos extra." },
+      { "text": "Compartir una cuenta de administrador existente por la ventana de dos horas, registrar la sesión y cambiar esa contraseña justo después de la intervención.", "rationale": "Incorrecto: las credenciales compartidas destruyen la rendición de cuentas de todo lo hecho en la sesión, incluso con un cambio de contraseña posterior." },
+      { "text": "Rechazar el parche hasta la renovación del contrato, cuando puedan renegociarse las condiciones de acceso permanente, la responsabilidad y los derechos de auditoría.", "rationale": "Incorrecto: retrasar un parche necesario cambia un riesgo de acceso manejable por una exposición de producción sin parche." },
+      { "text": "Otorgar elevación justo a tiempo limitada al parche, con MFA, registro de sesión y vencimiento automático después de la ventana prevista.", "rationale": "Correcto: un acceso limitado en tiempo y tarea, con autenticación fuerte y registrado, da al proveedor lo que el trabajo necesita y nada que lo sobreviva." }
+    ],
+    "takeaway": "La elevación de un proveedor debe ser justo a tiempo, limitada, con MFA, registrada y con vencimiento automático; nunca una cuenta permanente."
+  },
+  "366f9e28-e544-4413-9a1c-450d6b49ad78": {
+    "stem": "En la empresa de logística ficticia Cedarline Freight, el tablero de copias de seguridad lleva 90 días en verde. Nunca se probó una restauración, y el comité de auditoría pide al gerente de seguridad que valide que se cumplen los objetivos de recuperación. ¿Qué debe hacer el gerente?",
+    "options": [
+      { "text": "Validar para el comité, porque noventa días de trabajos de copia exitosos son evidencia objetiva de que la recuperación funciona correctamente en toda la empresa.", "rationale": "Incorrecto: las copias en verde prueban que se escribieron datos, no que puedan restaurarse, estén intactos o cumplan los objetivos de tiempo de recuperación." },
+      { "text": "Rechazar la validación hasta que una restauración aislada verifique la integridad de los datos, la recuperación de la aplicación y el RTO y el RPO reales.", "rationale": "Correcto: la recuperación solo se prueba restaurando. Una prueba aislada valida integridad y tiempos sin arriesgar producción." },
+      { "text": "Validar con una nota escrita de que las restauraciones siguen sin probarse, para que el comité de auditoría asuma formalmente ese riesgo residual.", "rationale": "Incorrecto: una nota no convierte un control sin probar en evidencia; validar representaría mal el nivel real de garantía." },
+      { "text": "Ejecutar esta noche una conmutación completa de producción en condiciones reales y validar cuando los servicios se restauren con éxito para los usuarios.", "rationale": "Incorrecto: una conmutación de producción no planificada como primera prueba arriesga causar la caída que debe prevenir." }
+    ],
+    "takeaway": "Las copias no son recuperación: solo una restauración probada —integridad, aplicación, RTO/RPO— merece una validación."
+  },
+  "45a27a77-f49a-4b3f-8a81-6ada60987a72": {
+    "stem": "Una empresa de pagos ficticia, Valebridge Pay, exige dos aprobadores distintos para reembolsos sobre un umbral. Tu muestra de 25 reembolsos encuentra 4 donde ambas aprobaciones vinieron de una misma cuenta compartida de supervisor. El propietario del control dice que los montos eran pequeños. ¿Cuál es el MEJOR paso siguiente?",
+    "options": [
+      { "text": "Aceptar el resultado de la muestra, porque los montos reembolsados eran pequeños y cada transacción muestreada parece legítima y bien documentada.", "rationale": "Incorrecto: el control falló por diseño en la muestra; montos pequeños en la muestra no acotan la exposición fuera de ella." },
+      { "text": "Tomar una muestra nueva de veinticinco reembolsos y declarar el control eficaz si esa segunda muestra está completamente limpia y sin excepciones.", "rationale": "Incorrecto: muestrear hasta aprobar es manipulación de evidencia, no evaluación." },
+      { "text": "Ampliar la muestra, registrar una deficiencia del control y exigir identidades de aprobador únicas con remediación con seguimiento.", "rationale": "Correcto: una tasa de fallo de 4 en 25 exige mirar más, calificar la deficiencia con honestidad y corregir la causa raíz: la cuenta compartida." },
+      { "text": "Reportar de inmediato al supervisor a Recursos Humanos por presunta fraude, porque la doble aprobación se eludió en cuatro casos muestreados aquí.", "rationale": "Incorrecto: la evidencia muestra una debilidad del control, todavía no fraude; acusar antes de investigar no es justo ni eficaz." }
+    ],
+    "takeaway": "Los fallos de muestra son hallazgos, no ruido: amplía la muestra, califica la deficiencia con honestidad y corrige la causa raíz de la cuenta compartida."
+  },
+  "e2cf0bad-2905-49af-904a-beacdb0717af": {
+    "stem": "El fabricante ficticio Aldergrove Components está siendo adquirido. Para acelerar la debida diligencia, el equipo de la operación sube contratos de clientes, código fuente del producto, registros de nómina y actas del directorio a una sala de datos y da a cada postor acceso completo de descarga sin vencimiento. No se consultó a los propietarios de los datos. ¿Cuál es la MEJOR acción?",
+    "options": [
+      { "text": "Dejar el acceso de los postores completamente igual, porque cada postor firmó un acuerdo de no divulgación antes de entrar a la sala de datos desde el inicio.", "rationale": "Incorrecto: un acuerdo de no divulgación es un remedio legal después de la divulgación, no un control preventivo. No limita lo que cada postor puede llevarse ni cuánto viven las copias." },
+      { "text": "Clasificar el contenido, retirar lo que la diligencia no necesita y dar acceso aprobado por el propietario, con vencimiento y registro, por postor.", "rationale": "Correcto: la clasificación y la aprobación del propietario van antes de compartir. Un acceso de privilegio mínimo, limitado en tiempo y por postor, mantiene la operación en marcha sin entregar todo a cada uno." },
+      { "text": "Cifrar la sala de datos en reposo, activar la marca de agua en las descargas y mantener el mismo acceso completo para cada postor participante.", "rationale": "Incorrecto: el cifrado en reposo no impide que un postor autorizado descargue y use mal el texto claro al que se le dio acceso." },
+      { "text": "Cerrar la sala de datos hasta el cierre y responder las preguntas de los postores por el equipo de la operación en vez de archivos compartidos.", "rationale": "Incorrecto: la debida diligencia es una necesidad legítima del negocio. La respuesta gerencial es un control proporcionado del intercambio, no bloquear la transacción." }
+    ],
+    "takeaway": "Una sala de datos es una decisión de divulgación: clasifica primero, minimiza lo compartido y deja que los propietarios aprueben acceso con vencimiento y registro por destinatario."
+  },
+  "da414560-3894-4a69-8d00-49cfee10546b": {
+    "stem": "En el grupo de clínicas ficticio Merrivale Health, existe una política de clasificación pero el personal rara vez aplica etiquetas, y la herramienta de prevención de pérdida de datos (DLP) solo actúa sobre archivos etiquetados. Una auditoría encuentra documentos confidenciales sin etiquetar en carpetas compartidas externamente. ¿Qué debe hacer el gerente de seguridad PRIMERO?",
+    "options": [
+      { "text": "Sancionar a los empleados que compartieron documentos sin etiquetar, publicar las sanciones y recordar a los equipos que etiquetar es obligatorio en todas partes.", "rationale": "Incorrecto: castigar después no corrige un flujo donde etiquetar es opcional, fácil de olvidar e invisible hasta la auditoría." },
+      { "text": "Comprar licencias DLP adicionales y capacidad de inspección de contenido para que una parte mayor de los archivos se escanee cada día.", "rationale": "Incorrecto: escanear más ampliamente un control dependiente de etiquetas seguirá perdiendo exactamente el material sin etiquetar que encontró la auditoría." },
+      { "text": "Ejecutar un reetiquetado único con scripts del archivo y luego declarar el programa de clasificación completo ante la auditoría interna de la organización.", "rationale": "Incorrecto: una limpieza única se degrada de inmediato mientras se siguen creando y compartiendo documentos nuevos sin etiquetas." },
+      { "text": "Etiquetas por defecto en todo el flujo, atestación del propietario para compartidos externos, y aviso o bloqueo de archivos confidenciales sin etiquetar.", "rationale": "Correcto: los controles de manejo deben actuar en el momento de compartir, no depender de la memoria. Valores por defecto, automatización y una barrera en el compartido externo corrigen la causa raíz." }
+    ],
+    "takeaway": "Una etiqueta que nadie aplica no protege nada: integra la clasificación al flujo con valores por defecto, automatización y barreras en el punto de compartir."
+  },
+  "edb83919-4cbd-4bc0-aaa3-ac189586baf7": {
+    "stem": "Un banco ficticio, Corvid Financial, encuentra 40 cuentas de servicio sin uso por más de 180 días. Varias tienen derechos privilegiados, sus propietarios originales se fueron y los equipos de aplicaciones temen que deshabilitarlas rompa trabajos de producción. ¿Cuál es el MEJOR enfoque?",
+    "options": [
+      { "text": "Asignar propietarios responsables, vigilar el uso y deshabilitar en ventanas reversibles por etapas, con alertas y reversión antes de eliminar.", "rationale": "Correcto: primero la propiedad y la evidencia de no uso; deshabilitar por etapas y de forma reversible maneja el temor a romper sin dejar privilegio dormido indefinidamente." },
+      { "text": "Eliminar esta noche las cuarenta cuentas dormidas sin ventana por etapas, porque ciento ochenta días de no uso prueban que nada depende de ellas.", "rationale": "Incorrecto: el no uso es evidencia fuerte, no prueba: un trabajo trimestral o anual puede depender de una. Eliminar sin etapas arriesga una caída evitable." },
+      { "text": "Eximir las cuentas de servicio de las revisiones de acceso, pero inscribirlas en un registro formal que los equipos de aplicaciones revisen cada año.", "rationale": "Incorrecto: las cuentas privilegiadas dormidas sin propietario son exactamente lo que las revisiones de acceso existen para detectar; son blancos preferidos de mal uso." },
+      { "text": "Rotar cada contraseña de cuenta a la bóveda del equipo, mantener todas las cuentas habilitadas y revisar el registro el próximo trimestre.", "rationale": "Incorrecto: rotar secretos de cuentas que nadie posee ni necesita preserva el privilegio dormido en vez de retirarlo." }
+    ],
+    "takeaway": "Las cuentas de servicio dormidas necesitan propietario, evidencia de no uso y deshabilitación reversible por etapas; no exención indefinida ni eliminación masiva riesgosa."
+  },
+  "7df8add4-44bd-461d-9365-728b27108b04": {
+    "stem": "En la aseguradora ficticia Pellinore Mutual, los atacantes inundan a los empleados con solicitudes MFA push hasta que uno aprueba, y la mesa de ayuda restablece el MFA a quienes llaman sabiendo un ID de empleado y el nombre del gerente. ¿Cuál es la MEJOR respuesta?",
+    "options": [
+      { "text": "Capacitar a los empleados para nunca aprobar solicitudes inesperadas, seguir la asistencia a las sesiones y cerrar el hallazgo cuando la capacitación termine.", "rationale": "Incorrecto: la capacitación ayuda, pero un control que falla cuando un empleado cansado toca una vez —y un restablecimiento que cualquiera puede negociar— necesita ingeniería, no solo concientización." },
+      { "text": "Deshabilitar el MFA push en toda la empresa y confiar en contraseñas más largas hasta presupuestar un autenticador de reemplazo el año próximo.", "rationale": "Incorrecto: retirar el segundo factor cambia una debilidad corregible por una exposición mucho mayor." },
+      { "text": "Usar coincidencia de números o MFA resistente a phishing, limitar las solicitudes y exigir verificación de identidad fuerte para restablecimientos.", "rationale": "Correcto: la coincidencia de números y la limitación rompen el ataque por fatiga, los factores resistentes a phishing resisten la retransmisión, y la vía de restablecimiento —la verdadera puerta trasera— recibe verificación tan fuerte como la inscripción." },
+      { "text": "Agregar preguntas de seguridad al guion de restablecimiento, para que quienes llaman den más datos personales antes de reemitir el MFA.", "rationale": "Incorrecto: los datos personales están ampliamente disponibles o son adivinables; las preguntas de conocimiento no prueban que quien llama es el empleado." }
+    ],
+    "takeaway": "La fatiga MFA y los restablecimientos débiles son defectos de diseño: coincidencia de números o factores resistentes a phishing, solicitudes limitadas y verificación de restablecimiento tan fuerte como la inscripción."
+  },
+  "f4e21d98-c879-452a-9ad0-d620a2b855a5": {
+    "stem": "Durante una prueba de penetración autorizada en el minorista ficticio Sable & Fern, el probador descubre una falla crítica en un sistema de pagos adyacente explícitamente fuera de alcance. El líder de la prueba quiere explotarla para probar el impacto antes de escribir el informe. ¿Cuál es la MEJOR acción?",
+    "options": [
+      { "text": "Explotar la falla en silencio, capturar prueba de impacto e incluir esa evidencia en el informe final de la prueba de penetración para la dirección.", "rationale": "Incorrecto: la autorización define el límite legal de la prueba. Explotar un sistema de pagos fuera de alcance puede crear daño y responsabilidad reales, por buena que sea la intención." },
+      { "text": "Borrar las notas sobre el sistema de pagos adyacente, porque los hallazgos fuera de alcance no pertenecen al informe final de la prueba.", "rationale": "Incorrecto: suprimir una exposición crítica conocida deja a la organización ciega ante un riesgo real que la prueba observó legítimamente." },
+      { "text": "Aceptar una extensión verbal del alcance del líder de la prueba, documentarla después y seguir probando el sistema de pagos adyacente.", "rationale": "Incorrecto: solo el propietario del activo puede autorizar probar su sistema, y los cambios de alcance van por escrito antes de probar, no como comentario verbal." },
+      { "text": "Detenerse en la observación, conservar evidencia mínima, avisar a los propietarios y probar más solo con enmienda escrita del alcance.", "rationale": "Correcto: el hallazgo se reporta y tiene dueño, las pruebas adicionales esperan autorización adecuada y nadie cruza el límite legal para probar un punto." }
+    ],
+    "takeaway": "El alcance es autorización, no papeleo: observa, conserva, avisa y consigue una enmienda escrita antes de probar un sistema fuera de alcance."
+  },
+  "e9e8d2c7-5491-4235-9a11-93fd93097821": {
+    "stem": "En la empresa de logística ficticia Harrowgate Freight, el tablero del directorio muestra el tiempo de detección mejorando cada trimestre. Te enteras de que la métrica cuenta solo tickets de incidente cerrados, que los casos graves reclasificados como «eventos» se excluyen y que un caso excluido fue una brecha. ¿Cuál es el MEJOR paso siguiente?",
+    "options": [
+      { "text": "Mantener la definición actual sin cambios, porque cambiarla rompería la comparabilidad de tendencias de un trimestre a otro para el directorio de la empresa.", "rationale": "Incorrecto: una métrica consistentemente errónea sigue errónea, y la comparabilidad con un historial engañoso vale menos que una imagen verdadera." },
+      { "text": "Corregir la definición, muestrear las clasificaciones de forma independiente, reexpresar la tendencia y reportar la brecha excluida al directorio.", "rationale": "Correcto: la evaluación debe sacar la verdad incómoda. Corregir la definición, verificar clasificaciones de forma independiente y reexpresar la tendencia restaura la capacidad de gobierno del directorio." },
+      { "text": "Agregar varias métricas nuevas al tablero alrededor del tiempo de detección, para que el directorio pueda equilibrar esta medida con otras.", "rationale": "Incorrecto: más métricas alrededor de una engañosa diluyen la atención sin corregir la falsa garantía." },
+      { "text": "Retirar el tablero por completo hasta que el SOC pueda garantizar clasificación perfecta de incidentes para cada caso grave que trate.", "rationale": "Incorrecto: la perfección no es el estándar; una métrica honesta y bien definida, con límites conocidos, sirve al gobierno mejor que no reportar." }
+    ],
+    "takeaway": "Las métricas que excluyen los casos malos fabrican garantía: corrige la definición, muestrea de forma independiente, reexpresa la tendencia e informa al gobierno."
+  },
+  "cd131039-6477-4c70-9c48-2765ff69bc25": {
+    "stem": "El grupo de clínicas ficticio Marlow Health retira SSD arrendados que guardaban registros de pacientes; los discos deben salir del control de la clínica esta semana, y la arrendadora ofrece un certificado que dice que cada disco se borró con una sola sobrescritura. ¿Cuál es la MEJOR acción antes de devolver los discos?",
+    "options": [
+      { "text": "Desmagnetizar cada SSD en el desmagnetizador de la clínica, registrar los números de serie en el registro de activos y devolver los discos con el certificado.", "rationale": "Incorrecto: los SSD guardan datos en celdas flash, no magnéticamente, así que desmagnetizar deja intactos los registros de pacientes, por bien registrado que esté." },
+      { "text": "Guardar los discos en una caja fuerte, agregarlos al registro de activos y renegociar el arrendamiento para que nunca salgan del control de la clínica.", "rationale": "Incorrecto: conservar indefinidamente medios retirados crea su propio riesgo de brecha, divulgación y arrendamiento; los registros siguen necesitando una decisión de disposición." },
+      { "text": "Aceptar la sobrescritura única, verificar por muestra algunos discos en busca de sectores legibles antes de devolverlos y archivar el certificado por serie.", "rationale": "Incorrecto: la nivelación de desgaste y el sobreaprovisionamiento del SSD hacen que una sobrescritura quizá nunca llegue a cada celda, y muestrear no prueba que los no muestreados estén limpios." },
+      { "text": "Borrar criptográficamente o sanitizar cada disco, verificar el resultado y destruir cualquier disco no verificable, registrando los números de serie.", "rationale": "Correcto: la sanitización es específica del medio —purgar verificablemente o destruir— con registros por número de serie que prueban qué pasó con cada disco." }
+    ],
+    "takeaway": "La sanitización sigue el tipo de medio y la clasificación: purga verificablemente o destruye, con prueba por número de serie."
+  },
+  "0e47fcf4-f069-4aa7-a642-6ba9aaebccd8": {
+    "stem": "En la editorial ficticia Fenwick Media, cada departamento guarda su propia lista de clientes y nadie puede decir quién es propietario del registro de cliente combinado. Marketing quiere vender acceso de socio a ese registro combinado. ¿Qué debe pasar PRIMERO, antes de vender cualquier acceso?",
+    "options": [
+      { "text": "Asignar un propietario de datos responsable, clasificar el registro combinado y exigir aprobación del propietario antes de cualquier compartido externo.", "rationale": "Correcto: la propiedad y la clasificación van antes de las decisiones de compartir; solo el propietario puede aceptar el riesgo de divulgación en nombre de la organización." },
+      { "text": "Cifrar cada lista departamental, poner al socio bajo un contrato de tratamiento de datos y seguir con la venta bajo esas garantías contractuales vigentes.", "rationale": "Incorrecto: el cifrado y los contratos controlan cómo se tratan los datos compartidos, pero ninguno responde quién está autorizado a divulgarlos en primer lugar." },
+      { "text": "Fusionar y deduplicar las listas departamentales en una copia gobernada, auditar el consentimiento del cliente sobre ella y vender acceso a esa copia.", "rationale": "Incorrecto: una copia única más limpia es útil, pero deduplicar y revisar consentimientos sigue dejando indefinida la autoridad para divulgar." },
+      { "text": "Dejar que Marketing decida con Legal revisando el contrato del socio, porque Marketing usa más los datos de clientes y es dueño de la meta de ingresos.", "rationale": "Incorrecto: el uso intensivo y ser dueño de los ingresos no confieren propiedad de los datos; revisar un contrato no es una decisión de riesgo del propietario." }
+    ],
+    "takeaway": "Sin propietario no hay decisión de compartir: asigna responsabilidad y clasifica antes de la divulgación externa."
+  },
+  "5a80cacd-068b-472c-9685-d40f07218ab3": {
+    "stem": "El banco ficticio Corvid Financial encuentra que un analista puede crear un beneficiario, aprobar pagos a ese beneficiario y conciliar la cuenta. El personal es poco, así que el gerente propone más registro en vez de separar las funciones. ¿Cuál es la MEJOR respuesta a esa propuesta?",
+    "options": [
+      { "text": "Rotar el rol de analista cada mes entre el equipo, agregar auditorías sorpresa de cambios de beneficiario y hacer que el gerente revise las conciliaciones.", "rationale": "Incorrecto: la rotación y las auditorías achican la ventana, pero en cada ventana una persona aún puede crear, pagar y ocultar un beneficiario fraudulento." },
+      { "text": "Aceptar el registro reforzado como control compensatorio, alertar en tiempo real sobre pagos a beneficiarios nuevos y revisar los registros de forma independiente cada mes.", "rationale": "Incorrecto: el registro y la alerta son detectivos; cuando una revisión ve el pago, el dinero ya se movió y la conciliación lo oculta." },
+      { "text": "Separar la creación de beneficiario, la aprobación de pago y la conciliación entre personas distintas, con coberturas impuestas por el sistema en ausencias.", "rationale": "Correcto: la separación de funciones es preventiva. El poco personal se resuelve diseñando coberturas, no combinando autoridad incompatible en una persona." },
+      { "text": "Exigir autenticación reforzada y una segunda entrada de contraseña antes de que el analista libere cualquier pago sobre un umbral de valor fijado.", "rationale": "Incorrecto: una autenticación más fuerte prueba quién actuó; no hace nada sobre que esa persona tenga autorización excesiva y en conflicto." }
+    ],
+    "takeaway": "Las combinaciones tóxicas se retiran, no se registran: separa creación, aprobación y conciliación."
+  },
+  "f7a5ff5c-fa4d-436e-98ec-f94a29190472": {
+    "stem": "Una revisión de acceso en la aseguradora ficticia Pellinore Mutual muestra 300 derechos aprobados por gerentes en menos de diez minutos, incluidos derechos de administrador dormidos que nadie usó en un año. ¿Cuál es el MEJOR paso siguiente para el gerente de seguridad?",
+    "options": [
+      { "text": "Orientar a los gerentes sobre revisar con cuidado, exigir una atestación firmada el próximo ciclo y revisar por muestra la calidad de las aprobaciones.", "rationale": "Incorrecto: la capacitación y la atestación no corrigen una revisión que no da a los gerentes datos de uso ni consecuencia por aprobar todo." },
+      { "text": "Retirar de inmediato los 300 derechos, avisar a los equipos afectados y restaurar el acceso por un proceso rápido de solicitud si el trabajo se rompe.", "rationale": "Incorrecto: retirar sin discriminar rompe operaciones, inunda la mesa de ayuda y enseña a los gerentes a aprobar todo la próxima vez para evitar el dolor." },
+      { "text": "Aceptar la revisión como completada, porque los gerentes son responsables de sus aprobaciones, y reportar la tasa de finalización al comité de riesgos.", "rationale": "Incorrecto: 300 aprobaciones en diez minutos prueban que el control de revisión no opera; la tasa de finalización mide papeleo, no garantía." },
+      { "text": "Repetir la revisión con datos de uso y clasificación por riesgo, y retirar el privilegio dormido salvo que un gerente lo justifique con evidencia.", "rationale": "Correcto: las revisiones necesitan datos y consecuencias: el privilegio dormido debe vencer por defecto salvo que alguien justifique activamente conservarlo." }
+    ],
+    "takeaway": "Una revisión que nadie lee no es un control: datos de uso, clasificación por riesgo, el privilegio dormido vence."
+  },
+  "5ff928db-212b-48c5-9fa8-9d4592760628": {
+    "stem": "El minorista ficticio Sable & Fern debe elegir evaluación para un servicio de pagos nuevo que se lanza en seis semanas. El proveedor ofrece su propio informe de prueba de penetración, pero de un producto distinto. ¿Cuál es el MEJOR enfoque para evaluar este lanzamiento?",
+    "options": [
+      { "text": "Aceptar el informe del proveedor, agregar garantías contractuales de seguridad y derecho de auditoría, y programar otra prueba tras el primer año de operación.", "rationale": "Incorrecto: el alcance de la evaluación importa: un informe de otro producto no prueba nada de este servicio, y las garantías no encuentran fallas." },
+      { "text": "Evaluar este servicio y sus flujos de datos —modelo de amenazas, revisión de configuración, pruebas dirigidas— y seguir los hallazgos hasta remediarlos.", "rationale": "Correcto: la evaluación sigue al activo y sus riesgos, limitada a lo que se lanza, con responsabilidad de remediación antes de salir en vivo." },
+      { "text": "Retrasar el lanzamiento para un ejercicio red team completo contra todo el parque y lanzar cuando el informe del ejercicio esté totalmente cerrado.", "rationale": "Incorrecto: un ejercicio de un año contra todo el parque es desproporcionado; un alcance basado en riesgo puede evaluar este servicio dentro de la ventana de lanzamiento." },
+      { "text": "Ejecutar escaneos automatizados de vulnerabilidades cada noche hasta el lanzamiento, poner un cortafuegos de aplicaciones web delante y vigilarlo de cerca.", "rationale": "Incorrecto: escanear tarde encuentra problemas de superficie sin tiempo de corregir fallas de diseño, y un cortafuegos compensa en vez de evaluar." }
+    ],
+    "takeaway": "El alcance de la evaluación sigue al servicio que se lanza, no al informe disponible."
+  },
+  "f9dd6a41-d4b1-46f0-9e25-fdb84fe365d7": {
+    "stem": "Los registros de la empresa de logística ficticia Cedarline Freight se guardan en cada servidor y se sobrescriben cada siete días. Un incidente se descubre el día diez, después de que la evidencia más temprana rotó y desapareció. ¿Cuál es la MEJOR mejora?",
+    "options": [
+      { "text": "Centralizar los registros en un almacén protegido y sincronizado en tiempo, con retención fijada por necesidades de detección, investigación y legales.", "rationale": "Correcto: registros centrales, protegidos en integridad y sincronizados, con retención deliberada, hacen que la evidencia sobreviva lo bastante para ser usable." },
+      { "text": "Hacer que los administradores copien cada registro de servidor a una carpeta compartida cada viernes, aplicar hash a las copias y anotar los hash en un registro.", "rationale": "Incorrecto: la recolección manual semanal pierde eventos, depende de las personas investigadas y rompe la cadena de custodia." },
+      { "text": "Reducir la verbosidad del registro solo a eventos de seguridad, para que la rotación local de siete días cubra un período de calendario mucho más largo.", "rationale": "Incorrecto: descartar evidencia para hacer espacio no es una estrategia de retención; el detalle descartado suele ser lo que una investigación necesita." },
+      { "text": "Poner discos más grandes y RAID en cada servidor para que los registros locales sobrevivan más, y enviar resúmenes diarios al buzón del equipo de seguridad.", "rationale": "Incorrecto: los registros locales siguen siendo alterables por quien comprometa el servidor, y los resúmenes no son evidencia consultable." }
+    ],
+    "takeaway": "La evidencia debe sobrevivir al incidente: centralizada, protegida, sincronizada y retenida según la necesidad."
+  },
+  "f9798796-9031-48ef-a102-835bcc4359cf": {
+    "stem": "El minorista ficticio Fenwick Media guardó seis años de transcripciones de soporte para analítica. Algunas contienen fragmentos de pago y datos de salud que los clientes ofrecieron voluntariamente. Producto ahora quiere entrenar un chatbot con el conjunto completo. ¿Cuál es la MEJOR acción?",
+    "options": [
+      { "text": "Pausar el entrenamiento, hacer que el propietario responsable revise retención y finalidad, eliminar o minimizar lo innecesario y usar un conjunto curado.", "rationale": "Correcto: la retención y la limitación de finalidad van antes de reutilizar; el propietario decide qué puede conservarse y para qué." },
+      { "text": "Cifrar todo el lago de transcripciones con claves gestionadas, restringir el entrenamiento al equipo de ciencia de datos y seguir bajo la etiqueta Interno existente.", "rationale": "Incorrecto: el cifrado y los límites de acceso no curan la sobrerretención ni una finalidad nueva para la que los datos nunca se recolectaron." },
+      { "text": "Anonimizar nombres y números de cuenta en las transcripciones, conservar todo el texto restante y entrenar el chatbot con esa versión preparada.", "rationale": "Incorrecto: retirar identificadores directos deja fragmentos de pago, datos de salud y riesgo de reidentificación en el texto libre." },
+      { "text": "Mover las transcripciones a almacenamiento de archivo más barato, extender la retención para modelos futuros y revisar la clasificación el año próximo.", "rationale": "Incorrecto: el almacenamiento barato preserva la responsabilidad más tiempo y pospone la decisión de clasificación ya vencida." }
+    ],
+    "takeaway": "Recolectado para soporte no es conservado para entrenar: retención, finalidad y aprobación del propietario van antes de reutilizar."
+  },
+  "6d5484af-d00a-4a37-baa0-ac100254146b": {
+    "stem": "En la aseguradora ficticia Harborline, marketing exporta semanalmente la lista de clientes a una herramienta de hojas de cálculo personal para crear segmentos de campaña. Los datos están clasificados como Confidencial y ningún propietario aprobó la herramienta. ¿Qué debe pasar PRIMERO?",
+    "options": [
+      { "text": "Pedir a marketing que proteja cada exportación con contraseña y elimine las copias locales después de cada campaña semanal terminada.", "rationale": "Incorrecto: las contraseñas en exportaciones no autorizan un procesador no aprobado ni restauran el control del propietario sobre la divulgación." },
+      { "text": "Comprar una licencia empresarial para la misma herramienta, activar inicio de sesión único y registro de auditoría, y dejar que marketing siga exportando.", "rationale": "Incorrecto: la licencia y el inicio único mejoran la herramienta, pero nadie aprobó estos datos, esta finalidad ni esta retención en ella." },
+      { "text": "Detener la exportación de inmediato, hacer que el propietario de los datos evalúe herramienta y finalidad, y dar una ruta de segmentación aprobada.", "rationale": "Correcto: el manejo según clasificación y la aprobación del propietario encuadran el tratamiento externo; dale al negocio una ruta sancionada." },
+      { "text": "Dejar que las exportaciones sigan hasta la revisión anual de proveedores, porque las campañas son críticas en ingresos y la herramienta es popular.", "rationale": "Incorrecto: la presión de ingresos no suspende las reglas de manejo, y un año de exportaciones semanales multiplica la exposición." }
+    ],
+    "takeaway": "Los datos confidenciales salen solo por herramientas y finalidades aprobadas por el propietario, por útil que sea el rodeo."
+  },
+  "2a3abb67-e258-499c-839f-6da3804e04fe": {
+    "stem": "El grupo de clínicas ficticio Marlow Health federa su portal de pacientes al proveedor de identidad del personal para ahorrar. El MFA del personal es fuerte, pero las cuentas de pacientes usan restablecimiento por correo y comparten la política de sesión. ¿Cuál es la MEJOR respuesta de diseño?",
+    "options": [
+      { "text": "Separar los ámbitos de confianza de pacientes y personal, con políticas distintas de verificación, recuperación, sesión y vigilancia para cada uno.", "rationale": "Correcto: poblaciones distintas llevan riesgos distintos de verificación y recuperación; compartir un ámbito deja que la vía más débil ponga en peligro a ambas." },
+      { "text": "Mantener un ámbito compartido, exigir también a los pacientes MFA de nivel personal y aceptar más abandono del portal como precio de mayor seguridad.", "rationale": "Incorrecto: un MFA de paciente más fuerte ayuda, pero la recuperación, las sesiones y el radio de impacto compartidos siguen siendo una falla de diseño." },
+      { "text": "Mantener un solo ámbito, acortar todas las sesiones a quince minutos y agregar banners de advertencia en la página de ingreso del portal de pacientes.", "rationale": "Incorrecto: sesiones cortas y banners no separan confianza, verificación ni impacto de compromiso entre poblaciones." },
+      { "text": "Federar a los pacientes por inicio de sesión social, para que la clínica ya no opere contraseñas de pacientes ni restablecimientos por correo.", "rationale": "Incorrecto: externalizar la identidad del paciente a proveedores sociales cambia control y garantía de verificación por conveniencia." }
+    ],
+    "takeaway": "Los ámbitos de federación siguen el riesgo de la población: verificación, recuperación y sesiones no deben compartirse por defecto."
+  },
+  "18cb6d9b-09c1-40e4-9651-301c1ab6ce64": {
+    "stem": "Un banco ficticio quiere que los oficiales de préstamos vean archivos de clientes solo de los clientes que atienden, solo desde equipos gestionados y nunca sobre un límite de valor sin un segundo oficial. ¿Qué enfoque de autorización encaja MEJOR?",
+    "options": [
+      { "text": "Acceso basado en roles con un rol de oficial de préstamos que otorga cada archivo de cliente, más revisiones trimestrales de acceso por gerentes.", "rationale": "Incorrecto: el rol solo no puede expresar relación, equipo ni condiciones de valor, y las revisiones detectan después del acceso." },
+      { "text": "Acceso discrecional donde cada oficial de préstamos comparte archivos de clientes con colegas que juzga que los necesitan para su trabajo.", "rationale": "Incorrecto: la discreción tipo propietario por personal de primera línea invita a compartir de más y a decisiones inconsistentes y no auditables." },
+      { "text": "Etiquetas obligatorias en archivos de clientes, con oficiales de préstamos habilitados al nivel confidencial para todos los clientes del banco.", "rationale": "Incorrecto: las etiquetas expresan clasificación, no relación con el cliente, postura del equipo ni límites de valor de transacción." },
+      { "text": "Política basada en atributos (ABAC) usando relación, salud del equipo y valor, con aprobación reforzada sobre el límite.", "rationale": "Correcto: los factores que deciden son atributos y contexto, exactamente lo que ABAC evalúa en el momento del acceso." }
+    ],
+    "takeaway": "Cuando deciden relación, equipo y valor, encaja la política basada en atributos; los roles solos son demasiado gruesos."
+  },
+  "f22bcac9-3462-4635-be81-51bde7e24f74": {
+    "stem": "Un escáner reporta una falla crítica y explotable en la pasarela de pagos del minorista ficticio Sable & Fern, pero el hallazgo no está validado y la pasarela no puede apagarse en el pico comercial. ¿Cuál es el MEJOR paso siguiente?",
+    "options": [
+      { "text": "Aplicar el parche a la pasarela de pagos de inmediato en el pico comercial, aceptando la caída del pago porque un hallazgo crítico del escáner supera los ingresos.", "rationale": "Incorrecto: actuar sobre un hallazgo no validado con una caída puede dañar el negocio por un falso positivo." },
+      { "text": "Validar primero el hallazgo de forma segura, aplicar controles compensatorios y vigilancia, y aplicar el parche en la ventana controlada más temprana.", "rationale": "Correcto: confirma la explotabilidad, reduce la exposición mientras tanto y remedia en un calendario basado en riesgo y con dueño." },
+      { "text": "Suprimir el hallazgo hasta después del pico comercial, porque la salida no validada de un escáner suele ser un falso positivo de todos modos.", "rationale": "Incorrecto: descartar sin validar deja una posible exposición crítica de pagos sin dueño y sin vigilancia." },
+      { "text": "Pedir al proveedor del escáner que repita el escaneo autenticado el mes próximo y cerrar el ticket si el hallazgo no reaparece entonces.", "rationale": "Incorrecto: un reescaneo posterior no es validación, remediación ni aceptación de riesgo por el propietario responsable." }
+    ],
+    "takeaway": "Valida, compensa y luego aplica el parche en un calendario con dueño: ni el pánico ni la supresión son evaluación."
+  },
+  "863d9680-0723-4a97-b464-d738d8d532ef": {
+    "stem": "La empresa de logística ficticia Cedarline Freight excluye su concentrador VPN heredado de cada prueba de penetración porque es frágil, pero el personal remoto aún se autentica por él a diario. ¿Cuál es la MEJOR decisión de evaluación?",
+    "options": [
+      { "text": "Seguir excluyéndolo, documentar la fragilidad y confiar en el contrato de soporte del proveedor si el equipo llega a ser comprometido por un atacante.", "rationale": "Incorrecto: una vía de autenticación expuesta a Internet excluida para siempre es riesgo no evaluado, no riesgo gestionado." },
+      { "text": "Ejecutar una prueba intrusiva completa contra el concentrador en producción, porque la fragilidad es justamente por qué debe probarse.", "rationale": "Incorrecto: probar la fragilidad causando una caída daña las operaciones; el método de evaluación debe encajar con el activo." },
+      { "text": "Evaluarlo por medios más seguros —revisión de configuración, análisis pasivo, avisos del proveedor— y planificar su reemplazo con fechas.", "rationale": "Correcto: el alcance se mantiene honesto, el método se adapta a la fragilidad y el reemplazo retira la exposición raíz." },
+      { "text": "Mover el concentrador detrás del cortafuegos, mantenerlo en servicio y retirarlo del inventario de activos como equipo heredado antiguo.", "rationale": "Incorrecto: ocultar del inventario una vía de autenticación aún usada reduce la visibilidad sin reducir el riesgo." }
+    ],
+    "takeaway": "Frágil no significa fuera de alcance: adapta el método, mantén el activo evaluado y planifica el reemplazo."
+  }
+};

@@ -102,8 +102,9 @@ pentest scope argument, Metrics that hide the breach.
 
 ## Follow-ups (explicit, not silently assumed done)
 
-- FR/ES translation of the twenty-four judgment questions and both missions
-  (briefing voices included) — until then they are labelled English-first.
+- FR/ES translation of both missions (briefing voices included) and of the
+  40 diagnostic questions — until then they are labelled English-first.
+  (The twenty-four judgment questions are translated; see slice 4 below.)
 - Verify 2027 objective wording against the published outline; switch
   production weights only on/after 15 April 2027 as its own change.
 - Signed-in + phone visual verification of the decision board after merge
@@ -128,3 +129,7 @@ pentest scope argument, Metrics that hide the breach.
 ## Game-plan slice 4 (Dec 19, 2026)
 - Domain 4 Deep Dive (`cissp-d4b`): objectives-first lesson (4.1–4.4) + 20 original cards (5 per objective, correct never longest). English-first; FR/ES title/summary only, body/cards queued with `cissp-d3b`/`cissp-d5b`/`cissp-d6b`.
 - Census: 226 decks/lessons, 3,309 cards, sitemap 360.
+## Judgment FR/ES (Dec 19, 2026)
+- All 24 judgment questions translated fr-FR (`vous`) + neutral es (`tú`): stem, 4 options, 4 rationales and takeaway each, in exporter-only `src/data/academy/i18n/cissp-judgment.{fr,es}.js`, keyed by the shared question UUID with options in authored order (`correctIndex` unchanged). Commands/code and exam acronyms (MFA, DLP, SSD, RTO/RPO, ABAC…) stay English per `docs/LOCALIZATION-GLOSSARY.md`.
+- Exporter validates completeness (every UUID, no extras, 4 options) and the length-bias guard in each language (correct never longest/tied, shortest ≥80% of longest); overlays ship only in `backend/data/content.json` (`cisspPhase2.judgmentI18n`), never the public bundle (canary-tested). `translationsPending` is now `[]` for judgment questions; the diagnostic remains `['fr', 'es']`.
+- Serving: judgment questions join the CISSP exam in the served language. The exam flip stays all-or-nothing — a fr/es CISSP exam serves only when the whole card pool AND every judgment overlay are complete in that language; until the card pool completes (555/2,356 pool cards translated at this slice), a fr/es request still serves the English exam labelled `en`, judgment questions included in English. No language mixing, no silently dropped judgment questions.

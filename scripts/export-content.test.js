@@ -815,7 +815,7 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
     expect(judgmentQuestions).toHaveLength(24);
   });
 
-  it('eighteen judgment questions: 6 each D2/D5/D6, complete, varied positions', () => {
+  it('twenty-four judgment questions: 8 each D2/D5/D6, complete, varied positions', () => {
     const { judgmentQuestions } = buildContentJson().cisspPhase2;
     const perDomain = {};
     for (const q of judgmentQuestions) {
@@ -826,7 +826,7 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
       expect(q.outlineVersion).toBe('2024-04-15');
       expect(q.difficulty).toBeTruthy();
       expect(q.takeaway).toBeTruthy();
-      expect(q.translationsPending).toEqual(['fr', 'es']);
+      expect(q.translationsPending).toEqual([]);
     }
     expect(perDomain).toEqual({ 2: 8, 5: 8, 6: 8 });
     expect(new Set(judgmentQuestions.map((q) => q.correctIndex)).size).toBeGreaterThanOrEqual(3);
@@ -851,10 +851,37 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
     }
   });
 
+  it('judgment questions are fully translated fr + es, length-balanced', () => {
+    const { judgmentQuestions, judgmentI18n } = buildContentJson().cisspPhase2;
+    expect(Object.keys(judgmentI18n).sort()).toEqual(['es', 'fr']);
+    for (const lang of ['fr', 'es']) {
+      // Every question, no extras, keyed by the shared UUID.
+      expect(Object.keys(judgmentI18n[lang]).sort())
+        .toEqual(judgmentQuestions.map((q) => q.id).sort());
+      for (const q of judgmentQuestions) {
+        const t = judgmentI18n[lang][q.id];
+        expect(t.stem).toBeTruthy();
+        expect(t.stem).not.toBe(q.stem);
+        expect(t.takeaway).toBeTruthy();
+        expect(t.options).toHaveLength(4);
+        expect(t.options.every((o) => o.text && o.rationale)).toBe(true);
+        // Same length-bias guard as English: correct is never the longest
+        // (or tied-longest) and no option is a throwaway stub.
+        const lengths = t.options.map((o) => o.text.length);
+        const longestDistractor = Math.max(
+          ...lengths.filter((_, i) => i !== q.correctIndex),
+        );
+        expect(lengths[q.correctIndex]).toBeLessThan(longestDistractor);
+        expect(Math.min(...lengths)).toBeGreaterThanOrEqual(0.8 * Math.max(...lengths));
+      }
+    }
+    expect(census().cisspJudgmentTranslated).toEqual({ fr: 24, es: 24 });
+  });
+
   it('judgment bodies are API-only: absent from the public build (canary)', () => {
     const pubText = JSON.stringify(buildPublicData());
     const committedText = readFileSync(join(ROOT, 'src', 'data', 'content-public.js'), 'utf8');
-    for (const canary of ['Harborline Insurance', 'Northgate Outfitters', 'Cedarline Freight', 'Valebridge Pay', 'Aldergrove Components', 'Merrivale Health', 'Corvid Financial', 'Pellinore Mutual', 'Sable & Fern', 'Harrowgate Freight', 'cisspPhase2']) {
+    for (const canary of ['Harborline Insurance', 'Northgate Outfitters', 'Cedarline Freight', 'Valebridge Pay', 'Aldergrove Components', 'Merrivale Health', 'Corvid Financial', 'Pellinore Mutual', 'Sable & Fern', 'Harrowgate Freight', 'cisspPhase2', 'judgmentI18n', 'obligation de conservation légale', 'retención legal (legal hold)']) {
       expect(pubText).not.toContain(canary);
       expect(committedText).not.toContain(canary);
     }
@@ -872,5 +899,19 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
     broken[0].options = broken[0].options.slice(0, 3);
     expect(() => validateCisspPhase2(full.objectiveMap, full.relevance, broken, full.scenarioBacklog))
       .toThrow(/4 options/);
+    // A missing judgment translation is a hard export error, never a
+    // silent English mix inside a fr/es exam.
+    const missing = structuredClone(full.judgmentI18n);
+    delete missing.fr[full.judgmentQuestions[0].id];
+    expect(() => validateCisspPhase2(
+      full.objectiveMap, full.relevance, full.judgmentQuestions,
+      full.scenarioBacklog, full.diagnosticQuestions, missing,
+    )).toThrow(/judgmentI18n\.fr missing/);
+    const unknown = structuredClone(full.judgmentI18n);
+    unknown.es['00000000-0000-4000-8000-000000000000'] = unknown.es[full.judgmentQuestions[0].id];
+    expect(() => validateCisspPhase2(
+      full.objectiveMap, full.relevance, full.judgmentQuestions,
+      full.scenarioBacklog, full.diagnosticQuestions, unknown,
+    )).toThrow(/unknown question/);
   });
 });
