@@ -31,9 +31,9 @@ Rules (same fallback contract as lessons/cards):
     is server-served and stays that way — nothing premium enters the
     public bundle by construction.
   - Typed terminal commands, prompts and simulated tool output are never
-    translated (settled in docs/LOCALIZATION.md); shell banners and
-    validator messages are a later phase (validator strings need an
-    interpolation audit first).
+    translated (settled in docs/LOCALIZATION.md). Validator messages
+    are translated server-side in labs/validators_i18n.py (2026-12-19,
+    after the interpolation audit); shell banners remain a later phase.
 
 `validate_lab_i18n` is the referential-integrity check (every overlay lab
 id exists, every objective id exists in that lab, hints count matches

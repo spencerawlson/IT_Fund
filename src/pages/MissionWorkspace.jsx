@@ -341,7 +341,7 @@ export default function MissionWorkspace() {
     setError('');
     try {
       await labsApi.recordFindings(session.id, { [objective.validator]: { attested: true } });
-      setSession(await labsApi.validate(session.id));
+      setSession(await labsApi.validate(session.id, lang));
       if (attempt) applyAttemptState(await missionsApi.getAttempt(attempt.id, lang));
       return true;
     } catch (e) {
@@ -350,7 +350,7 @@ export default function MissionWorkspace() {
     } finally {
       setBusy(false);
     }
-  }, [session, attempt, applyAttemptState]);
+  }, [session, attempt, applyAttemptState, lang]);
 
   // Terminal missions only (Operation Packet Flood): report the flooding
   // host + flood type. A wrong report is stored, not an error — the
@@ -463,7 +463,7 @@ export default function MissionWorkspace() {
     }
     if (c === 'check') {
       try {
-        const s = await labsApi.validate(session.id);
+        const s = await labsApi.validate(session.id, lang);
         setSession(s);
         // Re-read the attempt too: the mission objectives behind the
         // terminal's `objectives` list only refresh from the attempt
@@ -499,11 +499,11 @@ export default function MissionWorkspace() {
         t('mission.term.toolsTitle'),
       ].join('\n');
       try {
-        const res = await labsApi.exec(session.id, 'help');
+        const res = await labsApi.exec(session.id, 'help', lang);
         return { output: `${meta}\n${res.output || ''}`, session: res.session, prompt: res.prompt };
       } catch { return { output: meta }; }
     }
-    return labsApi.exec(session.id, raw);
+    return labsApi.exec(session.id, raw, lang);
   }, [session, objectives, attempt, applyAttemptState, reset, navigate, missionDef, t, lang]);
 
   // Traffic test: ping the server from a host, then re-validate so the
@@ -516,11 +516,11 @@ export default function MissionWorkspace() {
     try {
       let output = '';
       for (const command of buildPingCommands(host)) {
-        const res = await labsApi.exec(session.id, command);
+        const res = await labsApi.exec(session.id, command, lang);
         output += res.output ? `${res.output}\n` : '';
         if (res.session) setSession(res.session);
       }
-      const validated = await labsApi.validate(session.id);
+      const validated = await labsApi.validate(session.id, lang);
       setSession(validated);
       setTraffic({ host, output: output.trim() });
       applyAttemptState(await missionsApi.getAttempt(attempt.id, lang));
@@ -529,7 +529,7 @@ export default function MissionWorkspace() {
     } finally {
       setTrafficBusy(false);
     }
-  }, [session, attempt, applyAttemptState]);
+  }, [session, attempt, applyAttemptState, lang]);
 
   // The firewall console's exec responses carry the refreshed session, so
   // the rules read-back updates after each button instead of lagging until
@@ -539,7 +539,7 @@ export default function MissionWorkspace() {
   const handleFirewallExec = useCallback(async (command) => {
     return execWithSessionRecovery({
       sessionId: session.id,
-      exec: (id, cmd) => labsApi.exec(id, cmd),
+      exec: (id, cmd) => labsApi.exec(id, cmd, lang),
       refreshSession: async () => {
         const view = await missionsApi.getAttempt(attempt.id, lang);
         return view && view.session ? view.session : null;
@@ -547,7 +547,7 @@ export default function MissionWorkspace() {
       onSession: setSession,
       command,
     });
-  }, [session, attempt]);
+  }, [session, attempt, lang]);
 
   const submitReport = useCallback(async ({ summary, root_cause, fix }) => {
     setReportError('');

@@ -34,6 +34,7 @@ from db_models import MissionAttempt
 from labs.missions import TOPOLOGY_DEVICES, copy_findings, get_mission, initial_findings, list_missions
 from labs.sessions import COMPLETED, RUNNING, LabError, service
 from labs.validators import VALIDATORS
+from labs.validators_i18n import translate_validator_message
 
 router = APIRouter(prefix="/missions", tags=["missions"])
 
@@ -102,7 +103,7 @@ def _lab_objective_results(definition, lab_session, lang: str = "en") -> list[di
     if lab_session is None:
         for obj in definition.lab_objectives():
             results.append({"id": obj.id, "label": definition.localized_objective_label(obj.id, lang, obj.label), "passed": False,
-                            "message": "The lab session is no longer available."})
+                            "message": translate_validator_message("The lab session is no longer available.", lang)})
         return results
     by_id = {r.get("objective_id"): r for r in (lab_session.validation_results or [])}
     for obj in definition.lab_objectives():
@@ -110,7 +111,7 @@ def _lab_objective_results(definition, lab_session, lang: str = "en") -> list[di
         if stored is not None:
             results.append({"id": obj.id, "label": definition.localized_objective_label(obj.id, lang, obj.label),
                             "passed": bool(stored.get("passed")),
-                            "message": stored.get("message", "")})
+                            "message": translate_validator_message(stored.get("message", ""), lang)})
         else:
             results.append({"id": obj.id, "label": definition.localized_objective_label(obj.id, lang, obj.label),
                             "passed": bool((lab_session.progress or {}).get(obj.id, False)),
@@ -128,6 +129,7 @@ def _mission_objective_results(definition, findings: dict[str, Any], lang: str =
             passed, message, _evidence = fn(obj.args, findings)
         except Exception:  # noqa: BLE001 — a validator bug must fail the objective, not the request
             passed, message = False, "Could not evaluate this objective."
+        message = translate_validator_message(message, lang)
         results.append({"id": obj.id, "label": definition.localized_objective_label(obj.id, lang, obj.label), "passed": bool(passed), "message": message})
     return results
 
@@ -175,7 +177,7 @@ def _attempt_view(attempt: MissionAttempt, user_id: str, lang: str = "en") -> di
     passed_ids = [o["id"] for o in objectives if o["passed"]]
     return {
         "attempt": _attempt_dict(attempt, passed_ids),
-        "session": lab_session.public_dict() if lab_session is not None else None,
+        "session": lab_session.public_dict(lang) if lab_session is not None else None,
         "objectives": objectives,
     }
 
@@ -302,7 +304,7 @@ async def start_mission(mission_id: str, lang: str = "en", user_id: str = Depend
                 attempt = _load_attempt(s, latest.id, user_id)
                 view = _attempt_view(attempt, user_id, lang)
             return {"attempt": view["attempt"],
-                    "session": lab_session.public_dict() if lab_session is not None else None,
+                    "session": lab_session.public_dict(lang) if lab_session is not None else None,
                     "objectives": view["objectives"], "mission": definition.public_dict(lang),
                     "resumed": True}
         with db.SessionLocal() as s:
@@ -340,7 +342,7 @@ async def start_mission(mission_id: str, lang: str = "en", user_id: str = Depend
         attempt = _load_attempt(s, attempt_id, user_id)
         view = _attempt_view(attempt, user_id, lang)
     return {"attempt": view["attempt"],
-            "session": lab_session.public_dict() if lab_session is not None else None,
+            "session": lab_session.public_dict(lang) if lab_session is not None else None,
             "objectives": view["objectives"], "mission": definition.public_dict(lang)}
 
 
@@ -544,7 +546,7 @@ async def complete_mission(attempt_id: str, lang: str = "en", user_id: str = Dep
                     detail="The lab session is no longer available; start a new attempt.",
                 )
             try:
-                lab_session = await service.validate(lab_session.id, user_id)
+                lab_session = await service.validate(lab_session.id, user_id, lang)
             except LabError as err:
                 raise _http(err)
         # Decision-board missions complete on findings alone; score and XP

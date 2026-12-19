@@ -18,6 +18,7 @@ from labs.models import LabError
 from labs.providers.base import PROBED_VALIDATORS, CommandResult, LabProvider
 from labs.providers.mock import MockLabProvider
 from labs.registry import get_lab
+from labs.validators_i18n import translate_validator_message
 from labs import usage as _usage
 
 log = logging.getLogger(__name__)
@@ -185,9 +186,19 @@ class LabSession:
     # attested completions from evidenced ones. Mock labs never set it: their
     # findings are server-derived from the simulated shell.
     attested: bool = False
+    # Last language the learner validated/executed in. Presentation only:
+    # validation_results below always store the English message, and
+    # public_dict translates at serialization time, so progress and
+    # stored results never fork by language.
+    lang: str = "en"
 
-    def public_dict(self) -> dict[str, Any]:
-        """View safe for the browser: no environment_id or provider internals."""
+    def public_dict(self, lang: str | None = None) -> dict[str, Any]:
+        """View safe for the browser: no environment_id or provider internals.
+
+        Validator messages are translated into `lang` (default: the
+        session's last exec/validate language); passed/evidence and the
+        stored English results are unchanged."""
+        served = self.lang if lang is None else lang
         return {
             "id": self.id,
             "lab_id": self.lab_id,
@@ -197,7 +208,10 @@ class LabSession:
             "expires_at": self.expires_at.isoformat(),
             "completed_at": self.completed_at.isoformat() if self.completed_at else None,
             "progress": self.progress,
-            "validation_results": self.validation_results,
+            "validation_results": [
+                {**result, "message": translate_validator_message(result.get("message"), served)}
+                for result in self.validation_results
+            ],
             "findings": self.findings,
             "attested": self.attested,
         }
@@ -375,18 +389,23 @@ class SessionService:
                     session.attested = True
         return session
 
-    async def validate(self, session_id: str, user_id: str) -> LabSession:
+    async def validate(self, session_id: str, user_id: str, lang: str = "en") -> LabSession:
         session = self._owned(session_id, user_id)
         if session.status == EXPIRED:
             raise LabError("invalid", "This session has expired. Reset or start a new one.")
-        await self._run_validation(session)
+        await self._run_validation(session, lang)
         return session
 
-    async def _run_validation(self, session: LabSession) -> LabSession:
+    async def _run_validation(self, session: LabSession, lang: str = "en") -> LabSession:
         """Re-validate every objective against the current findings and mark completion.
 
         Shared by `validate` (explicit "Check my work") and `exec_command` (so the terminal ticks
-        objectives off live as the learner discovers things). Never un-completes a session."""
+        objectives off live as the learner discovers things). Never un-completes a session.
+
+        Results are stored in English (language-neutral); `lang` is kept
+        on the session so public_dict renders the messages in the
+        learner's language at result-build time."""
+        session.lang = lang
         lab = get_lab(session.lab_id)
         provider = self._provider_for(lab.environment.provider)
         results = []
@@ -400,10 +419,11 @@ class SessionService:
             session.completed_at = _now()
         return session
 
-    async def exec_command(self, session_id: str, user_id: str, command: str) -> tuple[LabSession, CommandResult]:
+    async def exec_command(self, session_id: str, user_id: str, command: str, lang: str = "en") -> tuple[LabSession, CommandResult]:
         """Run one command in the lab's (simulated) shell, merge any findings it established, then
         re-validate so objectives update live. Returns the session and the command result."""
         session = self._owned(session_id, user_id)
+        session.lang = lang
         if session.status not in (READY, RUNNING, COMPLETED):
             raise LabError("invalid", f"Cannot run commands while the session is {session.status}.")
         if not isinstance(command, str):
@@ -416,7 +436,7 @@ class SessionService:
             result = await provider.exec_command(session.environment_id, lab, command, session.findings)
             if result.findings:
                 _merge_findings(session.findings, result.findings)
-                await self._run_validation(session)
+                await self._run_validation(session, lang)
             return session, result
 
     async def reset(self, session_id: str, user_id: str) -> LabSession:

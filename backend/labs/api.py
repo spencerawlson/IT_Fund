@@ -270,11 +270,13 @@ async def start_lab(lab_id: str, owner_id: str = Depends(resolve_visitor_id)) ->
 
 
 @router.get("/sessions/{session_id}")
-def get_session(session_id: str, owner_id: str = Depends(resolve_visitor_id)) -> dict[str, Any]:
+def get_session(session_id: str, lang: str = "en", owner_id: str = Depends(resolve_visitor_id)) -> dict[str, Any]:
+    # ?lang=fr|es renders the stored (English) validator messages in that
+    # language; unknown/absent lang serves English.
     try:
         session = service.get(session_id, owner_id)
         _check_lab_entitlement(owner_id, session.lab_id)
-        return session.public_dict()
+        return session.public_dict(lang if lang in LAB_LANGS else "en")
     except LabError as err:
         raise _http(err)
 
@@ -302,6 +304,7 @@ def record_findings(
 @router.post("/sessions/{session_id}/exec")
 async def exec_in_session(
     session_id: str,
+    lang: str = "en",
     body: dict = Body(default_factory=dict),
     owner_id: str = Depends(resolve_visitor_id),
     user_id: str | None = Depends(resolve_user_id),
@@ -313,10 +316,11 @@ async def exec_in_session(
         raise HTTPException(status_code=400, detail="command must be a string.")
     try:
         _check_session_entitlement(session_id, owner_id)
-        session, result = await service.exec_command(session_id, owner_id, command)
+        session, result = await service.exec_command(
+            session_id, owner_id, command, lang if lang in LAB_LANGS else "en")
     except LabError as err:
         raise _http(err)
-    sess = session.public_dict()
+    sess = session.public_dict(lang if lang in LAB_LANGS else "en")
     _record_completion(user_id, sess)
     return {
         "output": result.output,
@@ -330,12 +334,14 @@ async def exec_in_session(
 @router.post("/sessions/{session_id}/validate")
 async def validate_session(
     session_id: str,
+    lang: str = "en",
     owner_id: str = Depends(resolve_visitor_id),
     user_id: str | None = Depends(resolve_user_id),
 ) -> dict[str, Any]:
     try:
         _check_session_entitlement(session_id, owner_id)
-        sess = (await service.validate(session_id, owner_id)).public_dict()
+        served = lang if lang in LAB_LANGS else "en"
+        sess = (await service.validate(session_id, owner_id, served)).public_dict(served)
     except LabError as err:
         raise _http(err)
     _record_completion(user_id, sess)

@@ -237,13 +237,13 @@ export default function LabWorkspace() {
     setError('');
     try {
       await labsApi.recordFindings(session.id, draft);
-      setSession(await labsApi.validate(session.id));
+      setSession(await labsApi.validate(session.id, lang));
     } catch (e) {
       setError(e.message);
     } finally {
       setBusy(false);
     }
-  }, [session, draft]);
+  }, [session, draft, lang]);
 
   // Live-execution labs: the learner ran the step for real in the container — record the
   // attestation as a finding, then validate so progress ticks. (Simulated labs fabricate
@@ -255,7 +255,7 @@ export default function LabWorkspace() {
     setError('');
     try {
       await labsApi.recordFindings(session.id, { [objective.validator]: { attested: true } });
-      setSession(await labsApi.validate(session.id));
+      setSession(await labsApi.validate(session.id, lang));
       return true;
     } catch (e) {
       setError(e.message);
@@ -263,7 +263,7 @@ export default function LabWorkspace() {
     } finally {
       setBusy(false);
     }
-  }, [session]);
+  }, [session, lang]);
 
   // Whether this lab really executes (Docker) instead of simulating — drives the terminal
   // caption and the attestation buttons.
@@ -363,7 +363,7 @@ export default function LabWorkspace() {
     }
     if (c === 'check') {
       try {
-        const s = await labsApi.validate(session.id);
+        const s = await labsApi.validate(session.id, lang);
         return { output: t('mission.term.checkedLab', { passed: Object.values(s.progress).filter(Boolean).length, total: lab.objectives.length }), session: s };
       } catch (e) { return { output: e.message, exit_code: 1 }; }
     }
@@ -394,12 +394,12 @@ export default function LabWorkspace() {
         t('mission.term.labToolsTitle'),
       ].filter(Boolean).join('\n');
       try {
-        const res = await labsApi.exec(session.id, 'help');
+        const res = await labsApi.exec(session.id, 'help', lang);
         return { output: `${meta}\n${res.output || ''}`, session: res.session, prompt: res.prompt };
       } catch { return { output: meta }; }
     }
-    return labsApi.exec(session.id, raw);
-  }, [session, lab, reset, navigate, attest, isLive, destroySession, t]);
+    return labsApi.exec(session.id, raw, lang);
+  }, [session, lab, reset, navigate, attest, isLive, destroySession, t, lang]);
 
   const results = session?.validation_results || [];
   const passedCount = useMemo(() => Object.values(session?.progress || {}).filter(Boolean).length, [session]);
