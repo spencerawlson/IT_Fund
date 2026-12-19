@@ -5,6 +5,8 @@ import {
   getLessonContent,
   getModuleNote,
   fetchExam,
+  fetchExamLang,
+  getFreeLessonContentSync,
   resolveCards,
   clearContentCache,
   lessonTextFromContent,
@@ -131,6 +133,8 @@ describe('getDeckCards / getDeckContent', () => {
     expect(fr.cardCount).toBe(12);
     expect(fr.cards[0].q).toBe('La couche 1 du modèle OSI est la…');
     expect(fr.cards.map((c) => c.id)).toEqual(getDeck('net-osi').cards.map((c) => c.id));
+    expect(fr.translatedPuzzles).toBe(fr.puzzleCount);
+    expect(fr.puzzleCount).toBe(2);
     const es = await getDeckContent('net-osi', 'es');
     expect(es.lang).toBe('es');
     expect(es.translatedCards).toBe(12);
@@ -187,6 +191,25 @@ describe('fetchExam', () => {
     const result = await fetchExam('secplus', 'fr');
     expect(fetch).toHaveBeenCalledWith('/api/content/exam/secplus?lang=fr', { credentials: 'include' });
     expect(result.lang).toBe('en');
+  });
+});
+
+describe('fetchExamLang', () => {
+  it('asks which language the pool serves, without building an exam', async () => {
+    mockFetch(okJson({ cert: 'cissp', requestedLang: 'fr', lang: 'en' }));
+    const result = await fetchExamLang('cissp', 'fr');
+    expect(fetch).toHaveBeenCalledWith('/api/content/exam/cissp/lang?lang=fr', { credentials: 'include' });
+    expect(result.lang).toBe('en');
+  });
+});
+
+describe('getFreeLessonContentSync practice language', () => {
+  it('serves bundled fr practice cards/puzzles with counts, not English', () => {
+    const fr = getFreeLessonContentSync('net-osi', 'fr');
+    expect(fr.deckLang).toBe('fr');
+    expect(fr.translatedCards).toBe(fr.cardCount);
+    expect(fr.translatedPuzzles).toBe(fr.puzzleCount);
+    expect(fr.deckCards[0].q).toBe('La couche 1 du modèle OSI est la…');
   });
 });
 

@@ -15,7 +15,9 @@ import {
 import { continueLearning, isTierComplete, pastLessonCards, reviewQueue, assessmentReviewCards } from '@/lib/progress/engine';
 import { useSubscription, isDeckFree, isLabFree } from '@/lib/subscription';
 import { useOptionalAuth } from '@/lib/AuthContext';
-import { getDeckCards, resolveCards } from '@/lib/content';
+import { getDeckContent, resolveCards } from '@/lib/content';
+import { aggregatePracticeLang } from '@/lib/englishNotice';
+import { PracticeEnglishNotice } from '@/components/academy/EnglishContentNotice';
 import UpgradePrompt from '@/components/UpgradePrompt';
 import { FreeLabBadge } from '@/components/labs/FreeLabBadge';
 import { getModule, moduleHref, playerHref, localizeTrack, localizeLesson } from '@/data/catalog';
@@ -74,6 +76,15 @@ export default function AcademyPlay({ kind }) {
     setSession(null);
     setLoadError(null);
     (async () => {
+      // Practice language for the decks a session draws from (cached
+      // fetches, so this reuses resolveCards' deck reads): the notice
+      // above the session warns instead of serving silent English under
+      // a translated UI. Unreadable decks contribute no cards, so they
+      // contribute no counts either.
+      const practiceFor = async (deckIds) => aggregatePracticeLang(
+        (await Promise.all([...new Set(deckIds)].map((id) => getDeckContent(id, lang).catch(() => null))))
+          .filter(Boolean),
+      );
       try {
         let built = null;
         if (kind === 'review') {
@@ -81,21 +92,36 @@ export default function AcademyPlay({ kind }) {
           // Cards the learner is not entitled to are dropped by resolveCards, never faked.
           const due = shuffle(await resolveCards(reviewQueue(state, REVIEW_BATCH), lang));
           // Nothing due yet: keep practising earlier lessons, weakest cards first.
-          built = due.length
-            ? { cards: due }
-            : { cards: shuffle(await resolveCards(pastLessonCards(state, null, LEARN_BATCH), lang)), extra: true };
+          const cards = due.length
+            ? due
+            : shuffle(await resolveCards(pastLessonCards(state, null, LEARN_BATCH), lang));
+          built = { cards, extra: !due.length, practice: await practiceFor(cards.map((c) => c.deckId)) };
         } else if (kind === 'boss' && tier) {
-          const pool = (await Promise.all(tier.decks.map((d) => getDeckCards(d.id, lang)))).flat();
+          const tierContents = await Promise.all(tier.decks.map((d) => getDeckContent(d.id, lang)));
+          const pool = tierContents.flatMap((d) => d.cards);
           const earlierFull = await resolveCards(assessmentReviewCards(state, getModule(`${track.id}:${tier.id}`), BOSS_EARLIER), lang);
           const earlier = await Promise.all(earlierFull.map(async (card) => {
             const source = getDeck(card.deckId);
-            const sourceCards = await getDeckCards(card.deckId, lang);
+            const sourceCards = (await getDeckContent(card.deckId, lang)).cards;
             return { ...buildQuestions([card], sourceCards, 1)[0], earlier: source.title };
           }));
-          built = { questions: shuffle([...buildQuestions(pool, pool, BOSS_LENGTH - earlier.length), ...earlier]) };
+          built = {
+            questions: shuffle([...buildQuestions(pool, pool, BOSS_LENGTH - earlier.length), ...earlier]),
+            practice: aggregatePracticeLang([
+              ...tierContents,
+              ...(await Promise.all([...new Set(earlierFull.map((c) => c.deckId))]
+                .filter((id) => !tier.decks.some((d) => d.id === id))
+                .map((id) => getDeckContent(id, lang).catch(() => null)))).filter(Boolean),
+            ]),
+          };
         } else if (deck) {
-          const cards = await getDeckCards(deck.id, lang);
-          built = mode === 'quiz' ? { questions: buildQuestions(cards, cards, QUIZ_LENGTH) } : { cards: learnOrder(state, cards) };
+          const content = await getDeckContent(deck.id, lang);
+          const { cards } = content;
+          built = {
+            ...(mode === 'quiz' ? { questions: buildQuestions(cards, cards, QUIZ_LENGTH) } : { cards: learnOrder(state, cards) }),
+            practice: content,
+            practiceExact: true,
+          };
         }
         if (live) setSession(built);
       } catch (err) {
@@ -234,6 +260,9 @@ export default function AcademyPlay({ kind }) {
             </div>
           )}
         </div>
+        {session && !result && (
+          <PracticeEnglishNotice practice={session.practice} showCounts={session.practiceExact} className="mb-6" />
+        )}
         {body}
       </div>
     </main>

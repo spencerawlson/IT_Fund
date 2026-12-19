@@ -15,6 +15,7 @@ import UpgradePrompt from '@/components/UpgradePrompt';
 import Seo from '@/components/Seo';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { ExamEnglishNotice, ExamStartEnglishNotice } from '@/components/academy/EnglishContentNotice';
 
 function fmtClock(ms) {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -99,6 +100,7 @@ function StartScreen({ cfg, certId, history, onStart, starting, startError }) {
           <li className="flex gap-3"><Clock size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{t('exam.minutesClock', { minutes: cfg.durationMin })}</li>
           <li className="flex gap-3"><Award size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{t('exam.passGeneric', { pct: cfg.passPct })}</li>
         </ul>
+        <ExamStartEnglishNotice certId={certId} className="mt-6" />
         <div className="mt-6">
           <Button size="lg" icon={Play} onClick={onStart} disabled={starting} className="w-full sm:w-auto">{starting ? t('exam.building') : t('exam.start')}</Button>
           {startError && <p className="mt-3 text-small text-red-600">{t('exam.startFailed')}</p>}
@@ -224,6 +226,7 @@ function RunningExam({ exam, cfg, certId }) {
         </div>
       </div>
 
+      <ExamEnglishNotice servedLang={exam.lang} className="mt-4" />
       <Card level={2} padding="lg" className="mt-4">
         <p className="text-caption font-semibold uppercase tracking-wider" style={{ color: domainById[q.domain].color }}>
           {t('exam.domainLabel', { id: q.domain, title: tOr(`exam.domain.${certId}.${q.domain}`, domainById[q.domain].title) })}
@@ -321,6 +324,8 @@ function ReportScreen({ exam, cfg, certId, onStart, starting, startError }) {
     <div>
       <p className="text-small font-semibold text-ink-2">{t('exam.report')}</p>
       <h1 className="mt-1 text-title text-ink-1">{result.passed ? t('exam.youPassed') : t('exam.notYetKeepGoing')}</h1>
+
+      <ExamEnglishNotice servedLang={exam.lang} className="mt-6" />
 
       <Card level={2} padding="lg" className="mt-6 text-center">
         <span className={cn(

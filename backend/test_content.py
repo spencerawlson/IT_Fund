@@ -605,6 +605,41 @@ def test_exam_lang_fallback_until_pool_complete(monkeypatch):
     assert all(not q["card"]["q"].startswith("FR-Q") for q in r.json()["questions"])
 
 
+def test_exam_lang_endpoint_reports_served_lang_without_building_exam(monkeypatch):
+    # The start screen's English notice keys off this: definitive before
+    # starting, same entitlement as the exam, no questions in the payload.
+    assert client.get("/api/content/exam/cissp/lang?lang=fr").status_code == 401
+    cookies, _ = _signed_in()
+    assert client.get(
+        "/api/content/exam/cissp/lang?lang=fr", cookies=cookies).status_code == 402
+    cookies, _ = _subscriber()
+    for cert in ("cissp", "secplus", "aws-saa", "cysa", "aws-security"):
+        for lang in ("fr", "es"):
+            r = client.get(f"/api/content/exam/{cert}/lang?lang={lang}", cookies=cookies)
+            assert r.status_code == 200
+            body = r.json()
+            # No pool is fully translated yet: English, reported honestly.
+            assert body == {"cert": cert, "requestedLang": lang, "lang": "en"}
+    assert client.get(
+        "/api/content/exam/nope/lang?lang=fr", cookies=cookies).status_code == 404
+    # A complete pool flips the reported lang (same all-or-nothing rule).
+    data = content_mod.load_data()
+    pool = content_mod._cert_pool_cards(data, "secplus")
+    _inject_cards_i18n(monkeypatch, {c["id"]: _fr_overlay(c) for c in pool})
+    r = client.get("/api/content/exam/secplus/lang?lang=fr", cookies=cookies)
+    assert r.json()["lang"] == "fr"
+
+
+def test_deck_reports_puzzle_translation_counts():
+    # Practice warning covers puzzles too, not just cards.
+    cookies, _ = _subscriber()
+    r = client.get("/api/content/deck/cissp-d1?lang=fr", cookies=cookies)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["puzzleCount"] == len(body["puzzles"]) > 0
+    assert 0 <= body["translatedPuzzles"] <= body["puzzleCount"]
+
+
 def test_exam_complete_pool_serves_french_with_consistent_options(monkeypatch):
     cookies, _ = _subscriber()
     data = content_mod.load_data()

@@ -27,6 +27,7 @@ import { getLessonExcerpt } from '@/data/academy';
 import { getLessonContent, getDeckContent, getFreeLessonContentSync, lessonTextFromContent } from '@/lib/content';
 import Seo, { breadcrumbLd, truncateDescription } from '@/components/Seo';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { PracticeEnglishNotice } from '@/components/academy/EnglishContentNotice';
 
 const SAMPLE_QUESTIONS = 4;
 
@@ -558,7 +559,21 @@ export default function LessonView() {
     setLoadFailed(false);
     Promise.all([getLessonContent(lessonId, lang), getDeckContent(lesson.deck.id, lang)])
       .then(([lessonContent, deckContent]) => {
-        if (live) setContent({ ...lessonContent, puzzles: deckContent.puzzles, deckCards: deckContent.cards });
+        if (live) {
+          setContent({
+            ...lessonContent,
+            puzzles: deckContent.puzzles,
+            deckCards: deckContent.cards,
+            // Practice language: a translated reading body can still sit
+            // above English practice — the practice section warns from
+            // these counts instead of mixing silently.
+            deckLang: deckContent.lang,
+            translatedCards: deckContent.translatedCards,
+            cardCount: deckContent.cardCount,
+            translatedPuzzles: deckContent.translatedPuzzles,
+            puzzleCount: deckContent.puzzleCount,
+          });
+        }
       })
       .catch(() => { if (live) setLoadFailed(true); });
     return () => { live = false; };
@@ -830,6 +845,11 @@ export default function LessonView() {
           {!content.content && (
             <div className="mt-2">
               <p className="text-body text-ink-2">{t('lesson.taughtThroughPractice')}</p>
+              <PracticeEnglishNotice
+                practice={{ lang: content.deckLang, translatedCards: content.translatedCards, cardCount: content.cardCount, translatedPuzzles: content.translatedPuzzles, puzzleCount: content.puzzleCount }}
+                showCounts
+                className="mt-3"
+              />
               <ul className="mt-3 space-y-2">
                 {(content.deckCards || []).slice(0, SAMPLE_QUESTIONS).map((card) => (
                   <li key={card.id} className="flex gap-3 text-lesson text-ink-1">
@@ -933,6 +953,11 @@ export default function LessonView() {
         <p className="mt-2 max-w-reading text-body text-ink-2">
           {t('lesson.practiceText', { q: lesson.deck.cards.length, puzzles: puzzles ? tn('lesson.puzzles', puzzles) : '', pct: PASS_PCT })}
         </p>
+        <PracticeEnglishNotice
+          practice={{ lang: content.deckLang, translatedCards: content.translatedCards, cardCount: content.cardCount, translatedPuzzles: content.translatedPuzzles, puzzleCount: content.puzzleCount }}
+          showCounts
+          className="mt-4"
+        />
         <div className="mt-6 flex flex-wrap gap-3">
           <Button to={playerHref(lesson)} size="lg" icon={resume ? RotateCcw : Play}>{practiceLabel}</Button>
           {status === 'completed' && (
