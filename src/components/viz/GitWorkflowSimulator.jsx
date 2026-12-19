@@ -17,6 +17,7 @@ import {
   counts,
   commitById,
 } from '@/lib/gitWorkflow';
+import { useVizT } from './vizI18n';
 
 const MAX_LOG_LINES = 80;
 
@@ -53,6 +54,7 @@ const CHECK_YOURSELF = [
 ];
 
 export default function GitWorkflowSimulator() {
+  const tr = useVizT();
   const [sim, setSim] = useState(() => createState());
   const [log, setLog] = useState(() => [
     { id: 0, text: 'Git Workflow Simulator — a repo in a folder, three files, one remote.' },
@@ -156,9 +158,78 @@ export default function GitWorkflowSimulator() {
   const nextCmd = step < COMMAND_IDS.length ? COMMANDS[step] : null;
   const history = [...sim.commits].reverse().slice(0, 5);
 
+  // Generated commit/stash messages and terminal lines come from the engine
+  // with values baked in; re-template them here so they follow the chosen
+  // language. Commands, file names, branch names and ids stay verbatim, and
+  // a message the learner typed is shown exactly as typed.
+  const translateCommitMessage = (message) => {
+    let m = /^Update (.+)$/.exec(message);
+    if (m) return m[1] === 'files' ? tr('Update files') : tr('Update {files}', { files: m[1] });
+    m = /^Merge branch '(.+)' into (\S+)$/.exec(message);
+    if (m) return tr("Merge branch '{source}' into {branch}", { source: m[1], branch: m[2] });
+    return tr(message);
+  };
+
+  const translateStashMessage = (message) => {
+    let m = /^WIP on (\S+): no commits yet$/.exec(message);
+    if (m) return tr('WIP on {branch}: no commits yet', { branch: m[1] });
+    m = /^WIP on (\S+): (\S+) (.+)$/.exec(message);
+    if (m) return tr('WIP on {branch}: {tip} {message}', { branch: m[1], tip: m[2], message: translateCommitMessage(m[3]) });
+    return tr(message);
+  };
+
+  const translateLogLine = (text) => {
+    let m;
+    if ((m = /^\$ git commit -m "(.*)"$/.exec(text))) return `$ git commit -m "${translateCommitMessage(m[1])}"`;
+    if (text.startsWith('$ ')) return text;
+    if ((m = /^\((git \w+) comes later — finish step (\d+) first, or switch to Free play\.\)$/.exec(text))) return tr('({command} comes later — finish step {step} first, or switch to Free play.)', { command: m[1], step: m[2] });
+    if ((m = /^On branch (\S+)$/.exec(text))) return tr('On branch {branch}', { branch: m[1] });
+    if ((m = /^Your branch is up to date with 'origin\/(\S+)'\.$/.exec(text))) return tr("Your branch is up to date with 'origin/{branch}'.", { branch: m[1] });
+    if ((m = /^Your branch is ahead of 'origin\/(\S+)' by (\d+) commits?\.$/.exec(text))) return tr(m[2] === '1' ? "Your branch is ahead of 'origin/{branch}' by {n} commit." : "Your branch is ahead of 'origin/{branch}' by {n} commits.", { branch: m[1], n: m[2] });
+    if ((m = /^Your branch is behind 'origin\/(\S+)' by (\d+) commits?, and can be fast-forwarded\.$/.exec(text))) return tr(m[2] === '1' ? "Your branch is behind 'origin/{branch}' by {n} commit, and can be fast-forwarded." : "Your branch is behind 'origin/{branch}' by {n} commits, and can be fast-forwarded.", { branch: m[1], n: m[2] });
+    if ((m = /^Your branch and 'origin\/(\S+)' have diverged, and have (\d+) and (\d+) different commits? each, respectively\.$/.exec(text))) return tr(m[2] === '1' && m[3] === '1' ? "Your branch and 'origin/{branch}' have diverged, and have {ahead} and {behind} different commit each, respectively." : "Your branch and 'origin/{branch}' have diverged, and have {ahead} and {behind} different commits each, respectively.", { branch: m[1], ahead: m[2], behind: m[3] });
+    if ((m = /^Your branch is based on 'origin\/(\S+)', but the upstream is gone\.$/.exec(text))) return tr("Your branch is based on 'origin/{branch}', but the upstream is gone.", { branch: m[1] });
+    if ((m = /^\tnew file:   (.+)$/.exec(text))) return tr('\tnew file:   {name}', { name: m[1] });
+    if ((m = /^\tmodified:   (.+)$/.exec(text))) return tr('\tmodified:   {name}', { name: m[1] });
+    if ((m = /^Nothing to merge — (\S+) has no commits yet\.$/.exec(text))) return tr('Nothing to merge — {source} has no commits yet.', { source: m[1] });
+    if ((m = /^Updating (.+)\.\.(\S+)$/.exec(text))) return tr('Updating {from}..{to}', { from: tr(m[1]), to: m[2] });
+    if ((m = /^(\S+) now points at (\S+) — no merge commit needed\.$/.exec(text))) return tr('{branch} now points at {tip} — no merge commit needed.', { branch: m[1], tip: m[2] });
+    if ((m = /^Auto-merging (.+)$/.exec(text))) return tr('Auto-merging {files}', { files: m[1] });
+    if ((m = /^CONFLICT \(content\): Merge conflict in (.+)$/.exec(text))) return tr('CONFLICT (content): Merge conflict in {files}', { files: m[1] });
+    if ((m = /^ (c\d+) (.+)$/.exec(text))) return ` ${m[1]} ${translateCommitMessage(m[2])}`;
+    if ((m = /^Staged: (.+)$/.exec(text))) return tr('Staged: {files}', { files: m[1] });
+    if ((m = /^\[(\S+)( \(root-commit\))? (c\d+)\] (.+)$/.exec(text))) return tr(m[2] ? '[{branch} (root-commit) {id}] {message}' : '[{branch} {id}] {message}', { branch: m[1], id: m[3], message: translateCommitMessage(m[4]) });
+    if ((m = /^ (\d+) files? changed — a snapshot, not a diff\.$/.exec(text))) return tr(m[1] === '1' ? ' {n} file changed — a snapshot, not a diff.' : ' {n} files changed — a snapshot, not a diff.', { n: m[1] });
+    if ((m = /^fatal: A branch named '(.+)' already exists\.$/.exec(text))) return tr("fatal: A branch named '{branch}' already exists.", { branch: m[1] });
+    if ((m = /^Created branch '(.+)' at (\S+)\.$/.exec(text))) return tr("Created branch '{branch}' at {tip}.", { branch: m[1], tip: m[2] });
+    if ((m = /^Created branch '(.+)' \(no commits yet\)\.$/.exec(text))) return tr("Created branch '{branch}' (no commits yet).", { branch: m[1] });
+    if ((m = /^error: pathspec '(.+)' did not match any file\(s\) known to git$/.exec(text))) return tr("error: pathspec '{branch}' did not match any file(s) known to git", { branch: m[1] });
+    if ((m = /^Switched to branch '(.+)'$/.exec(text))) return tr("Switched to branch '{branch}'", { branch: m[1] });
+    if ((m = /^HEAD is now on (\S+) \(no commits yet\)\.$/.exec(text))) return tr('HEAD is now on {branch} (no commits yet).', { branch: m[1] });
+    if ((m = /^HEAD is now on (\S+) \((\S+) (.+)\)\.$/.exec(text))) return tr('HEAD is now on {branch} ({tip} {message}).', { branch: m[1], tip: m[2], message: translateCommitMessage(m[3]) });
+    if ((m = /^error: no branch '(.+)' to merge — create it with `git branch` first\.$/.exec(text))) return tr("error: no branch '{source}' to merge — create it with `git branch` first.", { source: m[1] });
+    if ((m = /^Saved working directory and index state (.+)$/.exec(text))) return tr('Saved working directory and index state {message}', { message: translateStashMessage(m[1]) });
+    if ((m = /^Untracked files left in place \((.+)\) — stash does not take them by default\.$/.exec(text))) return tr('Untracked files left in place ({files}) — stash does not take them by default.', { files: m[1] });
+    if ((m = /^Branch '(.+)' set up to track remote branch '(.+)' from 'origin'\.$/.exec(text))) return tr("Branch '{branch}' set up to track remote branch '{remote}' from 'origin'.", { branch: m[1], remote: m[2] });
+    if ((m = /^ \* \[new branch\]      (\S+) -> (\S+)$/.exec(text))) return tr(' * [new branch]      {branch} -> {remote}', { branch: m[1], remote: m[2] });
+    if ((m = /^ ! \[rejected\]        (\S+) -> (\S+) \(fetch first\)$/.exec(text))) return tr(' ! [rejected]        {branch} -> {remote} (fetch first)', { branch: m[1], remote: m[2] });
+    if ((m = /^error: failed to push some refs to '(.+)'$/.exec(text))) return tr("error: failed to push some refs to '{url}'", { url: m[1] });
+    if ((m = /^Unknown command: (.+)$/.exec(text))) return tr('Unknown command: {command}', { command: m[1] });
+    if ((m = /^No such file: (.+)$/.exec(text))) return tr('No such file: {name}', { name: m[1] });
+    if ((m = /^✎ (\S+) edited in the working tree \(v(\d+)\) — now ([\w+]+)\.$/.exec(text))) return tr('✎ {name} edited in the working tree (v{version}) — now {status}.', { name: m[1], version: m[2], status: tr(m[3]) });
+    if ((m = /^\(Teammate pushed (\S+) 'polish checkout styles' to origin\/main\.\)$/.exec(text))) return tr("(Teammate pushed {id} '{message}' to origin/main.)", { id: m[1], message: tr('polish checkout styles') });
+    if ((m = /^Changes restored from (\S+): (.+)$/.exec(text))) return tr('Changes restored from {id}: {files}', { id: m[1], files: m[2] });
+    if ((m = /^Dropped (\S+) \((.+)\)$/.exec(text))) return tr('Dropped {id} ({message})', { id: m[1], message: translateStashMessage(m[2]) });
+    if ((m = /^(\S+) is not conflicted\.$/.exec(text))) return tr('{name} is not conflicted.', { name: m[1] });
+    if ((m = /^Resolved (\S+) — kept the current-branch version\.$/.exec(text))) return tr('Resolved {name} — kept the current-branch version.', { name: m[1] });
+    if ((m = /^Resolved (\S+) — kept the (.+) version\.$/.exec(text))) return tr('Resolved {name} — kept the {source} version.', { name: m[1], source: m[2] });
+    if ((m = /^All conflicts resolved — merge commit (\S+) created\.$/.exec(text))) return tr('All conflicts resolved — merge commit {id} created.', { id: m[1] });
+    return tr(text);
+  };
+
   const metric = (label, value, tone) => (
     <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{label}</p>
+      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
       <p className={`mt-0.5 text-base font-bold tabular-nums ${tone || 'text-ink-1'}`}>{value}</p>
     </div>
   );
@@ -173,12 +244,12 @@ export default function GitWorkflowSimulator() {
       <>
         <span className="font-mono text-[12px] font-bold text-ink-1">{name}</span>
         <span className="text-[11px] tabular-nums text-ink-3">v{version}</span>
-        <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${meta.cls}`}>{meta.label}</span>
+        <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${meta.cls}`}>{tr(meta.label)}</span>
       </>
     );
     const cls = `flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-lg border px-2 py-1.5 text-left ${isSelected ? 'border-violet-500 bg-violet-500/10 ring-1 ring-violet-500' : 'border-black/10 bg-white'}`;
     return selectable ? (
-      <button key={name} type="button" onClick={() => toggleSelect(name)} aria-pressed={isSelected} title="Click to select for git add" className={cls}>
+      <button key={name} type="button" onClick={() => toggleSelect(name)} aria-pressed={isSelected} title={tr('Click to select for git add')} className={cls}>
         {chip}
       </button>
     ) : (
@@ -195,7 +266,7 @@ export default function GitWorkflowSimulator() {
         <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
           {/* Left rail: mode, guided step, the ten commands, edit, reset */}
           <div className="rounded-xl glass-1 p-3">
-            <div className="flex overflow-hidden rounded-lg border border-black/10" role="group" aria-label="Simulator mode">
+            <div className="flex overflow-hidden rounded-lg border border-black/10" role="group" aria-label={tr('Simulator mode')}>
               {[
                 { id: 'guided', label: 'Guided story' },
                 { id: 'free', label: 'Free play' },
@@ -207,7 +278,7 @@ export default function GitWorkflowSimulator() {
                   aria-pressed={mode === m.id}
                   className={`flex-1 px-2 py-1.5 text-[13px] font-semibold ${mode === m.id ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
                 >
-                  {m.label}
+                  {tr(m.label)}
                 </button>
               ))}
             </div>
@@ -215,18 +286,18 @@ export default function GitWorkflowSimulator() {
               <p className="mt-2 text-xs leading-snug text-ink-2">
                 {nextCmd ? (
                   <>
-                    <strong className="text-ink-1">{`Step ${step + 1} of 10 — ${nextCmd.label}.`}</strong> {nextCmd.hint}
+                    <strong className="text-ink-1">{tr('Step {step} of 10 — {command}.', { step: step + 1, command: nextCmd.label })}</strong> {tr(nextCmd.hint)}
                   </>
                 ) : (
                   <>
-                    <strong className="text-ink-1">Story complete.</strong> All ten commands run — switch to Free play and try the exercises below.
+                    <strong className="text-ink-1">{tr('Story complete.')}</strong> {tr('All ten commands run — switch to Free play and try the exercises below.')}
                   </>
                 )}
               </p>
             )}
             {mode === 'free' && (
               <p className="mt-2 text-xs leading-snug text-ink-2">
-                Free play — run the commands in any order. Try the exercises below.
+                {tr('Free play — run the commands in any order. Try the exercises below.')}
               </p>
             )}
 
@@ -242,15 +313,15 @@ export default function GitWorkflowSimulator() {
                     onClick={() => run(cmd.id)}
                     disabled={locked}
                     aria-label={cmd.label}
-                    title={locked ? 'Finish the earlier steps first, or switch to Free play.' : cmd.blurb}
+                    title={locked ? tr('Finish the earlier steps first, or switch to Free play.') : tr(cmd.blurb)}
                     className={`w-full rounded-lg px-2 py-1.5 text-left transition ${isNext ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-1'} ${locked ? 'cursor-not-allowed opacity-40' : ''}`}
                   >
                     <span className="flex items-baseline justify-between gap-2">
                       <span className="font-mono text-[13px] font-bold">{cmd.label}</span>
-                      {done && <span className="text-[11px] font-bold text-emerald-700">✓ done</span>}
-                      {isNext && <span className="text-[11px] font-bold">← next</span>}
+                      {done && <span className="text-[11px] font-bold text-emerald-700">{tr('✓ done')}</span>}
+                      {isNext && <span className="text-[11px] font-bold">{tr('← next')}</span>}
                     </span>
-                    <span className="mt-0.5 block text-[11px] leading-snug text-ink-2">{cmd.blurb}</span>
+                    <span className="mt-0.5 block text-[11px] leading-snug text-ink-2">{tr(cmd.blurb)}</span>
                   </button>
                 );
               })}
@@ -258,28 +329,28 @@ export default function GitWorkflowSimulator() {
 
             <div className="mt-3 border-t border-black/10 pt-3">
               <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">Commit message</span>
+                <span className="text-[13px] font-semibold text-ink-1">{tr('Commit message')}</span>
                 <input
                   type="text"
-                  value={commitMsg}
+                  value={commitMsg === 'Initial commit' ? tr('Initial commit') : commitMsg}
                   onChange={(e) => setCommitMsg(e.target.value)}
-                  placeholder={defaultMsg}
-                  aria-label="Commit message"
+                  placeholder={translateCommitMessage(defaultMsg)}
+                  aria-label={tr('Commit message')}
                   className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] text-ink-1"
                 />
               </label>
-              <p className="mt-1 text-[11px] leading-snug text-ink-3">Used by git commit. Empty means the default: “{defaultMsg}”.</p>
+              <p className="mt-1 text-[11px] leading-snug text-ink-3">{tr('Used by git commit. Empty means the default: “{message}”.', { message: translateCommitMessage(defaultMsg) })}</p>
             </div>
 
             <div className="mt-3 border-t border-black/10 pt-3">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Edit a file</p>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Edit a file')}</p>
               <div className="mt-2 flex gap-1.5">
-                <label className="sr-only" htmlFor="git-edit-file">File to edit</label>
+                <label className="sr-only" htmlFor="git-edit-file">{tr('File to edit')}</label>
                 <select
                   id="git-edit-file"
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  aria-label="File to edit"
+                  aria-label={tr('File to edit')}
                   className="min-w-0 flex-1 rounded-lg border border-black/10 bg-white px-2 py-1.5 font-mono text-[13px] font-semibold text-ink-1"
                 >
                   {SEED_FILES.map((name) => (
@@ -287,14 +358,14 @@ export default function GitWorkflowSimulator() {
                   ))}
                 </select>
                 <button type="button" onClick={doEdit} className="glass-btn shrink-0 rounded-lg px-3 py-1.5 text-[13px] font-semibold">
-                  Edit file
+                  {tr('Edit file')}
                 </button>
               </div>
-              <p className="mt-1 text-[11px] leading-snug text-ink-3">Edits the working tree — the change only reaches a commit through add + commit.</p>
+              <p className="mt-1 text-[11px] leading-snug text-ink-3">{tr('Edits the working tree — the change only reaches a commit through add + commit.')}</p>
             </div>
 
             <button type="button" onClick={reset} className="mt-3 w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1">
-              Reset — fresh folder
+              {tr('Reset — fresh folder')}
             </button>
           </div>
         </div>
@@ -307,9 +378,7 @@ export default function GitWorkflowSimulator() {
                 <p className="flex items-start gap-2 text-[13px] leading-snug text-red-700">
                   <AlertTriangle size={16} className="mt-0.5 shrink-0" />
                   <span>
-                    <strong>Merge conflict in {sim.conflict.files.join(', ')}.</strong> Both sides changed the same
-                    lines — pick which version to keep for each file. Real Git makes you edit the
-                    &lt;&lt;&lt;&lt;&lt;&lt;&lt; markers out, then <code>git add</code> + commit.
+                    <strong>{tr('Merge conflict in {files}.', { files: sim.conflict.files.join(', ') })}</strong> {tr('Both sides changed the same lines — pick which version to keep for each file. Real Git makes you edit the <<<<<<< markers out, then')} <code>git add</code> {tr('+ commit.')}
                   </span>
                 </p>
                 <div className="mt-2 space-y-1.5">
@@ -317,16 +386,16 @@ export default function GitWorkflowSimulator() {
                     <div key={name} className="flex flex-wrap items-center gap-2 text-[13px]">
                       <span className="font-mono font-bold text-ink-1">{name}</span>
                       <button type="button" onClick={() => doResolve(name, 'ours')} className="rounded-lg border border-black/10 bg-white px-2 py-1 font-semibold text-ink-1">
-                        Keep {sim.branch}
+                        {tr('Keep {branch}', { branch: sim.branch })}
                       </button>
                       <button type="button" onClick={() => doResolve(name, 'theirs')} className="rounded-lg border border-black/10 bg-white px-2 py-1 font-semibold text-ink-1">
-                        Keep {sim.conflict.source}
+                        {tr('Keep {branch}', { branch: sim.conflict.source })}
                       </button>
                     </div>
                   ))}
                 </div>
                 <button type="button" onClick={doAbort} className="mt-2 rounded-lg border border-black/10 px-2 py-1 text-[12px] font-semibold text-ink-1">
-                  Abort merge
+                  {tr('Abort merge')}
                 </button>
               </div>
             )}
@@ -344,18 +413,18 @@ export default function GitWorkflowSimulator() {
             </div>
 
             <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Working tree → staging → local repo → remote origin</p>
-              <p className="mt-0.5 text-[11px] text-ink-3">Click a file in the working tree to select it for git add.</p>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Working tree → staging → local repo → remote origin')}</p>
+              <p className="mt-0.5 text-[11px] text-ink-3">{tr('Click a file in the working tree to select it for git add.')}</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 {ZONES.map((zone) => {
                   const files = SEED_FILES.filter((name) => fileZone(sim, name) === zone.id);
                   return (
                     <div key={zone.id} className="min-w-0 rounded-xl border border-black/10 bg-white p-2.5">
-                      <p className="text-[12px] font-bold text-ink-1">{zone.label}</p>
-                      <p className="text-[11px] leading-snug text-ink-3">{zone.blurb}</p>
+                      <p className="text-[12px] font-bold text-ink-1">{tr(zone.label)}</p>
+                      <p className="text-[11px] leading-snug text-ink-3">{tr(zone.blurb)}</p>
                       <div className="mt-2 space-y-1.5">
                         {files.length === 0 ? (
-                          <p className="text-[12px] italic text-ink-3">— empty —</p>
+                          <p className="text-[12px] italic text-ink-3">{tr('— empty —')}</p>
                         ) : (
                           files.map((name) => fileChip(name))
                         )}
@@ -366,14 +435,14 @@ export default function GitWorkflowSimulator() {
               </div>
               <p className="mt-2 text-xs leading-snug text-ink-2">
                 {sim.initialized
-                  ? `On branch ${sim.branch} — HEAD is ${headCommit ? `${headCommit.id} “${headCommit.message}”` : 'nothing committed yet'}.`
-                  : 'No repo yet — run git init. The files exist on disk, but Git does not track them.'}
+                  ? tr('On branch {branch} — HEAD is {head}.', { branch: sim.branch, head: headCommit ? `${headCommit.id} “${translateCommitMessage(headCommit.message)}”` : tr('nothing committed yet') })
+                  : tr('No repo yet — run git init. The files exist on disk, but Git does not track them.')}
               </p>
             </div>
 
             <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
               <div className="flex items-baseline justify-between">
-                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Branches & history</p>
+                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Branches & history')}</p>
                 <p className="flex items-center gap-1 text-[11px] text-ink-3"><GitBranch size={12} /> origin/main {sim.remoteTip || '—'}</p>
               </div>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -384,15 +453,15 @@ export default function GitWorkflowSimulator() {
                 ))}
               </div>
               {history.length === 0 ? (
-                <p className="mt-2 text-[13px] text-ink-3">No commits yet. Stage the files and commit to start the history.</p>
+                <p className="mt-2 text-[13px] text-ink-3">{tr('No commits yet. Stage the files and commit to start the history.')}</p>
               ) : (
                 <ul className="mt-2 space-y-1">
                   {history.map((commit) => (
                     <li key={commit.id} className="flex flex-wrap items-baseline gap-2 text-[13px]">
                       <span className="font-mono font-bold text-ink-1">{commit.id}</span>
-                      <span className="text-ink-2">{commit.message}</span>
-                      {commit.parents.length > 1 && <span className="rounded-full bg-slate-200/70 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700">merge</span>}
-                      {commit.author === 'teammate' && <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">teammate</span>}
+                      <span className="text-ink-2">{translateCommitMessage(commit.message)}</span>
+                      {commit.parents.length > 1 && <span className="rounded-full bg-slate-200/70 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700">{tr('merge')}</span>}
+                      {commit.author === 'teammate' && <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">{tr('teammate')}</span>}
                     </li>
                   ))}
                 </ul>
@@ -404,22 +473,22 @@ export default function GitWorkflowSimulator() {
         <div className="flex min-w-0 flex-col gap-4 lg:col-start-3">
           {/* Right rail: terminal, stash, remote */}
           <div className="flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">Terminal — every command, echoed</p>
+            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Terminal — every command, echoed')}</p>
             <pre ref={termRef} className="max-h-80 overflow-y-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900] lg:min-h-80 lg:max-h-none lg:flex-1 lg:basis-0">
-              {log.map((entry) => entry.text).join('\n')}
+              {log.map((entry) => translateLogLine(entry.text)).join('\n')}
             </pre>
           </div>
 
           <div className="rounded-xl border border-black/10 glass-1 p-3">
-            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Stash</p>
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Stash')}</p>
             {sim.stash.length === 0 ? (
-              <p className="mt-1.5 text-[13px] text-ink-3">Nothing stashed. Stash shelves tracked changes without committing them.</p>
+              <p className="mt-1.5 text-[13px] text-ink-3">{tr('Nothing stashed. Stash shelves tracked changes without committing them.')}</p>
             ) : (
               <ul className="mt-1.5 space-y-1.5">
                 {sim.stash.map((entry) => (
                   <li key={entry.id} className="text-[13px] leading-snug text-ink-2">
-                    <span className="font-mono font-bold text-ink-1">{entry.id}</span> — {entry.message}
-                    <span className="block text-[12px] text-ink-3">holds: {Object.keys(entry.files).join(', ')}</span>
+                    <span className="font-mono font-bold text-ink-1">{entry.id}</span> — {translateStashMessage(entry.message)}
+                    <span className="block text-[12px] text-ink-3">{tr('holds: {files}', { files: Object.keys(entry.files).join(', ') })}</span>
                   </li>
                 ))}
               </ul>
@@ -427,26 +496,26 @@ export default function GitWorkflowSimulator() {
             <button type="button" onClick={doPop} disabled={sim.stash.length === 0} className="mt-2 w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1 disabled:cursor-not-allowed disabled:opacity-40">
               git stash pop
             </button>
-            <p className="mt-1 text-[11px] leading-snug text-ink-3">Reapplies the newest entry and drops it from the list.</p>
+            <p className="mt-1 text-[11px] leading-snug text-ink-3">{tr('Reapplies the newest entry and drops it from the list.')}</p>
           </div>
 
           <div className="rounded-xl border border-black/10 glass-1 p-3">
-            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Remote — origin</p>
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Remote — origin')}</p>
             <p className="mt-1.5 text-[13px] leading-snug text-ink-2">
               {sim.remoteTip
-                ? `origin/main is at ${sim.remoteTip}. ${c.behind > 0 ? `${c.behind} commit${c.behind === 1 ? '' : 's'} behind you.` : 'You are up to date with origin.'}`
-                : 'Origin is empty — nothing has been pushed yet.'}
+                ? `${tr('origin/main is at {tip}.', { tip: sim.remoteTip })} ${c.behind > 0 ? tr(c.behind === 1 ? '{n} commit behind you.' : '{n} commits behind you.', { n: c.behind }) : tr('You are up to date with origin.')}`
+                : tr('Origin is empty — nothing has been pushed yet.')}
             </p>
             <button
               type="button"
               onClick={doTeammate}
               disabled={!sim.remoteTip}
-              title={sim.remoteTip ? 'A teammate pushes a commit to origin/main.' : 'Push once so origin has history to build on.'}
+              title={sim.remoteTip ? tr('A teammate pushes a commit to origin/main.') : tr('Push once so origin has history to build on.')}
               className="mt-2 w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Teammate pushes to origin
+              {tr('Teammate pushes to origin')}
             </button>
-            <p className="mt-1 text-[11px] leading-snug text-ink-3">A teammate lands a commit on origin/main — try pushing after that.</p>
+            <p className="mt-1 text-[11px] leading-snug text-ink-3">{tr('A teammate lands a commit on origin/main — try pushing after that.')}</p>
           </div>
         </div>
       </div>
@@ -454,85 +523,74 @@ export default function GitWorkflowSimulator() {
       {/* Below the fold: the lab itself — brief, exercises, debrief. */}
       <div className="mt-8 space-y-6">
         <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">Lab brief — the Git workflow</h3>
+          <h3 className="text-base font-bold text-ink-1">{tr('Lab brief — the Git workflow')}</h3>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">
-            Three files, ten commands, four places a change can live. Drive the repo above: edit files, stage
-            exactly what the next commit should hold, branch for a feature, merge it back, shelve work with the
-            stash, and keep origin in sync — including the day a teammate pushes first.
+            {tr('Three files, ten commands, four places a change can live. Drive the repo above: edit files, stage exactly what the next commit should hold, branch for a feature, merge it back, shelve work with the stash, and keep origin in sync — including the day a teammate pushes first.')}
           </p>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             <div>
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Objectives</p>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Objectives')}</p>
               <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-2">
-                <li>Follow a change through the four areas: working tree → staging area → local repo → remote origin.</li>
-                <li>Stage exactly what the next commit should hold — and nothing else.</li>
-                <li>Branch, switch, and merge — and tell a fast-forward from a merge commit.</li>
-                <li>Shelve work with stash and bring it back with pop.</li>
-                <li>Push, pull, and the rejected push: what to do when origin moves first.</li>
+                <li>{tr('Follow a change through the four areas: working tree → staging area → local repo → remote origin.')}</li>
+                <li>{tr('Stage exactly what the next commit should hold — and nothing else.')}</li>
+                <li>{tr('Branch, switch, and merge — and tell a fast-forward from a merge commit.')}</li>
+                <li>{tr('Shelve work with stash and bring it back with pop.')}</li>
+                <li>{tr('Push, pull, and the rejected push: what to do when origin moves first.')}</li>
               </ul>
             </div>
             <div>
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Exam lens</p>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Exam lens')}</p>
               <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-2">
-                <li><strong className="text-ink-1">Three areas</strong> — working directory, staging area (index), repository (.git).</li>
-                <li><strong className="text-ink-1">Commit = snapshot</strong> — staged files + message + parent; Git stores snapshots, not diffs.</li>
-                <li><strong className="text-ink-1">Branch + HEAD</strong> — a branch is a lightweight pointer; HEAD points at the current branch.</li>
-                <li><strong className="text-ink-1">Pull = fetch + merge</strong> — fetch downloads without merging; pull merges it in.</li>
-                <li><strong className="text-ink-1">Push rejected</strong> — the remote has work you lack; pull first, never force-push shared history.</li>
+                <li><strong className="text-ink-1">{tr('Three areas')}</strong> {tr('— working directory, staging area (index), repository (.git).')}</li>
+                <li><strong className="text-ink-1">{tr('Commit = snapshot')}</strong> {tr('— staged files + message + parent; Git stores snapshots, not diffs.')}</li>
+                <li><strong className="text-ink-1">{tr('Branch + HEAD')}</strong> {tr('— a branch is a lightweight pointer; HEAD points at the current branch.')}</li>
+                <li><strong className="text-ink-1">{tr('Pull = fetch + merge')}</strong> {tr('— fetch downloads without merging; pull merges it in.')}</li>
+                <li><strong className="text-ink-1">{tr('Push rejected')}</strong> {tr('— the remote has work you lack; pull first, never force-push shared history.')}</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">Exercises — in order</h3>
+          <h3 className="text-base font-bold text-ink-1">{tr('Exercises — in order')}</h3>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             <li>
-              <strong className="text-ink-1">Run the guided story.</strong> In Guided story mode, run the ten
-              commands in order and read every terminal line. Watch each file travel Working Tree → Staging →
-              Local Repo → Remote Origin.
+              <strong className="text-ink-1">{tr('Run the guided story.')}</strong> {tr('In Guided story mode, run the ten commands in order and read every terminal line. Watch each file travel Working Tree → Staging → Local Repo → Remote Origin.')}
             </li>
             <li>
-              <strong className="text-ink-1">Stage only cart.js.</strong> Reset, init, then click cart.js in the
-              Working Tree to select it and run git add. <code>git status</code> shows only cart.js staged — commit
-              records just that file, and app.js and style.css stay untracked.
+              <strong className="text-ink-1">{tr('Stage only cart.js.')}</strong> {tr('Reset, init, then click cart.js in the Working Tree to select it and run git add.')} <code>git status</code> {tr('shows only cart.js staged — commit records just that file, and app.js and style.css stay untracked.')}
             </li>
             <li>
-              <strong className="text-ink-1">Push and watch ahead / behind.</strong> After the first commit, push —
-              it sets the upstream, Ahead drops to 0, and the files move to the Remote zone. Commit again and watch
-              Ahead climb back to 1.
+              <strong className="text-ink-1">{tr('Push and watch ahead / behind.')}</strong> {tr('After the first commit, push — it sets the upstream, Ahead drops to 0, and the files move to the Remote zone. Commit again and watch Ahead climb back to 1.')}
             </li>
             <li>
-              <strong className="text-ink-1">Stash, switch, pop.</strong> Edit style.css, stash it (the tree goes
-              clean), switch to feature and back, then pop the stash — the change comes back.
+              <strong className="text-ink-1">{tr('Stash, switch, pop.')}</strong> {tr('Edit style.css, stash it (the tree goes clean), switch to feature and back, then pop the stash — the change comes back.')}
             </li>
             <li>
-              <strong className="text-ink-1">Push rejected.</strong> Push once, then click “Teammate pushes to
-              origin”, edit app.js, add, commit, and push — rejected. Pull (fetch + merge), then push again: it
-              goes through.
+              <strong className="text-ink-1">{tr('Push rejected.')}</strong> {tr('Push once, then click “Teammate pushes to origin”, edit app.js, add, commit, and push — rejected. Pull (fetch + merge), then push again: it goes through.')}
             </li>
           </ol>
         </section>
 
         <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">Debrief — what you should have seen</h3>
+          <h3 className="text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</h3>
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-2">
-            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> A file lives in exactly one zone at a time: edit it and it falls back to the Working Tree; add moves it to Staging; commit moves it to the Local Repo; push moves it to Remote.</li>
-            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> Commit records only what is staged — editing after add leaves the file both staged and modified.</li>
-            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> Merging an untouched main fast-forwards (the pointer just moves); merging after both sides moved creates a merge commit with two parents.</li>
-            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> Stash takes tracked changes only — untracked files stay in the working tree.</li>
-            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> Push is rejected while origin is ahead of you; pull merges their work in first, then push succeeds.</li>
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('A file lives in exactly one zone at a time: edit it and it falls back to the Working Tree; add moves it to Staging; commit moves it to the Local Repo; push moves it to Remote.')}</li>
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('Commit records only what is staged — editing after add leaves the file both staged and modified.')}</li>
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('Merging an untouched main fast-forwards (the pointer just moves); merging after both sides moved creates a merge commit with two parents.')}</li>
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('Stash takes tracked changes only — untracked files stay in the working tree.')}</li>
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('Push is rejected while origin is ahead of you; pull merges their work in first, then push succeeds.')}</li>
           </ul>
-          <h4 className="mt-4 text-sm font-bold text-ink-1">Check yourself</h4>
+          <h4 className="mt-4 text-sm font-bold text-ink-1">{tr('Check yourself')}</h4>
           <div className="mt-2 space-y-2">
             {CHECK_YOURSELF.map((item, i) => (
               <div key={item.q} className="rounded-lg border border-black/10 p-3">
-                <p className="text-sm font-semibold text-ink-1">{item.q}</p>
+                <p className="text-sm font-semibold text-ink-1">{tr(item.q)}</p>
                 {revealed[i] ? (
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{item.a}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{tr(item.a)}</p>
                 ) : (
                   <button type="button" onClick={() => toggleReveal(i)} className="mt-1.5 rounded-lg border border-black/10 px-2 py-1 text-xs font-semibold text-ink-1">
-                    Reveal answer
+                    {tr('Reveal answer')}
                   </button>
                 )}
               </div>

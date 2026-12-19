@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Activity, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import LoadBalancerDiagram, { LoadBalancerCounters } from './LoadBalancerDiagram';
+import { useVizT } from './vizI18n';
 import {
   ALGORITHMS,
   SERVER_CAPACITY,
@@ -56,6 +57,7 @@ function freshSim(serverCount) {
 }
 
 function P95Chart({ history }) {
+  const tr = useVizT();
   const width = 600;
   const height = 120;
   const max = 1000;
@@ -67,10 +69,10 @@ function P95Chart({ history }) {
   return (
     <div>
       <div className="mb-1 flex items-baseline justify-between">
-        <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">p95 response time</p>
-        <p className="text-[11px] text-ink-3">last {MAX_HISTORY} s · ms</p>
+        <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('p95 response time')}</p>
+        <p className="text-[11px] text-ink-3">{tr('last {n} s · ms', { n: MAX_HISTORY })}</p>
       </div>
-      <svg viewBox={`0 0 ${width} ${height}`} className="h-20 w-full" role="img" aria-label="p95 response time over the last minute">
+      <svg viewBox={`0 0 ${width} ${height}`} className="h-20 w-full" role="img" aria-label={tr('p95 response time over the last minute')}>
         {[100, 400, 900].map((v) => {
           const y = height - (v / max) * height;
           return (
@@ -82,7 +84,7 @@ function P95Chart({ history }) {
         })}
         {points && <polyline points={points} fill="none" stroke="#7C3AED" strokeWidth="2" />}
         {history.length === 0 && (
-          <text x={width / 2} y={height / 2} textAnchor="middle" fontSize="12" fill="#5B6472">waiting for completed requests…</text>
+          <text x={width / 2} y={height / 2} textAnchor="middle" fontSize="12" fill="#5B6472">{tr('waiting for completed requests…')}</text>
         )}
       </svg>
     </div>
@@ -90,6 +92,7 @@ function P95Chart({ history }) {
 }
 
 export default function LoadBalancerSimulator() {
+  const tr = useVizT();
   const [algorithm, setAlgorithm] = useState('round-robin');
   const [traffic, setTraffic] = useState(6);
   const [pattern, setPattern] = useState('steady');
@@ -252,9 +255,34 @@ export default function LoadBalancerSimulator() {
     bump();
   };
 
+  const serverName = (name) => {
+    const m = /^Server (\d+)$/.exec(name);
+    return m ? tr('Server {n}', { n: m[1] }) : name;
+  };
+
+  // Event-log lines come from the engine with values baked in; re-template
+  // them here so the log follows the chosen language. Raw text is stored.
+  const translateEvent = (text) => {
+    let m = /^(Server \d+) is DOWN — (.+)\. Skipped for 10 s\.$/.exec(text);
+    if (m) {
+      const reason = /^\d+ consecutive 503s$/.test(m[2])
+        ? tr('{n} consecutive 503s', { n: m[2].split(' ')[0] })
+        : tr(m[2]);
+      return tr('{name} is DOWN — {reason}. Skipped for 10 s.', { name: serverName(m[1]), reason });
+    }
+    m = /^(Server \d+) passed its health check and rejoined the pool\.$/.exec(text);
+    if (m) return tr('{name} passed its health check and rejoined the pool.', { name: serverName(m[1]) });
+    m = /^(Server \d+) was revived by hand\.$/.exec(text);
+    if (m) return tr('{name} was revived by hand.', { name: serverName(m[1]) });
+    return tr(text);
+  };
+
+  // nginx.conf stays verbatim code; only its explanatory comments translate.
+  const translateNginx = (conf) => conf.split('\n').map((line) => tr(line.trim()) === line.trim() ? line : line.replace(line.trim(), tr(line.trim()))).join('\n');
+
   const metric = (label, value) => (
     <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{label}</p>
+      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
       <p className="mt-0.5 text-base font-bold tabular-nums text-ink-1">{value}</p>
     </div>
   );
@@ -268,39 +296,39 @@ export default function LoadBalancerSimulator() {
       <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
         {/* Left rail: balancing strategy + traffic controls */}
         <div className="rounded-xl glass-1 p-3">
-          <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Balancing strategy</p>
-          <div className="mt-2 grid grid-cols-2 gap-1.5" role="group" aria-label="Balancing strategy">
+          <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Balancing strategy')}</p>
+          <div className="mt-2 grid grid-cols-2 gap-1.5" role="group" aria-label={tr('Balancing strategy')}>
             {ALGORITHMS.map((algo) => (
               <button
                 key={algo.id}
                 type="button"
                 onClick={() => setAlgorithm(algo.id)}
                 aria-pressed={algorithm === algo.id}
-                title={algo.blurb}
+                title={tr(algo.blurb)}
                 className={`rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight transition ${
                   algorithm === algo.id ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'
                 }`}
               >
-                {algo.label}
+                {tr(algo.label)}
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs leading-snug text-ink-2">{ALGORITHMS.find((a) => a.id === algorithm)?.blurb}</p>
+          <p className="mt-2 text-xs leading-snug text-ink-2">{tr(ALGORITHMS.find((a) => a.id === algorithm)?.blurb)}</p>
 
           <div className="mt-3 space-y-2.5">
             <label className="block">
-              <span className="text-[13px] font-semibold text-ink-1">Traffic — {traffic} req/s</span>
-              <input type="range" min="1" max="20" value={traffic} onChange={(e) => setTraffic(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label="Traffic in requests per second" />
+              <span className="text-[13px] font-semibold text-ink-1">{tr('Traffic — {n} req/s', { n: traffic })}</span>
+              <input type="range" min="1" max="20" value={traffic} onChange={(e) => setTraffic(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label={tr('Traffic in requests per second')} />
             </label>
             <label className="block">
-              <span className="text-[13px] font-semibold text-ink-1">Checkouts — {checkoutMix}% of requests</span>
-              <input type="range" min="0" max="50" step="5" value={checkoutMix} onChange={(e) => setCheckoutMix(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label="Checkout share of requests" />
-              <span className="text-[11px] leading-snug text-ink-3">Checkouts hold a connection open for seconds; page views finish fast.</span>
+              <span className="text-[13px] font-semibold text-ink-1">{tr('Checkouts — {n}% of requests', { n: checkoutMix })}</span>
+              <input type="range" min="0" max="50" step="5" value={checkoutMix} onChange={(e) => setCheckoutMix(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label={tr('Checkout share of requests')} />
+              <span className="text-[11px] leading-snug text-ink-3">{tr('Checkouts hold a connection open for seconds; page views finish fast.')}</span>
             </label>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <div className="flex overflow-hidden rounded-lg border border-black/10" role="group" aria-label="Traffic pattern">
+            <div className="flex overflow-hidden rounded-lg border border-black/10" role="group" aria-label={tr('Traffic pattern')}>
               {['steady', 'bursty'].map((p) => (
                 <button
                   key={p}
@@ -309,42 +337,42 @@ export default function LoadBalancerSimulator() {
                   aria-pressed={pattern === p}
                   className={`px-2.5 py-1 text-[13px] font-semibold capitalize ${pattern === p ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
                 >
-                  {p}
+                  {tr(p)}
                 </button>
               ))}
             </div>
             <div className="flex items-center gap-1 rounded-lg border border-black/10 px-1.5 py-0.5">
-              <span className="text-[13px] font-semibold text-ink-1">Servers</span>
-              <button type="button" onClick={() => changeServerCount(Math.max(2, serverCount - 1))} disabled={serverCount <= 2} aria-label="Fewer servers" className="rounded px-1.5 py-0.5 text-sm font-bold text-ink-1 disabled:opacity-40">−</button>
+              <span className="text-[13px] font-semibold text-ink-1">{tr('Servers')}</span>
+              <button type="button" onClick={() => changeServerCount(Math.max(2, serverCount - 1))} disabled={serverCount <= 2} aria-label={tr('Fewer servers')} className="rounded px-1.5 py-0.5 text-sm font-bold text-ink-1 disabled:opacity-40">−</button>
               <span className="w-4 text-center text-sm font-bold tabular-nums">{serverCount}</span>
-              <button type="button" onClick={() => changeServerCount(Math.min(6, serverCount + 1))} disabled={serverCount >= 6} aria-label="More servers" className="rounded px-1.5 py-0.5 text-sm font-bold text-ink-1 disabled:opacity-40">+</button>
+              <button type="button" onClick={() => changeServerCount(Math.min(6, serverCount + 1))} disabled={serverCount >= 6} aria-label={tr('More servers')} className="rounded px-1.5 py-0.5 text-sm font-bold text-ink-1 disabled:opacity-40">+</button>
             </div>
           </div>
 
           <div className="mt-2.5 grid grid-cols-3 gap-1.5">
             <button type="button" onClick={burst} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-              Burst ×25
+              {tr('Burst ×25')}
             </button>
             <button type="button" onClick={() => setPaused((p) => !p)} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-              {paused ? 'Resume' : 'Pause'}
+              {paused ? tr('Resume') : tr('Pause')}
             </button>
             <button type="button" onClick={() => reset()} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-              Reset
+              {tr('Reset')}
             </button>
           </div>
         </div>
 
         {/* Health-check log */}
         <div className=" flex flex-col lg:flex-1">
-          <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">Health-check log</p>
+          <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Health-check log')}</p>
           <div className="rounded-xl border border-black/10 glass-1 p-3 lg:flex-1">
             {sim.events.length === 0 ? (
-              <p className="text-[13px] text-ink-3">No health events yet. Kill a server, or push traffic until one fails 3 health checks in a row.</p>
+              <p className="text-[13px] text-ink-3">{tr('No health events yet. Kill a server, or push traffic until one fails 3 health checks in a row.')}</p>
             ) : (
               <ul className="space-y-1.5">
                 {sim.events.map((event) => (
                   <li key={event.id} className="text-[13px] text-ink-2">
-                    <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {event.text}
+                    <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {translateEvent(event.text)}
                   </li>
                 ))}
               </ul>
@@ -385,42 +413,42 @@ export default function LoadBalancerSimulator() {
           {sim.servers.map((server, i) => (
             <div key={server.id} className={`rounded-xl border p-2.5 ${server.healthy ? 'border-black/10 glass-1' : 'border-red-500/40 bg-red-500/5'}`}>
               <div className="flex items-center justify-between gap-2">
-                <p className="font-bold text-ink-1">{server.name} <span className="font-mono text-[11px] font-normal text-ink-3">{server.host}</span></p>
+                <p className="font-bold text-ink-1">{serverName(server.name)} <span className="font-mono text-[11px] font-normal text-ink-3">{server.host}</span></p>
                 <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${server.healthy ? 'bg-emerald-500/10 text-emerald-700' : 'bg-red-500/10 text-red-700'}`}>
-                  {server.healthy ? <CheckCircle2 size={12} /> : <AlertTriangle size={12} />} {server.healthy ? 'healthy' : 'DOWN'}
+                  {server.healthy ? <CheckCircle2 size={12} /> : <AlertTriangle size={12} />} {server.healthy ? tr('healthy') : tr('DOWN')}
                 </span>
               </div>
               <div className="mt-1.5 flex items-center gap-2 text-[11px] text-ink-2">
                 <Activity size={13} />
-                <span>{server.active} / {SERVER_CAPACITY} conns</span>
-                <span>· {server.completed} done</span>
-                <span>· {server.failed} 503s</span>
+                <span>{tr('{active} / {capacity} conns', { active: server.active, capacity: SERVER_CAPACITY })}</span>
+                <span>{tr('· {n} done', { n: server.completed })}</span>
+                <span>{tr('· {n} 503s', { n: server.failed })}</span>
               </div>
               <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
                 <div className={`h-full rounded-full ${server.healthy ? 'bg-emerald-500' : 'bg-red-500'}`} style={{ width: `${Math.min(100, (server.active / SERVER_CAPACITY) * 100)}%` }} />
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <span className="flex items-center gap-1 text-xs font-semibold text-ink-1">
-                  Weight
-                  <button type="button" onClick={() => updateServer(i, { weight: Math.max(1, server.weight - 1) })} disabled={server.weight <= 1} aria-label={`Lower weight of ${server.name}`} className="rounded border border-black/10 px-1.5 py-0.5 disabled:opacity-40">−</button>
+                  {tr('Weight')}
+                  <button type="button" onClick={() => updateServer(i, { weight: Math.max(1, server.weight - 1) })} disabled={server.weight <= 1} aria-label={tr('Lower weight of {name}', { name: serverName(server.name) })} className="rounded border border-black/10 px-1.5 py-0.5 disabled:opacity-40">−</button>
                   <span className="w-3 text-center tabular-nums">{server.weight}</span>
-                  <button type="button" onClick={() => updateServer(i, { weight: Math.min(3, server.weight + 1) })} disabled={server.weight >= 3} aria-label={`Raise weight of ${server.name}`} className="rounded border border-black/10 px-1.5 py-0.5 disabled:opacity-40">+</button>
+                  <button type="button" onClick={() => updateServer(i, { weight: Math.min(3, server.weight + 1) })} disabled={server.weight >= 3} aria-label={tr('Raise weight of {name}', { name: serverName(server.name) })} className="rounded border border-black/10 px-1.5 py-0.5 disabled:opacity-40">+</button>
                 </span>
                 <button
                   type="button"
                   onClick={() => updateServer(i, { speed: server.speed < 1 ? 1 : 0.5 })}
                   aria-pressed={server.speed < 1}
-                  title="A slow server answers late and holds connections open."
+                  title={tr('A slow server answers late and holds connections open.')}
                   className={`rounded-lg px-2 py-1 text-xs font-semibold ${server.speed < 1 ? 'bg-amber-500/15 text-amber-700' : 'border border-black/10 text-ink-2'}`}
                 >
-                  {server.speed < 1 ? 'Slow server' : 'Normal speed'}
+                  {server.speed < 1 ? tr('Slow server') : tr('Normal speed')}
                 </button>
                 <button
                   type="button"
                   onClick={() => toggleServer(i)}
                   className={`ml-auto rounded-lg px-2 py-1 text-xs font-semibold ${server.healthy ? 'border border-red-500/40 text-red-700' : 'glass-btn'}`}
                 >
-                  {server.healthy ? 'Kill server' : 'Revive server'}
+                  {server.healthy ? tr('Kill server') : tr('Revive server')}
                 </button>
               </div>
             </div>
@@ -429,8 +457,8 @@ export default function LoadBalancerSimulator() {
 
         {/* nginx.conf */}
         <div className=" flex flex-col lg:flex-1">
-          <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">nginx.conf — updates live</p>
-          <pre className="whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900] lg:flex-1">{nginxConf(algorithm, sim.servers)}</pre>
+          <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('nginx.conf — updates live')}</p>
+          <pre className="whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900] lg:flex-1">{translateNginx(nginxConf(algorithm, sim.servers))}</pre>
         </div>
       </div>
     </div>

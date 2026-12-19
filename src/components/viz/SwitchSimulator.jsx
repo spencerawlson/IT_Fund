@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Activity, AlertTriangle, CheckCircle2, Network } from 'lucide-react';
+import { useVizT } from './vizI18n';
 import {
   BROADCAST_MAC,
   UNKNOWN_MAC,
@@ -81,6 +82,9 @@ function freshSim() {
 const DOT_FILL = { delivered: '#059669', flooded: '#D97706', dropped: '#DC2626' };
 
 export default function SwitchSimulator() {
+  const tr = useVizT();
+  const trRef = useRef(tr);
+  trRef.current = tr;
   const [traffic, setTraffic] = useState(4);
   const [paused, setPaused] = useState(false);
   const [srcHost, setSrcHost] = useState('PC-A');
@@ -144,15 +148,15 @@ export default function SwitchSimulator() {
     const result = deliverFrame(sim.network, srcId, dstMac);
     sim.sent += 1;
     const dstHost = HOSTS.find((h) => h.mac === String(dstMac).toLowerCase());
-    const dstLabel = dstMac === BROADCAST_MAC ? 'broadcast' : dstHost ? dstHost.id : 'unknown MAC';
+    const dstLabel = dstMac === BROADCAST_MAC ? trRef.current('broadcast') : dstHost ? dstHost.id : trRef.current('unknown MAC');
     addDotsForResult(sim, srcId, dstMac, result);
     if (result.outcome === 'delivered') {
       sim.forwarded += 1;
       const floodedFirst = result.hops.some((hop) => hop.action === 'flood');
       if (!quiet) {
         logEvent(sim, floodedFirst
-          ? `${srcId} → ${dstHost.id} delivered — flooded first (destination was unknown), both switches learned ${srcId}.`
-          : `${srcId} → ${dstHost.id} delivered via ${result.hops[0].switchId} ${result.hops[0].outPorts[0]}${result.hops[1] ? ` → ${result.hops[1].switchId} ${dstHost.portId}` : ''} — one port, no flood.`);
+          ? trRef.current('{src} → {dst} delivered — flooded first (destination was unknown), both switches learned {src}.', { src: srcId, dst: dstHost.id })
+          : trRef.current('{src} → {dst} delivered via {sw} {port}{hop} — one port, no flood.', { src: srcId, dst: dstHost.id, sw: result.hops[0].switchId, port: result.hops[0].outPorts[0], hop: result.hops[1] ? ` → ${result.hops[1].switchId} ${dstHost.portId}` : '' }));
       }
       // The host answers: its reply teaches the switches the reverse
       // path, so the next frame to it goes to one port instead of flooding.
@@ -163,10 +167,10 @@ export default function SwitchSimulator() {
     } else if (result.outcome === 'flooded') {
       sim.flooded += 1;
       sim.floodTimes.push(Date.now());
-      if (!quiet) logEvent(sim, `${srcId} → ${dstLabel}: flooded in VLAN ${src.vlan} — no host answered.`);
+      if (!quiet) logEvent(sim, trRef.current('{src} → {dst}: flooded in VLAN {vlan} — no host answered.', { src: srcId, dst: dstLabel, vlan: src.vlan }));
     } else {
       sim.dropped += 1;
-      if (!quiet) logEvent(sim, `${srcId} → ${dstLabel}: dropped — ${result.reason}.`);
+      if (!quiet) logEvent(sim, trRef.current('{src} → {dst}: dropped — {reason}.', { src: srcId, dst: dstLabel, reason: trRef.current(result.reason) }));
     }
   };
 
@@ -193,10 +197,10 @@ export default function SwitchSimulator() {
       const loop = isLoopActive(sim.network);
       if (loop && sim.loopSince === null) {
         sim.loopSince = now;
-        logEvent(sim, 'LOOP DETECTED — both trunks forwarding with STP off. Broadcast storm building.');
+        logEvent(sim, trRef.current('LOOP DETECTED — both trunks forwarding with STP off. Broadcast storm building.'));
       } else if (!loop && sim.loopSince !== null) {
         sim.loopSince = null;
-        logEvent(sim, 'Loop broken — STP reconverged, storm stopped.');
+        logEvent(sim, trRef.current('Loop broken — STP reconverged, storm stopped.'));
       }
       const { traffic: rate } = settingsRef.current;
       sim.spawnAcc += (rate * TICK_MS) / 1000;
@@ -234,7 +238,7 @@ export default function SwitchSimulator() {
   const toggleStp = () => {
     const enabled = !network.stpEnabled;
     setStpEnabled(network, enabled);
-    logEvent(sim, enabled ? 'STP enabled — root bridge elected, redundant ports blocked.' : 'STP DISABLED — redundant trunks will both forward.');
+    logEvent(sim, enabled ? tr('STP enabled — root bridge elected, redundant ports blocked.') : tr('STP DISABLED — redundant trunks will both forward.'));
     bump();
   };
 
@@ -243,7 +247,7 @@ export default function SwitchSimulator() {
     const up = !port.linkUp;
     setLinkUp(network, linkId, up);
     const label = linkId === 'A' ? 'P3↔P3' : 'P4↔P4';
-    logEvent(sim, up ? `Trunk link ${label} is UP — STP will block one end if both are up.` : `Trunk link ${label} is DOWN — the network reconverges on the surviving path.`);
+    logEvent(sim, up ? tr('Trunk link {label} is UP — STP will block one end if both are up.', { label }) : tr('Trunk link {label} is DOWN — the network reconverges on the surviving path.', { label }));
     bump();
   };
 
@@ -252,7 +256,7 @@ export default function SwitchSimulator() {
   const changePriority = (switchId, priority) => {
     setPriority(network, switchId, Number(priority));
     const newRoot = electRootBridge(network.switches);
-    logEvent(sim, `${switchId} priority → ${priority}. Root bridge is now ${newRoot.id}.`);
+    logEvent(sim, tr('{sw} priority → {priority}. Root bridge is now {root}.', { sw: switchId, priority, root: newRoot.id }));
     bump();
   };
 
@@ -264,7 +268,7 @@ export default function SwitchSimulator() {
   );
 
   const ledColor = (state) => (state === 'forwarding' ? '#16A34A' : state === 'blocked' ? '#D97706' : '#DC2626');
-  const ledLabel = (state) => (state === 'forwarding' ? 'forwarding' : state === 'blocked' ? 'blocked by STP' : 'link down');
+  const ledLabel = (state) => (state === 'forwarding' ? tr('forwarding') : state === 'blocked' ? tr('blocked by STP') : tr('link down'));
 
   const camRows = network.switches.flatMap((sw) => sw.cam.map((e) => ({ ...e, switchId: sw.id })));
 
@@ -299,7 +303,7 @@ export default function SwitchSimulator() {
         <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
           {/* Left rail: spanning tree + traffic controls */}
           <div className="rounded-xl glass-1 p-3">
-            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Spanning tree</p>
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Spanning tree')}</p>
             <div className="mt-2 grid grid-cols-2 gap-1.5">
               <button
                 type="button"
@@ -307,67 +311,67 @@ export default function SwitchSimulator() {
                 aria-pressed={network.stpEnabled}
                 className={`rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight transition ${network.stpEnabled ? 'glass-btn' : 'border border-red-500/40 bg-red-500/5 text-red-700'}`}
               >
-                STP {network.stpEnabled ? 'on' : 'OFF'}
+                STP {network.stpEnabled ? tr('on') : tr('OFF')}
               </button>
               <button
                 type="button"
                 onClick={() => toggleLink('A')}
                 aria-pressed={linkUp('A')}
-                title="The active trunk between SW1 P3 and SW2 P3."
+                title={tr('The active trunk between SW1 P3 and SW2 P3.')}
                 className="rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold leading-tight text-ink-1"
               >
-                Link P3 {linkUp('A') ? 'up' : 'DOWN'}
+                {tr('Link P3')} {linkUp('A') ? tr('up') : tr('DOWN')}
               </button>
               <button
                 type="button"
                 onClick={() => toggleLink('B')}
                 aria-pressed={linkUp('B')}
-                title="The redundant trunk between SW1 P4 and SW2 P4."
+                title={tr('The redundant trunk between SW1 P4 and SW2 P4.')}
                 className="col-span-2 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold leading-tight text-ink-1"
               >
-                Redundant link P4 {linkUp('B') ? 'up' : 'DOWN'}
+                {tr('Redundant link P4')} {linkUp('B') ? tr('up') : tr('DOWN')}
               </button>
             </div>
             <p className="mt-2 text-xs leading-snug text-ink-2">
-              Root: <strong className="text-ink-1">{root.id}</strong> — lowest priority wins, then lowest MAC.
+              {tr('Root:')} <strong className="text-ink-1">{root.id}</strong> {tr('— lowest priority wins, then lowest MAC.')}
             </p>
 
             <div className="mt-3 space-y-2">
               <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">SW1 STP priority</span>
+                <span className="text-[13px] font-semibold text-ink-1">{tr('SW1 STP priority')}</span>
                 <select
                   value={switchById(network, 'SW1').priority}
                   onChange={(e) => changePriority('SW1', e.target.value)}
-                  aria-label="SW1 STP priority"
+                  aria-label={tr('SW1 STP priority')}
                   className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
                 >
-                  <option value={4096}>4096 (root)</option>
-                  <option value={32768}>32768 (default)</option>
+                  <option value={4096}>{tr('4096 (root)')}</option>
+                  <option value={32768}>{tr('32768 (default)')}</option>
                 </select>
               </label>
               <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">SW2 STP priority</span>
+                <span className="text-[13px] font-semibold text-ink-1">{tr('SW2 STP priority')}</span>
                 <select
                   value={switchById(network, 'SW2').priority}
                   onChange={(e) => changePriority('SW2', e.target.value)}
-                  aria-label="SW2 STP priority"
+                  aria-label={tr('SW2 STP priority')}
                   className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
                 >
-                  <option value={32768}>32768 (default)</option>
-                  <option value={0}>0 (root — beats 4096)</option>
+                  <option value={32768}>{tr('32768 (default)')}</option>
+                  <option value={0}>{tr('0 (root — beats 4096)')}</option>
                 </select>
               </label>
             </div>
 
             <div className="mt-3 border-t border-black/10 pt-3">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Send a frame</p>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Send a frame')}</p>
               <div className="mt-2 space-y-2">
                 <label className="block">
-                  <span className="text-[13px] font-semibold text-ink-1">From</span>
+                  <span className="text-[13px] font-semibold text-ink-1">{tr('From')}</span>
                   <select
                     value={srcHost}
                     onChange={(e) => setSrcHost(e.target.value)}
-                    aria-label="Source host"
+                    aria-label={tr('Source host')}
                     className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
                   >
                     {HOSTS.map((h) => (
@@ -376,18 +380,18 @@ export default function SwitchSimulator() {
                   </select>
                 </label>
                 <label className="block">
-                  <span className="text-[13px] font-semibold text-ink-1">To</span>
+                  <span className="text-[13px] font-semibold text-ink-1">{tr('To')}</span>
                   <select
                     value={dstChoice}
                     onChange={(e) => setDstChoice(e.target.value)}
-                    aria-label="Destination MAC"
+                    aria-label={tr('Destination MAC')}
                     className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
                   >
                     {HOSTS.map((h) => (
                       <option key={h.id} value={h.mac}>{h.id} — {h.mac}</option>
                     ))}
-                    <option value={UNKNOWN_MAC}>Unknown MAC — {UNKNOWN_MAC}</option>
-                    <option value={BROADCAST_MAC}>Broadcast — {BROADCAST_MAC}</option>
+                    <option value={UNKNOWN_MAC}>{tr('Unknown MAC')} — {UNKNOWN_MAC}</option>
+                    <option value={BROADCAST_MAC}>{tr('Broadcast')} — {BROADCAST_MAC}</option>
                   </select>
                 </label>
                 <button
@@ -395,22 +399,22 @@ export default function SwitchSimulator() {
                   onClick={() => { sendFrame(sim, srcHost, dstChoice); bump(); }}
                   className="glass-btn w-full rounded-lg px-2 py-1.5 text-[13px] font-semibold"
                 >
-                  Send frame
+                  {tr('Send frame')}
                 </button>
               </div>
             </div>
 
             <div className="mt-3 border-t border-black/10 pt-3">
               <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">Auto traffic — {traffic} frames/s</span>
-                <input type="range" min="0" max="20" value={traffic} onChange={(e) => setTraffic(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label="Auto traffic in frames per second" />
+                <span className="text-[13px] font-semibold text-ink-1">{tr('Auto traffic — {n} frames/s', { n: traffic })}</span>
+                <input type="range" min="0" max="20" value={traffic} onChange={(e) => setTraffic(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label={tr('Auto traffic in frames per second')} />
               </label>
               <div className="mt-2 grid grid-cols-2 gap-1.5">
                 <button type="button" onClick={() => setPaused((p) => !p)} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                  {paused ? 'Resume' : 'Pause'}
+                  {paused ? tr('Resume') : tr('Pause')}
                 </button>
                 <button type="button" onClick={reset} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                  Reset
+                  {tr('Reset')}
                 </button>
               </div>
             </div>
@@ -418,7 +422,7 @@ export default function SwitchSimulator() {
 
           {/* CLI panel */}
           <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">Switch CLI — updates live</p>
+            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Switch CLI — updates live')}</p>
             <pre className="max-h-32 overflow-y-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900] lg:min-h-32 lg:max-h-none lg:flex-1 lg:basis-0">{switchCli(network)}</pre>
           </div>
         </div>
@@ -430,29 +434,28 @@ export default function SwitchSimulator() {
               <div className="mb-3 flex items-start gap-2 rounded-xl border border-red-500/40 bg-red-500/5 p-3" role="alert">
                 <AlertTriangle size={16} className="mt-0.5 shrink-0 text-red-700" />
                 <p className="text-[13px] leading-snug text-red-700">
-                  <strong>Broadcast storm.</strong> Both trunks forward with STP off and Ethernet has no TTL —
-                  re-enable STP or drop the redundant link to break the loop.
+                  <strong>{tr('Broadcast storm.')}</strong> {tr('Both trunks forward with STP off and Ethernet has no TTL — re-enable STP or drop the redundant link to break the loop.')}
                 </p>
               </div>
             )}
             <div className="grid grid-cols-3 gap-2">
-              {metric('forwarded', sim.forwarded)}
-              {metric('flooded', sim.flooded)}
-              {metric('CAM entries', camEntries)}
+              {metric(tr('forwarded'), sim.forwarded)}
+              {metric(tr('flooded'), sim.flooded)}
+              {metric(tr('CAM entries'), camEntries)}
             </div>
             {/* Derived metrics, directly */}
             <div className="mt-2 grid grid-cols-3 gap-2">
-              {metric('flood rate', `${floodRate.toLocaleString('en-US')} /s`, loop ? 'text-red-700' : 'text-ink-1')}
-              {metric('blocked ports', blocked)}
-              {metric('dropped', sim.dropped)}
+              {metric(tr('flood rate'), `${floodRate.toLocaleString('en-US')} /s`, loop ? 'text-red-700' : 'text-ink-1')}
+              {metric(tr('blocked ports'), blocked)}
+              {metric(tr('dropped'), sim.dropped)}
             </div>
 
             <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
               <div className="mb-1 flex items-baseline justify-between">
-                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Two switches · two VLANs · one extra trunk</p>
-                <p className="text-[11px] text-ink-3">green = delivered · amber = flooded · red = dropped</p>
+                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Two switches · two VLANs · one extra trunk')}</p>
+                <p className="text-[11px] text-ink-3">{tr('green = delivered · amber = flooded · red = dropped')}</p>
               </div>
-              <svg viewBox="0 0 640 240" className="w-full" role="img" aria-label="Topology: PC-A and PC-B on SW1, PC-C and PC-D on SW2, joined by two trunk links">
+              <svg viewBox="0 0 640 240" className="w-full" role="img" aria-label={tr('Topology: PC-A and PC-B on SW1, PC-C and PC-D on SW2, joined by two trunk links')}>
                 {/* Host links */}
                 <line x1="70" y1="32" x2="170" y2="108" stroke="rgba(0,0,0,0.18)" strokeWidth="1.5" />
                 <line x1="70" y1="208" x2="170" y2="152" stroke="rgba(0,0,0,0.18)" strokeWidth="1.5" />
@@ -470,7 +473,7 @@ export default function SwitchSimulator() {
                       )}
                       {sw.id === 'SW1' && (
                         <text x="320" y={y - 6} textAnchor="middle" fontSize="10" fill={color} fontWeight="700">
-                          {port.id} {port.state}
+                          {port.id} {tr(port.state)}
                         </text>
                       )}
                     </g>
@@ -485,9 +488,9 @@ export default function SwitchSimulator() {
                       <rect x={x} y="95" width="130" height="70" rx="10" fill="#FFFFFF" stroke="rgba(0,0,0,0.15)" strokeWidth="1.5" />
                       <text x={x + 65} y="120" textAnchor="middle" fontSize="14" fontWeight="800" fill="#111827">{sw.id}</text>
                       <text x={x + 65} y="137" textAnchor="middle" fontSize="10" fill="#5B6472">
-                        {isRootBridge ? 'root bridge' : `priority ${sw.priority}`}
+                        {isRootBridge ? tr('root bridge') : tr('priority {n}', { n: sw.priority })}
                       </text>
-                      <text x={x + 65} y="152" textAnchor="middle" fontSize="10" fill="#5B6472">CAM {sw.cam.length.toLocaleString('en-US')} entries</text>
+                      <text x={x + 65} y="152" textAnchor="middle" fontSize="10" fill="#5B6472">{tr('CAM {n} entries', { n: sw.cam.length.toLocaleString('en-US') })}</text>
                       {sw.ports.map((port) => {
                         const cx = sw.id === 'SW1' ? (port.mode === 'access' ? 170 : 300) : (port.mode === 'access' ? 470 : 340);
                         const cy = port.mode === 'access' ? (port.id === 'P1' ? 108 : 152) : (port.id === 'P3' ? 112 : 148);
@@ -514,26 +517,25 @@ export default function SwitchSimulator() {
                 })}
               </svg>
               <p className="mt-1 text-xs leading-snug text-ink-2">
-                PC-A and PC-C share VLAN 10; PC-B and PC-D share VLAN 20. The P3 trunk carries both VLANs
-                (802.1Q); P4 is the redundant trunk STP holds blocked.
+                {tr('PC-A and PC-C share VLAN 10; PC-B and PC-D share VLAN 20. The P3 trunk carries both VLANs (802.1Q); P4 is the redundant trunk STP holds blocked.')}
               </p>
             </div>
 
             <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
               <div className="mb-1 flex items-baseline justify-between">
-                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">CAM table — learned live</p>
-                <p className="text-[11px] text-ink-3">{camEntries.toLocaleString('en-US')} of {CAM_CAPACITY.toLocaleString('en-US')} entries</p>
+                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('CAM table — learned live')}</p>
+                <p className="text-[11px] text-ink-3">{tr('{n} of {total} entries', { n: camEntries.toLocaleString('en-US'), total: CAM_CAPACITY.toLocaleString('en-US') })}</p>
               </div>
               {camRows.length === 0 ? (
-                <p className="text-[13px] text-ink-3">Nothing learned yet. Send a frame, or turn the auto traffic up.</p>
+                <p className="text-[13px] text-ink-3">{tr('Nothing learned yet. Send a frame, or turn the auto traffic up.')}</p>
               ) : (
                 <table className="w-full text-left text-[13px]">
                   <thead>
                     <tr className="text-[11px] uppercase tracking-wider text-ink-3">
-                      <th className="py-1 pr-2 font-semibold">Switch</th>
+                      <th className="py-1 pr-2 font-semibold">{tr('Switch')}</th>
                       <th className="py-1 pr-2 font-semibold">VLAN</th>
-                      <th className="py-1 pr-2 font-semibold">MAC address</th>
-                      <th className="py-1 font-semibold">Port</th>
+                      <th className="py-1 pr-2 font-semibold">{tr('MAC address')}</th>
+                      <th className="py-1 font-semibold">{tr('Port')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -549,7 +551,7 @@ export default function SwitchSimulator() {
                 </table>
               )}
               {camRows.length > MAX_CAM_ROWS && (
-                <p className="mt-1 text-[11px] text-ink-3">+ {camRows.length - MAX_CAM_ROWS} more — see the CLI panel for the full table.</p>
+                <p className="mt-1 text-[11px] text-ink-3">{tr('+ {n} more — see the CLI panel for the full table.', { n: camRows.length - MAX_CAM_ROWS })}</p>
               )}
             </div>
           </div>
@@ -560,8 +562,8 @@ export default function SwitchSimulator() {
           <div className="flex flex-col gap-2.5">
             <div className="rounded-xl border border-black/10 glass-1 p-3">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Front panel</p>
-                <div className="flex overflow-hidden rounded-lg border border-black/10" role="group" aria-label="Switch shown on the front panel">
+                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Front panel')}</p>
+                <div className="flex overflow-hidden rounded-lg border border-black/10" role="group" aria-label={tr('Switch shown on the front panel')}>
                   {['SW1', 'SW2'].map((id) => (
                     <button
                       key={id}
@@ -577,7 +579,7 @@ export default function SwitchSimulator() {
               </div>
               <div className="mt-2 rounded-lg border border-black/10 bg-white p-2.5">
                 <div className="flex items-center justify-between">
-                  <p className="text-[12px] font-bold text-ink-1">{panelSw.id} · 48-port managed switch</p>
+                  <p className="text-[12px] font-bold text-ink-1">{panelSw.id} · {tr('48-port managed switch')}</p>
                   <Network size={14} className="text-ink-3" />
                 </div>
                 <div className="mt-2 grid grid-cols-4 gap-1.5">
@@ -585,13 +587,13 @@ export default function SwitchSimulator() {
                     <div key={port.id} className="rounded-md border border-black/10 px-1 py-1.5 text-center">
                       <span className="mx-auto mb-1 block h-2 w-2 rounded-full" style={{ backgroundColor: ledColor(port.state) }} title={`${port.id}: ${ledLabel(port.state)}`} />
                       <p className="text-[11px] font-bold leading-none text-ink-1">{port.id}</p>
-                      <p className="mt-0.5 text-[9px] leading-none text-ink-3">{port.mode === 'access' ? `VLAN ${port.vlan}` : 'trunk'}</p>
+                      <p className="mt-0.5 text-[9px] leading-none text-ink-3">{port.mode === 'access' ? `VLAN ${port.vlan}` : tr('trunk')}</p>
                     </div>
                   ))}
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-ink-2">
-                  <span>SFP+ uplinks ×2 · 10 GbE</span>
-                  <span>Console port · USB backup</span>
+                  <span>{tr('SFP+ uplinks ×2 · 10 GbE')}</span>
+                  <span>{tr('Console port · USB backup')}</span>
                 </div>
                 <div className="mt-2 flex items-center gap-3 border-t border-black/10 pt-2">
                   <span className="flex items-center gap-1 text-[11px] font-semibold text-ink-1">
@@ -601,24 +603,24 @@ export default function SwitchSimulator() {
                     <span className="h-2 w-2 rounded-full bg-emerald-600" /> SYS
                   </span>
                   <span className="flex items-center gap-1 text-[11px] font-semibold text-ink-1">
-                    <span className={`h-2 w-2 rounded-full ${fanFault ? 'bg-amber-500' : 'bg-emerald-600'}`} /> FAN {fanFault ? '— fault' : ''}
+                    <span className={`h-2 w-2 rounded-full ${fanFault ? 'bg-amber-500' : 'bg-emerald-600'}`} /> FAN {fanFault ? tr('— fault') : ''}
                   </span>
                   <button
                     type="button"
                     onClick={() => {
                       const next = !fanFault;
                       setFanFault(next);
-                      logEvent(sim, next ? 'FAN LED amber — fan fault / overheating.' : 'Fan fault cleared — FAN LED green.');
+                      logEvent(sim, next ? tr('FAN LED amber — fan fault / overheating.') : tr('Fan fault cleared — FAN LED green.'));
                       bump();
                     }}
                     aria-pressed={fanFault}
                     className="ml-auto rounded-lg border border-black/10 px-2 py-0.5 text-[11px] font-semibold text-ink-1"
                   >
-                    {fanFault ? 'Clear fan fault' : 'Simulate fan fault'}
+                    {fanFault ? tr('Clear fan fault') : tr('Simulate fan fault')}
                   </button>
                 </div>
                 <p className="mt-1.5 text-[11px] leading-snug text-ink-3">
-                  Switching ASIC forwards at line rate; the management CPU runs the CLI, web UI and SNMP.
+                  {tr('Switching ASIC forwards at line rate; the management CPU runs the CLI, web UI and SNMP.')}
                 </p>
               </div>
               <div className="mt-2 space-y-1">
@@ -626,19 +628,19 @@ export default function SwitchSimulator() {
                   <div key={port.id} className="flex items-center gap-2 text-[12px]">
                     <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: ledColor(port.state) }} />
                     <span className="font-bold text-ink-1">{port.id}</span>
-                    <span className="text-ink-2">{port.mode === 'access' ? `access · VLAN ${port.vlan} · untagged` : `trunk · VLANs 10, 20 · native 1`}</span>
-                    <span className="ml-auto font-semibold text-ink-1">{port.role} · {port.state}</span>
+                    <span className="text-ink-2">{port.mode === 'access' ? tr('access · VLAN {vlan} · untagged', { vlan: port.vlan }) : tr('trunk · VLANs 10, 20 · native 1')}</span>
+                    <span className="ml-auto font-semibold text-ink-1">{tr(port.role)} · {tr(port.state)}</span>
                   </div>
                 ))}
               </div>
             </div>
             <div className="rounded-xl border border-black/10 glass-1 p-3">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">What the LEDs mean</p>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('What the LEDs mean')}</p>
               <ul className="mt-1.5 space-y-1 text-[12px] leading-snug text-ink-2">
-                <li><span className="font-semibold text-ink-1">Green port LED</span> — link up, forwarding.</li>
-                <li><span className="font-semibold text-ink-1">Amber port LED</span> — STP is holding the port blocked.</li>
-                <li><span className="font-semibold text-ink-1">Red port LED</span> — link down.</li>
-                <li><span className="font-semibold text-ink-1">Amber FAN LED</span> — fan fault or overheating.</li>
+                <li><span className="font-semibold text-ink-1">{tr('Green port LED')}</span> {tr('— link up, forwarding.')}</li>
+                <li><span className="font-semibold text-ink-1">{tr('Amber port LED')}</span> {tr('— STP is holding the port blocked.')}</li>
+                <li><span className="font-semibold text-ink-1">{tr('Red port LED')}</span> {tr('— link down.')}</li>
+                <li><span className="font-semibold text-ink-1">{tr('Amber FAN LED')}</span> {tr('— fan fault or overheating.')}</li>
               </ul>
             </div>
           </div>
@@ -646,11 +648,11 @@ export default function SwitchSimulator() {
           {/* Event log */}
           <div className=" flex flex-col lg:flex-1">
             <p className="mb-1 flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wider text-ink-2">
-              <Activity size={13} /> Event log
+              <Activity size={13} /> {tr('Event log')}
             </p>
             <div className="rounded-xl border border-black/10 glass-1 p-3 lg:flex-1">
               {sim.events.length === 0 ? (
-                <p className="text-[13px] text-ink-3">No events yet. Send a frame, turn STP off, or drop the redundant link.</p>
+                <p className="text-[13px] text-ink-3">{tr('No events yet. Send a frame, turn STP off, or drop the redundant link.')}</p>
               ) : (
                 <ul className="space-y-1.5">
                   {sim.events.map((event) => (
@@ -668,83 +670,74 @@ export default function SwitchSimulator() {
       {/* Below the fold: the lab itself — brief, exercises, debrief. */}
       <div className="mt-8 space-y-6">
         <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">Lab brief — the managed switch</h3>
+          <h3 className="text-base font-bold text-ink-1">{tr('Lab brief — the managed switch')}</h3>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">
-            Two switches, four hosts, two VLANs and one trunk too many. Drive the topology above: send frames,
-            watch the CAM table learn where every MAC lives, and see what spanning tree does with the redundant link.
+            {tr('Two switches, four hosts, two VLANs and one trunk too many. Drive the topology above: send frames, watch the CAM table learn where every MAC lives, and see what spanning tree does with the redundant link.')}
           </p>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             <div>
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Objectives</p>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Objectives')}</p>
               <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-2">
-                <li>Watch a switch learn source MAC addresses into its CAM table (32,000 entries).</li>
-                <li>See known unicast go to one port and unknown unicast flood the VLAN.</li>
-                <li>Prove a VLAN is a separate broadcast domain — no router, no crossing.</li>
-                <li>Elect an STP root bridge, block the redundant trunk, and reconverge after a failure.</li>
-                <li>Cause a broadcast storm, then stop it.</li>
+                <li>{tr('Watch a switch learn source MAC addresses into its CAM table (32,000 entries).')}</li>
+                <li>{tr('See known unicast go to one port and unknown unicast flood the VLAN.')}</li>
+                <li>{tr('Prove a VLAN is a separate broadcast domain — no router, no crossing.')}</li>
+                <li>{tr('Elect an STP root bridge, block the redundant trunk, and reconverge after a failure.')}</li>
+                <li>{tr('Cause a broadcast storm, then stop it.')}</li>
               </ul>
             </div>
             <div>
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Exam lens</p>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Exam lens')}</p>
               <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-2">
-                <li><strong className="text-ink-1">CAM / MAC table</strong> — MAC → port, learned from source addresses.</li>
-                <li><strong className="text-ink-1">Flooding</strong> — unknown unicast and broadcast go to every port in the VLAN.</li>
-                <li><strong className="text-ink-1">Access vs trunk</strong> — one VLAN untagged; many VLANs, 802.1Q-tagged, native untagged.</li>
-                <li><strong className="text-ink-1">STP / RSTP</strong> — 802.1D / 802.1w: root bridge + blocked ports stop loops.</li>
-                <li><strong className="text-ink-1">Broadcast storm</strong> — no TTL on Ethernet, so a loop multiplies broadcasts.</li>
+                <li><strong className="text-ink-1">{tr('CAM / MAC table')}</strong>{tr(' — MAC → port, learned from source addresses.')}</li>
+                <li><strong className="text-ink-1">{tr('Flooding')}</strong>{tr(' — unknown unicast and broadcast go to every port in the VLAN.')}</li>
+                <li><strong className="text-ink-1">{tr('Access vs trunk')}</strong>{tr(' — one VLAN untagged; many VLANs, 802.1Q-tagged, native untagged.')}</li>
+                <li><strong className="text-ink-1">{tr('STP / RSTP')}</strong>{tr(' — 802.1D / 802.1w: root bridge + blocked ports stop loops.')}</li>
+                <li><strong className="text-ink-1">{tr('Broadcast storm')}</strong>{tr(' — no TTL on Ethernet, so a loop multiplies broadcasts.')}</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">Exercises — in order</h3>
+          <h3 className="text-base font-bold text-ink-1">{tr('Exercises — in order')}</h3>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             <li>
-              <strong className="text-ink-1">Watch the CAM table learn.</strong> Send PC-A → PC-C. The first frame
-              floods (SW1 has never seen PC-C); check the CLI panel — both switches have now learned PC-A. Send it
-              again: this time it goes to one port.
+              <strong className="text-ink-1">{tr('Watch the CAM table learn.')}</strong> {tr('Send PC-A → PC-C. The first frame floods (SW1 has never seen PC-C); check the CLI panel — both switches have now learned PC-A. Send it again: this time it goes to one port.')}
             </li>
             <li>
-              <strong className="text-ink-1">Flood an unknown address.</strong> Send PC-A → Unknown MAC. The frame
-              floods every forwarding port in VLAN 10 — including both trunks — but never touches VLAN 20.
+              <strong className="text-ink-1">{tr('Flood an unknown address.')}</strong> {tr('Send PC-A → Unknown MAC. The frame floods every forwarding port in VLAN 10 — including both trunks — but never touches VLAN 20.')}
             </li>
             <li>
-              <strong className="text-ink-1">Prove VLAN isolation.</strong> Send PC-A → PC-D. Same switches, same
-              trunk — dropped. VLAN 10 and VLAN 20 are separate broadcast domains; only a router joins them.
+              <strong className="text-ink-1">{tr('Prove VLAN isolation.')}</strong> {tr('Send PC-A → PC-D. Same switches, same trunk — dropped. VLAN 10 and VLAN 20 are separate broadcast domains; only a router joins them.')}
             </li>
             <li>
-              <strong className="text-ink-1">Cause a broadcast storm.</strong> Turn STP off with the redundant link up,
-              then send a broadcast. The flood rate climbs to 14,800 frames/s. Turn STP back on and watch it stop.
+              <strong className="text-ink-1">{tr('Cause a broadcast storm.')}</strong> {tr('Turn STP off with the redundant link up, then send a broadcast. The flood rate climbs to 14,800 frames/s. Turn STP back on and watch it stop.')}
             </li>
             <li>
-              <strong className="text-ink-1">Force reconvergence.</strong> With STP on, drop the redundant P4
-              link — nothing changes, P3 still carries the traffic. Bring P4 back up, then drop the P3 link
-              instead: SW2 P4 unblocks and becomes the root port. Or flip the priorities and watch SW2 become
-              the root bridge.
+              <strong className="text-ink-1">{tr('Force reconvergence.')}</strong> {tr('With STP on, drop the redundant P4 link — nothing changes, P3 still carries the traffic. Bring P4 back up, then drop the P3 link instead: SW2 P4 unblocks and becomes the root port. Or flip the priorities and watch SW2 become the root bridge.')}
             </li>
           </ol>
         </section>
 
         <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">Debrief — what you should have seen</h3>
+          <h3 className="text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</h3>
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-2">
-            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> A first frame to a new MAC floods; the reply teaches both switches, and the second frame goes to one port.</li>
-            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> Flooding stays inside the VLAN — PC-B never sees VLAN 10 traffic.</li>
-            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> With STP on, SW1 is root (priority 4096) and SW2 P4 sits blocked; the topology has exactly one loop-free path.</li>
-            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> Killing the active trunk unblocks the standby in the same tick — no manual step needed.</li>
-            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> With STP off and both trunks up, one broadcast multiplies to 14,800 frames/s — Ethernet has no TTL.</li>
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('A first frame to a new MAC floods; the reply teaches both switches, and the second frame goes to one port.')}</li>
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('Flooding stays inside the VLAN — PC-B never sees VLAN 10 traffic.')}</li>
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('With STP on, SW1 is root (priority 4096) and SW2 P4 sits blocked; the topology has exactly one loop-free path.')}</li>
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('Killing the active trunk unblocks the standby in the same tick — no manual step needed.')}</li>
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('With STP off and both trunks up, one broadcast multiplies to 14,800 frames/s — Ethernet has no TTL.')}</li>
           </ul>
-          <h4 className="mt-4 text-sm font-bold text-ink-1">Check yourself</h4>
+          <h4 className="mt-4 text-sm font-bold text-ink-1">{tr('Check yourself')}</h4>
           <div className="mt-2 space-y-2">
             {checkYourself.map((item, i) => (
               <div key={item.q} className="rounded-lg border border-black/10 p-3">
-                <p className="text-sm font-semibold text-ink-1">{item.q}</p>
+                <p className="text-sm font-semibold text-ink-1">{tr(item.q)}</p>
                 {revealed[i] ? (
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{item.a}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{tr(item.a)}</p>
                 ) : (
                   <button type="button" onClick={() => toggleReveal(i)} className="mt-1.5 rounded-lg border border-black/10 px-2 py-1 text-xs font-semibold text-ink-1">
-                    Reveal answer
+                    {tr('Reveal answer')}
                   </button>
                 )}
               </div>

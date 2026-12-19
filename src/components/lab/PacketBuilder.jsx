@@ -5,6 +5,56 @@
 import { useMemo, useState } from 'react';
 import { Copy, Check, ShieldCheck } from 'lucide-react';
 import { buildDnsQuery, buildTcpSegment, buildIpv4Packet, bytesToHexDump, DNS_QTYPES } from '../../lib/packetBuilder';
+import { useVizT } from '../viz/vizI18n';
+
+// src/lib/packetBuilder.js returns English field names/meanings/errors, some
+// with values interpolated (byte counts, flag lists, the offending label).
+// Static strings go through tr() directly; the interpolated shapes are
+// matched here and rebuilt from translated templates. English output is
+// byte-identical to the library strings.
+const FLAG_MEANINGS = ['open a connection', 'confirm receipt', 'deliver data now', 'no more data', 'abort the connection', 'urgent data follows'];
+
+function localizeFieldValue(tr, value) {
+  let m = /^(\d+) bytes: "([\s\S]*)"$/.exec(value);
+  if (m) return tr('{n} bytes: "{data}"', { n: m[1], data: m[2] });
+  m = /^(\d+) bytes$/.exec(value);
+  if (m) return tr('{n} bytes', { n: m[1] });
+  m = /^(DF set|DF clear), (MF set|MF clear)$/.exec(value);
+  if (m) return tr('{df}, {mf}', { df: tr(m[1]), mf: tr(m[2]) });
+  return tr(value);
+}
+
+function localizeMeaning(tr, meaning) {
+  let m = /^Asking for (\w+) records\.$/.exec(meaning);
+  if (m) return tr('Asking for {type} records.', { type: m[1] });
+  m = /^The next byte the sender expects to receive — "I have everything up to (\d+)\."$/.exec(meaning);
+  if (m) return tr('The next byte the sender expects to receive — "I have everything up to {n}."', { n: m[1] });
+  m = /^The payload is a (TCP|UDP|ICMP) (segment|datagram|message) — the receiver hands it to that protocol\.$/.exec(meaning);
+  if (m) return tr('The payload is a {protocol} {kind} — the receiver hands it to that protocol.', { protocol: m[1], kind: tr(m[2]) });
+  if (meaning.endsWith('.')) {
+    const parts = meaning.slice(0, -1).split('; ');
+    if (parts.every((part) => FLAG_MEANINGS.includes(part))) {
+      return `${parts.map((part) => tr(part)).join('; ')}.`;
+    }
+  }
+  return tr(meaning);
+}
+
+function localizeError(tr, error) {
+  let m = /^(Source IP|Destination IP): ([\s\S]+)$/.exec(error);
+  if (m) return tr('{field}: {error}', { field: tr(m[1]), error: localizeError(tr, m[2]) });
+  m = /^(Source port|Destination port|Sequence number|Acknowledgement number|Window size) must be a whole number from 0 to (\d+)\.$/.exec(error);
+  if (m) return tr('{field} must be a whole number from 0 to {max}.', { field: tr(m[1]), max: m[2] });
+  m = /^"([^"]*)" is not a number from 0 to 255\.$/.exec(error);
+  if (m) return tr('"{value}" is not a number from 0 to 255.', { value: m[1] });
+  m = /^Label "([^"]*)" is longer than 63 characters\.$/.exec(error);
+  if (m) return tr('Label "{label}" is longer than 63 characters.', { label: m[1] });
+  m = /^Label "([^"]*)" has characters DNS names cannot contain \(letters, digits, hyphens only\)\.$/.exec(error);
+  if (m) return tr('Label "{label}" has characters DNS names cannot contain (letters, digits, hyphens only).', { label: m[1] });
+  m = /^Label "([^"]*)" cannot start or end with a hyphen\.$/.exec(error);
+  if (m) return tr('Label "{label}" cannot start or end with a hyphen.', { label: m[1] });
+  return tr(error);
+}
 
 const TABS = [
   { id: 'dns', label: 'DNS query' },
@@ -13,11 +63,12 @@ const TABS = [
 ];
 
 function Field({ label, hint, children }) {
+  const tr = useVizT();
   return (
     <label className="block">
-      <span className="text-sm font-semibold text-[rgb(var(--ink-1-rgb))]">{label}</span>
+      <span className="text-sm font-semibold text-[rgb(var(--ink-1-rgb))]">{tr(label)}</span>
       <span className="mt-1 block">{children}</span>
-      {hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs text-slate-500">{tr(hint)}</span>}
     </label>
   );
 }
@@ -25,6 +76,7 @@ function Field({ label, hint, children }) {
 const inputCls = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:outline-none';
 
 function DnsForm({ value, onChange }) {
+  const tr = useVizT();
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <Field label="Transaction ID (0–65535)" hint="Random in real life — it matches the query to its answer.">
@@ -39,7 +91,7 @@ function DnsForm({ value, onChange }) {
         <select className={inputCls} value={value.qtype}
           onChange={(e) => onChange({ ...value, qtype: Number(e.target.value) })}>
           {DNS_QTYPES.map((t) => (
-            <option key={t.value} value={t.value}>{t.label} ({t.value})</option>
+            <option key={t.value} value={t.value}>{tr(t.label)} ({t.value})</option>
           ))}
         </select>
       </Field>
@@ -47,7 +99,7 @@ function DnsForm({ value, onChange }) {
         <label className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
           <input type="checkbox" checked={value.recursionDesired}
             onChange={(e) => onChange({ ...value, recursionDesired: e.target.checked })} />
-          Set the RD flag
+          {tr('Set the RD flag')}
         </label>
       </Field>
     </div>
@@ -55,6 +107,7 @@ function DnsForm({ value, onChange }) {
 }
 
 function TcpForm({ value, onChange }) {
+  const tr = useVizT();
   const flag = (name) => ({
     checked: value.flags[name],
     onChange: (e) => onChange({ ...value, flags: { ...value.flags, [name]: e.target.checked } }),
@@ -86,7 +139,7 @@ function TcpForm({ value, onChange }) {
           onChange={(e) => onChange({ ...value, data: e.target.value })} />
       </Field>
       <div className="sm:col-span-2">
-        <span className="text-sm font-semibold text-[rgb(var(--ink-1-rgb))]">Flags</span>
+        <span className="text-sm font-semibold text-[rgb(var(--ink-1-rgb))]">{tr('Flags')}</span>
         <div className="mt-1 flex flex-wrap gap-2">
           {['urg', 'ack', 'psh', 'rst', 'syn', 'fin'].map((f) => (
             <label key={f} className="flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold uppercase">
@@ -95,7 +148,7 @@ function TcpForm({ value, onChange }) {
             </label>
           ))}
         </div>
-        <p className="mt-1 text-xs text-slate-500">SYN opens, ACK confirms, FIN closes, RST aborts, PSH pushes data to the app now, URG marks urgent data.</p>
+        <p className="mt-1 text-xs text-slate-500">{tr('SYN opens, ACK confirms, FIN closes, RST aborts, PSH pushes data to the app now, URG marks urgent data.')}</p>
       </div>
       <Field label="Source IP" hint="Used only for the checksum’s pseudo-header.">
         <input className={inputCls} type="text" value={value.srcIp}
@@ -110,6 +163,7 @@ function TcpForm({ value, onChange }) {
 }
 
 function Ipv4Form({ value, onChange }) {
+  const tr = useVizT();
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <Field label="Source IP" hint="The sender.">
@@ -145,12 +199,12 @@ function Ipv4Form({ value, onChange }) {
           <label className="flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold">
             <input type="checkbox" checked={value.dontFragment}
               onChange={(e) => onChange({ ...value, dontFragment: e.target.checked })} />
-            Don’t fragment
+            {tr('Don’t fragment')}
           </label>
           <label className="flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold">
             <input type="checkbox" checked={value.moreFragments}
               onChange={(e) => onChange({ ...value, moreFragments: e.target.checked })} />
-            More fragments
+            {tr('More fragments')}
           </label>
         </div>
       </Field>
@@ -163,12 +217,13 @@ function Ipv4Form({ value, onChange }) {
 }
 
 function ResultPanel({ result }) {
+  const tr = useVizT();
   const [copied, setCopied] = useState(false);
   if (!result) return null;
   if (result.error) {
     return (
       <div className="rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-800" role="alert">
-        <strong>Those fields don’t make a valid packet:</strong> {result.error}
+        <strong>{tr('Those fields don’t make a valid packet:')}</strong> {localizeError(tr, result.error)}
       </div>
     );
   }
@@ -187,32 +242,31 @@ function ResultPanel({ result }) {
       <div className="glass-1 rounded-2xl p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="font-bold text-[rgb(var(--ink-1-rgb))]">
-            {result.length} bytes — {result.checksum !== undefined && (
-              <>checksum 0x{result.checksum.toString(16).padStart(4, '0')}</>
+            {tr('{n} bytes — ', { n: result.length })}{result.checksum !== undefined && (
+              <>{tr('checksum {hex}', { hex: `0x${result.checksum.toString(16).padStart(4, '0')}` })}</>
             )}
           </h4>
           <button type="button" onClick={copy} className="flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold hover:border-violet-400">
             {copied ? <Check className="h-3.5 w-3.5 text-green-600" /> : <Copy className="h-3.5 w-3.5" />}
-            {copied ? 'Copied' : 'Copy hex'}
+            {copied ? tr('Copied') : tr('Copy hex')}
           </button>
         </div>
         <pre className="mt-3 overflow-x-auto rounded-xl bg-[#002B36] p-3 font-mono text-xs leading-relaxed text-[#859900]">{hex}</pre>
         <p className="mt-2 flex items-start gap-2 text-xs text-slate-500">
           <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-green-700" aria-hidden="true" />
-          These bytes are computed live from your fields — including the real checksum.
-          Change a field and watch the bytes change.
+          {tr('These bytes are computed live from your fields — including the real checksum. Change a field and watch the bytes change.')}
         </p>
       </div>
       <div className="glass-1 rounded-2xl p-4">
-        <h4 className="font-bold text-[rgb(var(--ink-1-rgb))]">Field by field</h4>
+        <h4 className="font-bold text-[rgb(var(--ink-1-rgb))]">{tr('Field by field')}</h4>
         <div className="mt-2 space-y-2">
           {result.fields.map((f) => (
             <div key={f.name} className="rounded-xl bg-white/70 px-3 py-2">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <span className="text-sm font-semibold text-[rgb(var(--ink-1-rgb))]">{f.name}</span>
-                <span className="font-mono text-sm font-bold text-violet-800">{f.value}</span>
+                <span className="text-sm font-semibold text-[rgb(var(--ink-1-rgb))]">{tr(f.name)}</span>
+                <span className="font-mono text-sm font-bold text-violet-800">{localizeFieldValue(tr, f.value)}</span>
               </div>
-              <p className="mt-0.5 text-sm text-slate-600">{f.meaning}</p>
+              <p className="mt-0.5 text-sm text-slate-600">{localizeMeaning(tr, f.meaning)}</p>
             </div>
           ))}
         </div>
@@ -222,6 +276,7 @@ function ResultPanel({ result }) {
 }
 
 export default function PacketBuilder() {
+  const tr = useVizT();
   const [tab, setTab] = useState('dns');
   const [dns, setDns] = useState({ id: 0x1234, name: 'www.example.com', qtype: 1, recursionDesired: true });
   const [tcp, setTcp] = useState({
@@ -242,7 +297,7 @@ export default function PacketBuilder() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Protocol to build">
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label={tr('Protocol to build')}>
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -252,7 +307,7 @@ export default function PacketBuilder() {
             onClick={() => setTab(t.id)}
             className={`rounded-full px-4 py-2 text-sm font-semibold ${tab === t.id ? 'bg-[#C4B5FD] text-[#1E1B2E]' : 'glass-1 text-slate-700 hover:border-violet-300'}`}
           >
-            {t.label}
+            {tr(t.label)}
           </button>
         ))}
       </div>

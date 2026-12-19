@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useVizT } from '../viz/vizI18n';
 
 const BITS = [7, 6, 5, 4, 3, 2, 1, 0];
 
@@ -9,6 +10,7 @@ function asciiChar(n) {
 }
 
 export default function NumberSystemConverter() {
+  const tr = useVizT();
   const [byte, setByte] = useState(72);
   const [text, setText] = useState('Hi');
 
@@ -29,7 +31,7 @@ export default function NumberSystemConverter() {
     <div>
       {/* Byte explorer */}
       <div className="rounded-lg border border-black/10 bg-black/[0.06] p-4">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">Byte Explorer</p>
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('Byte Explorer')}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {BITS.map((bit) => {
             const on = (byte >> bit) & 1;
@@ -50,7 +52,7 @@ export default function NumberSystemConverter() {
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">Decimal</label>
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('Decimal')}</label>
             <input
               type="number"
               min={0}
@@ -65,45 +67,45 @@ export default function NumberSystemConverter() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">Binary</label>
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('Binary')}</label>
               <div className="mt-1.5 rounded-lg border border-black/10 bg-black/[0.06] px-3 py-2 font-mono text-sm text-blue-700">{binary}</div>
             </div>
             <div>
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">Hex</label>
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('Hex')}</label>
               <div className="mt-1.5 rounded-lg border border-black/10 bg-black/[0.06] px-3 py-2 font-mono text-sm text-amber-700">{hex}</div>
             </div>
           </div>
         </div>
         <div className="mt-3 flex items-center gap-2 text-xs">
           <span className="text-ink-3">ASCII:</span>
-          <span className="rounded border border-black/10 bg-black/[0.06] px-2 py-0.5 font-mono text-teal-700">{char}</span>
+          <span className="rounded border border-black/10 bg-black/[0.06] px-2 py-0.5 font-mono text-teal-700">{tr(char)}</span>
         </div>
       </div>
 
       {/* Text encoder */}
       <div className="mt-4 rounded-lg border border-black/10 bg-black/[0.06] p-4">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">Text → Binary / Hex</p>
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('Text → Binary / Hex')}</p>
         <input
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
           maxLength={16}
-          placeholder="Type text…"
+          placeholder={tr('Type text…')}
           className="mt-2 w-full rounded-lg border border-black/10 bg-black/[0.08] px-3 py-2 text-sm text-ink-1 outline-none focus:border-blue-500/50"
         />
         <div className="mt-3 overflow-hidden rounded-lg border border-black/10">
           <table className="w-full text-left font-mono text-xs">
             <thead className="bg-black/[0.08] text-ink-3">
               <tr>
-                <th className="px-3 py-1.5 font-semibold">Char</th>
-                <th className="px-3 py-1.5 font-semibold">Dec</th>
-                <th className="px-3 py-1.5 font-semibold">Hex</th>
-                <th className="px-3 py-1.5 font-semibold">Binary</th>
+                <th className="px-3 py-1.5 font-semibold">{tr('Char')}</th>
+                <th className="px-3 py-1.5 font-semibold">{tr('Dec')}</th>
+                <th className="px-3 py-1.5 font-semibold">{tr('Hex')}</th>
+                <th className="px-3 py-1.5 font-semibold">{tr('Binary')}</th>
               </tr>
             </thead>
             <tbody>
               {textRows.length === 0 ? (
-                <tr><td colSpan={4} className="px-3 py-3 text-center text-ink-3">Type text above to see its encoding</td></tr>
+                <tr><td colSpan={4} className="px-3 py-3 text-center text-ink-3">{tr('Type text above to see its encoding')}</td></tr>
               ) : textRows.map((r, i) => (
                 <tr key={i} className="border-t border-black/5">
                   <td className="px-3 py-1.5 font-bold text-ink-1">{r.ch === ' ' ? '␣' : r.ch}</td>

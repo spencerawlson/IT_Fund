@@ -1,4 +1,5 @@
 import React from 'react';
+import { useVizT } from './vizI18n';
 
 // Presentational flow diagram for the simulator: clients on the left, the
 // load balancer in the middle, the server pool on the right, and the
@@ -23,6 +24,7 @@ function serverRowTop(index, count) {
 // The live counters sit ABOVE the diagram, not inside it: at narrow widths
 // the top server's box would otherwise paint over the pills.
 export function LoadBalancerCounters({ p95, errors503, healthy }) {
+  const tr = useVizT();
   return (
     <div className="mb-2 flex flex-wrap justify-center gap-2">
       {[
@@ -31,7 +33,7 @@ export function LoadBalancerCounters({ p95, errors503, healthy }) {
         { label: 'healthy', value: healthy },
       ].map(({ label, value }) => (
         <span key={label} className="rounded-full border border-black/10 bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-ink-1">
-          {label} <span className="text-ink-2">{value}</span>
+          {tr(label)} <span className="text-ink-2">{value}</span>
         </span>
       ))}
     </div>
@@ -39,23 +41,28 @@ export function LoadBalancerCounters({ p95, errors503, healthy }) {
 }
 
 export default function LoadBalancerDiagram({ servers, dots = [], balancerLabel = 'LOAD BALANCER' }) {
+  const tr = useVizT();
+  const serverName = (name) => {
+    const m = /^Server (\d+)$/.exec(name);
+    return m ? tr('Server {n}', { n: m[1] }) : name;
+  };
   return (
     <div className="relative h-60 overflow-hidden rounded-xl border border-black/10 bg-gradient-to-b from-white via-violet-50 to-white lg:h-64">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(99,102,241,0.06)_1px,transparent_0)] bg-[length:22px_22px]" />
 
       {/* Client */}
       <div className="absolute left-[3%] top-1/2 z-10 -translate-y-1/2 rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-center backdrop-blur">
-        <p className="text-xs font-bold text-sky-700">CLIENTS</p>
+        <p className="text-xs font-bold text-sky-700">{tr('CLIENTS')}</p>
         <p className="mt-0.5 flex items-center gap-2 text-[10px] text-ink-3">
-          <span className="inline-block h-2 w-2 rounded-full bg-blue-500" /> page view
-          <span className="inline-block h-2 w-2 rounded-full bg-amber-500" /> checkout
+          <span className="inline-block h-2 w-2 rounded-full bg-blue-500" /> {tr('page view')}
+          <span className="inline-block h-2 w-2 rounded-full bg-amber-500" /> {tr('checkout')}
         </p>
       </div>
 
       {/* Load balancer */}
       <div className="absolute left-[40%] top-[16%] z-10 -translate-x-1/2 rounded-xl border border-indigo-500/60 bg-indigo-500/15 px-4 py-2.5 text-center shadow-2xl shadow-indigo-500/20 backdrop-blur">
-        <p className="text-[11px] font-bold tracking-wide text-indigo-700">LOAD BALANCER</p>
-        <p className="mt-0.5 text-[10px] text-indigo-700/80">{balancerLabel}</p>
+        <p className="text-[11px] font-bold tracking-wide text-indigo-700">{tr('LOAD BALANCER')}</p>
+        <p className="mt-0.5 text-[10px] text-indigo-700/80">{tr(balancerLabel)}</p>
       </div>
 
       {/* Servers */}
@@ -76,10 +83,10 @@ export default function LoadBalancerDiagram({ servers, dots = [], balancerLabel 
           >
             <div className="flex items-center justify-center gap-1.5">
               <span className={`h-2 w-2 shrink-0 rounded-full ${isDown ? 'bg-red-500' : isOverloaded ? 'animate-pulse bg-amber-500' : 'bg-emerald-500'}`} />
-              <p className={`truncate text-[11px] font-bold ${isDown ? 'text-red-700' : 'text-ink-1'}`}>{server.name}</p>
+              <p className={`truncate text-[11px] font-bold ${isDown ? 'text-red-700' : 'text-ink-1'}`}>{serverName(server.name)}</p>
             </div>
             <p className={`mt-0.5 text-[10px] ${isDown ? 'text-red-600/80' : 'text-ink-3'}`}>
-              {isDown ? 'DOWN' : `${server.conns} conns`}
+              {isDown ? tr('DOWN') : tr('{n} conns', { n: server.conns })}
             </p>
             <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
               <div

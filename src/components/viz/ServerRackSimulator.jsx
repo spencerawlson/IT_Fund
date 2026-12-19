@@ -1,4 +1,5 @@
 import RackWorkbench from './RackWorkbench';
+import { useVizT } from './vizI18n';
 import React, { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Fan, Thermometer, Zap } from 'lucide-react';
 import {
@@ -36,7 +37,23 @@ function freshSim() {
   };
 }
 
+// Event lines are stored in English and translated at render, so switching
+// language re-translates the whole log.
+function translateEvent(tr, text) {
+  let m;
+  if ((m = text.match(/^Feed (\w) breaker TRIPPED — (\S+) W on a (\S+) W breaker\.$/)))
+    return tr('Feed {feed} breaker TRIPPED — {w} W on a {rating} W breaker.', { feed: m[1], w: m[2], rating: m[3] });
+  if ((m = text.match(/^Feed (\w) breaker reset — load (\S+) W, under the (\S+) W rating\.$/)))
+    return tr('Feed {feed} breaker reset — load {w} W, under the {rating} W rating.', { feed: m[1], w: m[2], rating: m[3] });
+  if ((m = text.match(/^Feed (\w) reset refused — still (\S+) W on a (\S+) W breaker\. Move or shed load first\.$/)))
+    return tr('Feed {feed} reset refused — still {w} W on a {rating} W breaker. Move or shed load first.', { feed: m[1], w: m[2], rating: m[3] });
+  if ((m = text.match(/^All load moved to feed (\w)\.$/)))
+    return tr('All load moved to feed {feed}.', { feed: m[1] });
+  return tr(text);
+}
+
 function TempChart({ history }) {
+  const tr = useVizT();
   const width = 600;
   const height = 120;
   const min = 20;
@@ -49,10 +66,10 @@ function TempChart({ history }) {
   return (
     <div>
       <div className="mb-1 flex items-baseline justify-between">
-        <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Cabinet temperature</p>
-        <p className="text-[11px] text-ink-3">last {MAX_HISTORY} s · °C</p>
+        <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Cabinet temperature")}</p>
+        <p className="text-[11px] text-ink-3">{tr("last {n} s · °C", { n: MAX_HISTORY })}</p>
       </div>
-      <svg viewBox={`0 0 ${width} ${height}`} className="h-16 w-full" role="img" aria-label="Cabinet temperature over the last minute">
+      <svg viewBox={`0 0 ${width} ${height}`} className="h-16 w-full" role="img" aria-label={tr("Cabinet temperature over the last minute")}>
         {[25, 35, 45].map((v) => {
           const y = height - ((v - min) / (max - min)) * height;
           return (
@@ -64,7 +81,7 @@ function TempChart({ history }) {
         })}
         {points && <polyline points={points} fill="none" stroke="#7C3AED" strokeWidth="2" />}
         {history.length === 0 && (
-          <text x={width / 2} y={height / 2} textAnchor="middle" fontSize="12" fill="#5B6472">waiting for the first sample…</text>
+          <text x={width / 2} y={height / 2} textAnchor="middle" fontSize="12" fill="#5B6472">{tr("waiting for the first sample…")}</text>
         )}
       </svg>
     </div>
@@ -72,6 +89,7 @@ function TempChart({ history }) {
 }
 
 export default function ServerRackSimulator() {
+  const tr = useVizT();
   const [paused, setPaused] = useState(false);
   const [, setVersion] = useState(0);
   const simRef = useRef(freshSim());
@@ -164,7 +182,7 @@ export default function ServerRackSimulator() {
 
   const metric = (label, value) => (
     <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{label}</p>
+      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
       <p className="mt-0.5 text-base font-bold tabular-nums text-ink-1">{value}</p>
     </div>
   );
@@ -175,9 +193,9 @@ export default function ServerRackSimulator() {
     return (
       <div className={`rounded-lg border p-2 ${tripped ? 'border-red-500/40 bg-red-500/5' : 'border-black/10 glass-1'}`}>
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[13px] font-bold text-ink-1">Feed {feed} <span className="font-mono text-[11px] font-normal text-ink-3">{load} W</span></p>
+          <p className="text-[13px] font-bold text-ink-1">{tr("Feed {feed}", { feed })} <span className="font-mono text-[11px] font-normal text-ink-3">{load} W</span></p>
           <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${tripped ? 'bg-red-500/10 text-red-700' : 'bg-emerald-500/10 text-emerald-700'}`}>
-            {tripped ? <AlertTriangle size={12} /> : <CheckCircle2 size={12} />} {tripped ? 'TRIPPED' : 'OK'}
+            {tripped ? <AlertTriangle size={12} /> : <CheckCircle2 size={12} />} {tripped ? tr('TRIPPED') : 'OK'}
           </span>
         </div>
         <button
@@ -186,7 +204,7 @@ export default function ServerRackSimulator() {
           disabled={!tripped}
           className="mt-1.5 w-full rounded-lg border border-black/10 glass-1 px-2 py-1 text-xs font-semibold text-ink-1 disabled:opacity-40"
         >
-          Reset breaker {feed}
+          {tr('Reset breaker {feed}', { feed })}
         </button>
       </div>
     );
@@ -199,28 +217,22 @@ export default function ServerRackSimulator() {
   return (
     <div>
       <RackWorkbench rack={rack} move={(id, feed) => { setDeviceFeed(rack, id, feed); bump(); }} resetBreaker={doResetBreaker} />
-      <details className="mt-5"><summary className="cursor-pointer py-2 font-semibold">Power controls and telemetry</summary>
+      <details className="mt-5"><summary className="cursor-pointer py-2 font-semibold">{tr("Power controls and telemetry")}</summary>
       <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)_272px]">
         <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
           {/* Left rail: power drill controls */}
           <div className="rounded-xl glass-1 p-3">
-            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Power drill</p>
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Power drill")}</p>
             <div className="mt-2 space-y-1.5">
-              <button type="button" onClick={doRestore} className="w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-left text-[13px] font-semibold text-ink-1">
-                Trip setup — all on feed A
-              </button>
-              <button type="button" onClick={doSplit} className="w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-left text-[13px] font-semibold text-ink-1">
-                Split feeds A / B
-              </button>
-              <button type="button" onClick={doShed} className="w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-left text-[13px] font-semibold text-ink-1">
-                Shed 1,000 W
-              </button>
+              <button type="button" onClick={doRestore} className="w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-left text-[13px] font-semibold text-ink-1">{tr("Trip setup — all on feed A")}</button>
+              <button type="button" onClick={doSplit} className="w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-left text-[13px] font-semibold text-ink-1">{tr("Split feeds A / B")}</button>
+              <button type="button" onClick={doShed} className="w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-left text-[13px] font-semibold text-ink-1">{tr("Shed 1,000 W")}</button>
             </div>
-            <p className="mt-1.5 text-[11px] leading-snug text-ink-3">2,575 W on feed A’s 1,840 W breaker — split, shed, then reset.</p>
+            <p className="mt-1.5 text-[11px] leading-snug text-ink-3">{tr("2,575 W on feed A’s 1,840 W breaker — split, shed, then reset.")}</p>
 
             <div className="mt-2.5 grid grid-cols-2 gap-1.5">
-              <button type="button" onClick={() => doMoveAll('A')} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">Move all → A</button>
-              <button type="button" onClick={() => doMoveAll('B')} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">Move all → B</button>
+              <button type="button" onClick={() => doMoveAll('A')} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">{tr("Move all → A")}</button>
+              <button type="button" onClick={() => doMoveAll('B')} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">{tr("Move all → B")}</button>
             </div>
 
             <div className="mt-2.5 space-y-1.5">
@@ -235,7 +247,7 @@ export default function ServerRackSimulator() {
                 aria-pressed={!rack.fansOn}
                 className={`inline-flex items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-xs font-semibold ${rack.fansOn ? 'border border-black/10 glass-1 text-ink-1' : 'bg-amber-500/15 text-amber-700'}`}
               >
-                <Fan size={13} /> {rack.fansOn ? 'Fans on' : 'Fans off'}
+                <Fan size={13} /> {rack.fansOn ? tr("Fans on") : tr("Fans off")}
               </button>
               <button
                 type="button"
@@ -243,32 +255,30 @@ export default function ServerRackSimulator() {
                 aria-pressed={rack.cablingMessy}
                 className={`rounded-lg px-1 py-1.5 text-xs font-semibold ${rack.cablingMessy ? 'bg-amber-500/15 text-amber-700' : 'border border-black/10 glass-1 text-ink-1'}`}
               >
-                {rack.cablingMessy ? 'Messy cabling' : 'Tidy cabling'}
+                {rack.cablingMessy ? tr("Messy cabling") : tr("Tidy cabling")}
               </button>
             </div>
-            <p className="mt-1.5 text-[11px] leading-snug text-ink-3">Fans off +6 °C · messy cabling +3 °C to the settled temperature.</p>
+            <p className="mt-1.5 text-[11px] leading-snug text-ink-3">{tr("Fans off +6 °C · messy cabling +3 °C to the settled temperature.")}</p>
 
             <div className="mt-2.5 grid grid-cols-2 gap-1.5">
               <button type="button" onClick={() => setPaused((p) => !p)} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                {paused ? 'Resume' : 'Pause'}
+                {paused ? tr("Resume") : tr("Pause")}
               </button>
-              <button type="button" onClick={reset} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                Reset
-              </button>
+              <button type="button" onClick={reset} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">{tr("Reset")}</button>
             </div>
           </div>
 
           {/* Event log */}
           <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">Power event log</p>
+            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Power event log")}</p>
             <div className="max-h-36 overflow-y-auto rounded-xl border border-black/10 glass-1 p-3 lg:min-h-36 lg:max-h-none lg:flex-1 lg:basis-0">
               {sim.events.length === 0 ? (
-                <p className="text-[13px] text-ink-3">No power events yet. Feed A trips as soon as the load passes its 1,840 W breaker.</p>
+                <p className="text-[13px] text-ink-3">{tr("No power events yet. Feed A trips as soon as the load passes its 1,840 W breaker.")}</p>
               ) : (
                 <ul className="space-y-1.5">
                   {sim.events.map((event) => (
                     <li key={event.id} className="text-[13px] text-ink-2">
-                      <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {event.text}
+                      <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {translateEvent(tr, event.text)}
                     </li>
                   ))}
                 </ul>
@@ -292,9 +302,9 @@ export default function ServerRackSimulator() {
               <div className="flex items-baseline justify-between gap-2">
                 <p className="text-[13px] font-bold text-ink-1">
                   <Zap size={13} className="mr-1 inline" />
-                  Breaker headroom — {anyTripped ? 'a feed is tripped' : `${binding.headroomW} W on feed ${binding.feed}`}
+                  {tr('Breaker headroom — {state}', { state: anyTripped ? tr('a feed is tripped') : tr('{w} W on feed {feed}', { w: binding.headroomW, feed: binding.feed }) })}
                 </p>
-                <p className="text-[11px] tabular-nums text-ink-3">rating {BREAKER_RATING_W} W per feed</p>
+                <p className="text-[11px] tabular-nums text-ink-3">{tr("rating {rating} W per feed", { rating: BREAKER_RATING_W })}</p>
               </div>
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
                 <div
@@ -304,8 +314,8 @@ export default function ServerRackSimulator() {
               </div>
               <p className="mt-1 text-[11px] leading-snug text-ink-2">
                 {anyTripped
-                  ? 'Move load off the tripped feed (or shed it), then press Reset breaker — a reset only holds under the rating.'
-                  : `Feed ${binding.feed} is closest to tripping at ${feedDrawW(rack, binding.feed)} W of ${BREAKER_RATING_W} W.`}
+                  ? tr('Move load off the tripped feed (or shed it), then press Reset breaker — a reset only holds under the rating.')
+                  : tr('Feed {feed} is closest to tripping at {w} W of {rating} W.', { feed: binding.feed, w: feedDrawW(rack, binding.feed), rating: BREAKER_RATING_W })}
               </p>
             </div>
 
@@ -313,30 +323,30 @@ export default function ServerRackSimulator() {
               <TempChart history={sim.tempHistory} />
               <p className="mt-1 flex items-center gap-1 text-[13px] font-semibold text-ink-1">
                 <Thermometer size={14} />
-                {rack.tempC.toFixed(1)} °C — {status}
-                <span className="font-normal text-ink-3">· settling toward {equilibrium.toFixed(1)} °C</span>
+                {rack.tempC.toFixed(1)} °C — {tr(status)}
+                <span className="font-normal text-ink-3">{tr("· settling toward {temp} °C", { temp: equilibrium.toFixed(1) })}</span>
               </p>
             </div>
 
             <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Load by device</p>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Load by device")}</p>
               <ul className="mt-2 space-y-1">
                 {rack.devices.map((device) => {
                   const dark = !device.powered || rack.tripped[device.feed];
                   const draw = device.powered && !rack.tripped[device.feed] ? device.watts : 0;
                   return (
                     <li key={device.id} className="flex items-center gap-2 text-[12px]">
-                      <span className="w-20 shrink-0 font-semibold text-ink-1">{device.name}</span>
+                      <span className="w-20 shrink-0 font-semibold text-ink-1">{tr(device.name)}</span>
                       <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
                         <span className={`block h-full rounded-full ${dark ? 'bg-zinc-400' : 'bg-violet-500'}`} style={{ width: `${(draw / 600) * 100}%` }} />
                       </span>
                       <span className="w-14 shrink-0 text-right tabular-nums text-ink-2">{dark ? '0 W' : `${device.watts} W`}</span>
-                      <span className="w-12 shrink-0 text-right font-mono text-[11px] text-ink-3">feed {device.feed}</span>
+                      <span className="w-12 shrink-0 text-right font-mono text-[11px] text-ink-3">{tr("feed {feed}", { feed: device.feed })}</span>
                     </li>
                   );
                 })}
               </ul>
-              <p className="mt-2 text-[11px] leading-snug text-ink-3">Drawing {poweredLoadW(rack)} W of {total} W assigned — a tripped feed’s devices stay dark until reset.</p>
+              <p className="mt-2 text-[11px] leading-snug text-ink-3">{tr("Drawing {drawn} W of {total} W assigned — a tripped feed’s devices stay dark until reset.", { drawn: poweredLoadW(rack), total })}</p>
             </div>
           </div>
         </div>
@@ -344,7 +354,7 @@ export default function ServerRackSimulator() {
 
           {/* PDU / feed config */}
           <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">Rack config — updates live</p>
+            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Rack config — updates live")}</p>
             <pre className="whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-2.5 font-mono text-[11px] leading-snug text-[#859900] lg:flex-1">{rackConfigText(rack)}</pre>
           </div>
         </div>
@@ -354,87 +364,74 @@ export default function ServerRackSimulator() {
       {/* Below the fold: lab brief, exercises, debrief — the one-screen fit above is unaffected. */}
       <div className="mt-8 space-y-6">
         <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">Lab brief — the 42U rack</h3>
-          <p className="mt-1 text-sm leading-relaxed text-ink-2">
-            A rack cabinet is the furniture of the data centre: 42U tall, 19 inches wide, and the home of every
-            server, switch and UPS in the room. One rack unit (1U) is 44.45 mm, so the cabinet stands 2,010 mm tall
-            with 1,867 mm of usable height and a static load rating of 1,500 kg. Perforated doors and 2–4 fan trays
-            (120/140 mm) push air front-to-back through the gear, and a PDU — 8, 12 or 24 outlets, as a 1U strip or
-            a 0U vertical — feeds it all from two independent feeds, A and B.
-          </p>
+          <h3 className="text-base font-bold text-ink-1">{tr("Lab brief — the 42U rack")}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-ink-2">{tr("A rack cabinet is the furniture of the data centre: 42U tall, 19 inches wide, and the home of every server, switch and UPS in the room. One rack unit (1U) is 44.45 mm, so the cabinet stands 2,010 mm tall with 1,867 mm of usable height and a static load rating of 1,500 kg. Perforated doors and 2–4 fan trays (120/140 mm) push air front-to-back through the gear, and a PDU — 8, 12 or 24 outlets, as a 1U strip or a 0U vertical — feeds it all from two independent feeds, A and B.")}</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div>
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Objectives</p>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Objectives")}</p>
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-ink-2">
-                <li>Read a rack: units, rails, fan trays, PDU and feeds.</li>
-                <li>Trip a breaker on purpose and recover from it safely.</li>
-                <li>Split load across two feeds and shed load to fit a breaker.</li>
-                <li>Connect load, airflow and temperature — and see all three move.</li>
+                <li>{tr("Read a rack: units, rails, fan trays, PDU and feeds.")}</li>
+                <li>{tr("Trip a breaker on purpose and recover from it safely.")}</li>
+                <li>{tr("Split load across two feeds and shed load to fit a breaker.")}</li>
+                <li>{tr("Connect load, airflow and temperature — and see all three move.")}</li>
               </ul>
             </div>
             <div>
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">Exam lens</p>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Exam lens")}</p>
               <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-ink-2">
-                <li><strong>1U = 44.45 mm</strong> — 42U ≈ 1,867 mm usable height.</li>
-                <li><strong>PDU</strong> — power distribution unit; 1U strip or 0U vertical.</li>
-                <li><strong>Dual feed (A/B)</strong> — two independent power paths per rack.</li>
-                <li><strong>Front-to-back airflow</strong> — cold air in the front, hot air out the back.</li>
+                <li><strong>1U = 44.45 mm</strong> {tr("— 42U ≈ 1,867 mm usable height.")}</li>
+                <li><strong>PDU</strong> {tr("— power distribution unit; 1U strip or 0U vertical.")}</li>
+                <li><strong>{tr("Dual feed (A/B)")}</strong> {tr("— two independent power paths per rack.")}</li>
+                <li><strong>{tr("Front-to-back airflow")}</strong> {tr("— cold air in the front, hot air out the back.")}</li>
               </ul>
             </div>
           </div>
         </section>
 
         <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">Exercises — in order</h3>
+          <h3 className="text-base font-bold text-ink-1">{tr("Exercises — in order")}</h3>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             <li>
-              <strong className="text-ink-1">Trip the breaker.</strong> The rack starts at 2,575 W, all on feed A.
-              Watch feed A trip against its 1,840 W breaker and the cabinet go dark — then read the headroom bar.
+              <strong className="text-ink-1">{tr("Trip the breaker.")}</strong> {tr("The rack starts at 2,575 W, all on feed A. Watch feed A trip against its 1,840 W breaker and the cabinet go dark — then read the headroom bar.")}
             </li>
             <li>
-              <strong className="text-ink-1">Split the feeds.</strong> Press “Split feeds A / B” (Server 2 + Server 3 move
-              to feed B: A 1,375 W, B 1,200 W). Both feeds are under their breakers now — press “Reset breaker A” and
-              power returns. Try resetting <em>before</em> splitting: the reset refuses while the feed is still overloaded.
+              <strong className="text-ink-1">{tr("Split the feeds.")}</strong> {tr("Press “Split feeds A / B” (Server 2 + Server 3 move to feed B: A 1,375 W, B 1,200 W). Both feeds are under their breakers now — press “Reset breaker A” and power returns. Try resetting")} <em>{tr("before")}</em> {tr("splitting: the reset refuses while the feed is still overloaded.")}
             </li>
             <li>
-              <strong className="text-ink-1">Shed load, watch the temperature fall.</strong> Press “Shed 1,000 W” (Server 3
-              + NAS off) and the load drops to 1,575 W. The cabinet settles from 38.5 °C toward 32.4 °C — less power
-              drawn, less heat to move.
+              <strong className="text-ink-1">{tr("Shed load, watch the temperature fall.")}</strong> {tr("Press “Shed 1,000 W” (Server 3 + NAS off) and the load drops to 1,575 W. The cabinet settles from 38.5 °C toward 32.4 °C — less power drawn, less heat to move.")}
             </li>
             <li>
-              <strong className="text-ink-1">Break the cooling.</strong> Turn the fans off (+6 °C) and make the cabling
-              messy (+3 °C). The temperature the cabinet settles at climbs even though the load never changed — airflow
-              is part of the power budget.
+              <strong className="text-ink-1">{tr("Break the cooling.")}</strong> {tr("Turn the fans off (+6 °C) and make the cabling messy (+3 °C). The temperature the cabinet settles at climbs even though the load never changed — airflow is part of the power budget.")}
             </li>
           </ol>
         </section>
 
         <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">Debrief — what you should have seen</h3>
+          <h3 className="text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</h3>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-2">
-            <li>Feed A trips the moment its load passes 1,840 W — breakers protect the circuit, they do not negotiate.</li>
-            <li>A reset only holds once the load is under the rating; splitting the feeds is what makes the reset stick.</li>
-            <li>Shedding 1,000 W (Server 3 + NAS) drops the load to 1,575 W and the temperature from 38.5 °C toward 32.4 °C.</li>
-            <li>Fans off and messy cabling raise the settled temperature without touching the load — cooling is capacity too.</li>
-            <li>27U of the cabinet sits empty: a rack is planned with growth space, not filled to the top on day one.</li>
+            <li>{tr("Feed A trips the moment its load passes 1,840 W — breakers protect the circuit, they do not negotiate.")}</li>
+            <li>{tr("A reset only holds once the load is under the rating; splitting the feeds is what makes the reset stick.")}</li>
+            <li>{tr("Shedding 1,000 W (Server 3 + NAS) drops the load to 1,575 W and the temperature from 38.5 °C toward 32.4 °C.")}</li>
+            <li>{tr("Fans off and messy cabling raise the settled temperature without touching the load — cooling is capacity too.")}</li>
+            <li>{tr("27U of the cabinet sits empty: a rack is planned with growth space, not filled to the top on day one.")}</li>
           </ul>
-          <h4 className="mt-4 text-sm font-bold text-ink-1">Check yourself</h4>
+          <h4 className="mt-4 text-sm font-bold text-ink-1">{tr("Check yourself")}</h4>
           <div className="mt-2 space-y-2">
             <details className="rounded-lg border border-black/10 glass-1 p-3">
-              <summary className="cursor-pointer text-sm font-semibold text-ink-1">A 42U cabinet is 2,010 mm tall. How tall is 1U, and how much of the cabinet is usable?</summary>
-              <p className="mt-1 text-sm text-ink-2">1U is 44.45 mm — 42 × 44.45 mm = 1,866.9 mm, which is the 1,867 mm of usable height. The rest is frame, rails and doors.</p>
+              <summary className="cursor-pointer text-sm font-semibold text-ink-1">{tr("A 42U cabinet is 2,010 mm tall. How tall is 1U, and how much of the cabinet is usable?")}</summary>
+              <p className="mt-1 text-sm text-ink-2">{tr("1U is 44.45 mm — 42 × 44.45 mm = 1,866.9 mm, which is the 1,867 mm of usable height. The rest is frame, rails and doors.")}</p>
             </details>
             <details className="rounded-lg border border-black/10 glass-1 p-3">
-              <summary className="cursor-pointer text-sm font-semibold text-ink-1">Feed A carries 2,575 W on a 1,840 W breaker. What happens, and what fixes it?</summary>
-              <p className="mt-1 text-sm text-ink-2">The breaker trips and feed A goes dark. Move load to feed B (split the feeds) and shed load until feed A is under 1,840 W — only then does a reset hold.</p>
+              <summary className="cursor-pointer text-sm font-semibold text-ink-1">{tr("Feed A carries 2,575 W on a 1,840 W breaker. What happens, and what fixes it?")}</summary>
+              <p className="mt-1 text-sm text-ink-2">{tr("The breaker trips and feed A goes dark. Move load to feed B (split the feeds) and shed load until feed A is under 1,840 W — only then does a reset hold.")}</p>
             </details>
             <details className="rounded-lg border border-black/10 glass-1 p-3">
-              <summary className="cursor-pointer text-sm font-semibold text-ink-1">Why does the temperature fall when you shed load?</summary>
-              <p className="mt-1 text-sm text-ink-2">Every watt drawn becomes heat the cabinet must move. Less load means a lower equilibrium temperature — here from 38.5 °C at 2,575 W toward 32.4 °C at 1,575 W.</p>
+              <summary className="cursor-pointer text-sm font-semibold text-ink-1">{tr("Why does the temperature fall when you shed load?")}</summary>
+              <p className="mt-1 text-sm text-ink-2">{tr("Every watt drawn becomes heat the cabinet must move. Less load means a lower equilibrium temperature — here from 38.5 °C at 2,575 W toward 32.4 °C at 1,575 W.")}</p>
             </details>
             <details className="rounded-lg border border-black/10 glass-1 p-3">
-              <summary className="cursor-pointer text-sm font-semibold text-ink-1">A PDU comes as a 1U strip or a 0U vertical. Which mounting leaves all 42U free for gear?</summary>
-              <p className="mt-1 text-sm text-ink-2">The 0U vertical PDU — it mounts in the side channel of the cabinet and uses no rack units at all. The 1U strip costs one unit of gear space.</p>
+              <summary className="cursor-pointer text-sm font-semibold text-ink-1">{tr("A PDU comes as a 1U strip or a 0U vertical. Which mounting leaves all 42U free for gear?")}</summary>
+              <p className="mt-1 text-sm text-ink-2">{tr("The 0U vertical PDU — it mounts in the side channel of the cabinet and uses no rack units at all. The 1U strip costs one unit of gear space.")}</p>
             </details>
           </div>
         </section>

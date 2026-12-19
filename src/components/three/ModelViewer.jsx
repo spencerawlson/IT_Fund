@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import WebglFallback from './WebglFallback';
+import { useVizT } from '../viz/vizI18n';
 
 export default function ModelViewer({
   buildScene,
@@ -46,6 +47,7 @@ export default function ModelViewer({
 }) {
   const mountRef = useRef(null);
   const buildRef = useRef(buildScene);
+  const tr = useVizT();
   const [info, setInfo] = useState(null);
   const [rendererFailed, setRendererFailed] = useState(false);
 
@@ -282,13 +284,13 @@ export default function ModelViewer({
             top: Math.min(info.y + 14, info.ch - 70),
           }}
         >
-          <p className="font-bold text-blue-700">{info.label}</p>
-          <p className="mt-0.5 leading-relaxed text-ink-2">{info.desc}</p>
+          <p className="font-bold text-blue-700">{tr(info.label)}</p>
+          <p className="mt-0.5 leading-relaxed text-ink-2">{tr(info.desc)}</p>
         </div>
       )}
       {interactive && !rendererFailed && (
         <div className="pointer-events-none absolute bottom-3 left-3 rounded-md border border-black/10 bg-white/80 px-2 py-1 text-[10px] text-ink-2">
-          Drag to rotate · Scroll to zoom · Click parts for info
+          {tr('Drag to rotate · Scroll to zoom · Click parts for info')}
         </div>
       )}
     </div>

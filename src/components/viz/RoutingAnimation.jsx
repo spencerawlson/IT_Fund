@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Play, Pause, RotateCcw, HelpCircle, AlertTriangle } from 'lucide-react';
 import BreakItControls, { BREAK_SCENARIOS } from '@/components/lab/BreakItControls';
+import { useVizT } from './vizI18n';
 
 const STEPS = [
   { label: 'Packet In', badge: 'Flow', note: 'A packet arrives at a router. The router reads the destination IP and consults its routing table.', scenarioNote: { 'packet-loss': 'Packet arrives but gets dropped before lookup completes.', 'router-down': 'No path available; router interface is offline.', 'nat-exhaust': 'Session is accepted, but NAT translation has no free port.', 'vpn-down': 'Encrypted tunnel is down; IPSec SA is unavailable.' } },
@@ -22,6 +23,7 @@ const PATHS = [
 ];
 
 export default function RoutingAnimation() {
+  const tr = useVizT();
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [scenario, setScenario] = useState('none');
@@ -81,28 +83,28 @@ export default function RoutingAnimation() {
                 }`}
                 style={{ left: `${node.x}%`, top: `${node.y}%` }}
               >
-                <p className={`text-[11px] font-bold ${isDown ? 'text-red-700' : isRouter ? 'text-teal-700' : 'text-ink-1'}`}>{node.label}</p>
-                {isRouter && <p className="text-[10px] text-teal-700/80">{isDown ? 'OFFLINE' : saturate ? 'PAT FULL' : tunnelDown ? 'VPN DOWN' : 'NAT + route'}</p>}
+                <p className={`text-[11px] font-bold ${isDown ? 'text-red-700' : isRouter ? 'text-teal-700' : 'text-ink-1'}`}>{tr(node.label)}</p>
+                {isRouter && <p className="text-[10px] text-teal-700/80">{isDown ? tr('OFFLINE') : saturate ? tr('PAT FULL') : tunnelDown ? tr('VPN DOWN') : tr('NAT + route')}</p>}
               </div>
             );
           })}
         </div>
 
         <div className="absolute left-1/2 top-[14px] -translate-x-1/2 text-[11px] text-ink-3">
-          Step {step + 1} / {STEPS.length}
+          {tr('Step {n} / {total}', { n: step + 1, total: STEPS.length })}
         </div>
       </div>
 
       {note && (
         <div className="mt-3 rounded-lg border border-rose-500/20 bg-rose-500/[0.04] px-4 py-2.5 text-xs text-rose-700">
-          <span className="mr-1 inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-[10px]"><AlertTriangle size={10} /> Failure mode</span>
-          <span className="text-ink-2">{note}</span>
+          <span className="mr-1 inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-[10px]"><AlertTriangle size={10} /> {tr('Failure mode')}</span>
+          <span className="text-ink-2">{tr(note)}</span>
         </div>
       )}
 
       <div className="mt-4 rounded-lg border border-black/10 bg-black/[0.06] px-4 py-3 text-sm">
-        <p className="font-semibold text-ink-1">{current.label}</p>
-        <p className="text-ink-3">{current.note}</p>
+        <p className="font-semibold text-ink-1">{tr(current.label)}</p>
+        <p className="text-ink-3">{tr(current.note)}</p>
       </div>
 
       <BreakItControls scenarios={BREAK_SCENARIOS} scenario={scenario} onScenarioChange={(id) => { setScenario(id); setStep(0); setPlaying(true); }} />
@@ -110,21 +112,21 @@ export default function RoutingAnimation() {
       <div className="mt-4 flex items-center gap-3">
         <button onClick={toggle} className="flex items-center gap-2 rounded-lg bg-black/[0.04] px-4 py-2 text-sm font-semibold text-ink-1 transition hover:bg-black/[0.05]">
           {playing && step < STEPS.length - 1 ? <Pause size={15} /> : <Play size={15} />}
-          {playing && step < STEPS.length - 1 ? 'Pause' : 'Play'}
+          {playing && step < STEPS.length - 1 ? tr('Pause') : tr('Play')}
         </button>
         <button onClick={reset} className="flex items-center gap-2 rounded-lg border border-black/10 px-4 py-2 text-sm font-semibold text-ink-2 transition hover:bg-black/[0.03]">
-          <RotateCcw size={15} /> Restart
+          <RotateCcw size={15} /> {tr('Restart')}
         </button>
         <div className="ml-auto flex gap-1.5">
           {STEPS.map((_, i) => (
-            <button key={i} onClick={() => setStep(i)} aria-label={`Go to step ${i + 1}`} className="flex h-8 items-center px-0.5"><span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-teal-400' : 'w-1.5 bg-black/[0.06]'}`} /></button>
+            <button key={i} onClick={() => setStep(i)} aria-label={tr('Go to step {n}', { n: i + 1 })} className="flex h-8 items-center px-0.5"><span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-teal-400' : 'w-1.5 bg-black/[0.06]'}`} /></button>
           ))}
         </div>
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px] text-ink-3">
-        <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1"><HelpCircle size={10}/> Routing table lookup</span>
-        <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1">NAT + VPN protections</span>
+        <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1"><HelpCircle size={10}/> {tr('Routing table lookup')}</span>
+        <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1">{tr('NAT + VPN protections')}</span>
       </div>
     </div>
   );

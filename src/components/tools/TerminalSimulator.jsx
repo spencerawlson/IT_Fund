@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { TerminalSquare, Command } from 'lucide-react';
+import { useVizT } from '../viz/vizI18n';
 
 // Internal paths use '/' for both shells.
 const BASH_FS = {
@@ -72,7 +73,7 @@ function prompt(cwd, mode) {
   return mode === 'ps' ? `PS ${displayCwd(cwd, mode)}> ` : `user@host:${displayCwd(cwd, mode)}$ `;
 }
 
-function runCommand(raw, mode, cwd, fs, histArr) {
+function runCommand(raw, mode, cwd, fs, histArr, tr) {
   const trimmed = raw.trim();
   if (!trimmed) return { lines: [] };
   const tokens = trimmed.split(/\s+/);
@@ -103,10 +104,10 @@ function runCommand(raw, mode, cwd, fs, histArr) {
 
   switch (c) {
     case 'help':
-      out.push(mode === 'ps'
-        ? 'Commands: dir, cd, Get-Location, type, echo, whoami, Get-Process, ipconfig, Get-Date, ping, cls, help, history'
-        : 'Commands: ls, cd, pwd, cat, echo, whoami, ps, ifconfig, ip, ping, uname, date, man, history, clear, help');
-      out.push('Tip: use ↑/↓ to recall commands. This is a simulated shell — files are not persisted.');
+      out.push(tr('Commands: {list}', { list: mode === 'ps'
+        ? 'dir, cd, Get-Location, type, echo, whoami, Get-Process, ipconfig, Get-Date, ping, cls, help, history'
+        : 'ls, cd, pwd, cat, echo, whoami, ps, ifconfig, ip, ping, uname, date, man, history, clear, help' }));
+      out.push(tr('Tip: use ↑/↓ to recall commands. This is a simulated shell — files are not persisted.'));
       break;
     case 'pwd':
       out.push(mode === 'ps' ? displayCwd(cwd, mode) : cwd);
@@ -116,7 +117,7 @@ function runCommand(raw, mode, cwd, fs, histArr) {
       const node = getNode(target, fs);
       if (!node) out.push(`ls: ${args[0] || target}: No such file or directory`);
       else if (node.type === 'file') out.push(args[0] || target);
-      else out.push((node.children || []).join('   ') || '(empty)');
+      else out.push((node.children || []).join('   ') || tr('(empty)'));
       break;
     }
     case 'lsl': {
@@ -157,7 +158,7 @@ function runCommand(raw, mode, cwd, fs, histArr) {
       out.push(new Date().toString());
       break;
     case 'uname':
-      if (mode === 'ps') { out.push('PowerShell does not use uname.'); break; }
+      if (mode === 'ps') { out.push(tr('PowerShell does not use uname.')); break; }
       out.push(args[0] === '-a' ? 'Linux host 5.15.0-91-generic #101-Ubuntu SMP x86_64 GNU/Linux' : 'Linux');
       break;
     case 'ps':
@@ -202,7 +203,7 @@ function runCommand(raw, mode, cwd, fs, histArr) {
     }
     case 'man':
       if (mode === 'ps') { out.push('Get-Help <cmdlet>'); break; }
-      out.push(args[0] ? `${args[0]} — see the concept cards in the OS / Linux modules for details.` : 'What manual page do you want?');
+      out.push(args[0] ? tr('{cmd} — see the concept cards in the OS / Linux modules for details.', { cmd: args[0] }) : 'What manual page do you want?');
       break;
     case 'history':
       histArr.forEach((h, i) => out.push(`  ${i + 1}  ${h}`));
@@ -211,13 +212,14 @@ function runCommand(raw, mode, cwd, fs, histArr) {
       return { lines: [], clear: true };
     default:
       out.push(mode === 'ps'
-        ? `${cmd}: The term '${cmd}' is not recognized. Try 'help'.`
-        : `${cmd}: command not found. Try 'help'.`);
+        ? tr("{cmd}: The term '{cmd}' is not recognized. Try 'help'.", { cmd })
+        : tr("{cmd}: command not found. Try 'help'.", { cmd }));
   }
   return { lines: out };
 }
 
 export default function TerminalSimulator() {
+  const tr = useVizT();
   const [mode, setMode] = useState('bash');
   const [cwd, setCwd] = useState('/home/user');
   const [input, setInput] = useState('');
@@ -245,7 +247,7 @@ export default function TerminalSimulator() {
     e.preventDefault();
     const raw = input;
     const newHistory = raw.trim() ? [...history, raw] : history;
-    const result = runCommand(raw, mode, cwd, fs, history);
+    const result = runCommand(raw, mode, cwd, fs, history, tr);
     let newCwd = cwd;
 
     if (result.clear) {
@@ -300,7 +302,7 @@ export default function TerminalSimulator() {
         onClick={() => inputRef.current?.focus()}
       >
         <p className="mb-2 text-terminal-muted">
-          {mode === 'bash' ? 'Ubuntu 22.04 LTS — type `help` to see commands.' : 'Windows PowerShell — type `help` to see commands.'}
+          {mode === 'bash' ? tr('Ubuntu 22.04 LTS — type `help` to see commands.') : tr('Windows PowerShell — type `help` to see commands.')}
         </p>
         {blocks.map((b, i) => {
           if (b.type === 'cmd') {
@@ -332,7 +334,7 @@ export default function TerminalSimulator() {
         <div ref={endRef} />
       </div>
       <p className="mt-3 text-[11px] text-ink-3">
-        Try: <span className="font-mono text-ink-3">ls</span>, <span className="font-mono text-ink-3">cd projects</span>, <span className="font-mono text-ink-3">cat notes.txt</span>, <span className="font-mono text-ink-3">ping 192.168.1.1</span> — use ↑ to recall history.
+        {tr('Try:')} <span className="font-mono text-ink-3">ls</span>, <span className="font-mono text-ink-3">cd projects</span>, <span className="font-mono text-ink-3">cat notes.txt</span>, <span className="font-mono text-ink-3">ping 192.168.1.1</span> {tr('— use ↑ to recall history.')}
       </p>
     </div>
   );
