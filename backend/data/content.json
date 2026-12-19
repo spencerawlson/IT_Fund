@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-18T13:36:36.268Z",
+  "generatedAt": "2026-12-19T13:44:29.568Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -39134,6 +39134,341 @@
                   "id": "cissp-outline",
                   "title": "ISC2 CISSP exam outline",
                   "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+                },
+                {
+                  "id": "destcert",
+                  "title": "Destination Certification CISSP MindMaps (free videos + PDF)",
+                  "url": "https://destcert.com/cissp-mindmaps/"
+                }
+              ],
+              "puzzles": []
+            },
+            {
+              "id": "cissp-d3b",
+              "title": "Domain 3: Architecture Deep Dive (13%)",
+              "summary": "Crypto lifecycle and HSMs, models in depth, evaluation, ICS/embedded, and physical site design.",
+              "cissp": [
+                3
+              ],
+              "sources": [
+                "cissp-outline",
+                "nist-rmf",
+                "destcert"
+              ],
+              "cards": [
+                {
+                  "id": "4828e07f-163c-4a0b-9e9e-0214dbb27756",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "A payment platform stores its master key in the same database as the encrypted card data, protected only by an application password. What is the BEST fix?",
+                  "a": "HSM/KMS custody, separated from the data",
+                  "x": "Keys and data together defeat encryption; hardware custody and split control are the managerial answer.",
+                  "wrong": [
+                    "Use a longer application password and rotate it monthly",
+                    "Encrypt the database twice with the same key",
+                    "Hide the key table behind a different schema name"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-0"
+                },
+                {
+                  "id": "5493dee1-079c-4a2d-9a00-af05d1faff5b",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "During a key ceremony, one administrator generates, backs up and stores the root key alone to save time. Which principle is violated?",
+                  "a": "Dual control and split knowledge",
+                  "x": "Ceremonies exist so compromise or coercion of one person cannot yield the key.",
+                  "wrong": [
+                    "Least privilege for application service accounts",
+                    "Defence in depth across network layers",
+                    "Fail securely on system error"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-1"
+                },
+                {
+                  "id": "b28af46e-5a72-4c4a-9d97-6c4bcb607003",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "A vendor proposes a proprietary cipher that is faster than AES but has never been publicly analysed. Best decision?",
+                  "a": "Reject it: use publicly vetted, standard algorithms",
+                  "x": "Kerckhoffs: security rests on the key, not secret design; unreviewed crypto is unproven.",
+                  "wrong": [
+                    "Accept it if the vendor signs an NDA",
+                    "Accept it for internal data only",
+                    "Accept it with a longer key length"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-2"
+                },
+                {
+                  "id": "d1c27f80-42f4-4bb9-9cc7-a1f00e6da9b7",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "Harvest-now-decrypt-later is a concern for records that must stay secret 25 years. What should planning include?",
+                  "a": "Crypto-agility and post-quantum migration",
+                  "x": "Data captured today can be decrypted later; long secrecy lifetimes drive early migration.",
+                  "wrong": [
+                    "Longer passwords on archive accounts",
+                    "Deleting archives after one year regardless of law",
+                    "Switching from AES to DES for speed"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-3"
+                },
+                {
+                  "id": "76fe61d8-18e7-425a-a620-e66001abac84",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "An ICS controller cannot be patched and uses an unauthenticated protocol. Which architecture best compensates?",
+                  "a": "Segmented cell, data diode, allow-listing",
+                  "x": "OT compensating controls: segmentation and one-way flows when endpoints cannot be hardened.",
+                  "wrong": [
+                    "Put it on the corporate LAN behind antivirus",
+                    "Give operators shared admin passwords",
+                    "Enable remote access from the internet for vendor support"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-4"
+                },
+                {
+                  "id": "a194b650-b595-4ae5-b652-86bf4c04a284",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "A building design puts the data centre on the ground floor beside a public lobby with glass walls. Main flaw?",
+                  "a": "Sensitive areas belong at the protected core",
+                  "x": "CPTED and layered physical security put crown jewels at the core, not the perimeter.",
+                  "wrong": [
+                    "Too much natural light for servers",
+                    "Lobby staff might hear fan noise",
+                    "Glass is expensive to clean"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-5"
+                },
+                {
+                  "id": "fcd2e459-ab4a-46e5-a2d5-c6c8d8f29f80",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "Common Criteria EAL4 product vs EAL2 product: what does higher EAL actually prove?",
+                  "a": "More evaluation assurance, not stronger functions",
+                  "x": "EAL measures assurance depth of evaluation, not feature strength.",
+                  "wrong": [
+                    "EAL4 encrypts four times as strongly",
+                    "EAL4 is automatically approved for all governments",
+                    "EAL2 products are always insecure"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-6"
+                },
+                {
+                  "id": "2edfdb02-758c-4b3b-a4e3-8a6604df6c60",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "A system fails open when its licence server is unreachable, granting everyone admin. Which design principle is broken?",
+                  "a": "Fail securely to a safe default state",
+                  "x": "Fail-open turns an outage into a privilege escalation.",
+                  "wrong": [
+                    "Economy of mechanism",
+                    "Complete mediation",
+                    "Open design"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-7"
+                },
+                {
+                  "id": "1cfc65a8-7430-43a4-b869-bf4722299434",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "Reference monitor properties are tamper-proof, always invoked, and…",
+                  "a": "Small enough to be verified / analysed",
+                  "x": "The three classic properties; a huge monitor cannot be trusted.",
+                  "wrong": [
+                    "Fast enough for real-time traffic",
+                    "Written in a memory-safe language",
+                    "Backed up nightly to tape"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-8"
+                },
+                {
+                  "id": "57f958ef-d7b6-4838-9461-b7c6bc8f11ff",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "A mobile app stores session tokens in plain text on the device. Best architectural fix?",
+                  "a": "Platform keystore, biometric-bound, short-lived tokens",
+                  "x": "Hardware-backed storage plus short lifetimes limit theft impact.",
+                  "wrong": [
+                    "Obfuscate the token with base64",
+                    "Hide the file in a cache folder",
+                    "Make tokens longer and permanent"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-9"
+                },
+                {
+                  "id": "ee1172ae-e952-47bf-8822-875f05390c3c",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "Bell-LaPadula is chosen for a classified system, but users can still corrupt data at their own level. Why?",
+                  "a": "BLP is confidentiality only, not integrity",
+                  "x": "Models solve one property; real systems combine them.",
+                  "wrong": [
+                    "BLP was configured with too many levels",
+                    "Users need higher clearances",
+                    "The reference monitor is too small"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-10"
+                },
+                {
+                  "id": "9104588f-9624-4e32-a53a-d96a255cc91f",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "A cloud workload needs keys the provider cannot access. Which option fits best?",
+                  "a": "Hold-your-own-key in a customer HSM",
+                  "x": "HYOK keeps custody outside the provider; BYOK alone may still let provider use keys.",
+                  "wrong": [
+                    "Provider-managed keys with a strong password",
+                    "Encrypting keys with other provider keys",
+                    "Storing keys in object storage"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-11"
+                },
+                {
+                  "id": "5afa4b2e-37a6-4a41-a2fa-d9fb0e82c6cf",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "Side-channel leakage is found in a smart-card implementation. Best response?",
+                  "a": "Constant-time masked implementation, re-evaluated",
+                  "x": "Side channels attack implementation, not mathematics.",
+                  "wrong": [
+                    "Increase key length only",
+                    "Change the card PIN policy",
+                    "Add a firewall in front of the card reader"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-12"
+                },
+                {
+                  "id": "3859f639-6507-4700-aa50-22bbe9e75572",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "A data centre uses water sprinklers directly over racks with no pre-action stage. Risk?",
+                  "a": "Accidental discharge risk; use pre-action/clean agent",
+                  "x": "Life safety first, but design should not make suppression the outage.",
+                  "wrong": [
+                    "Water improves cooling efficiency",
+                    "Sprinklers attract attackers",
+                    "Humidity helps hard drives"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-13"
+                },
+                {
+                  "id": "9d31bc4c-3479-41e2-ac5f-466cf6893fd5",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "Zero trust architecture: a user authenticated this morning from the office. Afternoon request to a sensitive app should…",
+                  "a": "Re-evaluate per request with device and context",
+                  "x": "Zero trust: never trust by location or earlier authentication alone.",
+                  "wrong": [
+                    "Be allowed all day on the morning login",
+                    "Require only a longer password",
+                    "Be allowed because office network is trusted"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-14"
+                },
+                {
+                  "id": "8ea578b0-e814-485c-8772-4899dd326ebc",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "An embedded medical device has hard-coded credentials and a 10-year life. Managerial priority?",
+                  "a": "Segment, monitor, and fix procurement requirements",
+                  "x": "You cannot patch your way out; isolate now, fix buying rules next.",
+                  "wrong": [
+                    "Publish the credentials so staff can manage it",
+                    "Connect it directly to the internet for updates",
+                    "Ignore it because it is not a computer"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-15"
+                },
+                {
+                  "id": "607dd586-d16b-46ff-b89f-d6a09a240a4b",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "TPM measured boot reports a changed firmware hash after an update. Correct handling?",
+                  "a": "Verify, reseal, or investigate",
+                  "x": "Attestation detects change; authorised change is re-baselined, unexplained is incident.",
+                  "wrong": [
+                    "Disable the TPM permanently",
+                    "Ignore all hash changes",
+                    "Reinstall the OS every boot"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-16"
+                },
+                {
+                  "id": "5021169f-8aca-41f5-bbe7-e02fcca80300",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "A design review finds one component can bypass the access check for performance. Verdict?",
+                  "a": "Reject it — complete mediation, no bypass paths",
+                  "x": "Performance exceptions become the attack path.",
+                  "wrong": [
+                    "Accept if the bypass is documented",
+                    "Accept for internal users only",
+                    "Accept if logging is enabled"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-17"
+                },
+                {
+                  "id": "1ffa3fb5-cb85-4563-9c1a-7412613ae70a",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "Key rotation is overdue and a departing admin may have seen the key. First action?",
+                  "a": "Treat as compromise: rotate and re-wrap now",
+                  "x": "Suspected exposure ends the key's life regardless of schedule.",
+                  "wrong": [
+                    "Wait for the annual rotation date",
+                    "Change the admin's password only",
+                    "Add monitoring and keep the key"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-18"
+                },
+                {
+                  "id": "51979844-2d3b-4a74-b3a8-2ae1b8d1d0f3",
+                  "deckId": "cissp-d3b",
+                  "trackId": "cissp",
+                  "q": "Site selection for a backup facility next door to the primary site mainly fails which goal?",
+                  "a": "Shared disaster footprint defeats survivability",
+                  "x": "Distance must separate flood, fire, power and regional events.",
+                  "wrong": [
+                    "Lower latency for replication",
+                    "Cheaper staffing",
+                    "Shared parking"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d3b-19"
+                }
+              ],
+              "trackId": "cissp",
+              "tierId": "intermediate",
+              "resources": [
+                {
+                  "id": "cissp-outline",
+                  "title": "ISC2 CISSP exam outline",
+                  "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+                },
+                {
+                  "id": "nist-rmf",
+                  "title": "NIST Risk Management Framework (SP 800-37)",
+                  "url": "https://csrc.nist.gov/projects/risk-management"
                 },
                 {
                   "id": "destcert",
@@ -82176,6 +82511,201 @@
               {
                 "term": "CPTED",
                 "def": "Environmental design deters crime"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "cissp-d3b": {
+      "overview": [
+        "Objectives covered (ISC2 outline, effective 15 April 2024): 3.1 secure design principles and models; 3.2 cryptography and key management; 3.3 physical and site security design; 3.4 secure architecture for systems and cloud. This deep dive assumes Domain 3 core and goes where one lesson cannot: key custody, model limits, evaluation assurance, systems that cannot be patched, and buildings as a control.",
+        "How to use this lesson: read for decisions, not definitions. Every section ends in a choice a security manager must defend — where keys live, which model property is missing, what an evaluation rating does not prove, and how to protect a system you cannot change."
+      ],
+      "learn": [
+        {
+          "heading": "Objectives 3.2 — Key custody is the control",
+          "body": [
+            "Encryption with the key beside the data is decoration. The architecture question is custody: who can use the key, under what quorum, with what audit, and what happens when that person leaves. Hardware security modules and managed key services exist so key material never appears in application memory or a database row; dual control and split knowledge exist so no single person — coerced, careless or malicious — can reconstruct a root key alone.",
+            "Plan the whole lifecycle before the first key is generated: generation with a vetted random source, distribution, storage separated from data, rotation on schedule and immediately on suspected exposure, backup under the same quorum, and destruction that is witnessed and recorded. Crypto-agility belongs in the same plan: algorithms age, and data that must stay secret for decades faces harvest-now-decrypt-later collection today, which is why post-quantum migration starts with inventorying where public-key crypto protects long-lived data."
+          ]
+        },
+        {
+          "heading": "Objectives 3.1 — Models solve one property at a time",
+          "body": [
+            "Bell-LaPadula protects confidentiality and says nothing about integrity; Biba protects integrity and says nothing about confidentiality; Clark-Wilson adds well-formed transactions and separation of duties for commercial integrity; Brewer-Nash makes access depend on history to prevent conflicts of interest. Exam traps pair a correct model with the wrong property — name the property first, then the model.",
+            "Underneath every model sits the reference monitor: tamper-proof, always invoked, small enough to verify. Complete mediation means no performance bypass, no admin back door, no cached decision that outlives its context. Zero trust is the same idea at network scale: authenticate and authorise per request with device and context, never by location or by a login from this morning."
+          ]
+        },
+        {
+          "heading": "Objectives 3.4 — Evaluation, embedded and cloud architecture",
+          "body": [
+            "Common Criteria Evaluation Assurance Levels measure how rigorously a product was evaluated, not how strong its functions are. A higher EAL is more assurance about the claims made; it does not turn a weak design into a strong one, and it does not substitute for your own architecture review.",
+            "Embedded and industrial systems break the patch-everything assumption: hard-coded credentials, unauthenticated protocols and ten-year service lives are normal. The managerial answer is compensating architecture — segmented cells, one-way data flows, jump hosts, allow-listing and monitoring — plus procurement requirements so the replacement generation arrives manageable. In cloud, the same custody question returns: provider-managed keys, bring-your-own-key and hold-your-own-key differ in who can actually use the key, and only the last keeps the provider unable to decrypt."
+          ]
+        },
+        {
+          "heading": "Objectives 3.3 — The building is a layered control",
+          "body": [
+            "Physical design is defence in depth with walls: public space at the perimeter, sensitive functions at the core, each layer requiring a stronger credential and leaving a record. Site selection is part of it — a backup facility sharing the primary site flood plain, power feed or fire zone is not an alternate site, however good its racks are.",
+            "Life safety outranks equipment in every suppression decision, and design still matters: pre-action systems and clean agents protect people without making an accidental discharge the disaster. Crime Prevention Through Environmental Design — lighting, sightlines, landscaping, territorial definition — deters before a lock is tested."
+          ]
+        },
+        {
+          "heading": "Exam essentials — high-yield recap",
+          "body": [
+            "Keys: custody separated from data, HSM/KMS, dual control, rotate on suspicion, plan post-quantum migration by secrecy lifetime. Models: BLP confidentiality, Biba integrity, Clark-Wilson transactions and separation of duties, Brewer-Nash conflicts. Reference monitor: tamper-proof, always invoked, verifiable; complete mediation, no bypass. Evaluation: EAL is assurance rigour, not strength. Unpatchable systems: segment, one-way flows, monitor, fix procurement. Physical: layers outside-in, alternate site outside the disaster footprint, life safety first.",
+            "Written-lab scenario: a hospital runs imaging devices with hard-coded passwords on the same network as billing, keys for the archive sit in the archive database, and the backup room is across the corridor. Decide, in order, what you isolate today, what custody you move this quarter, and what you write into the next procurement — then defend each choice by objective number."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "title": "Custody decision",
+          "code": "Option              Who can decrypt alone?   Provider access?\n------------------  -----------------------  ----------------\nKey in database     Anyone with DB + app     Yes\nProvider KMS        Provider systems         Yes, by design\nBYOK in cloud HSM   Cloud service on request Limited\nHYOK external HSM   Customer quorum only     No",
+          "explanation": "Choose by who must be unable to decrypt, not by convenience."
+        }
+      ],
+      "cheatSheet": [
+        [
+          "Objectives",
+          "3.1 models/design, 3.2 crypto/keys, 3.3 physical, 3.4 systems/cloud"
+        ],
+        [
+          "Key custody",
+          "HSM/KMS, separated from data, dual control"
+        ],
+        [
+          "Suspected key exposure",
+          "Rotate/revoke now, do not wait for schedule"
+        ],
+        [
+          "Harvest-now-decrypt-later",
+          "Inventory long-lived data, plan post-quantum migration"
+        ],
+        [
+          "BLP / Biba",
+          "Confidentiality / integrity — one property each"
+        ],
+        [
+          "Reference monitor",
+          "Tamper-proof, always invoked, verifiable"
+        ],
+        [
+          "EAL",
+          "Evaluation assurance rigour, not strength"
+        ],
+        [
+          "ICS/embedded",
+          "Segment, one-way flow, monitor, fix procurement"
+        ],
+        [
+          "HYOK",
+          "Customer quorum only; provider cannot decrypt"
+        ],
+        [
+          "Alternate site",
+          "Outside the primary disaster footprint"
+        ]
+      ],
+      "further_reading": [
+        {
+          "title": "NIST SP 800-57, Key Management",
+          "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+        },
+        {
+          "title": "FIPS 140-3, Cryptographic Module Validation",
+          "url": "https://csrc.nist.gov/pubs/fips/140-3/final"
+        },
+        {
+          "title": "NIST SP 800-82, OT Security",
+          "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Overview",
+          "caption": "Objectives covered (ISC2 outline, effective 15 April 2024): 3.1 secure design principles and models; 3.2 cryptography and key management; 3.3 physical and site security design; 3.4 secure architecture for systems and cloud. This deep dive assumes Domain 3 core and goes where one lesson cannot: key custody, model limits, evaluation assurance, systems that cannot be patched, and buildings as a control.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "Objectives 3.2 — Key custody is the control",
+          "caption": "Encryption with the key beside the data is decoration. The architecture question is custody: who can use the key, under what quorum, with what audit, and what happens when that person leaves. Hardware security modules and managed key services exist so key material never appears in application memory or a database row; dual control and split knowledge exist so no single person — coerced, careless or malicious — can reconstruct a root key alone.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Objectives",
+              "Key custody",
+              "Suspected key exposure"
+            ],
+            "items": [
+              {
+                "term": "Objectives",
+                "def": "3.1 models/design, 3.2 crypto/keys, 3.3 physical, 3.4 systems/cloud"
+              },
+              {
+                "term": "Key custody",
+                "def": "HSM/KMS, separated from data, dual control"
+              },
+              {
+                "term": "Suspected key exposure",
+                "def": "Rotate/revoke now, do not wait for schedule"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Objectives 3.1 — Models solve one property at a time",
+          "caption": "Bell-LaPadula protects confidentiality and says nothing about integrity; Biba protects integrity and says nothing about confidentiality; Clark-Wilson adds well-formed transactions and separation of duties for commercial integrity; Brewer-Nash makes access depend on history to prevent conflicts of interest. Exam traps pair a correct model with the wrong property — name the property first, then the model.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "BLP / Biba",
+              "Reference monitor"
+            ],
+            "items": [
+              {
+                "term": "BLP / Biba",
+                "def": "Confidentiality / integrity — one property each"
+              },
+              {
+                "term": "Reference monitor",
+                "def": "Tamper-proof, always invoked, verifiable"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Objectives 3.4 — Evaluation, embedded and cloud architecture",
+          "caption": "Common Criteria Evaluation Assurance Levels measure how rigorously a product was evaluated, not how strong its functions are. A higher EAL is more assurance about the claims made; it does not turn a weak design into a strong one, and it does not substitute for your own architecture review.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "EAL"
+            ],
+            "items": [
+              {
+                "term": "EAL",
+                "def": "Evaluation assurance rigour, not strength"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Objectives 3.3 — The building is a layered control",
+          "caption": "Physical design is defence in depth with walls: public space at the perimeter, sensitive functions at the core, each layer requiring a stronger credential and leaving a record. Site selection is part of it — a backup facility sharing the primary site flood plain, power feed or fire zone is not an alternate site, however good its racks are.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Alternate site"
+            ],
+            "items": [
+              {
+                "term": "Alternate site",
+                "def": "Outside the primary disaster footprint"
               }
             ]
           }
@@ -134430,6 +134960,10 @@
   },
   "deckI18n": {
     "fr": {
+      "cissp-d3b": {
+        "title": "Domaine 3 : Architecture en profondeur (13 %)",
+        "summary": "Cycle de vie cryptographique et HSM, modèles en profondeur, évaluation, systèmes industriels et conception physique."
+      },
       "py-flow": {
         "title": "Contrôle de flux et fonctions",
         "summary": "if/elif/else, boucles et définition de fonctions."
@@ -135320,6 +135854,10 @@
       }
     },
     "es": {
+      "cissp-d3b": {
+        "title": "Dominio 3: Arquitectura en profundidad (13 %)",
+        "summary": "Ciclo de vida criptográfico y HSM, modelos en profundidad, evaluación, sistemas industriales y diseño físico."
+      },
       "py-flow": {
         "title": "Control de flujo y funciones",
         "summary": "if/elif/else, bucles y definición de funciones."
@@ -139252,6 +139790,246 @@
         ],
         "correctIndex": 1,
         "takeaway": "Metrics that exclude the bad cases manufacture assurance: fix the definition, sample independently, restate the trend, and tell governance."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "2.6",
+          "upcoming2027": "2.6"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "cd131039-6477-4c70-9c48-2765ff69bc25",
+        "domain": 2,
+        "objectiveId": "2.6",
+        "difficulty": "advanced",
+        "stem": "Fictional clinic group Marlow Health retires leased SSDs that held patient records. The leasing firm offers a certificate saying drives were wiped with a single overwrite, and wants them returned this week. What is the BEST action?",
+        "options": [
+          {
+            "text": "Degauss the SSDs before return so no magnetic data remains.",
+            "rationale": "Wrong: SSDs are not magnetic; degaussing does nothing."
+          },
+          {
+            "text": "Keep the drives in a locked drawer indefinitely instead of returning them.",
+            "rationale": "Wrong: indefinite retention creates its own breach and legal risk and breaches the lease."
+          },
+          {
+            "text": "Accept the certificate; a single overwrite is the standard for all media.",
+            "rationale": "Wrong: SSD wear-levelling means overwrites may not reach every cell; method must match media and classification."
+          },
+          {
+            "text": "Use cryptographic erase or vendor sanitize verified per drive, or destroy drives that cannot be verified, with certificates tied to serial numbers.",
+            "rationale": "Correct: NIST-style sanitisation is media-specific; verification and serial-level records prove each drive."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "Sanitisation follows media type and classification: purge verifiably or destroy, with serial-level proof."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "2.2",
+          "upcoming2027": "2.2"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "0e47fcf4-f069-4aa7-a642-6ba9aaebccd8",
+        "domain": 2,
+        "objectiveId": "2.2",
+        "difficulty": "intermediate",
+        "stem": "At fictional publisher Fenwick Media, every department keeps its own customer list and nobody can say who owns the combined customer record. Marketing wants to sell access to a partner. What should happen FIRST?",
+        "options": [
+          {
+            "text": "Assign a data owner accountable for the customer record, classify it, and require owner approval for any external sharing.",
+            "rationale": "Correct: ownership and classification precede sharing decisions."
+          },
+          {
+            "text": "Encrypt all departmental lists and proceed with the sale.",
+            "rationale": "Wrong: encryption does not answer who may authorise disclosure."
+          },
+          {
+            "text": "Delete duplicate lists so only one copy remains, then sell access.",
+            "rationale": "Wrong: deduplication without ownership still leaves authority undefined."
+          },
+          {
+            "text": "Let Marketing decide, since it uses the data most.",
+            "rationale": "Wrong: use does not confer ownership or authority to disclose."
+          }
+        ],
+        "correctIndex": 0,
+        "takeaway": "No owner, no sharing decision: assign accountability and classify before external disclosure."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "5.3",
+          "upcoming2027": "5.3"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "5a80cacd-068b-472c-9685-d40f07218ab3",
+        "domain": 5,
+        "objectiveId": "5.3",
+        "difficulty": "advanced",
+        "stem": "Fictional bank Corvid Financial finds one analyst can create a payee, approve payments to it, and reconcile the account. Staffing is thin and the manager proposes extra logging. What is the BEST response?",
+        "options": [
+          {
+            "text": "Rotate the analyst monthly so nobody holds all duties for long.",
+            "rationale": "Wrong: rotation still leaves windows where one person can commit and conceal fraud."
+          },
+          {
+            "text": "Accept logging as a compensating control and review monthly.",
+            "rationale": "Wrong: logging detects after money moves; the toxic combination must be broken."
+          },
+          {
+            "text": "Split creation, approval and reconciliation across different people or system-enforced roles, using temporary cover for absences rather than combining duties.",
+            "rationale": "Correct: separation of duties is preventive; thin staffing is solved with cover design, not combined authority."
+          },
+          {
+            "text": "Require longer passwords for the analyst account.",
+            "rationale": "Wrong: authentication strength does not cure excessive authorisation."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "Toxic combinations are removed, not logged: split creation, approval and reconciliation."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "5.5",
+          "upcoming2027": "5.5"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "f7a5ff5c-fa4d-436e-98ec-f94a29190472",
+        "domain": 5,
+        "objectiveId": "5.5",
+        "difficulty": "intermediate",
+        "stem": "An access review at fictional insurer Pellinore Mutual shows 300 entitlements approved by managers in under ten minutes, including dormant admin rights. What is the BEST next step?",
+        "options": [
+          {
+            "text": "Send managers a reminder email about careful reviewing next year.",
+            "rationale": "Wrong: awareness without redesign repeats the failure."
+          },
+          {
+            "text": "Remove all 300 entitlements immediately without notice.",
+            "rationale": "Wrong: indiscriminate removal breaks operations and teaches managers to approve everything next time."
+          },
+          {
+            "text": "Accept the review; managers are accountable for their approvals.",
+            "rationale": "Wrong: rubber-stamping is evidence the review control is not operating."
+          },
+          {
+            "text": "Re-run the review with usage data, risk-ranked entitlements and evidence of decision, removing dormant privilege by default.",
+            "rationale": "Correct: reviews need data and consequences; dormant privilege should expire unless justified."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "A review nobody reads is not a control: usage data, risk ranking, dormant privilege expires."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "6.1",
+          "upcoming2027": "6.1"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "5ff928db-212b-48c5-9fa8-9d4592760628",
+        "domain": 6,
+        "objectiveId": "6.1",
+        "difficulty": "advanced",
+        "stem": "Fictional retailer Sable & Fern must choose assessment for a new payment service launching in six weeks. The vendor offers its own penetration test report from a different product. What is the BEST approach?",
+        "options": [
+          {
+            "text": "Accept the vendor report; penetration testing is penetration testing.",
+            "rationale": "Wrong: scope matters; a different product proves nothing about this service."
+          },
+          {
+            "text": "Require assessment scoped to this service and its data flows — threat model, configuration review and targeted testing — with findings tracked to remediation before launch.",
+            "rationale": "Correct: assessment follows the asset and its risks, with remediation ownership."
+          },
+          {
+            "text": "Delay launch a year for a full red-team exercise.",
+            "rationale": "Wrong: disproportionate delay ignores risk-based scoping."
+          },
+          {
+            "text": "Run an automated vulnerability scan the night before launch only.",
+            "rationale": "Wrong: a late scan finds surface issues with no time to fix design flaws."
+          }
+        ],
+        "correctIndex": 1,
+        "takeaway": "Assessment scope follows the service being launched, not whatever report is available."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "6.3",
+          "upcoming2027": "6.3"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "f9dd6a41-d4b1-46f0-9e25-fdb84fe365d7",
+        "domain": 6,
+        "objectiveId": "6.3",
+        "difficulty": "intermediate",
+        "stem": "Logs at fictional logistics firm Cedarline Freight are kept on each server and overwritten every seven days. An incident is discovered on day ten. What is the BEST improvement?",
+        "options": [
+          {
+            "text": "Centralise logs to a protected, time-synchronised store with retention matched to detection and legal needs.",
+            "rationale": "Correct: central, integrity-protected, synchronised logs make evidence usable."
+          },
+          {
+            "text": "Ask administrators to copy logs manually each Friday.",
+            "rationale": "Wrong: manual collection is incomplete and breaks chain of custody."
+          },
+          {
+            "text": "Disable verbose logging to reduce overwrite speed.",
+            "rationale": "Wrong: less evidence is not a retention strategy."
+          },
+          {
+            "text": "Increase server disk space so logs last longer locally.",
+            "rationale": "Wrong: local logs remain tamperable and unsearchable across systems."
+          }
+        ],
+        "correctIndex": 0,
+        "takeaway": "Evidence must survive the incident: centralised, protected, synchronised, retained by need."
       }
     ],
     "scenarioBacklog": [

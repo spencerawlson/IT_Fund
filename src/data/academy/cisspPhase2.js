@@ -14,8 +14,7 @@
 //   2. The CISSP relevance tier (core vs supplementary) used by the exam
 //      sampler. Tiering changes WHICH cards fill a domain quota, never the
 //      quota itself — domain weights are unchanged.
-//   3. Twelve reviewed judgment questions (4 each: Domains 2, 5, 6; the
-//      first six from PR #294 plus queue-1 batch). Original,
+//   3. Eighteen reviewed judgment questions (6 each: Domains 2, 5, 6). Original,
 //      fictional scenarios. English-first: FR/ES are identified as pending
 //      follow-up, never labelled as translated.
 //   4. The remaining 12 scenario ideas as backlog only (titles/domains,
@@ -175,7 +174,7 @@ const judgment = (q) => ({
   ...q,
 });
 
-// Twelve reviewed judgment questions. correctIndex is deliberately varied
+// Eighteen reviewed judgment questions. correctIndex is deliberately varied
 // (first six 2, 0, 1, 3, 1, 2; queue-1 batch 1, 3, 0, 2, 3, 1) and the
 // server preserves authored option order for these, so the variety
 // survives into the exam. Never reuse or edit a UUID.
@@ -506,6 +505,97 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     ],
     correctIndex: 1,
     takeaway: 'Metrics that exclude the bad cases manufacture assurance: fix the definition, sample independently, restate the trend, and tell governance.',
+  }),
+  // Game-plan slice 1 batch: 2 more each D2/D5/D6 (18 total, 6 per domain).
+  judgment({
+    id: 'cd131039-6477-4c70-9c48-2765ff69bc25',
+    domain: 2,
+    objectiveId: '2.6',
+    difficulty: 'advanced',
+    stem: 'Fictional clinic group Marlow Health retires leased SSDs that held patient records. The leasing firm offers a certificate saying drives were wiped with a single overwrite, and wants them returned this week. What is the BEST action?',
+    options: [
+      { text: 'Degauss the SSDs before return so no magnetic data remains.', rationale: 'Wrong: SSDs are not magnetic; degaussing does nothing.' },
+      { text: 'Keep the drives in a locked drawer indefinitely instead of returning them.', rationale: 'Wrong: indefinite retention creates its own breach and legal risk and breaches the lease.' },
+      { text: 'Accept the certificate; a single overwrite is the standard for all media.', rationale: 'Wrong: SSD wear-levelling means overwrites may not reach every cell; method must match media and classification.' },
+      { text: 'Use cryptographic erase or vendor sanitize verified per drive, or destroy drives that cannot be verified, with certificates tied to serial numbers.', rationale: 'Correct: NIST-style sanitisation is media-specific; verification and serial-level records prove each drive.' },
+    ],
+    correctIndex: 3,
+    takeaway: 'Sanitisation follows media type and classification: purge verifiably or destroy, with serial-level proof.',
+  }),
+  judgment({
+    id: '0e47fcf4-f069-4aa7-a642-6ba9aaebccd8',
+    domain: 2,
+    objectiveId: '2.2',
+    difficulty: 'intermediate',
+    stem: 'At fictional publisher Fenwick Media, every department keeps its own customer list and nobody can say who owns the combined customer record. Marketing wants to sell access to a partner. What should happen FIRST?',
+    options: [
+      { text: 'Assign a data owner accountable for the customer record, classify it, and require owner approval for any external sharing.', rationale: 'Correct: ownership and classification precede sharing decisions.' },
+      { text: 'Encrypt all departmental lists and proceed with the sale.', rationale: 'Wrong: encryption does not answer who may authorise disclosure.' },
+      { text: 'Delete duplicate lists so only one copy remains, then sell access.', rationale: 'Wrong: deduplication without ownership still leaves authority undefined.' },
+      { text: 'Let Marketing decide, since it uses the data most.', rationale: 'Wrong: use does not confer ownership or authority to disclose.' },
+    ],
+    correctIndex: 0,
+    takeaway: 'No owner, no sharing decision: assign accountability and classify before external disclosure.',
+  }),
+  judgment({
+    id: '5a80cacd-068b-472c-9685-d40f07218ab3',
+    domain: 5,
+    objectiveId: '5.3',
+    difficulty: 'advanced',
+    stem: 'Fictional bank Corvid Financial finds one analyst can create a payee, approve payments to it, and reconcile the account. Staffing is thin and the manager proposes extra logging. What is the BEST response?',
+    options: [
+      { text: 'Rotate the analyst monthly so nobody holds all duties for long.', rationale: 'Wrong: rotation still leaves windows where one person can commit and conceal fraud.' },
+      { text: 'Accept logging as a compensating control and review monthly.', rationale: 'Wrong: logging detects after money moves; the toxic combination must be broken.' },
+      { text: 'Split creation, approval and reconciliation across different people or system-enforced roles, using temporary cover for absences rather than combining duties.', rationale: 'Correct: separation of duties is preventive; thin staffing is solved with cover design, not combined authority.' },
+      { text: 'Require longer passwords for the analyst account.', rationale: 'Wrong: authentication strength does not cure excessive authorisation.' },
+    ],
+    correctIndex: 2,
+    takeaway: 'Toxic combinations are removed, not logged: split creation, approval and reconciliation.',
+  }),
+  judgment({
+    id: 'f7a5ff5c-fa4d-436e-98ec-f94a29190472',
+    domain: 5,
+    objectiveId: '5.5',
+    difficulty: 'intermediate',
+    stem: 'An access review at fictional insurer Pellinore Mutual shows 300 entitlements approved by managers in under ten minutes, including dormant admin rights. What is the BEST next step?',
+    options: [
+      { text: 'Send managers a reminder email about careful reviewing next year.', rationale: 'Wrong: awareness without redesign repeats the failure.' },
+      { text: 'Remove all 300 entitlements immediately without notice.', rationale: 'Wrong: indiscriminate removal breaks operations and teaches managers to approve everything next time.' },
+      { text: 'Accept the review; managers are accountable for their approvals.', rationale: 'Wrong: rubber-stamping is evidence the review control is not operating.' },
+      { text: 'Re-run the review with usage data, risk-ranked entitlements and evidence of decision, removing dormant privilege by default.', rationale: 'Correct: reviews need data and consequences; dormant privilege should expire unless justified.' },
+    ],
+    correctIndex: 3,
+    takeaway: 'A review nobody reads is not a control: usage data, risk ranking, dormant privilege expires.',
+  }),
+  judgment({
+    id: '5ff928db-212b-48c5-9fa8-9d4592760628',
+    domain: 6,
+    objectiveId: '6.1',
+    difficulty: 'advanced',
+    stem: 'Fictional retailer Sable & Fern must choose assessment for a new payment service launching in six weeks. The vendor offers its own penetration test report from a different product. What is the BEST approach?',
+    options: [
+      { text: 'Accept the vendor report; penetration testing is penetration testing.', rationale: 'Wrong: scope matters; a different product proves nothing about this service.' },
+      { text: 'Require assessment scoped to this service and its data flows — threat model, configuration review and targeted testing — with findings tracked to remediation before launch.', rationale: 'Correct: assessment follows the asset and its risks, with remediation ownership.' },
+      { text: 'Delay launch a year for a full red-team exercise.', rationale: 'Wrong: disproportionate delay ignores risk-based scoping.' },
+      { text: 'Run an automated vulnerability scan the night before launch only.', rationale: 'Wrong: a late scan finds surface issues with no time to fix design flaws.' },
+    ],
+    correctIndex: 1,
+    takeaway: 'Assessment scope follows the service being launched, not whatever report is available.',
+  }),
+  judgment({
+    id: 'f9dd6a41-d4b1-46f0-9e25-fdb84fe365d7',
+    domain: 6,
+    objectiveId: '6.3',
+    difficulty: 'intermediate',
+    stem: 'Logs at fictional logistics firm Cedarline Freight are kept on each server and overwritten every seven days. An incident is discovered on day ten. What is the BEST improvement?',
+    options: [
+      { text: 'Centralise logs to a protected, time-synchronised store with retention matched to detection and legal needs.', rationale: 'Correct: central, integrity-protected, synchronised logs make evidence usable.' },
+      { text: 'Ask administrators to copy logs manually each Friday.', rationale: 'Wrong: manual collection is incomplete and breaks chain of custody.' },
+      { text: 'Disable verbose logging to reduce overwrite speed.', rationale: 'Wrong: less evidence is not a retention strategy.' },
+      { text: 'Increase server disk space so logs last longer locally.', rationale: 'Wrong: local logs remain tamperable and unsearchable across systems.' },
+    ],
+    correctIndex: 0,
+    takeaway: 'Evidence must survive the incident: centralised, protected, synchronised, retained by need.',
   }),
 ];
 

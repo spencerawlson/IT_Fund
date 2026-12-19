@@ -543,9 +543,9 @@ export function validateCisspPhase2(
     }
   }
   for (const domain of [2, 5, 6]) {
-    if (perDomain[domain] !== 4) fail(`expected 4 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
+    if (perDomain[domain] !== 6) fail(`expected 6 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
   }
-  if (questions.length !== 12) fail(`expected 12 judgment questions, got ${questions.length}`);
+  if (questions.length !== 18) fail(`expected 18 judgment questions, got ${questions.length}`);
   if (!Array.isArray(backlog) || backlog.length !== 12 || backlog.some((b) => b.status !== 'backlog')) {
     fail('scenario backlog must hold exactly 12 backlog-only entries');
   }

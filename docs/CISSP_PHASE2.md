@@ -110,3 +110,7 @@ pentest scope argument, Metrics that hide the breach.
   (unit tests cover rendering/gating; no live check was done in PR #294).
 - Next scenario batch from the 12 above (Domains 1/3/4/7/8 have no
   judgment questions yet).
+
+## Game-plan slice 1 (Dec 19, 2026)
+- Domain 3 Deep Dive (`cissp-d3b`): objectives-first lesson (3.1–3.4) + 20 original cards. English-first; FR/ES title/summary only, body/cards pending translation.
+- Six more judgment questions (2 each D2/D5/D6): 18 total, 6 per domain. Original fictional scenarios, FR/ES pending.

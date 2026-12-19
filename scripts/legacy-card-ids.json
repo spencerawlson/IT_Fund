@@ -19375,6 +19375,126 @@
       "id": "db4fb9d6-59fd-4f75-97e4-10b1bd3c2a8e",
       "deckId": "it-files-cli",
       "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-0",
+      "id": "4828e07f-163c-4a0b-9e9e-0214dbb27756",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-1",
+      "id": "5493dee1-079c-4a2d-9a00-af05d1faff5b",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-2",
+      "id": "b28af46e-5a72-4c4a-9d97-6c4bcb607003",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-3",
+      "id": "d1c27f80-42f4-4bb9-9cc7-a1f00e6da9b7",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-4",
+      "id": "76fe61d8-18e7-425a-a620-e66001abac84",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-5",
+      "id": "a194b650-b595-4ae5-b652-86bf4c04a284",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-6",
+      "id": "fcd2e459-ab4a-46e5-a2d5-c6c8d8f29f80",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-7",
+      "id": "2edfdb02-758c-4b3b-a4e3-8a6604df6c60",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-8",
+      "id": "1cfc65a8-7430-43a4-b869-bf4722299434",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-9",
+      "id": "57f958ef-d7b6-4838-9461-b7c6bc8f11ff",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-10",
+      "id": "ee1172ae-e952-47bf-8822-875f05390c3c",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-11",
+      "id": "9104588f-9624-4e32-a53a-d96a255cc91f",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-12",
+      "id": "5afa4b2e-37a6-4a41-a2fa-d9fb0e82c6cf",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-13",
+      "id": "3859f639-6507-4700-aa50-22bbe9e75572",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-14",
+      "id": "9d31bc4c-3479-41e2-ac5f-466cf6893fd5",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-15",
+      "id": "8ea578b0-e814-485c-8772-4899dd326ebc",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-16",
+      "id": "607dd586-d16b-46ff-b89f-d6a09a240a4b",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-17",
+      "id": "5021169f-8aca-41f5-bbe7-e02fcca80300",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-18",
+      "id": "1ffa3fb5-cb85-4563-9c1a-7412613ae70a",
+      "deckId": "cissp-d3b",
+      "rev": 1
+    },
+    {
+      "legacyId": "cissp-d3b-19",
+      "id": "51979844-2d3b-4a74-b3a8-2ae1b8d1d0f3",
+      "deckId": "cissp-d3b",
+      "rev": 1
     }
   ],
   "puzzles": [

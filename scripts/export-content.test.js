@@ -75,7 +75,7 @@ describe('content export', () => {
   // second tranche 2026-12-17) and the nineteen CISSP decks (214 cards,
   // 5 puzzles, third tranche 2026-12-17) are fully translated fr+es; every
   // other deck's cards are still English and the census says exactly that;
-  // deck titles/summaries are translated for all 222 decks (catalogue tranche). Public
+  // deck titles/summaries are translated for all 223 decks (catalogue tranche). Public
   // bundle: free decks' bodies + translated deck titles (already-public
   // structure) — Security+/CISSP card bodies stay behind the entitled API.
   describe('cards i18n mechanism', () => {
@@ -94,7 +94,7 @@ describe('content export', () => {
       'cy-soc', 'cy-threat-actors', 'cy-malware',
     ];
     const TRANSLATED_DECKS = [...LIB_FREE_DECKS, ...SECURITY_DECKS, ...CISSP_DECKS, ...CYBER_BEGINNER_DECKS];
-    it('exports free + Security+ + CISSP + Cyber beginner decks fr/es, census 577/39, all 222 deck titles', () => {
+    it('exports free + Security+ + CISSP + Cyber beginner decks fr/es, census 577/39, all 223 deck titles', () => {
       const full = buildContentJson();
       for (const lang of ['fr', 'es']) {
         expect(Object.keys(full.cardsI18n[lang])).toHaveLength(577);
@@ -121,7 +121,7 @@ describe('content export', () => {
       }
       expect(census().translatedCards).toEqual({ fr: 577, es: 577 });
       expect(census().translatedDecks).toEqual({ fr: 39, es: 39 });
-      expect(census().translatedDeckTitles).toEqual({ fr: 222, es: 222 });
+      expect(census().translatedDeckTitles).toEqual({ fr: 223, es: 223 });
       expect(census().translatedCatalogue).toEqual({
         fr: { paths: 13, courses: 21, tracks: 21 },
         es: { paths: 13, courses: 21, tracks: 21 },
@@ -235,7 +235,7 @@ describe('content export', () => {
       expect(deriveLessonExcerpt({ overview: [null, 'Second.'] })).toBe('Second.');
     });
 
-    it('covers all 222 lessons and matches the full build exactly', () => {
+    it('covers all 223 lessons and matches the full build exactly', () => {
       const full = buildContentJson();
       const fresh = buildPublicData();
       expect(Object.keys(fresh.lessonExcerpts).sort()).toEqual(Object.keys(full.lessons).sort());
@@ -429,7 +429,7 @@ function allExportedPuzzles(content) {
 describe('PR 2: frozen legacy map (test areas #1, #2)', () => {
   it('scripts/legacy-card-ids.json exists with exactly 3,229 card + 76 puzzle entries', () => {
     const map = loadLegacyMap();
-    expect(map.cards).toHaveLength(3229);
+    expect(map.cards).toHaveLength(3249);
     expect(map.puzzles).toHaveLength(76);
   });
 
@@ -457,7 +457,7 @@ describe('PR 2: frozen legacy map (test areas #1, #2)', () => {
     const content = buildContentJson();
     const cards = allExportedCards(content);
     const puzzles = allExportedPuzzles(content);
-    expect(cards).toHaveLength(3229);
+    expect(cards).toHaveLength(3249);
     expect(puzzles).toHaveLength(76);
 
     const cardByUuid = new Map(cards.map((c) => [c.id, c]));
@@ -658,7 +658,7 @@ describe('lesson slide decks (carousel)', () => {
   it('every lesson has a derived deck: 1 overview slide + one per learn section (cap 5)', () => {
     const full = buildContentJson();
     const ids = Object.keys(full.lessons);
-    expect(ids).toHaveLength(222);
+    expect(ids).toHaveLength(223);
     for (const [id, lesson] of Object.entries(full.lessons)) {
       const slides = lesson.slides;
       expect(Array.isArray(slides), `${id}: slides is an array`).toBe(true);
@@ -812,10 +812,10 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
     expect(relevance.weightsUnchanged).toBe(true);
     expect(scenarioBacklog).toHaveLength(12);
     expect(scenarioBacklog.every((b) => b.status === 'backlog')).toBe(true);
-    expect(judgmentQuestions).toHaveLength(12);
+    expect(judgmentQuestions).toHaveLength(18);
   });
 
-  it('twelve judgment questions: 4 each D2/D5/D6, complete, varied positions', () => {
+  it('eighteen judgment questions: 6 each D2/D5/D6, complete, varied positions', () => {
     const { judgmentQuestions } = buildContentJson().cisspPhase2;
     const perDomain = {};
     for (const q of judgmentQuestions) {
@@ -828,9 +828,9 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
       expect(q.takeaway).toBeTruthy();
       expect(q.translationsPending).toEqual(['fr', 'es']);
     }
-    expect(perDomain).toEqual({ 2: 4, 5: 4, 6: 4 });
+    expect(perDomain).toEqual({ 2: 6, 5: 6, 6: 6 });
     expect(new Set(judgmentQuestions.map((q) => q.correctIndex)).size).toBeGreaterThanOrEqual(3);
-    expect(new Set(judgmentQuestions.map((q) => q.id)).size).toBe(12);
+    expect(new Set(judgmentQuestions.map((q) => q.id)).size).toBe(18);
   });
 
   it('judgment bodies are API-only: absent from the public build (canary)', () => {

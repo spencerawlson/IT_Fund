@@ -3,6 +3,10 @@
 // English until their track tranche, and the deck API reports that. Spread
 // into cardsI18n.js; exporter emits deckTitlesI18n for all 222 decks.
 export default {
+  "cissp-d3b": {
+    "summary": "Ciclo de vida criptográfico y HSM, modelos en profundidad, evaluación, sistemas industriales y diseño físico.",
+    "title": "Dominio 3: Arquitectura en profundidad (13 %)"
+  },
   "py-flow": {
     "summary": "if/elif/else, bucles y definición de funciones.",
     "title": "Control de flujo y funciones"
