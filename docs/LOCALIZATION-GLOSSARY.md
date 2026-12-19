@@ -288,3 +288,18 @@ does this (`target point lab` FR, `target punto lab` ES).
   between briefing turns; keep them in translated scripts. FR typographic
   space before `:` `;` `!` `?` in on-screen text; strip it in the spoken
   script if the renderer pauses oddly.
+
+## CISSP terminology (added with cissp-d3b/d5b/d6b deep dives, 2026-12-19)
+
+| English | Français (fr-FR) | Español (es) | Note |
+| --- | --- | --- | --- |
+| dual control / split knowledge | double contrôle / connaissance partagée | control dual / conocimiento dividido | key ceremonies |
+| crypto-agility | agilité cryptographique | agilidad criptográfica | |
+| harvest-now-decrypt-later | récolter maintenant, déchiffrer plus tard | cosechar ahora, descifrar después | English in parentheses at first lesson mention |
+| key custody | garde des clés | custodia de claves | HSM/KMS/BYOK/HYOK stay |
+| birthright access | accès de naissance | acceso de nacimiento | joiner–mover–leaver stays English |
+| discretionary / mandatory / role-based / attribute-based access control | contrôle d'accès discrétionnaire / obligatoire / basé sur les rôles / basé sur les attributs | control de acceso discrecional / obligatorio / basado en roles / basado en atributos | DAC/MAC/RBAC/ABAC stay |
+| credential stuffing / password spraying | credential stuffing / pulvérisation de mots de passe | credential stuffing / pulverización de contraseñas | |
+| adversary-in-the-middle (AiTM) | adversaire au milieu | adversario en el medio | AiTM stays |
+| breach-and-attack simulation | simulation de brèche et d'attaque | simulación de brecha y ataque | BAS stays |
+| evaluation assurance level | niveau d'assurance d'évaluation | nivel de garantía de evaluación | EAL, Common Criteria stay |

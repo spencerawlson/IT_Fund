@@ -4,8 +4,9 @@
 /** @type {Record<string, import('../../schema').LessonContent>} */
 export default {
 // Traduction fr-FR (français de France) des leçons CISSP traduites
-// (cissp-mindset, cissp-d1, cissp-d1b à cissp-d8, cissp-cap-d1 à cissp-cap-d8 —
-// les 19 leçons CISSP, file terminée le 2026-12-17). Structure strictement
+// (cissp-mindset, cissp-d1, cissp-d1b à cissp-d8, cissp-d3b/d5b/d6b,
+// cissp-cap-d1 à cissp-cap-d8 — les 22 leçons CISSP ; les trois leçons
+// en profondeur traduites le 2026-12-19, file vide). Structure strictement
 // parallèle à ../cissp.js (mêmes sections, paragraphes, piles, exemples,
 // lignes de fiche et URL).
 
@@ -450,6 +451,113 @@ export default {
     ],
   },
 
+  'cissp-d3b': {
+    "cheatSheet": [
+      [
+        "Objectifs",
+        "3.1 modèles/conception, 3.2 crypto/clés, 3.3 physique, 3.4 systèmes/cloud"
+      ],
+      [
+        "Garde des clés",
+        "HSM/KMS, séparée des données, double contrôle"
+      ],
+      [
+        "Exposition de clé soupçonnée",
+        "Rotation/révocation immédiate, sans attendre le calendrier"
+      ],
+      [
+        "Récolter maintenant, déchiffrer plus tard",
+        "Inventorier les données de longue durée, planifier la migration post-quantique"
+      ],
+      [
+        "BLP / Biba",
+        "Confidentialité / intégrité — une propriété chacun"
+      ],
+      [
+        "Moniteur de référence",
+        "Inviolable, toujours invoqué, vérifiable"
+      ],
+      [
+        "EAL",
+        "Rigueur de l'assurance d'évaluation, pas solidité"
+      ],
+      [
+        "ICS/embarqué",
+        "Segmenter, flux à sens unique, surveiller, corriger les achats"
+      ],
+      [
+        "HYOK",
+        "Quorum du client seulement ; le fournisseur ne peut pas déchiffrer"
+      ],
+      [
+        "Site de repli",
+        "Hors de l'empreinte de sinistre du site principal"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Option              Qui peut déchiffrer seul ?   Accès fournisseur ?\n------------------  --------------------------   ------------------\nClé en base         Toute personne avec BDD+app  Oui\nKMS du fournisseur  Systèmes du fournisseur      Oui, par conception\nBYOK en HSM cloud   Service cloud sur demande    Limité\nHYOK HSM externe    Quorum du client seulement   Non",
+        "explanation": "Choisissez selon qui doit être incapable de déchiffrer, pas selon la commodité.",
+        "title": "Décision de garde"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-57, gestion des clés",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+      },
+      {
+        "title": "FIPS 140-3, validation des modules cryptographiques",
+        "url": "https://csrc.nist.gov/pubs/fips/140-3/final"
+      },
+      {
+        "title": "NIST SP 800-82, sécurité OT",
+        "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Chiffrer avec la clé à côté des données, c'est de la décoration. La question d'architecture est la garde : qui peut utiliser la clé, avec quel quorum, avec quel audit, et que se passe-t-il quand cette personne part. Les modules de sécurité matériels (hardware security modules, HSM) et les services de clés gérés existent pour que le matériel de clé n'apparaisse jamais dans la mémoire d'une application ni dans une ligne de base de données ; le double contrôle (dual control) et la connaissance partagée (split knowledge) existent pour qu'aucune personne seule — contrainte, négligente ou malveillante — ne puisse reconstruire une clé racine.",
+          "Planifiez tout le cycle de vie avant de générer la première clé : génération avec une source aléatoire éprouvée, distribution, stockage séparé des données, rotation selon le calendrier et immédiatement en cas d'exposition soupçonnée, sauvegarde sous le même quorum, et destruction attestée et enregistrée. L'agilité cryptographique (crypto-agility) appartient au même plan : les algorithmes vieillissent, et les données qui doivent rester secrètes pendant des décennies font face dès aujourd'hui à la collecte « récolter maintenant, déchiffrer plus tard » (harvest-now-decrypt-later), ce qui explique pourquoi la migration post-quantique commence par l'inventaire des endroits où la cryptographie à clé publique protège des données de longue durée."
+        ],
+        "heading": "Objectif 3.2 — La garde des clés est la mesure de sécurité"
+      },
+      {
+        "body": [
+          "Bell-LaPadula protège la confidentialité et ne dit rien de l'intégrité ; Biba protège l'intégrité et ne dit rien de la confidentialité ; Clark-Wilson ajoute les transactions bien formées et la séparation des tâches pour l'intégrité commerciale ; Brewer-Nash fait dépendre l'accès de l'historique pour prévenir les conflits d'intérêts. Les pièges de l'examen associent un modèle correct à la mauvaise propriété — nommez d'abord la propriété, puis le modèle.",
+          "Sous chaque modèle se trouve le moniteur de référence (reference monitor) : inviolable, toujours invoqué, assez petit pour être vérifié. La médiation complète signifie aucun contournement pour la performance, aucune porte dérobée d'administrateur, aucune décision en cache qui survit à son contexte. La confiance zéro (zero trust) est la même idée à l'échelle du réseau : authentifier et autoriser à chaque requête, avec l'appareil et le contexte, jamais selon l'emplacement ni selon une connexion de ce matin."
+        ],
+        "heading": "Objectif 3.1 — Les modèles résolvent une propriété à la fois"
+      },
+      {
+        "body": [
+          "Les niveaux d'assurance d'évaluation (Evaluation Assurance Levels, EAL) des Critères communs (Common Criteria) mesurent la rigueur avec laquelle un produit a été évalué, pas la solidité de ses fonctions. Un EAL plus élevé donne plus d'assurance sur les affirmations formulées ; il ne transforme pas une conception faible en conception solide, et il ne remplace pas votre propre revue d'architecture.",
+          "Les systèmes embarqués et industriels brisent l'hypothèse « tout corriger » : identifiants codés en dur, protocoles non authentifiés et durées de service de dix ans y sont normaux. La réponse managériale est une architecture compensatoire — cellules segmentées, flux de données à sens unique, hôtes de rebond (jump hosts), listes d'autorisation et surveillance — plus des exigences d'achat pour que la génération de remplacement arrive gérable. Dans le cloud, la même question de garde revient : clés gérées par le fournisseur, apportez votre propre clé (bring-your-own-key, BYOK) et gardez votre propre clé (hold-your-own-key, HYOK) diffèrent selon qui peut réellement utiliser la clé, et seule la dernière laisse le fournisseur incapable de déchiffrer."
+        ],
+        "heading": "Objectif 3.4 — Évaluation, systèmes embarqués et architecture cloud"
+      },
+      {
+        "body": [
+          "La conception physique, c'est la défense en profondeur avec des murs : espace public au périmètre, fonctions sensibles au cœur, chaque couche exigeant un justificatif plus fort et laissant une trace. Le choix du site en fait partie — une installation de secours partageant la plaine inondable, l'alimentation électrique ou la zone d'incendie du site principal n'est pas un site de repli, aussi bonnes que soient ses baies.",
+          "La sécurité des personnes prime sur l'équipement dans chaque décision d'extinction, et la conception compte quand même : les systèmes à préaction et les agents propres protègent les personnes sans faire d'un déclenchement accidentel le sinistre. La prévention de la criminalité par l'aménagement du milieu (Crime Prevention Through Environmental Design, CPTED) — éclairage, lignes de vue, aménagement paysager, définition territoriale — dissuade avant même qu'une serrure soit mise à l'épreuve."
+        ],
+        "heading": "Objectif 3.3 — Le bâtiment est une mesure en couches"
+      },
+      {
+        "body": [
+          "Clés : garde séparée des données, HSM/KMS, double contrôle, rotation dès le soupçon, migration post-quantique planifiée selon la durée de secret. Modèles : BLP confidentialité, Biba intégrité, Clark-Wilson transactions et séparation des tâches, Brewer-Nash conflits. Moniteur de référence : inviolable, toujours invoqué, vérifiable ; médiation complète, aucun contournement. Évaluation : l'EAL est la rigueur de l'assurance, pas la solidité. Systèmes incorrigibles : segmenter, flux à sens unique, surveiller, corriger les achats. Physique : couches de l'extérieur vers l'intérieur, site de repli hors de l'empreinte du sinistre, sécurité des personnes d'abord.",
+          "Scénario de labo écrit : un hôpital exploite des appareils d'imagerie avec des mots de passe codés en dur sur le même réseau que la facturation, les clés de l'archive se trouvent dans la base de données de l'archive, et la salle de secours est de l'autre côté du couloir. Décidez, dans l'ordre, ce que vous isolez aujourd'hui, quelle garde vous déplacez ce trimestre, et ce que vous écrivez dans le prochain achat — puis défendez chaque choix par numéro d'objectif."
+        ],
+        "heading": "Essentiel de l'examen — récapitulatif à haut rendement"
+      }
+    ],
+    "overview": [
+      "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 3.1 principes et modèles de conception sécurisée ; 3.2 cryptographie et gestion des clés ; 3.3 conception de la sécurité physique et des sites ; 3.4 architecture sécurisée des systèmes et du cloud. Cette leçon en profondeur suppose le socle du domaine 3 acquis et va là où une seule leçon ne peut pas aller : la garde des clés, les limites des modèles, l'assurance de l'évaluation, les systèmes impossibles à corriger et les bâtiments comme mesure de sécurité.",
+      "Comment utiliser cette leçon : lisez pour les décisions, pas pour les définitions. Chaque section se termine par un choix qu'un responsable de la sécurité doit défendre — où vivent les clés, quelle propriété de modèle manque, ce qu'une note d'évaluation ne prouve pas, et comment protéger un système que vous ne pouvez pas changer."
+    ]
+  },
+
   'cissp-d4': {
     overview: [
       "Le domaine 4 (13 %) est l'architecture réseau sécurisée : protéger les données pendant qu'elles circulent, isoler ce qui ne devrait pas communiquer et donner aux utilisateurs accès à exactement ce dont ils ont besoin sans faire confiance au réseau lui-même.",
@@ -588,6 +696,130 @@ export default {
       { title: "Aperçu de l'authentification Kerberos (Microsoft)", url: 'https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview' },
     ],
   },
+  'cissp-d5b': {
+    "cheatSheet": [
+      [
+        "Objectifs",
+        "5.1 accès, 5.2 identification/authentification, 5.3 fédération, 5.4 autorisation, 5.5 cycle de vie, 5.6 systèmes d'authentification"
+      ],
+      [
+        "Source faisant autorité",
+        "Les RH pilotent arrivée–mutation–départ ; les propriétaires approuvent, l'informatique met en œuvre"
+      ],
+      [
+        "Ordre de départ",
+        "Désactiver + révoquer les sessions d'abord ; supprimer en dernier, après conservation"
+      ],
+      [
+        "Accumulation / orphelin / dormant",
+        "Accumulé / propriétaire parti / inutilisé — les revues retirent les trois"
+      ],
+      [
+        "DAC / MAC / RBAC / ABAC",
+        "Propriétaire / étiquettes / rôle / attributs+contexte décident"
+      ],
+      [
+        "Séparation des tâches",
+        "Refuser les combinaisons toxiques au provisionnement, pas à la revue"
+      ],
+      [
+        "Élévation juste-à-temps",
+        "Privilège temporaire, lié à la tâche ; aucun administrateur permanent"
+      ],
+      [
+        "Règle de récupération",
+        "Chemin de réinitialisation au moins aussi fort que la connexion qu'il remplace"
+      ],
+      [
+        "FIDO2 / clés d'accès",
+        "Liées à l'origine ; la page d'hameçonnage ne reçoit rien de rejouable"
+      ],
+      [
+        "Kerberos",
+        "KDC = AS + TGS, horloges synchronisées ; ticket d'or si la clé TGT tombe"
+      ],
+      [
+        "OIDC contre OAuth",
+        "Qui s'est authentifié contre ce que l'app peut faire"
+      ],
+      [
+        "Stuffing contre spraying",
+        "Nombreuses paires compromises contre quelques mots de passe, nombreux comptes"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Artefact          Question à laquelle il répond   Erreur classique\n----------------  ------------------------------   -------------------------\nAssertion SAML    Le IdP atteste : cet utilisateur, L'accepter sans vérifier\n                  ces attributs                    audience/expiration\nJeton ID OIDC     Qui s'est authentifié, quand,    L'utiliser comme identifiant\n                  et comment (authN)               d'accès à une API\nJeton d'accès     Cette app peut agir pour         Le traiter comme preuve\nOAuth             l'utilisateur, dans cette portée de qui est l'utilisateur\nCookie de session Ce navigateur s'est connecté     Long, non lié, survit à la\n                  plus tôt (jeton porteur)         déconnexion/changement",
+        "explanation": "Choisissez et validez selon la question à laquelle l'artefact répond réellement ; la plupart des échecs de fédération sont des erreurs de catégorie, pas une cryptographie cassée.",
+        "title": "Que prouve le jeton ?"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-63B, lignes directrices d'identité numérique : authentification",
+        "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+      },
+      {
+        "title": "Clés d'accès (Google Identity)",
+        "url": "https://developers.google.com/identity/passkeys"
+      },
+      {
+        "title": "Vue d'ensemble de l'authentification Kerberos (Microsoft)",
+        "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Chaque identité a une vie : elle est vérifiée et enregistrée, provisionnée avec des accès, modifiée quand son titulaire change de poste, revue, puis finalement retirée. La plupart des échecs réels ne sont pas à la porte d'entrée — ils sont au milieu et à la fin. Une mutation qui ajoute les accès de la nouvelle équipe sans retirer ceux de l'ancienne crée une accumulation de privilèges ; un départ dont personne n'a informé l'informatique crée un compte orphelin ; un compte que personne n'a utilisé depuis un an est dormant, et dormant ne veut pas dire inoffensif, parce qu'un attaquant qui le trouve hérite d'accès que personne ne surveille.",
+          "La correction managériale consiste à rendre un système faisant autorité et à laisser les événements piloter le reste. Les ressources humaines sont normalement la source de vérité pour les employés : une embauche, une mutation ou une cessation enregistrée là devrait déclencher le provisionnement, l'ajustement et le déprovisionnement partout ailleurs, idéalement automatiquement (la synchronisation d'annuaire et des normes comme SCIM existent exactement pour cela). L'accès de naissance (birthright access) — ce que tout le monde dans un rôle reçoit le premier jour — devrait être petit et automatique ; tout ce qui le dépasse est demandé, approuvé par le propriétaire de la ressource, et limité dans le temps quand c'est possible. Quand l'examen demande qui approuve l'accès, la réponse est le propriétaire des données ou du système, pas l'informatique : l'informatique met en œuvre, les propriétaires autorisent.",
+          "Le déprovisionnement a un ordre, et cet ordre est un piège favori. Désactivez d'abord, révoquez les sessions et jetons actifs avec, puis retirez les appartenances aux groupes et les droits, et ne supprimez le compte qu'après avoir satisfait les besoins de conservation et d'enquête — supprimer d'abord peut détruire les preuves et la piste d'audit dont vous pourriez avoir besoin. La même discipline s'applique aux identités non humaines : comptes de service, clés API et identités machine ont aussi besoin de propriétaires, de rotation et d'expiration, et un compte de service partagé dont personne n'a changé le mot de passe depuis l'installation est un orphelin qui attend d'être trouvé. Les revues d'accès périodiques ferment la boucle : les managers recertifient ce que leurs gens détiennent, et tout ce qui est non réclamé ou injustifié est retiré. Une revue qui approuve tout sans regarder n'est pas une mesure de sécurité ; c'est de la paperasse."
+        ],
+        "heading": "Objectifs 5.5 + 5.2 — L'identité est un cycle de vie, et c'est au milieu qu'elle casse"
+      },
+      {
+        "body": [
+          "Nommez le facteur décisif et le modèle se nomme lui-même. Si le propriétaire de la ressource décide qui peut accéder à ses données, c'est le contrôle d'accès discrétionnaire (discretionary access control, DAC) — flexible, courant, et seulement aussi bon que le jugement des propriétaires. Si une autorité centrale attribue des étiquettes et des habilitations et que le système les applique quels que soient les souhaits du propriétaire, c'est le contrôle d'accès obligatoire (mandatory access control, MAC) — rigide par conception, chez lui là où la classification compte. Si les permissions s'attachent aux fonctions et que les gens en héritent en occupant un rôle, c'est le contrôle d'accès basé sur les rôles (role-based access control, RBAC), le cheval de trait du provisionnement d'entreprise. Si la décision pèse les attributs du sujet, de la ressource et de l'environnement — département, santé de l'appareil, emplacement, heure, valeur de la transaction — c'est le contrôle d'accès basé sur les attributs (attribute-based access control, ABAC), le plus expressif et le plus difficile à garder compréhensible. Le contrôle basé sur les règles applique des règles fixées par l'autorité (autoriser ce réseau, refuser cette heure) ; le contrôle basé sur le risque ajuste l'exigence au risque du moment, renforçant l'authentification quand le contexte semble anormal.",
+          "Deux raffinements séparent une réussite d'un échec de peu. D'abord, la séparation des tâches est une propriété d'autorisation, pas une politesse d'effectifs : la personne qui peut créer un fournisseur ne doit pas être celle qui peut payer ce fournisseur, et les systèmes de provisionnement devraient refuser les combinaisons toxiques plutôt que compter sur les revues pour les attraper plus tard. Ensuite, le privilège permanent est l'ennemi : l'élévation juste-à-temps accorde les droits d'administrateur pour une tâche et une fenêtre bornées, puis les reprend, si bien qu'un compte ordinaire volé n'est pas un domaine volé. Le moindre privilège, le besoin d'en connaître et les interfaces contraintes — menus et vues qui n'offrent simplement jamais l'action dangereuse — sont le même instinct à différentes couches : rendre la mauvaise chose impossible ou temporaire, pas seulement interdite."
+        ],
+        "heading": "Objectif 5.4 — Les modèles d'accès résolvent des problèmes différents"
+      },
+      {
+        "body": [
+          "L'identification revendique, l'authentification prouve, l'autorisation permet, la redevabilité attribue — et la redevabilité s'effondre dès que les comptes sont partagés, parce qu'un journal qui dit « admin l'a fait » n'accuse personne. La vérification d'identité vient avant tout cela : la force avec laquelle vous avez vérifié qui est quelqu'un à l'inscription plafonne ce qu'une connexion ultérieure peut signifier, ce qui explique pourquoi la récupération de compte — la réinitialisation au centre d'assistance, le lien envoyé par e-mail — doit être au moins aussi forte que l'authentification qu'elle remplace. Les attaquants le savent ; un appel téléphonique convaincant à un centre d'assistance a défait plus de MFA que n'importe quelle cryptanalyse.",
+          "Jugez les facteurs selon l'attaque du scénario. Les mots de passe échouent face à la réutilisation, à l'hameçonnage (phishing) et aux devinettes ; les recommandations modernes (NIST SP 800-63B) favorisent donc la longueur, le filtrage contre les mots de passe connus comme compromis, et le changement sur preuve de compromission plutôt que selon un calendrier. Les codes SMS ajoutent un facteur mais voyagent sur un canal qui peut être détourné par échange de SIM et intercepté : c'est donc le plus faible des seconds facteurs. Les approbations push échouent face à la fatigue — approuvez assez de demandes à 2 h du matin et l'une finit par être touchée — sauf si une correspondance de numéro ou un contexte est affiché. Les authentificateurs résistants à l'hameçonnage (clés de sécurité FIDO2 et clés d'accès) lient la réponse à l'origine du vrai site, si bien qu'une page sosie ne reçoit rien de rejouable ; cette propriété, pas la commodité, explique pourquoi l'examen les préfère quand l'hameçonnage est la menace. La biométrie échange les faux rejets contre les fausses acceptations, et pour une porte qui protège des actifs, vous réglez vers le refus des imposteurs, même au prix d'incommoder le personnel.",
+          "Derrière la connexion se trouvent les systèmes. Kerberos donne une authentification unique par tickets dans un royaume, avec le centre de distribution de clés (Key Distribution Center, KDC) comme tiers de confiance et point de défaillance unique ; il exige aussi des horloges synchronisées, et ses tickets peuvent être volés et rejoués (pass-the-ticket) ou forgés en entier si la clé du compte d'octroi de tickets tombe (un ticket d'or, golden ticket). LDAP est le protocole d'annuaire qui stocke et interroge les identités — c'est un annuaire téléphonique avec une opération de liaison, pas un système d'authentification en soi. Pour les équipements réseau, RADIUS centralise l'authentification, l'autorisation et la journalisation pour l'accès réseau, tandis que TACACS+ sépare les trois et chiffre toute la charge utile, ce qui explique pourquoi il convient à l'administration des équipements, où l'autorisation par commande compte."
+        ],
+        "heading": "Objectifs 5.2 + 5.6 — La force d'authentification tient au facteur, pas au nombre"
+      },
+      {
+        "body": [
+          "La fédération permet à une organisation de faire confiance aux identités affirmées par le fournisseur d'identité d'une autre, si bien que les utilisateurs s'authentifient une fois, chez eux, et atteignent les services partenaires sans second mot de passe. Les protocoles se divisent par tâche. SAML transporte des assertions XML signées, établies depuis longtemps dans l'authentification unique d'entreprise. OpenID Connect (OIDC) est une couche d'identité au-dessus d'OAuth 2.0 et répond à « qui est cet utilisateur ? » avec un jeton d'identité (ID token). OAuth 2.0 lui-même répond à une autre question — « cette application peut-elle agir au nom de l'utilisateur, et jusqu'où ? » — avec des jetons d'accès à portée limitée ; c'est une délégation d'autorisation, pas une authentification, et traiter un jeton d'accès comme une preuve d'identité est une erreur de conception classique que l'examen adore.",
+          "La confiance empruntée doit être bornée. La partie utilisatrice valide la signature, l'émetteur, l'audience et l'expiration de l'assertion — sautez la vérification de l'audience et un jeton émis pour un service en ouvre un autre. Les sessions après fédération restent des sessions : elles ont besoin d'expirations, d'identifiants sécurisés et imprévisibles, de réauthentification pour les actions sensibles, et d'invalidation à la déconnexion et au changement de mot de passe, sinon la connexion forte protège un cookie faible et volable. Et la fédération concentre le risque exactement comme elle concentre la commodité : compromettez le fournisseur d'identité et chaque service qui lui fait confiance tombe ensemble, ce qui explique pourquoi le fournisseur d'identité reçoit la protection, la surveillance et la discipline de récupération les plus fortes du parc."
+        ],
+        "heading": "Objectif 5.3 — La fédération est une confiance empruntée ; sachez ce que le jeton prouve"
+      },
+      {
+        "body": [
+          "L'accès physique et logique est un seul problème à deux couches : un badge, un sas et une baie verrouillée décident qui peut toucher la machine ; les comptes, groupes et politiques décident ce que la toucher permet. L'accès distant élargit les deux — chaque VPN, portail et console cloud est une porte qui doit exiger la même preuve que le bâtiment, ajustée à l'appareil et au contexte, parce que l'emplacement réseau d'une requête ne prouve presque plus rien.",
+          "Les attaques contre les identifiants sont industrielles, la défense doit donc l'être aussi. Le credential stuffing rejoue à grande échelle des paires identifiant–mot de passe compromises, pariant sur la réutilisation ; la pulvérisation de mots de passe (password spraying) essaie quelques mots de passe courants sur de nombreux comptes pour rester sous les seuils de verrouillage ; les deux sont émoussées par le filtrage des mots de passe compromis, la MFA, une limitation qui surveille entre les comptes plutôt que par compte, et les signaux de voyage impossible et de risque. L'hameçonnage avec adversaire au milieu (adversary-in-the-middle, AiTM) relaie la vraie connexion et vole le cookie de session après la réussite de la MFA — la leçon est que la MFA protège l'événement de connexion, tandis que la liaison du jeton, les sessions courtes et les facteurs résistants à l'hameçonnage protègent ce qui suit. Le pass-the-hash réutilise un hachage de mot de passe volé là où le protocole l'accepte comme preuve, ce qui explique pourquoi les mots de passe d'administrateur local uniques et l'administration par niveaux comptent : la compromission d'un poste de travail ne doit pas être la clé de chaque serveur. Dans chaque cas, la réponse managériale superpose prévention, détection et un chemin de récupération qui ne rend pas le compte à l'attaquant."
+        ],
+        "heading": "Objectif 5.1 — Le contrôle d'accès rencontre l'attaquant"
+      },
+      {
+        "body": [
+          "Cycle de vie : les RH (ou la source faisant autorité) pilotent arrivée–mutation–départ ; accès de naissance petit et automatique, le reste approuvé par le propriétaire ; désactiver et révoquer les sessions avant de supprimer ; les revues retirent accumulation, orphelins et accès dormants ; les comptes de service ont propriétaires, rotation et expiration. Modèles : DAC le propriétaire décide, MAC les étiquettes décident, RBAC la fonction décide, ABAC les attributs et le contexte décident, le basé-risque renforce avec le risque ; la séparation des tâches refuse les combinaisons toxiques ; le juste-à-temps tue le privilège permanent. Authentification : récupération pas plus faible que la connexion ; longueur et filtrage des compromissions plutôt que rotation forcée ; SMS plus faible second facteur, push exige la correspondance de numéro, FIDO2/clés d'accès résistent à l'hameçonnage ; Kerberos exige un temps synchronisé et un KDC protégé ; RADIUS pour l'accès réseau, TACACS+ pour l'administration des équipements. Fédération : assertions SAML, OIDC prouve qui, OAuth délègue jusqu'où — ne confondez jamais les deux derniers ; valider signature, émetteur, audience, expiration ; protéger le fournisseur d'identité comme les clés de chaque bâtiment. Attaques : le stuffing parie sur la réutilisation, le spraying esquive le verrouillage, l'AiTM vole la session après la MFA, pass-the-hash/ticket rejoue la preuve — superposer MFA, filtrage, limitation, sessions courtes et liées et administration par niveaux.",
+          "Scénario de labo écrit : un groupe hospitalier a 400 comptes dormants, des infirmières mutées de service gardant l'accès à l'ancien service, un compte de service partagé exploitant l'archive d'imagerie avec un mot de passe vieux de cinq ans, des réinitialisations au centre d'assistance accordées sur le seul numéro d'employé, et un nouveau portail patient fédéré au fournisseur d'identité du personnel. Décidez, dans l'ordre, ce que vous désactivez aujourd'hui, quelle automatisation du cycle de vie vous construisez ce trimestre, comment vous séparez la confiance patient et personnel, et ce que vous écrivez dans la politique pour les comptes de service et les réinitialisations — puis défendez chaque choix par numéro d'objectif."
+        ],
+        "heading": "Essentiel de l'examen — récapitulatif à haut rendement"
+      }
+    ],
+    "overview": [
+      "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 5.1 accès aux actifs ; 5.2 identification et authentification ; 5.3 fédération ; 5.4 mécanismes d'autorisation ; 5.5 cycle de vie de provisionnement des identités et des accès ; 5.6 systèmes d'authentification.",
+      "Cette leçon en profondeur suppose le socle du domaine 5 acquis et va là où une seule leçon ne peut pas aller : la mécanique arrivée–mutation–départ (joiner–mover–leaver), quel modèle d'accès convient à un scénario, ce qu'un jeton prouve, et comment les identifiants sont réellement volés. Comment utiliser cette leçon : lisez pour les décisions, pas pour les définitions. Chaque section se termine par un choix qu'un responsable de la sécurité doit défendre — qui est la source faisant autorité pour une identité, ce qui se passe l'heure où quelqu'un part, quelle propriété de modèle le scénario teste, et à quelle attaque votre facteur choisi survit ou non."
+    ]
+  },
+
   'cissp-d6': {
     "overview": [
       "Le domaine 6 (12 %) demande comment vous savez que vos mesures de sécurité fonctionnent réellement. L'évaluation et les tests vont des analyses automatisées aux audits indépendants, et leurs résultats doivent parvenir à la direction dans des termes que l'entreprise comprend.",
@@ -693,6 +925,128 @@ export default {
       }
     ]
   },
+  'cissp-d6b': {
+    "cheatSheet": [
+      [
+        "Objectifs",
+        "6.1 stratégie, 6.2 test des mesures, 6.3 données des processus, 6.4 rapport, 6.5 audits"
+      ],
+      [
+        "Règle de portée",
+        "Suit le risque et le flux de données ; la fragilité ne change que la méthode"
+      ],
+      [
+        "Conception contre fonctionnement",
+        "La politique prouve l'intention ; les transactions échantillonnées prouvent le fonctionnement"
+      ],
+      [
+        "Évaluer / tester / équipe rouge",
+        "Trouver / exploiter / tester détection et réponse"
+      ],
+      [
+        "Analyse avec identifiants",
+        "Lit la vérité des correctifs et de la configuration qu'une vue extérieure manque"
+      ],
+      [
+        "Piège de couverture",
+        "Lignes exécutées, pas assertions, interfaces ni cas de détournement"
+      ],
+      [
+        "Preuves de journal",
+        "Centrales, protégées, synchronisées, conservées selon le besoin"
+      ],
+      [
+        "KPI contre KRI",
+        "Performance passée contre avertissement précoce du risque"
+      ],
+      [
+        "Discipline d'exception",
+        "Propriétaire, expiration, mesures compensatoires, date de réexamen"
+      ],
+      [
+        "Règle de fermeture",
+        "Retester avant de fermer ; le statut du ticket est une affirmation"
+      ],
+      [
+        "SOC 2 I contre II",
+        "Conception à un moment contre fonctionnement sur une période"
+      ],
+      [
+        "Échantillon d'audit",
+        "Population indépendante, choisi par l'auditeur, les échecs élargissent"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Preuve                   Prouve                  Ne prouve pas\n-----------------------  ----------------------  ------------------------\nPolitique approuvée      Intention de conception La mesure a fonctionné\nEntretien avec propriét. Croyance et conscience  Que quelque chose est arrivé\nUne performance observée Capacité aujourd'hui    Fonctionnement toute l'année\nTransactions échantillon. Fonctionnement sur période Chaque cas était propre\nSOC 2 type I             Conception à un moment  Efficacité dans le temps\nSOC 2 type II            Fonctionnement sur période Systèmes hors portée\nSauvegardes vertes       Données écrites         Restauration selon RTO/RPO\nConstat d'analyseur      Une vérification a correspondu Exploitable ici, maintenant",
+        "explanation": "Associez la preuve à l'affirmation. La plupart des échecs d'évaluation sont des erreurs de catégorie : une preuve de conception offerte pour des affirmations de fonctionnement.",
+        "title": "Que prouve réellement cette preuve ?"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-115, guide technique des tests de sécurité de l'information",
+        "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+      },
+      {
+        "title": "NIST SP 800-53A, évaluation des mesures de sécurité et de vie privée",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final"
+      },
+      {
+        "title": "Rapports SOC 2 de l'AICPA",
+        "url": "https://www.aicpa-cima.com/topic/audit-and-assurance/audit-and-assurance-greater-than-soc-2"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "L'évaluation échoue avant de commencer quand la portée est dessinée autour de la commodité plutôt que du risque. Partez des actifs et des flux de données dont la compromission ferait mal, des menaces qui les atteignent plausiblement, et des mesures sur lesquelles vous comptez vous appuyer — puis choisissez des méthodes qui testent ces mesures. Un test d'intrusion du niveau Web qui exempte la base de données derrière lui, une analyse qui exclut le concentrateur VPN fragile par lequel le personnel s'authentifie chaque jour, un audit d'un produit fournisseur que vous n'exploitez pas : chacun fabrique de l'assurance en définissant la partie difficile hors de portée. La fragilité change la méthode — revue de configuration, analyse passive, avis du fournisseur, instance de test — jamais l'honnêteté de la portée.",
+          "La stratégie signifie aussi cadence et déclencheurs. L'évaluation continue et périodique répond à des questions différentes : l'analyse de vulnérabilités et la simulation de brèche et d'attaque (breach-and-attack simulation, BAS) surveillent la dérive entre les événements, tandis que les tests d'intrusion, les audits et les tests de restauration prouvent la profondeur à un moment donné. Réévaluez au changement — nouveau système, nouvelles données, nouveau fournisseur, incident majeur — pas seulement selon le calendrier. Et l'autorisation fait partie de la stratégie, pas de la paperasse après coup : portée écrite, règles d'engagement, un propriétaire qui peut réellement consentir pour chaque système touché, et un chemin d'arrêt et de notification quand les tests trouvent quelque chose hors de la clôture. L'examen traite les tests non autorisés comme un accès non autorisé, aussi bonne que soit l'intention."
+        ],
+        "heading": "Objectif 6.1 — La stratégie d'abord : qu'essayons-nous de prouver ?"
+      },
+      {
+        "body": [
+          "Chaque affirmation sur une mesure a deux moitiés : elle a été bien conçue, et elle a fonctionné. Les politiques, les diagrammes et une seule performance observée prouvent la première ; seule une preuve dans le temps prouve la seconde. C'est pourquoi échantillonner de vraies transactions — départs retracés des dossiers RH aux dates de désactivation, changements retracés du ticket au déploiement, remboursements retracés jusqu'à deux approbateurs distincts — surpasse les entretiens et les visites guidées. L'enquête vous dit ce que les gens croient ; l'inspection vous dit ce qui était prévu ; l'observation vous dit ce qui s'est passé pendant que vous regardiez ; la réexécution et l'échantillonnage vous disent ce qui se passe réellement. Choisissez la méthode qui correspond à l'affirmation, et méfiez-vous de toute évaluation construite entièrement à partir des deux plus faibles.",
+          "La boîte à outils technique se divise de la même façon. L'évaluation de vulnérabilités trouve et classe ; le test d'intrusion exploite pour prouver l'impact ; l'équipe rouge (red team) poursuit un objectif furtivement pour tester la détection et la réponse de bout en bout ; la simulation de brèche et d'attaque émule en sécurité des techniques connues en continu pour attraper la dérive des mesures. Les analyses avec identifiants voient les niveaux de correctifs et la configuration locale qu'une vue externe ne peut pas voir ; les analyses sans authentification voient ce qu'un étranger voit — il vous faut les deux vues et ne pas les confondre. Le test logiciel a ses propres pièges : la couverture de code compte les lignes exécutées, pas les assertions formulées ni les interfaces exercées ; le fuzzing prouve que des entrées mal formées ne plantent pas l'analyseur, pas que la logique d'autorisation est juste ; les cas de mauvais usage testent comment les fonctions sont détournées, ce que les cas d'usage ne demandent jamais. Dans chaque cas, validez avant d'agir : un constat d'analyseur et un déni de fournisseur sont tous deux des affirmations jusqu'à ce que quelqu'un vérifie la version réelle, le rétroportage et la configuration."
+        ],
+        "heading": "Objectif 6.2 — Test des mesures : la conception n'est pas le fonctionnement"
+      },
+      {
+        "body": [
+          "Les données des processus de sécurité sont la matière première de chaque affirmation ultérieure, leur intégrité est donc une mesure en soi. Les journaux appartiennent à un magasin central, à accès restreint, inviolable, avec des horloges synchronisées et une conservation fixée par les besoins de détection, d'enquête et juridiques — pas sur chaque serveur, écrasés en sept jours, revus par les administrateurs dont ils enregistrent les actions. La séparation des tâches s'applique aux preuves : les gens ne doivent pas être les seuls réviseurs de leur propre activité privilégiée. La même discipline couvre les données de gestion des comptes, les dossiers de formation et la vérification des sauvegardes : collectées d'une source indépendante, conservées assez longtemps pour compter, et protégées des gens qu'elles pourraient incriminer.",
+          "Les indicateurs transforment ces données en gouvernance, et les indicateurs peuvent mentir par définition. Une moyenne de temps de détection qui exclut les cas reclassés comme événements, un taux de correction qui retire les actifs incorrigibles du dénominateur, un taux d'achèvement de formation présenté comme une réduction du risque — chacun est une définition choisie pour flatter. Les indicateurs honnêtes énoncent leur population, associent l'activité au résultat (taux de clics et taux de signalement, pas seulement l'achèvement), séparent les indicateurs de performance qui rapportent le passé des indicateurs de risque qui avertissent tôt, et survivent à un échantillon indépendant de leurs classifications. Quand on découvre qu'un indicateur exclut les mauvais cas, le geste managérial est de corriger la définition, de réénoncer la tendance et de le dire à la gouvernance — la comparabilité avec un historique trompeur vaut moins qu'une image vraie."
+        ],
+        "heading": "Objectif 6.3 — Données des processus : journaux, indicateurs et piste de preuves"
+      },
+      {
+        "body": [
+          "Les constats deviennent des décisions de risque par l'analyse : exploitabilité dans votre environnement, impact d'affaires de l'actif, mesures compensatoires déjà présentes, et fenêtre d'exposition. Les scores de gravité bruts ne peuvent pas le faire pour vous — une faille critique sur un système de labo isolé et la même faille sur la passerelle de paiement sont des risques différents portant la même étiquette. Priorisez par risque, attribuez un propriétaire nommé et une date, et là où une correction doit attendre, gouvernez l'attente : une exception limitée dans le temps avec mesures compensatoires, surveillance et date de réexamen, acceptée par le propriétaire du risque — jamais un ticket silencieux, une vérification supprimée, ou une étiquette de faux positif appliquée par commodité.",
+          "Le rapport est en couches parce que les publics décident de choses différentes. Les dirigeants reçoivent le risque d'affaires, la tendance et la décision de financement ou d'acceptation requise, en langage clair ; les ingénieurs reçoivent les étapes de reproduction, les versions touchées et les conseils de correction ; les auditeurs reçoivent la portée, la méthode, l'échantillon et les preuves. Une évaluation, trois profondeurs, aucune contradiction. Puis fermez la boucle : une remédiation revendiquée n'est pas une remédiation prouvée. Retestez le constat — réanalyse ciblée, vérification par le testeur, exercice de restauration — parce que les corrections échouent, les corrections partielles font passer les tickets, et les changements introduisent de nouvelles failles. Un programme d'évaluation dont les constats ne sont jamais retestés est une boîte à suggestions avec un analyseur attaché."
+        ],
+        "heading": "Objectif 6.4 — Analyser, rapporter, remédier, retester"
+      },
+      {
+        "body": [
+          "Un audit vend une chose : l'assurance objective. L'audit interne la fournit de l'intérieur, et sa ligne hiérarchique décide s'il le peut — relever du comité d'audit ou du conseil préserve l'indépendance ; relever du directeur des systèmes d'information dont les systèmes sont audités invite des constats adoucis. Les audits externes et tiers ajoutent de l'indépendance au prix du contexte, ce qui explique pourquoi la portée, la période et les critères doivent être lus avant l'opinion : un rapport SOC 2 de type I décrit la conception des mesures à un moment donné, le type II teste l'efficacité du fonctionnement sur des mois, SOC 1 traite des mesures de rapport financier, et aucun d'eux ne couvre les systèmes hors de la portée énoncée ni les responsabilités que le rapport vous renvoie comme mesures complémentaires de l'entité utilisatrice.",
+          "La discipline d'échantillonnage est là où les audits se gagnent et se perdent. La population doit venir d'une source indépendante — cessations RH, journal complet des changements, inventaire complet des actifs — et l'auditeur choisit l'échantillon, parce que des preuves choisies par l'équipe auditée prouvent la curation, pas la mesure. Les échecs d'échantillon sont des constats, pas du bruit : trois déprovisionnements tardifs sur vingt-cinq départs signifient que la mesure fonctionne à environ quatre-vingt-huit pour cent, et la réponse correcte est un échantillon plus grand, une note de déficience honnête et une réparation des causes racines — jamais un nouvel échantillon tiré jusqu'à ce qu'un passe. La revue de direction ne ferme le circuit que lorsqu'elle enregistre des décisions, des propriétaires et des échéances et les suit ; des indicateurs présentés chaque trimestre sans action consignée, c'est du théâtre, pas de la gouvernance."
+        ],
+        "heading": "Objectif 6.5 — Audits : l'indépendance est le produit"
+      },
+      {
+        "body": [
+          "Stratégie : la portée suit le risque et le flux de données ; la fragilité change la méthode, pas la portée ; réévaluer au changement ; autorisation écrite et règles d'engagement avant tout test. Test : la conception n'est pas le fonctionnement — échantillonner les transactions dans le temps ; l'évaluation trouve, le test d'intrusion exploite, l'équipe rouge teste la détection et la réponse, la BAS surveille la dérive ; les analyses avec identifiants voient la vérité locale, les analyses externes voient la vue de l'étranger ; la couverture n'est pas la justesse, le fuzzing n'est pas la logique. Données des processus : journaux centraux, protégés, synchronisés dans le temps ; personne ne revoit seulement sa propre activité ; les indicateurs énoncent leur population et associent activité et résultat ; le KPI rapporte le passé, le KRI avertit tôt. Rapport : prioriser par risque, pas par gravité brute ; les exceptions sont limitées dans le temps avec mesures compensatoires et un propriétaire ; rapports en couches pour dirigeants, ingénieurs, auditeurs ; retester avant de fermer. Audits : l'indépendance est le produit — l'audit interne relève du côté du conseil ; type I conception, type II fonctionnement ; population indépendante, échantillon choisi par l'auditeur ; les échecs d'échantillon élargissent le regard.",
+          "Scénario de labo écrit : une entreprise de paiements a des tableaux de bord de sauvegarde verts sans test de restauration, un test d'intrusion dont la portée évite sa base de données de paiements, des constats d'analyse fermés sur la parole du fournisseur, des indicateurs de détection qui excluent les brèches reclassées, et un audit interne relevant du directeur des systèmes d'information. Décidez ce que vous testez d'abord, ce que vous redéfinissez en portée, quel indicateur vous réénoncez au conseil, et quel changement de ligne hiérarchique vous proposez — puis défendez chaque choix par numéro d'objectif."
+        ],
+        "heading": "Essentiel de l'examen — récapitulatif à haut rendement"
+      }
+    ],
+    "overview": [
+      "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 6.1 stratégies d'évaluation et de test ; 6.2 test des mesures de sécurité ; 6.3 données des processus de sécurité ; 6.4 analyse et rapport des constats ; 6.5 audits internes et tiers.",
+      "Cette leçon en profondeur suppose le socle du domaine 6 acquis et pose la question managériale derrière chaque technique : quelle preuve rendrait cette affirmation vraie ? Une analyse, un test, un audit et un indicateur ne sont pas interchangeables — chacun prouve une chose différente, à un public différent, avec une durée de validité différente. Lisez pour le choix que vous devez défendre : portée, méthode, échantillon, indépendance, et ce qui se passe après l'arrivée du rapport."
+    ]
+  },
+
   'cissp-d7': {
     "overview": [
       "Le domaine 7 (13 %) est celui des opérations de sécurité : mener les enquêtes, gérer les incidents, appliquer les correctifs, sauvegarder et restaurer, et protéger les personnes. C'est là que la politique rencontre l'appel téléphonique de 3 heures du matin.",

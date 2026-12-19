@@ -4,8 +4,9 @@
 /** @type {Record<string, import('../../schema').LessonContent>} */
 export default {
 // Traducción al español de las lecciones CISSP traducidas
-// (cissp-mindset, cissp-d1, cissp-d1b a cissp-d8, cissp-cap-d1 a cissp-cap-d8 —
-// las 19 lecciones CISSP, cola terminada el 2026-12-17). Estructura estrictamente
+// (cissp-mindset, cissp-d1, cissp-d1b a cissp-d8, cissp-d3b/d5b/d6b,
+// cissp-cap-d1 a cissp-cap-d8 — las 22 lecciones CISSP; las tres
+// lecciones en profundidad traducidas el 2026-12-19, cola vacía). Estructura estrictamente
 // paralela a ../cissp.js (mismas secciones, párrafos, pilas, ejemplos,
 // filas de resumen y URL).
 
@@ -450,6 +451,113 @@ export default {
     ],
   },
 
+  'cissp-d3b': {
+    "cheatSheet": [
+      [
+        "Objetivos",
+        "3.1 modelos/diseño, 3.2 cripto/claves, 3.3 físico, 3.4 sistemas/nube"
+      ],
+      [
+        "Custodia de claves",
+        "HSM/KMS, separada de los datos, control dual"
+      ],
+      [
+        "Exposición de clave sospechada",
+        "Rotar/revocar ahora, no esperar el calendario"
+      ],
+      [
+        "Cosechar ahora, descifrar después",
+        "Inventariar datos de larga vida, planificar la migración poscuántica"
+      ],
+      [
+        "BLP / Biba",
+        "Confidencialidad / integridad: una propiedad cada uno"
+      ],
+      [
+        "Monitor de referencia",
+        "A prueba de manipulación, siempre invocado, verificable"
+      ],
+      [
+        "EAL",
+        "Rigor de la garantía de evaluación, no fuerza"
+      ],
+      [
+        "ICS/embebido",
+        "Segmentar, flujo unidireccional, monitorear, corregir las compras"
+      ],
+      [
+        "HYOK",
+        "Solo el quórum del cliente; el proveedor no puede descifrar"
+      ],
+      [
+        "Sitio alterno",
+        "Fuera de la huella de desastre del sitio principal"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Opción              ¿Quién puede descifrar solo?  ¿Acceso del proveedor?\n------------------  ----------------------------  ----------------------\nClave en base       Cualquiera con BD + app       Sí\nKMS del proveedor   Sistemas del proveedor        Sí, por diseño\nBYOK en HSM nube    Servicio en la nube a petición Limitado\nHYOK HSM externo    Solo el quórum del cliente   No",
+        "explanation": "Elige según quién debe ser incapaz de descifrar, no según la conveniencia.",
+        "title": "Decisión de custodia"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-57, gestión de claves",
+        "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final"
+      },
+      {
+        "title": "FIPS 140-3, validación de módulos criptográficos",
+        "url": "https://csrc.nist.gov/pubs/fips/140-3/final"
+      },
+      {
+        "title": "NIST SP 800-82, seguridad OT",
+        "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Cifrar con la clave junto a los datos es decoración. La pregunta de arquitectura es la custodia: quién puede usar la clave, con qué quórum, con qué auditoría y qué pasa cuando esa persona se va. Los módulos de seguridad de hardware (hardware security modules, HSM) y los servicios de claves gestionados existen para que el material de clave nunca aparezca en la memoria de una aplicación ni en una fila de base de datos; el control dual (dual control) y el conocimiento dividido (split knowledge) existen para que ninguna persona sola —coaccionada, descuidada o maliciosa— pueda reconstruir una clave raíz.",
+          "Planifica todo el ciclo de vida antes de generar la primera clave: generación con una fuente aleatoria probada, distribución, almacenamiento separado de los datos, rotación según el calendario e inmediata ante una exposición sospechada, respaldo bajo el mismo quórum y destrucción atestiguada y registrada. La agilidad criptográfica (crypto-agility) pertenece al mismo plan: los algoritmos envejecen, y los datos que deben permanecer secretos durante décadas enfrentan hoy la recolección «cosechar ahora, descifrar después» (harvest-now-decrypt-later), razón por la cual la migración poscuántica empieza por inventariar dónde la criptografía de clave pública protege datos de larga vida."
+        ],
+        "heading": "Objetivo 3.2 — La custodia de claves es el control"
+      },
+      {
+        "body": [
+          "Bell-LaPadula protege la confidencialidad y no dice nada de la integridad; Biba protege la integridad y no dice nada de la confidencialidad; Clark-Wilson añade transacciones bien formadas y separación de funciones para la integridad comercial; Brewer-Nash hace depender el acceso del historial para prevenir conflictos de interés. Las trampas del examen emparejan un modelo correcto con la propiedad equivocada: nombra primero la propiedad, luego el modelo.",
+          "Debajo de cada modelo está el monitor de referencia (reference monitor): a prueba de manipulación, siempre invocado, lo bastante pequeño para verificarse. La mediación completa significa ningún atajo por rendimiento, ninguna puerta trasera de administrador, ninguna decisión en caché que sobreviva a su contexto. La confianza cero (zero trust) es la misma idea a escala de red: autenticar y autorizar por solicitud, con el dispositivo y el contexto, nunca por ubicación ni por un inicio de sesión de esta mañana."
+        ],
+        "heading": "Objetivo 3.1 — Los modelos resuelven una propiedad a la vez"
+      },
+      {
+        "body": [
+          "Los niveles de garantía de evaluación (Evaluation Assurance Levels, EAL) de los Criterios Comunes (Common Criteria) miden con qué rigor se evaluó un producto, no qué tan fuertes son sus funciones. Un EAL más alto es más garantía sobre las afirmaciones hechas; no convierte un diseño débil en uno fuerte, y no sustituye tu propia revisión de arquitectura.",
+          "Los sistemas embebidos e industriales rompen el supuesto de parchearlo todo: credenciales codificadas, protocolos no autenticados y vidas de servicio de diez años son normales. La respuesta gerencial es la arquitectura compensatoria —celdas segmentadas, flujos de datos unidireccionales, hosts de salto (jump hosts), listas de permitidos y monitoreo— más requisitos de compra para que la generación de reemplazo llegue gestionable. En la nube vuelve la misma pregunta de custodia: claves gestionadas por el proveedor, trae tu propia clave (bring-your-own-key, BYOK) y conserva tu propia clave (hold-your-own-key, HYOK) difieren en quién puede realmente usar la clave, y solo la última deja al proveedor incapaz de descifrar."
+        ],
+        "heading": "Objetivo 3.4 — Evaluación, sistemas embebidos y arquitectura en la nube"
+      },
+      {
+        "body": [
+          "El diseño físico es defensa en profundidad con muros: espacio público en el perímetro, funciones sensibles en el núcleo, cada capa exigiendo una credencial más fuerte y dejando un registro. La selección del sitio es parte de ello: una instalación de respaldo que comparte la llanura de inundación, la alimentación eléctrica o la zona de incendio del sitio principal no es un sitio alterno, por buenos que sean sus bastidores.",
+          "La seguridad de las personas supera al equipo en cada decisión de extinción, y el diseño aun así importa: los sistemas de preacción y los agentes limpios protegen a las personas sin hacer de una descarga accidental el desastre. La prevención del delito mediante el diseño ambiental (Crime Prevention Through Environmental Design, CPTED) —iluminación, líneas de visión, paisajismo, definición territorial— disuade antes de que se ponga a prueba una cerradura."
+        ],
+        "heading": "Objetivo 3.3 — El edificio es un control en capas"
+      },
+      {
+        "body": [
+          "Claves: custodia separada de los datos, HSM/KMS, control dual, rotar ante la sospecha, planificar la migración poscuántica según la vida de secreto. Modelos: BLP confidencialidad, Biba integridad, Clark-Wilson transacciones y separación de funciones, Brewer-Nash conflictos. Monitor de referencia: a prueba de manipulación, siempre invocado, verificable; mediación completa, ningún atajo. Evaluación: el EAL es rigor de garantía, no fuerza. Sistemas no parcheables: segmentar, flujos unidireccionales, monitorear, corregir las compras. Físico: capas de afuera hacia adentro, sitio alterno fuera de la huella del desastre, seguridad de las personas primero.",
+          "Escenario de laboratorio escrito: un hospital opera dispositivos de imágenes con contraseñas codificadas en la misma red que facturación, las claves del archivo están en la base de datos del archivo y la sala de respaldo está al otro lado del pasillo. Decide, en orden, qué aíslas hoy, qué custodia mueves este trimestre y qué escribes en la próxima compra; luego defiende cada elección por número de objetivo."
+        ],
+        "heading": "Esencial del examen — resumen de alto rendimiento"
+      }
+    ],
+    "overview": [
+      "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 3.1 principios y modelos de diseño seguro; 3.2 criptografía y gestión de claves; 3.3 diseño de seguridad física y de sitios; 3.4 arquitectura segura de sistemas y nube. Esta lección en profundidad supone adquirido el núcleo del dominio 3 y va adonde una sola lección no puede: la custodia de claves, los límites de los modelos, la garantía de la evaluación, los sistemas que no se pueden parchear y los edificios como control.",
+      "Cómo usar esta lección: lee para las decisiones, no para las definiciones. Cada sección termina en una elección que un gerente de seguridad debe defender: dónde viven las claves, qué propiedad de modelo falta, qué no prueba una calificación de evaluación y cómo proteger un sistema que no puedes cambiar."
+    ]
+  },
+
   'cissp-d4': {
     overview: [
       'El dominio 4 (13 %) es la arquitectura de red segura: proteger los datos mientras se mueven, aislar lo que no debe comunicarse y dar a los usuarios acceso a exactamente lo que necesitan sin confiar en la propia red.',
@@ -588,6 +696,130 @@ export default {
       { title: 'Panorama de la autenticación Kerberos (Microsoft)', url: 'https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview' },
     ],
   },
+  'cissp-d5b': {
+    "cheatSheet": [
+      [
+        "Objetivos",
+        "5.1 acceso, 5.2 identificación/autenticación, 5.3 federación, 5.4 autorización, 5.5 ciclo de vida, 5.6 sistemas de autenticación"
+      ],
+      [
+        "Fuente autoritativa",
+        "RR. HH. impulsa ingreso–traslado–salida; los propietarios aprueban, TI implementa"
+      ],
+      [
+        "Orden de salida",
+        "Desactivar + revocar sesiones primero; borrar al final, tras la retención"
+      ],
+      [
+        "Acumulación / huérfana / inactiva",
+        "Acumulado / propietario ido / sin uso: las revisiones retiran las tres"
+      ],
+      [
+        "DAC / MAC / RBAC / ABAC",
+        "Propietario / etiquetas / rol / atributos+contexto deciden"
+      ],
+      [
+        "Separación de funciones",
+        "Rechazar combinaciones tóxicas al aprovisionar, no en la revisión"
+      ],
+      [
+        "Elevación justo a tiempo",
+        "Privilegio temporal, ligado a la tarea; ningún administrador permanente"
+      ],
+      [
+        "Regla de recuperación",
+        "Ruta de restablecimiento al menos tan fuerte como el inicio que reemplaza"
+      ],
+      [
+        "FIDO2 / llaves de acceso",
+        "Ligadas al origen; la página de phishing no recibe nada reutilizable"
+      ],
+      [
+        "Kerberos",
+        "KDC = AS + TGS, relojes sincronizados; ticket dorado si cae la clave TGT"
+      ],
+      [
+        "OIDC contra OAuth",
+        "Quién se autenticó contra qué puede hacer la app"
+      ],
+      [
+        "Stuffing contra spraying",
+        "Muchos pares filtrados contra pocas contraseñas, muchas cuentas"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Artefacto         Pregunta que responde          Error clásico\n----------------  -----------------------------  ---------------------------\nAfirmación SAML   El IdP avala: este usuario,    Aceptarla sin verificar\n                  estos atributos                audiencia/vencimiento\nToken ID OIDC     Quién se autenticó, cuándo     Usarlo como credencial\n                  y cómo (authN)                 de acceso a una API\nToken de acceso   Esta app puede actuar por el   Tratarlo como prueba\nOAuth             usuario, dentro de este alcance de quién es el usuario\nCookie de sesión  Este navegador inició sesión   Larga, no ligada, sobrevive\n                  antes (token bearer)           al cierre/cambio de clave",
+        "explanation": "Elige y valida según la pregunta que el artefacto realmente responde; la mayoría de las fallas de federación son errores de categoría, no criptografía rota.",
+        "title": "¿Qué prueba el token?"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-63B, guías de identidad digital: autenticación",
+        "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+      },
+      {
+        "title": "Llaves de acceso (Google Identity)",
+        "url": "https://developers.google.com/identity/passkeys"
+      },
+      {
+        "title": "Resumen de autenticación Kerberos (Microsoft)",
+        "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Cada identidad tiene una vida: se verifica y se registra, se aprovisiona con acceso, cambia cuando su titular se traslada, se revisa y finalmente se retira. La mayoría de las fallas reales no están en la puerta principal: están en el medio y al final. Un traslado que añade el acceso del equipo nuevo sin retirar el del equipo anterior crea acumulación de privilegios; una salida que nadie comunicó a TI crea una cuenta huérfana; una cuenta que nadie ha usado en un año está inactiva, e inactiva no es lo mismo que inofensiva, porque un atacante que la encuentra hereda un acceso que nadie vigila.",
+          "La corrección gerencial es hacer autoritativo un sistema y dejar que los eventos impulsen el resto. Recursos humanos es normalmente la fuente de verdad para los empleados: una contratación, un traslado o una terminación registrados allí deberían disparar el aprovisionamiento, el ajuste y el desaprovisionamiento en todas partes, idealmente de forma automática (la sincronización de directorios y estándares como SCIM existen exactamente para esto). El acceso de nacimiento (birthright access) —lo que todos en un rol reciben el primer día— debería ser pequeño y automático; todo lo que lo supere se solicita, lo aprueba el propietario del recurso y tiene límite de tiempo cuando es posible. Cuando el examen pregunta quién aprueba el acceso, la respuesta es el propietario de los datos o del sistema, no TI: TI implementa, los propietarios autorizan.",
+          "El desaprovisionamiento tiene un orden, y el orden es una trampa favorita. Desactiva primero, revoca con ello las sesiones y tokens vivos, luego retira las membresías de grupos y los derechos, y solo borra la cuenta después de cumplir las necesidades de retención e investigación: borrar primero puede destruir la evidencia y la pista de auditoría que podrías necesitar. La misma disciplina aplica a las identidades no humanas: cuentas de servicio, claves API e identidades de máquina también necesitan propietarios, rotación y vencimiento, y una cuenta de servicio compartida con una contraseña que nadie ha cambiado desde la instalación es una huérfana esperando ser encontrada. Las revisiones periódicas de acceso cierran el ciclo: los gerentes recertifican lo que su gente posee, y todo lo no reclamado o injustificado se retira. Una revisión que aprueba todo sin mirar no es un control; es papeleo."
+        ],
+        "heading": "Objetivos 5.5 + 5.2 — La identidad es un ciclo de vida, y se rompe en el medio"
+      },
+      {
+        "body": [
+          "Nombra el factor decisivo y el modelo se nombra solo. Si el propietario del recurso decide quién puede acceder a sus datos, eso es control de acceso discrecional (discretionary access control, DAC): flexible, común y tan bueno como el juicio de los propietarios. Si una autoridad central asigna etiquetas y habilitaciones y el sistema las impone sin importar los deseos del propietario, eso es control de acceso obligatorio (mandatory access control, MAC): rígido por diseño, en casa donde la clasificación importa. Si los permisos se adjuntan a las funciones laborales y las personas los heredan al ocupar un rol, eso es control de acceso basado en roles (role-based access control, RBAC), el caballo de batalla del aprovisionamiento empresarial. Si la decisión sopesa atributos del sujeto, del recurso y del entorno —departamento, salud del dispositivo, ubicación, hora, valor de la transacción—, eso es control de acceso basado en atributos (attribute-based access control, ABAC), el más expresivo y el más difícil de mantener comprensible. El control basado en reglas aplica reglas fijadas por la autoridad (permitir esta red, denegar esta hora); el control basado en riesgo ajusta el requisito al riesgo del momento, reforzando la autenticación cuando el contexto se ve mal.",
+          "Dos refinamientos separan aprobar de casi aprobar. Primero, la separación de funciones es una propiedad de autorización, no una cortesía de personal: la persona que puede crear un proveedor no debe ser la que puede pagar a ese proveedor, y los sistemas de aprovisionamiento deberían rechazar las combinaciones tóxicas en vez de confiar en que las revisiones las atrapen después. Segundo, el privilegio permanente es el enemigo: la elevación justo a tiempo concede derechos de administrador para una tarea y ventana acotadas, y luego los retira, de modo que una cuenta común robada no es un dominio robado. El privilegio mínimo, la necesidad de saber y las interfaces restringidas —menús y vistas que simplemente nunca ofrecen la acción peligrosa— son el mismo instinto en capas distintas: hacer lo incorrecto imposible o temporal, no meramente prohibido."
+        ],
+        "heading": "Objetivo 5.4 — Los modelos de acceso resuelven problemas distintos"
+      },
+      {
+        "body": [
+          "La identificación afirma, la autenticación prueba, la autorización permite, la rendición de cuentas atribuye; y la rendición de cuentas se derrumba en el momento en que las cuentas se comparten, porque un registro que dice «admin lo hizo» no acusa a nadie. La verificación de identidad va antes que todo: qué tan fuerte verificaste quién es alguien al inscribirse pone techo a cuánto puede significar cualquier inicio de sesión posterior, razón por la cual la recuperación de cuenta —el restablecimiento en la mesa de ayuda, el enlace enviado por correo— debe ser al menos tan fuerte como la autenticación que reemplaza. Los atacantes lo saben; una llamada telefónica convincente a una mesa de ayuda ha derrotado más MFA que cualquier criptoanálisis.",
+          "Juzga los factores por el ataque del escenario. Las contraseñas fallan ante la reutilización, el phishing y las adivinanzas; la guía moderna (NIST SP 800-63B) favorece por tanto la longitud, el filtrado contra contraseñas conocidas como filtradas y el cambio ante evidencia de compromisión en vez de según un calendario. Los códigos SMS añaden un factor pero viajan por un canal que puede sufrir intercambio de SIM e interceptación, así que son el segundo factor más débil. Las aprobaciones push fallan ante la fatiga —aprueba suficientes avisos a las 2 a. m. y uno se toca— salvo que se muestre coincidencia de número o contexto. Los autenticadores resistentes al phishing (llaves de seguridad FIDO2 y llaves de acceso) ligan la respuesta al origen del sitio real, de modo que una página imitadora no recibe nada reutilizable; esa propiedad, no la conveniencia, es por qué el examen los prefiere cuando el phishing es la amenaza. La biometría intercambia falsos rechazos por falsas aceptaciones, y para una puerta que protege activos ajustas hacia rechazar impostores aun al costo de incomodar al personal.",
+          "Detrás del inicio de sesión están los sistemas. Kerberos da inicio de sesión único basado en tickets dentro de un reino, con el centro de distribución de claves (Key Distribution Center, KDC) como tercero confiable y punto único de falla; también necesita relojes sincronizados, y sus tickets pueden robarse y reutilizarse (pass-the-ticket) o falsificarse por completo si cae la clave de la cuenta que concede tickets (un ticket dorado, golden ticket). LDAP es el protocolo de directorio que guarda y consulta identidades: es una guía telefónica con una operación de enlace, no un sistema de autenticación por sí solo. Para dispositivos de red, RADIUS centraliza autenticación, autorización y registro para el acceso a la red, mientras que TACACS+ separa las tres y cifra toda la carga útil, razón por la cual encaja en la administración de dispositivos, donde importa la autorización por comando."
+        ],
+        "heading": "Objetivos 5.2 + 5.6 — La fuerza de autenticación depende del factor, no del conteo"
+      },
+      {
+        "body": [
+          "La federación permite que una organización confíe en identidades afirmadas por el proveedor de identidad de otra, de modo que los usuarios se autentican una vez, en casa, y llegan a servicios asociados sin una segunda contraseña. Los protocolos se dividen por tarea. SAML lleva afirmaciones XML firmadas, establecidas desde hace tiempo en el inicio de sesión único empresarial. OpenID Connect (OIDC) es una capa de identidad sobre OAuth 2.0 y responde «¿quién es este usuario?» con un token de identidad (ID token). OAuth 2.0 mismo responde una pregunta distinta —«¿puede esta aplicación actuar en nombre del usuario, y cuánto?»— con tokens de acceso con alcance; es delegación de autorización, no autenticación, y tratar un token de acceso como prueba de identidad es un error de diseño clásico que el examen adora.",
+          "La confianza prestada debe estar acotada. La parte que confía valida la firma, el emisor, la audiencia y el vencimiento de la afirmación: sáltate la verificación de audiencia y un token emitido para un servicio abre otro. Las sesiones después de la federación siguen siendo sesiones: necesitan vencimientos, identificadores seguros e impredecibles, reautenticación para acciones sensibles e invalidación al cerrar sesión y al cambiar la contraseña, o el inicio fuerte protege una cookie débil y robable. Y la federación concentra el riesgo exactamente como concentra la conveniencia: compromete el proveedor de identidad y cada servicio que confía cae junto, razón por la cual el proveedor de identidad recibe la protección, el monitoreo y la disciplina de recuperación más fuertes del parque."
+        ],
+        "heading": "Objetivo 5.3 — La federación es confianza prestada; sabe qué prueba el token"
+      },
+      {
+        "body": [
+          "El acceso físico y el lógico son un solo problema en dos capas: una credencial, una esclusa y un bastidor con llave deciden quién puede tocar la máquina; las cuentas, grupos y políticas deciden qué logra tocarla. El acceso remoto amplía ambos: cada VPN, portal y consola en la nube es una puerta que debe exigir la misma prueba que el edificio, ajustada al dispositivo y al contexto, porque la ubicación de red de una solicitud ya casi no prueba nada.",
+          "Los ataques a credenciales son industriales, así que la defensa también debe serlo. El credential stuffing reutiliza a gran escala pares usuario–contraseña filtrados, apostando a la reutilización; la pulverización de contraseñas (password spraying) prueba unas pocas contraseñas comunes en muchas cuentas para mantenerse bajo los umbrales de bloqueo; ambos se atenúan con filtrado de contraseñas filtradas, MFA, limitación que vigila entre cuentas en vez de por cuenta, y señales de viaje imposible y de riesgo. El phishing con adversario en el medio (adversary-in-the-middle, AiTM) hace de proxy del inicio real y roba la cookie de sesión después de que la MFA tiene éxito: la lección es que la MFA protege el evento de inicio, mientras que la ligadura del token, las sesiones cortas y los factores resistentes al phishing protegen lo que sigue. El pass-the-hash reutiliza un hash de contraseña robado donde el protocolo lo acepta como prueba, razón por la cual importan las contraseñas únicas de administrador local y la administración por niveles: la compromisión de una estación de trabajo no debe ser la llave de cada servidor. En cada caso, la respuesta gerencial superpone prevención, detección y una ruta de recuperación que no devuelve la cuenta al atacante."
+        ],
+        "heading": "Objetivo 5.1 — El control de acceso se encuentra con el atacante"
+      },
+      {
+        "body": [
+          "Ciclo de vida: RR. HH. (o la fuente autoritativa) impulsa ingreso–traslado–salida; acceso de nacimiento pequeño y automático, el resto aprobado por el propietario; desactivar y revocar sesiones antes de borrar; las revisiones retiran acumulación, huérfanas e inactivas; las cuentas de servicio tienen propietarios, rotación y vencimiento. Modelos: DAC decide el propietario, MAC deciden las etiquetas, RBAC decide la función, ABAC deciden atributos y contexto, el basado en riesgo refuerza con el riesgo; la separación de funciones rechaza combinaciones tóxicas; el justo a tiempo mata el privilegio permanente. Autenticación: recuperación no más débil que el inicio; longitud y filtrado de filtraciones sobre rotación forzada; SMS el segundo factor más débil, push necesita coincidencia de número, FIDO2/llaves de acceso resisten el phishing; Kerberos necesita tiempo sincronizado y un KDC protegido; RADIUS para acceso a la red, TACACS+ para administración de dispositivos. Federación: afirmaciones SAML, OIDC prueba quién, OAuth delega cuánto: nunca confundas los dos últimos; valida firma, emisor, audiencia, vencimiento; protege el proveedor de identidad como las llaves de cada edificio. Ataques: el stuffing apuesta a la reutilización, el spraying esquiva el bloqueo, AiTM roba la sesión tras la MFA, pass-the-hash/ticket reutiliza la prueba: superpón MFA, filtrado, limitación, sesiones cortas y ligadas y administración por niveles.",
+          "Escenario de laboratorio escrito: un grupo hospitalario tiene 400 cuentas inactivas, enfermeras trasladadas de sala que conservan el acceso a la sala anterior, una cuenta de servicio compartida que opera el archivo de imágenes con una contraseña de cinco años, restablecimientos en la mesa de ayuda concedidos solo con el número de empleado y un nuevo portal de pacientes federado al proveedor de identidad del personal. Decide, en orden, qué desactivas hoy, qué automatización del ciclo de vida construyes este trimestre, cómo separas la confianza de pacientes y personal y qué escribes en la política para cuentas de servicio y restablecimientos; luego defiende cada elección por número de objetivo."
+        ],
+        "heading": "Esencial del examen — resumen de alto rendimiento"
+      }
+    ],
+    "overview": [
+      "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 5.1 acceso a los activos; 5.2 identificación y autenticación; 5.3 federación; 5.4 mecanismos de autorización; 5.5 ciclo de vida de aprovisionamiento de identidades y accesos; 5.6 sistemas de autenticación.",
+      "Esta lección en profundidad supone adquirido el núcleo del dominio 5 y va adonde una sola lección no puede: la maquinaria de ingreso–traslado–salida (joiner–mover–leaver), qué modelo de acceso encaja en un escenario, qué prueba un token y cómo se roban realmente las credenciales. Cómo usar esta lección: lee para las decisiones, no para las definiciones. Cada sección termina en una elección que un gerente de seguridad debe defender: quién es la fuente autoritativa de una identidad, qué pasa la hora en que alguien se va, qué propiedad de modelo prueba el escenario y qué ataque sobrevive o no tu factor elegido."
+    ]
+  },
+
   'cissp-d6': {
     "overview": [
       "El dominio 6 (12 %) pregunta cómo sabes que tus controles realmente funcionan. La evaluación y las pruebas van desde escaneos automatizados hasta auditorías independientes, y sus resultados deben llegar a la dirección en términos que el negocio entienda.",
@@ -693,6 +925,128 @@ export default {
       }
     ]
   },
+  'cissp-d6b': {
+    "cheatSheet": [
+      [
+        "Objetivos",
+        "6.1 estrategia, 6.2 pruebas de controles, 6.3 datos de procesos, 6.4 reporte, 6.5 auditorías"
+      ],
+      [
+        "Regla de alcance",
+        "Sigue el riesgo y el flujo de datos; la fragilidad solo cambia el método"
+      ],
+      [
+        "Diseño contra operación",
+        "La política prueba intención; las transacciones muestreadas prueban operación"
+      ],
+      [
+        "Evaluar / penetrar / equipo rojo",
+        "Encontrar / explotar / probar detección y respuesta"
+      ],
+      [
+        "Escaneo con credenciales",
+        "Lee la verdad de parches y configuración que una vista externa pierde"
+      ],
+      [
+        "Trampa de cobertura",
+        "Líneas ejecutadas, no afirmaciones, interfaces ni casos de abuso"
+      ],
+      [
+        "Evidencia de registros",
+        "Central, protegida, sincronizada, retenida por necesidad"
+      ],
+      [
+        "KPI contra KRI",
+        "Desempeño pasado contra advertencia temprana de riesgo"
+      ],
+      [
+        "Disciplina de excepción",
+        "Propietario, vencimiento, controles compensatorios, fecha de revisión"
+      ],
+      [
+        "Regla de cierre",
+        "Volver a probar antes de cerrar; el estado del ticket es una afirmación"
+      ],
+      [
+        "SOC 2 I contra II",
+        "Diseño en un momento contra operación en un periodo"
+      ],
+      [
+        "Muestra de auditoría",
+        "Población independiente, elegida por el auditor, las fallas amplían"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Evidencia                Prueba                  No prueba\n-----------------------  ----------------------  ------------------------\nPolítica aprobada        Intención de diseño     Que el control operó\nEntrevista con propietario Creencia y conciencia Que algo sucedió\nUna ejecución observada  Capacidad hoy           Operación todo el año\nTransacciones muestreadas Operación en el periodo Que cada caso fue limpio\nSOC 2 Tipo I             Diseño en un momento    Eficacia en el tiempo\nSOC 2 Tipo II            Operación en el periodo Sistemas fuera de alcance\nRespaldos en verde       Datos escritos          Restauración según RTO/RPO\nHallazgo del escáner     Una verificación coincidió Explotable aquí, ahora",
+        "explanation": "Empareja la evidencia con la afirmación. La mayoría de las fallas de evaluación son errores de categoría: evidencia de diseño ofrecida para afirmaciones de operación.",
+        "title": "¿Qué prueba realmente esta evidencia?"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-115, guía técnica de pruebas de seguridad de la información",
+        "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+      },
+      {
+        "title": "NIST SP 800-53A, evaluación de controles de seguridad y privacidad",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final"
+      },
+      {
+        "title": "Informes SOC 2 de AICPA",
+        "url": "https://www.aicpa-cima.com/topic/audit-and-assurance/audit-and-assurance-greater-than-soc-2"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "La evaluación falla antes de empezar cuando el alcance se dibuja alrededor de la conveniencia en vez del riesgo. Parte de los activos y flujos de datos cuya compromisión dolería, las amenazas que plausiblemente los alcanzan y los controles en los que piensas apoyarte; luego elige métodos que prueben esos controles. Una prueba de penetración de la capa web que exime la base de datos detrás de ella, un escaneo que excluye el concentrador VPN frágil por el que el personal se autentica a diario, una auditoría de un producto de proveedor que no operas: cada uno fabrica garantía definiendo la parte difícil fuera del alcance. La fragilidad cambia el método —revisión de configuración, análisis pasivo, avisos del proveedor, una instancia de prueba—, nunca la honestidad del alcance.",
+          "La estrategia también significa cadencia y disparadores. La evaluación continua y la periódica responden preguntas distintas: el escaneo de vulnerabilidades y la simulación de brecha y ataque (breach-and-attack simulation, BAS) vigilan la deriva entre eventos, mientras que las pruebas de penetración, las auditorías y las pruebas de restauración prueban profundidad en un momento dado. Reevalúa ante el cambio —sistema nuevo, datos nuevos, proveedor nuevo, incidente mayor—, no solo según el calendario. Y la autorización es parte de la estrategia, no papeleo posterior: alcance escrito, reglas de compromiso, un propietario que realmente pueda consentir por cada sistema tocado y una ruta de detención y notificación cuando las pruebas encuentran algo fuera de la cerca. El examen trata las pruebas no autorizadas como acceso no autorizado, por buena que sea la intención."
+        ],
+        "heading": "Objetivo 6.1 — Estrategia primero: ¿qué intentamos probar?"
+      },
+      {
+        "body": [
+          "Cada afirmación sobre un control tiene dos mitades: fue bien diseñado y operó. Las políticas, los diagramas y una sola ejecución observada prueban la primera; solo la evidencia a lo largo del tiempo prueba la segunda. Por eso muestrear transacciones reales —salidas rastreadas desde registros de RR. HH. hasta fechas de desactivación, cambios rastreados desde el ticket hasta el despliegue, reembolsos rastreados hasta dos aprobadores distintos— supera a las entrevistas y los recorridos. La indagación te dice qué cree la gente; la inspección te dice qué se pretendía; la observación te dice qué pasó mientras mirabas; la reejecución y el muestreo te dicen qué pasa realmente. Elige el método que coincide con la afirmación y sospecha de cualquier evaluación construida por completo con los dos más débiles.",
+          "La caja de herramientas técnica se divide igual. La evaluación de vulnerabilidades encuentra y clasifica; las pruebas de penetración explotan para probar impacto; el equipo rojo (red team) persigue un objetivo sigilosamente para probar detección y respuesta de extremo a extremo; la simulación de brecha y ataque emula con seguridad técnicas conocidas de forma continua para atrapar la deriva de controles. Los escaneos con credenciales ven niveles de parches y configuración local que una vista externa no puede; los escaneos no autenticados ven lo que ve un extraño: necesitas ambas vistas y no confundirlas. Las pruebas de software tienen sus propias trampas: la cobertura de código cuenta líneas ejecutadas, no afirmaciones hechas ni interfaces ejercitadas; el fuzzing prueba que la entrada mal formada no tumba el analizador, no que la lógica de autorización sea correcta; los casos de mal uso prueban cómo se abusa de las funciones, lo que los casos de uso nunca preguntan. En cada caso, valida antes de actuar: un hallazgo del escáner y una negación del proveedor son ambos afirmaciones hasta que alguien verifica la compilación real, la retroportación y la configuración."
+        ],
+        "heading": "Objetivo 6.2 — Pruebas de controles: el diseño no es la operación"
+      },
+      {
+        "body": [
+          "Los datos de procesos de seguridad son la materia prima de cada afirmación posterior, así que su integridad es un control en sí. Los registros pertenecen a un almacén central, de acceso restringido, evidente ante manipulación, con relojes sincronizados y retención fijada por necesidades de detección, investigación y legales; no en cada servidor, sobrescritos en siete días, revisados por los administradores cuyas acciones registran. La separación de funciones aplica a la evidencia: las personas no deben ser las únicas revisoras de su propia actividad privilegiada. La misma disciplina cubre datos de gestión de cuentas, registros de capacitación y verificación de respaldos: recogidos de una fuente independiente, retenidos el tiempo suficiente para importar y protegidos de las personas a las que podrían incriminar.",
+          "Las métricas convierten esos datos en gobernanza, y las métricas pueden mentir por definición. Un promedio de tiempo de detección que excluye casos reclasificados como eventos, una tasa de parcheo que retira activos no parcheables del denominador, una tasa de finalización de capacitación presentada como reducción de riesgo: cada una es una definición elegida para halagar. Las métricas honestas declaran su población, emparejan actividad con resultado (tasa de clics y tasa de reporte, no solo finalización), separan indicadores de desempeño que reportan el pasado de indicadores de riesgo que advierten temprano y sobreviven una muestra independiente de sus clasificaciones. Cuando se descubre que una métrica excluye los casos malos, el movimiento gerencial es corregir la definición, reexpresar la tendencia y decirlo a la gobernanza: la comparabilidad con una historia engañosa vale menos que una imagen verdadera."
+        ],
+        "heading": "Objetivo 6.3 — Datos de procesos: registros, métricas y la pista de evidencia"
+      },
+      {
+        "body": [
+          "Los hallazgos se convierten en decisiones de riesgo mediante el análisis: explotabilidad en tu entorno, impacto de negocio del activo, controles compensatorios ya presentes y ventana de exposición. Las puntuaciones brutas de severidad no pueden hacer esto por ti: una falla crítica en un sistema de laboratorio aislado y la misma falla en la pasarela de pagos son riesgos distintos con la misma etiqueta. Prioriza por riesgo, asigna un propietario nombrado y una fecha, y donde una corrección debe esperar, gobierna la espera: una excepción limitada en el tiempo con controles compensatorios, monitoreo y fecha de revisión, aceptada por el propietario del riesgo; nunca un ticket silencioso, una verificación suprimida o una etiqueta de falso positivo aplicada por conveniencia.",
+          "El reporte es en capas porque las audiencias deciden cosas distintas. Los ejecutivos reciben riesgo de negocio, tendencia y la decisión de financiamiento o aceptación requerida, en lenguaje claro; los ingenieros reciben pasos de reproducción, versiones afectadas y guía de corrección; los auditores reciben alcance, método, muestra y evidencia. Una evaluación, tres profundidades, ninguna contradicción. Luego cierra el ciclo: remediación afirmada no es remediación probada. Vuelve a probar el hallazgo —reescaneo dirigido, verificación del probador, simulacro de restauración— porque las correcciones fallan, las correcciones parciales aprueban tickets y los cambios introducen fallas nuevas. Un programa de evaluación cuyos hallazgos nunca se vuelven a probar es un buzón de sugerencias con un escáner adjunto."
+        ],
+        "heading": "Objetivo 6.4 — Analizar, reportar, remediar, volver a probar"
+      },
+      {
+        "body": [
+          "Una auditoría vende una cosa: garantía objetiva. La auditoría interna la provee desde dentro, y su línea de reporte decide si puede: reportar al comité de auditoría o a la junta preserva la independencia; reportar al CIO cuyos sistemas se auditan invita hallazgos suavizados. Las auditorías externas y de terceros añaden independencia al costo del contexto, razón por la cual el alcance, el periodo y los criterios deben leerse antes que la opinión: un informe SOC 2 Tipo I describe el diseño de controles en un momento dado, el Tipo II prueba la eficacia operativa durante meses, SOC 1 aborda controles de reporte financiero, y ninguno cubre sistemas fuera del alcance declarado ni responsabilidades que el informe te devuelve como controles complementarios de la entidad usuaria.",
+          "La disciplina de muestreo es donde las auditorías se ganan y se pierden. La población debe venir de una fuente independiente —terminaciones de RR. HH., el registro completo de cambios, el inventario completo de activos— y el auditor selecciona la muestra, porque la evidencia elegida por el equipo auditado prueba curaduría, no control. Las fallas de muestra son hallazgos, no ruido: tres desaprovisionamientos tardíos en veinticinco salidas significa que el control opera aproximadamente al ochenta y ocho por ciento, y la respuesta correcta es una muestra más grande, una calificación honesta de deficiencia y reparación de causa raíz; nunca una muestra nueva sorteada hasta que una apruebe. La revisión gerencial cierra el circuito solo cuando registra decisiones, propietarios y plazos y les da seguimiento; métricas presentadas trimestralmente sin acción asentada en actas es teatro, no gobernanza."
+        ],
+        "heading": "Objetivo 6.5 — Auditorías: la independencia es el producto"
+      },
+      {
+        "body": [
+          "Estrategia: el alcance sigue el riesgo y el flujo de datos; la fragilidad cambia el método, no el alcance; reevaluar ante el cambio; autorización escrita y reglas de compromiso antes de cualquier prueba. Pruebas: el diseño no es la operación: muestrea transacciones a lo largo del tiempo; la evaluación encuentra, la prueba de penetración explota, el equipo rojo prueba detección y respuesta, BAS vigila la deriva; los escaneos con credenciales ven la verdad local, los externos ven la vista del extraño; la cobertura no es corrección, el fuzzing no es lógica. Datos de procesos: registros centrales, protegidos, sincronizados en el tiempo; nadie revisa solo su propia actividad; las métricas declaran su población y emparejan actividad con resultado; KPI reporta el pasado, KRI advierte temprano. Reporte: priorizar por riesgo, no por severidad bruta; las excepciones son limitadas en el tiempo con controles compensatorios y un propietario; reportes en capas para ejecutivos, ingenieros, auditores; volver a probar antes de cerrar. Auditorías: la independencia es el producto: la auditoría interna reporta al lado de la junta; Tipo I es diseño, Tipo II es operación; población independiente, muestra elegida por el auditor; las fallas de muestra amplían la mirada.",
+          "Escenario de laboratorio escrito: una empresa de pagos tiene paneles de respaldo en verde sin prueba de restauración, una prueba de penetración con alcance que evita su base de datos de pagos, hallazgos de escaneo cerrados por dicho del proveedor, métricas de detección que excluyen brechas reclasificadas y auditoría interna reportando al CIO. Decide qué pruebas primero, qué redefines en alcance, qué métrica reexpresas a la junta y qué cambio de línea de reporte propones; luego defiende cada elección por número de objetivo."
+        ],
+        "heading": "Esencial del examen — resumen de alto rendimiento"
+      }
+    ],
+    "overview": [
+      "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 6.1 estrategias de evaluación y pruebas; 6.2 pruebas de controles de seguridad; 6.3 datos de procesos de seguridad; 6.4 análisis y reporte de hallazgos; 6.5 auditorías internas y de terceros.",
+      "Esta lección en profundidad supone adquirido el núcleo del dominio 6 y plantea la pregunta gerencial detrás de cada técnica: ¿qué evidencia haría verdadera esta afirmación? Un escaneo, una prueba, una auditoría y una métrica no son intercambiables: cada uno prueba algo distinto, ante una audiencia distinta, con una vida útil distinta. Lee para la elección que debes defender: alcance, método, muestra, independencia y qué pasa después de que llega el informe."
+    ]
+  },
+
   'cissp-d7': {
     "overview": [
       "El dominio 7 (13 %) es operaciones de seguridad: ejecutar investigaciones, manejar incidentes, aplicar parches, respaldar y recuperar, y mantener seguras a las personas. Es donde la política se encuentra con la llamada telefónica de las 3 a. m.",

@@ -7,18 +7,6 @@ export default {
     "summary": "Architecture et composants réseau sécurisés, canaux protégés, accès distant et tiers, et atténuation des attaques réseau.",
     "title": "Domaine 4 : Communication et réseaux en profondeur (13 %)"
   },
-  "cissp-d6b": {
-    "summary": "Stratégie d’évaluation, tests de contrôles, audits, preuves, indicateurs et remédiation qui se referme vraiment.",
-    "title": "Domaine 6 : Évaluation et tests en profondeur (12 %)"
-  },
-  "cissp-d5b": {
-    "summary": "Cycle de vie des identités et provisionnement, modèles d’accès, fédération et jetons, attaques contre les identifiants.",
-    "title": "Domaine 5 : Identité et accès en profondeur (13 %)"
-  },
-  "cissp-d3b": {
-    "summary": "Cycle de vie cryptographique et HSM, modèles en profondeur, évaluation, systèmes industriels et conception physique.",
-    "title": "Domaine 3 : Architecture en profondeur (13 %)"
-  },
   "py-flow": {
     "summary": "if/elif/else, boucles et définition de fonctions.",
     "title": "Contrôle de flux et fonctions"

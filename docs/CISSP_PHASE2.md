@@ -113,21 +113,21 @@ pentest scope argument, Metrics that hide the breach.
   judgment questions yet).
 
 ## Game-plan slice 1 (Dec 19, 2026)
-- Domain 3 Deep Dive (`cissp-d3b`): objectives-first lesson (3.1–3.4) + 20 original cards. English-first; FR/ES title/summary only, body/cards pending translation.
+- Domain 3 Deep Dive (`cissp-d3b`): objectives-first lesson (3.1–3.4) + 20 original cards. FR/ES body + cards translated 2026-12-19 (queue entry removed).
 - Six more judgment questions (2 each D2/D5/D6): 18 total, 6 per domain. Original fictional scenarios, FR/ES pending.
 
 ## Game-plan slice 2 (Dec 19, 2026)
-- Domain 5 Deep Dive (`cissp-d5b`): objectives-first lesson (5.1–5.6) + 20 original cards. English-first; FR/ES title/summary only, body/cards pending translation (queued with `cissp-d3b`).
+- Domain 5 Deep Dive (`cissp-d5b`): objectives-first lesson (5.1–5.6) + 20 original cards. FR/ES body + cards translated 2026-12-19 (queue entry removed).
 - Final six judgment questions (2 each D2/D5/D6): 24 total, 8 per domain — original 24-scenario plan complete. Original fictional scenarios, FR/ES pending.
 - Distractor repair: earlier 12 judgment questions rewritten length-balanced (correct was longest in 12/12); length test now covers all 24 (correct never longest, shortest ≥80% of longest).
 
 ## Game-plan slice 3 (Dec 19, 2026)
 - Diagnostic pre-test (`/academy/cissp/diagnostic`): 40 original questions, 5 per domain (equal counts, not exam-weighted), each mapped to a current-outline objective and routed to the lesson that teaches it. No timer, no pass/fail; report ranks weak domains/objectives weakest-first with an ordered study plan. Served premium via `GET /api/content/cissp-diagnostic`; English-first, FR/ES pending (page chrome localized EN/fr-FR/ES). Correct option is never the longest (exporter + backend tests pin this).
-- Domain 6 Deep Dive (`cissp-d6b`): objectives-first lesson (6.1–6.5) + 20 original cards. English-first; FR/ES title/summary only, body/cards queued with `cissp-d3b`/`cissp-d5b`.
+- Domain 6 Deep Dive (`cissp-d6b`): objectives-first lesson (6.1–6.5) + 20 original cards. FR/ES body + cards translated 2026-12-19 (queue entry removed).
 - Census: 225 decks/lessons, 3,289 cards, sitemap 359.
 
 ## Game-plan slice 4 (Dec 19, 2026)
-- Domain 4 Deep Dive (`cissp-d4b`): objectives-first lesson (4.1–4.4) + 20 original cards (5 per objective, correct never longest). English-first; FR/ES title/summary only, body/cards queued with `cissp-d3b`/`cissp-d5b`/`cissp-d6b`.
+- Domain 4 Deep Dive (`cissp-d4b`): objectives-first lesson (4.1–4.4) + 20 original cards (5 per objective, correct never longest). English-first; FR/ES title/summary only, body/cards queued (sole `LESSON_I18N_QUEUE` entry after the d3b/d5b/d6b translations).
 - Census: 226 decks/lessons, 3,309 cards, sitemap 360.
 ## Judgment FR/ES (Dec 19, 2026)
 - All 24 judgment questions translated fr-FR (`vous`) + neutral es (`tú`): stem, 4 options, 4 rationales and takeaway each, in exporter-only `src/data/academy/i18n/cissp-judgment.{fr,es}.js`, keyed by the shared question UUID with options in authored order (`correctIndex` unchanged). Commands/code and exam acronyms (MFA, DLP, SSD, RTO/RPO, ABAC…) stay English per `docs/LOCALIZATION-GLOSSARY.md`.

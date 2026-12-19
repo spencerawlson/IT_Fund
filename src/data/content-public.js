@@ -34006,9 +34006,12 @@ export const lessonExcerptsI18n = {
     "cissp-d2": "Le domaine 2 (10 %) consiste à savoir quelles informations vous détenez, qui en est responsable, comment elles sont classées, combien de temps vous les conservez et comment vous les détruisez. Cela semble administratif, mais des données jamais inventoriées ou jamais détruites sont à l'origine de nombreuses violations.",
     "cissp-d2b": "Cette plongée approfondie prolonge le domaine 2 au-delà de la classification et de l'assainissement, sur toute la vie des données : les phases du cycle de vie que la protection doit suivre, les rôles qui gouvernent les données, la durée de conservation et le moment où la destruction doit s'arrêter, le fonctionnement de la prévention des pertes de données sur le réseau, le poste et le cloud, et les mesures qui protègent les données dans les environnements cloud.",
     "cissp-d3": "Le domaine 3 (13 %) couvre la façon dont les systèmes sécurisés sont conçus et construits, des modèles de sécurité formels aux racines de confiance matérielles, en passant par les choix de cryptographie et la protection physique des installations.",
+    "cissp-d3b": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 3.1 principes et modèles de conception sécurisée ; 3.2 cryptographie et gestion des clés ; 3.3 conception de la sécurité physique et des sites ; 3.4 architecture sécurisée des systèmes et du cloud. Cette leçon en profondeur suppose le socle du domaine 3 acquis et va là où une seule leçon ne peut pas aller : la garde des clés, les limites des modèles, l'assurance de l'évaluation, les systèmes impossibles à corriger et les bâtiments comme mesure de sécurité.",
     "cissp-d4": "Le domaine 4 (13 %) est l'architecture réseau sécurisée : protéger les données pendant qu'elles circulent, isoler ce qui ne devrait pas communiquer et donner aux utilisateurs accès à exactement ce dont ils ont besoin sans faire confiance au réseau lui-même.",
     "cissp-d5": "Le domaine 5 (13 %) est la gestion des identités et des accès : s'assurer que les bonnes personnes, et elles seules, atteignent les bonnes ressources, et que tout ce qu'elles font leur est attribuable.",
+    "cissp-d5b": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 5.1 accès aux actifs ; 5.2 identification et authentification ; 5.3 fédération ; 5.4 mécanismes d'autorisation ; 5.5 cycle de vie de provisionnement des identités et des accès ; 5.6 systèmes d'authentification.",
     "cissp-d6": "Le domaine 6 (12 %) demande comment vous savez que vos mesures de sécurité fonctionnent réellement. L'évaluation et les tests vont des analyses automatisées aux audits indépendants, et leurs résultats doivent parvenir à la direction dans des termes que l'entreprise comprend.",
+    "cissp-d6b": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 6.1 stratégies d'évaluation et de test ; 6.2 test des mesures de sécurité ; 6.3 données des processus de sécurité ; 6.4 analyse et rapport des constats ; 6.5 audits internes et tiers.",
     "cissp-d7": "Le domaine 7 (13 %) est celui des opérations de sécurité : mener les enquêtes, gérer les incidents, appliquer les correctifs, sauvegarder et restaurer, et protéger les personnes. C'est là que la politique rencontre l'appel téléphonique de 3 heures du matin.",
     "cissp-d8": "Le domaine 8 (10 %) est la sécurité du développement logiciel. La plupart des vulnérabilités sont écrites, pas installées ; l'endroit le moins coûteux pour les corriger est donc dans les exigences et la conception, bien avant que le code n'atteigne la production.",
     "cissp-cap-d1": "Les scénarios du domaine 1 testent si vous pensez comme un conseiller en risques, pas comme un technicien. L'examen récompense la réponse qui suit le processus de risque : évaluer, choisir un traitement, documenter et faire accepter ce qui reste par le bon propriétaire.",
@@ -34070,9 +34073,12 @@ export const lessonExcerptsI18n = {
     "cissp-d2": "El dominio 2 (10 %) trata de saber qué información tienes, quién es responsable de ella, cómo se clasifica, cuánto tiempo la conservas y cómo la destruyes. Suena administrativo, pero los datos que nunca se inventariaron o nunca se destruyeron están detrás de muchas brechas.",
     "cissp-d2b": "Esta inmersión profunda extiende el dominio 2 más allá de la clasificación y la sanitización, a toda la vida de los datos: las fases del ciclo de vida que la protección debe seguir, los roles que gobiernan los datos, cuánto tiempo se conservan y cuándo debe detenerse la destrucción, cómo funciona la prevención de pérdida de datos en red, endpoint y nube, y los controles que protegen los datos en entornos de nube.",
     "cissp-d3": "El dominio 3 (13 %) cubre cómo se diseñan y construyen los sistemas seguros, desde los modelos formales de seguridad hasta las raíces de confianza de hardware, las decisiones de criptografía y la protección física de las instalaciones.",
+    "cissp-d3b": "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 3.1 principios y modelos de diseño seguro; 3.2 criptografía y gestión de claves; 3.3 diseño de seguridad física y de sitios; 3.4 arquitectura segura de sistemas y nube. Esta lección en profundidad supone adquirido el núcleo del dominio 3 y va adonde una sola lección no puede: la custodia de claves, los límites de los modelos, la garantía de la evaluación, los sistemas que no se pueden parchear y los edificios como control.",
     "cissp-d4": "El dominio 4 (13 %) es la arquitectura de red segura: proteger los datos mientras se mueven, aislar lo que no debe comunicarse y dar a los usuarios acceso a exactamente lo que necesitan sin confiar en la propia red.",
     "cissp-d5": "El dominio 5 (13 %) es la gestión de identidades y accesos: asegurar que las personas correctas, y solo ellas, lleguen a los recursos correctos, y que todo lo que hacen sea atribuible a ellas.",
+    "cissp-d5b": "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 5.1 acceso a los activos; 5.2 identificación y autenticación; 5.3 federación; 5.4 mecanismos de autorización; 5.5 ciclo de vida de aprovisionamiento de identidades y accesos; 5.6 sistemas de autenticación.",
     "cissp-d6": "El dominio 6 (12 %) pregunta cómo sabes que tus controles realmente funcionan. La evaluación y las pruebas van desde escaneos automatizados hasta auditorías independientes, y sus resultados deben llegar a la dirección en términos que el negocio entienda.",
+    "cissp-d6b": "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 6.1 estrategias de evaluación y pruebas; 6.2 pruebas de controles de seguridad; 6.3 datos de procesos de seguridad; 6.4 análisis y reporte de hallazgos; 6.5 auditorías internas y de terceros.",
     "cissp-d7": "El dominio 7 (13 %) es operaciones de seguridad: ejecutar investigaciones, manejar incidentes, aplicar parches, respaldar y recuperar, y mantener seguras a las personas. Es donde la política se encuentra con la llamada telefónica de las 3 a. m.",
     "cissp-d8": "El dominio 8 (10 %) es seguridad en el desarrollo de software. La mayoría de las vulnerabilidades se escriben, no se instalan, así que el lugar más barato para corregirlas está en los requisitos y el diseño, mucho antes de que el código llegue a producción.",
     "cissp-cap-d1": "Los escenarios del dominio 1 prueban si piensas como un asesor de riesgos, no como un técnico. El examen recompensa la respuesta que sigue el proceso de riesgo: evaluar, elegir un tratamiento, documentar y hacer que el propietario correcto acepte lo que queda.",
@@ -35429,18 +35435,6 @@ export const deckTitlesI18n = {
       "title": "Domaine 4 : Communication et réseaux en profondeur (13 %)",
       "summary": "Architecture et composants réseau sécurisés, canaux protégés, accès distant et tiers, et atténuation des attaques réseau."
     },
-    "cissp-d6b": {
-      "title": "Domaine 6 : Évaluation et tests en profondeur (12 %)",
-      "summary": "Stratégie d’évaluation, tests de contrôles, audits, preuves, indicateurs et remédiation qui se referme vraiment."
-    },
-    "cissp-d5b": {
-      "title": "Domaine 5 : Identité et accès en profondeur (13 %)",
-      "summary": "Cycle de vie des identités et provisionnement, modèles d’accès, fédération et jetons, attaques contre les identifiants."
-    },
-    "cissp-d3b": {
-      "title": "Domaine 3 : Architecture en profondeur (13 %)",
-      "summary": "Cycle de vie cryptographique et HSM, modèles en profondeur, évaluation, systèmes industriels et conception physique."
-    },
     "py-flow": {
       "title": "Contrôle de flux et fonctions",
       "summary": "if/elif/else, boucles et définition de fonctions."
@@ -36277,6 +36271,10 @@ export const deckTitlesI18n = {
       "title": "Domaine 3 : Architecture et ingénierie de sécurité (13 %)",
       "summary": "Modèles de sécurité, conception sécurisée, cryptographie et sécurité physique."
     },
+    "cissp-d3b": {
+      "title": "Domaine 3 : Architecture en profondeur (13 %)",
+      "summary": "Cycle de vie cryptographique et HSM, modèles en profondeur, évaluation, systèmes industriels et conception physique."
+    },
     "cissp-d4": {
       "title": "Domaine 4 : Sécurité des communications et des réseaux (13 %)",
       "summary": "Architecture réseau sécurisée, protocoles et canaux."
@@ -36285,9 +36283,17 @@ export const deckTitlesI18n = {
       "title": "Domaine 5 : Gestion des identités et des accès (13 %)",
       "summary": "Identification, authentification, autorisation et cycle de vie."
     },
+    "cissp-d5b": {
+      "title": "Domaine 5 : Identité et accès en profondeur (13 %)",
+      "summary": "Cycle de vie des identités et provisionnement, modèles d'accès, fédération et jetons, attaques contre les identifiants."
+    },
     "cissp-d6": {
       "title": "Domaine 6 : Évaluation et tests de sécurité (12 %)",
       "summary": "Audits, évaluation de vulnérabilités, tests d'intrusion et métriques."
+    },
+    "cissp-d6b": {
+      "title": "Domaine 6 : Évaluation et tests en profondeur (12 %)",
+      "summary": "Stratégie d'évaluation, tests de contrôles, audits, preuves, indicateurs et remédiation qui se referme vraiment."
     },
     "cissp-d7": {
       "title": "Domaine 7 : Opérations de sécurité (13 %)",
@@ -36334,18 +36340,6 @@ export const deckTitlesI18n = {
     "cissp-d4b": {
       "title": "Dominio 4: Comunicación y redes en profundidad (13 %)",
       "summary": "Arquitectura y componentes de red seguros, canales protegidos, acceso remoto y de terceros, y mitigación de ataques de red."
-    },
-    "cissp-d6b": {
-      "title": "Dominio 6: Evaluación y pruebas en profundidad (12 %)",
-      "summary": "Estrategia de evaluación, pruebas de controles, auditorías, evidencia, métricas y remediación que realmente se cierra."
-    },
-    "cissp-d5b": {
-      "title": "Dominio 5: Identidad y acceso en profundidad (13 %)",
-      "summary": "Ciclo de vida de identidades y aprovisionamiento, modelos de acceso, federación y tokens, ataques a credenciales."
-    },
-    "cissp-d3b": {
-      "title": "Dominio 3: Arquitectura en profundidad (13 %)",
-      "summary": "Ciclo de vida criptográfico y HSM, modelos en profundidad, evaluación, sistemas industriales y diseño físico."
     },
     "py-flow": {
       "title": "Control de flujo y funciones",
@@ -37183,6 +37177,10 @@ export const deckTitlesI18n = {
       "title": "Dominio 3: Arquitectura e ingeniería de seguridad (13 %)",
       "summary": "Modelos de seguridad, diseño seguro, criptografía y seguridad física."
     },
+    "cissp-d3b": {
+      "title": "Dominio 3: Arquitectura en profundidad (13 %)",
+      "summary": "Ciclo de vida criptográfico y HSM, modelos en profundidad, evaluación, sistemas industriales y diseño físico."
+    },
     "cissp-d4": {
       "title": "Dominio 4: Seguridad de comunicaciones y redes (13 %)",
       "summary": "Arquitectura de red segura, protocolos y canales."
@@ -37191,9 +37189,17 @@ export const deckTitlesI18n = {
       "title": "Dominio 5: Gestión de identidades y accesos (13 %)",
       "summary": "Identificación, autenticación, autorización y ciclo de vida."
     },
+    "cissp-d5b": {
+      "title": "Dominio 5: Identidad y acceso en profundidad (13 %)",
+      "summary": "Ciclo de vida de identidades y aprovisionamiento, modelos de acceso, federación y tokens, ataques a credenciales."
+    },
     "cissp-d6": {
       "title": "Dominio 6: Evaluación y pruebas de seguridad (12 %)",
       "summary": "Auditorías, evaluación de vulnerabilidades, pruebas de penetración y métricas."
+    },
+    "cissp-d6b": {
+      "title": "Dominio 6: Evaluación y pruebas en profundidad (12 %)",
+      "summary": "Estrategia de evaluación, pruebas de controles, auditorías, evidencia, métricas y remediación que realmente se cierra."
     },
     "cissp-d7": {
       "title": "Dominio 7: Operaciones de seguridad (13 %)",
