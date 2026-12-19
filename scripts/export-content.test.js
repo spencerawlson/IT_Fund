@@ -833,6 +833,33 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
     expect(new Set(judgmentQuestions.map((q) => q.id)).size).toBe(18);
   });
 
+  it('PR #301 batch: correct option is never the longest (length-bias audit)', () => {
+    // Dec 19, 2026 audit of PR #301: the correct option was the longest in
+    // all 6 new questions (158 chars vs a 63-char longest distractor in one),
+    // so length alone scored 6/6. Distractors were rewritten to plausible,
+    // similar-length alternatives; this guards that batch against regressing.
+    const batchIds = new Set([
+      'cd131039-6477-4c70-9c48-2765ff69bc25',
+      '0e47fcf4-f069-4aa7-a642-6ba9aaebccd8',
+      '5a80cacd-068b-472c-9685-d40f07218ab3',
+      'f7a5ff5c-fa4d-436e-98ec-f94a29190472',
+      '5ff928db-212b-48c5-9fa8-9d4592760628',
+      'f9dd6a41-d4b1-46f0-9e25-fdb84fe365d7',
+    ]);
+    const batch = buildContentJson().cisspPhase2.judgmentQuestions
+      .filter((q) => batchIds.has(q.id));
+    expect(batch).toHaveLength(6);
+    for (const q of batch) {
+      const lengths = q.options.map((o) => o.text.length);
+      const longestDistractor = Math.max(
+        ...lengths.filter((_, i) => i !== q.correctIndex),
+      );
+      expect(lengths[q.correctIndex]).toBeLessThan(longestDistractor);
+      // Similar length overall: no option is a throwaway stub.
+      expect(Math.min(...lengths)).toBeGreaterThanOrEqual(0.8 * Math.max(...lengths));
+    }
+  });
+
   it('judgment bodies are API-only: absent from the public build (canary)', () => {
     const pubText = JSON.stringify(buildPublicData());
     const committedText = readFileSync(join(ROOT, 'src', 'data', 'content-public.js'), 'utf8');
