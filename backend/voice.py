@@ -35,12 +35,18 @@ lessons, Sentinel and Patch speak their mission-briefing turns):
 """
 from __future__ import annotations
 
+import difflib
 import hashlib
+import io
+import json
 import logging
 import os
 import re
 import threading
 import time
+import unicodedata
+import wave
+from datetime import date
 from collections import defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 from pathlib import Path
@@ -99,7 +105,7 @@ MAX_CHUNK_WORKERS = 6
 #: instead of holding the panel indefinitely.
 SYNTH_DEADLINE_SECONDS = float(os.getenv("VOICE_SYNTH_DEADLINE_SECONDS", "40"))
 ELEVENLABS_TIMEOUT = float(os.getenv("ELEVENLABS_TIMEOUT", "20"))
-OPENAI_TTS_TIMEOUT = float(os.getenv("OPENAI_TTS_TIMEOUT", "35"))
+OPENAI_REALTIME_TIMEOUT = float(os.getenv("OPENAI_REALTIME_TIMEOUT", os.getenv("OPENAI_TTS_TIMEOUT", "35")))
 #: After an ElevenLabs synthesis failure (payment/credits/outage),
 #: skip it for this long and go straight to OpenAI — otherwise every
 #: single request pays the full ElevenLabs failure latency first.
@@ -122,19 +128,40 @@ CREDITS_TTL = 300  # seconds
 PURPOSES = ("lesson", "briefing")
 LANGS = ("en", "fr", "es")
 # Working fallback when ElevenLabs is out of credits / payment failed
-# (2026-12-17: tutor showed "Voice unavailable"): OpenAI TTS, key already
-# on the backend for the tutor. Native-accent instructions per language;
+# (2026-12-17: tutor showed "Voice unavailable"): OpenAI, key already on
+# the backend for the tutor. Native-accent instructions per language;
 # commands stay English (Spencer: only commands are not translated).
-# WARNING (2026-12-19): gpt-4o-mini-tts shuts down 2027-01-06, and the
-# replacement OpenAI names, gpt-realtime-2.1-mini, is NOT supported on
-# /v1/audio/speech — it only runs over the Realtime API, so swapping
-# this string would break the fallback today instead of saving it.
-# Migrating means a Realtime session client (and new voices: onyx is
-# not a Realtime voice). Until that lands, this fallback dies on
-# 2027-01-06 and ElevenLabs carries voice alone; the failure path
-# already degrades to text-only, never a 500.
-OPENAI_TTS_MODEL = os.getenv("OPENAI_TTS_MODEL", "gpt-4o-mini-tts")
-OPENAI_TTS_VOICE = {"cypher": os.getenv("CYPHER_OPENAI_VOICE", "alloy"), "sentinel": "onyx", "patch": "echo"}
+# Migrated 2026-12-19 ahead of the 2027-01-06 shutdown of
+# gpt-4o-mini-tts / tts-1 / tts-1-hd: the replacement OpenAI names,
+# gpt-realtime-2.1-mini, is NOT supported on /v1/audio/speech, so the
+# fallback now opens a short-lived Realtime API WebSocket session per
+# chunk, asks for a context-free response that says the text exactly,
+# collects the 24 kHz PCM16 audio deltas and wraps them as WAV.
+# A legacy OPENAI_TTS_MODEL pin naming a dying speech model is ignored
+# (it would break on 2027-01-06); only a gpt-realtime* value is honoured.
+_legacy_tts_model = os.getenv("OPENAI_TTS_MODEL", "")
+OPENAI_REALTIME_MODEL = os.getenv("OPENAI_REALTIME_MODEL") or (
+    _legacy_tts_model if _legacy_tts_model.startswith("gpt-realtime") else "gpt-realtime-2.1-mini"
+)
+#: Voices the Realtime API accepts (onyx, the old Sentinel speech voice,
+#: is not one of them — Sentinel maps to cedar).
+REALTIME_VOICES = {"alloy", "ash", "ballad", "coral", "echo", "sage", "shimmer", "verse", "marin", "cedar"}
+_OPENAI_VOICE_DEFAULTS = {"cypher": "marin", "sentinel": "cedar", "patch": "echo"}
+OPENAI_REALTIME_VOICE = {
+    c: (os.getenv(f"{c.upper()}_OPENAI_VOICE", "") or default)
+    if (os.getenv(f"{c.upper()}_OPENAI_VOICE", "") or default) in REALTIME_VOICES else default
+    for c, default in _OPENAI_VOICE_DEFAULTS.items()
+}
+#: Cost guards for the Realtime fallback (audio output is billed per
+#: token, ~$20/1M for gpt-realtime-2.1-mini): a hard daily character
+#: budget across all users, on top of the per-user rate limit and the
+#: per-response max_output_tokens cap in the provider. 50k characters is
+#: roughly an hour of speech a day — far above current fallback use,
+#: low enough that a runaway loop costs dollars, not hundreds. 0 = off.
+OPENAI_REALTIME_DAILY_CHAR_BUDGET = int(os.getenv("OPENAI_REALTIME_DAILY_CHAR_BUDGET", "50000"))
+#: After a Realtime failure, skip it for this long and degrade straight
+#: to text-only instead of paying the failure latency on every request.
+OPENAI_REALTIME_CIRCUIT_SECONDS = float(os.getenv("OPENAI_REALTIME_CIRCUIT_SECONDS", "600"))
 LANG_INSTRUCTIONS = {
  "en": "Warm, friendly male instructor voice, clear North American English.",
  "fr": "Voix masculine chaleureuse d'instructeur, français de France natif (fr-FR). Les commandes techniques restent en anglais.",
@@ -331,7 +358,7 @@ def _cache_write(key: str, audio: bytes) -> None:
         log.warning("voice cache write failed for %s", key)
 
 
-def _log_call(user_id: str, character: str, chars: int, cached: bool, error: bool) -> None:
+def _log_call(user_id: str, character: str, chars: int, cached: bool, error: bool, model: str = MODEL) -> None:
     """Append one row to voice_calls. Logging must never break the answer:
     any failure is warned and swallowed."""
     try:
@@ -343,7 +370,7 @@ def _log_call(user_id: str, character: str, chars: int, cached: bool, error: boo
                 VoiceCall(
                     user_id=user_id,
                     character=character,
-                    model=MODEL,
+                    model=model,
                     chars=chars,
                     cost_usd=None,  # unknown — see module docstring
                     cached=cached,
@@ -461,19 +488,177 @@ def _spend_credits(chars: int) -> None:
             _credits["value"] = max(0, _credits["value"] - chars)
 
 
+# Daily Realtime spend guard state: {"day": date, "chars": int}.
+_realtime_spend: dict = {"day": None, "chars": 0}
+_realtime_spend_lock = threading.Lock()
+_realtime_down_until = 0.0
+
+
+def _realtime_circuit_open() -> bool:
+    return time.monotonic() < _realtime_down_until
+
+
+def _trip_realtime_circuit() -> None:
+    global _realtime_down_until
+    _realtime_down_until = time.monotonic() + OPENAI_REALTIME_CIRCUIT_SECONDS
+
+
+def _reset_realtime_circuit() -> None:
+    global _realtime_down_until
+    _realtime_down_until = 0.0
+
+
+def _reserve_realtime_chars(chars: int) -> None:
+    """Charge the daily Realtime character budget or raise. Charged
+    before synthesis and never refunded: a failed session may still
+    have billed audio tokens, so the guard stays conservative."""
+    if OPENAI_REALTIME_DAILY_CHAR_BUDGET <= 0:
+        return
+    today = date.today()
+    with _realtime_spend_lock:
+        if _realtime_spend["day"] != today:
+            _realtime_spend["day"], _realtime_spend["chars"] = today, 0
+        if _realtime_spend["chars"] + chars > OPENAI_REALTIME_DAILY_CHAR_BUDGET:
+            raise RuntimeError("Realtime daily character budget exhausted")
+        _realtime_spend["chars"] += chars
+
+
+def _pcm16_to_wav(pcm: bytes, rate: int = 24000) -> bytes:
+    """Wrap raw 24 kHz PCM16 (the Realtime audio format) in a WAV
+    container the browser's native player can play as a segment."""
+    if len(pcm) % 2:
+        pcm = pcm[:-1]
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wav:
+        wav.setnchannels(1)
+        wav.setsampwidth(2)
+        wav.setframerate(rate)
+        wav.writeframes(pcm)
+    return buf.getvalue()
+
+
+def _normalize_for_transcript_check(text: str) -> str:
+    folded = unicodedata.normalize("NFKD", text.lower())
+    folded = "".join(c for c in folded if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", folded).strip()
+
+
+def _transcript_matches(expected: str, transcript: str) -> bool:
+    """A Realtime model follows an instruction; it does not read a file,
+    so word-for-word is not guaranteed. Accept close readings (numbers,
+    commands and accents legitimately differ in the transcript) and
+    reject a response that plainly said something else — serving wrong
+    speech is worse than the text-only fallback."""
+    if not transcript.strip():
+        return True  # no transcript events: nothing to check against
+    a, b = _normalize_for_transcript_check(expected), _normalize_for_transcript_check(transcript)
+    if not a or not b:
+        return True
+    return difflib.SequenceMatcher(None, a, b).ratio() >= 0.55
+
+
+def _realtime_connect(url: str, api_key: str, timeout: float):
+    """Open the Realtime WebSocket. Isolated so tests fake the socket
+    instead of the network. The key stays backend-only."""
+    from websockets.sync.client import connect
+
+    return connect(
+        url,
+        additional_headers={"Authorization": f"Bearer {api_key}"},
+        open_timeout=timeout,
+        close_timeout=5,
+    )
+
+
 class OpenAIProvider:
-    """Fallback TTS via OpenAI (same key as the tutor)."""
+    """Fallback voice via the OpenAI Realtime API (same key as the tutor).
+
+    One short-lived session per chunk: session.update locks output to
+    audio (24 kHz PCM16, character voice), then a context-free
+    response.create (empty input) instructs the model to say the chunk
+    exactly, in the requested language's native accent. Audio deltas
+    are collected until response.done and returned as WAV bytes.
+    Any failure raises; callers degrade to the text-only fallback.
+    """
     def __init__(self, api_key: str):
         self.api_key = api_key
+
     def synthesize(self, voice_id: str, text: str, settings: Optional[dict] = None, lang: str = "en", character: str = "cypher") -> bytes:
-        import httpx
-        resp = httpx.post("https://api.openai.com/v1/audio/speech",
-            headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
-            json={"model": OPENAI_TTS_MODEL, "voice": OPENAI_TTS_VOICE.get(character, "alloy"),
-                  "input": text, "instructions": LANG_INSTRUCTIONS.get(lang, LANG_INSTRUCTIONS["en"]),
-                  "response_format": "mp3"}, timeout=OPENAI_TTS_TIMEOUT)
-        resp.raise_for_status()
-        return resp.content
+        if _realtime_circuit_open():
+            raise RuntimeError("Realtime circuit open after a recent failure")
+        _reserve_realtime_chars(len(text))
+        voice = OPENAI_REALTIME_VOICE.get(character, "marin")
+        instructions = (
+            f"{LANG_INSTRUCTIONS.get(lang, LANG_INSTRUCTIONS['en'])} "
+            "Say exactly the following text, word for word, without adding, "
+            f"omitting or translating anything:\n{text}"
+        )
+        deadline = time.monotonic() + OPENAI_REALTIME_TIMEOUT
+        pcm = bytearray()
+        transcript: list[str] = []
+        try:
+            url = f"wss://api.openai.com/v1/realtime?model={OPENAI_REALTIME_MODEL}"
+            with _realtime_connect(url, self.api_key, OPENAI_REALTIME_TIMEOUT) as ws:
+                ws.send(json.dumps({
+                    "type": "session.update",
+                    "session": {
+                        "type": "realtime",
+                        "output_modalities": ["audio"],
+                        "audio": {"output": {
+                            "format": {"type": "audio/pcm", "rate": 24000},
+                            "voice": voice,
+                        }},
+                    },
+                }))
+                ws.send(json.dumps({
+                    "type": "response.create",
+                    "response": {
+                        "input": [],
+                        "output_modalities": ["audio"],
+                        "instructions": instructions,
+                        # Cost cap: ~2 output tokens per character is
+                        # roughly double a normal reading of the chunk,
+                        # so a runaway response stops instead of billing.
+                        "max_output_tokens": max(256, len(text) * 2),
+                    },
+                }))
+                while True:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise TimeoutError("Realtime synthesis timed out")
+                    event = json.loads(ws.recv(timeout=remaining))
+                    etype = event.get("type", "")
+                    if etype in ("response.output_audio.delta", "response.audio.delta"):
+                        import base64
+                        pcm += base64.b64decode(event.get("delta", ""))
+                    elif etype in ("response.output_audio_transcript.delta", "response.audio_transcript.delta"):
+                        transcript.append(event.get("delta", ""))
+                    elif etype == "error":
+                        err = event.get("error") or {}
+                        raise RuntimeError(f"Realtime API error: {err.get('message', 'unknown')}")
+                    elif etype == "response.done":
+                        status = (event.get("response") or {}).get("status")
+                        if status not in (None, "completed"):
+                            raise RuntimeError(f"Realtime response status: {status}")
+                        break
+        except Exception:
+            _trip_realtime_circuit()
+            raise
+        if not pcm:
+            _trip_realtime_circuit()
+            raise RuntimeError("Realtime returned no audio")
+        if not _transcript_matches(text, "".join(transcript)):
+            log.warning("Realtime transcript mismatch for %s; discarding audio", character)
+            raise RuntimeError("Realtime transcript did not match the requested text")
+        _reset_realtime_circuit()
+        return _pcm16_to_wav(bytes(pcm))
+
+
+def _fallback_cache_provider(character: str) -> str:
+    """Cache namespace for Realtime audio: model + voice, so changing
+    either re-synthesizes instead of replaying the old voice."""
+    return f"openai-realtime:{OPENAI_REALTIME_MODEL}:{OPENAI_REALTIME_VOICE.get(character, 'marin')}"
+
 
 def get_fallback_provider() -> Optional[OpenAIProvider]:
     key = os.getenv("OPENAI_API_KEY")
@@ -522,7 +707,7 @@ def _synthesize_missing(provider, voice_id: str, character: str, chunks: list[st
 
     def _one(index: int) -> None:
         chunk = chunks[index]
-        audio = provider.synthesize(voice_id, chunk, voice_settings_for(character), lang=lang, character=character) if provider_name == "openai" else provider.synthesize(voice_id, chunk, voice_settings_for(character))
+        audio = provider.synthesize(voice_id, chunk, voice_settings_for(character), lang=lang, character=character) if provider_name.startswith("openai") else provider.synthesize(voice_id, chunk, voice_settings_for(character))
         _cache_write(cache_key(character, chunk, voice_id, lang, provider_name), audio)
         audios[index] = audio
 
@@ -559,7 +744,9 @@ def _audio_envelope(character: str, speakable: str, audios: list[bytes], cached:
         "text": speakable,
         "audio_b64": base64.b64encode(b"".join(audios)).decode(),
         "audio_segments": [base64.b64encode(a).decode() for a in audios],
-        "mime": "audio/mpeg",
+        # Realtime segments are WAV, ElevenLabs/legacy segments MP3;
+        # the browser sniffs each segment, this is the honest label.
+        "mime": "audio/wav" if audios and audios[0][:4] == b"RIFF" else "audio/mpeg",
         "cached": cached,
         "fallback": False,
     }
@@ -611,7 +798,7 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
     # cache read: after an env-file voice swap the old voice's cached
     # audio simply never matches, and the new voice synthesizes fresh.
     voice_id = voice_id_for(character)
-    cached_audios = [_cache_read(cache_key(character, c, voice_id, lang)) or _cache_read(cache_key(character, c, voice_id, lang, "openai")) for c in chunks]
+    cached_audios = [_cache_read(cache_key(character, c, voice_id, lang)) or _cache_read(cache_key(character, c, voice_id, lang, _fallback_cache_provider(character))) or _cache_read(cache_key(character, c, voice_id, lang, "openai")) for c in chunks]
     if all(a is not None for a in cached_audios):
         # Full hit: serve without a provider or a key, exactly as the old
         # whole-text cache did — a lesson already spoken once still speaks
@@ -629,11 +816,11 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
         fb = get_fallback_provider()
         if fb is not None:
             try:
-                audios = _synthesize_missing(fb, voice_id or "", character, chunks, cached_audios, lang, "openai")
-                _log_call(user_id, character, len(speakable), cached=False, error=False)
+                audios = _synthesize_missing(fb, voice_id or "", character, chunks, cached_audios, lang, _fallback_cache_provider(character))
+                _log_call(user_id, character, len(speakable), cached=False, error=False, model=OPENAI_REALTIME_MODEL)
                 return _audio_envelope(character, speakable, audios, cached=False)
             except Exception:
-                log.warning("OpenAI TTS fallback failed", exc_info=True)
+                log.warning("OpenAI Realtime fallback failed; text-only", exc_info=True)
         # No key or no voice ID yet (Spencer supplies both himself, portal
         # -> server env file). Text-only fallback: the frontend shows the
         # subtitles and Cypher still animates; nothing here is an error.
@@ -651,11 +838,11 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
             fb = get_fallback_provider()
             if fb is not None:
                 try:
-                    audios = _synthesize_missing(fb, voice_id or "", character, chunks, cached_audios, lang, "openai")
-                    _log_call(user_id, character, len(speakable), cached=False, error=False)
+                    audios = _synthesize_missing(fb, voice_id or "", character, chunks, cached_audios, lang, _fallback_cache_provider(character))
+                    _log_call(user_id, character, len(speakable), cached=False, error=False, model=OPENAI_REALTIME_MODEL)
                     return _audio_envelope(character, speakable, audios, cached=False)
                 except Exception:
-                    log.warning("OpenAI TTS fallback failed", exc_info=True)
+                    log.warning("OpenAI Realtime fallback failed; text-only", exc_info=True)
             _log_call(user_id, character, len(speakable), cached=False, error=False)
             return _fallback_envelope(character, speakable, "voice_budget_reserved")
 
@@ -670,11 +857,11 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
         fb = get_fallback_provider()
         if fb is not None:
             try:
-                audios = _synthesize_missing(fb, voice_id or "", character, chunks, cached_audios, lang, "openai")
-                _log_call(user_id, character, len(speakable), cached=False, error=False)
+                audios = _synthesize_missing(fb, voice_id or "", character, chunks, cached_audios, lang, _fallback_cache_provider(character))
+                _log_call(user_id, character, len(speakable), cached=False, error=False, model=OPENAI_REALTIME_MODEL)
                 return _audio_envelope(character, speakable, audios, cached=False)
             except Exception:
-                log.warning("OpenAI TTS fallback failed", exc_info=True)
+                log.warning("OpenAI Realtime fallback failed; text-only", exc_info=True)
         _log_call(user_id, character, len(speakable), cached=False, error=True)
         return _fallback_envelope(character, speakable, "voice_unavailable")
 

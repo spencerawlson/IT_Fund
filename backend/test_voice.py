@@ -611,3 +611,134 @@ def test_slow_provider_hits_deadline_and_falls_back(monkeypatch):
     r = client.post("/api/voice/speak", json={"character": "cypher", "text": "Hello."})
     assert _time.monotonic() - start < 1.5
     assert r.json()["fallback"] is True
+
+
+# ---------- Realtime fallback (gpt-4o-mini-tts dies 2027-01-06) ----------
+
+class FakeRealtimeSocket:
+    """Scripted Realtime WebSocket: records sent events, replays deltas."""
+
+    def __init__(self, events):
+        self.events = list(events)
+        self.sent = []
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def send(self, payload):
+        import json as _json
+        self.sent.append(_json.loads(payload))
+
+    def recv(self, timeout=None):
+        import json as _json
+        return _json.dumps(self.events.pop(0))
+
+
+def _realtime_events(text, pcm=b"\x01\x00\x02\x00", transcript=None):
+    return [
+        {"type": "session.created"},
+        {"type": "session.updated"},
+        {"type": "response.output_audio.delta", "delta": base64.b64encode(pcm).decode()},
+        {"type": "response.output_audio_transcript.delta", "delta": transcript if transcript is not None else text},
+        {"type": "response.done", "response": {"status": "completed"}},
+    ]
+
+
+@pytest.fixture(autouse=True)
+def _clean_realtime():
+    voice._reset_realtime_circuit()
+    voice._realtime_spend.update(day=None, chars=0)
+    yield
+    voice._reset_realtime_circuit()
+    voice._realtime_spend.update(day=None, chars=0)
+
+
+def test_realtime_provider_says_text_exactly_and_returns_wav(monkeypatch):
+    sock = FakeRealtimeSocket(_realtime_events("Bonjour le monde."))
+    seen = {}
+
+    def fake_connect(url, api_key, timeout):
+        seen["url"], seen["key"] = url, api_key
+        return sock
+
+    monkeypatch.setattr(voice, "_realtime_connect", fake_connect)
+    provider = voice.OpenAIProvider("test-key")
+    audio = provider.synthesize("", "Bonjour le monde.", lang="fr", character="sentinel")
+    assert audio[:4] == b"RIFF"  # PCM16 wrapped as WAV for the player
+    assert "model=gpt-realtime-2.1-mini" in seen["url"]
+    session, response = sock.sent
+    assert session["session"]["audio"]["output"]["voice"] == "cedar"  # onyx is not a Realtime voice
+    assert session["session"]["output_modalities"] == ["audio"]
+    assert response["response"]["input"] == []  # context-free: say this, nothing else
+    assert "Bonjour le monde." in response["response"]["instructions"]
+    assert "français de France" in response["response"]["instructions"]
+    assert response["response"]["max_output_tokens"] >= 256  # cost cap
+
+
+def test_realtime_transcript_mismatch_discards_audio(monkeypatch):
+    sock = FakeRealtimeSocket(_realtime_events("Hello.", transcript="Completely different words about cooking pasta tonight."))
+    monkeypatch.setattr(voice, "_realtime_connect", lambda *a: sock)
+    with pytest.raises(RuntimeError):
+        voice.OpenAIProvider("k").synthesize("", "Hello.", lang="en", character="cypher")
+
+
+def test_realtime_error_event_and_circuit(monkeypatch):
+    sock = FakeRealtimeSocket([{"type": "error", "error": {"message": "bad key"}}])
+    calls = {"n": 0}
+
+    def fake_connect(*a):
+        calls["n"] += 1
+        return sock
+
+    monkeypatch.setattr(voice, "_realtime_connect", fake_connect)
+    provider = voice.OpenAIProvider("k")
+    with pytest.raises(RuntimeError):
+        provider.synthesize("", "Hello.", lang="en", character="cypher")
+    # Circuit open: the next request fails fast without a new session.
+    with pytest.raises(RuntimeError):
+        provider.synthesize("", "Hello again.", lang="en", character="cypher")
+    assert calls["n"] == 1
+
+
+def test_realtime_daily_char_budget_is_a_hard_guard(monkeypatch):
+    monkeypatch.setattr(voice, "OPENAI_REALTIME_DAILY_CHAR_BUDGET", 10)
+    sock = FakeRealtimeSocket(_realtime_events("1234567890"))
+    monkeypatch.setattr(voice, "_realtime_connect", lambda *a: sock)
+    provider = voice.OpenAIProvider("k")
+    provider.synthesize("", "1234567890", lang="en", character="cypher")
+    with pytest.raises(RuntimeError):
+        provider.synthesize("", "x", lang="en", character="cypher")
+
+
+def test_realtime_fallback_envelope_is_wav_and_logged_with_model(monkeypatch):
+    class FakeRealtime:
+        def synthesize(self, voice_id, text, settings=None, lang="en", character="cypher"):
+            return b"RIFF" + b"\x00" * 40
+
+    monkeypatch.setattr(voice, "get_provider", lambda: None)
+    monkeypatch.setattr(voice, "get_fallback_provider", lambda: FakeRealtime())
+    monkeypatch.delenv("CYPHER_VOICE_ID", raising=False)
+    _signed_in_user("voice-test", "v@example.com")
+    r = client.post("/api/voice/speak", json={"character": "cypher", "text": "Hello."})
+    assert r.json()["fallback"] is False
+    assert r.json()["mime"] == "audio/wav"
+    rows = _voice_calls()
+    assert rows[-1].model == "gpt-realtime-2.1-mini"
+
+
+def test_realtime_failure_degrades_to_text_only(monkeypatch):
+    class Boom:
+        def synthesize(self, *a, **k):
+            raise RuntimeError("realtime down")
+
+    monkeypatch.setattr(voice, "get_provider", lambda: None)
+    monkeypatch.setattr(voice, "get_fallback_provider", lambda: Boom())
+    monkeypatch.delenv("CYPHER_VOICE_ID", raising=False)
+    _signed_in_user("voice-test", "v@example.com")
+    r = client.post("/api/voice/speak", json={"character": "cypher", "text": "Hello."})
+    assert r.status_code == 200
+    assert r.json()["fallback"] is True
+    assert r.json()["audio_b64"] is None
