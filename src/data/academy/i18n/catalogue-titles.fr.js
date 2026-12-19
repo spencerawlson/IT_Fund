@@ -7,10 +7,6 @@ export default {
     "summary": "Cycle de développement sécurisé et DevSecOps, dépôts de code et chaîne d'approvisionnement, codage sécurisé et API, bases de données, code malveillant et sécurité de l'IA/ML.",
     "title": "Domaine 8 : Développement logiciel en profondeur (10 %)"
   },
-  "cissp-d4b": {
-    "summary": "Architecture et composants réseau sécurisés, canaux protégés, accès distant et tiers, et atténuation des attaques réseau.",
-    "title": "Domaine 4 : Communication et réseaux en profondeur (13 %)"
-  },
   "py-flow": {
     "summary": "if/elif/else, boucles et définition de fonctions.",
     "title": "Contrôle de flux et fonctions"

@@ -4,8 +4,8 @@
 /** @type {Record<string, import('../../schema').LessonContent>} */
 export default {
 // Traduction fr-FR (français de France) des leçons CISSP traduites
-// (cissp-mindset, cissp-d1, cissp-d1b à cissp-d8, cissp-d3b/d5b/d6b,
-// cissp-cap-d1 à cissp-cap-d8 — les 22 leçons CISSP ; les trois leçons
+// (cissp-mindset, cissp-d1, cissp-d1b à cissp-d8, cissp-d3b/d4b/d5b/d6b,
+// cissp-cap-d1 à cissp-cap-d8 — les 23 leçons CISSP ; les quatre leçons
 // en profondeur traduites le 2026-12-19, file vide). Structure strictement
 // parallèle à ../cissp.js (mêmes sections, paragraphes, piles, exemples,
 // lignes de fiche et URL).
@@ -627,6 +627,128 @@ export default {
       { title: 'NIST SP 800-77, Guide to IPsec VPNs', url: 'https://csrc.nist.gov/pubs/sp/800/77/r1/final' },
     ],
   },
+
+  'cissp-d4b': {
+      "cheatSheet": [
+        [
+          "Objectifs",
+          "4.1 architecture, 4.2 composants, 4.3 canaux, 4.4 attaques"
+        ],
+        [
+          "Piège multicouche",
+          "Le chiffrement interne aveugle les points d'inspection externes"
+        ],
+        [
+          "Règle des convergents",
+          "Support partagé : isolation réintroduite ; la QoS n'est pas la sécurité"
+        ],
+        [
+          "Segmentation",
+          "Plus petite conversation nécessaire ; microsegmenter par charge"
+        ],
+        [
+          "Règle de bascule",
+          "Les chemins de secours gardent la même politique, sans la contourner"
+        ],
+        [
+          "Redondance",
+          "Défaillances indépendantes seulement ; config partagée, destin partagé"
+        ],
+        [
+          "Honnêteté des supports",
+          "La fibre est résilience, la cryptographie est confidentialité"
+        ],
+        [
+          "Défaillance du NAC",
+          "Basculer vers la remédiation, jamais ouvert sur le LAN"
+        ],
+        [
+          "Tunnel partagé",
+          "Trafic contourné non inspecté : accepter explicitement ou router"
+        ],
+        [
+          "Accès des tiers",
+          "Limité dans le temps, par système, MFA, approuvé, journalisé"
+        ],
+        [
+          "DDoS volumétrique",
+          "Absorbé en amont ; la saturation du lien bat le filtrage local"
+        ],
+        [
+          "Abus de confiance",
+          "Usurpation, détournement, DNS, jumeaux : vérifier, puis surveiller"
+        ]
+      ],
+      "examples": [
+        {
+          "code": "Chemin                       Voit / fait confiance      Réponse de conception\n---------------------------  -------------------------  ------------------------------\nTLS dans un tunnel IPsec     IDS : texte chiffré seul   Détecter au terminal/passerelle\nPoste -> baie de stockage    LAN plat, étiquettes QoS   Segmenter ; QoS n'est pas autorisation\nPartant connaît la clé Wi-Fi Secret partagé, révocation 802.1X, certificats par utilisateur\nSaaS + DNS en tunnel partagé Contourne inspection/journ. Le router, ou couvrir le contournement\nVPN fournisseur permanent     Portée tierce permanente   Limité dans le temps, par système, journalisé\nLien de bascule 5G           Contourne règles du siège Même tunnel et politique qu'Internet\nAttaque directe sur origine  CDN/WAF entièrement contournés Origine : sortie CDN seulement",
+          "explanation": "Pour chaque chemin, demandez ce que la mesure qui s'y trouve peut réellement voir et quelle confiance elle retire réellement. La plupart des constats réseau sont des chemins que personne n'a dessinés.",
+          "title": "Qui peut atteindre quoi, et que peut voir la mesure ?"
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "NIST SP 800-207, architecture à confiance zéro",
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+        },
+        {
+          "title": "NIST SP 800-41, lignes directrices sur les pare-feu et leur politique",
+          "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+        },
+        {
+          "title": "RFC 8446, le protocole Transport Layer Security",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446"
+        }
+      ],
+      "learn": [
+        {
+          "body": [
+            "Les modèles OSI et TCP/IP ne sont pas des questions de culture générale ; ils vous disent où une mesure peut agir et ce qu'elle peut voir. IPsec, à la couche réseau, protège tout ce qui est au-dessus et aveugle tout ce qui se trouve entre les passerelles. TLS protège une conversation applicative et laisse visibles les adresses, les horaires et les volumes. DNSSEC authentifie les réponses sans cacher les questions, tandis que le DNS chiffré cache les questions et peut aveugler votre propre supervision. Les protocoles multicouches aggravent cela : TLS dans un tunnel IPsec est une protection forte et un point d'inspection aveugle, un tunnel dans un tunnel cache le réseau interne à l'opérateur externe, et une encapsulation qui contourne une règle de pare-feu est un défaut de conception, pas une astuce habile. Placez la détection là où le texte en clair pertinent existe légitimement — terminaux, passerelles applicatives, proxys tenant compte de l'identité — et ne supposez jamais qu'une mesure voit le trafic simplement parce que le trafic passe près d'elle.",
+            "Les protocoles sécurisés se choisissent par canal, pas par habitude : SSH plutôt que Telnet, SFTP plutôt que FTP, SNMPv3 plutôt que les chaînes de communauté, LDAPS, HTTPS, et des plans de gestion authentifiés et chiffrés pour les équipements réseau eux-mêmes. Les protocoles convergents — voix, stockage et données utilisateurs partageant Ethernet et IP — font s'effondrer des séparations que la physique fournissait autrefois, si bien que la segmentation, la qualité de service et l'authentification doivent être réintroduites par conception ; la QoS priorise, elle n'autorise jamais. Le sans-fil et le cellulaire sont des transports, pas des zones de confiance : WPA3-Enterprise avec certificats par utilisateur, 5G privée ou publique traitée comme non fiable jusqu'à ce qu'elle soit tunnelisée et inspectée, et réseaux de diffusion de contenu qui ne protègent les origines que lorsque l'origine refuse le trafic direct. L'architecture est la discipline qui rend ces affirmations vraies sur le schéma et dans la configuration."
+          ],
+          "heading": "Objectif 4.1 — Architecture : modèles, protocoles et ce que le chiffrement cache"
+        },
+        {
+          "body": [
+            "La segmentation est le moment où l'architecture devient une arithmétique du risque. Chaque chemin que vous autorisez est un chemin qu'un attaquant hérite après la première compromission, si bien que la question de conception n'est jamais « ces systèmes peuvent-ils se parler ? » mais « quelle est la plus petite conversation dont cette fonction a besoin ? » La microsegmentation applique cette question par charge de travail, avec une politique tenant compte de l'identité au lieu de plages d'adresses qui dérivent. Une DMZ garde sa place pour les services exposés au public, les interfaces de gestion appartiennent à un plan distinct accessible uniquement par des points d'entrée renforcés et supervisés, et les invités, l'IoT, la voix, le stockage et la technologie opérationnelle reçoivent chacun des limites adaptées au peu de confiance qu'on peut leur accorder et à la difficulté de les corriger.",
+            "Deux modes de défaillance reviennent sans cesse. Le premier est la segmentation par étiquette : des VLAN dessinés sur un schéma avec des règles permissives entre eux, un réseau plat derrière un périmètre fort, ou un trafic est-ouest que personne n'inspecte parce que le pare-feu ne surveille que le nord-sud. Le second est la bascule qui abandonne la conception : un lien de secours, un chemin cellulaire ou une sortie directe vers le cloud qui contourne l'inspection précisément lorsque l'organisation est sous tension et la moins observante. Testez les chemins, y compris ceux d'urgence. Une limite qui n'existe que dans la configuration principale est un espoir, et l'examen traite l'espoir comme un distracteur."
+          ],
+          "heading": "Objectif 4.1 — Segmentation : la décision du rayon d'impact"
+        },
+        {
+          "body": [
+            "Les composants sécurisés commencent par le cycle de vie et la défaillance. Le matériel redondant ne supprime un point de défaillance unique que lorsque les défaillances sont indépendantes : une paire en haute disponibilité recevant la même poussée de configuration défectueuse, partageant une alimentation, un fournisseur en amont ou un plan de gestion, est une seule défaillance portant deux châssis. Les pare-feu, commutateurs et points d'accès en fin de vie qui ne reçoivent plus de correctifs de sécurité ne « fonctionnent » pas encore ; ce sont des équipements de bordure incorrigibles aux failles publiées, à remplacer ou à isoler derrière des mesures compensatoires avec un plan daté. Le choix des supports de transmission suit la même honnêteté : la fibre résiste mieux que le cuivre aux écoutes et aux interférences et a sa place sur les liaisons sensibles ou exposées, le sans-fil est un support partagé que quiconque à portée peut entendre, et aucun de ces faits ne remplace le chiffrement — le support est la résilience, la cryptographie est la confidentialité.",
+            "Le contrôle d'accès réseau décide qui et quoi peut se joindre au réseau, et son mode de défaillance est révélateur. 802.1X avec authentification par certificat admet les utilisateurs et appareils connus ; les contrôles de posture, le profilage et l'isolation des invités traitent le reste ; et lorsque le service d'authentification est injoignable, les ports basculent vers un segment de remédiation restreint, jamais ouverts sur tout le LAN. La sécurité des terminaux complète le tableau des composants parce que le terminal est l'endroit où les canaux chiffrés se terminent : agents gérés, chiffrement de disque, pare-feu hôtes et correctifs sont en effet des mesures réseau, puisqu'un terminal compromis emprunte chaque canal légitime que vous avez construit. Un appareil de prestataire non géré mérite un accès par application avec contrôles de posture, pas une place sur le réseau."
+          ],
+          "heading": "Objectif 4.2 — Composants : matériel, supports, admission, terminaux"
+        },
+        {
+          "body": [
+            "Chaque canal de communication transporte ses propres données et ses propres abus. La voix sur IP exige une signalisation et des médias chiffrés et des enregistrements authentifiés, faute de quoi écoutes, fraude téléphonique et détournement d'enregistrement suivent ; la collaboration multimédia crée des enregistrements, des transcriptions et des exports de discussion dont la classification, la conservation, l'utilisation par le fournisseur et le consentement des participants doivent être réglés avant le déploiement, pas découverts dans une page de réglages. Les communications de données héritent de la même discipline : protégez le canal de façon adaptée aux données, authentifiez les deux extrémités lorsque le risque l'exige, et rappelez-vous qu'un canal que vous ne pouvez pas inspecter est un canal auquel vous avez choisi de faire confiance.",
+            "L'accès distant est la version la plus tranchante de ce choix. Un VPN traditionnel étend le réseau à l'utilisateur ; le tunnel partagé (split tunnelling) décide ensuite quel trafic contourne l'inspection, le contrôle DNS et la journalisation, et ce contournement doit être une acceptation explicite du risque couverte par des mesures sur le terminal, pas un réglage de performance par défaut. L'accès réseau à confiance zéro (ZTNA) accorde une portée par application après contrôles d'identité et d'appareil et ne dépose jamais l'utilisateur « sur le réseau ». Les réseaux virtualisés — sortie directe SD-WAN, application SASE à la bordure — déplacent le périmètre vers chaque agence et chaque portable, si bien que la politique doit être gérée centralement et tenir compte de l'identité, faute de quoi cinquante agences deviennent cinquante périmètres. La connectivité des tiers reçoit le traitement le plus strict de tous : pas de VPN fournisseur permanent vers la production, mais un accès limité dans le temps, par système, avec approbation, authentification multifacteur, journalisation de session et un contrat qui le dit."
+          ],
+          "heading": "Objectif 4.3 — Canaux : voix, collaboration, accès distant et tiers"
+        },
+        {
+          "body": [
+            "Les attaques réseau s'atténuent là où elles opèrent, et les couches mal assorties sont la mauvaise réponse classique. Le déni de service distribué volumétrique sature votre lien avant que votre pare-feu puisse aider, si bien que l'absorption vit en amont, chez les fournisseurs, les services de nettoyage, l'anycast et la capacité CDN ; les inondations à la couche applicative se traitent à la bordure par limitation de débit et pare-feu applicatif web. L'usurpation abuse de la confiance dans les adresses : la validation des adresses sources et le filtrage en sortie empêchent votre réseau de lancer du trafic usurpé, la surveillance DHCP (DHCP snooping) avec inspection ARP dynamique empêche l'interception sur le LAN, et l'authentification du courrier empêche l'usurpation de domaine. Le détournement abuse de la confiance dans le routage et les sessions : autorisation d'origine de route RPKI et surveillance des annonces pour BGP, jetons de session protégés et TLS pour le type applicatif.",
+            "Les attaques DNS et sans-fil abusent de canaux dont tout le monde a besoin. L'empoisonnement de cache trouve sa réponse dans la validation DNSSEC, la tunnelisation et l'exfiltration dans les résolveurs approuvés, le contrôle en sortie et la surveillance des requêtes, et le DNS-over-HTTPS incontrôlé dans une politique qui garde la résolution visible pour l'organisation. Les points d'accès jumeaux maléfiques (evil twin) réussissent lorsque les clients ne valident pas le certificat du serveur d'authentification ; les points d'accès pirates réussissent lorsque personne ne regarde. Les attaques sur le chemin (on-path) réussissent en général là où l'authentification est optionnelle, où les certificats sont acceptés sans critique, ou où des protocoles en clair survivent « à l'intérieur » du réseau. Le schéma de gestion est constant : nommez la confiance dont on abuse, retirez-la ou vérifiez-la, et surveillez la tentative — former les utilisateurs à être prudents est la couche la plus faible, jamais la conception."
+          ],
+          "heading": "Objectif 4.4 — Attaques : atténuer à la couche où elles vivent"
+        },
+        {
+          "body": [
+            "Architecture : les modèles localisent les mesures et leur aveuglement ; le chiffrement multicouche cache le trafic interne à l'inspection externe ; les services convergents exigent une isolation réintroduite par conception ; les chemins sans-fil, cellulaires et CDN sont non fiables jusqu'à preuve du contraire ; la segmentation limite le rayon d'impact, microsegmentation par charge de travail, gestion sur son propre plan, la bascule ne doit pas contourner la politique. Composants : la redondance exige l'indépendance, le matériel de bordure en fin de vie est remplacé ou isolé, la fibre est résilience et non confidentialité, le NAC bascule vers la remédiation et jamais ouvert, les terminaux non gérés obtiennent des applications et non des réseaux. Canaux : voix et collaboration sont des données avec des enregistrements ; le tunnel partagé est une acceptation explicite du risque ; ZTNA plutôt que VPN large ; SD-WAN/SASE exige une politique centrale tenant compte de l'identité ; accès fournisseur limité dans le temps, par système, journalisé. Attaques : DDoS volumétrique absorbé en amont, usurpation traitée par validation et liaisons d'inspection, détournement BGP par RPKI et surveillance, DNS par validation plus contrôle en sortie, jumeaux maléfiques par validation de certificat.",
+            "Scénario de labo écrit : une entreprise fait passer TLS dans des tunnels site à site dans lesquels son IDS ne voit rien, voix et stockage sur un LAN plat, une clé sans-fil partagée connue des partants, un VPN à tunnel partagé avec DNS non géré, un VPN fournisseur permanent et une bascule 5G qui contourne le pare-feu. Classez les corrections par rayon d'impact, nommez l'objectif derrière chacune et dites quelles preuves montreraient que chaque limite tient réellement."
+          ],
+          "heading": "Essentiel de l'examen — récapitulatif à haut rendement"
+        }
+      ],
+      "overview": [
+        "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 4.1 principes de conception sécurisée dans les architectures réseau ; 4.2 composants réseau sécurisés ; 4.3 canaux de communication sécurisés ; 4.4 prévention et atténuation des attaques réseau.",
+        "Cette leçon en profondeur suppose le socle du domaine 4 acquis et pose la question de gestion derrière chaque schéma réseau : qui peut atteindre quoi, par quel chemin, avec quelle preuve, et que se passe-t-il lorsque ce chemin est détourné ou tombe en panne ? Une mesure réseau ne vaut que par le trafic qu'elle voit réellement et la confiance qu'elle retire réellement. Lisez pour les choix que vous devrez défendre : segmentation, points d'inspection, protection des canaux, accès des tiers et comportement en bascule."
+      ]
+    },
 
   'cissp-d5': {
     overview: [

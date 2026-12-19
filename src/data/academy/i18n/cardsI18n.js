@@ -50,8 +50,8 @@
 // decks (124/124 cards, 6/6 puzzles — security.<lang>.js), so every
 // Security+ deck serves whole in fr/es. Third tranche (2026-12-17): the
 // CISSP decks (214/214 cards then, 5/5 puzzles — cissp.<lang>.js), so
-// every CISSP deck serves whole in fr/es; the three deep-dive decks
-// cissp-d3b/d5b/d6b (60 more cards, 274 CISSP cards total) followed
+// every CISSP deck serves whole in fr/es; the four deep-dive decks
+// cissp-d3b/d4b/d5b/d6b (80 more cards, 294 CISSP cards total) followed
 // 2026-12-19. Fourth tranche (2026-12-17):
 // the six remaining Cyber beginner decks (182/182 cards, 1/1 puzzle —
 // cyber.<lang>.js; cy-linux was already in the free tranche), so the
@@ -62,7 +62,7 @@
 // tracks and the secplus pool also spans cyber-track decks), so exams
 // still serve English and report it. Catalogue tranche (2026-12-17):
 // title/summary-only overlays for the remaining decks (189 then;
-// cissp-d3b/d5b/d6b left this file when their cards landed 2026-12-19)
+// cissp-d3b/d4b/d5b/d6b left this file when their cards landed 2026-12-19)
 // (catalogue-titles.<lang>.js), so every lesson/deck title renders in
 // fr/es while untranslated cards still serve English and report it.
 

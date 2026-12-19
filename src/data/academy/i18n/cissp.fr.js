@@ -1,8 +1,8 @@
 // Traduction fr-FR (français de France), registre « vous » des decks
-// CISSP (cissp-mindset, cissp-d1 … cissp-d8, cissp-d3b/d5b/d6b,
-// capstones cissp-cap-d1…d8 : 22 decks, 274 cartes, 5 puzzles) —
+// CISSP (cissp-mindset, cissp-d1 … cissp-d8, cissp-d3b/d4b/d5b/d6b,
+// capstones cissp-cap-d1…d8 : 23 decks, 294 cartes, 5 puzzles) —
 // troisième tranche de contenu cartes (2026-12-17), après les decks
-// gratuits et Security+ ; les trois decks en profondeur (60 cartes)
+// gratuits et Security+ ; les quatre decks en profondeur (80 cartes)
 // ajoutés le 2026-12-19. SOURCE D'AUTEUR
 // UNIQUEMENT : lue par scripts/export-content.mjs via cardsI18n.js ; ne
 // jamais importer depuis le code de l'application (les réponses premium ne
@@ -1321,6 +1321,212 @@ export default {
         ]
       }
     }
+  },
+  "cissp-d4b": {
+    "cards": {
+      "1086286a-95e0-4bd5-85b9-7002bbc2c846": {
+        "a": "Les clients ne validaient pas le certificat du serveur d'authentification",
+        "q": "Le personnel se connecte à un point d'accès jumeau maléfique portant le SSID de l'entreprise ; le vrai réseau utilise WPA3-Enterprise. Pourquoi le jumeau a-t-il fonctionné ?",
+        "wrong": [
+          "WPA3 est cassé, donc tout point d'accès peut usurper le vrai réseau",
+          "Le SSID était diffusé, ce qui permet aux attaquants de copier le nom du réseau",
+          "Le personnel utilisait des mots de passe faibles que le jumeau pouvait deviner"
+        ],
+        "x": "La sécurité sans-fil d'entreprise dépend de clients qui vérifient auprès de qui ils s'authentifient. Sans validation de certificat, un jumeau convaincant collecte les identifiants."
+      },
+      "13e4949b-6bdb-4dc3-8bba-d2fdb9f25932": {
+        "a": "DNS en sortie incontrôlé, et tunnelisation possible pour exfiltration",
+        "q": "Les terminaux utilisent des résolveurs DNS-over-HTTPS externes aléatoires, et un hôte envoie de longues requêtes TXT encodées. Deux problèmes sont visibles ; nommez-les.",
+        "wrong": [
+          "Une résolution de noms lente, et un type d'enregistrement mal configuré sur un hôte",
+          "L'expiration de certificats sur les résolveurs, et des réponses DNS surdimensionnées",
+          "Des problèmes de transition IPv6, et un hôte qui préfère la mauvaise famille d'adresses"
+        ],
+        "x": "Le DNS est un canal, pas seulement une recherche. Résolveurs approuvés, contrôle en sortie et surveillance des requêtes l'empêchent de devenir une route de sortie non inspectée."
+      },
+      "1db340b3-3f06-4ab1-8956-3b7abc13dc04": {
+        "a": "WPA3-Enterprise avec certificats 802.1X par utilisateur, révoqués au départ",
+        "q": "Chaque site partage une clé prépartagée WPA2, et un employé partant la connaît. Quelle conception supprime ce problème récurrent ?",
+        "wrong": [
+          "Faire tourner la clé partagée chaque mois et l'envoyer par courriel à tout le personnel actuel",
+          "Cacher le SSID pour que les anciens employés ne trouvent pas le réseau",
+          "Filtrer par adresse MAC, qu'un employé partant ne peut ni copier ni usurper"
+        ],
+        "x": "Une clé partagée fait de chaque départ une rotation à l'échelle du réseau qui a rarement lieu. Des identifiants par utilisateur transforment le départ en une seule révocation."
+      },
+      "429a005c-5763-4620-baee-7a2759a19c27": {
+        "a": "Accès limité dans le temps, par système, MFA, approbation, journalisation",
+        "q": "Un fournisseur détient un VPN permanent vers le réseau de production pour un soutien occasionnel. Par quoi le remplacer ?",
+        "wrong": [
+          "Un mot de passe beaucoup plus fort sur le compte fournisseur, tourné tous les quatre-vingt-dix jours",
+          "Une promesse écrite du fournisseur de ne se connecter que lorsque nécessaire",
+          "Déplacer le VPN vers un port moins connu pour que les scanneurs ne le trouvent pas"
+        ],
+        "x": "La connectivité des tiers est un privilège permanent pour le personnel d'autrui. Accordez-la par incident, par système, et surveillez-la."
+      },
+      "492d0505-547a-43f6-b2fc-9ca5153b7800": {
+        "a": "L'indépendance : config et processus partagés sont un destin partagé",
+        "q": "Deux pare-feu en haute disponibilité ont tous deux reçu la même poussée de règles défectueuse et sont tombés ensemble. Qu'est-ce que la redondance n'a pas fourni ?",
+        "wrong": [
+          "La bande passante : deux pare-feu auraient dû absorber la poussée défectueuse",
+          "Le chiffrement : la poussée aurait dû être chiffrée entre la paire",
+          "La journalisation : des journaux d'audit plus complets auraient empêché la panne"
+        ],
+        "x": "La redondance ne supprime les points de défaillance uniques que lorsque les défaillances sont indépendantes. Changements échelonnés, validation de config et chemins divers comptent autant que la seconde boîte."
+      },
+      "587d4432-8dfe-473c-9359-3cc9663ff406": {
+        "a": "Flux de données, conservation, accès et consentement pour enregistrements",
+        "q": "Un outil de collaboration enregistrera et transcrira chaque réunion, en stockant les transcriptions chez le fournisseur. Que faut-il régler avant le déploiement ?",
+        "wrong": [
+          "La bande passante de transcription, pour que la qualité ne baisse pas aux heures de pointe",
+          "Le libellé de l'avis d'enregistrement, assorti au modèle de marque de l'entreprise",
+          "Les licences par siège pour chaque employé avant la première réunion enregistrée"
+        ],
+        "x": "Les canaux multimédias créent des enregistrements. Classification, conservation, utilisation par le fournisseur et avis aux participants sont des décisions de conception, pas des réglages à découvrir plus tard."
+      },
+      "6acb2346-e408-4f86-be50-4ad297e398ec": {
+        "a": "Autorisation d'origine RPKI, plus surveillance des fausses annonces",
+        "q": "Un autre réseau annonce votre espace d'adresses et le trafic de vos services coule vers l'imposteur. Quelles défenses correspondent à ce détournement ?",
+        "wrong": [
+          "La signature DNSSEC, pour que les résolveurs rejettent les fausses annonces de route de l'imposteur",
+          "Les certificats TLS, qui empêchent le trafic d'être routé vers le mauvais réseau",
+          "L'anycast seul, puisque l'annonce la plus proche gagne toujours le trafic"
+        ],
+        "x": "BGP fait confiance aux annonces. La validation cryptographique d'origine et la surveillance externe sont la façon de prévenir et d'attraper les détournements."
+      },
+      "70da1187-7b65-4843-9dd6-04954a563961": {
+        "a": "Surveillance DHCP, inspection ARP dynamique et sécurité des ports",
+        "q": "L'usurpation ARP sur le LAN du bureau permet à un poste d'intercepter le trafic de ses collègues. Quelles mesures de commutateur traitent la cause racine ?",
+        "wrong": [
+          "Des mots de passe de poste plus forts, pour que les sessions interceptées restent protégées",
+          "Un commutateur plus rapide, pour que les réponses ARP légitimes gagnent la course",
+          "Des adresses IP statiques pour tout le monde, attribuées et documentées à la main"
+        ],
+        "x": "ARP fait confiance à qui répond. Lier les adresses aux ports légitimes, appris par la surveillance DHCP, supprime l'occasion d'usurpation."
+      },
+      "737c0f0d-daaa-45db-ad36-6567fa99377c": {
+        "a": "Le point d'inspection est aveugle : détecter là où le clair est visible",
+        "q": "Le trafic applicatif fait passer TLS dans un tunnel IPsec site à site, et l'IDS entre les passerelles ne voit que du texte chiffré. Quel est le problème de conception ?",
+        "wrong": [
+          "Le double chiffrement double toujours la sécurité, donc un IDS aveugle ne compte pas",
+          "Retirer TLS pour que le tunnel seul protège les données de bout en bout",
+          "Déplacer l'IDS hors du périmètre, là où le trafic Internet est visible"
+        ],
+        "x": "Les protocoles multicouches cachent le trafic interne aux mesures externes. Le chiffrement fait son travail ; l'architecture doit placer l'inspection sur un terminal ou un point où le protocole interne est légitimement visible."
+      },
+      "747fc0b6-47f2-4f60-a029-c9473099a926": {
+        "a": "Trafic contourné non inspecté ni journalisé ; l'accepter ou le router",
+        "q": "Le personnel distant utilise un VPN à tunnel partagé, si bien que le trafic SaaS et DNS contourne entièrement l'inspection de l'entreprise. Quel est l'énoncé honnête du risque ?",
+        "wrong": [
+          "Le tunnel partagé est sûr car le tunnel protège encore les applications internes",
+          "Le risque n'est que la performance, le trafic contourné pouvant surcharger les liens domestiques",
+          "L'inspection s'applique encore, car le client VPN surveille tout le trafic"
+        ],
+        "x": "Le tunnel partagé est une décision de risque, pas un gain de performance gratuit. Soit les mesures sur le terminal et la protection DNS couvrent le contournement, soit le trafic passe par le tunnel."
+      },
+      "7ce6a830-4389-4d20-8745-436a64fa1bcb": {
+        "a": "Chiffrer signalisation et médias (TLS/SRTP) et authentifier les enregistrements",
+        "q": "Les appels VoIP traversent le LAN en clair et le système téléphonique accepte des enregistrements SIP non authentifiés. Quelle paire de corrections compte le plus ?",
+        "wrong": [
+          "Prioriser la voix par QoS pour garder les appels clairs pendant les pics quotidiens de congestion",
+          "Cacher le VLAN téléphonique des postes et se fier à cette séparation",
+          "Enregistrer tous les appels centralement pour enquêter ensuite sur les abus"
+        ],
+        "x": "La voix est une donnée : écoutes, fraude téléphonique et détournement d'enregistrement suivent lorsque signalisation et médias sont sans protection. Segmenter les VLAN voix aide mais n'authentifie personne."
+      },
+      "98e7c801-767e-42e6-8120-97fd1354cb3b": {
+        "a": "ZTNA par application avec contrôles de posture, pas une place sur le LAN",
+        "q": "Un portable de prestataire sans agent de terminal a besoin d'une application interne pendant deux semaines. Quel accès correspond au risque ?",
+        "wrong": [
+          "Un VLAN avec les mêmes règles que le personnel, retiré à la fin du contrat",
+          "Un accès VPN avec mot de passe fort, puisque deux semaines est une courte période",
+          "Un compte d'hôte bastion partagé avec l'équipe qui supervise le travail"
+        ],
+        "x": "Le contrôle d'accès réseau décide l'admission ; le moindre privilège décide la portée. Un terminal non géré mérite une application, pas un réseau."
+      },
+      "a04804bd-2ee5-409e-88e9-c5b201eefc84": {
+        "a": "Basculer vers un segment de remédiation restreint, jamais l'accès total",
+        "q": "Lorsque le serveur RADIUS est injoignable, les ports 802.1X s'ouvrent sur tout le LAN pour ne pas interrompre le travail. Meilleure conception ?",
+        "wrong": [
+          "L'ouverture est correcte, car la disponibilité du LAN prime sur l'authentification",
+          "Fermer avec zéro accès, y compris pour l'équipe qui répare le service",
+          "Mettre en cache la dernière authentification réussie et s'y fier indéfiniment"
+        ],
+        "x": "L'ouverture en cas de panne transforme une coupure d'authentification en accès non authentifié. Un segment limité garde le travail de base possible sans accorder la confiance."
+      },
+      "ace09219-7412-4823-9a5a-911d4b46f609": {
+        "a": "Comme transport non fiable : même tunnel, inspection et politique qu'Internet",
+        "q": "Une agence utilise la 5G comme Internet de secours, et pendant la bascule le trafic contourne entièrement le pare-feu du siège. Comment traiter ce lien ?",
+        "wrong": [
+          "Comme réseau privé, car l'opérateur chiffre lui-même le lien radio",
+          "Comme fiable pour le trafic SaaS, puisque l'opérateur est un fournisseur connu",
+          "Comme exception : la disponibilité en bascule prime sur l'inspection"
+        ],
+        "x": "Le cellulaire est un transport, pas une zone de confiance. La bascule ne doit pas devenir silencieusement un contournement de politique."
+      },
+      "b8de8b4f-4bd7-437c-87fb-42ebf5fde85e": {
+        "a": "Fibre pour la résilience, mais chiffrer quand même ; support n'est pas mesure",
+        "q": "Un lien sensible traverse un conduit public. L'équipe propose la fibre au lieu du cuivre et aucun chiffrement, puisque la fibre est difficile à écouter. Verdict ?",
+        "wrong": [
+          "Accepter, puisque la fibre ne peut pas être écoutée sans rompre le lien",
+          "Utiliser plutôt le cuivre, car les liens cuivre se surveillent plus facilement",
+          "Accepter pour le trafic interne, qui n'a de toute façon pas besoin de confidentialité"
+        ],
+        "x": "La fibre résiste mieux que le cuivre aux écoutes et aux interférences, mais l'accès physique défait les hypothèses sur les supports. La confidentialité vient de la cryptographie, pas du type de câble."
+      },
+      "e49820c9-67ab-41a9-a08d-07c32bb47939": {
+        "a": "Politique gérée centralement, tenant compte de l'identité, à chaque sortie",
+        "q": "Les agences sortent directement vers le SaaS sous SD-WAN, mais chaque pare-feu d'agence a dérivé vers des règles différentes. Qu'est-ce qui rétablit le contrôle ?",
+        "wrong": [
+          "Tout ramener au siège, quel que soit le coût de latence pour le SaaS",
+          "Laisser les agences garder leurs règles locales, le personnel local connaissant ses besoins",
+          "Bloquer le SaaS en agence et exiger le centre de données pour chaque session"
+        ],
+        "x": "SD-WAN et SASE déplacent l'application à la bordure ; la politique doit suivre, de façon cohérente, faute de quoi la sortie directe devient cinquante périmètres différents."
+      },
+      "e8fcfdd6-bee5-468b-a93d-4abc78816448": {
+        "a": "En amont : fournisseur ou nettoyage absorbe le volume avant le lien",
+        "q": "Un DDoS volumétrique sature le lien Internet ; le pare-feu sur site est en santé mais injoignable. Où doit vivre l'atténuation ?",
+        "wrong": [
+          "Sur un pare-feu beaucoup plus gros, dimensionné pour inspecter localement tout le volume d'attaque",
+          "Dans le DNS, en abaissant les TTL pour éloigner le trafic du lien",
+          "Sur les serveurs, avec des limites de débit qui rejettent vite les requêtes en trop"
+        ],
+        "x": "Vous ne pouvez pas filtrer un trafic qui a déjà consommé votre bande passante. La défense volumétrique s'achète en amont ; la défense à la couche applicative peut vivre à la bordure."
+      },
+      "ea4bbe2a-1a34-47d8-878c-7c6d5e8c490b": {
+        "a": "Segmenter par fonction avec politique appliquée ; la QoS n'est pas une mesure",
+        "q": "Voix, stockage iSCSI et trafic utilisateurs partagent un LAN plat ; les étiquettes QoS priorisent les appels, mais tout poste peut atteindre la baie de stockage. Meilleure correction ?",
+        "wrong": [
+          "Ajouter davantage de classes QoS pour prioriser le stockage au-dessus du trafic des utilisateurs",
+          "Cacher la baie de stockage en retirant son nom DNS de la zone interne",
+          "Faire confiance au LAN car le trafic convergent reste dans le bâtiment"
+        ],
+        "x": "Les réseaux convergents mettent des services dissemblables sur un support partagé, si bien que l'isolation doit être réintroduite par conception. La priorisation gère la congestion, jamais l'autorisation."
+      },
+      "ec07a3ec-4c2e-48f3-bcdd-267a3f46bb72": {
+        "a": "Le remplacer ou l'isoler maintenant ; bordure incorrigible, chemin d'intrusion",
+        "q": "Le pare-feu de périmètre est en fin de vie : aucun correctif de sécurité depuis un an, mais il laisse encore passer le trafic. Réponse de gestion ?",
+        "wrong": [
+          "Le garder jusqu'à sa panne, puisque les règles ont été revues le trimestre dernier",
+          "Ajouter la journalisation pour détecter l'exploitation des failles non corrigées",
+          "Le placer derrière le nouveau pare-feu et le garder comme seconde couche"
+        ],
+        "x": "Le cycle de vie du matériel est une mesure de sécurité. Un équipement de bordure non corrigé aux failles connues est une invitation, aussi bien configuré soit-il."
+      },
+      "efe614d1-53ed-42fe-9626-546ba55a1c88": {
+        "a": "Limiter l'origine à la sortie CDN seulement, avec récupération authentifiée",
+        "q": "Des attaquants ont trouvé l'adresse du serveur d'origine derrière un CDN et l'attaquent désormais directement, en contournant le WAF. Qu'est-ce qui ferme la faille ?",
+        "wrong": [
+          "Déplacer l'origine vers une nouvelle adresse et garder cette adresse complètement secrète",
+          "Ajouter un second CDN devant le premier pour absorber les attaques directes",
+          "Limiter le débit de l'origine pour ralentir les attaques directes"
+        ],
+        "x": "Un CDN ne protège que le trafic qui passe réellement par lui. L'origine doit refuser tous les autres."
+      }
+    },
+    "summary": "Architecture et composants réseau sécurisés, canaux protégés, accès distant et tiers, et atténuation des attaques réseau.",
+    "title": "Domaine 4 : Communication et réseaux en profondeur (13 %)"
   },
   "cissp-d5": {
     "title": "Domaine 5 : Gestion des identités et des accès (13 %)",

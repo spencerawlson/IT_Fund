@@ -127,7 +127,7 @@ pentest scope argument, Metrics that hide the breach.
 - Census: 225 decks/lessons, 3,289 cards, sitemap 359.
 
 ## Game-plan slice 4 (Dec 19, 2026)
-- Domain 4 Deep Dive (`cissp-d4b`): objectives-first lesson (4.1–4.4) + 20 original cards (5 per objective, correct never longest). English-first; FR/ES title/summary only, body/cards queued (sole `LESSON_I18N_QUEUE` entry after the d3b/d5b/d6b translations).
+- Domain 4 Deep Dive (`cissp-d4b`): objectives-first lesson (4.1–4.4) + 20 original cards (5 per objective, correct never longest). FR/ES body + cards translated 2026-12-19 (queue entry removed; CISSP 23/24 with cissp-d8b still queued, 66 translated lessons/lang, 657 translated cards/lang).
 - Census: 226 decks/lessons, 3,309 cards, sitemap 360.
 ## Judgment FR/ES (Dec 19, 2026)
 - All 24 judgment questions translated fr-FR (`vous`) + neutral es (`tú`): stem, 4 options, 4 rationales and takeaway each, in exporter-only `src/data/academy/i18n/cissp-judgment.{fr,es}.js`, keyed by the shared question UUID with options in authored order (`correctIndex` unchanged). Commands/code and exam acronyms (MFA, DLP, SSD, RTO/RPO, ABAC…) stay English per `docs/LOCALIZATION-GLOSSARY.md`.
@@ -135,5 +135,5 @@ pentest scope argument, Metrics that hide the breach.
 - Serving: judgment questions join the CISSP exam in the served language. The exam flip stays all-or-nothing — a fr/es CISSP exam serves only when the whole card pool AND every judgment overlay are complete in that language; until the card pool completes (555/2,356 pool cards translated at this slice), a fr/es request still serves the English exam labelled `en`, judgment questions included in English. No language mixing, no silently dropped judgment questions.
 
 ## Game-plan slice 5 (Dec 19, 2026)
-- Domain 8 Deep Dive (`cissp-d8b`): objectives-first lesson (8.1–8.5) + 20 original cards (4 per objective, correct never longest). English-first; FR/ES title/summary only, body/cards queued (`LESSON_I18N_QUEUE`: cissp-d4b, cissp-d8b).
+- Domain 8 Deep Dive (`cissp-d8b`): objectives-first lesson (8.1–8.5) + 20 original cards (4 per objective, correct never longest). English-first; FR/ES title/summary only, body/cards queued (`LESSON_I18N_QUEUE`: cissp-d8b, after cissp-d4b FR/ES landed).
 - Census: 227 decks/lessons, 3,329 cards, sitemap 361.
