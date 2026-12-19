@@ -41,7 +41,7 @@ CANARIES = [
 #: Decks that remain CISSP D8-primary and are genuinely SDLC-security content
 #: (audit F-04 post-fix state, ported from src/lib/academy.pool-audit.test.js).
 SDLC_SECURITY_D8_DECKS = {
-    "cissp-d8", "cissp-cap-d8", "cy-web", "ai-security", "cpp-safety",
+    "cissp-d8", "cissp-d8b", "cissp-cap-d8", "cy-web", "ai-security", "cpp-safety",
     "rust-ownership", "rust-concurrency", "docker-optimization-security",
     "k8s-security", "sec-ai-apps",
     # Added by the 2026-11 educational audit, which retagged decks to their
@@ -96,12 +96,12 @@ def test_catalog_anonymous_has_no_premium_bodies():
     for canary in CANARIES:
         assert canary not in body
     data = r.json()
-    assert data["counts"] == {"decks": 226, "cards": 3309, "lessons": 226, "notes": 426}
+    assert data["counts"] == {"decks": 227, "cards": 3329, "lessons": 227, "notes": 426}
     assert data["freeDecks"] == ["net-osi", "cy-linux", "py-basics", "lx-cli", "cl-concepts"]
     assert data["freeLessons"] == ["net-osi", "sec-concepts", "py-basics", "lx-cli", "cl-concepts"]
     # Structure is complete (ids + counts) but premium decks carry stubs only.
     decks = [d for t in data["tracks"] for tier in t["tiers"] for d in tier["decks"]]
-    assert len(decks) == 226
+    assert len(decks) == 227
     premium = [d for d in decks if d["id"] not in data["freeDecks"]]
     assert all("q" not in c for d in premium for c in d["cards"])
     assert all(len(d["cards"]) > 0 for d in premium)  # ids + count still present
@@ -233,10 +233,10 @@ def test_premium_lesson_slides_are_gated():
     assert all(s["caption"] in paragraphs for s in slides)
 
 
-def test_catalog_counts_still_report_226_lessons():
+def test_catalog_counts_still_report_227_lessons():
     r = client.get("/api/content/catalog")
     assert r.status_code == 200
-    assert r.json()["counts"]["lessons"] == 226
+    assert r.json()["counts"]["lessons"] == 227
 
 
 # ---------- notes ----------
@@ -334,7 +334,7 @@ def _pools():
 def test_cissp_d8_pool_is_100_percent_sdlc_security():
     data, decks, cards = _pools()
     d8 = [c for c in cards if (decks[c["deckId"]].get("cissp") or [None])[0] == 8]
-    assert len(d8) == 145  # 110 + the two decks the 2026-11 audit retagged to D8
+    assert len(d8) == 165  # 145 + the cissp-d8b deep dive (20 cards, 2026-12-19)
     assert {c["deckId"] for c in d8} <= SDLC_SECURITY_D8_DECKS
 
 
@@ -399,9 +399,9 @@ def test_premium_translated_lesson_stays_gated():
 
 def test_translated_cissp_lesson_serves_french_and_spanish():
     cookies, _ = _subscriber()
-    # cissp-d6 was the head of LESSON_I18N_QUEUE; CISSP is now 22/23
-    # fr/es (deep dives cissp-d3b/d5b/d6b landed 2026-12-19; only
-    # cissp-d4b remains queued), so it serves the translation behind the entitlement gate.
+    # cissp-d6 was the head of LESSON_I18N_QUEUE; CISSP is now 22/24
+    # fr/es (deep dives cissp-d3b/d5b/d6b landed 2026-12-19;
+    # cissp-d4b/cissp-d8b remain queued), so it serves the translation behind the entitlement gate.
     assert client.get("/api/content/lesson/cissp-d6?lang=fr").status_code == 401
     r = client.get("/api/content/lesson/cissp-d6?lang=fr", cookies=cookies)
     assert r.status_code == 200
