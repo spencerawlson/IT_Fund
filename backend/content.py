@@ -540,9 +540,11 @@ def _judgment_question_view(q: dict, lang: str = "en", overlay: dict | None = No
 
 
 #: Reviewed judgment questions served per CISSP domain per exam. The pool
-#: holds 4 per domain (Domains 2/5/6); serving 2 rotates the set between
-#: attempts instead of repeating all 12 every exam, and seen-question
-#: deprioritisation (below) prefers the pair a learner has not just seen.
+#: holds 8 per domain in Domains 2/5/6 and 2 per domain in Domains
+#: 1/3/4/7/8 (audit P2 slice A); serving 2 per domain rotates the larger
+#: pools between attempts, and seen-question deprioritisation (below)
+#: prefers questions a learner has not just seen. The sampler iterates
+#: every domain quota, so new domains rotate in with no wiring change.
 JUDGMENT_PER_DOMAIN = 2
 
 

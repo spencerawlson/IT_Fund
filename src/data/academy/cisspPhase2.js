@@ -14,12 +14,13 @@
 //   2. The CISSP relevance tier (core vs supplementary) used by the exam
 //      sampler. Tiering changes WHICH cards fill a domain quota, never the
 //      quota itself — domain weights are unchanged.
-//   3. Twenty-four reviewed judgment questions (8 each: Domains 2, 5, 6). Original,
+//   3. Thirty-four reviewed judgment questions (8 each: Domains 2, 5, 6;
+//      2 each: Domains 1, 3, 4, 7, 8). Original,
 //      fictional scenarios. Translated fr-FR + es in
 //      src/data/academy/i18n/cissp-judgment.{fr,es}.js (shared UUIDs, same
 //      option order); the exporter validates completeness and the backend
 //      serves the overlay inside a fr/es CISSP exam.
-//   4. The remaining 12 scenario ideas as backlog only (titles/domains,
+//   4. The remaining 2 scenario ideas as backlog only (titles/domains,
 //      status "backlog" — not implemented, not served as questions).
 //
 // Objective titles below are short paraphrases for internal mapping, not a
@@ -177,8 +178,9 @@ const judgment = (q) => ({
   ...q,
 });
 
-// Twenty-four reviewed judgment questions. correctIndex is deliberately varied
-// (first six 2, 0, 1, 3, 1, 2; queue-1 batch 1, 3, 0, 2, 3, 1) and the
+// Thirty-four reviewed judgment questions. correctIndex is deliberately varied
+// (first six 2, 0, 1, 3, 1, 2; queue-1 batch 1, 3, 0, 2, 3, 1;
+// audit P2 slice A 1, 3, 0, 2, 3, 1, 2, 0, 1, 3) and the
 // server preserves authored option order for these, so the variety
 // survives into the exam. Never reuse or edit a UUID.
 export const CISSP_JUDGMENT_QUESTIONS = [
@@ -684,6 +686,141 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     takeaway: 'Fragile does not mean out of scope: adapt the method, keep the asset assessed, plan replacement.',
   }),
 
+  // Audit P2 slice A (Dec 19, 2026): 2 each D1/D3/D4/D7/D8 from the
+  // scenario backlog (executive exception, wrong-owner risk acceptance,
+  // key ceremony, fail-open, flat-network merger, DNS exfiltration,
+  // undeclared incident, evidence handling, unvetted dependency, pipeline
+  // secrets) — 34 total. Length-balanced EN/FR/ES like the batches above.
+  judgment({
+    id: 'c1082522-3ecf-4ffd-bc06-274db89d1084',
+    domain: 1, objectiveId: '1.1', difficulty: 'advanced',
+    stem: "At fictional airline Skylark Air, a vice-president has held a policy exception for three years exempting a legacy sales system from MFA and endpoint controls. It renews automatically, has no compensating controls, and the system now holds far more customer data than when it was approved. What is the BEST action?",
+    options: [
+      { text: "Renew the exception for another year, since the vice-president owns the revenue system and removing access would disrupt quarterly sales activity.", rationale: "Wrong: seniority and revenue do not renew risk acceptance. The exposure has grown while the justification has never been retested." },
+      { text: "Expire the automatic renewal, require a time-boxed exception with compensating controls, a named risk owner and a remediation date.", rationale: "Correct: exceptions are temporary, owned, compensated and dated. Growth in data held demands a fresh decision, not silent renewal." },
+      { text: "Transfer the exception to the whole sales department, so the risk is shared by the team that benefits from the legacy system every day.", rationale: "Wrong: widening the exception widens the exposed population; shared benefit does not create accountable ownership." },
+      { text: "Keep the exception but add enhanced logging and monthly reports to the vice-president, so misuse of the legacy system is detected quickly.", rationale: "Wrong: detection without prevention or an expiry leaves the unprotected system in place indefinitely." },
+    ],
+    correctIndex: 1,
+    takeaway: "Exceptions expire: time-box them, name the risk owner, add compensating controls and a remediation date — never auto-renew.",
+  }),
+  judgment({
+    id: '94ea396d-c673-4de0-9246-02f5d4c5a8dc',
+    domain: 1, objectiveId: '1.2', difficulty: 'advanced',
+    stem: "At fictional manufacturer Aldergrove Components, the IT operations manager signs a risk acceptance delaying the patch for a known exploited flaw in the internet-facing VPN gateway. The business owner of remote access was not consulted and no interim controls were put in place. What is the BEST action?",
+    options: [
+      { text: "Accept the signature, because IT operations runs the VPN gateway daily and understands the technical risk better than the business owner does.", rationale: "Wrong: operating a system is not owning its business risk. Technical understanding does not confer authority to accept exposure." },
+      { text: "Ask the CISO to countersign the acceptance, since security leadership can absorb residual risk on behalf of every business unit in the firm.", rationale: "Wrong: the CISO advises and challenges; residual business risk belongs to the accountable business owner, not to security." },
+      { text: "Transfer the risk to the cyber insurer by notifying the broker, then delay the patch until the next maintenance window next quarter.", rationale: "Wrong: insurance transfers some financial impact, not the exposure itself, and known unpatched flaws may void cover." },
+      { text: "Escalate to the accountable business owner for a documented decision, with interim controls, exposure data and a firm patch date.", rationale: "Correct: only the accountable owner can accept the risk, informed by exposure, with interim controls and a dated remediation." },
+    ],
+    correctIndex: 3,
+    takeaway: "Risk acceptance belongs to the accountable business owner — documented, informed, compensated and dated.",
+  }),
+  judgment({
+    id: 'babe3f0c-b6e7-4d97-94e2-587efd41566a',
+    domain: 3, objectiveId: '3.2', difficulty: 'advanced',
+    stem: "Fictional bank Corvid Financial is generating a new root CA key in an HSM. One of three custodians is unavailable, and the ceremony lead proposes generating the key alone and emailing encrypted shares to the absent custodians to keep the launch date. What is the BEST action?",
+    options: [
+      { text: "Postpone or reconvene with the required quorum, witnessed script, split knowledge and tamper-evident records before generating keys.", rationale: "Correct: root key generation demands quorum, dual control and witnessed procedure; a launch date never justifies a single-person root." },
+      { text: "Generate the key alone under video recording, seal the recording with the audit log, and have custodians countersign it afterwards in the ceremony record.", rationale: "Wrong: a recording documents a broken control; it does not restore split knowledge or prevent a lone custodian copying the key." },
+      { text: "Generate the key with the available custodians, encrypt each absent custodian's share, and email it for later acknowledgement.", rationale: "Wrong: emailed shares can be intercepted, copied and reassembled outside the ceremony, destroying the assurance the ceremony exists for." },
+      { text: "Use the cloud provider's default key generation instead, since the provider's HSM certification replaces the need for a ceremony.", rationale: "Wrong: provider certification attests the hardware, not who controlled generation or how shares were distributed for this root." },
+    ],
+    correctIndex: 0,
+    takeaway: "Key ceremonies are quorum, split knowledge and witnesses — shortcuts at generation poison every key below the root.",
+  }),
+  judgment({
+    id: '64ab6553-1136-47e1-b8bc-74c2053fe943',
+    domain: 3, objectiveId: '3.1', difficulty: 'advanced',
+    stem: "At fictional payments firm Valebridge Pay, the API gateway is configured so that when the identity service is unreachable, requests are allowed through unauthenticated to protect checkout availability. The design was approved for uptime. What is the BEST design response?",
+    options: [
+      { text: "Keep failing open during trading hours, alert the SOC on every outage, and review the unauthenticated traffic the next business day.", rationale: "Wrong: alerting after unauthenticated payment traffic has passed is detection of a breach the design itself invited." },
+      { text: "Fail open only for known customer IP addresses, since network location gives reasonable assurance while identity is unavailable.", rationale: "Wrong: IP addresses can be spoofed, shared and reassigned; location is not authentication for payment actions." },
+      { text: "Fail closed for sensitive actions, degrade to a safe read-only service, and cache policy briefly with strict expiry.", rationale: "Correct: secure failure protects sensitive actions while a degraded mode preserves what can safely continue." },
+      { text: "Give support a shared emergency token that bypasses identity checks, rotating it after each outage and logging its use.", rationale: "Wrong: a shared bypass token is a standing back door whose use cannot be attributed to an individual." },
+    ],
+    correctIndex: 2,
+    takeaway: "Design the failure mode: fail closed for sensitive actions, degrade safely, never fail open to protect uptime.",
+  }),
+  judgment({
+    id: 'd6f70b57-bc01-48db-a8d3-7c5537502e88',
+    domain: 4, objectiveId: '4.1', difficulty: 'advanced',
+    stem: "Fictional retailer Northgate Outfitters acquires a smaller chain whose network is flat, with shared administrator passwords and unpatched point-of-sale systems. The business wants a site-to-site VPN joining both networks fully on Monday. What is the BEST approach?",
+    options: [
+      { text: "Connect both networks fully on Monday, since common ownership makes the acquired systems part of the same trust boundary now.", rationale: "Wrong: ownership changes legal control, not technical trust. A flat, unpatched network joined fully exports its compromise risk." },
+      { text: "Put a firewall between the networks but allow all internal traffic through it, so segmentation exists without breaking applications.", rationale: "Wrong: a firewall passing everything is decoration, not segmentation; lateral movement remains unrestricted." },
+      { text: "Merge the networks but require MFA for remote access, since strong authentication compensates for flat internal connectivity.", rationale: "Wrong: MFA guards one entry path; it does nothing about shared admin passwords and flat lateral movement inside." },
+      { text: "Segment the acquired network, allow only inventoried flows by default-deny rules, and expand trust as systems are assessed.", rationale: "Correct: trust is earned per assessed system and flow, with default-deny segmentation containing the unknown estate." },
+    ],
+    correctIndex: 3,
+    takeaway: "A merger joins companies, not trust boundaries: segment first, allow inventoried flows, expand trust as assessed.",
+  }),
+  judgment({
+    id: '19e32f33-54af-457c-94ad-cc972bcbcae6',
+    domain: 4, objectiveId: '4.2', difficulty: 'advanced',
+    stem: "At fictional law firm Harrowgate Legal, one workstation makes frequent long DNS TXT queries to a rare external domain with unusually large responses. The user reports nothing unusual, and DNS is essential for daily work. What is the BEST response?",
+    options: [
+      { text: "Block that one domain at the resolver, close the alert as contained, and monitor the workstation for a further seven days before closing the ticket.", rationale: "Wrong: blocking one domain leaves the implant, the data already lost and any fallback channel unexamined." },
+      { text: "Isolate the workstation, preserve evidence, force approved resolvers with DNS logging and filtering, and hunt for similar queries.", rationale: "Correct: treat it as suspected exfiltration — contain, preserve, control the DNS path for everyone, and scope the hunt." },
+      { text: "Switch the firm to a different public DNS provider, since changing resolvers breaks the attacker's exfiltration channel for every workstation.", rationale: "Wrong: the queries would simply flow through the new resolver; the channel is DNS itself, not the provider." },
+      { text: "Reimage the workstation immediately and return it to the user, since removing the malware ends the data loss through DNS queries from that machine.", rationale: "Wrong: instant reimaging destroys evidence of what was taken and whether other systems are involved." },
+    ],
+    correctIndex: 1,
+    takeaway: "DNS is a data channel: isolate, preserve, force approved resolvers with logging and filtering, and hunt the pattern.",
+  }),
+  judgment({
+    id: 'ca12e62a-b506-41e6-84ec-db7e43f1cffc',
+    domain: 7, objectiveId: '7.2', difficulty: 'advanced',
+    stem: "Over a weekend at fictional insurer Pellinore Mutual, the help desk resets several passwords, two mailboxes gain external forwarding rules, and MFA prompts spike. Each team logs its own ticket and nobody declares an incident. What is the BEST next step?",
+    options: [
+      { text: "Wait for confirmed data loss before declaring an incident, since premature declaration diverts teams from normal operations and alarms executives.", rationale: "Wrong: declaration is what enables coordinated containment; waiting for confirmed loss surrenders the window to prevent it." },
+      { text: "Let each team close its own ticket — identity, email and help desk — and merge the reports at the monthly service review meeting.", rationale: "Wrong: fragmented tickets hide one campaign. Correlation and command cannot wait for a monthly review." },
+      { text: "Declare an incident, appoint an incident commander, preserve evidence, contain affected accounts and coordinate legal communications.", rationale: "Correct: linked signals across identity, mail and help desk are one incident until proven otherwise; command and preservation come first." },
+      { text: "Email all staff the full technical details immediately, so every employee can check their own mailbox for external forwarding rules.", rationale: "Wrong: broadcasting details tips off the attacker and spreads unverified information before containment and legal review." },
+    ],
+    correctIndex: 2,
+    takeaway: "Linked signals are one incident: declare early, appoint a commander, preserve evidence and contain — do not wait for proof of loss.",
+  }),
+  judgment({
+    id: '2f9265f0-0eff-4b1d-8ca8-ea6b53947651',
+    domain: 7, objectiveId: '7.4', difficulty: 'advanced',
+    stem: "Investigating a suspected insider at fictional bank Corvid Financial, an analyst reimages the employee's laptop, copies files to a personal USB drive, and shares screenshots in a team chat. No chain of custody exists. What should the security manager do FIRST?",
+    options: [
+      { text: "Stop further handling, isolate the device, take a hashed forensic image, and record chain of custody before analysis continues.", rationale: "Correct: evidence integrity comes before analysis; stop the damage, preserve what remains verifiably, and document custody." },
+      { text: "Continue troubleshooting to restore the employee's work quickly, since business continuity outweighs evidence quality in insider cases.", rationale: "Wrong: restoring service by destroying evidence trades a personnel investigation for short-term convenience." },
+      { text: "Copy the remaining files to a shared drive for the team, note who accessed them, and interview the employee about the screenshots.", rationale: "Wrong: more uncontrolled copies and an early interview compound the integrity and fairness problems." },
+      { text: "Rely on the EDR console history as the evidence record, since cloud telemetry makes device imaging and custody forms unnecessary.", rationale: "Wrong: telemetry complements forensic preservation; it does not replace chain of custody for disciplinary or legal use." },
+    ],
+    correctIndex: 0,
+    takeaway: "Evidence is not a ticket: stop handling, isolate, image with hashes, and record chain of custody before analysing.",
+  }),
+  judgment({
+    id: '38fdeca7-3274-4089-8d39-c4b4e40d18dd',
+    domain: 8, objectiveId: '8.1', difficulty: 'advanced',
+    stem: "A fictional fintech's build auto-updates a popular open-source library. The maintainer recently changed, and the new version adds an install script that makes network calls. No one reviews dependency changes. What is the BEST response?",
+    options: [
+      { text: "Accept the update, since a widely used library with millions of downloads has effectively been vetted by the community already over time.", rationale: "Wrong: popularity is not vetting; maintainer takeover of popular packages is a known supply-chain attack path." },
+      { text: "Pin the known version, verify provenance and signatures, review the diff in staging, and update through an approved private registry.", rationale: "Correct: dependencies are code you ship — pin, verify provenance, review changes and control the update path." },
+      { text: "Ban all open-source dependencies from the product, since only internally written code can be trusted in a regulated payment system.", rationale: "Wrong: a blanket ban is unworkable and ignores that internal code also needs review; govern dependencies instead." },
+      { text: "Run a vulnerability scanner over the new version and deploy it if no known CVEs are reported against the package this week.", rationale: "Wrong: scanners match known CVEs; a malicious install script in a fresh release has no CVE yet." },
+    ],
+    correctIndex: 1,
+    takeaway: "Dependencies are shipped code: pin versions, verify provenance, review diffs and control the registry path.",
+  }),
+  judgment({
+    id: '68c22920-2b69-41e5-8a5d-644e9292440b',
+    domain: 8, objectiveId: '8.2', difficulty: 'advanced',
+    stem: "At fictional SaaS provider Brightpath Systems, the CI pipeline holds long-lived cloud administrator keys as variables. The keys have appeared in build logs that many staff can read. What is the BEST response?",
+    options: [
+      { text: "Keep the keys but rotate them every month, restrict who can view build logs, and remind developers never to print secrets in output.", rationale: "Wrong: rotation and reminders leave standing admin keys that have already been exposed in readable logs." },
+      { text: "Move the keys into an encrypted file in the repository, so only developers with repository access can retrieve them for builds.", rationale: "Wrong: secrets in a repository spread with every clone and fork; encryption there still needs a key somewhere." },
+      { text: "Split each administrator key among two pipeline owners, so no single person holds a complete credential for the cloud account.", rationale: "Wrong: split knowledge does not help when the pipeline itself reassembles and prints the whole key." },
+      { text: "Revoke the exposed keys, use short-lived federated credentials scoped per job, and store remaining secrets in a managed vault.", rationale: "Correct: exposed secrets are revoked, standing keys become short-lived scoped federation, and storage moves to a vault." },
+    ],
+    correctIndex: 3,
+    takeaway: "Pipeline secrets: revoke what leaked, federate short-lived scoped credentials, and vault the rest — no standing admin keys.",
+  }),
 ];
 
 
@@ -950,19 +1087,10 @@ export const CISSP_DIAGNOSTIC_QUESTIONS = [
   ], correctIndex: 3, takeaway: 'Generated code is untrusted input until reviewed and tested.' }),
 ];
 
-// Remaining Phase 2 scenarios: backlog only (12, other domains). Titles/domains for
-// planning; none of these is implemented or served yet.
+// Remaining Phase 2 scenarios: backlog only (2). The other 10 backlog
+// scenarios shipped as judgment questions in audit P2 slice A (Dec 19,
+// 2026). Titles/domains for planning; neither is implemented or served yet.
 export const CISSP_SCENARIO_BACKLOG = [
-  { title: 'The executive exception that never expires', domain: 1, status: 'backlog' },
-  { title: 'Risk acceptance signed by the wrong owner', domain: 1, status: 'backlog' },
-  { title: 'The key ceremony shortcut', domain: 3, status: 'backlog' },
-  { title: 'Fail-open by design', domain: 3, status: 'backlog' },
-  { title: 'The flat network merger', domain: 4, status: 'backlog' },
-  { title: 'DNS as the exfiltration road', domain: 4, status: 'backlog' },
-  { title: 'The incident nobody declared', domain: 7, status: 'backlog' },
-  { title: 'Evidence handled like IT tickets', domain: 7, status: 'backlog' },
   { title: 'Change freeze, emergency patch', domain: 7, status: 'backlog' },
-  { title: 'The dependency nobody vetted', domain: 8, status: 'backlog' },
-  { title: 'Secrets in the build pipeline', domain: 8, status: 'backlog' },
   { title: 'The AI feature with no owner', domain: 8, status: 'backlog' },
 ];
