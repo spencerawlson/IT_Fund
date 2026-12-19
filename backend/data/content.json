@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-19T14:00:22.148Z",
+  "generatedAt": "2026-12-19T16:31:23.764Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -40102,6 +40102,341 @@
                   "id": "nist-glossary",
                   "title": "NIST CSRC Glossary",
                   "url": "https://csrc.nist.gov/glossary"
+                }
+              ],
+              "puzzles": []
+            },
+            {
+              "id": "cissp-d5b",
+              "title": "Domain 5: Identity & Access Deep Dive (13%)",
+              "summary": "Identity lifecycle and provisioning, access models, federation and tokens, and credential attacks.",
+              "cissp": [
+                5
+              ],
+              "sources": [
+                "cissp-outline",
+                "nist-glossary",
+                "destcert"
+              ],
+              "cards": [
+                {
+                  "id": "65127381-34d1-4c96-905f-db5633d7fe24",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "An employee transfers departments and keeps her old team’s access while gaining the new team’s. Over years this pattern is called what, and what prevents it?",
+                  "a": "Privilege creep; mover events must trigger removal and review of old access",
+                  "x": "Access added on every move and never removed accumulates far beyond need-to-know. The lifecycle fix is event-driven adjustment plus recertification.",
+                  "wrong": [
+                    "Account dormancy; annual password rotation prevents it",
+                    "Separation of duties; a second approver prevents it",
+                    "Federation drift; reissuing assertions prevents it"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-0"
+                },
+                {
+                  "id": "0146bab8-d04a-42f5-baab-90dbf88604a1",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "A terminated administrator’s account is found still enabled three weeks later. Which control failed FIRST?",
+                  "a": "The leaver process: HR termination did not trigger deprovisioning",
+                  "x": "Deprovisioning must be driven by the authoritative source (HR), not by someone remembering to tell IT. Reviews are the safety net, not the primary control.",
+                  "wrong": [
+                    "The password policy, because the password had not expired",
+                    "The firewall, because the account could still reach the network",
+                    "The backup schedule, because the account was restored"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-1"
+                },
+                {
+                  "id": "42200286-68e7-4334-a4cf-a7115b88967c",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "When an employee leaves, what is the correct FIRST technical step for their account?",
+                  "a": "Disable it and revoke active sessions and tokens",
+                  "x": "Disabling stops new logins and revoking sessions kills existing ones. Deleting first can destroy audit evidence and may be irreversible.",
+                  "wrong": [
+                    "Delete the account and its mailbox immediately",
+                    "Change the password and give it to their manager",
+                    "Remove it from all groups but leave it enabled"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-2"
+                },
+                {
+                  "id": "23224b74-28d9-4671-9484-92844459c111",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "Who should approve a user’s access to a finance application?",
+                  "a": "The application/data owner",
+                  "x": "Owners authorise access to their assets; IT implements the decision. Manager approval supports the request but does not replace owner authorisation.",
+                  "wrong": [
+                    "The IT help desk, since it provisions accounts",
+                    "The user’s closest colleague in finance",
+                    "The CISO personally, for every request"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-3"
+                },
+                {
+                  "id": "7db16ddf-b048-4641-b22f-a5ed25b3230c",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "A data owner personally decides which colleagues may read her project folder. Which model is this?",
+                  "a": "Discretionary access control (DAC)",
+                  "x": "In DAC the owner grants access at their discretion. MAC would impose central labels; RBAC would decide by job role.",
+                  "wrong": [
+                    "Mandatory access control (MAC)",
+                    "Role-based access control (RBAC)",
+                    "Attribute-based access control (ABAC)"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-4"
+                },
+                {
+                  "id": "bc2d6a5c-b8ff-4343-94db-91c6c99c2a56",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "Access is granted only if department = Finance, device is managed, location is domestic, and amount is under a limit. Which model?",
+                  "a": "Attribute-based access control (ABAC)",
+                  "x": "Decisions weighing subject, resource and environment attributes are ABAC. RBAC alone cannot express device, place and amount.",
+                  "wrong": [
+                    "Role-based access control (RBAC)",
+                    "Discretionary access control (DAC)",
+                    "Mandatory access control (MAC)"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-5"
+                },
+                {
+                  "id": "646fc4ac-1b39-4aa9-b92b-f20123d6d3ae",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "In a classified system, a user with Secret clearance cannot read Top Secret data even if the data owner wants to share it. Which model?",
+                  "a": "Mandatory access control (MAC)",
+                  "x": "Central labels and clearances override owner discretion in MAC. That rigidity is the point where classification governs.",
+                  "wrong": [
+                    "Discretionary access control (DAC)",
+                    "Role-based access control (RBAC)",
+                    "Risk-based access control"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-6"
+                },
+                {
+                  "id": "b0b0e2f6-472d-41ab-b5c5-d1b1095bbef2",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "The same person can create a vendor and approve payments to that vendor. Which principle is violated, and where should it be enforced?",
+                  "a": "Separation of duties; refuse the toxic combination at provisioning time",
+                  "x": "Create-and-pay in one pair of hands enables fraud. Preventing the combination beats hoping a later review notices it.",
+                  "wrong": [
+                    "Least privilege; enforce it in the annual audit",
+                    "Need-to-know; enforce it with data labels",
+                    "Defence in depth; enforce it at the firewall"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-7"
+                },
+                {
+                  "id": "c4c05df3-dc51-44cd-b4d3-50cdb34e4d20",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "Administrators hold permanent domain-admin rights “just in case”. What is the BEST replacement?",
+                  "a": "Just-in-time elevation: temporary, task-bound, approved and logged",
+                  "x": "Standing privilege means any stolen account is a stolen domain. JIT grants rights for a bounded window, then removes them.",
+                  "wrong": [
+                    "A shared admin account with a very long password",
+                    "Admin rights only on weekdays",
+                    "Renaming the admin accounts to obscure names"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-8"
+                },
+                {
+                  "id": "3c806fa3-a460-41bc-95f0-6479d575d983",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "A help desk resets MFA after asking only for an employee number, which is printed on badges. What is the core flaw?",
+                  "a": "Account recovery is weaker than the authentication it replaces",
+                  "x": "Attackers take the easiest path. Recovery and reset proofing must be at least as strong as enrolment and login.",
+                  "wrong": [
+                    "Employee numbers should be longer",
+                    "MFA resets should happen only on Mondays",
+                    "Badges should not show photographs"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-9"
+                },
+                {
+                  "id": "52bdcc65-9fc0-43bf-9b77-2122bd3a08ca",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "Users keep approving push MFA prompts they did not initiate, late at night. Which fix addresses the actual attack?",
+                  "a": "Number matching / showing context in the prompt, plus user reporting of unexpected prompts",
+                  "x": "This is MFA fatigue. Requiring the user to enter a number shown on the login screen breaks blind approval.",
+                  "wrong": [
+                    "Shorter passwords and longer sessions so night-time logins feel faster and prompts appear less often",
+                    "More push prompts so users practise",
+                    "Removing MFA from night-time logins"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-10"
+                },
+                {
+                  "id": "dace576d-6fb3-4d1c-a5a9-da6756678a93",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "Why do FIDO2 security keys and passkeys resist phishing better than one-time codes?",
+                  "a": "The response is bound to the real site’s origin, so a look-alike page gets nothing replayable",
+                  "x": "A code can be typed into a fake site and relayed. An origin-bound signature cannot be replayed to the genuine service.",
+                  "wrong": [
+                    "They generate much longer one-time codes than SMS, so guessing or relaying a code takes too long",
+                    "They change every 30 seconds",
+                    "They require a fingerprint every time"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-11"
+                },
+                {
+                  "id": "70b7cefd-d936-4015-8858-a5fc84228aea",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "An application accepts an OAuth access token as proof of who the user is. What is the category error?",
+                  "a": "OAuth delegates authorisation (what the app may do); OIDC ID tokens prove authentication (who)",
+                  "x": "Access tokens are scoped permission to act, not identity assertions. Use OIDC for “who”, OAuth for “how much”.",
+                  "wrong": [
+                    "OAuth tokens expire too quickly for identity",
+                    "OAuth only works with SAML",
+                    "Access tokens must be encrypted with the user’s password"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-12"
+                },
+                {
+                  "id": "a6f7528d-563a-4347-abcb-e24904bb0e51",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "A SAML assertion issued for the HR portal is replayed successfully against the finance portal. Which validation was missing?",
+                  "a": "Audience (and issuer/expiry) checking by the relying party",
+                  "x": "Assertions are minted for a specific audience. A service that skips audience validation accepts tokens meant for someone else.",
+                  "wrong": [
+                    "Password complexity checking",
+                    "Biometric matching at the portal",
+                    "DNSSEC validation of the portal name"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-13"
+                },
+                {
+                  "id": "34fa22d5-4923-41a9-a572-0e2da7d47b3b",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "Attackers try three common passwords against 50,000 accounts, staying under every lockout threshold. What attack is this, and what blunts it?",
+                  "a": "Password spraying; cross-account throttling, breached/common-password screening and MFA",
+                  "x": "Spraying spreads guesses thin to dodge per-account lockout. Detection must watch across accounts, not one at a time.",
+                  "wrong": [
+                    "Credential stuffing; longer usernames blunt it",
+                    "Pass-the-hash; disabling SMB blunt it",
+                    "Golden ticket; clock synchronisation blunt it"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-14"
+                },
+                {
+                  "id": "4edcbeb5-d461-4500-8b47-db7be801eb63",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "Breached username–password pairs from an unrelated site are replayed against your portal at scale. What attack, and which control hits its root cause?",
+                  "a": "Credential stuffing; breached-password screening plus MFA, because reuse is the root cause",
+                  "x": "Stuffing bets that passwords are reused. Screening new passwords against breach lists and requiring MFA remove the payoff.",
+                  "wrong": [
+                    "Password spraying; account lockout hits the root cause",
+                    "Session hijacking; shorter cookies hit the root cause",
+                    "Tailgating; mantraps hit the root cause"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-15"
+                },
+                {
+                  "id": "3aeaab04-0057-4993-a14d-185228110867",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "A user completes MFA on a convincing look-alike site and the attacker immediately acts in her real session. What happened?",
+                  "a": "Adversary-in-the-middle phishing stole the session cookie after MFA",
+                  "x": "The proxy relayed the real login and kept the authenticated session. Token binding, short sessions and phishing-resistant factors defend what follows login.",
+                  "wrong": [
+                    "The MFA seed was brute-forced",
+                    "Kerberos clock skew let the attacker in",
+                    "The password was sprayed successfully"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-16"
+                },
+                {
+                  "id": "7773efa2-27af-4af2-9686-092602e32b1f",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "One compromised workstation yields a hash that logs the attacker into every server as local admin. Which two fixes matter most?",
+                  "a": "Unique local administrator passwords per machine and tiered administration",
+                  "x": "Pass-the-hash spreads because the same credential is valid everywhere. Uniqueness and tiers contain a single compromise.",
+                  "wrong": [
+                    "Longer hostnames and static IP addresses",
+                    "Disabling backups and enabling Telnet",
+                    "Shared admin accounts with monthly rotation"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-17"
+                },
+                {
+                  "id": "4315763e-5779-45c9-82a0-169c14bd53a5",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "A service account running a critical archive has a five-year-old password, no named owner, and full database rights. What is the managerial answer?",
+                  "a": "Assign an owner, scope rights to need, rotate the secret into managed custody, and review it like a human identity",
+                  "x": "Non-human identities are identities. Unowned, unrotated, over-privileged service accounts are orphans with keys.",
+                  "wrong": [
+                    "Leave the account unchanged indefinitely, because rotating its password might break the archive jobs",
+                    "Share the password with the whole team for resilience",
+                    "Rename the account so attackers cannot guess it"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-18"
+                },
+                {
+                  "id": "b71164d6-c8d0-4487-8cbb-495303609953",
+                  "deckId": "cissp-d5b",
+                  "trackId": "cissp",
+                  "q": "For administering network devices with per-command authorisation and encrypted payloads, which protocol fits best?",
+                  "a": "TACACS+",
+                  "x": "TACACS+ separates authentication, authorisation and accounting and encrypts the whole payload, suiting device administration. RADIUS centres on network access.",
+                  "wrong": [
+                    "RADIUS, because it encrypts everything",
+                    "LDAP, because directories administer devices",
+                    "SNMPv1, because it is simple"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d5b-19"
+                }
+              ],
+              "trackId": "cissp",
+              "tierId": "intermediate",
+              "resources": [
+                {
+                  "id": "cissp-outline",
+                  "title": "ISC2 CISSP exam outline",
+                  "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+                },
+                {
+                  "id": "nist-glossary",
+                  "title": "NIST CSRC Glossary",
+                  "url": "https://csrc.nist.gov/glossary"
+                },
+                {
+                  "id": "destcert",
+                  "title": "Destination Certification CISSP MindMaps (free videos + PDF)",
+                  "url": "https://destcert.com/cissp-mindmaps/"
                 }
               ],
               "puzzles": []
@@ -83143,6 +83478,228 @@
               {
                 "term": "Conditional access",
                 "def": "Device, location, risk decide requirements"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "cissp-d5b": {
+      "overview": [
+        "Objectives covered (ISC2 outline, effective 15 April 2024): 5.1 access to assets; 5.2 identification and authentication; 5.3 federation; 5.4 authorisation mechanisms; 5.5 identity and access provisioning lifecycle; 5.6 authentication systems.",
+        "This deep dive assumes Domain 5 core and goes where one lesson cannot: joiner–mover–leaver machinery, which access model fits a scenario, what a token proves, and how credentials are really stolen. How to use this lesson: read for decisions, not definitions. Every section ends in a choice a security manager must defend — who is the authoritative source for an identity, what happens the hour someone leaves, which model property the scenario is testing, and which attack your chosen factor does or does not survive."
+      ],
+      "learn": [
+        {
+          "heading": "Objectives 5.5 + 5.2 — Identity is a lifecycle, and the middle is where it breaks",
+          "body": [
+            "Every identity has a life: it is proofed and registered, provisioned with access, changed as its owner moves, reviewed, and finally removed. Most real failures are not at the front door — they are in the middle and at the end. A transfer that adds the new team’s access without removing the old team’s creates privilege creep; a departure nobody told IT about creates an orphaned account; an account nobody has used in a year is dormant, and dormant is not the same as harmless, because an attacker who finds it inherits access nobody is watching.",
+            "The managerial fix is to make one system authoritative and let events drive the rest. Human resources is normally the source of truth for employees: a hire, transfer or termination recorded there should trigger provisioning, adjustment and deprovisioning everywhere else, ideally automatically (directory synchronisation and standards such as SCIM exist for exactly this). Birthright access — what everyone in a role gets on day one — should be small and automatic; anything beyond it is requested, approved by the resource owner, and time-bound where possible. When the exam asks who approves access, the answer is the data or system owner, not IT: IT implements, owners authorise.",
+            "Deprovisioning has an order, and the order is a favourite trap. Disable first, revoke live sessions and tokens with it, then remove group memberships and entitlements, and only delete the account after retention and investigation needs are met — deleting first can destroy the evidence and the audit trail you may need. The same discipline applies to non-human identities: service accounts, API keys and machine identities need owners, rotation and expiry too, and a shared service account with a password nobody has changed since installation is an orphan waiting to be found. Periodic access reviews close the loop: managers recertify what their people hold, and anything unclaimed or unjustified comes off. A review that rubber-stamps everything is not a control; it is paperwork."
+          ]
+        },
+        {
+          "heading": "Objectives 5.4 — Access models solve different problems",
+          "body": [
+            "Name the deciding factor and the model names itself. If the resource owner decides who may access their data, that is discretionary access control (DAC) — flexible, common, and only as good as owners’ judgement. If a central authority assigns labels and clearances and the system enforces them regardless of the owner’s wishes, that is mandatory access control (MAC) — rigid by design, at home where classification matters. If permissions attach to job functions and people inherit them by holding a role, that is role-based access control (RBAC), the workhorse of enterprise provisioning. If the decision weighs attributes of the subject, the resource and the environment — department, device health, location, time, transaction value — that is attribute-based access control (ABAC), the most expressive and the hardest to keep comprehensible. Rule-based control applies authority-set rules (allow this network, deny that hour); risk-based control adjusts the requirement to the risk of the moment, stepping up authentication when context looks wrong.",
+            "Two refinements separate a pass from a near miss. First, separation of duties is an authorisation property, not a staffing nicety: the person who can create a vendor must not be the person who can pay that vendor, and provisioning systems should refuse toxic combinations rather than rely on reviews to catch them later. Second, standing privilege is the enemy: just-in-time elevation grants administrative rights for a bounded task and window, then takes them back, so a stolen ordinary account is not a stolen domain. Least privilege, need-to-know and constrained interfaces — menus and views that simply never offer the dangerous action — are the same instinct at different layers: make the wrong thing impossible or temporary, not merely forbidden."
+          ]
+        },
+        {
+          "heading": "Objectives 5.2 + 5.6 — Authentication strength is about the factor, not the count",
+          "body": [
+            "Identification claims, authentication proves, authorisation permits, accountability attributes — and accountability collapses the moment accounts are shared, because a log that says “admin did it” accuses no one. Proofing comes before all of it: how strongly you verified who someone is at enrolment caps how much any later login can mean, which is why account recovery — the help-desk reset, the emailed link — must be at least as strong as the authentication it replaces. Attackers know this; a convincing phone call to a help desk has undone more MFA than any cryptanalysis.",
+            "Judge factors by the attack in the scenario. Passwords fail to reuse, phishing and guessing; modern guidance (NIST SP 800-63B) therefore favours length, screening against known-breached passwords, and changing on evidence of compromise rather than on a calendar. SMS codes add a factor but travel over a channel that can be SIM-swapped and intercepted, so they are the weakest second factor. Push approvals fail to fatigue — approve enough prompts at 2 a.m. and one gets tapped — unless number matching or context is shown. Phishing-resistant authenticators (FIDO2 security keys and passkeys) bind the response to the real site’s origin, so a look-alike page gets nothing replayable; that property, not convenience, is why the exam prefers them when phishing is the threat. Biometrics trade false rejections against false acceptances, and for a door that protects assets you tune toward refusing impostors even at the cost of inconveniencing staff.",
+            "Behind the login sit the systems. Kerberos gives ticket-based single sign-on inside a realm, with the Key Distribution Center as a trusted third party and a single point of failure; it also needs synchronised clocks, and its tickets can be stolen and replayed (pass-the-ticket) or forged wholesale if the ticket-granting account’s key falls (a golden ticket). LDAP is the directory protocol that stores and queries identities — it is a phone book with a bind operation, not an authentication system by itself. For network devices, RADIUS centralises authentication, authorisation and accounting for network access, while TACACS+ separates the three and encrypts the whole payload, which is why it suits device administration where per-command authorisation matters."
+          ]
+        },
+        {
+          "heading": "Objectives 5.3 — Federation is borrowed trust; know what the token proves",
+          "body": [
+            "Federation lets one organisation trust identities asserted by another’s identity provider, so users authenticate once, at home, and reach partner services without a second password. The protocols divide by job. SAML carries signed XML assertions, long established in enterprise single sign-on. OpenID Connect (OIDC) is an identity layer on top of OAuth 2.0 and answers “who is this user?” with an ID token. OAuth 2.0 itself answers a different question — “may this application act on the user’s behalf, and how much?” — with scoped access tokens; it is authorisation delegation, not authentication, and treating an access token as proof of identity is a classic design error the exam loves.",
+            "Borrowed trust must be bounded. The relying party validates the assertion’s signature, issuer, audience and expiry — skip audience checking and a token minted for one service opens another. Sessions after federation are still sessions: they need timeouts, secure unpredictable identifiers, re-authentication for sensitive actions, and invalidation on logout and password change, or the strong login protects a weak, stealable cookie. And federation concentrates risk exactly as it concentrates convenience: compromise the identity provider and every trusting service falls together, which is why the IdP gets the strongest protection, monitoring and recovery discipline in the estate."
+          ]
+        },
+        {
+          "heading": "Objectives 5.1 — Access control meets the attacker",
+          "body": [
+            "Physical and logical access are one problem at two layers: a badge, a mantrap and a locked rack decide who can touch the machine; accounts, groups and policies decide what touching it achieves. Remote access widens both — every VPN, portal and cloud console is a door that must demand the same proof as the building, adjusted for device and context, because the network location of a request proves almost nothing anymore.",
+            "Credential attacks are industrial, so defence must be too. Credential stuffing replays breached username–password pairs at scale, betting on reuse; password spraying tries a few common passwords across many accounts to stay under lockout thresholds; both are blunted by breached-password screening, MFA, throttling that watches across accounts rather than per account, and impossible-travel and risk signals. Adversary-in-the-middle phishing proxies the real login and steals the session cookie after MFA succeeds — the lesson is that MFA protects the login event, while token binding, short sessions and phishing-resistant factors protect what follows. Pass-the-hash reuses a stolen password hash where the protocol accepts it as proof, which is why unique local administrator passwords and tiered administration matter: one workstation’s compromise must not be every server’s key. In every case the managerial answer layers prevention, detection and a recovery path that does not hand the account back to the attacker."
+          ]
+        },
+        {
+          "heading": "Exam essentials — high-yield recap",
+          "body": [
+            "Lifecycle: HR (or the authoritative source) drives joiner–mover–leaver; birthright access small and automatic, the rest owner-approved; disable and revoke sessions before deleting; reviews remove creep, orphans and dormant access; service accounts have owners, rotation and expiry. Models: DAC owner decides, MAC labels decide, RBAC job function decides, ABAC attributes and context decide, risk-based steps up with risk; separation of duties refuses toxic combinations; just-in-time kills standing privilege. Authentication: recovery no weaker than login; length and breach screening over forced rotation; SMS weakest second factor, push needs number matching, FIDO2/passkeys resist phishing; Kerberos needs synced time and a protected KDC; RADIUS for network access, TACACS+ for device administration. Federation: SAML assertions, OIDC proves who, OAuth delegates how much — never confuse the last two; validate signature, issuer, audience, expiry; protect the IdP like the keys to every building. Attacks: stuffing bets on reuse, spraying dodges lockout, AiTM steals the session after MFA, pass-the-hash/ticket replays proof — layer MFA, screening, throttling, short bound sessions and tiered admin.",
+            "Written-lab scenario: a hospital group has 400 dormant accounts, nurses who transferred wards keeping old ward access, a shared service account running the imaging archive with a five-year-old password, help-desk resets granted on employee number alone, and a new patient portal federated to the staff identity provider. Decide, in order, what you disable today, what lifecycle automation you build this quarter, how you separate patient and staff trust, and what you write into policy for service accounts and resets — then defend each choice by objective number."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "title": "What does the token prove?",
+          "code": "Artifact          Question it answers        Classic mistake\n----------------  -------------------------  ---------------------------\nSAML assertion    IdP vouches: this user,    Accepting it without\n                  these attributes           checking audience/expiry\nOIDC ID token     Who authenticated, when,   Using it as an API\n                  and how (authN)            access credential\nOAuth access      This app may act for the   Treating it as proof\ntoken             user, within this scope    of who the user is\nSession cookie    This browser logged in     Long, unbound, survives\n                  earlier (bearer proof)     logout/password change",
+          "explanation": "Choose and validate by the question the artifact actually answers; most federation failures are category errors, not broken cryptography."
+        }
+      ],
+      "cheatSheet": [
+        [
+          "Objectives",
+          "5.1 access, 5.2 identification/authentication, 5.3 federation, 5.4 authorisation, 5.5 lifecycle, 5.6 auth systems"
+        ],
+        [
+          "Authoritative source",
+          "HR drives joiner–mover–leaver; owners approve, IT implements"
+        ],
+        [
+          "Leaver order",
+          "Disable + revoke sessions first; delete last, after retention"
+        ],
+        [
+          "Creep / orphan / dormant",
+          "Accumulated / owner gone / unused — reviews remove all three"
+        ],
+        [
+          "DAC / MAC / RBAC / ABAC",
+          "Owner / labels / job role / attributes+context decide"
+        ],
+        [
+          "Separation of duties",
+          "Refuse toxic combinations at provisioning, not at review"
+        ],
+        [
+          "JIT elevation",
+          "Temporary, task-bound privilege; no standing admin"
+        ],
+        [
+          "Recovery rule",
+          "Reset path at least as strong as the login it replaces"
+        ],
+        [
+          "FIDO2 / passkeys",
+          "Origin-bound; phishing page gets nothing replayable"
+        ],
+        [
+          "Kerberos",
+          "KDC = AS + TGS, synced clocks; golden ticket if TGT key falls"
+        ],
+        [
+          "OIDC vs OAuth",
+          "Who authenticated vs what the app may do"
+        ],
+        [
+          "Stuffing vs spraying",
+          "Many breached pairs vs few passwords, many accounts"
+        ]
+      ],
+      "further_reading": [
+        {
+          "title": "NIST SP 800-63B, Digital Identity Guidelines: Authentication",
+          "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+        },
+        {
+          "title": "Passkeys (Google Identity)",
+          "url": "https://developers.google.com/identity/passkeys"
+        },
+        {
+          "title": "Kerberos authentication overview (Microsoft)",
+          "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Overview",
+          "caption": "Objectives covered (ISC2 outline, effective 15 April 2024): 5.1 access to assets; 5.2 identification and authentication; 5.3 federation; 5.4 authorisation mechanisms; 5.5 identity and access provisioning lifecycle; 5.6 authentication systems.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "Objectives 5.5 + 5.2 — Identity is a lifecycle, and the middle is where it breaks",
+          "caption": "Every identity has a life: it is proofed and registered, provisioned with access, changed as its owner moves, reviewed, and finally removed. Most real failures are not at the front door — they are in the middle and at the end. A transfer that adds the new team’s access without removing the old team’s creates privilege creep; a departure nobody told IT about creates an orphaned account; an account nobody has used in a year is dormant, and dormant is not the same as harmless, because an attacker who finds it inherits access nobody is watching.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Objectives",
+              "Authoritative source",
+              "Leaver order"
+            ],
+            "items": [
+              {
+                "term": "Objectives",
+                "def": "5.1 access, 5.2 identification/authentication, 5.3 federation, 5.4 authorisation, 5.5 lifecycle, 5.6 auth systems"
+              },
+              {
+                "term": "Authoritative source",
+                "def": "HR drives joiner–mover–leaver; owners approve, IT implements"
+              },
+              {
+                "term": "Leaver order",
+                "def": "Disable + revoke sessions first; delete last, after retention"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Objectives 5.4 — Access models solve different problems",
+          "caption": "Name the deciding factor and the model names itself. If the resource owner decides who may access their data, that is discretionary access control (DAC) — flexible, common, and only as good as owners’ judgement. If a central authority assigns labels and clearances and the system enforces them regardless of the owner’s wishes, that is mandatory access control (MAC) — rigid by design, at home where classification matters. If permissions attach to job functions and people inherit them by holding a role, that is role-based access control (RBAC), the workhorse of enterprise provisioning. If the decision weighs attributes of the subject, the resource and the environment — department, device health, location, time, transaction value — that is attribute-based access control (ABAC), the most expressive and the hardest to keep comprehensible. Rule-based control applies authority-set rules (allow this network, deny that hour); risk-based control adjusts the requirement to the risk of the moment, stepping up authentication when context looks wrong.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "DAC / MAC / RBAC / ABAC",
+              "Separation of duties",
+              "JIT elevation"
+            ],
+            "items": [
+              {
+                "term": "DAC / MAC / RBAC / ABAC",
+                "def": "Owner / labels / job role / attributes+context decide"
+              },
+              {
+                "term": "Separation of duties",
+                "def": "Refuse toxic combinations at provisioning, not at review"
+              },
+              {
+                "term": "JIT elevation",
+                "def": "Temporary, task-bound privilege; no standing admin"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Objectives 5.2 + 5.6 — Authentication strength is about the factor, not the count",
+          "caption": "Identification claims, authentication proves, authorisation permits, accountability attributes — and accountability collapses the moment accounts are shared, because a log that says “admin did it” accuses no one. Proofing comes before all of it: how strongly you verified who someone is at enrolment caps how much any later login can mean, which is why account recovery — the help-desk reset, the emailed link — must be at least as strong as the authentication it replaces. Attackers know this; a convincing phone call to a help desk has undone more MFA than any cryptanalysis.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "FIDO2 / passkeys",
+              "Kerberos"
+            ],
+            "items": [
+              {
+                "term": "FIDO2 / passkeys",
+                "def": "Origin-bound; phishing page gets nothing replayable"
+              },
+              {
+                "term": "Kerberos",
+                "def": "KDC = AS + TGS, synced clocks; golden ticket if TGT key falls"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Objectives 5.3 — Federation is borrowed trust; know what the token proves",
+          "caption": "Federation lets one organisation trust identities asserted by another’s identity provider, so users authenticate once, at home, and reach partner services without a second password. The protocols divide by job. SAML carries signed XML assertions, long established in enterprise single sign-on. OpenID Connect (OIDC) is an identity layer on top of OAuth 2.0 and answers “who is this user?” with an ID token. OAuth 2.0 itself answers a different question — “may this application act on the user’s behalf, and how much?” — with scoped access tokens; it is authorisation delegation, not authentication, and treating an access token as proof of identity is a classic design error the exam loves.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "OIDC vs OAuth"
+            ],
+            "items": [
+              {
+                "term": "OIDC vs OAuth",
+                "def": "Who authenticated vs what the app may do"
               }
             ]
           }
@@ -134960,6 +135517,10 @@
   },
   "deckI18n": {
     "fr": {
+      "cissp-d5b": {
+        "title": "Domaine 5 : Identité et accès en profondeur (13 %)",
+        "summary": "Cycle de vie des identités et provisionnement, modèles d’accès, fédération et jetons, attaques contre les identifiants."
+      },
       "cissp-d3b": {
         "title": "Domaine 3 : Architecture en profondeur (13 %)",
         "summary": "Cycle de vie cryptographique et HSM, modèles en profondeur, évaluation, systèmes industriels et conception physique."
@@ -135854,6 +136415,10 @@
       }
     },
     "es": {
+      "cissp-d5b": {
+        "title": "Dominio 5: Identidad y acceso en profundidad (13 %)",
+        "summary": "Ciclo de vida de identidades y aprovisionamiento, modelos de acceso, federación y tokens, ataques a credenciales."
+      },
       "cissp-d3b": {
         "title": "Dominio 3: Arquitectura en profundidad (13 %)",
         "summary": "Ciclo de vida criptográfico y HSM, modelos en profundidad, evaluación, sistemas industriales y diseño físico."
@@ -139332,19 +139897,19 @@
         "stem": "Harborline Insurance (a fictional insurer) is under a legal hold covering claims messages from the last two years. A retention job is scheduled tonight to delete backup sets older than 90 days, and some of those sets contain in-scope messages. The backup team proposes pausing deletion only for the live mailbox store. What is the BEST action?",
         "options": [
           {
-            "text": "Let the job run; backups are operational copies, so the hold is satisfied by preserving the live store.",
+            "text": "Let the job run on backups and preserve only the live mailbox store, since backups are operational copies outside the hold scope.",
             "rationale": "Wrong: a legal hold extends to backups and archives that hold in-scope data. Deleting them can be treated as spoliation even if the live copy survives."
           },
           {
-            "text": "Restore every backup set to a new server so nothing can be deleted, then tell Legal when it is done.",
+            "text": "Restore every backup set to a new isolated server tonight, then notify Legal and the data owner once preservation is complete.",
             "rationale": "Wrong: restoring everything is disproportionate, creates new sensitive copies, and acts before confirming scope with Legal and the data owner."
           },
           {
-            "text": "Suspend deletion for the in-scope backup sets, confirm the hold scope with Legal and the data owner, and document what was preserved.",
+            "text": "Suspend deletion for in-scope backup sets, confirm scope with Legal and the data owner, and document what was preserved.",
             "rationale": "Correct: preservation must cover every copy in scope, the scope decision belongs to Legal and the data owner, and the record proves due care."
           },
           {
-            "text": "Encrypt the backup sets and let retention delete the keys on schedule, so the data is unrecoverable but the tapes are reused.",
+            "text": "Encrypt the backup sets, keep the tapes in rotation, and let retention destroy the keys on the original schedule tonight.",
             "rationale": "Wrong: destroying the keys destroys the preserved evidence just as surely as deleting the data."
           }
         ],
@@ -139372,19 +139937,19 @@
         "stem": "At fictional retailer Northgate Outfitters, the QA team asks for a full copy of the production customer database — names, addresses, payment tokens and order history — to test a checkout change. The data owner has not been consulted. What should the security manager recommend FIRST?",
         "options": [
           {
-            "text": "Provide a minimised, masked or synthetic subset approved by the data owner for this purpose, with an expiry date for the copy.",
+            "text": "Provide a minimised, masked or synthetic subset approved by the data owner for this purpose, with an expiry for the copy.",
             "rationale": "Correct: data minimisation and purpose limitation come first; the owner approves the use, and the copy expires instead of lingering in QA."
           },
           {
-            "text": "Copy the database to QA but restrict it to the QA network segment, since the testers are employees.",
+            "text": "Copy the full database to QA, restrict it to the QA network segment, and remind testers that customer data stays internal.",
             "rationale": "Wrong: network placement does not reduce the sensitivity of the data or substitute for owner approval and minimisation."
           },
           {
-            "text": "Copy only the payment tokens, because tokens are not real card numbers and therefore carry no risk.",
+            "text": "Copy only names, addresses and payment tokens, since tokens are not real card numbers and the order history is not needed.",
             "rationale": "Wrong: tokens linked to identities are still sensitive, and the request was for far more than the test needs."
           },
           {
-            "text": "Refuse all testing until the checkout change is cancelled, because production data can never be used safely.",
+            "text": "Refuse the checkout test until it is redesigned, because any use of production-derived data in QA is unacceptable risk.",
             "rationale": "Wrong: the business need is legitimate; the managerial answer is a proportionate control, not blocking the work outright."
           }
         ],
@@ -139412,19 +139977,19 @@
         "stem": "Maya, a fictional employee, transfers from Payroll to Sales. Her access review shows she kept her payroll payment-approval rights and was also granted sales discount-approval rights, because the transfer ticket only added the new role. What is the BEST corrective action?",
         "options": [
           {
-            "text": "Leave both roles in place until the annual access review, since Maya is a trusted long-term employee.",
+            "text": "Leave both approval roles in place until the annual access review, since Maya is trusted and the overlap may help handover.",
             "rationale": "Wrong: trust does not cure a separation-of-duties conflict, and waiting a year leaves the exposure open."
           },
           {
-            "text": "Remove the payroll approval rights, have the Sales data owner approve only the access the new role needs, and recertify her entitlements.",
+            "text": "Remove payroll approval, have the Sales owner approve only what the new role needs, and recertify her entitlements.",
             "rationale": "Correct: a transfer is a deprovision-plus-provision event. Inherited approvals must go, new access needs owner approval, and recertification proves the result."
           },
           {
-            "text": "Remove her sales discount rights and keep payroll approval, because payroll access was granted first.",
+            "text": "Remove the sales discount approval and keep payroll approval, because that access was granted first and is harder to replace.",
             "rationale": "Wrong: seniority of the grant is irrelevant; her current job defines the access she should hold."
           },
           {
-            "text": "Keep both roles but require her manager to countersign every approval she makes.",
+            "text": "Keep both roles for one quarter, but require her manager to countersign every payroll and discount approval she makes.",
             "rationale": "Wrong: a countersignature workaround preserves the toxic combination instead of removing it, and depends on perfect human compliance."
           }
         ],
@@ -139452,19 +140017,19 @@
         "stem": "A fictional vendor, Brightpath Systems, needs elevated access to patch a production server and estimates the work at two hours. The vendor asks for a standing administrator account \"to avoid delays next time\". What is the BEST response?",
         "options": [
           {
-            "text": "Create the standing account but disable it between visits, re-enabling it whenever the vendor calls.",
+            "text": "Create the standing account, disable it between visits, and re-enable it whenever the vendor phones the service desk.",
             "rationale": "Wrong: a standing privileged account that anyone can re-enable on a phone call is standing risk with extra steps."
           },
           {
-            "text": "Share an existing administrator's credentials for the two hours, then change the password afterwards.",
+            "text": "Share an existing administrator account for the two-hour window, record the session, then rotate that password after.",
             "rationale": "Wrong: shared credentials destroy accountability for anything done in the session, even with a later password change."
           },
           {
-            "text": "Refuse the patch until the vendor's next contract renewal, when access terms can be renegotiated.",
+            "text": "Refuse the patch until contract renewal, when standing-access terms, liability and audit rights can be renegotiated.",
             "rationale": "Wrong: delaying a needed patch trades a manageable access risk for an unpatched production exposure."
           },
           {
-            "text": "Grant just-in-time elevation scoped to the patch task, with MFA, session logging and automatic expiry after the window.",
+            "text": "Grant just-in-time elevation scoped to the patch, with MFA, session logging and automatic expiry after the window.",
             "rationale": "Correct: time-boxed, task-scoped, strongly authenticated and recorded access gives the vendor what the job needs and nothing that outlives it."
           }
         ],
@@ -139492,19 +140057,19 @@
         "stem": "At fictional logistics firm Cedarline Freight, the backup dashboard has been green for 90 days. No restore has ever been tested, and the audit committee asks the security manager to sign off that recovery objectives are met. What should the manager do?",
         "options": [
           {
-            "text": "Sign off, because 90 days of successful backup jobs is objective evidence that recovery works.",
+            "text": "Sign off for the committee, because ninety days of successful backup jobs is objective evidence that recovery works.",
             "rationale": "Wrong: green backup jobs prove data was written, not that it can be restored, is intact, or meets recovery time objectives."
           },
           {
-            "text": "Decline to sign off until an isolated restore test verifies data integrity, application recovery and actual RTO/RPO.",
+            "text": "Decline sign-off until an isolated restore verifies data integrity, application recovery and actual RTO and RPO.",
             "rationale": "Correct: recovery is only proven by restoring. An isolated test validates integrity and timing without risking production."
           },
           {
-            "text": "Sign off with a footnote that restores are untested, so the committee carries the risk.",
+            "text": "Sign off with a written footnote that restores remain untested, so the audit committee formally carries that risk.",
             "rationale": "Wrong: a footnote does not convert an untested control into evidence; sign-off would misrepresent the assurance level."
           },
           {
-            "text": "Run a full production failover tonight to prove recovery under real conditions.",
+            "text": "Run a full production failover tonight under real conditions, then sign off once services are restored successfully.",
             "rationale": "Wrong: an unplanned production failover as a first test risks causing the outage it is meant to protect against."
           }
         ],
@@ -139532,19 +140097,19 @@
         "stem": "A fictional payments firm, Valebridge Pay, requires two different approvers for refunds above a threshold. Your sample of 25 refunds finds 4 where both approvals came from one shared supervisor account. The control owner says the amounts were small. What is the BEST next step?",
         "options": [
           {
-            "text": "Accept the result, because the amounts were small and the refunds themselves look legitimate.",
+            "text": "Accept the sample result, because the refund amounts were small and each sampled transaction looks legitimate.",
             "rationale": "Wrong: the control failed by design in the sample; small amounts in the sample do not bound the exposure outside it."
           },
           {
-            "text": "Re-sample until a clean set of 25 is found, then report the control as operating effectively.",
+            "text": "Draw a fresh sample of twenty-five refunds, and report the control effective if that second sample is completely clean.",
             "rationale": "Wrong: sampling until you pass is evidence manipulation, not assessment."
           },
           {
-            "text": "Expand the sample, treat the shared account as a control deficiency, and require unique approver identities with remediation tracking.",
+            "text": "Expand the sample, record a control deficiency, and require unique approver identities with tracked remediation.",
             "rationale": "Correct: a 4-in-25 failure rate demands a bigger look, an honest deficiency rating, and fixing the shared-account root cause."
           },
           {
-            "text": "Immediately report the supervisor for fraud, since dual approval was bypassed.",
+            "text": "Report the supervisor to HR for suspected fraud immediately, since dual approval was bypassed in four sampled cases.",
             "rationale": "Wrong: the evidence shows a control weakness, not yet fraud; accusation before investigation is neither fair nor effective."
           }
         ],
@@ -139572,19 +140137,19 @@
         "stem": "Fictional manufacturer Aldergrove Components is being acquired. To speed due diligence, the deal team uploads customer contracts, product source code, payroll records and board minutes to a data room and gives every bidder full download access with no expiry. The data owners were not consulted. What is the BEST action?",
         "options": [
           {
-            "text": "Leave access as it is, because every bidder signed a non-disclosure agreement before entering the room.",
+            "text": "Leave bidder access completely unchanged, because every bidder signed a non-disclosure agreement before entering the data room.",
             "rationale": "Wrong: an NDA is a legal remedy after disclosure, not a preventive control. It does not limit what each bidder can take or how long copies live."
           },
           {
-            "text": "Inventory and classify the contents, remove what due diligence does not need, and have each data owner approve bidder-specific, expiring, logged access to the rest.",
+            "text": "Classify contents, remove what diligence does not need, and give owner-approved, expiring, logged access per bidder.",
             "rationale": "Correct: classification and owner approval come before sharing. Least-privilege, time-boxed access per bidder keeps the deal moving without handing every bidder everything."
           },
           {
-            "text": "Encrypt the data room at rest and keep the same access, since encryption protects the contents from misuse.",
+            "text": "Encrypt the data room at rest, enable download watermarking, and keep the same full access for every bidder.",
             "rationale": "Wrong: encryption at rest does not stop an authorised bidder from downloading and misusing plaintext they were given access to."
           },
           {
-            "text": "Close the data room until the acquisition completes, so no bidder sees anything sensitive beforehand.",
+            "text": "Close the data room until completion, and answer bidder questions through the deal team instead of shared files.",
             "rationale": "Wrong: due diligence is a legitimate business need. The managerial answer is proportionate control of the sharing, not blocking the transaction."
           }
         ],
@@ -139612,19 +140177,19 @@
         "stem": "At fictional clinic group Merrivale Health, a classification policy exists but staff rarely apply labels, and the data-loss-prevention tool only acts on labelled files. An audit finds unlabelled confidential documents in externally shared folders. What should the security manager do FIRST?",
         "options": [
           {
-            "text": "Discipline the staff who shared the unlabelled documents, to make the policy consequences clear.",
+            "text": "Discipline the individual staff who shared unlabelled documents, publish the sanctions, and remind teams that labelling is mandatory.",
             "rationale": "Wrong: punishment after the fact does not fix a workflow in which labelling is optional, easy to forget and invisible until audit."
           },
           {
-            "text": "Buy more DLP licences so the tool can scan a larger share of the file estate.",
+            "text": "Buy additional DLP licences and content-inspection capacity so a larger share of the file estate is scanned daily.",
             "rationale": "Wrong: wider scanning of a label-dependent control still misses exactly the unlabelled material the audit found."
           },
           {
-            "text": "Relabel the archive once with a script, then report the classification programme as complete.",
+            "text": "Run a one-time scripted relabelling of the archive, then report the classification programme as complete to audit.",
             "rationale": "Wrong: a one-time cleanup decays immediately while new documents are still created and shared without labels."
           },
           {
-            "text": "Make labelling the default in the workflow — automatic or default labels, owner attestation for external shares, and blocking or warning on unlabelled confidential material leaving.",
+            "text": "Default labels throughout the workflow, owner attestation for external shares, and warn or block unlabelled confidential files.",
             "rationale": "Correct: handling controls must work at the moment of sharing, not rely on memory. Defaults, automation and a guardrail on external sharing fix the root cause."
           }
         ],
@@ -139652,19 +140217,19 @@
         "stem": "A fictional bank, Corvid Financial, finds 40 service accounts unused for over 180 days. Several hold privileged rights, their original owners have left, and application teams fear disabling them will break production jobs. What is the BEST approach?",
         "options": [
           {
-            "text": "Assign an owner to each account, monitor for use, then disable them in a staged, reversible window with alerting and rollback before removing them and rotating any shared secrets.",
+            "text": "Assign accountable owners, monitor for use, then disable in staged reversible windows with alerting and rollback before removal.",
             "rationale": "Correct: ownership and evidence of non-use come first; staged, reversible disablement manages the breakage fear without leaving dormant privilege in place indefinitely."
           },
           {
-            "text": "Delete all 40 accounts tonight, because 180 days of non-use proves nothing depends on them.",
+            "text": "Delete all forty dormant accounts tonight without a staged window, because one hundred eighty days of non-use proves nothing depends on them.",
             "rationale": "Wrong: non-use is strong evidence, not proof — a quarterly or annual job may still depend on one. Unstaged deletion risks an avoidable outage."
           },
           {
-            "text": "Leave the accounts alone, because service accounts are exempt from access reviews.",
+            "text": "Exempt service accounts from access reviews, but add them to a formal register reviewed by application teams each year.",
             "rationale": "Wrong: dormant privileged accounts with no owner are exactly what access reviews exist to catch; they are prime targets for misuse."
           },
           {
-            "text": "Change each account password and record the new passwords in the team password vault.",
+            "text": "Rotate every account password into the team vault, keep all accounts enabled, and review the register again next quarter.",
             "rationale": "Wrong: rotating secrets on accounts nobody owns or needs preserves the dormant privilege instead of removing it."
           }
         ],
@@ -139692,19 +140257,19 @@
         "stem": "At fictional insurer Pellinore Mutual, attackers flood employees with MFA push prompts until one approves, and the help desk resets MFA for callers who know an employee ID and manager name. What is the BEST response?",
         "options": [
           {
-            "text": "Train employees never to approve unexpected prompts and close the finding once attendance is recorded.",
+            "text": "Train employees never to approve unexpected prompts, track attendance, and close the finding once training completes.",
             "rationale": "Wrong: training helps, but a control that fails when a tired employee taps once — and a reset process anyone can talk through — needs engineering, not just awareness."
           },
           {
-            "text": "Disable push MFA and rely on longer passwords until a replacement is budgeted.",
+            "text": "Disable push MFA company-wide and rely on longer passwords until a replacement authenticator is budgeted next year.",
             "rationale": "Wrong: removing the second factor trades a fixable weakness for a much larger exposure."
           },
           {
-            "text": "Move to number-matching or phishing-resistant MFA with push throttling and alerting, and require strong identity proofing with a controlled temporary-access process for help-desk resets.",
+            "text": "Use number-matching or phishing-resistant MFA, throttle prompts, and require strong proofing for help-desk resets.",
             "rationale": "Correct: number matching and throttling break the fatigue attack, phishing-resistant factors resist relay, and the reset path — the real back door — gets proofing as strong as enrolment."
           },
           {
-            "text": "Add security questions to the help-desk reset script so callers must know more personal details.",
+            "text": "Add security questions to the reset script, so callers must supply more personal details before MFA is reissued.",
             "rationale": "Wrong: personal details are widely available or guessable; knowledge questions do not prove the caller is the employee."
           }
         ],
@@ -139732,19 +140297,19 @@
         "stem": "During an authorised penetration test at fictional retailer Sable & Fern, the tester discovers a critical flaw in an adjacent payment system that is explicitly out of scope. The test lead wants to exploit it to prove impact before the report is written. What is the BEST action?",
         "options": [
           {
-            "text": "Exploit it quietly and include the proof in the report, since demonstrating impact is the point of the test.",
+            "text": "Exploit the flaw quietly, capture proof of impact, and include the evidence in the final penetration test report.",
             "rationale": "Wrong: authorisation defines the legal boundary of the test. Exploiting an out-of-scope payment system can create real harm and liability, however good the intent."
           },
           {
-            "text": "Delete the notes about the adjacent system, because out-of-scope findings do not belong in the report.",
+            "text": "Delete notes about the adjacent payment system, because out-of-scope findings do not belong in the test report.",
             "rationale": "Wrong: suppressing a known critical exposure leaves the organisation blind to a real risk the test legitimately observed."
           },
           {
-            "text": "Accept a verbal scope extension from the test lead and continue testing the payment system.",
+            "text": "Accept a verbal scope extension from the test lead, document it afterwards, and continue testing the payment system.",
             "rationale": "Wrong: only the asset owner can authorise testing their system, and scope changes belong in writing before testing, not as a verbal aside."
           },
           {
-            "text": "Stop at observation, preserve minimal evidence, notify the scope and system owners, and test further only under a written scope amendment — reporting the exposure either way.",
+            "text": "Stop at observation, preserve minimal evidence, notify owners, and test further only under written scope amendment.",
             "rationale": "Correct: the finding is reported and owned, further testing waits for proper authorisation, and nobody crosses the legal boundary to prove a point."
           }
         ],
@@ -139772,19 +140337,19 @@
         "stem": "At fictional logistics firm Harrowgate Freight, the board dashboard shows detection time improving every quarter. You learn the metric counts only closed incident tickets, while serious cases reclassified as \"events\" are excluded, and one excluded case was a breach. What is the BEST next step?",
         "options": [
           {
-            "text": "Keep the definition unchanged, because changing it would break trend comparability for the board.",
+            "text": "Keep the current definition unchanged, because changing it would break quarter-to-quarter trend comparability.",
             "rationale": "Wrong: a consistently wrong metric is still wrong, and comparability with misleading history is worth less than a true picture."
           },
           {
-            "text": "Correct the metric definition to include reclassified cases, independently sample classifications, restate the trend honestly, and report the deficiency and the excluded breach to governance.",
+            "text": "Correct the definition, independently sample classifications, restate the trend, and report the excluded breach.",
             "rationale": "Correct: assessment must surface uncomfortable truth. Fixing the definition, verifying classifications independently and restating the trend restores the board's ability to govern."
           },
           {
-            "text": "Add several new dashboard metrics so the board has more numbers to balance this one.",
+            "text": "Add several new dashboard metrics around detection time, so the board can balance this measure against others.",
             "rationale": "Wrong: more metrics around a misleading one dilute attention without correcting the false assurance."
           },
           {
-            "text": "Remove the dashboard until the SOC can guarantee perfect incident classification.",
+            "text": "Remove the dashboard entirely until the SOC can guarantee perfect incident classification for every serious case.",
             "rationale": "Wrong: perfection is not the standard; an honest, well-defined metric with known limits serves governance better than no reporting."
           }
         ],
@@ -140030,6 +140595,246 @@
         ],
         "correctIndex": 0,
         "takeaway": "Evidence must survive the incident: centralised, protected, synchronised, retained by need."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "2.4",
+          "upcoming2027": "2.4"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "f9798796-9031-48ef-a102-835bcc4359cf",
+        "domain": 2,
+        "objectiveId": "2.4",
+        "difficulty": "advanced",
+        "stem": "Fictional retailer Fenwick Media kept six years of support transcripts for analytics. Some contain payment fragments and health details customers volunteered. Product now wants to train a chatbot on the full set. What is the BEST action?",
+        "options": [
+          {
+            "text": "Pause training, have the accountable owner review retention and purpose, delete or minimise what is not needed, then use a curated set.",
+            "rationale": "Correct: retention and purpose limitation come before reuse; the owner decides what may be kept and for what."
+          },
+          {
+            "text": "Encrypt the entire transcript lake with managed keys, restrict all training to the data-science team, and proceed under the existing Internal label.",
+            "rationale": "Wrong: encryption and access limits do not cure over-retention or a new purpose the data was never collected for."
+          },
+          {
+            "text": "Anonymise names and account numbers in the transcripts, keep the full remaining text, and train the chatbot on that version.",
+            "rationale": "Wrong: removing direct identifiers leaves payment fragments, health details and re-identification risk in free text."
+          },
+          {
+            "text": "Move transcripts to cheaper archive storage, extend retention for future models, and revisit classification sometime next year.",
+            "rationale": "Wrong: cheaper storage preserves the liability longer and defers the classification decision that is already overdue."
+          }
+        ],
+        "correctIndex": 0,
+        "takeaway": "Collected for support is not kept for training: retention, purpose and owner approval precede reuse."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "2.1",
+          "upcoming2027": "2.1"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "6d5484af-d00a-4a37-baa0-ac100254146b",
+        "domain": 2,
+        "objectiveId": "2.1",
+        "difficulty": "intermediate",
+        "stem": "At fictional insurer Harborline, marketing exports the customer list weekly to a personal spreadsheet tool to build campaign segments. The data is classified Confidential and no owner approved the tool. What should happen FIRST?",
+        "options": [
+          {
+            "text": "Ask marketing to password-protect each spreadsheet export and delete local copies after every weekly campaign run.",
+            "rationale": "Wrong: passwords on exports do not authorise an unapproved processor or restore owner control over disclosure."
+          },
+          {
+            "text": "Buy an enterprise licence for the same spreadsheet tool, then enable single sign-on and audit logging, and let marketing continue exporting.",
+            "rationale": "Wrong: licensing and SSO improve the tool, but nobody has approved this data, purpose or retention in it."
+          },
+          {
+            "text": "Stop the export immediately, have the data owner assess the tool and purpose, and provide an approved segmentation route instead.",
+            "rationale": "Correct: classification handling and owner approval gate external processing; give the business a sanctioned path."
+          },
+          {
+            "text": "Let exports continue until the annual vendor review, since campaigns are revenue-critical and the tool is popular.",
+            "rationale": "Wrong: revenue pressure does not suspend handling rules, and a year of weekly exports multiplies exposure."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "Confidential data leaves only through owner-approved tools and purposes, however useful the workaround."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "5.3",
+          "upcoming2027": "5.3"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "2a3abb67-e258-499c-839f-6da3804e04fe",
+        "domain": 5,
+        "objectiveId": "5.3",
+        "difficulty": "advanced",
+        "stem": "Fictional clinic group Marlow Health federates its patient portal to the staff identity provider to save cost. Staff MFA is strong, but patient accounts use email resets and share session policy. What is the BEST design response?",
+        "options": [
+          {
+            "text": "Separate patient and staff trust realms entirely, with distinct proofing, recovery, session and monitoring policies for each.",
+            "rationale": "Correct: different populations carry different proofing and recovery risk; sharing one realm lets the weaker path endanger both."
+          },
+          {
+            "text": "Keep one shared realm, require staff-grade MFA for patients too, and accept higher portal abandonment as the price of stronger security.",
+            "rationale": "Wrong: stronger patient MFA helps, but shared recovery, sessions and blast radius remain a design flaw."
+          },
+          {
+            "text": "Keep one realm, shorten all sessions to fifteen minutes, and add warning banners on the patient portal login page.",
+            "rationale": "Wrong: short sessions and banners do not separate trust, proofing or compromise impact between populations."
+          },
+          {
+            "text": "Federate patients through social login instead, so the clinic no longer operates patient passwords or email resets.",
+            "rationale": "Wrong: outsourcing patient identity to social providers trades control and proofing assurance for convenience."
+          }
+        ],
+        "correctIndex": 0,
+        "takeaway": "Federation realms follow population risk: proofing, recovery and sessions must not be shared by default."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "5.4",
+          "upcoming2027": "5.4"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "18cb6d9b-09c1-40e4-9651-301c1ab6ce64",
+        "domain": 5,
+        "objectiveId": "5.4",
+        "difficulty": "intermediate",
+        "stem": "A fictional bank wants loan officers to see customer files only for customers they serve, only from managed devices, and never above a value limit without a second officer. Which authorisation approach BEST fits?",
+        "options": [
+          {
+            "text": "Role-based access with a loan-officer role granting every customer file, plus quarterly manager access reviews.",
+            "rationale": "Wrong: the role alone cannot express relationship, device or value conditions, and reviews detect after access."
+          },
+          {
+            "text": "Discretionary access where each loan officer shares customer files with colleagues they judge to need them.",
+            "rationale": "Wrong: owner-style discretion by front-line staff invites over-sharing and inconsistent, unauditable decisions."
+          },
+          {
+            "text": "Mandatory labels on customer files, with loan officers cleared to the confidential level for all bank customers.",
+            "rationale": "Wrong: labels express classification, not customer relationship, device posture or transaction value limits."
+          },
+          {
+            "text": "Attribute-based policy using relationship, device health and value, with step-up approval above the limit.",
+            "rationale": "Correct: the deciding factors are attributes and context, exactly what ABAC evaluates at access time."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "When relationship, device and value decide, attribute-based policy fits; roles alone are too coarse."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "6.2",
+          "upcoming2027": "6.2"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "f22bcac9-3462-4635-be81-51bde7e24f74",
+        "domain": 6,
+        "objectiveId": "6.2",
+        "difficulty": "advanced",
+        "stem": "A scanner reports a critical, exploitable flaw on fictional retailer Sable & Fern payment gateway, but the finding is unvalidated and the gateway cannot be taken offline during peak trading. What is the BEST next step?",
+        "options": [
+          {
+            "text": "Patch the payment gateway immediately during peak trading, accepting checkout downtime because a critical scanner finding outranks revenue.",
+            "rationale": "Wrong: acting on an unvalidated finding with an outage may harm the business for a false positive."
+          },
+          {
+            "text": "Validate the finding safely first, apply compensating controls and monitoring, and patch in the earliest controlled window.",
+            "rationale": "Correct: confirm exploitability, reduce exposure meanwhile, and remediate on a risk-based, owned timeline."
+          },
+          {
+            "text": "Suppress the finding until after peak trading, since unvalidated scanner output is usually a false positive anyway.",
+            "rationale": "Wrong: dismissal without validation leaves a possibly critical payment exposure unowned and unmonitored."
+          },
+          {
+            "text": "Ask the scanner vendor to re-run the authenticated scan next month and close the ticket if the finding does not reappear.",
+            "rationale": "Wrong: a later rescan is not validation, remediation or risk acceptance by the accountable owner."
+          }
+        ],
+        "correctIndex": 1,
+        "takeaway": "Validate, compensate, then patch on an owned timeline — neither panic nor suppression is assessment."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "6.1",
+          "upcoming2027": "6.1"
+        },
+        "language": "en",
+        "translationsPending": [
+          "fr",
+          "es"
+        ],
+        "fictional": true,
+        "reviewed": true,
+        "id": "863d9680-0723-4a97-b464-d738d8d532ef",
+        "domain": 6,
+        "objectiveId": "6.1",
+        "difficulty": "intermediate",
+        "stem": "Fictional logistics firm Cedarline Freight excludes its legacy VPN concentrator from every penetration test because it is fragile, yet remote staff still authenticate through it daily. What is the BEST assessment decision?",
+        "options": [
+          {
+            "text": "Keep excluding it, document the fragility, and rely on the vendor support contract if the device is ever compromised.",
+            "rationale": "Wrong: an internet-facing authentication path excluded forever is unassessed risk, not managed risk."
+          },
+          {
+            "text": "Run a full intrusive test against the concentrator in production, since fragility is exactly why it must be proven.",
+            "rationale": "Wrong: proving fragility by causing an outage harms operations; assessment method must fit the asset."
+          },
+          {
+            "text": "Assess it by safer means — config review, passive analysis, vendor advisories — and plan its replacement with dates.",
+            "rationale": "Correct: scope stays honest, method adapts to fragility, and replacement removes the root exposure."
+          },
+          {
+            "text": "Move the concentrator behind the firewall, keep it in service, and remove it from the asset inventory as legacy.",
+            "rationale": "Wrong: hiding a still-used authentication path from inventory reduces visibility without reducing risk."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "Fragile does not mean out of scope: adapt the method, keep the asset assessed, plan replacement."
       }
     ],
     "scenarioBacklog": [
