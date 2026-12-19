@@ -4,8 +4,8 @@
 /** @type {Record<string, import('../../schema').LessonContent>} */
 export default {
 // Traducción al español de las lecciones CISSP traducidas
-// (cissp-mindset, cissp-d1, cissp-d1b a cissp-d8, cissp-d3b/d5b/d6b,
-// cissp-cap-d1 a cissp-cap-d8 — las 22 lecciones CISSP; las tres
+// (cissp-mindset, cissp-d1, cissp-d1b a cissp-d8, cissp-d3b/d4b/d5b/d6b,
+// cissp-cap-d1 a cissp-cap-d8 — las 23 lecciones CISSP; las cuatro
 // lecciones en profundidad traducidas el 2026-12-19, cola vacía). Estructura estrictamente
 // paralela a ../cissp.js (mismas secciones, párrafos, pilas, ejemplos,
 // filas de resumen y URL).
@@ -627,6 +627,128 @@ export default {
       { title: 'NIST SP 800-77, Guide to IPsec VPNs', url: 'https://csrc.nist.gov/pubs/sp/800/77/r1/final' },
     ],
   },
+
+  'cissp-d4b': {
+      "cheatSheet": [
+        [
+          "Objetivos",
+          "4.1 arquitectura, 4.2 componentes, 4.3 canales, 4.4 ataques"
+        ],
+        [
+          "Trampa multicapa",
+          "El cifrado interno ciega los puntos de inspección externos"
+        ],
+        [
+          "Regla convergente",
+          "Medio compartido: aislamiento por diseño; QoS no es seguridad"
+        ],
+        [
+          "Segmentación",
+          "Conversación necesaria más pequeña; microsegmentar por carga"
+        ],
+        [
+          "Regla de conmutación",
+          "Los caminos de respaldo mantienen la política, nunca la evaden"
+        ],
+        [
+          "Redundancia",
+          "Solo fallas independientes; configuración compartida, destino compartido"
+        ],
+        [
+          "Honestidad de medios",
+          "La fibra es resiliencia, la criptografía es confidencialidad"
+        ],
+        [
+          "Falla de NAC",
+          "Caer a segmento de remediación, nunca abierto a la LAN"
+        ],
+        [
+          "Túnel dividido",
+          "Tráfico evadido no inspeccionado: aceptar explícito o enrutar"
+        ],
+        [
+          "Acceso de terceros",
+          "Limitado en tiempo, por sistema, MFA, aprobado, registrado"
+        ],
+        [
+          "DDoS volumétrico",
+          "Absorbido aguas arriba; saturar el enlace vence al filtrado local"
+        ],
+        [
+          "Abusos de confianza",
+          "Suplantación, secuestro, DNS y gemelos: verificar, luego monitorear"
+        ]
+      ],
+      "examples": [
+        {
+          "code": "Camino                       Ve / confía                Respuesta de diseño\n---------------------------  -------------------------  ------------------------------\nTLS en túnel IPsec           IDS solo ve texto cifrado  Detectar en terminal o pasarela\nEstación -> arreglo almac.   LAN plana, etiquetas QoS   Segmentar; QoS no es autorización\nQuien se va conoce clave Wi-Fi Secreto compartido       802.1X, certificados por usuario\nSaaS + DNS túnel dividido    Evade inspección/registros Enrutarlo, o cubrir la evasión\nVPN proveedor siempre activa Alcance tercero permanente Limitado en tiempo, por sistema, registrado\nEnlace conmutación 5G        Evade reglas casa matriz   Mismo túnel y política que internet\nAtaque directo al origen     CDN/WAF evadidos por completo Origen solo acepta salida CDN",
+          "explanation": "Para cada camino, pregunta qué puede ver realmente el control en él y qué confianza retira realmente. La mayoría de los hallazgos de red son caminos que nadie dibujó.",
+          "title": "¿Quién puede llegar a qué, y qué puede ver el control?"
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "NIST SP 800-207, arquitectura de confianza cero",
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+        },
+        {
+          "title": "NIST SP 800-41, guías sobre firewalls y política de firewall",
+          "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+        },
+        {
+          "title": "RFC 8446, el protocolo Transport Layer Security",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446"
+        }
+      ],
+      "learn": [
+        {
+          "body": [
+            "Los modelos OSI y TCP/IP no son trivia; te dicen dónde puede actuar un control y qué puede ver. IPsec en la capa de red protege todo lo que está por encima y ciega todo lo que está entre las pasarelas. TLS protege una conversación de aplicación y deja visibles direcciones, tiempos y volúmenes. DNSSEC autentica las respuestas sin ocultar las preguntas, mientras que el DNS cifrado oculta las preguntas y puede cegar tu propio monitoreo. Los protocolos multicapa agravan esto: TLS dentro de un túnel IPsec es protección fuerte y un punto de inspección ciego, un túnel dentro de otro túnel oculta la red interna al operador externo, y una encapsulación que evade una regla de firewall es un defecto de diseño, no un atajo ingenioso. Coloca la detección donde el texto plano relevante existe legítimamente — terminales, pasarelas de aplicación, proxies conscientes de la identidad — y nunca supongas que un control ve el tráfico solo porque el tráfico pasa cerca de él.",
+            "Los protocolos seguros se eligen por canal, no por costumbre: SSH sobre Telnet, SFTP sobre FTP, SNMPv3 sobre cadenas de comunidad, LDAPS, HTTPS, y planos de gestión autenticados y cifrados para los propios dispositivos de red. Los protocolos convergentes — voz, almacenamiento y datos de usuario compartiendo Ethernet e IP — derrumban separaciones que antes daba la física, así que la segmentación, la calidad de servicio y la autenticación deben reintroducirse por diseño; QoS prioriza, nunca autoriza. El inalámbrico y el celular son transportes, no zonas de confianza: WPA3-Enterprise con certificados por usuario, 5G privada o pública tratada como no confiable hasta tunelizarla e inspeccionarla, y redes de distribución de contenido que solo protegen orígenes cuando el origen rechaza el tráfico directo. La arquitectura es la disciplina de hacer verdaderas esas afirmaciones en el diagrama y en la configuración."
+          ],
+          "heading": "Objetivo 4.1 — Arquitectura: modelos, protocolos y lo que oculta el cifrado"
+        },
+        {
+          "body": [
+            "La segmentación es donde la arquitectura se convierte en aritmética de riesgo. Cada camino que permites es un camino que un atacante hereda tras el primer compromiso, así que la pregunta de diseño nunca es «¿pueden hablar estos sistemas?» sino «¿cuál es la conversación más pequeña que necesita esta función?» La microsegmentación aplica esa pregunta por carga de trabajo, con política consciente de la identidad en vez de rangos de direcciones que derivan. Una DMZ sigue ganándose su lugar para servicios de cara al público, las interfaces de gestión pertenecen a un plano separado alcanzable solo por puntos de entrada endurecidos y monitoreados, y invitados, IoT, voz, almacenamiento y tecnología operacional reciben cada uno límites acordes con lo poco que se puede confiar en ellos y lo mal que se pueden parchear.",
+            "Dos modos de falla se repiten. El primero es la segmentación por etiqueta: VLAN dibujadas en un diagrama con reglas permisivas entre ellas, una red plana detrás de un perímetro fuerte, o tráfico este-oeste que nadie inspecciona porque el firewall solo vigila norte-sur. El segundo es la conmutación por error que abandona el diseño: un enlace de respaldo, un camino celular o una salida directa a la nube que evade la inspección precisamente cuando la organización está bajo presión y menos observante. Prueba los caminos, incluidos los de emergencia. Un límite que solo existe en la configuración principal es una esperanza, y el examen trata la esperanza como un distractor."
+          ],
+          "heading": "Objetivo 4.1 — Segmentación: la decisión del radio de impacto"
+        },
+        {
+          "body": [
+            "Los componentes seguros empiezan por el ciclo de vida y la falla. El hardware redundante elimina un único punto de falla solo cuando las fallas son independientes: un par de alta disponibilidad que recibe el mismo empuje de configuración defectuoso, comparte una fuente de energía, un proveedor ascendente o un plano de gestión, es una sola falla con dos chasis. Los firewalls, switches y puntos de acceso al final de su vida que ya no reciben parches de seguridad no están «todavía funcionando»; son dispositivos de borde no parcheables con fallas publicadas, para reemplazar o aislar tras controles compensatorios con un plan fechado. La elección de medios de transmisión sigue la misma honestidad: la fibra resiste mejor que el cobre las escuchas y la interferencia y pertenece a tramos sensibles o expuestos, el inalámbrico es un medio compartido que cualquiera al alcance puede oír, y ninguno de esos hechos reemplaza el cifrado — el medio es resiliencia, la criptografía es confidencialidad.",
+            "El control de acceso a la red decide quién y qué puede unirse, y su modo de falla es la señal. 802.1X con autenticación por certificado admite usuarios y dispositivos conocidos; las comprobaciones de postura, el perfilado y el aislamiento de invitados manejan el resto; y cuando el servicio de autenticación es inalcanzable, los puertos caen a un segmento de remediación restringido, nunca abiertos a toda la LAN. La seguridad de terminales completa el cuadro de componentes porque el terminal es donde terminan los canales cifrados: agentes gestionados, cifrado de disco, firewalls de host y parcheo son en efecto controles de red, ya que un terminal comprometido viaja por cada canal legítimo que construiste. Un dispositivo de contratista no gestionado gana acceso por aplicación con comprobaciones de postura, no un lugar en la red."
+          ],
+          "heading": "Objetivo 4.2 — Componentes: hardware, medios, admisión, terminales"
+        },
+        {
+          "body": [
+            "Cada canal de comunicación lleva sus propios datos y su propio abuso. La voz sobre IP necesita señalización y medios cifrados y registros autenticados, o siguen escuchas, fraude telefónico y secuestro de registro; la colaboración multimedia crea grabaciones, transcripciones y exportaciones de chat cuya clasificación, retención, uso por el proveedor y consentimiento de los participantes deben resolverse antes del despliegue, no descubrirse en una página de ajustes. Las comunicaciones de datos heredan la misma disciplina: protege el canal de forma apropiada para los datos, autentica ambos extremos donde el riesgo lo exige, y recuerda que un canal que no puedes inspeccionar es un canal en el que elegiste confiar.",
+            "El acceso remoto es la versión más afilada de la elección. Una VPN tradicional extiende la red al usuario; el túnel dividido (split tunnelling) decide entonces qué tráfico evade inspección, control DNS y registro, y esa evasión debe ser una aceptación explícita del riesgo cubierta por controles de terminal, no un valor de rendimiento por defecto. El acceso a la red de confianza cero (ZTNA) concede alcance por aplicación tras comprobaciones de identidad y dispositivo y nunca deja al usuario «en la red». Las redes virtualizadas — salida directa SD-WAN, aplicación SASE en el borde — mueven el perímetro a cada sucursal y portátil, así que la política debe gestionarse centralmente y ser consciente de la identidad o cincuenta sucursales se vuelven cincuenta perímetros. La conectividad de terceros recibe el trato más estricto de todos: nada de VPN de proveedor siempre activa hacia producción, sino acceso limitado en el tiempo, por sistema, con aprobación, autenticación multifactor, registro de sesión y un contrato que lo diga."
+          ],
+          "heading": "Objetivo 4.3 — Canales: voz, colaboración, acceso remoto y de terceros"
+        },
+        {
+          "body": [
+            "Los ataques de red se mitigan donde operan, y las capas desajustadas son la respuesta incorrecta clásica. La denegación de servicio distribuida volumétrica satura tu enlace antes de que tu firewall pueda ayudar, así que la absorción vive aguas arriba, con proveedores, servicios de limpieza, anycast y capacidad CDN; las inundaciones de capa de aplicación se manejan en el borde con limitación de velocidad y un firewall de aplicaciones web. La suplantación abusa de la confianza en direcciones: la validación de dirección de origen y el filtrado de salida impiden que tu red lance tráfico suplantado, DHCP snooping con inspección ARP dinámica detiene la interceptación en la LAN, y la autenticación de correo detiene la suplantación de dominio. El secuestro abusa de la confianza en el enrutamiento y las sesiones: autorización de origen de ruta RPKI y monitoreo de anuncios para BGP, tokens de sesión protegidos y TLS para el tipo de aplicación.",
+            "Los ataques DNS e inalámbricos abusan de canales que todos necesitan. El envenenamiento de caché se responde con validación DNSSEC, la tunelización y exfiltración con resolutores aprobados, control de salida y monitoreo de consultas, y el DNS-over-HTTPS descontrolado con política que mantiene la resolución visible para la organización. Los puntos de acceso gemelo malvado (evil twin) tienen éxito cuando los clientes no validan el certificado del servidor de autenticación; los puntos de acceso piratas tienen éxito cuando nadie mira. Los ataques en el camino (on-path) generalmente tienen éxito donde la autenticación es opcional, los certificados se aceptan sin crítica, o protocolos en texto claro sobreviven «dentro» de la red. El patrón gerencial es constante: nombra la confianza abusada, retírala o verifícala, y monitorea el intento — entrenar a los usuarios a tener cuidado es la capa más débil, nunca el diseño."
+          ],
+          "heading": "Objetivo 4.4 — Ataques: mitigar en la capa donde viven"
+        },
+        {
+          "body": [
+            "Arquitectura: los modelos ubican controles y su ceguera; el cifrado multicapa oculta el tráfico interno a la inspección externa; los servicios convergentes necesitan aislamiento reintroducido por diseño; los caminos inalámbricos, celulares y CDN son no confiables hasta probar lo contrario; la segmentación limita el radio de impacto, microsegmentación por carga de trabajo, gestión en su propio plano, la conmutación por error no debe evadir la política. Componentes: la redundancia necesita independencia, el hardware de borde al final de su vida se reemplaza o aísla, la fibra es resiliencia no confidencialidad, NAC cae a remediación nunca abierto, los terminales no gestionados reciben aplicaciones no redes. Canales: voz y colaboración son datos con registros; el túnel dividido es aceptación explícita del riesgo; ZTNA sobre VPN amplia; SD-WAN/SASE necesita política central consciente de la identidad; acceso de proveedor limitado en el tiempo, por sistema, registrado. Ataques: DDoS volumétrico absorbido aguas arriba, suplantación respondida con validación y vínculos de inspección, secuestro BGP con RPKI y monitoreo, DNS con validación más control de salida, gemelos malvados con validación de certificado.",
+            "Escenario de laboratorio escrito: una firma ejecuta TLS dentro de túneles sitio a sitio en los que su IDS no puede ver, voz y almacenamiento en una LAN plana, una clave inalámbrica compartida conocida por quienes se van, VPN de túnel dividido con DNS no gestionado, una VPN de proveedor siempre activa y una conmutación 5G que evade el firewall. Clasifica las correcciones por radio de impacto, nombra el objetivo detrás de cada una y di qué evidencia probaría que cada límite realmente se sostiene."
+          ],
+          "heading": "Esenciales del examen — resumen de alto rendimiento"
+        }
+      ],
+      "overview": [
+        "Objetivos cubiertos (esquema ISC2, vigente desde el 15 de abril de 2024): 4.1 principios de diseño seguro en arquitecturas de red; 4.2 componentes de red seguros; 4.3 canales de comunicación seguros; 4.4 prevención y mitigación de ataques de red.",
+        "Esta lección en profundidad supone dominado el núcleo del dominio 4 y plantea la pregunta de gestión detrás de cada diagrama de red: ¿quién puede llegar a qué, por qué camino, con qué prueba, y qué ocurre cuando ese camino se abusa o falla? Un control de red solo vale por el tráfico que realmente ve y la confianza que realmente retira. Lee buscando las decisiones que debes defender: segmentación, puntos de inspección, protección de canales, alcance de terceros y comportamiento de conmutación por error."
+      ]
+    },
 
   'cissp-d5': {
     overview: [

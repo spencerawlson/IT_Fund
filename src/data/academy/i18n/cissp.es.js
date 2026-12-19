@@ -1,8 +1,8 @@
 // Traducción al español neutro, registro « tú », de los decks CISSP
-// (cissp-mindset, cissp-d1 … cissp-d8, capstones cissp-cap-d1…d8:
-// 22 decks, 274 tarjetas, 5 puzzles) — tercera tanda de contenido de
+// (cissp-mindset, cissp-d1 … cissp-d8, cissp-d3b/d4b/d5b/d6b, capstones cissp-cap-d1…d8:
+// 23 decks, 294 tarjetas, 5 puzzles) — tercera tanda de contenido de
 // tarjetas (2026-12-17), tras los decks gratuitos y Security+; los
-// tres decks en profundidad (60 tarjetas) añadidos el 2026-12-19. SOLO
+// cuatro decks en profundidad (80 tarjetas) añadidos el 2026-12-19. SOLO
 // FUENTE DE AUTORÍA: la lee scripts/export-content.mjs vía cardsI18n.js;
 // nunca importar desde el código de la aplicación (las respuestas premium
 // no deben entrar en el bundle público). Regla del UUID compartido: cada
@@ -1320,6 +1320,212 @@ export default {
         ]
       }
     }
+  },
+  "cissp-d4b": {
+    "cards": {
+      "1086286a-95e0-4bd5-85b9-7002bbc2c846": {
+        "a": "Los clientes no validaban el certificado del servidor de autenticación",
+        "q": "El personal se conecta a un punto de acceso gemelo malvado con el SSID corporativo; la red real usa WPA3-Enterprise. ¿Por qué funcionó el gemelo?",
+        "wrong": [
+          "WPA3 está roto, así que cualquier punto de acceso puede suplantar la red real",
+          "El SSID se transmitía, lo que permite a atacantes copiar el nombre de la red",
+          "El personal usaba contraseñas débiles que el gemelo podía adivinar al conectar"
+        ],
+        "x": "La seguridad inalámbrica empresarial depende de que los clientes verifiquen ante quién se autentican. Sin validación de certificado, un gemelo convincente recoge credenciales."
+      },
+      "13e4949b-6bdb-4dc3-8bba-d2fdb9f25932": {
+        "a": "DNS de salida descontrolado, y posible tunelización para exfiltración",
+        "q": "Los terminales usan resolutores DNS-over-HTTPS externos aleatorios, y un host envía consultas TXT largas codificadas. Dos problemas son visibles; nómbralos.",
+        "wrong": [
+          "Resolución de nombres lenta, y un tipo de registro mal configurado en un host",
+          "Vencimiento de certificados en los resolutores, y respuestas DNS sobredimensionadas",
+          "Problemas de transición IPv6, y un host que prefiere la familia de direcciones equivocada"
+        ],
+        "x": "DNS es un canal, no solo una búsqueda. Resolutores aprobados, control de salida y monitoreo de consultas impiden que se vuelva un camino de salida sin inspección."
+      },
+      "1db340b3-3f06-4ab1-8956-3b7abc13dc04": {
+        "a": "WPA3-Enterprise con certificados 802.1X por usuario, revocados al salir",
+        "q": "Cada sitio comparte una clave precompartida WPA2, y un empleado que se va la conoce. ¿Qué diseño elimina este problema recurrente?",
+        "wrong": [
+          "Rotar la clave compartida cada mes y enviarla por correo a todo el personal actual",
+          "Ocultar el SSID para que los exempleados no encuentren la red para unirse",
+          "Filtrar por dirección MAC, que un empleado que se va no puede copiar ni suplantar"
+        ],
+        "x": "Una clave compartida convierte cada salida en una rotación de toda la red que rara vez ocurre. Las credenciales por usuario convierten la salida en una sola revocación."
+      },
+      "429a005c-5763-4620-baee-7a2759a19c27": {
+        "a": "Acceso limitado en tiempo, por sistema, con MFA, aprobación y registro",
+        "q": "Un proveedor tiene una VPN siempre activa hacia la red de producción para soporte ocasional. ¿Qué debe reemplazarla?",
+        "wrong": [
+          "Una contraseña mucho más fuerte en la cuenta del proveedor, rotada cada noventa días",
+          "Una promesa escrita del proveedor de conectarse solo cuando sea necesario",
+          "Mover la VPN a un puerto menos conocido para que los escáneres no la encuentren"
+        ],
+        "x": "La conectividad de terceros es privilegio permanente para personal ajeno. Concédela por incidente, por sistema, y vigílala."
+      },
+      "492d0505-547a-43f6-b2fc-9ca5153b7800": {
+        "a": "Independencia: configuración y proceso compartidos son un destino compartido",
+        "q": "Dos firewalls en alta disponibilidad recibieron el mismo empuje de reglas defectuoso y fallaron juntos. ¿Qué no proporcionó la redundancia?",
+        "wrong": [
+          "Ancho de banda: dos firewalls debieron absorber el empuje de reglas defectuoso",
+          "Cifrado: el empuje de reglas debió cifrarse entre el par de firewalls",
+          "Registro: la falla se habría evitado con registros de auditoría más completos"
+        ],
+        "x": "La redundancia elimina únicos puntos de falla solo cuando las fallas son independientes. Cambios escalonados, validación de configuración y caminos diversos importan tanto como la segunda caja."
+      },
+      "587d4432-8dfe-473c-9359-3cc9663ff406": {
+        "a": "Flujo de datos, retención, acceso y consentimiento para grabaciones",
+        "q": "Una herramienta de colaboración grabará y transcribirá cada reunión, guardando transcripciones con el proveedor. ¿Qué debe resolverse antes del despliegue?",
+        "wrong": [
+          "El ancho de banda de transcripción, para que la calidad no baje en horas pico",
+          "La redacción del aviso de grabación, acorde con la plantilla de marca corporativa",
+          "Licencias por asiento para cada empleado antes de la primera reunión grabada"
+        ],
+        "x": "Los canales multimedia crean registros. Clasificación, retención, uso por el proveedor y aviso a participantes son decisiones de diseño, no ajustes por descubrir después."
+      },
+      "6acb2346-e408-4f86-be50-4ad297e398ec": {
+        "a": "Autorización de origen de ruta RPKI, más monitoreo de anuncios falsos",
+        "q": "Otra red anuncia tu espacio de direcciones y el tráfico de tus servicios fluye al impostor. ¿Qué defensas encajan con este secuestro?",
+        "wrong": [
+          "Firma DNSSEC, para que los resolutores rechacen los anuncios de ruta falsos del impostor",
+          "Certificados TLS, que impiden que el tráfico se enrute a la red equivocada",
+          "Anycast solo, ya que el anuncio más cercano siempre gana el tráfico"
+        ],
+        "x": "BGP confía en los anuncios. La validación criptográfica de origen y el monitoreo externo son cómo se previenen y atrapan los secuestros."
+      },
+      "70da1187-7b65-4843-9dd6-04954a563961": {
+        "a": "DHCP snooping con inspección ARP dinámica y seguridad de puertos",
+        "q": "La suplantación ARP en la LAN de la oficina permite a una estación interceptar el tráfico de colegas. ¿Qué controles de switch atacan la causa raíz?",
+        "wrong": [
+          "Contraseñas de estación más fuertes, para que las sesiones interceptadas sigan protegidas",
+          "Un switch más rápido, para que las respuestas ARP legítimas ganen la carrera",
+          "Direcciones IP estáticas para todos, asignadas y documentadas a mano"
+        ],
+        "x": "ARP confía en quien responda. Vincular direcciones a puertos legítimos, aprendidos de DHCP snooping, elimina la oportunidad de suplantación."
+      },
+      "737c0f0d-daaa-45db-ad36-6567fa99377c": {
+        "a": "El punto de inspección está ciego: detectar donde el texto plano es visible",
+        "q": "El tráfico de aplicación ejecuta TLS dentro de un túnel IPsec sitio a sitio, y el IDS entre las pasarelas solo ve texto cifrado. ¿Cuál es el problema de diseño?",
+        "wrong": [
+          "El doble cifrado siempre duplica la seguridad, así que un IDS ciego no importa",
+          "Quitar TLS para que el túnel solo proteja los datos de extremo a extremo",
+          "Mover el IDS fuera del perímetro, donde el tráfico de internet es visible"
+        ],
+        "x": "Los protocolos multicapa ocultan el tráfico interno a los controles externos. El cifrado hace su trabajo; la arquitectura debe colocar la inspección en un terminal o un punto donde el protocolo interno sea legítimamente visible."
+      },
+      "747fc0b6-47f2-4f60-a029-c9473099a926": {
+        "a": "Tráfico evadido no inspeccionado ni registrado; acéptalo o enrútalo",
+        "q": "El personal remoto usa VPN de túnel dividido, así que el tráfico SaaS y DNS evade por completo la inspección de la empresa. ¿Cuál es la afirmación honesta del riesgo?",
+        "wrong": [
+          "El túnel dividido es seguro porque el túnel aún protege las aplicaciones internas",
+          "El riesgo es solo rendimiento, pues el tráfico evadido puede sobrecargar enlaces domésticos",
+          "La inspección aún aplica, porque el cliente VPN vigila todo el tráfico"
+        ],
+        "x": "El túnel dividido es una decisión de riesgo, no una ganancia gratuita de rendimiento. O los controles de terminal y la protección DNS cubren la evasión, o el tráfico va por el túnel."
+      },
+      "7ce6a830-4389-4d20-8745-436a64fa1bcb": {
+        "a": "Cifrar señalización y medios (TLS/SRTP) y autenticar los registros",
+        "q": "Las llamadas VoIP cruzan la LAN en texto claro y el sistema telefónico acepta registros SIP no autenticados. ¿Qué par de correcciones importa más?",
+        "wrong": [
+          "Priorizar la voz con QoS para que las llamadas sigan claras durante los picos diarios de congestión",
+          "Ocultar la VLAN telefónica de las estaciones y confiar en esa separación",
+          "Grabar todas las llamadas centralmente para investigar abusos después"
+        ],
+        "x": "La voz es un dato: escuchas, fraude telefónico y secuestro de registro siguen cuando señalización y medios están sin protección. Segmentar VLAN de voz ayuda pero no autentica a nadie."
+      },
+      "98e7c801-767e-42e6-8120-97fd1354cb3b": {
+        "a": "ZTNA por aplicación con comprobaciones de postura, no un lugar en la LAN",
+        "q": "Un portátil de contratista sin agente de terminal necesita una aplicación interna durante dos semanas. ¿Qué acceso encaja con el riesgo?",
+        "wrong": [
+          "Una VLAN con las mismas reglas que el personal, retirada al terminar el contrato",
+          "Acceso VPN con contraseña fuerte, ya que dos semanas es un periodo corto",
+          "Una cuenta de host bastión compartida con el equipo que supervisa el trabajo"
+        ],
+        "x": "El control de acceso a la red decide la admisión; el menor privilegio decide el alcance. Un terminal no gestionado gana una aplicación, no una red."
+      },
+      "a04804bd-2ee5-409e-88e9-c5b201eefc84": {
+        "a": "Caer a un segmento de remediación restringido, nunca a acceso completo",
+        "q": "Cuando el servidor RADIUS es inalcanzable, los puertos 802.1X se abren a acceso LAN completo para no interrumpir el trabajo. ¿Mejor diseño?",
+        "wrong": [
+          "Abrir es correcto, porque la disponibilidad de la LAN supera la autenticación",
+          "Cerrar con cero acceso, incluido para el equipo que lo está reparando",
+          "Guardar la última autenticación exitosa y confiar en ella indefinidamente"
+        ],
+        "x": "Abrir ante la falla convierte una caída de autenticación en acceso no autenticado. Un segmento limitado mantiene posible el trabajo básico sin conceder confianza."
+      },
+      "ace09219-7412-4823-9a5a-911d4b46f609": {
+        "a": "Como transporte no confiable: mismo túnel, inspección y política que internet",
+        "q": "Una sucursal usa 5G como internet de respaldo, y durante la conmutación el tráfico evade por completo el firewall de la casa matriz. ¿Cómo debe tratarse el enlace?",
+        "wrong": [
+          "Como red privada, porque el operador cifra el propio enlace de radio",
+          "Como confiable para el tráfico SaaS, ya que el operador celular es un proveedor conocido",
+          "Como excepción: la disponibilidad durante la conmutación supera la inspección"
+        ],
+        "x": "El celular es un transporte, no una zona de confianza. La conmutación no debe convertirse silenciosamente en una evasión de política."
+      },
+      "b8de8b4f-4bd7-437c-87fb-42ebf5fde85e": {
+        "a": "Usa fibra por resiliencia, pero cifra igual; el medio no es un control",
+        "q": "Un enlace sensible cruza un conducto público. El equipo propone fibra en vez de cobre y nada de cifrado, ya que la fibra es difícil de interceptar. ¿Veredicto?",
+        "wrong": [
+          "Acéptalo, ya que la fibra no puede interceptarse sin romper el enlace",
+          "Usa cobre en su lugar, porque los enlaces de cobre son más fáciles de monitorear",
+          "Acéptalo para tráfico interno, que de todos modos no necesita confidencialidad"
+        ],
+        "x": "La fibra resiste mejor que el cobre las escuchas y la interferencia, pero el acceso físico derrota los supuestos sobre medios. La confidencialidad viene de la criptografía, no del tipo de cable."
+      },
+      "e49820c9-67ab-41a9-a08d-07c32bb47939": {
+        "a": "Política gestionada centralmente, consciente de identidad, en cada salida",
+        "q": "Las sucursales salen directamente a SaaS bajo SD-WAN, pero cada firewall de sucursal ha derivado a reglas distintas. ¿Qué restaura el control?",
+        "wrong": [
+          "Retroceder todo a la casa matriz, cueste lo que cueste en latencia para SaaS",
+          "Dejar que las sucursales conserven reglas locales, pues el personal local conoce sus necesidades",
+          "Bloquear SaaS en sucursales y exigir el centro de datos para cada sesión"
+        ],
+        "x": "SD-WAN y SASE mueven la aplicación al borde; la política debe moverse con ella, consistentemente, o la salida directa se vuelve cincuenta perímetros distintos."
+      },
+      "e8fcfdd6-bee5-468b-a93d-4abc78816448": {
+        "a": "Aguas arriba: proveedor o limpieza absorbe el volumen antes del enlace",
+        "q": "Un DDoS volumétrico satura el enlace de internet; el firewall local está sano pero inalcanzable. ¿Dónde debe vivir la mitigación?",
+        "wrong": [
+          "En un firewall mucho más grande, dimensionado para inspeccionar localmente todo el volumen de ataque",
+          "En DNS, bajando los TTL de registros para alejar el tráfico del enlace",
+          "En los servidores, con límites de velocidad que descartan rápido el exceso"
+        ],
+        "x": "No puedes filtrar tráfico que ya consumió tu ancho de banda. La defensa volumétrica se compra aguas arriba; la defensa de capa de aplicación puede vivir en el borde."
+      },
+      "ea4bbe2a-1a34-47d8-878c-7c6d5e8c490b": {
+        "a": "Segmentar por función con política aplicada; QoS no es un control de seguridad",
+        "q": "Voz, almacenamiento iSCSI y tráfico de usuarios comparten una LAN plana; las etiquetas QoS priorizan llamadas, pero cualquier estación puede llegar al arreglo de almacenamiento. ¿Mejor corrección?",
+        "wrong": [
+          "Añadir más clases QoS para priorizar el almacenamiento por encima del tráfico de usuarios",
+          "Ocultar el arreglo de almacenamiento quitando su nombre DNS de la zona interna",
+          "Confiar en la LAN porque el tráfico convergente permanece dentro del edificio"
+        ],
+        "x": "Las redes convergentes ponen servicios distintos en un medio compartido, así que el aislamiento debe reintroducirse por diseño. La priorización maneja la congestión, nunca la autorización."
+      },
+      "ec07a3ec-4c2e-48f3-bcdd-267a3f46bb72": {
+        "a": "Reemplázalo o aísla ahora; borde no parcheable es camino de intrusión",
+        "q": "El firewall perimetral está al final de su vida: sin parches de seguridad por un año, pero aún pasa tráfico. ¿Respuesta gerencial?",
+        "wrong": [
+          "Consérvalo hasta que falle, ya que las reglas se revisaron el trimestre pasado",
+          "Añade registro para que se detecte la explotación de las fallas sin parchar",
+          "Muévelo detrás del nuevo firewall y consérvalo como segunda capa"
+        ],
+        "x": "El ciclo de vida del hardware es un control de seguridad. Un dispositivo de borde sin parches con fallas conocidas es una invitación, por bien configurado que esté."
+      },
+      "efe614d1-53ed-42fe-9626-546ba55a1c88": {
+        "a": "Restringir el origen solo a la salida CDN, con recuperación autenticada",
+        "q": "Los atacantes encontraron la dirección del servidor de origen detrás de una CDN y ahora lo atacan directamente, evadiendo el WAF. ¿Qué cierra el hueco?",
+        "wrong": [
+          "Mover el origen a una dirección nueva y mantener esa dirección completamente secreta",
+          "Añadir una segunda CDN delante de la primera para absorber los ataques directos",
+          "Limitar la velocidad del origen para frenar los ataques directos a un nivel seguro"
+        ],
+        "x": "Una CDN solo protege el tráfico que realmente pasa por ella. El origen debe rechazar a todos los demás."
+      }
+    },
+    "summary": "Arquitectura y componentes de red seguros, canales protegidos, acceso remoto y de terceros, y mitigación de ataques de red.",
+    "title": "Dominio 4: Comunicación y redes en profundidad (13 %)"
   },
   "cissp-d5": {
     "title": "Dominio 5: Gestión de identidades y accesos (13 %)",

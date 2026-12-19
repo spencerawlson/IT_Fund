@@ -11,17 +11,18 @@ import { freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public
 import { getLessonContent, getFreeLessonContentSync, clearContentCache } from '@/lib/content';
 import { getLessonExcerpt } from '@/data/academy';
 
-// Phase 2 lesson i18n: Security+ complete (9/9), CISSP complete
-// (22/22: cissp-mindset, cissp-d1, cissp-d1b..cissp-d8, the
-// cissp-d3b/d5b/d6b deep dives, cissp-cap-d1..cissp-cap-d8),
+// Phase 2 lesson i18n: Security+ complete (9/9), CISSP 23/24
+// (cissp-mindset, cissp-d1, cissp-d1b..cissp-d8, the
+// cissp-d3b/d4b/d5b/d6b deep dives, cissp-cap-d1..cissp-cap-d8;
+// cissp-d8b queued),
 // Introduction to IT complete (6/6), Networking complete (9/9),
 // Linux complete (10/10) and rt-routing-security and first 8
 // Cybersecurity Operations lessons (cy-linux..cy-ad-cloud-attacks),
-// fr-FR + es — 65 lessons per language.
-// LESSON_I18N_QUEUE holds cissp-d4b + cissp-d8b.
+// fr-FR + es — 66 lessons per language.
+// LESSON_I18N_QUEUE holds cissp-d8b.
 const CYBER8 = ['cy-linux', 'cy-frameworks', 'cy-soc', 'cy-web', 'cy-pentest',
   'cy-detection', 'cy-ir-forensics', 'cy-ad-cloud-attacks'];
-const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn).filter((id) => id !== 'cissp-d4b' && id !== 'cissp-d8b'),
+const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn).filter((id) => id !== 'cissp-d8b'),
   ...Object.keys(introItEn), ...Object.keys(networkEn), ...Object.keys(linuxEn),
   'rt-routing-security', ...CYBER8];
 const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn,
@@ -133,9 +134,11 @@ describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + rt-ro
     expect(getLessonExcerpt('cy-linux', 'fr')).not.toBe(getLessonExcerpt('cy-linux', 'en'));
     expect(getLessonExcerpt('cy-soc', 'es')).not.toBe(getLessonExcerpt('cy-soc', 'en'));
     expect(getLessonExcerpt('no-such-lesson', 'fr')).toBe('');
-    expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual(['cissp-d4b', 'cissp-d8b']);
+    expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual(['cissp-d8b']);
     // Deep dives serve translated excerpts in both languages.
     expect(getLessonExcerpt('cissp-d3b', 'fr')).toContain('Objectifs couverts');
+    expect(getLessonExcerpt('cissp-d4b', 'fr')).toContain('Objectifs couverts');
+    expect(getLessonExcerpt('cissp-d4b', 'es')).toContain('Objetivos cubiertos');
     expect(getLessonExcerpt('cissp-d5b', 'es')).toContain('Objetivos cubiertos');
     expect(getLessonExcerpt('cissp-d6b', 'fr')).not.toBe(getLessonExcerpt('cissp-d6b', 'en'));
   });

@@ -34184,6 +34184,7 @@ export const lessonExcerptsI18n = {
     "cissp-d3": "Le domaine 3 (13 %) couvre la façon dont les systèmes sécurisés sont conçus et construits, des modèles de sécurité formels aux racines de confiance matérielles, en passant par les choix de cryptographie et la protection physique des installations.",
     "cissp-d3b": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 3.1 principes et modèles de conception sécurisée ; 3.2 cryptographie et gestion des clés ; 3.3 conception de la sécurité physique et des sites ; 3.4 architecture sécurisée des systèmes et du cloud. Cette leçon en profondeur suppose le socle du domaine 3 acquis et va là où une seule leçon ne peut pas aller : la garde des clés, les limites des modèles, l'assurance de l'évaluation, les systèmes impossibles à corriger et les bâtiments comme mesure de sécurité.",
     "cissp-d4": "Le domaine 4 (13 %) est l'architecture réseau sécurisée : protéger les données pendant qu'elles circulent, isoler ce qui ne devrait pas communiquer et donner aux utilisateurs accès à exactement ce dont ils ont besoin sans faire confiance au réseau lui-même.",
+    "cissp-d4b": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 4.1 principes de conception sécurisée dans les architectures réseau ; 4.2 composants réseau sécurisés ; 4.3 canaux de communication sécurisés ; 4.4 prévention et atténuation des attaques réseau.",
     "cissp-d5": "Le domaine 5 (13 %) est la gestion des identités et des accès : s'assurer que les bonnes personnes, et elles seules, atteignent les bonnes ressources, et que tout ce qu'elles font leur est attribuable.",
     "cissp-d5b": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 5.1 accès aux actifs ; 5.2 identification et authentification ; 5.3 fédération ; 5.4 mécanismes d'autorisation ; 5.5 cycle de vie de provisionnement des identités et des accès ; 5.6 systèmes d'authentification.",
     "cissp-d6": "Le domaine 6 (12 %) demande comment vous savez que vos mesures de sécurité fonctionnent réellement. L'évaluation et les tests vont des analyses automatisées aux audits indépendants, et leurs résultats doivent parvenir à la direction dans des termes que l'entreprise comprend.",
@@ -34251,6 +34252,7 @@ export const lessonExcerptsI18n = {
     "cissp-d3": "El dominio 3 (13 %) cubre cómo se diseñan y construyen los sistemas seguros, desde los modelos formales de seguridad hasta las raíces de confianza de hardware, las decisiones de criptografía y la protección física de las instalaciones.",
     "cissp-d3b": "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 3.1 principios y modelos de diseño seguro; 3.2 criptografía y gestión de claves; 3.3 diseño de seguridad física y de sitios; 3.4 arquitectura segura de sistemas y nube. Esta lección en profundidad supone adquirido el núcleo del dominio 3 y va adonde una sola lección no puede: la custodia de claves, los límites de los modelos, la garantía de la evaluación, los sistemas que no se pueden parchear y los edificios como control.",
     "cissp-d4": "El dominio 4 (13 %) es la arquitectura de red segura: proteger los datos mientras se mueven, aislar lo que no debe comunicarse y dar a los usuarios acceso a exactamente lo que necesitan sin confiar en la propia red.",
+    "cissp-d4b": "Objetivos cubiertos (esquema ISC2, vigente desde el 15 de abril de 2024): 4.1 principios de diseño seguro en arquitecturas de red; 4.2 componentes de red seguros; 4.3 canales de comunicación seguros; 4.4 prevención y mitigación de ataques de red.",
     "cissp-d5": "El dominio 5 (13 %) es la gestión de identidades y accesos: asegurar que las personas correctas, y solo ellas, lleguen a los recursos correctos, y que todo lo que hacen sea atribuible a ellas.",
     "cissp-d5b": "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 5.1 acceso a los activos; 5.2 identificación y autenticación; 5.3 federación; 5.4 mecanismos de autorización; 5.5 ciclo de vida de aprovisionamiento de identidades y accesos; 5.6 sistemas de autenticación.",
     "cissp-d6": "El dominio 6 (12 %) pregunta cómo sabes que tus controles realmente funcionan. La evaluación y las pruebas van desde escaneos automatizados hasta auditorías independientes, y sus resultados deben llegar a la dirección en términos que el negocio entienda.",
@@ -35611,10 +35613,6 @@ export const deckTitlesI18n = {
       "title": "Domaine 8 : Développement logiciel en profondeur (10 %)",
       "summary": "Cycle de développement sécurisé et DevSecOps, dépôts de code et chaîne d'approvisionnement, codage sécurisé et API, bases de données, code malveillant et sécurité de l'IA/ML."
     },
-    "cissp-d4b": {
-      "title": "Domaine 4 : Communication et réseaux en profondeur (13 %)",
-      "summary": "Architecture et composants réseau sécurisés, canaux protégés, accès distant et tiers, et atténuation des attaques réseau."
-    },
     "py-flow": {
       "title": "Contrôle de flux et fonctions",
       "summary": "if/elif/else, boucles et définition de fonctions."
@@ -36459,6 +36457,10 @@ export const deckTitlesI18n = {
       "title": "Domaine 4 : Sécurité des communications et des réseaux (13 %)",
       "summary": "Architecture réseau sécurisée, protocoles et canaux."
     },
+    "cissp-d4b": {
+      "title": "Domaine 4 : Communication et réseaux en profondeur (13 %)",
+      "summary": "Architecture et composants réseau sécurisés, canaux protégés, accès distant et tiers, et atténuation des attaques réseau."
+    },
     "cissp-d5": {
       "title": "Domaine 5 : Gestion des identités et des accès (13 %)",
       "summary": "Identification, authentification, autorisation et cycle de vie."
@@ -36520,10 +36522,6 @@ export const deckTitlesI18n = {
     "cissp-d8b": {
       "title": "Dominio 8: Desarrollo de software en profundidad (10 %)",
       "summary": "Ciclo de desarrollo seguro y DevSecOps, repositorios de código y cadena de suministro, codificación segura y API, bases de datos, código malicioso y seguridad de IA/ML."
-    },
-    "cissp-d4b": {
-      "title": "Dominio 4: Comunicación y redes en profundidad (13 %)",
-      "summary": "Arquitectura y componentes de red seguros, canales protegidos, acceso remoto y de terceros, y mitigación de ataques de red."
     },
     "py-flow": {
       "title": "Control de flujo y funciones",
@@ -37368,6 +37366,10 @@ export const deckTitlesI18n = {
     "cissp-d4": {
       "title": "Dominio 4: Seguridad de comunicaciones y redes (13 %)",
       "summary": "Arquitectura de red segura, protocolos y canales."
+    },
+    "cissp-d4b": {
+      "title": "Dominio 4: Comunicación y redes en profundidad (13 %)",
+      "summary": "Arquitectura y componentes de red seguros, canales protegidos, acceso remoto y de terceros, y mitigación de ataques de red."
     },
     "cissp-d5": {
       "title": "Dominio 5: Gestión de identidades y accesos (13 %)",
