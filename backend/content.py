@@ -19,6 +19,8 @@ Endpoints (mounted on both /content/* and /api/content/*, like the other routers
                                   when one exists, else English — the
                                   response `lang` names what was served
   GET /content/note/{key}         one module study note
+  GET /content/cissp-diagnostic   free-account diagnostic (answers withheld);
+                                  POST .../score returns breakdown, review gated
   GET /content/exam/{cert_id}     a freshly built timed exam (server-side pool);
                                   ?lang=fr|es is all-or-nothing per cert
                                   pool (see build_exam), else English.
@@ -235,6 +237,14 @@ def _require_entitled(request: Request, free: bool) -> str | None:
         raise HTTPException(status_code=401, detail="Sign in to access this content.")
     if not is_subscribed(user_id):
         raise HTTPException(status_code=402, detail="This content requires an active subscription.")
+    return user_id
+
+
+def _require_signed_in(request: Request) -> str:
+    """Any signed-in account (free or subscribed); anonymous -> 401."""
+    user_id = resolve_user_id(request)
+    if user_id is None:
+        raise HTTPException(status_code=401, detail="Sign in to access this content.")
     return user_id
 
 
@@ -468,7 +478,7 @@ def _cissp_relevance_tier(card: dict) -> str:
     return "core" if card.get("trackId") == "cissp" else "supplementary"
 
 
-def _judgment_question_view(q: dict, lang: str = "en", overlay: dict | None = None) -> dict:
+def _judgment_question_view(q: dict, lang: str = "en", overlay: dict | None = None, include_answers: bool = True) -> dict:
     """One reviewed judgment question in the exam question shape. Authored
     option order is preserved (correct positions are deliberately varied
     across the set), and every option's rationale rides along for review.
@@ -484,7 +494,7 @@ def _judgment_question_view(q: dict, lang: str = "en", overlay: dict | None = No
     takeaway = served["takeaway"] if served else q["takeaway"]
     raw_options = served["options"] if served else q["options"]
     options = [o["text"] for o in raw_options]
-    return {
+    view = {
         "id": q["id"],
         "domain": q["domain"],
         "card": {
@@ -492,11 +502,8 @@ def _judgment_question_view(q: dict, lang: str = "en", overlay: dict | None = No
             "deckId": "cissp-judgment",
             "trackId": "cissp",
             "q": stem,
-            "a": options[q["correctIndex"]],
-            "x": takeaway,
         },
         "options": options,
-        "correct": q["correctIndex"],
         "relevanceTier": "core",
         "judgment": True,
         "diagnostic": bool(q.get("diagnostic")),
@@ -504,11 +511,16 @@ def _judgment_question_view(q: dict, lang: str = "en", overlay: dict | None = No
         "objectiveId": q["objectiveId"],
         "outlineVersion": q["outlineVersion"],
         "difficulty": q["difficulty"],
-        "takeaway": takeaway,
-        "optionRationales": [o["rationale"] for o in raw_options],
         "language": lang if served else q.get("language", "en"),
         "translationsPending": list(q.get("translationsPending") or []),
     }
+    if include_answers:
+        view["card"]["a"] = options[q["correctIndex"]]
+        view["card"]["x"] = takeaway
+        view["correct"] = q["correctIndex"]
+        view["takeaway"] = takeaway
+        view["optionRationales"] = [o["rationale"] for o in raw_options]
+    return view
 
 
 
@@ -730,10 +742,16 @@ def build_diagnostic(data: dict, rng: random.Random | None = None) -> dict:
     lesson that teaches it. Authored option order is preserved; question
     order is shuffled within the whole set. English-first: FR/ES pending
     for the diagnostic (the judgment questions are translated), served
-    honestly as lang "en"."""
+    honestly as lang "en".
+
+    Free-account funnel (Spencer, 2026-12-19): any signed-in account may
+    take it, so answers/explanations are NEVER in this payload — scoring
+    is server-side (score_diagnostic) and the missed-question review is
+    subscriber-only."""
     rng = rng or random.Random()
     phase2 = data.get("cisspPhase2") or {}
-    questions = [_judgment_question_view(q) for q in phase2.get("diagnosticQuestions") or []]
+    questions = [_judgment_question_view(q, include_answers=False)
+                 for q in phase2.get("diagnosticQuestions") or []]
     rng.shuffle(questions)
     quotas = {}
     for q in questions:
@@ -742,13 +760,86 @@ def build_diagnostic(data: dict, rng: random.Random | None = None) -> dict:
             "objectiveMap": (phase2.get("objectiveMap") or {}).get("current")}
 
 
+def score_diagnostic(data: dict, answers: dict, include_review: bool) -> dict:
+    """Score a finished diagnostic server-side. Breakdown (score, ranked
+    domains, weak objectives, routed study plan) is free for any signed-in
+    account; `missed` carries correct answers + explanations only when
+    include_review (subscriber/owner), else it is empty and
+    reviewEntitled is False. Mirrors src/lib/cisspDiagnostic.js ranking."""
+    phase2 = data.get("cisspPhase2") or {}
+    questions = phase2.get("diagnosticQuestions") or []
+    domains = {d["id"]: d for d in data["domains"]["cissp"]}
+    titles = {}
+    for d in ((phase2.get("objectiveMap") or {}).get("current") or {}).get("domains") or []:
+        for o in d.get("objectives") or []:
+            titles[o["id"]] = o["title"]
+    per_domain = {i: {"domain": i, "title": d["title"], "weight": d["weight"],
+                      "total": 0, "correct": 0, "pct": 0} for i, d in domains.items()}
+    per_objective = {}
+    missed = []
+    correct = 0
+    for q in questions:
+        pd = per_domain.setdefault(q["domain"], {"domain": q["domain"],
+            "title": f"Domain {q['domain']}", "weight": 0, "total": 0, "correct": 0, "pct": 0})
+        po = per_objective.setdefault(q["objectiveId"], {
+            "objectiveId": q["objectiveId"], "title": titles.get(q["objectiveId"], q["objectiveId"]),
+            "domain": q["domain"], "lessonId": q.get("lessonId"),
+            "total": 0, "correct": 0, "pct": 0})
+        pd["total"] += 1
+        po["total"] += 1
+        if answers.get(q["id"]) == q["correctIndex"]:
+            correct += 1
+            pd["correct"] += 1
+            po["correct"] += 1
+        else:
+            missed.append(q)
+    for row in list(per_domain.values()) + list(per_objective.values()):
+        row["pct"] = round(row["correct"] / row["total"] * 100) if row["total"] else 0
+    ranked = sorted(per_domain.values(), key=lambda r: (r["pct"], -r["weight"], r["domain"]))
+    weak = sorted((r for r in per_objective.values() if r["correct"] < r["total"]),
+                  key=lambda r: (per_domain[r["domain"]]["pct"], r["pct"], r["domain"], r["objectiveId"]))
+    study_plan, seen_lessons = [], set()
+    for po in weak:
+        if not po["lessonId"] or po["lessonId"] in seen_lessons:
+            continue
+        seen_lessons.add(po["lessonId"])
+        study_plan.append({"lessonId": po["lessonId"], "domain": po["domain"],
+            "objectives": [w["objectiveId"] for w in weak if w["lessonId"] == po["lessonId"]]})
+    total = len(questions)
+    return {
+        "total": total, "correct": correct,
+        "pct": round(correct / total * 100) if total else 0,
+        "rankedDomains": ranked, "weakObjectives": weak, "studyPlan": study_plan,
+        "missed": [_judgment_question_view(q) for q in missed] if include_review else [],
+        "missedCount": len(missed), "reviewEntitled": include_review,
+    }
+
+
 @router.get("/cissp-diagnostic")
 def content_cissp_diagnostic(request: Request):
-    """Diagnostic pre-test for subscribers (premium, like every sim)."""
+    """Diagnostic pre-test for any signed-in (free) account; answers withheld."""
     data = load_data()
-    user_id = _require_entitled(request, False)
+    user_id = _require_signed_in(request)
     _check_rate(_rate_key(request, user_id))
-    return _json({"cert": "cissp-diagnostic", **build_diagnostic(data)}, cache="no-store")
+    return _json({"cert": "cissp-diagnostic", "reviewEntitled": is_subscribed(user_id),
+                  **build_diagnostic(data)}, cache="no-store")
+
+
+@router.post("/cissp-diagnostic/score")
+async def content_cissp_diagnostic_score(request: Request):
+    """Score server-side: breakdown free, missed-question review subscriber-only."""
+    data = load_data()
+    user_id = _require_signed_in(request)
+    _check_rate(_rate_key(request, user_id))
+    try:
+        body = await request.json()
+    except Exception:
+        body = None
+    answers = body.get("answers") if isinstance(body, dict) else None
+    if not isinstance(answers, dict):
+        raise HTTPException(status_code=422, detail="answers must be an object.")
+    answers = {k: v for k, v in answers.items() if isinstance(k, str) and isinstance(v, int)}
+    return _json(score_diagnostic(data, answers, is_subscribed(user_id)), cache="no-store")
 
 
 @router.get("/exam/{cert_id}")

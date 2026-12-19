@@ -657,15 +657,16 @@ def test_cissp_phase2_map_is_premium_and_versions_stay_separate():
 
 
 
-def test_cissp_diagnostic_is_premium_40q_5_per_domain_routed():
+def test_cissp_diagnostic_free_account_breakdown_free_review_gated():
+    # Anonymous still 401: free means a free account, not no account.
     assert client.get("/api/content/cissp-diagnostic").status_code == 401
+    assert client.post("/api/content/cissp-diagnostic/score", json={"answers": {}}).status_code == 401
+    # Signed-in non-subscriber: questions served, answers withheld.
     cookies, _ = _signed_in()
-    assert client.get("/api/content/cissp-diagnostic", cookies=cookies).status_code == 402
-    cookies, _ = _subscriber()
     r = client.get("/api/content/cissp-diagnostic", cookies=cookies)
     assert r.status_code == 200
     data = r.json()
-    assert data["lang"] == "en"
+    assert data["lang"] == "en" and data["reviewEntitled"] is False
     questions = data["questions"]
     assert len(questions) == 40
     assert data["quotas"] == {str(d): 5 for d in range(1, 9)} or data["quotas"] == {d: 5 for d in range(1, 9)}
@@ -673,12 +674,41 @@ def test_cissp_diagnostic_is_premium_40q_5_per_domain_routed():
     for q in questions:
         assert q["diagnostic"] is True
         assert q["objectiveId"].startswith(f"{q['domain']}.")
-        assert q["lessonId"]
-        assert len(q["options"]) == 4
+        assert q["lessonId"] and len(q["options"]) == 4
+        # No answer material leaks to a free account.
+        assert "correct" not in q and "takeaway" not in q and "optionRationales" not in q
+        assert "a" not in q["card"] and "x" not in q["card"]
+    assert data["objectiveMap"]["version"] == "2024-04-15"
+    # Breakdown free: answer everything wrong-ish (index 0) and score.
+    answers = {q["id"]: 0 for q in questions}
+    r = client.post("/api/content/cissp-diagnostic/score", json={"answers": answers}, cookies=cookies)
+    assert r.status_code == 200
+    result = r.json()
+    assert result["total"] == 40 and result["reviewEntitled"] is False
+    assert len(result["rankedDomains"]) == 8
+    assert sum(d["total"] for d in result["rankedDomains"]) == 40
+    assert result["missed"] == [] and result["missedCount"] == 40 - result["correct"]
+    assert result["weakObjectives"] and result["studyPlan"]
+    # Subscriber: same questions, review included with answers/explanations.
+    cookies, _ = _subscriber()
+    r = client.get("/api/content/cissp-diagnostic", cookies=cookies)
+    assert r.status_code == 200 and r.json()["reviewEntitled"] is True
+    r = client.post("/api/content/cissp-diagnostic/score", json={"answers": answers}, cookies=cookies)
+    assert r.status_code == 200
+    result = r.json()
+    assert result["reviewEntitled"] is True
+    assert len(result["missed"]) == result["missedCount"] > 0
+    for q in result["missed"]:
         assert q["options"][q["correct"]] == q["card"]["a"]
+        assert q["card"]["x"] and len(q["optionRationales"]) == 4
         lengths = [len(o) for o in q["options"]]
         assert lengths[q["correct"]] != max(lengths)
-    assert data["objectiveMap"]["version"] == "2024-04-15"
+    # Perfect score via server truth: no missed, no weak objectives.
+    truth = {q["id"]: q["correctIndex"] for q in
+             content_mod.load_data()["cisspPhase2"]["diagnosticQuestions"]}
+    r = client.post("/api/content/cissp-diagnostic/score", json={"answers": truth}, cookies=cookies)
+    assert r.json()["pct"] == 100 and r.json()["missed"] == [] and r.json()["studyPlan"] == []
+
 
 def test_cissp_exam_includes_judgment_questions_and_core_floor():
     import random as _random
