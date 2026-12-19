@@ -64,6 +64,7 @@ import {
   CISSP_OBJECTIVE_MAP,
   CISSP_RELEVANCE,
   CISSP_JUDGMENT_QUESTIONS,
+  CISSP_DIAGNOSTIC_QUESTIONS,
   CISSP_SCENARIO_BACKLOG,
 } from '../src/data/academy/cisspPhase2.js';
 import { LESSON_CONTENT } from '../src/data/catalog/lessonContent.js';
@@ -494,6 +495,7 @@ export function validateCisspPhase2(
   relevance = CISSP_RELEVANCE,
   questions = CISSP_JUDGMENT_QUESTIONS,
   backlog = CISSP_SCENARIO_BACKLOG,
+  diagnosticQuestions = CISSP_DIAGNOSTIC_QUESTIONS,
 ) {
   const fail = (msg) => { throw new Error(`export-content: cisspPhase2 ${msg}`); };
   const checkWeights = (domains, expected, label) => {
@@ -549,7 +551,35 @@ export function validateCisspPhase2(
   if (!Array.isArray(backlog) || backlog.length !== 12 || backlog.some((b) => b.status !== 'backlog')) {
     fail('scenario backlog must hold exactly 12 backlog-only entries');
   }
-  return { objectiveMap, relevance, judgmentQuestions: questions, scenarioBacklog: backlog };
+  // Diagnostic pre-test: exactly 40 questions, 5 per domain, each mapped
+  // to a real objective in its domain and routed to a lesson, with the
+  // correct option never the longest (length-bias guard, PR #302 lesson).
+  const diagPerDomain = {};
+  for (const q of diagnosticQuestions) {
+    if (!UUID_V4.test(q.id || '')) fail(`diagnostic question ${q.id} needs a UUID v4 id`);
+    if (seen.has(q.id)) fail(`duplicate question id ${q.id}`);
+    seen.add(q.id);
+    diagPerDomain[q.domain] = (diagPerDomain[q.domain] || 0) + 1;
+    if (!objectiveIds.has(q.objectiveId)) fail(`diagnostic ${q.id} maps to unknown objective ${q.objectiveId}`);
+    if (!String(q.objectiveId).startsWith(`${q.domain}.`)) fail(`diagnostic ${q.id} objective/domain mismatch`);
+    if (!q.lessonId || !LESSON_CONTENT[q.lessonId]) fail(`diagnostic ${q.id} routes to unknown lesson ${q.lessonId}`);
+    if (!isText(q.stem) || !isText(q.takeaway)) fail(`diagnostic ${q.id} needs stem/takeaway`);
+    if (!Array.isArray(q.options) || q.options.length !== 4) fail(`diagnostic ${q.id} needs exactly 4 options`);
+    for (const opt of q.options) {
+      if (!isText(opt?.text) || !isText(opt?.rationale)) fail(`diagnostic ${q.id} option needs text + rationale`);
+    }
+    if (!(q.correctIndex >= 0 && q.correctIndex < 4)) fail(`diagnostic ${q.id} correctIndex out of range`);
+    const lengths = q.options.map((o) => o.text.length);
+    if (lengths[q.correctIndex] === Math.max(...lengths)) fail(`diagnostic ${q.id} correct option is the longest`);
+    if (q.language !== 'en' || JSON.stringify(q.translationsPending) !== JSON.stringify(['fr', 'es'])) {
+      fail(`diagnostic ${q.id} must be English-first with fr/es pending`);
+    }
+  }
+  for (let domain = 1; domain <= 8; domain += 1) {
+    if (diagPerDomain[domain] !== 5) fail(`expected 5 diagnostic questions for domain ${domain}, got ${diagPerDomain[domain] || 0}`);
+  }
+  if (diagnosticQuestions.length !== 40) fail(`expected 40 diagnostic questions, got ${diagnosticQuestions.length}`);
+  return { objectiveMap, relevance, judgmentQuestions: questions, diagnosticQuestions, scenarioBacklog: backlog };
 }
 const CISSP_PHASE2 = validateCisspPhase2();
 
@@ -739,6 +769,7 @@ export function census() {
     notes: Object.keys(MODULE_NOTES).length,
     puzzles: allDecks.reduce((s, d) => s + (d.puzzles?.length || 0), 0),
     cisspJudgmentQuestions: CISSP_PHASE2.judgmentQuestions.length,
+    cisspDiagnosticQuestions: CISSP_PHASE2.diagnosticQuestions.length,
     cisspScenarioBacklog: CISSP_PHASE2.scenarioBacklog.length,
     freeDecks: FREE_DECK_IDS.length,
     freeCards: allDecks

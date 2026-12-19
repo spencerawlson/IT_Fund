@@ -75,7 +75,7 @@ describe('content export', () => {
   // second tranche 2026-12-17) and the nineteen CISSP decks (214 cards,
   // 5 puzzles, third tranche 2026-12-17) are fully translated fr+es; every
   // other deck's cards are still English and the census says exactly that;
-  // deck titles/summaries are translated for all 224 decks (catalogue tranche). Public
+  // deck titles/summaries are translated for all 225 decks (catalogue tranche). Public
   // bundle: free decks' bodies + translated deck titles (already-public
   // structure) — Security+/CISSP card bodies stay behind the entitled API.
   describe('cards i18n mechanism', () => {
@@ -94,7 +94,7 @@ describe('content export', () => {
       'cy-soc', 'cy-threat-actors', 'cy-malware',
     ];
     const TRANSLATED_DECKS = [...LIB_FREE_DECKS, ...SECURITY_DECKS, ...CISSP_DECKS, ...CYBER_BEGINNER_DECKS];
-    it('exports free + Security+ + CISSP + Cyber beginner decks fr/es, census 577/39, all 224 deck titles', () => {
+    it('exports free + Security+ + CISSP + Cyber beginner decks fr/es, census 577/39, all 225 deck titles', () => {
       const full = buildContentJson();
       for (const lang of ['fr', 'es']) {
         expect(Object.keys(full.cardsI18n[lang])).toHaveLength(577);
@@ -121,7 +121,7 @@ describe('content export', () => {
       }
       expect(census().translatedCards).toEqual({ fr: 577, es: 577 });
       expect(census().translatedDecks).toEqual({ fr: 39, es: 39 });
-      expect(census().translatedDeckTitles).toEqual({ fr: 224, es: 224 });
+      expect(census().translatedDeckTitles).toEqual({ fr: 225, es: 225 });
       expect(census().translatedCatalogue).toEqual({
         fr: { paths: 13, courses: 21, tracks: 21 },
         es: { paths: 13, courses: 21, tracks: 21 },
@@ -235,7 +235,7 @@ describe('content export', () => {
       expect(deriveLessonExcerpt({ overview: [null, 'Second.'] })).toBe('Second.');
     });
 
-    it('covers all 224 lessons and matches the full build exactly', () => {
+    it('covers all 225 lessons and matches the full build exactly', () => {
       const full = buildContentJson();
       const fresh = buildPublicData();
       expect(Object.keys(fresh.lessonExcerpts).sort()).toEqual(Object.keys(full.lessons).sort());
@@ -427,9 +427,9 @@ function allExportedPuzzles(content) {
 }
 
 describe('PR 2: frozen legacy map (test areas #1, #2)', () => {
-  it('scripts/legacy-card-ids.json exists with exactly 3,269 card + 76 puzzle entries', () => {
+  it('scripts/legacy-card-ids.json exists with exactly 3,289 card + 76 puzzle entries', () => {
     const map = loadLegacyMap();
-    expect(map.cards).toHaveLength(3269);
+    expect(map.cards).toHaveLength(3289);
     expect(map.puzzles).toHaveLength(76);
   });
 
@@ -457,7 +457,7 @@ describe('PR 2: frozen legacy map (test areas #1, #2)', () => {
     const content = buildContentJson();
     const cards = allExportedCards(content);
     const puzzles = allExportedPuzzles(content);
-    expect(cards).toHaveLength(3269);
+    expect(cards).toHaveLength(3289);
     expect(puzzles).toHaveLength(76);
 
     const cardByUuid = new Map(cards.map((c) => [c.id, c]));
@@ -658,7 +658,7 @@ describe('lesson slide decks (carousel)', () => {
   it('every lesson has a derived deck: 1 overview slide + one per learn section (cap 5)', () => {
     const full = buildContentJson();
     const ids = Object.keys(full.lessons);
-    expect(ids).toHaveLength(224);
+    expect(ids).toHaveLength(225);
     for (const [id, lesson] of Object.entries(full.lessons)) {
       const slides = lesson.slides;
       expect(Array.isArray(slides), `${id}: slides is an array`).toBe(true);

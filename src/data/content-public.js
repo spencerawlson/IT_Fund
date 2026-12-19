@@ -21759,6 +21759,181 @@ export const tracks = [
             "puzzles": []
           },
           {
+            "id": "cissp-d6b",
+            "title": "Domain 6: Assessment & Testing Deep Dive (12%)",
+            "summary": "Assessment strategy, control testing, audits, evidence, metrics, and remediation that actually closes.",
+            "cissp": [
+              6
+            ],
+            "sources": [
+              "cissp-outline",
+              "nist-800-53",
+              "destcert"
+            ],
+            "cards": [
+              {
+                "id": "1f7c32c9-f0ac-4c16-9707-74fa778f6027",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-0"
+              },
+              {
+                "id": "2888ee33-bb30-4691-9da5-624fa125144f",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-1"
+              },
+              {
+                "id": "b242c8d2-7d31-4646-b4f6-72bc5fa50a73",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-2"
+              },
+              {
+                "id": "bb2db7b5-019a-4f64-a2ba-84919c427e97",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-3"
+              },
+              {
+                "id": "57d8ef91-332d-48c9-ac58-ea3f6ce6a1ac",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-4"
+              },
+              {
+                "id": "e4a85716-21f6-48d2-9bd9-838078fb0e44",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-5"
+              },
+              {
+                "id": "be59c56f-4b78-4a49-9bda-5e0898e46856",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-6"
+              },
+              {
+                "id": "b48a74b8-9ebc-4623-aecc-d7ab04f53806",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-7"
+              },
+              {
+                "id": "c1d5424a-6ab7-4164-a12b-1039e6f24063",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-8"
+              },
+              {
+                "id": "e942dbac-e6d9-4860-9cab-fee132c647a4",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-9"
+              },
+              {
+                "id": "7e5f45e3-ddea-4dda-b29c-73a777c95857",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-10"
+              },
+              {
+                "id": "34147672-b570-4aee-b39a-28256081e320",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-11"
+              },
+              {
+                "id": "57023988-9cd4-41a6-baed-73921d7ed9aa",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-12"
+              },
+              {
+                "id": "39da3125-dce9-4e6e-b338-5bcf23aac80b",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-13"
+              },
+              {
+                "id": "ce8131b1-3392-414a-914d-93843d86dcab",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-14"
+              },
+              {
+                "id": "d6b6c4f7-0aee-4fc7-96f4-f310068332e8",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-15"
+              },
+              {
+                "id": "1bf35e83-5f8e-4ae7-abec-7c3d5f6d8466",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-16"
+              },
+              {
+                "id": "4c93dc5d-a013-496a-a430-fd91e2d2cb22",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-17"
+              },
+              {
+                "id": "5bd85fb8-b253-47df-9659-8fdf7f9c8ebe",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-18"
+              },
+              {
+                "id": "99a9271c-ad5a-465c-8332-afb1efd0c5e4",
+                "deckId": "cissp-d6b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d6b-19"
+              }
+            ],
+            "trackId": "cissp",
+            "tierId": "advanced",
+            "resources": [
+              {
+                "id": "cissp-outline",
+                "title": "ISC2 CISSP exam outline",
+                "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+              },
+              {
+                "id": "nist-800-53",
+                "title": "NIST SP 800-53 security controls",
+                "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+              },
+              {
+                "id": "destcert",
+                "title": "Destination Certification CISSP MindMaps (free videos + PDF)",
+                "url": "https://destcert.com/cissp-mindmaps/"
+              }
+            ],
+            "puzzles": []
+          },
+          {
             "id": "cissp-d7",
             "title": "Domain 7: Security Operations (13%)",
             "summary": "Investigations, logging, IR, recovery, and physical safety.",
@@ -32231,6 +32406,7 @@ export const lessonExcerpts = {
   "cissp-d5": "Domain 5 (13%) is identity and access management: making sure the right people, and only they, reach the right resources, and that everything they do is attributable to them.",
   "cissp-d5b": "Objectives covered (ISC2 outline, effective 15 April 2024): 5.1 access to assets; 5.2 identification and authentication; 5.3 federation; 5.4 authorisation mechanisms; 5.5 identity and access provisioning lifecycle; 5.6 authentication systems.",
   "cissp-d6": "Domain 6 (12%) asks how you know your controls actually work. Assessment and testing range from automated scans to independent audits, and their results must reach leadership in terms the business understands.",
+  "cissp-d6b": "Objectives covered (ISC2 outline, effective 15 April 2024): 6.1 assessment and testing strategies; 6.2 security control testing; 6.3 security process data; 6.4 analysing and reporting findings; 6.5 internal and third-party audits.",
   "cissp-d7": "Domain 7 (13%) is security operations: running investigations, handling incidents, patching, backing up and recovering, and keeping people safe. It is where policy meets the 3 a.m. phone call.",
   "cissp-d8": "Domain 8 (10%) is software development security. Most vulnerabilities are written, not installed, so the cheapest place to fix them is in requirements and design, long before code reaches production.",
   "cissp-cap-d1": "Domain 1 scenarios test whether you think like a risk advisor, not a technician. The exam rewards the answer that follows the risk process: assess, choose a treatment, document, and get the right owner to accept what remains.",
@@ -35072,6 +35248,10 @@ export const freeDeckContentI18n = {
 
 export const deckTitlesI18n = {
   "fr": {
+    "cissp-d6b": {
+      "title": "Domaine 6 : Évaluation et tests en profondeur (12 %)",
+      "summary": "Stratégie d’évaluation, tests de contrôles, audits, preuves, indicateurs et remédiation qui se referme vraiment."
+    },
     "cissp-d5b": {
       "title": "Domaine 5 : Identité et accès en profondeur (13 %)",
       "summary": "Cycle de vie des identités et provisionnement, modèles d’accès, fédération et jetons, attaques contre les identifiants."
@@ -35970,6 +36150,10 @@ export const deckTitlesI18n = {
     }
   },
   "es": {
+    "cissp-d6b": {
+      "title": "Dominio 6: Evaluación y pruebas en profundidad (12 %)",
+      "summary": "Estrategia de evaluación, pruebas de controles, auditorías, evidencia, métricas y remediación que realmente se cierra."
+    },
     "cissp-d5b": {
       "title": "Dominio 5: Identidad y acceso en profundidad (13 %)",
       "summary": "Ciclo de vida de identidades y aprovisionamiento, modelos de acceso, federación y tokens, ataques a credenciales."
