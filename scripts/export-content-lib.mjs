@@ -78,6 +78,14 @@ import CISSP_JUDGMENT_FR from '../src/data/academy/i18n/cissp-judgment.fr.js';
 import CISSP_JUDGMENT_ES from '../src/data/academy/i18n/cissp-judgment.es.js';
 
 export const CISSP_JUDGMENT_I18N = { fr: CISSP_JUDGMENT_FR, es: CISSP_JUDGMENT_ES };
+// CISSP diagnostic translations (exporter-only): same shared-UUID overlay
+// rule as the judgment questions. Validated in validateCisspPhase2 and
+// exported ONLY into backend/data/content.json
+// (cisspPhase2.diagnosticI18n) — never the public bundle.
+import CISSP_DIAGNOSTIC_FR from '../src/data/academy/i18n/cissp-diagnostic.fr.js';
+import CISSP_DIAGNOSTIC_ES from '../src/data/academy/i18n/cissp-diagnostic.es.js';
+
+export const CISSP_DIAGNOSTIC_I18N = { fr: CISSP_DIAGNOSTIC_FR, es: CISSP_DIAGNOSTIC_ES };
 import { CATALOGUE_I18N, CATALOGUE_I18N_LANGS } from '../src/data/catalog/i18n/catalogueI18n.js';
 import { COURSE_META } from '../src/data/catalog/courses.js';
 import { PATHS } from '../src/data/catalog/paths.js';
@@ -505,6 +513,7 @@ export function validateCisspPhase2(
   backlog = CISSP_SCENARIO_BACKLOG,
   diagnosticQuestions = CISSP_DIAGNOSTIC_QUESTIONS,
   judgmentI18n = CISSP_JUDGMENT_I18N,
+  diagnosticI18n = CISSP_DIAGNOSTIC_I18N,
 ) {
   const fail = (msg) => { throw new Error(`export-content: cisspPhase2 ${msg}`); };
   const checkWeights = (domains, expected, label) => {
@@ -557,41 +566,45 @@ export function validateCisspPhase2(
     if (perDomain[domain] !== 8) fail(`expected 8 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
   }
   if (questions.length !== 24) fail(`expected 24 judgment questions, got ${questions.length}`);
-  // Judgment translations: complete fr + es overlays for EVERY question,
-  // keyed by the shared UUID, options in authored order (correctIndex is
-  // language-neutral). A missing/extra UUID, a short option list, empty
-  // text, or a correct option that becomes the longest in translation
-  // (length-bias guard, same rule as the English set) is a hard error —
-  // the backend serves these inside a fr/es exam, so a partial overlay
+  // Translation overlays (judgment + diagnostic): complete fr + es for
+  // EVERY question, keyed by the shared UUID, options in authored order
+  // (correctIndex is language-neutral). A missing/extra UUID, a short
+  // option list, empty text, or a correct option that becomes the longest
+  // in translation (length-bias guard) is a hard error — the backend
+  // serves these inside a fr/es exam/diagnostic, so a partial overlay
   // would mix languages inside one question.
-  for (const lang of ['fr', 'es']) {
-    const overlay = judgmentI18n?.[lang];
-    if (!overlay || typeof overlay !== 'object') fail(`judgmentI18n.${lang} missing`);
-    for (const id of Object.keys(overlay)) {
-      if (!seen.has(id)) fail(`judgmentI18n.${lang} names unknown question ${id}`);
-    }
-    for (const q of questions) {
-      const t = overlay[q.id];
-      if (!t) fail(`judgmentI18n.${lang} missing question ${q.id}`);
-      if (!isText(t.stem) || !isText(t.takeaway)) fail(`judgmentI18n.${lang} ${q.id} needs stem/takeaway`);
-      if (!Array.isArray(t.options) || t.options.length !== 4) {
-        fail(`judgmentI18n.${lang} ${q.id} needs exactly 4 options`);
+  const validateI18nOverlay = (i18n, questionsList, label) => {
+    const ids = new Set(questionsList.map((q) => q.id));
+    for (const lang of ['fr', 'es']) {
+      const overlay = i18n?.[lang];
+      if (!overlay || typeof overlay !== 'object') fail(`${label}.${lang} missing`);
+      for (const id of Object.keys(overlay)) {
+        if (!ids.has(id)) fail(`${label}.${lang} names unknown question ${id}`);
       }
-      for (const opt of t.options) {
-        if (!isText(opt?.text) || !isText(opt?.rationale)) {
-          fail(`judgmentI18n.${lang} ${q.id} option needs text + rationale`);
+      for (const q of questionsList) {
+        const t = overlay[q.id];
+        if (!t) fail(`${label}.${lang} missing question ${q.id}`);
+        if (!isText(t.stem) || !isText(t.takeaway)) fail(`${label}.${lang} ${q.id} needs stem/takeaway`);
+        if (!Array.isArray(t.options) || t.options.length !== 4) {
+          fail(`${label}.${lang} ${q.id} needs exactly 4 options`);
+        }
+        for (const opt of t.options) {
+          if (!isText(opt?.text) || !isText(opt?.rationale)) {
+            fail(`${label}.${lang} ${q.id} option needs text + rationale`);
+          }
+        }
+        const lengths = t.options.map((o) => o.text.length);
+        const longestDistractor = Math.max(...lengths.filter((_, i) => i !== q.correctIndex));
+        if (lengths[q.correctIndex] >= longestDistractor) {
+          fail(`${label}.${lang} ${q.id} correct option is the longest`);
+        }
+        if (Math.min(...lengths) < 0.8 * Math.max(...lengths)) {
+          fail(`${label}.${lang} ${q.id} option lengths are unbalanced`);
         }
       }
-      const lengths = t.options.map((o) => o.text.length);
-      const longestDistractor = Math.max(...lengths.filter((_, i) => i !== q.correctIndex));
-      if (lengths[q.correctIndex] >= longestDistractor) {
-        fail(`judgmentI18n.${lang} ${q.id} correct option is the longest`);
-      }
-      if (Math.min(...lengths) < 0.8 * Math.max(...lengths)) {
-        fail(`judgmentI18n.${lang} ${q.id} option lengths are unbalanced`);
-      }
     }
-  }
+  };
+  validateI18nOverlay(judgmentI18n, questions, 'judgmentI18n');
   if (!Array.isArray(backlog) || backlog.length !== 12 || backlog.some((b) => b.status !== 'backlog')) {
     fail('scenario backlog must hold exactly 12 backlog-only entries');
   }
@@ -615,15 +628,16 @@ export function validateCisspPhase2(
     if (!(q.correctIndex >= 0 && q.correctIndex < 4)) fail(`diagnostic ${q.id} correctIndex out of range`);
     const lengths = q.options.map((o) => o.text.length);
     if (lengths[q.correctIndex] === Math.max(...lengths)) fail(`diagnostic ${q.id} correct option is the longest`);
-    if (q.language !== 'en' || JSON.stringify(q.translationsPending) !== JSON.stringify(['fr', 'es'])) {
-      fail(`diagnostic ${q.id} must be English-first with fr/es pending`);
+    if (q.language !== 'en' || JSON.stringify(q.translationsPending) !== JSON.stringify([])) {
+      fail(`diagnostic ${q.id} must be English-authored with fr/es shipped (translationsPending [])`);
     }
   }
   for (let domain = 1; domain <= 8; domain += 1) {
     if (diagPerDomain[domain] !== 5) fail(`expected 5 diagnostic questions for domain ${domain}, got ${diagPerDomain[domain] || 0}`);
   }
   if (diagnosticQuestions.length !== 40) fail(`expected 40 diagnostic questions, got ${diagnosticQuestions.length}`);
-  return { objectiveMap, relevance, judgmentQuestions: questions, judgmentI18n, diagnosticQuestions, scenarioBacklog: backlog };
+  validateI18nOverlay(diagnosticI18n, diagnosticQuestions, 'diagnosticI18n');
+  return { objectiveMap, relevance, judgmentQuestions: questions, judgmentI18n, diagnosticQuestions, diagnosticI18n, scenarioBacklog: backlog };
 }
 const CISSP_PHASE2 = validateCisspPhase2();
 
@@ -671,7 +685,8 @@ export function buildContentJson() {
     // CISSP Phase 2 (premium, API-only): versioned objective map (current
     // production vs 2027, kept separate), relevance tiers, 24 reviewed
     // judgment questions + their fr/es overlays (judgmentI18n), diagnostic
-    // questions, 12-scenario backlog. Deliberately absent from
+    // questions + their fr/es overlays (diagnosticI18n), 12-scenario
+    // backlog. Deliberately absent from
     // buildPublicData below.
     cisspPhase2: CISSP_PHASE2,
   };
@@ -818,6 +833,9 @@ export function census() {
       Object.entries(CISSP_PHASE2.judgmentI18n).map(([lang, o]) => [lang, Object.keys(o).length]),
     ),
     cisspDiagnosticQuestions: CISSP_PHASE2.diagnosticQuestions.length,
+    cisspDiagnosticTranslated: Object.fromEntries(
+      Object.entries(CISSP_PHASE2.diagnosticI18n).map(([lang, o]) => [lang, Object.keys(o).length]),
+    ),
     cisspScenarioBacklog: CISSP_PHASE2.scenarioBacklog.length,
     freeDecks: FREE_DECK_IDS.length,
     freeCards: allDecks

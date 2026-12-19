@@ -21,7 +21,9 @@ Endpoints (mounted on both /content/* and /api/content/*, like the other routers
                                   response `lang` names what was served
   GET /content/note/{key}         one module study note
   GET /content/cissp-diagnostic   free-account diagnostic (answers withheld);
-                                  POST .../score returns breakdown, review gated
+                                  POST .../score returns breakdown, review gated;
+                                  ?lang=fr|es serves the translated overlay
+                                  (cisspPhase2.diagnosticI18n), else English
   GET /content/exam/{cert_id}     a freshly built timed exam (server-side pool);
                                   ?lang=fr|es is all-or-nothing per cert
                                   pool (see build_exam), else English.
@@ -499,8 +501,9 @@ def _judgment_question_view(q: dict, lang: str = "en", overlay: dict | None = No
     options in authored order) the stem/options/rationales/takeaway are the
     translated strings and `language` names what was served; identity,
     domain, objective and `correct` are language-neutral and unchanged.
-    Without an overlay the English original is served as "en" — the
-    diagnostic questions (not yet translated) take this path."""
+    Without an overlay the English original is served as "en". The
+    diagnostic questions take the same path with their own overlay
+    (cisspPhase2.diagnosticI18n)."""
     served = overlay if (lang in CONTENT_LANGS and overlay) else None
     stem = served["stem"] if served else q["stem"]
     takeaway = served["takeaway"] if served else q["takeaway"]
@@ -747,14 +750,29 @@ def content_cissp_phase2(request: Request):
     )
 
 
-def build_diagnostic(data: dict, rng: random.Random | None = None) -> dict:
+def _diagnostic_served_lang(data: dict, lang: str) -> str:
+    """All-or-nothing like the exam flip: fr/es only when EVERY diagnostic
+    question has a complete overlay in `lang`, else English — a partial
+    overlay must never mix languages inside one diagnostic. Unknown
+    languages serve English."""
+    if lang not in CONTENT_LANGS:
+        return "en"
+    phase2 = data.get("cisspPhase2") or {}
+    questions = phase2.get("diagnosticQuestions") or []
+    overlays = (phase2.get("diagnosticI18n") or {}).get(lang) or {}
+    if not questions or any(q["id"] not in overlays for q in questions):
+        return "en"
+    return lang
+
+
+def build_diagnostic(data: dict, rng: random.Random | None = None, lang: str = "en") -> dict:
     """The 40-question CISSP diagnostic pre-test: 5 questions per domain
     (equal counts, not exam-weighted, so every domain gets a readable
     signal), each mapped to a current-outline objective and routed to the
     lesson that teaches it. Authored option order is preserved; question
-    order is shuffled within the whole set. English-first: FR/ES pending
-    for the diagnostic (the judgment questions are translated), served
-    honestly as lang "en".
+    order is shuffled within the whole set. `lang` fr/es serves the
+    translated overlay (diagnosticI18n, same UUIDs/option order) when it
+    is complete; the response `lang` names what was actually served.
 
     Free-account funnel (Spencer, 2026-12-19): any signed-in account may
     take it, so answers/explanations are NEVER in this payload — scoring
@@ -762,22 +780,28 @@ def build_diagnostic(data: dict, rng: random.Random | None = None) -> dict:
     subscriber-only."""
     rng = rng or random.Random()
     phase2 = data.get("cisspPhase2") or {}
-    questions = [_judgment_question_view(q, include_answers=False)
+    served_lang = _diagnostic_served_lang(data, lang)
+    overlays = (phase2.get("diagnosticI18n") or {}).get(served_lang) or {}
+    questions = [_judgment_question_view(q, served_lang, overlays.get(q["id"]),
+                                         include_answers=False)
                  for q in phase2.get("diagnosticQuestions") or []]
     rng.shuffle(questions)
     quotas = {}
     for q in questions:
         quotas[q["domain"]] = quotas.get(q["domain"], 0) + 1
-    return {"questions": questions, "quotas": quotas, "lang": "en",
+    return {"questions": questions, "quotas": quotas, "lang": served_lang,
             "objectiveMap": (phase2.get("objectiveMap") or {}).get("current")}
 
 
-def score_diagnostic(data: dict, answers: dict, include_review: bool) -> dict:
+def score_diagnostic(data: dict, answers: dict, include_review: bool, lang: str = "en") -> dict:
     """Score a finished diagnostic server-side. Breakdown (score, ranked
     domains, weak objectives, routed study plan) is free for any signed-in
     account; `missed` carries correct answers + explanations only when
     include_review (subscriber/owner), else it is empty and
-    reviewEntitled is False. Mirrors src/lib/cisspDiagnostic.js ranking."""
+    reviewEntitled is False. `lang` fr/es serves the missed review from
+    the translated overlay; scoring itself is language-neutral
+    (correctIndex never moves). The response `lang` names what was
+    served. Mirrors src/lib/cisspDiagnostic.js ranking."""
     phase2 = data.get("cisspPhase2") or {}
     questions = phase2.get("diagnosticQuestions") or []
     domains = {d["id"]: d for d in data["domains"]["cissp"]}
@@ -818,27 +842,32 @@ def score_diagnostic(data: dict, answers: dict, include_review: bool) -> dict:
         study_plan.append({"lessonId": po["lessonId"], "domain": po["domain"],
             "objectives": [w["objectiveId"] for w in weak if w["lessonId"] == po["lessonId"]]})
     total = len(questions)
+    served_lang = _diagnostic_served_lang(data, lang)
+    overlays = (phase2.get("diagnosticI18n") or {}).get(served_lang) or {}
     return {
+        "lang": served_lang,
         "total": total, "correct": correct,
         "pct": round(correct / total * 100) if total else 0,
         "rankedDomains": ranked, "weakObjectives": weak, "studyPlan": study_plan,
-        "missed": [_judgment_question_view(q) for q in missed] if include_review else [],
+        "missed": [_judgment_question_view(q, served_lang, overlays.get(q["id"]))
+                   for q in missed] if include_review else [],
         "missedCount": len(missed), "reviewEntitled": include_review,
     }
 
 
 @router.get("/cissp-diagnostic")
-def content_cissp_diagnostic(request: Request):
-    """Diagnostic pre-test for any signed-in (free) account; answers withheld."""
+def content_cissp_diagnostic(request: Request, lang: str = "en"):
+    """Diagnostic pre-test for any signed-in (free) account; answers withheld.
+    ?lang=fr|es serves the translated overlay, unknown values serve English."""
     data = load_data()
     user_id = _require_signed_in(request)
     _check_rate(_rate_key(request, user_id))
     return _json({"cert": "cissp-diagnostic", "reviewEntitled": is_subscribed(user_id),
-                  **build_diagnostic(data)}, cache="no-store")
+                  **build_diagnostic(data, lang=lang)}, cache="no-store")
 
 
 @router.post("/cissp-diagnostic/score")
-async def content_cissp_diagnostic_score(request: Request):
+async def content_cissp_diagnostic_score(request: Request, lang: str = "en"):
     """Score server-side: breakdown free, missed-question review subscriber-only."""
     data = load_data()
     user_id = _require_signed_in(request)
@@ -851,7 +880,8 @@ async def content_cissp_diagnostic_score(request: Request):
     if not isinstance(answers, dict):
         raise HTTPException(status_code=422, detail="answers must be an object.")
     answers = {k: v for k, v in answers.items() if isinstance(k, str) and isinstance(v, int)}
-    return _json(score_diagnostic(data, answers, is_subscribed(user_id)), cache="no-store")
+    return _json(score_diagnostic(data, answers, is_subscribed(user_id), lang=lang),
+                 cache="no-store")
 
 
 @router.get("/exam/{cert_id}")

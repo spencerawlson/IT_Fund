@@ -744,6 +744,66 @@ def test_cissp_diagnostic_free_account_breakdown_free_review_gated():
     assert r.json()["pct"] == 100 and r.json()["missed"] == [] and r.json()["studyPlan"] == []
 
 
+def test_cissp_diagnostic_fr_es_overlay_served_and_scored():
+    phase2 = content_mod.load_data()["cisspPhase2"]
+    truth = {q["id"]: q["correctIndex"] for q in phase2["diagnosticQuestions"]}
+    cookies, _ = _signed_in()
+    for lang in ("fr", "es"):
+        overlay = phase2["diagnosticI18n"][lang]
+        assert len(overlay) == 40
+        r = client.get(f"/api/content/cissp-diagnostic?lang={lang}", cookies=cookies)
+        assert r.status_code == 200
+        data = r.json()
+        assert data["lang"] == lang and len(data["questions"]) == 40
+        for q in data["questions"]:
+            # Translated stem/options from the overlay, same UUID/order,
+            # answers still withheld from a free account.
+            assert q["language"] == lang and q["translationsPending"] == []
+            assert q["card"]["q"] == overlay[q["id"]]["stem"]
+            assert q["options"] == [o["text"] for o in overlay[q["id"]]["options"]]
+            assert "correct" not in q and "takeaway" not in q
+            assert "optionRationales" not in q
+            assert "a" not in q["card"] and "x" not in q["card"]
+        # Scoring is language-neutral: same answers, same score as English.
+        answers = {qid: 0 for qid in truth}
+        r = client.post(f"/api/content/cissp-diagnostic/score?lang={lang}",
+                        json={"answers": answers}, cookies=cookies)
+        assert r.status_code == 200
+        result = r.json()
+        assert result["lang"] == lang and result["missed"] == []
+        en = client.post("/api/content/cissp-diagnostic/score",
+                         json={"answers": answers}, cookies=cookies).json()
+        assert result["correct"] == en["correct"]
+        assert result["rankedDomains"] == en["rankedDomains"]
+    # Unknown language serves English and says so.
+    r = client.get("/api/content/cissp-diagnostic?lang=de", cookies=cookies)
+    assert r.status_code == 200 and r.json()["lang"] == "en"
+    # Subscriber missed review is translated, correct index unchanged.
+    cookies, _ = _subscriber()
+    answers = {qid: (idx + 1) % 4 for qid, idx in truth.items()}
+    for lang in ("fr", "es"):
+        overlay = phase2["diagnosticI18n"][lang]
+        r = client.post(f"/api/content/cissp-diagnostic/score?lang={lang}",
+                        json={"answers": answers}, cookies=cookies)
+        assert r.status_code == 200
+        result = r.json()
+        assert result["lang"] == lang and result["correct"] == 0
+        assert len(result["missed"]) == 40
+        for q in result["missed"]:
+            assert q["language"] == lang
+            assert q["correct"] == truth[q["id"]]
+            assert q["card"]["q"] == overlay[q["id"]]["stem"]
+            assert q["options"] == [o["text"] for o in overlay[q["id"]]["options"]]
+            assert q["card"]["a"] == q["options"][q["correct"]]
+            assert q["takeaway"] == overlay[q["id"]]["takeaway"]
+            assert q["optionRationales"] == [o["rationale"]
+                                             for o in overlay[q["id"]]["options"]]
+            lengths = [len(o) for o in q["options"]]
+            assert lengths[q["correct"]] < max(
+                n for i, n in enumerate(lengths) if i != q["correct"])
+            assert min(lengths) >= 0.8 * max(lengths)
+
+
 def test_cissp_exam_includes_judgment_questions_and_core_floor():
     import random as _random
 
