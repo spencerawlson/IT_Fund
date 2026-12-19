@@ -93,7 +93,7 @@ def _http(err: LabError) -> HTTPException:
 
 # ---- objective evaluation ----
 
-def _lab_objective_results(definition, lab_session) -> list[dict[str, Any]]:
+def _lab_objective_results(definition, lab_session, lang: str = "en") -> list[dict[str, Any]]:
     """Per-objective results for the wrapped lab, from the session's latest
     validation (no re-validation here — the caller decides when to refresh)."""
     results: list[dict[str, Any]] = []
@@ -101,24 +101,24 @@ def _lab_objective_results(definition, lab_session) -> list[dict[str, Any]]:
         return results  # decision-board mission: no lab objectives
     if lab_session is None:
         for obj in definition.lab_objectives():
-            results.append({"id": obj.id, "label": obj.label, "passed": False,
+            results.append({"id": obj.id, "label": definition.localized_objective_label(obj.id, lang, obj.label), "passed": False,
                             "message": "The lab session is no longer available."})
         return results
     by_id = {r.get("objective_id"): r for r in (lab_session.validation_results or [])}
     for obj in definition.lab_objectives():
         stored = by_id.get(obj.id)
         if stored is not None:
-            results.append({"id": obj.id, "label": obj.label,
+            results.append({"id": obj.id, "label": definition.localized_objective_label(obj.id, lang, obj.label),
                             "passed": bool(stored.get("passed")),
                             "message": stored.get("message", "")})
         else:
-            results.append({"id": obj.id, "label": obj.label,
+            results.append({"id": obj.id, "label": definition.localized_objective_label(obj.id, lang, obj.label),
                             "passed": bool((lab_session.progress or {}).get(obj.id, False)),
                             "message": ""})
     return results
 
 
-def _mission_objective_results(definition, findings: dict[str, Any]) -> list[dict[str, Any]]:
+def _mission_objective_results(definition, findings: dict[str, Any], lang: str = "en") -> list[dict[str, Any]]:
     """Per-objective results for the mission-only objectives, by running their
     validators against the attempt's mission findings."""
     results: list[dict[str, Any]] = []
@@ -128,13 +128,13 @@ def _mission_objective_results(definition, findings: dict[str, Any]) -> list[dic
             passed, message, _evidence = fn(obj.args, findings)
         except Exception:  # noqa: BLE001 — a validator bug must fail the objective, not the request
             passed, message = False, "Could not evaluate this objective."
-        results.append({"id": obj.id, "label": obj.label, "passed": bool(passed), "message": message})
+        results.append({"id": obj.id, "label": definition.localized_objective_label(obj.id, lang, obj.label), "passed": bool(passed), "message": message})
     return results
 
 
-def _objective_results(definition, lab_session, findings: dict[str, Any]) -> list[dict[str, Any]]:
+def _objective_results(definition, lab_session, findings: dict[str, Any], lang: str = "en") -> list[dict[str, Any]]:
     """Lab objectives first, then the mission-only objectives, in order."""
-    return _lab_objective_results(definition, lab_session) + _mission_objective_results(definition, findings)
+    return _lab_objective_results(definition, lab_session, lang) + _mission_objective_results(definition, findings, lang)
 
 
 def _get_lab_session(attempt: MissionAttempt, user_id: str):
@@ -165,13 +165,13 @@ def _attempt_dict(attempt: MissionAttempt, passed_ids: list[str]) -> dict[str, A
     }
 
 
-def _attempt_view(attempt: MissionAttempt, user_id: str) -> dict[str, Any]:
+def _attempt_view(attempt: MissionAttempt, user_id: str, lang: str = "en") -> dict[str, Any]:
     """{attempt, session, objectives} — the shared read shape for GET attempt
     and POST action. objectives_passed on the attempt reflects this evaluation."""
     definition = get_mission(attempt.mission_id)
     lab_session = _get_lab_session(attempt, user_id)
     findings = copy_findings(attempt.findings)
-    objectives = _objective_results(definition, lab_session, findings)
+    objectives = _objective_results(definition, lab_session, findings, lang)
     passed_ids = [o["id"] for o in objectives if o["passed"]]
     return {
         "attempt": _attempt_dict(attempt, passed_ids),
@@ -218,9 +218,9 @@ def _first_time_xp(s, attempt: MissionAttempt) -> int:
 # ---- catalogue ----
 
 @router.get("/definitions")
-def get_definitions(user_id: str = Depends(require_user_id)) -> dict[str, Any]:
+def get_definitions(lang: str = "en", user_id: str = Depends(require_user_id)) -> dict[str, Any]:
     _check_mission_entitlement(user_id)
-    return {"missions": [m.public_list_dict() for m in list_missions()]}
+    return {"missions": [m.public_list_dict(lang) for m in list_missions()]}
 
 
 @router.get("/history")
@@ -250,26 +250,26 @@ def mission_history(user_id: str = Depends(require_user_id)) -> dict[str, Any]:
 
 
 @router.get("/attempts/{attempt_id}")
-def get_attempt(attempt_id: str, user_id: str = Depends(require_user_id)) -> dict[str, Any]:
+def get_attempt(attempt_id: str, lang: str = "en", user_id: str = Depends(require_user_id)) -> dict[str, Any]:
     _check_mission_entitlement(user_id)
     with db.SessionLocal() as s:
         attempt = _load_attempt(s, attempt_id, user_id)
-        return _attempt_view(attempt, user_id)
+        return _attempt_view(attempt, user_id, lang)
 
 
 @router.get("/{mission_id}")
-def get_mission_definition(mission_id: str, user_id: str = Depends(require_user_id)) -> dict[str, Any]:
+def get_mission_definition(mission_id: str, lang: str = "en", user_id: str = Depends(require_user_id)) -> dict[str, Any]:
     _check_mission_entitlement(user_id)
     definition = get_mission(mission_id)
     if definition is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mission not found.")
-    return definition.public_dict()
+    return definition.public_dict(lang)
 
 
 # ---- lifecycle ----
 
 @router.post("/{mission_id}/start")
-async def start_mission(mission_id: str, user_id: str = Depends(require_user_id)) -> dict[str, Any]:
+async def start_mission(mission_id: str, lang: str = "en", user_id: str = Depends(require_user_id)) -> dict[str, Any]:
     definition = get_mission(mission_id)
     if definition is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mission not found.")
@@ -300,10 +300,10 @@ async def start_mission(mission_id: str, user_id: str = Depends(require_user_id)
         if resumable:
             with db.SessionLocal() as s:
                 attempt = _load_attempt(s, latest.id, user_id)
-                view = _attempt_view(attempt, user_id)
+                view = _attempt_view(attempt, user_id, lang)
             return {"attempt": view["attempt"],
                     "session": lab_session.public_dict() if lab_session is not None else None,
-                    "objectives": view["objectives"], "mission": definition.public_dict(),
+                    "objectives": view["objectives"], "mission": definition.public_dict(lang),
                     "resumed": True}
         with db.SessionLocal() as s:
             for prior in priors:
@@ -338,15 +338,16 @@ async def start_mission(mission_id: str, user_id: str = Depends(require_user_id)
         attempt_id = attempt.id
     with db.SessionLocal() as s:
         attempt = _load_attempt(s, attempt_id, user_id)
-        view = _attempt_view(attempt, user_id)
+        view = _attempt_view(attempt, user_id, lang)
     return {"attempt": view["attempt"],
             "session": lab_session.public_dict() if lab_session is not None else None,
-            "objectives": view["objectives"], "mission": definition.public_dict()}
+            "objectives": view["objectives"], "mission": definition.public_dict(lang)}
 
 
 @router.post("/attempts/{attempt_id}/action")
 async def mission_action(
     attempt_id: str,
+    lang: str = "en",
     body: dict = Body(default_factory=dict),
     user_id: str = Depends(require_user_id),
 ) -> dict[str, Any]:
@@ -511,24 +512,24 @@ async def mission_action(
         objectives = _objective_results(definition, _get_lab_session(attempt, user_id), findings)
         attempt.objectives_passed = [o["id"] for o in objectives if o["passed"]]
         s.commit()
-        return _attempt_view(attempt, user_id)
+        return _attempt_view(attempt, user_id, lang)
 
 
 @router.post("/attempts/{attempt_id}/complete")
-async def complete_mission(attempt_id: str, user_id: str = Depends(require_user_id)) -> dict[str, Any]:
+async def complete_mission(attempt_id: str, lang: str = "en", user_id: str = Depends(require_user_id)) -> dict[str, Any]:
     _check_mission_entitlement(user_id)
     with db.SessionLocal() as s:
         attempt = _load_attempt(s, attempt_id, user_id)
         definition = get_mission(attempt.mission_id)
         if attempt.status == "completed":
             # Idempotent re-complete: the stored result, same XP, no re-award.
-            view = _attempt_view(attempt, user_id)
+            view = _attempt_view(attempt, user_id, lang)
             return {
                 "attempt": view["attempt"],
                 "score": attempt.score,
                 "xp_awarded": attempt.xp_awarded,
                 "objectives": view["objectives"],
-                "debrief": definition.debrief_win,
+                "debrief": definition.localized_debrief_win(lang),
             }
         if attempt.status != "in_progress":
             raise HTTPException(
@@ -550,7 +551,7 @@ async def complete_mission(attempt_id: str, user_id: str = Depends(require_user_
         # use the same rules as lab missions (definition scoring totals
         # 100; 80 XP first completion only, replay 0 — _first_time_xp).
         findings = copy_findings(attempt.findings)
-        objectives = _objective_results(definition, lab_session, findings)
+        objectives = _objective_results(definition, lab_session, findings, lang)
         missing = [o["id"] for o in objectives if not o["passed"]]
         if missing:
             return JSONResponse(status_code=status.HTTP_400_BAD_REQUEST,
@@ -564,11 +565,11 @@ async def complete_mission(attempt_id: str, user_id: str = Depends(require_user_
         attempt.xp_awarded = xp
         attempt.objectives_passed = [o["id"] for o in objectives]
         s.commit()
-        view = _attempt_view(attempt, user_id)
+        view = _attempt_view(attempt, user_id, lang)
         return {
             "attempt": view["attempt"],
             "score": score,
             "xp_awarded": xp,
             "objectives": objectives,
-            "debrief": definition.debrief_win,
+            "debrief": definition.localized_debrief_win(lang),
         }

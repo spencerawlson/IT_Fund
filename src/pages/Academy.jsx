@@ -136,7 +136,7 @@ const HOME_MISSIONS = [
     textKey: 'academy.mission.packetFlood',
     metaKey: 'academy.meta.intermediate',
   },
-  // CISSP Phase 2 decision-board missions (no lab; English-first).
+  // CISSP Phase 2 decision-board missions (no lab).
   {
     to: '/missions/op-access-after-transfer',
     icon: KeyRound,
