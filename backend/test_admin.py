@@ -176,6 +176,10 @@ def test_subscriptions_totals_and_mrr_unknown_without_stripe():
 
 
 def test_cost_usd_math_against_price_table():
+    # gpt-6-luna (the default): $0.10/1M in, $0.50/1M out.
+    assert ai_tutor.cost_usd("gpt-6-luna", 1_000_000, 1_000_000) == 0.60
+    assert ai_tutor.cost_usd("gpt-6-luna", 1000, 500) == 0.00035
+    # Retiring GPT-4 rows stay priced for OPENAI_MODEL overrides.
     # gpt-4o-mini: $0.15/1M in, $0.60/1M out.
     assert ai_tutor.cost_usd("gpt-4o-mini", 1_000_000, 1_000_000) == 0.75
     assert ai_tutor.cost_usd("gpt-4o-mini", 1000, 500) == 0.00045
@@ -237,10 +241,10 @@ def test_tutor_call_logs_tokens_and_cost(monkeypatch):
         rows = s.query(AiTutorCall).filter(AiTutorCall.user_id == uid).all()
     assert len(rows) == 1
     row = rows[0]
-    assert row.mode == "explain" and row.model == "gpt-4o-mini"
+    assert row.mode == "explain" and row.model == "gpt-6-luna"
     assert row.prompt_tokens == 120 and row.completion_tokens == 8
-    # 120 * 0.15/1M + 8 * 0.60/1M = 0.000018 + 0.0000048 = 0.000023 (rounded 6dp)
-    assert row.cost_usd == pytest.approx(0.000023)
+    # 120 * 0.10/1M + 8 * 0.50/1M = 0.000012 + 0.000004 = 0.000016 (rounded 6dp)
+    assert row.cost_usd == pytest.approx(0.000016)
     assert row.cached is False and row.error is False
 
 
@@ -290,7 +294,7 @@ def test_ai_calls_endpoint_aggregates(monkeypatch):
     assert body["totals"]["calls"] == 1
     assert body["totals"]["prompt_tokens"] == 120
     assert body["totals"]["completion_tokens"] == 8
-    assert body["totals"]["cost_usd"] == pytest.approx(0.000023)
+    assert body["totals"]["cost_usd"] == pytest.approx(0.000016)
     assert len(body["per_day"]) == 1
     assert body["per_user"][0]["user_id"] == uid
     assert len(body["recent"]) == 1

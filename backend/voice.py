@@ -125,6 +125,14 @@ LANGS = ("en", "fr", "es")
 # (2026-12-17: tutor showed "Voice unavailable"): OpenAI TTS, key already
 # on the backend for the tutor. Native-accent instructions per language;
 # commands stay English (Spencer: only commands are not translated).
+# WARNING (2026-12-19): gpt-4o-mini-tts shuts down 2027-01-06, and the
+# replacement OpenAI names, gpt-realtime-2.1-mini, is NOT supported on
+# /v1/audio/speech — it only runs over the Realtime API, so swapping
+# this string would break the fallback today instead of saving it.
+# Migrating means a Realtime session client (and new voices: onyx is
+# not a Realtime voice). Until that lands, this fallback dies on
+# 2027-01-06 and ElevenLabs carries voice alone; the failure path
+# already degrades to text-only, never a 500.
 OPENAI_TTS_MODEL = os.getenv("OPENAI_TTS_MODEL", "gpt-4o-mini-tts")
 OPENAI_TTS_VOICE = {"cypher": os.getenv("CYPHER_OPENAI_VOICE", "alloy"), "sentinel": "onyx", "patch": "echo"}
 LANG_INSTRUCTIONS = {

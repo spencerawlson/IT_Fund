@@ -43,7 +43,13 @@ def _load_dotenv(path: Path = Path(__file__).with_name(".env")) -> None:
 _load_dotenv()
 router = APIRouter()
 
-MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+# gpt-4o-mini (the old default) shuts down 2027-01-14 with the rest of
+# the GPT-4 series; OpenAI names gpt-6-luna as the replacement for
+# gpt-4o / gpt-4o-mini / gpt-4.1 / gpt-4.1-mini alike. Luna is also
+# cheaper than gpt-4o-mini ($0.10/$0.50 vs $0.15/$0.60 per 1M tokens).
+# OPENAI_MODEL still overrides the default exactly as before — but an
+# override pinned to a retiring model dies with it on 2027-01-14.
+MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 RATE_LIMIT = int(os.getenv("AI_RATE_LIMIT", "30"))  # requests per window per IP
 RATE_WINDOW = int(os.getenv("AI_RATE_WINDOW", "3600"))  # seconds
 CACHE_SIZE = 500
@@ -94,10 +100,13 @@ PROMPT_VERSION = 3
 #: body is ~7,400 chars; 12,000 leaves headroom and bounds the prompt cost.
 LESSON_TEXT_MAX_CHARS = 12000
 
-#: OpenAI list prices, USD per 1M tokens, as published 2026-11-08.
-#: Update when OpenAI changes list prices. A model missing here costs
-#: None ("unknown") — never a made-up figure.
+#: OpenAI list prices, USD per 1M tokens (gpt-6-luna checked
+#: 2026-12-19; the GPT-4 rows are the 2026-11-08 figures, kept so an
+#: OPENAI_MODEL override still prices correctly until those models
+#: shut down on 2027-01-14). Update when OpenAI changes list prices.
+#: A model missing here costs None ("unknown") — never a made-up figure.
 MODEL_PRICES = {
+    "gpt-6-luna": {"input": 0.10, "output": 0.50},
     "gpt-4o-mini": {"input": 0.15, "output": 0.60},
     "gpt-4o": {"input": 2.50, "output": 10.00},
 }
@@ -486,12 +495,23 @@ def stream_answer(client, req: TutorReq, key: Optional[str], user_id: str) -> It
     usage = None
     finish_reason = None
     try:
+        kwargs = {}
+        if MODEL == "gpt-6-luna":
+            # Luna reasons by default (effort "medium") and reasoning
+            # tokens count against max_completion_tokens. MAX_TOKENS was
+            # tuned for the non-reasoning gpt-4o-mini — a 150-token hint
+            # budget could be spent thinking and return nothing. "none"
+            # keeps the old behaviour, latency and budgets intact.
+            # Only sent for Luna: an OPENAI_MODEL override pointing at a
+            # model without reasoning_effort must not start 400ing.
+            kwargs["reasoning_effort"] = "none"
         stream = client.chat.completions.create(
             model=MODEL,
             messages=build_messages(req),
             max_completion_tokens=MAX_TOKENS[req.mode],
             stream=True,
             stream_options={"include_usage": True},
+            **kwargs,
         )
         for chunk in stream:
             # The final usage chunk carries no choices; capture it before skipping.
