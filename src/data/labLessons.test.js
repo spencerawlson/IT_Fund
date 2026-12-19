@@ -40,7 +40,7 @@ describe('labLessons', () => {
     }
   });
 
-  it('covers 105 of 222 lessons — sibling lessons share the lab that teaches their skill', () => {
+  it('covers 105 of 223 lessons — sibling lessons share the lab that teaches their skill', () => {
     // 66 mapped before the coverage pass (2026-11-18) + 39 strict-fit
     // additions: docker 4, k8s 5, terraform 4, cysa 7, secplus scenarios 9,
     // plus py-flow, lx-packages, net-ports, net-devices-media, net-ops,

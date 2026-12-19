@@ -471,6 +471,53 @@ export default {
     ],
   },
 
+  'cissp-d3b': {
+    overview: [
+      'Objectives covered (ISC2 outline, effective 15 April 2024): 3.1 secure design principles and models; 3.2 cryptography and key management; 3.3 physical and site security design; 3.4 secure architecture for systems and cloud. This deep dive assumes Domain 3 core and goes where one lesson cannot: key custody, model limits, evaluation assurance, systems that cannot be patched, and buildings as a control.',
+      'How to use this lesson: read for decisions, not definitions. Every section ends in a choice a security manager must defend — where keys live, which model property is missing, what an evaluation rating does not prove, and how to protect a system you cannot change.',
+    ],
+    learn: [
+      { heading: 'Objectives 3.2 — Key custody is the control', body: [
+        'Encryption with the key beside the data is decoration. The architecture question is custody: who can use the key, under what quorum, with what audit, and what happens when that person leaves. Hardware security modules and managed key services exist so key material never appears in application memory or a database row; dual control and split knowledge exist so no single person — coerced, careless or malicious — can reconstruct a root key alone.',
+        'Plan the whole lifecycle before the first key is generated: generation with a vetted random source, distribution, storage separated from data, rotation on schedule and immediately on suspected exposure, backup under the same quorum, and destruction that is witnessed and recorded. Crypto-agility belongs in the same plan: algorithms age, and data that must stay secret for decades faces harvest-now-decrypt-later collection today, which is why post-quantum migration starts with inventorying where public-key crypto protects long-lived data.',
+      ]},
+      { heading: 'Objectives 3.1 — Models solve one property at a time', body: [
+        'Bell-LaPadula protects confidentiality and says nothing about integrity; Biba protects integrity and says nothing about confidentiality; Clark-Wilson adds well-formed transactions and separation of duties for commercial integrity; Brewer-Nash makes access depend on history to prevent conflicts of interest. Exam traps pair a correct model with the wrong property — name the property first, then the model.',
+        'Underneath every model sits the reference monitor: tamper-proof, always invoked, small enough to verify. Complete mediation means no performance bypass, no admin back door, no cached decision that outlives its context. Zero trust is the same idea at network scale: authenticate and authorise per request with device and context, never by location or by a login from this morning.',
+      ]},
+      { heading: 'Objectives 3.4 — Evaluation, embedded and cloud architecture', body: [
+        'Common Criteria Evaluation Assurance Levels measure how rigorously a product was evaluated, not how strong its functions are. A higher EAL is more assurance about the claims made; it does not turn a weak design into a strong one, and it does not substitute for your own architecture review.',
+        'Embedded and industrial systems break the patch-everything assumption: hard-coded credentials, unauthenticated protocols and ten-year service lives are normal. The managerial answer is compensating architecture — segmented cells, one-way data flows, jump hosts, allow-listing and monitoring — plus procurement requirements so the replacement generation arrives manageable. In cloud, the same custody question returns: provider-managed keys, bring-your-own-key and hold-your-own-key differ in who can actually use the key, and only the last keeps the provider unable to decrypt.',
+      ]},
+      { heading: 'Objectives 3.3 — The building is a layered control', body: [
+        'Physical design is defence in depth with walls: public space at the perimeter, sensitive functions at the core, each layer requiring a stronger credential and leaving a record. Site selection is part of it — a backup facility sharing the primary site flood plain, power feed or fire zone is not an alternate site, however good its racks are.',
+        'Life safety outranks equipment in every suppression decision, and design still matters: pre-action systems and clean agents protect people without making an accidental discharge the disaster. Crime Prevention Through Environmental Design — lighting, sightlines, landscaping, territorial definition — deters before a lock is tested.',
+      ]},
+      { heading: 'Exam essentials — high-yield recap', body: [
+        'Keys: custody separated from data, HSM/KMS, dual control, rotate on suspicion, plan post-quantum migration by secrecy lifetime. Models: BLP confidentiality, Biba integrity, Clark-Wilson transactions and separation of duties, Brewer-Nash conflicts. Reference monitor: tamper-proof, always invoked, verifiable; complete mediation, no bypass. Evaluation: EAL is assurance rigour, not strength. Unpatchable systems: segment, one-way flows, monitor, fix procurement. Physical: layers outside-in, alternate site outside the disaster footprint, life safety first.',
+        'Written-lab scenario: a hospital runs imaging devices with hard-coded passwords on the same network as billing, keys for the archive sit in the archive database, and the backup room is across the corridor. Decide, in order, what you isolate today, what custody you move this quarter, and what you write into the next procurement — then defend each choice by objective number.',
+      ]},
+    ],
+    examples: [{ title: 'Custody decision', code: 'Option              Who can decrypt alone?   Provider access?\n------------------  -----------------------  ----------------\nKey in database     Anyone with DB + app     Yes\nProvider KMS        Provider systems         Yes, by design\nBYOK in cloud HSM   Cloud service on request Limited\nHYOK external HSM   Customer quorum only     No', explanation: 'Choose by who must be unable to decrypt, not by convenience.' }],
+    cheatSheet: [
+      ['Objectives', '3.1 models/design, 3.2 crypto/keys, 3.3 physical, 3.4 systems/cloud'],
+      ['Key custody', 'HSM/KMS, separated from data, dual control'],
+      ['Suspected key exposure', 'Rotate/revoke now, do not wait for schedule'],
+      ['Harvest-now-decrypt-later', 'Inventory long-lived data, plan post-quantum migration'],
+      ['BLP / Biba', 'Confidentiality / integrity — one property each'],
+      ['Reference monitor', 'Tamper-proof, always invoked, verifiable'],
+      ['EAL', 'Evaluation assurance rigour, not strength'],
+      ['ICS/embedded', 'Segment, one-way flow, monitor, fix procurement'],
+      ['HYOK', 'Customer quorum only; provider cannot decrypt'],
+      ['Alternate site', 'Outside the primary disaster footprint'],
+    ],
+    further_reading: [
+      { title: 'NIST SP 800-57, Key Management', url: 'https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final' },
+      { title: 'FIPS 140-3, Cryptographic Module Validation', url: 'https://csrc.nist.gov/pubs/fips/140-3/final' },
+      { title: 'NIST SP 800-82, OT Security', url: 'https://csrc.nist.gov/pubs/sp/800/82/r3/final' },
+    ],
+  },
+
   'cissp-d4': {
     overview: [
       'Domain 4 (13%) is secure network architecture: protecting data as it moves, isolating what should not talk, and giving users access to exactly what they need without trusting the network itself.',

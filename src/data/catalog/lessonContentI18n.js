@@ -49,4 +49,4 @@ export const LESSON_CONTENT_I18N = {
 // lessons not yet translated, in lesson order, with exact English-source
 // counts (verified by lessonI18n.test.js). Counts are per lesson, per
 // language: fr and es each need this much work.
-export const LESSON_I18N_QUEUE = [];
+export const LESSON_I18N_QUEUE = [{ lessonId: "cissp-d3b", langs: ["fr", "es"], overview: 2, learnSections: 5, learnParagraphs: 10, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 10, furtherReading: 3, sourceChars: 6805, sourceWords: 867 }];

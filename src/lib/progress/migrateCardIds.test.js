@@ -351,7 +351,7 @@ describe('translateState — returning learner, six-month-old blob (PR 3, §15)'
 describe('buildCardIdMap — from the real public bundle', () => {
   it('covers exactly the frozen map: 3,229 cards + 76 puzzles', () => {
     const map = buildCardIdMap();
-    expect(map.size).toBe(3229 + 76);
+    expect(map.size).toBe(3249 + 76);
     expect(map.get('py-basics-0')).toEqual({ id: UUID_0, deckId: 'py-basics' });
     expect(map.get('py-basics-p0')).toEqual({ id: UUID_P0, deckId: 'py-basics' });
     // No entry maps to a positional id: every value is a UUID v4. (A bare

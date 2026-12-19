@@ -3,7 +3,7 @@
 // generated sitemap lists exactly what is prerendered — 25 static + 12
 // localized (/fr + /es twins of /, /pricing, /academy/courses,
 // /academy/paths and the two study guides) + 21 courses + 63 modules +
-// 13 paths + all 222 lessons
+// 13 paths + all 223 lessons
 // (free and premium — every lesson now has a public excerpt, so every
 // lesson page is a real article) — and nothing that isn't (no track
 // redirects, no player routes).
@@ -27,16 +27,16 @@ describe('generate-sitemap (SEO Phase 2)', () => {
   const urls = collectSitemapUrls();
   const locs = urls.map((u) => u.loc);
 
-  it('lists 356 URLs: 37 static (incl. 12 localized) + 21 courses + 63 modules + 13 paths + 222 lessons', () => {
-    expect(urls).toHaveLength(356);
+  it('lists 357 URLs: 37 static (incl. 12 localized) + 21 courses + 63 modules + 13 paths + 223 lessons', () => {
+    expect(urls).toHaveLength(357);
     expect(locs.filter((l) => !isDynamic(l))).toHaveLength(37);
     expect(locs.filter(isCourse)).toHaveLength(21);
     expect(locs.filter(isModule)).toHaveLength(63);
     expect(locs.filter(isPath)).toHaveLength(13);
-    expect(locs.filter(isLesson)).toHaveLength(222);
+    expect(locs.filter(isLesson)).toHaveLength(223);
   });
 
-  it('lists all 222 lessons — one per public excerpt, free and premium', () => {
+  it('lists all 223 lessons — one per public excerpt, free and premium', () => {
     const lessonIds = locs.filter(isLesson).map((l) => l.split('/').pop()).sort();
     expect(lessonIds).toEqual(Object.keys(lessonExcerpts).sort());
   });
@@ -100,7 +100,7 @@ describe('generate-sitemap (SEO Phase 2)', () => {
     const xml = readFileSync(join(ROOT, 'public', 'sitemap.xml'), 'utf8');
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
     expect((xml.match(/hreflang="fr-FR"/g) || [])).toHaveLength(18);
-    expect((xml.match(/<loc>/g) || [])).toHaveLength(356);
+    expect((xml.match(/<loc>/g) || [])).toHaveLength(357);
   });
 
   it('is deterministic: two collections are identical', () => {
