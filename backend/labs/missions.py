@@ -22,6 +22,8 @@ import copy
 from dataclasses import dataclass, field
 from typing import Any
 
+from labs.i18n_data import LAB_I18N
+from labs.missions_i18n import mission_overlay, translations_pending as _pending
 from labs.registry import get_lab
 from labs.validators import VALIDATORS
 
@@ -89,15 +91,16 @@ class MissionDefinition:
         """Lab objectives first, then the mission-only ones, in order."""
         return self.lab_objectives() + list(self.objectives)
 
-    def public_list_dict(self) -> dict[str, Any]:
+    def public_list_dict(self, lang: str = "en") -> dict[str, Any]:
+        overlay, served = mission_overlay(self, lang)
         return {
             "id": self.id,
             "lab_id": self.lab_id,
-            "callsign": self.callsign,
-            "title": self.title,
+            "callsign": overlay["callsign"] if overlay else self.callsign,
+            "title": overlay["title"] if overlay else self.title,
             "shape": self.shape,
-            "language": self.language,
-            "translations_pending": list(self.translations_pending),
+            "language": served,
+            "translations_pending": _pending(self),
             "lesson_id": self.lesson_id,
             "cissp_domain": self.cissp_domain,
             "difficulty": self.difficulty,
@@ -105,24 +108,55 @@ class MissionDefinition:
             "xp": self.xp,
         }
 
-    def public_dict(self) -> dict[str, Any]:
+    def public_dict(self, lang: str = "en") -> dict[str, Any]:
         """Full public view: briefing, objectives (id/label/hints only) and
         scoring — no validator names or args, which are server-side. The
         decision board (evidence + decision options) is public to entitled
         learners; which option is correct never leaves the server."""
-        view = self.public_list_dict()
+        overlay, _served = mission_overlay(self, lang)
+        view = self.public_list_dict(lang)
+        objectives = []
+        lab_overlay = {}
+        if overlay and self.lab_id:
+            lab_overlay = ((LAB_I18N.get(lang) or {}).get(self.lab_id) or {}).get("objectives") or {}
+        for o in self.all_objectives():
+            entry = (overlay or {}).get("objectives", {}).get(o.id) or lab_overlay.get(o.id)
+            objectives.append({
+                "id": o.id,
+                "label": entry["label"] if entry else o.label,
+                "hints": list(entry["hints"]) if entry else list(o.hints),
+            })
+        board = copy.deepcopy(self.board) if self.board else None
+        if board and overlay:
+            for card in board["evidence"]:
+                entry = overlay["board"]["evidence"][card["id"]]
+                card["title"], card["body"] = entry["title"], entry["body"]
+            for decision in board["decisions"]:
+                entry = overlay["board"]["decisions"][decision["id"]]
+                decision["prompt"] = entry["prompt"]
+                for option in decision["options"]:
+                    option["label"] = entry["options"][option["id"]]
         view.update({
-            "briefing": list(self.briefing),
-            "objectives": [
-                {"id": o.id, "label": o.label, "hints": list(o.hints)}
-                for o in self.all_objectives()
-            ],
+            "briefing": list(overlay["briefing"]) if overlay else list(self.briefing),
+            "objectives": objectives,
             "scoring": dict(self.scoring),
-            "debrief_win": self.debrief_win,
-            "debrief_fail": self.debrief_fail,
-            "board": copy.deepcopy(self.board) if self.board else None,
+            "debrief_win": overlay["debrief_win"] if overlay else self.debrief_win,
+            "debrief_fail": overlay["debrief_fail"] if overlay else self.debrief_fail,
+            "board": board,
         })
         return view
+
+    def localized_objective_label(self, objective_id: str, lang: str, fallback: str) -> str:
+        overlay, _ = mission_overlay(self, lang)
+        entry = (overlay or {}).get("objectives", {}).get(objective_id)
+        if not entry and overlay and self.lab_id:
+            entry = (((LAB_I18N.get(lang) or {}).get(self.lab_id) or {})
+                     .get("objectives") or {}).get(objective_id)
+        return entry["label"] if entry and entry.get("label") else fallback
+
+    def localized_debrief_win(self, lang: str) -> str:
+        overlay, _ = mission_overlay(self, lang)
+        return overlay["debrief_win"] if overlay else self.debrief_win
 
 
 def initial_findings() -> dict[str, Any]:
@@ -310,7 +344,6 @@ def _decision_mission(*, evidence, decisions, answers, **kwargs) -> MissionDefin
         lab_id=None,
         shape="decision-board",
         language="en",
-        translations_pending=["fr", "es"],
         scoring={"per_objective": 20, "completion_bonus": 20},
         xp=80,
         board={"evidence": evidence, "decisions": decisions},
@@ -347,7 +380,7 @@ def _decision_mission(*, evidence, decisions, answers, **kwargs) -> MissionDefin
 
 
 # CISSP Phase 2, Domain 5 (Identity and Access Management). Fictional
-# company and people; English-first, FR/ES follow-up pending.
+# company and people; FR/ES overlay in labs/missions_i18n.py.
 ACCESS_AFTER_TRANSFER = _decision_mission(
     id="op-access-after-transfer",
     lesson_id="cissp-d5",
@@ -431,7 +464,7 @@ ACCESS_AFTER_TRANSFER = _decision_mission(
 )
 
 # CISSP Phase 2, Domain 6 (Security Assessment and Testing). Fictional
-# company; English-first, FR/ES follow-up pending.
+# company; FR/ES overlay in labs/missions_i18n.py.
 RESTORE_BEFORE_SIGNOFF = _decision_mission(
     id="op-restore-before-signoff",
     lesson_id="cissp-d6",

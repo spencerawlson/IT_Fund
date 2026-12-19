@@ -474,6 +474,8 @@ def _judgment_question_view(q: dict) -> dict:
         "correct": q["correctIndex"],
         "relevanceTier": "core",
         "judgment": True,
+        "diagnostic": bool(q.get("diagnostic")),
+        "lessonId": q.get("lessonId"),
         "objectiveId": q["objectiveId"],
         "outlineVersion": q["outlineVersion"],
         "difficulty": q["difficulty"],
@@ -685,9 +687,37 @@ def content_cissp_phase2(request: Request):
             "relevance": phase2.get("relevance"),
             "scenarioBacklog": phase2.get("scenarioBacklog") or [],
             "judgmentQuestionCount": len(phase2.get("judgmentQuestions") or []),
+            "diagnosticQuestionCount": len(phase2.get("diagnosticQuestions") or []),
         },
         cache="private, max-age=60",
     )
+
+
+def build_diagnostic(data: dict, rng: random.Random | None = None) -> dict:
+    """The 40-question CISSP diagnostic pre-test: 5 questions per domain
+    (equal counts, not exam-weighted, so every domain gets a readable
+    signal), each mapped to a current-outline objective and routed to the
+    lesson that teaches it. Authored option order is preserved; question
+    order is shuffled within the whole set. English-first: FR/ES pending,
+    served honestly as lang "en" like the judgment questions."""
+    rng = rng or random.Random()
+    phase2 = data.get("cisspPhase2") or {}
+    questions = [_judgment_question_view(q) for q in phase2.get("diagnosticQuestions") or []]
+    rng.shuffle(questions)
+    quotas = {}
+    for q in questions:
+        quotas[q["domain"]] = quotas.get(q["domain"], 0) + 1
+    return {"questions": questions, "quotas": quotas, "lang": "en",
+            "objectiveMap": (phase2.get("objectiveMap") or {}).get("current")}
+
+
+@router.get("/cissp-diagnostic")
+def content_cissp_diagnostic(request: Request):
+    """Diagnostic pre-test for subscribers (premium, like every sim)."""
+    data = load_data()
+    user_id = _require_entitled(request, False)
+    _check_rate(_rate_key(request, user_id))
+    return _json({"cert": "cissp-diagnostic", **build_diagnostic(data)}, cache="no-store")
 
 
 @router.get("/exam/{cert_id}")

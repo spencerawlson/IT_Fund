@@ -171,9 +171,9 @@ describe('MissionWorkspace', () => {
 
   it('uses the missions API for start/action/complete and the lab API for the terminal', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
-    expect(src).toContain('missionsApi.start(missionId)');
+    expect(src).toContain('missionsApi.start(missionId, lang)');
     expect(src).toContain("missionsApi.action(attempt.id");
-    expect(src).toContain('missionsApi.complete(attempt.id)');
+    expect(src).toContain('missionsApi.complete(attempt.id, lang)');
     expect(src).toContain('labsApi.exec(session.id');
     expect(src).toContain('recordVerifiedLabCompletion(labId,');
   });
@@ -283,7 +283,7 @@ describe('MissionWorkspace', () => {
 
   it('refreshes the mission objectives on check, so the terminal list never goes stale', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
-    expect(src).toContain('missionsApi.getAttempt(attempt.id)');
+    expect(src).toContain('missionsApi.getAttempt(attempt.id, lang)');
     expect(src).toContain("t('mission.term.checkedMission'");
   });
 
@@ -487,7 +487,7 @@ describe('session recovery wiring', () => {
     // recovery a page reload performs.
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).toContain('isSessionGoneError');
-    expect(src).toContain('missionsApi.start(missionId)');
+    expect(src).toContain('missionsApi.start(missionId, lang)');
   });
 });
 

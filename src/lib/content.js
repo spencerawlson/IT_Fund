@@ -216,6 +216,12 @@ export async function getModuleNote(key, fallbackDetail) {
  * server-side, so an incomplete pool serves the full English exam and
  * the response `lang` says so. Not cached: every call is a fresh exam.
  */
+/** The 40-question CISSP diagnostic pre-test (5 per domain, objective-
+ * mapped, routed to lessons). English-first; response lang says so. */
+export function fetchDiagnostic() {
+  return fetchJson('/content/cissp-diagnostic');
+}
+
 export function fetchExam(certId, lang = 'en') {
   const query = lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : '';
   return fetchJson(`/content/exam/${certId}${query}`);

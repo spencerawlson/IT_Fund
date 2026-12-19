@@ -683,6 +683,267 @@ export const CISSP_JUDGMENT_QUESTIONS = [
 
 ];
 
+
+// CISSP diagnostic pre-test: 40 original questions, 5 per domain, each
+// mapped to a current-outline objective and routed to the lesson that
+// teaches it. Equal per-domain counts (not exam-weighted) so every domain
+// gets a readable signal; the report ranks weak objectives and routes the
+// learner to those lessons. English-first, FR/ES pending like judgment.
+const diagnostic = (q) => ({
+  relevanceTier: 'core',
+  outlineVersion: '2024-04-15',
+  objectiveVersions: { current: q.objectiveId, upcoming2027: q.objectiveId },
+  language: 'en',
+  translationsPending: ['fr', 'es'],
+  fictional: true,
+  reviewed: true,
+  diagnostic: true,
+  ...q,
+});
+
+export const CISSP_DIAGNOSTIC_QUESTIONS = [
+  diagnostic({ id: 'b2d4d0d6-cf03-46dc-bb42-097fc7493150', domain: 1, objectiveId: '1.1', lessonId: 'cissp-d1', difficulty: 'diagnostic', stem: 'A business unit wants to launch a customer app that conflicts with the approved security policy. Who should decide whether it proceeds?', options: [
+    { text: 'The accountable business owner, through a governed exception with risk accepted in writing', rationale: 'Correct: Policy exceptions are governed risk decisions by the accountable owner, not quiet workarounds.' },
+    { text: 'The security team, by quietly rewriting the policy to fit the launch, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'The developers, since they understand the application best of all, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Nobody: policy conflicts are resolved by launching and reviewing later, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 0, takeaway: 'Policy exceptions are governed risk decisions by the accountable owner, not quiet workarounds.' }),
+  diagnostic({ id: '1aa0a64f-e642-4f2d-9d20-64860628725a', domain: 1, objectiveId: '1.2', lessonId: 'cissp-d1b', difficulty: 'diagnostic', stem: 'A risk register rates a threat high impact but very unlikely, and a control would cost more than the expected loss. Best managerial response?', options: [
+    { text: 'Buy the control anyway, because high impact always justifies any cost, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Accept or monitor the risk formally, with review triggers if likelihood changes', rationale: 'Correct: Risk treatment is proportionate: cost, likelihood and impact together, formally recorded.' },
+    { text: 'Transfer the risk by buying insurance with no analysis of coverage, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Ignore it, because unlikely risks never need a recorded decision, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 1, takeaway: 'Risk treatment is proportionate: cost, likelihood and impact together, formally recorded.' }),
+  diagnostic({ id: '56ae2fcc-67b0-46cd-a4b4-11a223d0dff1', domain: 1, objectiveId: '1.3', lessonId: 'cissp-d1', difficulty: 'diagnostic', stem: 'Customer data collected for billing is requested by marketing for profiling, with no consent for that purpose. What governs first?', options: [
+    { text: 'Whether marketing can encrypt the export before it is transferred', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Whether the billing system can technically produce the requested file', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Purpose limitation and the legal basis for processing that data', rationale: 'Correct: Lawful purpose comes before technical ability to share.' },
+    { text: 'Whether competitors already profile their customers in this way', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 2, takeaway: 'Lawful purpose comes before technical ability to share.' }),
+  diagnostic({ id: 'a9e9d0ef-20ef-4bc2-8c1a-f09dac60c448', domain: 1, objectiveId: '1.4', lessonId: 'cissp-d1b', difficulty: 'diagnostic', stem: 'During a disaster, which document decides which business processes recover first and how quickly?', options: [
+    { text: 'The incident response playbook for malware on office workstations, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'The vendor support contract for the backup appliance in the rack, without changing ownership, scope or accountability', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'The acceptable use policy signed by employees when they joined, using the tools and budget already approved this year', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'The business impact analysis, with recovery priorities and time objectives', rationale: 'Correct: BIA sets recovery priority and objectives; technology plans follow it.' },
+  ], correctIndex: 3, takeaway: 'BIA sets recovery priority and objectives; technology plans follow it.' }),
+  diagnostic({ id: '495a575c-627e-4b72-8468-d81474ff6ba6', domain: 1, objectiveId: '1.5', lessonId: 'cissp-d1', difficulty: 'diagnostic', stem: 'A new finance hire will handle payments. Which personnel control matters most before access is granted?', options: [
+    { text: 'Background screening proportionate to the role, plus separation of duties', rationale: 'Correct: Screen for the trust the role carries, and design duties so one person cannot act alone.' },
+    { text: 'A signed acceptable use policy and a photograph for the staff badge, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'A longer password than other employees are required to choose, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'A probationary period with full access so work is not delayed, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 0, takeaway: 'Screen for the trust the role carries, and design duties so one person cannot act alone.' }),
+  diagnostic({ id: '3ed81bfc-6747-4ef3-b74d-0eeb25e74daa', domain: 2, objectiveId: '2.1', lessonId: 'cissp-d2b', difficulty: 'diagnostic', stem: 'Nobody can list where customer records are stored across SaaS tools. What is the first asset-security step?', options: [
+    { text: 'Encrypt every SaaS tenant before knowing what data each one holds, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Inventory and classify the data and its locations with accountable owners', rationale: 'Correct: You cannot protect or govern data you have not inventoried and classified.' },
+    { text: 'Ban all SaaS tools until the security team approves each of them, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Ask vendors to classify the data they host on your behalf, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 1, takeaway: 'You cannot protect or govern data you have not inventoried and classified.' }),
+  diagnostic({ id: '968b0d7f-e11c-4c23-af19-94b715aae921', domain: 2, objectiveId: '2.3', lessonId: 'cissp-d2b', difficulty: 'diagnostic', stem: 'A form collects date of birth, income and health notes to book a haircut. Which principle is violated?', options: [
+    { text: 'Data retention: records must be kept for at least seven full years, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Data portability: customers must export records in open formats, without changing ownership, scope or accountability', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Data minimisation: collect only what the purpose actually requires', rationale: 'Correct: Collect the minimum the purpose needs; excess data is excess risk.' },
+    { text: 'Data sovereignty: records must stay in the country of collection, using the tools and budget already approved this year', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 2, takeaway: 'Collect the minimum the purpose needs; excess data is excess risk.' }),
+  diagnostic({ id: '50388e88-6d2b-4f6d-a03a-05d0a43a967a', domain: 2, objectiveId: '2.4', lessonId: 'cissp-d2b', difficulty: 'diagnostic', stem: 'Legal issues a hold on messages that a retention job deletes tonight, including backups. What must happen?', options: [
+    { text: 'Delete backups on schedule, since holds cover live systems only, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Restore all backups to a new server before telling Legal anything, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Encrypt backups and destroy the keys on the original schedule, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Suspend deletion for every in-scope copy and document the preservation', rationale: 'Correct: A legal hold follows the data into backups and archives.' },
+  ], correctIndex: 3, takeaway: 'A legal hold follows the data into backups and archives.' }),
+  diagnostic({ id: '031f75d4-e6ed-4d9f-b510-8e1bed1aaa08', domain: 2, objectiveId: '2.5', lessonId: 'cissp-d2', difficulty: 'diagnostic', stem: 'Confidential files are shared externally with no labels, and DLP only acts on labelled files. Best first fix?', options: [
+    { text: 'Default labels in the workflow and guardrails at the external sharing point', rationale: 'Correct: Handling controls must work at the moment of sharing, not rely on memory.' },
+    { text: 'Discipline staff who shared files and remind everyone labelling matters, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Buy more DLP licences so more unlabelled files are scanned daily, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Relabel the archive once and report the programme complete, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 0, takeaway: 'Handling controls must work at the moment of sharing, not rely on memory.' }),
+  diagnostic({ id: '5344c916-4cc0-4f69-bb59-380559a18100', domain: 2, objectiveId: '2.6', lessonId: 'cissp-d2b', difficulty: 'diagnostic', stem: 'Leased SSDs that held patient records must be returned. A single overwrite is offered. Best action?', options: [
+    { text: 'Degauss each SSD and log serial numbers before returning the drives, without changing ownership, scope or accountability', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Cryptographically erase or sanitize verifiably, destroy what cannot be verified', rationale: 'Correct: Sanitisation is media-specific: purge verifiably or destroy, with serial-level proof.' },
+    { text: 'Accept the overwrite and sample-check a few drives for readable data, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Keep the drives forever in a locked safe instead of returning them, using the tools and budget already approved this year', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 1, takeaway: 'Sanitisation is media-specific: purge verifiably or destroy, with serial-level proof.' }),
+  diagnostic({ id: 'ded67a78-d04b-4b22-b6c9-563cf5245e58', domain: 3, objectiveId: '3.1', lessonId: 'cissp-d3b', difficulty: 'diagnostic', stem: 'A system grants access when its authorisation service is unreachable, to avoid downtime. Which design principle fails?', options: [
+    { text: 'Defence in depth: several independent layers protect the same asset', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Least privilege: users receive only the access their role requires', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Fail secure: failure should default to denial for protected assets', rationale: 'Correct: Fail-open turns an outage into an authorisation bypass.' },
+    { text: 'Separation of duties: no one person completes a sensitive action', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 2, takeaway: 'Fail-open turns an outage into an authorisation bypass.' }),
+  diagnostic({ id: '1dc3a68a-bbe0-4f42-ad3d-38fa489ca8c2', domain: 3, objectiveId: '3.2', lessonId: 'cissp-d3b', difficulty: 'diagnostic', stem: 'Encryption keys are stored beside the encrypted database backups they protect. What is the core flaw?', options: [
+    { text: 'The keys are too short to resist brute-force attacks by criminals', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Backups should never be encrypted, only production databases are', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Keys must be rotated daily or the encryption stops being valid', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Key compromise and data compromise become the same single event', rationale: 'Correct: Keys need separate custody, ideally an HSM or managed key service.' },
+  ], correctIndex: 3, takeaway: 'Keys need separate custody, ideally an HSM or managed key service.' }),
+  diagnostic({ id: 'a6719900-095d-4c25-b76c-1e75310e77bd', domain: 3, objectiveId: '3.2', lessonId: 'cissp-d3b', difficulty: 'diagnostic', stem: 'Two parties need a shared secret over an untrusted network with no prior contact. Which mechanism fits?', options: [
+    { text: 'Asymmetric key exchange or certificates to establish a symmetric session key', rationale: 'Correct: Asymmetric cryptography solves key distribution; symmetric does the bulk work.' },
+    { text: 'Send a symmetric key by email and confirm receipt by telephone, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Use the same password on both systems and hash it with a salt, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Encrypt with a public key and decrypt with the same public key, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 0, takeaway: 'Asymmetric cryptography solves key distribution; symmetric does the bulk work.' }),
+  diagnostic({ id: 'e9c5b0b7-a83b-4ff4-9a15-238c3bca0cf3', domain: 3, objectiveId: '3.3', lessonId: 'cissp-d3b', difficulty: 'diagnostic', stem: 'A data centre door must unlock on fire alarm, yet protect servers from theft. How is this reconciled?', options: [
+    { text: 'Fail-secure doors that stay locked until the fire brigade arrives, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Fail-safe egress for people, layered detection and locked racks for assets', rationale: 'Correct: Life safety wins at the door; asset protection moves to inner layers.' },
+    { text: 'Remove locks entirely and rely on cameras to deter any theft, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Give every employee a master key for emergency evacuation use, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 1, takeaway: 'Life safety wins at the door; asset protection moves to inner layers.' }),
+  diagnostic({ id: 'a0780169-9cbc-4191-b88b-14bf16f0df9a', domain: 3, objectiveId: '3.4', lessonId: 'cissp-d3b', difficulty: 'diagnostic', stem: 'A cloud workload is reachable from the internet with a flat network behind it. Best architectural fix?', options: [
+    { text: 'Add a second firewall from another vendor in front of the first one, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Move the workload to a larger instance with more network capacity, without changing ownership, scope or accountability', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Segment by trust zone, deny by default, and broker access between tiers', rationale: 'Correct: Segmentation contains compromise; a flat network gives it everywhere to go.' },
+    { text: 'Rename hosts so attackers cannot guess which systems matter most, using the tools and budget already approved this year', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 2, takeaway: 'Segmentation contains compromise; a flat network gives it everywhere to go.' }),
+  diagnostic({ id: '26454621-076d-4344-8985-16b0c549ef15', domain: 4, objectiveId: '4.1', lessonId: 'cissp-d4', difficulty: 'diagnostic', stem: 'Branch offices connect over the internet to headquarters applications. Which design best protects the traffic?', options: [
+    { text: 'Private IP addresses, because they cannot be routed on the internet', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'A single shared password for all branch routers and firewalls', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Port forwarding from headquarters to every branch office server', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Encrypted site-to-site tunnels with segmentation at each boundary', rationale: 'Correct: Confidentiality and integrity in transit, plus boundaries that contain failure.' },
+  ], correctIndex: 3, takeaway: 'Confidentiality and integrity in transit, plus boundaries that contain failure.' }),
+  diagnostic({ id: 'aa0b30d7-d97b-458a-bf5d-c0d677bf115f', domain: 4, objectiveId: '4.1', lessonId: 'cissp-d4', difficulty: 'diagnostic', stem: 'Users on the office LAN can reach server management interfaces directly. What should change?', options: [
+    { text: 'Management plane on a separate restricted network with jump-host access', rationale: 'Correct: Separate the management plane; reachability is itself the exposure.' },
+    { text: 'Management interfaces renamed to obscure, unguessable hostnames, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Stronger passwords on the same reachable management interfaces, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'A warning banner telling users not to open management pages, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 0, takeaway: 'Separate the management plane; reachability is itself the exposure.' }),
+  diagnostic({ id: '2e864309-f71c-41e7-9214-f1aad448cb27', domain: 4, objectiveId: '4.2', lessonId: 'cissp-d4', difficulty: 'diagnostic', stem: 'A legacy application sends credentials over Telnet inside the LAN. Best managerial answer?', options: [
+    { text: 'Accept it, because internal networks are trusted by definition here, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Replace or tunnel it: plaintext credentials are unacceptable even internally', rationale: 'Correct: Internal does not mean safe; sniffing and lateral movement are internal too.' },
+    { text: 'Change the Telnet port so scanners do not find the service easily, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Require longer passwords to compensate for plaintext transmission, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 1, takeaway: 'Internal does not mean safe; sniffing and lateral movement are internal too.' }),
+  diagnostic({ id: 'c3759f41-5c4f-4dd3-9a94-56a0c5b6e0c4', domain: 4, objectiveId: '4.2', lessonId: 'cissp-d4', difficulty: 'diagnostic', stem: 'Email from your domain is being spoofed. Which controls authenticate your sending mail?', options: [
+    { text: 'TLS certificates on the mail server and a longer domain name', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'A firewall rule blocking inbound mail from unknown countries', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'SPF, DKIM signing, and a DMARC policy receivers can enforce', rationale: 'Correct: SPF, DKIM and DMARC together let receivers verify your mail.' },
+    { text: 'Archiving all sent mail so spoofed messages can be disowned', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 2, takeaway: 'SPF, DKIM and DMARC together let receivers verify your mail.' }),
+  diagnostic({ id: 'dd7e45f4-e119-416b-a3d8-f4e5a52704e0', domain: 4, objectiveId: '4.3', lessonId: 'cissp-d4', difficulty: 'diagnostic', stem: 'Remote staff need one internal application, not the whole network. Which access model fits best?', options: [
+    { text: 'Full-tunnel VPN granting the same reach as sitting in the office, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Port forwarding the application directly to the public internet, without changing ownership, scope or accountability', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Shared remote-desktop host with one account for the whole team, using the tools and budget already approved this year', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Per-application access with identity and device checks, not broad VPN', rationale: 'Correct: Grant the application, not the network: least privilege at the edge.' },
+  ], correctIndex: 3, takeaway: 'Grant the application, not the network: least privilege at the edge.' }),
+  diagnostic({ id: '2f90a3e7-8b23-4b83-8a18-daa60fd2e944', domain: 5, objectiveId: '5.1', lessonId: 'cissp-d5b', difficulty: 'diagnostic', stem: 'An employee transfers teams and keeps the old team\'s approvals plus the new team\'s. What is this and the fix?', options: [
+    { text: 'Privilege creep; remove old access, owner-approve new, then recertify', rationale: 'Correct: Transfers are deprovision-plus-provision events.' },
+    { text: 'Account dormancy; rotate the password and review again next year, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Federation drift; reissue assertions from the identity provider, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Separation of duties; add a second approver to every transaction, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 0, takeaway: 'Transfers are deprovision-plus-provision events.' }),
+  diagnostic({ id: '8de98c61-72bc-4ccc-a6e1-5e7aee6eff47', domain: 5, objectiveId: '5.2', lessonId: 'cissp-d5b', difficulty: 'diagnostic', stem: 'Attackers flood staff with MFA push prompts until one approves. Which fix addresses the attack?', options: [
+    { text: 'Longer passwords so prompts appear less often during the day, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Number matching or phishing-resistant MFA, plus prompt throttling', rationale: 'Correct: MFA fatigue is a design flaw; bind approval to the real login.' },
+    { text: 'More push prompts so employees practise approving them quickly, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Removing MFA at night when employees are tired and less alert, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 1, takeaway: 'MFA fatigue is a design flaw; bind approval to the real login.' }),
+  diagnostic({ id: 'c8617a87-9a98-4d2d-81ca-f03211b15cb4', domain: 5, objectiveId: '5.3', lessonId: 'cissp-d5b', difficulty: 'diagnostic', stem: 'Access depends on department, managed device, location and transaction value. Which model is this?', options: [
+    { text: 'Role-based access control, granting by job function alone here, without changing ownership, scope or accountability', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Discretionary access control, where the data owner decides access, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Attribute-based access control, evaluating subject, resource and context', rationale: 'Correct: When context decides, ABAC fits; roles alone are too coarse.' },
+    { text: 'Mandatory access control, where labels and clearances decide, using the tools and budget already approved this year', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 2, takeaway: 'When context decides, ABAC fits; roles alone are too coarse.' }),
+  diagnostic({ id: 'c29e876b-728a-4cea-85b5-b0af590a2b27', domain: 5, objectiveId: '5.4', lessonId: 'cissp-d5b', difficulty: 'diagnostic', stem: 'Administrators hold permanent domain-admin rights just in case. Best replacement?', options: [
+    { text: 'A shared admin account protected by a very long password, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Admin rights restricted to weekdays and office hours only, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Renamed admin accounts so attackers cannot guess their names, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Just-in-time elevation: temporary, task-bound, approved and logged', rationale: 'Correct: Standing privilege makes any stolen account a stolen domain.' },
+  ], correctIndex: 3, takeaway: 'Standing privilege makes any stolen account a stolen domain.' }),
+  diagnostic({ id: '7abc336e-bdbd-46d5-8682-91c490bc847f', domain: 5, objectiveId: '5.5', lessonId: 'cissp-d5b', difficulty: 'diagnostic', stem: 'Managers approve 300 entitlements in ten minutes, including dormant admin rights. Best next step?', options: [
+    { text: 'Re-run with usage data and risk ranking; dormant privilege expires unless justified', rationale: 'Correct: A review nobody reads is paperwork, not a control.' },
+    { text: 'Accept the review, since managers are accountable for approvals, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Remove all 300 entitlements immediately and restore on request, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Brief managers and require signed attestations next cycle only, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 0, takeaway: 'A review nobody reads is paperwork, not a control.' }),
+  diagnostic({ id: 'f8c71dec-8dbf-49ec-8110-42db421ad06c', domain: 6, objectiveId: '6.1', lessonId: 'cissp-d6b', difficulty: 'diagnostic', stem: 'A pentest is scoped to the web tier while the payment database behind it is exempt. What is the flaw?', options: [
+    { text: 'The test should be black-box so testers know nothing in advance', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Scope excludes the asset whose compromise defines the risk', rationale: 'Correct: Scope follows risk and data flow, not convenience.' },
+    { text: 'The test needs more testers assigned to the same web tier', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Findings should be ranked by CVSS before business impact', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 1, takeaway: 'Scope follows risk and data flow, not convenience.' }),
+  diagnostic({ id: '8cdbf2cc-68d7-47cc-a29b-a58be6cf578f', domain: 6, objectiveId: '6.2', lessonId: 'cissp-d6b', difficulty: 'diagnostic', stem: 'External scans look clean, but local patches are missing on the same servers. Best improvement?', options: [
+    { text: 'Scan daily instead of monthly from outside the firewall only, without changing ownership, scope or accountability', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Replace the scanner vendor and rerun the same external checks, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Credentialed scans that read installed software and configuration', rationale: 'Correct: Authenticated checks see local truth an outside view cannot.' },
+    { text: 'Scan only during maintenance windows to avoid false positives, using the tools and budget already approved this year', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 2, takeaway: 'Authenticated checks see local truth an outside view cannot.' }),
+  diagnostic({ id: '46eb6349-f427-41fc-9e55-17e19ed0b8ba', domain: 6, objectiveId: '6.3', lessonId: 'cissp-d6b', difficulty: 'diagnostic', stem: 'Logs sit on each server, overwritten in seven days, and an incident surfaces on day ten. Best fix?', options: [
+    { text: 'Weekly manual copies to a shared folder by server administrators, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Reduce logging verbosity so local rotation stretches further, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Larger disks on every server so local logs survive longer, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Central protected log store, synchronised time, retention set by need', rationale: 'Correct: Evidence must survive the incident and the people it may incriminate.' },
+  ], correctIndex: 3, takeaway: 'Evidence must survive the incident and the people it may incriminate.' }),
+  diagnostic({ id: '60c6a7b3-abd2-4c2d-a969-f08467f7cd9e', domain: 6, objectiveId: '6.4', lessonId: 'cissp-d6b', difficulty: 'diagnostic', stem: 'A critical finding cannot be patched for 90 days. What makes the interim position defensible?', options: [
+    { text: 'Time-limited exception with compensating controls, owner and revisit date', rationale: 'Correct: Exceptions are governed decisions, not silent delay.' },
+    { text: 'Removing the asset from scan scope until the patch arrives, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Marking it a false positive so the dashboard stays green again, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Waiting quietly, because announcing it would attract attackers, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 0, takeaway: 'Exceptions are governed decisions, not silent delay.' }),
+  diagnostic({ id: '41ea6842-7e96-471f-a0c0-073d1ccafde6', domain: 6, objectiveId: '6.5', lessonId: 'cissp-d6b', difficulty: 'diagnostic', stem: 'A vendor offers SOC 2 Type I when you asked whether controls operated all year. What is missing?', options: [
+    { text: 'SOC 2 never covers security controls, only financial reporting, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Type I is design at a point in time; Type II tests operation over a period', rationale: 'Correct: Match the report type to the assurance question.' },
+    { text: 'Type I is a draft until the external auditor signs it formally, without changing ownership, scope or accountability', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'The period is too short because Type I covers a single quarter, using the tools and budget already approved this year', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 1, takeaway: 'Match the report type to the assurance question.' }),
+  diagnostic({ id: 'c9c962b6-3a0d-495d-8866-834bc110d8b9', domain: 7, objectiveId: '7.1', lessonId: 'cissp-d7', difficulty: 'diagnostic', stem: 'An emergency patch must bypass the change freeze. What keeps this controlled?', options: [
+    { text: 'Deploy first and document the change at the next monthly meeting, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Let the vendor apply it remotely with a standing admin account, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Expedited change process: approval, test evidence, rollback plan, review after', rationale: 'Correct: Emergency changes are faster, not uncontrolled.' },
+    { text: 'Skip testing because emergencies are exempt from all controls, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 2, takeaway: 'Emergency changes are faster, not uncontrolled.' }),
+  diagnostic({ id: '5fa749ed-9c94-49be-a333-d44844664b71', domain: 7, objectiveId: '7.2', lessonId: 'cissp-d7', difficulty: 'diagnostic', stem: 'A workstation may hold evidence of data theft. What is the correct first handling step?', options: [
+    { text: 'Run antivirus cleanup immediately to stop any further data loss, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Reboot into safe mode and search files for stolen documents, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Let the user keep working while IT watches network traffic, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Preserve volatile evidence and image the disk before analysis changes it', rationale: 'Correct: Order of volatility: capture what disappears first, analyse copies.' },
+  ], correctIndex: 3, takeaway: 'Order of volatility: capture what disappears first, analyse copies.' }),
+  diagnostic({ id: '771fc8a3-c1aa-4bd1-a7a4-8af944554ab8', domain: 7, objectiveId: '7.3', lessonId: 'cissp-d7', difficulty: 'diagnostic', stem: 'Which disaster recovery test is most disruptive and should be rare and carefully planned?', options: [
+    { text: 'Full interruption: production actually fails over to the recovery site', rationale: 'Correct: Full interruption proves the most and risks the most.' },
+    { text: 'Tabletop walk-through of the recovery plan with key staff, without changing ownership, scope or accountability', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Parallel test running recovery beside production systems, using the tools and budget already approved this year', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Checklist review of recovery documentation and contact lists, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 0, takeaway: 'Full interruption proves the most and risks the most.' }),
+  diagnostic({ id: '6588ee01-de62-4b6f-b398-39f6b41ba3dd', domain: 7, objectiveId: '7.4', lessonId: 'cissp-d7', difficulty: 'diagnostic', stem: 'Failed logons, then a success from a new country, then bulk downloads. What should the SIEM do?', options: [
+    { text: 'File each event separately so analysts can judge them alone, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Correlate the sequence into one high-priority incident for triage', rationale: 'Correct: Correlation turns events into an incident worth acting on.' },
+    { text: 'Suppress the alerts because the logon eventually succeeded, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Email the user asking whether the activity was really theirs, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 1, takeaway: 'Correlation turns events into an incident worth acting on.' }),
+  diagnostic({ id: 'aac7881c-9779-4c86-bb2a-bb7cf1944ec9', domain: 7, objectiveId: '7.2', lessonId: 'cissp-d7', difficulty: 'diagnostic', stem: 'Containment of a breached server would destroy volatile memory evidence. Best decision path?', options: [
+    { text: 'Always pull the plug first, whatever evidence is lost in memory, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Never contain until forensics finishes, however far it spreads, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Weigh harm of continued spread against evidence loss, with incident lead deciding', rationale: 'Correct: Containment versus preservation is a led, documented trade-off.' },
+    { text: 'Ask the server owner to decide alone based on business impact, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 2, takeaway: 'Containment versus preservation is a led, documented trade-off.' }),
+  diagnostic({ id: '6e8c7db1-2066-4f93-9cf7-5da80b32d25c', domain: 8, objectiveId: '8.1', lessonId: 'cissp-d8', difficulty: 'diagnostic', stem: 'Security review happens only just before release, and design flaws keep shipping. Best change?', options: [
+    { text: 'A longer final penetration test before every major release date, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'More code comments explaining where security checks should go, without changing ownership, scope or accountability', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'A bug bounty after launch to find what design review missed, using the tools and budget already approved this year', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Threat modelling and security requirements from design, tested each iteration', rationale: 'Correct: Shift left: flaws are cheapest where they are introduced.' },
+  ], correctIndex: 3, takeaway: 'Shift left: flaws are cheapest where they are introduced.' }),
+  diagnostic({ id: 'b7a0b839-b9d9-4c45-b319-92acb3f238e0', domain: 8, objectiveId: '8.2', lessonId: 'cissp-d8', difficulty: 'diagnostic', stem: 'An API returns any customer record if the ID in the URL is changed. What flaw is this?', options: [
+    { text: 'Broken object-level authorisation: ownership is never checked per object', rationale: 'Correct: Authenticate the caller, then authorise every object they touch.' },
+    { text: 'Injection: user input is executed as part of a database query, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Cross-site scripting: script runs in another user\'s browser, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Security misconfiguration: default credentials were left enabled, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 0, takeaway: 'Authenticate the caller, then authorise every object they touch.' }),
+  diagnostic({ id: '59ebf857-2997-4efc-8137-ee14bc741725', domain: 8, objectiveId: '8.2', lessonId: 'cissp-d8', difficulty: 'diagnostic', stem: 'Dependencies keep shipping with known vulnerabilities nobody notices. Which control fits?', options: [
+    { text: 'Static analysis of first-party code for injection flaws only, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Software composition analysis with an SBOM and update policy in CI', rationale: 'Correct: Know what you ship: SCA and SBOM make component risk visible.' },
+    { text: 'Manual review of release notes when developers have spare time, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Pinning every dependency forever so nothing ever changes, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 1, takeaway: 'Know what you ship: SCA and SBOM make component risk visible.' }),
+  diagnostic({ id: 'b690e17a-4694-46f7-a05e-4449f6cb351b', domain: 8, objectiveId: '8.3', lessonId: 'cissp-d8', difficulty: 'diagnostic', stem: 'Developers deploy straight to production from laptops with shared credentials. Best fix?', options: [
+    { text: 'Longer shared passwords rotated among the development team, without changing ownership, scope or accountability', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'A wiki page asking developers to deploy carefully on Fridays, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Pipeline-only deployment with individual identity, approvals and audit trail', rationale: 'Correct: Release path is a control: identity, approval, traceability.' },
+    { text: 'Backups before each deploy so bad releases can be undone, using the tools and budget already approved this year', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+  ], correctIndex: 2, takeaway: 'Release path is a control: identity, approval, traceability.' }),
+  diagnostic({ id: '08ceb1aa-0287-4698-b22e-1d8e2afea905', domain: 8, objectiveId: '8.1', lessonId: 'cissp-d8', difficulty: 'diagnostic', stem: 'An AI coding assistant generates code that developers merge unreviewed. What is the risk control?', options: [
+    { text: 'Ban the assistant and return to fully manual development only, with the decision recorded for the next review cycle', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Trust generated code because the model was trained on good code, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Review only code that touches the user interface directly, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
+    { text: 'Human review plus SAST and SCA on generated code, same as human code', rationale: 'Correct: Generated code is untrusted input until reviewed and tested.' },
+  ], correctIndex: 3, takeaway: 'Generated code is untrusted input until reviewed and tested.' }),
+];
+
 // Remaining Phase 2 scenarios: backlog only (12, other domains). Titles/domains for
 // planning; none of these is implemented or served yet.
 export const CISSP_SCENARIO_BACKLOG = [

@@ -59,6 +59,7 @@ const Badges = React.lazy(() => import('./pages/academy/Badges'));
 const PracticeExam = React.lazy(() => import('./pages/academy/PracticeExam'));
 const SecplusPracticeExam = React.lazy(() => import('./pages/academy/SecplusPracticeExam'));
 const CertPracticeExam = React.lazy(() => import('./pages/academy/CertPracticeExam'));
+const CisspDiagnostic = React.lazy(() => import('./pages/academy/CisspDiagnostic'));
 const LabWorkspace = React.lazy(() => import('./pages/LabWorkspace'));
 const MissionBriefing = React.lazy(() => import('./pages/MissionBriefing'));
 const MissionWorkspace = React.lazy(() => import('./pages/MissionWorkspace'));
@@ -205,6 +206,7 @@ const AuthenticatedApp = () => {
       <Route path="/missions/:missionId" element={<MissionBriefing />} />
       <Route path="/missions/:missionId/terminal" element={<MissionWorkspace />} />
       <Route path="/academy/exam" element={<PracticeExam />} />
+      <Route path="/academy/cissp/diagnostic" element={<CisspDiagnostic />} />
       <Route path="/academy/security-plus/exam" element={<SecplusPracticeExam />} />
       <Route path="/academy/cert/:certId/exam" element={<CertPracticeExam />} />
       <Route path="/academy/review" element={<AcademyPlay kind="review" />} />

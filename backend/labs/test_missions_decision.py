@@ -111,7 +111,7 @@ def _play_through(cookies, mission_id):
     return attempt_id, r.json()
 
 
-def test_decision_mission_definitions_are_lab_optional_and_english_first():
+def test_decision_mission_definitions_are_lab_optional_and_translated():
     for mission_id, domain in (("op-access-after-transfer", 5),
                                ("op-restore-before-signoff", 6)):
         definition = mission_defs.get_mission(mission_id)
@@ -120,7 +120,7 @@ def test_decision_mission_definitions_are_lab_optional_and_english_first():
         assert definition.lab_id is None
         assert definition.cissp_domain == domain
         assert definition.language == "en"
-        assert definition.translations_pending == ["fr", "es"]
+        assert definition.public_dict()["translations_pending"] == []
         assert definition.xp == 80
         assert [o.id for o in definition.all_objectives()] == [
             "evidence", "decisions", "document", "report"]
@@ -264,4 +264,17 @@ def test_catalogue_lists_all_four_missions_with_shapes():
     assert by_id["op-packet-flood"]["shape"] == "lab-terminal"
     assert by_id["op-access-after-transfer"]["shape"] == "decision-board"
     assert by_id["op-access-after-transfer"]["lab_id"] is None
-    assert by_id["op-restore-before-signoff"]["translations_pending"] == ["fr", "es"]
+    assert by_id["op-restore-before-signoff"]["translations_pending"] == []
+    # FR/ES overlay serves the whole mission body, not English with a note.
+    for lang, title in (("fr", "Accès après la mutation"),
+                        ("es", "Acceso después del traslado")):
+        r = client.get(f"/api/missions/op-access-after-transfer?lang={lang}",
+                       cookies=cookies)
+        assert r.status_code == 200
+        body = r.json()
+        assert body["language"] == lang
+        assert body["title"] == title
+        assert body["translations_pending"] == []
+        assert "Maya" in body["board"]["evidence"][0]["body"]
+        assert "transfer ticket" not in str(body).lower()
+        assert body["objectives"][0]["label"] != "Inspect every evidence card"
