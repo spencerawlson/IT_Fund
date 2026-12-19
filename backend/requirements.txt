@@ -5,7 +5,7 @@ fastapi>=0.111.0
 # `name` positionally; everything else is keyword-only), which broke every
 # request in CI (run 47416906779, 375 backend failures). Pin below 1.46
 # until a FastAPI release calls the new signature.
-opentelemetry-api==1.45.0
+opentelemetry-api==1.45.2
 uvicorn[standard]>=0.30.0
 pydantic>=2.11.0
 pydantic-settings>=2.7.0
