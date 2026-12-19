@@ -96,12 +96,12 @@ def test_catalog_anonymous_has_no_premium_bodies():
     for canary in CANARIES:
         assert canary not in body
     data = r.json()
-    assert data["counts"] == {"decks": 227, "cards": 3329, "lessons": 227, "notes": 426}
+    assert data["counts"] == {"decks": 228, "cards": 3349, "lessons": 228, "notes": 426}
     assert data["freeDecks"] == ["net-osi", "cy-linux", "py-basics", "lx-cli", "cl-concepts"]
     assert data["freeLessons"] == ["net-osi", "sec-concepts", "py-basics", "lx-cli", "cl-concepts"]
     # Structure is complete (ids + counts) but premium decks carry stubs only.
     decks = [d for t in data["tracks"] for tier in t["tiers"] for d in tier["decks"]]
-    assert len(decks) == 227
+    assert len(decks) == 228
     premium = [d for d in decks if d["id"] not in data["freeDecks"]]
     assert all("q" not in c for d in premium for c in d["cards"])
     assert all(len(d["cards"]) > 0 for d in premium)  # ids + count still present
@@ -236,7 +236,7 @@ def test_premium_lesson_slides_are_gated():
 def test_catalog_counts_still_report_227_lessons():
     r = client.get("/api/content/catalog")
     assert r.status_code == 200
-    assert r.json()["counts"]["lessons"] == 227
+    assert r.json()["counts"]["lessons"] == 228
 
 
 # ---------- notes ----------
@@ -399,9 +399,9 @@ def test_premium_translated_lesson_stays_gated():
 
 def test_translated_cissp_lesson_serves_french_and_spanish():
     cookies, _ = _subscriber()
-    # cissp-d6 was the head of LESSON_I18N_QUEUE; CISSP is now 23/24
+    # cissp-d6 was the head of LESSON_I18N_QUEUE; CISSP is now 23/25
     # fr/es (deep dives cissp-d3b/d4b/d5b/d6b landed 2026-12-19;
-    # cissp-d8b remains queued), so it serves the translation behind the entitlement gate.
+    # cissp-d7b/cissp-d8b remain queued), so it serves the translation behind the entitlement gate.
     assert client.get("/api/content/lesson/cissp-d6?lang=fr").status_code == 401
     r = client.get("/api/content/lesson/cissp-d6?lang=fr", cookies=cookies)
     assert r.status_code == 200

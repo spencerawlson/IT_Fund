@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-19T21:34:01.356Z",
+  "generatedAt": "2026-12-19T21:50:36.474Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -41762,6 +41762,341 @@
                   "legacyId": "cissp-d7-p0"
                 }
               ]
+            },
+            {
+              "id": "cissp-d7b",
+              "title": "Domain 7: Security Operations Deep Dive (13%)",
+              "summary": "Investigations and forensics, logging and monitoring, configuration and privileged operations, incident management, patching and change, recovery and disaster recovery, physical security, and personnel safety.",
+              "cissp": [
+                7
+              ],
+              "sources": [
+                "cissp-outline",
+                "nist-ir",
+                "destcert"
+              ],
+              "cards": [
+                {
+                  "id": "d09cb0dc-c865-4a01-af8f-349268dfc4f8",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "A suspect laptop is still powered on, its encrypted volume unlocked and malware running. What should responders capture first?",
+                  "a": "Capture volatile memory before disk or shutdown",
+                  "x": "Objective 7.1: collect in order of volatility — registers and cache, memory, network state and processes, then disk, then remote logs. Memory can hold keys and running malware that vanish at power-off.",
+                  "wrong": [
+                    "Pull the power cable and image the disk afterwards instead",
+                    "Run a full antivirus scan to clean the machine first today",
+                    "Copy the visible documents onto a USB drive very quickly"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-0"
+                },
+                {
+                  "id": "1e16ce46-bf93-4831-939f-b7bff678f25b",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "An employee is suspected of stealing data and legal wants prosecution kept possible. What handling protects that option?",
+                  "a": "Preserve evidence with chain of custody; involve legal early",
+                  "x": "Objective 7.1: administrative, criminal, civil and regulatory investigations differ in burden of proof and authority. Early legal involvement, documented custody and hashed forensic images keep evidence admissible.",
+                  "wrong": [
+                    "Confront the employee at once and demand a full confession",
+                    "Search personal devices first, then ask legal about authority",
+                    "Delete the account and rebuild the laptop before investigating"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-1"
+                },
+                {
+                  "id": "2239ed5a-5173-4416-baae-7e3839a5073c",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "Each server keeps seven days of local logs, yet incidents keep surfacing on day ten. What is the best fix?",
+                  "a": "Centralise logs off-host with protected, longer retention",
+                  "x": "Objective 7.2: log management means central, access-restricted, tamper-evident storage with synchronised clocks and retention matched to detection time — local logs are lost, overwritten or altered by attackers.",
+                  "wrong": [
+                    "Increase the local disk size on every server this quarter",
+                    "Ask administrators to review the local logs more often daily",
+                    "Compress the old logs so seven days becomes fourteen locally"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-2"
+                },
+                {
+                  "id": "3e63ead6-c065-45b4-9b6e-7def08ce6a93",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "Valid credentials download far more data than peers, at odd hours, to a new external destination. Which capability fits best?",
+                  "a": "UEBA baselining plus egress monitoring and alerting",
+                  "x": "Objective 7.2: user and entity behaviour analytics flags deviation from a baseline; egress monitoring (DLP, proxy, NetFlow) watches data leaving. Signatures cannot judge authorised-looking abuse.",
+                  "wrong": [
+                    "Signature antivirus scanning every file on the endpoint hourly",
+                    "Annual awareness training reminding staff about the data rules",
+                    "Perimeter firewall rules blocking inbound port scans each day"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-3"
+                },
+                {
+                  "id": "d5f5d5f3-0938-422a-bab1-c919045a7f74",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "Servers have drifted from the approved build and nobody can say which settings changed, or when. What control answers this?",
+                  "a": "Baseline configs, automate provisioning, detect drift",
+                  "x": "Objective 7.3: configuration management is provisioning from a known baseline, automation so builds repeat, and continuous drift detection — a spreadsheet of manual settings proves nothing.",
+                  "wrong": [
+                    "Document each server manually in a shared spreadsheet file",
+                    "Rebuild every server from scratch once a year on schedule",
+                    "Give administrators local rights to tune systems as needed"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-4"
+                },
+                {
+                  "id": "4dcbcaaf-38dd-4ef5-bfd1-71fa07eb6400",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "One administrator requests, approves and executes production changes entirely alone. Which principle is being broken?",
+                  "a": "Separation of duties, with privileged access managed",
+                  "x": "Objective 7.4: foundational operations concepts — least privilege and need-to-know, separation of duties, privileged account management, job rotation and SLAs. No one person should control a sensitive process end to end.",
+                  "wrong": [
+                    "Job rotation, because duties should change every quarter now",
+                    "Need-to-know, because administrators see too many systems daily",
+                    "Mandatory vacation, because leave should be taken every year"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-5"
+                },
+                {
+                  "id": "edac002a-492f-4a3f-837a-2547f797ba7d",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "Backup tapes travel to offsite storage weekly in an unlocked van with no tracking. What protection fits best?",
+                  "a": "Encrypt the media, track custody, use locked transport",
+                  "x": "Objective 7.5: resource protection covers media management and protection techniques — marking, inventory, encrypted and locked transport, controlled storage and verified destruction at end of life.",
+                  "wrong": [
+                    "Label the tapes clearly so drivers know they are important",
+                    "Send tapes on varying days so thieves cannot predict them",
+                    "Keep a second copy onsite inside the same server room rack"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-6"
+                },
+                {
+                  "id": "347b7391-415d-434a-bfcb-8d469dd1ca36",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "Ransomware is spreading between file servers and detection has just fired. What comes first in incident management?",
+                  "a": "Contain affected systems to stop any further spread",
+                  "x": "Objective 7.6: detection, response (containment), mitigation, reporting, recovery, remediation, lessons learned. Restoring into an uncontained network re-infects the recovery.",
+                  "wrong": [
+                    "Restore every server from backups immediately this morning",
+                    "Publish a lessons-learned report for management first today",
+                    "Rebuild one server fully and return it to production now"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-7"
+                },
+                {
+                  "id": "03899ab0-af36-48ec-a555-aea56c7b4db6",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "Service is restored after an incident, but the root cause is still present in production. What is still owed?",
+                  "a": "Remediation and lessons learned, tracked to closure",
+                  "x": "Objective 7.6: recovery returns service; remediation removes the cause; lessons learned changes the system so it does not recur. Closing on restoration alone guarantees a repeat.",
+                  "wrong": [
+                    "A press release announcing that systems are back online now",
+                    "Closing the ticket because users can work normally again now",
+                    "Rotating the on-call roster so another team takes over now"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-8"
+                },
+                {
+                  "id": "3d0aabd4-2453-4713-8a70-7d12d1fbb24a",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "You want early warning of attackers probing unused addresses, without putting production at risk. What fits best?",
+                  "a": "A honeypot or honeynet isolated from production systems",
+                  "x": "Objective 7.7: detective and preventive measures include firewalls, IDS/IPS, allow and deny lists, third-party services, sandboxing, honeypots, anti-malware and AI-based tools. A honeypot has no legitimate users, so any touch is signal — properly run, it is enticement, not entrapment.",
+                  "wrong": [
+                    "A web application firewall in front of the real web portal",
+                    "Anti-malware agents installed on every production server host",
+                    "An allowlist permitting only approved applications to run"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-9"
+                },
+                {
+                  "id": "5bbc372b-128b-4604-aff6-b3412e59dd88",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "Exploits target the public web application while the network firewall sees only allowed HTTPS. What control should be added?",
+                  "a": "A WAF inspecting application requests for attacks",
+                  "x": "Objective 7.7: a next-generation or network firewall cannot judge application-layer attacks inside permitted traffic; a web application firewall inspects requests, and IDS/IPS placement must see plaintext to detect.",
+                  "wrong": [
+                    "A network IDS watching encrypted traffic pass through daily",
+                    "Sandboxing email attachments before users open them up today",
+                    "Blacklisting countries that have never sent any customers"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-10"
+                },
+                {
+                  "id": "a0f75651-da7e-4b56-9c3a-d9af2c7e7753",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "A critical patch breaks a legacy application in testing, and the flaw is internet-facing. What is the managerial answer?",
+                  "a": "Expedite a workaround, compensating controls, deadline",
+                  "x": "Objective 7.8: patch and vulnerability management prioritises by exploitability and exposure, tests proportionately, and never silently skips — an unpatchable exposure gets compensating controls, an owner and an expiry.",
+                  "wrong": [
+                    "Deploy untested everywhere tonight and accept the outage risk",
+                    "Skip the patch permanently because the application is legacy",
+                    "Wait for the next quarterly window and say nothing meanwhile"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-11"
+                },
+                {
+                  "id": "2789fbf5-b8a6-4592-9b73-e9b5e342a9fe",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "An emergency fix is needed at 2 a.m. and the change board meets weekly. What is the correct approach?",
+                  "a": "Use the expedited emergency change path, document after",
+                  "x": "Objective 7.9: change management still applies in an emergency — impact assessed, approval expedited, backout planned, documentation completed afterwards. Expedited is never the same as skipped.",
+                  "wrong": [
+                    "Skip change control entirely because the hour is late now",
+                    "Wait a week for the board while the outage continues on",
+                    "Let the engineer deploy and tell nobody until morning comes"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-12"
+                },
+                {
+                  "id": "a0bb46fb-9781-4af5-b9bd-cf4881ad3650",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "Ransomware encrypted production and the online backups reachable from it. Which backup strategy would have helped most?",
+                  "a": "Immutable or offline copies, tested restores, offsite",
+                  "x": "Objective 7.10: recovery strategies combine backup storage (cloud, onsite, offsite), immutable or offline copies an attacker cannot encrypt, and restore tests — an untested backup is a hope, not a control.",
+                  "wrong": [
+                    "Faster backup jobs running every hour to the same storage",
+                    "Larger backup disks so more snapshots fit on the array now",
+                    "Backing up only file servers, skipping databases entirely"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-13"
+                },
+                {
+                  "id": "278ada1d-d619-4809-a8c9-7c083cd0d393",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "The business tolerates hours of downtime, not days, but cannot fund a fully mirrored site. Which recovery site fits?",
+                  "a": "A warm site: equipment ready, data restored on arrival",
+                  "x": "Objective 7.10: cold sites are empty space, warm sites hold equipment awaiting data and staff, hot sites run mirrored and ready; reciprocal agreements and multiple processing sites trade cost against recovery time, alongside HA, QoS and fault tolerance.",
+                  "wrong": [
+                    "A cold site with empty space and no equipment installed yet",
+                    "A hot site fully mirrored and ready for instant failover now",
+                    "A reciprocal agreement with a competitor across the street"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-14"
+                },
+                {
+                  "id": "9e0b9d6a-7394-4b25-8d8e-083478c693cf",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "A flood closes headquarters and systems are down. Who declares the disaster, and what drives the first hours?",
+                  "a": "Authorised leadership declares; safety, comms, assessment first",
+                  "x": "Objective 7.11: disaster recovery processes run response, personnel safety, communications, assessment, restoration, and training and awareness. Declaration authority is named in advance, and people come before systems.",
+                  "wrong": [
+                    "IT declares alone and restores servers before contacting staff",
+                    "Facilities declares and focuses only on repairing the building",
+                    "Vendors declare and decide which business functions resume first"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-15"
+                },
+                {
+                  "id": "43706c67-b7e2-43d4-8745-322fe3c4296c",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "Leadership wants confidence in the disaster recovery plan without risking production. Which testing sequence is right?",
+                  "a": "Read-through, walkthrough, simulation, then parallel testing",
+                  "x": "Objective 7.12: DRP tests rise in realism and disruption — read-through (checklist), walkthrough (tabletop), simulation, parallel, and only rarely full interruption, where production actually fails over.",
+                  "wrong": [
+                    "Full interruption first, then tabletop if problems appear later",
+                    "Parallel testing first, then read the plan if time remains",
+                    "Simulation only, repeated until the team memorises the plan"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-16"
+                },
+                {
+                  "id": "5733f021-ddbc-459b-a6a5-4f83c4a6bf41",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "IT can restore systems in four hours, but no staff can reach the building to use them. What does business continuity add?",
+                  "a": "Alternate work arrangements for critical business functions",
+                  "x": "Objective 7.13: BC planning and exercises keep critical functions running — people, premises, suppliers and communications — while DR restores IT. A recovered system nobody can reach recovers nothing.",
+                  "wrong": [
+                    "Faster servers so restored systems respond more quickly now",
+                    "More backup copies stored in the same headquarters building",
+                    "A stricter firewall policy for the recovered network segment"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-17"
+                },
+                {
+                  "id": "fb61f6da-267f-46d0-ba56-221b2876dc4b",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "Tailgating through the data-centre door is common at shift change. Which control pairing addresses it directly?",
+                  "a": "Access vestibule with interlocked doors and guard checks",
+                  "x": "Objective 7.14: physical security layers perimeter controls (fencing, lighting, guards, barriers) with internal controls (locks, mantraps, cameras, alarms). Recording a tailgater is detective; interlocked doors prevent the entry.",
+                  "wrong": [
+                    "A stronger password policy for data-centre administrator accounts",
+                    "Cameras recording the door, reviewed only after an incident occurs",
+                    "Signage asking staff politely not to hold doors for strangers"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-18"
+                },
+                {
+                  "id": "d5621f2a-8499-409b-8d66-28baabdea66b",
+                  "deckId": "cissp-d7b",
+                  "trackId": "cissp",
+                  "q": "A fire alarm sounds during a suspected intrusion in the server room. What is the first priority?",
+                  "a": "Evacuate people safely; systems and evidence come second",
+                  "x": "Objective 7.15: personnel safety and security — travel safety, training and awareness, emergency management and duress procedures. Life safety outranks systems, data and evidence; escape-route doors fail safe.",
+                  "wrong": [
+                    "Lock staff inside until the intruder is identified and caught",
+                    "Shut down servers first so no data can be stolen meanwhile",
+                    "Silence the alarm so responders can hear the intruder moving"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d7b-19"
+                }
+              ],
+              "trackId": "cissp",
+              "tierId": "advanced",
+              "resources": [
+                {
+                  "id": "cissp-outline",
+                  "title": "ISC2 CISSP exam outline",
+                  "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+                },
+                {
+                  "id": "nist-ir",
+                  "title": "NIST SP 800-61 Incident Response",
+                  "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+                },
+                {
+                  "id": "destcert",
+                  "title": "Destination Certification CISSP MindMaps (free videos + PDF)",
+                  "url": "https://destcert.com/cissp-mindmaps/"
+                }
+              ],
+              "puzzles": []
             },
             {
               "id": "cissp-d8",
@@ -85529,6 +85864,226 @@
           "diagram": {
             "template": "text",
             "labels": []
+          }
+        }
+      ]
+    },
+    "cissp-d7b": {
+      "overview": [
+        "Objectives covered (ISC2 outline, effective 15 April 2024): 7.1 investigations; 7.2 logging/monitoring; 7.3 configuration management; 7.4 foundational operations; 7.5 resource protection; 7.6 incident management; 7.7 detective/preventive measures; 7.8 patch/vulnerability management; 7.9 change management; 7.10 recovery strategies; 7.11 DR processes; 7.12 DRP testing; 7.13 business continuity; 7.14 physical security; 7.15 personnel safety.",
+        "This deep dive assumes Domain 7 core and asks the manager question behind every 3 a.m. phone call: when something breaks, is attacked, or burns, what evidence, process and recovery path already exist — decided in calm, before they are needed? Operations is where policy either becomes a rehearsed capability or is exposed as paper. Read for the choices you must defend: how investigations preserve options, how monitoring sees abuse that looks authorised, how change and patching stay controlled under pressure, and how recovery is proven rather than promised."
+      ],
+      "learn": [
+        {
+          "heading": "Objectives 7.1–7.2 — Investigations, logging and monitoring: seeing clearly, proving it later",
+          "body": [
+            "Investigations come in four kinds — administrative, criminal, civil and regulatory — and the kind decides the burden of proof, the authority to search, and who must be involved before anyone touches a keyboard. Criminal cases need proof beyond reasonable doubt, civil cases a preponderance of evidence, and an internal inquiry that tramples evidence can destroy a prosecution the business later wants. So legal is involved early, evidence is collected in order of volatility (registers and cache, memory, network state and running processes, disk, then remote logs and archives), forensic images are hashed at acquisition and verification, and every handover is recorded in a chain of custody. Artifacts differ by source — computer, network and mobile device each leave different traces — and reporting documents what was found, how, and what it does not prove. Entrapment induces a crime and is illegal; enticement lures someone already intent and is legal, which is why a properly run honeypot is a control and a provoked employee is a liability.",
+            "Logging and monitoring are the senses that make investigations and detection possible. A SIEM correlates related events across sources into one meaningful alert; intrusion detection and prevention watch traffic and hosts; continuous monitoring assumes the environment changes daily; egress monitoring watches data leaving through DLP, proxy logs and NetFlow; threat intelligence feeds and threat hunting look for what signatures have not named yet; and user and entity behaviour analytics baselines normal conduct so valid credentials behaving abnormally still alert. Log management is the unglamorous foundation: centralised off-host, access-restricted, tamper-evident, clock-synchronised, retained longer than your realistic detection time, and never containing passwords or secrets — because a log store full of credentials is itself the breach. Local logs overwritten in seven days, on machines an attacker controls, are not evidence; they are a countdown."
+          ]
+        },
+        {
+          "heading": "Objectives 7.3–7.5 — Configuration, foundational operations, resource protection: the controlled everyday",
+          "body": [
+            "Configuration management keeps the estate in a known state: provisioning from approved baselines, automation so builds repeat identically, and drift detection that answers which setting changed, when, and under which change record. Foundational operations concepts govern the people running it. Least privilege and need-to-know limit what any account can reach; separation of duties ensures no one person requests, approves and executes a sensitive action alone; privileged account management vaults, rotates and records administrative access instead of sharing it; job rotation and mandatory vacations break the concealment that fraud needs; and service-level agreements state what operations owes the business, measurably. The managerial trap is treating these as bureaucracy: each one exists because a specific, repeated failure — the lone administrator, the shared root password, the employee who never takes leave — kept costing organisations money.",
+            "Resource protection applies the same discipline to media and physical assets. Media management inventories tapes, drives and removable media, marks them by classification, controls who may handle them, encrypts them in transit and storage, and destroys or sanitises them verifiably at end of life. Media protection techniques are layered: locked transport, controlled storage environments, handling procedures staff are actually trained in, and custody records that survive an audit. The exam pattern is consistent — a control that depends on everyone remembering, every time, with no inventory and no verification, is not a control. If backup tapes ride in an unlocked van, the encryption on the server they came from is decoration."
+          ]
+        },
+        {
+          "heading": "Objectives 7.6–7.7 — Incident management and defensive measures: the bad day, rehearsed",
+          "body": [
+            "Incident management runs detection, response, mitigation, reporting, recovery, remediation and lessons learned — in that order, and the order is the lesson. Response begins with containment: stop the spread before restoring anything, because recovery into an uncontained network re-infects the recovery. Mitigation reduces impact while the cause is addressed; reporting meets legal, regulatory and contractual notification duties on their clocks, not the team's; recovery returns service; remediation removes the root cause; and lessons learned changes controls, training or architecture so the same incident cannot recur the same way. Closing the ticket at restoration, with the cause still in production, is the failure the exam penalises. Roles, declaration authority and communication paths are named in advance, because an incident is the worst possible time to negotiate who is in charge.",
+            "Detective and preventive measures are the standing defences those incidents test. Firewalls — network, next-generation and web application — enforce what may pass and inspect what they can actually see; an IDS detects, an IPS prevents, and both are blind where traffic is encrypted past their placement. Allow lists permit only approved applications or destinations, deny lists block the known bad, and the choice between them is a statement about which error you prefer. Sandboxing detonates untrusted content away from production, honeypots and honeynets turn unused addresses into pure signal, anti-malware is one layer rather than the strategy, third-party security services extend coverage without transferring accountability, and machine-learning tools find patterns at scale while still needing tuning, ownership and a human who answers for their alerts. Every measure needs an owner and a metric, or it decays into decoration that reports green."
+          ]
+        },
+        {
+          "heading": "Objectives 7.8–7.9 — Patching and change: controlled movement under pressure",
+          "body": [
+            "Patch and vulnerability management starts with knowing what you run: an asset and software inventory, vulnerability scanning and intake, then prioritisation by exploitability and exposure rather than by severity score alone — an internet-facing flaw with a public exploit outranks a higher score behind three layers. Patches are evaluated, tested proportionately, approved, deployed in maintenance windows and verified afterwards, with metrics that track exposure time by severity. The hard cases define the programme: a critical patch that breaks a legacy application is not skipped silently, it gets a workaround, compensating controls, a named owner and an expiry date, formally accepted by someone with the authority to accept it. Emergency patches still follow an expedited process. A scanner whose findings nobody owns, like a patch queue nobody prioritises, produces reports instead of risk reduction.",
+            "Change management is the same discipline applied to every alteration, not only patches: request, impact and risk assessment, testing, approval by someone other than the requester, a backout plan, scheduled implementation, verification and updated documentation and baselines. Standard changes are pre-approved because they are routine and low-risk; normal changes take the full path; emergency changes are expedited, never skipped, with documentation completed afterwards. The purpose is not paperwork — it is that most outages are self-inflicted, and a controlled change process is how an organisation proves a change was intended, tested and reversible. When the exam offers an engineer deploying alone at 2 a.m. and telling nobody, or waiting a week while an outage continues, the defensible answer is the emergency path that exists precisely for that night."
+          ]
+        },
+        {
+          "heading": "Objectives 7.10–7.15 — Recovery, continuity, physical security, people: surviving the worst week",
+          "body": [
+            "Recovery strategies are chosen against time and data-loss tolerances set by the business, not by IT preference. Backup storage spans cloud, onsite and offsite copies, with immutable or offline copies ransomware cannot reach and restore tests that prove the copies work; incremental backups restore slowly, differential backups restore faster, and both are worthless untested. Recovery sites trade cost against speed: cold sites are space, warm sites hold equipment awaiting data, hot sites run mirrored and ready, reciprocal agreements borrow a partner's capacity, and multiple processing sites with high availability, quality of service and fault tolerance keep service running through component failure. Disaster recovery processes then govern the event itself — response, personnel safety, communications, assessment, restoration, training and awareness — and DRP tests climb from read-through and walkthrough through simulation and parallel testing to the rare, risky full interruption. Business continuity planning and exercises widen the lens beyond IT: alternate premises, remote work, supplier failure and staff availability, because restored systems nobody can reach recover nothing.",
+            "Physical security and personnel safety close the domain where it began: with people. Perimeter controls — fencing, lighting, barriers, guards, access vestibules — and internal controls — locks, mantraps, cameras, alarms, visitor management — layer so that tailgating, propped doors and unescorted visitors are prevented, not merely recorded. Personnel safety covers travel security, awareness training, emergency management and duress procedures, and its rule outranks every other objective in this domain: in an emergency, evacuate people first, escape-route doors fail safe, and systems, data and evidence come second. The manager who locks staff in with an intruder to protect a server room has failed the exam and the job. Operations, end to end, is the discipline of deciding these things in advance, rehearsing them, and being able to prove they work."
+          ]
+        },
+        {
+          "heading": "Exam essentials — high-yield recap",
+          "body": [
+            "Investigations: four types, burden of proof differs, legal early, order of volatility, hashed images, chain of custody, enticement legal and entrapment not. Monitoring: SIEM correlation, central protected logs retained past detection time, egress monitoring, UEBA for authorised-looking abuse, threat hunting for the unnamed. Everyday control: baselines with drift detection, least privilege, separation of duties, managed privileged access, job rotation, media encrypted and tracked in transit. Incidents: detect, respond and contain, mitigate, report, recover, remediate, lessons learned — never restore into an uncontained network, never close at restoration. Defences: WAF for application attacks, IDS detects and IPS prevents, honeypots as pure signal, sandboxing, allow versus deny lists, AI tools still need owners. Patching and change: prioritise by exploitability and exposure, compensating controls with owners and expiries, emergency change expedited and documented, never skipped. Recovery: immutable or offline backups with tested restores, cold/warm/hot sites by tolerated downtime, DRP tests read-through to full interruption, BC covers people and premises, physical layers prevent tailgating, and people always come first.",
+            "Written-lab scenario: a firm keeps seven days of local logs, shares one administrator account, sends backup tapes in an unlocked van, restores ransomware victims before containing the spread, skips a critical patch silently because it breaks a legacy application, deploys emergency fixes with no change record, has never tested a restore, and lets staff tailgate into the data centre. Rank the fixes by blast radius, name the objective behind each, and state what evidence would prove each control actually operates."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "title": "Which objective, and what proves the control operates?",
+          "code": "Finding                          Objective  Evidence it operates\n-------------------------------  ---------  ------------------------------\nLogs gone before incidents found 7.2        Central retention past detection\nShared administrator account     7.4        Vaulted, recorded privileged use\nTapes in an unlocked van         7.5        Encrypted media, custody records\nRestore before containment       7.6        Incident timeline, contained first\nCritical patch silently skipped  7.8        Owner, compensating control, expiry\nEmergency fix, no change record  7.9        Expedited approval, documented after\nBackups never restore-tested     7.10       Timed restore test results\nTailgating into the data centre  7.14       Interlocked doors, entry logs",
+          "explanation": "Every operational finding traces to a named objective. Fix the process behind it and demand operating evidence, not a one-time cleanup."
+        }
+      ],
+      "cheatSheet": [
+        [
+          "Objectives",
+          "7.1 investigations to 7.15 personnel safety (15 objectives)"
+        ],
+        [
+          "Order of volatility",
+          "Registers, memory, network state, disk, remote logs"
+        ],
+        [
+          "Chain of custody",
+          "Who held evidence, when, hashed at every step"
+        ],
+        [
+          "Log rule",
+          "Central, protected, retained past detection time"
+        ],
+        [
+          "UEBA + egress",
+          "Catches authorised-looking abuse and data leaving"
+        ],
+        [
+          "Separation of duties",
+          "No one requests, approves and executes alone"
+        ],
+        [
+          "Incident order",
+          "Detect, contain, mitigate, report, recover, remediate, learn"
+        ],
+        [
+          "Honeypot",
+          "No legitimate users: any touch is signal; enticement"
+        ],
+        [
+          "Patch exception",
+          "Compensating controls, owner, expiry — never silent"
+        ],
+        [
+          "Emergency change",
+          "Expedited and documented, never skipped"
+        ],
+        [
+          "Backup rule",
+          "Immutable or offline copies, restore-tested, offsite"
+        ],
+        [
+          "People first",
+          "Evacuate first; escape doors fail safe"
+        ]
+      ],
+      "further_reading": [
+        {
+          "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+        },
+        {
+          "title": "NIST SP 800-34 Rev. 1, Contingency Planning Guide",
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/final"
+        },
+        {
+          "title": "MITRE ATT&CK",
+          "url": "https://attack.mitre.org/"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Overview",
+          "caption": "Objectives covered (ISC2 outline, effective 15 April 2024): 7.1 investigations; 7.2 logging/monitoring; 7.3 configuration management; 7.4 foundational operations; 7.5 resource protection; 7.6 incident management; 7.7 detective/preventive measures; 7.8 patch/vulnerability management; 7.9 change management; 7.10 recovery strategies; 7.11 DR processes; 7.12 DRP testing; 7.13 business continuity; 7.14 physical security; 7.15 personnel safety.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "Objectives 7.1–7.2 — Investigations, logging and monitoring: seeing clearly, proving it later",
+          "caption": "Investigations come in four kinds — administrative, criminal, civil and regulatory — and the kind decides the burden of proof, the authority to search, and who must be involved before anyone touches a keyboard. Criminal cases need proof beyond reasonable doubt, civil cases a preponderance of evidence, and an internal inquiry that tramples evidence can destroy a prosecution the business later wants. So legal is involved early, evidence is collected in order of volatility (registers and cache, memory, network state and running processes, disk, then remote logs and archives), forensic images are hashed at acquisition and verification, and every handover is recorded in a chain of custody. Artifacts differ by source — computer, network and mobile device each leave different traces — and reporting documents what was found, how, and what it does not prove. Entrapment induces a crime and is illegal; enticement lures someone already intent and is legal, which is why a properly run honeypot is a control and a provoked employee is a liability.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Objectives",
+              "Order of volatility",
+              "Chain of custody"
+            ],
+            "items": [
+              {
+                "term": "Objectives",
+                "def": "7.1 investigations to 7.15 personnel safety (15 objectives)"
+              },
+              {
+                "term": "Order of volatility",
+                "def": "Registers, memory, network state, disk, remote logs"
+              },
+              {
+                "term": "Chain of custody",
+                "def": "Who held evidence, when, hashed at every step"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Objectives 7.3–7.5 — Configuration, foundational operations, resource protection: the controlled everyday",
+          "caption": "Configuration management keeps the estate in a known state: provisioning from approved baselines, automation so builds repeat identically, and drift detection that answers which setting changed, when, and under which change record. Foundational operations concepts govern the people running it. Least privilege and need-to-know limit what any account can reach; separation of duties ensures no one person requests, approves and executes a sensitive action alone; privileged account management vaults, rotates and records administrative access instead of sharing it; job rotation and mandatory vacations break the concealment that fraud needs; and service-level agreements state what operations owes the business, measurably. The managerial trap is treating these as bureaucracy: each one exists because a specific, repeated failure — the lone administrator, the shared root password, the employee who never takes leave — kept costing organisations money.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Separation of duties",
+              "Backup rule",
+              "People first"
+            ],
+            "items": [
+              {
+                "term": "Separation of duties",
+                "def": "No one requests, approves and executes alone"
+              },
+              {
+                "term": "Backup rule",
+                "def": "Immutable or offline copies, restore-tested, offsite"
+              },
+              {
+                "term": "People first",
+                "def": "Evacuate first; escape doors fail safe"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Objectives 7.6–7.7 — Incident management and defensive measures: the bad day, rehearsed",
+          "caption": "Incident management runs detection, response, mitigation, reporting, recovery, remediation and lessons learned — in that order, and the order is the lesson. Response begins with containment: stop the spread before restoring anything, because recovery into an uncontained network re-infects the recovery. Mitigation reduces impact while the cause is addressed; reporting meets legal, regulatory and contractual notification duties on their clocks, not the team's; recovery returns service; remediation removes the root cause; and lessons learned changes controls, training or architecture so the same incident cannot recur the same way. Closing the ticket at restoration, with the cause still in production, is the failure the exam penalises. Roles, declaration authority and communication paths are named in advance, because an incident is the worst possible time to negotiate who is in charge.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Incident order"
+            ],
+            "items": [
+              {
+                "term": "Incident order",
+                "def": "Detect, contain, mitigate, report, recover, remediate, learn"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Objectives 7.8–7.9 — Patching and change: controlled movement under pressure",
+          "caption": "Patch and vulnerability management starts with knowing what you run: an asset and software inventory, vulnerability scanning and intake, then prioritisation by exploitability and exposure rather than by severity score alone — an internet-facing flaw with a public exploit outranks a higher score behind three layers. Patches are evaluated, tested proportionately, approved, deployed in maintenance windows and verified afterwards, with metrics that track exposure time by severity. The hard cases define the programme: a critical patch that breaks a legacy application is not skipped silently, it gets a workaround, compensating controls, a named owner and an expiry date, formally accepted by someone with the authority to accept it. Emergency patches still follow an expedited process. A scanner whose findings nobody owns, like a patch queue nobody prioritises, produces reports instead of risk reduction.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Patch exception",
+              "Emergency change"
+            ],
+            "items": [
+              {
+                "term": "Patch exception",
+                "def": "Compensating controls, owner, expiry — never silent"
+              },
+              {
+                "term": "Emergency change",
+                "def": "Expedited and documented, never skipped"
+              }
+            ]
           }
         }
       ]
@@ -140481,6 +141036,10 @@
   },
   "deckI18n": {
     "fr": {
+      "cissp-d7b": {
+        "title": "Domaine 7 : Opérations de sécurité en profondeur (13 %)",
+        "summary": "Enquêtes et criminalistique, journalisation et surveillance, configuration et opérations privilégiées, gestion des incidents, correctifs et changements, reprise et reprise après sinistre, sécurité physique et sécurité du personnel."
+      },
       "cissp-d8b": {
         "title": "Domaine 8 : Développement logiciel en profondeur (10 %)",
         "summary": "Cycle de développement sécurisé et DevSecOps, dépôts de code et chaîne d'approvisionnement, codage sécurisé et API, bases de données, code malveillant et sécurité de l'IA/ML."
@@ -141391,6 +141950,10 @@
       }
     },
     "es": {
+      "cissp-d7b": {
+        "title": "Dominio 7: Operaciones de seguridad en profundidad (13 %)",
+        "summary": "Investigaciones y forense, registro y monitoreo, configuración y operaciones privilegiadas, gestión de incidentes, parches y cambios, recuperación y recuperación ante desastres, seguridad física y seguridad del personal."
+      },
       "cissp-d8b": {
         "title": "Dominio 8: Desarrollo de software en profundidad (10 %)",
         "summary": "Ciclo de desarrollo seguro y DevSecOps, repositorios de código y cadena de suministro, codificación segura y API, bases de datos, código malicioso y seguridad de IA/ML."

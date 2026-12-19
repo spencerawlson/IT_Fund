@@ -37,8 +37,8 @@ describe('catalogue i18n', () => {
     }
   });
 
-  it('translates every lesson title/summary (227/227)', () => {
-    expect(allLessons).toHaveLength(227);
+  it('translates every lesson title/summary (228/228)', () => {
+    expect(allLessons).toHaveLength(228);
     for (const lang of ['fr', 'es']) {
       for (const lesson of allLessons) {
         const l = localizeLesson(lesson, lang);

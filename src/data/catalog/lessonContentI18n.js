@@ -39,8 +39,8 @@ export const LESSON_CONTENT_I18N = {
   es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs },
 };
 
-// Translation queue: cissp-d8b deep dive (added 2026-12-19) —
-// Security+ (9/9), CISSP (23/24, incl. cissp-d3b/d4b/d5b/d6b deep
+// Translation queue: cissp-d7b + cissp-d8b deep dives (added 2026-12-19) —
+// Security+ (9/9), CISSP (23/25, incl. cissp-d3b/d4b/d5b/d6b deep
 // dives translated 2026-12-19), Introduction to IT (6/6), Networking
 // (9/9) and Linux & Systems Administration (10/10) are fully translated
 // fr-FR + es, plus rt-routing-security, plus first 8 Cybersecurity
@@ -48,4 +48,4 @@ export const LESSON_CONTENT_I18N = {
 // future track fills in: lessons not yet translated, in lesson order,
 // with exact English-source counts (verified by lessonI18n.test.js).
 // Counts are per lesson, per language: fr and es each need this much work.
-export const LESSON_I18N_QUEUE = [{ lessonId: "cissp-d8b", langs: ["fr", "es"], overview: 2, learnSections: 6, learnParagraphs: 12, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 12, furtherReading: 3, sourceChars: 13930, sourceWords: 1854 }];
+export const LESSON_I18N_QUEUE = [{ lessonId: "cissp-d7b", langs: ["fr", "es"], overview: 2, learnSections: 6, learnParagraphs: 12, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 12, furtherReading: 3, sourceChars: 15002, sourceWords: 1997 }, { lessonId: "cissp-d8b", langs: ["fr", "es"], overview: 2, learnSections: 6, learnParagraphs: 12, stacks: 0, stackItems: 0, examples: 1, cheatSheet: 12, furtherReading: 3, sourceChars: 13930, sourceWords: 1854 }];
