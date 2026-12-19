@@ -14,9 +14,11 @@
 //   2. The CISSP relevance tier (core vs supplementary) used by the exam
 //      sampler. Tiering changes WHICH cards fill a domain quota, never the
 //      quota itself — domain weights are unchanged.
-//   3. Twenty-four reviewed judgment questions (6 each: Domains 2, 5, 6). Original,
-//      fictional scenarios. English-first: FR/ES are identified as pending
-//      follow-up, never labelled as translated.
+//   3. Twenty-four reviewed judgment questions (8 each: Domains 2, 5, 6). Original,
+//      fictional scenarios. Translated fr-FR + es in
+//      src/data/academy/i18n/cissp-judgment.{fr,es}.js (shared UUIDs, same
+//      option order); the exporter validates completeness and the backend
+//      serves the overlay inside a fr/es CISSP exam.
 //   4. The remaining 12 scenario ideas as backlog only (titles/domains,
 //      status "backlog" — not implemented, not served as questions).
 //
@@ -168,7 +170,8 @@ const judgment = (q) => ({
   outlineVersion: '2024-04-15',
   objectiveVersions: { current: q.objectiveId, upcoming2027: q.objectiveId },
   language: 'en',
-  translationsPending: ['fr', 'es'],
+  // fr-FR + es overlays ship in i18n/cissp-judgment.{fr,es}.js.
+  translationsPending: [],
   fictional: true,
   reviewed: true,
   ...q,
@@ -688,7 +691,8 @@ export const CISSP_JUDGMENT_QUESTIONS = [
 // mapped to a current-outline objective and routed to the lesson that
 // teaches it. Equal per-domain counts (not exam-weighted) so every domain
 // gets a readable signal; the report ranks weak objectives and routes the
-// learner to those lessons. English-first, FR/ES pending like judgment.
+// learner to those lessons. English-first, FR/ES still pending (the
+// judgment questions are translated; the diagnostic is not yet).
 const diagnostic = (q) => ({
   relevanceTier: 'core',
   outlineVersion: '2024-04-15',

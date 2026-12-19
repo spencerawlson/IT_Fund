@@ -21,7 +21,11 @@ Endpoints (mounted on both /content/* and /api/content/*, like the other routers
   GET /content/note/{key}         one module study note
   GET /content/exam/{cert_id}     a freshly built timed exam (server-side pool);
                                   ?lang=fr|es is all-or-nothing per cert
-                                  pool (see build_exam), else English
+                                  pool (see build_exam), else English.
+                                  The CISSP judgment questions ride the
+                                  same flip: translated fr/es overlays
+                                  (cisspPhase2.judgmentI18n) are served
+                                  inside a fr/es exam, English otherwise
 
 Gating (same semantics as the AI tutor, backend/ai_tutor.py):
   - free deck / free lesson: 200 for anyone, no sign-in needed.
@@ -444,6 +448,16 @@ def _exam_served_lang(data: dict, cert_id: str, lang: str) -> str:
     )
     if needs_fallback and any(c["id"] not in overlays for c in _all_cards(data)):
         return "en"
+    if cert_id == "cissp":
+        # Judgment questions are part of the CISSP exam in every language:
+        # the exam only flips when every one of them has a complete overlay
+        # in `lang`, so a fr/es exam never silently drops them or mixes
+        # English judgment questions into a translated exam.
+        phase2 = data.get("cisspPhase2") or {}
+        judgment = phase2.get("judgmentQuestions") or []
+        j_overlays = (phase2.get("judgmentI18n") or {}).get(lang) or {}
+        if any(q["id"] not in j_overlays for q in judgment):
+            return "en"
     return lang
 
 
@@ -454,11 +468,22 @@ def _cissp_relevance_tier(card: dict) -> str:
     return "core" if card.get("trackId") == "cissp" else "supplementary"
 
 
-def _judgment_question_view(q: dict) -> dict:
+def _judgment_question_view(q: dict, lang: str = "en", overlay: dict | None = None) -> dict:
     """One reviewed judgment question in the exam question shape. Authored
     option order is preserved (correct positions are deliberately varied
-    across the set), and every option's rationale rides along for review."""
-    options = [o["text"] for o in q["options"]]
+    across the set), and every option's rationale rides along for review.
+
+    With a fr/es `overlay` (cisspPhase2.judgmentI18n[lang][id], same UUID,
+    options in authored order) the stem/options/rationales/takeaway are the
+    translated strings and `language` names what was served; identity,
+    domain, objective and `correct` are language-neutral and unchanged.
+    Without an overlay the English original is served as "en" — the
+    diagnostic questions (not yet translated) take this path."""
+    served = overlay if (lang in CONTENT_LANGS and overlay) else None
+    stem = served["stem"] if served else q["stem"]
+    takeaway = served["takeaway"] if served else q["takeaway"]
+    raw_options = served["options"] if served else q["options"]
+    options = [o["text"] for o in raw_options]
     return {
         "id": q["id"],
         "domain": q["domain"],
@@ -466,9 +491,9 @@ def _judgment_question_view(q: dict) -> dict:
             "id": q["id"],
             "deckId": "cissp-judgment",
             "trackId": "cissp",
-            "q": q["stem"],
+            "q": stem,
             "a": options[q["correctIndex"]],
-            "x": q["takeaway"],
+            "x": takeaway,
         },
         "options": options,
         "correct": q["correctIndex"],
@@ -479,9 +504,9 @@ def _judgment_question_view(q: dict) -> dict:
         "objectiveId": q["objectiveId"],
         "outlineVersion": q["outlineVersion"],
         "difficulty": q["difficulty"],
-        "takeaway": q["takeaway"],
-        "optionRationales": [o["rationale"] for o in q["options"]],
-        "language": q.get("language", "en"),
+        "takeaway": takeaway,
+        "optionRationales": [o["rationale"] for o in raw_options],
+        "language": lang if served else q.get("language", "en"),
         "translationsPending": list(q.get("translationsPending") or []),
     }
 
@@ -599,13 +624,14 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
     # questions. Quotas above come from the CURRENT production weights and
     # are not touched; within a quota, at least half (coreFloorFraction)
     # comes from core when supply allows. Judgment questions are core and
-    # are included first within their domain quota. They are English-first,
-    # so they only join an English-served exam — a future fr/es exam must
-    # not silently mix them in untranslated.
+    # are included first within their domain quota, in the served language:
+    # English originals in an English exam, the fr/es overlay in a fr/es
+    # exam (the all-or-nothing flip in _exam_served_lang guarantees every
+    # judgment question is translated before a fr/es CISSP exam serves).
     phase2 = data.get("cisspPhase2") or {}
     judgment_by_domain: dict[int, list[dict]] = {}
     core_floor_fraction = 0.5
-    if cert_id == "cissp" and served_lang == "en":
+    if cert_id == "cissp":
         core_floor_fraction = float((phase2.get("relevance") or {}).get("coreFloorFraction", 0.5))
         for q in phase2.get("judgmentQuestions") or []:
             judgment_by_domain.setdefault(q["domain"], []).append(q)
@@ -666,7 +692,11 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
         if cert_id == "cissp":
             question["relevanceTier"] = _cissp_relevance_tier(card)
         questions.append(question)
-    questions.extend(_judgment_question_view(q) for q in picked_judgment)
+    j_overlays = (phase2.get("judgmentI18n") or {}).get(served_lang) or {}
+    questions.extend(
+        _judgment_question_view(q, served_lang, j_overlays.get(q["id"]))
+        for q in picked_judgment
+    )
     rng.shuffle(questions)
     return {"questions": questions, "quotas": quotas, "shortfalls": shortfalls, "lang": served_lang}
 
@@ -698,8 +728,9 @@ def build_diagnostic(data: dict, rng: random.Random | None = None) -> dict:
     (equal counts, not exam-weighted, so every domain gets a readable
     signal), each mapped to a current-outline objective and routed to the
     lesson that teaches it. Authored option order is preserved; question
-    order is shuffled within the whole set. English-first: FR/ES pending,
-    served honestly as lang "en" like the judgment questions."""
+    order is shuffled within the whole set. English-first: FR/ES pending
+    for the diagnostic (the judgment questions are translated), served
+    honestly as lang "en"."""
     rng = rng or random.Random()
     phase2 = data.get("cisspPhase2") or {}
     questions = [_judgment_question_view(q) for q in phase2.get("diagnosticQuestions") or []]

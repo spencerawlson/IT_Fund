@@ -685,7 +685,8 @@ def test_cissp_exam_includes_judgment_questions_and_core_floor():
             assert q["objectiveId"].startswith(f"{q['domain']}.")
             assert q["outlineVersion"] == "2024-04-15"
             assert q["relevanceTier"] == "core"
-            assert q["translationsPending"] == ["fr", "es"]
+            assert q["translationsPending"] == []
+            assert q["language"] == "en"
             assert q["options"][q["correct"]] == q["card"]["a"]
         # Varied correct positions survive (authored order preserved).
         assert len({q["correct"] for q in judgment}) >= 3
@@ -707,6 +708,101 @@ def test_cissp_exam_french_request_serves_english_honestly_with_judgment():
     data = r.json()
     assert data["lang"] == "en"
     assert len([q for q in data["questions"] if q.get("judgment")]) == 6
+
+
+def test_cissp_judgment_translations_complete_in_dataset():
+    data = content_mod.load_data()
+    phase2 = data["cisspPhase2"]
+    questions = phase2["judgmentQuestions"]
+    assert len(questions) == 24
+    for lang in ("fr", "es"):
+        overlay = phase2["judgmentI18n"][lang]
+        assert set(overlay) == {q["id"] for q in questions}
+        for q in questions:
+            t = overlay[q["id"]]
+            assert t["stem"] and t["stem"] != q["stem"]
+            assert t["takeaway"]
+            assert len(t["options"]) == 4
+            assert all(o["text"] and o["rationale"] for o in t["options"])
+            lengths = [len(o["text"]) for o in t["options"]]
+            longest_distractor = max(
+                n for i, n in enumerate(lengths) if i != q["correctIndex"])
+            assert lengths[q["correctIndex"]] < longest_distractor
+            assert min(lengths) >= 0.8 * max(lengths)
+
+
+def _cissp_pool_overlay(data, lang):
+    pool = content_mod._cert_pool_cards(data, "cissp")
+    return {
+        c["id"]: {
+            "q": f"{lang}-Q {c['id']}",
+            "a": f"{lang}-A {c['id']}",
+            "x": f"{lang}-X {c['id']}",
+            "wrong": [f"{lang}-W{i} {c['id']}" for i in range(len(c["wrong"]))],
+        }
+        for c in pool
+    }
+
+
+def test_cissp_exam_serves_translated_judgment_when_pool_complete(monkeypatch):
+    # The real CISSP card pool is not fully translated yet, so a fr/es
+    # request still serves the English exam honestly (test above). Inject a
+    # complete card pool to prove the flip: judgment questions then serve
+    # their real fr/es overlays, same UUIDs/order/correct index.
+    data = content_mod.load_data()
+    fake = {
+        **data,
+        "cardsI18n": {
+            "fr": _cissp_pool_overlay(data, "FR"),
+            "es": _cissp_pool_overlay(data, "ES"),
+        },
+    }
+    monkeypatch.setattr(content_mod, "_data", fake)
+    by_id = {q["id"]: q for q in data["cisspPhase2"]["judgmentQuestions"]}
+    cookies, _ = _subscriber()
+    for lang in ("fr", "es"):
+        r = client.get(f"/api/content/exam/cissp?lang={lang}", cookies=cookies)
+        assert r.status_code == 200
+        body = r.json()
+        assert body["lang"] == lang
+        assert len(body["questions"]) == 100
+        judgment = [q for q in body["questions"] if q.get("judgment")]
+        assert len(judgment) == 6
+        assert sorted(q["domain"] for q in judgment) == [2, 2, 5, 5, 6, 6]
+        for q in judgment:
+            overlay = data["cisspPhase2"]["judgmentI18n"][lang][q["id"]]
+            assert q["language"] == lang
+            assert q["translationsPending"] == []
+            assert q["card"]["q"] == overlay["stem"]
+            assert q["options"] == [o["text"] for o in overlay["options"]]
+            assert q["optionRationales"] == [o["rationale"] for o in overlay["options"]]
+            assert q["takeaway"] == overlay["takeaway"]
+            assert q["card"]["x"] == overlay["takeaway"]
+            assert q["correct"] == by_id[q["id"]]["correctIndex"]
+            assert q["options"][q["correct"]] == q["card"]["a"]
+
+
+def test_cissp_exam_stays_english_if_a_judgment_translation_is_missing(monkeypatch):
+    # All-or-nothing: even with a complete card pool, one missing judgment
+    # overlay keeps the whole CISSP exam English rather than dropping the
+    # judgment questions or mixing languages.
+    import copy as _copy
+
+    data = content_mod.load_data()
+    phase2 = _copy.deepcopy(data["cisspPhase2"])
+    phase2["judgmentI18n"]["fr"].pop(next(iter(phase2["judgmentI18n"]["fr"])))
+    fake = {
+        **data,
+        "cardsI18n": {"fr": _cissp_pool_overlay(data, "FR"), "es": {}},
+        "cisspPhase2": phase2,
+    }
+    monkeypatch.setattr(content_mod, "_data", fake)
+    cookies, _ = _subscriber()
+    body = client.get("/api/content/exam/cissp?lang=fr", cookies=cookies).json()
+    assert body["lang"] == "en"
+    judgment = [q for q in body["questions"] if q.get("judgment")]
+    assert len(judgment) == 6
+    assert all(q["language"] == "en" for q in judgment)
 
 
 def test_cissp_exam_seen_ids_are_deprioritised_not_excluded():
