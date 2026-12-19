@@ -7,6 +7,8 @@ import {
   fetchExam,
   fetchExamLang,
   getFreeLessonContentSync,
+  fetchDiagnostic,
+  submitDiagnostic,
   resolveCards,
   clearContentCache,
   lessonTextFromContent,
@@ -210,6 +212,28 @@ describe('getFreeLessonContentSync practice language', () => {
     expect(fr.translatedCards).toBe(fr.cardCount);
     expect(fr.translatedPuzzles).toBe(fr.puzzleCount);
     expect(fr.deckCards[0].q).toBe('La couche 1 du modèle OSI est la…');
+  });
+});
+
+describe('diagnostic lang threading', () => {
+  it('fetchDiagnostic threads lang and defaults to English', async () => {
+    mockFetch(okJson({ questions: [], lang: 'fr' }));
+    const result = await fetchDiagnostic('fr');
+    expect(fetch).toHaveBeenCalledWith('/api/content/cissp-diagnostic?lang=fr', { credentials: 'include' });
+    expect(result.lang).toBe('fr');
+    mockFetch(okJson({ questions: [], lang: 'en' }));
+    await fetchDiagnostic();
+    expect(fetch).toHaveBeenCalledWith('/api/content/cissp-diagnostic', { credentials: 'include' });
+  });
+
+  it('submitDiagnostic threads lang to the score endpoint', async () => {
+    mockFetch(okJson({ total: 40, correct: 0, lang: 'es' }));
+    const result = await submitDiagnostic({ q1: 0 }, 'es');
+    expect(fetch).toHaveBeenCalledWith(
+      '/api/content/cissp-diagnostic/score?lang=es',
+      expect.objectContaining({ method: 'POST', body: JSON.stringify({ answers: { q1: 0 } }) }),
+    );
+    expect(result.lang).toBe('es');
   });
 });
 

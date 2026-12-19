@@ -241,15 +241,19 @@ export async function getModuleNote(key, fallbackDetail) {
  */
 /** The 40-question CISSP diagnostic pre-test (5 per domain, objective-
  * mapped, routed to lessons). Free with a signed-in account; answers are
- * withheld server-side. English-first; response lang says so. */
-export function fetchDiagnostic() {
-  return fetchJson('/content/cissp-diagnostic');
+ * withheld server-side. `lang` fr/es serves the translated overlay; the
+ * response `lang` names what was actually served. */
+export function fetchDiagnostic(lang = 'en') {
+  const query = lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : '';
+  return fetchJson(`/content/cissp-diagnostic${query}`);
 }
 
 /** Score the diagnostic server-side: breakdown is free for any signed-in
- * account; the missed-question review rides along only for subscribers. */
-export async function submitDiagnostic(answers) {
-  const res = await fetch(`${API_BASE}/content/cissp-diagnostic/score`, {
+ * account; the missed-question review rides along only for subscribers,
+ * in `lang` when translated. */
+export async function submitDiagnostic(answers, lang = 'en') {
+  const query = lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : '';
+  const res = await fetch(`${API_BASE}/content/cissp-diagnostic/score${query}`, {
     method: 'POST',
     credentials: 'include',
     headers: { 'Content-Type': 'application/json' },

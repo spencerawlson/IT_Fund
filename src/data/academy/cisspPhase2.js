@@ -691,14 +691,16 @@ export const CISSP_JUDGMENT_QUESTIONS = [
 // mapped to a current-outline objective and routed to the lesson that
 // teaches it. Equal per-domain counts (not exam-weighted) so every domain
 // gets a readable signal; the report ranks weak objectives and routes the
-// learner to those lessons. English-first, FR/ES still pending (the
-// judgment questions are translated; the diagnostic is not yet).
+// learner to those lessons. Translated fr-FR + es in
+// src/data/academy/i18n/cissp-diagnostic.{fr,es}.js (shared UUIDs, same
+// option order); the exporter validates completeness and length balance,
+// and the backend serves the overlay for ?lang=fr|es.
 const diagnostic = (q) => ({
   relevanceTier: 'core',
   outlineVersion: '2024-04-15',
   objectiveVersions: { current: q.objectiveId, upcoming2027: q.objectiveId },
   language: 'en',
-  translationsPending: ['fr', 'es'],
+  translationsPending: [],
   fictional: true,
   reviewed: true,
   diagnostic: true,

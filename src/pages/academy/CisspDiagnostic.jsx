@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowLeft, Check, ChevronLeft, ChevronRight, ListChecks, Play, RotateCcw, Target, TriangleAlert, X,
+  ArrowLeft, Check, ChevronLeft, ChevronRight, ListChecks, Play, RotateCcw, Target, TriangleAlert,
 } from 'lucide-react';
 import { Button, Card, ProgressBar } from '@/components/ui-glass';
 import { CISSP_DOMAINS } from '@/data/academy';
@@ -19,10 +19,10 @@ import { useLanguage } from '@/i18n/LanguageContext';
 // signed-in account (Spencer, 2026-12-19): questions are built server-side
 // with answers withheld, scoring is server-side, the breakdown + study
 // plan are free, and the missed-question review is subscriber-only.
-// English-first, FR/ES pending — the page chrome is localized and the
-// served language is stated honestly.
+// Questions are served in the UI language (EN/fr-FR/ES overlays,
+// server-side); domain and objective titles localize via locale keys.
 export default function CisspDiagnostic() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   useDocumentTitle(t('diagnostic.documentTitle'));
   const { isAuthenticated, isLoadingAuth: authLoading } = useAuth();
   const [session, setSession] = useState(null);
@@ -33,7 +33,7 @@ export default function CisspDiagnostic() {
     setStarting(true);
     setStartError(null);
     try {
-      const data = await fetchDiagnostic();
+      const data = await fetchDiagnostic(lang);
       setSession({
         questions: data.questions,
         objectiveMap: data.objectiveMap,
@@ -102,7 +102,7 @@ export default function CisspDiagnostic() {
 }
 
 function Running({ session, setSession }) {
-  const { t, tOr } = useLanguage();
+  const { t, tOr, lang } = useLanguage();
   const q = session.questions[session.index];
   const domainById = Object.fromEntries(CISSP_DOMAINS.map((d) => [d.id, d]));
   const answered = Object.keys(session.answers).length;
@@ -114,7 +114,7 @@ function Running({ session, setSession }) {
     setFinishing(true);
     setFinishError(false);
     try {
-      const result = await submitDiagnostic(session.answers);
+      const result = await submitDiagnostic(session.answers, lang);
       setSession({ ...session, result });
       window.scrollTo({ top: 0 });
     } catch {
@@ -230,7 +230,7 @@ function Report({ session, onRestart, starting }) {
                   {pd.pct}% <span className="text-ink-3">({pd.correct}/{pd.total})</span>
                 </p>
               </div>
-              <ProgressBar className="mt-2" value={pd.pct} label={t('exam.domainProgress', { id: pd.domain, title: pd.title })} showValue={false} size="sm" />
+              <ProgressBar className="mt-2" value={pd.pct} label={t('exam.domainProgress', { id: pd.domain, title: tOr(`exam.domain.cissp.${pd.domain}`, pd.title) })} showValue={false} size="sm" />
             </li>
           ))}
         </ul>
@@ -251,7 +251,7 @@ function Report({ session, onRestart, starting }) {
                     <p className="text-small text-ink-2">
                       {result.weakObjectives
                         .filter((o) => step.objectives.includes(o.objectiveId))
-                        .map((o) => o.title)
+                        .map((o) => tOr(`diagnostic.objectiveTitle.${o.objectiveId}`, o.title))
                         .join(' · ')}
                     </p>
                   </div>
@@ -322,9 +322,6 @@ function Report({ session, onRestart, starting }) {
           </ul>
         </section>
       )}
-      <p className="mt-8 flex items-center gap-2 text-small text-ink-3">
-        <X size={14} aria-hidden="true" />{t('diagnostic.englishNote')}
-      </p>
     </div>
   );
 }

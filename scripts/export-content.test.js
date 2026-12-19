@@ -880,10 +880,39 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
     expect(census().cisspJudgmentTranslated).toEqual({ fr: 24, es: 24 });
   });
 
+  it('diagnostic questions are fully translated fr + es, length-balanced', () => {
+    const { diagnosticQuestions, diagnosticI18n } = buildContentJson().cisspPhase2;
+    expect(diagnosticQuestions).toHaveLength(40);
+    expect(Object.keys(diagnosticI18n).sort()).toEqual(['es', 'fr']);
+    for (const lang of ['fr', 'es']) {
+      // Every question, no extras, keyed by the shared UUID.
+      expect(Object.keys(diagnosticI18n[lang]).sort())
+        .toEqual(diagnosticQuestions.map((q) => q.id).sort());
+      for (const q of diagnosticQuestions) {
+        expect(q.translationsPending).toEqual([]);
+        const t = diagnosticI18n[lang][q.id];
+        expect(t.stem).toBeTruthy();
+        expect(t.stem).not.toBe(q.stem);
+        expect(t.takeaway).toBeTruthy();
+        expect(t.options).toHaveLength(4);
+        expect(t.options.every((o) => o.text && o.rationale)).toBe(true);
+        // Length-bias guard in translation: correct is never the longest
+        // (or tied-longest) and no option is a throwaway stub.
+        const lengths = t.options.map((o) => o.text.length);
+        const longestDistractor = Math.max(
+          ...lengths.filter((_, i) => i !== q.correctIndex),
+        );
+        expect(lengths[q.correctIndex]).toBeLessThan(longestDistractor);
+        expect(Math.min(...lengths)).toBeGreaterThanOrEqual(0.8 * Math.max(...lengths));
+      }
+    }
+    expect(census().cisspDiagnosticTranslated).toEqual({ fr: 40, es: 40 });
+  });
+
   it('judgment bodies are API-only: absent from the public build (canary)', () => {
     const pubText = JSON.stringify(buildPublicData());
     const committedText = readFileSync(join(ROOT, 'src', 'data', 'content-public.js'), 'utf8');
-    for (const canary of ['Harborline Insurance', 'Northgate Outfitters', 'Cedarline Freight', 'Valebridge Pay', 'Aldergrove Components', 'Merrivale Health', 'Corvid Financial', 'Pellinore Mutual', 'Sable & Fern', 'Harrowgate Freight', 'cisspPhase2', 'judgmentI18n', 'obligation de conservation légale', 'retención legal (legal hold)']) {
+    for (const canary of ['Harborline Insurance', 'Northgate Outfitters', 'Cedarline Freight', 'Valebridge Pay', 'Aldergrove Components', 'Merrivale Health', 'Corvid Financial', 'Pellinore Mutual', 'Sable & Fern', 'Harrowgate Freight', 'cisspPhase2', 'judgmentI18n', 'diagnosticI18n', 'obligation de conservation légale', 'retención legal (legal hold)', 'Une unité métier veut lancer', 'Una unidad de negocio quiere lanzar', 'A business unit wants to launch']) {
       expect(pubText).not.toContain(canary);
       expect(committedText).not.toContain(canary);
     }
@@ -915,5 +944,14 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
       full.objectiveMap, full.relevance, full.judgmentQuestions,
       full.scenarioBacklog, full.diagnosticQuestions, unknown,
     )).toThrow(/unknown question/);
+    // Same for the diagnostic overlay: a missing fr/es question is a hard
+    // export error, never a silent English mix inside the diagnostic.
+    const diagMissing = structuredClone(full.diagnosticI18n);
+    delete diagMissing.es[full.diagnosticQuestions[0].id];
+    expect(() => validateCisspPhase2(
+      full.objectiveMap, full.relevance, full.judgmentQuestions,
+      full.scenarioBacklog, full.diagnosticQuestions, full.judgmentI18n,
+      diagMissing,
+    )).toThrow(/diagnosticI18n\.es missing/);
   });
 });
