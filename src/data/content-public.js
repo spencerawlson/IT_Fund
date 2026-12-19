@@ -21364,6 +21364,181 @@ export const tracks = [
               }
             ],
             "puzzles": []
+          },
+          {
+            "id": "cissp-d5b",
+            "title": "Domain 5: Identity & Access Deep Dive (13%)",
+            "summary": "Identity lifecycle and provisioning, access models, federation and tokens, and credential attacks.",
+            "cissp": [
+              5
+            ],
+            "sources": [
+              "cissp-outline",
+              "nist-glossary",
+              "destcert"
+            ],
+            "cards": [
+              {
+                "id": "65127381-34d1-4c96-905f-db5633d7fe24",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-0"
+              },
+              {
+                "id": "0146bab8-d04a-42f5-baab-90dbf88604a1",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-1"
+              },
+              {
+                "id": "42200286-68e7-4334-a4cf-a7115b88967c",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-2"
+              },
+              {
+                "id": "23224b74-28d9-4671-9484-92844459c111",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-3"
+              },
+              {
+                "id": "7db16ddf-b048-4641-b22f-a5ed25b3230c",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-4"
+              },
+              {
+                "id": "bc2d6a5c-b8ff-4343-94db-91c6c99c2a56",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-5"
+              },
+              {
+                "id": "646fc4ac-1b39-4aa9-b92b-f20123d6d3ae",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-6"
+              },
+              {
+                "id": "b0b0e2f6-472d-41ab-b5c5-d1b1095bbef2",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-7"
+              },
+              {
+                "id": "c4c05df3-dc51-44cd-b4d3-50cdb34e4d20",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-8"
+              },
+              {
+                "id": "3c806fa3-a460-41bc-95f0-6479d575d983",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-9"
+              },
+              {
+                "id": "52bdcc65-9fc0-43bf-9b77-2122bd3a08ca",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-10"
+              },
+              {
+                "id": "dace576d-6fb3-4d1c-a5a9-da6756678a93",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-11"
+              },
+              {
+                "id": "70b7cefd-d936-4015-8858-a5fc84228aea",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-12"
+              },
+              {
+                "id": "a6f7528d-563a-4347-abcb-e24904bb0e51",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-13"
+              },
+              {
+                "id": "34fa22d5-4923-41a9-a572-0e2da7d47b3b",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-14"
+              },
+              {
+                "id": "4edcbeb5-d461-4500-8b47-db7be801eb63",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-15"
+              },
+              {
+                "id": "3aeaab04-0057-4993-a14d-185228110867",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-16"
+              },
+              {
+                "id": "7773efa2-27af-4af2-9686-092602e32b1f",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-17"
+              },
+              {
+                "id": "4315763e-5779-45c9-82a0-169c14bd53a5",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-18"
+              },
+              {
+                "id": "b71164d6-c8d0-4487-8cbb-495303609953",
+                "deckId": "cissp-d5b",
+                "trackId": "cissp",
+                "rev": 1,
+                "legacyId": "cissp-d5b-19"
+              }
+            ],
+            "trackId": "cissp",
+            "tierId": "intermediate",
+            "resources": [
+              {
+                "id": "cissp-outline",
+                "title": "ISC2 CISSP exam outline",
+                "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+              },
+              {
+                "id": "nist-glossary",
+                "title": "NIST CSRC Glossary",
+                "url": "https://csrc.nist.gov/glossary"
+              },
+              {
+                "id": "destcert",
+                "title": "Destination Certification CISSP MindMaps (free videos + PDF)",
+                "url": "https://destcert.com/cissp-mindmaps/"
+              }
+            ],
+            "puzzles": []
           }
         ]
       },
@@ -32054,6 +32229,7 @@ export const lessonExcerpts = {
   "cissp-d3b": "Objectives covered (ISC2 outline, effective 15 April 2024): 3.1 secure design principles and models; 3.2 cryptography and key management; 3.3 physical and site security design; 3.4 secure architecture for systems and cloud. This deep dive assumes Domain 3 core and goes where one lesson cannot: key custody, model limits, evaluation assurance, systems that cannot be patched, and buildings as a control.",
   "cissp-d4": "Domain 4 (13%) is secure network architecture: protecting data as it moves, isolating what should not talk, and giving users access to exactly what they need without trusting the network itself.",
   "cissp-d5": "Domain 5 (13%) is identity and access management: making sure the right people, and only they, reach the right resources, and that everything they do is attributable to them.",
+  "cissp-d5b": "Objectives covered (ISC2 outline, effective 15 April 2024): 5.1 access to assets; 5.2 identification and authentication; 5.3 federation; 5.4 authorisation mechanisms; 5.5 identity and access provisioning lifecycle; 5.6 authentication systems.",
   "cissp-d6": "Domain 6 (12%) asks how you know your controls actually work. Assessment and testing range from automated scans to independent audits, and their results must reach leadership in terms the business understands.",
   "cissp-d7": "Domain 7 (13%) is security operations: running investigations, handling incidents, patching, backing up and recovering, and keeping people safe. It is where policy meets the 3 a.m. phone call.",
   "cissp-d8": "Domain 8 (10%) is software development security. Most vulnerabilities are written, not installed, so the cheapest place to fix them is in requirements and design, long before code reaches production.",
@@ -34896,6 +35072,10 @@ export const freeDeckContentI18n = {
 
 export const deckTitlesI18n = {
   "fr": {
+    "cissp-d5b": {
+      "title": "Domaine 5 : Identité et accès en profondeur (13 %)",
+      "summary": "Cycle de vie des identités et provisionnement, modèles d’accès, fédération et jetons, attaques contre les identifiants."
+    },
     "cissp-d3b": {
       "title": "Domaine 3 : Architecture en profondeur (13 %)",
       "summary": "Cycle de vie cryptographique et HSM, modèles en profondeur, évaluation, systèmes industriels et conception physique."
@@ -35790,6 +35970,10 @@ export const deckTitlesI18n = {
     }
   },
   "es": {
+    "cissp-d5b": {
+      "title": "Dominio 5: Identidad y acceso en profundidad (13 %)",
+      "summary": "Ciclo de vida de identidades y aprovisionamiento, modelos de acceso, federación y tokens, ataques a credenciales."
+    },
     "cissp-d3b": {
       "title": "Dominio 3: Arquitectura en profundidad (13 %)",
       "summary": "Ciclo de vida criptográfico y HSM, modelos en profundidad, evaluación, sistemas industriales y diseño físico."

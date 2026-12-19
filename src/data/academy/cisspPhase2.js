@@ -14,7 +14,7 @@
 //   2. The CISSP relevance tier (core vs supplementary) used by the exam
 //      sampler. Tiering changes WHICH cards fill a domain quota, never the
 //      quota itself — domain weights are unchanged.
-//   3. Eighteen reviewed judgment questions (6 each: Domains 2, 5, 6). Original,
+//   3. Twenty-four reviewed judgment questions (6 each: Domains 2, 5, 6). Original,
 //      fictional scenarios. English-first: FR/ES are identified as pending
 //      follow-up, never labelled as translated.
 //   4. The remaining 12 scenario ideas as backlog only (titles/domains,
@@ -174,7 +174,7 @@ const judgment = (q) => ({
   ...q,
 });
 
-// Eighteen reviewed judgment questions. correctIndex is deliberately varied
+// Twenty-four reviewed judgment questions. correctIndex is deliberately varied
 // (first six 2, 0, 1, 3, 1, 2; queue-1 batch 1, 3, 0, 2, 3, 1) and the
 // server preserves authored option order for these, so the variety
 // survives into the exam. Never reuse or edit a UUID.
@@ -187,19 +187,19 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     stem: 'Harborline Insurance (a fictional insurer) is under a legal hold covering claims messages from the last two years. A retention job is scheduled tonight to delete backup sets older than 90 days, and some of those sets contain in-scope messages. The backup team proposes pausing deletion only for the live mailbox store. What is the BEST action?',
     options: [
       {
-        text: 'Let the job run; backups are operational copies, so the hold is satisfied by preserving the live store.',
+        text: 'Let the job run on backups and preserve only the live mailbox store, since backups are operational copies outside the hold scope.',
         rationale: 'Wrong: a legal hold extends to backups and archives that hold in-scope data. Deleting them can be treated as spoliation even if the live copy survives.',
       },
       {
-        text: 'Restore every backup set to a new server so nothing can be deleted, then tell Legal when it is done.',
+        text: 'Restore every backup set to a new isolated server tonight, then notify Legal and the data owner once preservation is complete.',
         rationale: 'Wrong: restoring everything is disproportionate, creates new sensitive copies, and acts before confirming scope with Legal and the data owner.',
       },
       {
-        text: 'Suspend deletion for the in-scope backup sets, confirm the hold scope with Legal and the data owner, and document what was preserved.',
+        text: 'Suspend deletion for in-scope backup sets, confirm scope with Legal and the data owner, and document what was preserved.',
         rationale: 'Correct: preservation must cover every copy in scope, the scope decision belongs to Legal and the data owner, and the record proves due care.',
       },
       {
-        text: 'Encrypt the backup sets and let retention delete the keys on schedule, so the data is unrecoverable but the tapes are reused.',
+        text: 'Encrypt the backup sets, keep the tapes in rotation, and let retention destroy the keys on the original schedule tonight.',
         rationale: 'Wrong: destroying the keys destroys the preserved evidence just as surely as deleting the data.',
       },
     ],
@@ -214,19 +214,19 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     stem: 'At fictional retailer Northgate Outfitters, the QA team asks for a full copy of the production customer database — names, addresses, payment tokens and order history — to test a checkout change. The data owner has not been consulted. What should the security manager recommend FIRST?',
     options: [
       {
-        text: 'Provide a minimised, masked or synthetic subset approved by the data owner for this purpose, with an expiry date for the copy.',
+        text: 'Provide a minimised, masked or synthetic subset approved by the data owner for this purpose, with an expiry for the copy.',
         rationale: 'Correct: data minimisation and purpose limitation come first; the owner approves the use, and the copy expires instead of lingering in QA.',
       },
       {
-        text: 'Copy the database to QA but restrict it to the QA network segment, since the testers are employees.',
+        text: 'Copy the full database to QA, restrict it to the QA network segment, and remind testers that customer data stays internal.',
         rationale: 'Wrong: network placement does not reduce the sensitivity of the data or substitute for owner approval and minimisation.',
       },
       {
-        text: 'Copy only the payment tokens, because tokens are not real card numbers and therefore carry no risk.',
+        text: 'Copy only names, addresses and payment tokens, since tokens are not real card numbers and the order history is not needed.',
         rationale: 'Wrong: tokens linked to identities are still sensitive, and the request was for far more than the test needs.',
       },
       {
-        text: 'Refuse all testing until the checkout change is cancelled, because production data can never be used safely.',
+        text: 'Refuse the checkout test until it is redesigned, because any use of production-derived data in QA is unacceptable risk.',
         rationale: 'Wrong: the business need is legitimate; the managerial answer is a proportionate control, not blocking the work outright.',
       },
     ],
@@ -241,19 +241,19 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     stem: 'Maya, a fictional employee, transfers from Payroll to Sales. Her access review shows she kept her payroll payment-approval rights and was also granted sales discount-approval rights, because the transfer ticket only added the new role. What is the BEST corrective action?',
     options: [
       {
-        text: 'Leave both roles in place until the annual access review, since Maya is a trusted long-term employee.',
+        text: 'Leave both approval roles in place until the annual access review, since Maya is trusted and the overlap may help handover.',
         rationale: 'Wrong: trust does not cure a separation-of-duties conflict, and waiting a year leaves the exposure open.',
       },
       {
-        text: 'Remove the payroll approval rights, have the Sales data owner approve only the access the new role needs, and recertify her entitlements.',
+        text: 'Remove payroll approval, have the Sales owner approve only what the new role needs, and recertify her entitlements.',
         rationale: 'Correct: a transfer is a deprovision-plus-provision event. Inherited approvals must go, new access needs owner approval, and recertification proves the result.',
       },
       {
-        text: 'Remove her sales discount rights and keep payroll approval, because payroll access was granted first.',
+        text: 'Remove the sales discount approval and keep payroll approval, because that access was granted first and is harder to replace.',
         rationale: 'Wrong: seniority of the grant is irrelevant; her current job defines the access she should hold.',
       },
       {
-        text: 'Keep both roles but require her manager to countersign every approval she makes.',
+        text: 'Keep both roles for one quarter, but require her manager to countersign every payroll and discount approval she makes.',
         rationale: 'Wrong: a countersignature workaround preserves the toxic combination instead of removing it, and depends on perfect human compliance.',
       },
     ],
@@ -268,19 +268,19 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     stem: 'A fictional vendor, Brightpath Systems, needs elevated access to patch a production server and estimates the work at two hours. The vendor asks for a standing administrator account "to avoid delays next time". What is the BEST response?',
     options: [
       {
-        text: 'Create the standing account but disable it between visits, re-enabling it whenever the vendor calls.',
+        text: 'Create the standing account, disable it between visits, and re-enable it whenever the vendor phones the service desk.',
         rationale: 'Wrong: a standing privileged account that anyone can re-enable on a phone call is standing risk with extra steps.',
       },
       {
-        text: 'Share an existing administrator\'s credentials for the two hours, then change the password afterwards.',
+        text: 'Share an existing administrator account for the two-hour window, record the session, then rotate that password after.',
         rationale: 'Wrong: shared credentials destroy accountability for anything done in the session, even with a later password change.',
       },
       {
-        text: 'Refuse the patch until the vendor\'s next contract renewal, when access terms can be renegotiated.',
+        text: 'Refuse the patch until contract renewal, when standing-access terms, liability and audit rights can be renegotiated.',
         rationale: 'Wrong: delaying a needed patch trades a manageable access risk for an unpatched production exposure.',
       },
       {
-        text: 'Grant just-in-time elevation scoped to the patch task, with MFA, session logging and automatic expiry after the window.',
+        text: 'Grant just-in-time elevation scoped to the patch, with MFA, session logging and automatic expiry after the window.',
         rationale: 'Correct: time-boxed, task-scoped, strongly authenticated and recorded access gives the vendor what the job needs and nothing that outlives it.',
       },
     ],
@@ -295,19 +295,19 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     stem: 'At fictional logistics firm Cedarline Freight, the backup dashboard has been green for 90 days. No restore has ever been tested, and the audit committee asks the security manager to sign off that recovery objectives are met. What should the manager do?',
     options: [
       {
-        text: 'Sign off, because 90 days of successful backup jobs is objective evidence that recovery works.',
+        text: 'Sign off for the committee, because ninety days of successful backup jobs is objective evidence that recovery works.',
         rationale: 'Wrong: green backup jobs prove data was written, not that it can be restored, is intact, or meets recovery time objectives.',
       },
       {
-        text: 'Decline to sign off until an isolated restore test verifies data integrity, application recovery and actual RTO/RPO.',
+        text: 'Decline sign-off until an isolated restore verifies data integrity, application recovery and actual RTO and RPO.',
         rationale: 'Correct: recovery is only proven by restoring. An isolated test validates integrity and timing without risking production.',
       },
       {
-        text: 'Sign off with a footnote that restores are untested, so the committee carries the risk.',
+        text: 'Sign off with a written footnote that restores remain untested, so the audit committee formally carries that risk.',
         rationale: 'Wrong: a footnote does not convert an untested control into evidence; sign-off would misrepresent the assurance level.',
       },
       {
-        text: 'Run a full production failover tonight to prove recovery under real conditions.',
+        text: 'Run a full production failover tonight under real conditions, then sign off once services are restored successfully.',
         rationale: 'Wrong: an unplanned production failover as a first test risks causing the outage it is meant to protect against.',
       },
     ],
@@ -322,19 +322,19 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     stem: 'A fictional payments firm, Valebridge Pay, requires two different approvers for refunds above a threshold. Your sample of 25 refunds finds 4 where both approvals came from one shared supervisor account. The control owner says the amounts were small. What is the BEST next step?',
     options: [
       {
-        text: 'Accept the result, because the amounts were small and the refunds themselves look legitimate.',
+        text: 'Accept the sample result, because the refund amounts were small and each sampled transaction looks legitimate.',
         rationale: 'Wrong: the control failed by design in the sample; small amounts in the sample do not bound the exposure outside it.',
       },
       {
-        text: 'Re-sample until a clean set of 25 is found, then report the control as operating effectively.',
+        text: 'Draw a fresh sample of twenty-five refunds, and report the control effective if that second sample is completely clean.',
         rationale: 'Wrong: sampling until you pass is evidence manipulation, not assessment.',
       },
       {
-        text: 'Expand the sample, treat the shared account as a control deficiency, and require unique approver identities with remediation tracking.',
+        text: 'Expand the sample, record a control deficiency, and require unique approver identities with tracked remediation.',
         rationale: 'Correct: a 4-in-25 failure rate demands a bigger look, an honest deficiency rating, and fixing the shared-account root cause.',
       },
       {
-        text: 'Immediately report the supervisor for fraud, since dual approval was bypassed.',
+        text: 'Report the supervisor to HR for suspected fraud immediately, since dual approval was bypassed in four sampled cases.',
         rationale: 'Wrong: the evidence shows a control weakness, not yet fraud; accusation before investigation is neither fair nor effective.',
       },
     ],
@@ -352,19 +352,19 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     stem: 'Fictional manufacturer Aldergrove Components is being acquired. To speed due diligence, the deal team uploads customer contracts, product source code, payroll records and board minutes to a data room and gives every bidder full download access with no expiry. The data owners were not consulted. What is the BEST action?',
     options: [
       {
-        text: 'Leave access as it is, because every bidder signed a non-disclosure agreement before entering the room.',
+        text: 'Leave bidder access completely unchanged, because every bidder signed a non-disclosure agreement before entering the data room.',
         rationale: 'Wrong: an NDA is a legal remedy after disclosure, not a preventive control. It does not limit what each bidder can take or how long copies live.',
       },
       {
-        text: 'Inventory and classify the contents, remove what due diligence does not need, and have each data owner approve bidder-specific, expiring, logged access to the rest.',
+        text: 'Classify contents, remove what diligence does not need, and give owner-approved, expiring, logged access per bidder.',
         rationale: 'Correct: classification and owner approval come before sharing. Least-privilege, time-boxed access per bidder keeps the deal moving without handing every bidder everything.',
       },
       {
-        text: 'Encrypt the data room at rest and keep the same access, since encryption protects the contents from misuse.',
+        text: 'Encrypt the data room at rest, enable download watermarking, and keep the same full access for every bidder.',
         rationale: 'Wrong: encryption at rest does not stop an authorised bidder from downloading and misusing plaintext they were given access to.',
       },
       {
-        text: 'Close the data room until the acquisition completes, so no bidder sees anything sensitive beforehand.',
+        text: 'Close the data room until completion, and answer bidder questions through the deal team instead of shared files.',
         rationale: 'Wrong: due diligence is a legitimate business need. The managerial answer is proportionate control of the sharing, not blocking the transaction.',
       },
     ],
@@ -379,19 +379,19 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     stem: 'At fictional clinic group Merrivale Health, a classification policy exists but staff rarely apply labels, and the data-loss-prevention tool only acts on labelled files. An audit finds unlabelled confidential documents in externally shared folders. What should the security manager do FIRST?',
     options: [
       {
-        text: 'Discipline the staff who shared the unlabelled documents, to make the policy consequences clear.',
+        text: 'Discipline the individual staff who shared unlabelled documents, publish the sanctions, and remind teams that labelling is mandatory.',
         rationale: 'Wrong: punishment after the fact does not fix a workflow in which labelling is optional, easy to forget and invisible until audit.',
       },
       {
-        text: 'Buy more DLP licences so the tool can scan a larger share of the file estate.',
+        text: 'Buy additional DLP licences and content-inspection capacity so a larger share of the file estate is scanned daily.',
         rationale: 'Wrong: wider scanning of a label-dependent control still misses exactly the unlabelled material the audit found.',
       },
       {
-        text: 'Relabel the archive once with a script, then report the classification programme as complete.',
+        text: 'Run a one-time scripted relabelling of the archive, then report the classification programme as complete to audit.',
         rationale: 'Wrong: a one-time cleanup decays immediately while new documents are still created and shared without labels.',
       },
       {
-        text: 'Make labelling the default in the workflow — automatic or default labels, owner attestation for external shares, and blocking or warning on unlabelled confidential material leaving.',
+        text: 'Default labels throughout the workflow, owner attestation for external shares, and warn or block unlabelled confidential files.',
         rationale: 'Correct: handling controls must work at the moment of sharing, not rely on memory. Defaults, automation and a guardrail on external sharing fix the root cause.',
       },
     ],
@@ -406,19 +406,19 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     stem: 'A fictional bank, Corvid Financial, finds 40 service accounts unused for over 180 days. Several hold privileged rights, their original owners have left, and application teams fear disabling them will break production jobs. What is the BEST approach?',
     options: [
       {
-        text: 'Assign an owner to each account, monitor for use, then disable them in a staged, reversible window with alerting and rollback before removing them and rotating any shared secrets.',
+        text: 'Assign accountable owners, monitor for use, then disable in staged reversible windows with alerting and rollback before removal.',
         rationale: 'Correct: ownership and evidence of non-use come first; staged, reversible disablement manages the breakage fear without leaving dormant privilege in place indefinitely.',
       },
       {
-        text: 'Delete all 40 accounts tonight, because 180 days of non-use proves nothing depends on them.',
+        text: 'Delete all forty dormant accounts tonight without a staged window, because one hundred eighty days of non-use proves nothing depends on them.',
         rationale: 'Wrong: non-use is strong evidence, not proof — a quarterly or annual job may still depend on one. Unstaged deletion risks an avoidable outage.',
       },
       {
-        text: 'Leave the accounts alone, because service accounts are exempt from access reviews.',
+        text: 'Exempt service accounts from access reviews, but add them to a formal register reviewed by application teams each year.',
         rationale: 'Wrong: dormant privileged accounts with no owner are exactly what access reviews exist to catch; they are prime targets for misuse.',
       },
       {
-        text: 'Change each account password and record the new passwords in the team password vault.',
+        text: 'Rotate every account password into the team vault, keep all accounts enabled, and review the register again next quarter.',
         rationale: 'Wrong: rotating secrets on accounts nobody owns or needs preserves the dormant privilege instead of removing it.',
       },
     ],
@@ -433,19 +433,19 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     stem: 'At fictional insurer Pellinore Mutual, attackers flood employees with MFA push prompts until one approves, and the help desk resets MFA for callers who know an employee ID and manager name. What is the BEST response?',
     options: [
       {
-        text: 'Train employees never to approve unexpected prompts and close the finding once attendance is recorded.',
+        text: 'Train employees never to approve unexpected prompts, track attendance, and close the finding once training completes.',
         rationale: 'Wrong: training helps, but a control that fails when a tired employee taps once — and a reset process anyone can talk through — needs engineering, not just awareness.',
       },
       {
-        text: 'Disable push MFA and rely on longer passwords until a replacement is budgeted.',
+        text: 'Disable push MFA company-wide and rely on longer passwords until a replacement authenticator is budgeted next year.',
         rationale: 'Wrong: removing the second factor trades a fixable weakness for a much larger exposure.',
       },
       {
-        text: 'Move to number-matching or phishing-resistant MFA with push throttling and alerting, and require strong identity proofing with a controlled temporary-access process for help-desk resets.',
+        text: 'Use number-matching or phishing-resistant MFA, throttle prompts, and require strong proofing for help-desk resets.',
         rationale: 'Correct: number matching and throttling break the fatigue attack, phishing-resistant factors resist relay, and the reset path — the real back door — gets proofing as strong as enrolment.',
       },
       {
-        text: 'Add security questions to the help-desk reset script so callers must know more personal details.',
+        text: 'Add security questions to the reset script, so callers must supply more personal details before MFA is reissued.',
         rationale: 'Wrong: personal details are widely available or guessable; knowledge questions do not prove the caller is the employee.',
       },
     ],
@@ -460,19 +460,19 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     stem: 'During an authorised penetration test at fictional retailer Sable & Fern, the tester discovers a critical flaw in an adjacent payment system that is explicitly out of scope. The test lead wants to exploit it to prove impact before the report is written. What is the BEST action?',
     options: [
       {
-        text: 'Exploit it quietly and include the proof in the report, since demonstrating impact is the point of the test.',
+        text: 'Exploit the flaw quietly, capture proof of impact, and include the evidence in the final penetration test report.',
         rationale: 'Wrong: authorisation defines the legal boundary of the test. Exploiting an out-of-scope payment system can create real harm and liability, however good the intent.',
       },
       {
-        text: 'Delete the notes about the adjacent system, because out-of-scope findings do not belong in the report.',
+        text: 'Delete notes about the adjacent payment system, because out-of-scope findings do not belong in the test report.',
         rationale: 'Wrong: suppressing a known critical exposure leaves the organisation blind to a real risk the test legitimately observed.',
       },
       {
-        text: 'Accept a verbal scope extension from the test lead and continue testing the payment system.',
+        text: 'Accept a verbal scope extension from the test lead, document it afterwards, and continue testing the payment system.',
         rationale: 'Wrong: only the asset owner can authorise testing their system, and scope changes belong in writing before testing, not as a verbal aside.',
       },
       {
-        text: 'Stop at observation, preserve minimal evidence, notify the scope and system owners, and test further only under a written scope amendment — reporting the exposure either way.',
+        text: 'Stop at observation, preserve minimal evidence, notify owners, and test further only under written scope amendment.',
         rationale: 'Correct: the finding is reported and owned, further testing waits for proper authorisation, and nobody crosses the legal boundary to prove a point.',
       },
     ],
@@ -487,19 +487,19 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     stem: 'At fictional logistics firm Harrowgate Freight, the board dashboard shows detection time improving every quarter. You learn the metric counts only closed incident tickets, while serious cases reclassified as "events" are excluded, and one excluded case was a breach. What is the BEST next step?',
     options: [
       {
-        text: 'Keep the definition unchanged, because changing it would break trend comparability for the board.',
+        text: 'Keep the current definition unchanged, because changing it would break quarter-to-quarter trend comparability.',
         rationale: 'Wrong: a consistently wrong metric is still wrong, and comparability with misleading history is worth less than a true picture.',
       },
       {
-        text: 'Correct the metric definition to include reclassified cases, independently sample classifications, restate the trend honestly, and report the deficiency and the excluded breach to governance.',
+        text: 'Correct the definition, independently sample classifications, restate the trend, and report the excluded breach.',
         rationale: 'Correct: assessment must surface uncomfortable truth. Fixing the definition, verifying classifications independently and restating the trend restores the board\'s ability to govern.',
       },
       {
-        text: 'Add several new dashboard metrics so the board has more numbers to balance this one.',
+        text: 'Add several new dashboard metrics around detection time, so the board can balance this measure against others.',
         rationale: 'Wrong: more metrics around a misleading one dilute attention without correcting the false assurance.',
       },
       {
-        text: 'Remove the dashboard until the SOC can guarantee perfect incident classification.',
+        text: 'Remove the dashboard entirely until the SOC can guarantee perfect incident classification for every serious case.',
         rationale: 'Wrong: perfection is not the standard; an honest, well-defined metric with known limits serves governance better than no reporting.',
       },
     ],
@@ -600,9 +600,90 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     correctIndex: 0,
     takeaway: 'Evidence must survive the incident: centralised, protected, synchronised, retained by need.',
   }),
+  // Final batch: 2 more each D2/D5/D6 (24 total, 8 per domain — the
+  // original 24-scenario plan complete). Length-balanced like slice 1.
+  judgment({
+    id: 'f9798796-9031-48ef-a102-835bcc4359cf',
+    domain: 2, objectiveId: '2.4', difficulty: 'advanced',
+    stem: 'Fictional retailer Fenwick Media kept six years of support transcripts for analytics. Some contain payment fragments and health details customers volunteered. Product now wants to train a chatbot on the full set. What is the BEST action?',
+    options: [
+      { text: 'Pause training, have the accountable owner review retention and purpose, delete or minimise what is not needed, then use a curated set.', rationale: 'Correct: retention and purpose limitation come before reuse; the owner decides what may be kept and for what.' },
+      { text: 'Encrypt the entire transcript lake with managed keys, restrict all training to the data-science team, and proceed under the existing Internal label.', rationale: 'Wrong: encryption and access limits do not cure over-retention or a new purpose the data was never collected for.' },
+      { text: 'Anonymise names and account numbers in the transcripts, keep the full remaining text, and train the chatbot on that version.', rationale: 'Wrong: removing direct identifiers leaves payment fragments, health details and re-identification risk in free text.' },
+      { text: 'Move transcripts to cheaper archive storage, extend retention for future models, and revisit classification sometime next year.', rationale: 'Wrong: cheaper storage preserves the liability longer and defers the classification decision that is already overdue.' },
+    ],
+    correctIndex: 0,
+    takeaway: 'Collected for support is not kept for training: retention, purpose and owner approval precede reuse.',
+  }),
+  judgment({
+    id: '6d5484af-d00a-4a37-baa0-ac100254146b',
+    domain: 2, objectiveId: '2.1', difficulty: 'intermediate',
+    stem: 'At fictional insurer Harborline, marketing exports the customer list weekly to a personal spreadsheet tool to build campaign segments. The data is classified Confidential and no owner approved the tool. What should happen FIRST?',
+    options: [
+      { text: 'Ask marketing to password-protect each spreadsheet export and delete local copies after every weekly campaign run.', rationale: 'Wrong: passwords on exports do not authorise an unapproved processor or restore owner control over disclosure.' },
+      { text: 'Buy an enterprise licence for the same spreadsheet tool, then enable single sign-on and audit logging, and let marketing continue exporting.', rationale: 'Wrong: licensing and SSO improve the tool, but nobody has approved this data, purpose or retention in it.' },
+      { text: 'Stop the export immediately, have the data owner assess the tool and purpose, and provide an approved segmentation route instead.', rationale: 'Correct: classification handling and owner approval gate external processing; give the business a sanctioned path.' },
+      { text: 'Let exports continue until the annual vendor review, since campaigns are revenue-critical and the tool is popular.', rationale: 'Wrong: revenue pressure does not suspend handling rules, and a year of weekly exports multiplies exposure.' },
+    ],
+    correctIndex: 2,
+    takeaway: 'Confidential data leaves only through owner-approved tools and purposes, however useful the workaround.',
+  }),
+  judgment({
+    id: '2a3abb67-e258-499c-839f-6da3804e04fe',
+    domain: 5, objectiveId: '5.3', difficulty: 'advanced',
+    stem: 'Fictional clinic group Marlow Health federates its patient portal to the staff identity provider to save cost. Staff MFA is strong, but patient accounts use email resets and share session policy. What is the BEST design response?',
+    options: [
+      { text: 'Separate patient and staff trust realms entirely, with distinct proofing, recovery, session and monitoring policies for each.', rationale: 'Correct: different populations carry different proofing and recovery risk; sharing one realm lets the weaker path endanger both.' },
+      { text: 'Keep one shared realm, require staff-grade MFA for patients too, and accept higher portal abandonment as the price of stronger security.', rationale: 'Wrong: stronger patient MFA helps, but shared recovery, sessions and blast radius remain a design flaw.' },
+      { text: 'Keep one realm, shorten all sessions to fifteen minutes, and add warning banners on the patient portal login page.', rationale: 'Wrong: short sessions and banners do not separate trust, proofing or compromise impact between populations.' },
+      { text: 'Federate patients through social login instead, so the clinic no longer operates patient passwords or email resets.', rationale: 'Wrong: outsourcing patient identity to social providers trades control and proofing assurance for convenience.' },
+    ],
+    correctIndex: 0,
+    takeaway: 'Federation realms follow population risk: proofing, recovery and sessions must not be shared by default.',
+  }),
+  judgment({
+    id: '18cb6d9b-09c1-40e4-9651-301c1ab6ce64',
+    domain: 5, objectiveId: '5.4', difficulty: 'intermediate',
+    stem: 'A fictional bank wants loan officers to see customer files only for customers they serve, only from managed devices, and never above a value limit without a second officer. Which authorisation approach BEST fits?',
+    options: [
+      { text: 'Role-based access with a loan-officer role granting every customer file, plus quarterly manager access reviews.', rationale: 'Wrong: the role alone cannot express relationship, device or value conditions, and reviews detect after access.' },
+      { text: 'Discretionary access where each loan officer shares customer files with colleagues they judge to need them.', rationale: 'Wrong: owner-style discretion by front-line staff invites over-sharing and inconsistent, unauditable decisions.' },
+      { text: 'Mandatory labels on customer files, with loan officers cleared to the confidential level for all bank customers.', rationale: 'Wrong: labels express classification, not customer relationship, device posture or transaction value limits.' },
+      { text: 'Attribute-based policy using relationship, device health and value, with step-up approval above the limit.', rationale: 'Correct: the deciding factors are attributes and context, exactly what ABAC evaluates at access time.' },
+    ],
+    correctIndex: 3,
+    takeaway: 'When relationship, device and value decide, attribute-based policy fits; roles alone are too coarse.',
+  }),
+  judgment({
+    id: 'f22bcac9-3462-4635-be81-51bde7e24f74',
+    domain: 6, objectiveId: '6.2', difficulty: 'advanced',
+    stem: 'A scanner reports a critical, exploitable flaw on fictional retailer Sable & Fern payment gateway, but the finding is unvalidated and the gateway cannot be taken offline during peak trading. What is the BEST next step?',
+    options: [
+      { text: 'Patch the payment gateway immediately during peak trading, accepting checkout downtime because a critical scanner finding outranks revenue.', rationale: 'Wrong: acting on an unvalidated finding with an outage may harm the business for a false positive.' },
+      { text: 'Validate the finding safely first, apply compensating controls and monitoring, and patch in the earliest controlled window.', rationale: 'Correct: confirm exploitability, reduce exposure meanwhile, and remediate on a risk-based, owned timeline.' },
+      { text: 'Suppress the finding until after peak trading, since unvalidated scanner output is usually a false positive anyway.', rationale: 'Wrong: dismissal without validation leaves a possibly critical payment exposure unowned and unmonitored.' },
+      { text: 'Ask the scanner vendor to re-run the authenticated scan next month and close the ticket if the finding does not reappear.', rationale: 'Wrong: a later rescan is not validation, remediation or risk acceptance by the accountable owner.' },
+    ],
+    correctIndex: 1,
+    takeaway: 'Validate, compensate, then patch on an owned timeline — neither panic nor suppression is assessment.',
+  }),
+  judgment({
+    id: '863d9680-0723-4a97-b464-d738d8d532ef',
+    domain: 6, objectiveId: '6.1', difficulty: 'intermediate',
+    stem: 'Fictional logistics firm Cedarline Freight excludes its legacy VPN concentrator from every penetration test because it is fragile, yet remote staff still authenticate through it daily. What is the BEST assessment decision?',
+    options: [
+      { text: 'Keep excluding it, document the fragility, and rely on the vendor support contract if the device is ever compromised.', rationale: 'Wrong: an internet-facing authentication path excluded forever is unassessed risk, not managed risk.' },
+      { text: 'Run a full intrusive test against the concentrator in production, since fragility is exactly why it must be proven.', rationale: 'Wrong: proving fragility by causing an outage harms operations; assessment method must fit the asset.' },
+      { text: 'Assess it by safer means — config review, passive analysis, vendor advisories — and plan its replacement with dates.', rationale: 'Correct: scope stays honest, method adapts to fragility, and replacement removes the root exposure.' },
+      { text: 'Move the concentrator behind the firewall, keep it in service, and remove it from the asset inventory as legacy.', rationale: 'Wrong: hiding a still-used authentication path from inventory reduces visibility without reducing risk.' },
+    ],
+    correctIndex: 2,
+    takeaway: 'Fragile does not mean out of scope: adapt the method, keep the asset assessed, plan replacement.',
+  }),
+
 ];
 
-// Remaining Phase 2 scenarios: backlog only (12). Titles/domains for
+// Remaining Phase 2 scenarios: backlog only (12, other domains). Titles/domains for
 // planning; none of these is implemented or served yet.
 export const CISSP_SCENARIO_BACKLOG = [
   { title: 'The executive exception that never expires', domain: 1, status: 'backlog' },

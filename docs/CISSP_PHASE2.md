@@ -102,7 +102,7 @@ pentest scope argument, Metrics that hide the breach.
 
 ## Follow-ups (explicit, not silently assumed done)
 
-- FR/ES translation of the twelve judgment questions and both missions
+- FR/ES translation of the twenty-four judgment questions and both missions
   (briefing voices included) — until then they are labelled English-first.
 - Verify 2027 objective wording against the published outline; switch
   production weights only on/after 15 April 2027 as its own change.
@@ -114,3 +114,8 @@ pentest scope argument, Metrics that hide the breach.
 ## Game-plan slice 1 (Dec 19, 2026)
 - Domain 3 Deep Dive (`cissp-d3b`): objectives-first lesson (3.1–3.4) + 20 original cards. English-first; FR/ES title/summary only, body/cards pending translation.
 - Six more judgment questions (2 each D2/D5/D6): 18 total, 6 per domain. Original fictional scenarios, FR/ES pending.
+
+## Game-plan slice 2 (Dec 19, 2026)
+- Domain 5 Deep Dive (`cissp-d5b`): objectives-first lesson (5.1–5.6) + 20 original cards. English-first; FR/ES title/summary only, body/cards pending translation (queued with `cissp-d3b`).
+- Final six judgment questions (2 each D2/D5/D6): 24 total, 8 per domain — original 24-scenario plan complete. Original fictional scenarios, FR/ES pending.
+- Distractor repair: earlier 12 judgment questions rewritten length-balanced (correct was longest in 12/12); length test now covers all 24 (correct never longest, shortest ≥80% of longest).

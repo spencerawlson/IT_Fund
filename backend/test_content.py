@@ -96,12 +96,12 @@ def test_catalog_anonymous_has_no_premium_bodies():
     for canary in CANARIES:
         assert canary not in body
     data = r.json()
-    assert data["counts"] == {"decks": 223, "cards": 3249, "lessons": 223, "notes": 426}
+    assert data["counts"] == {"decks": 224, "cards": 3269, "lessons": 224, "notes": 426}
     assert data["freeDecks"] == ["net-osi", "cy-linux", "py-basics", "lx-cli", "cl-concepts"]
     assert data["freeLessons"] == ["net-osi", "sec-concepts", "py-basics", "lx-cli", "cl-concepts"]
     # Structure is complete (ids + counts) but premium decks carry stubs only.
     decks = [d for t in data["tracks"] for tier in t["tiers"] for d in tier["decks"]]
-    assert len(decks) == 223
+    assert len(decks) == 224
     premium = [d for d in decks if d["id"] not in data["freeDecks"]]
     assert all("q" not in c for d in premium for c in d["cards"])
     assert all(len(d["cards"]) > 0 for d in premium)  # ids + count still present
@@ -233,10 +233,10 @@ def test_premium_lesson_slides_are_gated():
     assert all(s["caption"] in paragraphs for s in slides)
 
 
-def test_catalog_counts_still_report_223_lessons():
+def test_catalog_counts_still_report_224_lessons():
     r = client.get("/api/content/catalog")
     assert r.status_code == 200
-    assert r.json()["counts"]["lessons"] == 223
+    assert r.json()["counts"]["lessons"] == 224
 
 
 # ---------- notes ----------
@@ -635,7 +635,7 @@ def test_cissp_phase2_map_is_premium_and_versions_stay_separate():
     assert {d["id"]: d["weight"] for d in upcoming["domains"]}[1] == 13.6
     assert sum(d["weight"] for d in upcoming["domains"]) == 100
     assert data["relevance"]["weightsUnchanged"] is True
-    assert data["judgmentQuestionCount"] == 18
+    assert data["judgmentQuestionCount"] == 24
     assert len(data["scenarioBacklog"]) == 12
     assert all(b["status"] == "backlog" for b in data["scenarioBacklog"])
     # Judgment bodies never ride the map endpoint.

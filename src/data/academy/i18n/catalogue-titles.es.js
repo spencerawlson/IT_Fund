@@ -3,6 +3,10 @@
 // English until their track tranche, and the deck API reports that. Spread
 // into cardsI18n.js; exporter emits deckTitlesI18n for all 222 decks.
 export default {
+  "cissp-d5b": {
+    "summary": "Ciclo de vida de identidades y aprovisionamiento, modelos de acceso, federación y tokens, ataques a credenciales.",
+    "title": "Dominio 5: Identidad y acceso en profundidad (13 %)"
+  },
   "cissp-d3b": {
     "summary": "Ciclo de vida criptográfico y HSM, modelos en profundidad, evaluación, sistemas industriales y diseño físico.",
     "title": "Dominio 3: Arquitectura en profundidad (13 %)"
