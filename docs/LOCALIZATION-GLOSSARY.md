@@ -303,3 +303,23 @@ does this (`target point lab` FR, `target punto lab` ES).
 | adversary-in-the-middle (AiTM) | adversaire au milieu | adversario en el medio | AiTM stays |
 | breach-and-attack simulation | simulation de brèche et d'attaque | simulación de brecha y ataque | BAS stays |
 | evaluation assurance level | niveau d'assurance d'évaluation | nivel de garantía de evaluación | EAL, Common Criteria stay |
+
+## Git terminology (added with the Git track, 2026-12-19)
+
+| English | Français (fr-FR) | Español (es) | Note |
+| --- | --- | --- | --- |
+| repository / repo | dépôt | repositorio / repo | |
+| working directory / working tree | répertoire de travail / arbre de travail | directorio de trabajo / árbol de trabajo | |
+| staging area (index) | zone de préparation (index) | área de preparación (índice) | catalogue title FR keeps « Indexation » |
+| commit (noun/verb) | commit / committer | commit / confirmar | ES verb `confirmar`, noun stays `commit` |
+| branch | branche | rama | |
+| merge (noun/verb) | fusion / fusionner | fusión / fusionar | |
+| remote | dépôt distant (remote) | remoto | `origin`/`upstream` stay English |
+| pull request | demande de tirage (pull request) | solicitud de extracción (pull request) | English in parentheses at first mention |
+| fork | fork / forker | fork / bifurcar | |
+| tag | étiquette (tag) | etiqueta (tag) | |
+| snapshot | instantané | instantánea | |
+| hash | empreinte (hash) | hash | FR first mention + (hash) |
+| upstream / tracking branch | amont (upstream) / branche de suivi | upstream / rama de seguimiento | |
+| fast-forward | avance rapide (fast-forward) | avance rápido (fast-forward) | |
+| cherry-pick / squash / rebase / stash / reflog | cherry-pick / squash / rebase / stash / reflog | cherry-pick / squash / rebase / stash / reflog | typed Git vocabulary, keep English |
