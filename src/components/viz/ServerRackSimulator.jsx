@@ -1,8 +1,9 @@
+import RackWorkbench from './RackWorkbench';
 import React, { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Fan, Thermometer, Zap } from 'lucide-react';
 import {
   BREAKER_RATING_W,
-  DEVICES,
+
   createRack,
   totalDrawW,
   feedDrawW,
@@ -197,6 +198,8 @@ export default function ServerRackSimulator() {
   // reading order.
   return (
     <div>
+      <RackWorkbench rack={rack} move={(id, feed) => { setDeviceFeed(rack, id, feed); bump(); }} resetBreaker={doResetBreaker} />
+      <details className="mt-5"><summary className="cursor-pointer py-2 font-semibold">Power controls and telemetry</summary>
       <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)_272px]">
         <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
           {/* Left rail: power drill controls */}
@@ -339,61 +342,6 @@ export default function ServerRackSimulator() {
         </div>
         <div className="flex min-w-0 flex-col gap-4 lg:col-start-3">
 
-          {/* Right rail: the rack itself */}
-          <div>
-            <div className="rounded-xl border border-black/10 glass-1 p-2.5">
-              <p className="mb-2 flex items-baseline justify-between px-0.5">
-                <span className="text-caption font-semibold uppercase tracking-wider text-ink-2">42U cabinet</span>
-                <span className="font-mono text-[11px] text-ink-3">U42 ↑ · U1 ↓</span>
-              </p>
-              <div className="space-y-1">
-                <div className="flex items-center justify-between rounded-md border border-black/10 bg-zinc-200/60 px-2 py-0.5">
-                  <span className="font-mono text-[11px] text-ink-3">U41–42</span>
-                  <span className="text-[12px] font-semibold text-ink-1">Fan tray · 2 × 140 mm</span>
-                  <span className={`text-[11px] font-semibold ${rack.fansOn ? 'text-emerald-700' : 'text-amber-700'}`}>{rack.fansOn ? 'spinning' : 'OFF'}</span>
-                </div>
-                {[...rack.devices].reverse().map((device) => {
-                  const dark = !device.powered || rack.tripped[device.feed];
-                  const uLabel = device.units > 1 ? `U${device.startU}–${device.startU + device.units - 1}` : `U${device.startU}`;
-                  return (
-                    <div
-                      key={device.id}
-                      className={`flex items-center justify-between gap-1 rounded-md border px-2 py-0.5 ${
-                        dark ? 'border-zinc-300 bg-zinc-200/60' : device.feed === 'A' ? 'border-violet-400/60 bg-violet-200/50' : 'border-amber-400/60 bg-amber-200/50'
-                      }`}
-                    >
-                      <span className="font-mono text-[11px] text-ink-3">{uLabel}</span>
-                      <span className={`text-[12px] font-semibold ${dark ? 'text-ink-3' : 'text-ink-1'}`}>{device.name}</span>
-                      <span className="text-[11px] tabular-nums text-ink-2">{device.powered ? `${device.watts} W` : 'off'}</span>
-                      <span className="flex overflow-hidden rounded-md border border-black/10" role="group" aria-label={`${device.name} feed`}>
-                        {['A', 'B'].map((feed) => (
-                          <button
-                            key={feed}
-                            type="button"
-                            onClick={() => { setDeviceFeed(rack, device.id, feed); bump(); }}
-                            aria-pressed={device.feed === feed}
-                            aria-label={`${device.name} on feed ${feed}`}
-                            className={`px-1.5 py-0.5 text-[11px] font-bold ${device.feed === feed ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
-                          >
-                            {feed}
-                          </button>
-                        ))}
-                      </span>
-                    </div>
-                  );
-                })}
-                <div className="flex items-center justify-between rounded-md border border-dashed border-black/20 px-2 py-0.5">
-                  <span className="font-mono text-[11px] text-ink-3">U14–40</span>
-                  <span className="text-[12px] text-ink-2">27U free for growth</span>
-                  <span className="text-[11px] text-ink-3">empty</span>
-                </div>
-              </div>
-              <p className="mt-2 px-0.5 text-[11px] leading-snug text-ink-3">
-                2,010 × 600 × 1,000 mm · 1,867 mm usable · 1,500 kg static · PDU 12 outlets, 0U vertical · {rack.devices.filter((d) => d.powered).length} of {DEVICES.length} devices powered
-              </p>
-            </div>
-          </div>
-
           {/* PDU / feed config */}
           <div className=" flex flex-col lg:flex-1">
             <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">Rack config — updates live</p>
@@ -402,6 +350,7 @@ export default function ServerRackSimulator() {
         </div>
       </div>
 
+      </details>
       {/* Below the fold: lab brief, exercises, debrief — the one-screen fit above is unaffected. */}
       <div className="mt-8 space-y-6">
         <section className="rounded-xl glass-1 p-4">

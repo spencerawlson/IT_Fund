@@ -77,9 +77,20 @@ export function feedDrawW(rack, feed) {
 /** Watts actually drawing power: a tripped feed's devices are dark. */
 export function poweredLoadW(rack) {
   return rack.devices.reduce(
-    (sum, d) => sum + (d.powered && !rack.tripped[d.feed] ? d.watts : 0),
+    (sum, d) => sum + (isEnergized(rack, d) ? d.watts : 0),
     0,
   );
+}
+
+export function isEnergized(rack, device) {
+  return device.watts > 0 && device.powered && !rack.tripped[device.feed];
+}
+
+export function recoveryStatus(rack) {
+  if (FEEDS.some((feed) => feedDrawW(rack, feed) > BREAKER_RATING_W)) return 'Over capacity';
+  if (FEEDS.some((feed) => rack.tripped[feed])) return 'Breaker open';
+  if (rack.devices.some((device) => device.watts > 0 && !isEnergized(rack, device))) return 'Equipment offline';
+  return 'Service restored';
 }
 
 /** The temperature the cabinet settles at for its current load and cooling. */

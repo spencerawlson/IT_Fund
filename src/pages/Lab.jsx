@@ -69,9 +69,9 @@ const CATEGORIES = ['Hardware', 'Networking', 'Routing', 'Cloud & Scale', 'Secur
 // The curated core, shown in the gallery. Every entry is genuinely visual or interactive.
 export const SUBJECTS = [
   // Hardware
-  { id: 'motherboard', category: 'Hardware', kind: '3d', icon: Cpu, label: '3D Motherboard', blurb: 'Rotate a real board — CPU socket, RAM, PCIe, chipset, and power paths.' },
+  { id: 'motherboard', category: 'Hardware', kind: '3d', icon: Cpu, label: '3D Motherboard', blurb: 'Inspect the CPU socket, seat a memory module and verify the power-on self-test.' },
   { id: 'switch', category: 'Hardware', kind: 'blueprint', icon: Network, label: 'Network Switch Blueprint', blurb: 'Drive a live 48-port switch on one screen — watch the CAM table learn, survive a broadcast storm, elect an STP root.' },
-  { id: 'server-rack', category: 'Hardware', kind: 'blueprint', icon: Server, label: 'Server Rack Blueprint', blurb: 'Drive a live 42U rack on one screen — trip a breaker, move the load to feed B, shed load and watch the temperature fall.' },
+  { id: 'server-rack', category: 'Hardware', kind: 'blueprint', icon: Server, label: 'Server Rack Blueprint', blurb: 'Trace each device to its power feed and bring the 42U rack back online.' },
   { id: 'rack-server', category: 'Hardware', kind: 'blueprint', icon: Server, label: 'Rack Server Blueprint', blurb: 'Drive a live 2U rack server on one screen — hot-swap a drive, fail a PSU, manage it out-of-band while the OS is down.' },
   { id: 'ups', category: 'Hardware', kind: 'blueprint', icon: BatteryCharging, label: 'UPS Blueprint', blurb: 'Drive a live UPS on one screen — load it up, watch the runtime shrink, hand off to the generator before the battery dies.' },
   { id: 'patch-panel', category: 'Hardware', kind: 'blueprint', icon: Network, label: 'Patch Panel Blueprint', blurb: 'Drive a live 48-port patch panel on one screen — terminate T568A/B, catch the mixed-standard crossover, check your run lengths.' },
@@ -204,6 +204,7 @@ const BUILD_IN_LAB = {
   'python-lab': ['py-basics-001', 'py-netauto-001', 'py-automation-001'],
 };
 
+const isWorkbench = (id) => id === 'motherboard' || id === 'server-rack';
 const is3D = (id) => (SUBJECT_BY_ID[id]?.kind || '') === '3d';
 
 // Metadata for the stage header for any id, including non-featured deep-links.
@@ -239,7 +240,7 @@ function Stage({ id }) {
         </div>
       </div>
 
-      <LabGuide meta={meta} />
+      {!isWorkbench(id) && <LabGuide meta={meta} />}
 
       {NOTES[id] && (
         <div className="mb-4 rounded-xl border border-black/10 bg-black/[0.06] px-4 py-2.5 text-caption text-ink-2">
@@ -252,7 +253,7 @@ function Stage({ id }) {
       <div className="rounded-2xl border border-black/10 bg-white p-4 text-ink-1 shadow-[0_18px_50px_-18px_rgba(76,29,149,0.35)] sm:p-6">
         <ErrorBoundary key={id} label={t('visual.vizLabel')}>
           {is3D(id) ? (
-            <div className="h-[440px] w-full sm:h-[560px]">
+            <div className={id === 'motherboard' ? 'w-full' : 'h-[440px] w-full sm:h-[560px]'}>
               <React.Suspense fallback={(
                 <div className="flex h-full flex-col items-center justify-center gap-3 text-ink-3" role="status" aria-label={t('visual.loading3d')}>
                   <div className="h-8 w-8 animate-spin rounded-full border-2 border-ink-3 border-t-ink-1" />
@@ -374,7 +375,7 @@ export default function Lab() {
           </Link>
         )}
 
-        <header className="mb-8">
+        {!isWorkbench(active) && <header className="mb-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t('visual.title')}</h1>
@@ -386,7 +387,7 @@ export default function Lab() {
               <Zap size={16} /> {t('visual.challenge')}
             </Link>
           </div>
-        </header>
+        </header>}
 
         {active ? <Stage id={active} /> : <LabGallery subjects={SUBJECTS} categories={CATEGORIES} onSelect={open} isSimulator={isSimulator} displayLabel={displayLabel} />}
 

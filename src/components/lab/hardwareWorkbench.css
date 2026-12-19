@@ -1,0 +1,338 @@
+.hw-workbench {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(230px,.43fr);
+  background: #f3f5f4;
+  color: #20292b;
+  border: 1px solid #cbd3d0;
+  border-radius: 16px;
+  overflow: hidden;
+  font-family: Inter,system-ui,sans-serif;
+}
+
+.hw-visual {
+  min-width: 0;
+  background: radial-gradient(ellipse at 45% 35%,#fafbf8,#e1e6e4);
+}
+
+.hw-toolbar {
+  min-height: 54px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #cdd5d2;
+  background: #eff2f0;
+  color: #354246;
+}
+
+.hw-workbench button:not(.rack-face),.hw-workbench select {
+  border-radius: 6px;
+  background: #fff;
+  color: #303c40;
+  border: 1px solid #bdc8c6;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  line-height: 1.25;
+}
+
+.hw-workbench button[aria-pressed=true]:not(.rack-face),.hw-workbench button.hw-action {
+  background: #184e69;
+  color: white;
+  border-color: #184e69;
+}
+
+.hw-workbench button:focus-visible,.hw-workbench select:focus-visible {
+  outline: 3px solid #2476cc;
+  outline-offset: 2px;
+}
+
+.hw-inspector {
+  background: #fcfcfa;
+  border-left: 1px solid #cbd3d0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.hw-inspector small,.hw-inspector label {
+  color: #526966;
+  font: 600 11px/1.4 ui-monospace,monospace;
+  letter-spacing: .07em;
+}
+
+.hw-inspector h3 {
+  font-size: clamp(23px,2vw,31px);
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -.045em;
+  margin: 0;
+}
+
+.hw-inspector p,.hw-readout span,.hw-feed span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #445451;
+  margin: 0;
+}
+
+.hw-readout {
+  padding: 12px;
+  border-left: 3px solid #bd812b;
+  background: #f4f0e7;
+  display: grid;
+  gap: 4px;
+}
+
+.hw-buttons {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.hw-board-canvas {
+  height: clamp(360px,43vw,520px);
+}
+
+.hw-feed {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  border-top: 1px solid #d7ded9;
+  padding-top: 8px;
+  font-size: 13px;
+}
+
+.hw-feed span,.hw-loadbar,.hw-feed button {
+  grid-column: 1/-1;
+}
+
+.hw-loadbar {
+  width: 100%;
+}
+
+.rack-stage {
+  min-height: 545px;
+  padding: 18px 0 22px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 93%,#adb9b655 0%,transparent 45%);
+}
+
+.rack-shell {
+  width: clamp(178px,22vw,218px);
+  height: 510px;
+  position: relative;
+  padding: 13px 13px 17px;
+  background: linear-gradient(90deg,#131a1b,#566061 3%,#222a2c 8%,#2b3537 93%,#65706e 96%,#1b2021);
+  border: 2px solid #242c2e;
+  border-radius: 5px;
+  box-shadow: 8px 6px 0 #384143,10px 8px 0 #202829,12px 18px 22px #30444144;
+}
+
+.rack-bay {
+  height: 100%;
+  position: relative;
+  border: 1px solid #070b0c;
+  background: repeating-linear-gradient(to bottom,#273032 0%,#1c2324 1.96%,#333c3c 2.12%,#141919 2.38%);
+  box-shadow: inset 5px 0 5px #0009,inset -5px 0 5px #0009;
+}
+
+.rack-unit {
+  position: absolute;
+  left: -10px;
+  font: 6px/1.6 monospace;
+  color: #edf1ef;
+}
+
+.rack-face,.rack-fans {
+  position: absolute;
+  left: 6%;
+  width: 88%;
+  border: 1px solid #141a1c;
+  border-radius: 1px;
+  display: flex;
+  align-items: center;
+  gap: 2%;
+  padding: 1px 2%;
+  background: linear-gradient(#596368,#323b40 30%,#333e42 78%,#151a1d);
+  z-index: 1;
+}
+
+.rack-face[aria-pressed=true] {
+  outline: 2px solid #58bcfc;
+  z-index: 2;
+}
+
+.rack-face:hover {
+  filter: brightness(1.25);
+}
+
+.rack-ear {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c0c2bc;
+  box-shadow: 0 0 1px #000;
+}
+
+.rack-hardware {
+  flex: 1;
+  height: 90%;
+  display: flex;
+  align-items: center;
+  gap: 5%;
+}
+
+.rack-grille,.rack-fans {
+  background-color: #31393b;
+  background-image: radial-gradient(#090e0f 38%,transparent 41%);
+  background-size: 3px 3px;
+}
+
+.rack-grille {
+  flex: 1;
+  height: 85%;
+}
+
+.rack-drives {
+  width: 65%;
+  height: 90%;
+  background: repeating-linear-gradient(90deg,#1f2528 0 9%,#83918e 10%,#1b2326 12%);
+  border-block: 1px solid #070a0b;
+}
+
+.rack-jacks {
+  width: 88%;
+  height: 75%;
+  background: repeating-linear-gradient(90deg,#151b1a 0 5%,#aeb5a4 6%,#333b37 7%);
+  border-block: 1px solid #aaa;
+}
+
+.rack-inlet,.rack-display {
+  width: 15%;
+  height: 75%;
+  background: #111a1c;
+  border: 1px solid #919b97;
+}
+
+.rack-led {
+  height: 3px;
+  width: 3px;
+  border-radius: 50%;
+  background: #26352e;
+}
+
+.energized .rack-led {
+  background: #91f9ac;
+  box-shadow: 0 0 2px #8f9;
+}
+
+.rack-fans {
+  top: 0;
+  height: 4.76%;
+  justify-content: center;
+  gap: 20%;
+}
+
+.rack-fans i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle,#151b1d 0 2px,#687372 3px,#171d1f 4px);
+}
+
+.rack-pdu {
+  position: absolute;
+  z-index: 3;
+  top: 1%;
+  bottom: 0;
+  width: 6%;
+  font: 700 9px monospace;
+  text-align: center;
+  color: white;
+  background: repeating-linear-gradient(#505859 0 7px,#15191b 8px 15px);
+  border-top: 4px solid #409fd1;
+}
+
+.pdu-a {
+  left: 0;
+}
+
+.pdu-b {
+  right: 0;
+  border-top-color: #f8b950;
+}
+
+.rack-cable {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@media(max-width:760px) {
+  .hw-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .hw-inspector {
+    border-left: 0;
+    border-top: 1px solid #cbd3d0;
+    padding: 18px;
+  }
+
+  .hw-board-canvas {
+    height: 350px;
+  }
+
+  .hw-toolbar {
+    padding: 10px;
+  }
+
+  .rack-stage {
+    min-height: 480px;
+  }
+
+  .rack-shell {
+    height: 455px;
+  }
+
+}
+
+.rack-stage {
+  perspective: 1000px;
+}
+
+.rack-shell.angled {
+  transform: rotateY(-26deg);
+  transform-style: preserve-3d;
+}
+
+.rack-shell.angled:after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: -2px;
+  bottom: -2px;
+  width: 85%;
+  background: linear-gradient(110deg,#485354,#252f31);
+  border: 4px solid #263032;
+  transform-origin: left;
+  transform: rotateY(90deg);
+}
+
+
+.hw-loadbar {
+  height: 5px;
+  background: #d3dbd7;
+}
+.hw-loadbar i {
+  display: block;
+  height: 100%;
+}

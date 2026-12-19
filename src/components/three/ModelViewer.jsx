@@ -187,7 +187,7 @@ export default function ModelViewer({
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
-      const meshes = interactives.map((i) => i.mesh);
+      const meshes = interactives.map((i) => i.mesh).filter(mesh => mesh.visible);
       const hits = raycaster.intersectObjects(meshes, true);
       if (hits.length > 0) {
         let hitMesh = hits[0].object;

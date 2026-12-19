@@ -1,0 +1,18 @@
+﻿.exercise-diagram{margin:0;border:1px solid #334155;border-radius:14px;overflow:hidden;background:#101c2b;color:#ecf4fa;font:14px/1.45 system-ui,sans-serif}
+.exercise-diagram figcaption,.exercise-diagram figcaption span,.exercise-diagram dt{display:flex;align-items:center;gap:.5rem}
+.exercise-diagram figcaption{padding:.9rem 1rem;border-bottom:1px solid #364454;font-weight:650}
+.exercise-diagram figcaption span{margin-left:auto;color:#89e6ba;font-size:.78rem}
+.exercise-nodes{display:flex;align-items:center;justify-content:space-around;padding:1.25rem .5rem;color:#87bde2;background:radial-gradient(#354658 1px,transparent 1px);background-size:12px 12px}
+.exercise-nodes div{display:grid;justify-items:center;gap:.4rem;background:#152535;border:1px solid #44576b;border-radius:.5rem;padding:.6rem;min-width:0;text-align:center}
+.exercise-nodes strong{font-size:.75rem;color:#e4eef8}
+.exercise-stages,.exercise-console{display:grid;gap:.6rem;margin:0;padding:1rem}
+.exercise-stages>div{position:relative;padding:.65rem .8rem;border-left:2px solid #5aa9ad;background:#1a2c3c;border-radius:0 .4rem .4rem 0}
+.exercise-diagram dt{color:#adc3d3;font-size:.78rem}
+.exercise-diagram dd{margin:.15rem 0 0;overflow-wrap:anywhere}
+.exercise-choices{display:flex;gap:3px;margin-top:.4rem}
+.exercise-choices i{height:3px;width:1rem;background:#496174;border-radius:3px}
+.exercise-choices .selected{background:#74e7de}
+.exercise-next{position:absolute;bottom:-.75rem;right:.7rem;color:#acd0da}
+.exercise-console{font: .85rem/1.55 ui-monospace,monospace;background:#111a20}
+.exercise-console dt b,.exercise-console dd{color:#92ecc0}
+.exercise-console dd{padding-left:1rem}
