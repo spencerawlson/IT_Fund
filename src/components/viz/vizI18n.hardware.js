@@ -2358,4 +2358,19 @@ export default {
     "fr": "Cache NVMe M.2",
     "es": "Caché NVMe M.2"
   }
+  ,
+  "Ethernet switch workbench": {"fr": "Atelier du commutateur Ethernet", "es": "Banco de trabajo del switch Ethernet"},
+  "Managed Ethernet switch": {"fr": "Commutateur Ethernet administrable", "es": "Switch Ethernet gestionado"},
+  "Desk": {"fr": "Bureau", "es": "Escritorio"},
+  "Printer": {"fr": "Imprimante", "es": "Impresora"},
+  "Send an Ethernet broadcast from the desk to inspect its path.": {"fr": "Envoyez une diffusion Ethernet depuis le bureau pour inspecter son trajet.", "es": "Envía una difusión Ethernet desde el escritorio para inspeccionar su ruta."},
+  "Gi1/0/2 → VLAN 20 → Gi1/0/18. The printer port received the frame.": {"fr": "Gi1/0/2 → VLAN 20 → Gi1/0/18. Le port de l’imprimante a reçu la trame.", "es": "Gi1/0/2 → VLAN 20 → Gi1/0/18. El puerto de la impresora recibió la trama."},
+  "Gi1/0/2 → VLAN 10. The switch did not forward the frame to the printer port on VLAN 20.": {"fr": "Gi1/0/2 → VLAN 10. Le commutateur n’a pas transféré la trame au port de l’imprimante sur le VLAN 20.", "es": "Gi1/0/2 → VLAN 10. El switch no reenvió la trama al puerto de la impresora en la VLAN 20."},
+  "Reach the printer VLAN": {"fr": "Atteindre le VLAN de l’imprimante", "es": "Llegar a la VLAN de la impresora"},
+  "Send a frame, inspect the desk port, and change its access VLAN. Send another frame to verify delivery.": {"fr": "Envoyez une trame, inspectez le port du bureau et modifiez son VLAN d’accès. Envoyez une autre trame pour vérifier la livraison.", "es": "Envía una trama, inspecciona el puerto del escritorio y cambia su VLAN de acceso. Envía otra trama para verificar la entrega."},
+  "Access VLAN": {"fr": "VLAN d’accès", "es": "VLAN de acceso"},
+  "Printer access port · VLAN 20": {"fr": "Port d’accès de l’imprimante · VLAN 20", "es": "Puerto de acceso de la impresora · VLAN 20"},
+  "Send test frame": {"fr": "Envoyer une trame de test", "es": "Enviar trama de prueba"},
+  "Practice scenario": {"fr": "Scénario d’entraînement", "es": "Escenario de práctica"},
+  "Check result": {"fr": "Vérifier le résultat", "es": "Comprobar el resultado"}
 };

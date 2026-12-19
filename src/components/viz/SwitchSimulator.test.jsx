@@ -70,7 +70,7 @@ describe('Switch Visual Lab subject', () => {
     act(() => {
       rendered = TestRenderer.create(React.createElement(RENDERERS['switch']));
     });
-    expect(hasText(rendered.root, 'Spanning tree')).toBe(true);
+    expect(hasText(rendered.root, 'Managed Ethernet switch')).toBe(true);
     act(() => rendered.unmount());
   });
 
