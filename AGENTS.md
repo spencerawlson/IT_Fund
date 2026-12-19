@@ -55,7 +55,7 @@ and 49 unused npm deps were pruned in the production-readiness pass). Auth is OA
 
 - Backend only: `backend/ai_tutor.py` (routes `GET /ai/status`, `POST /ai/tutor`, also mounted under `/api`). Streams Server-Sent Events. Prompts are built server-side; clients send study context + a `mode` (`hint`, `explain`, `simplify`, `example`, `weakspots`, `chat`).
 - `POST /ai/tutor` requires a signed-in learner (session cookie) and is rate-limited per user id — it spends OpenAI money, so it is never anonymous.
-- Key: `OPENAI_API_KEY` in `backend/.env` locally (see `backend/.env.example`) or the host's env vars. Never in `VITE_*` vars or frontend code. Optional: `OPENAI_MODEL` (default `gpt-4o-mini`), `AI_RATE_LIMIT` / `AI_RATE_WINDOW` (per-IP, in-memory).
+- Key: `OPENAI_API_KEY` in `backend/.env` locally (see `backend/.env.example`) or the host's env vars. Never in `VITE_*` vars or frontend code. Optional: `OPENAI_MODEL` (default `gpt-6-luna`; gpt-4o-mini shuts down 2027-01-14), `AI_RATE_LIMIT` / `AI_RATE_WINDOW` (per-IP, in-memory).
 - Local dev: `cd backend && .venv/Scripts/python -m uvicorn main:app --port 8000`; Vite proxies `/api` to it. Tests: `.venv/Scripts/python -m pytest test_ai_tutor.py` (fake client, no API calls).
 - Frontend: `src/api/tutor.js`, `src/components/academy/tutor/` (`TutorAssist` pills + answer, `TutorChat`). Tutor UI hides itself when `/ai/status` isn't enabled.
 

@@ -131,6 +131,10 @@ def test_streams_tokens_then_done(fake):
     assert ev[-1] == {"done": True}
     call = fake.calls[0]
     assert call["stream"] is True and call["max_completion_tokens"] == ai_tutor.MAX_TOKENS["explain"]
+    # Default model is gpt-6-luna (gpt-4o-mini shuts down 2027-01-14),
+    # with reasoning off so MAX_TOKENS budgets stay answer-only.
+    assert call["model"] == "gpt-6-luna"
+    assert call["reasoning_effort"] == "none"
     assert call["messages"][0]["role"] == "system"
     assert "23/TCP" in call["messages"][1]["content"]
 
@@ -541,3 +545,15 @@ def test_lesson_3_3_text_has_no_cia_words():
     assert "triad" not in lower
     assert "cia" not in lower.split()
     assert "ddos" in lower  # the lesson does name DDoS — cover-everything still applies
+
+
+def test_model_override_sends_no_reasoning_effort(fake, monkeypatch):
+    """OPENAI_MODEL override behaviour is preserved exactly: a model
+    without reasoning_effort (e.g. the old gpt-4o-mini, until it shuts
+    down 2027-01-14) must not receive the Luna-only parameter."""
+    monkeypatch.setattr(ai_tutor, "MODEL", "gpt-4o-mini")
+    r = client.post("/api/ai/tutor", json={**CARD, "question": "Which port does HTTPS use?", "answer": "443/TCP"})
+    assert r.status_code == 200
+    call = fake.calls[0]
+    assert call["model"] == "gpt-4o-mini"
+    assert "reasoning_effort" not in call

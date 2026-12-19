@@ -59,7 +59,7 @@ reset.
   per-subscription amount exists to show.
 - **AI costs** — every tutor call since logging shipped: calls, prompt +
   completion tokens, cost in USD at OpenAI list prices (`MODEL_PRICES` in
-  `backend/ai_tutor.py`, dated 2026-11-08). Totals overall, per day, per user,
+  `backend/ai_tutor.py`; gpt-6-luna prices checked 2026-12-19). Totals overall, per day, per user,
   plus the recent-call list. Cached answers cost $0 (no new spend); a call
   with an unlisted model shows its cost as "unknown". **There is no call
   history before this ships** — the log starts when the instrumented backend
