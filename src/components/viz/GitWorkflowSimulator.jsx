@@ -522,8 +522,8 @@ export default function GitWorkflowSimulator() {
 
       {/* Below the fold: the lab itself — brief, exercises, debrief. */}
       <div className="mt-8 space-y-6">
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Lab brief — the Git workflow')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Lab brief — the Git workflow')}</summary>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">
             {tr('Three files, ten commands, four places a change can live. Drive the repo above: edit files, stage exactly what the next commit should hold, branch for a feature, merge it back, shelve work with the stash, and keep origin in sync — including the day a teammate pushes first.')}
           </p>
@@ -549,10 +549,10 @@ export default function GitWorkflowSimulator() {
               </ul>
             </div>
           </div>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Exercises — in order')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Exercises — in order')}</summary>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             <li>
               <strong className="text-ink-1">{tr('Run the guided story.')}</strong> {tr('In Guided story mode, run the ten commands in order and read every terminal line. Watch each file travel Working Tree → Staging → Local Repo → Remote Origin.')}
@@ -570,10 +570,10 @@ export default function GitWorkflowSimulator() {
               <strong className="text-ink-1">{tr('Push rejected.')}</strong> {tr('Push once, then click “Teammate pushes to origin”, edit app.js, add, commit, and push — rejected. Pull (fetch + merge), then push again: it goes through.')}
             </li>
           </ol>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</summary>
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-2">
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('A file lives in exactly one zone at a time: edit it and it falls back to the Working Tree; add moves it to Staging; commit moves it to the Local Repo; push moves it to Remote.')}</li>
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('Commit records only what is staged — editing after add leaves the file both staged and modified.')}</li>
@@ -596,7 +596,7 @@ export default function GitWorkflowSimulator() {
               </div>
             ))}
           </div>
-        </section>
+        </details>
       </div>
     </div>
   );

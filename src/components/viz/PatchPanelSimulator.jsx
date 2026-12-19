@@ -488,8 +488,8 @@ export default function PatchPanelSimulator() {
 
       {/* Below the fold: the Visual Lab sections. */}
       <div className="mt-6 space-y-4">
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr("Lab brief — the patch panel")}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Lab brief — the patch panel")}</summary>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">{tr("A patch panel is the permanent end of every copper run in a building. The horizontal cable is punched down once on the rear 110 blocks and never moves again; the front shows 48 numbered RJ45 ports, and short patch cords connect each port to the switch. T568A and T568B differ only in which pair is green vs orange — pick one standard everywhere. Copper runs max out at 100 m; Cat 6 carries 10 Gbps only to about 55 m, while Cat 6a carries 10 Gbps the full 100 m.")}</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div>
@@ -511,10 +511,10 @@ export default function PatchPanelSimulator() {
               </ul>
             </div>
           </div>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr("Exercises — in order")}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Exercises — in order")}</summary>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             {EXERCISES.map((ex) => (
               <li key={ex.title}>
@@ -522,10 +522,10 @@ export default function PatchPanelSimulator() {
               </li>
             ))}
           </ol>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-2">
             <li>{tr("The mixed-standard run fails as a crossover, not as a length problem — the pinout shows exactly which pins are crossed.")}</li>
             <li>{tr("The 72 m Cat 6 run passes at 1 Gbps and fails at 10 Gbps: the length limit depends on the speed, not just the cable.")}</li>
@@ -550,7 +550,7 @@ export default function PatchPanelSimulator() {
               </div>
             ))}
           </div>
-        </section>
+        </details>
       </div>
     </div>
   );

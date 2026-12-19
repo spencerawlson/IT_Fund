@@ -680,8 +680,8 @@ export default function AccessPointSimulator() {
 
       {/* Below the fold: the lab itself — brief, exercises, debrief. */}
       <div className="mt-8 space-y-6">
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Lab brief — the wireless access point')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Lab brief — the wireless access point')}</summary>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">
             {tr('Three APs share one SSID down a 50 m corridor, with neighbours already on the air. Pick clean channels, watch five clients associate and roam on signal strength, then attack your own network — first with an evil twin, then with 802.1X.')}
           </p>
@@ -709,10 +709,10 @@ export default function AccessPointSimulator() {
               </ul>
             </div>
           </div>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Exercises — in order')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Exercises — in order')}</summary>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             <li>
               <strong className="text-ink-1">{tr('Find a clean channel.')}</strong> {tr('AP-1 starts on channel 1 with 45% interference — the café on channel 3 sits two channels away. Move AP-1 to channel 11 (24%), or switch the whole band to 5 GHz, channel 40 (0% — the 5 GHz neighbours are elsewhere).')}
@@ -730,10 +730,10 @@ export default function AccessPointSimulator() {
               <strong className="text-ink-1">{tr('Starve the AP.')}</strong> {tr('Set PoE to 802.3af (15.4 W): the 25 W AP’s radio degrades and throughput halves. Set 802.3at (30 W) and it recovers. Bonus: hide the SSID and confirm nothing about security changes — hidden is not security.')}
             </li>
           </ol>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</summary>
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-2">
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('On 2.4 GHz the clean channels are 1, 6 and 11 — anything else overlaps a neighbour and pays for it in throughput.')}</li>
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('A 1 · 6 · 11 plan runs at 0% interference and the full 54 Mbps on 802.11g; three APs on one channel share airtime down to 5 Mbps.')}</li>
@@ -756,7 +756,7 @@ export default function AccessPointSimulator() {
               </div>
             ))}
           </div>
-        </section>
+        </details>
       </div>
     </div>
   );

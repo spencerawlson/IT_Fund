@@ -363,8 +363,8 @@ export default function ServerRackSimulator() {
       </details>
       {/* Below the fold: lab brief, exercises, debrief — the one-screen fit above is unaffected. */}
       <div className="mt-8 space-y-6">
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr("Lab brief — the 42U rack")}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Lab brief — the 42U rack")}</summary>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">{tr("A rack cabinet is the furniture of the data centre: 42U tall, 19 inches wide, and the home of every server, switch and UPS in the room. One rack unit (1U) is 44.45 mm, so the cabinet stands 2,010 mm tall with 1,867 mm of usable height and a static load rating of 1,500 kg. Perforated doors and 2–4 fan trays (120/140 mm) push air front-to-back through the gear, and a PDU — 8, 12 or 24 outlets, as a 1U strip or a 0U vertical — feeds it all from two independent feeds, A and B.")}</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div>
@@ -386,10 +386,10 @@ export default function ServerRackSimulator() {
               </ul>
             </div>
           </div>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr("Exercises — in order")}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Exercises — in order")}</summary>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             <li>
               <strong className="text-ink-1">{tr("Trip the breaker.")}</strong> {tr("The rack starts at 2,575 W, all on feed A. Watch feed A trip against its 1,840 W breaker and the cabinet go dark — then read the headroom bar.")}
@@ -404,10 +404,10 @@ export default function ServerRackSimulator() {
               <strong className="text-ink-1">{tr("Break the cooling.")}</strong> {tr("Turn the fans off (+6 °C) and make the cabling messy (+3 °C). The temperature the cabinet settles at climbs even though the load never changed — airflow is part of the power budget.")}
             </li>
           </ol>
-        </section>
+        </details>
 
-        <section className="rounded-xl glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</h3>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-2">
             <li>{tr("Feed A trips the moment its load passes 1,840 W — breakers protect the circuit, they do not negotiate.")}</li>
             <li>{tr("A reset only holds once the load is under the rating; splitting the feeds is what makes the reset stick.")}</li>
@@ -434,7 +434,7 @@ export default function ServerRackSimulator() {
               <p className="mt-1 text-sm text-ink-2">{tr("The 0U vertical PDU — it mounts in the side channel of the cabinet and uses no rack units at all. The 1U strip costs one unit of gear space.")}</p>
             </details>
           </div>
-        </section>
+        </details>
       </div>
     </div>
   );

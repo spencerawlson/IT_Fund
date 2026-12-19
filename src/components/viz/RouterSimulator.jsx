@@ -620,8 +620,8 @@ export default function RouterSimulator() {
 
       {/* Below the fold: lab brief, exercises, debrief, check yourself */}
       <div className="mt-6 space-y-4">
-        <section className="rounded-xl border border-black/10 glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Lab brief — the router')}</h3>
+        <details className="rounded-xl border border-black/10 glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Lab brief — the router')}</summary>
           <p className="mt-1 text-[13px] leading-relaxed text-ink-2">
             {tr('A router is a Layer 3 device: it forwards packets between networks by destination IP. The control plane builds the routing table (RIB); the data plane forwards each packet via the FIB. Hosts send anything outside their own network to their default gateway — this router, on Gi0/0.10 or Gi0/0.20.')}
           </p>
@@ -647,10 +647,10 @@ export default function RouterSimulator() {
               </ul>
             </div>
           </div>
-        </section>
+        </details>
 
-        <section className="rounded-xl border border-black/10 glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Exercises — in order')}</h3>
+        <details className="rounded-xl border border-black/10 glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Exercises — in order')}</summary>
           <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[13px] leading-relaxed text-ink-2">
             <li><strong className="text-ink-1">{tr('Longest-prefix match.')}</strong> {tr('Add a static route for 8.8.8.8/32 via 203.0.113.1 (AD 1). Send a packet to 8.8.8.8 and watch the /32 win over the default — then send to 8.8.8.9 and watch it fall back to 0.0.0.0/0.')}</li>
             <li><strong className="text-ink-1">{tr('Floating-static failover.')}</strong> {tr('Kill the primary WAN (Gi0/1). The AD-200 floating static via ISP 2 becomes the active default — send a packet to the Internet and confirm the next hop is 198.51.100.1. Revive Gi0/1 and watch the primary take over again.')}</li>
@@ -658,10 +658,10 @@ export default function RouterSimulator() {
             <li><strong className="text-ink-1">{tr('NAT overload.')}</strong> {tr('Send packets from both VLAN hosts to 8.8.8.8. Every translation shares the one public address {ip} with a different source port — that is PAT.', { ip: PUBLIC_IP })}</li>
             <li><strong className="text-ink-1">{tr('ACL drill.')}</strong> {tr('Switch the source to the guest host (10.0.1.5) and send to port 23: denied by rule 1. Send to port 80: permitted. Turn the ACL off and watch Telnet pass.')}</li>
           </ol>
-        </section>
+        </details>
 
-        <section className="rounded-xl border border-black/10 glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</h3>
+        <details className="rounded-xl border border-black/10 glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-relaxed text-ink-2">
             <li>{tr('The most specific route always wins the lookup, whatever its AD or metric.')}</li>
             <li>{tr('For the same destination, the lowest AD wins — a RIP route with a lower metric still loses to OSPF.')}</li>
@@ -669,10 +669,10 @@ export default function RouterSimulator() {
             <li>{tr('OSPF reconverged on a longer, costlier path instead of dropping the remote networks.')}</li>
             <li>{tr('Many private hosts shared one public address, and the ACL stopped Telnet while letting the web through.')}</li>
           </ul>
-        </section>
+        </details>
 
-        <section className="rounded-xl border border-black/10 glass-1 p-4">
-          <h3 className="text-base font-bold text-ink-1">{tr('Check yourself')}</h3>
+        <details className="rounded-xl border border-black/10 glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Check yourself')}</summary>
           <div className="mt-2 space-y-2">
             <CheckYourself
               question="Two routes reach 172.16.1.0/24: OSPF (AD 110, metric 20) and RIP (AD 120, metric 3). Which one forwards the packet, and why?"
@@ -691,7 +691,7 @@ export default function RouterSimulator() {
               answer="NAT overload (PAT). Each outbound flow is mapped to the single inside-global address with a unique source port; return traffic is demultiplexed by that port back to the right inside-local host."
             />
           </div>
-        </section>
+        </details>
       </div>
     </div>
   );
