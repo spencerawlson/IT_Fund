@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-19T18:20:04.850Z",
+  "generatedAt": "2026-12-19T20:06:55.256Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -39683,6 +39683,341 @@
                   "id": "messer-net",
                   "title": "Professor Messer N10-009 Network+ course",
                   "url": "https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
+                }
+              ],
+              "puzzles": []
+            },
+            {
+              "id": "cissp-d4b",
+              "title": "Domain 4: Communication & Network Deep Dive (13%)",
+              "summary": "Secure architecture and components, protected channels, remote and third-party access, and network attack mitigation.",
+              "cissp": [
+                4
+              ],
+              "sources": [
+                "cissp-outline",
+                "messer-net",
+                "destcert"
+              ],
+              "cards": [
+                {
+                  "id": "737c0f0d-daaa-45db-ad36-6567fa99377c",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "Application traffic runs TLS inside a site-to-site IPsec tunnel, and the IDS between the gateways sees only ciphertext. What is the design issue?",
+                  "a": "The inspection point is blind: detect where plaintext is visible",
+                  "x": "Multilayer protocols hide inner traffic from outer controls. Encryption is doing its job; the architecture must place inspection at an endpoint or a point where the inner protocol is legitimately visible.",
+                  "wrong": [
+                    "Double encryption always doubles security, so a blind IDS does not matter",
+                    "Remove TLS so the tunnel alone protects application data end to end",
+                    "Move the IDS outside the perimeter, where internet traffic is visible"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-0"
+                },
+                {
+                  "id": "ea4bbe2a-1a34-47d8-878c-7c6d5e8c490b",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "Voice, iSCSI storage and user traffic share one flat LAN; QoS tags prioritise calls, but any workstation can reach the storage array. Best fix?",
+                  "a": "Segment by function with enforced policy; QoS is not a security control",
+                  "x": "Converged networking puts unlike services on shared media, so isolation must be designed back in. Prioritisation manages congestion, never authorisation.",
+                  "wrong": [
+                    "Add more QoS classes so storage traffic is prioritised above user traffic",
+                    "Hide the storage array by removing its DNS name from the internal zone",
+                    "Trust the LAN because converged traffic stays inside the building"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-1"
+                },
+                {
+                  "id": "1db340b3-3f06-4ab1-8956-3b7abc13dc04",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "Every site shares one WPA2 pre-shared key, and a departing employee knows it. What design removes this recurring problem?",
+                  "a": "WPA3-Enterprise with 802.1X per-user certificates, revoked on departure",
+                  "x": "A shared key makes every departure a network-wide rotation that rarely happens. Per-user credentials turn leaving into one revocation.",
+                  "wrong": [
+                    "Rotate the shared key monthly and email the new key to all current staff",
+                    "Hide the SSID so former employees cannot find the network to join",
+                    "Filter by MAC address, which a departing employee cannot copy or spoof"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-2"
+                },
+                {
+                  "id": "ace09219-7412-4823-9a5a-911d4b46f609",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "A branch uses 5G as backup internet, and during failover traffic bypasses the head-office firewall entirely. How should the link be treated?",
+                  "a": "As untrusted transport: same tunnel, inspection and policy as internet",
+                  "x": "Cellular is a transport, not a trust zone. Failover must not silently become a policy bypass.",
+                  "wrong": [
+                    "As a private network, because the carrier encrypts the radio link itself",
+                    "As trusted for SaaS traffic, since the carrier is a known provider",
+                    "As an exception: availability during failover outweighs inspection"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-3"
+                },
+                {
+                  "id": "efe614d1-53ed-42fe-9626-546ba55a1c88",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "Attackers found the origin server address behind a CDN and now attack it directly, bypassing the WAF. What closes the hole?",
+                  "a": "Restrict the origin to CDN egress only, with authenticated origin pull",
+                  "x": "A CDN shields only traffic that actually passes through it. The origin must refuse everyone else.",
+                  "wrong": [
+                    "Move the origin to a new address and keep that new address completely secret",
+                    "Add a second CDN in front of the first to absorb the direct attacks",
+                    "Rate-limit the origin so direct attacks are slowed to a safe level"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-4"
+                },
+                {
+                  "id": "492d0505-547a-43f6-b2fc-9ca5153b7800",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "Dual firewalls in high availability both received the same faulty rule push and failed together. What did redundancy fail to provide?",
+                  "a": "Independence: shared config and change process are a shared fate",
+                  "x": "Redundancy removes single points of failure only when failures are independent. Staged changes, config validation and diverse paths matter as much as the second box.",
+                  "wrong": [
+                    "Bandwidth: two firewalls should have absorbed the faulty rule push",
+                    "Encryption: the rule push should have been encrypted between the pair",
+                    "Logging: the failure would have been prevented by fuller audit logs"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-5"
+                },
+                {
+                  "id": "b8de8b4f-4bd7-437c-87fb-42ebf5fde85e",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "A sensitive link crosses a public conduit. The team proposes fibre instead of copper and no encryption, since fibre is hard to tap. Verdict?",
+                  "a": "Use fibre for resilience, but encrypt anyway; media is not a control",
+                  "x": "Fibre resists tapping and interference better than copper, but physical access defeats media assumptions. Confidentiality comes from cryptography, not cable type.",
+                  "wrong": [
+                    "Accept it, since fibre cannot be tapped without breaking the link",
+                    "Use copper instead, because copper links are easier to monitor for taps",
+                    "Accept it for internal traffic, which needs no confidentiality anyway"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-6"
+                },
+                {
+                  "id": "a04804bd-2ee5-409e-88e9-c5b201eefc84",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "When the RADIUS server is unreachable, 802.1X ports fail open to full LAN access so work is not interrupted. Best design?",
+                  "a": "Fail to a restricted remediation segment, never to full access",
+                  "x": "Fail-open turns an authentication outage into unauthenticated access. A limited segment keeps basic work possible without granting trust.",
+                  "wrong": [
+                    "Fail open is correct, because LAN availability outweighs authentication",
+                    "Fail closed with zero access, including for the team repairing it",
+                    "Cache the last successful authentication and trust it indefinitely"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-7"
+                },
+                {
+                  "id": "98e7c801-767e-42e6-8120-97fd1354cb3b",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "A contractor laptop with no endpoint agent needs one internal application for two weeks. What access fits the risk?",
+                  "a": "Per-application ZTNA with posture checks, not a place on the LAN",
+                  "x": "Network access control decides admission; least privilege decides reach. An unmanaged endpoint earns an application, not a network.",
+                  "wrong": [
+                    "A VLAN with the same rules as staff, removed when the contract ends",
+                    "VPN access with a strong password, since two weeks is a short period",
+                    "A jump host account shared with the team that supervises the work"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-8"
+                },
+                {
+                  "id": "ec07a3ec-4c2e-48f3-bcdd-267a3f46bb72",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "The perimeter firewall is end-of-life: no security patches for a year, but it still passes traffic. Managerial answer?",
+                  "a": "Replace or isolate it now; unpatchable edge devices are breach paths",
+                  "x": "Hardware lifecycle is a security control. An unpatched edge device with known flaws is an invitation, however well it was configured.",
+                  "wrong": [
+                    "Keep it until it fails, since the rule set was reviewed only last quarter",
+                    "Add logging so exploitation of the unpatched flaws will be detected",
+                    "Move it behind the new firewall and keep it as a second layer"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-9"
+                },
+                {
+                  "id": "7ce6a830-4389-4d20-8745-436a64fa1bcb",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "VoIP calls cross the LAN in clear text and the phone system accepts unauthenticated SIP registrations. Which pair of fixes matters most?",
+                  "a": "Encrypt signalling and media (TLS/SRTP) and authenticate registrations",
+                  "x": "Voice is data: eavesdropping, toll fraud and registration hijacking follow when signalling and media are unprotected. Segmenting voice VLANs helps but does not authenticate anyone.",
+                  "wrong": [
+                    "Prioritise voice with QoS so calls stay clear during the daily congestion peaks",
+                    "Hide the phone VLAN from workstations and rely on that separation",
+                    "Record all calls centrally so abuse can be investigated afterwards"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-10"
+                },
+                {
+                  "id": "587d4432-8dfe-473c-9359-3cc9663ff406",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "A collaboration tool will record and transcribe every meeting, storing transcripts with the vendor. What must be settled before rollout?",
+                  "a": "Data flow, retention, access and consent for recordings and transcripts",
+                  "x": "Multimedia channels create records. Classification, retention, vendor use and participant notice are design decisions, not settings to discover later.",
+                  "wrong": [
+                    "Transcription bandwidth, so call quality does not degrade at peak hours",
+                    "The recording notice wording, matched to the corporate brand template",
+                    "Seat licences for every employee before the first recorded meeting"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-11"
+                },
+                {
+                  "id": "747fc0b6-47f2-4f60-a029-c9473099a926",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "Remote staff use split-tunnel VPN, so SaaS and DNS traffic bypass company inspection entirely. What is the honest risk statement?",
+                  "a": "Bypassed traffic is uninspected and unlogged; accept it or route it",
+                  "x": "Split tunnelling is a risk decision, not a free performance win. Either endpoint controls and DNS protection cover the bypass, or the traffic goes through the tunnel.",
+                  "wrong": [
+                    "Split tunnelling is safe because the tunnel still protects internal apps",
+                    "The risk is only performance, as bypassed traffic may overload home links",
+                    "Inspection still applies, because the VPN client watches all traffic"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-12"
+                },
+                {
+                  "id": "e49820c9-67ab-41a9-a08d-07c32bb47939",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "Branches break out directly to SaaS under SD-WAN, but each branch firewall has drifted to different rules. What restores control?",
+                  "a": "Centrally managed, identity-aware policy enforced at every breakout",
+                  "x": "SD-WAN and SASE move enforcement to the edge; policy must move with it, consistently, or direct breakout becomes fifty different perimeters.",
+                  "wrong": [
+                    "Backhaul everything to head office, whatever the latency cost to SaaS",
+                    "Let branches keep local rules, since local staff know local needs best",
+                    "Block SaaS at branches and require the data centre for every session"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-13"
+                },
+                {
+                  "id": "429a005c-5763-4620-baee-7a2759a19c27",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "A vendor holds an always-on VPN into the production network for occasional support. What should replace it?",
+                  "a": "Time-boxed, per-system access with MFA, approval and session logging",
+                  "x": "Third-party connectivity is standing privilege for someone else’s staff. Grant it per incident, per system, and watch it.",
+                  "wrong": [
+                    "A much stronger password on the vendor account, rotated every ninety days",
+                    "A written promise from the vendor to connect only when necessary",
+                    "Moving the VPN to a less-known port so scanners do not find it"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-14"
+                },
+                {
+                  "id": "e8fcfdd6-bee5-468b-a93d-4abc78816448",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "A volumetric DDoS saturates the internet link; the on-premise firewall is healthy but unreachable. Where must mitigation live?",
+                  "a": "Upstream: provider or scrubbing service absorbs volume before the link",
+                  "x": "You cannot filter traffic that has already consumed your bandwidth. Volumetric defence is bought upstream; application-layer defence can live at the edge.",
+                  "wrong": [
+                    "On a much bigger firewall, sized to inspect the full attack volume locally",
+                    "In DNS, by lowering record TTLs so traffic moves away from the link",
+                    "On the servers, with rate limits that drop excess requests quickly"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-15"
+                },
+                {
+                  "id": "70da1187-7b65-4843-9dd6-04954a563961",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "ARP spoofing on the office LAN lets one workstation intercept colleagues’ traffic. Which switch controls address the root cause?",
+                  "a": "DHCP snooping with dynamic ARP inspection and port security",
+                  "x": "ARP trusts whoever answers. Binding addresses to legitimate ports, learned from DHCP snooping, removes the spoofing opportunity.",
+                  "wrong": [
+                    "Stronger workstation passwords, so intercepted sessions stay protected",
+                    "A faster switch, so legitimate ARP replies win the race to answer",
+                    "Static IP addresses for everyone, assigned and documented by hand"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-16"
+                },
+                {
+                  "id": "6acb2346-e408-4f86-be50-4ad297e398ec",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "Another network announces your address space and traffic for your services flows to the impostor. Which defences fit this hijack?",
+                  "a": "RPKI route origin authorisation, plus monitoring for false announcements",
+                  "x": "BGP trusts announcements. Cryptographic origin validation and external monitoring are how hijacks are prevented and caught.",
+                  "wrong": [
+                    "DNSSEC signing, so resolvers reject the impostor’s false route announcements",
+                    "TLS certificates, which stop traffic being routed to the wrong network",
+                    "Anycast alone, since the nearest announcement always wins the traffic"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-17"
+                },
+                {
+                  "id": "13e4949b-6bdb-4dc3-8bba-d2fdb9f25932",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "Endpoints use random external DNS-over-HTTPS resolvers, and one host sends long encoded TXT queries. Two problems are visible; name them.",
+                  "a": "Uncontrolled egress DNS, and possible tunnelling for exfiltration",
+                  "x": "DNS is a channel, not just a lookup. Approved resolvers, egress control and query monitoring keep it from becoming an uninspected road out.",
+                  "wrong": [
+                    "Slow name resolution, and a misconfigured record type on one host",
+                    "Certificate expiry on the resolvers, and oversized DNS responses",
+                    "IPv6 transition issues, and a host that prefers the wrong address family"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-18"
+                },
+                {
+                  "id": "1086286a-95e0-4bd5-85b9-7002bbc2c846",
+                  "deckId": "cissp-d4b",
+                  "trackId": "cissp",
+                  "q": "Staff connect to an evil-twin access point with the corporate SSID; the real network uses WPA3-Enterprise. Why did the twin work?",
+                  "a": "Clients were not validating the authentication server certificate",
+                  "x": "Enterprise wireless security depends on clients checking who they authenticate to. Without certificate validation, a convincing twin collects credentials.",
+                  "wrong": [
+                    "WPA3 is broken, so any access point can impersonate the real network",
+                    "The SSID was broadcast, which lets attackers copy the network name",
+                    "Staff used weak passwords that the twin could guess during connection"
+                  ],
+                  "rev": 1,
+                  "legacyId": "cissp-d4b-19"
+                }
+              ],
+              "trackId": "cissp",
+              "tierId": "intermediate",
+              "resources": [
+                {
+                  "id": "cissp-outline",
+                  "title": "ISC2 CISSP exam outline",
+                  "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+                },
+                {
+                  "id": "messer-net",
+                  "title": "Professor Messer N10-009 Network+ course",
+                  "url": "https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/"
+                },
+                {
+                  "id": "destcert",
+                  "title": "Destination Certification CISSP MindMaps (free videos + PDF)",
+                  "url": "https://destcert.com/cissp-mindmaps/"
                 }
               ],
               "puzzles": []
@@ -83594,6 +83929,221 @@
               {
                 "term": "CDN",
                 "def": "Absorbs DDoS, shields origin"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "cissp-d4b": {
+      "overview": [
+        "Objectives covered (ISC2 outline, effective 15 April 2024): 4.1 secure design principles in network architectures; 4.2 secure network components; 4.3 secure communication channels; 4.4 preventing and mitigating network attacks.",
+        "This deep dive assumes Domain 4 core and asks the manager question behind every network diagram: who can reach what, over which path, with what proof, and what happens when that path is abused or fails? A network control is only as good as the traffic it actually sees and the trust it actually removes. Read for the choices you must defend: segmentation, inspection points, channel protection, third-party reach, and failover behaviour."
+      ],
+      "learn": [
+        {
+          "heading": "Objective 4.1 — Architecture: models, protocols, and what encryption hides",
+          "body": [
+            "The OSI and TCP/IP models are not trivia; they tell you where a control can act and what it can see. IPsec at the network layer protects everything above it and blinds everything between the gateways. TLS protects one application conversation and leaves addresses, timing and volume visible. DNSSEC authenticates answers without hiding the questions, while encrypted DNS hides the questions and can blind your own monitoring. Multilayer protocols compound this: TLS inside an IPsec tunnel is strong protection and a blind inspection point, a tunnel inside a tunnel hides the inner network from the outer operator, and encapsulation that bypasses a firewall rule is a design flaw, not a clever shortcut. Place detection where the relevant plaintext legitimately exists — endpoints, application gateways, identity-aware proxies — and never assume a control sees traffic merely because traffic passes near it.",
+            "Secure protocols are chosen per channel, not by habit: SSH over Telnet, SFTP over FTP, SNMPv3 over community strings, LDAPS, HTTPS, and authenticated, encrypted management planes for the network devices themselves. Converged protocols — voice, storage and user data sharing Ethernet and IP — collapse separations that physics used to provide, so segmentation, quality of service and authentication must be designed back in; QoS prioritises, it never authorises. Wireless and cellular are transports, not trust zones: WPA3-Enterprise with per-user certificates, private or public 5G treated as untrusted until tunnelled and inspected, and content distribution networks that shield origins only when the origin refuses direct traffic. Architecture is the discipline of making those statements true on the diagram and in the configuration."
+          ]
+        },
+        {
+          "heading": "Objective 4.1 — Segmentation: the blast-radius decision",
+          "body": [
+            "Segmentation is where architecture becomes risk arithmetic. Every path you permit is a path an attacker inherits after the first compromise, so the design question is never \"can these systems talk?\" but \"what is the smallest conversation this function needs?\" Micro-segmentation applies that question per workload, with identity-aware policy instead of address ranges that drift. A DMZ still earns its place for public-facing services, management interfaces belong on a separate plane reachable only through hardened, monitored entry points, and guest, IoT, voice, storage and operational technology each get boundaries matched to how little they can be trusted and how badly they can be patched.",
+            "Two failure modes recur. The first is segmentation by label: VLANs drawn on a diagram with permissive rules between them, a flat network behind one strong perimeter, or east-west traffic nobody inspects because the firewall only watches north-south. The second is failover that abandons the design: a backup link, a cellular path or a direct cloud breakout that bypasses inspection precisely when the organisation is stressed and least observant. Test the paths, including the emergency ones. A boundary that exists only in the primary configuration is a hope, and the exam treats hope as a distractor."
+          ]
+        },
+        {
+          "heading": "Objective 4.2 — Components: hardware, media, admission, endpoints",
+          "body": [
+            "Secure components start with lifecycle and failure. Redundant hardware removes a single point of failure only when failures are independent: a high-availability pair receiving the same faulty configuration push, sharing one power feed, one upstream provider or one management plane is one failure wearing two chassis. End-of-life firewalls, switches and access points that no longer receive security patches are not \"still working\"; they are unpatchable edge devices with published flaws, to be replaced or isolated behind compensating controls with a dated plan. Transmission media choices follow the same honesty: fibre resists tapping and interference better than copper and belongs on sensitive or exposed runs, wireless is a shared medium anyone in range can hear, and neither fact replaces encryption — media is resilience, cryptography is confidentiality.",
+            "Network access control decides who and what may join, and its failure mode is the tell. 802.1X with certificate-based authentication admits known users and devices; posture checks, profiling and guest isolation handle the rest; and when the authentication service is unreachable, ports fail to a restricted remediation segment, never open to the full LAN. Endpoint security completes the component picture because the endpoint is where encrypted channels end: managed agents, disk encryption, host firewalls and patching are network controls in effect, since a compromised endpoint rides every legitimate channel you built. An unmanaged contractor device earns per-application access with posture checks, not a place on the network."
+          ]
+        },
+        {
+          "heading": "Objective 4.3 — Channels: voice, collaboration, remote and third-party access",
+          "body": [
+            "Every communication channel carries its own data and its own abuse. Voice over IP needs encrypted signalling and media and authenticated registrations, or eavesdropping, toll fraud and registration hijacking follow; multimedia collaboration creates recordings, transcripts and chat exports whose classification, retention, vendor use and participant consent must be settled before rollout, not discovered in a settings page. Data communications inherit the same discipline: protect the channel appropriate to the data, authenticate both ends where the risk demands it, and remember that a channel you cannot inspect is a channel you have chosen to trust.",
+            "Remote access is the sharpest version of the choice. A traditional VPN extends the network to the user; split tunnelling then decides which traffic bypasses inspection, DNS control and logging, and that bypass must be an explicit risk acceptance covered by endpoint controls, not a performance default. Zero trust network access grants per-application reach after identity and device checks and never lands the user \"on the network\". Virtualised networks — SD-WAN direct breakout, SASE enforcement at the edge — move the perimeter to every branch and laptop, so policy must be centrally managed and identity-aware or fifty branches become fifty perimeters. Third-party connectivity gets the strictest treatment of all: no always-on vendor VPN into production, but time-boxed, per-system access with approval, multifactor authentication, session logging and a contract that says so."
+          ]
+        },
+        {
+          "heading": "Objective 4.4 — Attacks: mitigate at the layer where they live",
+          "body": [
+            "Network attacks are mitigated where they operate, and mismatched layers are the classic wrong answer. Volumetric distributed denial of service saturates your link before your firewall can help, so absorption lives upstream with providers, scrubbing services, anycast and CDN capacity; application-layer floods are handled at the edge with rate limiting and a web application firewall. Spoofing abuses trust in addresses: source-address validation and egress filtering stop your network launching spoofed traffic, DHCP snooping with dynamic ARP inspection stops LAN interception, and mail authentication stops domain spoofing. Hijacking abuses trust in routing and sessions: RPKI route origin authorisation and announcement monitoring for BGP, protected session tokens and TLS for the application kind.",
+            "DNS and wireless attacks abuse channels everyone needs. Cache poisoning is answered by DNSSEC validation, tunnelling and exfiltration by approved resolvers, egress control and query monitoring, and uncontrolled DNS-over-HTTPS by policy that keeps resolution visible to the organisation. Evil-twin access points succeed when clients do not validate the authentication server certificate; rogue access points succeed when nobody looks. On-path attacks generally succeed where authentication is optional, certificates are accepted uncritically, or clear-text protocols survive \"inside\" the network. The managerial pattern is constant: name the trust being abused, remove or verify it, and monitor for the attempt — training users to be careful is the weakest layer, never the design."
+          ]
+        },
+        {
+          "heading": "Exam essentials — high-yield recap",
+          "body": [
+            "Architecture: models locate controls and their blindness; multilayer encryption hides inner traffic from outer inspection; converged services need designed-back isolation; wireless, cellular and CDN paths are untrusted until proven otherwise; segmentation limits blast radius, micro-segmentation per workload, management on its own plane, failover must not bypass policy. Components: redundancy needs independence, end-of-life edge hardware is replaced or isolated, fibre is resilience not confidentiality, NAC fails to remediation never open, unmanaged endpoints get applications not networks. Channels: voice and collaboration are data with records; split tunnel is explicit risk acceptance; ZTNA over broad VPN; SD-WAN/SASE needs central identity-aware policy; vendor access time-boxed, per-system, logged. Attacks: volumetric DDoS absorbed upstream, spoofing answered by validation and inspection bindings, BGP hijack by RPKI and monitoring, DNS by validation plus egress control, evil twins by certificate validation.",
+            "Written-lab scenario: a firm runs TLS inside site-to-site tunnels its IDS cannot see into, voice and storage on a flat LAN, a shared wireless key known to leavers, split-tunnel VPN with unmanaged DNS, an always-on vendor VPN, and a 5G failover that bypasses the firewall. Rank the fixes by blast radius, name the objective behind each, and state what evidence would prove each boundary actually holds."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "title": "Who can reach what, and what can the control see?",
+          "code": "Path                         Sees / trusts              Design answer\n---------------------------  -------------------------  ------------------------------\nTLS inside IPsec tunnel      IDS sees ciphertext only   Detect at endpoint or gateway\nWorkstation -> storage array Flat LAN, QoS tags only    Segment; QoS is not authorisation\nLeaver knows Wi-Fi key       Shared secret, no revoke   802.1X per-user certificates\nSplit-tunnel SaaS + DNS      Bypasses inspection/logs   Route it, or cover the bypass\nVendor always-on VPN         Standing third-party reach Time-boxed, per-system, logged\n5G failover link             Bypasses head-office rules Same tunnel and policy as internet\nDirect-to-origin attack      CDN/WAF bypassed entirely  Origin accepts CDN egress only",
+          "explanation": "For every path, ask what the control on it can actually see and what trust it actually removes. Most network findings are paths nobody drew."
+        }
+      ],
+      "cheatSheet": [
+        [
+          "Objectives",
+          "4.1 architecture, 4.2 components, 4.3 channels, 4.4 attacks"
+        ],
+        [
+          "Multilayer trap",
+          "Inner encryption blinds outer inspection points"
+        ],
+        [
+          "Converged rule",
+          "Shared media needs designed-back isolation; QoS is not security"
+        ],
+        [
+          "Segmentation",
+          "Smallest needed conversation; micro-segment per workload"
+        ],
+        [
+          "Failover rule",
+          "Backup paths keep the same policy, never bypass it"
+        ],
+        [
+          "Redundancy",
+          "Independent failures only; shared config is shared fate"
+        ],
+        [
+          "Media honesty",
+          "Fibre is resilience, cryptography is confidentiality"
+        ],
+        [
+          "NAC failure",
+          "Fail to remediation segment, never open to the LAN"
+        ],
+        [
+          "Split tunnel",
+          "Bypassed traffic is uninspected: accept explicitly or route"
+        ],
+        [
+          "Third-party access",
+          "Time-boxed, per-system, MFA, approved, session-logged"
+        ],
+        [
+          "Volumetric DDoS",
+          "Absorbed upstream; link saturation beats local filtering"
+        ],
+        [
+          "Trust abuses",
+          "Spoofing, hijacking, DNS and evil twins: verify, then monitor"
+        ]
+      ],
+      "further_reading": [
+        {
+          "title": "NIST SP 800-207, Zero Trust Architecture",
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+        },
+        {
+          "title": "NIST SP 800-41, Guidelines on Firewalls and Firewall Policy",
+          "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+        },
+        {
+          "title": "RFC 8446, The Transport Layer Security Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446"
+        }
+      ],
+      "slides": [
+        {
+          "title": "Overview",
+          "caption": "Objectives covered (ISC2 outline, effective 15 April 2024): 4.1 secure design principles in network architectures; 4.2 secure network components; 4.3 secure communication channels; 4.4 preventing and mitigating network attacks.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "Objective 4.1 — Architecture: models, protocols, and what encryption hides",
+          "caption": "The OSI and TCP/IP models are not trivia; they tell you where a control can act and what it can see. IPsec at the network layer protects everything above it and blinds everything between the gateways. TLS protects one application conversation and leaves addresses, timing and volume visible. DNSSEC authenticates answers without hiding the questions, while encrypted DNS hides the questions and can blind your own monitoring. Multilayer protocols compound this: TLS inside an IPsec tunnel is strong protection and a blind inspection point, a tunnel inside a tunnel hides the inner network from the outer operator, and encapsulation that bypasses a firewall rule is a design flaw, not a clever shortcut. Place detection where the relevant plaintext legitimately exists — endpoints, application gateways, identity-aware proxies — and never assume a control sees traffic merely because traffic passes near it.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Multilayer trap",
+              "Converged rule",
+              "Segmentation"
+            ],
+            "items": [
+              {
+                "term": "Multilayer trap",
+                "def": "Inner encryption blinds outer inspection points"
+              },
+              {
+                "term": "Converged rule",
+                "def": "Shared media needs designed-back isolation; QoS is not security"
+              },
+              {
+                "term": "Segmentation",
+                "def": "Smallest needed conversation; micro-segment per workload"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Objective 4.1 — Segmentation: the blast-radius decision",
+          "caption": "Segmentation is where architecture becomes risk arithmetic. Every path you permit is a path an attacker inherits after the first compromise, so the design question is never \"can these systems talk?\" but \"what is the smallest conversation this function needs?\" Micro-segmentation applies that question per workload, with identity-aware policy instead of address ranges that drift. A DMZ still earns its place for public-facing services, management interfaces belong on a separate plane reachable only through hardened, monitored entry points, and guest, IoT, voice, storage and operational technology each get boundaries matched to how little they can be trusted and how badly they can be patched.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Failover rule",
+              "NAC failure"
+            ],
+            "items": [
+              {
+                "term": "Failover rule",
+                "def": "Backup paths keep the same policy, never bypass it"
+              },
+              {
+                "term": "NAC failure",
+                "def": "Fail to remediation segment, never open to the LAN"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Objective 4.2 — Components: hardware, media, admission, endpoints",
+          "caption": "Secure components start with lifecycle and failure. Redundant hardware removes a single point of failure only when failures are independent: a high-availability pair receiving the same faulty configuration push, sharing one power feed, one upstream provider or one management plane is one failure wearing two chassis. End-of-life firewalls, switches and access points that no longer receive security patches are not \"still working\"; they are unpatchable edge devices with published flaws, to be replaced or isolated behind compensating controls with a dated plan. Transmission media choices follow the same honesty: fibre resists tapping and interference better than copper and belongs on sensitive or exposed runs, wireless is a shared medium anyone in range can hear, and neither fact replaces encryption — media is resilience, cryptography is confidentiality.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Media honesty"
+            ],
+            "items": [
+              {
+                "term": "Media honesty",
+                "def": "Fibre is resilience, cryptography is confidentiality"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Objective 4.3 — Channels: voice, collaboration, remote and third-party access",
+          "caption": "Every communication channel carries its own data and its own abuse. Voice over IP needs encrypted signalling and media and authenticated registrations, or eavesdropping, toll fraud and registration hijacking follow; multimedia collaboration creates recordings, transcripts and chat exports whose classification, retention, vendor use and participant consent must be settled before rollout, not discovered in a settings page. Data communications inherit the same discipline: protect the channel appropriate to the data, authenticate both ends where the risk demands it, and remember that a channel you cannot inspect is a channel you have chosen to trust.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Split tunnel",
+              "Third-party access"
+            ],
+            "items": [
+              {
+                "term": "Split tunnel",
+                "def": "Bypassed traffic is uninspected: accept explicitly or route"
+              },
+              {
+                "term": "Third-party access",
+                "def": "Time-boxed, per-system, MFA, approved, session-logged"
               }
             ]
           }
@@ -136062,6 +136612,10 @@
   },
   "deckI18n": {
     "fr": {
+      "cissp-d4b": {
+        "title": "Domaine 4 : Communication et réseaux en profondeur (13 %)",
+        "summary": "Architecture et composants réseau sécurisés, canaux protégés, accès distant et tiers, et atténuation des attaques réseau."
+      },
       "cissp-d6b": {
         "title": "Domaine 6 : Évaluation et tests en profondeur (12 %)",
         "summary": "Stratégie d’évaluation, tests de contrôles, audits, preuves, indicateurs et remédiation qui se referme vraiment."
@@ -136964,6 +137518,10 @@
       }
     },
     "es": {
+      "cissp-d4b": {
+        "title": "Dominio 4: Comunicación y redes en profundidad (13 %)",
+        "summary": "Arquitectura y componentes de red seguros, canales protegidos, acceso remoto y de terceros, y mitigación de ataques de red."
+      },
       "cissp-d6b": {
         "title": "Dominio 6: Evaluación y pruebas en profundidad (12 %)",
         "summary": "Estrategia de evaluación, pruebas de controles, auditorías, evidencia, métricas y remediación que realmente se cierra."

@@ -20,7 +20,7 @@ import { getLessonExcerpt } from '@/data/academy';
 // LESSON_I18N_QUEUE is empty.
 const CYBER8 = ['cy-linux', 'cy-frameworks', 'cy-soc', 'cy-web', 'cy-pentest',
   'cy-detection', 'cy-ir-forensics', 'cy-ad-cloud-attacks'];
-const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn).filter((id) => id !== 'cissp-d3b' && id !== 'cissp-d5b' && id !== 'cissp-d6b'),
+const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn).filter((id) => id !== 'cissp-d3b' && id !== 'cissp-d4b' && id !== 'cissp-d5b' && id !== 'cissp-d6b'),
   ...Object.keys(introItEn), ...Object.keys(networkEn), ...Object.keys(linuxEn),
   'rt-routing-security', ...CYBER8];
 const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn,
@@ -132,6 +132,6 @@ describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + rt-ro
     expect(getLessonExcerpt('cy-linux', 'fr')).not.toBe(getLessonExcerpt('cy-linux', 'en'));
     expect(getLessonExcerpt('cy-soc', 'es')).not.toBe(getLessonExcerpt('cy-soc', 'en'));
     expect(getLessonExcerpt('no-such-lesson', 'fr')).toBe('');
-    expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual(['cissp-d3b', 'cissp-d5b', 'cissp-d6b']);
+    expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual(['cissp-d3b', 'cissp-d4b', 'cissp-d5b', 'cissp-d6b']);
   });
 });

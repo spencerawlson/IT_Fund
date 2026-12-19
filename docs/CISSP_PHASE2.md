@@ -124,3 +124,7 @@ pentest scope argument, Metrics that hide the breach.
 - Diagnostic pre-test (`/academy/cissp/diagnostic`): 40 original questions, 5 per domain (equal counts, not exam-weighted), each mapped to a current-outline objective and routed to the lesson that teaches it. No timer, no pass/fail; report ranks weak domains/objectives weakest-first with an ordered study plan. Served premium via `GET /api/content/cissp-diagnostic`; English-first, FR/ES pending (page chrome localized EN/fr-FR/ES). Correct option is never the longest (exporter + backend tests pin this).
 - Domain 6 Deep Dive (`cissp-d6b`): objectives-first lesson (6.1–6.5) + 20 original cards. English-first; FR/ES title/summary only, body/cards queued with `cissp-d3b`/`cissp-d5b`.
 - Census: 225 decks/lessons, 3,289 cards, sitemap 359.
+
+## Game-plan slice 4 (Dec 19, 2026)
+- Domain 4 Deep Dive (`cissp-d4b`): objectives-first lesson (4.1–4.4) + 20 original cards (5 per objective, correct never longest). English-first; FR/ES title/summary only, body/cards queued with `cissp-d3b`/`cissp-d5b`/`cissp-d6b`.
+- Census: 226 decks/lessons, 3,309 cards, sitemap 360.

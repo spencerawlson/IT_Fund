@@ -3,6 +3,10 @@
 // English until their track tranche, and the deck API reports that. Spread
 // into cardsI18n.js; exporter emits deckTitlesI18n for all 222 decks.
 export default {
+  "cissp-d4b": {
+    "summary": "Architecture et composants réseau sécurisés, canaux protégés, accès distant et tiers, et atténuation des attaques réseau.",
+    "title": "Domaine 4 : Communication et réseaux en profondeur (13 %)"
+  },
   "cissp-d6b": {
     "summary": "Stratégie d’évaluation, tests de contrôles, audits, preuves, indicateurs et remédiation qui se referme vraiment.",
     "title": "Domaine 6 : Évaluation et tests en profondeur (12 %)"
