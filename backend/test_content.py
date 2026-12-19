@@ -96,12 +96,12 @@ def test_catalog_anonymous_has_no_premium_bodies():
     for canary in CANARIES:
         assert canary not in body
     data = r.json()
-    assert data["counts"] == {"decks": 224, "cards": 3269, "lessons": 224, "notes": 426}
+    assert data["counts"] == {"decks": 225, "cards": 3289, "lessons": 225, "notes": 426}
     assert data["freeDecks"] == ["net-osi", "cy-linux", "py-basics", "lx-cli", "cl-concepts"]
     assert data["freeLessons"] == ["net-osi", "sec-concepts", "py-basics", "lx-cli", "cl-concepts"]
     # Structure is complete (ids + counts) but premium decks carry stubs only.
     decks = [d for t in data["tracks"] for tier in t["tiers"] for d in tier["decks"]]
-    assert len(decks) == 224
+    assert len(decks) == 225
     premium = [d for d in decks if d["id"] not in data["freeDecks"]]
     assert all("q" not in c for d in premium for c in d["cards"])
     assert all(len(d["cards"]) > 0 for d in premium)  # ids + count still present
@@ -233,10 +233,10 @@ def test_premium_lesson_slides_are_gated():
     assert all(s["caption"] in paragraphs for s in slides)
 
 
-def test_catalog_counts_still_report_224_lessons():
+def test_catalog_counts_still_report_225_lessons():
     r = client.get("/api/content/catalog")
     assert r.status_code == 200
-    assert r.json()["counts"]["lessons"] == 224
+    assert r.json()["counts"]["lessons"] == 225
 
 
 # ---------- notes ----------
@@ -636,12 +636,37 @@ def test_cissp_phase2_map_is_premium_and_versions_stay_separate():
     assert sum(d["weight"] for d in upcoming["domains"]) == 100
     assert data["relevance"]["weightsUnchanged"] is True
     assert data["judgmentQuestionCount"] == 24
+    assert data["diagnosticQuestionCount"] == 40
     assert len(data["scenarioBacklog"]) == 12
     assert all(b["status"] == "backlog" for b in data["scenarioBacklog"])
     # Judgment bodies never ride the map endpoint.
     assert "Harborline" not in r.text
     assert "Aldergrove" not in r.text
 
+
+
+def test_cissp_diagnostic_is_premium_40q_5_per_domain_routed():
+    assert client.get("/api/content/cissp-diagnostic").status_code == 401
+    cookies, _ = _signed_in()
+    assert client.get("/api/content/cissp-diagnostic", cookies=cookies).status_code == 402
+    cookies, _ = _subscriber()
+    r = client.get("/api/content/cissp-diagnostic", cookies=cookies)
+    assert r.status_code == 200
+    data = r.json()
+    assert data["lang"] == "en"
+    questions = data["questions"]
+    assert len(questions) == 40
+    assert data["quotas"] == {str(d): 5 for d in range(1, 9)} or data["quotas"] == {d: 5 for d in range(1, 9)}
+    assert len({q["id"] for q in questions}) == 40
+    for q in questions:
+        assert q["diagnostic"] is True
+        assert q["objectiveId"].startswith(f"{q['domain']}.")
+        assert q["lessonId"]
+        assert len(q["options"]) == 4
+        assert q["options"][q["correct"]] == q["card"]["a"]
+        lengths = [len(o) for o in q["options"]]
+        assert lengths[q["correct"]] != max(lengths)
+    assert data["objectiveMap"]["version"] == "2024-04-15"
 
 def test_cissp_exam_includes_judgment_questions_and_core_floor():
     import random as _random

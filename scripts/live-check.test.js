@@ -22,8 +22,8 @@ describe('live-check dynamic coverage (SEO Phase 2 + excerpts)', () => {
     expect(DYNAMIC_SHELL_ROUTES).toEqual([]);
   });
 
-  it('covers 358 sitemap routes (incl. 12 localized /fr + /es front-door and guide pages)', () => {
-    expect(routes).toHaveLength(358);
+  it('covers 359 sitemap routes (incl. 12 localized /fr + /es front-door and guide pages)', () => {
+    expect(routes).toHaveLength(359);
     expect(routes).toContain('/fr');
     expect(routes).toContain('/es/pricing');
     expect(routes).toContain('/fr/academy/courses');

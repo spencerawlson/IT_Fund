@@ -3,6 +3,10 @@
 // English until their track tranche, and the deck API reports that. Spread
 // into cardsI18n.js; exporter emits deckTitlesI18n for all 222 decks.
 export default {
+  "cissp-d6b": {
+    "summary": "Stratégie d’évaluation, tests de contrôles, audits, preuves, indicateurs et remédiation qui se referme vraiment.",
+    "title": "Domaine 6 : Évaluation et tests en profondeur (12 %)"
+  },
   "cissp-d5b": {
     "summary": "Cycle de vie des identités et provisionnement, modèles d’accès, fédération et jetons, attaques contre les identifiants.",
     "title": "Domaine 5 : Identité et accès en profondeur (13 %)"
