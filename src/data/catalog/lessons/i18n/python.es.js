@@ -1,6 +1,6 @@
 // Traducción es (español neutro, registro « tú ») de las lecciones
-// de Python (8/9: py-basics … py-testing-packaging;
-// py-security-tools queda por traducir) — solo fuente de autoría,
+// de Python (9/9: py-basics … py-security-tools, recorrido
+// completo desde el 2026-12-20) — solo fuente de autoría,
 // leída por scripts/export-content.mjs. Nunca importar desde el
 // código de la aplicación: los cuerpos premium traducidos pasan por
 // la API de contenido con derecho de acceso, como el inglés
@@ -755,6 +755,103 @@ export default {
     "overview": [
       "Una herramienta de la que dependen otros necesita pruebas que demuestren que funciona, una forma limpia de instalarla y dependencias en las que puedas confiar. Los ataques a la cadena de suministro contra PyPI son reales, y las herramientas de seguridad sin probar fallan justo cuando importa.",
       "Esta lección cubre pytest, las fixtures y el mocking, la cobertura, el empaquetado moderno con `pyproject.toml` y archivos de bloqueo (lock files), y las comprobaciones de seguridad que todo proyecto de Python debería ejecutar."
+    ]
+  },
+  "py-security-tools": {
+    "cheatSheet": [
+      [
+        "socket.create_connection",
+        "Conexión TCP con tiempo de espera: comprobación de puertos"
+      ],
+      [
+        "hashlib.sha256",
+        "Integridad de archivos y evidencias"
+      ],
+      [
+        "bcrypt / scrypt / Argon2",
+        "Almacenamiento de contraseñas (lento, con sal)"
+      ],
+      [
+        "secrets",
+        "Tokens y contraseñas (nunca random)"
+      ],
+      [
+        "cryptography (Fernet)",
+        "Cifrado simétrico autenticado"
+      ],
+      [
+        "hmac.compare_digest",
+        "Comparación de secretos en tiempo constante"
+      ],
+      [
+        "Scapy",
+        "Crear y capturar paquetes (solo redes autorizadas)"
+      ],
+      [
+        "pandas",
+        "read_csv, groupby: resúmenes rápidos de registros"
+      ],
+      [
+        "execute(sql, (value,))",
+        "Consulta parametrizada: detiene la inyección SQL"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "import socket\n\ndef is_open(host, port, timeout=2.0):\n    try:\n        with socket.create_connection((host, port), timeout=timeout):\n            return True\n    except OSError:\n        return False\n\n# Solo contra hosts que tengas autorización para probar\nfor port in (22, 80, 443):\n    print(port, is_open(\"127.0.0.1\", port))",
+        "explanation": "Un tiempo de espera lo mantiene rápido, y el bloque `with` cierra cada conexión de inmediato.",
+        "title": "Una comprobación de puertos mínima y educada"
+      },
+      {
+        "code": "import hmac, secrets, sqlite3\n\ntoken = secrets.token_urlsafe(32)            # no random.random()\n\ndef token_ok(supplied: str) -> bool:\n    return hmac.compare_digest(supplied, token)\n\ndb = sqlite3.connect(\"users.db\")\nname = input(\"user: \")\nrows = db.execute(\"SELECT id, role FROM users WHERE name = ?\", (name,)).fetchall()",
+        "explanation": "Aleatoriedad segura, comparación en tiempo constante y una consulta parametrizada: tres de las correcciones más comunes en revisiones de código reales.",
+        "title": "Tokens, comprobaciones en tiempo constante y SQL seguro"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "secrets — Generar números aleatorios seguros",
+        "url": "https://docs.python.org/3/library/secrets.html"
+      },
+      {
+        "title": "sqlite3 — Interfaz DB-API 2.0 para bases de datos SQLite",
+        "url": "https://docs.python.org/3/library/sqlite3.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "El módulo `socket` abre conexiones TCP y UDP sin procesar. Que `socket.create_connection((host, port), timeout=2)` tenga éxito significa que el puerto está abierto, y esa es la base de una comprobación simple de puertos. Scapy crea y captura paquetes arbitrarios para un trabajo más profundo con protocolos.",
+          "`hashlib` calcula resúmenes: `hashlib.sha256(data).hexdigest()` produce la huella que comparas con el hash publicado por el proveedor para verificar una descarga o preservar la integridad de una evidencia."
+        ],
+        "heading": "Redes e integridad"
+      },
+      {
+        "body": [
+          "Nunca almacenes contraseñas con un hash rápido como SHA-256 solo: los atacantes pueden probar miles de millones de intentos por segundo. Usa un algoritmo lento y con sal diseñado para contraseñas: bcrypt, scrypt o Argon2.",
+          "Genera tokens, claves de API y contraseñas con el módulo `secrets`. El módulo `random` es predecible y nunca debe usarse para valores de seguridad.",
+          "Para cifrar, usa la biblioteca `cryptography`. Su receta Fernet ofrece cifrado simétrico autenticado con valores por defecto sensatos, para que no tengas que ensamblar las primitivas tú mismo.",
+          "Al comparar secretos como tokens o HMAC, usa `hmac.compare_digest(a, b)`. Un `==` normal se detiene en el primer carácter diferente, y esa diferencia de tiempo puede filtrar el secreto byte a byte."
+        ],
+        "heading": "Contraseñas, tokens y cifrado"
+      },
+      {
+        "body": [
+          "pandas es la biblioteca de referencia para el análisis tabular: `pd.read_csv(\"auth.csv\")` y luego `groupby` y `value_counts` resumen miles de filas de registros en una o dos líneas.",
+          "Prevén la inyección SQL con consultas parametrizadas: `cursor.execute(\"SELECT * FROM users WHERE name = ?\", (name,))`. El controlador envía el valor separado del SQL, así la entrada nunca puede cambiar la consulta. Nunca construyas SQL con f-strings ni por concatenación."
+        ],
+        "heading": "Datos y bases de datos"
+      },
+      {
+        "body": [
+          "Escanear o sondear sistemas que no posees o para los que no tienes permiso escrito de prueba puede ser ilegal, y viola códigos de ética profesionales como el de ISC2. Consigue un alcance por escrito antes de ejecutar estas herramientas contra cualquier cosa que no sea tu propio laboratorio."
+        ],
+        "heading": "La autorización primero"
+      }
+    ],
+    "overview": [
+      "Los equipos de seguridad crean herramientas pequeñas constantemente: un comprobador de puertos, un verificador de hashes, un resumidor de registros. La biblioteca estándar de Python cubre casi todo, y unas pocas bibliotecas conocidas llenan los huecos, pero solo si usas correctamente las partes sensibles para la seguridad.",
+      "Esta lección cubre sockets, hashing y almacenamiento de contraseñas, aleatoriedad segura, la biblioteca cryptography, la comparación en tiempo constante, la creación de paquetes, pandas para el análisis de registros, la prevención de inyección SQL y la ética de las pruebas."
     ]
   }
 };

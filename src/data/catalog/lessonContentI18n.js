@@ -33,14 +33,16 @@ import gitFr from './lessons/i18n/git.fr.js';
 import gitEs from './lessons/i18n/git.es.js';
 import pythonFr from './lessons/i18n/python.fr.js';
 import pythonEs from './lessons/i18n/python.es.js';
+import cloudFr from './lessons/i18n/cloud.fr.js';
+import cloudEs from './lessons/i18n/cloud.es.js';
 
 /** Languages with lesson-body translations (English is the source). */
 export const LESSON_I18N_LANGS = ['fr', 'es'];
 
 /** @type {Record<string, Record<string, import('./schema').LessonContent>>} */
 export const LESSON_CONTENT_I18N = {
-  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr, ...gitFr, ...pythonFr },
-  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs, ...gitEs, ...pythonEs },
+  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr, ...gitFr, ...pythonFr, ...cloudFr },
+  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs, ...gitEs, ...pythonEs, ...cloudEs },
 };
 
 // Translation queue: empty — Security+ (9/9), CISSP (25/25, incl. all
@@ -48,9 +50,11 @@ export const LESSON_CONTENT_I18N = {
 // Introduction to IT (6/6), Networking (9/9) and Linux & Systems
 // Administration (10/10) are fully translated fr-FR + es, plus
 // rt-routing-security, first 8 Cybersecurity Operations lessons,
-// Git complete (8/8, 2026-12-19) and first 8 Python lessons
-// (py-basics … py-testing-packaging, 2026-12-19; py-security-tools
-// remains) — 84 lessons per language. Kept as the manifest a future track fills
+// Git complete (8/8, 2026-12-19), Python complete (9/9,
+// 2026-12-19/20), the free cl-concepts lesson (last English-only
+// free lesson, 2026-12-20) and the first 6 Routing lessons
+// (rt-fundamentals … rt-isis, 2026-12-20; routing 7/10 with
+// rt-routing-security) — 92 lessons per language. Kept as the manifest a future track fills
 // in: lessons not yet translated, in lesson order, with exact
 // English-source counts (verified by lessonI18n.test.js).
 // Counts are per lesson, per language: fr and es each need this much work.

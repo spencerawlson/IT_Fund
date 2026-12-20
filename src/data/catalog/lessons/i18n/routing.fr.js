@@ -1,4 +1,6 @@
-// Traduction fr-FR (français de France) de la leçon Sécurité du routage —
+// Traduction fr-FR (français de France) des leçons de routage
+// (7/10 : rt-fundamentals … rt-isis et rt-routing-security ;
+// rt-bgp, rt-redistribution et rt-routing-troubleshooting restent) —
 // source d'auteur uniquement, lue par scripts/export-content.mjs. Ne
 // jamais importer depuis le code de l'application : les corps premium
 // traduits passent par l'API de contenu avec droit d'accès, comme
@@ -63,5 +65,557 @@ export default {
       { title: 'RFC 6480: An Infrastructure to Support Secure Internet Routing', url: 'https://www.rfc-editor.org/info/rfc6480/' },
       { title: 'MANRS — Mutually Agreed Norms for Routing Security', url: 'https://www.manrs.org/' },
     ],
+  },
+  "rt-fundamentals": {
+    "cheatSheet": [
+      [
+        "Préfixe le plus long",
+        "La route la plus spécifique (plus grand masque) gagne d'abord"
+      ],
+      [
+        "Distance administrative",
+        "Classement de confiance entre sources ; la plus basse gagne (Conn 0, Statique 1, EIGRP 90, OSPF 110, RIP 120)"
+      ],
+      [
+        "Métrique",
+        "Départage au sein d'un seul protocole"
+      ],
+      [
+        "Prochain saut",
+        "IP du routeur suivant ; peut exiger une recherche récursive vers une interface de sortie"
+      ],
+      [
+        "Convergence",
+        "Tous les routeurs s'accordent sur des chemins actuels, sans boucle"
+      ],
+      [
+        "Plan de contrôle contre plan de données",
+        "Les protocoles construisent la table (RIB) ; la FIB transfère les paquets"
+      ],
+      [
+        "Agrégation",
+        "Annoncer de nombreux préfixes comme un seul pour réduire les tables et contenir l'instabilité"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Router# show ip route\nO   10.1.0.0/16 [110/20] via 10.0.0.2\nS   10.1.5.0/24 [1/0]    via 10.0.0.9\nS*  0.0.0.0/0  [1/0]     via 203.0.113.1\n\nPaquet vers 10.1.5.7  -> 10.1.5.0/24 (le plus spécifique) -> 10.0.0.9\nPaquet vers 10.1.9.7  -> 10.1.0.0/16                     -> 10.0.0.2\nPaquet vers 8.8.8.8   -> route par défaut",
+        "explanation": "Le préfixe correspondant le plus spécifique gagne ; la distance administrative ne décide qu'entre le même préfixe appris de sources différentes.",
+        "title": "Correspondance du préfixe le plus long"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "RFC 1812: Requirements for IP Version 4 Routers",
+        "url": "https://www.rfc-editor.org/info/rfc1812/"
+      },
+      {
+        "title": "Documentation FRRouting",
+        "url": "https://docs.frrouting.org/en/latest/"
+      },
+      {
+        "title": "Manuel Linux : ip-route(8)",
+        "url": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Quand un paquet arrive, le routeur cherche l'adresse de destination et choisit la route dont le préfixe correspond le plus longuement — l'entrée la plus spécifique (le masque le plus grand). Une route d'hôte /32 bat un /24, qui bat un défaut /0, quel que soit le protocole ou la métrique qui les a produits. La spécificité se décide avant tout le reste.",
+          "La route choisie donne une adresse IP de prochain saut et/ou une interface de sortie. Une route avec seulement un prochain saut (récursive) force une deuxième recherche pour trouver comment atteindre ce prochain saut ; une route avec une interface de sortie peut transférer directement."
+        ],
+        "heading": "La décision de transfert"
+      },
+      {
+        "body": [
+          "Les routes sont connectées (un sous-réseau sur une interface active), statiques (configurées à la main) ou dynamiques (apprises d'un protocole). Quand le même préfixe est appris de plusieurs sources, la distance administrative (AD) départage : la plus basse est la plus fiable. Connectée 0, statique 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120.",
+          "Une métrique ne compare que des routes du même protocole — coût OSPF contre coût OSPF, nombre de sauts contre nombre de sauts. L'AD décide entre protocoles ; la métrique décide au sein d'un protocole."
+        ],
+        "heading": "D'où viennent les routes, et à qui faire confiance"
+      },
+      {
+        "body": [
+          "Le plan de contrôle exécute les protocoles de routage et construit la table de routage (la RIB) ; le plan de données transfère les paquets à l'aide de la table de transfert dérivée (la FIB). Les séparer permet au transfert de rester rapide pendant que les protocoles réfléchissent.",
+          "Après tout changement de topologie, le réseau est en convergence jusqu'à ce que chaque routeur ait de nouveau une vue à jour et sans boucle. Une convergence rapide et une bonne agrégation (annoncer de nombreux préfixes comme un seul) sont ce qui garde les grands réseaux stables."
+        ],
+        "heading": "Plan de contrôle contre plan de données, et convergence"
+      },
+      {
+        "body": [
+          "Le routeur qui prend ces décisions est un appareil 1U : deux ports WAN face à Internet ou au réseau suivant, quatre ports LAN face à l'intérieur, et un port de gestion séparé pour que le trafic d'administration n'emprunte jamais le chemin des données. Un port console donne un accès CLI série pour le jour où le réseau lui-même est en panne. À l'intérieur, un processeur multicœur et de la RAM ECC conservent la table de routage et la table de transfert que décrit la leçon — le plan de contrôle et le plan de données sont des logiciels, mais ils s'exécutent sur ce matériel, et un routeur portant une table Internet complète a besoin de la mémoire pour la contenir."
+        ],
+        "heading": "L'appareil qui route"
+      },
+      {
+        "body": [
+          "Chaque protocole dynamique est une réponse à la même question — comment les routeurs s'accordent-ils sur les chemins sans qu'un humain dessine la carte — mais les réponses diffèrent par l'algorithme, la métrique et l'échelle. La couleur regroupe les familles : les IGP (Interior Gateway Protocols) s'exécutent au sein d'une organisation ; BGP, le seul EGP (Exterior Gateway Protocol), relie les organisations entre elles.",
+          {
+            "stack": {
+              "items": [
+                {
+                  "badge": "RIP",
+                  "does": "L'IGP classique qui route par rumeur : les voisins annoncent toute leur table, et le meilleur chemin est celui qui compte le moins de sauts. Le nombre de sauts est la métrique, et 15 sauts est le maximum — 16 signifie injoignable, ce qui limite RIP aux petits réseaux.",
+                  "examples": "15 sauts max — 16 est injoignable ; AD 120",
+                  "name": "RIP — Routing Information Protocol",
+                  "tag": "vecteur de distance",
+                  "tone": 3
+                },
+                {
+                  "badge": "OSPF",
+                  "does": "L'IGP à état de liens en standard ouvert. Chaque routeur apprend la topologie complète et exécute l'algorithme du plus court chemin de Dijkstra. La métrique est le coût, dérivé de la bande passante (bande passante de référence divisée par la bande passante de l'interface) ; le coût le plus bas gagne. Les grands réseaux sont divisés en zones pour contenir l'inondation.",
+                  "examples": "Coût issu de la bande passante ; AD 110 ; les zones le font passer à l'échelle",
+                  "name": "OSPF — Open Shortest Path First",
+                  "tag": "état de liens",
+                  "tone": 2
+                },
+                {
+                  "badge": "EIGRP",
+                  "does": "IGP d'origine Cisco qui se comporte comme un protocole à vecteur de distance avancé. Sa métrique composite pondère par défaut la bande passante et le délai. L'algorithme DUAL précalcule des successeurs faisables, donnant une convergence très rapide — et c'est l'IGP dynamique le plus fiable, avec une AD de 90.",
+                  "examples": "AD 90 — IGP dynamique le plus fiable",
+                  "name": "EIGRP — Enhanced Interior Gateway Routing Protocol",
+                  "tag": "hybride",
+                  "tone": 4
+                },
+                {
+                  "badge": "IS-IS",
+                  "does": "L'autre IGP à état de liens, né dans le monde OSI et favori des grands fournisseurs de services. Au lieu des zones de type OSPF, il utilise des niveaux : le niveau 1 route au sein d'une zone, le niveau 2 forme l'épine dorsale inter-zones, et les routeurs L1/L2 parlent les deux.",
+                  "examples": "Des niveaux, pas des zones : L1 à l'intérieur, L2 entre zones",
+                  "name": "IS-IS — Intermediate System to Intermediate System",
+                  "tag": "état de liens",
+                  "tone": 2
+                },
+                {
+                  "badge": "BGP",
+                  "does": "L'EGP qui fait fonctionner Internet lui-même. BGP ne mesure pas les liens — il échange des chemins comme des séquences de numéros de systèmes autonomes (l'AS-path) et applique une politique pour choisir. Il emprunte TCP 179, et sa confiance diffère selon le côté : eBGP a une AD de 20, iBGP de 200.",
+                  "examples": "Métrique AS-path ; eBGP 20, iBGP 200 ; TCP 179",
+                  "name": "BGP — Border Gateway Protocol",
+                  "tag": "vecteur de chemin",
+                  "tone": 7
+                }
+              ],
+              "title": "Protocoles de routage comparés"
+            }
+          }
+        ],
+        "heading": "Les protocoles de routage en un coup d'œil"
+      }
+    ],
+    "overview": [
+      "Le routage, c'est la façon dont un routeur décide où envoyer un paquet qu'il n'a pas émis. Il compare l'adresse IP de destination du paquet à sa table de routage et le transfère par le meilleur chemin correspondant — saut par saut, chaque routeur prenant sa propre décision indépendante.",
+      "Cette leçon couvre les éléments de base que tous les protocoles partagent : la table de routage, l'origine des routes (connectées, statiques, dynamiques), la correspondance du préfixe le plus long, la distance administrative, les métriques, la convergence et la séparation entre le plan de contrôle et le plan de données."
+    ]
+  },
+  "rt-static": {
+    "cheatSheet": [
+      [
+        "Route statique",
+        "Configurée à la main ; prévisible, sans surcharge, sans auto-réparation"
+      ],
+      [
+        "Route par défaut",
+        "0.0.0.0/0 — correspond à tout ce qui n'est pas routé plus spécifiquement"
+      ],
+      [
+        "Statique récursive",
+        "IP de prochain saut seulement ; exige une deuxième recherche"
+      ],
+      [
+        "Statique directement attachée",
+        "Nomme l'interface de sortie ; pas de récursion"
+      ],
+      [
+        "Statique flottante",
+        "Sauvegarde avec AD plus élevée ; ne s'installe que si le principal tombe"
+      ],
+      [
+        "Vérifier",
+        "show ip route / show ipv6 route ; surveillez S*"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "! Statique directement attachée vers un LAN\nip route 192.168.20.0 255.255.255.0 GigabitEthernet0/1\n\n! Statique récursive via un prochain saut\nip route 10.2.0.0 255.255.0.0 10.0.0.2\n\n! Route par défaut (passerelle de dernier recours)\nip route 0.0.0.0 0.0.0.0 203.0.113.1\n\n! Sauvegarde statique flottante (AD 200) sur un lien secondaire\nip route 0.0.0.0 0.0.0.0 198.51.100.1 200",
+        "title": "Statique, par défaut et statique flottante (Cisco IOS)"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "RFC 1812: Requirements for IP Version 4 Routers",
+        "url": "https://www.rfc-editor.org/info/rfc1812/"
+      },
+      {
+        "title": "ip-route(8) — page de manuel Linux",
+        "url": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+      },
+      {
+        "title": "Routes statiques — Documentation FRRouting",
+        "url": "https://docs.frrouting.org/en/latest/static.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Une route statique épingle une destination à un prochain saut ou à une interface de sortie. Une route par défaut, `0.0.0.0/0` (ou `::/0` pour IPv6), est la passerelle de dernier recours : elle correspond à tout ce qu'aucune route plus spécifique ne couvre, et c'est ainsi que les sites en impasse (stub) atteignent Internet.",
+          "Une statique récursive ne nomme qu'une IP de prochain saut, donc le routeur doit résoudre cette IP en une interface ; une statique directement attachée nomme l'interface de sortie et évite la deuxième recherche."
+        ],
+        "heading": "Routes statiques et par défaut"
+      },
+      {
+        "body": [
+          "Une statique flottante est une sauvegarde avec une distance administrative délibérément plus élevée que la route préférée. Tant que le chemin principal (AD plus basse) est actif, la route flottante reste hors de la table ; quand le principal disparaît, la sauvegarde s'installe automatiquement. Par exemple, pour sauvegarder une route OSPF (AD 110), configurez la statique avec une AD de 200 : tant qu'OSPF est actif, son AD 110 gagne et la statique reste hors de la table, et si OSPF perd la route, la statique AD 200 s'installe automatiquement. Une statique avec une AD plus basse que la route dynamique — disons AD 5 — gagnerait immédiatement et n'est pas du tout une sauvegarde."
+        ],
+        "heading": "Routes statiques flottantes"
+      },
+      {
+        "body": [
+          "Une seule route par défaut erronée peut créer un trou noir ou détourner chaque paquet sans correspondance du réseau, donc vérifiez `show ip route` après tout changement. Les statiques ne peuvent pas être usurpées par un voisin pirate, ce qui les rend attrayantes sur les petits liens de confiance à chemin unique — mais sur tout ce qui est plus grand, leur absence d'auto-réparation est un handicap."
+        ],
+        "heading": "Implications de sécurité"
+      },
+      {
+        "body": [
+          "Les routes statiques ne sont pas un raccourci de débutant ; elles sont la conception correcte à plusieurs endroits. Un réseau en impasse avec une seule sortie, comme une succursale avec un seul lien vers le siège, n'a besoin que d'une route par défaut : il n'existe aucun chemin alternatif qu'un protocole pourrait découvrir. Les routes statiques sont aussi prévisibles, ne consomment ni processeur ni bande passante pour des mises à jour de protocole, et ne peuvent pas être manipulées par un appareil pirate envoyant de fausses mises à jour de routage.",
+          "Leur faiblesse est qu'elles ne réagissent pas. Si le prochain saut tombe en panne mais que l'interface reste active, le routeur continue d'envoyer le trafic dans un trou noir. Associez les routes statiques importantes à un mécanisme de suivi (une sonde IP SLA qui retire la route quand le prochain saut cesse de répondre) ou à une sauvegarde statique flottante, et documentez chaque route statique, parce que personne ne se souvient pourquoi une route vers 10.99.0.0/16 existe trois ans plus tard."
+        ],
+        "heading": "Quand le routage statique est le bon choix"
+      }
+    ],
+    "overview": [
+      "Les routes statiques sont des chemins que vous configurez à la main. Elles n'ajoutent aucune surcharge de protocole, sont complètement prévisibles et ne peuvent pas être manipulées par un voisin — mais elles ne s'adaptent pas quand la topologie change, donc elles ne passent pas à l'échelle.",
+      "Cette leçon couvre les routes statiques et par défaut, les statiques récursives contre directement attachées, les statiques flottantes pour la sauvegarde, et les implications de sécurité d'une route par défaut erronée."
+    ]
+  },
+  "rt-rip": {
+    "cheatSheet": [
+      [
+        "Métrique",
+        "Nombre de sauts (ignore la bande passante)"
+      ],
+      [
+        "Sauts max",
+        "15 utilisables ; 16 = injoignable"
+      ],
+      [
+        "Horizon partagé",
+        "Ne pas annoncer une route par son interface source"
+      ],
+      [
+        "Empoisonnement de route",
+        "Annoncer une route morte en métrique 16"
+      ],
+      [
+        "Poison reverse",
+        "Renvoyer la route empoisonnée vers la source"
+      ],
+      [
+        "RIPv2 contre v1",
+        "Classless, multicast 224.0.0.9, authentification"
+      ],
+      [
+        "RIPng",
+        "RIP pour IPv6 (UDP 521)"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "router rip\n version 2\n no auto-summary\n network 192.168.1.0\n network 10.0.0.0\n passive-interface GigabitEthernet0/0   ! face aux hôtes : annoncer, ne pas s'appairer",
+        "title": "RIPv2 avec une interface passive (Cisco IOS)"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "RFC 2453: RIP Version 2",
+        "url": "https://www.rfc-editor.org/info/rfc2453/"
+      },
+      {
+        "title": "RFC 2080: RIPng for IPv6",
+        "url": "https://www.rfc-editor.org/info/rfc2080/"
+      },
+      {
+        "title": "RFC 2091: Triggered Extensions to RIP to Support Demand Circuits",
+        "url": "https://www.rfc-editor.org/info/rfc2091/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Un routeur à vecteur de distance ne construit pas de carte du réseau. Il croit simplement ce que ses voisins lui disent (« routage par rumeur ») et ajoute sa propre distance. La distance de RIP est le nombre de sauts, donc il ignore entièrement la bande passante — un chemin de 3 sauts sur des liens gigabit perd contre un chemin de 2 sauts sur un lien série lent.",
+          "La métrique plafonne à 15 ; 16 signifie injoignable. Ce plafond bas limite la taille du réseau, mais borne aussi jusqu'où une boucle peut compter."
+        ],
+        "heading": "Vecteur de distance par rumeur"
+      },
+      {
+        "body": [
+          "L'horizon partagé (split horizon) interdit d'annoncer une route par l'interface où elle a été apprise, tuant la plus simple boucle à deux routeurs. L'empoisonnement de route annonce une route morte avec une métrique de 16, pour que les voisins la retirent immédiatement au lieu de la laisser expirer. Le poison reverse renvoie cette route empoisonnée vers la source comme un « pas par moi » explicite.",
+          "Avec les mises à jour déclenchées (envoyer les changements tout de suite plutôt qu'attendre le temporisateur périodique), ces mécanismes apprivoisent le problème du comptage à l'infini qui afflige les conceptions naïves à vecteur de distance."
+        ],
+        "heading": "Arrêter les boucles"
+      },
+      {
+        "body": [
+          "RIPv1 est classful et diffuse ses mises à jour en broadcast. RIPv2 est classless (prend en charge VLSM/CIDR), envoie en multicast à 224.0.0.9 et prend en charge l'authentification. RIPng transporte IPv6 sur UDP 521. Sur toutes les versions, marquez les interfaces face aux hôtes comme passives pour annoncer leurs sous-réseaux sans y envoyer ni accepter de mises à jour, et activez l'authentification RIPv2 pour qu'un appareil pirate ne puisse pas injecter de routes."
+        ],
+        "heading": "Versions et durcissement"
+      },
+      {
+        "body": [
+          "Les limites de RIP sont sévères : un maximum de 15 sauts, une métrique en nombre de sauts qui ignore la bande passante et une convergence mesurée en minutes. Les réseaux d'entreprise modernes utilisent OSPF, EIGRP ou IS-IS à la place. RIP apparaît encore dans les petits réseaux hérités, dans certains appareils embarqués et industriels, et aux examens de certification, parce qu'il est l'exemple le plus clair de la façon dont le routage à vecteur de distance fonctionne et échoue.",
+          "Si vous héritez d'un réseau RIP, durcissez-le avant de le remplacer : exécutez RIPv2 (RIPv1 n'a ni authentification ni masques de sous-réseau), activez l'authentification MD5 ou par clé sur chaque interface, et rendez passives les interfaces face aux hôtes pour que le routeur n'annonce pas aux segments utilisateurs ni n'accepte leurs mises à jour. Planifiez ensuite la migration vers un protocole à état de liens."
+        ],
+        "heading": "Pourquoi RIP survit, et où vous le rencontrerez"
+      }
+    ],
+    "overview": [
+      "RIP est le protocole classique à vecteur de distance : les routeurs annoncent toute leur table aux voisins directement connectés et choisissent les chemins par nombre de sauts. Il est simple et facile à configurer, et c'est exactement pourquoi il est utile pour apprendre comment le routage dynamique — et les boucles de routage — se comportent réellement.",
+      "Cette leçon couvre la métrique en nombre de sauts et la limite de 15 sauts, les versions de RIP (v1, v2, RIPng), les temporisateurs et les mécanismes de prévention des boucles : horizon partagé (split horizon), empoisonnement de route, poison reverse et mises à jour déclenchées."
+    ]
+  },
+  "rt-ospf": {
+    "cheatSheet": [
+      [
+        "Type",
+        "État de liens ; inonde des LSA, exécute SPF (Dijkstra)"
+      ],
+      [
+        "Identifiant de routeur",
+        "IP loopback la plus élevée, sinon IP active la plus élevée, sinon défini à la main"
+      ],
+      [
+        "Métrique",
+        "Coût = bande passante de référence ÷ bande passante de l'interface"
+      ],
+      [
+        "État Full",
+        "Adjacence complète et LSDB synchronisées"
+      ],
+      [
+        "Zone 0",
+        "L'épine dorsale ; chaque zone doit s'y connecter"
+      ],
+      [
+        "ABR / ASBR",
+        "Bordure zone↔épine dorsale / injecteur de routes externes"
+      ],
+      [
+        "DR/BDR",
+        "Réduit l'inondation sur les segments multi-accès en broadcast"
+      ],
+      [
+        "IPv6",
+        "OSPFv3"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "router ospf 1\n router-id 1.1.1.1\n auto-cost reference-bandwidth 10000   ! référence 10 Gbps\n network 10.0.12.0 0.0.0.3 area 0\n network 192.168.1.0 0.0.0.255 area 0\n passive-interface GigabitEthernet0/0  ! LAN : annoncer, ne pas s'appairer",
+        "title": "OSPF en Zone 0 avec une interface passive (Cisco IOS)"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "RFC 2328: OSPF Version 2",
+        "url": "https://www.rfc-editor.org/info/rfc2328/"
+      },
+      {
+        "title": "RFC 5340: OSPF for IPv6",
+        "url": "https://www.rfc-editor.org/info/rfc5340/"
+      },
+      {
+        "title": "RFC 5709: OSPFv2 HMAC-SHA Cryptographic Authentication",
+        "url": "https://www.rfc-editor.org/info/rfc5709/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Les routeurs se trouvent avec des paquets Hello, qui doivent s'accorder sur la zone, le sous-réseau/masque, les temporisateurs et l'authentification avant qu'une adjacence puisse se former. L'adjacence parcourt des états — Down, Init, 2-Way, ExStart, Exchange, Loading, Full — et ce n'est qu'à Full que les deux routeurs ont synchronisé leurs bases de données d'état de liens.",
+          "Chaque routeur émet des LSA (annonces d'état de liens) décrivant ses liens ; elles inondent la zone jusqu'à ce que chaque routeur détienne la même LSDB. Un blocage en ExStart/Exchange signifie presque toujours une incompatibilité de MTU."
+        ],
+        "heading": "Voisins, adjacences et base de données"
+      },
+      {
+        "body": [
+          "Contre la LSDB complète, chaque routeur exécute SPF (Dijkstra) pour construire son propre arbre des plus courts chemins, en utilisant le coût comme métrique. Le coût est dérivé de la bande passante de l'interface (bande passante de référence ÷ bande passante), donc vous devriez définir une bande passante de référence cohérente dans tout le réseau dès que les liens dépassent 100 Mbps.",
+          "OSPF passe à l'échelle grâce aux zones. Chaque zone non dorsale doit toucher la Zone 0 (l'épine dorsale) ; un routeur de bordure de zone (ABR) relie une zone à l'épine dorsale et agrège entre elles, tandis qu'un ASBR injecte des routes externes (d'un autre protocole) dans OSPF."
+        ],
+        "heading": "SPF, coût et zones"
+      },
+      {
+        "body": [
+          "Sur un segment multi-accès en broadcast, si chaque routeur était en adjacence complète avec chaque autre, les LSA en double inonderaient le segment. OSPF élit un routeur désigné (et un suppléant) pour que tout le monde ne forme une adjacence complète qu'avec le DR/BDR, réduisant drastiquement l'inondation. Les liens point à point n'ont pas besoin de DR.",
+          "Sécurisez OSPF avec une authentification cryptographique sur les adjacences et `passive-interface` sur les ports face aux hôtes, pour qu'un appareil pirate ne puisse pas s'appairer et injecter de faux LSA. OSPFv3 transporte IPv6 (et, via les familles d'adresses, IPv4 aussi)."
+        ],
+        "heading": "DR/BDR et durcissement"
+      }
+    ],
+    "overview": [
+      "OSPF est le protocole de passerelle intérieure le plus courant en entreprise. Il est à état de liens : chaque routeur inonde une description de ses propres liens, si bien que tous les routeurs d'une zone construisent une base de données identique et calculent indépendamment les plus courts chemins avec l'algorithme de Dijkstra. Le résultat converge vite et évite les boucles qui hantent les protocoles à vecteur de distance.",
+      "Cette leçon couvre les identifiants de routeur, la découverte de voisins par Hello et les états d'adjacence, les LSA et la LSDB, SPF et le coût, la hiérarchie de zones avec l'épine dorsale Zone 0, les ABR/ASBR et l'élection DR/BDR sur les liens multi-accès."
+    ]
+  },
+  "rt-eigrp": {
+    "cheatSheet": [
+      [
+        "Algorithme",
+        "DUAL — sauvegardes précalculées, sans boucle"
+      ],
+      [
+        "Métrique",
+        "Composite : bande passante + délai par défaut"
+      ],
+      [
+        "Successeur",
+        "Meilleure route, installée dans la table"
+      ],
+      [
+        "Successeur faisable",
+        "Sauvegarde préqualifiée sans boucle"
+      ],
+      [
+        "Condition de faisabilité",
+        "RD du voisin < FD actuelle"
+      ],
+      [
+        "AD",
+        "90 interne, 170 externe"
+      ],
+      [
+        "Stub",
+        "Limite les routes annoncées et la portée des requêtes"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "router eigrp 100\n network 10.0.0.0 0.0.0.255\n network 192.168.10.0 0.0.0.255\n passive-interface GigabitEthernet0/0\n eigrp stub connected summary        ! sur un routeur rayon",
+        "title": "EIGRP avec mode nommé et un rayon stub (Cisco IOS)"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "RFC 7868: Cisco's Enhanced Interior Gateway Routing Protocol (EIGRP)",
+        "url": "https://www.rfc-editor.org/info/rfc7868/"
+      },
+      {
+        "title": "RFC 7868 — IETF Datatracker",
+        "url": "https://datatracker.ietf.org/doc/html/rfc7868"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Les routeurs EIGRP découvrent leurs voisins avec des Hello (multicast 224.0.0.10) et doivent s'accorder sur le numéro d'AS et les valeurs K pour s'appairer. Sa métrique est composite — par défaut la bande passante et le délai (la charge, la fiabilité et la MTU sont disponibles mais désactivées, pour garder la métrique stable). Les routes EIGRP internes ont une AD de 90 ; les externes (redistribuées) de 170."
+        ],
+        "heading": "La métrique composite et les voisins"
+      },
+      {
+        "body": [
+          "Pour chaque destination, EIGRP suit une distance faisable (sa propre meilleure métrique) et la distance rapportée de chaque voisin (la métrique de ce voisin vers le préfixe). Le successeur est le meilleur prochain saut et entre dans la table de routage. Un successeur faisable est une sauvegarde préqualifiée.",
+          "Une sauvegarde ne se qualifie que si elle satisfait la condition de faisabilité : la distance rapportée du voisin est inférieure à votre distance faisable actuelle. Cela prouve que le voisin est réellement plus proche de la destination, donc l'utiliser ne peut pas créer de boucle. Si le successeur tombe et qu'un successeur faisable existe, DUAL bascule instantanément sans recalcul."
+        ],
+        "heading": "DUAL : successeurs et successeurs faisables"
+      },
+      {
+        "body": [
+          "Dans les conceptions en étoile (hub-and-spoke), un rayon configuré comme stub EIGRP n'annonce que ses routes connectées/agrégées et dit au concentrateur de ne pas lui envoyer de requêtes. Cela réduit le domaine de requêtes, qui est la principale chose qui ralentit la convergence EIGRP à grande échelle. EIGRP prend aussi en charge IPv4 et IPv6 et, bien qu'historiquement propriétaire de Cisco, il est maintenant publié comme RFC 7868 à titre informatif."
+        ],
+        "heading": "Passer à l'échelle avec les stubs"
+      },
+      {
+        "body": [
+          "La table de topologie est d'où vient la vitesse d'EIGRP. `show ip eigrp topology` liste, pour chaque préfixe, le successeur et tout successeur faisable avec leur distance faisable (FD) et leur distance rapportée (RD). Une route n'est un successeur faisable que si sa RD est inférieure à la FD actuelle, ce qui garantit que le chemin est sans boucle. Quand le successeur tombe, un successeur faisable est installé immédiatement, sans envoyer de requêtes.",
+          "Si aucun successeur faisable n'existe, la route passe active et le routeur interroge ses voisins. Dans un grand réseau, ces requêtes peuvent se répandre loin, et un routeur qui ne reçoit jamais de réponse laisse la route coincée en actif (stuck-in-active), réinitialisant le voisin qui n'a pas répondu. Agréger les routes et configurer des routeurs stub borne la portée des requêtes, et c'est pourquoi la section sur l'échelle insiste dessus."
+        ],
+        "heading": "Regarder DUAL travailler"
+      }
+    ],
+    "overview": [
+      "EIGRP est le protocole à vecteur de distance avancé de Cisco. Il garde la simplicité du vecteur de distance, mais ajoute DUAL, qui précalcule des chemins de sauvegarde sans boucle pour que le basculement soit presque instantané — souvent plus rapide que la reconvergence OSPF.",
+      "Cette leçon couvre les voisins et la métrique composite, les concepts DUAL (distance faisable, distance rapportée, successeur, successeur faisable), la condition de faisabilité qui garantit l'absence de boucle, et le routage stub."
+    ]
+  },
+  "rt-isis": {
+    "cheatSheet": [
+      [
+        "Type",
+        "État de liens sur la couche 2 (CLNS), pas IP"
+      ],
+      [
+        "Niveaux",
+        "L1 intra-zone, L2 épine dorsale, L1/L2 les deux"
+      ],
+      [
+        "Épine dorsale",
+        "Ensemble contigu de routeurs de niveau 2"
+      ],
+      [
+        "NET/NSAP",
+        "Identité du routeur encodant zone + identifiant de système"
+      ],
+      [
+        "LSP",
+        "PDU d'état de liens inondée pour construire la LSDB"
+      ],
+      [
+        "DIS",
+        "Routeur désigné sur un LAN (pas de suppléant)"
+      ],
+      [
+        "IPv6",
+        "Ajouté par TLV — aucune nouvelle version du protocole"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "router isis CORE\n net 49.0001.1921.6800.1001.00     ! zone 49.0001, identifiant de système 1921.6800.1001\n is-type level-2-only\n metric-style wide\n!\ninterface Gi0/0\n ip router isis CORE\n isis network point-to-point",
+        "explanation": "Le NET encode la zone et un identifiant de système unique. IS-IS s'exécute directement sur la couche 2, pas sur IP, et c'est une raison pour laquelle les grands FAI le favorisent.",
+        "title": "Une configuration IS-IS minimale"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "RFC 1195: Use of OSI IS-IS for Routing in TCP/IP and Dual Environments",
+        "url": "https://www.rfc-editor.org/info/rfc1195/"
+      },
+      {
+        "title": "RFC 5308: Routing IPv6 with IS-IS",
+        "url": "https://www.rfc-editor.org/info/rfc5308/"
+      },
+      {
+        "title": "RFC 5304: IS-IS Cryptographic Authentication",
+        "url": "https://www.rfc-editor.org/info/rfc5304/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Les routeurs IS-IS sont de niveau 1 (intra-zone), de niveau 2 (épine dorsale inter-zones) ou L1/L2 (les deux — l'équivalent d'un ABR OSPF). L'épine dorsale est simplement la chaîne contiguë des routeurs de niveau 2 ; contrairement à la Zone 0 fixe d'OSPF, il n'y a pas de numéro de zone magique, l'ensemble L2 doit simplement rester connecté.",
+          "Un routeur s'identifie avec un NET (Network Entity Title), une adresse NSAP qui encode l'identifiant de zone et un identifiant de système — notamment pas une adresse IP, ce qui garde le plan de contrôle hors du plan de données IP."
+        ],
+        "heading": "Niveaux et épine dorsale"
+      },
+      {
+        "body": [
+          "Chaque routeur émet des PDU d'état de liens (LSP) décrivant ses liens ; elles inondent le réseau pour que chaque routeur détienne une base de données identique et exécute SPF pour les plus courts chemins — la même idée d'état de liens qu'OSPF. Sur un LAN, IS-IS élit un DIS (Designated Intermediate System) pour réduire l'inondation, analogue au DR d'OSPF mais sans DIS suppléant et avec une préemption plus simple."
+        ],
+        "heading": "LSP, SPF et le DIS"
+      },
+      {
+        "body": [
+          "IS-IS passe à l'échelle proprement, et parce que les routes et les familles d'adresses sont transportées dans des TLV, ajouter IPv6 n'a demandé que de nouveaux TLV — aucune nouvelle version du protocole, contrairement à OSPFv2 → OSPFv3. Les métriques larges ont supprimé le petit plafond de métrique par lien d'origine. S'exécuter sur CLNS signifie aussi que le plan de contrôle du routage est plus difficile à atteindre et à attaquer depuis le plan de données IP."
+        ],
+        "heading": "Pourquoi les fournisseurs l'aiment"
+      },
+      {
+        "body": [
+          "Les commandes reflètent celles d'OSPF. `show isis neighbors` confirme les adjacences et leur niveau (L1, L2 ou L1L2) ; `show isis database` liste les PDU d'état de liens que chaque routeur détient, qui devraient être identiques entre routeurs du même niveau ; et `show ip route isis` montre ce qu'IS-IS a réellement installé. Une adjacence manquante est habituellement un niveau incompatible, une zone incompatible sur un lien L1, une MTU ou une authentification incompatible, ou une interface où IS-IS n'est pas activé.",
+          "Parce qu'IS-IS transporte ses informations dans des TLV plutôt que dans des formats de paquets fixes, il a été étendu pour IPv6 sans nouvelle version du protocole et il est la base habituelle du routage par segments et de l'ingénierie de trafic dans les réseaux de fournisseurs. Activez l'authentification pour les Hello comme pour les LSP ; sans elle, un appareil sur le lien peut former une adjacence et injecter des routes."
+        ],
+        "heading": "Exploiter IS-IS au quotidien"
+      }
+    ],
+    "overview": [
+      "IS-IS est un protocole à état de liens, comme OSPF, mais il s'exécute directement sur la couche 2 (CLNS) plutôt que sur IP. Cette conception, plus son extensibilité par TLV, en fait un favori des grandes épines dorsales de fournisseurs de services.",
+      "Cette leçon couvre la hiérarchie niveau 1 / niveau 2, l'adressage NET (NSAP), les LSP et la base de données d'état de liens, le DIS sur les segments LAN, et pourquoi IS-IS a ajouté IPv6 si facilement."
+    ]
   },
 };

@@ -628,3 +628,48 @@ lesson whose cards were translated but whose body was English-only.
   and reporting it.
   Deploy: FedServ pull + restart `itfund-backend` for premium lesson/
   card bodies; frontend (excerpts, free lesson, deck titles) via Vercel.
+
+## Phase 2 — Python finisher, free-tier finisher, Routing first 6 (2026-12-20)
+
+Next batch of 8 lessons, chosen by learner-path order: the two
+finishers first (`py-security-tools` completes Python 9/9;
+`cl-concepts` was the last English-only free lesson, so all five
+free lessons now serve fr-FR/es), then the earliest incomplete
+beginner path — Networking's second course, Routing Protocols
+(`paths.js` order; IT Foundations, Networking, Linux and Python
+lesson bodies were already done). Continuing Cyber Operations was
+again deferred (8/37, its next lessons carry far more cards).
+
+- **Lesson bodies 8** (`py-security-tools`, `cl-concepts`,
+  `rt-fundamentals` … `rt-isis`; routing 7/10 with the earlier
+  `rt-routing-security`), authored in
+  `src/data/catalog/lessons/i18n/{python,cloud,routing}.<lang>.js`,
+  structure strictly parallel to the English sources (parity pinned
+  by `src/i18n/lessonI18n.test.js`). Census: 92/228 translated
+  lessons per language. `cl-concepts` joins `freeLessonContentI18n`
+  in the public bundle (5 of 5 free lessons translated).
+- **Cards 71/71 + puzzles 1/1** (7 decks: `py-security-tools` with
+  its hash puzzle, plus `rt-fundamentals` … `rt-isis`, which have
+  no puzzles; `cl-concepts` cards/puzzle were already in the free
+  tranche), authored in
+  `src/data/academy/i18n/{python,routing}.<lang>.js`, keyed by the
+  shared card/puzzle UUIDs (progress/rev untouched), deck
+  titles/summaries reused from the catalogue tranche. Options are
+  length-balanced: the correct answer is never the longest and the
+  shortest option is at least 80% of the longest (short code
+  options carry a translated gloss). Census: `translatedCards`
+  923/3,349, `translatedDecks` 67/228, puzzles 28 per language.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind
+  the entitled content API; only excerpts, deck titles and the free
+  `cl-concepts` body join the public bundle (canary-pinned in
+  `scripts/export-content.test.js`).
+- Remaining: 136/228 lesson bodies and 2,426/3,349 cards per
+  language (Routing's last 3 lessons `rt-bgp`,
+  `rt-redistribution`, `rt-routing-troubleshooting` plus the
+  `rt-routing-security` deck are the nearest finishers; Cyber
+  Operations 8/37 lessons is still the largest partial track).
+  Untranslated content keeps serving English and reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium
+  lesson/card bodies; frontend (excerpts, free lesson, deck
+  titles) via Vercel.

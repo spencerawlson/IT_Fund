@@ -33845,6 +33845,282 @@ export const freeLessonContentI18n = {
           }
         }
       ]
+    },
+    "cl-concepts": {
+      "cheatSheet": [
+        [
+          "NIST 800-145",
+          "5 caractéristiques : libre-service, accès réseau, mutualisation, élasticité, mesuré"
+        ],
+        [
+          "IaaS — Infrastructure as a Service",
+          "Le client gère l'OS et au-dessus"
+        ],
+        [
+          "PaaS — Platform as a Service",
+          "Le fournisseur exploite l'OS et le runtime"
+        ],
+        [
+          "FaaS — Function as a Service",
+          "Fonctions serverless, par ex. Lambda"
+        ],
+        [
+          "SaaS — Software as a Service",
+          "Le client garde données, utilisateurs, accès"
+        ],
+        [
+          "Hybride / communautaire",
+          "Sur site + public / partagé par un secteur"
+        ],
+        [
+          "Responsabilité partagée",
+          "Fournisseur : du cloud ; client : dans le cloud"
+        ],
+        [
+          "CapEx → OpEx",
+          "Payer à l'usage"
+        ],
+        [
+          "Élasticité",
+          "Mise à l'échelle automatique dans les deux sens"
+        ],
+        [
+          "Région contre AZ",
+          "Géographie contre centres de données isolés"
+        ],
+        [
+          "Emplacement périphérique",
+          "Cache CDN près des utilisateurs"
+        ],
+        [
+          "Dépendance (lock-in)",
+          "Atténuer : standards ouverts, conteneurs, IaC"
+        ]
+      ],
+      "examples": [
+        {
+          "code": "Couche          Sur site  IaaS        PaaS        SaaS\n--------------  --------  ----------  ----------  ----------\nDonnées & accès Vous      Vous        Vous        Vous\nApplication     Vous      Vous        Vous        Fournisseur\nRuntime / OS    Vous      Vous        Fournisseur Fournisseur\nVirtualisation  Vous      Fournisseur Fournisseur Fournisseur\nMatériel        Vous      Fournisseur Fournisseur Fournisseur",
+          "explanation": "Chaque pas de l'IaaS au SaaS confie plus de couches au fournisseur, mais vos données et qui peut y accéder restent toujours à vous.",
+          "title": "Qui gère quoi"
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+          "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+        },
+        {
+          "title": "NIST SP 800-144: Guidelines on Security and Privacy in Public Cloud Computing",
+          "url": "https://csrc.nist.gov/pubs/sp/800/144/final"
+        },
+        {
+          "title": "Cloud Security Alliance — Security Guidance v4",
+          "url": "https://cloudsecurityalliance.org/artifacts/security-guidance-v4"
+        }
+      ],
+      "learn": [
+        {
+          "body": [
+            "Le NIST SP 800-145 définit cinq caractéristiques essentielles : libre-service à la demande, accès réseau étendu, mutualisation des ressources, élasticité rapide et service mesuré. Si vous ne pouvez pas le provisionner vous-même en quelques minutes et payer à l'usage, c'est de l'hébergement, pas du cloud.",
+            "L'élasticité signifie que les ressources augmentent et diminuent automatiquement avec la demande. L'évolutivité (scalability) est la capacité de croître ; l'élasticité, c'est le faire automatiquement, dans les deux sens. Financièrement, le cloud déplace la dépense du CapEx (acheter le matériel d'avance) vers l'OpEx (payer à l'usage)."
+          ],
+          "heading": "Ce qui fait qu'une chose est « cloud »"
+        },
+        {
+          "body": [
+            "Les trois modèles de service forment une échelle graduée de qui gère quoi : plus vous louez haut dans la pile, moins vous exploitez — et moins vous contrôlez.",
+            {
+              "stack": {
+                "items": [
+                  {
+                    "badge": "IaaS",
+                    "does": "Le fournisseur exploite le matériel, la virtualisation et les installations ; vous gérez le système d'exploitation, le runtime, le middleware, les données et les applications. Le plus de contrôle, le plus de responsabilité — y compris appliquer vous-même les correctifs de l'OS.",
+                    "examples": "EC2, machines virtuelles Azure — examen : vous corrigez l'OS",
+                    "name": "IaaS — Infrastructure as a Service",
+                    "tag": "vous gérez : l'OS et au-dessus",
+                    "tone": 2
+                  },
+                  {
+                    "badge": "PaaS",
+                    "does": "Le fournisseur ajoute l'OS, le runtime et le middleware de son côté ; vous déployez du code et des données. Vous cessez de corriger des serveurs, mais vous restez propriétaire de l'application, de sa configuration et de ses vulnérabilités.",
+                    "examples": "App Service, Elastic Beanstalk — examen : vous ne touchez jamais l'OS",
+                    "name": "PaaS — Platform as a Service",
+                    "tag": "vous gérez : code et données",
+                    "tone": 4
+                  },
+                  {
+                    "badge": "FaaS",
+                    "does": "Le serverless : un pas au-delà du PaaS. Vous déployez des fonctions isolées ; le fournisseur les exécute, les met à l'échelle et les facture à la milliseconde. Aucun serveur à gérer — mais attention aux démarrages à froid, aux délais d'exécution et à la dépendance au fournisseur.",
+                    "examples": "Lambda, Azure Functions — examen : facturé par invocation",
+                    "name": "FaaS — Function as a Service",
+                    "tag": "vous gérez : les fonctions seulement",
+                    "tone": 5
+                  },
+                  {
+                    "badge": "SaaS",
+                    "does": "Le fournisseur exploite toute l'application ; vous la configurez et vous restez propriétaire de vos données, de vos utilisateurs et des accès. La charge d'exploitation la plus faible — mais un réglage de partage mal configuré reste votre violation, pas la sienne.",
+                    "examples": "Microsoft 365, Salesforce — examen : données et accès restent à vous",
+                    "name": "SaaS — Software as a Service",
+                    "tag": "vous gérez : données et utilisateurs",
+                    "tone": 6
+                  }
+                ],
+                "title": "Modèles de service cloud : qui gère quoi"
+              }
+            },
+            "Le déploiement est une question distincte du modèle de service : où le cloud vit physiquement et avec qui il est partagé.",
+            {
+              "stack": {
+                "items": [
+                  {
+                    "badge": "Pub",
+                    "does": "De la capacité de calcul vendue à tous sur Internet, sur une infrastructure partagée. Le moins cher et le plus élastique ; vous partagez le bâtiment avec des inconnus, isolés par les contrôles du fournisseur.",
+                    "examples": "Startups, dev/test, charges web élastiques",
+                    "name": "Cloud public",
+                    "tag": "propriété du fournisseur",
+                    "tone": 1
+                  },
+                  {
+                    "badge": "Priv",
+                    "does": "Une infrastructure cloud exploitée uniquement pour une organisation, sur site ou hébergée. Plus de contrôle et d'isolation — mais vous portez la planification de capacité que le cloud public devait supprimer.",
+                    "examples": "Données réglementées, règles strictes de résidence",
+                    "name": "Cloud privé",
+                    "tag": "locataire unique",
+                    "tone": 2
+                  },
+                  {
+                    "badge": "Comm",
+                    "does": "Partagé par plusieurs organisations ayant des préoccupations communes — hôpitaux, administrations, consortiums de recherche. Répartit les coûts et l'effort de conformité entre des membres aux besoins similaires.",
+                    "examples": "Santé, administrations, groupes de recherche",
+                    "name": "Cloud communautaire",
+                    "tag": "partagé par un secteur",
+                    "tone": 3
+                  },
+                  {
+                    "badge": "Hyb",
+                    "does": "Le sur-site ou le cloud privé fonctionnant avec le cloud public : débordement vers le public aux pics de demande, données réglementées gardées à la maison. Le modèle que la plupart des entreprises réelles exploitent effectivement.",
+                    "examples": "Données sensibles en local, débordement vers le public",
+                    "name": "Cloud hybride",
+                    "tag": "mixte",
+                    "tone": 4
+                  }
+                ],
+                "title": "Modèles de déploiement cloud"
+              }
+            }
+          ],
+          "heading": "Modèles de service et de déploiement"
+        },
+        {
+          "body": [
+            "Le fournisseur sécurise le cloud lui-même (centres de données, matériel, couche de virtualisation) ; le client sécurise ce qu'il met dans le cloud. La répartition se déplace selon le modèle : en IaaS vous corrigez l'OS ; en SaaS, non.",
+            "Certaines responsabilités ne bougent jamais. Dans tous les modèles, le client est propriétaire de ses données, de ses utilisateurs et de la configuration des accès. Un compartiment de stockage public mal configuré est toujours le problème du client."
+          ],
+          "heading": "Responsabilité partagée"
+        },
+        {
+          "body": [
+            "Une région est une zone géographique ; une zone de disponibilité (AZ) est un ou plusieurs centres de données isolés au sein d'une région, avec une alimentation et un réseau indépendants. Répartissez les charges entre AZ pour la haute disponibilité, et entre régions pour la reprise après sinistre. Les emplacements périphériques mettent le contenu en cache près des utilisateurs dans le cadre d'un CDN, comme CloudFront, Azure Front Door ou Cloud CDN.",
+            "La dépendance au fournisseur (vendor lock-in) est la dépendance aux services propriétaires d'un seul fournisseur. Réduisez-la avec des standards ouverts, des conteneurs et une infrastructure as code portable, et acceptez-la délibérément quand un service géré en vaut la peine."
+          ],
+          "heading": "Où le cloud s'exécute"
+        }
+      ],
+      "overview": [
+        "Le cloud a changé la façon dont les organisations achètent et exploitent l'informatique : une capacité à la demande, payée à l'usage, gérée par des API. Il a aussi changé qui est responsable de quoi, et la mécompréhension de cette répartition est derrière de nombreuses violations dans le cloud.",
+        "Cette leçon couvre la définition du NIST, les modèles de service et de déploiement, le modèle de responsabilité partagée, CapEx contre OpEx, l'élasticité, les régions, les zones de disponibilité et les emplacements périphériques (edge), ainsi que la dépendance au fournisseur (vendor lock-in)."
+      ],
+      "slides": [
+        {
+          "title": "Vue d'ensemble",
+          "caption": "Le cloud a changé la façon dont les organisations achètent et exploitent l'informatique : une capacité à la demande, payée à l'usage, gérée par des API. Il a aussi changé qui est responsable de quoi, et la mécompréhension de cette répartition est derrière de nombreuses violations dans le cloud.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "Ce qui fait qu'une chose est « cloud »",
+          "caption": "Le NIST SP 800-145 définit cinq caractéristiques essentielles : libre-service à la demande, accès réseau étendu, mutualisation des ressources, élasticité rapide et service mesuré. Si vous ne pouvez pas le provisionner vous-même en quelques minutes et payer à l'usage, c'est de l'hébergement, pas du cloud.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "NIST 800-145",
+              "CapEx → OpEx",
+              "Élasticité"
+            ],
+            "items": [
+              {
+                "term": "NIST 800-145",
+                "def": "5 caractéristiques : libre-service, accès réseau, mutualisation, élasticité, mesuré"
+              },
+              {
+                "term": "CapEx → OpEx",
+                "def": "Payer à l'usage"
+              },
+              {
+                "term": "Élasticité",
+                "def": "Mise à l'échelle automatique dans les deux sens"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Modèles de service et de déploiement",
+          "caption": "Les trois modèles de service forment une échelle graduée de qui gère quoi : plus vous louez haut dans la pile, moins vous exploitez — et moins vous contrôlez.",
+          "diagram": {
+            "template": "layers",
+            "labels": [
+              "IaaS — Infrastructure as a Service",
+              "PaaS — Platform as a Service",
+              "FaaS — Function as a Service",
+              "SaaS — Software as a Service"
+            ]
+          }
+        },
+        {
+          "title": "Responsabilité partagée",
+          "caption": "Le fournisseur sécurise le cloud lui-même (centres de données, matériel, couche de virtualisation) ; le client sécurise ce qu'il met dans le cloud. La répartition se déplace selon le modèle : en IaaS vous corrigez l'OS ; en SaaS, non.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Responsabilité partagée"
+            ],
+            "items": [
+              {
+                "term": "Responsabilité partagée",
+                "def": "Fournisseur : du cloud ; client : dans le cloud"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Où le cloud s'exécute",
+          "caption": "Une région est une zone géographique ; une zone de disponibilité (AZ) est un ou plusieurs centres de données isolés au sein d'une région, avec une alimentation et un réseau indépendants. Répartissez les charges entre AZ pour la haute disponibilité, et entre régions pour la reprise après sinistre. Les emplacements périphériques mettent le contenu en cache près des utilisateurs dans le cadre d'un CDN, comme CloudFront, Azure Front Door ou Cloud CDN.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "IaaS — Infrastructure as a Service",
+              "Région contre AZ",
+              "Emplacement périphérique"
+            ],
+            "items": [
+              {
+                "term": "IaaS — Infrastructure as a Service",
+                "def": "Le client gère l'OS et au-dessus"
+              },
+              {
+                "term": "Région contre AZ",
+                "def": "Géographie contre centres de données isolés"
+              },
+              {
+                "term": "Emplacement périphérique",
+                "def": "Cache CDN près des utilisateurs"
+              }
+            ]
+          }
+        }
+      ]
     }
   },
   "es": {
@@ -34671,6 +34947,282 @@ export const freeLessonContentI18n = {
           }
         }
       ]
+    },
+    "cl-concepts": {
+      "cheatSheet": [
+        [
+          "NIST 800-145",
+          "5 características: autoservicio, acceso a la red, agrupación, elasticidad, medido"
+        ],
+        [
+          "IaaS — Infrastructure as a Service",
+          "El cliente gestiona el SO y hacia arriba"
+        ],
+        [
+          "PaaS — Platform as a Service",
+          "El proveedor opera el SO y el runtime"
+        ],
+        [
+          "FaaS — Function as a Service",
+          "Funciones serverless, p. ej. Lambda"
+        ],
+        [
+          "SaaS — Software as a Service",
+          "El cliente conserva datos, usuarios, acceso"
+        ],
+        [
+          "Híbrida / comunitaria",
+          "Local + pública / compartida por un sector"
+        ],
+        [
+          "Responsabilidad compartida",
+          "Proveedor: de la nube; cliente: en la nube"
+        ],
+        [
+          "CapEx → OpEx",
+          "Pagar por uso"
+        ],
+        [
+          "Elasticidad",
+          "Escalado automático en ambas direcciones"
+        ],
+        [
+          "Región frente a AZ",
+          "Geografía frente a centros de datos aislados"
+        ],
+        [
+          "Ubicación perimetral",
+          "Caché de CDN cerca de los usuarios"
+        ],
+        [
+          "Dependencia (lock-in)",
+          "Mitigar: estándares abiertos, contenedores, IaC"
+        ]
+      ],
+      "examples": [
+        {
+          "code": "Capa            Local     IaaS        PaaS        SaaS\n--------------  --------  ----------  ----------  ----------\nDatos y acceso  Tú        Tú          Tú          Tú\nAplicación      Tú        Tú          Tú          Proveedor\nRuntime / SO    Tú        Tú          Proveedor   Proveedor\nVirtualización  Tú        Proveedor   Proveedor   Proveedor\nHardware        Tú        Proveedor   Proveedor   Proveedor",
+          "explanation": "Cada paso de IaaS a SaaS entrega más capas al proveedor, pero tus datos y quién puede acceder a ellos siempre son tuyos.",
+          "title": "Quién gestiona qué"
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+          "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+        },
+        {
+          "title": "NIST SP 800-144: Guidelines on Security and Privacy in Public Cloud Computing",
+          "url": "https://csrc.nist.gov/pubs/sp/800/144/final"
+        },
+        {
+          "title": "Cloud Security Alliance — Security Guidance v4",
+          "url": "https://cloudsecurityalliance.org/artifacts/security-guidance-v4"
+        }
+      ],
+      "learn": [
+        {
+          "body": [
+            "El NIST SP 800-145 define cinco características esenciales: autoservicio bajo demanda, acceso amplio a la red, agrupación de recursos, elasticidad rápida y servicio medido. Si no puedes aprovisionarlo tú mismo en minutos y pagar por uso, es alojamiento, no nube.",
+            "Elasticidad significa que los recursos suben y bajan automáticamente con la demanda. La escalabilidad es la capacidad de crecer; la elasticidad es hacerlo automáticamente, en ambas direcciones. En lo financiero, la nube traslada el gasto de CapEx (comprar hardware por adelantado) a OpEx (pagar por uso)."
+          ],
+          "heading": "Qué hace que algo sea «nube»"
+        },
+        {
+          "body": [
+            "Los tres modelos de servicio son una escala gradual de quién gestiona qué: cuanto más arriba de la pila alquilas, menos operas, y menos controlas.",
+            {
+              "stack": {
+                "items": [
+                  {
+                    "badge": "IaaS",
+                    "does": "El proveedor opera el hardware, la virtualización y las instalaciones; tú gestionas el sistema operativo, el runtime, el middleware, los datos y las aplicaciones. El mayor control, la mayor responsabilidad, incluido aplicar tú mismo los parches del SO.",
+                    "examples": "EC2, máquinas virtuales de Azure — examen: tú aplicas los parches del SO",
+                    "name": "IaaS — Infrastructure as a Service",
+                    "tag": "tú gestionas: el SO y hacia arriba",
+                    "tone": 2
+                  },
+                  {
+                    "badge": "PaaS",
+                    "does": "El proveedor suma el SO, el runtime y el middleware a su lado; tú despliegas código y datos. Dejas de aplicar parches a servidores, pero sigues siendo dueño de la aplicación, su configuración y sus vulnerabilidades.",
+                    "examples": "App Service, Elastic Beanstalk — examen: nunca tocas el SO",
+                    "name": "PaaS — Platform as a Service",
+                    "tag": "tú gestionas: código y datos",
+                    "tone": 4
+                  },
+                  {
+                    "badge": "FaaS",
+                    "does": "Serverless: un paso más allá de PaaS. Despliegas funciones sueltas; el proveedor las ejecuta, las escala y las factura por milisegundo. Sin servidores en los que pensar, pero cuidado con los arranques en frío, los tiempos límite de ejecución y la dependencia del proveedor.",
+                    "examples": "Lambda, Azure Functions — examen: facturado por invocación",
+                    "name": "FaaS — Function as a Service",
+                    "tag": "tú gestionas: solo funciones",
+                    "tone": 5
+                  },
+                  {
+                    "badge": "SaaS",
+                    "does": "El proveedor opera toda la aplicación; tú la configuras y eres dueño de tus datos, tus usuarios y el acceso. La menor carga operativa, pero un ajuste de uso compartido mal configurado sigue siendo tu brecha, no la suya.",
+                    "examples": "Microsoft 365, Salesforce — examen: los datos y el acceso siguen siendo tuyos",
+                    "name": "SaaS — Software as a Service",
+                    "tag": "tú gestionas: datos y usuarios",
+                    "tone": 6
+                  }
+                ],
+                "title": "Modelos de servicio en la nube: quién gestiona qué"
+              }
+            },
+            "El despliegue es una pregunta separada del modelo de servicio: dónde vive físicamente la nube y con quién se comparte.",
+            {
+              "stack": {
+                "items": [
+                  {
+                    "badge": "Pub",
+                    "does": "Capacidad de cómputo vendida a cualquiera por Internet en infraestructura compartida. La más barata y la más elástica; compartes el edificio con desconocidos, aislado por los controles del proveedor.",
+                    "examples": "Startups, dev/test, cargas web elásticas",
+                    "name": "Nube pública",
+                    "tag": "propiedad del proveedor",
+                    "tone": 1
+                  },
+                  {
+                    "badge": "Priv",
+                    "does": "Infraestructura en la nube operada únicamente para una organización, en las instalaciones o alojada. Más control y aislamiento, pero cargas con la planificación de capacidad que la nube pública debía eliminar.",
+                    "examples": "Datos regulados, reglas estrictas de residencia",
+                    "name": "Nube privada",
+                    "tag": "un solo inquilino",
+                    "tone": 2
+                  },
+                  {
+                    "badge": "Comm",
+                    "does": "Compartida por varias organizaciones con preocupaciones comunes: hospitales, agencias gubernamentales, consorcios de investigación. Reparte el costo y el esfuerzo de cumplimiento entre miembros con necesidades similares.",
+                    "examples": "Salud, gobierno, grupos de investigación",
+                    "name": "Nube comunitaria",
+                    "tag": "compartida por un sector",
+                    "tone": 3
+                  },
+                  {
+                    "badge": "Hyb",
+                    "does": "Las instalaciones propias o la nube privada trabajando junto con la nube pública: desbordar a la pública en los picos de demanda y mantener los datos regulados en casa. El modelo que la mayoría de las empresas reales opera en la práctica.",
+                    "examples": "Datos sensibles en local, desborde a la pública",
+                    "name": "Nube híbrida",
+                    "tag": "mixta",
+                    "tone": 4
+                  }
+                ],
+                "title": "Modelos de despliegue en la nube"
+              }
+            }
+          ],
+          "heading": "Modelos de servicio y de despliegue"
+        },
+        {
+          "body": [
+            "El proveedor protege la nube en sí (centros de datos, hardware, la capa de virtualización); el cliente protege lo que pone en la nube. La división se mueve con el modelo: en IaaS aplicas los parches del SO; en SaaS, no.",
+            "Algunas responsabilidades nunca se mueven. En todos los modelos, el cliente es dueño de sus datos, sus usuarios y la configuración de acceso. Un contenedor de almacenamiento público mal configurado siempre es problema del cliente."
+          ],
+          "heading": "Responsabilidad compartida"
+        },
+        {
+          "body": [
+            "Una región es un área geográfica; una zona de disponibilidad (AZ) es uno o más centros de datos aislados dentro de una región, con energía y red independientes. Reparte las cargas entre AZ para alta disponibilidad, y entre regiones para recuperación ante desastres. Las ubicaciones perimetrales guardan contenido en caché cerca de los usuarios como parte de un CDN, como CloudFront, Azure Front Door o Cloud CDN.",
+            "La dependencia del proveedor (vendor lock-in) es depender de los servicios propietarios de un solo proveedor. Redúcela con estándares abiertos, contenedores e infraestructura como código portable, y acéptala deliberadamente donde un servicio gestionado lo vale."
+          ],
+          "heading": "Dónde se ejecuta la nube"
+        }
+      ],
+      "overview": [
+        "La computación en la nube cambió cómo las organizaciones compran y operan la TI: capacidad bajo demanda, pagada según se usa, gestionada mediante API. También cambió quién es responsable de qué, y malinterpretar esa división está detrás de muchas brechas en la nube.",
+        "Esta lección cubre la definición del NIST, los modelos de servicio y de despliegue, el modelo de responsabilidad compartida, CapEx frente a OpEx, la elasticidad, las regiones, las zonas de disponibilidad y las ubicaciones perimetrales (edge), y la dependencia del proveedor (vendor lock-in)."
+      ],
+      "slides": [
+        {
+          "title": "Resumen",
+          "caption": "La computación en la nube cambió cómo las organizaciones compran y operan la TI: capacidad bajo demanda, pagada según se usa, gestionada mediante API. También cambió quién es responsable de qué, y malinterpretar esa división está detrás de muchas brechas en la nube.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "Qué hace que algo sea «nube»",
+          "caption": "El NIST SP 800-145 define cinco características esenciales: autoservicio bajo demanda, acceso amplio a la red, agrupación de recursos, elasticidad rápida y servicio medido. Si no puedes aprovisionarlo tú mismo en minutos y pagar por uso, es alojamiento, no nube.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "NIST 800-145",
+              "CapEx → OpEx",
+              "Elasticidad"
+            ],
+            "items": [
+              {
+                "term": "NIST 800-145",
+                "def": "5 características: autoservicio, acceso a la red, agrupación, elasticidad, medido"
+              },
+              {
+                "term": "CapEx → OpEx",
+                "def": "Pagar por uso"
+              },
+              {
+                "term": "Elasticidad",
+                "def": "Escalado automático en ambas direcciones"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Modelos de servicio y de despliegue",
+          "caption": "Los tres modelos de servicio son una escala gradual de quién gestiona qué: cuanto más arriba de la pila alquilas, menos operas, y menos controlas.",
+          "diagram": {
+            "template": "layers",
+            "labels": [
+              "IaaS — Infrastructure as a Service",
+              "PaaS — Platform as a Service",
+              "FaaS — Function as a Service",
+              "SaaS — Software as a Service"
+            ]
+          }
+        },
+        {
+          "title": "Responsabilidad compartida",
+          "caption": "El proveedor protege la nube en sí (centros de datos, hardware, la capa de virtualización); el cliente protege lo que pone en la nube. La división se mueve con el modelo: en IaaS aplicas los parches del SO; en SaaS, no.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Responsabilidad compartida"
+            ],
+            "items": [
+              {
+                "term": "Responsabilidad compartida",
+                "def": "Proveedor: de la nube; cliente: en la nube"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Dónde se ejecuta la nube",
+          "caption": "Una región es un área geográfica; una zona de disponibilidad (AZ) es uno o más centros de datos aislados dentro de una región, con energía y red independientes. Reparte las cargas entre AZ para alta disponibilidad, y entre regiones para recuperación ante desastres. Las ubicaciones perimetrales guardan contenido en caché cerca de los usuarios como parte de un CDN, como CloudFront, Azure Front Door o Cloud CDN.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Región frente a AZ",
+              "Ubicación perimetral",
+              "Dependencia (lock-in)"
+            ],
+            "items": [
+              {
+                "term": "Región frente a AZ",
+                "def": "Geografía frente a centros de datos aislados"
+              },
+              {
+                "term": "Ubicación perimetral",
+                "def": "Caché de CDN cerca de los usuarios"
+              },
+              {
+                "term": "Dependencia (lock-in)",
+                "def": "Mitigar: estándares abiertos, contenedores, IaC"
+              }
+            ]
+          }
+        }
+      ]
     }
   }
 };
@@ -34737,6 +35289,12 @@ export const lessonExcerptsI18n = {
     "lx-logs": "Quand quelque chose casse, le système a déjà écrit pourquoi : votre travail est de savoir où regarder. Les journaux sont les boîtes noires de Linux : messages de démarrage, événements d’authentification, sortie des services et avertissements du noyau, tous horodatés et en attente.",
     "lx-secure": "Une installation Linux par défaut n’est pas un serveur durci. Cette leçon est la liste de contrôle minimale viable avant qu’une machine touche à Internet : SSH fait correctement, un pare-feu qui refuse par défaut, une protection anti-force brute, des correctifs appliqués promptement et le principe du moindre privilège appliqué aux comptes et aux services.",
     "rt-routing-security": "Les protocoles de routage ont été conçus pour des environnements de confiance, si bien que leur posture par défaut est dangereusement ouverte. Un attaquant capable de s'appairer, d'injecter ou d'usurper peut créer un trou noir, détourner ou intercepter le trafic d'un réseau entier — et Internet l'a vu à répétition avec les détournements et les fuites BGP.",
+    "rt-fundamentals": "Le routage, c'est la façon dont un routeur décide où envoyer un paquet qu'il n'a pas émis. Il compare l'adresse IP de destination du paquet à sa table de routage et le transfère par le meilleur chemin correspondant — saut par saut, chaque routeur prenant sa propre décision indépendante.",
+    "rt-static": "Les routes statiques sont des chemins que vous configurez à la main. Elles n'ajoutent aucune surcharge de protocole, sont complètement prévisibles et ne peuvent pas être manipulées par un voisin — mais elles ne s'adaptent pas quand la topologie change, donc elles ne passent pas à l'échelle.",
+    "rt-rip": "RIP est le protocole classique à vecteur de distance : les routeurs annoncent toute leur table aux voisins directement connectés et choisissent les chemins par nombre de sauts. Il est simple et facile à configurer, et c'est exactement pourquoi il est utile pour apprendre comment le routage dynamique — et les boucles de routage — se comportent réellement.",
+    "rt-ospf": "OSPF est le protocole de passerelle intérieure le plus courant en entreprise. Il est à état de liens : chaque routeur inonde une description de ses propres liens, si bien que tous les routeurs d'une zone construisent une base de données identique et calculent indépendamment les plus courts chemins avec l'algorithme de Dijkstra. Le résultat converge vite et évite les boucles qui hantent les protocoles à vecteur de distance.",
+    "rt-eigrp": "EIGRP est le protocole à vecteur de distance avancé de Cisco. Il garde la simplicité du vecteur de distance, mais ajoute DUAL, qui précalcule des chemins de sauvegarde sans boucle pour que le basculement soit presque instantané — souvent plus rapide que la reconvergence OSPF.",
+    "rt-isis": "IS-IS est un protocole à état de liens, comme OSPF, mais il s'exécute directement sur la couche 2 (CLNS) plutôt que sur IP. Cette conception, plus son extensibilité par TLV, en fait un favori des grandes épines dorsales de fournisseurs de services.",
     "cy-linux": "La plupart des serveurs, des outils de sécurité et de l'infrastructure des attaquants tournent sous Linux. Les analystes lisent ses journaux, les testeurs vivent dans son shell, et les deux doivent repérer d'un coup d'œil une permission dangereuse ou un processus suspect.",
     "cy-frameworks": "Les référentiels donnent aux défenseurs une carte commune du déroulement des attaques et de ce qu'un programme de sécurité doit couvrir. Ils permettent à un SOC de dire « nous n'avons aucune couverture du mouvement latéral » au lieu de « nous nous sentons exposés ».",
     "cy-soc": "Un centre des opérations de sécurité (security operations center) transforme un flot d'alertes en quelques décisions confiantes. Les analystes qui connaissent les événements de journal clés, savent lire un en-tête d'e-mail et comprennent ce qu'une recherche d'empreinte prouve — et ne prouve pas — sont ceux qui escaladent les bonnes choses.",
@@ -34760,7 +35318,9 @@ export const lessonExcerptsI18n = {
     "py-oop": "Quand les scripts deviennent des outils, il faut modéliser des choses (un hôte, un résultat d'analyse, un utilisateur) et réutiliser des comportements sans copier du code. La programmation orientée objet et quelques fonctionnalités pythoniques rendent le code plus grand lisible et testable.",
     "py-automation": "C'est là que Python se rentabilise : parler à des API web, exécuter des commandes système, extraire des indicateurs de journaux et transformer un script ponctuel en outil que les collègues peuvent utiliser.",
     "py-concurrency": "Scanner un /16, récupérer des données de 500 API ou hacher une image de disque se heurtent tous au même mur : faire les choses une à la fois est lent. La concurrence aide, mais seulement si vous choisissez le bon outil pour le type de travail.",
-    "py-testing-packaging": "Un outil sur lequel d'autres comptent a besoin de tests qui prouvent qu'il fonctionne, d'une façon propre de l'installer et de dépendances auxquelles vous pouvez faire confiance. Les attaques de chaîne d'approvisionnement contre PyPI sont réelles, et un outil de sécurité non testé échoue exactement quand ça compte."
+    "py-testing-packaging": "Un outil sur lequel d'autres comptent a besoin de tests qui prouvent qu'il fonctionne, d'une façon propre de l'installer et de dépendances auxquelles vous pouvez faire confiance. Les attaques de chaîne d'approvisionnement contre PyPI sont réelles, et un outil de sécurité non testé échoue exactement quand ça compte.",
+    "py-security-tools": "Les équipes de sécurité créent sans cesse de petits outils : un vérificateur de ports, un contrôleur d'empreintes, un synthétiseur de journaux. La bibliothèque standard de Python couvre l'essentiel, et quelques bibliothèques bien connues comblent les lacunes, à condition d'utiliser correctement les parties sensibles pour la sécurité.",
+    "cl-concepts": "Le cloud a changé la façon dont les organisations achètent et exploitent l'informatique : une capacité à la demande, payée à l'usage, gérée par des API. Il a aussi changé qui est responsable de quoi, et la mécompréhension de cette répartition est derrière de nombreuses violations dans le cloud."
   },
   "es": {
     "sec-concepts": "Toda decisión de seguridad, desde comprar un cortafuegos hasta redactar una política de contraseñas, se remonta a un puñado de ideas fundamentales. Domínalas con precisión y el resto de Security+ se convierte en una simple cuestión de aplicarlas.",
@@ -34823,6 +35383,12 @@ export const lessonExcerptsI18n = {
     "lx-logs": "Cuando algo se rompe, el sistema ya escribió por qué: tu trabajo es saber dónde mirar. Los registros son las cajas negras de Linux: mensajes de arranque, eventos de autenticación, salida de servicios y advertencias del kernel, todo con marca de tiempo y esperando.",
     "lx-secure": "Una instalación de Linux por defecto no es un servidor reforzado. Esta lección es la lista de comprobación mínima viable antes de que cualquier máquina toque Internet: SSH bien hecho, un cortafuegos que deniega por defecto, protección contra fuerza bruta, parches puntuales y el principio de mínimo privilegio aplicado a cuentas y servicios.",
     "rt-routing-security": "Los protocolos de enrutamiento se diseñaron para entornos de confianza, así que su postura predeterminada es peligrosamente abierta. Un atacante capaz de establecer una sesión, inyectar o suplantar puede crear un agujero negro, desviar o interceptar el tráfico de toda una red, e Internet lo ha visto repetidamente en secuestros y fugas de BGP.",
+    "rt-fundamentals": "El enrutamiento es cómo un router decide dónde enviar un paquete que no originó. Compara la IP de destino del paquete con su tabla de enrutamiento y lo reenvía por la mejor ruta coincidente, salto a salto, con cada router tomando su propia decisión independiente.",
+    "rt-static": "Las rutas estáticas son caminos que configuras a mano. No añaden sobrecarga de protocolo, son completamente predecibles y un vecino no puede manipularlas, pero no se adaptan cuando cambia la topología, así que no escalan.",
+    "rt-rip": "RIP es el protocolo clásico de vector distancia: los routers anuncian toda su tabla a los vecinos directamente conectados y eligen rutas por conteo de saltos. Es simple y fácil de configurar, y por eso mismo es útil para aprender cómo se comportan realmente el enrutamiento dinámico y los bucles de enrutamiento.",
+    "rt-ospf": "OSPF es el protocolo de puerta de enlace interior más común en las empresas. Es de estado de enlace: cada router inunda una descripción de sus propios enlaces, así que todos los routers de un área construyen una base de datos idéntica y calculan de forma independiente las rutas más cortas con el algoritmo de Dijkstra. El resultado converge rápido y evita los bucles que persiguen a los protocolos de vector distancia.",
+    "rt-eigrp": "EIGRP es el protocolo avanzado de vector distancia de Cisco. Mantiene la simplicidad del vector distancia, pero añade DUAL, que precalcula rutas de respaldo sin bucles para que la conmutación por error sea casi instantánea, a menudo más rápida que la reconvergencia de OSPF.",
+    "rt-isis": "IS-IS es un protocolo de estado de enlace, como OSPF, pero se ejecuta directamente sobre la capa 2 (CLNS) en lugar de sobre IP. Ese diseño, más su extensibilidad mediante TLV, lo convierte en favorito en las grandes columnas vertebrales de proveedores de servicios.",
     "cy-linux": "La mayoría de los servidores, las herramientas de seguridad y la infraestructura de los atacantes funcionan con Linux. Los analistas leen sus registros (logs), los evaluadores viven en su shell, y ambos necesitan detectar de un vistazo un permiso peligroso o un proceso sospechoso.",
     "cy-frameworks": "Los marcos de referencia (frameworks) dan a los defensores un mapa compartido de cómo se desarrollan los ataques y de qué debe cubrir un programa de seguridad. Permiten a un SOC decir «no tenemos cobertura para el movimiento lateral» en lugar de «nos sentimos expuestos».",
     "cy-soc": "Un centro de operaciones de seguridad (SOC) convierte una avalancha de alertas en unas pocas decisiones seguras. Los analistas que conocen los eventos de registro clave, saben leer un encabezado de correo y entienden qué prueba y qué no prueba una búsqueda de hash son los que escalan lo correcto.",
@@ -34846,7 +35412,9 @@ export const lessonExcerptsI18n = {
     "py-oop": "Cuando los scripts crecen hasta convertirse en herramientas, necesitas formas de modelar cosas (un host, un hallazgo, un usuario) y de reutilizar comportamiento sin copiar código. La programación orientada a objetos y algunas funciones pythonic hacen que el código grande sea legible y comprobable.",
     "py-automation": "Aquí es donde Python se paga solo: hablar con API web, ejecutar comandos del sistema, extraer indicadores de los registros y convertir un script único en una herramienta que los compañeros pueden usar.",
     "py-concurrency": "Escanear un /16, obtener datos de 500 API o aplicar hash a una imagen de disco chocan con el mismo muro: hacer las cosas de una en una es lento. La concurrencia ayuda, pero solo si eliges la herramienta correcta para el tipo de trabajo.",
-    "py-testing-packaging": "Una herramienta de la que dependen otros necesita pruebas que demuestren que funciona, una forma limpia de instalarla y dependencias en las que puedas confiar. Los ataques a la cadena de suministro contra PyPI son reales, y las herramientas de seguridad sin probar fallan justo cuando importa."
+    "py-testing-packaging": "Una herramienta de la que dependen otros necesita pruebas que demuestren que funciona, una forma limpia de instalarla y dependencias en las que puedas confiar. Los ataques a la cadena de suministro contra PyPI son reales, y las herramientas de seguridad sin probar fallan justo cuando importa.",
+    "py-security-tools": "Los equipos de seguridad crean herramientas pequeñas constantemente: un comprobador de puertos, un verificador de hashes, un resumidor de registros. La biblioteca estándar de Python cubre casi todo, y unas pocas bibliotecas conocidas llenan los huecos, pero solo si usas correctamente las partes sensibles para la seguridad.",
+    "cl-concepts": "La computación en la nube cambió cómo las organizaciones compran y operan la TI: capacidad bajo demanda, pagada según se usa, gestionada mediante API. También cambió quién es responsable de qué, y malinterpretar esa división está detrás de muchas brechas en la nube."
   }
 };
 

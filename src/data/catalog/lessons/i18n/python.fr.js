@@ -1,6 +1,6 @@
 // Traduction fr-FR (français de France, registre « vous ») des leçons
-// Python (8/9 : py-basics … py-testing-packaging ; py-security-tools
-// reste à traduire) — source d'auteur uniquement, lue par
+// Python (9/9 : py-basics … py-security-tools, parcours
+// complet depuis le 2026-12-20) — source d'auteur uniquement, lue par
 // scripts/export-content.mjs. Ne jamais importer depuis le code de
 // l'application : les corps premium traduits passent par l'API de
 // contenu avec droit d'accès, comme l'anglais (py-basics est la leçon
@@ -754,6 +754,103 @@ export default {
     "overview": [
       "Un outil sur lequel d'autres comptent a besoin de tests qui prouvent qu'il fonctionne, d'une façon propre de l'installer et de dépendances auxquelles vous pouvez faire confiance. Les attaques de chaîne d'approvisionnement contre PyPI sont réelles, et un outil de sécurité non testé échoue exactement quand ça compte.",
       "Cette leçon couvre pytest, les fixtures et le mocking, la couverture, l'empaquetage moderne avec `pyproject.toml` et les fichiers de verrouillage (lock files), et les contrôles de sécurité que chaque projet Python devrait exécuter."
+    ]
+  },
+  "py-security-tools": {
+    "cheatSheet": [
+      [
+        "socket.create_connection",
+        "Connexion TCP avec délai d'attente : contrôle de port"
+      ],
+      [
+        "hashlib.sha256",
+        "Intégrité des fichiers et des preuves"
+      ],
+      [
+        "bcrypt / scrypt / Argon2",
+        "Stockage des mots de passe (lent, salé)"
+      ],
+      [
+        "secrets",
+        "Jetons et mots de passe (jamais random)"
+      ],
+      [
+        "cryptography (Fernet)",
+        "Chiffrement symétrique authentifié"
+      ],
+      [
+        "hmac.compare_digest",
+        "Comparaison de secrets à temps constant"
+      ],
+      [
+        "Scapy",
+        "Fabriquer et capturer des paquets (réseaux autorisés uniquement)"
+      ],
+      [
+        "pandas",
+        "read_csv, groupby : synthèses rapides de journaux"
+      ],
+      [
+        "execute(sql, (value,))",
+        "Requête paramétrée : arrête l'injection SQL"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "import socket\n\ndef is_open(host, port, timeout=2.0):\n    try:\n        with socket.create_connection((host, port), timeout=timeout):\n            return True\n    except OSError:\n        return False\n\n# Uniquement sur des hôtes que vous êtes autorisé à tester\nfor port in (22, 80, 443):\n    print(port, is_open(\"127.0.0.1\", port))",
+        "explanation": "Un délai d'attente le garde rapide, et le bloc `with` ferme chaque connexion immédiatement.",
+        "title": "Un contrôle de port minimal et poli"
+      },
+      {
+        "code": "import hmac, secrets, sqlite3\n\ntoken = secrets.token_urlsafe(32)            # pas random.random()\n\ndef token_ok(supplied: str) -> bool:\n    return hmac.compare_digest(supplied, token)\n\ndb = sqlite3.connect(\"users.db\")\nname = input(\"user: \")\nrows = db.execute(\"SELECT id, role FROM users WHERE name = ?\", (name,)).fetchall()",
+        "explanation": "Aléatoire sécurisé, comparaison à temps constant et requête paramétrée : trois des corrections les plus fréquentes dans les revues de code réelles.",
+        "title": "Jetons, contrôles à temps constant et SQL sûr"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "secrets — Générer des nombres aléatoires sécurisés",
+        "url": "https://docs.python.org/3/library/secrets.html"
+      },
+      {
+        "title": "sqlite3 — Interface DB-API 2.0 pour les bases SQLite",
+        "url": "https://docs.python.org/3/library/sqlite3.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Le module `socket` ouvre des connexions TCP et UDP brutes. Si `socket.create_connection((host, port), timeout=2)` réussit, le port est ouvert : c'est la base d'un simple contrôle de port. Scapy fabrique et capture des paquets arbitraires pour un travail plus approfondi sur les protocoles.",
+          "`hashlib` calcule des empreintes : `hashlib.sha256(data).hexdigest()` produit l'empreinte que vous comparez à celle publiée par l'éditeur pour vérifier un téléchargement ou préserver l'intégrité d'une preuve."
+        ],
+        "heading": "Réseau et intégrité"
+      },
+      {
+        "body": [
+          "Ne stockez jamais les mots de passe avec un hachage rapide comme SHA-256 seul : les attaquants peuvent essayer des milliards de propositions par seconde. Utilisez un algorithme lent et salé conçu pour les mots de passe : bcrypt, scrypt ou Argon2.",
+          "Générez les jetons, clés d'API et mots de passe avec le module `secrets`. Le module `random` est prévisible et ne doit jamais servir pour des valeurs de sécurité.",
+          "Pour le chiffrement, utilisez la bibliothèque `cryptography`. Sa recette Fernet offre un chiffrement symétrique authentifié avec des réglages par défaut sensés, sans que vous ayez à assembler les primitives vous-même.",
+          "Pour comparer des secrets comme des jetons ou des HMAC, utilisez `hmac.compare_digest(a, b)`. Un `==` ordinaire s'arrête au premier caractère différent, et cette différence de temps peut divulguer le secret octet par octet."
+        ],
+        "heading": "Mots de passe, jetons et chiffrement"
+      },
+      {
+        "body": [
+          "pandas est la bibliothèque de référence pour l'analyse tabulaire : `pd.read_csv(\"auth.csv\")`, puis `groupby` et `value_counts` résument des milliers de lignes de journaux en une ou deux lignes de code.",
+          "Prévenez les injections SQL avec des requêtes paramétrées : `cursor.execute(\"SELECT * FROM users WHERE name = ?\", (name,))`. Le pilote envoie la valeur séparément du SQL, si bien que l'entrée ne peut jamais modifier la requête. Ne construisez jamais de SQL avec des f-strings ou par concaténation."
+        ],
+        "heading": "Données et bases de données"
+      },
+      {
+        "body": [
+          "Scanner ou sonder des systèmes que vous ne possédez pas ou que vous n'avez pas l'autorisation écrite de tester peut être illégal, et cela viole les codes d'éthique professionnels comme celui de l'ISC2. Obtenez un périmètre écrit avant d'exécuter ces outils sur autre chose que votre propre laboratoire."
+        ],
+        "heading": "L'autorisation d'abord"
+      }
+    ],
+    "overview": [
+      "Les équipes de sécurité créent sans cesse de petits outils : un vérificateur de ports, un contrôleur d'empreintes, un synthétiseur de journaux. La bibliothèque standard de Python couvre l'essentiel, et quelques bibliothèques bien connues comblent les lacunes, à condition d'utiliser correctement les parties sensibles pour la sécurité.",
+      "Cette leçon couvre les sockets, le hachage et le stockage des mots de passe, l'aléatoire sécurisé, la bibliothèque cryptography, la comparaison à temps constant, la fabrication de paquets, pandas pour l'analyse de journaux, la prévention des injections SQL et l'éthique des tests."
     ]
   }
 };
