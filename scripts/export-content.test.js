@@ -831,10 +831,10 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
     expect(relevance.weightsUnchanged).toBe(true);
     expect(scenarioBacklog).toHaveLength(2);
     expect(scenarioBacklog.every((b) => b.status === 'backlog')).toBe(true);
-    expect(judgmentQuestions).toHaveLength(44);
+    expect(judgmentQuestions).toHaveLength(54);
   });
 
-  it('forty-four judgment questions: 8 each D2/D5/D6, 4 each D1/D3/D4/D7/D8, complete, varied positions', () => {
+  it('fifty-four judgment questions: 8 each D2/D5/D6, 6 each D1/D3/D4/D7/D8, complete, varied positions', () => {
     const { judgmentQuestions } = buildContentJson().cisspPhase2;
     const perDomain = {};
     for (const q of judgmentQuestions) {
@@ -847,9 +847,9 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
       expect(q.takeaway).toBeTruthy();
       expect(q.translationsPending).toEqual([]);
     }
-    expect(perDomain).toEqual({ 1: 4, 2: 8, 3: 4, 4: 4, 5: 8, 6: 8, 7: 4, 8: 4 });
+    expect(perDomain).toEqual({ 1: 6, 2: 8, 3: 6, 4: 6, 5: 8, 6: 8, 7: 6, 8: 6 });
     expect(new Set(judgmentQuestions.map((q) => q.correctIndex)).size).toBeGreaterThanOrEqual(3);
-    expect(new Set(judgmentQuestions.map((q) => q.id)).size).toBe(44);
+    expect(new Set(judgmentQuestions.map((q) => q.id)).size).toBe(54);
   });
 
   it('all judgment questions: correct option is never the longest (length-bias audit)', () => {
@@ -858,7 +858,7 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
     // so length alone scored 6/6. Distractors were rewritten to plausible,
     // similar-length alternatives; this guards that batch against regressing.
     const batch = buildContentJson().cisspPhase2.judgmentQuestions;
-    expect(batch).toHaveLength(44);
+    expect(batch).toHaveLength(54);
     for (const q of batch) {
       const lengths = q.options.map((o) => o.text.length);
       const longestDistractor = Math.max(
@@ -894,7 +894,7 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
         expect(Math.min(...lengths)).toBeGreaterThanOrEqual(0.8 * Math.max(...lengths));
       }
     }
-    expect(census().cisspJudgmentTranslated).toEqual({ fr: 44, es: 44 });
+    expect(census().cisspJudgmentTranslated).toEqual({ fr: 54, es: 54 });
   });
 
   it('diagnostic questions are fully translated fr + es, length-balanced', () => {
@@ -929,7 +929,7 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
   it('judgment bodies are API-only: absent from the public build (canary)', () => {
     const pubText = JSON.stringify(buildPublicData());
     const committedText = readFileSync(join(ROOT, 'src', 'data', 'content-public.js'), 'utf8');
-    for (const canary of ['Harborline Insurance', 'Northgate Outfitters', 'Cedarline Freight', 'Valebridge Pay', 'Aldergrove Components', 'Merrivale Health', 'Corvid Financial', 'Pellinore Mutual', 'Sable & Fern', 'Harrowgate Freight', 'Skylark Air', 'Harrowgate Legal', 'Fernwick Home', 'cisspPhase2', 'judgmentI18n', 'diagnosticI18n', 'obligation de conservation légale', 'retención legal (legal hold)', 'Une unité métier veut lancer', 'Una unidad de negocio quiere lanzar', 'A business unit wants to launch']) {
+    for (const canary of ['Harborline Insurance', 'Northgate Outfitters', 'Cedarline Freight', 'Valebridge Pay', 'Aldergrove Components', 'Merrivale Health', 'Corvid Financial', 'Pellinore Mutual', 'Sable & Fern', 'Harrowgate Freight', 'Skylark Air', 'Harrowgate Legal', 'Fernwick Home', 'Tarnmoor Mutual', 'cisspPhase2', 'judgmentI18n', 'diagnosticI18n', 'obligation de conservation légale', 'retención legal (legal hold)', 'Une unité métier veut lancer', 'Una unidad de negocio quiere lanzar', 'A business unit wants to launch']) {
       expect(pubText).not.toContain(canary);
       expect(committedText).not.toContain(canary);
     }

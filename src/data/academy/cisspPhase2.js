@@ -14,8 +14,8 @@
 //   2. The CISSP relevance tier (core vs supplementary) used by the exam
 //      sampler. Tiering changes WHICH cards fill a domain quota, never the
 //      quota itself — domain weights are unchanged.
-//   3. Forty-four reviewed judgment questions (8 each: Domains 2, 5, 6;
-//      4 each: Domains 1, 3, 4, 7, 8). Original,
+//   3. Fifty-four reviewed judgment questions (8 each: Domains 2, 5, 6;
+//      6 each: Domains 1, 3, 4, 7, 8). Original,
 //      fictional scenarios. Translated fr-FR + es in
 //      src/data/academy/i18n/cissp-judgment.{fr,es}.js (shared UUIDs, same
 //      option order); the exporter validates completeness and the backend
@@ -178,10 +178,11 @@ const judgment = (q) => ({
   ...q,
 });
 
-// Forty-four reviewed judgment questions. correctIndex is deliberately varied
+// Fifty-four reviewed judgment questions. correctIndex is deliberately varied
 // (first six 2, 0, 1, 3, 1, 2; queue-1 batch 1, 3, 0, 2, 3, 1;
 // audit P2 slice A 1, 3, 0, 2, 3, 1, 2, 0, 1, 3; grow batch
-// 2, 0, 3, 1, 2, 3, 1, 0, 2, 3) and the
+// 2, 0, 3, 1, 2, 3, 1, 0, 2, 3; slice-3 batch 1, 3, 0, 2, 3, 1, 2, 0, 1, 3)
+// and the
 // server preserves authored option order for these, so the variety
 // survives into the exam. Never reuse or edit a UUID.
 export const CISSP_JUDGMENT_QUESTIONS = [
@@ -956,6 +957,139 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     correctIndex: 3,
     takeaway: "Build once and promote the tested artifact: digest-verified, configuration separate, prior version retained for rollback.",
   }),
+  // Slice-3 batch (Dec 20, 2026): 2 more each for Domains 1, 3, 4, 7, 8
+  // (6 each, 54 total), including both backlog scenarios (D1 acquisition
+  // due diligence, D4 lookalike domain). Length-balanced EN/FR/ES.
+  judgment({
+    id: 'a30e98c4-f558-4983-ab45-7f418537f6b1',
+    domain: 1, objectiveId: '1.1', difficulty: 'advanced',
+    stem: "Fictional insurer Tarnmoor Mutual is acquiring a smaller broker whose customer portal has unpatched systems, shared administrator accounts and no asset inventory. The deal team wants the portal connected to Tarnmoor's network on day one to show synergy. What is the BEST action?",
+    options: [
+      { text: "Connect the portal on day one, since the acquisition agreement transfers the broker's security liabilities to the seller and synergy is the deal's purpose.", rationale: "Wrong: a contract does not patch systems or separate accounts. Connecting an unknown estate imports its risk into Tarnmoor on day one." },
+      { text: "Keep the acquired estate segmented; inventory assets, assess inherited risk, price remediation into the deal, and integrate in governed phases.", rationale: "Correct: due diligence must surface inherited security debt before integration. Segment first, quantify the risk, fund remediation, then connect in phases." },
+      { text: "Require the broker's staff to complete Tarnmoor's awareness training before day one, since people are the weakest link in most acquisition integrations.", rationale: "Wrong: training does not fix unpatched systems, shared administrators or an unknown asset estate, and it leaves the connection risk untouched." },
+      { text: "Replace the portal with Tarnmoor's platform over the closing weekend, since a clean replacement removes the inherited debt faster than any assessment.", rationale: "Wrong: an unassessed weekend migration risks data loss and outage, and nobody yet knows what the portal holds or depends on." },
+    ],
+    correctIndex: 1,
+    takeaway: "Acquisitions inherit security debt: segment the estate, inventory and assess before connecting, price remediation into the deal, integrate in phases.",
+  }),
+  judgment({
+    id: 'e78d6cbb-1260-4997-91db-6a30f009c09d',
+    domain: 1, objectiveId: '1.5', difficulty: 'advanced',
+    stem: "At fictional retailer Northgate Outfitters, phishing simulations show the same staff clicking repeatedly. A manager proposes publishing a named leaderboard of clickers and docking repeat offenders' bonuses. Reporting of real suspicious mail is falling. What is the BEST response?",
+    options: [
+      { text: "Publish the leaderboard as proposed, since visible consequences for repeat clickers will focus attention and drive simulation click rates down quickly.", rationale: "Wrong: shaming teaches staff to hide mistakes and stop reporting. Falling reports of real mail are the warning sign, not a detail." },
+      { text: "Stop simulations entirely and rely on the email gateway, since technical filtering catches phishing without embarrassing staff or measuring their behaviour.", rationale: "Wrong: no gateway catches everything, and abandoning awareness removes the reporting channel that surfaces what filters miss." },
+      { text: "Send repeat clickers to a longer annual training course and retest them monthly, since more hours of the same content will eventually change their habits.", rationale: "Wrong: repeating generic training at people who already fail it rarely changes behaviour, and it does nothing for reporting culture." },
+      { text: "Coach repeat clickers privately, make reporting one click and praised, target training to real lures, and measure reporting rate as well as clicks.", rationale: "Correct: awareness works through culture — private coaching, easy praised reporting, relevant training, and metrics that reward surfacing real attacks." },
+    ],
+    correctIndex: 3,
+    takeaway: "Awareness is a reporting culture, not a shame board: coach privately, make reporting effortless and praised, and measure reports, not only clicks.",
+  }),
+  judgment({
+    id: '29cdce2d-059f-4a2a-93a4-e00ffdeaa955',
+    domain: 3, objectiveId: '3.2', difficulty: 'advanced',
+    stem: "At fictional clinic group Marlow Health, database backups are encrypted, but the decryption keys sit in the same cloud account, readable by the same administrator role that can delete the backups. An auditor flags key custody. What is the BEST response?",
+    options: [
+      { text: "Separate key custody in a managed KMS or HSM, envelope-encrypt, split delete and decrypt rights, rotate keys, and log every key use.", rationale: "Correct: keys must not share fate with the data they protect. Separate custody, split duties, rotation and audited use make encryption meaningful." },
+      { text: "Encrypt the backups twice with a second key in the same account, since double encryption compensates for any weakness in who can reach the keys.", rationale: "Wrong: two keys under the same role in the same account fall together. The failure is custody and separation, not cipher strength." },
+      { text: "Move the keys into a password-protected file on the backup server, since a strong passphrase keeps them safe while staying close for fast restores.", rationale: "Wrong: a file beside the backups, protected by a shared passphrase, is still same-fate storage with weak audit and rotation." },
+      { text: "Restrict the administrator role to business hours and require MFA, since authenticated, time-bound access makes shared key custody acceptable in practice.", rationale: "Wrong: MFA and hours slow misuse but one compromised role can still delete backups and read keys. Separation of duties is the control." },
+    ],
+    correctIndex: 0,
+    takeaway: "Encryption is only as strong as key custody: separate KMS/HSM, split delete from decrypt, rotate, and audit every key use.",
+  }),
+  judgment({
+    id: '83882ebb-8b70-4eaf-bcf6-6ec34c410b63',
+    domain: 3, objectiveId: '3.3', difficulty: 'advanced',
+    stem: "Fictional payments firm Valebridge Pay keeps its only production rack in a basement room below a water main, with one cooling unit, no leak detection and a water-based sprinkler overhead. A second site is a year away. What is the BEST action?",
+    options: [
+      { text: "Buy a larger UPS for the rack, since clean, longer power is the most common environmental protection and covers most basement incidents in practice.", rationale: "Wrong: a UPS does nothing for water from above, a burst main or loss of the single cooling unit. It treats one hazard and ignores the rest." },
+      { text: "Move the rack to an office corner upstairs this weekend, since any dry, occupied space is safer than a basement and speed matters more than design.", rationale: "Wrong: an office corner lacks access control, cooling, power and fire protection. Moving fast to an undesigned space trades hazards, not reduces them." },
+      { text: "Assess site hazards; add leak detection, drainage and shutoff, redundant cooling, suitable suppression, alarms, and plan relocation or a second site.", rationale: "Correct: environmental design is layered — know the hazards, detect early, limit water and heat damage, alarm, and remove single-site dependence." },
+      { text: "Increase backup frequency to hourly and keep the room as it is, since recoverable data makes the physical environment of the only rack a minor concern.", rationale: "Wrong: backups help after loss; they do not keep payments running through a flooded or overheated room, and restore still needs somewhere to land." },
+    ],
+    correctIndex: 2,
+    takeaway: "Site security is environmental too: assess water, heat, power and fire together, layer detection and suppression, and end single-site dependence.",
+  }),
+  judgment({
+    id: '87481341-056e-4ce2-8bc7-77002fdcae50',
+    domain: 4, objectiveId: '4.2', difficulty: 'advanced',
+    stem: "At fictional manufacturer Aldergrove Components, a lookalike domain is sending convincing invoices to customers. Aldergrove's own DMARC policy is still p=none, SPF lists several forgotten senders, and finance pays bank-detail changes from email alone. What is the BEST response?",
+    options: [
+      { text: "Block the lookalike domain in the email gateway and warn staff, since stopping the known sender at the perimeter ends the invoice fraud campaign.", rationale: "Wrong: the next lookalike costs almost nothing to register. Gateway blocking chases domains instead of fixing authentication and payment verification." },
+      { text: "Set SPF to -all and publish a stricter record, since a hard SPF failure alone will stop receivers accepting mail that pretends to be Aldergrove.", rationale: "Wrong: SPF does not authenticate the visible From domain by itself and does nothing against a lookalike domain with its own valid records." },
+      { text: "Train customers and staff to inspect sender addresses carefully, since alert readers are the strongest defence against convincing invoice lookalikes.", rationale: "Wrong: careful reading helps but cannot be the control. Attackers count on busy readers; authentication and out-of-band payment checks must carry the load." },
+      { text: "Enforce DMARC reject with aligned DKIM/SPF, prune senders, monitor reports, pursue takedown, and verify bank changes out of band.", rationale: "Correct: authenticate the real domain to reject, shrink who may send, watch reports, remove lookalikes, and never trust email alone for bank changes." },
+    ],
+    correctIndex: 3,
+    takeaway: "Email fraud is beaten in layers: DMARC reject with alignment, pruned senders, report monitoring, takedown, and out-of-band payment verification.",
+  }),
+  judgment({
+    id: '101449be-d157-43a5-b5c3-7d29d563d1bb',
+    domain: 4, objectiveId: '4.3', difficulty: 'advanced',
+    stem: "Fictional logistics firm Cedarline Freight runs warehouse scanners, staff laptops and guest phones on one Wi-Fi network with a shared WPA2 password posted in the break room. The scanners cannot do enterprise authentication. What is the BEST action?",
+    options: [
+      { text: "Change the shared password monthly and repost it in the break room, since regular rotation keeps the single network safe enough for scanners and guests.", rationale: "Wrong: a posted shared secret is not a secret, and rotation does not separate guests and scanners from staff systems on one flat network." },
+      { text: "Segment SSIDs and VLANs: enterprise auth for staff, isolated legacy segment for scanners, internet-only guests, and monitor for rogue access points.", rationale: "Correct: separate trust levels by design — strong identity for staff, contained legacy devices, guests to the internet only, and rogue detection." },
+      { text: "Hide the network name and filter by scanner MAC addresses, since an invisible SSID with an allowlist keeps unauthorised devices off the warehouse network.", rationale: "Wrong: hidden SSIDs are trivially discovered and MAC addresses are spoofable. Obscurity is not access control and guests remain unseparated." },
+      { text: "Replace every scanner immediately with enterprise-capable models, since removing legacy devices is the only way to secure warehouse wireless properly.", rationale: "Wrong: wholesale replacement may be a goal, but it is slow and costly while today's flat, posted-password network stays exposed in the meantime." },
+    ],
+    correctIndex: 1,
+    takeaway: "Wireless trust must be segmented: enterprise identity for staff, contained legacy devices, internet-only guests, and rogue access point detection.",
+  }),
+  judgment({
+    id: '5aec6c68-da37-4fda-bd4c-c8ad47c9fe85',
+    domain: 7, objectiveId: '7.4', difficulty: 'advanced',
+    stem: "At fictional bank Corvid Financial, the SOC receives 4,000 alerts a day. Analysts bulk-close most as noise, a real intrusion alert sat unread for a week, and management proposes buying a second monitoring tool. What is the BEST response?",
+    options: [
+      { text: "Buy the second tool as proposed, since more detection coverage and another console will surface real intrusions that the current platform is missing.", rationale: "Wrong: more alerts into a drowning queue makes triage worse. The failure is tuning, prioritisation and ownership, not a shortage of detections." },
+      { text: "Tell analysts to close alerts faster and set a daily quota per person, since queue discipline and throughput targets will clear the backlog within weeks.", rationale: "Wrong: quotas reward bulk-closing, which is exactly how the real intrusion sat unread. Speed without judgement hides incidents faster." },
+      { text: "Tune detections to risk, deduplicate and enrich alerts, set triage SLAs by severity, review misses, and measure true-positive rate and dwell.", rationale: "Correct: monitoring is a managed process — risk-based tuning, enriched context, severity SLAs and feedback on misses, measured by outcomes not volume." },
+      { text: "Disable the noisiest detections entirely until the queue is empty, since a quiet console lets analysts focus and noisy rules rarely catch real attacks.", rationale: "Wrong: silencing detections without risk review creates blind spots attackers can use. Tune and prioritise; do not blind the SOC to feel calm." },
+    ],
+    correctIndex: 2,
+    takeaway: "A drowning SOC needs tuning, not more alerts: risk-based detections, enrichment, severity SLAs, miss reviews, and outcome metrics.",
+  }),
+  judgment({
+    id: '28115fd9-d711-4b12-9599-54027b8dbfa6',
+    domain: 7, objectiveId: '7.2', difficulty: 'advanced',
+    stem: "At fictional retailer Sable & Fern, staff find a ransom note and encrypted files on a shared drive at opening time. IT wants to wipe and rebuild the file server immediately so trading can continue. What should happen FIRST?",
+    options: [
+      { text: "Declare an incident; isolate affected systems, preserve evidence and logs, scope spread and data exposure, then recover from known-good backups.", rationale: "Correct: containment, evidence and scope come before rebuild. Wiping first destroys the facts needed to know what was taken and whether the attacker remains." },
+      { text: "Wipe and rebuild the server immediately as proposed, since restoring trading fast is the priority and encrypted files cannot be recovered anyway.", rationale: "Wrong: speed destroys evidence and may restore into a still-compromised environment. Trading on unknown scope risks a second encryption." },
+      { text: "Pay the ransom quickly through an intermediary, since payment is usually cheaper than downtime and the attackers will provide a working decryption key.", rationale: "Wrong: payment guarantees neither decryption nor deletion of stolen data, may breach sanctions or policy, and funds the next attack." },
+      { text: "Restore last night's backup over the encrypted share and reopen, since a clean restore removes the ransom note and returns staff to normal work.", rationale: "Wrong: restoring over evidence, without scoping persistence or exposure, can reintroduce the attacker and erase proof of what was accessed." },
+    ],
+    correctIndex: 0,
+    takeaway: "Ransomware response starts with declaration, isolation, evidence and scope — recover from known-good backups only once you know what happened.",
+  }),
+  judgment({
+    id: '0efd269e-6f36-47ab-a018-985632727747',
+    domain: 8, objectiveId: '8.2', difficulty: 'advanced',
+    stem: "A penetration test of fictional SaaS provider Brightpath Systems shows that changing an invoice number in the API returns another customer's invoice. Developers propose using random, unguessable invoice numbers and hiding the field in the app. What is the BEST response?",
+    options: [
+      { text: "Accept random invoice numbers, since unguessable identifiers make other customers' invoices practically unreachable through the API in normal use.", rationale: "Wrong: obscurity is not authorisation. Identifiers leak in emails, logs and referrals, and the API still returns data the caller does not own." },
+      { text: "Enforce object-level authorisation on every API request, test similar endpoints, audit past access, and add cross-customer regression tests.", rationale: "Correct: the server must verify the caller owns each object, everywhere the pattern occurs, with audit of exposure and tests that keep it fixed." },
+      { text: "Rate-limit the invoice endpoint and alert on enumeration, since slowing down guessing protects customer invoices without changing application logic.", rationale: "Wrong: rate limits slow bulk harvesting but a single known or leaked number still returns another customer's invoice. Authorisation is missing." },
+      { text: "Require customers to re-enter their password before viewing invoices, since fresh authentication proves the requester is entitled to the invoice shown.", rationale: "Wrong: authentication proves who you are, not that this invoice is yours. A logged-in attacker passes this check and reads others' data." },
+    ],
+    correctIndex: 1,
+    takeaway: "Unguessable IDs are not authorisation: check object ownership server-side on every request, sweep similar endpoints, audit exposure, regression-test.",
+  }),
+  judgment({
+    id: '0df7c2f1-9ab1-420a-9e1d-7c09fcd887e6',
+    domain: 8, objectiveId: '8.1', difficulty: 'advanced',
+    stem: "Fictional fintech Valebridge Pay's mobile app embeds a privileged API key that can read any customer's account. The team proposes obfuscating the app and splitting the key across files so it is harder to extract. What is the BEST action?",
+    options: [
+      { text: "Obfuscate and split the key as proposed, since raising extraction effort enough makes an embedded privileged credential acceptable in a shipped app.", rationale: "Wrong: anything shipped to a device the attacker controls can be extracted. Obfuscation delays discovery; it does not make a privileged key safe." },
+      { text: "Rotate the embedded key with every app release, since frequent rotation limits how long an extracted privileged key remains useful to an attacker.", rationale: "Wrong: old app versions and extracted keys live on, and each new key ships to every device again. Rotation does not fix a secret that is not secret." },
+      { text: "Restrict the key to the mobile app's user-agent string, since server checks on the client identity will stop extracted keys being used from scripts.", rationale: "Wrong: user-agent strings are trivially spoofed. The server is trusting a claim the caller controls, while the key itself remains all-powerful." },
+      { text: "Remove the privileged key; route calls through a backend that issues short-lived, per-user scoped tokens, then revoke and rotate the exposed key.", rationale: "Correct: secrets do not ship to untrusted devices. A backend enforces per-user scope with short-lived tokens, and the exposed key is revoked." },
+    ],
+    correctIndex: 3,
+    takeaway: "No privileged secret survives shipping to an untrusted device: backend-issued, short-lived, per-user scoped tokens — and revoke what already shipped.",
+  }),
 ];
 
 
@@ -1223,10 +1357,11 @@ export const CISSP_DIAGNOSTIC_QUESTIONS = [
 ];
 
 // Remaining Phase 2 scenarios: backlog only (2). The previous backlog
-// shipped as judgment questions (audit P2 slice A + the Dec 19, 2026 grow
-// batch, which took the last two: change freeze, AI feature with no
-// owner). Titles/domains for planning; neither is implemented or served.
+// shipped as judgment questions (audit P2 slice A + Dec 19, 2026 grow
+// batch + Dec 20, 2026 slice-3 batch, which took acquisition due
+// diligence and the lookalike domain). Titles/domains for planning;
+// neither is implemented or served.
 export const CISSP_SCENARIO_BACKLOG = [
-  { title: 'Acquisition due diligence, inherited security debt', domain: 1, status: 'backlog' },
-  { title: 'Lookalike domain, email authentication gaps', domain: 4, status: 'backlog' },
+  { title: 'Harvest now, decrypt later: crypto-agility planning', domain: 3, status: 'backlog' },
+  { title: 'Insider investigation, lawful monitoring limits', domain: 7, status: 'backlog' },
 ];
