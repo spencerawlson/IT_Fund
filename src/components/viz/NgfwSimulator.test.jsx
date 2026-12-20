@@ -292,4 +292,21 @@ describe('NGFW Visual Lab subject', () => {
     expect(hasText(root.root, 'No open sessions')).toBe(true);
     act(() => root.unmount());
   });
+
+  it('workbench: hero faceplate first, inspector mission, port select + rear view', () => {
+    const root = renderSimulator();
+    expect(hasText(root.root, 'Stop the exploit, keep the web open')).toBe(true);
+    expect(hasText(root.root, 'Tap a port to inspect it')).toBe(true);
+    act(() => { buttonWithLabel(root.root, 'Inspect port LAN3').props.onClick(); });
+    expect(hasText(root.root, 'Selected port LAN3')).toBe(true);
+    expect(selectByLabel(root.root, 'Selected port').props.value).toBe('LAN3');
+    act(() => { buttonWithText(root.root, 'Rear').props.onClick(); });
+    expect(hasText(root.root, 'Rear panel')).toBe(true);
+    act(() => { buttonWithText(root.root, 'Front').props.onClick(); });
+    // Contextual action: SSL starts off, so the inspector offers to turn it on.
+    act(() => { buttonWithText(root.root, 'Turn SSL inspection on').props.onClick(); });
+    expect(buttonWithText(root.root, 'SSL: on')).toBeDefined();
+    act(() => root.unmount());
+  });
+
 });

@@ -189,4 +189,27 @@ describe('Router registry', () => {
     expect(subject.category).toBe('Networking');
     expect(RENDERERS['router']).toBeDefined();
   });
+
+  it('workbench: hero faceplate first, inspector mission, interface select + rear view', () => {
+    const root = create();
+    expect(hasText(root.root, 'Fail over without dropping the packet')).toBe(true);
+    expect(hasText(root.root, 'Tap an interface to inspect it')).toBe(true);
+    const ifaceButton = root.root.findAllByType('button')
+      .find((b) => b.props['aria-label'] === 'Inspect interface Gi0/1');
+    expect(ifaceButton).toBeDefined();
+    act(() => { ifaceButton.props.onClick(); });
+    expect(hasText(root.root, 'Selected interface Gi0/1')).toBe(true);
+    const select = root.root.findAllByType('select')
+      .find((s) => s.props['aria-label'] === 'Selected interface');
+    expect(select.props.value).toBe('Gi0/1');
+    act(() => { buttonWithText(root.root, 'Rear').props.onClick(); });
+    expect(hasText(root.root, 'Rear panel')).toBe(true);
+    act(() => { buttonWithText(root.root, 'Front').props.onClick(); });
+    // Contextual action kills the primary WAN and the readout flips.
+    act(() => { buttonWithText(root.root, 'Kill the primary WAN — fail over').props.onClick(); });
+    expect(hasText(root.root, 'Primary WAN is down')).toBe(true);
+    expect(buttonWithText(root.root, 'Restore the primary WAN')).toBeDefined();
+    act(() => root.unmount());
+  });
+
 });

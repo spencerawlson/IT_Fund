@@ -189,4 +189,27 @@ describe('NAS Visual Lab subject', () => {
     expect(hasText(root.root, '28 TB. One disk')).toBe(true);
     act(() => root.unmount());
   });
+
+  it('workbench: hero bays first, inspector mission, bay select + rear view', () => {
+    const root = renderSim();
+    expect(hasText(root.root, 'Lose a disk, keep serving')).toBe(true);
+    expect(hasText(root.root, 'Tap a bay to inspect it')).toBe(true);
+    const bayButton = root.root.findAllByType('button')
+      .find((b) => b.props['aria-label'] === 'Inspect bay 3');
+    expect(bayButton).toBeDefined();
+    act(() => { bayButton.props.onClick(); });
+    expect(hasText(root.root, 'Selected bay 3')).toBe(true);
+    const select = root.root.findAllByType('select')
+      .find((s) => s.props['aria-label'] === 'Selected bay');
+    expect(select.props.value).toBe(2);
+    act(() => { buttonWithText(root.root, 'Rear').props.onClick(); });
+    expect(hasText(root.root, 'Rear panel')).toBe(true);
+    act(() => { buttonWithText(root.root, 'Front').props.onClick(); });
+    // Contextual action fails the selected bay; inspector then offers hot-swap.
+    act(() => { buttonWithText(root.root, 'Fail bay 3 — test the array').props.onClick(); });
+    expect(statusIs(root.root, 'DEGRADED')).toBe(true);
+    expect(buttonWithText(root.root, 'Hot-swap bay 3')).toBeDefined();
+    act(() => root.unmount());
+  });
+
 });
