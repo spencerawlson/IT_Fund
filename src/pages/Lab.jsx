@@ -23,6 +23,7 @@ import RackServerSimulator from '@/components/viz/RackServerSimulator';
 import ServerRackSimulator from '@/components/viz/ServerRackSimulator';
 import UpsSimulator from '@/components/viz/UpsSimulator';
 import CloudSimulator from '@/components/viz/CloudSimulator';
+import { RouterFoundations, AccessPointFoundations, FirewallFoundations } from '@/components/viz/NetworkFoundations';
 import RouterSimulator from '@/components/viz/RouterSimulator';
 import NgfwSimulator from '@/components/viz/NgfwSimulator';
 import AccessPointSimulator from '@/components/viz/AccessPointSimulator';
@@ -138,8 +139,8 @@ const ALIASES = {
 export const RENDERERS = {
   motherboard: Motherboard3D, switch: () => <><SwitchFoundations /><details className="mt-5"><summary className="cursor-pointer p-3 font-semibold">Advanced switching</summary><SwitchSimulator /></details></>, 'server-rack': () => <ServerRackSimulator />,
   'rack-server': () => <RackServerSimulator />, ups: () => <UpsSimulator />,
-  router: () => <RouterSimulator />, 'access-point': () => <AccessPointSimulator />,
-  cloud: () => <CloudSimulator />, 'firewall-3d': () => <NgfwSimulator />, nas: () => <NasSimulator />, 'patch-panel': () => <PatchPanelSimulator />,
+  router: () => <><RouterFoundations /><RouterSimulator /></>, 'access-point': () => <><AccessPointFoundations /><AccessPointSimulator /></>,
+  cloud: () => <CloudSimulator />, 'firewall-3d': () => <><FirewallFoundations /><NgfwSimulator /></>, nas: () => <NasSimulator />, 'patch-panel': () => <PatchPanelSimulator />,
   'git-workflow': () => <GitWorkflowSimulator />,
   vpc: Vpc3D, 'lb-3d': LoadBalancer3D, osi: Osi3D,
   tcp: () => <TcpAnimation />, udp: () => <UdpAnimation />, dns: () => <DnsAnimation />,
