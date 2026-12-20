@@ -1,0 +1,76 @@
+﻿.rs-stage {
+  min-height: 340px;
+  padding: 48px 20px;
+  display: grid;
+  place-content: center stretch;
+  gap: 24px;
+  text-align: center;
+  color: #354246;
+  font-size: 13px;
+}
+.rs-server {
+  background: linear-gradient(155deg,#a3abb0,#3f494f 60%,#252e33);
+  border: 2px solid #303b40;
+  padding: 26px 8px 7px;
+  border-radius: 8px;
+  box-shadow: 0 14px 24px #26323845;
+}
+.rs-face {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  border: 2px solid #141b20;
+  border-radius: 4px;
+  background: #222b30;
+  padding: 7px;
+}
+.rs-bays {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 4px;
+  flex: 1;
+}
+.rs-face button:not(.rack-face) {
+  min-width: 0;
+  padding: 5px 2px;
+  color: #f1f6f8;
+  font-size: 10px;
+  background: repeating-linear-gradient(0deg,#242e34 0 3px,#3b474e 4px 5px);
+  border-color: #748187;
+}
+.rs-face button[aria-pressed=true]:not(.rack-face) {
+  outline: 2px solid #61baff;
+  outline-offset: -2px;
+}
+.rs-led {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: #6b767a;
+}
+.rs-led.lit { background: #84f2ae; box-shadow: 0 0 5px #76e1a0; }
+.rs-front-status,.rs-rear-io {
+  color: #e3edf0;
+  font-size: 10px;
+  display: grid;
+  align-content: center;
+  gap: 3px;
+}
+.rs-psu { display: grid; justify-items: center; flex: 1; }
+.rs-fan {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid #9ba8af;
+  background: repeating-radial-gradient(circle,#1d252a 0 2px,#77858c 3px 4px);
+}
+.rs-rear-io i {
+  display: inline-block;
+  margin-right: 2px;
+  width: 12px;
+  height: 10px;
+  background: #11181c;
+  border: 2px solid #819198;
+}

@@ -9,11 +9,6 @@ function choice(task, label, options, outcomes, target) {
 }
 
 export const VISUAL_EXERCISES = {
-  'rack-server': choice(
-    'Keep the running server online after either power feed fails.',
-    'PSU connections', ["Separate A and B feeds","Both on feed A"],
-    ["A single feed loss leaves one powered supply.","Losing A removes both inputs."], 0,
-  ),
   'ups': choice(
     'Keep the network online through a 10-minute outage with 120 Wh of usable battery energy. Assume constant load and ignore conversion loss.',
     'Protected load', ["900 W","600 W"],

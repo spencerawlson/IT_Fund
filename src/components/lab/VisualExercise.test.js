@@ -4,7 +4,7 @@ import { VISUAL_EXERCISES } from './visualExercises';
 
 describe('Visual Lab practice scenarios', () => {
   it('gives every renderer exactly one built-in or companion exercise', () => {
-    expect([...Object.keys(VISUAL_EXERCISES), 'motherboard', 'server-rack', 'switch'].sort()).toEqual(Object.keys(RENDERERS).sort());
+    expect([...Object.keys(VISUAL_EXERCISES), 'motherboard', 'server-rack', 'switch', 'rack-server'].sort()).toEqual(Object.keys(RENDERERS).sort());
   });
 
   it('starts each companion exercise unsolved and describes both outcomes', () => {
