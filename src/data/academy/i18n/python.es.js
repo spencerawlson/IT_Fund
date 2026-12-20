@@ -1,9 +1,9 @@
 // Traducción es (español neutro, registro « tú ») de los mazos de
-// Python py-flow … py-testing-packaging (7 mazos, 75 tarjetas,
-// 6 puzles) — tramo de tarjetas del 2026-12-19, que acompaña a las
-// 8 lecciones de Python traducidas (py-basics, mazo gratuito, ya
-// estaba traducido en free-decks.es.js; py-security-tools queda
-// por hacer). SOLO FUENTE DE AUTORÍA: la lee
+// Python py-flow … py-security-tools (8 mazos, 85 tarjetas,
+// 7 puzles) — tramos de tarjetas del 2026-12-19/20, que acompañan
+// a las 9 lecciones de Python traducidas (py-basics, mazo gratuito,
+// ya estaba traducido en free-decks.es.js; recorrido completo).
+// SOLO FUENTE DE AUTORÍA: la lee
 // scripts/export-content.mjs vía cardsI18n.js; nunca importar desde
 // el código de la aplicación (las respuestas premium no deben entrar
 // en el paquete público). Regla del UUID compartido: cada traducción
@@ -849,6 +849,118 @@ export default {
           "`black`, el formateador de código de estilo impuesto"
         ],
         "x": "Revisa las dependencias contra la Python Packaging Advisory Database."
+      }
+    }
+  },
+  "py-security-tools": {
+    "title": "Python para seguridad y datos",
+    "summary": "Sockets, hashing, bibliotecas criptográficas, pandas y creación de herramientas de seguridad.",
+    "cards": {
+      "9096bdcb-afd0-4581-bfed-579aacb62bfa": {
+        "a": "`socket`, el módulo de conexiones de red crudas",
+        "q": "¿Qué módulo estándar abre conexiones TCP/UDP sin procesar?",
+        "wrong": [
+          "`http`, el módulo de peticiones web de alto nivel aquí",
+          "`netlib`, un nombre inventado que no existe en Python",
+          "`tcp`, otro nombre que no es un módulo estándar"
+        ],
+        "x": "`socket.create_connection((host, port), timeout=2)` es la base de una comprobación de puertos."
+      },
+      "e4bc66c2-4441-45fa-84c9-c8f6aebb2c8c": {
+        "a": "`hashlib`, el módulo de resúmenes hash de Python",
+        "q": "¿Qué módulo estándar calcula hashes SHA-256?",
+        "wrong": [
+          "`crypt`, el antiguo módulo Unix de hash de contraseñas",
+          "`hmac` solo, que autentica pero no hace hash por sí solo",
+          "`secrets`, el módulo de valores aleatorios seguros"
+        ],
+        "x": "`hashlib.sha256(data).hexdigest()` verifica la integridad de un archivo."
+      },
+      "12b59eb3-1c20-4982-a4ae-bc88d94dbd65": {
+        "a": "`secrets`, diseñado para valores de seguridad aquí",
+        "q": "¿Qué módulo debe generar tokens y contraseñas?",
+        "wrong": [
+          "`random`, el módulo estándar para todos los valores",
+          "`uuid1`, que codifica la hora y la dirección MAC",
+          "`time`, el reloj del sistema, totalmente predecible"
+        ],
+        "x": "`random` es predecible y nunca debe usarse para valores de seguridad."
+      },
+      "fc1c94ab-0614-498e-8f19-9a9826737149": {
+        "a": "Con un hash lento y con sal: bcrypt, scrypt, Argon2",
+        "q": "¿Cómo deben almacenarse las contraseñas?",
+        "wrong": [
+          "En SHA-256 simple, rápido de calcular para un atacante",
+          "Codificadas en Base64, lo que no es una protección real",
+          "Cifradas en AES con una clave fija codificada en"
+        ],
+        "x": "Los hashes rápidos como SHA-256 solo son fáciles de forzar por fuerza bruta."
+      },
+      "9512e94f-edea-45f1-9891-c8099df61117": {
+        "a": "`cryptography`, la biblioteca moderna de referencia",
+        "q": "¿Qué biblioteca es la estándar para criptografía de alto nivel en Python?",
+        "wrong": [
+          "`pycrypto`, la biblioteca mantenida recomendada",
+          "`hashlib`, que solo hace resúmenes, no cifrado de datos",
+          "`ssl` solo, que solo cubre las conexiones TLS de red allí"
+        ],
+        "x": "Su receta Fernet ofrece cifrado simétrico autenticado."
+      },
+      "d78945fc-bdef-41d9-a667-099186806bf1": {
+        "a": "Los ataques de tiempo al comparar secretos aquí",
+        "q": "¿Qué previene `hmac.compare_digest(a, b)`?",
+        "wrong": [
+          "Las colisiones de hash entre dos entradas distintas",
+          "La inyección SQL en las consultas de la base de datos",
+          "Los desbordamientos de búfer en el código nativo"
+        ],
+        "x": "Toma un tiempo constante, sin importar dónde difieran las cadenas."
+      },
+      "74974cce-1678-458c-9190-df948fc30a70": {
+        "a": "`Scapy`, para crear y capturar paquetes de red",
+        "q": "¿Qué biblioteca se usa para crear y capturar paquetes?",
+        "wrong": [
+          "`pandas`, para analizar tablas y registros en CSV aquí",
+          "`requests`, para enviar peticiones HTTP de alto nivel",
+          "`flask`, para construir aplicaciones web pequeñas"
+        ],
+        "x": "Úsala solo en redes que tengas autorización para probar."
+      },
+      "19a6c878-9a50-4584-811a-ec0cd1ebeb8a": {
+        "a": "`pandas`, la referencia del análisis tabular aquí",
+        "q": "¿Qué biblioteca es la estándar para el análisis de datos tabulares?",
+        "wrong": [
+          "`numpy` solo, para arreglos numéricos de bajo nivel",
+          "`tkinter`, para construir interfaces gráficas aquí",
+          "`openpyxl`, para leer y escribir archivos de Excel allí"
+        ],
+        "x": "`read_csv` y luego `groupby` es una forma rápida de resumir registros."
+      },
+      "1810fc2b-0b1d-4ffd-940e-c0d12eed4208": {
+        "a": "Consultas parametrizadas: `execute(sql, (value,))`",
+        "q": "¿Cómo previenes la inyección SQL con sqlite3 o psycopg?",
+        "wrong": [
+          "Escapar las comillas a mano, una por una aquí",
+          "Usar f-strings para insertar los valores en el SQL aquí",
+          "Pasar la entrada a mayúsculas antes de insertarla"
+        ],
+        "x": "Nunca construyas SQL con f-strings ni por concatenación."
+      },
+      "aad7372f-4fdc-4bb2-b8af-a9bc562cfcca": {
+        "a": "Escanear sin autorización puede ser ilegal y antiético",
+        "q": "¿Por qué las herramientas de escaneo solo deben ejecutarse contra objetivos autorizados?",
+        "wrong": [
+          "Ralentiza la red para los demás usuarios legítimos",
+          "Rompe Python y sus bibliotecas de escaneo instaladas",
+          "Necesita privilegios de root en la máquina que escanea la red"
+        ],
+        "x": "Consigue un alcance y un permiso por escrito antes de cualquier prueba."
+      }
+    },
+    "puzzles": {
+      "3c0a2734-acfc-4152-a74f-0ed3245d42b1": {
+        "prompt": "Este es el SHA-256 del mensaje. Cambia un solo carácter y observa el hash.",
+        "x": "Es el efecto avalancha: un cambio diminuto invierte cerca de la mitad de los bits de salida. Por eso los hashes revelan manipulaciones."
       }
     }
   }

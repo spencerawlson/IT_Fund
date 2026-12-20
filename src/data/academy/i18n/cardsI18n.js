@@ -73,6 +73,12 @@
 // Python lesson bodies; py-basics cards were already in the free
 // tranche and py-security-tools remains), so Python serves whole in
 // fr/es except its last lesson; census 852 cards / 60 decks.
+// Seventh tranche (2026-12-20): py-security-tools (10 cards, 1 puzzle
+// — Python complete 9/9 lessons and decks) plus the first 6 Routing
+// decks rt-fundamentals … rt-isis (61/61 cards, no puzzles —
+// routing.<lang>.js), with their lesson bodies and the free
+// cl-concepts lesson body (its cards were already in the free
+// tranche); census 923 cards / 67 decks / 28 puzzles.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
@@ -90,12 +96,14 @@ import gitFr from './git.fr.js';
 import gitEs from './git.es.js';
 import pythonFr from './python.fr.js';
 import pythonEs from './python.es.js';
+import routingFr from './routing.fr.js';
+import routingEs from './routing.es.js';
 import catalogueTitlesFr from './catalogue-titles.fr.js';
 import catalogueTitlesEs from './catalogue-titles.es.js';
 
 export const CARDS_I18N = {
   // Catalogue title/summary overlays first: card-complete deck overlays
   // spread after them replace their title-only entries whole.
-  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr },
-  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs },
+  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr },
+  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs },
 };

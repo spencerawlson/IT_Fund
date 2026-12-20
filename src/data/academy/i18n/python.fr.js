@@ -1,8 +1,8 @@
 // Traduction fr-FR (français de France, registre « vous ») des decks
-// Python py-flow … py-testing-packaging (7 decks, 75 cartes,
-// 6 puzzles) — tranche cartes du 2026-12-19, qui accompagne les
-// 8 leçons Python traduites (py-basics, deck gratuit, était déjà
-// traduit dans free-decks.fr.js ; py-security-tools reste à faire).
+// Python py-flow … py-security-tools (8 decks, 85 cartes,
+// 7 puzzles) — tranches cartes des 2026-12-19/20, qui accompagnent
+// les 9 leçons Python traduites (py-basics, deck gratuit, était déjà
+// traduit dans free-decks.fr.js ; le parcours est complet).
 // SOURCE D'AUTEUR UNIQUEMENT : lue par scripts/export-content.mjs via
 // cardsI18n.js ; ne jamais importer depuis le code de l'application
 // (les réponses premium ne doivent pas entrer dans le bundle public).
@@ -848,6 +848,118 @@ export default {
           "`black`, le formateur de code au style imposé"
         ],
         "x": "Il vérifie les dépendances par rapport à la Python Packaging Advisory Database."
+      }
+    }
+  },
+  "py-security-tools": {
+    "title": "Python pour la sécurité et les données",
+    "summary": "Sockets, hachage, bibliothèques cryptographiques, pandas et création d'outils de sécurité.",
+    "cards": {
+      "9096bdcb-afd0-4581-bfed-579aacb62bfa": {
+        "a": "`socket`, le module des connexions réseau brutes",
+        "q": "Quel module standard ouvre des connexions TCP/UDP brutes ?",
+        "wrong": [
+          "`http`, le module des requêtes web de haut niveau",
+          "`netlib`, un nom inventé qui n'existe pas en Python",
+          "`tcp`, un autre nom qui n'est pas un module standard"
+        ],
+        "x": "`socket.create_connection((host, port), timeout=2)` est la base d'un contrôle de port."
+      },
+      "e4bc66c2-4441-45fa-84c9-c8f6aebb2c8c": {
+        "a": "`hashlib`, le module des empreintes de hachage",
+        "q": "Quel module standard calcule les empreintes SHA-256 ?",
+        "wrong": [
+          "`crypt`, l'ancien hachage Unix des mots de passe",
+          "`hmac` seul, qui authentifie mais ne hache pas seul",
+          "`secrets`, le module des valeurs aléatoires sûres ici"
+        ],
+        "x": "`hashlib.sha256(data).hexdigest()` vérifie l'intégrité d'un fichier."
+      },
+      "12b59eb3-1c20-4982-a4ae-bc88d94dbd65": {
+        "a": "`secrets`, conçu pour les valeurs de sécurité",
+        "q": "Quel module doit générer les jetons et les mots de passe ?",
+        "wrong": [
+          "`random`, le module standard pour toutes les valeurs",
+          "`uuid1`, qui encode le temps et l'adresse MAC",
+          "`time`, l'horloge système, totalement prévisible ici"
+        ],
+        "x": "`random` est prévisible et ne doit jamais servir pour des valeurs de sécurité."
+      },
+      "fc1c94ab-0614-498e-8f19-9a9826737149": {
+        "a": "Avec un hachage lent et salé : bcrypt, scrypt, Argon2",
+        "q": "Comment faut-il stocker les mots de passe ?",
+        "wrong": [
+          "En SHA-256 simple, rapide à calculer pour un attaquant",
+          "Encodés en Base64, ce qui n'est pas une protection réelle",
+          "Chiffrés en AES avec une clé fixe codée dans l'application"
+        ],
+        "x": "Les hachages rapides comme SHA-256 seul sont faciles à forcer par brute force."
+      },
+      "9512e94f-edea-45f1-9891-c8099df61117": {
+        "a": "`cryptography`, la bibliothèque moderne de référence",
+        "q": "Quelle bibliothèque est la référence pour la cryptographie de haut niveau en Python ?",
+        "wrong": [
+          "`pycrypto`, la bibliothèque maintenue recommandée",
+          "`hashlib`, qui ne fait que des empreintes de hachage",
+          "`ssl` seul, qui ne couvre que les connexions TLS réseau"
+        ],
+        "x": "Sa recette Fernet donne un chiffrement symétrique authentifié."
+      },
+      "d78945fc-bdef-41d9-a667-099186806bf1": {
+        "a": "Les attaques temporelles en comparant des secrets",
+        "q": "Qu'est-ce que `hmac.compare_digest(a, b)` empêche ?",
+        "wrong": [
+          "Les collisions de hachage entre deux entrées distinctes",
+          "Les injections SQL dans les requêtes à la base ici",
+          "Les dépassements de tampon dans le code natif ici"
+        ],
+        "x": "Il prend un temps constant, quel que soit l'endroit où les chaînes diffèrent."
+      },
+      "74974cce-1678-458c-9190-df948fc30a70": {
+        "a": "`Scapy`, pour fabriquer et capturer des paquets",
+        "q": "Quelle bibliothèque sert à fabriquer et capturer des paquets ?",
+        "wrong": [
+          "`pandas`, pour analyser des tableaux et des journaux CSV",
+          "`requests`, pour envoyer des requêtes HTTP simples",
+          "`flask`, pour construire de petites applications web ici"
+        ],
+        "x": "Ne l'utilisez que sur des réseaux que vous êtes autorisé à tester."
+      },
+      "19a6c878-9a50-4584-811a-ec0cd1ebeb8a": {
+        "a": "`pandas`, la référence de l'analyse tabulaire ici",
+        "q": "Quelle bibliothèque est la référence pour l'analyse de données tabulaires ?",
+        "wrong": [
+          "`numpy` seul, pour les tableaux numériques de bas niveau",
+          "`tkinter`, pour construire des interfaces graphiques ici",
+          "`openpyxl`, pour lire et écrire des fichiers Excel là"
+        ],
+        "x": "`read_csv` puis `groupby` est une façon rapide de résumer des journaux."
+      },
+      "1810fc2b-0b1d-4ffd-940e-c0d12eed4208": {
+        "a": "Requêtes paramétrées : `execute(sql, (value,))`",
+        "q": "Comment prévenir l'injection SQL avec sqlite3 ou psycopg ?",
+        "wrong": [
+          "Échapper les guillemets à la main, un par un ici",
+          "Utiliser des f-strings pour insérer les valeurs",
+          "Passer l'entrée en majuscules avant insertion"
+        ],
+        "x": "Ne construisez jamais de SQL avec des f-strings ou par concaténation."
+      },
+      "aad7372f-4fdc-4bb2-b8af-a9bc562cfcca": {
+        "a": "Un scan non autorisé peut être illégal et contraire à l'éthique",
+        "q": "Pourquoi les outils de scan ne doivent-ils viser que des cibles autorisées ?",
+        "wrong": [
+          "Cela ralentit le réseau pour les autres utilisateurs légitimes",
+          "Cela casse Python et ses bibliothèques de scan installées là",
+          "Il faut les privilèges root sur la machine qui effectue le scan du réseau"
+        ],
+        "x": "Obtenez un périmètre et une autorisation écrits avant tout test."
+      }
+    },
+    "puzzles": {
+      "3c0a2734-acfc-4152-a74f-0ed3245d42b1": {
+        "prompt": "Voici le SHA-256 du message. Changez un seul caractère et observez l'empreinte.",
+        "x": "C'est l'effet avalanche : un minuscule changement inverse environ la moitié des bits de sortie. C'est pourquoi les empreintes révèlent les falsifications."
       }
     }
   }
