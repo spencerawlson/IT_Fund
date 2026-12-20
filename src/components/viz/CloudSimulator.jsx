@@ -52,6 +52,7 @@ export default function CloudSimulator() {
   const [probeNote, setProbeNote] = useState('');
   const [objects, setObjects] = useState(128);
   const [revealed, setRevealed] = useState({});
+  const [selectedAz, setSelectedAz] = useState('AZ-A');
   const [, setVersion] = useState(0);
   const simRef = useRef(freshSim());
   const settingsRef = useRef({ traffic });
@@ -198,7 +199,7 @@ export default function CloudSimulator() {
 
   const metric = (label, value, tone) => (
     <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
       <p className={`mt-0.5 text-base font-bold tabular-nums ${tone || 'text-ink-1'}`}>{value}</p>
     </div>
   );
@@ -226,7 +227,8 @@ export default function CloudSimulator() {
     const count = dist[az];
     const down = sim.azDown[az];
     return (
-      <g>
+      <g onClick={() => setSelectedAz(az)} style={{ cursor: 'pointer' }} role="button" aria-label={tr('Select {az}', { az })}>
+        {selectedAz === az && <rect x={az === 'AZ-A' ? 16 : 332} y={90} width="150" height="48" rx="8" fill="none" stroke="#7C3AED" strokeWidth="2" />}
         {Array.from({ length: Math.max(count, 1) }, (_, i) => (
           <rect
             key={`${az}-${i}`}
@@ -253,130 +255,8 @@ export default function CloudSimulator() {
   // counters. On narrow screens the rails stack in reading order.
   return (
     <div>
-      <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)_272px]">
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
-          {/* Left rail: service model, drill, deployment, pricing, traffic */}
-          <div className="rounded-xl glass-1 p-3 lg:flex-1">
-            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Service model')}</p>
-            <div className="mt-2 grid grid-cols-3 gap-1.5" role="group" aria-label={tr('Service model')}>
-              {SERVICE_MODELS.map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => { setModel(m.id); setDrillFeedback(null); }}
-                  aria-pressed={model === m.id}
-                  title={tr(m.blurb)}
-                  className={`rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight transition ${
-                    model === m.id ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'
-                  }`}
-                >
-                  {tr(m.label)}
-                </button>
-              ))}
-            </div>
-            <p className="mt-2 text-xs leading-snug text-ink-2">{tr(SERVICE_MODELS.find((m) => m.id === model)?.blurb)}</p>
-
-            <div className="mt-2.5 border-t border-black/10 pt-2.5">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Shared responsibility drill')}</p>
-              <p className="mt-1 text-xs leading-snug text-ink-2">
-                {tr('On {model}, who runs this layer?', { model: SERVICE_MODELS.find((m) => m.id === model).label })}
-                {drillScore.total > 0 && (
-                  <span> {tr('Score:')} <strong className="text-ink-1">{`${drillScore.correct}/${drillScore.total}`}</strong></span>
-                )}
-              </p>
-              <label className="mt-2 block">
-                <span className="sr-only">{tr('Layer to assign')}</span>
-                <select
-                  value={drillLayer}
-                  onChange={(e) => { setDrillLayer(e.target.value); setDrillFeedback(null); }}
-                  aria-label={tr('Layer to assign')}
-                  className="w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
-                >
-                  {LAYERS.map((layer) => (
-                    <option key={layer.id} value={layer.id}>{tr(layer.label)}</option>
-                  ))}
-                </select>
-              </label>
-              <div className="mt-1.5 grid grid-cols-2 gap-1.5">
-                <button type="button" onClick={() => answerDrill('provider')} className="rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1">
-                  {tr('Provider')}
-                </button>
-                <button type="button" onClick={() => answerDrill('customer')} className="rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1">
-                  {tr('Customer')}
-                </button>
-              </div>
-              {drillFeedback && (
-                <p className={`mt-1.5 text-xs leading-snug ${drillFeedback.correct ? 'text-emerald-700' : 'text-red-700'}`}>
-                  {drillFeedback.correct
-                    ? tr("Correct — on {model}, {layer} is the {owner}'s job.", { model: drillFeedback.modelLabel, layer: tr(drillFeedback.layerLabel).toLowerCase(), owner: tr(drillFeedback.rightOwner) })
-                    : tr('Not quite — on {model}, {layer} belongs to the {owner}.', { model: drillFeedback.modelLabel, layer: tr(drillFeedback.layerLabel).toLowerCase(), owner: tr(drillFeedback.rightOwner) })}
-                </p>
-              )}
-            </div>
-
-            <div className="mt-2.5 border-t border-black/10 pt-2.5">
-              <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">{tr('Deployment model')}</span>
-                <select
-                  value={deployment}
-                  onChange={(e) => setDeployment(e.target.value)}
-                  aria-label={tr('Deployment model')}
-                  className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
-                >
-                  {DEPLOYMENT_MODELS.map((d) => (
-                    <option key={d.id} value={d.id}>{tr(d.label)}</option>
-                  ))}
-                </select>
-                <span className="mt-1 block text-[11px] leading-snug text-ink-3">{tr(DEPLOYMENT_MODELS.find((d) => d.id === deployment)?.blurb)}</span>
-              </label>
-            </div>
-
-            <div className="mt-2.5 border-t border-black/10 pt-2.5">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Pricing')}</p>
-              <div className="mt-1.5 flex overflow-hidden rounded-lg border border-black/10" role="group" aria-label={tr('Pricing model')}>
-                {['on-demand', 'reserved'].map((p) => (
-                  <button
-                    key={p}
-                    type="button"
-                    onClick={() => setPricing(p)}
-                    aria-pressed={pricing === p}
-                    className={`flex-1 px-2 py-1.5 text-[13px] font-semibold ${pricing === p ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
-                  >
-                    {p === 'on-demand' ? tr('Pay-as-you-go') : tr('Reserved')}
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={() => { sim.multiAz = !sim.multiAz; logEvent(sim, sim.multiAz ? 'Multi-AZ on — the fleet spreads across both AZs.' : 'Multi-AZ OFF — the whole fleet sits in AZ-A. One AZ failure is a total outage.'); bump(); }}
-                aria-pressed={sim.multiAz}
-                className={`mt-1.5 w-full rounded-lg px-2 py-1.5 text-[13px] font-semibold ${sim.multiAz ? 'glass-btn' : 'border border-red-500/40 bg-red-500/5 text-red-700'}`}
-              >
-                {tr('Multi-AZ {state}', { state: sim.multiAz ? tr('on') : tr('OFF') })}
-              </button>
-            </div>
-
-            <div className="mt-2.5 border-t border-black/10 pt-2.5">
-              <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">{tr('Traffic — {n} req/s', { n: traffic })}</span>
-                <input type="range" min="10" max="400" step="10" value={traffic} onChange={(e) => setTraffic(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label={tr('Traffic in requests per second')} />
-                <span className="text-[11px] leading-snug text-ink-3">{tr('Fleet wants {wanted} instances at this traffic (1 per 45 req/s).', { wanted })}</span>
-              </label>
-              <div className="mt-2 grid grid-cols-3 gap-1.5">
-                <button type="button" onClick={burst} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                  {tr('Burst +140')}
-                </button>
-                <button type="button" onClick={() => setPaused((p) => !p)} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                  {paused ? tr('Resume') : tr('Pause')}
-                </button>
-                <button type="button" onClick={reset} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                  {tr('Reset')}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="flex min-w-0 flex-col gap-4">
 
           {/* Middle: counters, VPC diagram, queue */}
           <div className="min-w-0">
@@ -451,7 +331,150 @@ export default function CloudSimulator() {
             <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900] lg:min-h-40 lg:max-h-none lg:flex-1 lg:basis-0">{translateConfig(vpcConfig(sim, { model, deployment, pricing }))}</pre>
           </div>
         </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-3">
+                <div className="flex min-w-0 flex-col gap-4">
+          <aside aria-label={tr('Cloud mission')} className="rounded-xl border border-black/10 glass-1 p-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-3">{tr('Cloud mission')}</p>
+            <h3 className="mt-1 text-lg font-bold leading-snug text-ink-1">{tr('Scale the fleet, kill a zone, watch the bill')}</h3>
+            <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr('Tap an availability zone in the VPC — or pick it below — then fail it over. Push traffic and the fleet scales itself; the cost meter moves with it.')}</p>
+            <p className="mt-2 rounded-lg border-l-4 border-amber-500 bg-amber-500/5 px-2.5 py-2 text-[13px] font-semibold leading-snug text-ink-1" role="status" aria-live="polite">
+              {tr('{traffic} req/s · {running} of {total} instances running · queue {queue} · ${cost}/hour. Selected {az}: {state}, {n} instance(s).', { traffic, running, total: sim.instances, queue: Math.round(sim.queueDepth), cost: costHr.toFixed(2), az: selectedAz, state: sim.azDown[selectedAz] ? tr('DOWN') : tr('UP'), n: dist[selectedAz] })}
+            </p>
+            <label className="mt-2 block">
+              <span className="text-[13px] font-semibold text-ink-1">{tr('Selected availability zone')}</span>
+              <select value={selectedAz} onChange={(e) => setSelectedAz(e.target.value)} aria-label={tr('Selected availability zone')} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1">
+                {AZS.map((az) => <option key={az} value={az}>{az} — {sim.azDown[az] ? tr('DOWN') : tr('UP')} · {tr('{n} instance(s)', { n: dist[az] })}</option>)}
+              </select>
+            </label>
+            {sim.azDown[selectedAz] ? (
+              <button type="button" onClick={() => restore(selectedAz)} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('Restore {az}', { az: selectedAz })}</button>
+            ) : (
+              <button type="button" onClick={() => kill(selectedAz)} className="mt-2 min-h-11 w-full rounded-lg border border-red-500/40 bg-red-500/5 px-2 py-2 text-[13px] font-semibold text-red-700">{tr('Kill {az} — fail over', { az: selectedAz })}</button>
+            )}
+          </aside>
+
+<div className="flex min-w-0 flex-col gap-4">
+          {/* Left rail: service model, drill, deployment, pricing, traffic */}
+          <div className="rounded-xl glass-1 p-3 lg:flex-1">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Service model')}</p>
+            <div className="mt-2 grid grid-cols-3 gap-1.5" role="group" aria-label={tr('Service model')}>
+              {SERVICE_MODELS.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => { setModel(m.id); setDrillFeedback(null); }}
+                  aria-pressed={model === m.id}
+                  title={tr(m.blurb)}
+                  className={`min-h-11 rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight transition ${
+                    model === m.id ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'
+                  }`}
+                >
+                  {tr(m.label)}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-xs leading-snug text-ink-2">{tr(SERVICE_MODELS.find((m) => m.id === model)?.blurb)}</p>
+
+            <div className="mt-2.5 border-t border-black/10 pt-2.5">
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Shared responsibility drill')}</p>
+              <p className="mt-1 text-xs leading-snug text-ink-2">
+                {tr('On {model}, who runs this layer?', { model: SERVICE_MODELS.find((m) => m.id === model).label })}
+                {drillScore.total > 0 && (
+                  <span> {tr('Score:')} <strong className="text-ink-1">{`${drillScore.correct}/${drillScore.total}`}</strong></span>
+                )}
+              </p>
+              <label className="mt-2 block">
+                <span className="sr-only">{tr('Layer to assign')}</span>
+                <select
+                  value={drillLayer}
+                  onChange={(e) => { setDrillLayer(e.target.value); setDrillFeedback(null); }}
+                  aria-label={tr('Layer to assign')}
+                  className="w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
+                >
+                  {LAYERS.map((layer) => (
+                    <option key={layer.id} value={layer.id}>{tr(layer.label)}</option>
+                  ))}
+                </select>
+              </label>
+              <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                <button type="button" onClick={() => answerDrill('provider')} className="min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1">
+                  {tr('Provider')}
+                </button>
+                <button type="button" onClick={() => answerDrill('customer')} className="min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1">
+                  {tr('Customer')}
+                </button>
+              </div>
+              {drillFeedback && (
+                <p className={`mt-1.5 text-xs leading-snug ${drillFeedback.correct ? 'text-emerald-700' : 'text-red-700'}`}>
+                  {drillFeedback.correct
+                    ? tr("Correct — on {model}, {layer} is the {owner}'s job.", { model: drillFeedback.modelLabel, layer: tr(drillFeedback.layerLabel).toLowerCase(), owner: tr(drillFeedback.rightOwner) })
+                    : tr('Not quite — on {model}, {layer} belongs to the {owner}.', { model: drillFeedback.modelLabel, layer: tr(drillFeedback.layerLabel).toLowerCase(), owner: tr(drillFeedback.rightOwner) })}
+                </p>
+              )}
+            </div>
+
+            <div className="mt-2.5 border-t border-black/10 pt-2.5">
+              <label className="block">
+                <span className="text-[13px] font-semibold text-ink-1">{tr('Deployment model')}</span>
+                <select
+                  value={deployment}
+                  onChange={(e) => setDeployment(e.target.value)}
+                  aria-label={tr('Deployment model')}
+                  className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
+                >
+                  {DEPLOYMENT_MODELS.map((d) => (
+                    <option key={d.id} value={d.id}>{tr(d.label)}</option>
+                  ))}
+                </select>
+                <span className="mt-1 block text-[11px] leading-snug text-ink-3">{tr(DEPLOYMENT_MODELS.find((d) => d.id === deployment)?.blurb)}</span>
+              </label>
+            </div>
+
+            <div className="mt-2.5 border-t border-black/10 pt-2.5">
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Pricing')}</p>
+              <div className="mt-1.5 flex overflow-hidden rounded-lg border border-black/10" role="group" aria-label={tr('Pricing model')}>
+                {['on-demand', 'reserved'].map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => setPricing(p)}
+                    aria-pressed={pricing === p}
+                    className={`min-h-11 flex-1 px-2 py-1.5 text-[13px] font-semibold ${pricing === p ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
+                  >
+                    {p === 'on-demand' ? tr('Pay-as-you-go') : tr('Reserved')}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => { sim.multiAz = !sim.multiAz; logEvent(sim, sim.multiAz ? 'Multi-AZ on — the fleet spreads across both AZs.' : 'Multi-AZ OFF — the whole fleet sits in AZ-A. One AZ failure is a total outage.'); bump(); }}
+                aria-pressed={sim.multiAz}
+                className={`min-h-11 mt-1.5 w-full rounded-lg px-2 py-1.5 text-[13px] font-semibold ${sim.multiAz ? 'glass-btn' : 'border border-red-500/40 bg-red-500/5 text-red-700'}`}
+              >
+                {tr('Multi-AZ {state}', { state: sim.multiAz ? tr('on') : tr('OFF') })}
+              </button>
+            </div>
+
+            <div className="mt-2.5 border-t border-black/10 pt-2.5">
+              <label className="block">
+                <span className="text-[13px] font-semibold text-ink-1">{tr('Traffic — {n} req/s', { n: traffic })}</span>
+                <input type="range" min="10" max="400" step="10" value={traffic} onChange={(e) => setTraffic(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label={tr('Traffic in requests per second')} />
+                <span className="text-[11px] leading-snug text-ink-3">{tr('Fleet wants {wanted} instances at this traffic (1 per 45 req/s).', { wanted })}</span>
+              </label>
+              <div className="mt-2 grid grid-cols-3 gap-1.5">
+                <button type="button" onClick={burst} className="min-h-11 whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
+                  {tr('Burst +140')}
+                </button>
+                <button type="button" onClick={() => setPaused((p) => !p)} className="min-h-11 whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
+                  {paused ? tr('Resume') : tr('Pause')}
+                </button>
+                <button type="button" onClick={reset} className="min-h-11 whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
+                  {tr('Reset')}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="flex min-w-0 flex-col gap-4">
 
           {/* Right rail: AZs, database, storage */}
           <div className="flex flex-col gap-2.5">
@@ -469,7 +492,7 @@ export default function CloudSimulator() {
                 <button
                   type="button"
                   onClick={() => (sim.azDown[az] ? restore(az) : kill(az))}
-                  className={`mt-2 w-full rounded-lg px-2 py-1 text-xs font-semibold ${sim.azDown[az] ? 'glass-btn' : 'border border-red-500/40 text-red-700'}`}
+                  className={`min-h-11 mt-2 w-full rounded-lg px-2 py-1 text-xs font-semibold ${sim.azDown[az] ? 'glass-btn' : 'border border-red-500/40 text-red-700'}`}
                 >
                   {sim.azDown[az] ? tr('Restore {az}', { az }) : tr('Kill {az}', { az })}
                 </button>
@@ -488,7 +511,7 @@ export default function CloudSimulator() {
               <button
                 type="button"
                 onClick={probe}
-                className="mt-2 w-full rounded-lg border border-black/10 glass-1 px-2 py-1 text-xs font-semibold text-ink-1"
+                className="min-h-11 mt-2 w-full rounded-lg border border-black/10 glass-1 px-2 py-1 text-xs font-semibold text-ink-1"
               >
                 {tr('Probe DB from the internet')}
               </button>
@@ -508,7 +531,7 @@ export default function CloudSimulator() {
               <button
                 type="button"
                 onClick={() => { setObjects((n) => n + 1); logEvent(simRef.current, 'Snapshot stored in object storage — objects are for files and backups, not for a running OS.'); bump(); }}
-                className="mt-2 w-full rounded-lg border border-black/10 glass-1 px-2 py-1 text-xs font-semibold text-ink-1"
+                className="min-h-11 mt-2 w-full rounded-lg border border-black/10 glass-1 px-2 py-1 text-xs font-semibold text-ink-1"
               >
                 {tr('Store snapshot (object)')}
               </button>
@@ -534,6 +557,7 @@ export default function CloudSimulator() {
               )}
             </div>
           </div>
+        </div>
         </div>
       </div>
 
@@ -613,7 +637,7 @@ export default function CloudSimulator() {
                 {revealed[i] ? (
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{tr(item.a)}</p>
                 ) : (
-                  <button type="button" onClick={() => toggleReveal(i)} className="mt-1.5 rounded-lg border border-black/10 px-2 py-1 text-xs font-semibold text-ink-1">
+                  <button type="button" onClick={() => toggleReveal(i)} className="min-h-11 mt-1.5 rounded-lg border border-black/10 px-2 py-1 text-xs font-semibold text-ink-1">
                     {tr('Reveal answer')}
                   </button>
                 )}

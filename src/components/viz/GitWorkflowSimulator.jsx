@@ -66,6 +66,7 @@ export default function GitWorkflowSimulator() {
   const [commitMsg, setCommitMsg] = useState('Initial commit');
   const [editName, setEditName] = useState('cart.js');
   const [revealed, setRevealed] = useState({});
+  const [selectedCommit, setSelectedCommit] = useState('');
   const logId = useRef(2);
   const termRef = useRef(null);
 
@@ -227,9 +228,17 @@ export default function GitWorkflowSimulator() {
     return tr(text);
   };
 
+  const graphCommits = sim.commits;
+  const graphPos = new Map(graphCommits.map((commit, i) => [commit.id, {
+    x: 36 + i * 72,
+    y: commit.author === 'teammate' ? 74 : 34,
+  }]));
+  const graphWidth = Math.max(320, 72 + graphCommits.length * 72);
+  const selectedCommitObj = selectedCommit ? commitById(sim, selectedCommit) : null;
+
   const metric = (label, value, tone) => (
     <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
       <p className={`mt-0.5 text-base font-bold tabular-nums ${tone || 'text-ink-1'}`}>{value}</p>
     </div>
   );
@@ -244,7 +253,7 @@ export default function GitWorkflowSimulator() {
       <>
         <span className="font-mono text-[12px] font-bold text-ink-1">{name}</span>
         <span className="text-[11px] tabular-nums text-ink-3">v{version}</span>
-        <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${meta.cls}`}>{tr(meta.label)}</span>
+        <span className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold ${meta.cls}`}>{tr(meta.label)}</span>
       </>
     );
     const cls = `flex flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-lg border px-2 py-1.5 text-left ${isSelected ? 'border-violet-500 bg-violet-500/10 ring-1 ring-violet-500' : 'border-black/10 bg-white'}`;
@@ -262,115 +271,8 @@ export default function GitWorkflowSimulator() {
   // On narrow screens the rails stack in reading order.
   return (
     <div>
-      <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)_272px]">
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
-          {/* Left rail: mode, guided step, the ten commands, edit, reset */}
-          <div className="rounded-xl glass-1 p-3">
-            <div className="flex overflow-hidden rounded-lg border border-black/10" role="group" aria-label={tr('Simulator mode')}>
-              {[
-                { id: 'guided', label: 'Guided story' },
-                { id: 'free', label: 'Free play' },
-              ].map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setMode(m.id)}
-                  aria-pressed={mode === m.id}
-                  className={`flex-1 px-2 py-1.5 text-[13px] font-semibold ${mode === m.id ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
-                >
-                  {tr(m.label)}
-                </button>
-              ))}
-            </div>
-            {mode === 'guided' && (
-              <p className="mt-2 text-xs leading-snug text-ink-2">
-                {nextCmd ? (
-                  <>
-                    <strong className="text-ink-1">{tr('Step {step} of 10 — {command}.', { step: step + 1, command: nextCmd.label })}</strong> {tr(nextCmd.hint)}
-                  </>
-                ) : (
-                  <>
-                    <strong className="text-ink-1">{tr('Story complete.')}</strong> {tr('All ten commands run — switch to Free play and try the exercises below.')}
-                  </>
-                )}
-              </p>
-            )}
-            {mode === 'free' && (
-              <p className="mt-2 text-xs leading-snug text-ink-2">
-                {tr('Free play — run the commands in any order. Try the exercises below.')}
-              </p>
-            )}
-
-            <div className="mt-3 space-y-1.5">
-              {COMMANDS.map((cmd, idx) => {
-                const locked = mode === 'guided' && idx > step;
-                const done = mode === 'guided' && idx < step;
-                const isNext = mode === 'guided' && idx === step;
-                return (
-                  <button
-                    key={cmd.id}
-                    type="button"
-                    onClick={() => run(cmd.id)}
-                    disabled={locked}
-                    aria-label={cmd.label}
-                    title={locked ? tr('Finish the earlier steps first, or switch to Free play.') : tr(cmd.blurb)}
-                    className={`w-full rounded-lg px-2 py-1.5 text-left transition ${isNext ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-1'} ${locked ? 'cursor-not-allowed opacity-40' : ''}`}
-                  >
-                    <span className="flex items-baseline justify-between gap-2">
-                      <span className="font-mono text-[13px] font-bold">{cmd.label}</span>
-                      {done && <span className="text-[11px] font-bold text-emerald-700">{tr('✓ done')}</span>}
-                      {isNext && <span className="text-[11px] font-bold">{tr('← next')}</span>}
-                    </span>
-                    <span className="mt-0.5 block text-[11px] leading-snug text-ink-2">{tr(cmd.blurb)}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="mt-3 border-t border-black/10 pt-3">
-              <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">{tr('Commit message')}</span>
-                <input
-                  type="text"
-                  value={commitMsg === 'Initial commit' ? tr('Initial commit') : commitMsg}
-                  onChange={(e) => setCommitMsg(e.target.value)}
-                  placeholder={translateCommitMessage(defaultMsg)}
-                  aria-label={tr('Commit message')}
-                  className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] text-ink-1"
-                />
-              </label>
-              <p className="mt-1 text-[11px] leading-snug text-ink-3">{tr('Used by git commit. Empty means the default: “{message}”.', { message: translateCommitMessage(defaultMsg) })}</p>
-            </div>
-
-            <div className="mt-3 border-t border-black/10 pt-3">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Edit a file')}</p>
-              <div className="mt-2 flex gap-1.5">
-                <label className="sr-only" htmlFor="git-edit-file">{tr('File to edit')}</label>
-                <select
-                  id="git-edit-file"
-                  value={editName}
-                  onChange={(e) => setEditName(e.target.value)}
-                  aria-label={tr('File to edit')}
-                  className="min-w-0 flex-1 rounded-lg border border-black/10 bg-white px-2 py-1.5 font-mono text-[13px] font-semibold text-ink-1"
-                >
-                  {SEED_FILES.map((name) => (
-                    <option key={name} value={name}>{name}</option>
-                  ))}
-                </select>
-                <button type="button" onClick={doEdit} className="glass-btn shrink-0 rounded-lg px-3 py-1.5 text-[13px] font-semibold">
-                  {tr('Edit file')}
-                </button>
-              </div>
-              <p className="mt-1 text-[11px] leading-snug text-ink-3">{tr('Edits the working tree — the change only reaches a commit through add + commit.')}</p>
-            </div>
-
-            <button type="button" onClick={reset} className="mt-3 w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1">
-              {tr('Reset — fresh folder')}
-            </button>
-          </div>
-        </div>
-
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
+      <div className="min-h-11 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="flex min-w-0 flex-col gap-4">
           {/* Middle: counters, conflict banner, four zones, branches */}
           <div className="min-w-0">
             {sim.conflict && (
@@ -385,16 +287,16 @@ export default function GitWorkflowSimulator() {
                   {sim.conflict.files.map((name) => (
                     <div key={name} className="flex flex-wrap items-center gap-2 text-[13px]">
                       <span className="font-mono font-bold text-ink-1">{name}</span>
-                      <button type="button" onClick={() => doResolve(name, 'ours')} className="rounded-lg border border-black/10 bg-white px-2 py-1 font-semibold text-ink-1">
+                      <button type="button" onClick={() => doResolve(name, 'ours')} className="min-h-11 rounded-lg border border-black/10 bg-white px-2 py-1 font-semibold text-ink-1">
                         {tr('Keep {branch}', { branch: sim.branch })}
                       </button>
-                      <button type="button" onClick={() => doResolve(name, 'theirs')} className="rounded-lg border border-black/10 bg-white px-2 py-1 font-semibold text-ink-1">
+                      <button type="button" onClick={() => doResolve(name, 'theirs')} className="min-h-11 rounded-lg border border-black/10 bg-white px-2 py-1 font-semibold text-ink-1">
                         {tr('Keep {branch}', { branch: sim.conflict.source })}
                       </button>
                     </div>
                   ))}
                 </div>
-                <button type="button" onClick={doAbort} className="mt-2 rounded-lg border border-black/10 px-2 py-1 text-[12px] font-semibold text-ink-1">
+                <button type="button" onClick={doAbort} className="min-h-11 mt-2 rounded-lg border border-black/10 px-2 py-1 text-[12px] font-semibold text-ink-1">
                   {tr('Abort merge')}
                 </button>
               </div>
@@ -452,17 +354,41 @@ export default function GitWorkflowSimulator() {
                   </span>
                 ))}
               </div>
+              {graphCommits.length > 0 && (
+                <svg viewBox={`0 0 ${graphWidth} 104`} className="mt-2 w-full" role="img" aria-label={tr('Commit graph: every commit, its parents, and where each branch points')}>
+                  {graphCommits.flatMap((commit) => commit.parents.map((parentId) => {
+                    const from = graphPos.get(parentId); const to = graphPos.get(commit.id);
+                    if (!from || !to) return null;
+                    return <path key={`${parentId}-${commit.id}`} d={`M ${from.x} ${from.y} C ${from.x + 30} ${from.y}, ${to.x - 30} ${to.y}, ${to.x} ${to.y}`} fill="none" stroke="rgba(0,0,0,0.3)" strokeWidth="2" />;
+                  }))}
+                  {graphCommits.map((commit) => {
+                    const pos = graphPos.get(commit.id);
+                    const tips = Object.entries(sim.branches).filter(([, b]) => b.tip === commit.id).map(([name]) => name);
+                    if (sim.remoteTip === commit.id) tips.push('origin/main');
+                    return (
+                      <g key={commit.id} onClick={() => setSelectedCommit(commit.id)} style={{ cursor: 'pointer' }} role="button" aria-label={tr('Select commit {id}', { id: commit.id })}>
+                        <circle cx={pos.x} cy={pos.y} r="22" fill="transparent" />
+                        <circle cx={pos.x} cy={pos.y} r="11" fill={selectedCommit === commit.id ? '#7C3AED' : commit.author === 'teammate' ? '#F59E0B' : '#FFFFFF'} stroke="#7C3AED" strokeWidth="2" />
+                        <text x={pos.x} y={pos.y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill={selectedCommit === commit.id ? '#FFFFFF' : '#111827'}>{commit.id}</text>
+                        {tips.length > 0 && <text x={pos.x} y={pos.y - 18} textAnchor="middle" fontSize="11" fontWeight="700" fill="#5B21B6">{tips.join(' · ')}{sim.branch && tips.includes(sim.branch) ? ' ← HEAD' : ''}</text>}
+                      </g>
+                    );
+                  })}
+                </svg>
+              )}
               {history.length === 0 ? (
                 <p className="mt-2 text-[13px] text-ink-3">{tr('No commits yet. Stage the files and commit to start the history.')}</p>
               ) : (
                 <ul className="mt-2 space-y-1">
                   {history.map((commit) => (
-                    <li key={commit.id} className="flex flex-wrap items-baseline gap-2 text-[13px]">
+                    <li key={commit.id}>
+                    <button type="button" onClick={() => setSelectedCommit(commit.id)} aria-pressed={selectedCommit === commit.id} className={`min-h-11 flex w-full flex-wrap items-baseline gap-2 rounded-lg px-2 py-1 text-left text-[13px] ${selectedCommit === commit.id ? 'bg-violet-500/10 ring-1 ring-violet-500' : ''}`}>
                       <span className="font-mono font-bold text-ink-1">{commit.id}</span>
                       <span className="text-ink-2">{translateCommitMessage(commit.message)}</span>
-                      {commit.parents.length > 1 && <span className="rounded-full bg-slate-200/70 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700">{tr('merge')}</span>}
-                      {commit.author === 'teammate' && <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">{tr('teammate')}</span>}
-                    </li>
+                      {commit.parents.length > 1 && <span className="rounded-full bg-slate-200/70 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">{tr('merge')}</span>}
+                      {commit.author === 'teammate' && <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">{tr('teammate')}</span>}
+                    </button>
+                  </li>
                   ))}
                 </ul>
               )}
@@ -470,7 +396,141 @@ export default function GitWorkflowSimulator() {
           </div>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-3">
+                <div className="flex min-w-0 flex-col gap-4">
+          <aside aria-label={tr('Git mission')} className="rounded-xl border border-black/10 glass-1 p-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-3">{tr('Git mission')}</p>
+            <h3 className="mt-1 text-lg font-bold leading-snug text-ink-1">{tr('Move one change through all four areas')}</h3>
+            <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr('Edit, stage, commit, branch, merge, stash, pull and push. Tap a commit in the graph — or pick it below — to inspect its parents.')}</p>
+            <p className="mt-2 rounded-lg border-l-4 border-amber-500 bg-amber-500/5 px-2.5 py-2 text-[13px] font-semibold leading-snug text-ink-1" role="status" aria-live="polite">
+              {sim.conflict ? tr('Merge conflict in {files} — resolve it on the stage, or abort.', { files: sim.conflict.files.join(', ') }) : tr('Branch {branch} · HEAD {head} · {modified} modified · {staged} staged · {ahead} ahead · {behind} behind.', { branch: sim.branch, head: headCommit ? headCommit.id : '—', modified: c.modified, staged: c.staged, ahead: c.ahead, behind: c.behind })}
+            </p>
+            <label className="mt-2 block">
+              <span className="text-[13px] font-semibold text-ink-1">{tr('Selected commit')}</span>
+              <select value={selectedCommit} onChange={(e) => setSelectedCommit(e.target.value)} aria-label={tr('Selected commit')} disabled={graphCommits.length === 0} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1 disabled:opacity-40">
+                <option value="">{graphCommits.length === 0 ? tr('No commits yet') : tr('Pick a commit')}</option>
+                {graphCommits.map((commit) => <option key={commit.id} value={commit.id}>{commit.id} — {translateCommitMessage(commit.message)}</option>)}
+              </select>
+            </label>
+            {selectedCommitObj && (
+              <p className="mt-1.5 text-[12px] leading-snug text-ink-2">{tr('{id} · parents: {parents} · author: {author}', { id: selectedCommitObj.id, parents: selectedCommitObj.parents.join(', ') || tr('none (root commit)'), author: tr(selectedCommitObj.author) })}</p>
+            )}
+            {sim.conflict ? (
+              <button type="button" onClick={doAbort} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('Abort the merge')}</button>
+            ) : mode === 'guided' && nextCmd ? (
+              <button type="button" onClick={() => run(nextCmd.id)} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('Run next step: {command}', { command: nextCmd.label })}</button>
+            ) : (
+              <button type="button" onClick={reset} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('Start a fresh repo')}</button>
+            )}
+          </aside>
+
+<div className="flex min-w-0 flex-col gap-4">
+          {/* Left rail: mode, guided step, the ten commands, edit, reset */}
+          <div className="rounded-xl glass-1 p-3">
+            <div className="flex overflow-hidden rounded-lg border border-black/10" role="group" aria-label={tr('Simulator mode')}>
+              {[
+                { id: 'guided', label: 'Guided story' },
+                { id: 'free', label: 'Free play' },
+              ].map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setMode(m.id)}
+                  aria-pressed={mode === m.id}
+                  className={`min-h-11 flex-1 px-2 py-1.5 text-[13px] font-semibold ${mode === m.id ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
+                >
+                  {tr(m.label)}
+                </button>
+              ))}
+            </div>
+            {mode === 'guided' && (
+              <p className="mt-2 text-xs leading-snug text-ink-2">
+                {nextCmd ? (
+                  <>
+                    <strong className="text-ink-1">{tr('Step {step} of 10 — {command}.', { step: step + 1, command: nextCmd.label })}</strong> {tr(nextCmd.hint)}
+                  </>
+                ) : (
+                  <>
+                    <strong className="text-ink-1">{tr('Story complete.')}</strong> {tr('All ten commands run — switch to Free play and try the exercises below.')}
+                  </>
+                )}
+              </p>
+            )}
+            {mode === 'free' && (
+              <p className="mt-2 text-xs leading-snug text-ink-2">
+                {tr('Free play — run the commands in any order. Try the exercises below.')}
+              </p>
+            )}
+
+            <div className="mt-3 space-y-1.5">
+              {COMMANDS.map((cmd, idx) => {
+                const locked = mode === 'guided' && idx > step;
+                const done = mode === 'guided' && idx < step;
+                const isNext = mode === 'guided' && idx === step;
+                return (
+                  <button
+                    key={cmd.id}
+                    type="button"
+                    onClick={() => run(cmd.id)}
+                    disabled={locked}
+                    aria-label={cmd.label}
+                    title={locked ? tr('Finish the earlier steps first, or switch to Free play.') : tr(cmd.blurb)}
+                    className={`min-h-11 w-full rounded-lg px-2 py-1.5 text-left transition ${isNext ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-1'} ${locked ? 'cursor-not-allowed opacity-40' : ''}`}
+                  >
+                    <span className="flex items-baseline justify-between gap-2">
+                      <span className="font-mono text-[13px] font-bold">{cmd.label}</span>
+                      {done && <span className="text-[11px] font-bold text-emerald-700">{tr('✓ done')}</span>}
+                      {isNext && <span className="text-[11px] font-bold">{tr('← next')}</span>}
+                    </span>
+                    <span className="mt-0.5 block text-[11px] leading-snug text-ink-2">{tr(cmd.blurb)}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-3 border-t border-black/10 pt-3">
+              <label className="block">
+                <span className="text-[13px] font-semibold text-ink-1">{tr('Commit message')}</span>
+                <input
+                  type="text"
+                  value={commitMsg === 'Initial commit' ? tr('Initial commit') : commitMsg}
+                  onChange={(e) => setCommitMsg(e.target.value)}
+                  placeholder={translateCommitMessage(defaultMsg)}
+                  aria-label={tr('Commit message')}
+                  className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] text-ink-1"
+                />
+              </label>
+              <p className="mt-1 text-[11px] leading-snug text-ink-3">{tr('Used by git commit. Empty means the default: “{message}”.', { message: translateCommitMessage(defaultMsg) })}</p>
+            </div>
+
+            <div className="mt-3 border-t border-black/10 pt-3">
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Edit a file')}</p>
+              <div className="mt-2 flex gap-1.5">
+                <label className="sr-only" htmlFor="git-edit-file">{tr('File to edit')}</label>
+                <select
+                  id="git-edit-file"
+                  value={editName}
+                  onChange={(e) => setEditName(e.target.value)}
+                  aria-label={tr('File to edit')}
+                  className="min-w-0 flex-1 rounded-lg border border-black/10 bg-white px-2 py-1.5 font-mono text-[13px] font-semibold text-ink-1"
+                >
+                  {SEED_FILES.map((name) => (
+                    <option key={name} value={name}>{name}</option>
+                  ))}
+                </select>
+                <button type="button" onClick={doEdit} className="min-h-11 glass-btn shrink-0 rounded-lg px-3 py-1.5 text-[13px] font-semibold">
+                  {tr('Edit file')}
+                </button>
+              </div>
+              <p className="mt-1 text-[11px] leading-snug text-ink-3">{tr('Edits the working tree — the change only reaches a commit through add + commit.')}</p>
+            </div>
+
+            <button type="button" onClick={reset} className="min-h-11 mt-3 w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1">
+              {tr('Reset — fresh folder')}
+            </button>
+          </div>
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-4">
           {/* Right rail: terminal, stash, remote */}
           <div className="flex flex-col lg:flex-1">
             <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Terminal — every command, echoed')}</p>
@@ -493,7 +553,7 @@ export default function GitWorkflowSimulator() {
                 ))}
               </ul>
             )}
-            <button type="button" onClick={doPop} disabled={sim.stash.length === 0} className="mt-2 w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1 disabled:cursor-not-allowed disabled:opacity-40">
+            <button type="button" onClick={doPop} disabled={sim.stash.length === 0} className="min-h-11 mt-2 w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1 disabled:cursor-not-allowed disabled:opacity-40">
               git stash pop
             </button>
             <p className="mt-1 text-[11px] leading-snug text-ink-3">{tr('Reapplies the newest entry and drops it from the list.')}</p>
@@ -511,12 +571,13 @@ export default function GitWorkflowSimulator() {
               onClick={doTeammate}
               disabled={!sim.remoteTip}
               title={sim.remoteTip ? tr('A teammate pushes a commit to origin/main.') : tr('Push once so origin has history to build on.')}
-              className="mt-2 w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1 disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-11 mt-2 w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {tr('Teammate pushes to origin')}
             </button>
             <p className="mt-1 text-[11px] leading-snug text-ink-3">{tr('A teammate lands a commit on origin/main — try pushing after that.')}</p>
           </div>
+        </div>
         </div>
       </div>
 
@@ -589,7 +650,7 @@ export default function GitWorkflowSimulator() {
                 {revealed[i] ? (
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{tr(item.a)}</p>
                 ) : (
-                  <button type="button" onClick={() => toggleReveal(i)} className="mt-1.5 rounded-lg border border-black/10 px-2 py-1 text-xs font-semibold text-ink-1">
+                  <button type="button" onClick={() => toggleReveal(i)} className="min-h-11 mt-1.5 rounded-lg border border-black/10 px-2 py-1 text-xs font-semibold text-ink-1">
                     {tr('Reveal answer')}
                   </button>
                 )}
