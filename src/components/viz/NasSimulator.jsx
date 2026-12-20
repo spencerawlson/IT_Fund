@@ -80,7 +80,7 @@ function ThroughputChart({ history }) {
             </g>
           );
         })}
-        {points && <polyline points={points} fill="none" stroke="#7C3AED" strokeWidth="2" />}
+        {points && <polyline points={points} fill="none" stroke="#374151" strokeWidth="2" />}
         {history.length === 0 && (
           <text x={width / 2} y={height / 2} textAnchor="middle" fontSize="12" fill="#5B6472">{tr("serving requests…")}</text>
         )}
@@ -98,7 +98,7 @@ function QuizQuestion({ question, answer }) {
       {revealed ? (
         <p className="mt-1.5 text-[13px] leading-snug text-ink-2">{tr(answer)}</p>
       ) : (
-        <button type="button" onClick={() => setRevealed(true)} className="mt-1.5 rounded-lg border border-black/10 px-2 py-1 text-xs font-semibold text-ink-1">{tr("Reveal answer")}</button>
+        <button type="button" onClick={() => setRevealed(true)} className="mt-1.5 min-h-11 rounded-lg border border-black/10 px-3 py-2 text-[13px] font-semibold text-ink-1">{tr("Reveal answer")}</button>
       )}
     </li>
   );
@@ -110,6 +110,8 @@ export default function NasSimulator() {
   const [readMix, setReadMix] = useState(80);
   const [cacheEnabled, setCacheEnabled] = useState(true);
   const [paused, setPaused] = useState(false);
+  const [view, setView] = useState('front');
+  const [selectedBay, setSelectedBay] = useState(0);
   const [, setVersion] = useState(0);
   const simRef = useRef(freshSim());
   const settingsRef = useRef({ load, readMix, cacheEnabled });
@@ -196,7 +198,7 @@ export default function NasSimulator() {
 
   const metric = (label, value) => (
     <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
       <p className="mt-0.5 text-base font-bold tabular-nums text-ink-1">{value}</p>
     </div>
   );
@@ -207,18 +209,196 @@ export default function NasSimulator() {
       ? 'bg-red-500/10 text-red-700'
       : 'bg-amber-500/10 text-amber-700';
 
-  // One screen on desktop: RAID controls on the left, counters + data flow
-  // in the middle, the drive bays on the right. The cache hit rate sits
-  // directly under the primary counters. On narrow screens the rails stack
-  // in reading order. Lab brief, exercises and debrief sit below the fold.
+
+  const selectedDisk = nas.disks[selectedBay];
+  const selectedState = !selectedDisk ? 'empty' : selectedDisk.status;
+  const firstFailedBay = nas.disks.findIndex((disk) => disk && disk.status === 'failed');
+
+  // 42U-cabinet workbench benchmark: hero appliance first (stage, left),
+  // inspector task card right (~340px), depth collapsed below. Mobile
+  // stacks object -> mission -> controls, single column, no h-scroll.
   return (
     <div>
-      <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)_272px]">
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
-          {/* Left rail: RAID level + workload controls */}
-          <div className="rounded-xl glass-1 p-3">
-            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("RAID level")}</p>
-            <div className="mt-2 grid grid-cols-2 gap-1.5" role="group" aria-label={tr("RAID level")}>
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div role="region" aria-label={tr('NAS appliance')} className="min-w-0">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Tap a bay to inspect it')}</p>
+            <div className="flex gap-1" role="group" aria-label={tr('Appliance view')}>
+              {['front', 'rear', 'angle'].map((v) => (
+                <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={`min-h-11 rounded-lg px-3 py-2 text-[13px] font-semibold transition ${view === v ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}>
+                  {tr(v === 'front' ? 'Front' : v === 'rear' ? 'Rear' : 'Angle')}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Hero: 8-bay faceplate, CSS-gradient hardware, rack ears */}
+          <div style={{ perspective: '900px' }}>
+            <div
+              className="flex overflow-hidden rounded-xl shadow-lg transition-transform duration-200"
+              style={{
+                background: 'linear-gradient(180deg,#3a4149 0%,#22262c 55%,#171a1f 100%)',
+                transform: view === 'angle' ? 'rotateY(-14deg) rotateX(4deg)' : 'none',
+              }}
+            >
+              <div aria-hidden="true" className="flex w-5 shrink-0 flex-col items-center justify-between bg-black/40 py-2">
+                <span className="h-2 w-2 rounded-full bg-white/30" /><span className="h-2 w-2 rounded-full bg-white/30" />
+              </div>
+              <div className="min-w-0 flex-1 px-3 py-3 sm:px-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="flex items-center gap-1.5 text-base font-bold text-white"><HardDrive size={17} /> {tr('NAS appliance')}</p>
+                  <p className="font-mono text-[11px] text-white/70">{tr('8 hot-swap bays · redundant PSUs · 4× 2.5/10 GbE')}</p>
+                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${statusTone}`}>{tr(status)}</span>
+                </div>
+                {view === 'rear' ? (
+                  <div className="mt-3">
+                    <p className="text-[13px] font-semibold text-white">{tr('Rear panel · power, network and cables')}</p>
+                    <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {['PSU A', 'PSU B', '10 GbE ×2', '2.5 GbE ×2'].map((label) => (
+                        <div key={label} className="rounded-lg border border-white/20 bg-black/40 px-2 py-2 text-center">
+                          <p className="font-mono text-[11px] font-bold text-white">{label}</p>
+                          <p className="mt-0.5 text-[11px] font-semibold text-emerald-300">{tr('Online')}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <div aria-hidden="true" className="mt-3 space-y-1.5">
+                      <div className="h-1.5 w-3/4 rounded-full bg-white/25" />
+                      <div className="h-1.5 w-1/2 rounded-full bg-white/15" />
+                    </div>
+                    <p className="mt-2 text-[12px] leading-snug text-white/75">
+                      <span className="font-semibold text-emerald-300">PSU A ✓</span> · <span className="font-semibold text-emerald-300">PSU B ✓</span>
+                      {' '}· {tr('Redundant power and the network ports live at the rear; every drive bay is on the front.')}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {Array.from({ length: BAY_COUNT }, (_, i) => {
+                      const disk = nas.disks[i];
+                      const isEmpty = !disk;
+                      const state = isEmpty ? 'empty' : disk.status;
+                      const isSelected = i === selectedBay;
+                      return (
+                        <div key={i} className={`rounded-lg border p-2 transition ${isSelected ? 'border-sky-300 bg-white/10 ring-2 ring-sky-300' : state === 'failed' || status === 'LOST' ? 'border-red-400/60 bg-red-500/10' : state === 'rebuilding' ? 'border-amber-400/60 bg-amber-500/10' : 'border-white/20 bg-black/40'}`}>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedBay(i)}
+                            aria-pressed={isSelected}
+                            aria-label={tr('Inspect bay {bay}', { bay: i + 1 })}
+                            className="min-h-11 w-full text-left"
+                          >
+                            <span className="flex items-center justify-between gap-1">
+                              <span className="flex items-center gap-1 text-[13px] font-bold text-white"><HardDrive size={13} /> {tr('Bay {bay}', { bay: i + 1 })}</span>
+                              <span className={`h-2 w-2 shrink-0 rounded-full ${state === 'online' ? 'bg-emerald-400' : state === 'rebuilding' ? 'bg-amber-400' : state === 'failed' ? 'bg-red-400' : 'bg-white/30'}`} aria-hidden="true" />
+                            </span>
+                            <span className={`mt-1 inline-block rounded-full px-1.5 py-0.5 text-[11px] font-semibold ${state === 'online' ? 'bg-emerald-500/20 text-emerald-200' : state === 'rebuilding' ? 'bg-amber-500/20 text-amber-200' : state === 'failed' ? 'bg-red-500/20 text-red-200' : 'bg-white/10 text-white/60'}`}>
+                              {isEmpty ? tr('Empty') : state === 'online' ? tr('Online') : state === 'rebuilding' ? tr('Rebuilding') : tr('Failed')}
+                            </span>
+                            <span className="mt-0.5 block text-[11px] text-white/60">{isEmpty ? tr('not in array') : `${nas.diskSizeTb} TB · ${info.label}`}</span>
+                          </button>
+                          {!isEmpty && (
+                            <div className="mt-1.5">
+                              {disk.status === 'failed' ? (
+                                <button type="button" onClick={() => { setSelectedBay(i); onHotSwap(i); }} disabled={status === 'LOST'} className="glass-btn min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold disabled:opacity-40">{tr('Hot-swap disk')}</button>
+                              ) : (
+                                <button type="button" onClick={() => { setSelectedBay(i); onFailDisk(i); }} disabled={status === 'LOST'} className="min-h-11 w-full rounded-lg border border-red-400/60 px-2 py-2 text-[13px] font-semibold text-red-200 disabled:opacity-40">{tr('Fail disk')}</button>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+                <p className="mt-2.5 text-[12px] leading-snug text-white/75">
+                  {tr('Selected bay {bay} · {state}', { bay: selectedBay + 1, state: selectedState === 'empty' ? tr('Empty') : selectedState === 'online' ? tr('Online') : selectedState === 'rebuilding' ? tr('Rebuilding') : tr('Failed') })}
+                  {' '}· <span className="font-semibold text-emerald-300">PSU A ✓</span> · <span className="font-semibold text-emerald-300">PSU B ✓</span>
+                  {' '}· {failed === 0 ? tr('all bays healthy') : tr(failed === 1 ? '{n} bay failed' : '{n} bays failed', { n: failed })}
+                </p>
+                <p className="mt-1 text-[11px] leading-snug text-white/55">{tr('Each row is one mirror pair — RAID 10 survives one failure per pair, but loses the array if both disks of a pair fail.')}</p>
+              </div>
+              <div aria-hidden="true" className="flex w-5 shrink-0 flex-col items-center justify-between bg-black/40 py-2">
+                <span className="h-2 w-2 rounded-full bg-white/30" /><span className="h-2 w-2 rounded-full bg-white/30" />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {metric('usable capacity', `${capacity} TB`)}
+            {metric('fault tolerance', tr(tolerance === 1 ? '{n} disk' : '{n} disks', { n: tolerance }))}
+            <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('Array status')}</p>
+              <p className={`mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-base font-bold ${statusTone}`}>
+                {status === 'OPTIMAL' ? <CheckCircle2 size={14} /> : <AlertTriangle size={14} />} {tr(status)}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-2 rounded-xl border border-black/10 glass-1 p-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('NVMe cache hit rate')}</p>
+              <p className="text-base font-bold tabular-nums text-ink-1">{hitRate}% <span className="text-xs font-normal text-ink-3">{tr('· {throughput} MB/s serving', { throughput })}</span></p>
+            </div>
+            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
+              <div className="h-full rounded-full bg-emerald-600 transition-[width] duration-200" style={{ width: `${hitRate}%` }} />
+            </div>
+            {status === 'REBUILDING' && (
+              <div className="mt-2">
+                <div className="flex items-baseline justify-between">
+                  <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Rebuild progress')}</p>
+                  <p className="text-sm font-bold tabular-nums text-ink-1">{nas.rebuildProgress}%</p>
+                </div>
+                <div className="mt-1 h-2 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
+                  <div className="h-full rounded-full bg-amber-500 transition-[width] duration-200" style={{ width: `${nas.rebuildProgress}%` }} />
+                </div>
+              </div>
+            )}
+            <p className="mt-2 flex items-center gap-1.5 text-[13px] text-ink-2" role="status" aria-live="polite">
+              <Activity size={14} />
+              {status === 'LOST'
+                ? tr('Array lost — nothing is being served. Reset to start over.')
+                : tr('Serving {throughput} MB/s at {load}% load{note}.', { throughput, load, note: status === 'REBUILDING' ? tr(' — slower while the rebuild runs') : status === 'DEGRADED' ? tr(' — slower with a disk down') : '' })}
+            </p>
+          </div>
+        </div>
+
+        {/* Inspector: mission, live readout, one contextual action, controls */}
+        <aside aria-label={tr('NAS mission')} className="min-w-0 rounded-xl border border-black/10 glass-1 p-3">
+          <p className="text-caption font-semibold uppercase tracking-wider text-ink-3">{tr('NAS mission')} · {tr('NAS appliance')}</p>
+          <h3 className="mt-1 text-lg font-bold leading-snug text-ink-1">{tr('Lose a disk, keep serving')}</h3>
+          <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr('Pick a RAID level, fail a disk, then hot-swap it and watch the rebuild finish without downtime.')}</p>
+          <p className="mt-2 rounded-lg border-l-4 border-amber-500 bg-amber-500/5 px-2.5 py-2 text-[13px] font-semibold leading-snug text-ink-1" role="status" aria-live="polite">
+            {status === 'LOST'
+              ? tr('Array lost — reset it and choose a RAID level that survives this failure.')
+              : status === 'REBUILDING'
+                ? tr('Rebuilding at {n}% — the NAS keeps serving, slower.', { n: nas.rebuildProgress })
+                : firstFailedBay >= 0
+                  ? tr('Bay {bay} failed — hot-swap it to start the rebuild.', { bay: firstFailedBay + 1 })
+                  : tr('{raid} · {capacity} TB usable · survives {n} disk failure(s).', { raid: info.label, capacity, n: tolerance })}
+          </p>
+          <div className="sticky bottom-3 z-10 mt-2 lg:static">
+            {status === 'LOST' ? (
+              <button type="button" onClick={reset} className="glass-btn min-h-11 w-full rounded-lg px-3 py-2 text-[13px] font-semibold shadow">{tr('Reset the array')}</button>
+            ) : firstFailedBay >= 0 ? (
+              <button type="button" onClick={() => { setSelectedBay(firstFailedBay); onHotSwap(firstFailedBay); }} className="glass-btn min-h-11 w-full rounded-lg px-3 py-2 text-[13px] font-semibold shadow">{tr('Hot-swap bay {bay}', { bay: firstFailedBay + 1 })}</button>
+            ) : selectedDisk && selectedDisk.status !== 'failed' ? (
+              <button type="button" onClick={() => onFailDisk(selectedBay)} className="min-h-11 w-full rounded-lg border border-red-500/40 bg-red-500/5 px-3 py-2 text-[13px] font-semibold text-red-700 shadow">{tr('Fail bay {bay} — test the array', { bay: selectedBay + 1 })}</button>
+            ) : (
+              <button type="button" onClick={() => setSelectedBay(0)} className="glass-btn min-h-11 w-full rounded-lg px-3 py-2 text-[13px] font-semibold shadow">{tr('Select bay 1')}</button>
+            )}
+          </div>
+
+          <label className="mt-3 block">
+            <span className="text-[13px] font-semibold text-ink-1">{tr('Selected bay')}</span>
+            <select value={selectedBay} onChange={(e) => setSelectedBay(Number(e.target.value))} aria-label={tr('Selected bay')} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-2 text-[13px] font-semibold text-ink-1">
+              {Array.from({ length: BAY_COUNT }, (_, i) => (
+                <option key={i} value={i}>{tr('Bay {bay}', { bay: i + 1 })}{nas.disks[i] ? ` · ${nas.diskSizeTb} TB` : ` · ${tr('Empty')}`}</option>
+              ))}
+            </select>
+          </label>
+
+          <div className="mt-3 border-t border-black/10 pt-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('RAID level')}</p>
+            <div className="mt-2 grid grid-cols-2 gap-1.5" role="group" aria-label={tr('RAID level')}>
               {RAID_LEVELS.map((level) => (
                 <button
                   key={level.id}
@@ -226,185 +406,86 @@ export default function NasSimulator() {
                   onClick={() => changeRaid(level.id)}
                   aria-pressed={nas.raid === level.id}
                   title={tr(level.blurb)}
-                  className={`rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight transition ${
-                    nas.raid === level.id ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'
-                  }`}
+                  className={`min-h-11 rounded-lg px-2 py-2 text-[13px] font-semibold leading-tight transition ${nas.raid === level.id ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}
                 >
                   {level.label}
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-xs leading-snug text-ink-2">{tr("{blurb} Switching RAID re-initialises the array.", { blurb: tr(info.blurb) })}</p>
+            <p className="mt-2 text-xs leading-snug text-ink-2">{tr('{blurb} Switching RAID re-initialises the array.', { blurb: tr(info.blurb) })}</p>
 
             <div className="mt-3 space-y-2.5">
-              <div className="flex items-center gap-1 text-[13px] font-semibold text-ink-1">{tr("Disks in array")}<button type="button" onClick={() => changeDiskCount(nas.diskCount - 1)} disabled={nas.diskCount <= info.minDisks} aria-label={tr("Fewer disks")} className="rounded border border-black/10 px-1.5 py-0.5 disabled:opacity-40">−</button>
-                <span className="w-4 text-center tabular-nums">{nas.diskCount}</span>
-                <button type="button" onClick={() => changeDiskCount(nas.diskCount + 1)} disabled={nas.diskCount >= BAY_COUNT} aria-label={tr("More disks")} className="rounded border border-black/10 px-1.5 py-0.5 disabled:opacity-40">+</button>
-                <span className="text-[11px] font-normal text-ink-3">{tr("min {n}", { n: info.minDisks })}</span>
+              <div className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-ink-1">
+                {tr('Disks in array')}
+                <button type="button" onClick={() => changeDiskCount(nas.diskCount - 1)} disabled={nas.diskCount <= info.minDisks} aria-label={tr('Fewer disks')} className="min-h-11 min-w-11 rounded-lg border border-black/10 px-2 py-2 disabled:opacity-40">−</button>
+                <span className="w-5 text-center tabular-nums">{nas.diskCount}</span>
+                <button type="button" onClick={() => changeDiskCount(nas.diskCount + 1)} disabled={nas.diskCount >= BAY_COUNT} aria-label={tr('More disks')} className="min-h-11 min-w-11 rounded-lg border border-black/10 px-2 py-2 disabled:opacity-40">+</button>
+                <span className="text-[12px] font-normal text-ink-3">{tr('min {n}', { n: info.minDisks })}</span>
               </div>
               <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">{tr("Client load — {load}%", { load })}</span>
-                <input type="range" min="0" max="100" step="5" value={load} onChange={(e) => setLoad(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label={tr("Client load")} />
+                <span className="text-[13px] font-semibold text-ink-1">{tr('Client load — {load}%', { load })}</span>
+                <input type="range" min="0" max="100" step="5" value={load} onChange={(e) => setLoad(Number(e.target.value))} className="mt-0.5 min-h-11 w-full accent-[#374151]" aria-label={tr('Client load')} />
               </label>
               <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">{tr("Reads — {readMix}% of requests", { readMix })}</span>
-                <input type="range" min="0" max="100" step="5" value={readMix} onChange={(e) => setReadMix(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label={tr("Read share of requests")} />
-                <span className="text-[11px] leading-snug text-ink-3">{tr("Repeated reads hit the NVMe cache; writes and cold reads go to disk.")}</span>
+                <span className="text-[13px] font-semibold text-ink-1">{tr('Reads — {readMix}% of requests', { readMix })}</span>
+                <input type="range" min="0" max="100" step="5" value={readMix} onChange={(e) => setReadMix(Number(e.target.value))} className="mt-0.5 min-h-11 w-full accent-[#374151]" aria-label={tr('Read share of requests')} />
+                <span className="text-[12px] leading-snug text-ink-3">{tr('Repeated reads hit the NVMe cache; writes and cold reads go to disk.')}</span>
               </label>
               <button
                 type="button"
                 onClick={() => setCacheEnabled((c) => !c)}
                 aria-pressed={cacheEnabled}
-                className={`w-full rounded-lg px-2 py-1.5 text-[13px] font-semibold ${cacheEnabled ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}
+                className={`min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold ${cacheEnabled ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}
               >
                 {tr('M.2 NVMe cache: {state}', { state: tr(cacheEnabled ? 'on' : 'off') })}
               </button>
             </div>
 
             <div className="mt-2.5 grid grid-cols-2 gap-1.5">
-              <button type="button" onClick={() => setPaused((p) => !p)} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                {paused ? tr("Resume") : tr("Pause")}
-              </button>
-              <button type="button" onClick={reset} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">{tr("Reset")}</button>
+              <button type="button" onClick={() => setPaused((p) => !p)} className="min-h-11 whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-2 text-[13px] font-semibold text-ink-1">{paused ? tr('Resume') : tr('Pause')}</button>
+              <button type="button" onClick={reset} className="min-h-11 whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-2 text-[13px] font-semibold text-ink-1">{tr('Reset')}</button>
             </div>
           </div>
-
-          {/* Array event log */}
-          <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Array event log")}</p>
-            <div className="rounded-xl border border-black/10 glass-1 p-3 lg:flex-1">
-              {sim.events.length === 0 ? (
-                <p className="text-[13px] text-ink-3">{tr("No array events yet. Fail a disk, or switch RAID levels and watch the capacity move.")}</p>
-              ) : (
-                <ul className="space-y-1.5">
-                  {sim.events.map((event) => (
-                    <li key={event.id} className="text-[13px] text-ink-2">
-                      <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {translateEvent(tr, event.text)}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
-
-          {/* Middle: counters, cache hit rate, data flow, throughput chart */}
-          <div className="min-w-0">
-            <div className="grid grid-cols-3 gap-2">
-              {metric('usable capacity', `${capacity} TB`)}
-              {metric('fault tolerance', tr(tolerance === 1 ? '{n} disk' : '{n} disks', { n: tolerance }))}
-              <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{tr("Array status")}</p>
-                <p className={`mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-base font-bold ${statusTone}`}>
-                  {status === 'OPTIMAL' ? <CheckCircle2 size={14} /> : <AlertTriangle size={14} />} {tr(status)}
-                </p>
-              </div>
-            </div>
-
-            {/* Derived metric, directly */}
-            <div className="mt-2 rounded-xl border border-black/10 glass-1 p-3">
-              <div className="flex items-baseline justify-between">
-                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("NVMe cache hit rate")}</p>
-                <p className="text-base font-bold tabular-nums text-ink-1">{hitRate}% <span className="text-xs font-normal text-ink-3">{tr("· {throughput} MB/s serving", { throughput })}</span></p>
-              </div>
-              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
-                <div className="h-full rounded-full bg-[#7C3AED]" style={{ width: `${hitRate}%` }} />
-              </div>
-              {status === 'REBUILDING' && (
-                <div className="mt-2">
-                  <div className="flex items-baseline justify-between">
-                    <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Rebuild progress")}</p>
-                    <p className="text-sm font-bold tabular-nums text-ink-1">{nas.rebuildProgress}%</p>
-                  </div>
-                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
-                    <div className="h-full rounded-full bg-amber-500" style={{ width: `${nas.rebuildProgress}%` }} />
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Data flow: clients → network → cache → RAID array. */}
-            <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("How a request flows")}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-center text-[12px] font-semibold text-ink-1">
-                <span className="rounded-lg border border-black/10 px-2 py-1.5">{tr("Clients")}<br /><span className="font-normal text-ink-3">SMB / NFS · iSCSI</span></span>
-                <span aria-hidden="true">→</span>
-                <span className="rounded-lg border border-black/10 px-2 py-1.5">4× 2.5/10 GbE<br /><span className="font-normal text-ink-3">{tr("file + VM storage")}</span></span>
-                <span aria-hidden="true">→</span>
-                <span className="rounded-lg border border-black/10 px-2 py-1.5">{tr("M.2 NVMe cache")}<br /><span className="font-normal text-ink-3">{tr(cacheEnabled ? 'on' : 'off')}</span></span>
-                <span aria-hidden="true">→</span>
-                <span className="rounded-lg border border-black/10 px-2 py-1.5">{tr("{raid} array", { raid: info.label })}<br /><span className="font-normal text-ink-3">{nas.diskCount} × {nas.diskSizeTb} TB</span></span>
-              </div>
-              <p className="mt-2 flex items-center gap-1.5 text-[13px] text-ink-2">
-                <Activity size={14} />
-                {status === 'LOST'
-                  ? tr('Array lost — nothing is being served. Reset to start over.')
-                  : tr('Serving {throughput} MB/s at {load}% load{note}.', { throughput, load, note: status === 'REBUILDING' ? tr(' — slower while the rebuild runs') : status === 'DEGRADED' ? tr(' — slower with a disk down') : '' })}
-              </p>
-            </div>
-
-            <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
-              <ThroughputChart history={sim.throughputHistory} />
-            </div>
-          </div>
-
-          {/* Storage config */}
-          <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Storage config — updates live")}</p>
-            <pre className="whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900] lg:flex-1">{nasConf(nas, cacheEnabled)}</pre>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-3">
-
-          {/* Right rail: the appliance — 8 hot-swap bays */}
-          <div className="flex flex-col gap-2.5 lg:flex-1">
-            <div className="rounded-xl border border-black/10 glass-1 p-2.5">
-              <p className="font-bold text-ink-1">{tr("NAS appliance")}</p>
-              <p className="text-[11px] text-ink-3">{tr("8 hot-swap bays · redundant PSUs · 4× 2.5/10 GbE")}</p>
-              <p className="mt-1 text-[11px] text-ink-2">
-                <span className="font-semibold text-emerald-700">PSU A ✓</span> · <span className="font-semibold text-emerald-700">PSU B ✓</span>
-                {' '}· {failed === 0 ? tr('all bays healthy') : tr(failed === 1 ? '{n} bay failed' : '{n} bays failed', { n: failed })}
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {Array.from({ length: BAY_COUNT }, (_, i) => {
-                const disk = nas.disks[i];
-                const isEmpty = !disk;
-                const state = isEmpty ? 'empty' : disk.status;
-                return (
-                  <div key={i} className={`rounded-xl border p-2 ${state === 'failed' || status === 'LOST' ? 'border-red-500/40 bg-red-500/5' : state === 'rebuilding' ? 'border-amber-500/40 bg-amber-500/5' : 'border-black/10 glass-1'}`}>
-                    <div className="flex items-center justify-between gap-1">
-                      <p className="flex items-center gap-1 text-[13px] font-bold text-ink-1">
-                        <HardDrive size={13} /> {tr('Bay {bay}', { bay: i + 1 })}
-                      </p>
-                      <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${state === 'online' ? 'bg-emerald-500/10 text-emerald-700' : state === 'rebuilding' ? 'bg-amber-500/10 text-amber-700' : state === 'failed' ? 'bg-red-500/10 text-red-700' : 'bg-black/5 text-ink-3'}`}>
-                        {isEmpty ? tr('Empty') : state === 'online' ? tr('Online') : state === 'rebuilding' ? tr('Rebuilding') : tr('Failed')}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-[11px] text-ink-3">{isEmpty ? tr('not in array') : `${nas.diskSizeTb} TB · ${info.label}`}</p>
-                    {!isEmpty && (
-                      <div className="mt-1.5">
-                        {disk.status === 'failed' ? (
-                          <button type="button" onClick={() => onHotSwap(i)} disabled={status === 'LOST'} className="w-full rounded-lg glass-btn px-2 py-1 text-xs font-semibold disabled:opacity-40">{tr("Hot-swap disk")}</button>
-                        ) : (
-                          <button type="button" onClick={() => onFailDisk(i)} disabled={status === 'LOST'} className="w-full rounded-lg border border-red-500/40 px-2 py-1 text-xs font-semibold text-red-700 disabled:opacity-40">{tr("Fail disk")}</button>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-            <p className="text-[11px] leading-snug text-ink-3">{tr("Each row is one mirror pair — RAID 10 survives one failure per pair, but loses the array if both disks of a pair fail.")}</p>
-          </div>
-        </div>
+        </aside>
       </div>
 
-      {/* Below the fold: lab brief, exercises, debrief */}
-      <div className="mt-6 space-y-4">
+      {/* Depth, collapsed: data flow, throughput, config, log, brief... */}
+      <div className="mt-4 space-y-3">
         <details className="rounded-xl glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Lab brief — NAS storage")}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('How a request flows')}</summary>
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-center text-[12px] font-semibold text-ink-1">
+            <span className="rounded-lg border border-black/10 px-2 py-1.5">{tr('Clients')}<br /><span className="font-normal text-ink-3">SMB / NFS · iSCSI</span></span>
+            <span aria-hidden="true">→</span>
+            <span className="rounded-lg border border-black/10 px-2 py-1.5">4× 2.5/10 GbE<br /><span className="font-normal text-ink-3">{tr('file + VM storage')}</span></span>
+            <span aria-hidden="true">→</span>
+            <span className="rounded-lg border border-black/10 px-2 py-1.5">{tr('M.2 NVMe cache')}<br /><span className="font-normal text-ink-3">{tr(cacheEnabled ? 'on' : 'off')}</span></span>
+            <span aria-hidden="true">→</span>
+            <span className="rounded-lg border border-black/10 px-2 py-1.5">{tr('{raid} array', { raid: info.label })}<br /><span className="font-normal text-ink-3">{nas.diskCount} × {nas.diskSizeTb} TB</span></span>
+          </div>
+          <div className="mt-3">
+            <ThroughputChart history={sim.throughputHistory} />
+          </div>
+        </details>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('Storage config — updates live')}</summary>
+          <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900]">{nasConf(nas, cacheEnabled)}</pre>
+        </details>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('Array event log')}</summary>
+          {sim.events.length === 0 ? (
+            <p className="mt-1.5 text-[13px] text-ink-3">{tr('No array events yet. Fail a disk, or switch RAID levels and watch the capacity move.')}</p>
+          ) : (
+            <ul className="mt-1.5 space-y-1.5">
+              {sim.events.map((event) => (
+                <li key={event.id} className="text-[13px] text-ink-2">
+                  <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {translateEvent(tr, event.text)}
+                </li>
+              ))}
+            </ul>
+          )}
+        </details>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr("Lab brief — NAS storage")}</summary>
           <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr("A NAS is shared storage on the network: one appliance with hot-swap bays, redundant power and fast network ports, serving files over SMB/NFS and block storage over iSCSI to VMs. The RAID level decides what a disk failure costs you — and whether the array survives the rebuild.")}</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div>
@@ -427,7 +508,7 @@ export default function NasSimulator() {
         </details>
 
         <details className="rounded-xl glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Exercises")}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr("Exercises")}</summary>
           <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[13px] leading-snug text-ink-2">
             <li>{tr("Switch through all five RAID levels. Note the usable capacity and fault tolerance of each on 8 × 4 TB disks.")}</li>
             <li>{tr("On RAID 5, fail one disk. The array goes DEGRADED but keeps serving. Hot-swap it and watch the rebuild return it to OPTIMAL.")}</li>
@@ -438,7 +519,7 @@ export default function NasSimulator() {
         </details>
 
         <details className="rounded-xl glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-snug text-ink-2">
             <li>{tr("RAID 0 is the fastest and the most fragile: one disk loss loses everything.")}</li>
             <li>{tr("RAID 5 pays one disk for parity and survives one failure — but a second failure during the rebuild loses the array.")}</li>

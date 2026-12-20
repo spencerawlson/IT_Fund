@@ -52,7 +52,7 @@ function CheckYourself({ question, answer }) {
   const tr = useVizT();
   return (
     <details className="rounded-xl border border-black/10 glass-1 px-3 py-2">
-      <summary className="cursor-pointer text-[13px] font-semibold text-ink-1">{tr(question)}</summary>
+      <summary className="cursor-pointer flex min-h-11 items-center text-[13px] font-semibold text-ink-1">{tr(question)}</summary>
       <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">{tr(answer)}</p>
     </details>
   );
@@ -71,6 +71,8 @@ export default function RouterSimulator() {
   const [destPort, setDestPort] = useState(443);
   const [traffic, setTraffic] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [view, setView] = useState('front');
+  const [selectedIface, setSelectedIface] = useState(INTERFACES[0].id);
   const [routeForm, setRouteForm] = useState({ destination: '', nextHop: '', ad: 1 });
   const [formError, setFormError] = useState('');
   const [lastWalk, setLastWalk] = useState(null);
@@ -288,7 +290,7 @@ export default function RouterSimulator() {
 
   const metric = (label, value) => (
     <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{label}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{label}</p>
       <p className="mt-0.5 text-base font-bold tabular-nums text-ink-1">{value}</p>
     </div>
   );
@@ -298,23 +300,225 @@ export default function RouterSimulator() {
     return (
       <span
         key={dot.id}
-        className={`absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${dot.type === 'ok' ? 'bg-[#7C3AED]' : 'bg-red-500'}`}
+        className={`absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${dot.type === 'ok' ? 'bg-emerald-600' : 'bg-red-500'}`}
         style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
       />
     );
   });
 
-  // One screen on desktop: packet + route controls on the left, the topology,
-  // counters and live routing table in the middle, the router box on the right.
-  // The derived metric (routes in the RIB, NAT translations, active default)
-  // sits directly under the primary counters. Below the fold: the lab brief,
-  // ordered exercises, debrief and check-yourself questions.
+
+  const selected = INTERFACES.find((iface) => iface.id === selectedIface) || INTERFACES[0];
+  const selectedDown = Boolean(selected.linkId && linksUp[selected.linkId] === false);
+  const anyLinkDown = !linksUp['wan-primary'] || !linksUp['wan-backup'] || !linksUp['r1-r2'];
+
+  // 42U-cabinet workbench benchmark: hero router first (stage, left),
+  // inspector task card right (~340px), depth collapsed below. Mobile
+  // stacks object -> mission -> controls, single column, no h-scroll.
   return (
     <div>
-      <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)_272px]">
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
-          {/* Left rail: send a packet, links, static routes, ACL */}
-          <div className="rounded-xl glass-1 p-3 lg:flex-1">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div role="region" aria-label={tr('R1 — 1U edge router')} className="min-w-0">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Tap an interface to inspect it')}</p>
+            <div className="flex gap-1" role="group" aria-label={tr('Appliance view')}>
+              {['front', 'rear', 'angle'].map((v) => (
+                <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={`min-h-11 rounded-lg px-3 py-2 text-[13px] font-semibold transition ${view === v ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}>
+                  {tr(v === 'front' ? 'Front' : v === 'rear' ? 'Rear' : 'Angle')}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Hero: 1U faceplate, CSS-gradient hardware, rack ears */}
+          <div style={{ perspective: '900px' }}>
+            <div
+              className="flex overflow-hidden rounded-xl shadow-lg transition-transform duration-200"
+              style={{
+                background: 'linear-gradient(180deg,#3a4149 0%,#22262c 55%,#171a1f 100%)',
+                transform: view === 'angle' ? 'rotateY(-14deg) rotateX(4deg)' : 'none',
+              }}
+            >
+              <div aria-hidden="true" className="flex w-5 shrink-0 flex-col items-center justify-between bg-black/40 py-2">
+                <span className="h-2 w-2 rounded-full bg-white/30" /><span className="h-2 w-2 rounded-full bg-white/30" />
+              </div>
+              <div className="min-w-0 flex-1 px-3 py-3 sm:px-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="flex items-center gap-1.5 text-base font-bold text-white"><Router size={17} /> R1</p>
+                  <p className="font-mono text-[11px] text-white/70">{tr('edge router · 1U')}</p>
+                  <span className="text-[11px] font-bold text-white/80">PWR <span className="text-emerald-300">●</span> SYS <span className={anyLinkDown ? 'text-red-300' : 'text-emerald-300'}>●</span></span>
+                </div>
+                {view === 'rear' ? (
+                  <div className="mt-3">
+                    <p className="text-[13px] font-semibold text-white">{tr('Rear panel · power, console and cables')}</p>
+                    <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {['PSU A', 'PSU B', 'CONSOLE', 'MGMT'].map((label) => (
+                        <div key={label} className="rounded-lg border border-white/20 bg-black/40 px-2 py-2 text-center">
+                          <p className="font-mono text-[11px] font-bold text-white">{label}</p>
+                          <p className="mt-0.5 text-[11px] font-semibold text-emerald-300">{tr('Online')}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <div aria-hidden="true" className="mt-3 space-y-1.5">
+                      <div className="h-1.5 w-3/4 rounded-full bg-white/25" />
+                      <div className="h-1.5 w-1/2 rounded-full bg-white/15" />
+                    </div>
+                    <p className="mt-2 text-[12px] leading-snug text-white/75">{tr('Power and the console port live at the rear; every routed interface is on the front.')}</p>
+                  </div>
+                ) : (
+                  <div className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                    {INTERFACES.map((iface) => {
+                      const down = iface.linkId && linksUp[iface.linkId] === false;
+                      const isSelected = iface.id === selectedIface;
+                      return (
+                        <button
+                          key={iface.id}
+                          type="button"
+                          onClick={() => setSelectedIface(iface.id)}
+                          aria-pressed={isSelected}
+                          aria-label={tr('Inspect interface {iface}', { iface: iface.id })}
+                          className={`min-h-11 rounded-md border px-1.5 py-2 text-center transition ${isSelected ? 'border-sky-300 bg-white/15 ring-2 ring-sky-300' : down ? 'border-red-400/60 bg-red-500/10' : 'border-white/20 bg-black/40 hover:bg-black/60'}`}
+                        >
+                          <span className={`mx-auto block h-2 w-2 rounded-full ${down ? 'bg-red-400' : 'bg-emerald-400'}`} aria-hidden="true" />
+                          <span className="mt-1 block font-mono text-[12px] font-bold leading-none text-white">{iface.id}</span>
+                          <span className="mt-0.5 block font-mono text-[11px] leading-none text-white/60">{iface.network}</span>
+                          <span className={`mt-0.5 block text-[11px] font-bold leading-none ${down ? 'text-red-300' : 'text-emerald-300'}`}>{down ? tr('DOWN') : tr('UP')}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                <p className="mt-2.5 text-[12px] leading-snug text-white/75">
+                  {tr('Selected interface {iface} · {network} · {state}', { iface: selected.id, network: selected.network, state: selectedDown ? tr('DOWN') : tr('UP') })}
+                  {' · '}{tr('Mgmt · Console')}
+                </p>
+              </div>
+              <div aria-hidden="true" className="flex w-5 shrink-0 flex-col items-center justify-between bg-black/40 py-2">
+                <span className="h-2 w-2 rounded-full bg-white/30" /><span className="h-2 w-2 rounded-full bg-white/30" />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {metric(tr('packets sent'), sim.sent)}
+            {metric(tr('forwarded'), sim.forwarded)}
+            {metric(tr('dropped'), sim.dropped)}
+          </div>
+          <p className="mt-2 rounded-xl border border-black/10 glass-1 px-3 py-2 text-center text-[13px] text-ink-2">
+            {tr('Routes in RIB:')} <strong className="text-ink-1">{activeRoutes.length}</strong> {tr('of {n}', { n: routes.length })}
+            {' · '}{tr('NAT translations:')} <strong className="text-ink-1">{nat.entries.length}</strong>
+            {' · '}{tr('Active default:')} <strong className="text-ink-1">{defaultRoute ? tr('via {nextHop} (AD {ad})', { nextHop: defaultRoute.nextHop, ad: defaultRoute.ad }) : tr('none — no WAN link up')}</strong>
+          </p>
+
+          {/* Topology under the hero, packet dots in flight */}
+          <div className="relative mt-3 overflow-hidden rounded-xl border border-black/10 glass-1 p-3">
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('LAN · VLAN 10 / 20')}</p>
+                <p className="mt-1 font-mono text-[12px] font-bold text-ink-1">10.0.0.5</p>
+                <p className="font-mono text-[12px] font-bold text-ink-1">10.0.1.5</p>
+                <p className="mt-1 text-[11px] text-ink-3">{tr('default gateway 10.0.0.1 / 10.0.1.1')}</p>
+              </div>
+              <div className="flex flex-col items-center rounded-xl border border-black/10 bg-white px-3 py-2">
+                <Router size={26} className="text-ink-1" />
+                <p className="mt-0.5 text-[13px] font-bold text-ink-1">R1</p>
+                <p className="text-[11px] text-ink-3">{tr('edge router · 1U')}</p>
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('WAN · Internet')}</p>
+                <p className="mt-1 flex items-center justify-center gap-1 font-mono text-[12px] font-bold text-ink-1"><Globe size={13} /> 8.8.8.8</p>
+                <p className="text-[11px] text-ink-3">ISP 1 · 203.0.113.1</p>
+                <p className="text-[11px] text-ink-3">ISP 2 · 198.51.100.1</p>
+              </div>
+            </div>
+            <div className="pointer-events-none absolute inset-0">{dots}</div>
+            <p className="mt-2 text-center text-[11px] text-ink-3">
+              {tr('OSPF: R1–R2 100 Mbps (cost 10) · R1–R3 10 Mbps (cost 100) — 172.16.1.0/24 and 172.16.2.0/24 via R2, metric 20 / 30.')}
+            </p>
+          </div>
+
+          {lastWalk && (
+            <div className={`mt-3 rounded-xl border p-3 ${lastWalk.verdict === 'forwarded' ? 'border-black/10 glass-1' : 'border-red-500/40 bg-red-500/5'}`} role="status" aria-live="polite">
+              <p className="flex items-start gap-1.5 text-[13px] font-semibold text-ink-1">
+                {lastWalk.verdict === 'forwarded' ? <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-700" /> : <AlertTriangle size={15} className="mt-0.5 shrink-0 text-red-700" />}
+                {lastWalk.srcIp} → {lastWalk.destIp}:{lastWalk.destPort} — {lastWalk.headline}
+              </p>
+              <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{lastWalk.detail}</p>
+            </div>
+          )}
+
+          <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Routing table — live')}</p>
+            <div className="mt-2 max-h-56 overflow-auto">
+              <table className="w-full min-w-[520px] text-left font-mono text-[11px] leading-relaxed text-ink-1">
+                <thead>
+                  <tr className="text-ink-3">
+                    <th className="pr-2 font-semibold">{tr('Destination')}</th>
+                    <th className="pr-2 font-semibold">{tr('Next hop')}</th>
+                    <th className="pr-2 font-semibold">{tr('Intf')}</th>
+                    <th className="pr-2 font-semibold">{tr('Source')}</th>
+                    <th className="pr-2 font-semibold">AD</th>
+                    <th className="pr-2 font-semibold">{tr('Metric')}</th>
+                    <th className="font-semibold">{tr('Status')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {routes.map((route, i) => {
+                    const up = !(route.linkId && linksUp[route.linkId] === false);
+                    const removable = route.source === 'static' && route.destination !== '0.0.0.0/0';
+                    return (
+                      <tr key={`${route.destination}-${route.nextHop}-${i}`} className={up ? '' : 'text-ink-3 line-through'}>
+                        <td className="pr-2">{route.destination}{route.floating ? ' *' : ''}</td>
+                        <td className="pr-2">{tr(route.nextHop)}</td>
+                        <td className="pr-2">{route.interface}</td>
+                        <td className="pr-2">{tr(route.source)}</td>
+                        <td className="pr-2">{route.ad}</td>
+                        <td className="pr-2">{route.metric}</td>
+                        <td>
+                          {up ? tr('Active') : tr('Inactive')}
+                          {removable && (
+                            <button type="button" onClick={() => removeRoute(route.destination)} aria-label={tr('Remove route {dest}', { dest: route.destination })} className="ml-2 min-h-11 rounded border border-black/10 px-2 py-1 text-[11px] font-semibold text-red-700 no-underline">
+                              {tr('Remove')}
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-1.5 text-[11px] text-ink-3">{tr('* floating static — AD 200, inactive while the primary default route is up. Longest prefix wins, then lowest AD, then lowest metric.')}</p>
+          </div>
+        </div>
+
+        {/* Inspector: mission, live readout, one contextual action, controls */}
+        <aside aria-label={tr('Router mission')} className="min-w-0 rounded-xl border border-black/10 glass-1 p-3">
+          <p className="text-caption font-semibold uppercase tracking-wider text-ink-3">{tr('Router mission')} · {tr('R1 — 1U edge router')}</p>
+          <h3 className="mt-1 text-lg font-bold leading-snug text-ink-1">{tr('Fail over without dropping the packet')}</h3>
+          <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr('Send a packet out the default route, kill the primary WAN, and watch the floating static take over.')}</p>
+          <p className="mt-2 rounded-lg border-l-4 border-amber-500 bg-amber-500/5 px-2.5 py-2 text-[13px] font-semibold leading-snug text-ink-1" role="status" aria-live="polite">
+            {!linksUp['wan-primary']
+              ? tr('Primary WAN is down — the AD-200 floating static is the active default.')
+              : !linksUp['r1-r2']
+                ? tr('OSPF link R1–R2 is down — remote networks reconverged via R3.')
+                : tr('Active default {route} · {n} route(s) in the RIB.', { route: defaultRoute ? tr('via {nextHop} (AD {ad})', { nextHop: defaultRoute.nextHop, ad: defaultRoute.ad }) : tr('none — no WAN link up'), n: activeRoutes.length })}
+          </p>
+          <div className="sticky bottom-3 z-10 mt-2 lg:static">
+            {!linksUp['wan-primary'] ? (
+              <button type="button" onClick={() => toggleWanLink('wan-primary', 'Primary WAN Gi0/1')} className="glass-btn min-h-11 w-full rounded-lg px-3 py-2 text-[13px] font-semibold shadow">{tr('Restore the primary WAN')}</button>
+            ) : (
+              <button type="button" onClick={() => toggleWanLink('wan-primary', 'Primary WAN Gi0/1')} className="min-h-11 w-full rounded-lg border border-red-500/40 bg-red-500/5 px-3 py-2 text-[13px] font-semibold text-red-700 shadow">{tr('Kill the primary WAN — fail over')}</button>
+            )}
+          </div>
+
+          <label className="mt-3 block">
+            <span className="text-[13px] font-semibold text-ink-1">{tr('Selected interface')}</span>
+            <select value={selectedIface} onChange={(e) => setSelectedIface(e.target.value)} aria-label={tr('Selected interface')} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-2 text-[13px] font-semibold text-ink-1">
+              {INTERFACES.map((iface) => <option key={iface.id} value={iface.id}>{iface.id} · {iface.network}</option>)}
+            </select>
+          </label>
+
+          <div className="mt-3 border-t border-black/10 pt-3">
             <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Send a packet')}</p>
             <div className="mt-2 grid grid-cols-2 gap-1.5" role="group" aria-label={tr('Source host')}>
               {HOSTS.map((host) => (
@@ -323,305 +527,126 @@ export default function RouterSimulator() {
                   type="button"
                   onClick={() => setSrcHost(host.ip)}
                   aria-pressed={srcHost === host.ip}
-                  className={`rounded-lg px-2 py-1.5 font-mono text-[11px] font-semibold leading-tight transition ${
-                    srcHost === host.ip ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'
-                  }`}
+                  className={`min-h-11 rounded-lg px-2 py-2 font-mono text-[12px] font-semibold leading-tight transition ${srcHost === host.ip ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}
                 >
                   {host.ip}
                 </button>
               ))}
             </div>
-            <p className="mt-1 text-[11px] text-ink-3">{tr(HOSTS.find((h) => h.ip === srcHost)?.label || '')}</p>
-            <div className="mt-2 grid grid-cols-[minmax(0,1fr)_72px] gap-2">
+            <p className="mt-1 text-[12px] text-ink-3">{tr(HOSTS.find((h) => h.ip === srcHost)?.label || '')}</p>
+            <div className="mt-2 grid grid-cols-[minmax(0,1fr)_84px] gap-2">
               <label className="block">
                 <span className="text-[13px] font-semibold text-ink-1">{tr('Destination IP')}</span>
-                <input
-                  type="text"
-                  value={destIp}
-                  onChange={(e) => setDestIp(e.target.value)}
-                  aria-label={tr('Destination IP')}
-                  className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1 font-mono text-[13px] text-ink-1"
-                />
+                <input type="text" value={destIp} onChange={(e) => setDestIp(e.target.value)} aria-label={tr('Destination IP')} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-2 font-mono text-[13px] text-ink-1" />
               </label>
               <label className="block">
                 <span className="text-[13px] font-semibold text-ink-1">{tr('Port')}</span>
-                <input
-                  type="number"
-                  min="1"
-                  max="65535"
-                  value={destPort}
-                  onChange={(e) => setDestPort(Number(e.target.value))}
-                  aria-label={tr('Destination port')}
-                  className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1 font-mono text-[13px] text-ink-1"
-                />
+                <input type="number" min="1" max="65535" value={destPort} onChange={(e) => setDestPort(Number(e.target.value))} aria-label={tr('Destination port')} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-2 font-mono text-[13px] text-ink-1" />
               </label>
             </div>
-            <button type="button" onClick={() => sendPacket(srcHost, destIp, destPort)} className="glass-btn mt-2 w-full rounded-lg px-2 py-1.5 text-[13px] font-semibold">
-              {tr('Send packet')}
-            </button>
+            <button type="button" onClick={() => sendPacket(srcHost, destIp, destPort)} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-3 py-2 text-[13px] font-semibold">{tr('Send packet')}</button>
 
             <label className="mt-3 block">
               <span className="text-[13px] font-semibold text-ink-1">{tr('Auto traffic — {n} pkt/s', { n: traffic })}</span>
-              <input type="range" min="0" max="10" value={traffic} onChange={(e) => setTraffic(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label={tr('Auto traffic in packets per second')} />
+              <input type="range" min="0" max="10" value={traffic} onChange={(e) => setTraffic(Number(e.target.value))} className="mt-0.5 min-h-11 w-full accent-[#374151]" aria-label={tr('Auto traffic in packets per second')} />
             </label>
-            <div className="mt-2 grid grid-cols-3 gap-1.5">
-              <button type="button" onClick={() => { for (let i = 0; i < 10; i += 1) sendPacket(srcHost, destIp, destPort); }} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                {tr('Burst ×10')}
-              </button>
-              <button type="button" onClick={() => setPaused((p) => !p)} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                {paused ? tr('Resume') : tr('Pause')}
-              </button>
-              <button type="button" onClick={reset} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                {tr('Reset')}
-              </button>
+            <div className="mt-1 grid grid-cols-3 gap-1.5">
+              <button type="button" onClick={() => { for (let i = 0; i < 10; i += 1) sendPacket(srcHost, destIp, destPort); }} className="min-h-11 whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-2 text-[13px] font-semibold text-ink-1">{tr('Burst ×10')}</button>
+              <button type="button" onClick={() => setPaused((p) => !p)} className="min-h-11 whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-2 text-[13px] font-semibold text-ink-1">{paused ? tr('Resume') : tr('Pause')}</button>
+              <button type="button" onClick={reset} className="min-h-11 whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-2 text-[13px] font-semibold text-ink-1">{tr('Reset')}</button>
             </div>
+          </div>
 
-            <p className="mt-2 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Links — kill to fail over')}</p>
+          <div className="mt-3 border-t border-black/10 pt-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Links — kill to fail over')}</p>
             <div className="mt-1.5 space-y-1.5">
-              <button type="button" onClick={() => toggleWanLink('wan-primary', 'Primary WAN Gi0/1')} className={`w-full rounded-lg px-2 py-1.5 text-left text-[13px] font-semibold ${linksUp['wan-primary'] ? 'border border-black/10 glass-1 text-ink-1' : 'border border-red-500/40 bg-red-500/5 text-red-700'}`}>
+              <button type="button" onClick={() => toggleWanLink('wan-primary', 'Primary WAN Gi0/1')} className={`min-h-11 w-full rounded-lg px-2 py-2 text-left text-[13px] font-semibold ${linksUp['wan-primary'] ? 'border border-black/10 glass-1 text-ink-1' : 'border border-red-500/40 bg-red-500/5 text-red-700'}`}>
                 {linksUp['wan-primary'] ? tr('Kill primary WAN (Gi0/1)') : tr('Revive primary WAN (Gi0/1)')}
               </button>
-              <button type="button" onClick={() => toggleWanLink('wan-backup', 'Backup WAN Gi0/2')} className={`w-full rounded-lg px-2 py-1.5 text-left text-[13px] font-semibold ${linksUp['wan-backup'] ? 'border border-black/10 glass-1 text-ink-1' : 'border border-red-500/40 bg-red-500/5 text-red-700'}`}>
+              <button type="button" onClick={() => toggleWanLink('wan-backup', 'Backup WAN Gi0/2')} className={`min-h-11 w-full rounded-lg px-2 py-2 text-left text-[13px] font-semibold ${linksUp['wan-backup'] ? 'border border-black/10 glass-1 text-ink-1' : 'border border-red-500/40 bg-red-500/5 text-red-700'}`}>
                 {linksUp['wan-backup'] ? tr('Kill backup WAN (Gi0/2)') : tr('Revive backup WAN (Gi0/2)')}
               </button>
-              <button type="button" onClick={() => toggleOspfLink('r1-r2')} className={`w-full rounded-lg px-2 py-1.5 text-left text-[13px] font-semibold ${linksUp['r1-r2'] ? 'border border-black/10 glass-1 text-ink-1' : 'border border-red-500/40 bg-red-500/5 text-red-700'}`}>
+              <button type="button" onClick={() => toggleOspfLink('r1-r2')} className={`min-h-11 w-full rounded-lg px-2 py-2 text-left text-[13px] font-semibold ${linksUp['r1-r2'] ? 'border border-black/10 glass-1 text-ink-1' : 'border border-red-500/40 bg-red-500/5 text-red-700'}`}>
                 {linksUp['r1-r2'] ? tr('Kill OSPF link R1–R2') : tr('Revive OSPF link R1–R2')}
               </button>
             </div>
+            <p className="mt-2 text-[12px] leading-snug text-ink-2">
+              {tr('Router-on-a-stick: one physical trunk (Gi0/0) carries both VLANs as sub-interfaces — Gi0/0.10 for VLAN 10, Gi0/0.20 for VLAN 20 — so the router forwards between VLANs.')}
+            </p>
+            <p className="mt-1.5 text-[12px] leading-snug text-ink-2">
+              {tr('OSPF link R1–R2:')} <strong className="text-ink-1">{linksUp['r1-r2'] ? tr('UP — 172.16.0.0/16 via R2') : tr('DOWN — reconverged via R3')}</strong>
+            </p>
+          </div>
 
-            <p className="mt-2 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Add a static route')}</p>
+          <details className="mt-3 rounded-lg border border-black/10 glass-1 p-2.5">
+            <summary className="cursor-pointer flex min-h-11 items-center text-[13px] font-bold text-ink-1">{tr('Add a static route')}</summary>
             <div className="mt-1.5 space-y-2">
-              <div className="grid grid-cols-[minmax(0,1fr)_56px] gap-2">
+              <div className="grid grid-cols-[minmax(0,1fr)_64px] gap-2">
                 <label className="block">
                   <span className="text-[13px] font-semibold text-ink-1">{tr('Destination')}</span>
-                  <input
-                    type="text"
-                    value={routeForm.destination}
-                    onChange={(e) => setRouteForm({ ...routeForm, destination: e.target.value })}
-                    placeholder="192.0.2.0/24"
-                    aria-label={tr('Static route destination')}
-                    className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1 font-mono text-[13px] text-ink-1"
-                  />
+                  <input type="text" value={routeForm.destination} onChange={(e) => setRouteForm({ ...routeForm, destination: e.target.value })} placeholder="192.0.2.0/24" aria-label={tr('Static route destination')} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-2 font-mono text-[13px] text-ink-1" />
                 </label>
                 <label className="block">
                   <span className="text-[13px] font-semibold text-ink-1">AD</span>
-                  <input
-                    type="number"
-                    min="0"
-                    max="255"
-                    value={routeForm.ad}
-                    onChange={(e) => setRouteForm({ ...routeForm, ad: Number(e.target.value) })}
-                    aria-label={tr('Static route AD')}
-                    className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1 font-mono text-[13px] text-ink-1"
-                  />
+                  <input type="number" min="0" max="255" value={routeForm.ad} onChange={(e) => setRouteForm({ ...routeForm, ad: Number(e.target.value) })} aria-label={tr('Static route AD')} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-2 font-mono text-[13px] text-ink-1" />
                 </label>
               </div>
               <label className="block">
                 <span className="text-[13px] font-semibold text-ink-1">{tr('Next hop')}</span>
-                <input
-                  type="text"
-                  value={routeForm.nextHop}
-                  onChange={(e) => setRouteForm({ ...routeForm, nextHop: e.target.value })}
-                  placeholder="203.0.113.1"
-                  aria-label={tr('Static route next hop')}
-                  className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1 font-mono text-[13px] text-ink-1"
-                />
+                <input type="text" value={routeForm.nextHop} onChange={(e) => setRouteForm({ ...routeForm, nextHop: e.target.value })} placeholder="203.0.113.1" aria-label={tr('Static route next hop')} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-2 font-mono text-[13px] text-ink-1" />
               </label>
-              {formError && <p className="text-[12px] font-semibold text-red-700">{localizeError(formError)}</p>}
-              <button type="button" onClick={addRoute} className="w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1">
-                {tr('Add static route')}
-              </button>
-              <p className="text-[11px] leading-snug text-ink-3">{tr('Tip: AD 200 makes a floating static.')}</p>
+              {formError && <p className="text-[12px] font-semibold text-red-700" role="alert">{localizeError(formError)}</p>}
+              <button type="button" onClick={addRoute} className="min-h-11 w-full rounded-lg border border-black/10 glass-1 px-2 py-2 text-[13px] font-semibold text-ink-1">{tr('Add static route')}</button>
+              <p className="text-[12px] leading-snug text-ink-3">{tr('Tip: AD 200 makes a floating static.')}</p>
             </div>
+          </details>
 
-            <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-black/10 glass-1 px-2 py-1.5">
-              <span className="flex items-center gap-1.5 text-[13px] font-semibold text-ink-1"><Shield size={14} /> {tr('Guest ACL')}</span>
-              <button
-                type="button"
-                onClick={() => setAclOn((v) => !v)}
-                aria-pressed={aclOn}
-                className={`rounded-lg px-2 py-1 text-xs font-semibold ${aclOn ? 'glass-btn' : 'border border-black/10 text-ink-2'}`}
-              >
-                {aclOn ? tr('On — Telnet denied') : tr('Off')}
-              </button>
-            </div>
+          <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-black/10 glass-1 px-2 py-1.5">
+            <span className="flex items-center gap-1.5 text-[13px] font-semibold text-ink-1"><Shield size={14} /> {tr('Guest ACL')}</span>
+            <button type="button" onClick={() => setAclOn((v) => !v)} aria-pressed={aclOn} className={`min-h-11 rounded-lg px-3 py-2 text-[13px] font-semibold ${aclOn ? 'glass-btn' : 'border border-black/10 text-ink-2'}`}>
+              {aclOn ? tr('On — Telnet denied') : tr('Off')}
+            </button>
           </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
-
-          {/* Middle: counters, derived metric, topology, packet walk, routing table */}
-          <div className="min-w-0">
-            <div className="grid grid-cols-3 gap-2">
-              {metric(tr('packets sent'), sim.sent)}
-              {metric(tr('forwarded'), sim.forwarded)}
-              {metric(tr('dropped'), sim.dropped)}
-            </div>
-            <p className="mt-2 rounded-xl border border-black/10 glass-1 px-3 py-1.5 text-center text-[13px] text-ink-2">
-              {tr('Routes in RIB:')} <strong className="text-ink-1">{activeRoutes.length}</strong> {tr('of {n}', { n: routes.length })}
-              {' · '}{tr('NAT translations:')} <strong className="text-ink-1">{nat.entries.length}</strong>
-              {' · '}{tr('Active default:')} <strong className="text-ink-1">{defaultRoute ? tr('via {nextHop} (AD {ad})', { nextHop: defaultRoute.nextHop, ad: defaultRoute.ad }) : tr('none — no WAN link up')}</strong>
-            </p>
-
-            <div className="relative mt-3 overflow-hidden rounded-xl border border-black/10 glass-1 p-3">
-              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('LAN · VLAN 10 / 20')}</p>
-                  <p className="mt-1 font-mono text-[12px] font-bold text-ink-1">10.0.0.5</p>
-                  <p className="font-mono text-[12px] font-bold text-ink-1">10.0.1.5</p>
-                  <p className="mt-1 text-[11px] text-ink-3">{tr('default gateway 10.0.0.1 / 10.0.1.1')}</p>
-                </div>
-                <div className="flex flex-col items-center rounded-xl border border-black/10 bg-white px-3 py-2">
-                  <Router size={26} className="text-[#6D28D9]" />
-                  <p className="mt-0.5 text-[13px] font-bold text-ink-1">R1</p>
-                  <p className="text-[11px] text-ink-3">{tr('edge router · 1U')}</p>
-                </div>
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('WAN · Internet')}</p>
-                  <p className="mt-1 flex items-center justify-center gap-1 font-mono text-[12px] font-bold text-ink-1"><Globe size={13} /> 8.8.8.8</p>
-                  <p className="text-[11px] text-ink-3">ISP 1 · 203.0.113.1</p>
-                  <p className="text-[11px] text-ink-3">ISP 2 · 198.51.100.1</p>
-                </div>
-              </div>
-              <div className="pointer-events-none absolute inset-0">{dots}</div>
-              <p className="mt-2 text-center text-[11px] text-ink-3">
-                {tr('OSPF: R1–R2 100 Mbps (cost 10) · R1–R3 10 Mbps (cost 100) — 172.16.1.0/24 and 172.16.2.0/24 via R2, metric 20 / 30.')}
-              </p>
-            </div>
-
-            {lastWalk && (
-              <div className={`mt-3 rounded-xl border p-3 ${lastWalk.verdict === 'forwarded' ? 'border-black/10 glass-1' : 'border-red-500/40 bg-red-500/5'}`}>
-                <p className="flex items-start gap-1.5 text-[13px] font-semibold text-ink-1">
-                  {lastWalk.verdict === 'forwarded' ? <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-700" /> : <AlertTriangle size={15} className="mt-0.5 shrink-0 text-red-700" />}
-                  {lastWalk.srcIp} → {lastWalk.destIp}:{lastWalk.destPort} — {lastWalk.headline}
-                </p>
-                <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{lastWalk.detail}</p>
-              </div>
-            )}
-
-            <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Routing table — live')}</p>
-              <div className="mt-2 max-h-44 overflow-y-auto">
-                <table className="w-full text-left font-mono text-[11px] leading-relaxed text-ink-1">
-                  <thead>
-                    <tr className="text-ink-3">
-                      <th className="pr-2 font-semibold">{tr('Destination')}</th>
-                      <th className="pr-2 font-semibold">{tr('Next hop')}</th>
-                      <th className="pr-2 font-semibold">{tr('Intf')}</th>
-                      <th className="pr-2 font-semibold">{tr('Source')}</th>
-                      <th className="pr-2 font-semibold">AD</th>
-                      <th className="pr-2 font-semibold">{tr('Metric')}</th>
-                      <th className="font-semibold">{tr('Status')}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {routes.map((route, i) => {
-                      const up = !(route.linkId && linksUp[route.linkId] === false);
-                      const removable = route.source === 'static' && route.destination !== '0.0.0.0/0';
-                      return (
-                        <tr key={`${route.destination}-${route.nextHop}-${i}`} className={up ? '' : 'text-ink-3 line-through'}>
-                          <td className="pr-2">{route.destination}{route.floating ? ' *' : ''}</td>
-                          <td className="pr-2">{tr(route.nextHop)}</td>
-                          <td className="pr-2">{route.interface}</td>
-                          <td className="pr-2">{tr(route.source)}</td>
-                          <td className="pr-2">{route.ad}</td>
-                          <td className="pr-2">{route.metric}</td>
-                          <td>
-                            {up ? tr('Active') : tr('Inactive')}
-                            {removable && (
-                              <button type="button" onClick={() => removeRoute(route.destination)} aria-label={tr('Remove route {dest}', { dest: route.destination })} className="ml-2 rounded border border-black/10 px-1 text-[10px] font-semibold text-red-700 no-underline">
-                                {tr('Remove')}
-                              </button>
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-              <p className="mt-1.5 text-[11px] text-ink-3">{tr('* floating static — AD 200, inactive while the primary default route is up. Longest prefix wins, then lowest AD, then lowest metric.')}</p>
-            </div>
-          </div>
-
-          {/* Event log */}
-          <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Event log')}</p>
-            <div className="rounded-xl border border-black/10 glass-1 p-3 lg:flex-1">
-              {sim.events.length === 0 ? (
-                <p className="text-[13px] text-ink-3">{tr('No events yet. Send a packet, kill a link, or add a route.')}</p>
-              ) : (
-                <ul className="space-y-1.5">
-                  {sim.events.map((event) => (
-                    <li key={event.id} className="text-[13px] text-ink-2">
-                      <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {event.text}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-3">
-
-          {/* Right rail: the router box, sub-interfaces, NAT table */}
-          <div className="flex flex-col gap-2.5">
-            <div className="rounded-xl border border-black/10 glass-1 p-3">
-              <p className="flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wider text-ink-2"><Router size={14} /> {tr('R1 — 1U edge router')}</p>
-              <div className="mt-2 rounded-lg border border-black/10 bg-white p-2">
-                <div className="flex flex-wrap gap-1.5">
-                  {INTERFACES.map((iface) => {
-                    const down = iface.linkId && linksUp[iface.linkId] === false;
-                    return (
-                      <div key={iface.id} className={`flex-1 rounded-md border px-1.5 py-1 text-center ${down ? 'border-red-500/40 bg-red-500/5' : 'border-black/10 glass-1'}`}>
-                        <p className="font-mono text-[11px] font-bold text-ink-1">{iface.id}</p>
-                        <p className="text-[10px] text-ink-3">{iface.network}</p>
-                        <p className={`text-[10px] font-semibold ${down ? 'text-red-700' : 'text-emerald-700'}`}>{down ? tr('DOWN') : tr('UP')}</p>
-                      </div>
-                    );
-                  })}
-                </div>
-                <div className="mt-2 flex items-center justify-between text-[11px] text-ink-2">
-                  <span>{tr('Mgmt · Console')}</span>
-                  <span>PWR <span className="font-bold text-emerald-700">●</span> SYS <span className="font-bold text-emerald-700">●</span></span>
-                </div>
-              </div>
-              <p className="mt-2 text-[12px] leading-snug text-ink-2">
-                {tr('Router-on-a-stick: one physical trunk (Gi0/0) carries both VLANs as sub-interfaces — Gi0/0.10 for VLAN 10, Gi0/0.20 for VLAN 20 — so the router forwards between VLANs.')}
-              </p>
-              <p className="mt-1.5 text-[12px] leading-snug text-ink-2">
-                {tr('OSPF link R1–R2:')} <strong className="text-ink-1">{linksUp['r1-r2'] ? tr('UP — 172.16.0.0/16 via R2') : tr('DOWN — reconverged via R3')}</strong>
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-black/10 glass-1 p-3">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('NAT translations (PAT overload)')}</p>
-              {nat.entries.length === 0 ? (
-                <p className="mt-1.5 text-[13px] text-ink-3">{tr('None yet. Send a packet to the Internet and watch one public address ({ip}) serve many private hosts, told apart by port.', { ip: PUBLIC_IP })}</p>
-              ) : (
-                <ul className="mt-1.5 space-y-1 font-mono text-[11px] text-ink-1">
-                  {nat.entries.slice(-4).map((entry) => (
-                    <li key={`${entry.insideLocal}:${entry.insidePort}`}>
-                      {entry.insideLocal}:{entry.insidePort} → {entry.insideGlobal}:{entry.globalPort}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <p className="mt-1.5 text-[11px] text-ink-3">{nat.entries.length === 1 ? tr('{n} active translation — inside local → inside global.', { n: nat.entries.length }) : tr('{n} active translations — inside local → inside global.', { n: nat.entries.length })}</p>
-            </div>
-          </div>
-
-          {/* running-config */}
-          <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('running-config — updates live')}</p>
-            <pre className="max-h-48 overflow-y-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900] lg:min-h-48 lg:max-h-none lg:flex-1 lg:basis-0">{routerConf(routes, nat.entries, createAcl(), linksUp)}</pre>
-          </div>
-        </div>
+        </aside>
       </div>
 
-      {/* Below the fold: lab brief, exercises, debrief, check yourself */}
-      <div className="mt-6 space-y-4">
+      {/* Depth, collapsed: NAT, config, log, brief, exercises, debrief */}
+      <div className="mt-4 space-y-3">
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('NAT translations (PAT overload)')}</summary>
+          {nat.entries.length === 0 ? (
+            <p className="mt-1.5 text-[13px] text-ink-3">{tr('None yet. Send a packet to the Internet and watch one public address ({ip}) serve many private hosts, told apart by port.', { ip: PUBLIC_IP })}</p>
+          ) : (
+            <ul className="mt-1.5 space-y-1 font-mono text-[12px] text-ink-1">
+              {nat.entries.slice(-4).map((entry) => (
+                <li key={`${entry.insideLocal}:${entry.insidePort}`}>
+                  {entry.insideLocal}:{entry.insidePort} → {entry.insideGlobal}:{entry.globalPort}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="mt-1.5 text-[12px] text-ink-3">{nat.entries.length === 1 ? tr('{n} active translation — inside local → inside global.', { n: nat.entries.length }) : tr('{n} active translations — inside local → inside global.', { n: nat.entries.length })}</p>
+        </details>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('running-config — updates live')}</summary>
+          <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900]">{routerConf(routes, nat.entries, createAcl(), linksUp)}</pre>
+        </details>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('Event log')}</summary>
+          {sim.events.length === 0 ? (
+            <p className="mt-1.5 text-[13px] text-ink-3">{tr('No events yet. Send a packet, kill a link, or add a route.')}</p>
+          ) : (
+            <ul className="mt-1.5 space-y-1.5">
+              {sim.events.map((event) => (
+                <li key={event.id} className="text-[13px] text-ink-2">
+                  <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {event.text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </details>
         <details className="rounded-xl border border-black/10 glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Lab brief — the router')}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('Lab brief — the router')}</summary>
           <p className="mt-1 text-[13px] leading-relaxed text-ink-2">
             {tr('A router is a Layer 3 device: it forwards packets between networks by destination IP. The control plane builds the routing table (RIB); the data plane forwards each packet via the FIB. Hosts send anything outside their own network to their default gateway — this router, on Gi0/0.10 or Gi0/0.20.')}
           </p>
@@ -650,7 +675,7 @@ export default function RouterSimulator() {
         </details>
 
         <details className="rounded-xl border border-black/10 glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Exercises — in order')}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('Exercises — in order')}</summary>
           <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[13px] leading-relaxed text-ink-2">
             <li><strong className="text-ink-1">{tr('Longest-prefix match.')}</strong> {tr('Add a static route for 8.8.8.8/32 via 203.0.113.1 (AD 1). Send a packet to 8.8.8.8 and watch the /32 win over the default — then send to 8.8.8.9 and watch it fall back to 0.0.0.0/0.')}</li>
             <li><strong className="text-ink-1">{tr('Floating-static failover.')}</strong> {tr('Kill the primary WAN (Gi0/1). The AD-200 floating static via ISP 2 becomes the active default — send a packet to the Internet and confirm the next hop is 198.51.100.1. Revive Gi0/1 and watch the primary take over again.')}</li>
@@ -661,7 +686,7 @@ export default function RouterSimulator() {
         </details>
 
         <details className="rounded-xl border border-black/10 glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] leading-relaxed text-ink-2">
             <li>{tr('The most specific route always wins the lookup, whatever its AD or metric.')}</li>
             <li>{tr('For the same destination, the lowest AD wins — a RIP route with a lower metric still loses to OSPF.')}</li>
@@ -672,7 +697,7 @@ export default function RouterSimulator() {
         </details>
 
         <details className="rounded-xl border border-black/10 glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Check yourself')}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('Check yourself')}</summary>
           <div className="mt-2 space-y-2">
             <CheckYourself
               question="Two routes reach 172.16.1.0/24: OSPF (AD 110, metric 20) and RIP (AD 120, metric 3). Which one forwards the packet, and why?"
