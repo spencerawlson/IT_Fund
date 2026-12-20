@@ -89,7 +89,15 @@ describe('Access Point Visual Lab subject', () => {
     expect(hasText(root.root, 'Run evil-twin attack')).toBe(true);
     expect(hasText(root.root, 'Floor plan')).toBe(true);
     expect(hasText(root.root, 'Clients — position along the corridor')).toBe(true);
+    // Workbench view toggle: floor plan is the hero; the ceiling AP visual
+    // is one tap away.
+    act(() => {
+      buttonWithText(root.root, 'Ceiling').props.onClick();
+    });
     expect(hasText(root.root, 'Ceiling AP — 4x4 MIMO')).toBe(true);
+    act(() => {
+      buttonWithText(root.root, 'Floor plan').props.onClick();
+    });
     expect(hasText(root.root, 'Site survey — neighbours')).toBe(true);
     expect(hasText(root.root, 'AP config — updates live')).toBe(true);
     expect(hasText(root.root, 'Event log')).toBe(true);

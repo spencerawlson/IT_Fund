@@ -93,6 +93,9 @@ export default function UpsSimulator() {
   const [overloadNote, setOverloadNote] = useState(null);
   const [paused, setPaused] = useState(false);
   const [revealed, setRevealed] = useState({});
+  const [view, setView] = useState('front');
+  const [angled, setAngled] = useState(false);
+  const [selectedModule, setSelectedModule] = useState('A');
   const [, setVersion] = useState(0);
   const simRef = useRef(freshSim());
   const bump = () => setVersion((v) => v + 1);
@@ -186,7 +189,7 @@ export default function UpsSimulator() {
 
   const metric = (label, value, tone) => (
     <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
       <p className={`mt-0.5 text-base font-bold tabular-nums ${tone || 'text-ink-1'}`}>{value}</p>
     </div>
   );
@@ -213,111 +216,15 @@ export default function UpsSimulator() {
   const batteryBarColor = ups.batteryPct > 50 ? '#16A34A' : ups.batteryPct > 20 ? '#D97706' : '#DC2626';
   const flowColor = source === 'mains' ? '#16A34A' : source === 'generator' ? '#7C3AED' : source === 'battery' ? '#D97706' : '#9CA3AF';
 
-  // One screen on desktop: topology + power controls on the left, counters +
-  // power flow in the middle, the UPS front panel and server rack on the
-  // right. The derived metrics (runtime, watts, transfer) sit directly
-  // under the primary counters. On narrow screens the rails stack in
-  // reading order.
+  // Workbench shell (42U benchmark): hero object first in the DOM (alerts,
+  // counters, 2U faceplate), then the inspector task card + controls, then
+  // depth (power flow, servers, collapsed log/config). Desktop pins the
+  // stage left and a 340px inspector right; mobile stacks object, mission,
+  // depth in one column. Brief/exercises/debrief stay collapsed below.
   return (
     <div>
-      <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)_272px]">
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
-          {/* Left rail: topology + power controls */}
-          <div className="rounded-xl glass-1 p-3">
-            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("UPS topology")}</p>
-            <div className="mt-2 grid grid-cols-3 gap-1.5" role="group" aria-label={tr("UPS topology")}>
-              {TOPOLOGIES.map((topo) => (
-                <button
-                  key={topo.id}
-                  type="button"
-                  onClick={() => changeTopology(topo.id)}
-                  aria-pressed={topology === topo.id}
-                  title={tr(topo.blurb)}
-                  className={`rounded-lg px-1 py-1.5 text-[12px] font-semibold leading-tight transition ${
-                    topology === topo.id ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'
-                  }`}
-                >
-                  {tr(topo.label)}
-                </button>
-              ))}
-            </div>
-            <p className="mt-2 text-xs leading-snug text-ink-2">{tr(topologyById(topology).blurb)}</p>
-
-            <div className="mt-3 border-t border-black/10 pt-3">
-              <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">{tr("Extra load — {va} VA", { va: extraLoad })}</span>
-                <input
-                  type="range"
-                  min="0"
-                  max={MAX_EXTRA_LOAD_VA}
-                  step="10"
-                  value={extraLoad}
-                  onChange={(e) => changeExtraLoad(Number(e.target.value))}
-                  className="mt-0.5 w-full accent-[#7C3AED]"
-                  aria-label={tr("Extra load in volt-amps")}
-                />
-                <span className="text-[11px] leading-snug text-ink-3">
-                  {tr("Total load {va} VA ({pct}%) of the {rating} VA rating. Push past the rating and the overload is blocked.", { va: va.toLocaleString('en-US'), pct, rating: RATED_VA.toLocaleString('en-US') })}
-                </span>
-              </label>
-              {overloadNote && (
-                <p className="mt-1.5 rounded-lg border border-red-500/40 bg-red-500/5 px-2 py-1 text-[12px] font-semibold leading-snug text-red-700" role="alert">
-                  {translateEvent(tr, overloadNote)}
-                </p>
-              )}
-            </div>
-
-            <div className="mt-3 grid grid-cols-2 gap-1.5 border-t border-black/10 pt-3">
-              <button
-                type="button"
-                onClick={toggleMains}
-                className={`rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight ${ups.mains ? 'border border-black/10 glass-1 text-ink-1' : 'bg-amber-500/15 text-amber-700'}`}
-              >
-                {ups.mains ? tr("Simulate blackout") : tr("Restore mains")}
-              </button>
-              <button
-                type="button"
-                onClick={toggleGenerator}
-                aria-pressed={ups.generator}
-                className={`rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight ${ups.generator ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-1'}`}
-              >
-                {ups.generator ? tr("Stop generator") : tr("Start generator")}
-              </button>
-              <button
-                type="button"
-                onClick={hotSwap}
-                className="rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold leading-tight text-ink-1"
-              >{tr("Hot-swap battery")}</button>
-              <button
-                type="button"
-                onClick={() => { logEvent(sim, restartServers(ups)); bump(); }}
-                disabled={serversOff === 0 || ups.epo}
-                className="rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold leading-tight text-ink-1 disabled:opacity-40"
-              >{tr("Restart servers")}</button>
-              <button
-                type="button"
-                onClick={epo}
-                disabled={ups.epo}
-                className="col-span-2 rounded-lg border border-red-500/40 bg-red-500/5 px-2 py-1.5 text-[13px] font-semibold leading-tight text-red-700 disabled:opacity-40"
-              >{tr("Emergency power off")}</button>
-            </div>
-
-            <div className="mt-2.5 grid grid-cols-2 gap-1.5">
-              <button type="button" onClick={() => setPaused((p) => !p)} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                {paused ? tr("Resume") : tr("Pause")}
-              </button>
-              <button type="button" onClick={reset} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">{tr("Reset")}</button>
-            </div>
-          </div>
-
-          {/* UPS config */}
-          <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("UPS config — updates live")}</p>
-            <pre className="max-h-32 overflow-y-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900] lg:min-h-32 lg:max-h-none lg:flex-1 lg:basis-0">{upsConf(ups)}</pre>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
-
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
           {/* Middle: counters, power flow, derived metrics */}
           <div className="min-w-0">
             {ups.epo && (
@@ -374,6 +281,193 @@ export default function UpsSimulator() {
               {metric('transfer time', `${transferTimeMs(topology)} ms`)}
             </div>
 
+            <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("UPS front panel")}</p>
+                <div className="flex gap-1.5" role="group" aria-label={tr("UPS view")}>
+                  {['front', 'rear'].map((v) => (
+                    <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`min-h-11 rounded-lg px-3 py-1.5 text-[13px] font-semibold ${view === v ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}>{tr(v === 'front' ? "Front" : "Rear")}</button>
+                  ))}
+                  <button type="button" aria-pressed={angled} onClick={() => setAngled(!angled)} className={`min-h-11 rounded-lg px-3 py-1.5 text-[13px] font-semibold ${angled ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}>{tr("Angle")}</button>
+                </div>
+              </div>
+              <div className="mt-2 rounded-lg border border-black/40 bg-[linear-gradient(180deg,#596368,#323b40_30%,#333e42_78%,#151a1d)] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition-transform duration-200" style={angled ? { transform: 'perspective(900px) rotateY(-14deg)' } : undefined}>
+                <div className="flex items-center justify-between">
+                  <p className="text-[13px] font-bold text-white">{tr("2U rack UPS · {va} VA / {w} W", { va: RATED_VA.toLocaleString('en-US'), w: RATED_WATTS.toLocaleString('en-US') })}</p>
+                  <BatteryCharging size={16} className="text-emerald-300" />
+                </div>
+                {view === 'rear' ? (
+                  <div className="mt-2">
+                    <div className="grid grid-cols-4 gap-1.5" aria-label={tr("Rear panel — 8 IEC C13 outlets")}>
+                      {Array.from({ length: 8 }, (_, i) => (
+                        <span key={i} className={`flex h-11 items-center justify-center rounded border text-[11px] font-bold ${!ups.epo && i < 7 - serversOff ? 'border-emerald-400/60 bg-black/40 text-emerald-300' : 'border-white/20 bg-black/40 text-white/40'}`}>C13</span>
+                      ))}
+                    </div>
+                    <p className="mt-2 text-[12px] leading-snug text-white/80">{tr("Rear: mains inlet, 8 IEC C13 outlets to the PDU, EPO port and SNMP card. Colour shows which outlets are live.")}</p>
+                  </div>
+                ) : (<>
+                {/* LCD, as in the lesson example: load + battery. */}
+                <div className="mt-2 rounded-lg bg-[#002B36] px-3 py-2 font-mono text-[#859900]">
+                  <p className="text-[13px] font-bold">{tr("LOAD {pct}% · {va} VA", { pct, va: va.toLocaleString('en-US') })}</p>
+                  <p className="text-[13px] font-bold">{tr("BATT {pct}% · {runtime}", { pct: Math.round(ups.batteryPct), runtime: runtime === Infinity ? '—' : tr('{min} MIN', { min: runtime }) })}</p>
+                  <p className="mt-0.5 text-[11px]">{ups.epo ? tr('EPO — OUTPUT OFF') : tr(source).toUpperCase()} · {tr(sineWave(topology)).toUpperCase()}</p>
+                </div>
+                <div className="mt-2 space-y-1.5">
+                  {ups.modules.map((module) => (
+                    <div key={module.id} className={`rounded-lg border px-2 py-1.5 ${selectedModule === module.id ? 'border-sky-400 ring-1 ring-sky-400' : 'border-white/20'} bg-black/25`}>
+                      <div className="flex items-center gap-2 text-[13px]">
+                        <button type="button" aria-pressed={selectedModule === module.id} aria-label={tr("Inspect module {id}", { id: module.id })} onClick={() => setSelectedModule(module.id)} className="flex min-h-11 items-center gap-2 text-left">
+                          <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${module.up ? 'bg-emerald-400' : 'bg-red-500'}`} />
+                          <span className="whitespace-nowrap font-bold text-white">{tr("Module {id}", { id: module.id })}</span>
+                          <span className="text-white/70">{MODULE_VA.toLocaleString('en-US')} VA</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            logEvent(sim, module.up ? failModule(ups, module.id) : restoreModule(ups, module.id));
+                            bump();
+                          }}
+                          className="ml-auto min-h-11 shrink-0 rounded-lg border border-white/30 bg-white/10 px-2 py-0.5 text-[12px] font-semibold text-white"
+                        >
+                          {module.up ? tr('Fail module') : tr('Restore module')}
+                        </button>
+                      </div>
+                      <p className="mt-0.5 pl-4 text-[11px] leading-snug text-white/70">{module.up ? tr('carrying load') : tr('FAILED — the survivor carries everything')}</p>
+                    </div>
+                  ))}
+                </div>
+                </>)}
+                <p className="mt-2 border-t border-white/20 pt-2 text-[11px] leading-snug text-white/60">
+                  {tr("Hot-swappable VRLA 12 V battery modules (LiFePO4 option). EPO port kills power to everything. Signals servers over SNMP / web / SSH to shut down cleanly.")}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          {/* Inspector task card: mission, live readout, one contextual action. */}
+          <aside aria-label={tr("Rack UPS")} className="rounded-xl border border-black/10 glass-1 p-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-3">{tr("UPS mission")} · {tr("Rack UPS")}</p>
+            <h3 className="mt-1 text-lg font-bold leading-snug text-ink-1">{tr("Keep the load alive through the blackout")}</h3>
+            <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr("Cut the mains, watch the runtime buy a graceful shutdown, then hand off to the generator before the battery dies.")}</p>
+            <p className="mt-2 rounded-lg border-l-4 border-amber-500 bg-amber-500/5 px-2.5 py-2 text-[13px] font-semibold leading-snug text-ink-1" role="status" aria-live="polite">
+              {ups.epo
+                ? tr("EPO latched — output off. Reset the UPS before restarting anything.")
+                : overloaded
+                  ? tr("Overload: {va} VA on {cap} VA of surviving capacity — shed load or restore a module.", { va: va.toLocaleString('en-US'), cap: activeCapacityVa(ups).toLocaleString('en-US') })
+                  : source === 'battery'
+                    ? tr("On battery: {pct}% charge, {min} min of runtime at {va} VA.", { pct: Math.round(ups.batteryPct), min: runtime === Infinity ? '—' : runtime, va: va.toLocaleString('en-US') })
+                    : tr("{source} power · {va} VA ({pct}%) · battery {batt}% · {n} of 7 servers on.", { source: tr(source), va: va.toLocaleString('en-US'), pct, batt: Math.round(ups.batteryPct), n: 7 - serversOff })}
+            </p>
+            <label className="mt-2 block">
+              <span className="text-[13px] font-semibold text-ink-1">{tr("Selected module")}</span>
+              <select value={selectedModule} onChange={(e) => setSelectedModule(e.target.value)} aria-label={tr("Selected module")} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1">
+                {ups.modules.map((m) => <option key={m.id} value={m.id}>{tr("Module {id}", { id: m.id })} · {m.up ? tr('carrying load') : tr('FAILED — the survivor carries everything')}</option>)}
+              </select>
+            </label>
+            {ups.epo ? (
+              <button type="button" onClick={reset} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr("Reset the UPS")}</button>
+            ) : overloaded ? (
+              <button type="button" onClick={() => changeExtraLoad(0)} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr("Shed the extra load")}</button>
+            ) : source === 'battery' ? (
+              <button type="button" onClick={toggleGenerator} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr("Start generator")}</button>
+            ) : serversOff > 0 ? (
+              <button type="button" onClick={() => { logEvent(sim, restartServers(ups)); bump(); }} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr("Restart servers")}</button>
+            ) : (
+              <button type="button" onClick={toggleMains} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr("Simulate blackout")}</button>
+            )}
+          </aside>
+
+          {/* Left rail: topology + power controls */}
+          <div className="rounded-xl glass-1 p-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("UPS topology")}</p>
+            <div className="mt-2 grid grid-cols-3 gap-1.5" role="group" aria-label={tr("UPS topology")}>
+              {TOPOLOGIES.map((topo) => (
+                <button
+                  key={topo.id}
+                  type="button"
+                  onClick={() => changeTopology(topo.id)}
+                  aria-pressed={topology === topo.id}
+                  title={tr(topo.blurb)}
+                  className={`min-h-11 rounded-lg px-1 py-1.5 text-[12px] font-semibold leading-tight transition ${
+                    topology === topo.id ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'
+                  }`}
+                >
+                  {tr(topo.label)}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-xs leading-snug text-ink-2">{tr(topologyById(topology).blurb)}</p>
+
+            <div className="mt-3 border-t border-black/10 pt-3">
+              <label className="block">
+                <span className="text-[13px] font-semibold text-ink-1">{tr("Extra load — {va} VA", { va: extraLoad })}</span>
+                <input
+                  type="range"
+                  min="0"
+                  max={MAX_EXTRA_LOAD_VA}
+                  step="10"
+                  value={extraLoad}
+                  onChange={(e) => changeExtraLoad(Number(e.target.value))}
+                  className="mt-0.5 min-h-11 w-full accent-[#7C3AED]"
+                  aria-label={tr("Extra load in volt-amps")}
+                />
+                <span className="text-[11px] leading-snug text-ink-3">
+                  {tr("Total load {va} VA ({pct}%) of the {rating} VA rating. Push past the rating and the overload is blocked.", { va: va.toLocaleString('en-US'), pct, rating: RATED_VA.toLocaleString('en-US') })}
+                </span>
+              </label>
+              {overloadNote && (
+                <p className="mt-1.5 rounded-lg border border-red-500/40 bg-red-500/5 px-2 py-1 text-[12px] font-semibold leading-snug text-red-700" role="alert">
+                  {translateEvent(tr, overloadNote)}
+                </p>
+              )}
+            </div>
+
+            <div className="mt-3 grid grid-cols-2 gap-1.5 border-t border-black/10 pt-3">
+              <button
+                type="button"
+                onClick={toggleMains}
+                className={`min-h-11 rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight ${ups.mains ? 'border border-black/10 glass-1 text-ink-1' : 'bg-amber-500/15 text-amber-700'}`}
+              >
+                {ups.mains ? tr("Simulate blackout") : tr("Restore mains")}
+              </button>
+              <button
+                type="button"
+                onClick={toggleGenerator}
+                aria-pressed={ups.generator}
+                className={`min-h-11 rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight ${ups.generator ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-1'}`}
+              >
+                {ups.generator ? tr("Stop generator") : tr("Start generator")}
+              </button>
+              <button
+                type="button"
+                onClick={hotSwap}
+                className="min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold leading-tight text-ink-1"
+              >{tr("Hot-swap battery")}</button>
+              <button
+                type="button"
+                onClick={() => { logEvent(sim, restartServers(ups)); bump(); }}
+                disabled={serversOff === 0 || ups.epo}
+                className="min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold leading-tight text-ink-1 disabled:opacity-40"
+              >{tr("Restart servers")}</button>
+              <button
+                type="button"
+                onClick={epo}
+                disabled={ups.epo}
+                className="col-span-2 rounded-lg border border-red-500/40 bg-red-500/5 px-2 py-1.5 text-[13px] font-semibold leading-tight text-red-700 disabled:opacity-40"
+              >{tr("Emergency power off")}</button>
+            </div>
+
+            <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+              <button type="button" onClick={() => setPaused((p) => !p)} className="min-h-11 rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
+                {paused ? tr("Resume") : tr("Pause")}
+              </button>
+              <button type="button" onClick={reset} className="min-h-11 rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">{tr("Reset")}</button>
+            </div>
+          </div>
+
+        </div>
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-2">
             <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
               <div className="mb-1 flex items-baseline justify-between">
                 <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Mains → UPS → PDU → servers")}</p>
@@ -437,72 +531,6 @@ export default function UpsSimulator() {
                 {tr("The UPS cleans the power (sags and brownouts never reach the servers) and switches to battery the instant the mains fails — in {ms} ms on the {topology} topology. The PDU splits the protected output across 8 IEC C13 outlets.", { ms: transferTimeMs(topology), topology: tr(topologyById(topology).label.toLowerCase()) })}
               </p>
             </div>
-          </div>
-
-          {/* Event log */}
-          <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wider text-ink-2">
-              <Activity size={13} />{tr("Event log")}</p>
-            <div className="rounded-xl border border-black/10 glass-1 p-3 lg:flex-1">
-              {sim.events.length === 0 ? (
-                <p className="text-[13px] text-ink-3">{tr("No events yet. Simulate a blackout, fail a module, or push the load past the rating.")}</p>
-              ) : (
-                <ul className="space-y-1.5">
-                  {sim.events.map((event) => (
-                    <li key={event.id} className="text-[13px] text-ink-2">
-                      <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {translateEvent(tr, event.text)}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-3">
-
-          {/* Right rail: the UPS front panel + the protected servers */}
-          <div className="flex flex-col gap-2.5 lg:flex-1">
-            <div className="rounded-xl border border-black/10 glass-1 p-3">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("UPS front panel")}</p>
-              <div className="mt-2 rounded-lg border border-black/10 bg-white p-2.5">
-                <div className="flex items-center justify-between">
-                  <p className="text-[12px] font-bold text-ink-1">{tr("2U rack UPS · {va} VA / {w} W", { va: RATED_VA.toLocaleString('en-US'), w: RATED_WATTS.toLocaleString('en-US') })}</p>
-                  <BatteryCharging size={14} className="text-ink-3" />
-                </div>
-                {/* LCD, as in the lesson example: load + battery. */}
-                <div className="mt-2 rounded-lg bg-[#002B36] px-3 py-2 font-mono text-[#859900]">
-                  <p className="text-[13px] font-bold">{tr("LOAD {pct}% · {va} VA", { pct, va: va.toLocaleString('en-US') })}</p>
-                  <p className="text-[13px] font-bold">{tr("BATT {pct}% · {runtime}", { pct: Math.round(ups.batteryPct), runtime: runtime === Infinity ? '—' : tr('{min} MIN', { min: runtime }) })}</p>
-                  <p className="mt-0.5 text-[11px]">{ups.epo ? tr('EPO — OUTPUT OFF') : tr(source).toUpperCase()} · {tr(sineWave(topology)).toUpperCase()}</p>
-                </div>
-                <div className="mt-2 space-y-1.5">
-                  {ups.modules.map((module) => (
-                    <div key={module.id} className="rounded-lg border border-black/10 px-2 py-1.5">
-                      <div className="flex items-center gap-2 text-[12px]">
-                        <span className={`h-2 w-2 shrink-0 rounded-full ${module.up ? 'bg-emerald-600' : 'bg-red-500'}`} />
-                        <span className="whitespace-nowrap font-bold text-ink-1">{tr("Module {id}", { id: module.id })}</span>
-                        <span className="text-ink-2">{MODULE_VA.toLocaleString('en-US')} VA</span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            logEvent(sim, module.up ? failModule(ups, module.id) : restoreModule(ups, module.id));
-                            bump();
-                          }}
-                          className="ml-auto shrink-0 rounded-lg border border-black/10 px-2 py-0.5 text-[11px] font-semibold text-ink-1"
-                        >
-                          {module.up ? tr('Fail module') : tr('Restore module')}
-                        </button>
-                      </div>
-                      <p className="mt-0.5 pl-4 text-[11px] leading-snug text-ink-2">{module.up ? tr('carrying load') : tr('FAILED — the survivor carries everything')}</p>
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-2 border-t border-black/10 pt-2 text-[11px] leading-snug text-ink-3">
-                  {tr("Hot-swappable VRLA 12 V battery modules (LiFePO4 option). EPO port kills power to everything. Signals servers over SNMP / web / SSH to shut down cleanly.")}
-                </p>
-              </div>
-            </div>
-
             <div className="rounded-xl border border-black/10 glass-1 p-3">
               <div className="flex items-baseline justify-between">
                 <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Protected servers")}</p>
@@ -518,7 +546,7 @@ export default function UpsSimulator() {
                       type="button"
                       onClick={() => { logEvent(sim, toggleServer(ups, server.id)); bump(); }}
                       aria-label={tr('{action} {id}', { action: tr(server.on ? 'Power off' : 'Power on'), id: server.id })}
-                      className="ml-auto rounded-lg border border-black/10 px-2 py-0.5 text-[11px] font-semibold text-ink-1"
+                      className="ml-auto min-h-11 rounded-lg border border-black/10 px-2 py-0.5 text-[11px] font-semibold text-ink-1"
                     >
                       {server.on ? tr('Power off') : tr('Power on')}
                     </button>
@@ -529,14 +557,33 @@ export default function UpsSimulator() {
                 {tr("{va} VA at PF {pf} is {w} W of real power — watts, not VA, is what the servers actually draw.", { va: RATED_VA.toLocaleString('en-US'), pf: POWER_FACTOR, w: RATED_WATTS.toLocaleString('en-US') })}
               </p>
             </div>
-          </div>
+          <details className="rounded-xl glass-1 p-3">
+            <summary className="flex min-h-11 cursor-pointer items-center gap-1.5 text-base font-bold text-ink-1"><Activity size={15} />{tr("Event log")}</summary>
+            <div className="rounded-xl border border-black/10 glass-1 p-3 ">
+              {sim.events.length === 0 ? (
+                <p className="text-[13px] text-ink-3">{tr("No events yet. Simulate a blackout, fail a module, or push the load past the rating.")}</p>
+              ) : (
+                <ul className="space-y-1.5">
+                  {sim.events.map((event) => (
+                    <li key={event.id} className="text-[13px] text-ink-2">
+                      <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {translateEvent(tr, event.text)}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </details>
+          <details className="rounded-xl glass-1 p-3">
+            <summary className="flex min-h-11 cursor-pointer items-center text-base font-bold text-ink-1">{tr("UPS config — updates live")}</summary>
+            <pre className="mt-2 max-h-64 overflow-y-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900]">{upsConf(ups)}</pre>
+          </details>
         </div>
       </div>
 
       {/* Below the fold: the lab itself — brief, exercises, debrief. */}
       <div className="mt-8 space-y-6">
         <details className="rounded-xl glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Lab brief — the rack UPS")}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr("Lab brief — the rack UPS")}</summary>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">{tr("A 2U rack UPS sits between the mains and seven servers, with a PDU splitting the protected output across 8 IEC C13 outlets. Drive it above: load it up, cut the mains, and watch the runtime shrink — then hand off to the generator before the battery dies.")}</p>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             <div>
@@ -563,7 +610,7 @@ export default function UpsSimulator() {
         </details>
 
         <details className="rounded-xl glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Exercises — in order")}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr("Exercises — in order")}</summary>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             <li>
               <strong className="text-ink-1">{tr("Read the LCD.")}</strong> {tr("It starts at the lesson example: 32% load, 58 min. Push the extra load to 405 VA (50% load) and watch the runtime fall to about 37 min; at full load it is 18 min.")}</li>
@@ -583,7 +630,7 @@ export default function UpsSimulator() {
         </details>
 
         <details className="rounded-xl glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</summary>
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-2">
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr("Runtime falls as load rises: 58 min at 32%, about 37 min at 50%, 18 min at full load — same battery, faster drain.")}</li>
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr("The overload past 2,250 VA is blocked; the load never exceeds the rating.")}</li>
@@ -595,7 +642,7 @@ export default function UpsSimulator() {
           <h4 className="mt-4 text-sm font-bold text-ink-1">{tr("Check yourself")}</h4>
           <div className="mt-2 space-y-2">
             {checkYourself.map((item, i) => (
-              <div key={item.q} className="rounded-lg border border-black/10 p-3">
+              <div key={item.q} className="min-h-11 rounded-lg border border-black/10 p-3">
                 <p className="text-sm font-semibold text-ink-1">{tr(item.q)}</p>
                 {revealed[i] ? (
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{tr(item.a)}</p>
