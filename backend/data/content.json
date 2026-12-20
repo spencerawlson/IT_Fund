@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-19T23:41:55.917Z",
+  "generatedAt": "2026-12-20T00:36:18.239Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -152423,6 +152423,376 @@
         ],
         "correctIndex": 3,
         "takeaway": "Pipeline secrets: revoke what leaked, federate short-lived scoped credentials, and vault the rest — no standing admin keys."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "1.3",
+          "upcoming2027": "1.3"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "af6e10cd-a096-4e34-a0bb-e626d932b267",
+        "domain": 1,
+        "objectiveId": "1.3",
+        "difficulty": "advanced",
+        "stem": "Fictional retailer Fernwick Home learns its CRM vendor will add an analytics sub-processor in another country to process support transcripts containing customer names and addresses. The contract requires 30 days' notice and gives Fernwick a right to object. Product wants the feature enabled Monday; no privacy review has been done. What is the BEST action?",
+        "options": [
+          {
+            "text": "Enable the feature on Monday, since the CRM vendor holds a current SOC 2 report, has vetted its own sub-processor for security, and gave the required notice.",
+            "rationale": "Wrong: a vendor's SOC 2 report does not discharge Fernwick's own privacy obligations or its contractual right and duty to assess the change."
+          },
+          {
+            "text": "Enable the feature but encrypt transcripts in transit, since encryption makes the processing location and the sub-processor's access irrelevant.",
+            "rationale": "Wrong: the sub-processor must decrypt to analyse, so location, purpose, retention and onward access still matter legally and practically."
+          },
+          {
+            "text": "Pause enablement, assess purpose and flows with Privacy and Legal, update the processing terms and customer notice, and record the owner's decision.",
+            "rationale": "Correct: a new sub-processor and country change the processing; assess lawfulness and purpose first, then contract, notice and an accountable decision."
+          },
+          {
+            "text": "Let the security team accept the residual risk in the risk register, note the objection window, and review the sub-processor at the annual vendor assessment.",
+            "rationale": "Wrong: security cannot accept privacy and legal risk for the business, and an annual review is too late once transcripts are already flowing."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "A new sub-processor is a new processing decision: pause, assess purpose and lawfulness, contract it, notify, and record the accountable owner."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "1.4",
+          "upcoming2027": "1.4"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "1a3db86a-a217-45a5-9e2b-d075b351ea79",
+        "domain": 1,
+        "objectiveId": "1.4",
+        "difficulty": "advanced",
+        "stem": "At fictional logistics firm Harrowgate Freight, the business impact analysis sets payroll recovery at a 4-hour RTO and 1-hour RPO. Backups report 100% success, but the first restore test takes three days. An executive wants the continuity plan marked compliant for the audit. What is the BEST action?",
+        "options": [
+          {
+            "text": "Report the gap to the business owner, fund and retest recovery meeting the RTO/RPO — or formally revise tolerances — with manual payroll meanwhile.",
+            "rationale": "Correct: backup success is not recoverability. The owner must see the tested gap, choose investment or revised tolerances, and keep payroll running meanwhile."
+          },
+          {
+            "text": "Increase backup frequency to every 15 minutes, add a second backup copy off site, and mark the plan compliant, since fresher backups drive both RTO and RPO.",
+            "rationale": "Wrong: more frequent backups may help RPO, but they do nothing for a three-day restore against a four-hour RTO."
+          },
+          {
+            "text": "Have the security team edit the RTO in the continuity plan to three days so the restore test passes, and tell the auditors the plan is now fully compliant.",
+            "rationale": "Wrong: security cannot unilaterally rewrite business tolerances to make a test pass; that hides a payroll outage risk from its owner."
+          },
+          {
+            "text": "Run a tabletop exercise with the payroll team and close the finding, since staff who know the recovery steps well can restore service within the required window.",
+            "rationale": "Wrong: a tabletop tests decisions, not restore performance. It cannot turn a measured three-day restore into four hours."
+          }
+        ],
+        "correctIndex": 0,
+        "takeaway": "Recoverability is proven by restore tests against the BIA tolerances — report the gap to the owner, fix or formally revise, never edit the target."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "3.3",
+          "upcoming2027": "3.3"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "2103d702-b3fb-47ca-911a-2c5c9e64493e",
+        "domain": 3,
+        "objectiveId": "3.3",
+        "difficulty": "advanced",
+        "stem": "At fictional insurer Pellinore Mutual, badge logs for its colocation cage show one entry last night, but camera footage shows three people entering together, including a vendor technician and a cleaner who stayed unescorted. Facilities calls both firms trusted. What is the BEST response?",
+        "options": [
+          {
+            "text": "Retrain the guards on duty, remind both vendor firms of the escort policy in writing, and close the finding once the reminder letters have been acknowledged.",
+            "rationale": "Wrong: reminders do not fix a design that let three people in on one badge and left a cleaner unescorted among production systems."
+          },
+          {
+            "text": "Install additional cameras covering every cage aisle and retain footage for a year, so any future unescorted entry can be investigated in full detail afterwards.",
+            "rationale": "Wrong: more recording improves after-the-fact evidence; it does not prevent or detect-in-time the unauthorised physical access itself."
+          },
+          {
+            "text": "Revoke both vendor firms' access permanently and bring all cleaning and maintenance in-house, since trusted third parties have shown they cannot follow site rules.",
+            "rationale": "Wrong: a permanent ban is disproportionate and impractical; the failure is entry control and escort enforcement, not the existence of vendors."
+          },
+          {
+            "text": "Enforce individual badging with anti-tailgating and escort rules, reconcile badge logs to footage, review who holds cage access, and test the controls.",
+            "rationale": "Correct: fix the physical control failure — one person, one badge, escorted visitors — then reconcile evidence, prune access and verify it holds."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "Physical access is a control, not a courtesy: individual badging, anti-tailgating, escorted visitors, reconciled logs and tested enforcement."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "3.4",
+          "upcoming2027": "3.4"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "3c9d7a1d-8d3f-4994-a8f7-ebc7a391f591",
+        "domain": 3,
+        "objectiveId": "3.4",
+        "difficulty": "advanced",
+        "stem": "Fictional claims processor Valebridge Pay lift-and-shifted its application to the cloud: development, test and production share one account, the database sits in a public subnet, snapshots can be shared externally, and one administrator role is used by everyone. Go-live is Friday. What is the BEST action?",
+        "options": [
+          {
+            "text": "Go live on Friday, since the cloud provider secures the underlying infrastructure and the application itself passed its functional tests in the shared account.",
+            "rationale": "Wrong: the provider secures the cloud, not the customer's architecture. Shared accounts, public data tiers and one admin role are the customer's failures."
+          },
+          {
+            "text": "Pause go-live; rebuild the landing zone with separate accounts, private subnets, least-privilege roles, controlled sharing and central logging.",
+            "rationale": "Correct: architecture first — isolation between environments, private data tiers, scoped identity and logging — before real claims data arrives."
+          },
+          {
+            "text": "Put a web application firewall and rate limiting in front of the application and go live, since filtering hostile web traffic compensates for the design underneath.",
+            "rationale": "Wrong: a WAF filters one traffic type; it does not fix a public database, shareable snapshots or a universal administrator role."
+          },
+          {
+            "text": "Encrypt the database disks and snapshots and go live as planned, since encryption at rest makes network placement and snapshot sharing safe for production data.",
+            "rationale": "Wrong: encryption at rest does not stop an authorised-looking share or an over-privileged role from reading decrypted data through the platform."
+          }
+        ],
+        "correctIndex": 1,
+        "takeaway": "Lift-and-shift moves the workload, not the responsibility: isolate accounts, privatise data tiers, scope identity and log centrally before go-live."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "4.1",
+          "upcoming2027": "4.1"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "d8250340-457f-4a02-b077-7c543d9d6e00",
+        "domain": 4,
+        "objectiveId": "4.1",
+        "difficulty": "advanced",
+        "stem": "At fictional university hospital Merrivale Health, firewall rules were carefully built for IPv4. Hosts also run dual-stack IPv6, a new service requires it, and a scan shows a records server reachable from the internet over IPv6 with none of the IPv4 restrictions. What is the BEST response?",
+        "options": [
+          {
+            "text": "Disable IPv6 on every host tonight, since removing the protocol entirely is simpler and safer than governing a second network stack alongside the first one.",
+            "rationale": "Wrong: the stem says a new service requires IPv6; blanket disabling breaks it and unmanaged hosts may re-enable the stack silently."
+          },
+          {
+            "text": "Place the IPv6 addresses behind network address translation, since translation hides internal hosts and makes the existing IPv4 rule base apply to them as well.",
+            "rationale": "Wrong: translation is not a security policy and does not import IPv4 rules; the server would remain reachable under rules nobody wrote."
+          },
+          {
+            "text": "Inventory IPv6 flows, apply equivalent default-deny rules, control router advertisements, monitor both stacks and test external reachability of every service.",
+            "rationale": "Correct: govern the stack you run — same default-deny intent on IPv6, controlled autoconfiguration, dual-stack monitoring and external verification."
+          },
+          {
+            "text": "Rely on each host's local firewall for IPv6, since endpoint rules travel with the server and central network rules are only needed for the IPv4 address space.",
+            "rationale": "Wrong: unmanaged host rules drift per machine and give no central assurance; the bypass exists precisely because one stack was left ungoverned."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "A second stack is a second perimeter: inventory it, apply default-deny to both, control autoconfiguration and verify from outside."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "4.3",
+          "upcoming2027": "4.3"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "e96bedf7-f05c-4b57-97b6-beb990398f96",
+        "domain": 4,
+        "objectiveId": "4.3",
+        "difficulty": "advanced",
+        "stem": "At fictional manufacturer Aldergrove Components, a maintenance contractor's VPN account, protected by MFA, can reach finance systems, backups and the factory network at any hour. The contractor only needs one monitoring application during business hours. What is the BEST action?",
+        "options": [
+          {
+            "text": "Keep the VPN as it is, since MFA on the account gives strong assurance and restricting routes would risk breaking the contractor's maintenance work unexpectedly.",
+            "rationale": "Wrong: MFA authenticates the login; it does not justify 24-hour reach into finance, backups and the factory for one application."
+          },
+          {
+            "text": "Restrict the VPN to the contractor's office IP address range, since a known source network makes broad internal reachability acceptable for a trusted supplier.",
+            "rationale": "Wrong: source IP is a weak signal — shared, spoofable in some paths, and useless once any host in that range is compromised."
+          },
+          {
+            "text": "Move the contractor to a jump host inside the network, since an intermediate server by itself limits what a remote user can reach after signing in with MFA.",
+            "rationale": "Wrong: a jump host with the same broad routes is a nicer doorway into the same flat reach; segmentation, not the hop, is the control."
+          },
+          {
+            "text": "Replace broad VPN reach with per-application access for named users on checked devices, limited to business hours, least privilege and logged sessions.",
+            "rationale": "Correct: grant the one application, to named people, on posture-checked devices, in hours — and log it. Nothing else needs to be reachable."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "Remote access should reach an application, not a network: named identity, checked device, least privilege, time bounds and session logging."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "7.1",
+          "upcoming2027": "7.1"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "2c6b3721-525b-491c-ac37-b013508fb7f1",
+        "domain": 7,
+        "objectiveId": "7.1",
+        "difficulty": "advanced",
+        "stem": "During a holiday change freeze at fictional retailer Northgate Outfitters, a vendor releases a patch for an internet-facing appliance flaw that is being actively exploited. Patching needs a 20-minute reboot; the freeze has ten days left. What is the BEST action?",
+        "options": [
+          {
+            "text": "Wait until the freeze ends in ten days, since the freeze exists to protect peak trading and an unplanned reboot could interrupt sales at the busiest time.",
+            "rationale": "Wrong: a freeze governs change risk, it does not suspend judgement. Ten days exposed to active exploitation is the larger trading risk."
+          },
+          {
+            "text": "Use the emergency change path: assess impact, get emergency approval, test and back up, prepare rollback and communications, then patch in a controlled window.",
+            "rationale": "Correct: freezes need an emergency lane. Assessed, approved, reversible and communicated patching beats both silent action and ten exposed days."
+          },
+          {
+            "text": "Patch the appliance quietly overnight without telling the change board, since the fix is urgent and paperwork would only slow down closing a known exploited hole.",
+            "rationale": "Wrong: urgency does not repeal accountability. A silent change leaves no approval, no rollback plan and no one able to explain an outage."
+          },
+          {
+            "text": "Switch the appliance off until the freeze ends and tell the business to work around it, since a powered-down device cannot be exploited from the internet at all.",
+            "rationale": "Wrong: indefinite shutdown trades a manageable 20-minute reboot for ten days of lost service, without an assessed decision or a return plan."
+          }
+        ],
+        "correctIndex": 1,
+        "takeaway": "A change freeze needs an emergency lane: assess, approve, prepare rollback, communicate — then patch. Neither silence nor waiting is control."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "7.3",
+          "upcoming2027": "7.3"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "66d47fbb-e4de-45be-b5f4-9e9f73273d0b",
+        "domain": 7,
+        "objectiveId": "7.3",
+        "difficulty": "advanced",
+        "stem": "Flooding closes the headquarters of fictional insurer Pellinore Mutual. Disaster-recovery replication is 18 hours behind, and the last failover test failed on an identity dependency. An executive orders immediate full failover of every system. What is the BEST response?",
+        "options": [
+          {
+            "text": "Owner declares the disaster by agreed criteria; verify last known-good data, sequence identity and critical services first, communicate data limits.",
+            "rationale": "Correct: declaration, known-good data and dependency order come before speed. Users must know they are working with 18-hour-old data."
+          },
+          {
+            "text": "Fail over every system immediately as ordered and notify users afterwards, since any service at the recovery site is better than none and gaps reconcile later.",
+            "rationale": "Wrong: failing over stale, possibly inconsistent data over a broken identity dependency can corrupt records and lock everyone out at once."
+          },
+          {
+            "text": "Wait for headquarters to reopen and avoid failover entirely, since split-brain between two sites is the worst outcome and flooding usually recedes within a few days.",
+            "rationale": "Wrong: refusing recovery abandons the continuity plan and its tolerances; the answer is a sequenced, declared failover, not paralysis."
+          },
+          {
+            "text": "Restore the oldest available backup at the recovery site, since older backups are the most likely to be free of flood-related corruption and replication errors.",
+            "rationale": "Wrong: age is not integrity. The oldest backup maximises data loss without verifying that any particular restore point is consistent."
+          }
+        ],
+        "correctIndex": 0,
+        "takeaway": "Disaster recovery is declared, sequenced and honest about data age: criteria, last known-good, identity first, limits communicated."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "8.1",
+          "upcoming2027": "8.1"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "8133f698-0d41-4ddc-a02f-19aa151da882",
+        "domain": 8,
+        "objectiveId": "8.1",
+        "difficulty": "advanced",
+        "stem": "Fictional SaaS provider Brightpath Systems built a support chatbot on a third-party AI model. Customer transcripts are sent to the vendor, but nobody owns data retention, prompt-injection abuse, output quality or human escalation. Product wants to launch to all customers next week. What is the BEST action?",
+        "options": [
+          {
+            "text": "Launch to all customers with a clear disclaimer that AI answers may be wrong, since informed users can judge the output and the vendor holds a SOC 2 report.",
+            "rationale": "Wrong: a disclaimer transfers no accountability for retention, abuse or escalation, and a vendor report does not own Brightpath's feature."
+          },
+          {
+            "text": "Assign the security team as permanent owner of the chatbot, since AI risk is a security topic and product teams should not be slowed by operational duties.",
+            "rationale": "Wrong: security advises and challenges; the accountable owner of a customer feature, its data and its quality is the product/business owner."
+          },
+          {
+            "text": "Name an accountable product owner with security/privacy; gate launch on retention terms, abuse testing, escalation, monitoring and a kill switch.",
+            "rationale": "Correct: an AI feature is a product with data flows and failure modes. Ownership, contracted retention, abuse testing and escalation precede launch."
+          },
+          {
+            "text": "Launch to all customers now, sample conversation logs weekly and review them monthly, since real usage will show retention, abuse and quality problems fastest.",
+            "rationale": "Wrong: learning from live customer harm is not a control. Retention and escalation must be settled before transcripts flow, not discovered after."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "An AI feature needs an accountable owner before launch: data terms, abuse testing, human escalation, monitoring and a kill switch."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "8.3",
+          "upcoming2027": "8.3"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "cbb87b43-3120-43cd-a5a9-fdfac4acaef8",
+        "domain": 8,
+        "objectiveId": "8.3",
+        "difficulty": "advanced",
+        "stem": "At fictional payments firm Valebridge Pay, QA approved build 412 after full regression testing. For Friday's release, operations rebuilds from the same commit; dependencies resolve to newer versions, producing a different binary that nobody has tested. What is the BEST action?",
+        "options": [
+          {
+            "text": "Deploy the rebuilt binary on Friday with the release notes unchanged, since it comes from the same commit QA approved and source identity is what regression validates.",
+            "rationale": "Wrong: QA validated a specific artifact. Newer dependencies make a different binary; same commit does not mean same software."
+          },
+          {
+            "text": "Deploy the rebuilt binary after a quick smoke test of the home page and login, since the main user journeys working proves the dependency changes are harmless.",
+            "rationale": "Wrong: a smoke test samples two journeys; it cannot stand in for regression coverage of payment paths changed by new dependencies."
+          },
+          {
+            "text": "Sign the rebuilt binary with the release key and deploy it, since a valid signature proves the artifact is trustworthy and came from the authorised build pipeline.",
+            "rationale": "Wrong: signing attests origin, not quality. It faithfully signs an untested binary and makes the mistake look official."
+          },
+          {
+            "text": "Promote the exact signed build 412 that QA tested through each environment, verify its digest, keep configuration separate, retain prior artifact for rollback.",
+            "rationale": "Correct: build once, promote the tested artifact unchanged, verify digest and signature, and keep rollback to the previous known artifact."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "Build once and promote the tested artifact: digest-verified, configuration separate, prior version retained for rollback."
       }
     ],
     "judgmentI18n": {
@@ -153174,6 +153544,226 @@
             }
           ],
           "takeaway": "Secrets du pipeline : révoquez ce qui a fuité, fédérez des identifiants brefs et limités, et mettez le reste au coffre — aucune clé permanente."
+        },
+        "af6e10cd-a096-4e34-a0bb-e626d932b267": {
+          "stem": "Le détaillant fictif Fernwick Home apprend que son fournisseur de CRM ajoutera un sous-traitant d'analyse dans un autre pays pour traiter des transcriptions d'assistance contenant noms et adresses de clients. Le contrat exige un préavis de 30 jours et donne à Fernwick un droit d'opposition. Le produit veut activer la fonction lundi ; aucune revue de confidentialité n'a été faite. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Activer la fonction lundi, puisque le fournisseur de CRM détient un rapport SOC 2 à jour, a contrôlé son sous-traitant et a donné le préavis requis au contrat.",
+              "rationale": "Incorrect : le rapport SOC 2 d'un fournisseur ne libère pas Fernwick de ses propres obligations de confidentialité ni de son devoir d'évaluer le changement."
+            },
+            {
+              "text": "Activer la fonction en chiffrant les transcriptions en transit, puisque le chiffrement rend le lieu de traitement et l'accès du sous-traitant sans importance.",
+              "rationale": "Incorrect : le sous-traitant doit déchiffrer pour analyser ; le lieu, la finalité, la conservation et les accès ultérieurs comptent toujours."
+            },
+            {
+              "text": "Suspendre l'activation, évaluer finalité et flux avec confidentialité et juridique, mettre à jour clauses et avis client, et consigner la décision.",
+              "rationale": "Correct : un nouveau sous-traitant et un nouveau pays changent le traitement ; évaluez d'abord licéité et finalité, puis contrat, avis et décision responsable."
+            },
+            {
+              "text": "Laisser l'équipe de sécurité accepter le risque résiduel au registre, noter le délai d'opposition, et revoir le sous-traitant lors de l'évaluation annuelle des fournisseurs.",
+              "rationale": "Incorrect : la sécurité ne peut pas accepter le risque juridique et de confidentialité pour l'entreprise, et une revue annuelle arrive trop tard."
+            }
+          ],
+          "takeaway": "Un nouveau sous-traitant est une nouvelle décision de traitement : suspendez, évaluez finalité et licéité, contractualisez, informez et consignez le responsable."
+        },
+        "1a3db86a-a217-45a5-9e2b-d075b351ea79": {
+          "stem": "Chez le logisticien fictif Harrowgate Freight, l'analyse d'impact fixe la reprise de la paie à un RTO de 4 heures et un RPO de 1 heure. Les sauvegardes affichent 100 % de réussite, mais le premier test de restauration prend trois jours. Un dirigeant veut marquer le plan de continuité conforme pour l'audit. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Signaler l'écart au responsable métier, financer et retester la reprise RTO/RPO — ou réviser les tolérances — avec paie manuelle en attendant.",
+              "rationale": "Correct : la réussite des sauvegardes n'est pas la reprise. Le responsable doit voir l'écart testé, choisir investissement ou tolérances révisées, et la paie doit continuer."
+            },
+            {
+              "text": "Porter les sauvegardes à toutes les 15 minutes, ajouter une copie hors site, et marquer le plan conforme, puisque la fraîcheur des sauvegardes pilote RTO et RPO.",
+              "rationale": "Incorrect : des sauvegardes plus fréquentes peuvent aider le RPO, mais ne changent rien à une restauration de trois jours face à un RTO de quatre heures."
+            },
+            {
+              "text": "Faire modifier par l'équipe de sécurité le RTO du plan de continuité à trois jours pour que le test passe, et dire aux auditeurs que le plan est désormais conforme.",
+              "rationale": "Incorrect : la sécurité ne peut pas réécrire seule les tolérances métier pour faire passer un test ; cela cache le risque d'arrêt de paie à son responsable."
+            },
+            {
+              "text": "Organiser un exercice sur table avec l'équipe paie et clore le constat, puisque des employés connaissant bien les étapes peuvent restaurer dans le délai requis.",
+              "rationale": "Incorrect : un exercice sur table teste les décisions, pas la performance de restauration. Il ne transforme pas trois jours mesurés en quatre heures."
+            }
+          ],
+          "takeaway": "La reprise se prouve par des tests de restauration face aux tolérances de l'analyse d'impact : signalez l'écart, corrigez ou révisez formellement, ne déplacez pas la cible."
+        },
+        "2103d702-b3fb-47ca-911a-2c5c9e64493e": {
+          "stem": "Chez l'assureur fictif Pellinore Mutual, le journal des badges de sa cage de colocation montre une entrée la nuit dernière, mais la vidéo montre trois personnes entrant ensemble, dont un technicien fournisseur et un agent d'entretien resté sans escorte. Les services généraux qualifient les deux sociétés de confiance. Quelle est la MEILLEURE réponse ?",
+          "options": [
+            {
+              "text": "Reformer les agents de garde, rappeler par écrit la règle d'escorte aux deux sociétés fournisseurs, et clore le constat dès réception de leurs accusés de lecture.",
+              "rationale": "Incorrect : des rappels ne corrigent pas un dispositif qui a laissé entrer trois personnes avec un badge et un agent sans escorte parmi la production."
+            },
+            {
+              "text": "Installer des caméras supplémentaires couvrant chaque allée de la cage et conserver les images un an, afin d'enquêter en détail sur toute entrée sans escorte future.",
+              "rationale": "Incorrect : enregistrer davantage améliore les preuves après coup ; cela n'empêche ni ne détecte à temps l'accès physique non autorisé lui-même."
+            },
+            {
+              "text": "Révoquer définitivement l'accès des deux sociétés fournisseurs et internaliser nettoyage et maintenance, puisque des tiers de confiance ont montré qu'ils ne suivent pas les règles.",
+              "rationale": "Incorrect : une interdiction permanente est disproportionnée et impraticable ; la défaillance est le contrôle d'entrée et l'escorte, pas l'existence de fournisseurs."
+            },
+            {
+              "text": "Imposer un badge individuel avec règles anti-talonnage et d'escorte, rapprocher journaux de badges et vidéo, revoir les accès à la cage et tester les contrôles.",
+              "rationale": "Correct : corrigez la défaillance physique — une personne, un badge, visiteurs escortés — puis rapprochez les preuves, réduisez les accès et vérifiez."
+            }
+          ],
+          "takeaway": "L'accès physique est un contrôle, pas une courtoisie : badge individuel, anti-talonnage, visiteurs escortés, journaux rapprochés et application testée."
+        },
+        "3c9d7a1d-8d3f-4994-a8f7-ebc7a391f591": {
+          "stem": "Le gestionnaire de sinistres fictif Valebridge Pay a migré son application vers le cloud en lift-and-shift : développement, test et production partagent un compte, la base est dans un sous-réseau public, les instantanés peuvent être partagés à l'extérieur, et tout le monde utilise un rôle administrateur unique. La mise en production est vendredi. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Mettre en production vendredi, puisque le fournisseur cloud sécurise l'infrastructure sous-jacente et que l'application a passé ses tests fonctionnels dans le compte partagé.",
+              "rationale": "Incorrect : le fournisseur sécurise le cloud, pas l'architecture du client. Compte partagé, données publiques et rôle admin unique sont les fautes du client."
+            },
+            {
+              "text": "Suspendre la production ; reconstruire la zone d'atterrissage : comptes séparés, sous-réseaux privés, rôles limités, partage contrôlé, journalisation centrale.",
+              "rationale": "Correct : l'architecture d'abord — isolation des environnements, données en privé, identité limitée et journalisation — avant l'arrivée des vrais sinistres."
+            },
+            {
+              "text": "Placer un pare-feu applicatif web et une limitation de débit devant l'application et produire, puisque filtrer le trafic hostile compense la conception en dessous.",
+              "rationale": "Incorrect : un WAF filtre un type de trafic ; il ne corrige ni une base publique, ni des instantanés partageables, ni un rôle administrateur universel."
+            },
+            {
+              "text": "Chiffrer les disques et instantanés de la base et mettre en production comme prévu, puisque le chiffrement au repos rend sûrs l'emplacement réseau et le partage d'instantanés.",
+              "rationale": "Incorrect : le chiffrement au repos n'empêche ni un partage d'apparence autorisée ni un rôle sur-privilégié de lire les données déchiffrées via la plateforme."
+            }
+          ],
+          "takeaway": "Le lift-and-shift déplace la charge, pas la responsabilité : isolez les comptes, privatisez les données, limitez l'identité et journalisez avant la production."
+        },
+        "d8250340-457f-4a02-b077-7c543d9d6e00": {
+          "stem": "À l'hôpital universitaire fictif Merrivale Health, les règles du pare-feu ont été soigneusement construites pour IPv4. Les hôtes fonctionnent aussi en double pile IPv6, un nouveau service l'exige, et un scan montre un serveur de dossiers joignable depuis Internet en IPv6 sans aucune restriction IPv4. Quelle est la MEILLEURE réponse ?",
+          "options": [
+            {
+              "text": "Désactiver IPv6 sur chaque hôte ce soir et bloquer ses annonces au commutateur, puisque supprimer le protocole est plus simple que gouverner une deuxième pile réseau.",
+              "rationale": "Incorrect : un nouveau service exige IPv6 ; la désactivation générale le casse et des hôtes non gérés peuvent réactiver la pile en silence."
+            },
+            {
+              "text": "Placer les adresses IPv6 derrière une traduction d'adresses réseau, puisque la traduction masque les hôtes internes et fait appliquer la base de règles IPv4 existante.",
+              "rationale": "Incorrect : la traduction n'est pas une politique de sécurité et n'importe pas les règles IPv4 ; le serveur resterait joignable sous des règles que personne n'a écrites."
+            },
+            {
+              "text": "Inventorier les flux IPv6, appliquer le refus par défaut équivalent, contrôler les annonces de routeur, superviser les deux piles et tester de l'extérieur.",
+              "rationale": "Correct : gouvernez la pile que vous exploitez — même refus par défaut en IPv6, autoconfiguration contrôlée, supervision double pile et vérification externe."
+            },
+            {
+              "text": "S'appuyer sur le pare-feu local de chaque hôte pour IPv6, puisque les règles du poste suivent le serveur et que les règles réseau centrales ne servent qu'à l'espace IPv4.",
+              "rationale": "Incorrect : des règles d'hôte non gérées dérivent par machine sans assurance centrale ; le contournement existe justement parce qu'une pile n'était pas gouvernée."
+            }
+          ],
+          "takeaway": "Une deuxième pile est un deuxième périmètre : inventorisez-la, appliquez le refus par défaut aux deux, contrôlez l'autoconfiguration et vérifiez de l'extérieur."
+        },
+        "e96bedf7-f05c-4b57-97b6-beb990398f96": {
+          "stem": "Chez le fabricant fictif Aldergrove Components, le compte VPN d'un prestataire de maintenance, protégé par MFA, peut joindre les systèmes financiers, les sauvegardes et le réseau d'usine à toute heure. Le prestataire n'a besoin que d'une application de supervision pendant les heures de bureau. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Garder le VPN tel quel, puisque le MFA sur le compte donne une forte assurance et que restreindre les routes risquerait de casser le travail de maintenance du prestataire.",
+              "rationale": "Incorrect : le MFA authentifie la connexion ; il ne justifie pas un accès 24 h/24 à la finance, aux sauvegardes et à l'usine pour une application."
+            },
+            {
+              "text": "Restreindre le VPN à la plage d'adresses IP du bureau du prestataire, puisqu'un réseau source connu rend acceptable une large joignabilité interne pour un fournisseur de confiance.",
+              "rationale": "Incorrect : l'IP source est un signal faible — partagée, parfois usurpable, et inutile dès qu'un hôte de cette plage est compromis."
+            },
+            {
+              "text": "Déplacer le prestataire vers un serveur de rebond interne, puisqu'un serveur intermédiaire limite par lui-même ce qu'un utilisateur distant peut joindre après connexion MFA.",
+              "rationale": "Incorrect : un serveur de rebond avec les mêmes routes larges est une plus belle porte vers la même portée plate ; le contrôle est la segmentation, pas le saut."
+            },
+            {
+              "text": "Remplacer la large portée VPN par un accès par application pour des utilisateurs nommés sur appareils vérifiés, limité aux heures de bureau, au moindre privilège et journalisé.",
+              "rationale": "Correct : accordez la seule application, à des personnes nommées, sur appareils vérifiés, en heures de bureau — et journalisez. Rien d'autre n'a à être joignable."
+            }
+          ],
+          "takeaway": "L'accès distant doit joindre une application, pas un réseau : identité nommée, appareil vérifié, moindre privilège, limites horaires et journalisation des sessions."
+        },
+        "2c6b3721-525b-491c-ac37-b013508fb7f1": {
+          "stem": "Pendant un gel des changements des fêtes chez le détaillant fictif Northgate Outfitters, un fournisseur publie un correctif pour une faille activement exploitée d'un équipement exposé à Internet. Le correctif exige un redémarrage de 20 minutes ; il reste dix jours de gel. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Attendre la fin du gel dans dix jours en surveillant les journaux chaque jour, puisque le gel protège la haute saison et qu'un redémarrage pourrait interrompre les ventes.",
+              "rationale": "Incorrect : un gel gouverne le risque de changement, il ne suspend pas le jugement. Dix jours exposés à une exploitation active sont le plus grand risque commercial."
+            },
+            {
+              "text": "Voie d'urgence : évaluer l'impact, approbation d'urgence, test et sauvegarde, retour arrière et communications prêts, puis correctif en fenêtre contrôlée.",
+              "rationale": "Correct : les gels ont besoin d'une voie d'urgence. Un correctif évalué, approuvé, réversible et communiqué vaut mieux que le silence ou dix jours exposés."
+            },
+            {
+              "text": "Corriger l'équipement discrètement la nuit sans prévenir le comité des changements, puisque la correction est urgente et que la paperasse ralentirait la fermeture d'une faille exploitée.",
+              "rationale": "Incorrect : l'urgence n'abroge pas la responsabilité. Un changement silencieux ne laisse ni approbation, ni plan de retour, ni personne pour expliquer une panne."
+            },
+            {
+              "text": "Éteindre l'équipement jusqu'à la fin du gel et dire à l'entreprise de s'en passer, puisqu'un appareil hors tension ne peut pas du tout être exploité depuis Internet.",
+              "rationale": "Incorrect : un arrêt indéfini échange un redémarrage gérable de 20 minutes contre dix jours de service perdu, sans décision évaluée ni plan de retour."
+            }
+          ],
+          "takeaway": "Un gel des changements exige une voie d'urgence : évaluez, approuvez, préparez le retour arrière, communiquez — puis corrigez. Ni silence ni attente ne sont un contrôle."
+        },
+        "66d47fbb-e4de-45be-b5f4-9e9f73273d0b": {
+          "stem": "Une inondation ferme le siège de l'assureur fictif Pellinore Mutual. La réplication de reprise a 18 heures de retard, et le dernier test de bascule a échoué sur une dépendance d'identité. Un dirigeant ordonne la bascule complète immédiate de tous les systèmes. Quelle est la MEILLEURE réponse ?",
+          "options": [
+            {
+              "text": "Le responsable déclare le sinistre selon les critères ; vérifier les données saines, séquencer identité et services critiques, communiquer les limites.",
+              "rationale": "Correct : déclaration, données saines et ordre des dépendances avant la vitesse. Les utilisateurs doivent savoir qu'ils travaillent avec des données vieilles de 18 heures."
+            },
+            {
+              "text": "Basculer immédiatement tous les systèmes comme ordonné et prévenir les utilisateurs ensuite, puisque tout service au site de reprise vaut mieux qu'aucun.",
+              "rationale": "Incorrect : basculer des données périmées, peut-être incohérentes, sur une identité cassée peut corrompre les dossiers et bloquer tout le monde d'un coup."
+            },
+            {
+              "text": "Attendre la réouverture du siège et éviter toute bascule, puisque le cerveau divisé entre deux sites est le pire résultat et que les inondations reculent en quelques jours.",
+              "rationale": "Incorrect : refuser la reprise abandonne le plan de continuité et ses tolérances ; la réponse est une bascule déclarée et séquencée, pas la paralysie."
+            },
+            {
+              "text": "Restaurer la plus ancienne sauvegarde disponible au site de reprise, puisque les sauvegardes anciennes sont les plus susceptibles d'être sans corruption liée à l'inondation.",
+              "rationale": "Incorrect : l'âge n'est pas l'intégrité. La plus ancienne sauvegarde maximise la perte sans vérifier qu'un point de restauration donné est cohérent."
+            }
+          ],
+          "takeaway": "La reprise est déclarée, séquencée et honnête sur l'âge des données : critères, dernières données saines, identité d'abord, limites communiquées."
+        },
+        "8133f698-0d41-4ddc-a02f-19aa151da882": {
+          "stem": "Le fournisseur SaaS fictif Brightpath Systems a construit un chatbot d'assistance sur un modèle d'IA tiers. Les transcriptions clients sont envoyées au fournisseur, mais personne ne possède la conservation des données, les abus par injection de prompt, la qualité des réponses ni l'escalade humaine. Le produit veut lancer pour tous les clients la semaine prochaine. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Lancer pour tous les clients avec un avertissement clair que les réponses d'IA peuvent être fausses, puisque des utilisateurs informés peuvent juger et que le fournisseur a un rapport SOC 2.",
+              "rationale": "Incorrect : un avertissement ne transfère aucune responsabilité sur conservation, abus ou escalade, et un rapport fournisseur ne possède pas la fonction de Brightpath."
+            },
+            {
+              "text": "Nommer l'équipe de sécurité propriétaire permanente du chatbot, puisque le risque IA est un sujet de sécurité et que le produit ne doit pas être ralenti par l'exploitation.",
+              "rationale": "Incorrect : la sécurité conseille et conteste ; le responsable d'une fonction client, de ses données et de sa qualité est le responsable produit/métier."
+            },
+            {
+              "text": "Nommer un responsable produit, avec sécurité/confidentialité ; lancement conditionné à conservation, tests d'abus, escalade, supervision et arrêt d'urgence.",
+              "rationale": "Correct : une fonction IA est un produit avec flux de données et modes de défaillance. Propriété, conservation contractuelle, tests d'abus et escalade précèdent le lancement."
+            },
+            {
+              "text": "Lancer pour tous les clients maintenant, échantillonner les journaux chaque semaine et les revoir chaque mois, puisque l'usage réel montrera les problèmes le plus vite.",
+              "rationale": "Incorrect : apprendre du préjudice client réel n'est pas un contrôle. Conservation et escalade se règlent avant le flux des transcriptions, pas après."
+            }
+          ],
+          "takeaway": "Une fonction IA exige un responsable comptable avant lancement : clauses de données, tests d'abus, escalade humaine, supervision et interrupteur d'arrêt."
+        },
+        "cbb87b43-3120-43cd-a5a9-fdfac4acaef8": {
+          "stem": "Chez la société de paiement fictive Valebridge Pay, QA a approuvé la build 412 après des tests de régression complets. Pour la livraison de vendredi, l'exploitation reconstruit depuis le même commit ; les dépendances se résolvent en versions plus récentes, produisant un binaire différent que personne n'a testé. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Déployer le binaire reconstruit vendredi avec les mêmes notes de livraison, puisqu'il vient du commit approuvé par QA et que la régression valide la source.",
+              "rationale": "Incorrect : QA a validé un artefact précis. Des dépendances plus récentes font un autre binaire ; même commit ne veut pas dire même logiciel."
+            },
+            {
+              "text": "Déployer le binaire reconstruit après un test rapide de la page d'accueil et de la connexion, puisque les parcours principaux prouvent que les dépendances sont sans danger.",
+              "rationale": "Incorrect : un test rapide échantillonne deux parcours ; il ne remplace pas la couverture de régression des chemins de paiement changés par les dépendances."
+            },
+            {
+              "text": "Signer le binaire reconstruit avec la clé de livraison et le déployer, puisqu'une signature valide prouve que l'artefact est fiable et vient du pipeline autorisé.",
+              "rationale": "Incorrect : signer atteste l'origine, pas la qualité. Cela signe fidèlement un binaire non testé et rend l'erreur officielle."
+            },
+            {
+              "text": "Promouvoir la build 412 signée testée par QA, vérifier son empreinte, configuration séparée, artefact précédent conservé pour retour arrière.",
+              "rationale": "Correct : construisez une fois, promouvez l'artefact testé inchangé, vérifiez empreinte et signature, et gardez le retour vers l'artefact connu précédent."
+            }
+          ],
+          "takeaway": "Construisez une fois et promouvez l'artefact testé : empreinte vérifiée, configuration séparée, version précédente conservée pour retour arrière."
         }
       },
       "es": {
@@ -153924,6 +154514,226 @@
             }
           ],
           "takeaway": "Secretos del pipeline: revoca lo filtrado, federa credenciales breves y limitadas, y guarda el resto en bóveda; nada de claves permanentes."
+        },
+        "af6e10cd-a096-4e34-a0bb-e626d932b267": {
+          "stem": "El minorista ficticio Fernwick Home se entera de que su proveedor de CRM añadirá un subencargado de análisis en otro país para procesar transcripciones de soporte con nombres y direcciones de clientes. El contrato exige aviso de 30 días y da a Fernwick derecho a oponerse. Producto quiere activar la función el lunes; no se ha hecho revisión de privacidad. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Activar la función el lunes, porque el proveedor de CRM tiene un informe SOC 2 vigente, evaluó a su subencargado y dio el aviso exigido por contrato.",
+              "rationale": "Incorrecto: el informe SOC 2 de un proveedor no libera a Fernwick de sus propias obligaciones de privacidad ni de su deber de evaluar el cambio."
+            },
+            {
+              "text": "Activar la función cifrando las transcripciones en tránsito, porque el cifrado hace irrelevantes el lugar de proceso y el acceso del subencargado.",
+              "rationale": "Incorrecto: el subencargado debe descifrar para analizar; el lugar, la finalidad, la retención y los accesos posteriores siguen importando."
+            },
+            {
+              "text": "Pausar la activación, evaluar finalidad y flujos con Privacidad y Legal, actualizar cláusulas y aviso al cliente, y registrar la decisión.",
+              "rationale": "Correcto: un subencargado y un país nuevos cambian el tratamiento; evalúa primero licitud y finalidad, luego contrato, aviso y decisión responsable."
+            },
+            {
+              "text": "Dejar que seguridad acepte el riesgo residual en el registro, anotar el plazo de oposición, y revisar al subencargado en la evaluación anual de proveedores.",
+              "rationale": "Incorrecto: seguridad no puede aceptar el riesgo legal y de privacidad por el negocio, y una revisión anual llega tarde si ya fluyen transcripciones."
+            }
+          ],
+          "takeaway": "Un subencargado nuevo es una decisión de tratamiento nueva: pausa, evalúa finalidad y licitud, contrata, avisa y registra al responsable."
+        },
+        "1a3db86a-a217-45a5-9e2b-d075b351ea79": {
+          "stem": "En la empresa logística ficticia Harrowgate Freight, el análisis de impacto fija la recuperación de nómina en un RTO de 4 horas y un RPO de 1 hora. Las copias reportan 100 % de éxito, pero la primera prueba de restauración tarda tres días. Un ejecutivo quiere marcar el plan de continuidad como conforme para la auditoría. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Reportar la brecha al responsable, financiar y reprobar la recuperación RTO/RPO —o revisar las tolerancias— con nómina manual mientras tanto.",
+              "rationale": "Correcto: el éxito de las copias no es recuperabilidad. El responsable debe ver la brecha probada, elegir inversión o tolerancias revisadas, y la nómina debe seguir."
+            },
+            {
+              "text": "Aumentar las copias a cada 15 minutos, añadir una copia fuera del sitio, y marcar el plan conforme, porque la frescura de copias pilota RTO y RPO.",
+              "rationale": "Incorrecto: copias más frecuentes pueden ayudar al RPO, pero no cambian una restauración de tres días frente a un RTO de cuatro horas."
+            },
+            {
+              "text": "Hacer que el equipo de seguridad edite el RTO del plan de continuidad a tres días para que la prueba pase, y decir a los auditores que el plan ya es conforme.",
+              "rationale": "Incorrecto: seguridad no puede reescribir sola las tolerancias del negocio para que una prueba pase; eso oculta el riesgo de paro de nómina a su responsable."
+            },
+            {
+              "text": "Hacer un ejercicio de mesa con el equipo de nómina y cerrar el hallazgo, porque un personal que conoce bien los pasos puede restaurar dentro del plazo requerido.",
+              "rationale": "Incorrecto: un ejercicio de mesa prueba decisiones, no el rendimiento de restauración. No convierte tres días medidos en cuatro horas."
+            }
+          ],
+          "takeaway": "La recuperabilidad se prueba con restauraciones frente a las tolerancias del análisis de impacto: reporta la brecha, corrige o revisa formalmente, nunca muevas la meta."
+        },
+        "2103d702-b3fb-47ca-911a-2c5c9e64493e": {
+          "stem": "En la aseguradora ficticia Pellinore Mutual, el registro de tarjetas de su jaula de colocación muestra una entrada anoche, pero el vídeo muestra a tres personas entrando juntas, incluido un técnico proveedor y un limpiador que quedó sin escolta. Instalaciones llama confiables a ambas empresas. ¿Cuál es la MEJOR respuesta?",
+          "options": [
+            {
+              "text": "Recapacitar a los guardias de turno, recordar por escrito la regla de escolta a ambas empresas proveedoras, y cerrar el hallazgo cuando acusen recibo de las cartas.",
+              "rationale": "Incorrecto: los recordatorios no corrigen un diseño que dejó entrar a tres personas con una tarjeta y a un limpiador sin escolta entre producción."
+            },
+            {
+              "text": "Instalar cámaras adicionales que cubran cada pasillo de la jaula y guardar el vídeo un año, para investigar con detalle cualquier entrada futura sin escolta.",
+              "rationale": "Incorrecto: grabar más mejora la evidencia posterior; no impide ni detecta a tiempo el acceso físico no autorizado en sí."
+            },
+            {
+              "text": "Revocar permanentemente el acceso de ambas empresas proveedoras e internalizar limpieza y mantenimiento con personal propio, porque terceros confiables no siguen las reglas del sitio.",
+              "rationale": "Incorrecto: una prohibición permanente es desproporcionada e impracticable; la falla es el control de entrada y la escolta, no la existencia de proveedores."
+            },
+            {
+              "text": "Imponer tarjeta individual con reglas anticolado y de escolta, conciliar los registros de tarjetas con el vídeo, revisar accesos a la jaula y probar los controles.",
+              "rationale": "Correcto: corrige la falla física —una persona, una tarjeta, visitantes escoltados—, concilia la evidencia, reduce accesos y verifica que se cumple."
+            }
+          ],
+          "takeaway": "El acceso físico es un control, no una cortesía: tarjeta individual, anticolado, visitantes escoltados, registros conciliados y aplicación probada."
+        },
+        "3c9d7a1d-8d3f-4994-a8f7-ebc7a391f591": {
+          "stem": "El procesador de reclamos ficticio Valebridge Pay migró su aplicación a la nube en lift-and-shift: desarrollo, pruebas y producción comparten una cuenta, la base está en una subred pública, las instantáneas pueden compartirse fuera, y todos usan un único rol administrador. La salida a producción es el viernes. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Salir a producción el viernes, porque el proveedor cloud asegura la infraestructura subyacente y la aplicación pasó sus pruebas funcionales en la cuenta compartida.",
+              "rationale": "Incorrecto: el proveedor asegura la nube, no la arquitectura del cliente. Cuenta compartida, datos públicos y rol admin único son fallas del cliente."
+            },
+            {
+              "text": "Pausar la salida; reconstruir la zona de aterrizaje: cuentas separadas, subredes privadas, roles mínimos, uso compartido controlado y registro central.",
+              "rationale": "Correcto: arquitectura primero —aislamiento de entornos, datos en privado, identidad acotada y registro— antes de que lleguen reclamos reales."
+            },
+            {
+              "text": "Poner un cortafuegos de aplicaciones web y límite de velocidad delante y salir a producción, porque filtrar tráfico hostil compensa el diseño que hay debajo.",
+              "rationale": "Incorrecto: un WAF filtra un tipo de tráfico; no corrige una base pública, instantáneas compartibles ni un rol administrador universal."
+            },
+            {
+              "text": "Cifrar los discos e instantáneas de la base y salir como estaba previsto, porque el cifrado en reposo hace seguros la ubicación de red y el uso compartido de instantáneas.",
+              "rationale": "Incorrecto: el cifrado en reposo no impide que un uso compartido de apariencia autorizada o un rol sobreprivilegiado lea datos descifrados vía la plataforma."
+            }
+          ],
+          "takeaway": "El lift-and-shift mueve la carga, no la responsabilidad: aísla cuentas, privatiza los datos, acota la identidad y registra centralmente antes de producción."
+        },
+        "d8250340-457f-4a02-b077-7c543d9d6e00": {
+          "stem": "En el hospital universitario ficticio Merrivale Health, las reglas del cortafuegos se construyeron con cuidado para IPv4. Los hosts también usan doble pila IPv6, un servicio nuevo lo requiere, y un escaneo muestra un servidor de registros alcanzable desde Internet por IPv6 sin ninguna restricción IPv4. ¿Cuál es la MEJOR respuesta?",
+          "options": [
+            {
+              "text": "Desactivar IPv6 en cada host esta noche y bloquear sus anuncios en el conmutador, porque eliminar el protocolo es más simple que gobernar una segunda pila.",
+              "rationale": "Incorrecto: un servicio nuevo requiere IPv6; desactivarlo todo lo rompe y hosts no gestionados pueden reactivar la pila en silencio."
+            },
+            {
+              "text": "Poner las direcciones IPv6 detrás de traducción de direcciones de red, porque la traducción oculta los hosts internos y hace aplicar la base de reglas IPv4 existente.",
+              "rationale": "Incorrecto: la traducción no es una política de seguridad ni importa las reglas IPv4; el servidor seguiría alcanzable bajo reglas que nadie escribió."
+            },
+            {
+              "text": "Inventariar los flujos IPv6, aplicar denegación por defecto equivalente, controlar anuncios de router, supervisar ambas pilas y probar desde fuera.",
+              "rationale": "Correcto: gobierna la pila que operas —misma denegación por defecto en IPv6, autoconfiguración controlada, supervisión de doble pila y verificación externa."
+            },
+            {
+              "text": "Confiar en el cortafuegos local de cada host para IPv6, porque las reglas del equipo siguen al servidor y las reglas centrales de red solo sirven al espacio IPv4.",
+              "rationale": "Incorrecto: reglas de host no gestionadas derivan por máquina sin garantía central; el desvío existe justo porque una pila quedó sin gobernar."
+            }
+          ],
+          "takeaway": "Una segunda pila es un segundo perímetro: inventaríala, aplica denegación por defecto a ambas, controla la autoconfiguración y verifica desde fuera."
+        },
+        "e96bedf7-f05c-4b57-97b6-beb990398f96": {
+          "stem": "En el fabricante ficticio Aldergrove Components, la cuenta VPN de un contratista de mantenimiento, protegida por MFA, puede alcanzar sistemas financieros, copias y la red de fábrica a cualquier hora. El contratista solo necesita una aplicación de supervisión en horario laboral. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Mantener la VPN tal cual, porque el MFA en la cuenta da una garantía fuerte y restringir rutas arriesgaría romper inesperadamente el trabajo de mantenimiento del contratista.",
+              "rationale": "Incorrecto: el MFA autentica el inicio de sesión; no justifica alcance las 24 horas a finanzas, copias y fábrica por una aplicación."
+            },
+            {
+              "text": "Restringir la VPN al rango de IP de la oficina del contratista y revisar los registros cada semana, porque una red de origen conocida hace aceptable el alcance interno.",
+              "rationale": "Incorrecto: la IP de origen es una señal débil —compartida, a veces suplantable, e inútil si cualquier host de ese rango se compromete."
+            },
+            {
+              "text": "Mover al contratista a un servidor de salto interno, porque un servidor intermedio por sí solo limita lo que un usuario remoto puede alcanzar tras iniciar sesión con MFA.",
+              "rationale": "Incorrecto: un servidor de salto con las mismas rutas amplias es una puerta más bonita al mismo alcance plano; el control es la segmentación, no el salto."
+            },
+            {
+              "text": "Sustituir la VPN amplia por acceso por aplicación: usuarios nombrados, dispositivos verificados, horario laboral, mínimo privilegio y registro.",
+              "rationale": "Correcto: concede la única aplicación, a personas nombradas, en dispositivos verificados, en horario laboral, y regístralo. Nada más debe ser alcanzable."
+            }
+          ],
+          "takeaway": "El acceso remoto debe alcanzar una aplicación, no una red: identidad nombrada, dispositivo verificado, mínimo privilegio, límites de horario y registro de sesiones."
+        },
+        "2c6b3721-525b-491c-ac37-b013508fb7f1": {
+          "stem": "Durante una congelación de cambios de fiestas en el minorista ficticio Northgate Outfitters, un proveedor publica un parche para una falla explotada activamente en un equipo expuesto a Internet. Parchear exige un reinicio de 20 minutos; quedan diez días de congelación. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Esperar a que termine la congelación en diez días, porque la congelación protege la temporada alta y un reinicio imprevisto podría interrumpir las ventas en el momento más cargado.",
+              "rationale": "Incorrecto: una congelación gobierna el riesgo de cambio, no suspende el juicio. Diez días expuesto a explotación activa es el mayor riesgo comercial."
+            },
+            {
+              "text": "Usar la vía de cambio de emergencia: evaluar impacto, obtener aprobación de emergencia, probar y respaldar, preparar reversión y comunicaciones, y parchear en ventana controlada.",
+              "rationale": "Correcto: las congelaciones necesitan una vía de emergencia. Un parche evaluado, aprobado, reversible y comunicado supera al silencio y a diez días expuesto."
+            },
+            {
+              "text": "Parchear el equipo en silencio de noche sin avisar al comité de cambios, porque la corrección es urgente y el papeleo solo retrasaría cerrar una falla explotada.",
+              "rationale": "Incorrecto: la urgencia no deroga la responsabilidad. Un cambio silencioso no deja aprobación, ni plan de reversión, ni quién explique una caída."
+            },
+            {
+              "text": "Apagar el equipo hasta que acabe la congelación y decir al negocio que se arregle sin él, porque un dispositivo apagado no puede explotarse desde Internet en absoluto.",
+              "rationale": "Incorrecto: un apagado indefinido cambia un reinicio manejable de 20 minutos por diez días de servicio perdido, sin decisión evaluada ni plan de regreso."
+            }
+          ],
+          "takeaway": "Una congelación de cambios necesita una vía de emergencia: evalúa, aprueba, prepara la reversión, comunica y parchea. Ni el silencio ni esperar son control."
+        },
+        "66d47fbb-e4de-45be-b5f4-9e9f73273d0b": {
+          "stem": "Una inundación cierra la sede de la aseguradora ficticia Pellinore Mutual. La replicación de recuperación lleva 18 horas de retraso, y la última prueba de conmutación falló en una dependencia de identidad. Un ejecutivo ordena la conmutación completa inmediata de todos los sistemas. ¿Cuál es la MEJOR respuesta?",
+          "options": [
+            {
+              "text": "El responsable declara el desastre según criterios; verificar datos sanos, secuenciar identidad y servicios críticos, comunicar los límites.",
+              "rationale": "Correcto: declaración, datos sanos y orden de dependencias antes que velocidad. Los usuarios deben saber que trabajan con datos de hace 18 horas."
+            },
+            {
+              "text": "Conmutar todos los sistemas de inmediato como se ordenó y avisar después a los usuarios, porque cualquier servicio en recuperación es mejor que ninguno.",
+              "rationale": "Incorrecto: conmutar datos viejos, quizá inconsistentes, sobre una identidad rota puede corromper registros y bloquear a todos a la vez."
+            },
+            {
+              "text": "Esperar a que reabra la sede y evitar toda conmutación, porque el cerebro dividido entre dos sitios es el peor resultado y las inundaciones bajan en pocos días.",
+              "rationale": "Incorrecto: negarse a recuperar abandona el plan de continuidad y sus tolerancias; la respuesta es una conmutación declarada y secuenciada, no parálisis."
+            },
+            {
+              "text": "Restaurar la copia más antigua disponible en el sitio de recuperación, porque las copias antiguas son las más propensas a estar libres de corrupción por la inundación.",
+              "rationale": "Incorrecto: la antigüedad no es integridad. La copia más antigua maximiza la pérdida sin verificar que un punto de restauración dado sea consistente."
+            }
+          ],
+          "takeaway": "La recuperación se declara, se secuencia y es honesta sobre la edad de los datos: criterios, últimos datos sanos, identidad primero, límites comunicados."
+        },
+        "8133f698-0d41-4ddc-a02f-19aa151da882": {
+          "stem": "El proveedor SaaS ficticio Brightpath Systems construyó un chatbot de soporte sobre un modelo de IA de terceros. Las transcripciones de clientes se envían al proveedor, pero nadie es dueño de la retención de datos, el abuso por inyección de prompt, la calidad de respuestas ni la escalación humana. Producto quiere lanzarlo a todos los clientes la próxima semana. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Lanzarlo a todos los clientes con un aviso claro de que las respuestas de IA pueden fallar, porque usuarios informados pueden juzgar y el proveedor tiene informe SOC 2.",
+              "rationale": "Incorrecto: un aviso no transfiere responsabilidad sobre retención, abuso o escalación, y un informe del proveedor no es dueño de la función de Brightpath."
+            },
+            {
+              "text": "Nombrar al equipo de seguridad dueño permanente del chatbot, porque el riesgo de IA es tema de seguridad y producto no debe frenarse con deberes operativos.",
+              "rationale": "Incorrecto: seguridad asesora y cuestiona; el responsable de una función al cliente, sus datos y su calidad es el responsable de producto/negocio."
+            },
+            {
+              "text": "Nombrar un responsable de producto con seguridad/privacidad; lanzamiento condicionado a retención, pruebas de abuso, escalación, supervisión y apagado.",
+              "rationale": "Correcto: una función de IA es un producto con flujos de datos y modos de falla. Propiedad, retención contratada, pruebas de abuso y escalación preceden al lanzamiento."
+            },
+            {
+              "text": "Lanzarlo a todos los clientes ahora, muestrear registros cada semana y revisarlos cada mes, porque el uso real mostrará los problemas más rápido.",
+              "rationale": "Incorrecto: aprender del daño real al cliente no es un control. Retención y escalación se resuelven antes de que fluyan transcripciones, no después."
+            }
+          ],
+          "takeaway": "Una función de IA necesita un responsable antes del lanzamiento: cláusulas de datos, pruebas de abuso, escalación humana, supervisión e interruptor de apagado."
+        },
+        "cbb87b43-3120-43cd-a5a9-fdfac4acaef8": {
+          "stem": "En la empresa de pagos ficticia Valebridge Pay, QA aprobó la build 412 tras pruebas de regresión completas. Para la entrega del viernes, operaciones reconstruye desde el mismo commit; las dependencias se resuelven a versiones más nuevas, produciendo un binario distinto que nadie ha probado. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Desplegar el binario reconstruido el viernes, porque viene del mismo commit fuente que QA aprobó y la identidad de la fuente es lo que valida la regresión.",
+              "rationale": "Incorrecto: QA validó un artefacto concreto. Dependencias más nuevas hacen otro binario; mismo commit no significa mismo software."
+            },
+            {
+              "text": "Desplegar el binario reconstruido tras una prueba rápida de la página principal y el inicio de sesión, porque los recorridos principales prueban que las dependencias son inofensivas.",
+              "rationale": "Incorrecto: una prueba rápida muestrea dos recorridos; no sustituye la cobertura de regresión de rutas de pago cambiadas por dependencias nuevas."
+            },
+            {
+              "text": "Firmar el binario reconstruido con la clave de entrega y desplegarlo, porque una firma válida prueba que el artefacto es confiable y viene del pipeline autorizado.",
+              "rationale": "Incorrecto: firmar atestigua origen, no calidad. Firma fielmente un binario no probado y hace oficial el error."
+            },
+            {
+              "text": "Promover la build 412 firmada exacta que QA probó por cada entorno, verificar su resumen, mantener la configuración separada y guardar el artefacto anterior.",
+              "rationale": "Correcto: construye una vez, promueve el artefacto probado sin cambios, verifica resumen y firma, y guarda la reversión al artefacto conocido anterior."
+            }
+          ],
+          "takeaway": "Construye una vez y promueve el artefacto probado: resumen verificado, configuración separada, versión anterior conservada para reversión."
         }
       }
     },
@@ -157257,13 +158067,13 @@
     },
     "scenarioBacklog": [
       {
-        "title": "Change freeze, emergency patch",
-        "domain": 7,
+        "title": "Acquisition due diligence, inherited security debt",
+        "domain": 1,
         "status": "backlog"
       },
       {
-        "title": "The AI feature with no owner",
-        "domain": 8,
+        "title": "Lookalike domain, email authentication gaps",
+        "domain": 4,
         "status": "backlog"
       }
     ]

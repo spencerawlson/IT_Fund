@@ -558,6 +558,14 @@ export function validateCisspPhase2(
       if (!isText(opt?.text) || !isText(opt?.rationale)) fail(`question ${q.id} option needs text + rationale`);
     }
     if (!(q.correctIndex >= 0 && q.correctIndex < 4)) fail(`question ${q.id} correctIndex out of range`);
+    const enLengths = q.options.map((o) => o.text.length);
+    const enLongestDistractor = Math.max(...enLengths.filter((_, i) => i !== q.correctIndex));
+    if (enLengths[q.correctIndex] >= enLongestDistractor) {
+      fail(`question ${q.id} correct option is the longest (en)`);
+    }
+    if (Math.min(...enLengths) < 0.8 * Math.max(...enLengths)) {
+      fail(`question ${q.id} option lengths are unbalanced (en)`);
+    }
     if (q.language !== 'en' || JSON.stringify(q.translationsPending) !== JSON.stringify([])) {
       fail(`question ${q.id} must be English-authored with fr/es shipped (translationsPending [])`);
     }
@@ -566,9 +574,9 @@ export function validateCisspPhase2(
     if (perDomain[domain] !== 8) fail(`expected 8 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
   }
   for (const domain of [1, 3, 4, 7, 8]) {
-    if (perDomain[domain] !== 2) fail(`expected 2 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
+    if (perDomain[domain] !== 4) fail(`expected 4 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
   }
-  if (questions.length !== 34) fail(`expected 34 judgment questions, got ${questions.length}`);
+  if (questions.length !== 44) fail(`expected 44 judgment questions, got ${questions.length}`);
   // Translation overlays (judgment + diagnostic): complete fr + es for
   // EVERY question, keyed by the shared UUID, options in authored order
   // (correctIndex is language-neutral). A missing/extra UUID, a short

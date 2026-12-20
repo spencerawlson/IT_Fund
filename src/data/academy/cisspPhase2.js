@@ -14,13 +14,13 @@
 //   2. The CISSP relevance tier (core vs supplementary) used by the exam
 //      sampler. Tiering changes WHICH cards fill a domain quota, never the
 //      quota itself — domain weights are unchanged.
-//   3. Thirty-four reviewed judgment questions (8 each: Domains 2, 5, 6;
-//      2 each: Domains 1, 3, 4, 7, 8). Original,
+//   3. Forty-four reviewed judgment questions (8 each: Domains 2, 5, 6;
+//      4 each: Domains 1, 3, 4, 7, 8). Original,
 //      fictional scenarios. Translated fr-FR + es in
 //      src/data/academy/i18n/cissp-judgment.{fr,es}.js (shared UUIDs, same
 //      option order); the exporter validates completeness and the backend
 //      serves the overlay inside a fr/es CISSP exam.
-//   4. The remaining 2 scenario ideas as backlog only (titles/domains,
+//   4. Two further scenario ideas as backlog only (titles/domains,
 //      status "backlog" — not implemented, not served as questions).
 //
 // Objective titles below are short paraphrases for internal mapping, not a
@@ -178,9 +178,10 @@ const judgment = (q) => ({
   ...q,
 });
 
-// Thirty-four reviewed judgment questions. correctIndex is deliberately varied
+// Forty-four reviewed judgment questions. correctIndex is deliberately varied
 // (first six 2, 0, 1, 3, 1, 2; queue-1 batch 1, 3, 0, 2, 3, 1;
-// audit P2 slice A 1, 3, 0, 2, 3, 1, 2, 0, 1, 3) and the
+// audit P2 slice A 1, 3, 0, 2, 3, 1, 2, 0, 1, 3; grow batch
+// 2, 0, 3, 1, 2, 3, 1, 0, 2, 3) and the
 // server preserves authored option order for these, so the variety
 // survives into the exam. Never reuse or edit a UUID.
 export const CISSP_JUDGMENT_QUESTIONS = [
@@ -821,6 +822,140 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     correctIndex: 3,
     takeaway: "Pipeline secrets: revoke what leaked, federate short-lived scoped credentials, and vault the rest — no standing admin keys.",
   }),
+  // Grow batch (Dec 19, 2026): 2 more each for Domains 1, 3, 4, 7, 8
+  // (4 each, 44 total), including the last two backlog scenarios (D7
+  // change freeze, D8 AI feature with no owner). Length-balanced
+  // EN/FR/ES like the batches above.
+  judgment({
+    id: 'af6e10cd-a096-4e34-a0bb-e626d932b267',
+    domain: 1, objectiveId: '1.3', difficulty: 'advanced',
+    stem: "Fictional retailer Fernwick Home learns its CRM vendor will add an analytics sub-processor in another country to process support transcripts containing customer names and addresses. The contract requires 30 days' notice and gives Fernwick a right to object. Product wants the feature enabled Monday; no privacy review has been done. What is the BEST action?",
+    options: [
+      { text: "Enable the feature on Monday, since the CRM vendor holds a current SOC 2 report, has vetted its own sub-processor for security, and gave the required notice.", rationale: "Wrong: a vendor's SOC 2 report does not discharge Fernwick's own privacy obligations or its contractual right and duty to assess the change." },
+      { text: "Enable the feature but encrypt transcripts in transit, since encryption makes the processing location and the sub-processor's access irrelevant.", rationale: "Wrong: the sub-processor must decrypt to analyse, so location, purpose, retention and onward access still matter legally and practically." },
+      { text: "Pause enablement, assess purpose and flows with Privacy and Legal, update the processing terms and customer notice, and record the owner's decision.", rationale: "Correct: a new sub-processor and country change the processing; assess lawfulness and purpose first, then contract, notice and an accountable decision." },
+      { text: "Let the security team accept the residual risk in the risk register, note the objection window, and review the sub-processor at the annual vendor assessment.", rationale: "Wrong: security cannot accept privacy and legal risk for the business, and an annual review is too late once transcripts are already flowing." },
+    ],
+    correctIndex: 2,
+    takeaway: "A new sub-processor is a new processing decision: pause, assess purpose and lawfulness, contract it, notify, and record the accountable owner.",
+  }),
+  judgment({
+    id: '1a3db86a-a217-45a5-9e2b-d075b351ea79',
+    domain: 1, objectiveId: '1.4', difficulty: 'advanced',
+    stem: "At fictional logistics firm Harrowgate Freight, the business impact analysis sets payroll recovery at a 4-hour RTO and 1-hour RPO. Backups report 100% success, but the first restore test takes three days. An executive wants the continuity plan marked compliant for the audit. What is the BEST action?",
+    options: [
+      { text: "Report the gap to the business owner, fund and retest recovery meeting the RTO/RPO — or formally revise tolerances — with manual payroll meanwhile.", rationale: "Correct: backup success is not recoverability. The owner must see the tested gap, choose investment or revised tolerances, and keep payroll running meanwhile." },
+      { text: "Increase backup frequency to every 15 minutes, add a second backup copy off site, and mark the plan compliant, since fresher backups drive both RTO and RPO.", rationale: "Wrong: more frequent backups may help RPO, but they do nothing for a three-day restore against a four-hour RTO." },
+      { text: "Have the security team edit the RTO in the continuity plan to three days so the restore test passes, and tell the auditors the plan is now fully compliant.", rationale: "Wrong: security cannot unilaterally rewrite business tolerances to make a test pass; that hides a payroll outage risk from its owner." },
+      { text: "Run a tabletop exercise with the payroll team and close the finding, since staff who know the recovery steps well can restore service within the required window.", rationale: "Wrong: a tabletop tests decisions, not restore performance. It cannot turn a measured three-day restore into four hours." },
+    ],
+    correctIndex: 0,
+    takeaway: "Recoverability is proven by restore tests against the BIA tolerances — report the gap to the owner, fix or formally revise, never edit the target.",
+  }),
+  judgment({
+    id: '2103d702-b3fb-47ca-911a-2c5c9e64493e',
+    domain: 3, objectiveId: '3.3', difficulty: 'advanced',
+    stem: "At fictional insurer Pellinore Mutual, badge logs for its colocation cage show one entry last night, but camera footage shows three people entering together, including a vendor technician and a cleaner who stayed unescorted. Facilities calls both firms trusted. What is the BEST response?",
+    options: [
+      { text: "Retrain the guards on duty, remind both vendor firms of the escort policy in writing, and close the finding once the reminder letters have been acknowledged.", rationale: "Wrong: reminders do not fix a design that let three people in on one badge and left a cleaner unescorted among production systems." },
+      { text: "Install additional cameras covering every cage aisle and retain footage for a year, so any future unescorted entry can be investigated in full detail afterwards.", rationale: "Wrong: more recording improves after-the-fact evidence; it does not prevent or detect-in-time the unauthorised physical access itself." },
+      { text: "Revoke both vendor firms' access permanently and bring all cleaning and maintenance in-house, since trusted third parties have shown they cannot follow site rules.", rationale: "Wrong: a permanent ban is disproportionate and impractical; the failure is entry control and escort enforcement, not the existence of vendors." },
+      { text: "Enforce individual badging with anti-tailgating and escort rules, reconcile badge logs to footage, review who holds cage access, and test the controls.", rationale: "Correct: fix the physical control failure — one person, one badge, escorted visitors — then reconcile evidence, prune access and verify it holds." },
+    ],
+    correctIndex: 3,
+    takeaway: "Physical access is a control, not a courtesy: individual badging, anti-tailgating, escorted visitors, reconciled logs and tested enforcement.",
+  }),
+  judgment({
+    id: '3c9d7a1d-8d3f-4994-a8f7-ebc7a391f591',
+    domain: 3, objectiveId: '3.4', difficulty: 'advanced',
+    stem: "Fictional claims processor Valebridge Pay lift-and-shifted its application to the cloud: development, test and production share one account, the database sits in a public subnet, snapshots can be shared externally, and one administrator role is used by everyone. Go-live is Friday. What is the BEST action?",
+    options: [
+      { text: "Go live on Friday, since the cloud provider secures the underlying infrastructure and the application itself passed its functional tests in the shared account.", rationale: "Wrong: the provider secures the cloud, not the customer's architecture. Shared accounts, public data tiers and one admin role are the customer's failures." },
+      { text: "Pause go-live; rebuild the landing zone with separate accounts, private subnets, least-privilege roles, controlled sharing and central logging.", rationale: "Correct: architecture first — isolation between environments, private data tiers, scoped identity and logging — before real claims data arrives." },
+      { text: "Put a web application firewall and rate limiting in front of the application and go live, since filtering hostile web traffic compensates for the design underneath.", rationale: "Wrong: a WAF filters one traffic type; it does not fix a public database, shareable snapshots or a universal administrator role." },
+      { text: "Encrypt the database disks and snapshots and go live as planned, since encryption at rest makes network placement and snapshot sharing safe for production data.", rationale: "Wrong: encryption at rest does not stop an authorised-looking share or an over-privileged role from reading decrypted data through the platform." },
+    ],
+    correctIndex: 1,
+    takeaway: "Lift-and-shift moves the workload, not the responsibility: isolate accounts, privatise data tiers, scope identity and log centrally before go-live.",
+  }),
+  judgment({
+    id: 'd8250340-457f-4a02-b077-7c543d9d6e00',
+    domain: 4, objectiveId: '4.1', difficulty: 'advanced',
+    stem: "At fictional university hospital Merrivale Health, firewall rules were carefully built for IPv4. Hosts also run dual-stack IPv6, a new service requires it, and a scan shows a records server reachable from the internet over IPv6 with none of the IPv4 restrictions. What is the BEST response?",
+    options: [
+      { text: "Disable IPv6 on every host tonight, since removing the protocol entirely is simpler and safer than governing a second network stack alongside the first one.", rationale: "Wrong: the stem says a new service requires IPv6; blanket disabling breaks it and unmanaged hosts may re-enable the stack silently." },
+      { text: "Place the IPv6 addresses behind network address translation, since translation hides internal hosts and makes the existing IPv4 rule base apply to them as well.", rationale: "Wrong: translation is not a security policy and does not import IPv4 rules; the server would remain reachable under rules nobody wrote." },
+      { text: "Inventory IPv6 flows, apply equivalent default-deny rules, control router advertisements, monitor both stacks and test external reachability of every service.", rationale: "Correct: govern the stack you run — same default-deny intent on IPv6, controlled autoconfiguration, dual-stack monitoring and external verification." },
+      { text: "Rely on each host's local firewall for IPv6, since endpoint rules travel with the server and central network rules are only needed for the IPv4 address space.", rationale: "Wrong: unmanaged host rules drift per machine and give no central assurance; the bypass exists precisely because one stack was left ungoverned." },
+    ],
+    correctIndex: 2,
+    takeaway: "A second stack is a second perimeter: inventory it, apply default-deny to both, control autoconfiguration and verify from outside.",
+  }),
+  judgment({
+    id: 'e96bedf7-f05c-4b57-97b6-beb990398f96',
+    domain: 4, objectiveId: '4.3', difficulty: 'advanced',
+    stem: "At fictional manufacturer Aldergrove Components, a maintenance contractor's VPN account, protected by MFA, can reach finance systems, backups and the factory network at any hour. The contractor only needs one monitoring application during business hours. What is the BEST action?",
+    options: [
+      { text: "Keep the VPN as it is, since MFA on the account gives strong assurance and restricting routes would risk breaking the contractor's maintenance work unexpectedly.", rationale: "Wrong: MFA authenticates the login; it does not justify 24-hour reach into finance, backups and the factory for one application." },
+      { text: "Restrict the VPN to the contractor's office IP address range, since a known source network makes broad internal reachability acceptable for a trusted supplier.", rationale: "Wrong: source IP is a weak signal — shared, spoofable in some paths, and useless once any host in that range is compromised." },
+      { text: "Move the contractor to a jump host inside the network, since an intermediate server by itself limits what a remote user can reach after signing in with MFA.", rationale: "Wrong: a jump host with the same broad routes is a nicer doorway into the same flat reach; segmentation, not the hop, is the control." },
+      { text: "Replace broad VPN reach with per-application access for named users on checked devices, limited to business hours, least privilege and logged sessions.", rationale: "Correct: grant the one application, to named people, on posture-checked devices, in hours — and log it. Nothing else needs to be reachable." },
+    ],
+    correctIndex: 3,
+    takeaway: "Remote access should reach an application, not a network: named identity, checked device, least privilege, time bounds and session logging.",
+  }),
+  judgment({
+    id: '2c6b3721-525b-491c-ac37-b013508fb7f1',
+    domain: 7, objectiveId: '7.1', difficulty: 'advanced',
+    stem: "During a holiday change freeze at fictional retailer Northgate Outfitters, a vendor releases a patch for an internet-facing appliance flaw that is being actively exploited. Patching needs a 20-minute reboot; the freeze has ten days left. What is the BEST action?",
+    options: [
+      { text: "Wait until the freeze ends in ten days, since the freeze exists to protect peak trading and an unplanned reboot could interrupt sales at the busiest time.", rationale: "Wrong: a freeze governs change risk, it does not suspend judgement. Ten days exposed to active exploitation is the larger trading risk." },
+      { text: "Use the emergency change path: assess impact, get emergency approval, test and back up, prepare rollback and communications, then patch in a controlled window.", rationale: "Correct: freezes need an emergency lane. Assessed, approved, reversible and communicated patching beats both silent action and ten exposed days." },
+      { text: "Patch the appliance quietly overnight without telling the change board, since the fix is urgent and paperwork would only slow down closing a known exploited hole.", rationale: "Wrong: urgency does not repeal accountability. A silent change leaves no approval, no rollback plan and no one able to explain an outage." },
+      { text: "Switch the appliance off until the freeze ends and tell the business to work around it, since a powered-down device cannot be exploited from the internet at all.", rationale: "Wrong: indefinite shutdown trades a manageable 20-minute reboot for ten days of lost service, without an assessed decision or a return plan." },
+    ],
+    correctIndex: 1,
+    takeaway: "A change freeze needs an emergency lane: assess, approve, prepare rollback, communicate — then patch. Neither silence nor waiting is control.",
+  }),
+  judgment({
+    id: '66d47fbb-e4de-45be-b5f4-9e9f73273d0b',
+    domain: 7, objectiveId: '7.3', difficulty: 'advanced',
+    stem: "Flooding closes the headquarters of fictional insurer Pellinore Mutual. Disaster-recovery replication is 18 hours behind, and the last failover test failed on an identity dependency. An executive orders immediate full failover of every system. What is the BEST response?",
+    options: [
+      { text: "Owner declares the disaster by agreed criteria; verify last known-good data, sequence identity and critical services first, communicate data limits.", rationale: "Correct: declaration, known-good data and dependency order come before speed. Users must know they are working with 18-hour-old data." },
+      { text: "Fail over every system immediately as ordered and notify users afterwards, since any service at the recovery site is better than none and gaps reconcile later.", rationale: "Wrong: failing over stale, possibly inconsistent data over a broken identity dependency can corrupt records and lock everyone out at once." },
+      { text: "Wait for headquarters to reopen and avoid failover entirely, since split-brain between two sites is the worst outcome and flooding usually recedes within a few days.", rationale: "Wrong: refusing recovery abandons the continuity plan and its tolerances; the answer is a sequenced, declared failover, not paralysis." },
+      { text: "Restore the oldest available backup at the recovery site, since older backups are the most likely to be free of flood-related corruption and replication errors.", rationale: "Wrong: age is not integrity. The oldest backup maximises data loss without verifying that any particular restore point is consistent." },
+    ],
+    correctIndex: 0,
+    takeaway: "Disaster recovery is declared, sequenced and honest about data age: criteria, last known-good, identity first, limits communicated.",
+  }),
+  judgment({
+    id: '8133f698-0d41-4ddc-a02f-19aa151da882',
+    domain: 8, objectiveId: '8.1', difficulty: 'advanced',
+    stem: "Fictional SaaS provider Brightpath Systems built a support chatbot on a third-party AI model. Customer transcripts are sent to the vendor, but nobody owns data retention, prompt-injection abuse, output quality or human escalation. Product wants to launch to all customers next week. What is the BEST action?",
+    options: [
+      { text: "Launch to all customers with a clear disclaimer that AI answers may be wrong, since informed users can judge the output and the vendor holds a SOC 2 report.", rationale: "Wrong: a disclaimer transfers no accountability for retention, abuse or escalation, and a vendor report does not own Brightpath's feature." },
+      { text: "Assign the security team as permanent owner of the chatbot, since AI risk is a security topic and product teams should not be slowed by operational duties.", rationale: "Wrong: security advises and challenges; the accountable owner of a customer feature, its data and its quality is the product/business owner." },
+      { text: "Name an accountable product owner with security/privacy; gate launch on retention terms, abuse testing, escalation, monitoring and a kill switch.", rationale: "Correct: an AI feature is a product with data flows and failure modes. Ownership, contracted retention, abuse testing and escalation precede launch." },
+      { text: "Launch to all customers now, sample conversation logs weekly and review them monthly, since real usage will show retention, abuse and quality problems fastest.", rationale: "Wrong: learning from live customer harm is not a control. Retention and escalation must be settled before transcripts flow, not discovered after." },
+    ],
+    correctIndex: 2,
+    takeaway: "An AI feature needs an accountable owner before launch: data terms, abuse testing, human escalation, monitoring and a kill switch.",
+  }),
+  judgment({
+    id: 'cbb87b43-3120-43cd-a5a9-fdfac4acaef8',
+    domain: 8, objectiveId: '8.3', difficulty: 'advanced',
+    stem: "At fictional payments firm Valebridge Pay, QA approved build 412 after full regression testing. For Friday's release, operations rebuilds from the same commit; dependencies resolve to newer versions, producing a different binary that nobody has tested. What is the BEST action?",
+    options: [
+      { text: "Deploy the rebuilt binary on Friday with the release notes unchanged, since it comes from the same commit QA approved and source identity is what regression validates.", rationale: "Wrong: QA validated a specific artifact. Newer dependencies make a different binary; same commit does not mean same software." },
+      { text: "Deploy the rebuilt binary after a quick smoke test of the home page and login, since the main user journeys working proves the dependency changes are harmless.", rationale: "Wrong: a smoke test samples two journeys; it cannot stand in for regression coverage of payment paths changed by new dependencies." },
+      { text: "Sign the rebuilt binary with the release key and deploy it, since a valid signature proves the artifact is trustworthy and came from the authorised build pipeline.", rationale: "Wrong: signing attests origin, not quality. It faithfully signs an untested binary and makes the mistake look official." },
+      { text: "Promote the exact signed build 412 that QA tested through each environment, verify its digest, keep configuration separate, retain prior artifact for rollback.", rationale: "Correct: build once, promote the tested artifact unchanged, verify digest and signature, and keep rollback to the previous known artifact." },
+    ],
+    correctIndex: 3,
+    takeaway: "Build once and promote the tested artifact: digest-verified, configuration separate, prior version retained for rollback.",
+  }),
 ];
 
 
@@ -1087,10 +1222,11 @@ export const CISSP_DIAGNOSTIC_QUESTIONS = [
   ], correctIndex: 3, takeaway: 'Generated code is untrusted input until reviewed and tested.' }),
 ];
 
-// Remaining Phase 2 scenarios: backlog only (2). The other 10 backlog
-// scenarios shipped as judgment questions in audit P2 slice A (Dec 19,
-// 2026). Titles/domains for planning; neither is implemented or served yet.
+// Remaining Phase 2 scenarios: backlog only (2). The previous backlog
+// shipped as judgment questions (audit P2 slice A + the Dec 19, 2026 grow
+// batch, which took the last two: change freeze, AI feature with no
+// owner). Titles/domains for planning; neither is implemented or served.
 export const CISSP_SCENARIO_BACKLOG = [
-  { title: 'Change freeze, emergency patch', domain: 7, status: 'backlog' },
-  { title: 'The AI feature with no owner', domain: 8, status: 'backlog' },
+  { title: 'Acquisition due diligence, inherited security debt', domain: 1, status: 'backlog' },
+  { title: 'Lookalike domain, email authentication gaps', domain: 4, status: 'backlog' },
 ];
