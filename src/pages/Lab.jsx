@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 // 3D scenes are code-split: three.js (~600 KB) only loads when a 3D subject is opened,
 // never as part of the initial bundle.
+const EquipmentInspection = React.lazy(() => import('@/components/three/EquipmentInspection'));
 const Motherboard3D = React.lazy(() => import('@/components/three/Motherboard3D'));
 const Vpc3D = React.lazy(() => import('@/components/three/Vpc3D'));
 const LoadBalancer3D = React.lazy(() => import('@/components/three/LoadBalancer3D'));
@@ -207,6 +208,7 @@ const BUILD_IN_LAB = {
   'python-lab': ['py-basics-001', 'py-netauto-001', 'py-automation-001'],
 };
 
+const INSPECTABLE_EQUIPMENT = new Set(['rack-server', 'switch', 'ups', 'nas', 'router', 'access-point', 'patch-panel', 'firewall-3d']);
 const isWorkbench = (id) => id === 'motherboard' || id === 'server-rack' || id === 'switch';
 const is3D = (id) => (SUBJECT_BY_ID[id]?.kind || '') === '3d';
 
@@ -227,6 +229,10 @@ function Stage({ id }) {
   const refs = getModulesForLab(id);
   const Renderer = RENDERERS[id];
   const exercise = VISUAL_EXERCISES[id];
+  const hasModel = INSPECTABLE_EQUIPMENT.has(id);
+  const [view, setView] = useState(() => hasModel ? 'inspect' : 'practice');
+  const showViews = hasModel || Boolean(exercise);
+  const inspect = showViews && view === 'inspect';
 
   return (
     <div>
@@ -245,7 +251,18 @@ function Stage({ id }) {
         </div>
       </div>
 
-      {exercise && <VisualExercise key={id} id={id} exercise={exercise} />}
+      {showViews && <div className="mb-4 flex gap-2" role="group" aria-label={tr('Lab view')}>
+        <button type="button" className="glass-btn rounded-control px-4 py-2 text-sm aria-pressed:ring-2" aria-pressed={inspect} onClick={() => setView('inspect')}>{tr(hasModel ? 'Inspect equipment' : 'Explore')}</button>
+        <button type="button" className="glass-btn rounded-control px-4 py-2 text-sm aria-pressed:ring-2" aria-pressed={!inspect} onClick={() => setView('practice')}>{tr('Practice')}</button>
+      </div>}
+      {exercise && <div hidden={inspect}><VisualExercise key={id} id={id} exercise={exercise} /></div>}
+      {hasModel && inspect && (
+        <ErrorBoundary key={id + '-model'} label={t('visual.vizLabel')}>
+          <React.Suspense fallback={<p role="status">{t('visual.loading3d')}</p>}>
+            <EquipmentInspection id={id} />
+          </React.Suspense>
+        </ErrorBoundary>
+      )}
       {!isWorkbench(id) && !exercise && <LabGuide meta={meta} />}
 
       {NOTES[id] && (
@@ -256,7 +273,7 @@ function Stage({ id }) {
 
       {/* The visualization renders on a white stage that matches the page. Only the
           terminals keep their Solarized dark surface; everything else is light. */}
-      {!exercise && <div className="rounded-2xl border border-black/10 bg-white p-4 text-ink-1 shadow-[0_18px_50px_-18px_rgba(76,29,149,0.35)] sm:p-6">
+      {(inspect ? !hasModel : !exercise) && <div className="rounded-2xl border border-black/10 bg-white p-4 text-ink-1 shadow-[0_18px_50px_-18px_rgba(76,29,149,0.35)] sm:p-6">
         <ErrorBoundary key={id} label={t('visual.vizLabel')}>
           {is3D(id) ? (
             <div className={id === 'motherboard' ? 'w-full' : 'h-[440px] w-full sm:h-[560px]'}>
@@ -395,7 +412,7 @@ export default function Lab() {
           </div>
         </header>}
 
-        {active ? <Stage id={active} /> : <LabGallery subjects={SUBJECTS} categories={CATEGORIES} onSelect={open} isSimulator={isSimulator} displayLabel={displayLabel} />}
+        {active ? <Stage key={active} id={active} /> : <LabGallery subjects={SUBJECTS} categories={CATEGORIES} onSelect={open} isSimulator={isSimulator} displayLabel={displayLabel} />}
 
       </div>
     </div>
