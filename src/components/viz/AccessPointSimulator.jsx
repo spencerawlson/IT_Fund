@@ -88,6 +88,8 @@ export default function AccessPointSimulator() {
   const [eapMethod, setEapMethod] = useState('EAP-TLS');
   const [username, setUsername] = useState('spencer');
   const [revealed, setRevealed] = useState({});
+  const [view, setView] = useState('floor');
+  const [selectedAp, setSelectedAp] = useState('AP-1');
   const [, setVersion] = useState(0);
   const prevAssocRef = useRef(null);
 
@@ -227,7 +229,7 @@ export default function AccessPointSimulator() {
 
   const metric = (label, value, tone) => (
     <div className="rounded-xl border border-black/10 glass-1 px-2 py-1 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{label}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{label}</p>
       <p className={`mt-0.5 text-base font-bold tabular-nums ${tone || 'text-ink-1'}`}>{value}</p>
     </div>
   );
@@ -258,217 +260,18 @@ export default function AccessPointSimulator() {
 
   // Floor-plan geometry: corridor 0–50 m maps to x 40–600; APs on the ceiling (y=52), clients below (y=180).
   const xFor = (pos) => 40 + (pos / 50) * 560;
+  const selectedApIndex = AP_DEFS.findIndex((ap) => ap.id === selectedAp);
+  const selectedInterference = Math.min(100, interferencePercent(channels[selectedAp], band) + planSelfInterference(selectedApIndex, channelList, band));
+  const selectedClients = connected.filter((c) => c.apId === selectedAp).length;
 
-  // One screen on desktop: wireless controls on the left, counters + floor
-  // plan + clients in the middle, the AP visual on the right. Interference,
-  // evil-twin risk and roams sit directly under the primary counters.
+  // Workbench shell (42U benchmark): hero floor plan / ceiling AP first in
+  // the DOM, then the inspector task card + controls, then depth (clients,
+  // floor APs, survey, collapsed log/config). Desktop pins the stage left
+  // and a 340px inspector right; mobile stacks object, mission, depth.
   return (
     <div>
-      <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)_272px]">
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
-          {/* Left rail: band, standard, channel plan, security, PoE, drills */}
-          <div className="rounded-xl glass-1 p-3">
-            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Band & standard')}</p>
-            <div className="mt-2 flex overflow-hidden rounded-lg border border-black/10" role="group" aria-label={tr('Band')}>
-              {['2.4 GHz', '5 GHz', '6 GHz'].map((b) => (
-                <button
-                  key={b}
-                  type="button"
-                  onClick={() => changeBand(b)}
-                  aria-pressed={band === b}
-                  className={`flex-1 px-1 py-1.5 text-[13px] font-semibold ${band === b ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
-                >
-                  {b}
-                </button>
-              ))}
-            </div>
-            <label className="mt-2 block">
-              <span className="text-[13px] font-semibold text-ink-1">{tr('Standard')}</span>
-              <select
-                value={standardId}
-                onChange={(e) => patch({ standardId: e.target.value })}
-                aria-label={tr('Wi-Fi standard')}
-                className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
-              >
-                {standardsForBand(band).map((s) => (
-                  <option key={s.id} value={s.id}>{s.label}{s.wifi ? ` (${s.wifi})` : ''} — {formatRate(s.maxMbps)}</option>
-                ))}
-              </select>
-            </label>
-            <p className="mt-1 text-xs leading-snug text-ink-2">{standard ? tr(standard.blurb) : ''}</p>
-
-            <div className="mt-3 border-t border-black/10 pt-3">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Channel plan — 3 floor APs')}</p>
-              <div className="mt-2 grid grid-cols-3 gap-1.5">
-                {AP_DEFS.map((ap) => (
-                  <label key={ap.id} className="block">
-                    <span className="block text-center text-[12px] font-semibold text-ink-1">{ap.id}</span>
-                    <select
-                      value={channels[ap.id]}
-                      onChange={(e) => changeChannel(ap.id, e.target.value)}
-                      aria-label={tr('{id} channel', { id: ap.id })}
-                      title={tr('{label} channel', { label: tr(ap.label) })}
-                      className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-1 py-1 text-center text-[13px] font-semibold text-ink-1"
-                    >
-                      {channelsForBand(band).map((ch) => (
-                        <option key={ch} value={ch}>{ch}</option>
-                      ))}
-                    </select>
-                  </label>
-                ))}
-              </div>
-              <p className="mt-2 text-[13px] font-semibold text-ink-1">
-                {tr('Plan {channels} — {interf}% interference · {rate}', { channels: channelList.join(' · '), interf: planInterf, rate: formatRate(planRate) })}
-              </p>
-              <p className="text-xs leading-snug text-ink-2">
-                {planInterf === 0
-                  ? tr('Clean plan — no AP shares airtime with another.')
-                  : tr('Overlapping channels share airtime — move the APs apart.')}
-              </p>
-            </div>
-
-            <div className="mt-3 border-t border-black/10 pt-3">
-              <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">{tr('Security')}</span>
-                <select
-                  value={securityId}
-                  onChange={(e) => patch({ securityId: e.target.value, twin: null, authResult: null })}
-                  aria-label={tr('Security mode')}
-                  className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
-                >
-                  {SECURITY.map((s) => (
-                    <option key={s.id} value={s.id}>{tr(s.label)} — {tr(s.verdict)}</option>
-                  ))}
-                </select>
-              </label>
-              <p className="mt-1 text-xs leading-snug text-ink-2">{security ? tr(security.crackNote) : ''}</p>
-              <div className="mt-2 grid grid-cols-2 gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => patch({ ssidBroadcast: !ssidBroadcast })}
-                  aria-pressed={ssidBroadcast}
-                  className={`rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight ${ssidBroadcast ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}
-                >
-                  {tr('SSID broadcast')} {ssidBroadcast ? tr('on') : tr('OFF')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => patch({ legacyB: !legacyB })}
-                  aria-pressed={legacyB}
-                  title={tr('A legacy 802.11b client forces protection mode and caps the whole cell at 11 Mbps.')}
-                  className={`rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight ${legacyB ? 'bg-amber-500/15 text-amber-700' : 'border border-black/10 glass-1 text-ink-2'}`}
-                >
-                  {tr('Legacy 802.11b')} {legacyB ? tr('ON — 11 Mbps cap') : tr('off')}
-                </button>
-              </div>
-              {!ssidBroadcast && (
-                <p className="mt-1.5 text-xs leading-snug text-amber-700">{tr('Hidden SSID is NOT security — the name still shows in probe frames.')}</p>
-              )}
-              {legacyB && (
-                <p className="mt-1.5 text-xs leading-snug text-amber-700">{tr('One 802.11b client drags the whole cell to 11 Mbps.')}</p>
-              )}
-            </div>
-
-            <div className="mt-3 border-t border-black/10 pt-3">
-              <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">{tr('PoE power — AP draws {w} W', { w: AP_POWER_W })}</span>
-                <select
-                  value={poeId}
-                  onChange={(e) => patch({ poeId: e.target.value })}
-                  aria-label={tr('PoE power')}
-                  className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
-                >
-                  {POE.map((p) => (
-                    <option key={p.id} value={p.id}>{p.label} — {p.watts} W</option>
-                  ))}
-                </select>
-              </label>
-              {!poeOk && (
-                <p className="mt-1.5 text-xs leading-snug text-red-700">
-                  {tr('{poe} ({watts} W) cannot feed a {w} W AP — radio degraded, throughput halved.', { poe: poeById(poeId)?.label, watts: poeById(poeId)?.watts, w: AP_POWER_W })}
-                </p>
-              )}
-            </div>
-
-            <div className="mt-3 border-t border-black/10 pt-3">
-              <div className="grid grid-cols-2 gap-1.5">
-                {twin ? (
-                  <button type="button" onClick={endTwin} className="glass-btn col-span-2 rounded-lg px-2 py-1.5 text-[13px] font-semibold">
-                    {tr('End evil-twin attack')}
-                  </button>
-                ) : (
-                  <button type="button" onClick={runEvilTwin} className="col-span-2 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1">
-                    {tr('Run evil-twin attack')}
-                  </button>
-                )}
-                <button type="button" onClick={() => setPaused((p) => !p)} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                  {paused ? tr('Resume') : tr('Pause')}
-                </button>
-                <button type="button" onClick={reset} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                  {tr('Reset')}
-                </button>
-              </div>
-              {securityId === 'wpa3-enterprise' && (
-                <div className="mt-2 space-y-2 rounded-lg border border-black/10 p-2">
-                  <p className="text-[13px] font-semibold text-ink-1">{tr('802.1X authentication')}</p>
-                  <label className="block">
-                    <span className="text-xs font-semibold text-ink-2">{tr('Username')}</span>
-                    <input
-                      type="text"
-                      value={username}
-                      onChange={(e) => setUsername(e.target.value)}
-                      aria-label={tr('802.1X username')}
-                      className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1 text-[13px] font-semibold text-ink-1"
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="text-xs font-semibold text-ink-2">{tr('EAP method')}</span>
-                    <select
-                      value={eapMethod}
-                      onChange={(e) => setEapMethod(e.target.value)}
-                      aria-label={tr('EAP method')}
-                      className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1 text-[13px] font-semibold text-ink-1"
-                    >
-                      {EAP_METHODS.map((m) => (
-                        <option key={m.id} value={m.id}>{tr(m.label)}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <button type="button" onClick={runAuth} className="glass-btn w-full rounded-lg px-2 py-1.5 text-[13px] font-semibold">
-                    {tr('Authenticate client')}
-                  </button>
-                  {authResult && (
-                    <p className={`text-xs leading-snug ${authResult.result === 'Access-Accept' ? 'text-emerald-700' : 'text-red-700'}`}>
-                      <strong>{authResult.result}</strong> — {localizeAuthReason(authResult.reason)}
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Event log */}
-          <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 flex items-center gap-1.5 text-caption font-semibold uppercase tracking-wider text-ink-2">
-              <Activity size={13} /> {tr('Event log')}
-            </p>
-            <div className="rounded-xl border border-black/10 glass-1 p-3 lg:flex-1">
-              {sim.events.length === 0 ? (
-                <p className="text-[13px] text-ink-3">{tr('No events yet. Drag a client across the corridor, or run the evil-twin attack.')}</p>
-              ) : (
-                <ul className="space-y-1.5">
-                  {sim.events.map((event) => (
-                    <li key={event.id} className="text-[13px] text-ink-2">
-                      <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {event.text}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
-
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
           {/* Middle: counters, floor plan, clients */}
           <div className="min-w-0">
             {twin && !twin.blocked && (
@@ -507,96 +310,17 @@ export default function AccessPointSimulator() {
               {metric(tr('Roams'), sim.roams)}
             </div>
 
-            <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
-              <div className="mb-1 flex items-baseline justify-between gap-2">
-                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Floor plan — 50 m corridor')}</p>
-                <p className="shrink-0 text-[11px] text-ink-3">{tr('uptime {s}s · drag to roam', { s: sim.elapsed })}</p>
-              </div>
-              <svg viewBox="0 0 640 205" className="w-full" role="img" aria-label={tr('Floor plan: three access points along a 50 metre corridor with five clients')}>
-                {/* Corridor */}
-                <rect x="30" y="24" width="580" height="160" rx="12" fill="#FFFFFF" stroke="rgba(0,0,0,0.12)" strokeWidth="1.5" />
-                <line x1="30" y1="104" x2="610" y2="104" stroke="rgba(0,0,0,0.08)" strokeWidth="1" strokeDasharray="6 5" />
-                <text x="40" y="40" fontSize="10" fill="#5B6472">{tr('ceiling — APs')}</text>
-                <text x="40" y="178" fontSize="10" fill="#5B6472">{tr('floor — clients (drag the sliders below to move them)')}</text>
-                {/* Client → AP links */}
-                {clients.filter((c) => c.apId && !stolenIds.includes(c.id)).map((c) => {
-                  const ap = AP_DEFS.find((a) => a.id === c.apId);
-                  return (
-                    <line key={`link-${c.id}`} x1={xFor(c.pos)} y1="136" x2={xFor(ap.pos)} y2="64" stroke={QUALITY_COLOR[signalQuality(c.dbm)]} strokeWidth="1.5" strokeDasharray="4 3" />
-                  );
-                })}
-                {/* APs */}
-                {AP_DEFS.map((ap) => {
-                  const x = xFor(ap.pos);
-                  const clientsHere = connected.filter((c) => c.apId === ap.id).length;
-                  return (
-                    <g key={ap.id}>
-                      <circle cx={x} cy="58" r="24" fill="none" stroke={apStatusColor} strokeWidth="1.5" opacity="0.35" />
-                      <circle cx={x} cy="58" r="15" fill="none" stroke={apStatusColor} strokeWidth="1.5" opacity="0.6" />
-                      <circle cx={x} cy="58" r="8" fill="#FFFFFF" stroke={apStatusColor} strokeWidth="2" />
-                      <circle cx={x} cy="58" r="3" fill={apStatusColor} />
-                      <text x={x} y="86" textAnchor="middle" fontSize="11" fontWeight="800" fill="#111827">{ap.id}</text>
-                      <text x={x} y="99" textAnchor="middle" fontSize="9" fill="#5B6472">{clientsHere === 1 ? tr('ch {ch} · {n} client', { ch: channels[ap.id], n: clientsHere }) : tr('ch {ch} · {n} clients', { ch: channels[ap.id], n: clientsHere })}</text>
-                    </g>
-                  );
-                })}
-                {/* Clients */}
-                {clients.map((c) => {
-                  const x = xFor(c.pos);
-                  const stolen = stolenIds.includes(c.id);
-                  const color = stolen ? '#DC2626' : c.apId ? QUALITY_COLOR[signalQuality(c.dbm)] : '#9CA3AF';
-                  return (
-                    <g key={c.id}>
-                      <rect x={x - 34} y="136" width="68" height="28" rx="7" fill="#FFFFFF" stroke={color} strokeWidth="1.5" />
-                      <text x={x} y="149" textAnchor="middle" fontSize="10" fontWeight="700" fill="#111827">{c.id}</text>
-                      <text x={x} y="160" textAnchor="middle" fontSize="9" fill={color}>
-                        {stolen ? tr('stolen by twin') : c.apId ? `${c.apId} · ${c.dbm} dBm` : tr('no signal')}
-                      </text>
-                      <circle cx={x} cy="136" r="4" fill={color} stroke="#FFFFFF" strokeWidth="1.5" />
-                    </g>
-                  );
-                })}
-              </svg>
-            </div>
-
-            <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
-              <p className="mb-1.5 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Clients — position along the corridor')}</p>
-              <div className="space-y-2">
-                {clients.map((c) => {
-                  const stolen = stolenIds.includes(c.id);
-                  return (
-                    <div key={c.id} className="rounded-lg border border-black/10 px-2 py-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-[13px] font-bold text-ink-1">{c.id} <span className="font-normal text-ink-3">— {c.pos} m</span></p>
-                        <p className="text-[11px] font-semibold" style={{ color: stolen ? '#DC2626' : c.apId ? QUALITY_COLOR[signalQuality(c.dbm)] : '#9CA3AF' }}>
-                          {stolen ? tr('Stolen by twin') : c.apId ? `${c.apId} · ${c.dbm} dBm · ${tr(signalQuality(c.dbm))} · ${formatRate(c.rate)}` : tr('No AP in range')}
-                        </p>
-                      </div>
-                      <input
-                        type="range"
-                        min="0"
-                        max="50"
-                        value={c.pos}
-                        onChange={(e) => {
-                          const pos = Number(e.target.value);
-                          setSim((prev) => ({ ...prev, clientPos: { ...prev.clientPos, [c.id]: pos } }));
-                        }}
-                        className="mt-0.5 w-full accent-[#7C3AED]"
-                        aria-label={tr('{id} position', { id: c.id })}
-                      />
-                      <p className="text-[10px] leading-tight text-ink-3">AP-1 {c.rssiByAp['AP-1']} dBm · AP-2 {c.rssiByAp['AP-2']} dBm · AP-3 {c.rssiByAp['AP-3']} dBm</p>
-                    </div>
-                  );
-                })}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{view === 'ceiling' ? tr('Ceiling AP — 4x4 MIMO') : tr('Floor plan — 50 m corridor')}</p>
+              <div className="flex gap-1.5" role="group" aria-label={tr('Access point view')}>
+                {[['floor', 'Floor plan'], ['ceiling', 'Ceiling']].map(([v, label]) => (
+                  <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`min-h-11 rounded-lg px-3 py-1.5 text-[13px] font-semibold ${view === v ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}>{tr(label)}</button>
+                ))}
               </div>
             </div>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-3">
 
-          {/* Right rail: the AP visual, per-AP cards, site survey */}
-          <div className="flex flex-col gap-2.5">
-            <div className="rounded-xl border border-black/10 glass-1 p-3">
+            {view === 'ceiling' ? (
+            <div className="mt-2 rounded-xl border border-black/10 glass-1 p-3">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Ceiling AP — 4x4 MIMO')}</p>
                 <Wifi size={14} className="text-ink-3" />
@@ -627,6 +351,305 @@ export default function AccessPointSimulator() {
               </p>
             </div>
 
+            ) : (
+            <div className="mt-2 rounded-xl border border-black/10 glass-1 p-3">
+              <div className="mb-1 flex items-baseline justify-between gap-2">
+                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Floor plan — 50 m corridor')}</p>
+                <p className="shrink-0 text-[11px] text-ink-3">{tr('uptime {s}s · drag to roam', { s: sim.elapsed })}</p>
+              </div>
+              <svg viewBox="0 0 640 205" className="w-full" role="img" aria-label={tr('Floor plan: three access points along a 50 metre corridor with five clients')}>
+                {/* Corridor */}
+                <rect x="30" y="24" width="580" height="160" rx="12" fill="#FFFFFF" stroke="rgba(0,0,0,0.12)" strokeWidth="1.5" />
+                <line x1="30" y1="104" x2="610" y2="104" stroke="rgba(0,0,0,0.08)" strokeWidth="1" strokeDasharray="6 5" />
+                <text x="40" y="40" fontSize="10" fill="#5B6472">{tr('ceiling — APs')}</text>
+                <text x="40" y="178" fontSize="10" fill="#5B6472">{tr('floor — clients (drag the sliders below to move them)')}</text>
+                {/* Client → AP links */}
+                {clients.filter((c) => c.apId && !stolenIds.includes(c.id)).map((c) => {
+                  const ap = AP_DEFS.find((a) => a.id === c.apId);
+                  return (
+                    <line key={`link-${c.id}`} x1={xFor(c.pos)} y1="136" x2={xFor(ap.pos)} y2="64" stroke={QUALITY_COLOR[signalQuality(c.dbm)]} strokeWidth="1.5" strokeDasharray="4 3" />
+                  );
+                })}
+                {/* APs */}
+                {AP_DEFS.map((ap) => {
+                  const x = xFor(ap.pos);
+                  const clientsHere = connected.filter((c) => c.apId === ap.id).length;
+                  return (
+                    <g key={ap.id} onClick={() => setSelectedAp(ap.id)} className="cursor-pointer" role="button" aria-label={tr('Inspect {id}', { id: ap.id })}>
+                      {selectedAp === ap.id && <circle cx={x} cy="58" r="30" fill="none" stroke="#38BDF8" strokeWidth="2.5" />}
+                      <circle cx={x} cy="58" r="24" fill="none" stroke={apStatusColor} strokeWidth="1.5" opacity="0.35" />
+                      <circle cx={x} cy="58" r="15" fill="none" stroke={apStatusColor} strokeWidth="1.5" opacity="0.6" />
+                      <circle cx={x} cy="58" r="8" fill="#FFFFFF" stroke={apStatusColor} strokeWidth="2" />
+                      <circle cx={x} cy="58" r="3" fill={apStatusColor} />
+                      <text x={x} y="86" textAnchor="middle" fontSize="11" fontWeight="800" fill="#111827">{ap.id}</text>
+                      <text x={x} y="99" textAnchor="middle" fontSize="9" fill="#5B6472">{clientsHere === 1 ? tr('ch {ch} · {n} client', { ch: channels[ap.id], n: clientsHere }) : tr('ch {ch} · {n} clients', { ch: channels[ap.id], n: clientsHere })}</text>
+                    </g>
+                  );
+                })}
+                {/* Clients */}
+                {clients.map((c) => {
+                  const x = xFor(c.pos);
+                  const stolen = stolenIds.includes(c.id);
+                  const color = stolen ? '#DC2626' : c.apId ? QUALITY_COLOR[signalQuality(c.dbm)] : '#9CA3AF';
+                  return (
+                    <g key={c.id}>
+                      <rect x={x - 34} y="136" width="68" height="28" rx="7" fill="#FFFFFF" stroke={color} strokeWidth="1.5" />
+                      <text x={x} y="149" textAnchor="middle" fontSize="10" fontWeight="700" fill="#111827">{c.id}</text>
+                      <text x={x} y="160" textAnchor="middle" fontSize="9" fill={color}>
+                        {stolen ? tr('stolen by twin') : c.apId ? `${c.apId} · ${c.dbm} dBm` : tr('no signal')}
+                      </text>
+                      <circle cx={x} cy="136" r="4" fill={color} stroke="#FFFFFF" strokeWidth="1.5" />
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
+
+            )}
+          </div>
+        </div>
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          {/* Inspector task card: mission, live readout, one contextual action. */}
+          <aside aria-label={tr('Wireless access point')} className="rounded-xl border border-black/10 glass-1 p-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-3">{tr('Access point mission')} · {tr('Wireless access point')}</p>
+            <h3 className="mt-1 text-lg font-bold leading-snug text-ink-1">{tr('Plan clean channels, keep every client roaming')}</h3>
+            <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr('Pick channels away from the neighbours, watch five clients associate and roam on signal strength, then attack your own network — and stop the twin.')}</p>
+            <p className="mt-2 rounded-lg border-l-4 border-amber-500 bg-amber-500/5 px-2.5 py-2 text-[13px] font-semibold leading-snug text-ink-1" role="status" aria-live="polite">
+              {tr('{ap} on channel {ch}: {interf}% interference, {n} client(s) associated. Plan {channels} at {plan}% interference, {connected} of 5 clients connected.', { ap: selectedAp, ch: channels[selectedAp], interf: selectedInterference, n: selectedClients, channels: channelList.join(' · '), plan: planInterf, connected: connected.length })}
+            </p>
+            <label className="mt-2 block">
+              <span className="text-[13px] font-semibold text-ink-1">{tr('Selected access point')}</span>
+              <select value={selectedAp} onChange={(e) => setSelectedAp(e.target.value)} aria-label={tr('Selected access point')} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1">
+                {AP_DEFS.map((ap) => <option key={ap.id} value={ap.id}>{tr(ap.label)} · {tr('ch {ch}', { ch: channels[ap.id] })}</option>)}
+              </select>
+            </label>
+            {twin ? (
+              <button type="button" onClick={endTwin} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('End evil-twin attack')}</button>
+            ) : !poeOk ? (
+              <button type="button" onClick={() => patch({ poeId: 'at' })} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('Restore PoE+ power')}</button>
+            ) : planInterf > 0 ? (
+              <button type="button" onClick={() => patch({ channels: { ...DEFAULT_CHANNELS[band] } })} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('Restore the clean channel plan')}</button>
+            ) : ['open', 'wep', 'wpa'].includes(securityId) ? (
+              <button type="button" onClick={() => patch({ securityId: 'wpa3', twin: null, authResult: null })} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('Switch to WPA3')}</button>
+            ) : (
+              <button type="button" onClick={runEvilTwin} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('Run evil-twin attack')}</button>
+            )}
+          </aside>
+
+          {/* Left rail: band, standard, channel plan, security, PoE, drills */}
+          <div className="rounded-xl glass-1 p-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Band & standard')}</p>
+            <div className="mt-2 flex overflow-hidden rounded-lg border border-black/10" role="group" aria-label={tr('Band')}>
+              {['2.4 GHz', '5 GHz', '6 GHz'].map((b) => (
+                <button
+                  key={b}
+                  type="button"
+                  onClick={() => changeBand(b)}
+                  aria-pressed={band === b}
+                  className={`min-h-11 flex-1 px-1 py-1.5 text-[13px] font-semibold ${band === b ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
+                >
+                  {b}
+                </button>
+              ))}
+            </div>
+            <label className="mt-2 block">
+              <span className="text-[13px] font-semibold text-ink-1">{tr('Standard')}</span>
+              <select
+                value={standardId}
+                onChange={(e) => patch({ standardId: e.target.value })}
+                aria-label={tr('Wi-Fi standard')}
+                className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
+              >
+                {standardsForBand(band).map((s) => (
+                  <option key={s.id} value={s.id}>{s.label}{s.wifi ? ` (${s.wifi})` : ''} — {formatRate(s.maxMbps)}</option>
+                ))}
+              </select>
+            </label>
+            <p className="mt-1 text-xs leading-snug text-ink-2">{standard ? tr(standard.blurb) : ''}</p>
+
+            <div className="mt-3 border-t border-black/10 pt-3">
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Channel plan — 3 floor APs')}</p>
+              <div className="mt-2 grid grid-cols-3 gap-1.5">
+                {AP_DEFS.map((ap) => (
+                  <label key={ap.id} className="block">
+                    <span className="block text-center text-[12px] font-semibold text-ink-1">{ap.id}</span>
+                    <select
+                      value={channels[ap.id]}
+                      onChange={(e) => changeChannel(ap.id, e.target.value)}
+                      aria-label={tr('{id} channel', { id: ap.id })}
+                      title={tr('{label} channel', { label: tr(ap.label) })}
+                      className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-1 py-1 text-center text-[13px] font-semibold text-ink-1"
+                    >
+                      {channelsForBand(band).map((ch) => (
+                        <option key={ch} value={ch}>{ch}</option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+              </div>
+              <p className="mt-2 text-[13px] font-semibold text-ink-1">
+                {tr('Plan {channels} — {interf}% interference · {rate}', { channels: channelList.join(' · '), interf: planInterf, rate: formatRate(planRate) })}
+              </p>
+              <p className="text-xs leading-snug text-ink-2">
+                {planInterf === 0
+                  ? tr('Clean plan — no AP shares airtime with another.')
+                  : tr('Overlapping channels share airtime — move the APs apart.')}
+              </p>
+            </div>
+
+            <div className="mt-3 border-t border-black/10 pt-3">
+              <label className="block">
+                <span className="text-[13px] font-semibold text-ink-1">{tr('Security')}</span>
+                <select
+                  value={securityId}
+                  onChange={(e) => patch({ securityId: e.target.value, twin: null, authResult: null })}
+                  aria-label={tr('Security mode')}
+                  className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
+                >
+                  {SECURITY.map((s) => (
+                    <option key={s.id} value={s.id}>{tr(s.label)} — {tr(s.verdict)}</option>
+                  ))}
+                </select>
+              </label>
+              <p className="mt-1 text-xs leading-snug text-ink-2">{security ? tr(security.crackNote) : ''}</p>
+              <div className="mt-2 grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => patch({ ssidBroadcast: !ssidBroadcast })}
+                  aria-pressed={ssidBroadcast}
+                  className={`min-h-11 rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight ${ssidBroadcast ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}
+                >
+                  {tr('SSID broadcast')} {ssidBroadcast ? tr('on') : tr('OFF')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => patch({ legacyB: !legacyB })}
+                  aria-pressed={legacyB}
+                  title={tr('A legacy 802.11b client forces protection mode and caps the whole cell at 11 Mbps.')}
+                  className={`min-h-11 rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight ${legacyB ? 'bg-amber-500/15 text-amber-700' : 'border border-black/10 glass-1 text-ink-2'}`}
+                >
+                  {tr('Legacy 802.11b')} {legacyB ? tr('ON — 11 Mbps cap') : tr('off')}
+                </button>
+              </div>
+              {!ssidBroadcast && (
+                <p className="mt-1.5 text-xs leading-snug text-amber-700">{tr('Hidden SSID is NOT security — the name still shows in probe frames.')}</p>
+              )}
+              {legacyB && (
+                <p className="mt-1.5 text-xs leading-snug text-amber-700">{tr('One 802.11b client drags the whole cell to 11 Mbps.')}</p>
+              )}
+            </div>
+
+            <div className="mt-3 border-t border-black/10 pt-3">
+              <label className="block">
+                <span className="text-[13px] font-semibold text-ink-1">{tr('PoE power — AP draws {w} W', { w: AP_POWER_W })}</span>
+                <select
+                  value={poeId}
+                  onChange={(e) => patch({ poeId: e.target.value })}
+                  aria-label={tr('PoE power')}
+                  className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
+                >
+                  {POE.map((p) => (
+                    <option key={p.id} value={p.id}>{p.label} — {p.watts} W</option>
+                  ))}
+                </select>
+              </label>
+              {!poeOk && (
+                <p className="mt-1.5 text-xs leading-snug text-red-700">
+                  {tr('{poe} ({watts} W) cannot feed a {w} W AP — radio degraded, throughput halved.', { poe: poeById(poeId)?.label, watts: poeById(poeId)?.watts, w: AP_POWER_W })}
+                </p>
+              )}
+            </div>
+
+            <div className="mt-3 border-t border-black/10 pt-3">
+              <div className="grid grid-cols-2 gap-1.5">
+                {twin ? (
+                  <button type="button" onClick={endTwin} className="glass-btn col-span-2 min-h-11 rounded-lg px-2 py-1.5 text-[13px] font-semibold">
+                    {tr('End evil-twin attack')}
+                  </button>
+                ) : (
+                  <button type="button" onClick={runEvilTwin} className="col-span-2 min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1">
+                    {tr('Run evil-twin attack')}
+                  </button>
+                )}
+                <button type="button" onClick={() => setPaused((p) => !p)} className="min-h-11 rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
+                  {paused ? tr('Resume') : tr('Pause')}
+                </button>
+                <button type="button" onClick={reset} className="min-h-11 rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
+                  {tr('Reset')}
+                </button>
+              </div>
+              {securityId === 'wpa3-enterprise' && (
+                <div className="mt-2 space-y-2 rounded-lg border border-black/10 p-2">
+                  <p className="text-[13px] font-semibold text-ink-1">{tr('802.1X authentication')}</p>
+                  <label className="block">
+                    <span className="text-xs font-semibold text-ink-2">{tr('Username')}</span>
+                    <input
+                      type="text"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      aria-label={tr('802.1X username')}
+                      className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1 text-[13px] font-semibold text-ink-1"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-xs font-semibold text-ink-2">{tr('EAP method')}</span>
+                    <select
+                      value={eapMethod}
+                      onChange={(e) => setEapMethod(e.target.value)}
+                      aria-label={tr('EAP method')}
+                      className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1 text-[13px] font-semibold text-ink-1"
+                    >
+                      {EAP_METHODS.map((m) => (
+                        <option key={m.id} value={m.id}>{tr(m.label)}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <button type="button" onClick={runAuth} className="glass-btn w-full rounded-lg px-2 py-1.5 text-[13px] font-semibold">
+                    {tr('Authenticate client')}
+                  </button>
+                  {authResult && (
+                    <p className={`text-xs leading-snug ${authResult.result === 'Access-Accept' ? 'text-emerald-700' : 'text-red-700'}`}>
+                      <strong>{authResult.result}</strong> — {localizeAuthReason(authResult.reason)}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+        </div>
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-2">
+            <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
+              <p className="mb-1.5 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Clients — position along the corridor')}</p>
+              <div className="space-y-2">
+                {clients.map((c) => {
+                  const stolen = stolenIds.includes(c.id);
+                  return (
+                    <div key={c.id} className="min-h-11 rounded-lg border border-black/10 px-2 py-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-[13px] font-bold text-ink-1">{c.id} <span className="font-normal text-ink-3">— {c.pos} m</span></p>
+                        <p className="text-[11px] font-semibold" style={{ color: stolen ? '#DC2626' : c.apId ? QUALITY_COLOR[signalQuality(c.dbm)] : '#9CA3AF' }}>
+                          {stolen ? tr('Stolen by twin') : c.apId ? `${c.apId} · ${c.dbm} dBm · ${tr(signalQuality(c.dbm))} · ${formatRate(c.rate)}` : tr('No AP in range')}
+                        </p>
+                      </div>
+                      <input
+                        type="range"
+                        min="0"
+                        max="50"
+                        value={c.pos}
+                        onChange={(e) => {
+                          const pos = Number(e.target.value);
+                          setSim((prev) => ({ ...prev, clientPos: { ...prev.clientPos, [c.id]: pos } }));
+                        }}
+                        className="mt-0.5 min-h-11 w-full accent-[#7C3AED]"
+                        aria-label={tr('{id} position', { id: c.id })}
+                      />
+                      <p className="text-[11px] leading-tight text-ink-3">AP-1 {c.rssiByAp['AP-1']} dBm · AP-2 {c.rssiByAp['AP-2']} dBm · AP-3 {c.rssiByAp['AP-3']} dBm</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
             <div className="rounded-xl border border-black/10 glass-1 p-3">
               <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Floor APs')}</p>
               <div className="mt-2 space-y-1.5">
@@ -634,12 +657,12 @@ export default function AccessPointSimulator() {
                   const interf = Math.min(100, interferencePercent(channels[ap.id], band) + planSelfInterference(i, channelList, band));
                   const clientsHere = connected.filter((c) => c.apId === ap.id).length;
                   return (
-                    <div key={ap.id} className="flex items-center gap-2 text-[12px]">
+                    <button key={ap.id} type="button" aria-pressed={selectedAp === ap.id} aria-label={tr('Inspect {id}', { id: ap.id })} onClick={() => setSelectedAp(ap.id)} className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-[12px] ${selectedAp === ap.id ? 'ring-2 ring-sky-400' : ''}`}>
                       <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: interf >= 60 ? '#DC2626' : interf >= 30 ? '#D97706' : '#16A34A' }} />
                       <span className="font-bold text-ink-1">{ap.id}</span>
                       <span className="text-ink-2">{tr('ch {ch} · {band}', { ch: channels[ap.id], band })}</span>
                       <span className="ml-auto font-semibold text-ink-1">{clientsHere === 1 ? tr('{interf}% · {n} client', { interf, n: clientsHere }) : tr('{interf}% · {n} clients', { interf, n: clientsHere })}</span>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -668,20 +691,33 @@ export default function AccessPointSimulator() {
                 {tr('Pick a channel away from the strong neighbours — on 2.4 GHz that means 1, 6 or 11.')}
               </p>
             </div>
-          </div>
-
-          {/* AP config */}
-          <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('AP config — updates live')}</p>
-            <pre className="max-h-24 overflow-y-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900] lg:min-h-24 lg:max-h-none lg:flex-1 lg:basis-0">{apConfigText({ ssid: SSID, band, channel: channels['AP-1'], standardId, securityId, ssidBroadcast, poeId })}</pre>
-          </div>
+          <details className="rounded-xl glass-1 p-3">
+            <summary className="flex min-h-11 cursor-pointer items-center gap-1.5 text-base font-bold text-ink-1"><Activity size={15} /> {tr('Event log')}</summary>
+            <div className="rounded-xl border border-black/10 glass-1 p-3 mt-2">
+              {sim.events.length === 0 ? (
+                <p className="text-[13px] text-ink-3">{tr('No events yet. Drag a client across the corridor, or run the evil-twin attack.')}</p>
+              ) : (
+                <ul className="space-y-1.5">
+                  {sim.events.map((event) => (
+                    <li key={event.id} className="text-[13px] text-ink-2">
+                      <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {event.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </details>
+          <details className="rounded-xl glass-1 p-3">
+            <summary className="flex min-h-11 cursor-pointer items-center text-base font-bold text-ink-1">{tr('AP config — updates live')}</summary>
+            <pre className="mt-2 max-h-64 overflow-y-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900]">{apConfigText({ ssid: SSID, band, channel: channels['AP-1'], standardId, securityId, ssidBroadcast, poeId })}</pre>
+          </details>
         </div>
       </div>
 
       {/* Below the fold: the lab itself — brief, exercises, debrief. */}
       <div className="mt-8 space-y-6">
         <details className="rounded-xl glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Lab brief — the wireless access point')}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('Lab brief — the wireless access point')}</summary>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">
             {tr('Three APs share one SSID down a 50 m corridor, with neighbours already on the air. Pick clean channels, watch five clients associate and roam on signal strength, then attack your own network — first with an evil twin, then with 802.1X.')}
           </p>
@@ -712,7 +748,7 @@ export default function AccessPointSimulator() {
         </details>
 
         <details className="rounded-xl glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Exercises — in order')}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('Exercises — in order')}</summary>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             <li>
               <strong className="text-ink-1">{tr('Find a clean channel.')}</strong> {tr('AP-1 starts on channel 1 with 45% interference — the café on channel 3 sits two channels away. Move AP-1 to channel 11 (24%), or switch the whole band to 5 GHz, channel 40 (0% — the 5 GHz neighbours are elsewhere).')}
@@ -733,7 +769,7 @@ export default function AccessPointSimulator() {
         </details>
 
         <details className="rounded-xl glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</summary>
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-2">
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('On 2.4 GHz the clean channels are 1, 6 and 11 — anything else overlaps a neighbour and pays for it in throughput.')}</li>
             <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('A 1 · 6 · 11 plan runs at 0% interference and the full 54 Mbps on 802.11g; three APs on one channel share airtime down to 5 Mbps.')}</li>
@@ -744,7 +780,7 @@ export default function AccessPointSimulator() {
           <h4 className="mt-4 text-sm font-bold text-ink-1">{tr('Check yourself')}</h4>
           <div className="mt-2 space-y-2">
             {checkYourself.map((item, i) => (
-              <div key={item.q} className="rounded-lg border border-black/10 p-3">
+              <div key={item.q} className="min-h-11 rounded-lg border border-black/10 p-3">
                 <p className="text-sm font-semibold text-ink-1">{tr(item.q)}</p>
                 {revealed[i] ? (
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{tr(item.a)}</p>

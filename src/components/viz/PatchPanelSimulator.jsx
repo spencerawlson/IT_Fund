@@ -120,6 +120,8 @@ export default function PatchPanelSimulator() {
   const [houseStandard, setHouseStandard] = useState('T568B');
   const [events, setEvents] = useState([]);
   const [revealed, setRevealed] = useState({});
+  const [view, setView] = useState('front');
+  const [angled, setAngled] = useState(false);
 
   const summary = summarizeRuns(runs);
   const selected = runs.find((r) => r.port === selectedPort) || runs[0];
@@ -190,7 +192,7 @@ export default function PatchPanelSimulator() {
 
   const metric = (label, value) => (
     <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
       <p className="mt-0.5 text-base font-bold tabular-nums text-ink-1">{value}</p>
     </div>
   );
@@ -200,14 +202,106 @@ export default function PatchPanelSimulator() {
 
   return (
     <div>
-      <p className="mb-4 text-sm text-ink-2">{tr("Drive the panel yourself. Terminate T568A/B, catch the mixed-standard crossover, check your run lengths — and move a device by moving one patch cord, never the permanent run.")}</p>
+      {/* Workbench shell (42U benchmark): hero panel first in the DOM, then
+          the inspector task card + controls, then depth (selected run,
+          pinout, cords, collapsed log/schedule). Desktop pins the stage
+          left and a 340px inspector right; mobile stacks object, mission,
+          depth in one column. */}
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
+          {/* Middle: counters, longest run, the 48-port panel, selected run */}
+          <div className="min-w-0">
+            <div className="grid grid-cols-3 gap-2">
+              {metric('patched', `${summary.patched}/${summary.total}`)}
+              {metric('links up', summary.passing)}
+              {metric('failing', summary.failing)}
+            </div>
+            <div className="mt-2 rounded-xl border border-black/10 glass-1 px-3 py-1.5 text-center">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr("Longest run")}</p>
+              <p className="text-sm font-bold text-ink-1">
+                {tr("{length} m · Port {port} · {device} ({category}, {speed} Gbps)", { length: summary.longestRunM, port: summary.longestRun.port, device: tr(summary.longestRun.device), category: summary.longestRun.category, speed: summary.longestRun.speedGbps })}
+              </p>
+            </div>
 
-      {/* One screen on desktop: termination controls on the left, the panel
-          and metrics in the middle, the pinout on the right. The longest run
-          sits directly under the primary counters. On narrow screens the
-          rails stack in reading order. */}
-      <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)_272px]">
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
+            <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{view === 'rear' ? tr("Rear — 110 punch-down blocks") : tr("Front — 48 RJ45 ports")}</p>
+                <div className="flex gap-1.5" role="group" aria-label={tr("Patch panel view")}>
+                  {['front', 'rear'].map((v) => (
+                    <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`min-h-11 rounded-lg px-3 py-1.5 text-[13px] font-semibold ${view === v ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}>{tr(v === 'front' ? "Front" : "Rear")}</button>
+                  ))}
+                  <button type="button" aria-pressed={angled} onClick={() => setAngled(!angled)} className={`min-h-11 rounded-lg px-3 py-1.5 text-[13px] font-semibold ${angled ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}>{tr("Angle")}</button>
+                </div>
+              </div>
+              <p className="mb-2 text-[11px] text-ink-3">{tr("Click a patched port to select its run")}</p>
+              <div className="min-h-11 rounded-lg border border-black/40 bg-[linear-gradient(180deg,#596368,#323b40_30%,#333e42_78%,#151a1d)] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition-transform duration-200" style={angled ? { transform: 'perspective(900px) rotateY(-14deg)' } : undefined}>
+              <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-12" role="group" aria-label={tr("Patch panel ports")}>
+                {Array.from({ length: PORT_COUNT }, (_, i) => {
+                  const port = i + 1;
+                  const run = runByPort.get(port);
+                  if (!run) {
+                    return (
+                      <div key={port} className="flex h-11 items-center justify-center rounded border border-white/10 bg-black/30 text-[11px] tabular-nums text-white/40" aria-hidden="true">
+                        {port}
+                      </div>
+                    );
+                  }
+                  const status = linkStatus(run);
+                  return (
+                    <button
+                      key={port}
+                      type="button"
+                      onClick={() => setSelectedPort(port)}
+                      aria-pressed={selectedPort === port}
+                      aria-label={tr('Port {port} — {device} — {status}', { port, device: tr(run.device), status: tr(STATUS_LABEL[status.code]) })}
+                      title={tr('{device} — {message}', { device: tr(run.device), message: translateMessage(tr, status.message) })}
+                      className={`flex h-11 items-center justify-center rounded border text-[12px] font-bold tabular-nums ${STATUS_STYLE[status.code]} ${selectedPort === port ? 'ring-2 ring-sky-400' : ''}`}
+                    >
+                      {port}
+                    </button>
+                  );
+                })}
+              </div>
+              </div>
+              {view === 'rear' && <p className="mt-2 text-[12px] leading-snug text-ink-2">{tr("Rear: every permanent run is punched down once on the 110 blocks and never moves — changes happen at the front patch cords.")}</p>}
+              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-2">
+                <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-emerald-500/60" /> {tr("Link up")}</span>
+                <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-red-500/60" /> {tr("Failing")}</span>
+                <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-amber-500/60" /> {tr("Unpatched")}</span>
+                <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm border border-black/10" /> {tr("Empty")}</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          {/* Inspector task card: mission, live readout, one contextual action. */}
+          <aside aria-label={tr("Patch panel")} className="rounded-xl border border-black/10 glass-1 p-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-3">{tr("Patch panel mission")} · {tr("Structured cabling")}</p>
+            <h3 className="mt-1 text-lg font-bold leading-snug text-ink-1">{tr("Bring every link up without touching a run")}</h3>
+            <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr("Drive the panel yourself. Terminate T568A/B, catch the mixed-standard crossover, check your run lengths — and move a device by moving one patch cord, never the permanent run.")}</p>
+            <p className="mt-2 rounded-lg border-l-4 border-amber-500 bg-amber-500/5 px-2.5 py-2 text-[13px] font-semibold leading-snug text-ink-1" role="status" aria-live="polite">
+              {tr("Port {port} — {device}: {status}. {passing} links up, {failing} failing, {patched} of {total} patched.", { port: selected.port, device: tr(selected.device), status: tr(STATUS_LABEL[selectedStatus.code]), passing: summary.passing, failing: summary.failing, patched: summary.patched, total: summary.total })}
+            </p>
+            <label className="mt-2 block">
+              <span className="text-[13px] font-semibold text-ink-1">{tr("Selected run")}</span>
+              <select value={selectedPort} onChange={(e) => setSelectedPort(Number(e.target.value))} aria-label={tr("Selected run")} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1">
+                {runs.map((r) => <option key={r.port} value={r.port}>{tr("Port {port} · {device}", { port: r.port, device: tr(r.device) })} — {tr(STATUS_LABEL[linkStatus(r).code])}</option>)}
+              </select>
+            </label>
+            {selectedStatus.code === 'crossover' ? (
+              <button type="button" onClick={fixSelected} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('Fix: re-terminate to {standard}', { standard: houseStandard })}</button>
+            ) : selectedStatus.code === 'unpatched' ? (
+              <button type="button" onClick={patchSelected} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr("Patch in")}</button>
+            ) : selectedStatus.code === 'too-long' || selectedStatus.code === 'unsupported' ? (
+              <button type="button" onClick={() => updateSelected({ speedGbps: 1 }, `Port ${selected.port} set to 1 Gbps.`)} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr("Drop this run to 1 Gbps")}</button>
+            ) : summary.failing > 0 ? (
+              <button type="button" onClick={() => setSelectedPort(runs.find((r) => ['crossover', 'too-long', 'unsupported'].includes(linkStatus(r).code)).port)} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr("Inspect the next failing run")}</button>
+            ) : (
+              <button type="button" onClick={() => loadScenario('crossover')} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr("Mixed-standard trap")}</button>
+            )}
+          </aside>
+
           {/* Left rail: house standard + selected-run controls */}
           <div className="rounded-xl glass-1 p-3">
             <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("House standard")}</p>
@@ -219,7 +313,7 @@ export default function PatchPanelSimulator() {
                   onClick={() => setHouseStandard(standard)}
                   aria-pressed={houseStandard === standard}
                   title={tr("T568A and T568B differ only in which pair is green vs orange — pick one everywhere.")}
-                  className={`rounded-lg px-2 py-1.5 text-[13px] font-semibold transition ${
+                  className={`min-h-11 rounded-lg px-2 py-1.5 text-[13px] font-semibold transition ${
                     houseStandard === standard ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'
                   }`}
                 >
@@ -238,7 +332,7 @@ export default function PatchPanelSimulator() {
                   value={selected.category}
                   onChange={(e) => updateSelected({ category: e.target.value }, `Port ${selected.port} re-pulled as ${e.target.value}.`)}
                   aria-label={tr("Cable category for the selected run")}
-                  className="mt-0.5 w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1"
+                  className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold text-ink-1"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>{c}</option>
@@ -253,7 +347,7 @@ export default function PatchPanelSimulator() {
                   max="120"
                   value={selected.lengthM}
                   onChange={(e) => updateSelected({ lengthM: Number(e.target.value) })}
-                  className="mt-0.5 w-full accent-[#7C3AED]"
+                  className="mt-0.5 min-h-11 w-full accent-[#7C3AED]"
                   aria-label={tr("Run length in metres")}
                 />
                 <span className="text-[11px] leading-snug text-ink-3">
@@ -267,7 +361,7 @@ export default function PatchPanelSimulator() {
                     type="button"
                     onClick={() => updateSelected({ speedGbps: speed }, `Port ${selected.port} set to ${speed} Gbps.`)}
                     aria-pressed={selected.speedGbps === speed}
-                    className={`flex-1 px-2.5 py-1 text-[13px] font-semibold ${selected.speedGbps === speed ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
+                    className={`min-h-11 flex-1 px-2.5 py-1 text-[13px] font-semibold ${selected.speedGbps === speed ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
                   >
                     {speed} Gbps
                   </button>
@@ -276,83 +370,23 @@ export default function PatchPanelSimulator() {
             </div>
 
             <div className="mt-3 grid grid-cols-2 gap-1.5">
-              <button type="button" onClick={fixSelected} className="rounded-lg glass-btn px-2 py-1.5 text-xs font-semibold">
+              <button type="button" onClick={fixSelected} className="min-h-11 rounded-lg glass-btn px-2 py-1.5 text-xs font-semibold">
                 {tr('Fix: re-terminate to {standard}', { standard: houseStandard })}
               </button>
-              <button type="button" onClick={patchSelected} disabled={selected.switchPort != null} className="rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-xs font-semibold text-ink-1 disabled:opacity-40">{tr("Patch in")}</button>
-              <button type="button" onClick={unpatchSelected} disabled={selected.switchPort == null} className="rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-xs font-semibold text-ink-1 disabled:opacity-40">{tr("Pull patch cord")}</button>
-              <button type="button" onClick={reset} className="rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-xs font-semibold text-ink-1">{tr("Reset panel")}</button>
+              <button type="button" onClick={patchSelected} disabled={selected.switchPort != null} className="min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-xs font-semibold text-ink-1 disabled:opacity-40">{tr("Patch in")}</button>
+              <button type="button" onClick={unpatchSelected} disabled={selected.switchPort == null} className="min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-xs font-semibold text-ink-1 disabled:opacity-40">{tr("Pull patch cord")}</button>
+              <button type="button" onClick={reset} className="min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-xs font-semibold text-ink-1">{tr("Reset panel")}</button>
             </div>
 
             <p className="mt-3 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Scenarios")}</p>
             <div className="mt-1.5 grid grid-cols-2 gap-1.5">
-              <button type="button" onClick={() => loadScenario('crossover')} className="rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-xs font-semibold text-ink-1">{tr("Mixed-standard trap")}</button>
-              <button type="button" onClick={() => loadScenario('long-run')} className="rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-xs font-semibold text-ink-1">{tr("Long Cat 6 run")}</button>
+              <button type="button" onClick={() => loadScenario('crossover')} className="min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-xs font-semibold text-ink-1">{tr("Mixed-standard trap")}</button>
+              <button type="button" onClick={() => loadScenario('long-run')} className="min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-xs font-semibold text-ink-1">{tr("Long Cat 6 run")}</button>
             </div>
           </div>
 
-          {/* Termination schedule */}
-          <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Termination schedule — updates live")}</p>
-            <pre className="whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[10px] leading-relaxed text-[#859900] lg:flex-1">{terminationSchedule(runs)}</pre>
-          </div>
         </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
-
-          {/* Middle: counters, longest run, the 48-port panel, selected run */}
-          <div className="min-w-0">
-            <div className="grid grid-cols-3 gap-2">
-              {metric('patched', `${summary.patched}/${summary.total}`)}
-              {metric('links up', summary.passing)}
-              {metric('failing', summary.failing)}
-            </div>
-            <div className="mt-2 rounded-xl border border-black/10 glass-1 px-3 py-1.5 text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr("Longest run")}</p>
-              <p className="text-sm font-bold text-ink-1">
-                {tr("{length} m · Port {port} · {device} ({category}, {speed} Gbps)", { length: summary.longestRunM, port: summary.longestRun.port, device: tr(summary.longestRun.device), category: summary.longestRun.category, speed: summary.longestRun.speedGbps })}
-              </p>
-            </div>
-
-            <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
-              <div className="mb-2 flex items-baseline justify-between">
-                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Front — 48 RJ45 ports")}</p>
-                <p className="text-[11px] text-ink-3">{tr("Click a patched port to select its run")}</p>
-              </div>
-              <div className="grid grid-cols-12 gap-1" role="group" aria-label={tr("Patch panel ports")}>
-                {Array.from({ length: PORT_COUNT }, (_, i) => {
-                  const port = i + 1;
-                  const run = runByPort.get(port);
-                  if (!run) {
-                    return (
-                      <div key={port} className="flex h-7 items-center justify-center rounded border border-black/5 text-[10px] tabular-nums text-ink-3" aria-hidden="true">
-                        {port}
-                      </div>
-                    );
-                  }
-                  const status = linkStatus(run);
-                  return (
-                    <button
-                      key={port}
-                      type="button"
-                      onClick={() => setSelectedPort(port)}
-                      aria-pressed={selectedPort === port}
-                      aria-label={tr('Port {port} — {device} — {status}', { port, device: tr(run.device), status: tr(STATUS_LABEL[status.code]) })}
-                      title={tr('{device} — {message}', { device: tr(run.device), message: translateMessage(tr, status.message) })}
-                      className={`flex h-7 items-center justify-center rounded border text-[10px] font-bold tabular-nums ${STATUS_STYLE[status.code]} ${selectedPort === port ? 'ring-2 ring-[#7C3AED]' : ''}`}
-                    >
-                      {port}
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-2">
-                <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-emerald-500/60" /> Link up</span>
-                <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-red-500/60" /> {tr("Failing")}</span>
-                <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-amber-500/60" /> Unpatched</span>
-                <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm border border-black/10" /> {tr("Empty")}</span>
-              </div>
-            </div>
-
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-2">
             <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-bold text-ink-1">
@@ -381,7 +415,7 @@ export default function PatchPanelSimulator() {
                         value={selected.switchPort}
                         onChange={(e) => moveSelectedCord(e.target.value)}
                         aria-label={tr('Switch port for port {port}', { port: selected.port })}
-                        className="rounded border border-black/10 glass-1 px-1 py-0.5 text-[13px] font-bold text-ink-1"
+                        className="min-h-11 rounded border border-black/10 glass-1 px-1 py-0.5 text-[13px] font-bold text-ink-1"
                       >
                         {Array.from({ length: 24 }, (_, i) => i + 1).map((p) => (
                           <option key={p} value={p}>{tr("switch {port}", { port: p })}</option>
@@ -395,7 +429,7 @@ export default function PatchPanelSimulator() {
                 <button
                   type="button"
                   onClick={() => updateSelected({ outletStandard: selected.outletStandard === 'T568A' ? 'T568B' : 'T568A' }, `Port ${selected.port} outlet re-terminated.`)}
-                  className="rounded-lg border border-black/10 glass-1 px-2 py-1 text-xs font-semibold text-ink-1"
+                  className="min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1 text-xs font-semibold text-ink-1"
                 >
                   {tr('Re-terminate outlet ({from} → {to})', { from: selected.outletStandard, to: selected.outletStandard === 'T568A' ? 'T568B' : 'T568A' })}
                 </button>
@@ -405,36 +439,12 @@ export default function PatchPanelSimulator() {
                     const next = reterminateRun(selected, 'panel', selected.panelStandard === 'T568A' ? 'T568B' : 'T568A');
                     applyRuns(runs.map((r) => (r.port === selected.port ? next : r)), `Port ${selected.port} panel end re-terminated to ${next.panelStandard}.`);
                   }}
-                  className="rounded-lg border border-black/10 glass-1 px-2 py-1 text-xs font-semibold text-ink-1"
+                  className="min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1 text-xs font-semibold text-ink-1"
                 >
                   {tr('Re-terminate panel ({from} → {to})', { from: selected.panelStandard, to: selected.panelStandard === 'T568A' ? 'T568B' : 'T568A' })}
                 </button>
               </div>
             </div>
-          </div>
-
-          {/* Event log */}
-          <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("Panel log")}</p>
-            <div className="rounded-xl border border-black/10 glass-1 p-3 lg:flex-1">
-              {events.length === 0 ? (
-                <p className="text-[13px] text-ink-3">{tr("No panel events yet. Fix the crossover on port 6, or patch in the camera on port 7.")}</p>
-              ) : (
-                <ul className="space-y-1.5">
-                  {events.map((event) => (
-                    <li key={event.id} className="text-[13px] text-ink-2">
-                      <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {translateMessage(tr, event.text)}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-3">
-
-          {/* Right rail: the pinout — where the crossover lives */}
-          <div className="flex flex-col gap-2.5 lg:flex-1">
             <div className="rounded-xl border border-black/10 glass-1 p-3">
               <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">
                 {tr("Rear 110 blocks — port {port} pinout", { port: selected.port })}
@@ -470,7 +480,7 @@ export default function PatchPanelSimulator() {
               <ul className="mt-2 space-y-1">
                 {runs.filter((r) => r.switchPort != null).map((r) => (
                   <li key={r.port} className="flex items-center justify-between gap-2 text-[13px] text-ink-2">
-                    <button type="button" onClick={() => setSelectedPort(r.port)} className="text-left font-semibold text-ink-1 underline-offset-2 hover:underline">
+                    <button type="button" onClick={() => setSelectedPort(r.port)} className="min-h-11 text-left font-semibold text-ink-1 underline-offset-2 hover:underline">
                       {tr("Port {port} · {device}", { port: r.port, device: tr(r.device) })}
                     </button>
                     <span className="shrink-0 font-mono text-[12px]">→ sw {r.switchPort}</span>
@@ -482,14 +492,33 @@ export default function PatchPanelSimulator() {
               </ul>
               <p className="mt-2 text-xs leading-snug text-ink-3">{tr("Moving a device means moving one patch cord. The permanent run behind the panel never moves.")}</p>
             </div>
-          </div>
+          <details className="rounded-xl glass-1 p-3">
+            <summary className="flex min-h-11 cursor-pointer items-center text-base font-bold text-ink-1">{tr("Panel log")}</summary>
+            <div className="rounded-xl border border-black/10 glass-1 p-3 mt-2">
+              {events.length === 0 ? (
+                <p className="text-[13px] text-ink-3">{tr("No panel events yet. Fix the crossover on port 6, or patch in the camera on port 7.")}</p>
+              ) : (
+                <ul className="space-y-1.5">
+                  {events.map((event) => (
+                    <li key={event.id} className="text-[13px] text-ink-2">
+                      <span className="font-mono text-[11px] text-ink-3">{event.time}</span> — {translateMessage(tr, event.text)}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </details>
+          <details className="rounded-xl glass-1 p-3">
+            <summary className="flex min-h-11 cursor-pointer items-center text-base font-bold text-ink-1">{tr("Termination schedule — updates live")}</summary>
+            <pre className="mt-2 max-h-64 overflow-y-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900]">{terminationSchedule(runs)}</pre>
+          </details>
         </div>
       </div>
 
       {/* Below the fold: the Visual Lab sections. */}
       <div className="mt-6 space-y-4">
         <details className="rounded-xl glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Lab brief — the patch panel")}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr("Lab brief — the patch panel")}</summary>
           <p className="mt-1 text-sm leading-relaxed text-ink-2">{tr("A patch panel is the permanent end of every copper run in a building. The horizontal cable is punched down once on the rear 110 blocks and never moves again; the front shows 48 numbered RJ45 ports, and short patch cords connect each port to the switch. T568A and T568B differ only in which pair is green vs orange — pick one standard everywhere. Copper runs max out at 100 m; Cat 6 carries 10 Gbps only to about 55 m, while Cat 6a carries 10 Gbps the full 100 m.")}</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div>
@@ -514,7 +543,7 @@ export default function PatchPanelSimulator() {
         </details>
 
         <details className="rounded-xl glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Exercises — in order")}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr("Exercises — in order")}</summary>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
             {EXERCISES.map((ex) => (
               <li key={ex.title}>
@@ -525,7 +554,7 @@ export default function PatchPanelSimulator() {
         </details>
 
         <details className="rounded-xl glass-1 p-4">
-          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</summary>
+          <summary className="cursor-pointer flex min-h-11 items-center text-base font-bold text-ink-1">{tr("Debrief — what you should have seen")}</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-2">
             <li>{tr("The mixed-standard run fails as a crossover, not as a length problem — the pinout shows exactly which pins are crossed.")}</li>
             <li>{tr("The 72 m Cat 6 run passes at 1 Gbps and fails at 10 Gbps: the length limit depends on the speed, not just the cable.")}</li>
@@ -536,7 +565,7 @@ export default function PatchPanelSimulator() {
           <h4 className="mt-4 text-sm font-bold text-ink-1">{tr("Check yourself")}</h4>
           <div className="mt-2 space-y-2">
             {CHECK_YOURSELF.map((item, i) => (
-              <div key={item.q} className="rounded-lg border border-black/10 glass-1 p-3">
+              <div key={item.q} className="min-h-11 rounded-lg border border-black/10 glass-1 p-3">
                 <p className="text-sm font-semibold text-ink-1">{tr(item.q)}</p>
                 {revealed[i] ? (
                   <p className="mt-1 text-sm leading-relaxed text-ink-2">{tr(item.a)}</p>
