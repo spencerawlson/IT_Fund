@@ -742,3 +742,87 @@ def test_realtime_failure_degrades_to_text_only(monkeypatch):
     assert r.status_code == 200
     assert r.json()["fallback"] is True
     assert r.json()["audio_b64"] is None
+
+
+# ---------- one voice per character/language (2026-12-19) ----------
+# Live: Cypher spoke French in two voices, female and male, inside one
+# mission briefing. Two causes: (1) the Realtime fallback pinned Cypher
+# to marin (female) while the instruction said "male instructor", and
+# each chunk is its own session, so the conflict resolved differently
+# per chunk; (2) the cache read took each chunk from whichever provider
+# had it, mixing ElevenLabs' male Cypher with the fallback voice inside
+# one response. These tests pin both fixes.
+
+def test_realtime_voice_is_pinned_one_per_character():
+    assert voice.OPENAI_REALTIME_VOICE == {"cypher": "ash", "sentinel": "cedar", "patch": "echo"}
+    assert len(set(voice.OPENAI_REALTIME_VOICE.values())) == 3  # distinct per character
+    # Persona instructions exist for every character x language and agree
+    # with the pinned (male) voices — no female voice told to sound male.
+    for character in ("cypher", "sentinel", "patch"):
+        for lang in ("en", "fr", "es"):
+            assert voice.CHARACTER_LANG_INSTRUCTIONS[character][lang]
+
+
+def test_cypher_french_realtime_session_uses_pinned_voice_and_persona(monkeypatch):
+    sock = FakeRealtimeSocket(_realtime_events("Bonjour, agent."))
+    monkeypatch.setattr(voice, "_realtime_connect", lambda *a: sock)
+    voice.OpenAIProvider("k").synthesize("", "Bonjour, agent.", lang="fr", character="cypher")
+    session, response = sock.sent
+    assert session["session"]["audio"]["output"]["voice"] == "ash"
+    assert "Voix masculine chaleureuse d'instructeur" in response["response"]["instructions"]
+
+
+def _two_chunk_french_text():
+    # Two ~400-char sentences -> two synthesis chunks at the 600 cap.
+    a = "Première partie du briefing de la mission. " * 10
+    b = "Deuxième partie du briefing de la mission. " * 10
+    text = (a.strip() + " " + b.strip()).strip()
+    chunks = voice.split_into_chunks(voice.strip_markdown_to_speech(text))
+    assert len(chunks) == 2
+    return text, chunks
+
+
+def test_mixed_provider_cache_is_never_served_in_one_response(monkeypatch):
+    """Chunk 1 cached from ElevenLabs, chunk 2 from Realtime: the reply
+    must be one voice — ElevenLabs re-synthesizes chunk 2 rather than
+    playing the fallback voice after its own."""
+    monkeypatch.setenv("CYPHER_VOICE_ID", "voice-cypher-test")
+    text, chunks = _two_chunk_french_text()
+    voice._cache_write(voice.cache_key("cypher", chunks[0], "voice-cypher-test", "fr", "elevenlabs"), b"eleven-chunk-1")
+    voice._cache_write(
+        voice.cache_key("cypher", chunks[1], "voice-cypher-test", "fr", voice._fallback_cache_provider("cypher")),
+        b"realtime-chunk-2",
+    )
+    fake = FakeProvider(audio=lambda t: b"eleven-fresh")
+    monkeypatch.setattr(voice, "get_provider", lambda: fake)
+    _signed_in_user("voice-test", "v@example.com")
+    r = client.post("/api/voice/speak", json={"character": "cypher", "text": text, "purpose": "briefing", "lang": "fr"})
+    segments = [base64.b64decode(s) for s in r.json()["audio_segments"]]
+    assert segments == [b"eleven-chunk-1", b"eleven-fresh"]
+    assert len(fake.calls) == 1  # only the missing ElevenLabs chunk
+
+
+def test_elevenlabs_failure_falls_back_without_mixing_cached_chunks(monkeypatch):
+    """ElevenLabs down + chunk 1 cached from ElevenLabs: the fallback
+    re-synthesizes BOTH chunks in its own voice instead of playing the
+    cached ElevenLabs chunk followed by a different voice."""
+    monkeypatch.setenv("CYPHER_VOICE_ID", "voice-cypher-test")
+    text, chunks = _two_chunk_french_text()
+    voice._cache_write(voice.cache_key("cypher", chunks[0], "voice-cypher-test", "fr", "elevenlabs"), b"eleven-chunk-1")
+
+    class FakeRealtime:
+        def __init__(self):
+            self.calls = []
+
+        def synthesize(self, voice_id, text, settings=None, lang="en", character="cypher"):
+            self.calls.append(text)
+            return b"realtime-fresh"
+
+    fb = FakeRealtime()
+    monkeypatch.setattr(voice, "get_provider", lambda: FakeProvider(error=RuntimeError("eleven down")))
+    monkeypatch.setattr(voice, "get_fallback_provider", lambda: fb)
+    _signed_in_user("voice-test", "v@example.com")
+    r = client.post("/api/voice/speak", json={"character": "cypher", "text": text, "purpose": "briefing", "lang": "fr"})
+    segments = [base64.b64decode(s) for s in r.json()["audio_segments"]]
+    assert segments == [b"realtime-fresh", b"realtime-fresh"]
+    assert len(fb.calls) == 2
