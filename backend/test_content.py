@@ -681,7 +681,7 @@ def test_cissp_phase2_map_is_premium_and_versions_stay_separate():
     assert {d["id"]: d["weight"] for d in upcoming["domains"]}[1] == 13.6
     assert sum(d["weight"] for d in upcoming["domains"]) == 100
     assert data["relevance"]["weightsUnchanged"] is True
-    assert data["judgmentQuestionCount"] == 44
+    assert data["judgmentQuestionCount"] == 54
     assert data["diagnosticQuestionCount"] == 40
     assert len(data["scenarioBacklog"]) == 2
     assert all(b["status"] == "backlog" for b in data["scenarioBacklog"])
@@ -850,7 +850,7 @@ def test_cissp_judgment_translations_complete_in_dataset():
     data = content_mod.load_data()
     phase2 = data["cisspPhase2"]
     questions = phase2["judgmentQuestions"]
-    assert len(questions) == 44
+    assert len(questions) == 54
     for lang in ("fr", "es"):
         overlay = phase2["judgmentI18n"][lang]
         assert set(overlay) == {q["id"] for q in questions}
@@ -951,8 +951,8 @@ def test_cissp_exam_seen_ids_are_deprioritised_not_excluded():
     assert len(second["questions"]) == 100
     assert second["quotas"] == first["quotas"]
     # Unseen card supply is ample in every domain/tier, so no card
-    # recycles. Judgment pools now hold 4+ per domain (8 in D2/D5/D6,
-    # 4 in D1/D3/D4/D7/D8) against 2 served per exam, so deprioritisation
+    # recycles. Judgment pools now hold 6+ per domain (8 in D2/D5/D6,
+    # 6 in D1/D3/D4/D7/D8) against 2 served per exam, so deprioritisation
     # rotates every domain to unseen judgment questions too.
     repeated = seen & {q["id"] for q in second["questions"]}
     assert repeated == set()
@@ -994,7 +994,7 @@ def test_exam_endpoint_deprioritises_prior_exam_from_progress():
         s.commit()
     second = client.get("/api/content/exam/cissp", cookies=cookies).json()
     assert len(second["questions"]) == 100
-    # Nothing recycles: card supply is ample and judgment pools hold 4+
+    # Nothing recycles: card supply is ample and judgment pools hold 6+
     # per domain against 2 served, so unseen questions fill every quota.
     repeated = seen & {q["id"] for q in second["questions"]}
     assert repeated == set()

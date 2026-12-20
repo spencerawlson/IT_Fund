@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-20T01:33:00.152Z",
+  "generatedAt": "2026-12-20T18:39:43.252Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -157220,6 +157220,376 @@
         ],
         "correctIndex": 3,
         "takeaway": "Build once and promote the tested artifact: digest-verified, configuration separate, prior version retained for rollback."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "1.1",
+          "upcoming2027": "1.1"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "a30e98c4-f558-4983-ab45-7f418537f6b1",
+        "domain": 1,
+        "objectiveId": "1.1",
+        "difficulty": "advanced",
+        "stem": "Fictional insurer Tarnmoor Mutual is acquiring a smaller broker whose customer portal has unpatched systems, shared administrator accounts and no asset inventory. The deal team wants the portal connected to Tarnmoor's network on day one to show synergy. What is the BEST action?",
+        "options": [
+          {
+            "text": "Connect the portal on day one, since the acquisition agreement transfers the broker's security liabilities to the seller and synergy is the deal's purpose.",
+            "rationale": "Wrong: a contract does not patch systems or separate accounts. Connecting an unknown estate imports its risk into Tarnmoor on day one."
+          },
+          {
+            "text": "Keep the acquired estate segmented; inventory assets, assess inherited risk, price remediation into the deal, and integrate in governed phases.",
+            "rationale": "Correct: due diligence must surface inherited security debt before integration. Segment first, quantify the risk, fund remediation, then connect in phases."
+          },
+          {
+            "text": "Require the broker's staff to complete Tarnmoor's awareness training before day one, since people are the weakest link in most acquisition integrations.",
+            "rationale": "Wrong: training does not fix unpatched systems, shared administrators or an unknown asset estate, and it leaves the connection risk untouched."
+          },
+          {
+            "text": "Replace the portal with Tarnmoor's platform over the closing weekend, since a clean replacement removes the inherited debt faster than any assessment.",
+            "rationale": "Wrong: an unassessed weekend migration risks data loss and outage, and nobody yet knows what the portal holds or depends on."
+          }
+        ],
+        "correctIndex": 1,
+        "takeaway": "Acquisitions inherit security debt: segment the estate, inventory and assess before connecting, price remediation into the deal, integrate in phases."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "1.5",
+          "upcoming2027": "1.5"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "e78d6cbb-1260-4997-91db-6a30f009c09d",
+        "domain": 1,
+        "objectiveId": "1.5",
+        "difficulty": "advanced",
+        "stem": "At fictional retailer Northgate Outfitters, phishing simulations show the same staff clicking repeatedly. A manager proposes publishing a named leaderboard of clickers and docking repeat offenders' bonuses. Reporting of real suspicious mail is falling. What is the BEST response?",
+        "options": [
+          {
+            "text": "Publish the leaderboard as proposed, since visible consequences for repeat clickers will focus attention and drive simulation click rates down quickly.",
+            "rationale": "Wrong: shaming teaches staff to hide mistakes and stop reporting. Falling reports of real mail are the warning sign, not a detail."
+          },
+          {
+            "text": "Stop simulations entirely and rely on the email gateway, since technical filtering catches phishing without embarrassing staff or measuring their behaviour.",
+            "rationale": "Wrong: no gateway catches everything, and abandoning awareness removes the reporting channel that surfaces what filters miss."
+          },
+          {
+            "text": "Send repeat clickers to a longer annual training course and retest them monthly, since more hours of the same content will eventually change their habits.",
+            "rationale": "Wrong: repeating generic training at people who already fail it rarely changes behaviour, and it does nothing for reporting culture."
+          },
+          {
+            "text": "Coach repeat clickers privately, make reporting one click and praised, target training to real lures, and measure reporting rate as well as clicks.",
+            "rationale": "Correct: awareness works through culture — private coaching, easy praised reporting, relevant training, and metrics that reward surfacing real attacks."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "Awareness is a reporting culture, not a shame board: coach privately, make reporting effortless and praised, and measure reports, not only clicks."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "3.2",
+          "upcoming2027": "3.2"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "29cdce2d-059f-4a2a-93a4-e00ffdeaa955",
+        "domain": 3,
+        "objectiveId": "3.2",
+        "difficulty": "advanced",
+        "stem": "At fictional clinic group Marlow Health, database backups are encrypted, but the decryption keys sit in the same cloud account, readable by the same administrator role that can delete the backups. An auditor flags key custody. What is the BEST response?",
+        "options": [
+          {
+            "text": "Separate key custody in a managed KMS or HSM, envelope-encrypt, split delete and decrypt rights, rotate keys, and log every key use.",
+            "rationale": "Correct: keys must not share fate with the data they protect. Separate custody, split duties, rotation and audited use make encryption meaningful."
+          },
+          {
+            "text": "Encrypt the backups twice with a second key in the same account, since double encryption compensates for any weakness in who can reach the keys.",
+            "rationale": "Wrong: two keys under the same role in the same account fall together. The failure is custody and separation, not cipher strength."
+          },
+          {
+            "text": "Move the keys into a password-protected file on the backup server, since a strong passphrase keeps them safe while staying close for fast restores.",
+            "rationale": "Wrong: a file beside the backups, protected by a shared passphrase, is still same-fate storage with weak audit and rotation."
+          },
+          {
+            "text": "Restrict the administrator role to business hours and require MFA, since authenticated, time-bound access makes shared key custody acceptable in practice.",
+            "rationale": "Wrong: MFA and hours slow misuse but one compromised role can still delete backups and read keys. Separation of duties is the control."
+          }
+        ],
+        "correctIndex": 0,
+        "takeaway": "Encryption is only as strong as key custody: separate KMS/HSM, split delete from decrypt, rotate, and audit every key use."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "3.3",
+          "upcoming2027": "3.3"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "83882ebb-8b70-4eaf-bcf6-6ec34c410b63",
+        "domain": 3,
+        "objectiveId": "3.3",
+        "difficulty": "advanced",
+        "stem": "Fictional payments firm Valebridge Pay keeps its only production rack in a basement room below a water main, with one cooling unit, no leak detection and a water-based sprinkler overhead. A second site is a year away. What is the BEST action?",
+        "options": [
+          {
+            "text": "Buy a larger UPS for the rack, since clean, longer power is the most common environmental protection and covers most basement incidents in practice.",
+            "rationale": "Wrong: a UPS does nothing for water from above, a burst main or loss of the single cooling unit. It treats one hazard and ignores the rest."
+          },
+          {
+            "text": "Move the rack to an office corner upstairs this weekend, since any dry, occupied space is safer than a basement and speed matters more than design.",
+            "rationale": "Wrong: an office corner lacks access control, cooling, power and fire protection. Moving fast to an undesigned space trades hazards, not reduces them."
+          },
+          {
+            "text": "Assess site hazards; add leak detection, drainage and shutoff, redundant cooling, suitable suppression, alarms, and plan relocation or a second site.",
+            "rationale": "Correct: environmental design is layered — know the hazards, detect early, limit water and heat damage, alarm, and remove single-site dependence."
+          },
+          {
+            "text": "Increase backup frequency to hourly and keep the room as it is, since recoverable data makes the physical environment of the only rack a minor concern.",
+            "rationale": "Wrong: backups help after loss; they do not keep payments running through a flooded or overheated room, and restore still needs somewhere to land."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "Site security is environmental too: assess water, heat, power and fire together, layer detection and suppression, and end single-site dependence."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "4.2",
+          "upcoming2027": "4.2"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "87481341-056e-4ce2-8bc7-77002fdcae50",
+        "domain": 4,
+        "objectiveId": "4.2",
+        "difficulty": "advanced",
+        "stem": "At fictional manufacturer Aldergrove Components, a lookalike domain is sending convincing invoices to customers. Aldergrove's own DMARC policy is still p=none, SPF lists several forgotten senders, and finance pays bank-detail changes from email alone. What is the BEST response?",
+        "options": [
+          {
+            "text": "Block the lookalike domain in the email gateway and warn staff, since stopping the known sender at the perimeter ends the invoice fraud campaign.",
+            "rationale": "Wrong: the next lookalike costs almost nothing to register. Gateway blocking chases domains instead of fixing authentication and payment verification."
+          },
+          {
+            "text": "Set SPF to -all and publish a stricter record, since a hard SPF failure alone will stop receivers accepting mail that pretends to be Aldergrove.",
+            "rationale": "Wrong: SPF does not authenticate the visible From domain by itself and does nothing against a lookalike domain with its own valid records."
+          },
+          {
+            "text": "Train customers and staff to inspect sender addresses carefully, since alert readers are the strongest defence against convincing invoice lookalikes.",
+            "rationale": "Wrong: careful reading helps but cannot be the control. Attackers count on busy readers; authentication and out-of-band payment checks must carry the load."
+          },
+          {
+            "text": "Enforce DMARC reject with aligned DKIM/SPF, prune senders, monitor reports, pursue takedown, and verify bank changes out of band.",
+            "rationale": "Correct: authenticate the real domain to reject, shrink who may send, watch reports, remove lookalikes, and never trust email alone for bank changes."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "Email fraud is beaten in layers: DMARC reject with alignment, pruned senders, report monitoring, takedown, and out-of-band payment verification."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "4.3",
+          "upcoming2027": "4.3"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "101449be-d157-43a5-b5c3-7d29d563d1bb",
+        "domain": 4,
+        "objectiveId": "4.3",
+        "difficulty": "advanced",
+        "stem": "Fictional logistics firm Cedarline Freight runs warehouse scanners, staff laptops and guest phones on one Wi-Fi network with a shared WPA2 password posted in the break room. The scanners cannot do enterprise authentication. What is the BEST action?",
+        "options": [
+          {
+            "text": "Change the shared password monthly and repost it in the break room, since regular rotation keeps the single network safe enough for scanners and guests.",
+            "rationale": "Wrong: a posted shared secret is not a secret, and rotation does not separate guests and scanners from staff systems on one flat network."
+          },
+          {
+            "text": "Segment SSIDs and VLANs: enterprise auth for staff, isolated legacy segment for scanners, internet-only guests, and monitor for rogue access points.",
+            "rationale": "Correct: separate trust levels by design — strong identity for staff, contained legacy devices, guests to the internet only, and rogue detection."
+          },
+          {
+            "text": "Hide the network name and filter by scanner MAC addresses, since an invisible SSID with an allowlist keeps unauthorised devices off the warehouse network.",
+            "rationale": "Wrong: hidden SSIDs are trivially discovered and MAC addresses are spoofable. Obscurity is not access control and guests remain unseparated."
+          },
+          {
+            "text": "Replace every scanner immediately with enterprise-capable models, since removing legacy devices is the only way to secure warehouse wireless properly.",
+            "rationale": "Wrong: wholesale replacement may be a goal, but it is slow and costly while today's flat, posted-password network stays exposed in the meantime."
+          }
+        ],
+        "correctIndex": 1,
+        "takeaway": "Wireless trust must be segmented: enterprise identity for staff, contained legacy devices, internet-only guests, and rogue access point detection."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "7.4",
+          "upcoming2027": "7.4"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "5aec6c68-da37-4fda-bd4c-c8ad47c9fe85",
+        "domain": 7,
+        "objectiveId": "7.4",
+        "difficulty": "advanced",
+        "stem": "At fictional bank Corvid Financial, the SOC receives 4,000 alerts a day. Analysts bulk-close most as noise, a real intrusion alert sat unread for a week, and management proposes buying a second monitoring tool. What is the BEST response?",
+        "options": [
+          {
+            "text": "Buy the second tool as proposed, since more detection coverage and another console will surface real intrusions that the current platform is missing.",
+            "rationale": "Wrong: more alerts into a drowning queue makes triage worse. The failure is tuning, prioritisation and ownership, not a shortage of detections."
+          },
+          {
+            "text": "Tell analysts to close alerts faster and set a daily quota per person, since queue discipline and throughput targets will clear the backlog within weeks.",
+            "rationale": "Wrong: quotas reward bulk-closing, which is exactly how the real intrusion sat unread. Speed without judgement hides incidents faster."
+          },
+          {
+            "text": "Tune detections to risk, deduplicate and enrich alerts, set triage SLAs by severity, review misses, and measure true-positive rate and dwell.",
+            "rationale": "Correct: monitoring is a managed process — risk-based tuning, enriched context, severity SLAs and feedback on misses, measured by outcomes not volume."
+          },
+          {
+            "text": "Disable the noisiest detections entirely until the queue is empty, since a quiet console lets analysts focus and noisy rules rarely catch real attacks.",
+            "rationale": "Wrong: silencing detections without risk review creates blind spots attackers can use. Tune and prioritise; do not blind the SOC to feel calm."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "A drowning SOC needs tuning, not more alerts: risk-based detections, enrichment, severity SLAs, miss reviews, and outcome metrics."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "7.2",
+          "upcoming2027": "7.2"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "28115fd9-d711-4b12-9599-54027b8dbfa6",
+        "domain": 7,
+        "objectiveId": "7.2",
+        "difficulty": "advanced",
+        "stem": "At fictional retailer Sable & Fern, staff find a ransom note and encrypted files on a shared drive at opening time. IT wants to wipe and rebuild the file server immediately so trading can continue. What should happen FIRST?",
+        "options": [
+          {
+            "text": "Declare an incident; isolate affected systems, preserve evidence and logs, scope spread and data exposure, then recover from known-good backups.",
+            "rationale": "Correct: containment, evidence and scope come before rebuild. Wiping first destroys the facts needed to know what was taken and whether the attacker remains."
+          },
+          {
+            "text": "Wipe and rebuild the server immediately as proposed, since restoring trading fast is the priority and encrypted files cannot be recovered anyway.",
+            "rationale": "Wrong: speed destroys evidence and may restore into a still-compromised environment. Trading on unknown scope risks a second encryption."
+          },
+          {
+            "text": "Pay the ransom quickly through an intermediary, since payment is usually cheaper than downtime and the attackers will provide a working decryption key.",
+            "rationale": "Wrong: payment guarantees neither decryption nor deletion of stolen data, may breach sanctions or policy, and funds the next attack."
+          },
+          {
+            "text": "Restore last night's backup over the encrypted share and reopen, since a clean restore removes the ransom note and returns staff to normal work.",
+            "rationale": "Wrong: restoring over evidence, without scoping persistence or exposure, can reintroduce the attacker and erase proof of what was accessed."
+          }
+        ],
+        "correctIndex": 0,
+        "takeaway": "Ransomware response starts with declaration, isolation, evidence and scope — recover from known-good backups only once you know what happened."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "8.2",
+          "upcoming2027": "8.2"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "0efd269e-6f36-47ab-a018-985632727747",
+        "domain": 8,
+        "objectiveId": "8.2",
+        "difficulty": "advanced",
+        "stem": "A penetration test of fictional SaaS provider Brightpath Systems shows that changing an invoice number in the API returns another customer's invoice. Developers propose using random, unguessable invoice numbers and hiding the field in the app. What is the BEST response?",
+        "options": [
+          {
+            "text": "Accept random invoice numbers, since unguessable identifiers make other customers' invoices practically unreachable through the API in normal use.",
+            "rationale": "Wrong: obscurity is not authorisation. Identifiers leak in emails, logs and referrals, and the API still returns data the caller does not own."
+          },
+          {
+            "text": "Enforce object-level authorisation on every API request, test similar endpoints, audit past access, and add cross-customer regression tests.",
+            "rationale": "Correct: the server must verify the caller owns each object, everywhere the pattern occurs, with audit of exposure and tests that keep it fixed."
+          },
+          {
+            "text": "Rate-limit the invoice endpoint and alert on enumeration, since slowing down guessing protects customer invoices without changing application logic.",
+            "rationale": "Wrong: rate limits slow bulk harvesting but a single known or leaked number still returns another customer's invoice. Authorisation is missing."
+          },
+          {
+            "text": "Require customers to re-enter their password before viewing invoices, since fresh authentication proves the requester is entitled to the invoice shown.",
+            "rationale": "Wrong: authentication proves who you are, not that this invoice is yours. A logged-in attacker passes this check and reads others' data."
+          }
+        ],
+        "correctIndex": 1,
+        "takeaway": "Unguessable IDs are not authorisation: check object ownership server-side on every request, sweep similar endpoints, audit exposure, regression-test."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "8.1",
+          "upcoming2027": "8.1"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "0df7c2f1-9ab1-420a-9e1d-7c09fcd887e6",
+        "domain": 8,
+        "objectiveId": "8.1",
+        "difficulty": "advanced",
+        "stem": "Fictional fintech Valebridge Pay's mobile app embeds a privileged API key that can read any customer's account. The team proposes obfuscating the app and splitting the key across files so it is harder to extract. What is the BEST action?",
+        "options": [
+          {
+            "text": "Obfuscate and split the key as proposed, since raising extraction effort enough makes an embedded privileged credential acceptable in a shipped app.",
+            "rationale": "Wrong: anything shipped to a device the attacker controls can be extracted. Obfuscation delays discovery; it does not make a privileged key safe."
+          },
+          {
+            "text": "Rotate the embedded key with every app release, since frequent rotation limits how long an extracted privileged key remains useful to an attacker.",
+            "rationale": "Wrong: old app versions and extracted keys live on, and each new key ships to every device again. Rotation does not fix a secret that is not secret."
+          },
+          {
+            "text": "Restrict the key to the mobile app's user-agent string, since server checks on the client identity will stop extracted keys being used from scripts.",
+            "rationale": "Wrong: user-agent strings are trivially spoofed. The server is trusting a claim the caller controls, while the key itself remains all-powerful."
+          },
+          {
+            "text": "Remove the privileged key; route calls through a backend that issues short-lived, per-user scoped tokens, then revoke and rotate the exposed key.",
+            "rationale": "Correct: secrets do not ship to untrusted devices. A backend enforces per-user scope with short-lived tokens, and the exposed key is revoked."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "No privileged secret survives shipping to an untrusted device: backend-issued, short-lived, per-user scoped tokens — and revoke what already shipped."
       }
     ],
     "judgmentI18n": {
@@ -158191,6 +158561,226 @@
             }
           ],
           "takeaway": "Construisez une fois et promouvez l'artefact testé : empreinte vérifiée, configuration séparée, version précédente conservée pour retour arrière."
+        },
+        "a30e98c4-f558-4983-ab45-7f418537f6b1": {
+          "stem": "L'assureur fictif Tarnmoor Mutual acquiert un courtier plus petit dont le portail client a des systèmes non corrigés, des comptes administrateur partagés et aucun inventaire d'actifs. L'équipe transaction veut connecter le portail au réseau Tarnmoor dès le premier jour. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Connecter le portail dès le premier jour, puisque l'accord d'acquisition transfère les responsabilités de sécurité au vendeur et que la synergie est le but.",
+              "rationale": "Incorrect : un contrat ne corrige pas les systèmes ni ne sépare les comptes. Connecter un parc inconnu importe son risque chez Tarnmoor dès le premier jour."
+            },
+            {
+              "text": "Garder le parc acquis segmenté ; inventorier, évaluer le risque hérité, chiffrer la remédiation dans l'accord, intégrer par phases gouvernées.",
+              "rationale": "Correct : la diligence doit révéler la dette de sécurité héritée avant l'intégration. Segmentez, quantifiez, financez la remédiation, connectez par phases."
+            },
+            {
+              "text": "Exiger que le personnel du courtier suive la formation Tarnmoor avant le premier jour, puisque l'humain est le maillon faible des intégrations.",
+              "rationale": "Incorrect : la formation ne corrige ni les systèmes non corrigés, ni les administrateurs partagés, ni un parc inconnu ; le risque de connexion demeure."
+            },
+            {
+              "text": "Remplacer le portail par la plateforme Tarnmoor pendant le week-end de clôture, puisqu'un remplacement propre efface la dette plus vite qu'une évaluation.",
+              "rationale": "Incorrect : une migration de week-end non évaluée risque perte de données et panne, et personne ne sait encore ce que le portail contient ou requiert."
+            }
+          ],
+          "takeaway": "Une acquisition hérite d'une dette de sécurité : segmentez, inventoriez et évaluez avant de connecter, chiffrez la remédiation, intégrez par phases."
+        },
+        "e78d6cbb-1260-4997-91db-6a30f009c09d": {
+          "stem": "Chez le détaillant fictif Northgate Outfitters, les simulations d'hameçonnage montrent les mêmes employés cliquer sans cesse. Un manager propose un classement nominatif des cliqueurs et une retenue sur les primes des récidivistes. Les signalements de vrais courriels suspects chutent. Quelle est la MEILLEURE réponse ?",
+          "options": [
+            {
+              "text": "Publier le classement proposé, puisque des conséquences visibles pour les récidivistes concentreront l'attention et feront vite baisser les clics.",
+              "rationale": "Incorrect : la honte apprend à cacher ses erreurs et à ne plus signaler. La chute des signalements réels est le signal d'alarme, pas un détail."
+            },
+            {
+              "text": "Arrêter les simulations et s'appuyer sur la passerelle courriel, puisque le filtrage technique attrape l'hameçonnage sans embarrasser ni mesurer le personnel.",
+              "rationale": "Incorrect : aucune passerelle n'attrape tout, et abandonner la sensibilisation supprime le canal qui révèle ce que les filtres manquent."
+            },
+            {
+              "text": "Envoyer les récidivistes à une formation annuelle plus longue et les retester chaque mois, puisque plus d'heures du même contenu changeront leurs habitudes.",
+              "rationale": "Incorrect : répéter une formation générique à ceux qui y échouent change rarement les comportements, et ne fait rien pour la culture de signalement."
+            },
+            {
+              "text": "Accompagner les récidivistes en privé, rendre le signalement simple et valorisé, cibler les vrais leurres, mesurer signalements et clics.",
+              "rationale": "Correct : la sensibilisation passe par la culture — accompagnement privé, signalement facile et valorisé, formation pertinente, métriques qui récompensent l'alerte."
+            }
+          ],
+          "takeaway": "La sensibilisation est une culture de signalement, pas un tableau de honte : accompagnez en privé, valorisez l'alerte, mesurez les signalements."
+        },
+        "29cdce2d-059f-4a2a-93a4-e00ffdeaa955": {
+          "stem": "Chez le groupe de cliniques fictif Marlow Health, les sauvegardes de base de données sont chiffrées, mais les clés de déchiffrement vivent dans le même compte cloud, lisibles par le rôle administrateur qui peut aussi supprimer les sauvegardes. Un auditeur signale la garde des clés. Quelle est la MEILLEURE réponse ?",
+          "options": [
+            {
+              "text": "Séparer la garde des clés dans un KMS ou HSM géré, chiffrer en enveloppe, séparer suppression et déchiffrement, rotater, journaliser.",
+              "rationale": "Correct : les clés ne doivent pas partager le sort des données protégées. Garde séparée, séparation des tâches, rotation et usage audité rendent le chiffrement réel."
+            },
+            {
+              "text": "Chiffrer les sauvegardes deux fois avec une deuxième clé du même compte, puisque le double chiffrement compense toute faiblesse d'accès aux clés.",
+              "rationale": "Incorrect : deux clés sous le même rôle dans le même compte tombent ensemble. La faille est la garde et la séparation, pas la force du chiffrement."
+            },
+            {
+              "text": "Déplacer les clés dans un fichier protégé par mot de passe sur le serveur de sauvegarde, puisqu'une phrase forte les garde près pour restaurer vite.",
+              "rationale": "Incorrect : un fichier près des sauvegardes, protégé par une phrase partagée, reste un stockage au même sort, mal audité et sans rotation."
+            },
+            {
+              "text": "Restreindre le rôle administrateur aux heures de bureau avec MFA, puisqu'un accès authentifié et borné rend la garde partagée acceptable en pratique.",
+              "rationale": "Incorrect : MFA et horaires ralentissent l'abus, mais un rôle compromis peut toujours supprimer et lire les clés. Le contrôle est la séparation des tâches."
+            }
+          ],
+          "takeaway": "Le chiffrement vaut ce que vaut la garde des clés : KMS/HSM séparé, suppression séparée du déchiffrement, rotation et audit de chaque usage."
+        },
+        "83882ebb-8b70-4eaf-bcf6-6ec34c410b63": {
+          "stem": "La société de paiement fictive Valebridge Pay garde sa seule baie de production dans un sous-sol sous une conduite d'eau, avec une seule climatisation, aucune détection de fuite et un extincteur à eau au plafond. Un deuxième site est à un an. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Acheter un onduleur plus gros pour la baie, puisque une alimentation propre et longue est la protection environnementale la plus courante en pratique.",
+              "rationale": "Incorrect : un onduleur ne fait rien contre l'eau du dessus, une conduite rompue ou la perte de l'unique climatisation. Il traite un danger et ignore les autres."
+            },
+            {
+              "text": "Déplacer la baie dans un coin de bureau à l'étage ce week-end, puisque tout espace sec et occupé vaut mieux qu'un sous-sol et que la vitesse prime.",
+              "rationale": "Incorrect : un coin de bureau manque de contrôle d'accès, de froid, d'énergie et de protection incendie. Déménager vite échange les dangers, sans les réduire."
+            },
+            {
+              "text": "Évaluer les dangers du site ; détection de fuite, drainage et coupure, froid redondant, extinction adaptée, alarmes, relocalisation planifiée.",
+              "rationale": "Correct : la conception environnementale est en couches — connaître les dangers, détecter tôt, limiter eau et chaleur, alarmer, supprimer le site unique."
+            },
+            {
+              "text": "Passer les sauvegardes à l'heure et garder la salle telle quelle, puisque des données récupérables rendent l'environnement de l'unique baie secondaire.",
+              "rationale": "Incorrect : les sauvegardes aident après la perte ; elles ne font pas tourner les paiements dans une salle inondée ou surchauffée, ni ne donnent où restaurer."
+            }
+          ],
+          "takeaway": "La sécurité du site est aussi environnementale : évaluez eau, chaleur, énergie et feu ensemble, superposez détection et extinction, finissez le site unique."
+        },
+        "87481341-056e-4ce2-8bc7-77002fdcae50": {
+          "stem": "Chez le fabricant fictif Aldergrove Components, un domaine sosie envoie des factures convaincantes aux clients. La politique DMARC d'Aldergrove est encore p=none, SPF liste des expéditeurs oubliés, et la finance paie les changements de coordonnées bancaires sur simple courriel. Quelle est la MEILLEURE réponse ?",
+          "options": [
+            {
+              "text": "Bloquer le domaine sosie dans la passerelle courriel et avertir le personnel, puisque arrêter l'expéditeur connu au périmètre termine la fraude.",
+              "rationale": "Incorrect : le prochain sosie coûte presque rien à enregistrer. Bloquer à la passerelle chasse des domaines au lieu de corriger authentification et vérification des paiements."
+            },
+            {
+              "text": "Passer SPF à -all et publier un enregistrement plus strict, puisqu'un échec SPF dur suffira à faire refuser le courrier qui se fait passer pour Aldergrove.",
+              "rationale": "Incorrect : SPF n'authentifie pas seul le domaine From visible et ne fait rien contre un sosie doté de ses propres enregistrements valides."
+            },
+            {
+              "text": "Former clients et personnel à inspecter les adresses d'expéditeur, puisque des lecteurs alertes sont la plus forte défense contre les sosies de factures.",
+              "rationale": "Incorrect : la lecture attentive aide mais ne peut être le contrôle. Les attaquants comptent sur des lecteurs pressés ; authentification et vérification hors bande doivent porter la charge."
+            },
+            {
+              "text": "Appliquer DMARC reject avec DKIM/SPF alignés, élaguer les expéditeurs, superviser les rapports, demander le retrait, vérifier hors bande.",
+              "rationale": "Correct : authentifiez le vrai domaine jusqu'au rejet, réduisez qui peut envoyer, surveillez les rapports, retirez les sosies, ne croyez jamais le seul courriel pour la banque."
+            }
+          ],
+          "takeaway": "La fraude par courriel se bat en couches : DMARC reject aligné, expéditeurs élagués, rapports supervisés, retrait, vérification des paiements hors bande."
+        },
+        "101449be-d157-43a5-b5c3-7d29d563d1bb": {
+          "stem": "Le logisticien fictif Cedarline Freight fait tourner scanners d'entrepôt, portables du personnel et téléphones d'invités sur un seul réseau Wi-Fi avec un mot de passe WPA2 partagé affiché en salle de pause. Les scanners ne savent pas l'authentification d'entreprise. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Changer le mot de passe partagé chaque mois et le réafficher en salle de pause, puisque la rotation régulière garde le réseau unique assez sûr pour tous.",
+              "rationale": "Incorrect : un secret partagé affiché n'est pas un secret, et la rotation ne sépare ni invités ni scanners des systèmes du personnel sur un réseau plat."
+            },
+            {
+              "text": "Segmenter SSID et VLAN : auth d'entreprise pour le personnel, segment hérité isolé pour scanners, invités Internet seul, détection des points sauvages.",
+              "rationale": "Correct : séparez les niveaux de confiance par conception — identité forte pour le personnel, appareils hérités contenus, invités vers Internet seul, détection des sauvages."
+            },
+            {
+              "text": "Masquer le nom du réseau et filtrer par adresses MAC des scanners, puisqu'un SSID invisible avec liste blanche garde les appareils non autorisés dehors.",
+              "rationale": "Incorrect : un SSID masqué se découvre trivialement et les MAC s'usurpent. L'obscurité n'est pas un contrôle d'accès et les invités restent mélangés."
+            },
+            {
+              "text": "Remplacer immédiatement chaque scanner par un modèle d'entreprise, puisque retirer l'hérité est la seule façon de sécuriser proprement le sans-fil.",
+              "rationale": "Incorrect : le remplacement total peut être un but, mais il est lent et coûteux pendant que le réseau plat au mot de passe affiché reste exposé."
+            }
+          ],
+          "takeaway": "La confiance sans fil se segmente : identité d'entreprise pour le personnel, hérité contenu, invités Internet seul, détection des points d'accès sauvages."
+        },
+        "5aec6c68-da37-4fda-bd4c-c8ad47c9fe85": {
+          "stem": "À la banque fictive Corvid Financial, le SOC reçoit 4 000 alertes par jour. Les analystes en ferment la plupart en masse comme bruit, une vraie alerte d'intrusion est restée une semaine sans lecture, et la direction propose un deuxième outil de supervision. Quelle est la MEILLEURE réponse ?",
+          "options": [
+            {
+              "text": "Acheter le deuxième outil proposé, puisque plus de couverture et une autre console révéleront les intrusions réelles que la plateforme actuelle manque.",
+              "rationale": "Incorrect : plus d'alertes dans une file qui se noie aggrave le tri. La faille est le réglage, la priorisation et la propriété, pas le manque de détections."
+            },
+            {
+              "text": "Dire aux analystes de fermer plus vite avec un quota quotidien par personne, puisque la discipline de file et le débit videront l'arriéré en quelques semaines.",
+              "rationale": "Incorrect : les quotas récompensent la fermeture en masse, exactement comment la vraie intrusion est restée sans lecture. La vitesse sans jugement cache plus vite."
+            },
+            {
+              "text": "Régler les détections au risque, dédupliquer et enrichir, SLA de tri par sévérité, revoir les ratés, mesurer vrais positifs et séjour.",
+              "rationale": "Correct : la supervision est un processus géré — réglage au risque, contexte enrichi, SLA par sévérité et retour sur les ratés, mesurés en résultats, pas en volume."
+            },
+            {
+              "text": "Désactiver entièrement les détections les plus bruyantes jusqu'à file vide, puisqu'une console calme laisse les analystes se concentrer sur l'essentiel.",
+              "rationale": "Incorrect : faire taire des détections sans revue de risque crée des angles morts exploitables. Réglez et priorisez ; n'aveuglez pas le SOC pour le calmer."
+            }
+          ],
+          "takeaway": "Un SOC qui se noie a besoin de réglage, pas de plus d'alertes : détections au risque, enrichissement, SLA par sévérité, revue des ratés, métriques de résultats."
+        },
+        "28115fd9-d711-4b12-9599-54027b8dbfa6": {
+          "stem": "Chez le détaillant fictif Sable & Fern, le personnel trouve à l'ouverture une demande de rançon et des fichiers chiffrés sur un lecteur partagé. L'IT veut effacer et reconstruire le serveur de fichiers immédiatement pour continuer à vendre. Que faut-il faire EN PREMIER ?",
+          "options": [
+            {
+              "text": "Déclarer un incident ; isoler les systèmes touchés, préserver preuves et journaux, évaluer propagation et exposition, puis restaurer sainement.",
+              "rationale": "Correct : confinement, preuves et périmètre avant reconstruction. Effacer d'abord détruit les faits nécessaires pour savoir ce qui a été pris et si l'attaquant demeure."
+            },
+            {
+              "text": "Effacer et reconstruire le serveur immédiatement comme proposé, puisque reprendre vite les ventes prime et que les fichiers chiffrés sont irrécupérables.",
+              "rationale": "Incorrect : la vitesse détruit les preuves et peut restaurer dans un environnement encore compromis. Vendre sans connaître le périmètre risque un second chiffrement."
+            },
+            {
+              "text": "Payer vite la rançon via un intermédiaire, puisque payer coûte souvent moins que l'arrêt et que les attaquants fourniront une clé de déchiffrement valide.",
+              "rationale": "Incorrect : payer ne garantit ni déchiffrement ni suppression des données volées, peut violer sanctions ou politique, et finance la prochaine attaque."
+            },
+            {
+              "text": "Restaurer la sauvegarde de la nuit sur le partage chiffré et rouvrir, puisqu'une restauration propre retire la demande et rend le travail normal au personnel.",
+              "rationale": "Incorrect : restaurer sur les preuves, sans évaluer persistance ni exposition, peut réintroduire l'attaquant et effacer la preuve de ce qui a été consulté."
+            }
+          ],
+          "takeaway": "La réponse au rançongiciel commence par déclaration, isolement, preuves et périmètre — restaurez depuis des sauvegardes saines quand vous savez ce qui s'est passé."
+        },
+        "0efd269e-6f36-47ab-a018-985632727747": {
+          "stem": "Un test d'intrusion du fournisseur SaaS fictif Brightpath Systems montre que changer un numéro de facture dans l'API renvoie la facture d'un autre client. Les développeurs proposent des numéros aléatoires imprévisibles et de masquer le champ dans l'application. Quelle est la MEILLEURE réponse ?",
+          "options": [
+            {
+              "text": "Accepter les numéros aléatoires, puisque des identifiants imprévisibles rendent les factures des autres pratiquement injoignables via l'API en usage normal.",
+              "rationale": "Incorrect : l'obscurité n'est pas l'autorisation. Les identifiants fuient dans courriels, journaux et partages, et l'API renvoie encore des données non possédées."
+            },
+            {
+              "text": "Appliquer l'autorisation au niveau objet à chaque requête API, tester les points similaires, auditer les accès passés, tests de non-régression.",
+              "rationale": "Correct : le serveur doit vérifier que l'appelant possède chaque objet, partout où le motif existe, avec audit d'exposition et tests qui maintiennent la correction."
+            },
+            {
+              "text": "Limiter le débit du point facture et alerter sur l'énumération, puisque ralentir les devinettes protège les factures sans changer la logique applicative.",
+              "rationale": "Incorrect : la limite ralentit la collecte massive, mais un seul numéro connu ou fuité renvoie encore la facture d'autrui. L'autorisation manque."
+            },
+            {
+              "text": "Exiger la ressaisie du mot de passe avant d'afficher une facture, puisqu'une authentification fraîche prouve le droit à la facture montrée à l'écran.",
+              "rationale": "Incorrect : l'authentification prouve qui vous êtes, pas que cette facture est à vous. Un attaquant connecté passe ce contrôle et lit les données des autres."
+            }
+          ],
+          "takeaway": "Des identifiants imprévisibles ne sont pas une autorisation : vérifiez la propriété côté serveur à chaque requête, balayez les points similaires, auditez, testez."
+        },
+        "0df7c2f1-9ab1-420a-9e1d-7c09fcd887e6": {
+          "stem": "L'application mobile de la fintech fictive Valebridge Pay embarque une clé API privilégiée qui peut lire le compte de tout client. L'équipe propose d'obscurcir l'application et de diviser la clé entre fichiers pour la rendre plus dure à extraire. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Obscurcir et diviser la clé comme proposé, puisque relever assez l'effort d'extraction rend un identifiant privilégié embarqué acceptable en production.",
+              "rationale": "Incorrect : tout ce qui est livré sur un appareil contrôlé par l'attaquant peut s'extraire. L'obscurcissement retarde la découverte ; il ne rend pas la clé sûre."
+            },
+            {
+              "text": "Rotater la clé embarquée à chaque livraison de l'application, puisque une rotation fréquente limite la durée d'utilité d'une clé privilégiée extraite.",
+              "rationale": "Incorrect : les anciennes versions et clés extraites vivent encore, et chaque nouvelle clé repart sur chaque appareil. La rotation ne corrige pas un secret qui n'en est pas un."
+            },
+            {
+              "text": "Restreindre la clé à la chaîne user-agent de l'application, puisque des contrôles serveur sur l'identité client empêcheront l'usage depuis des scripts.",
+              "rationale": "Incorrect : les user-agent s'usurpent trivialement. Le serveur croit une affirmation contrôlée par l'appelant, pendant que la clé reste toute-puissante."
+            },
+            {
+              "text": "Retirer la clé privilégiée ; passer par un backend émettant des jetons courts et limités par utilisateur, révoquer et rotater la clé exposée.",
+              "rationale": "Correct : les secrets ne partent pas vers des appareils non fiables. Un backend impose la portée par utilisateur en jetons courts, et la clé exposée est révoquée."
+            }
+          ],
+          "takeaway": "Aucun secret privilégié ne survit à la livraison sur un appareil non fiable : jetons courts par utilisateur émis par le backend, et révocation de l'exposé."
         }
       },
       "es": {
@@ -159161,6 +159751,226 @@
             }
           ],
           "takeaway": "Construye una vez y promueve el artefacto probado: resumen verificado, configuración separada, versión anterior conservada para reversión."
+        },
+        "a30e98c4-f558-4983-ab45-7f418537f6b1": {
+          "stem": "La aseguradora ficticia Tarnmoor Mutual adquiere un corredor más pequeño cuyo portal de clientes tiene sistemas sin parchear, cuentas administradoras compartidas y ningún inventario de activos. El equipo del acuerdo quiere conectar el portal a la red de Tarnmoor el primer día. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Conectar el portal el primer día, porque el acuerdo de adquisición transfiere las responsabilidades de seguridad al vendedor y la sinergia es el fin.",
+              "rationale": "Incorrecto: un contrato no parchea sistemas ni separa cuentas. Conectar un parque desconocido importa su riesgo a Tarnmoor desde el primer día."
+            },
+            {
+              "text": "Mantener segmentado el parque adquirido; inventariar, evaluar el riesgo heredado, valorar la remediación en el acuerdo e integrar por fases.",
+              "rationale": "Correcto: la debida diligencia debe revelar la deuda de seguridad heredada antes de integrar. Segmenta, cuantifica, financia la remediación, conecta por fases."
+            },
+            {
+              "text": "Exigir que el personal del corredor complete la formación de Tarnmoor antes del primer día, porque las personas son el eslabón débil en integraciones.",
+              "rationale": "Incorrecto: la formación no corrige sistemas sin parchear, administradores compartidos ni un parque desconocido; el riesgo de conexión permanece."
+            },
+            {
+              "text": "Sustituir el portal por la plataforma de Tarnmoor el fin de semana del cierre, porque un reemplazo limpio elimina la deuda más rápido que evaluar.",
+              "rationale": "Incorrecto: una migración de fin de semana sin evaluar arriesga pérdida de datos y caída, y nadie sabe aún qué contiene el portal ni de qué depende."
+            }
+          ],
+          "takeaway": "Una adquisición hereda deuda de seguridad: segmenta, inventaría y evalúa antes de conectar, valora la remediación e integra por fases."
+        },
+        "e78d6cbb-1260-4997-91db-6a30f009c09d": {
+          "stem": "En el minorista ficticio Northgate Outfitters, las simulaciones de phishing muestran al mismo personal haciendo clic una y otra vez. Un gerente propone publicar una clasificación con nombres y recortar bonos a los reincidentes. Los reportes de correo sospechoso real están cayendo. ¿Cuál es la MEJOR respuesta?",
+          "options": [
+            {
+              "text": "Publicar la clasificación propuesta, porque consecuencias visibles para reincidentes concentrarán la atención y bajarán rápido los clics simulados.",
+              "rationale": "Incorrecto: la vergüenza enseña a ocultar errores y dejar de reportar. La caída de reportes reales es la señal de alarma, no un detalle."
+            },
+            {
+              "text": "Detener las simulaciones y confiar en la puerta de enlace de correo, porque el filtrado técnico atrapa el phishing sin avergonzar ni medir al personal.",
+              "rationale": "Incorrecto: ninguna puerta atrapa todo, y abandonar la concienciación elimina el canal que revela lo que los filtros pierden."
+            },
+            {
+              "text": "Enviar a los reincidentes a un curso anual más largo y reevaluarlos cada mes, porque más horas del mismo contenido cambiarán al final sus hábitos.",
+              "rationale": "Incorrecto: repetir formación genérica a quien ya falla rara vez cambia conductas, y no hace nada por la cultura de reporte."
+            },
+            {
+              "text": "Acompañar a reincidentes en privado, hacer el reporte de un clic y elogiado, enfocar la formación en señuelos reales y medir reportes y clics.",
+              "rationale": "Correcto: la concienciación funciona por cultura: acompañamiento privado, reporte fácil y elogiado, formación pertinente y métricas que premian alertar."
+            }
+          ],
+          "takeaway": "La concienciación es cultura de reporte, no tablón de vergüenza: acompaña en privado, facilita y elogia el reporte, mide reportes y clics."
+        },
+        "29cdce2d-059f-4a2a-93a4-e00ffdeaa955": {
+          "stem": "En el grupo de clínicas ficticio Marlow Health, las copias de la base de datos están cifradas, pero las claves de descifrado viven en la misma cuenta en la nube, legibles por el rol administrador que también puede borrar las copias. Un auditor señala la custodia de claves. ¿Cuál es la MEJOR respuesta?",
+          "options": [
+            {
+              "text": "Separar la custodia en un KMS o HSM gestionado, cifrar en sobre, separar borrado y descifrado, rotar claves y registrar cada uso.",
+              "rationale": "Correcto: las claves no deben compartir destino con los datos que protegen. Custodia separada, separación de funciones, rotación y uso auditado hacen real el cifrado."
+            },
+            {
+              "text": "Cifrar las copias dos veces con una segunda clave en la misma cuenta, porque el doble cifrado compensa cualquier debilidad de acceso a las claves.",
+              "rationale": "Incorrecto: dos claves bajo el mismo rol en la misma cuenta caen juntas. La falla es custodia y separación, no la fuerza del cifrado."
+            },
+            {
+              "text": "Mover las claves a un archivo con contraseña en el servidor de copias, porque una frase fuerte las guarda cerca para restaurar rápido cuando haga falta.",
+              "rationale": "Incorrecto: un archivo junto a las copias, protegido por una frase compartida, sigue siendo destino compartido, mal auditado y sin rotación."
+            },
+            {
+              "text": "Restringir el rol administrador a horario laboral con MFA, porque un acceso autenticado y acotado hace aceptable en la práctica la custodia compartida.",
+              "rationale": "Incorrecto: MFA y horarios frenan el abuso, pero un rol comprometido aún puede borrar y leer claves. El control es la separación de funciones."
+            }
+          ],
+          "takeaway": "El cifrado vale lo que vale la custodia de claves: KMS/HSM separado, borrado separado del descifrado, rotación y auditoría de cada uso."
+        },
+        "83882ebb-8b70-4eaf-bcf6-6ec34c410b63": {
+          "stem": "La empresa de pagos ficticia Valebridge Pay guarda su único rack de producción en un sótano bajo una tubería principal, con una sola climatización, sin detección de fugas y un rociador de agua en el techo. Un segundo sitio está a un año. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Comprar un SAI más grande para el rack, porque una energía limpia y larga es la protección ambiental más común y cubre casi todo incidente de sótano.",
+              "rationale": "Incorrecto: un SAI no hace nada contra el agua de arriba, una tubería rota o la pérdida de la única climatización. Trata un peligro e ignora el resto."
+            },
+            {
+              "text": "Mover el rack a un rincón de oficina arriba este fin de semana, porque cualquier espacio seco y ocupado es más seguro que un sótano y la velocidad manda.",
+              "rationale": "Incorrecto: un rincón de oficina carece de control de acceso, frío, energía y protección contra incendios. Mover rápido intercambia peligros, no los reduce."
+            },
+            {
+              "text": "Evaluar peligros del sitio; detección de fugas, drenaje y corte, frío redundante, extinción adecuada, alarmas y reubicación planificada.",
+              "rationale": "Correcto: el diseño ambiental es por capas: conocer peligros, detectar temprano, limitar agua y calor, alarmar y eliminar la dependencia de un solo sitio."
+            },
+            {
+              "text": "Pasar las copias a cada hora y dejar la sala como está, porque datos recuperables hacen secundario el entorno físico del único rack de producción.",
+              "rationale": "Incorrecto: las copias ayudan tras la pérdida; no mantienen pagos en una sala inundada o sobrecalentada, ni dan un lugar donde restaurar."
+            }
+          ],
+          "takeaway": "La seguridad del sitio también es ambiental: evalúa agua, calor, energía y fuego juntos, superpone detección y extinción, acaba con el sitio único."
+        },
+        "87481341-056e-4ce2-8bc7-77002fdcae50": {
+          "stem": "En el fabricante ficticio Aldergrove Components, un dominio sosia envía facturas convincentes a clientes. La política DMARC de Aldergrove sigue en p=none, SPF lista remitentes olvidados, y finanzas paga cambios de datos bancarios solo por correo. ¿Cuál es la MEJOR respuesta?",
+          "options": [
+            {
+              "text": "Bloquear el dominio sosia en la puerta de correo y avisar al personal, porque detener al remitente conocido en el perímetro termina el fraude.",
+              "rationale": "Incorrecto: el próximo sosia cuesta casi nada registrarlo. Bloquear en la puerta persigue dominios en vez de corregir autenticación y verificación de pagos."
+            },
+            {
+              "text": "Poner SPF en -all y publicar un registro más estricto, porque un fallo duro de SPF bastará para que se rechace correo que finge ser Aldergrove.",
+              "rationale": "Incorrecto: SPF no autentica solo el dominio From visible y no hace nada contra un sosia con sus propios registros válidos."
+            },
+            {
+              "text": "Formar a clientes y personal para inspeccionar direcciones de remitente, porque lectores alertas son la defensa más fuerte contra sosias de facturas.",
+              "rationale": "Incorrecto: leer con cuidado ayuda pero no puede ser el control. Los atacantes cuentan con lectores ocupados; autenticación y verificación fuera de banda deben cargar el peso."
+            },
+            {
+              "text": "Aplicar DMARC reject con DKIM/SPF alineados, podar remitentes, supervisar informes, pedir retirada y verificar cambios bancarios fuera de banda.",
+              "rationale": "Correcto: autentica el dominio real hasta el rechazo, reduce quién puede enviar, vigila informes, retira sosias y nunca creas solo el correo para la banca."
+            }
+          ],
+          "takeaway": "El fraude por correo se vence por capas: DMARC reject alineado, remitentes podados, informes supervisados, retirada y verificación de pagos fuera de banda."
+        },
+        "101449be-d157-43a5-b5c3-7d29d563d1bb": {
+          "stem": "La logística ficticia Cedarline Freight opera escáneres de almacén, portátiles del personal y teléfonos de invitados en una sola red Wi-Fi con una contraseña WPA2 compartida pegada en la sala de descanso. Los escáneres no admiten autenticación empresarial. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Cambiar la contraseña compartida cada mes y volver a pegarla en la sala, porque la rotación regular mantiene la red única bastante segura para todos.",
+              "rationale": "Incorrecto: un secreto compartido pegado no es secreto, y rotar no separa invitados y escáneres de los sistemas del personal en una red plana."
+            },
+            {
+              "text": "Segmentar SSID y VLAN: auth empresarial para personal, segmento aislado para escáneres, invitados solo a Internet, detección de rebeldes.",
+              "rationale": "Correcto: separa niveles de confianza por diseño: identidad fuerte para personal, dispositivos heredados contenidos, invitados solo a Internet y detección de rebeldes."
+            },
+            {
+              "text": "Ocultar el nombre de red y filtrar por MAC de escáneres, porque un SSID invisible con lista blanca mantiene fuera dispositivos no autorizados del almacén.",
+              "rationale": "Incorrecto: un SSID oculto se descubre trivialmente y las MAC se falsifican. La oscuridad no es control de acceso y los invitados siguen mezclados."
+            },
+            {
+              "text": "Sustituir de inmediato cada escáner por modelos empresariales, porque retirar lo heredado es la única forma de asegurar bien el inalámbrico del almacén.",
+              "rationale": "Incorrecto: el reemplazo total puede ser meta, pero es lento y caro mientras la red plana con contraseña pegada sigue expuesta entretanto."
+            }
+          ],
+          "takeaway": "La confianza inalámbrica se segmenta: identidad empresarial para personal, heredado contenido, invitados solo a Internet y detección de puntos rebeldes."
+        },
+        "5aec6c68-da37-4fda-bd4c-c8ad47c9fe85": {
+          "stem": "En el banco ficticio Corvid Financial, el SOC recibe 4.000 alertas al día. Los analistas cierran la mayoría en masa como ruido, una alerta real de intrusión estuvo una semana sin leer, y la dirección propone una segunda herramienta de supervisión. ¿Cuál es la MEJOR respuesta?",
+          "options": [
+            {
+              "text": "Comprar la segunda herramienta propuesta, porque más cobertura y otra consola revelarán intrusiones reales que la plataforma actual está perdiendo.",
+              "rationale": "Incorrecto: más alertas en una cola que se ahoga empeora el triaje. La falla es ajuste, priorización y propiedad, no escasez de detecciones."
+            },
+            {
+              "text": "Decir a analistas que cierren más rápido con cuota diaria por persona, porque la disciplina de cola y el rendimiento vaciarán el atraso en semanas.",
+              "rationale": "Incorrecto: las cuotas premian cerrar en masa, justo cómo la intrusión real quedó sin leer. Velocidad sin juicio oculta incidentes más rápido."
+            },
+            {
+              "text": "Ajustar detecciones al riesgo, deduplicar y enriquecer, SLA de triaje por severidad, revisar fallos y medir verdaderos positivos y permanencia.",
+              "rationale": "Correcto: supervisar es un proceso gestionado: ajuste al riesgo, contexto enriquecido, SLA por severidad y retroalimentación de fallos, medido en resultados."
+            },
+            {
+              "text": "Desactivar por completo las detecciones más ruidosas hasta vaciar la cola, porque una consola tranquila deja a los analistas concentrarse en lo esencial.",
+              "rationale": "Incorrecto: silenciar detecciones sin revisar riesgo crea puntos ciegos explotables. Ajusta y prioriza; no ciegues al SOC para calmarlo."
+            }
+          ],
+          "takeaway": "Un SOC que se ahoga necesita ajuste, no más alertas: detecciones al riesgo, enriquecimiento, SLA por severidad, revisión de fallos y métricas de resultados."
+        },
+        "28115fd9-d711-4b12-9599-54027b8dbfa6": {
+          "stem": "En el minorista ficticio Sable & Fern, el personal encuentra al abrir una nota de rescate y archivos cifrados en una unidad compartida. IT quiere borrar y reconstruir el servidor de archivos de inmediato para seguir vendiendo. ¿Qué debe hacerse PRIMERO?",
+          "options": [
+            {
+              "text": "Declarar un incidente; aislar sistemas afectados, preservar evidencia y registros, evaluar propagación y exposición, restaurar desde copias sanas.",
+              "rationale": "Correcto: contención, evidencia y alcance antes de reconstruir. Borrar primero destruye los hechos para saber qué se llevaron y si el atacante permanece."
+            },
+            {
+              "text": "Borrar y reconstruir el servidor de inmediato como se propone, porque volver a vender rápido es la prioridad y lo cifrado no se recupera de todos modos.",
+              "rationale": "Incorrecto: la velocidad destruye evidencia y puede restaurar en un entorno aún comprometido. Vender sin conocer el alcance arriesga un segundo cifrado."
+            },
+            {
+              "text": "Pagar rápido el rescate mediante un intermediario, porque pagar suele costar menos que la parada y los atacantes darán una clave de descifrado válida.",
+              "rationale": "Incorrecto: pagar no garantiza descifrado ni borrado de datos robados, puede violar sanciones o política, y financia el próximo ataque."
+            },
+            {
+              "text": "Restaurar la copia de anoche sobre el recurso cifrado y reabrir, porque una restauración limpia retira la nota y devuelve al personal a su trabajo normal.",
+              "rationale": "Incorrecto: restaurar sobre la evidencia, sin evaluar persistencia ni exposición, puede reintroducir al atacante y borrar prueba de lo consultado."
+            }
+          ],
+          "takeaway": "La respuesta al ransomware empieza con declaración, aislamiento, evidencia y alcance: restaura desde copias sanas cuando sepas qué pasó."
+        },
+        "0efd269e-6f36-47ab-a018-985632727747": {
+          "stem": "Una prueba de penetración del proveedor SaaS ficticio Brightpath Systems muestra que cambiar un número de factura en la API devuelve la factura de otro cliente. Los desarrolladores proponen números aleatorios impredecibles y ocultar el campo en la aplicación. ¿Cuál es la MEJOR respuesta?",
+          "options": [
+            {
+              "text": "Aceptar números aleatorios, porque identificadores impredecibles hacen las facturas ajenas prácticamente inalcanzables por la API en uso normal.",
+              "rationale": "Incorrecto: la oscuridad no es autorización. Los identificadores se filtran en correos, registros y enlaces, y la API aún devuelve datos no propios."
+            },
+            {
+              "text": "Aplicar autorización a nivel de objeto en cada petición API, probar puntos similares, auditar accesos pasados y añadir pruebas de regresión.",
+              "rationale": "Correcto: el servidor debe verificar que quien llama posee cada objeto, en todo el patrón, con auditoría de exposición y pruebas que mantengan la corrección."
+            },
+            {
+              "text": "Limitar la tasa del punto de facturas y alertar ante enumeración, porque frenar adivinanzas protege facturas sin cambiar la lógica de la aplicación.",
+              "rationale": "Incorrecto: el límite frena la recolección masiva, pero un solo número conocido o filtrado aún devuelve la factura ajena. Falta autorización."
+            },
+            {
+              "text": "Exigir reintroducir la contraseña antes de ver facturas, porque una autenticación fresca prueba el derecho a la factura mostrada en pantalla.",
+              "rationale": "Incorrecto: autenticar prueba quién eres, no que esta factura sea tuya. Un atacante con sesión pasa ese control y lee datos de otros."
+            }
+          ],
+          "takeaway": "IDs impredecibles no son autorización: verifica propiedad en el servidor en cada petición, revisa puntos similares, audita y prueba regresión."
+        },
+        "0df7c2f1-9ab1-420a-9e1d-7c09fcd887e6": {
+          "stem": "La aplicación móvil de la fintech ficticia Valebridge Pay incrusta una clave API privilegiada que puede leer la cuenta de cualquier cliente. El equipo propone ofuscar la aplicación y dividir la clave entre archivos para dificultar su extracción. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Ofuscar y dividir la clave como se propone, porque elevar bastante el esfuerzo de extracción hace aceptable una credencial privilegiada incrustada.",
+              "rationale": "Incorrecto: todo lo entregado a un dispositivo que controla el atacante puede extraerse. Ofuscar retrasa el hallazgo; no vuelve segura la clave."
+            },
+            {
+              "text": "Rotar la clave incrustada en cada entrega de la aplicación, porque rotar a menudo limita cuánto tiempo sirve a un atacante una clave privilegiada extraída.",
+              "rationale": "Incorrecto: versiones viejas y claves extraídas siguen vivas, y cada clave nueva viaja otra vez a cada dispositivo. Rotar no arregla un secreto que no es secreto."
+            },
+            {
+              "text": "Restringir la clave a la cadena user-agent de la aplicación, porque controles del servidor sobre la identidad del cliente impedirán uso desde scripts.",
+              "rationale": "Incorrecto: los user-agent se falsifican trivialmente. El servidor cree una afirmación que controla quien llama, mientras la clave sigue todopoderosa."
+            },
+            {
+              "text": "Retirar la clave privilegiada; pasar por un backend que emite tokens cortos por usuario y alcance, revocar y rotar la clave ya expuesta.",
+              "rationale": "Correcto: los secretos no viajan a dispositivos no confiables. Un backend impone alcance por usuario con tokens cortos, y la clave expuesta se revoca."
+            }
+          ],
+          "takeaway": "Ningún secreto privilegiado sobrevive al envío a un dispositivo no confiable: tokens cortos por usuario desde el backend, y revoca lo expuesto."
         }
       }
     },
@@ -162494,13 +163304,13 @@
     },
     "scenarioBacklog": [
       {
-        "title": "Acquisition due diligence, inherited security debt",
-        "domain": 1,
+        "title": "Harvest now, decrypt later: crypto-agility planning",
+        "domain": 3,
         "status": "backlog"
       },
       {
-        "title": "Lookalike domain, email authentication gaps",
-        "domain": 4,
+        "title": "Insider investigation, lawful monitoring limits",
+        "domain": 7,
         "status": "backlog"
       }
     ]

@@ -574,9 +574,9 @@ export function validateCisspPhase2(
     if (perDomain[domain] !== 8) fail(`expected 8 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
   }
   for (const domain of [1, 3, 4, 7, 8]) {
-    if (perDomain[domain] !== 4) fail(`expected 4 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
+    if (perDomain[domain] !== 6) fail(`expected 6 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
   }
-  if (questions.length !== 44) fail(`expected 44 judgment questions, got ${questions.length}`);
+  if (questions.length !== 54) fail(`expected 54 judgment questions, got ${questions.length}`);
   // Translation overlays (judgment + diagnostic): complete fr + es for
   // EVERY question, keyed by the shared UUID, options in authored order
   // (correctIndex is language-neutral). A missing/extra UUID, a short
