@@ -11,6 +11,11 @@ export default {
   "Previous step": { fr: "Étape précédente", es: "Paso anterior" },
   "Next step": { fr: "Étape suivante", es: "Paso siguiente" },
   "Failure mode": { fr: "Mode de défaillance", es: "Modo de fallo" },
+  // AnimationShell collapsed sections (slice 3)
+  "Lab brief": { fr: "Présentation du labo", es: "Resumen del laboratorio" },
+  "This animation walks through {n} steps, in order:": { fr: "Cette animation parcourt {n} étapes, dans l'ordre :", es: "Esta animación recorre {n} pasos, en orden:" },
+  "Pause on a step and predict what happens next before pressing Next step.": { fr: "Mettez l'animation en pause sur une étape et prédisez la suite avant d'appuyer sur Étape suivante.", es: "Pausa en un paso y predice qué sigue antes de pulsar Paso siguiente." },
+  "Step back with Previous step and name what changed between the two steps.": { fr: "Revenez en arrière avec Étape précédente et nommez ce qui a changé entre les deux étapes.", es: "Retrocede con Paso anterior y nombra qué cambió entre los dos pasos." },
 
   // TcpAnimation
   "CLIENT": { fr: "CLIENT", es: "CLIENTE" },

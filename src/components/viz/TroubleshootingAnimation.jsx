@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { useVizT } from './vizI18n';
-import { Play, Pause, RotateCcw, HelpCircle, Search, ShieldAlert, Gauge, Wrench } from 'lucide-react';
+import { useAnimationShell, AnimationTransport, AnimationSections, AnimationNote } from './AnimationShell';
+import { HelpCircle, Search, ShieldAlert, Gauge, Wrench } from 'lucide-react';
 
 const STEPS = [
   { label: 'Symptom', badge: 'Alert', note: 'You see an alert or user report: latency is high or a feature is broken.', icon: Search },
@@ -15,17 +16,8 @@ const STAGES = ['Alert', 'Reproduce', 'Diagnose', 'Mitigate', 'Root Cause', 'Rem
 
 export default function TroubleshootingAnimation() {
   const tr = useVizT();
-  const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  useEffect(() => {
-    if (!playing || step >= STEPS.length - 1) return;
-    const t = setTimeout(() => setStep((s) => s + 1), 2400);
-    return () => clearTimeout(t);
-  }, [step, playing]);
-
-  const current = STEPS[step];
-  const reset = () => { setStep(0); setPlaying(true); };
-  const toggle = () => setPlaying((p) => !p);
+  const shell = useAnimationShell(STEPS, 2400);
+  const { step, current } = shell;
 
   return (
     <div>
@@ -77,30 +69,15 @@ export default function TroubleshootingAnimation() {
         </div>
       </div>
 
-      <div className="mt-4 rounded-lg border border-black/10 bg-black/[0.06] px-4 py-3 text-sm">
-        <p className="font-semibold text-ink-1">{tr(current.label)}</p>
-        <p className="text-ink-3">{tr(current.note)}</p>
-      </div>
+      <AnimationNote label={current.label} note={current.note} badge={current.badge} />
 
-      <div className="mt-4 flex items-center gap-3">
-        <button onClick={toggle} className="flex items-center gap-2 rounded-lg bg-black/[0.04] px-4 py-2 text-sm font-semibold text-ink-1 transition hover:bg-black/[0.05]">
-          {playing && step < STEPS.length - 1 ? <Pause size={15} /> : <Play size={15} />}
-          {playing && step < STEPS.length - 1 ? tr('Pause') : tr('Play')}
-        </button>
-        <button onClick={reset} className="flex items-center gap-2 rounded-lg border border-black/10 px-4 py-2 text-sm font-semibold text-ink-2 transition hover:bg-black/[0.03]">
-          <RotateCcw size={15} /> {tr('Restart')}
-        </button>
-        <div className="ml-auto flex gap-1.5">
-          {STEPS.map((_, i) => (
-            <button key={i} onClick={() => setStep(i)} aria-label={tr('Go to step {n}', { n: i + 1 })} className="flex h-8 items-center px-0.5"><span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-rose-400' : 'w-1.5 bg-black/[0.06]'}`} /></button>
-          ))}
-        </div>
-      </div>
+      <AnimationTransport shell={shell} accent="bg-rose-400" />
 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px] text-ink-3">
         <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1"><HelpCircle size={10}/> {tr('Symptom → reproduce → isolate')}</span>
         <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1">{tr('Mitigate first, then root cause')}</span>
       </div>
+      <AnimationSections steps={STEPS} />
     </div>
   );
 }

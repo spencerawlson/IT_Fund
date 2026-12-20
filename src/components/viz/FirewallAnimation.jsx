@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useVizT } from './vizI18n';
+import { useAnimationShell, AnimationTransport, AnimationSections } from './AnimationShell';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Pause, RotateCcw, Shield } from 'lucide-react';
+import { Shield } from 'lucide-react';
 import BreakItControls from '@/components/lab/BreakItControls';
 
 const SCENARIOS = [
@@ -30,18 +31,9 @@ const RULES = [
 
 export default function FirewallAnimation() {
   const tr = useVizT();
-  const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(true);
   const [scenario, setScenario] = useState('none');
-  useEffect(() => {
-    if (!playing || step >= PACKETS.length - 1) return;
-    const t = setTimeout(() => setStep((s) => s + 1), 2800);
-    return () => clearTimeout(t);
-  }, [step, playing, scenario]);
-
-  const current = PACKETS[step];
-  const reset = () => { setStep(0); setPlaying(true); };
-  const toggle = () => setPlaying((p) => !p);
+  const shell = useAnimationShell(PACKETS, 2800, [scenario]);
+  const { step, current, setStep, setPlaying } = shell;
   const note = current.scenarioNote?.[scenario];
   const effective = scenario === 'rule-order' ? 'effective: ordered match' : 'effective: first-match';
   const ordered = scenario === 'rule-order';
@@ -147,19 +139,13 @@ export default function FirewallAnimation() {
 
       <BreakItControls scenarios={SCENARIOS.map((sc) => ({ ...sc, label: tr(sc.label), description: tr(sc.description) }))} scenario={scenario} onScenarioChange={(id) => { setScenario(id); setStep(0); setPlaying(true); }} accent="amber" />
 
-      <div className="mt-4 flex items-center gap-3">
-        <button onClick={toggle} className="flex items-center gap-2 rounded-lg bg-black/[0.04] px-4 py-2 text-sm font-semibold text-ink-1 transition hover:bg-black/[0.05]">
-          {playing && step < PACKETS.length - 1 ? <Pause size={15} /> : <Play size={15} />}
-          {playing && step < PACKETS.length - 1 ? tr('Pause') : tr('Play')}
-        </button>
-        <button onClick={reset} className="flex items-center gap-2 rounded-lg border border-black/10 px-4 py-2 text-sm font-semibold text-ink-2 transition hover:bg-black/[0.03]">
-          <RotateCcw size={15} /> {tr('Restart')}
-        </button>
-        <div className="ml-auto hidden items-center gap-2 sm:flex">
+      <AnimationTransport shell={shell} accent="bg-amber-400">
+        <span className="hidden items-center gap-2 sm:flex">
           <span className="text-[11px] text-ink-3">{tr('Mode: stateful')}</span>
           <span className="text-[11px] text-ink-3">{tr('Policy: default-deny')}</span>
-        </div>
-      </div>
+        </span>
+      </AnimationTransport>
+      <AnimationSections steps={PACKETS} />
     </div>
   );
 }

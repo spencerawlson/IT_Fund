@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Play, Pause, RotateCcw, HelpCircle, AlertTriangle, Terminal, Cpu, MemoryStick, Activity } from 'lucide-react';
+import React, { useState } from 'react';
+import { HelpCircle, AlertTriangle } from 'lucide-react';
 import BreakItControls from '@/components/lab/BreakItControls';
 import { useVizT } from './vizI18n';
+import { useAnimationShell, AnimationTransport, AnimationSections, AnimationNote } from './AnimationShell';
 
 const STEPS = [
   {
@@ -77,18 +78,9 @@ const SCENARIOS = [
 
 export default function KubernetesAnimation() {
   const tr = useVizT();
-  const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(true);
   const [scenario, setScenario] = useState('none');
-  useEffect(() => {
-    if (!playing || step >= STEPS.length - 1) return;
-    const t = setTimeout(() => setStep((s) => s + 1), 2600);
-    return () => clearTimeout(t);
-  }, [step, playing, scenario]);
-
-  const current = STEPS[step];
-  const reset = () => { setStep(0); setPlaying(true); };
-  const toggle = () => setPlaying((p) => !p);
+  const shell = useAnimationShell(STEPS, 2600, [scenario]);
+  const { step, current, setStep, setPlaying } = shell;
   const visibleCount = Math.min(step + 1, LANES.length);
   const note = current.scenarioNote?.[scenario];
 
@@ -124,50 +116,18 @@ export default function KubernetesAnimation() {
         </div>
       )}
 
-      <div className="mt-4 rounded-lg border border-black/10 bg-black/[0.06] px-4 py-3 text-sm">
-        <p className="font-semibold text-ink-1">{tr(current.label)}</p>
-        <p className="text-ink-3">{tr(current.note)}</p>
-      </div>
+      <AnimationNote label={current.label} note={current.note} badge={current.badge} />
 
       <BreakItControls scenarios={SCENARIOS.map((s) => ({ ...s, label: tr(s.label), description: tr(s.description) }))} scenario={scenario} onScenarioChange={(id) => { setScenario(id); setStep(0); setPlaying(true); }} />
 
-      <div className="mt-4 flex items-center gap-3">
-        <button onClick={toggle} className="flex items-center gap-2 rounded-lg bg-black/[0.04] px-4 py-2 text-sm font-semibold text-ink-1 transition hover:bg-black/[0.05]">
-          {playing && step < STEPS.length - 1 ? <Pause size={15} /> : <Play size={15} />}
-          {playing && step < STEPS.length - 1 ? tr('Pause') : tr('Play')}
-        </button>
-        <button onClick={reset} className="flex items-center gap-2 rounded-lg border border-black/10 px-4 py-2 text-sm font-semibold text-ink-2 transition hover:bg-black/[0.03]">
-          <RotateCcw size={15} /> {tr('Restart')}
-        </button>
-        <div className="ml-auto flex gap-1.5">
-          {STEPS.map((_, i) => (
-            <button key={i} onClick={() => setStep(i)} aria-label={tr('Go to step {n}', { n: i + 1 })} className="flex h-8 items-center px-0.5"><span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-indigo-400' : 'w-1.5 bg-black/[0.06]'}`} /></button>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-3 rounded-lg border border-terminal-border bg-terminal-bg px-3 py-2.5 font-mono text-[11px] leading-5 text-terminal-text shadow-inner">
-        <div className="flex items-center gap-2 text-terminal-muted">
-          <Terminal size={12} />
-          <span className="text-[10px] uppercase tracking-wider">{tr('terminal')}</span>
-        </div>
-        <div className="mt-2 space-y-0.5">
-          {current.log.map((line, i) => (
-            <div key={i} className={i === 0 ? 'text-terminal-bright' : 'text-terminal-text'}>{line}</div>
-          ))}
-        </div>
-        <div className="mt-3 flex flex-wrap gap-2 text-[10px]">
-          <span className="inline-flex items-center gap-1 rounded border border-terminal-border bg-black/[0.06] px-1.5 py-1 text-terminal-muted"><Cpu size={10} /> cpu: {current.metric.cpu}</span>
-          <span className="inline-flex items-center gap-1 rounded border border-terminal-border bg-black/[0.06] px-1.5 py-1 text-terminal-muted"><MemoryStick size={10} /> mem: {current.metric.mem}</span>
-          <span className="inline-flex items-center gap-1 rounded border border-terminal-border bg-black/[0.06] px-1.5 py-1 text-terminal-muted"><Activity size={10} /> {tr('restarts: {n}', { n: current.metric.restarts })}</span>
-        </div>
-      </div>
+      <AnimationTransport shell={shell} accent="bg-indigo-400" />
 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px] text-ink-3">
         <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1"><HelpCircle size={10}/> {tr('Deploy ↔ Service ↔ Probe')}</span>
         <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1"><AlertTriangle size={10}/> CrashLoopBackOff + HPA</span>
         <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1">kubectl rollout undo</span>
       </div>
+      <AnimationSections steps={STEPS} />
     </div>
   );
 }
