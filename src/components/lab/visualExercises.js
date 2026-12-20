@@ -49,11 +49,6 @@ export const VISUAL_EXERCISES = {
     'Stage selection', ["README only","All changes"],
     ["Only the README is in the staged snapshot.","The snapshot includes the unfinished source edit."], 0,
   ),
-  'vpc': choice(
-    'Allow private instances to initiate internet connections through the existing NAT gateway.',
-    'Private subnet default route', ["No default route","NAT gateway"],
-    ["External destinations have no matching route.","Outbound connections use the gateway and replies can return."], 1,
-  ),
   'lb-3d': choice(
     'Maintain a reachable backend when one zone goes offline.',
     'Backend placement', ["Two zones","Single zone"],
@@ -62,7 +57,7 @@ export const VISUAL_EXERCISES = {
   'osi': choice(
     'Identify where a frame with an invalid Ethernet FCS is discarded.',
     'Inspection layer', ["Network","Data link"],
-    ["The bad frame is discarded before IP routing begins.","The receiver checks the FCS and discards the damaged frame."], 1,
+    ["IP never receives the damaged frame, so the network layer cannot perform this check.","The receiver checks the FCS and discards the damaged frame."], 1,
   ),
   'tcp': choice(
     'Recover a missing segment after the retransmission timer expires.',

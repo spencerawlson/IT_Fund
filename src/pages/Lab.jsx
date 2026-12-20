@@ -11,7 +11,7 @@ import {
 const Motherboard3D = React.lazy(() => import('@/components/three/Motherboard3D'));
 const Vpc3D = React.lazy(() => import('@/components/three/Vpc3D'));
 const LoadBalancer3D = React.lazy(() => import('@/components/three/LoadBalancer3D'));
-const Osi3D = React.lazy(() => import('@/components/three/Osi3D'));
+import Osi3D from '@/components/three/Osi3D';
 import PatchPanelSimulator from '@/components/viz/PatchPanelSimulator';
 import TcpAnimation from '@/components/viz/TcpAnimation';
 import SwitchSimulator from '@/components/viz/SwitchSimulator';
@@ -207,7 +207,7 @@ const BUILD_IN_LAB = {
   'python-lab': ['py-basics-001', 'py-netauto-001', 'py-automation-001'],
 };
 
-const isWorkbench = (id) => id === 'motherboard' || id === 'server-rack' || id === 'switch' || id === 'rack-server' || id === 'cloud' || id === 'load-balancer' || id === 'git-workflow';
+const isWorkbench = (id) => id === 'motherboard' || id === 'server-rack' || id === 'switch' || id === 'rack-server' || id === 'cloud' || id === 'load-balancer' || id === 'git-workflow' || id === 'vpc';
 const is3D = (id) => (SUBJECT_BY_ID[id]?.kind || '') === '3d';
 
 // Stage shell visibility (Visual Labs redesign slice 1, P0): the
@@ -280,6 +280,7 @@ export function Stage({ id }) {
       </div>}
       {/* The exercise stays mounted (hidden in Inspect) so an in-progress
           attempt survives a trip to the visualization and back. */}
+      {id === 'osi' && !shell.showVisualization && <Osi3D />}
       {exercise && <div hidden={!shell.showExercise}><VisualExercise key={id} id={id} exercise={exercise} /></div>}
 
       {/* The visualization renders on a white stage that matches the page. Only the
@@ -287,7 +288,7 @@ export function Stage({ id }) {
       {shell.showVisualization && <div className="rounded-2xl border border-black/10 bg-white p-3 text-ink-1 shadow-[0_18px_50px_-18px_rgba(76,29,149,0.35)] sm:p-6">
         <ErrorBoundary key={id} label={t('visual.vizLabel')}>
           {is3D(id) ? (
-            <div className={id === 'motherboard' ? 'w-full' : 'h-[440px] w-full sm:h-[560px]'}>
+            <div className={isWorkbench(id) ? 'w-full' : 'h-[440px] w-full sm:h-[560px]'}>
               <React.Suspense fallback={(
                 <div className="flex h-full flex-col items-center justify-center gap-3 text-ink-3" role="status" aria-label={t('visual.loading3d')}>
                   <div className="h-8 w-8 animate-spin rounded-full border-2 border-ink-3 border-t-ink-1" />
