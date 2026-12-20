@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import EquipmentFace, { EQUIPMENT_FACES } from './EquipmentFace';
 import ExerciseDiagram from './ExerciseDiagram';
 import { useVizT } from '../viz/vizI18n';
 import './hardwareWorkbench.css';
@@ -11,7 +12,9 @@ export default function VisualExercise({ id, exercise }) {
   return (
     <section className="hw-workbench mb-5" aria-label={tr('Practice scenario')}>
       <div className="hw-visual p-4 sm:p-6">
-        <ExerciseDiagram id={id} exercise={exercise} values={values} complete={complete} />
+         {EQUIPMENT_FACES[id]
+          ? <EquipmentFace id={id} value={exercise.controls[0].options[values[0]]} />
+          : <ExerciseDiagram id={id} exercise={exercise} values={values} complete={complete} />}
       </div>
       <div className="hw-inspector">
         <h3>{tr('Practice scenario')}</h3>

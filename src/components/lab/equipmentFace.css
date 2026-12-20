@@ -1,0 +1,82 @@
+﻿.equipment-view {
+  overflow: hidden;
+  border: 1px solid #cbd3d0;
+  border-radius: 10px;
+  background: #eef2ef;
+}
+.equipment-view figcaption {
+  background: #f9faf8;
+  padding: 12px 16px;
+  font-weight: 650;
+  color: #354246;
+  border-bottom: 1px solid #cbd3d0;
+}
+.equipment-stage {
+  display: grid;
+  place-items: center;
+  min-height: 290px;
+  padding: 28px 14px;
+  background: radial-gradient(ellipse at 50% 80%,#b8c4c066,transparent 55%);
+}
+.equipment-case {
+  width: min(100%, 490px);
+  padding: 18px 7px 7px;
+  border: 2px solid #2a3234;
+  border-radius: 6px;
+  background: linear-gradient(155deg,#818b8c,#303b3e 40%,#232c2e);
+  box-shadow: 6px 6px #343f42, 12px 15px 23px #2d424441;
+}
+.equipment-panel {
+  padding: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background: #222b2e;
+  border: 1px solid #0e1517;
+  color: #eef5f2;
+}
+.equipment-display { display: grid; gap: 3px; min-width: 96px; font-size: 12px; }
+.equipment-display span { color: #a9edce; font: 11px ui-monospace,monospace; }
+.equipment-ports { display: flex; flex-wrap: wrap; flex: 1; gap: 6px; }
+.equipment-ports li {
+  flex: 1 0 42px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  padding: 4px 2px;
+  border-radius: 3px;
+  font-size: 10px;
+}
+.equipment-ports i {
+  display: block;
+  width: 23px;
+  height: 16px;
+  border: 2px solid #929f9e;
+  background: linear-gradient(0deg,#7d6c4b 15%,#101618 15%);
+}
+.equipment-ports [data-routed] { outline: 2px solid #59bcfc; }
+.equipment-ports small { color: #b8e8ff; }
+.equipment-nas .equipment-case { width: min(100%, 340px); }
+.equipment-nas .equipment-ports i {
+  height: 48px;
+  background: repeating-linear-gradient(#303a3d 0 6px,#14191a 8px);
+}
+.equipment-ups .equipment-panel {
+  background-image: radial-gradient(#0f1516 32%,transparent 37%);
+  background-size: 4px 4px;
+}
+.equipment-ups .equipment-display { background: #162521; padding: 6px; }
+.equipment-access-point .equipment-case {
+  display: grid;
+  place-items: center;
+  width: min(90%, 210px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border-color: #a3b0ad;
+  background: radial-gradient(circle at 45% 20%,#fafbf9,#cbd4d1);
+  box-shadow: 6px 11px 0 #9ba8a5, 10px 18px 25px #34474448;
+}
+.equipment-access-point .equipment-panel { background: #eef4f2; color: #273b3c; border-color: #a8bcb7; border-radius: 8px; text-align: center; }
+.equipment-access-point .equipment-display span { color: #145d51; }
