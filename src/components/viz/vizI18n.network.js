@@ -689,4 +689,11 @@ export default {
   "Ceiling": {"fr": "Plafond", "es": "Techo"},
   "Inspect {id}": {"fr": "Inspecter {id}", "es": "Inspeccionar {id}"},
   "ch {ch}": {"fr": "canal {ch}", "es": "canal {ch}"},
+  "Switch forwarding exercise": { fr: "Exercice de commutation", es: "Ejercicio de conmutación" },
+  "One switch, three desks": { fr: "Un commutateur, trois bureaux", es: "Un switch, tres escritorios" },
+  "Port {port}": { fr: "Port {port}", es: "Puerto {port}" },
+  "Idle": { fr: "Inactif", es: "Inactivo" },
+  "Learned MAC addresses": { fr: "Adresses MAC apprises", es: "Direcciones MAC aprendidas" },
+  "Find the destination port": { fr: "Trouver le port de destination", es: "Encuentra el puerto de destino" },
+  "Compare the first frame with the frame sent after the reply.": { fr: "Comparez la première trame avec celle envoyée après la réponse.", es: "Compara la primera trama con la enviada tras la respuesta." },
 };

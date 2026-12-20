@@ -945,4 +945,9 @@ export default {
   "Inspect equipment": { fr: "Inspecter l’équipement", es: "Inspeccionar el equipo" },
   "Explore": { fr: "Explorer", es: "Explorar" },
   "Inspect": { fr: "Inspecter", es: "Inspeccionar" },
+  "Follow one packet at a time. Read who sent it, then inspect the fields that explain what happens next.": { fr: "Suivez un paquet à la fois. Lisez qui l'a envoyé, puis inspectez les champs qui expliquent la suite.", es: "Sigue un paquete cada vez. Lee quién lo envió e inspecciona los campos que explican lo que ocurre después." },
+  "Previous packet": { fr: "Paquet précédent", es: "Paquete anterior" },
+  "Next packet": { fr: "Paquet suivant", es: "Paquete siguiente" },
+  "All captured packets": { fr: "Tous les paquets capturés", es: "Todos los paquetes capturados" },
+  "Endpoints and protocol reference": { fr: "Référence des points de terminaison et des protocoles", es: "Referencia de extremos y protocolos" },
 };
