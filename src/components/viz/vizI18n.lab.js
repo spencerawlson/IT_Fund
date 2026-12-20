@@ -944,4 +944,5 @@ export default {
   "Practice": { fr: "Pratique", es: "Práctica" },
   "Inspect equipment": { fr: "Inspecter l’équipement", es: "Inspeccionar el equipo" },
   "Explore": { fr: "Explorer", es: "Explorar" },
+  "Inspect": { fr: "Inspecter", es: "Inspeccionar" },
 };
