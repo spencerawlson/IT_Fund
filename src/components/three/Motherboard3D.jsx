@@ -200,5 +200,5 @@ export function buildMotherboard(scene, state) {
 }
 
 export default function Motherboard3D() {
-  return <MotherboardWorkbench build={buildMotherboard} slots={DIMMS} />;
+  return <MotherboardWorkbench slots={DIMMS} />;
 }

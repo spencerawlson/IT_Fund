@@ -1,0 +1,142 @@
+{
+  "device": "router",
+  "width_depth_height_mm": [
+    438.15,
+    438.15,
+    44.45
+  ],
+  "components": [
+    "chassis",
+    "mounting-ear-left",
+    "mounting-ear-right",
+    "service-cover",
+    "main-board",
+    "console",
+    "management",
+    "wan-1",
+    "wan-2",
+    "lan",
+    "fiber-1",
+    "fiber-2",
+    "psu-1"
+  ],
+  "exploded_offsets_m": {
+    "service-cover": [
+      0.0,
+      0.08445,
+      0.0
+    ],
+    "main-board": [
+      0.0,
+      0.042,
+      0.0
+    ],
+    "psu-1": [
+      0.0,
+      0.0,
+      -0.11
+    ]
+  },
+  "indicators": {
+    "console-link": {
+      "node": "console-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "management-link": {
+      "node": "management-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "wan-1-link": {
+      "node": "wan-1-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "wan-2-link": {
+      "node": "wan-2-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "lan-link": {
+      "node": "lan-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "fiber-1-link": {
+      "node": "fiber-1-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "fiber-2-link": {
+      "node": "fiber-2-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "system-status": {
+      "node": "system-status",
+      "fault_material": "Amber",
+      "fault_base_color_linear": [
+        0.949999988079071,
+        0.20000000298023224,
+        0.019999999552965164,
+        1.0
+      ],
+      "fault_emissive_strength": 1.7999999523162842
+    },
+    "psu-1-status": {
+      "node": "psu-1-status",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    }
+  },
+  "passive": false
+}

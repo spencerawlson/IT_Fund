@@ -1,0 +1,339 @@
+{
+  "device": "firewall",
+  "width_depth_height_mm": [
+    432,
+    254,
+    44
+  ],
+  "components": [
+    "chassis",
+    "mounting-ear-left",
+    "mounting-ear-right",
+    "service-cover",
+    "main-board",
+    "MGMT",
+    "HA1",
+    "HA2",
+    "DMZ",
+    "WAN1",
+    "WAN2",
+    "LAN1",
+    "LAN2",
+    "LAN3",
+    "LAN4",
+    "LAN5",
+    "LAN6",
+    "LAN7",
+    "LAN8",
+    "LAN9",
+    "LAN10",
+    "LAN11",
+    "LAN12",
+    "fiber-1",
+    "fiber-2",
+    "fiber-3",
+    "fiber-4",
+    "psu-1",
+    "psu-2"
+  ],
+  "exploded_offsets_m": {
+    "service-cover": [
+      0.0,
+      0.084,
+      0.0
+    ],
+    "main-board": [
+      0.0,
+      0.042,
+      0.0
+    ],
+    "psu-1": [
+      0.0,
+      0.0,
+      -0.11
+    ],
+    "psu-2": [
+      0.0,
+      0.0,
+      -0.11
+    ]
+  },
+  "indicators": {
+    "MGMT-link": {
+      "node": "MGMT-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "HA1-link": {
+      "node": "HA1-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "HA2-link": {
+      "node": "HA2-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "DMZ-link": {
+      "node": "DMZ-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "WAN1-link": {
+      "node": "WAN1-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "WAN2-link": {
+      "node": "WAN2-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "LAN1-link": {
+      "node": "LAN1-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "LAN2-link": {
+      "node": "LAN2-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "LAN3-link": {
+      "node": "LAN3-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "LAN4-link": {
+      "node": "LAN4-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "LAN5-link": {
+      "node": "LAN5-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "LAN6-link": {
+      "node": "LAN6-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "LAN7-link": {
+      "node": "LAN7-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "LAN8-link": {
+      "node": "LAN8-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "LAN9-link": {
+      "node": "LAN9-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "LAN10-link": {
+      "node": "LAN10-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "LAN11-link": {
+      "node": "LAN11-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "LAN12-link": {
+      "node": "LAN12-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "fiber-1-link": {
+      "node": "fiber-1-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "fiber-2-link": {
+      "node": "fiber-2-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "fiber-3-link": {
+      "node": "fiber-3-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "fiber-4-link": {
+      "node": "fiber-4-link",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "system-status": {
+      "node": "system-status",
+      "fault_material": "Amber",
+      "fault_base_color_linear": [
+        0.949999988079071,
+        0.20000000298023224,
+        0.019999999552965164,
+        1.0
+      ],
+      "fault_emissive_strength": 1.7999999523162842
+    },
+    "psu-1-status": {
+      "node": "psu-1-status",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "psu-2-status": {
+      "node": "psu-2-status",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    }
+  },
+  "passive": false
+}

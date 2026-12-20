@@ -8,9 +8,10 @@ import {
 } from 'lucide-react';
 // 3D scenes are code-split: three.js (~600 KB) only loads when a 3D subject is opened,
 // never as part of the initial bundle.
+import { EQUIPMENT_BY_SUBJECT } from '@/components/three/equipmentCatalog';
+const EquipmentModel = React.lazy(() => import('@/components/three/EquipmentModel'));
 const Motherboard3D = React.lazy(() => import('@/components/three/Motherboard3D'));
 const Vpc3D = React.lazy(() => import('@/components/three/Vpc3D'));
-const LoadBalancer3D = React.lazy(() => import('@/components/three/LoadBalancer3D'));
 import Osi3D from '@/components/three/Osi3D';
 import PatchPanelSimulator from '@/components/viz/PatchPanelSimulator';
 import TcpAnimation from '@/components/viz/TcpAnimation';
@@ -142,7 +143,7 @@ export const RENDERERS = {
   router: () => <><RouterFoundations /><RouterSimulator /></>, 'access-point': () => <><AccessPointFoundations /><AccessPointSimulator /></>,
   cloud: () => <CloudSimulator />, 'firewall-3d': () => <><FirewallFoundations /><NgfwSimulator /></>, nas: () => <NasSimulator />, 'patch-panel': () => <PatchPanelSimulator />,
   'git-workflow': () => <GitWorkflowSimulator />,
-  vpc: Vpc3D, 'lb-3d': LoadBalancer3D, osi: Osi3D,
+  vpc: Vpc3D, 'lb-3d': () => <LoadBalancerAnimation />, osi: Osi3D,
   tcp: () => <TcpAnimation />, udp: () => <UdpAnimation />, dns: () => <DnsAnimation />,
   routing: () => <RoutingAnimation />, 'load-balancer': () => <LoadBalancerAnimation />,
   'auto-scaling': () => <AutoScalingAnimation />, cicd: () => <CICDAnimation />, kubernetes: () => <KubernetesAnimation />,
@@ -288,6 +289,15 @@ export function Stage({ id }) {
       {/* The visualization renders on a white stage that matches the page. Only the
           terminals keep their Solarized dark surface; everything else is light. */}
       {shell.showVisualization && <div className="rounded-2xl border border-black/10 bg-white p-3 text-ink-1 shadow-[0_18px_50px_-18px_rgba(76,29,149,0.35)] sm:p-6">
+        {EQUIPMENT_BY_SUBJECT[id] && ['load-balancer', 'lb-3d'].includes(id) && (
+          <div className="mb-4">
+            <ErrorBoundary key={id + '-equipment'} label={t('visual.vizLabel')}>
+              <React.Suspense fallback={<p role="status">{t('visual.loading3d')}</p>}>
+                <EquipmentModel key={id} device={EQUIPMENT_BY_SUBJECT[id]} />
+              </React.Suspense>
+            </ErrorBoundary>
+          </div>
+        )}
         <ErrorBoundary key={id} label={t('visual.vizLabel')}>
           {is3D(id) ? (
             <div className={isWorkbench(id) ? 'w-full' : 'h-[440px] w-full sm:h-[560px]'}>

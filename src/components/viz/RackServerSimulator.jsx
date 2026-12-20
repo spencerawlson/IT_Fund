@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+const EquipmentModel = React.lazy(() => import('../three/EquipmentModel'));
 import { AlertTriangle, CheckCircle2, HardDrive, Power, RefreshCw, Thermometer, Zap } from 'lucide-react';
 import { useVizT } from './vizI18n';
 import {
@@ -256,6 +257,18 @@ export default function RackServerSimulator() {
               {metric('requests served', server.served)}
             </div>
 
+            <React.Suspense fallback={<p>{tr('Loading equipment model')}</p>}>
+              <EquipmentModel device="rack-server"
+                selectedId={selectedPart.replace(/^bay-/, 'drive-bay-').replace(/\d+$/, value => String(Number(value)+1))}
+                lamps={Object.fromEntries([
+                  ...server.drives.map((drive, i) => ['drive-' + (i+1) + '-status', server.power !== 'on' ? 'off' : drive.status === 'failed' ? 'fault' : undefined]),
+                  ...server.psus.map((psu, i) => ['psu-' + (i+1) + '-status', psu.status === 'ok' ? undefined : 'off']),
+                ])}
+                onSelect={id => {
+                  const match = /^(drive-bay|psu|fan)-(\d+)$/.exec(id);
+                  if (match) setSelectedPart((match[1] === 'drive-bay' ? 'bay' : match[1]) + '-' + (Number(match[2])-1));
+                }} />
+            </React.Suspense>
             {/* Chassis front: 8 hot-swap bays, PSUs, fans. */}
             <div className="mt-3 rounded-xl border border-black/10 bg-gradient-to-b from-white to-black/[0.04] p-3 transition-transform duration-200" style={view === 'angle' ? { transform: 'perspective(900px) rotateY(-7deg)' } : undefined}>
               <div className="flex flex-wrap items-center justify-between gap-2">

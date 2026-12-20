@@ -1,0 +1,16 @@
+{
+  "device": "ethernet-cable",
+  "width_depth_height_mm": [
+    156,
+    130,
+    20
+  ],
+  "components": [
+    "jacket",
+    "rj45-plug-1",
+    "rj45-plug-2"
+  ],
+  "exploded_offsets_m": {},
+  "indicators": {},
+  "passive": true
+}

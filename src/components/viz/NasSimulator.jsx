@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+const EquipmentModel = React.lazy(() => import('../three/EquipmentModel'));
 import { Activity, AlertTriangle, CheckCircle2, HardDrive } from 'lucide-react';
 import { useVizT } from './vizI18n';
 import {
@@ -235,6 +236,15 @@ export default function NasSimulator() {
             </div>
           </div>
 
+          <React.Suspense fallback={<p>{tr('Loading equipment model')}</p>}>
+            <EquipmentModel device="nas" selectedId={'drive-bay-' + (selectedBay+1)}
+              lamps={Object.fromEntries(Array.from({length:BAY_COUNT}, (_, i) =>
+                ['drive-' + (i+1) + '-status', !nas.disks[i] ? 'off' : nas.disks[i].status !== 'online' ? 'fault' : undefined]))}
+              onSelect={id => {
+                const match = /^drive-bay-(\d+)$/.exec(id);
+                if (match) setSelectedBay(Number(match[1])-1);
+              }} />
+          </React.Suspense>
           {/* Hero: 8-bay faceplate, CSS-gradient hardware, rack ears */}
           <div style={{ perspective: '900px' }}>
             <div

@@ -1,0 +1,68 @@
+{
+  "device": "server-rack",
+  "width_depth_height_mm": [
+    600,
+    1070,
+    1991
+  ],
+  "components": [
+    "rack-frame",
+    "side-panel--296",
+    "side-panel-296",
+    "rail--233--423",
+    "rail--233-423",
+    "rail-233--423",
+    "rail-233-423",
+    "front-door",
+    "rear-door",
+    "pdu-1",
+    "pdu-2"
+  ],
+  "exploded_offsets_m": {
+    "side-panel--296": [
+      -0.155,
+      0.0,
+      0.0
+    ],
+    "side-panel-296": [
+      0.155,
+      0.0,
+      0.0
+    ],
+    "front-door": [
+      0.0,
+      0.0,
+      0.19
+    ],
+    "rear-door": [
+      0.0,
+      0.0,
+      -0.19
+    ]
+  },
+  "indicators": {
+    "pdu-1-status": {
+      "node": "pdu-1-status",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "pdu-2-status": {
+      "node": "pdu-2-status",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    }
+  },
+  "passive": false
+}

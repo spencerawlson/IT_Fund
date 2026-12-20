@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+const EquipmentModel = React.lazy(() => import('../three/EquipmentModel'));
 import { BREAKER_RATING_W, feedDrawW, isEnergized, recoveryStatus } from '@/lib/serverRack';
 import '../lab/hardwareWorkbench.css';
 import { useVizT } from './vizI18n';
@@ -27,6 +28,9 @@ export default function RackWorkbench({ rack, move, resetBreaker }) {
   return <section data-preview="rack" className="hw-workbench" aria-label={tr("Rack workbench")}>
     <div className="hw-visual">
       <div className="hw-toolbar"><strong>{tr("42U cabinet")}</strong><div className="hw-buttons">{['Front','Rear'].map((label,i) => <button type="button" key={label} aria-pressed={rear === Boolean(i)} onClick={() => setRear(Boolean(i))}>{tr(label)}</button>)}<button type="button" aria-pressed={angled} onClick={() => setAngled(!angled)}>{tr("Angle")}</button></div></div>
+      <React.Suspense fallback={<p>{tr('Loading equipment model')}</p>}>
+        <EquipmentModel device="server-rack" lamps={{'pdu-1-status': rack.tripped.A ? 'off' : undefined, 'pdu-2-status': rack.tripped.B ? 'off' : undefined}} />
+      </React.Suspense>
       <div className="rack-stage"><div className={angled ? "rack-shell angled" : "rack-shell"}><div className="rack-bay">
         {Array.from({length:42}, (_,i) => <span key={i} className="rack-unit" style={{top:unitY(42-i)+'%'}}>{42-i}</span>)}
         <div className="rack-fans"><i/><i/></div>

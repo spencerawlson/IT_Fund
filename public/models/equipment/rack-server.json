@@ -1,0 +1,249 @@
+{
+  "device": "rack-server",
+  "width_depth_height_mm": [
+    434,
+    772,
+    86.8
+  ],
+  "components": [
+    "chassis",
+    "mounting-ear-left",
+    "mounting-ear-right",
+    "service-cover",
+    "main-board",
+    "drive-bay-1",
+    "drive-bay-2",
+    "drive-bay-3",
+    "drive-bay-4",
+    "drive-bay-5",
+    "drive-bay-6",
+    "drive-bay-7",
+    "drive-bay-8",
+    "drive-backplane",
+    "management-rj45",
+    "network-1",
+    "network-2",
+    "network-3",
+    "network-4",
+    "fan-1",
+    "fan-2",
+    "fan-3",
+    "fan-4",
+    "cpu-1-heatsink",
+    "cpu-1-memory-bank",
+    "cpu-2-heatsink",
+    "cpu-2-memory-bank",
+    "psu-1",
+    "psu-2"
+  ],
+  "exploded_offsets_m": {
+    "service-cover": [
+      0.0,
+      0.1268,
+      0.0
+    ],
+    "main-board": [
+      0.0,
+      0.042,
+      0.0
+    ],
+    "drive-bay-1": [
+      0.0,
+      0.0,
+      0.112
+    ],
+    "drive-bay-2": [
+      0.0,
+      0.0,
+      0.139
+    ],
+    "drive-bay-3": [
+      0.0,
+      0.0,
+      0.166
+    ],
+    "drive-bay-4": [
+      0.0,
+      0.0,
+      0.193
+    ],
+    "drive-bay-5": [
+      0.0,
+      0.0,
+      0.112
+    ],
+    "drive-bay-6": [
+      0.0,
+      0.0,
+      0.139
+    ],
+    "drive-bay-7": [
+      0.0,
+      0.0,
+      0.166
+    ],
+    "drive-bay-8": [
+      0.0,
+      0.0,
+      0.193
+    ],
+    "drive-backplane": [
+      0.0,
+      0.042,
+      0.0
+    ],
+    "cpu-1-heatsink": [
+      0.0,
+      0.075,
+      0.0
+    ],
+    "cpu-1-memory-bank": [
+      0.0,
+      0.062,
+      0.0
+    ],
+    "cpu-2-heatsink": [
+      0.0,
+      0.075,
+      0.0
+    ],
+    "cpu-2-memory-bank": [
+      0.0,
+      0.062,
+      0.0
+    ],
+    "psu-1": [
+      0.0,
+      0.0,
+      -0.11
+    ],
+    "psu-2": [
+      0.0,
+      0.0,
+      -0.11
+    ]
+  },
+  "indicators": {
+    "drive-1-status": {
+      "node": "drive-1-status",
+      "normal_material": "Green",
+      "fault_material": "Amber",
+      "fault_base_color_linear": [
+        0.949999988079071,
+        0.20000000298023224,
+        0.019999999552965164,
+        1.0
+      ],
+      "fault_emissive_strength": 1.7999999523162842
+    },
+    "drive-2-status": {
+      "node": "drive-2-status",
+      "normal_material": "Green",
+      "fault_material": "Amber",
+      "fault_base_color_linear": [
+        0.949999988079071,
+        0.20000000298023224,
+        0.019999999552965164,
+        1.0
+      ],
+      "fault_emissive_strength": 1.7999999523162842
+    },
+    "drive-3-status": {
+      "node": "drive-3-status",
+      "normal_material": "Green",
+      "fault_material": "Amber",
+      "fault_base_color_linear": [
+        0.949999988079071,
+        0.20000000298023224,
+        0.019999999552965164,
+        1.0
+      ],
+      "fault_emissive_strength": 1.7999999523162842
+    },
+    "drive-4-status": {
+      "node": "drive-4-status",
+      "normal_material": "Green",
+      "fault_material": "Amber",
+      "fault_base_color_linear": [
+        0.949999988079071,
+        0.20000000298023224,
+        0.019999999552965164,
+        1.0
+      ],
+      "fault_emissive_strength": 1.7999999523162842
+    },
+    "drive-5-status": {
+      "node": "drive-5-status",
+      "normal_material": "Green",
+      "fault_material": "Amber",
+      "fault_base_color_linear": [
+        0.949999988079071,
+        0.20000000298023224,
+        0.019999999552965164,
+        1.0
+      ],
+      "fault_emissive_strength": 1.7999999523162842
+    },
+    "drive-6-status": {
+      "node": "drive-6-status",
+      "normal_material": "Green",
+      "fault_material": "Amber",
+      "fault_base_color_linear": [
+        0.949999988079071,
+        0.20000000298023224,
+        0.019999999552965164,
+        1.0
+      ],
+      "fault_emissive_strength": 1.7999999523162842
+    },
+    "drive-7-status": {
+      "node": "drive-7-status",
+      "normal_material": "Green",
+      "fault_material": "Amber",
+      "fault_base_color_linear": [
+        0.949999988079071,
+        0.20000000298023224,
+        0.019999999552965164,
+        1.0
+      ],
+      "fault_emissive_strength": 1.7999999523162842
+    },
+    "drive-8-status": {
+      "node": "drive-8-status",
+      "normal_material": "Green",
+      "fault_material": "Amber",
+      "fault_base_color_linear": [
+        0.949999988079071,
+        0.20000000298023224,
+        0.019999999552965164,
+        1.0
+      ],
+      "fault_emissive_strength": 1.7999999523162842
+    },
+    "psu-1-status": {
+      "node": "psu-1-status",
+      "normal_material": "Green",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "psu-2-status": {
+      "node": "psu-2-status",
+      "normal_material": "Green",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    }
+  },
+  "passive": false
+}
