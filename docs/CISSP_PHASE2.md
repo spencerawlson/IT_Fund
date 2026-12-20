@@ -166,3 +166,23 @@ pentest scope argument, Metrics that hide the breach.
   served, so those repeat across attempts until the pools grow.
 - Remaining backlog: 2 scenarios (Change freeze, emergency patch — D7;
   The AI feature with no owner — D8).
+
+## Judgment grow batch — D1/D3/D4/D7/D8 to 4 each (Dec 19, 2026)
+- Ten more reviewed judgment questions (2 each D1/D3/D4/D7/D8), including
+  the last two backlog scenarios: D1 new sub-processor abroad (1.3),
+  backups succeed / recovery misses RTO (1.4); D3 colocation tailgating
+  (3.3), lift-and-shift cloud (3.4); D4 IPv6 firewall bypass (4.1),
+  contractor VPN reach (4.3); D7 change freeze / emergency patch (7.1),
+  stale-data failover (7.3); D8 AI feature with no owner (8.1), rebuilt
+  untested release artifact (8.3). 44 total (8 each D2/D5/D6, 4 each
+  D1/D3/D4/D7/D8), original fictional scenarios, per-option rationales,
+  length-balanced EN/FR/ES (correct never longest, shortest ≥80% of
+  longest; the exporter now gates EN length too, not only FR/ES).
+- All 10 translated fr-FR (`vous`) + neutral es (`tú`) in the same
+  exporter-only overlays, shared UUIDs, same option order, same length
+  guard; census `cisspJudgmentTranslated {fr: 44, es: 44}`.
+- Sampler unchanged (2 judgment questions per domain, 16 per exam);
+  every pool now holds at least twice the served count, so seen-question
+  deprioritisation rotates all domains to unseen questions.
+- Backlog refreshed to 2 new ideas (D1 acquisition due diligence, D4
+  lookalike domain / email authentication).
