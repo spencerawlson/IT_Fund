@@ -228,7 +228,7 @@ export default function ServerRackSimulator() {
               <button type="button" onClick={doSplit} className="w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-left text-[13px] font-semibold text-ink-1">{tr("Split feeds A / B")}</button>
               <button type="button" onClick={doShed} className="w-full rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-left text-[13px] font-semibold text-ink-1">{tr("Shed 1,000 W")}</button>
             </div>
-            <p className="mt-1.5 text-[11px] leading-snug text-ink-3">{tr("2,575 W on feed A’s 1,840 W breaker — split, shed, then reset.")}</p>
+            <p className="mt-1.5 text-[11px] leading-snug text-ink-3">{tr("2,575 W on feed A’s 1,840 W breaker — redistribute the load, then reset.")}</p>
 
             <div className="mt-2.5 grid grid-cols-2 gap-1.5">
               <button type="button" onClick={() => doMoveAll('A')} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">{tr("Move all → A")}</button>
@@ -398,7 +398,7 @@ export default function ServerRackSimulator() {
               <strong className="text-ink-1">{tr("Split the feeds.")}</strong> {tr("Press “Split feeds A / B” (Server 2 + Server 3 move to feed B: A 1,375 W, B 1,200 W). Both feeds are under their breakers now — press “Reset breaker A” and power returns. Try resetting")} <em>{tr("before")}</em> {tr("splitting: the reset refuses while the feed is still overloaded.")}
             </li>
             <li>
-              <strong className="text-ink-1">{tr("Shed load, watch the temperature fall.")}</strong> {tr("Press “Shed 1,000 W” (Server 3 + NAS off) and the load drops to 1,575 W. The cabinet settles from 38.5 °C toward 32.4 °C — less power drawn, less heat to move.")}
+              <strong className="text-ink-1">{tr("Separate experiment: shed load and watch the temperature fall.")}</strong> {tr("Press “Shed 1,000 W” (Server 3 + NAS off) and the load drops to 1,575 W. The cabinet settles from 38.5 °C toward 32.4 °C — less power drawn, less heat to move.")}
             </li>
             <li>
               <strong className="text-ink-1">{tr("Break the cooling.")}</strong> {tr("Turn the fans off (+6 °C) and make the cabling messy (+3 °C). The temperature the cabinet settles at climbs even though the load never changed — airflow is part of the power budget.")}
@@ -423,7 +423,7 @@ export default function ServerRackSimulator() {
             </details>
             <details className="rounded-lg border border-black/10 glass-1 p-3">
               <summary className="cursor-pointer text-sm font-semibold text-ink-1">{tr("Feed A carries 2,575 W on a 1,840 W breaker. What happens, and what fixes it?")}</summary>
-              <p className="mt-1 text-sm text-ink-2">{tr("The breaker trips and feed A goes dark. Move load to feed B (split the feeds) and shed load until feed A is under 1,840 W — only then does a reset hold.")}</p>
+              <p className="mt-1 text-sm text-ink-2">{tr("The breaker trips and feed A goes dark. Move enough load to feed B to bring both feeds within 1,840 W, then reset A. All devices can stay online.")}</p>
             </details>
             <details className="rounded-lg border border-black/10 glass-1 p-3">
               <summary className="cursor-pointer text-sm font-semibold text-ink-1">{tr("Why does the temperature fall when you shed load?")}</summary>

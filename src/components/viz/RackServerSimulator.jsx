@@ -323,8 +323,8 @@ export default function RackServerSimulator() {
                 <div className="flex min-w-0 flex-col gap-4">
           <aside aria-label={tr('Rack server mission')} className="rounded-xl border border-black/10 glass-1 p-3">
             <p className="text-caption font-semibold uppercase tracking-wider text-ink-3">{tr('Rack server mission')}</p>
-            <h3 className="mt-1 text-lg font-bold leading-snug text-ink-1">{tr('Hot-swap a drive, survive a PSU failure, manage it out-of-band')}</h3>
-            <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr('Tap a bay, PSU or fan on the chassis — or pick it below — then use the one action that fits its state. The BMC keeps power and console even with the OS down.')}</p>
+            <h3 className="mt-1 text-lg font-bold leading-snug text-ink-1">{tr('Replace a failed drive')}</h3>
+            <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr('Start with a drive bay. Fail the drive, hot-swap it, and check that the server stays on while the replacement rebuilds. Use the additional drills to explore power and remote management.')}</p>
             <p className="mt-2 rounded-lg border-l-4 border-amber-500 bg-amber-500/5 px-2.5 py-2 text-[13px] font-semibold leading-snug text-ink-1" role="status" aria-live="polite">
               {tr('{health} · power {power} · OS {os} · {draw} W · {headroom} °C of thermal headroom. Selected: {part} ({status}).', { health: tr(health), power: tr(server.power), os: tr(server.os), draw, headroom, part: selLabel, status: tr(selStatus) })}
             </p>

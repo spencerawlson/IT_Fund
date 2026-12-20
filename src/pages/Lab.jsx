@@ -14,6 +14,7 @@ const LoadBalancer3D = React.lazy(() => import('@/components/three/LoadBalancer3
 import Osi3D from '@/components/three/Osi3D';
 import PatchPanelSimulator from '@/components/viz/PatchPanelSimulator';
 import TcpAnimation from '@/components/viz/TcpAnimation';
+import SwitchFoundations from '@/components/viz/SwitchFoundations';
 import SwitchSimulator from '@/components/viz/SwitchSimulator';
 import UdpAnimation from '@/components/viz/UdpAnimation';
 import LoadBalancerAnimation from '@/components/viz/LoadBalancerAnimation';
@@ -135,7 +136,7 @@ const ALIASES = {
 // Every renderable subject id -> how to render it. Superset of the gallery, so deep-links survive
 // curation. Flow subjects are data-driven via FlowDiagram.
 export const RENDERERS = {
-  motherboard: Motherboard3D, switch: () => <SwitchSimulator />, 'server-rack': () => <ServerRackSimulator />,
+  motherboard: Motherboard3D, switch: () => <><SwitchFoundations /><details className="mt-5"><summary className="cursor-pointer p-3 font-semibold">Advanced switching</summary><SwitchSimulator /></details></>, 'server-rack': () => <ServerRackSimulator />,
   'rack-server': () => <RackServerSimulator />, ups: () => <UpsSimulator />,
   router: () => <RouterSimulator />, 'access-point': () => <AccessPointSimulator />,
   cloud: () => <CloudSimulator />, 'firewall-3d': () => <NgfwSimulator />, nas: () => <NasSimulator />, 'patch-panel': () => <PatchPanelSimulator />,

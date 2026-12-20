@@ -116,7 +116,7 @@ export default function NasSimulator() {
   const simRef = useRef(freshSim());
   const settingsRef = useRef({ load, readMix, cacheEnabled });
   settingsRef.current = { load, readMix, cacheEnabled };
-  const prevStatusRef = useRef('OPTIMAL');
+  const rebuiltRef = useRef(false);
 
   const bump = () => setVersion((v) => v + 1);
 
@@ -134,11 +134,11 @@ export default function NasSimulator() {
       advanceRebuild(nas, REBUILD_STEP);
       const now = arrayStatus(nas);
       if (was === 'REBUILDING' && now === 'OPTIMAL') {
+        rebuiltRef.current = true;
         logEvent(sim, 'Rebuild finished — array is OPTIMAL again.');
       } else if (was === 'REBUILDING' && now === 'DEGRADED') {
         logEvent(sim, 'Rebuild finished, but a disk is still failed — hot-swap it too.');
       }
-      prevStatusRef.current = now;
       const target = targetCacheHitRate(settingsRef.current.cacheEnabled, settingsRef.current.readMix);
       sim.hitRate += (target - sim.hitRate) * 0.08;
       sim.tickCount += 1;
@@ -162,12 +162,13 @@ export default function NasSimulator() {
   const failed = failedCount(nas);
 
   const reset = () => {
+    rebuiltRef.current = false;
     simRef.current = freshSim();
-    prevStatusRef.current = 'OPTIMAL';
     bump();
   };
 
   const changeRaid = (raidId) => {
+    rebuiltRef.current = false;
     setRaid(sim.nas, raidId);
     logEvent(sim, `Switched to ${raidInfo(raidId).label} — array re-initialised, ${usableCapacityTb(raidId, sim.nas.diskCount)} TB usable.`);
     bump();
@@ -176,12 +177,14 @@ export default function NasSimulator() {
   const changeDiskCount = (count) => {
     const clamped = clampDiskCount(nas.raid, count);
     if (clamped === nas.diskCount) return;
+    rebuiltRef.current = false;
     setDiskCount(sim.nas, clamped);
     logEvent(sim, `Array rebuilt with ${clamped} disks — ${usableCapacityTb(nas.raid, clamped)} TB usable.`);
     bump();
   };
 
   const onFailDisk = (index) => {
+    rebuiltRef.current = false;
     failDisk(sim.nas, index);
     const now = arrayStatus(sim.nas);
     logEvent(sim, now === 'LOST'
@@ -375,9 +378,14 @@ export default function NasSimulator() {
                   ? tr('Bay {bay} failed — hot-swap it to start the rebuild.', { bay: firstFailedBay + 1 })
                   : tr('{raid} · {capacity} TB usable · survives {n} disk failure(s).', { raid: info.label, capacity, n: tolerance })}
           </p>
+          {status === 'OPTIMAL' && rebuiltRef.current && <p className="mt-2 rounded-lg bg-emerald-50 p-2 text-sm font-semibold text-emerald-800" role="status">
+            {tr('Rebuild complete. The array is healthy and serving again with its configured redundancy.')}
+          </p>}
           <div className="sticky bottom-3 z-10 mt-2 lg:static">
             {status === 'LOST' ? (
               <button type="button" onClick={reset} className="glass-btn min-h-11 w-full rounded-lg px-3 py-2 text-[13px] font-semibold shadow">{tr('Reset the array')}</button>
+            ) : status === 'REBUILDING' ? (
+              <p className="min-h-11 px-3 py-2 text-sm text-ink-2">{tr('Watch rebuild progress before starting another failure.')}</p>
             ) : firstFailedBay >= 0 ? (
               <button type="button" onClick={() => { setSelectedBay(firstFailedBay); onHotSwap(firstFailedBay); }} className="glass-btn min-h-11 w-full rounded-lg px-3 py-2 text-[13px] font-semibold shadow">{tr('Hot-swap bay {bay}', { bay: firstFailedBay + 1 })}</button>
             ) : selectedDisk && selectedDisk.status !== 'failed' ? (
