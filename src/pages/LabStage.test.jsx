@@ -6,22 +6,9 @@ import { SUBJECTS, RENDERERS, Stage, stageVisibility } from './Lab';
 import { VISUAL_EXERCISES } from '@/components/lab/visualExercises';
 import { translateViz } from '@/components/viz/vizI18n';
 
-// Visual Labs redesign slice 1 (P0 shell visibility): the visualization is
-// the default view for every subject, the companion practice exercise is
-// the secondary tab, and no simulator is unreachable from the shell.
-// Before this, the stage defaulted to Practice and the equipment-face
-// subjects (ups, patch-panel, router, access-point, firewall-3d, nas)
-// plus osi got no view tabs at all, while rack-server rendered a toy
-// workbench instead of its full simulator.
-//
-// react-test-renderer needs the act environment flag in a DOM-less run.
-globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+import { EQUIPMENT_BY_SUBJECT } from '@/components/three/equipmentCatalog';
 
-// The seven simulators the old shell hid, plus osi (same trap, blueprint).
-const HIDDEN_SIMULATORS = [
-  'rack-server', 'ups', 'patch-panel', 'router',
-  'access-point', 'firewall-3d', 'nas',
-];
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 function textOf(node) {
   const children = node.props?.children;
@@ -68,32 +55,20 @@ describe('Visual Lab stage shell reachability', () => {
     }
   });
 
-  it('keeps the practice exercise reachable as the secondary tab wherever one exists', () => {
-    for (const id of Object.keys(VISUAL_EXERCISES)) {
-      const inspect = stageVisibility(id, 'inspect');
-      expect(inspect.showViewTabs, id).toBe(true);
-      expect(inspect.showVisualization, id).toBe(true);
-      const practice = stageVisibility(id, 'practice');
-      expect(practice.showViewTabs, id).toBe(true);
-      expect(practice.showExercise, id).toBe(true);
-      expect(practice.showVisualization, id).toBe(false);
+  it('keeps practice reachable for subjects outside the equipment gallery', () => {
+    for (const id of Object.keys(VISUAL_EXERCISES).filter(id => !EQUIPMENT_BY_SUBJECT[id])) {
+      expect(stageVisibility(id).showViewTabs, id).toBe(true);
+      expect(stageVisibility(id, 'practice').showExercise, id).toBe(true);
+      expect(stageVisibility(id, 'practice').showVisualization, id).toBe(false);
     }
   });
 
-  it('makes the seven hidden simulators (and osi) reachable from the shell', () => {
-    for (const id of [...HIDDEN_SIMULATORS, 'osi']) {
-      expect(RENDERERS[id], id).toBeDefined();
-      expect(stageVisibility(id).showVisualization, id).toBe(true);
+  it('keeps every equipment subject on its 3D stage even when practice is requested', () => {
+    for (const id of Object.keys(EQUIPMENT_BY_SUBJECT)) {
+      expect(stageVisibility(id, 'practice'), id).toMatchObject({
+        view: 'inspect', showViewTabs: false, showExercise: false, showVisualization: true,
+      });
     }
-    // Six of the seven (plus osi) carry a companion exercise, so they get
-    // Inspect/Practice tabs; rack-server's drills live inside its
-    // simulator, so it shows the visualization with no tabs.
-    for (const id of ['ups', 'patch-panel', 'router', 'access-point', 'firewall-3d', 'nas', 'osi']) {
-      expect(stageVisibility(id).showViewTabs, id).toBe(true);
-      expect(stageVisibility(id, 'practice').showExercise, id).toBe(true);
-    }
-    expect(stageVisibility('rack-server').showViewTabs).toBe(false);
-    expect(stageVisibility('rack-server', 'practice').showVisualization).toBe(true);
   });
 
   it('falls back to Inspect for an unknown view', () => {
@@ -120,44 +95,32 @@ describe('Visual Lab stage shell (rendered)', () => {
     vi.useRealTimers();
   });
 
-  it('ups opens on the simulator with 44px Inspect/Practice tabs, exercise secondary', () => {
+  it('UPS offers a battery demonstration and a link to Interactive Labs', () => {
     const renderer = renderStage('ups');
     const root = renderer.root;
-
-    const inspect = buttonWithText(root, 'Inspect');
-    const practice = buttonWithText(root, 'Practice');
-    expect(inspect.props['aria-pressed']).toBe(true);
-    expect(practice.props['aria-pressed']).toBe(false);
-    expect(inspect.props.className).toContain('min-h-[44px]');
-    expect(practice.props.className).toContain('min-h-[44px]');
-
-    // The simulator itself, not just the exercise equipment face.
-    expect(hasText(root, 'UPS topology')).toBe(true);
-    expect(hasText(root, 'Simulate blackout')).toBe(true);
-
-    // Practice is one tap away and swaps the object for the exercise.
-    act(() => practice.props.onClick());
-    expect(buttonWithText(root, 'Practice').props['aria-pressed']).toBe(true);
+    expect(root.findAllByType('button').map(textOf)).toEqual(['Watch battery backup']);
+    expect(root.findAllByType('a').some(link => link.props.href === '/labs')).toBe(true);
     expect(hasText(root, 'UPS topology')).toBe(false);
-    expect(hasText(root, 'Practice scenario')).toBe(true);
-
-    // And Inspect brings the simulator back.
-    act(() => buttonWithText(root, 'Inspect').props.onClick());
-    expect(hasText(root, 'UPS topology')).toBe(true);
-
     act(() => renderer.unmount());
   });
 
-  it('rack-server opens on the full simulator, not the toy workbench', () => {
-    const renderer = renderStage('rack-server');
+  it('rack demonstration pauses, resumes, and replays its power sequence', () => {
+    const renderer = renderStage('server-rack');
     const root = renderer.root;
-
-    expect(hasText(root, 'Out-of-band management')).toBe(true);
-    expect(hasText(root, 'Power on (BMC)')).toBe(true);
-    expect(hasText(root, 'Inspect power supplies')).toBe(false);
-    // No companion exercise, so no view tabs to get lost behind.
-    expect(root.findAllByType('button').some((b) => textOf(b).trim() === 'Practice')).toBe(false);
-
+    act(() => buttonWithText(root, 'Watch rack power').props.onClick());
+    expect(hasText(root, 'Feed A powers PDU A.')).toBe(true);
+    act(() => buttonWithText(root, 'Pause').props.onClick());
+    act(() => vi.advanceTimersByTime(3000));
+    expect(hasText(root, 'Feed A powers PDU A.')).toBe(true);
+    act(() => buttonWithText(root, 'Resume').props.onClick());
+    act(() => vi.advanceTimersByTime(2700));
+    expect(hasText(root, 'Feed B powers PDU B.')).toBe(true);
+    act(() => vi.advanceTimersByTime(2700));
+    expect(hasText(root, 'Feed A trips. Feed B stays on.')).toBe(true);
+    act(() => vi.advanceTimersByTime(2700));
+    expect(hasText(root, 'Feed A is restored. Both PDUs are on.')).toBe(true);
+    act(() => buttonWithText(root, 'Replay').props.onClick());
+    expect(hasText(root, 'Feed A powers PDU A.')).toBe(true);
     act(() => renderer.unmount());
   });
 });

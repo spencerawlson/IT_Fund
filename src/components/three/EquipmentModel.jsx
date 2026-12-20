@@ -16,7 +16,7 @@ const poses = {
 const cover = /^(service-cover|radome|front-door|rear-door|side-panel-)/;
 const formatPart = id => id.replaceAll('-', ' ');
 
-export default function EquipmentModel({ device, selectedId, onSelect, lamps, exploded, extra = null }) {
+export default function EquipmentModel({ device, selectedId, onSelect, lamps, exploded, extra = null, showcase = false, cameraCue }) {
   const tr = useVizT();
   const [asset, setAsset] = useState(null);
   const [error, setError] = useState(false);
@@ -26,7 +26,7 @@ export default function EquipmentModel({ device, selectedId, onSelect, lamps, ex
   const url = import.meta.env.BASE_URL + 'models/equipment/' + device;
   const selection = picked || selectedId || '';
   const current = useRef(null);
-  current.current = { selection, lamps, orientation: view, view: exploded ? 'Exploded' : view, extra };
+  current.current = { selection, lamps, orientation: view, view: exploded ? 'Exploded' : view, extra, openRear: showcase && view === 'Rear' && device === 'server-rack' };
   const image = url + '-isometric.png';
 
   useEffect(() => {
@@ -55,6 +55,9 @@ export default function EquipmentModel({ device, selectedId, onSelect, lamps, ex
   }, [view]);
 
   useEffect(() => { setPicked(''); }, [selectedId]);
+  useEffect(() => {
+    if (cameraCue) setView(cameraCue.view);
+  }, [cameraCue]);
 
   function pick(id) {
     setPicked(id);
@@ -125,7 +128,7 @@ export default function EquipmentModel({ device, selectedId, onSelect, lamps, ex
         if (previous === live) return;
         previous = live;
         for (const [id, node] of nodes) {
-          node.visible = live.view !== 'Internal' || !cover.test(id);
+          node.visible = (live.view !== 'Internal' || !cover.test(id)) && !(live.openRear && id === 'rear-door');
           node.position.copy(origins.get(id));
           const offset = manifest.exploded_offsets_m[id];
           if (offset && live.view === 'Exploded') {
@@ -162,7 +165,7 @@ export default function EquipmentModel({ device, selectedId, onSelect, lamps, ex
         <button key={key} type="button" className="min-h-11 rounded-md border border-slate-400 bg-white px-2 text-xs aria-pressed:bg-sky-100"
           aria-pressed={view === key} onClick={() => setView(key)}>{tr(key)}</button>)}
     </div>
-    <div className="relative h-[310px] sm:h-[400px]">
+    <div className={showcase ? 'relative h-[360px] sm:h-[min(60vh,600px)]' : 'relative h-[310px] sm:h-[400px]'}>
       {asset ? <ModelViewer buildScene={build} cameraPos={poses[view]} cameraRef={camera} target={[0,0,0]} background="#e7ebe8"
         reducedMotion tickUnderReducedMotion stage="none" fallbackImage={image} onInspect={pick} /> :
         <><img src={image} alt={tr('Equipment preview')} className="h-full w-full object-contain" />

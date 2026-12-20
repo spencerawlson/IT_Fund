@@ -9,7 +9,7 @@ import {
 // 3D scenes are code-split: three.js (~600 KB) only loads when a 3D subject is opened,
 // never as part of the initial bundle.
 import { EQUIPMENT_BY_SUBJECT } from '@/components/three/equipmentCatalog';
-const EquipmentModel = React.lazy(() => import('@/components/three/EquipmentModel'));
+import EquipmentShowcase from '@/components/lab/EquipmentShowcase';
 const Motherboard3D = React.lazy(() => import('@/components/three/Motherboard3D'));
 const Vpc3D = React.lazy(() => import('@/components/three/Vpc3D'));
 import Osi3D from '@/components/three/Osi3D';
@@ -75,16 +75,16 @@ const CATEGORIES = ['Hardware', 'Networking', 'Routing', 'Cloud & Scale', 'Secur
 // The curated core, shown in the gallery. Every entry is genuinely visual or interactive.
 export const SUBJECTS = [
   // Hardware
-  { id: 'motherboard', category: 'Hardware', kind: '3d', icon: Cpu, label: '3D Motherboard', blurb: 'Inspect the CPU socket, seat a memory module and verify the power-on self-test.' },
-  { id: 'switch', category: 'Hardware', kind: 'blueprint', icon: Network, label: 'Network Switch Blueprint', blurb: 'Drive a live 48-port switch on one screen — watch the CAM table learn, survive a broadcast storm, elect an STP root.' },
-  { id: 'server-rack', category: 'Hardware', kind: 'blueprint', icon: Server, label: 'Server Rack Blueprint', blurb: 'Trace each device to its power feed and bring the 42U rack back online.' },
-  { id: 'rack-server', category: 'Hardware', kind: 'blueprint', icon: Server, label: 'Rack Server Blueprint', blurb: 'Drive a live 2U rack server on one screen — hot-swap a drive, fail a PSU, manage it out-of-band while the OS is down.' },
-  { id: 'ups', category: 'Hardware', kind: 'blueprint', icon: BatteryCharging, label: 'UPS Blueprint', blurb: 'Drive a live UPS on one screen — load it up, watch the runtime shrink, hand off to the generator before the battery dies.' },
-  { id: 'patch-panel', category: 'Hardware', kind: 'blueprint', icon: Network, label: 'Patch Panel Blueprint', blurb: 'Drive a live 48-port patch panel on one screen — terminate T568A/B, catch the mixed-standard crossover, check your run lengths.' },
+  { id: 'motherboard', category: 'Hardware', kind: '3d', icon: Cpu, label: '3D Motherboard', blurb: 'Inspect the CPU socket, memory slots and expansion connectors.' },
+  { id: 'switch', category: 'Hardware', kind: '3d', icon: Network, label: 'Network Switch', blurb: 'Inspect the ports and link indicators.' },
+  { id: 'server-rack', category: 'Hardware', kind: '3d', icon: Server, label: 'Server Rack', blurb: 'Inspect the 42U cabinet and watch how its two power feeds work.' },
+  { id: 'rack-server', category: 'Hardware', kind: '3d', icon: Server, label: 'Rack Server', blurb: 'Inspect the drive bays, fans and power supplies.' },
+  { id: 'ups', category: 'Hardware', kind: '3d', icon: BatteryCharging, label: 'UPS', blurb: 'Inspect the UPS and watch it switch to battery power.' },
+  { id: 'patch-panel', category: 'Hardware', kind: '3d', icon: Network, label: 'Patch Panel', blurb: 'Inspect the RJ45 jacks, rear terminations and Ethernet cable.' },
   // Networking
   { id: 'osi', category: 'Networking', kind: 'blueprint', icon: Layers, label: 'OSI Model Blueprint', blurb: 'All seven layers — functions, protocols, encapsulation, and the PDU at each layer.' },
-  { id: 'router', category: 'Networking', kind: 'blueprint', icon: Router, label: 'Enterprise Router Blueprint', blurb: 'Drive a live router on one screen — build the routing table, fail over to a floating static, watch NAT translate.' },
-  { id: 'access-point', category: 'Networking', kind: 'blueprint', icon: Wifi, label: 'Wireless Access Point Blueprint', blurb: 'Drive a live wireless access point on one screen — pick a clean channel, roam clients between APs, lock it down with WPA3.' },
+  { id: 'router', category: 'Networking', kind: '3d', icon: Router, label: 'Enterprise Router', blurb: 'Inspect the network ports and chassis.' },
+  { id: 'access-point', category: 'Networking', kind: '3d', icon: Wifi, label: 'Wireless Access Point', blurb: 'Inspect the access point, status light and uplink.' },
   { id: 'tcp', category: 'Networking', kind: 'anim', icon: ArrowRightLeft, label: 'TCP Handshake', blurb: 'Watch the 3-way handshake, sequence numbers, ACKs, and teardown.' },
   { id: 'udp', category: 'Networking', kind: 'anim', icon: Radio, label: 'UDP Datagrams', blurb: 'See fire-and-forget delivery — fast, connectionless, and lossy.' },
   { id: 'dns', category: 'Networking', kind: 'anim', icon: Globe, label: 'DNS Resolution', blurb: 'Follow a name through root, TLD, and authoritative servers.' },
@@ -102,7 +102,7 @@ export const SUBJECTS = [
   // Cloud & Scale
   { id: 'vpc', category: 'Cloud & Scale', kind: '3d', icon: Cloud, label: 'Virtual Network', blurb: 'Fly through a VPC: subnets, gateways, load balancer, and instances.' },
   { id: 'cloud', category: 'Cloud & Scale', kind: 'blueprint', icon: Cloud, label: 'Cloud Architecture Blueprint', blurb: 'Drive a live cloud on one screen — scale out under traffic, fail over across availability zones, watch the bill move.' },
-  { id: 'load-balancer', category: 'Cloud & Scale', kind: 'anim', icon: Shuffle, label: 'Load Balancer', blurb: 'Drive a live balancer on one screen — six strategies, a live flow diagram, and a server pool you can kill and revive.' },
+  { id: 'load-balancer', category: 'Cloud & Scale', kind: '3d', icon: Shuffle, label: 'Load Balancer', blurb: 'Inspect the ports and status indicators.' },
   { id: 'auto-scaling', category: 'Cloud & Scale', kind: 'anim', icon: Gauge, label: 'Auto-Scaling', blurb: 'Watch instances scale out and back in with demand.' },
   { id: 'kubernetes', category: 'Cloud & Scale', kind: 'anim', icon: Container, label: 'Kubernetes', blurb: 'Deploy → pods → service → health → autoscale → config.' },
   { id: 'cicd', category: 'Cloud & Scale', kind: 'anim', icon: GitBranch, label: 'CI/CD Pipeline', blurb: 'Follow code from commit through build, test, and deploy.' },
@@ -111,11 +111,11 @@ export const SUBJECTS = [
   { id: 'tls', category: 'Security', kind: 'anim', icon: Lock, label: 'TLS Handshake', blurb: 'Certificate validation, key exchange, and encrypted records.' },
   { id: 'encryption', category: 'Security', kind: 'anim', icon: KeyRound, label: 'Encryption', blurb: 'Watch plaintext become ciphertext, and back again.' },
   { id: 'firewall', category: 'Security', kind: 'anim', icon: Shield, label: 'Firewall Rules', blurb: 'See packets allowed or dropped as rule order is evaluated.' },
-  { id: 'firewall-3d', category: 'Security', kind: 'blueprint', icon: ShieldCheck, label: 'Next-Gen Firewall Blueprint', blurb: 'Drive a live next-gen firewall on one screen — order the rules, watch stateful sessions open and close, let the IPS block the exploit.' },
+  { id: 'firewall-3d', category: 'Security', kind: '3d', icon: ShieldCheck, label: 'Next-Gen Firewall', blurb: 'Inspect the network ports and appliance chassis.' },
   { id: 'security-incident', category: 'Security', kind: 'anim', icon: ShieldAlert, label: 'Security Incident', blurb: 'Trace a breach from phishing through detection and response.' },
   // Data & Systems
   { id: 'database', category: 'Data & Systems', kind: 'anim', icon: Database, label: 'Database Internals', blurb: 'Query → index → transaction → replication → sharding.' },
-  { id: 'nas', category: 'Data & Systems', kind: 'blueprint', icon: HardDrive, label: 'NAS Storage Blueprint', blurb: 'Drive a live 8-bay NAS on one screen — switch RAID levels, hot-swap a disk, watch a rebuild survive or lose the array.' },
+  { id: 'nas', category: 'Data & Systems', kind: '3d', icon: HardDrive, label: 'NAS Storage', blurb: 'Inspect the storage bays and network ports.' },
   { id: 'system-architecture', category: 'Data & Systems', kind: 'flow', icon: Boxes, label: 'System Architecture', blurb: 'A resilient request path with caching, failover, and observability.' },
   { id: 'cloud-migration', category: 'Data & Systems', kind: 'flow', icon: CloudCog, label: 'Cloud Migration', blurb: 'Assess, lift-and-shift, refactor, then optimize.' },
   { id: 'capacity-planning', category: 'Data & Systems', kind: 'flow', icon: Gauge, label: 'Capacity Planning', blurb: 'From workload inputs to a validated, cost-aware plan.' },
@@ -168,28 +168,9 @@ export const RENDERERS = {
 
 const resolveId = (id) => (RENDERERS[ALIASES[id]] ? ALIASES[id] : id);
 
-// Subjects whose renderer is an interactive simulator (the load balancer +
-// the 10 equipment subjects), not a static blueprint sheet, animation or
-// tool. The gallery filter + card tag read this set, so a subject shows
-// under "Interactive" and carries the Simulator tag. The six subjects whose
-// simulator PRs are still open are already listed here, so they light up
-// automatically when those PRs merge, with no further edits. kind stays
-// 'blueprint' for these subjects: the stage still renders them full-width
-// and the *3D fallbacks still apply.
-export const SIMULATOR_IDS = new Set([
-  'load-balancer', 'switch', 'nas', 'rack-server', 'server-rack', 'ups',
-  'patch-panel', 'router', 'access-point', 'cloud', 'firewall-3d', 'git-workflow',
-]);
+export const SIMULATOR_IDS = new Set(['cloud', 'git-workflow']);
 export const isSimulator = (id) => SIMULATOR_IDS.has(resolveId(id));
 
-// A simulator's shown title reads "... Simulator", not "... Blueprint":
-// the stored label keeps the Blueprint wording (kind stays 'blueprint'),
-// so the display title is derived here from SIMULATOR_IDS. The gallery
-// card and the stage heading both read this helper, and the six subjects
-// whose simulator PRs are still open are already in the set — their
-// titles flip with it, matching the Simulator tag they already carry;
-// their simulators arrive with their PRs. Subjects with no trailing
-// " Blueprint" (e.g. the load balancer) are unchanged.
 export const displayLabel = (subject, tOr) => {
   if (!subject) return '';
   const english = !isSimulator(subject.id)
@@ -213,17 +194,8 @@ const BUILD_IN_LAB = {
 const isWorkbench = (id) => id === 'motherboard' || id === 'server-rack' || id === 'switch' || id === 'rack-server' || id === 'cloud' || id === 'load-balancer' || id === 'git-workflow' || id === 'vpc';
 const is3D = (id) => (SUBJECT_BY_ID[id]?.kind || '') === '3d';
 
-// Stage shell visibility (Visual Labs redesign slice 1, P0): the
-// visualization is the default view for EVERY subject and the companion
-// practice exercise is the secondary tab. Before this, the stage defaulted
-// to Practice, and subjects with an equipment-face exercise (ups,
-// patch-panel, router, access-point, firewall-3d, nas) plus osi got no
-// view tabs at all — their simulators were unreachable from the shell.
-// Subjects without a companion exercise (motherboard, server-rack, switch,
-// rack-server — their drills live inside the visualization) always show
-// the visualization and get no tabs.
 export function stageVisibility(id, view = 'inspect') {
-  const hasExercise = Boolean(VISUAL_EXERCISES[id]);
+  const hasExercise = Boolean(!EQUIPMENT_BY_SUBJECT[id] && VISUAL_EXERCISES[id]);
   const activeView = hasExercise && view === 'practice' ? 'practice' : 'inspect';
   return {
     hasExercise,
@@ -255,6 +227,11 @@ export function Stage({ id }) {
   // Visualization first: Inspect is the default, Practice is secondary.
   const [view, setView] = useState('inspect');
   const shell = stageVisibility(id, view);
+
+  const device = EQUIPMENT_BY_SUBJECT[id];
+  if (device) {
+    return <EquipmentShowcase key={id} device={device} title={tr(displayLabel(meta, lang === 'en' ? undefined : tOr))} />;
+  }
 
   return (
     <div>
@@ -289,15 +266,6 @@ export function Stage({ id }) {
       {/* The visualization renders on a white stage that matches the page. Only the
           terminals keep their Solarized dark surface; everything else is light. */}
       {shell.showVisualization && <div className="rounded-2xl border border-black/10 bg-white p-3 text-ink-1 shadow-[0_18px_50px_-18px_rgba(76,29,149,0.35)] sm:p-6">
-        {EQUIPMENT_BY_SUBJECT[id] && ['load-balancer', 'lb-3d'].includes(id) && (
-          <div className="mb-4">
-            <ErrorBoundary key={id + '-equipment'} label={t('visual.vizLabel')}>
-              <React.Suspense fallback={<p role="status">{t('visual.loading3d')}</p>}>
-                <EquipmentModel key={id} device={EQUIPMENT_BY_SUBJECT[id]} />
-              </React.Suspense>
-            </ErrorBoundary>
-          </div>
-        )}
         <ErrorBoundary key={id} label={t('visual.vizLabel')}>
           {is3D(id) ? (
             <div className={isWorkbench(id) ? 'w-full' : 'h-[440px] w-full sm:h-[560px]'}>
@@ -314,10 +282,7 @@ export function Stage({ id }) {
             // A blueprint sheet keeps its own aspect ratio (no fixed-height stage).
             <React.Suspense fallback={null}>{Renderer ? <Renderer /> : null}</React.Suspense>
           ) : (
-            // The load balancer simulator is a three-column one-screen
-            // layout (controls left, diagram middle, servers right); it
-            // needs the full stage width, not the narrow reader column.
-            <div className={`mx-auto ${id === 'load-balancer' ? 'max-w-none' : 'max-w-3xl'}`}>{Renderer ? <Renderer /> : null}</div>
+            <div className="mx-auto max-w-3xl">{Renderer ? <Renderer /> : null}</div>
           )}
         </ErrorBoundary>
       </div>}
