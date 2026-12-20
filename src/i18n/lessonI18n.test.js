@@ -7,6 +7,7 @@ import linuxEn from '@/data/catalog/lessons/linux';
 import routingEn from '@/data/catalog/lessons/routing';
 import cyberEn from '@/data/catalog/lessons/cyber';
 import gitEn from '@/data/catalog/lessons/git';
+import pythonEn from '@/data/catalog/lessons/python';
 import { LESSON_CONTENT_I18N, LESSON_I18N_QUEUE } from '@/data/catalog/lessonContentI18n';
 import { freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public';
 import { getLessonContent, getFreeLessonContentSync, clearContentCache } from '@/lib/content';
@@ -18,16 +19,21 @@ import { getLessonExcerpt } from '@/data/academy';
 // Introduction to IT complete (6/6), Networking complete (9/9),
 // Linux complete (10/10) and rt-routing-security and first 8
 // Cybersecurity Operations lessons (cy-linux..cy-ad-cloud-attacks) and
-// Git complete (8/8), fr-FR + es — 76 lessons per language.
+// Git complete (8/8) and first 8 Python lessons
+// (py-basics … py-testing-packaging; py-security-tools remains),
+// fr-FR + es — 84 lessons per language.
 // LESSON_I18N_QUEUE is empty.
 const CYBER8 = ['cy-linux', 'cy-frameworks', 'cy-soc', 'cy-web', 'cy-pentest',
   'cy-detection', 'cy-ir-forensics', 'cy-ad-cloud-attacks'];
+const PYTHON8 = ['py-basics', 'py-flow', 'py-collections', 'py-files-errors',
+  'py-oop', 'py-automation', 'py-concurrency', 'py-testing-packaging'];
 const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn),
   ...Object.keys(introItEn), ...Object.keys(networkEn), ...Object.keys(linuxEn),
-  'rt-routing-security', ...CYBER8, ...Object.keys(gitEn)];
+  'rt-routing-security', ...CYBER8, ...Object.keys(gitEn), ...PYTHON8];
 const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn,
   'rt-routing-security': routingEn['rt-routing-security'],
-  ...Object.fromEntries(CYBER8.map((id) => [id, cyberEn[id]])), ...gitEn };
+  ...Object.fromEntries(CYBER8.map((id) => [id, cyberEn[id]])), ...gitEn,
+  ...Object.fromEntries(PYTHON8.map((id) => [id, pythonEn[id]])) };
 
 function shape(lesson) {
   return {
@@ -41,8 +47,8 @@ function shape(lesson) {
   };
 }
 
-describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + rt-routing-security + Cyber 8 + Git, fr/es)', () => {
-  it('translates all Security+, CISSP, Intro IT, Networking, Linux, rt-routing-security, first 8 Cyber and all Git lessons in fr and es', () => {
+describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + rt-routing-security + Cyber 8 + Git + Python 8, fr/es)', () => {
+  it('translates all Security+, CISSP, Intro IT, Networking, Linux, rt-routing-security, first 8 Cyber, all Git and first 8 Python lessons in fr and es', () => {
     for (const lang of ['fr', 'es']) {
       expect(Object.keys(LESSON_CONTENT_I18N[lang]).sort()).toEqual([...TRANSLATED].sort());
     }
@@ -93,11 +99,13 @@ describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + rt-ro
 
   it('public bundle carries only the free lesson translation + excerpts', () => {
     for (const lang of ['fr', 'es']) {
-      // sec-concepts (Security+), net-osi (Networking) and lx-cli
-      // (Linux) are the free translated lessons; sec-threats/sec-malware,
-      // every Intro IT lesson and the other Linux lessons are premium and
-      // must never be bundled, in any language.
-      expect(Object.keys(freeLessonContentI18n[lang]).sort()).toEqual(['lx-cli', 'net-osi', 'sec-concepts']);
+      // sec-concepts (Security+), net-osi (Networking), lx-cli
+      // (Linux) and py-basics (Python) are the free translated lessons;
+      // sec-threats/sec-malware, every Intro IT lesson, the other Linux
+      // lessons and the other Python lessons are premium and must never
+      // be bundled, in any language. cl-concepts is the only free
+      // lesson still English-only.
+      expect(Object.keys(freeLessonContentI18n[lang]).sort()).toEqual(['lx-cli', 'net-osi', 'py-basics', 'sec-concepts']);
       expect(freeLessonContentI18n[lang]['sec-concepts'].overview[0])
         .toBe(LESSON_CONTENT_I18N[lang]['sec-concepts'].overview[0]);
       expect(Object.keys(lessonExcerptsI18n[lang]).sort()).toEqual([...TRANSLATED].sort());
@@ -136,6 +144,10 @@ describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + rt-ro
     expect(getLessonExcerpt('git-basics', 'fr')).toContain('Tout projet sérieux');
     expect(getLessonExcerpt('git-basics', 'es')).toContain('Todo proyecto serio');
     expect(getLessonExcerpt('git-internals-hygiene', 'fr')).not.toBe(getLessonExcerpt('git-internals-hygiene', 'en'));
+    expect(getLessonExcerpt('py-basics', 'fr')).toContain('Python est le langage');
+    expect(getLessonExcerpt('py-basics', 'es')).toContain('Python es el lenguaje');
+    expect(getLessonExcerpt('py-testing-packaging', 'fr')).not.toBe(getLessonExcerpt('py-testing-packaging', 'en'));
+    expect(getLessonExcerpt('py-security-tools', 'fr')).toBe(getLessonExcerpt('py-security-tools', 'en'));
     expect(getLessonExcerpt('no-such-lesson', 'fr')).toBe('');
     expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual([]);
     // Deep dives serve translated excerpts in both languages.

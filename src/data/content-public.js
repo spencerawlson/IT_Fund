@@ -33514,6 +33514,173 @@ export const freeLessonContentI18n = {
         }
       ]
     },
+    "py-basics": {
+      "cheatSheet": [
+        [
+          "int / float / str / bool",
+          "Nombres entiers, décimaux, texte, True/False"
+        ],
+        [
+          "None",
+          "L'objet « pas de valeur » ; valeur de retour par défaut des fonctions"
+        ],
+        [
+          "// et %",
+          "Division entière et reste : 7 // 2 = 3, 7 % 2 = 1"
+        ],
+        [
+          "**",
+          "Puissance : 2 ** 3 = 8"
+        ],
+        [
+          "int(\"42\")",
+          "Convertir du texte en nombre (ValueError si invalide)"
+        ],
+        [
+          "s[0], s[-1]",
+          "Premier et dernier caractère (indexation à partir de zéro)"
+        ],
+        [
+          "Chaînes immuables",
+          "Les méthodes renvoient une nouvelle chaîne ; réaffectez le résultat"
+        ],
+        [
+          "f\"{x}\"",
+          "Insérer n'importe quelle expression dans du texte"
+        ]
+      ],
+      "examples": [
+        {
+          "code": "print(type(3.0))   # <class 'float'>\nprint(7 / 2)       # 3.5\nprint(7 // 2)      # 3  (division entière)\nprint(7 % 2)       # 1  (reste)\nprint(2 ** 3)      # 8",
+          "explanation": "Exécutez chaque ligne dans un shell Python (`python` ou `python3`) pour voir le résultat par vous-même.",
+          "title": "Arithmétique et types"
+        },
+        {
+          "code": "raw = input(\"How many hosts? \")   # toujours un str\nhosts = int(raw)                  # ValueError si ce ne sont pas des chiffres\nprint(f\"Scanning {hosts} hosts, about {hosts * 0.5:.0f} seconds\")",
+          "explanation": "Convertissez la saisie avant de calculer avec, puis laissez la f-string formater la sortie.",
+          "title": "Lire un nombre et l'afficher"
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "Le tutoriel Python",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "learn": [
+        {
+          "body": [
+            "Chaque valeur a un type, et `type(value)` vous dit lequel. `42` est un `int`, `3.0` est un `float` (tout littéral avec un point décimal), `\"hi\"` est un `str`, `True` et `False` sont des `bool`, et `None` est l'unique valeur qui signifie « rien ici ». Les fonctions qui ne renvoient rien donnent `None`.",
+            "Une variable est simplement un nom lié à une valeur : `count = 3`. Python est typé dynamiquement : le même nom peut ensuite désigner un autre type, mais la valeur elle-même a toujours un type bien défini."
+          ],
+          "heading": "Valeurs, types et variables"
+        },
+        {
+          "body": [
+            "`+ - * /` fonctionnent comme prévu, et `/` renvoie toujours un `float` (`7 / 2` vaut `3.5`). La division entière `//` divise et arrondit vers le bas (`7 // 2` vaut `3`), le modulo `%` donne le reste (`7 % 2` vaut `1`), et `**` élève à une puissance (`2 ** 3` vaut `8`).",
+            "Le modulo est plus utile qu'il n'y paraît : `n % 2 == 0` teste les nombres pairs, et `seconds % 60` transforme une durée en la partie secondes d'un affichage minutes:secondes."
+          ],
+          "heading": "Les opérateurs que vous utiliserez sans cesse"
+        },
+        {
+          "body": [
+            "`input()` renvoie toujours un `str`, même si l'utilisateur tape des chiffres. Convertissez avec `int(\"42\")` ou `float(\"3.5\")`. Si le texte n'est pas un nombre valide, `int()` lève `ValueError`, que vous apprendrez à gérer dans la leçon Fichiers et erreurs.",
+            "Dans l'autre sens, `str(42)` donne `\"42\"`. Vous en avez rarement besoin pour l'affichage, car les f-strings convertissent pour vous."
+          ],
+          "heading": "Convertir les types et lire une saisie"
+        },
+        {
+          "body": [
+            "Les chaînes sont des séquences de caractères, indexées à partir de zéro : `\"abc\"[1]` vaut `\"b\"`. Les indices négatifs comptent depuis la fin, donc `\"hello\"[-1]` vaut `\"o\"`. `len(\"hello\")` vaut `5`.",
+            "Les chaînes sont immuables. Les méthodes comme `.upper()` ou `.replace()` renvoient une nouvelle chaîne et laissent l'originale inchangée : vous devez donc affecter le résultat, par exemple `name = name.strip()`.",
+            "Pour construire du texte à partir de valeurs, utilisez une f-string : `f\"Hi {name}, you have {count} alerts\"`. N'importe quelle expression peut aller entre les accolades, y compris un formatage comme `{ratio:.1%}`."
+          ],
+          "heading": "Chaînes : indexation, immuabilité et f-strings"
+        }
+      ],
+      "overview": [
+        "Python est le langage « colle » du travail en informatique et en sécurité : de courts scripts renomment un millier de fichiers, analysent un journal de pare-feu ou appellent une API cloud. Tout commence par les valeurs, les variables qui les nomment et les opérateurs qui les combinent.",
+        "Cette leçon couvre les types de données de base (`int`, `float`, `str`, `bool` et `None`), l'arithmétique, dont la division entière et le modulo, la conversion entre types et le travail avec les chaînes : indexation, immuabilité et f-strings."
+      ],
+      "slides": [
+        {
+          "title": "Vue d'ensemble",
+          "caption": "Python est le langage « colle » du travail en informatique et en sécurité : de courts scripts renomment un millier de fichiers, analysent un journal de pare-feu ou appellent une API cloud. Tout commence par les valeurs, les variables qui les nomment et les opérateurs qui les combinent.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "Valeurs, types et variables",
+          "caption": "Chaque valeur a un type, et `type(value)` vous dit lequel. `42` est un `int`, `3.0` est un `float` (tout littéral avec un point décimal), `\"hi\"` est un `str`, `True` et `False` sont des `bool`, et `None` est l'unique valeur qui signifie « rien ici ». Les fonctions qui ne renvoient rien donnent `None`.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "int / float / str / bool",
+              "None",
+              "int(\"42\")"
+            ],
+            "items": [
+              {
+                "term": "int / float / str / bool",
+                "def": "Nombres entiers, décimaux, texte, True/False"
+              },
+              {
+                "term": "None",
+                "def": "L'objet « pas de valeur » ; valeur de retour par défaut des fonctions"
+              },
+              {
+                "term": "int(\"42\")",
+                "def": "Convertir du texte en nombre (ValueError si invalide)"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Les opérateurs que vous utiliserez sans cesse",
+          "caption": "`+ - * /` fonctionnent comme prévu, et `/` renvoie toujours un `float` (`7 / 2` vaut `3.5`). La division entière `//` divise et arrondit vers le bas (`7 // 2` vaut `3`), le modulo `%` donne le reste (`7 % 2` vaut `1`), et `**` élève à une puissance (`2 ** 3` vaut `8`).",
+          "diagram": {
+            "template": "keywords",
+            "labels": [
+              "float",
+              "7 / 2",
+              "3.5",
+              "7 // 2"
+            ]
+          }
+        },
+        {
+          "title": "Convertir les types et lire une saisie",
+          "caption": "`input()` renvoie toujours un `str`, même si l'utilisateur tape des chiffres. Convertissez avec `int(\"42\")` ou `float(\"3.5\")`. Si le texte n'est pas un nombre valide, `int()` lève `ValueError`, que vous apprendrez à gérer dans la leçon Fichiers et erreurs.",
+          "diagram": {
+            "template": "keywords",
+            "labels": [
+              "input()",
+              "str",
+              "int(\"42\")",
+              "float(\"3.5\")"
+            ]
+          }
+        },
+        {
+          "title": "Chaînes : indexation, immuabilité et f-strings",
+          "caption": "Les chaînes sont des séquences de caractères, indexées à partir de zéro : `\"abc\"[1]` vaut `\"b\"`. Les indices négatifs comptent depuis la fin, donc `\"hello\"[-1]` vaut `\"o\"`. `len(\"hello\")` vaut `5`.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Chaînes immuables"
+            ],
+            "items": [
+              {
+                "term": "Chaînes immuables",
+                "def": "Les méthodes renvoient une nouvelle chaîne ; réaffectez le résultat"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "lx-cli": {
       "overview": [
         "La ligne de commande est l'interface native de chaque serveur Linux, conteneur et machine virtuelle cloud que vous toucherez un jour. Les outils graphiques vont et viennent ; le shell est toujours là, scriptable et identique partout. Cette leçon forge les réflexes : savoir où vous êtes, vous déplacer, créer et détruire des fichiers, retrouver des éléments et obtenir de l'aide.",
@@ -34168,6 +34335,173 @@ export const freeLessonContentI18n = {
         }
       ]
     },
+    "py-basics": {
+      "cheatSheet": [
+        [
+          "int / float / str / bool",
+          "Enteros, decimales, texto, True/False"
+        ],
+        [
+          "None",
+          "El objeto «sin valor»; valor de retorno por defecto de las funciones"
+        ],
+        [
+          "// y %",
+          "División entera y resto: 7 // 2 = 3, 7 % 2 = 1"
+        ],
+        [
+          "**",
+          "Potencia: 2 ** 3 = 8"
+        ],
+        [
+          "int(\"42\")",
+          "Convertir texto en número (ValueError si no es válido)"
+        ],
+        [
+          "s[0], s[-1]",
+          "Primer y último carácter (indexación desde cero)"
+        ],
+        [
+          "Cadenas inmutables",
+          "Los métodos devuelven una cadena nueva; reasigna el resultado"
+        ],
+        [
+          "f\"{x}\"",
+          "Insertar cualquier expresión en el texto"
+        ]
+      ],
+      "examples": [
+        {
+          "code": "print(type(3.0))   # <class 'float'>\nprint(7 / 2)       # 3.5\nprint(7 // 2)      # 3  (división entera)\nprint(7 % 2)       # 1  (resto)\nprint(2 ** 3)      # 8",
+          "explanation": "Ejecuta cada línea en un shell de Python (`python` o `python3`) para ver el resultado por ti mismo.",
+          "title": "Aritmética y tipos"
+        },
+        {
+          "code": "raw = input(\"How many hosts? \")   # siempre un str\nhosts = int(raw)                  # ValueError si no son dígitos\nprint(f\"Scanning {hosts} hosts, about {hosts * 0.5:.0f} seconds\")",
+          "explanation": "Convierte la entrada antes de hacer cálculos con ella y deja que la f-string formatee la salida.",
+          "title": "Leer un número e informarlo"
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "El tutorial de Python",
+          "url": "https://docs.python.org/3/tutorial/"
+        }
+      ],
+      "learn": [
+        {
+          "body": [
+            "Cada valor tiene un tipo, y `type(value)` te dice cuál. `42` es un `int`, `3.0` es un `float` (cualquier literal con punto decimal), `\"hi\"` es un `str`, `True` y `False` son `bool`, y `None` es el único valor que significa «nada aquí». Las funciones que no devuelven nada entregan `None`.",
+            "Una variable es solo un nombre ligado a un valor: `count = 3`. Python tiene tipado dinámico, así que el mismo nombre puede referirse después a otro tipo, pero el valor en sí siempre tiene un tipo definido."
+          ],
+          "heading": "Valores, tipos y variables"
+        },
+        {
+          "body": [
+            "`+ - * /` funcionan como esperas, y `/` siempre devuelve un `float` (`7 / 2` es `3.5`). La división entera `//` divide y redondea hacia abajo (`7 // 2` es `3`), el módulo `%` da el resto (`7 % 2` es `1`), y `**` eleva a una potencia (`2 ** 3` es `8`).",
+            "El módulo es más útil de lo que parece: `n % 2 == 0` comprueba los números pares, y `seconds % 60` convierte una duración en la parte de segundos de un formato minutos:segundos."
+          ],
+          "heading": "Operadores que usarás constantemente"
+        },
+        {
+          "body": [
+            "`input()` siempre devuelve un `str`, aunque el usuario escriba dígitos. Convierte con `int(\"42\")` o `float(\"3.5\")`. Si el texto no es un número válido, `int()` lanza `ValueError`, que aprenderás a manejar en la lección Archivos y errores.",
+            "En sentido contrario, `str(42)` da `\"42\"`. Rara vez lo necesitas para mostrar resultados, porque las f-strings convierten por ti."
+          ],
+          "heading": "Convertir tipos y leer la entrada"
+        },
+        {
+          "body": [
+            "Las cadenas son secuencias de caracteres, indexadas desde cero: `\"abc\"[1]` es `\"b\"`. Los índices negativos cuentan desde el final, así que `\"hello\"[-1]` es `\"o\"`. `len(\"hello\")` es `5`.",
+            "Las cadenas son inmutables. Métodos como `.upper()` o `.replace()` devuelven una cadena nueva y dejan la original intacta, así que debes asignar el resultado: `name = name.strip()`.",
+            "Para construir texto a partir de valores, usa una f-string: `f\"Hi {name}, you have {count} alerts\"`. Cualquier expresión puede ir entre las llaves, incluido el formato como `{ratio:.1%}`."
+          ],
+          "heading": "Cadenas: indexación, inmutabilidad y f-strings"
+        }
+      ],
+      "overview": [
+        "Python es el lenguaje «pegamento» del trabajo en TI y seguridad: scripts cortos renombran mil archivos, analizan un registro de cortafuegos o llaman a una API en la nube. Todo empieza con los valores, las variables que los nombran y los operadores que los combinan.",
+        "Esta lección cubre los tipos de datos básicos (`int`, `float`, `str`, `bool` y `None`), la aritmética, incluida la división entera y el módulo, la conversión entre tipos y el trabajo con cadenas: indexación, inmutabilidad y f-strings."
+      ],
+      "slides": [
+        {
+          "title": "Resumen",
+          "caption": "Python es el lenguaje «pegamento» del trabajo en TI y seguridad: scripts cortos renombran mil archivos, analizan un registro de cortafuegos o llaman a una API en la nube. Todo empieza con los valores, las variables que los nombran y los operadores que los combinan.",
+          "diagram": {
+            "template": "text",
+            "labels": []
+          }
+        },
+        {
+          "title": "Valores, tipos y variables",
+          "caption": "Cada valor tiene un tipo, y `type(value)` te dice cuál. `42` es un `int`, `3.0` es un `float` (cualquier literal con punto decimal), `\"hi\"` es un `str`, `True` y `False` son `bool`, y `None` es el único valor que significa «nada aquí». Las funciones que no devuelven nada entregan `None`.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "int / float / str / bool",
+              "None",
+              "int(\"42\")"
+            ],
+            "items": [
+              {
+                "term": "int / float / str / bool",
+                "def": "Enteros, decimales, texto, True/False"
+              },
+              {
+                "term": "None",
+                "def": "El objeto «sin valor»; valor de retorno por defecto de las funciones"
+              },
+              {
+                "term": "int(\"42\")",
+                "def": "Convertir texto en número (ValueError si no es válido)"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Operadores que usarás constantemente",
+          "caption": "`+ - * /` funcionan como esperas, y `/` siempre devuelve un `float` (`7 / 2` es `3.5`). La división entera `//` divide y redondea hacia abajo (`7 // 2` es `3`), el módulo `%` da el resto (`7 % 2` es `1`), y `**` eleva a una potencia (`2 ** 3` es `8`).",
+          "diagram": {
+            "template": "keywords",
+            "labels": [
+              "float",
+              "7 / 2",
+              "3.5",
+              "7 // 2"
+            ]
+          }
+        },
+        {
+          "title": "Convertir tipos y leer la entrada",
+          "caption": "`input()` siempre devuelve un `str`, aunque el usuario escriba dígitos. Convierte con `int(\"42\")` o `float(\"3.5\")`. Si el texto no es un número válido, `int()` lanza `ValueError`, que aprenderás a manejar en la lección Archivos y errores.",
+          "diagram": {
+            "template": "keywords",
+            "labels": [
+              "input()",
+              "str",
+              "int(\"42\")",
+              "float(\"3.5\")"
+            ]
+          }
+        },
+        {
+          "title": "Cadenas: indexación, inmutabilidad y f-strings",
+          "caption": "Las cadenas son secuencias de caracteres, indexadas desde cero: `\"abc\"[1]` es `\"b\"`. Los índices negativos cuentan desde el final, así que `\"hello\"[-1]` es `\"o\"`. `len(\"hello\")` es `5`.",
+          "diagram": {
+            "template": "terms",
+            "labels": [
+              "Cadenas inmutables"
+            ],
+            "items": [
+              {
+                "term": "Cadenas inmutables",
+                "def": "Los métodos devuelven una cadena nueva; reasigna el resultado"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "lx-cli": {
       "overview": [
         "La línea de comandos es la interfaz nativa de cada servidor Linux, contenedor y máquina virtual en la nube que tocarás en tu vida. Las herramientas gráficas van y vienen; el shell siempre está ahí, se puede automatizar con scripts y es idéntico en todas partes. Esta lección crea la memoria muscular: saber dónde estás, moverte, crear y destruir archivos, encontrar cosas y obtener ayuda.",
@@ -34418,7 +34752,15 @@ export const lessonExcerptsI18n = {
     "git-conflicts": "Tôt ou tard, deux branches modifient les mêmes lignes, et Git s'arrête pour vous demander quelle version gagne. Un conflit de fusion n'est pas une erreur — c'est Git qui refuse de deviner. En résoudre un est une compétence routinière et apprenable, et la comprendre dissipe la plupart des peurs que les débutants attachent à la fusion.",
     "git-undo": "Le plus grand cadeau de Git est que presque rien n'est vraiment perdu — si vous connaissez la bonne commande. Annuler des changements est toute une boîte à outils, pas un seul bouton, et choisir le mauvais outil est la façon dont les gens perdent réellement du travail. La distinction qui compte le plus : si un changement est encore privé, ou déjà partagé.",
     "git-workflows": "Les commandes ne sont que la moitié de Git ; l'autre moitié est la façon dont une équipe convient de les utiliser. Un flux de travail (workflow) est la chorégraphie partagée — où le travail se fait, comment il est relu, et comment il atterrit sur la ligne principale — qui permet à beaucoup de gens de changer la même base de code sans chaos.",
-    "git-internals-hygiene": "Git peut sembler magique jusqu'à ce que vous voyiez la poignée d'idées simples en dessous — et ces idées expliquent pourquoi certaines opérations sont sûres, pourquoi d'autres sont dangereuses, et pourquoi l'historique est si difficile à falsifier. Comprendre le modèle d'objets transforme Git d'un ensemble d'incantations mémorisées en un système sur lequel vous pouvez raisonner."
+    "git-internals-hygiene": "Git peut sembler magique jusqu'à ce que vous voyiez la poignée d'idées simples en dessous — et ces idées expliquent pourquoi certaines opérations sont sûres, pourquoi d'autres sont dangereuses, et pourquoi l'historique est si difficile à falsifier. Comprendre le modèle d'objets transforme Git d'un ensemble d'incantations mémorisées en un système sur lequel vous pouvez raisonner.",
+    "py-basics": "Python est le langage « colle » du travail en informatique et en sécurité : de courts scripts renomment un millier de fichiers, analysent un journal de pare-feu ou appellent une API cloud. Tout commence par les valeurs, les variables qui les nomment et les opérateurs qui les combinent.",
+    "py-flow": "Les programmes deviennent utiles quand ils prennent des décisions et répètent un travail. Le contrôle de flux, c'est la façon dont un script décide quoi faire de chaque ligne de journal, réessaie une requête échouée ou s'arrête quand il trouve ce qu'il cherchait.",
+    "py-collections": "Les vraies données viennent en groupes : une liste d'adresses IP, une correspondance entre noms d'utilisateurs et rôles, un ensemble de domaines bloqués. Choisir la bonne collection rend le code plus simple et souvent beaucoup plus rapide.",
+    "py-files-errors": "L'automatisation vit de fichiers : des journaux à analyser, des rapports à écrire, des configurations à lire. Elle doit aussi survivre au monde réel, où des fichiers disparaissent et où les entrées sont mal formées. Un script qui plante au milieu d'un traitement par lots est pire que pas de script du tout.",
+    "py-oop": "Quand les scripts deviennent des outils, il faut modéliser des choses (un hôte, un résultat d'analyse, un utilisateur) et réutiliser des comportements sans copier du code. La programmation orientée objet et quelques fonctionnalités pythoniques rendent le code plus grand lisible et testable.",
+    "py-automation": "C'est là que Python se rentabilise : parler à des API web, exécuter des commandes système, extraire des indicateurs de journaux et transformer un script ponctuel en outil que les collègues peuvent utiliser.",
+    "py-concurrency": "Scanner un /16, récupérer des données de 500 API ou hacher une image de disque se heurtent tous au même mur : faire les choses une à la fois est lent. La concurrence aide, mais seulement si vous choisissez le bon outil pour le type de travail.",
+    "py-testing-packaging": "Un outil sur lequel d'autres comptent a besoin de tests qui prouvent qu'il fonctionne, d'une façon propre de l'installer et de dépendances auxquelles vous pouvez faire confiance. Les attaques de chaîne d'approvisionnement contre PyPI sont réelles, et un outil de sécurité non testé échoue exactement quand ça compte."
   },
   "es": {
     "sec-concepts": "Toda decisión de seguridad, desde comprar un cortafuegos hasta redactar una política de contraseñas, se remonta a un puñado de ideas fundamentales. Domínalas con precisión y el resto de Security+ se convierte en una simple cuestión de aplicarlas.",
@@ -34496,7 +34838,15 @@ export const lessonExcerptsI18n = {
     "git-conflicts": "Tarde o temprano dos ramas cambian las mismas líneas, y Git se detiene para preguntarte qué versión gana. Un conflicto de fusión no es un error: es Git negándose a adivinar. Resolver uno es una habilidad rutinaria y aprendible, y entenderla disuelve la mayor parte del miedo que los principiantes asocian a fusionar.",
     "git-undo": "El mayor regalo de Git es que casi nada se pierde de verdad, si conoces el comando correcto. Deshacer cambios es toda una caja de herramientas, no un solo botón, y elegir la herramienta equivocada es como la gente realmente pierde trabajo. La distinción que más importa: si un cambio sigue siendo privado o ya está compartido.",
     "git-workflows": "Los comandos son solo la mitad de Git; la otra mitad es cómo un equipo acuerda usarlos. Un flujo de trabajo (workflow) es la coreografía compartida —dónde sucede el trabajo, cómo se revisa y cómo aterriza en la línea principal— que permite que muchas personas cambien la misma base de código sin caos.",
-    "git-internals-hygiene": "Git puede sentirse como magia hasta que ves el puñado de ideas simples que hay debajo, y esas ideas explican por qué algunas operaciones son seguras, por qué otras son peligrosas y por qué el historial es tan difícil de falsificar. Entender el modelo de objetos convierte Git de un conjunto de conjuros memorizados en un sistema sobre el que puedes razonar."
+    "git-internals-hygiene": "Git puede sentirse como magia hasta que ves el puñado de ideas simples que hay debajo, y esas ideas explican por qué algunas operaciones son seguras, por qué otras son peligrosas y por qué el historial es tan difícil de falsificar. Entender el modelo de objetos convierte Git de un conjunto de conjuros memorizados en un sistema sobre el que puedes razonar.",
+    "py-basics": "Python es el lenguaje «pegamento» del trabajo en TI y seguridad: scripts cortos renombran mil archivos, analizan un registro de cortafuegos o llaman a una API en la nube. Todo empieza con los valores, las variables que los nombran y los operadores que los combinan.",
+    "py-flow": "Los programas se vuelven útiles cuando toman decisiones y repiten trabajo. El control de flujo es cómo un script decide qué hacer con cada línea de registro, reintenta una solicitud fallida o se detiene cuando encuentra lo que buscaba.",
+    "py-collections": "Los datos reales vienen en grupos: una lista de direcciones IP, una correspondencia de usuarios a roles, un conjunto de dominios bloqueados. Elegir la colección correcta hace el código más simple y, a menudo, drásticamente más rápido.",
+    "py-files-errors": "La automatización vive de archivos: registros que analizar, informes que escribir, configuraciones que leer. También tiene que sobrevivir al mundo real, donde faltan archivos y la entrada está mal formada. Un script que se cae a mitad de un trabajo por lotes es peor que ningún script.",
+    "py-oop": "Cuando los scripts crecen hasta convertirse en herramientas, necesitas formas de modelar cosas (un host, un hallazgo, un usuario) y de reutilizar comportamiento sin copiar código. La programación orientada a objetos y algunas funciones pythonic hacen que el código grande sea legible y comprobable.",
+    "py-automation": "Aquí es donde Python se paga solo: hablar con API web, ejecutar comandos del sistema, extraer indicadores de los registros y convertir un script único en una herramienta que los compañeros pueden usar.",
+    "py-concurrency": "Escanear un /16, obtener datos de 500 API o aplicar hash a una imagen de disco chocan con el mismo muro: hacer las cosas de una en una es lento. La concurrencia ayuda, pero solo si eliges la herramienta correcta para el tipo de trabajo.",
+    "py-testing-packaging": "Una herramienta de la que dependen otros necesita pruebas que demuestren que funciona, una forma limpia de instalarla y dependencias en las que puedas confiar. Los ataques a la cadena de suministro contra PyPI son reales, y las herramientas de seguridad sin probar fallan justo cuando importa."
   }
 };
 
