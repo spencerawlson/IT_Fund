@@ -6,7 +6,6 @@ import ServerRack3D from './ServerRack3D';
 import Motherboard3D from './Motherboard3D';
 import Vpc3D from './Vpc3D';
 import LoadBalancer3D from './LoadBalancer3D';
-import Osi3D from './Osi3D';
 import Router3D from './Router3D';
 import Firewall3D from './Firewall3D';
 import AccessPoint3D from './AccessPoint3D';
@@ -46,7 +45,7 @@ describe('Visual Lab equipment subjects and OSI show their blueprint sheet, not 
     [Cloud3D, '/blueprint-cloud-architecture.jpg'],
     [Firewall3D, '/blueprint-firewall-ngfw.jpg'],
     [Nas3D, '/blueprint-nas-storage.jpg'],
-    [Osi3D, '/blueprint-osi-model.jpg'],
+    // Osi3D is now an interactive layer simulator, not a blueprint sheet.
   ];
 
   it.each(cases)('%o renders its sheet with a full-size link and no ModelViewer', (Component, sheet) => {

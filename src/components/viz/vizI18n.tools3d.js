@@ -541,5 +541,26 @@ export default {
   "⚠ UNHEALTHY": {
     "fr": "⚠ EN MAUVAISE SANTÉ",
     "es": "⚠ NO SALUDABLE"
-  }
+  },
+  "OSI model": { fr: "Modèle OSI", es: "Modelo OSI" },
+  "Traffic direction": { fr: "Sens du trafic", es: "Dirección del tráfico" },
+  "Incoming frame": { fr: "Trame entrante", es: "Trama entrante" },
+  "Valid frame": { fr: "Trame valide", es: "Trama válida" },
+  "Damaged frame": { fr: "Trame endommagée", es: "Trama dañada" },
+  "Frame dropped at Layer 2. The IP layer never receives it.": { fr: "Trame rejetée à la couche 2. La couche IP ne la reçoit jamais.", es: "Trama descartada en la capa 2. La capa IP nunca la recibe." },
+  "Protocol data unit": { fr: "Unité de données de protocole", es: "Unidad de datos de protocolo" },
+  "Next layer": { fr: "Couche suivante", es: "Capa siguiente" },
+  "Internet endpoint": { fr: "Point de terminaison Internet", es: "Extremo de Internet" },
+  "The update server used for the outbound connection test.": { fr: "Le serveur de mise à jour utilisé pour le test de connexion sortante.", es: "El servidor de actualización usado para la prueba de conexión saliente." },
+  "Virtual network workbench": { fr: "Atelier réseau virtuel", es: "Banco de trabajo de red virtual" },
+  "Virtual network": { fr: "Réseau virtuel", es: "Red virtual" },
+  "Restore outbound access": { fr: "Rétablir l'accès sortant", es: "Restablecer el acceso saliente" },
+  "The private app server cannot reach its update service. Inspect the subnet route and test a repair.": { fr: "Le serveur d'application privé ne peut pas joindre son service de mise à jour. Inspectez la route du sous-réseau et testez une réparation.", es: "El servidor de aplicación privado no puede llegar a su servicio de actualización. Inspecciona la ruta de la subred y prueba una reparación." },
+  "Inspect a component": { fr: "Inspecter un composant", es: "Inspeccionar un componente" },
+  "Private route table": { fr: "Table de routage privée", es: "Tabla de rutas privada" },
+  "Local": { fr: "Local", es: "Local" },
+  "Matched 0.0.0.0/0. NAT translates the source for the outbound connection.": { fr: "Correspondance avec 0.0.0.0/0. Le NAT traduit la source pour la connexion sortante.", es: "Coincidió con 0.0.0.0/0. NAT traduce el origen para la conexión saliente." },
+  "The reply returns through NAT to the private app server.": { fr: "La réponse revient par le NAT jusqu'au serveur d'application privé.", es: "La respuesta vuelve por NAT al servidor de aplicación privado." },
+  "Default route next hop": { fr: "Prochain saut de la route par défaut", es: "Siguiente salto de la ruta predeterminada" },
+  "Test outbound connection": { fr: "Tester la connexion sortante", es: "Probar la conexión saliente" },
 };

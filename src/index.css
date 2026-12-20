@@ -651,6 +651,7 @@ html[data-theme="dark"] .text-orange-600 { color: #FB923C; }
 html[data-theme="dark"] .text-green-600 { color: #4ADE80; }
 html[data-theme="dark"] .text-green-800 { color: #86EFAC; }
 html[data-theme="dark"] .text-red-800 { color: #FCA5A5; }
+html[data-theme="dark"] .text-red-900 { color: #FCA5A5; }
 html[data-theme="dark"] .text-emerald-800 { color: #6EE7B7; }
 html[data-theme="dark"] .text-amber-800 { color: #FCD34D; }
 html[data-theme="dark"] .text-violet-900 { color: #DDD6FE; }
