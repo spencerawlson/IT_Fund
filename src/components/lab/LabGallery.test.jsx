@@ -2,25 +2,22 @@ import React from 'react';
 import { describe, it, expect } from 'vitest';
 import TestRenderer, { act } from 'react-test-renderer';
 import LabGallery from './LabGallery';
-import { SIMULATOR_IDS, displayLabel } from '../../pages/Lab';
+import { SUBJECTS as LAB_SUBJECTS, SIMULATOR_IDS, displayLabel, isSimulator } from '../../pages/Lab';
 
 // react-test-renderer needs the act environment flag in a DOM-less run.
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 const CATEGORIES = ['Hardware', 'Networking', 'Data & Systems'];
 
-// Small fixture: three merged simulators, one plain blueprint, one
-// animation, one tool.
+// Small fixture with equipment, a simulator, a blueprint, an animation and a tool.
 const SUBJECTS = [
-  { id: 'switch', category: 'Hardware', kind: 'blueprint', label: 'Network Switch Blueprint', blurb: 'Switch.' },
-  { id: 'rack-server', category: 'Hardware', kind: 'blueprint', label: 'Rack Server Blueprint', blurb: 'Rack server.' },
+  { id: 'switch', category: 'Hardware', kind: '3d', label: 'Network Switch', blurb: 'Switch.' },
+  { id: 'rack-server', category: 'Hardware', kind: '3d', label: 'Rack Server', blurb: 'Rack server.' },
   { id: 'osi', category: 'Networking', kind: 'blueprint', label: 'OSI Model Blueprint', blurb: 'OSI.' },
   { id: 'tcp', category: 'Networking', kind: 'anim', label: 'TCP Handshake', blurb: 'TCP.' },
-  { id: 'nas', category: 'Data & Systems', kind: 'blueprint', label: 'NAS Storage Blueprint', blurb: 'NAS.' },
+  { id: 'cloud', category: 'Data & Systems', kind: 'blueprint', label: 'Cloud Architecture Blueprint', blurb: 'Cloud.' },
   { id: 'subnet', category: 'Networking', kind: 'tool', label: 'Subnet Calculator', blurb: 'Subnet.' },
 ];
-
-const isSimulator = (id) => ['switch', 'rack-server', 'nas'].includes(id);
 
 function textOf(node) {
   const children = node.props?.children;
@@ -61,11 +58,11 @@ describe('LabGallery simulator tags + Interactive filter', () => {
   it('tags simulator cards Simulator and leaves the other kinds alone', () => {
     const root = renderGallery();
     expect(cardLabels(root)).toEqual([
-      'Network Switch Simulator', 'Rack Server Simulator',
+      'Network Switch', 'Rack Server',
       'OSI Model Blueprint', 'TCP Handshake', 'Subnet Calculator',
-      'NAS Storage Simulator',
+      'Cloud Architecture Simulator',
     ]);
-    expect(tagCount(root, 'Simulator')).toBe(3);
+    expect(tagCount(root, 'Simulator')).toBe(1);
     expect(tagCount(root, 'Blueprint')).toBe(1);
     expect(tagCount(root, 'Animated')).toBe(1);
     expect(tagCount(root, 'Interactive')).toBe(1);
@@ -76,8 +73,7 @@ describe('LabGallery simulator tags + Interactive filter', () => {
     const root = renderGallery();
     clickFilter(root, 'Interactive');
     expect(cardLabels(root)).toEqual([
-      'Network Switch Simulator', 'Rack Server Simulator',
-      'Subnet Calculator', 'NAS Storage Simulator',
+      'Subnet Calculator', 'Cloud Architecture Simulator',
     ]);
     act(() => root.unmount());
   });
@@ -86,8 +82,7 @@ describe('LabGallery simulator tags + Interactive filter', () => {
     const root = renderGallery();
     clickFilter(root, 'Blueprints');
     expect(cardLabels(root)).toEqual([
-      'Network Switch Simulator', 'Rack Server Simulator',
-      'OSI Model Blueprint', 'NAS Storage Simulator',
+      'OSI Model Blueprint', 'Cloud Architecture Simulator',
     ]);
     act(() => root.unmount());
   });
@@ -100,12 +95,12 @@ describe('LabGallery simulator tags + Interactive filter', () => {
       );
     });
     expect(tagCount(root, 'Simulator')).toBe(0);
-    expect(tagCount(root, 'Blueprint')).toBe(4);
+    expect(tagCount(root, 'Blueprint')).toBe(2);
     // The display-label default is the stored label, so titles stay put too.
     expect(cardLabels(root)).toEqual([
-      'Network Switch Blueprint', 'Rack Server Blueprint',
+      'Network Switch', 'Rack Server',
       'OSI Model Blueprint', 'TCP Handshake', 'Subnet Calculator',
-      'NAS Storage Blueprint',
+      'Cloud Architecture Blueprint',
     ]);
     act(() => root.unmount());
   });
@@ -113,13 +108,7 @@ describe('LabGallery simulator tags + Interactive filter', () => {
 
 describe('displayLabel (src/pages/Lab.jsx)', () => {
   it('rewrites a simulator title from Blueprint to Simulator', () => {
-    expect(displayLabel({ id: 'switch', label: 'Network Switch Blueprint' })).toBe('Network Switch Simulator');
-    expect(displayLabel({ id: 'nas', label: 'NAS Storage Blueprint' })).toBe('NAS Storage Simulator');
-    expect(displayLabel({ id: 'rack-server', label: 'Rack Server Blueprint' })).toBe('Rack Server Simulator');
-    // A pending simulator flips the same way: it already carries the
-    // Simulator tag, and its simulator arrives with its PR.
-    expect(displayLabel({ id: 'server-rack', label: 'Server Rack Blueprint' })).toBe('Server Rack Simulator');
-    expect(displayLabel({ id: 'ups', label: 'UPS Blueprint' })).toBe('UPS Simulator');
+    expect(displayLabel({ id: 'cloud', label: 'Cloud Architecture Blueprint' })).toBe('Cloud Architecture Simulator');
   });
 
   it('leaves non-simulators and titles without a Blueprint suffix alone', () => {
@@ -130,13 +119,10 @@ describe('displayLabel (src/pages/Lab.jsx)', () => {
 });
 
 describe('SIMULATOR_IDS (src/pages/Lab.jsx)', () => {
-  it('covers the load balancer, all ten equipment subjects, and the Git Workflow simulator', () => {
-    const expected = [
-      'load-balancer', 'switch', 'nas', 'rack-server', 'server-rack', 'ups',
-      'patch-panel', 'router', 'access-point', 'cloud', 'firewall-3d', 'git-workflow',
-    ];
-    for (const id of expected) expect(SIMULATOR_IDS.has(id), `SIMULATOR_IDS has ${id}`).toBe(true);
-    expect(SIMULATOR_IDS.size).toBe(expected.length);
+  it('lists equipment under 3D and leaves cloud and Git under simulators', () => {
+    expect(LAB_SUBJECTS.find(subject => subject.id === 'server-rack')).toMatchObject({ kind: '3d', label: 'Server Rack' });
+    expect(LAB_SUBJECTS.find(subject => subject.id === 'patch-panel')).toMatchObject({ kind: '3d', label: 'Patch Panel' });
+    expect(SIMULATOR_IDS).toEqual(new Set(['cloud', 'git-workflow']));
   });
 });
 

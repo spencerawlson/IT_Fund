@@ -2,6 +2,17 @@
 // Keys are the exact English strings passed to tr(); {name} placeholders
 // are substituted after translation. Commands/code stay English.
 export default {
+  "Ethernet cable": { fr: "Câble Ethernet", es: "Cable Ethernet" },
+  "Interactive Labs": { fr: "Labos interactifs", es: "Laboratorios interactivos" },
+  "Watch rack power": { fr: "Voir l’alimentation de la baie", es: "Ver la alimentación del rack" },
+  "Feed A powers PDU A.": { fr: "La source A alimente la PDU A.", es: "La fuente A alimenta la PDU A." },
+  "Feed B powers PDU B.": { fr: "La source B alimente la PDU B.", es: "La fuente B alimenta la PDU B." },
+  "Feed A trips. Feed B stays on.": { fr: "Le disjoncteur A se déclenche. La source B reste active.", es: "El interruptor A se dispara. La fuente B sigue activa." },
+  "Feed A is restored. Both PDUs are on.": { fr: "La source A est rétablie. Les deux PDU sont alimentées.", es: "Se restablece la fuente A. Ambas PDU están activas." },
+  "Watch battery backup": { fr: "Voir le secours sur batterie", es: "Ver el respaldo por batería" },
+  "Utility power is available.": { fr: "Le réseau électrique est disponible.", es: "La red eléctrica está disponible." },
+  "Utility power fails. The battery keeps the UPS output on.": { fr: "Le réseau électrique est coupé. La batterie maintient la sortie de l’onduleur.", es: "Falla la red eléctrica. La batería mantiene activa la salida del SAI." },
+  "Utility power returns.": { fr: "Le réseau électrique est rétabli.", es: "Se restablece la red eléctrica." },
   "UPS": {
     "fr": "Onduleur",
     "es": "SAI"
