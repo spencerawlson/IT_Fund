@@ -601,4 +601,13 @@ export default {
   "— link up, forwarding.": { fr: "— liaison active, acheminement.", es: "— enlace activo, reenviando." },
   "— lowest priority wins, then lowest MAC.": { fr: "— la priorité la plus basse gagne, puis la MAC la plus basse.", es: "— gana la prioridad más baja, luego la MAC más baja." },
   "— STP is holding the port blocked.": { fr: "— STP maintient le port bloqué.", es: "— STP mantiene el puerto bloqueado." },
+  "Switch mission": { fr: "Mission commutateur", es: "Misión del switch" },
+  "Learn the CAM table, elect the root, survive the storm": { fr: "Apprenez la table CAM, élisez la racine, survivez à la tempête", es: "Aprende la tabla CAM, elige la raíz, sobrevive a la tormenta" },
+  "Send frames between the four hosts and watch both switches learn where every MAC lives — then turn STP off, create the loop, and break it.": { fr: "Envoyez des trames entre les quatre hôtes et regardez les deux commutateurs apprendre où vit chaque adresse MAC — puis désactivez STP, créez la boucle et rompez-la.", es: "Envía tramas entre los cuatro hosts y observa cómo ambos switches aprenden dónde vive cada MAC; luego desactiva STP, crea el bucle y rómpelo." },
+  "Storm running at {n} frames/s — re-enable STP or drop the redundant link.": { fr: "Tempête en cours à {n} trames/s — réactivez STP ou coupez la liaison redondante.", es: "Tormenta en curso a {n} tramas/s: reactiva STP o corta el enlace redundante." },
+  "Nothing learned yet — send the first frame and watch it flood.": { fr: "Rien d'appris pour l'instant — envoyez la première trame et regardez-la inonder le VLAN.", es: "Nada aprendido todavía: envía la primera trama y observa cómo inunda la VLAN." },
+  "Root bridge {root} · {n} CAM entries · {blocked} port(s) blocked by STP.": { fr: "Pont racine {root} · {n} entrées CAM · {blocked} port(s) bloqué(s) par STP.", es: "Puente raíz {root} · {n} entradas CAM · {blocked} puerto(s) bloqueado(s) por STP." },
+  "Re-enable STP": { fr: "Réactiver STP", es: "Reactivar STP" },
+  "Send the first frame": { fr: "Envoyer la première trame", es: "Enviar la primera trama" },
+  "Turn STP off — start the storm": { fr: "Désactiver STP — lancer la tempête", es: "Desactivar STP: iniciar la tormenta" },
 };
