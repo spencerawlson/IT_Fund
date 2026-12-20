@@ -18,7 +18,7 @@ import SwitchWorkbench from '@/components/viz/SwitchWorkbench';
 import UdpAnimation from '@/components/viz/UdpAnimation';
 import LoadBalancerAnimation from '@/components/viz/LoadBalancerAnimation';
 import NasSimulator from '@/components/viz/NasSimulator';
-import RackServerWorkbench from '@/components/viz/RackServerWorkbench';
+import RackServerSimulator from '@/components/viz/RackServerSimulator';
 import ServerRackSimulator from '@/components/viz/ServerRackSimulator';
 import UpsSimulator from '@/components/viz/UpsSimulator';
 import CloudSimulator from '@/components/viz/CloudSimulator';
@@ -55,7 +55,6 @@ import { getProtocolJourney } from '@/data/protocolJourneys';
 import RoutingScenario from '@/components/viz/RoutingScenario';
 import LabGallery, { KINDS } from '@/components/lab/LabGallery';
 import LabGuide from '@/components/lab/LabGuide';
-import { EQUIPMENT_FACES } from '@/components/lab/EquipmentFace';
 import VisualExercise from '@/components/lab/VisualExercise';
 import { VISUAL_EXERCISES } from '@/components/lab/visualExercises';
 import { LAB_FLOWS } from '@/data/labFlows';
@@ -137,7 +136,7 @@ const ALIASES = {
 // curation. Flow subjects are data-driven via FlowDiagram.
 export const RENDERERS = {
   motherboard: Motherboard3D, switch: () => <SwitchWorkbench />, 'server-rack': () => <ServerRackSimulator />,
-  'rack-server': () => <RackServerWorkbench />, ups: () => <UpsSimulator />,
+  'rack-server': () => <RackServerSimulator />, ups: () => <UpsSimulator />,
   router: () => <RouterSimulator />, 'access-point': () => <AccessPointSimulator />,
   cloud: () => <CloudSimulator />, 'firewall-3d': () => <NgfwSimulator />, nas: () => <NasSimulator />, 'patch-panel': () => <PatchPanelSimulator />,
   'git-workflow': () => <GitWorkflowSimulator />,
@@ -211,6 +210,27 @@ const BUILD_IN_LAB = {
 const isWorkbench = (id) => id === 'motherboard' || id === 'server-rack' || id === 'switch' || id === 'rack-server';
 const is3D = (id) => (SUBJECT_BY_ID[id]?.kind || '') === '3d';
 
+// Stage shell visibility (Visual Labs redesign slice 1, P0): the
+// visualization is the default view for EVERY subject and the companion
+// practice exercise is the secondary tab. Before this, the stage defaulted
+// to Practice, and subjects with an equipment-face exercise (ups,
+// patch-panel, router, access-point, firewall-3d, nas) plus osi got no
+// view tabs at all — their simulators were unreachable from the shell.
+// Subjects without a companion exercise (motherboard, server-rack, switch,
+// rack-server — their drills live inside the visualization) always show
+// the visualization and get no tabs.
+export function stageVisibility(id, view = 'inspect') {
+  const hasExercise = Boolean(VISUAL_EXERCISES[id]);
+  const activeView = hasExercise && view === 'practice' ? 'practice' : 'inspect';
+  return {
+    hasExercise,
+    showViewTabs: hasExercise,
+    view: activeView,
+    showVisualization: activeView === 'inspect',
+    showExercise: hasExercise && activeView === 'practice',
+  };
+}
+
 // Metadata for the stage header for any id, including non-featured deep-links.
 function metaFor(id) {
   if (SUBJECT_BY_ID[id]) return SUBJECT_BY_ID[id];
@@ -219,7 +239,8 @@ function metaFor(id) {
 
 // The way back to the subject list is the "← Visual Lab" link at the top of
 // the page (and the browser Back button); the stage has no back button of its own.
-function Stage({ id }) {
+// Exported for the shell reachability test (LabStage.test.jsx).
+export function Stage({ id }) {
   const { t, tOr, lang } = useLanguage();
   const tr = useVizT();
   const meta = metaFor(id);
@@ -228,43 +249,42 @@ function Stage({ id }) {
   const refs = getModulesForLab(id);
   const Renderer = RENDERERS[id];
   const exercise = VISUAL_EXERCISES[id];
-  const [view, setView] = useState('practice');
-  const showViews = Boolean(exercise) && !EQUIPMENT_FACES[id] && id !== 'osi';
-  const inspect = showViews && view === 'inspect';
+  // Visualization first: Inspect is the default, Practice is secondary.
+  const [view, setView] = useState('inspect');
+  const shell = stageVisibility(id, view);
 
   return (
     <div>
-      <div className="mb-5 flex items-start gap-4">
-        <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-gradient-to-br ${k.grad}`}>
-          {Icon ? <Icon size={22} className={k.icon} aria-hidden="true" /> : null}
+      {/* Compact stage header: one title row (the page-level Visual Lab
+          header only renders on the gallery, never above a subject), and
+          the blurb is desktop-only so the object itself is first on a
+          phone instead of below a paragraph. */}
+      <div className="mb-3 flex items-center gap-3">
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-gradient-to-br ${k.grad}`}>
+          {Icon ? <Icon size={20} className={k.icon} aria-hidden="true" /> : null}
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-xl font-bold text-ink-1">{tr(displayLabel(meta, lang === 'en' ? undefined : tOr))}</h2>
+            <h2 className="text-lg font-bold leading-tight text-ink-1 sm:text-xl">{tr(displayLabel(meta, lang === 'en' ? undefined : tOr))}</h2>
             <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${k.pill}`}>
               <span className={`h-1.5 w-1.5 rounded-full ${k.dot}`} /> {t(k.label)}
             </span>
           </div>
-          {meta.blurb && <p className="mt-1 text-small text-ink-2">{lang === 'en' ? meta.blurb : tOr(`visual.subject.${meta.id}.blurb`, meta.blurb)}</p>}
+          {meta.blurb && <p className="mt-0.5 hidden text-small text-ink-2 sm:block">{lang === 'en' ? meta.blurb : tOr(`visual.subject.${meta.id}.blurb`, meta.blurb)}</p>}
         </div>
       </div>
 
-      {showViews && <div className="mb-4 flex gap-2" role="group" aria-label={tr('Lab view')}>
-        <button type="button" className="glass-btn rounded-control px-4 py-2 text-sm aria-pressed:ring-2" aria-pressed={inspect} onClick={() => setView('inspect')}>{tr('Explore')}</button>
-        <button type="button" className="glass-btn rounded-control px-4 py-2 text-sm aria-pressed:ring-2" aria-pressed={!inspect} onClick={() => setView('practice')}>{tr('Practice')}</button>
+      {shell.showViewTabs && <div className="mb-3 flex gap-2" role="group" aria-label={tr('Lab view')}>
+        <button type="button" className="glass-btn min-h-[44px] flex-1 rounded-control px-4 py-2 text-sm aria-pressed:ring-2 sm:flex-none" aria-pressed={shell.view === 'inspect'} onClick={() => setView('inspect')}>{tr('Inspect')}</button>
+        <button type="button" className="glass-btn min-h-[44px] flex-1 rounded-control px-4 py-2 text-sm aria-pressed:ring-2 sm:flex-none" aria-pressed={shell.view === 'practice'} onClick={() => setView('practice')}>{tr('Practice')}</button>
       </div>}
-      {exercise && <div hidden={inspect}><VisualExercise key={id} id={id} exercise={exercise} /></div>}
-      {!isWorkbench(id) && !exercise && <LabGuide meta={meta} />}
-
-      {NOTES[id] && (
-        <div className="mb-4 rounded-xl border border-black/10 bg-black/[0.06] px-4 py-2.5 text-caption text-ink-2">
-          {tr(NOTES[id])}
-        </div>
-      )}
+      {/* The exercise stays mounted (hidden in Inspect) so an in-progress
+          attempt survives a trip to the visualization and back. */}
+      {exercise && <div hidden={!shell.showExercise}><VisualExercise key={id} id={id} exercise={exercise} /></div>}
 
       {/* The visualization renders on a white stage that matches the page. Only the
           terminals keep their Solarized dark surface; everything else is light. */}
-      {(inspect || !exercise) && <div className="rounded-2xl border border-black/10 bg-white p-4 text-ink-1 shadow-[0_18px_50px_-18px_rgba(76,29,149,0.35)] sm:p-6">
+      {shell.showVisualization && <div className="rounded-2xl border border-black/10 bg-white p-3 text-ink-1 shadow-[0_18px_50px_-18px_rgba(76,29,149,0.35)] sm:p-6">
         <ErrorBoundary key={id} label={t('visual.vizLabel')}>
           {is3D(id) ? (
             <div className={id === 'motherboard' ? 'w-full' : 'h-[440px] w-full sm:h-[560px]'}>
@@ -289,6 +309,14 @@ function Stage({ id }) {
         </ErrorBoundary>
       </div>}
 
+      {/* Depth below the object, never above it. */}
+      {!isWorkbench(id) && !exercise && <div className="mt-4"><LabGuide meta={meta} /></div>}
+      {NOTES[id] && (
+        <div className="mt-4 rounded-xl border border-black/10 bg-black/[0.06] px-4 py-2.5 text-caption text-ink-2">
+          {tr(NOTES[id])}
+        </div>
+      )}
+
       {BUILD_IN_LAB[id]?.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl glass-1 p-4">
           <p className="text-small text-ink-2">{t('visual.buildText')}</p>
@@ -296,7 +324,7 @@ function Stage({ id }) {
             {BUILD_IN_LAB[id].map((labId) => (
               // Terminal-first: hand the lab context to the launcher (?start=) which shows
               // "To begin, type: lab start <name>". The learner types it — we never auto-launch.
-              <Link key={labId} to={`/labs?start=${labId}`} className="inline-flex flex-wrap items-center gap-2 glass-btn rounded-control px-4 py-2 text-small font-semibold">
+              <Link key={labId} to={`/labs?start=${labId}`} className="inline-flex min-h-[44px] flex-wrap items-center gap-2 glass-btn rounded-control px-4 py-2 text-small font-semibold">
                 {t('visual.build')} <ArrowRight size={16} aria-hidden="true" />
                 {isLabFree(labId) && <FreeLabBadge />}
               </Link>
@@ -310,7 +338,7 @@ function Stage({ id }) {
           <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{t('visual.related')}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {refs.map((r) => (
-              <Link key={r.moduleId + r.concept} to={`/module/${r.moduleId}`} className="flex items-center gap-2 rounded-lg border border-black/10 bg-black/[0.06] px-3 py-1.5 text-caption transition hover:border-black/25 hover:bg-black/[0.12]">
+              <Link key={r.moduleId + r.concept} to={`/module/${r.moduleId}`} className="flex min-h-[44px] items-center gap-2 rounded-lg border border-black/10 bg-black/[0.06] px-3 py-1.5 text-caption transition hover:border-black/25 hover:bg-black/[0.12]">
                 <span className="font-semibold text-ink-1">{tr(r.moduleTitle)}</span>
                 <span className="text-ink-2">· {tr(r.concept)}</span>
                 <span className="text-blue-400">→</span>
@@ -378,18 +406,21 @@ export default function Lab() {
           scroll margin it lands under the sticky mobile header (68px) and
           hides the "← Visual Lab" back link until the learner scrolls
           (seen live 2026-11-19). scroll-mt-28 matches LessonView's sections. */}
-      <div ref={topRef} className="relative mx-auto max-w-6xl scroll-mt-28 px-5 py-8 sm:px-8 sm:py-10">
+      <div ref={topRef} className={`relative mx-auto max-w-6xl scroll-mt-28 ${active ? 'px-4 py-4 sm:px-8 sm:py-6' : 'px-5 py-8 sm:px-8 sm:py-10'}`}>
         {active ? (
-          <button type="button" onClick={back} className="mb-6 inline-flex items-center gap-1.5 text-sm text-ink-2 transition hover:text-ink-1">
+          <button type="button" onClick={back} className="-ml-1 mb-1 inline-flex min-h-[44px] items-center gap-1.5 px-1 text-sm text-ink-2 transition hover:text-ink-1">
             <ArrowLeft size={15} /> {t('visual.title')}
           </button>
         ) : (
-          <Link to="/practice" className="mb-6 inline-flex items-center gap-1.5 text-sm text-ink-2 transition hover:text-ink-1">
+          <Link to="/practice" className="-ml-1 mb-4 inline-flex min-h-[44px] items-center gap-1.5 px-1 text-sm text-ink-2 transition hover:text-ink-1">
             <ArrowLeft size={15} /> {t('visual.practice')}
           </Link>
         )}
 
-        {!isWorkbench(active) && <header className="mb-8">
+        {/* Compact header: the Visual Lab title/intro belongs to the
+            gallery only — a subject stage carries its own single title
+            row, never a double header above the object. */}
+        {!active && <header className="mb-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t('visual.title')}</h1>
@@ -397,7 +428,7 @@ export default function Lab() {
                 {t('visual.intro')}
               </p>
             </div>
-            <Link to="/challenge" className="inline-flex items-center gap-2 glass-btn rounded-control px-4 py-2 text-small font-semibold">
+            <Link to="/challenge" className="inline-flex min-h-[44px] items-center gap-2 glass-btn rounded-control px-4 py-2 text-small font-semibold">
               <Zap size={16} /> {t('visual.challenge')}
             </Link>
           </div>

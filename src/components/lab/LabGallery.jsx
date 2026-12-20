@@ -81,7 +81,8 @@ export default function LabGallery({ subjects, categories, onSelect, isSimulator
             key={id}
             type="button"
             onClick={() => setFilter(id)}
-            className={`rounded-full border px-3.5 py-1.5 text-small font-semibold transition ${
+            aria-pressed={filter === id}
+            className={`min-h-[44px] rounded-full border px-4 py-1.5 text-small font-semibold transition ${
               filter === id ? 'border-black/25 bg-black/[0.04] text-ink-1' : 'border-black/10 text-ink-2 hover:border-black/20 hover:text-ink-1'
             }`}
           >
