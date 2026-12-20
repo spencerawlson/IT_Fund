@@ -1,9 +1,10 @@
-import React, { useRef, useState } from 'react';
-import ModelViewer from './ModelViewer';
+import React, { useState } from 'react';
+import * as THREE from 'three';
+import EquipmentModel from './EquipmentModel';
 import { useVizT } from '../viz/vizI18n';
 import '../lab/hardwareWorkbench.css';
 
-export default function MotherboardWorkbench({ build, slots }) {
+export default function MotherboardWorkbench({ slots }) {
   const tr = useVizT();
   const [slot, setSlot] = useState('A2');
   const [installed, setInstalled] = useState(null);
@@ -11,8 +12,6 @@ export default function MotherboardWorkbench({ build, slots }) {
   const [exploded, setExploded] = useState(false);
   // Message stored as [English key, vars] so it follows the UI language.
   const [message, setMessage] = useState(['No memory detected. Check the DIMM sockets.']);
-  const state = useRef({});
-  state.current = { slot, installed, powered, exploded };
   const passed = powered && installed === 'A2';
   function runPost() {
     setPowered(true);
@@ -21,10 +20,25 @@ export default function MotherboardWorkbench({ build, slots }) {
   }
   return <section className="hw-workbench" data-preview="motherboard" aria-label={tr('Motherboard workbench')}>
     <div className="hw-visual">
-      <div className="hw-toolbar"><strong>{tr('Board inspection')}</strong><button type="button" aria-pressed={exploded} onClick={() => setExploded(!exploded)}>{exploded ? tr('Lower cooler') : tr('Lift cooler')}</button></div>
-      <div className="hw-board-canvas"><ModelViewer buildScene={scene => build(scene, state)}
-        cameraPos={[1, 21, 10]} target={[0,.4,0]} reducedMotion tickUnderReducedMotion background="#e6e9e8"
-        onInspect={id => { if (id?.startsWith('DIMM ')) setSlot(id.slice(5)); }} /></div>
+      <div className="hw-toolbar"><strong>{tr('Board inspection')}</strong><button type="button" aria-pressed={exploded} onClick={() => setExploded(!exploded)}>{exploded ? tr('Assemble board') : tr('Explode board')}</button></div>
+      <EquipmentModel device="motherboard" selectedId={'dimm-' + slot} exploded={exploded}
+        lamps={{'dram-diagnostic': powered && !passed ? 'fault' : 'off'}}
+        onSelect={id => { if (id.startsWith('dimm-')) setSlot(id.slice(5)); }}
+        extra={(group, model, nodes) => {
+          let module = group.children[0];
+          if (!module) {
+            module = new THREE.Mesh(new THREE.BoxGeometry(.09,.6,1),
+              new THREE.MeshStandardMaterial({ color:0x245f48, roughness:.6 }));
+            group.add(module);
+          }
+          module.visible = Boolean(installed);
+          if (installed) {
+            const bounds = new THREE.Box3().setFromObject(nodes.get('dimm-' + installed));
+            bounds.getCenter(module.position);
+            module.position.y = bounds.max.y + .25;
+            module.scale.z = bounds.max.z - bounds.min.z - .12;
+          }
+        }} />
     </div>
     <aside className="hw-inspector">
       <small>{tr('MEMORY DIAGNOSTICS')}</small><h3>{tr('PC won’t boot')}</h3>

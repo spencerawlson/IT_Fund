@@ -2,21 +2,10 @@ import React, { useState } from 'react';
 import { createRoutingTable, matchesPrefix, selectRoute } from '@/lib/networkRouter';
 import { channelsOverlap } from '@/lib/accessPoint';
 import { createFirewall, evaluatePacket } from '@/lib/ngfw';
-import { AccessPointFace, NetworkDeviceFace } from './NetworkDeviceFace';
+const EquipmentModel = React.lazy(() => import('../three/EquipmentModel'));
 import { useVizT } from './vizI18n';
 
 const branchIp = '172.16.1.10';
-const routerPorts = [
-  { id: 'Gi0/0', label: 'LAN' },
-  { id: 'Gi0/1', label: 'WAN' },
-  { id: 'Gi0/3', label: 'Branch' },
-];
-const firewallPorts = [
-  { id: 'WAN', label: 'Outside' },
-  { id: 'DMZ', label: 'Web server' },
-  { id: 'MGMT', label: 'Management' },
-];
-
 function Task({ title, prompt, children }) {
   const tr = useVizT();
   return <section className="mb-4 space-y-3 rounded-xl border border-[#c0cec9] bg-[#f3f6f4] p-4 text-[#20322e]" aria-label={tr(title)}>
@@ -36,8 +25,9 @@ export function RouterFoundations() {
   const routes = createRoutingTable().filter(route => !route.floating && matchesPrefix(branchIp, route.destination));
   const winner = selectRoute(routes, branchIp);
   return <Task title="Route a packet to the branch" prompt="Both prefixes match the destination. Predict which one the router uses, then send the packet.">
-    <NetworkDeviceFace kind="Enterprise router" ports={routerPorts}
-      indicators={checked && winner ? {[winner.interface]:"Forwarding"} : {}} />
+    <React.Suspense fallback={<p>{tr('Loading equipment model')}</p>}>
+      <EquipmentModel device="router" selectedId={checked ? 'lan' : ''} lamps={{'lan-link': checked ? undefined : 'off'}} />
+    </React.Suspense>
     <p className="font-mono text-sm">{tr('Destination')} {branchIp}</p>
     <ul className="grid gap-2 sm:grid-cols-2">
       {routes.map(route => <li key={route.destination} className={'rounded-md border p-2 font-mono text-sm ' +
@@ -66,7 +56,9 @@ export function AccessPointFoundations() {
   const [channel, setChannel] = useState(2);
   const overlap = channelsOverlap(1, channel, '2.4 GHz');
   return <Task title="Give the two access points room" prompt="The neighboring access point stays on channel 1. Change the local channel to remove overlap in this simplified 2.4 GHz model.">
-    <AccessPointFace channel={channel} overlap={overlap} />
+    <React.Suspense fallback={<p>{tr('Loading equipment model')}</p>}>
+      <EquipmentModel device="access-point" lamps={{'ap-status': overlap ? 'fault' : undefined}} />
+    </React.Suspense>
     <div className="relative h-24 rounded-lg border border-slate-300 bg-white" aria-hidden="true">
       <span className="absolute left-[5%] top-2 h-7 w-[30%] rounded-full bg-sky-200 px-3 text-sm font-semibold">AP 1</span>
       <span className={'absolute top-7 h-7 w-[30%] rounded-full px-3 text-sm font-semibold ' + (overlap ? 'bg-amber-300/80' : 'bg-emerald-200')}
@@ -103,9 +95,10 @@ export function FirewallFoundations() {
   const [enabled, setEnabled] = useState(false);
   const [results, setResults] = useState(null);
   return <Task title="Publish the website and keep administration private" prompt="Test ordinary HTTPS and administration traffic from outside. Enable only the website rule, then compare both results and the HTTPS reply.">
-    <NetworkDeviceFace kind="Firewall appliance" ports={firewallPorts}
-      indicators={results?.web.verdict === 'allow' ? {DMZ:'Allowed'} : {}}
-      display={results ? tr(results.web.verdict === 'allow' ? 'HTTPS allowed · SSH blocked' : 'HTTPS and SSH blocked') : null} />
+    <React.Suspense fallback={<p>{tr('Loading equipment model')}</p>}>
+      <EquipmentModel device="firewall" selectedId={results?.web.verdict === 'allow' ? 'DMZ' : ''}
+        lamps={{'DMZ-link': results?.web.verdict === 'allow' ? undefined : 'off'}} />
+    </React.Suspense>
     <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
       <input type="checkbox" checked={enabled} onChange={e=>{ setEnabled(e.target.checked); setResults(null); }} />
       {tr('Allow inbound HTTPS to the web server (TCP 443)')}

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+const EquipmentModel = React.lazy(() => import('../three/EquipmentModel'));
 import { Activity, AlertTriangle, BatteryCharging, CheckCircle2, PlugZap } from 'lucide-react';
 import { useVizT } from './vizI18n';
 import {
@@ -282,6 +283,9 @@ export default function UpsSimulator() {
             </div>
 
             <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
+              <React.Suspense fallback={<p>{tr('Loading equipment model')}</p>}>
+                <EquipmentModel device="ups" lamps={{'supply-status': source === 'off' || (source === 'battery' && ups.batteryPct === 0) ? 'off' : source === 'battery' ? 'fault' : undefined}} />
+              </React.Suspense>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr("UPS front panel")}</p>
                 <div className="flex gap-1.5" role="group" aria-label={tr("UPS view")}>

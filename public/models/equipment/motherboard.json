@@ -1,0 +1,56 @@
+{
+  "device": "motherboard",
+  "width_depth_height_mm": [
+    244,
+    305,
+    22
+  ],
+  "components": [
+    "atx-pcb",
+    "cpu-socket",
+    "processor",
+    "dimm-A1",
+    "dimm-A2",
+    "dimm-B1",
+    "dimm-B2",
+    "pcie-slot-1",
+    "pcie-slot-2",
+    "pcie-slot-3",
+    "atx-24-pin",
+    "surface-mounted-components",
+    "sata-1",
+    "sata-2",
+    "sata-3",
+    "sata-4",
+    "m2-slot-1",
+    "m2-slot-2",
+    "rtc-battery"
+  ],
+  "exploded_offsets_m": {
+    "processor": [
+      0.0,
+      0.023,
+      0.0
+    ],
+    "rtc-battery": [
+      0.0,
+      0.012,
+      0.0
+    ]
+  },
+  "indicators": {
+    "dram-diagnostic": {
+      "node": "dram-diagnostic",
+      "normal_material": "Off",
+      "fault_material": "Amber",
+      "fault_base_color_linear": [
+        0.949999988079071,
+        0.20000000298023224,
+        0.019999999552965164,
+        1.0
+      ],
+      "fault_emissive_strength": 1.7999999523162842
+    }
+  },
+  "passive": false
+}

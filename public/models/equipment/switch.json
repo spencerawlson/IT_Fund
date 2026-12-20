@@ -1,0 +1,644 @@
+{
+  "device": "switch",
+  "width_depth_height_mm": [
+    445,
+    288,
+    44
+  ],
+  "components": [
+    "chassis",
+    "mounting-ear-left",
+    "mounting-ear-right",
+    "service-cover",
+    "main-board",
+    "ethernet-01",
+    "ethernet-02",
+    "ethernet-03",
+    "ethernet-04",
+    "ethernet-05",
+    "ethernet-06",
+    "ethernet-07",
+    "ethernet-08",
+    "ethernet-09",
+    "ethernet-10",
+    "ethernet-11",
+    "ethernet-12",
+    "ethernet-13",
+    "ethernet-14",
+    "ethernet-15",
+    "ethernet-16",
+    "ethernet-17",
+    "ethernet-18",
+    "ethernet-19",
+    "ethernet-20",
+    "ethernet-21",
+    "ethernet-22",
+    "ethernet-23",
+    "ethernet-24",
+    "ethernet-25",
+    "ethernet-26",
+    "ethernet-27",
+    "ethernet-28",
+    "ethernet-29",
+    "ethernet-30",
+    "ethernet-31",
+    "ethernet-32",
+    "ethernet-33",
+    "ethernet-34",
+    "ethernet-35",
+    "ethernet-36",
+    "ethernet-37",
+    "ethernet-38",
+    "ethernet-39",
+    "ethernet-40",
+    "ethernet-41",
+    "ethernet-42",
+    "ethernet-43",
+    "ethernet-44",
+    "ethernet-45",
+    "ethernet-46",
+    "ethernet-47",
+    "ethernet-48",
+    "uplink-1",
+    "uplink-2",
+    "uplink-3",
+    "uplink-4",
+    "psu-1",
+    "psu-2"
+  ],
+  "exploded_offsets_m": {
+    "service-cover": [
+      0.0,
+      0.084,
+      0.0
+    ],
+    "main-board": [
+      0.0,
+      0.042,
+      0.0
+    ],
+    "psu-1": [
+      0.0,
+      0.0,
+      -0.11
+    ],
+    "psu-2": [
+      0.0,
+      0.0,
+      -0.11
+    ]
+  },
+  "indicators": {
+    "link-01": {
+      "node": "link-01",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-02": {
+      "node": "link-02",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-03": {
+      "node": "link-03",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-04": {
+      "node": "link-04",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-05": {
+      "node": "link-05",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-06": {
+      "node": "link-06",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-07": {
+      "node": "link-07",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-08": {
+      "node": "link-08",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-09": {
+      "node": "link-09",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-10": {
+      "node": "link-10",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-11": {
+      "node": "link-11",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-12": {
+      "node": "link-12",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-13": {
+      "node": "link-13",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-14": {
+      "node": "link-14",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-15": {
+      "node": "link-15",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-16": {
+      "node": "link-16",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-17": {
+      "node": "link-17",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-18": {
+      "node": "link-18",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-19": {
+      "node": "link-19",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-20": {
+      "node": "link-20",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-21": {
+      "node": "link-21",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-22": {
+      "node": "link-22",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-23": {
+      "node": "link-23",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-24": {
+      "node": "link-24",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-25": {
+      "node": "link-25",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-26": {
+      "node": "link-26",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-27": {
+      "node": "link-27",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-28": {
+      "node": "link-28",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-29": {
+      "node": "link-29",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-30": {
+      "node": "link-30",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-31": {
+      "node": "link-31",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-32": {
+      "node": "link-32",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-33": {
+      "node": "link-33",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-34": {
+      "node": "link-34",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-35": {
+      "node": "link-35",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-36": {
+      "node": "link-36",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-37": {
+      "node": "link-37",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-38": {
+      "node": "link-38",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-39": {
+      "node": "link-39",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-40": {
+      "node": "link-40",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-41": {
+      "node": "link-41",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-42": {
+      "node": "link-42",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-43": {
+      "node": "link-43",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-44": {
+      "node": "link-44",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-45": {
+      "node": "link-45",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-46": {
+      "node": "link-46",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-47": {
+      "node": "link-47",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "link-48": {
+      "node": "link-48",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "psu-1-status": {
+      "node": "psu-1-status",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    },
+    "psu-2-status": {
+      "node": "psu-2-status",
+      "fault_material": "Off",
+      "fault_base_color_linear": [
+        0.02500000037252903,
+        0.03700000047683716,
+        0.03200000151991844,
+        1.0
+      ],
+      "fault_emissive_strength": 0.0
+    }
+  },
+  "passive": false
+}

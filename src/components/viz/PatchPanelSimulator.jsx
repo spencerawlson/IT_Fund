@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { AlertTriangle, CheckCircle2, Unplug, Cable } from 'lucide-react';
+const EquipmentModel = React.lazy(() => import('../three/EquipmentModel'));
 import { useVizT } from './vizI18n';
 import {
-  PORT_COUNT,
   STANDARDS,
   CATEGORIES,
   pinout,
@@ -21,14 +21,6 @@ import {
 } from '@/lib/patchPanel';
 
 const MAX_EVENTS = 8;
-
-const STATUS_STYLE = {
-  pass: 'border-emerald-500/50 bg-emerald-500/10 text-emerald-800',
-  crossover: 'border-red-500/50 bg-red-500/10 text-red-800',
-  'too-long': 'border-red-500/50 bg-red-500/10 text-red-800',
-  unsupported: 'border-red-500/50 bg-red-500/10 text-red-800',
-  unpatched: 'border-amber-500/50 bg-amber-500/10 text-amber-800',
-};
 
 const STATUS_LABEL = {
   pass: 'Link up',
@@ -120,8 +112,7 @@ export default function PatchPanelSimulator() {
   const [houseStandard, setHouseStandard] = useState('T568B');
   const [events, setEvents] = useState([]);
   const [revealed, setRevealed] = useState({});
-  const [view, setView] = useState('front');
-  const [angled, setAngled] = useState(false);
+  const [showCable, setShowCable] = useState(false);
 
   const summary = summarizeRuns(runs);
   const selected = runs.find((r) => r.port === selectedPort) || runs[0];
@@ -224,52 +215,32 @@ export default function PatchPanelSimulator() {
             </div>
 
             <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{view === 'rear' ? tr("Rear — 110 punch-down blocks") : tr("Front — 48 RJ45 ports")}</p>
-                <div className="flex gap-1.5" role="group" aria-label={tr("Patch panel view")}>
-                  {['front', 'rear'].map((v) => (
-                    <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`min-h-11 rounded-lg px-3 py-1.5 text-[13px] font-semibold ${view === v ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}>{tr(v === 'front' ? "Front" : "Rear")}</button>
-                  ))}
-                  <button type="button" aria-pressed={angled} onClick={() => setAngled(!angled)} className={`min-h-11 rounded-lg px-3 py-1.5 text-[13px] font-semibold ${angled ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'}`}>{tr("Angle")}</button>
-                </div>
-              </div>
-              <p className="mb-2 text-[11px] text-ink-3">{tr("Click a patched port to select its run")}</p>
-              <div className="min-h-11 rounded-lg border border-black/40 bg-[linear-gradient(180deg,#596368,#323b40_30%,#333e42_78%,#151a1d)] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition-transform duration-200" style={angled ? { transform: 'perspective(900px) rotateY(-14deg)' } : undefined}>
-              <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-12" role="group" aria-label={tr("Patch panel ports")}>
-                {Array.from({ length: PORT_COUNT }, (_, i) => {
-                  const port = i + 1;
-                  const run = runByPort.get(port);
-                  if (!run) {
-                    return (
-                      <div key={port} className="flex h-11 items-center justify-center rounded border border-white/10 bg-black/30 text-[11px] tabular-nums text-white/40" aria-hidden="true">
-                        {port}
-                      </div>
-                    );
-                  }
-                  const status = linkStatus(run);
-                  return (
-                    <button
-                      key={port}
-                      type="button"
-                      onClick={() => setSelectedPort(port)}
-                      aria-pressed={selectedPort === port}
-                      aria-label={tr('Port {port} — {device} — {status}', { port, device: tr(run.device), status: tr(STATUS_LABEL[status.code]) })}
-                      title={tr('{device} — {message}', { device: tr(run.device), message: translateMessage(tr, status.message) })}
-                      className={`flex h-11 items-center justify-center rounded border text-[12px] font-bold tabular-nums ${STATUS_STYLE[status.code]} ${selectedPort === port ? 'ring-2 ring-sky-400' : ''}`}
-                    >
-                      {port}
-                    </button>
-                  );
+              <p className="mb-2 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Front — 48 RJ45 ports')}</p>
+              <React.Suspense fallback={<p>{tr('Loading equipment model')}</p>}>
+                <EquipmentModel device="patch-panel" selectedId={'port-' + String(selectedPort).padStart(2,'0')}
+                  onSelect={id => {
+                    const match = /^(?:port|termination)-(\d+)$/.exec(id);
+                    if (match && runByPort.has(Number(match[1]))) setSelectedPort(Number(match[1]));
+                  }} />
+              </React.Suspense>
+              <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={tr('Patch panel ports')}>
+                {runs.map(run => {
+                  const status = tr(STATUS_LABEL[linkStatus(run).code]);
+                  return <button type="button" key={run.port} aria-pressed={selectedPort === run.port}
+                    aria-label={tr('Port {port} — {device} — {status}', {port:run.port, device:tr(run.device), status})}
+                    onClick={() => setSelectedPort(run.port)}
+                    className="min-h-11 rounded-md border border-slate-300 px-2 text-xs aria-pressed:bg-sky-100">
+                    {run.port} · {status}
+                  </button>;
                 })}
               </div>
-              </div>
-              {view === 'rear' && <p className="mt-2 text-[12px] leading-snug text-ink-2">{tr("Rear: every permanent run is punched down once on the 110 blocks and never moves — changes happen at the front patch cords.")}</p>}
-              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-2">
-                <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-emerald-500/60" /> {tr("Link up")}</span>
-                <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-red-500/60" /> {tr("Failing")}</span>
-                <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-amber-500/60" /> {tr("Unpatched")}</span>
-                <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm border border-black/10" /> {tr("Empty")}</span>
-              </div>
+              <details className="mt-2" onToggle={event => setShowCable(event.currentTarget.open)}>
+                <summary className="cursor-pointer py-2 text-sm font-semibold">{tr('Inspect an Ethernet patch cable')}</summary>
+                {showCable && <React.Suspense fallback={<p>{tr('Loading equipment model')}</p>}>
+                  <EquipmentModel device="ethernet-cable" />
+                </React.Suspense>}
+              </details>
+
             </div>
 
           </div>
