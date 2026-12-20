@@ -262,7 +262,7 @@ export default function SwitchSimulator() {
 
   const metric = (label, value, tone) => (
     <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{label}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{label}</p>
       <p className={`mt-0.5 text-base font-bold tabular-nums ${tone || 'text-ink-1'}`}>{value}</p>
     </div>
   );
@@ -293,140 +293,16 @@ export default function SwitchSimulator() {
     },
   ];
 
-  // One screen on desktop: spanning-tree controls on the left, counters +
-  // topology + CAM table in the middle, the front panel on the right. The
-  // flood rate (the derived metric) sits directly under the primary
-  // counters. On narrow screens the rails stack in reading order.
+  // Workbench shell (42U benchmark): the hero — counters, topology, CAM
+  // table — is first in the DOM, so mobile opens on the object, then the
+  // inspector task card + controls, then the front panel. On desktop the
+  // three rails are pinned by lg:col-start/row-start (controls left, hero
+  // centre, panel right) and stay one screen. Brief/exercises/debrief are
+  // collapsed <details> below.
   return (
     <div>
       <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)_272px]">
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
-          {/* Left rail: spanning tree + traffic controls */}
-          <div className="rounded-xl glass-1 p-3">
-            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Spanning tree')}</p>
-            <div className="mt-2 grid grid-cols-2 gap-1.5">
-              <button
-                type="button"
-                onClick={toggleStp}
-                aria-pressed={network.stpEnabled}
-                className={`rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight transition ${network.stpEnabled ? 'glass-btn' : 'border border-red-500/40 bg-red-500/5 text-red-700'}`}
-              >
-                STP {network.stpEnabled ? tr('on') : tr('OFF')}
-              </button>
-              <button
-                type="button"
-                onClick={() => toggleLink('A')}
-                aria-pressed={linkUp('A')}
-                title={tr('The active trunk between SW1 P3 and SW2 P3.')}
-                className="rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold leading-tight text-ink-1"
-              >
-                {tr('Link P3')} {linkUp('A') ? tr('up') : tr('DOWN')}
-              </button>
-              <button
-                type="button"
-                onClick={() => toggleLink('B')}
-                aria-pressed={linkUp('B')}
-                title={tr('The redundant trunk between SW1 P4 and SW2 P4.')}
-                className="col-span-2 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold leading-tight text-ink-1"
-              >
-                {tr('Redundant link P4')} {linkUp('B') ? tr('up') : tr('DOWN')}
-              </button>
-            </div>
-            <p className="mt-2 text-xs leading-snug text-ink-2">
-              {tr('Root:')} <strong className="text-ink-1">{root.id}</strong> {tr('— lowest priority wins, then lowest MAC.')}
-            </p>
-
-            <div className="mt-3 space-y-2">
-              <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">{tr('SW1 STP priority')}</span>
-                <select
-                  value={switchById(network, 'SW1').priority}
-                  onChange={(e) => changePriority('SW1', e.target.value)}
-                  aria-label={tr('SW1 STP priority')}
-                  className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
-                >
-                  <option value={4096}>{tr('4096 (root)')}</option>
-                  <option value={32768}>{tr('32768 (default)')}</option>
-                </select>
-              </label>
-              <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">{tr('SW2 STP priority')}</span>
-                <select
-                  value={switchById(network, 'SW2').priority}
-                  onChange={(e) => changePriority('SW2', e.target.value)}
-                  aria-label={tr('SW2 STP priority')}
-                  className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
-                >
-                  <option value={32768}>{tr('32768 (default)')}</option>
-                  <option value={0}>{tr('0 (root — beats 4096)')}</option>
-                </select>
-              </label>
-            </div>
-
-            <div className="mt-3 border-t border-black/10 pt-3">
-              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Send a frame')}</p>
-              <div className="mt-2 space-y-2">
-                <label className="block">
-                  <span className="text-[13px] font-semibold text-ink-1">{tr('From')}</span>
-                  <select
-                    value={srcHost}
-                    onChange={(e) => setSrcHost(e.target.value)}
-                    aria-label={tr('Source host')}
-                    className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
-                  >
-                    {HOSTS.map((h) => (
-                      <option key={h.id} value={h.id}>{h.id} — VLAN {h.vlan} ({h.switchId} {h.portId})</option>
-                    ))}
-                  </select>
-                </label>
-                <label className="block">
-                  <span className="text-[13px] font-semibold text-ink-1">{tr('To')}</span>
-                  <select
-                    value={dstChoice}
-                    onChange={(e) => setDstChoice(e.target.value)}
-                    aria-label={tr('Destination MAC')}
-                    className="mt-0.5 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
-                  >
-                    {HOSTS.map((h) => (
-                      <option key={h.id} value={h.mac}>{h.id} — {h.mac}</option>
-                    ))}
-                    <option value={UNKNOWN_MAC}>{tr('Unknown MAC')} — {UNKNOWN_MAC}</option>
-                    <option value={BROADCAST_MAC}>{tr('Broadcast')} — {BROADCAST_MAC}</option>
-                  </select>
-                </label>
-                <button
-                  type="button"
-                  onClick={() => { sendFrame(sim, srcHost, dstChoice); bump(); }}
-                  className="glass-btn w-full rounded-lg px-2 py-1.5 text-[13px] font-semibold"
-                >
-                  {tr('Send frame')}
-                </button>
-              </div>
-            </div>
-
-            <div className="mt-3 border-t border-black/10 pt-3">
-              <label className="block">
-                <span className="text-[13px] font-semibold text-ink-1">{tr('Auto traffic — {n} frames/s', { n: traffic })}</span>
-                <input type="range" min="0" max="20" value={traffic} onChange={(e) => setTraffic(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label={tr('Auto traffic in frames per second')} />
-              </label>
-              <div className="mt-2 grid grid-cols-2 gap-1.5">
-                <button type="button" onClick={() => setPaused((p) => !p)} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                  {paused ? tr('Resume') : tr('Pause')}
-                </button>
-                <button type="button" onClick={reset} className="rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
-                  {tr('Reset')}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* CLI panel */}
-          <div className=" flex flex-col lg:flex-1">
-            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Switch CLI — updates live')}</p>
-            <pre className="max-h-32 overflow-y-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900] lg:min-h-32 lg:max-h-none lg:flex-1 lg:basis-0">{switchCli(network)}</pre>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2 lg:row-start-1">
 
           {/* Middle: counters, topology, CAM table */}
           <div className="min-w-0">
@@ -506,7 +382,7 @@ export default function SwitchSimulator() {
                     <g key={host.id}>
                       <rect x={x - 24} y={y - 14} width="48" height="28" rx="7" fill="#FFFFFF" stroke="rgba(0,0,0,0.15)" strokeWidth="1.5" />
                       <text x={x} y={y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#111827">{host.id}</text>
-                      <text x={x} y={y + 26} textAnchor="middle" fontSize="9" fill="#5B6472">VLAN {host.vlan}</text>
+                      <text x={x} y={y + 26} textAnchor="middle" fontSize="11" fill="#5B6472">VLAN {host.vlan}</text>
                     </g>
                   );
                 })}
@@ -556,7 +432,154 @@ export default function SwitchSimulator() {
             </div>
           </div>
         </div>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-start-3">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
+          {/* Inspector task card: mission, live status, one contextual action. */}
+          <aside aria-label={tr('Managed Ethernet switch')} className="rounded-xl border border-black/10 glass-1 p-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-3">{tr('Switch mission')} · {tr('Managed Ethernet switch')}</p>
+            <h3 className="mt-1 text-lg font-bold leading-snug text-ink-1">{tr('Learn the CAM table, elect the root, survive the storm')}</h3>
+            <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr('Send frames between the four hosts and watch both switches learn where every MAC lives — then turn STP off, create the loop, and break it.')}</p>
+            <p className="mt-2 rounded-lg border-l-4 border-amber-500 bg-amber-500/5 px-2.5 py-2 text-[13px] font-semibold leading-snug text-ink-1" role="status" aria-live="polite">
+              {loop
+                ? tr('Storm running at {n} frames/s — re-enable STP or drop the redundant link.', { n: floodRate.toLocaleString('en-US') })
+                : camEntries === 0
+                  ? tr('Nothing learned yet — send the first frame and watch it flood.')
+                  : tr('Root bridge {root} · {n} CAM entries · {blocked} port(s) blocked by STP.', { root: root.id, n: camEntries, blocked })}
+            </p>
+            {loop || !network.stpEnabled ? (
+              <button type="button" onClick={toggleStp} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('Re-enable STP')}</button>
+            ) : camEntries === 0 ? (
+              <button type="button" onClick={() => { sendFrame(sim, srcHost, dstChoice); bump(); }} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('Send the first frame')}</button>
+            ) : (
+              <button type="button" onClick={toggleStp} className="mt-2 min-h-11 w-full rounded-lg border border-red-500/40 bg-red-500/5 px-2 py-2 text-[13px] font-semibold text-red-700">{tr('Turn STP off — start the storm')}</button>
+            )}
+          </aside>
+
+          {/* Left rail: spanning tree + traffic controls */}
+          <div className="rounded-xl glass-1 p-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Spanning tree')}</p>
+            <div className="mt-2 grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                onClick={toggleStp}
+                aria-pressed={network.stpEnabled}
+                className={`min-h-11 rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight transition ${network.stpEnabled ? 'glass-btn' : 'border border-red-500/40 bg-red-500/5 text-red-700'}`}
+              >
+                STP {network.stpEnabled ? tr('on') : tr('OFF')}
+              </button>
+              <button
+                type="button"
+                onClick={() => toggleLink('A')}
+                aria-pressed={linkUp('A')}
+                title={tr('The active trunk between SW1 P3 and SW2 P3.')}
+                className="min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold leading-tight text-ink-1"
+              >
+                {tr('Link P3')} {linkUp('A') ? tr('up') : tr('DOWN')}
+              </button>
+              <button
+                type="button"
+                onClick={() => toggleLink('B')}
+                aria-pressed={linkUp('B')}
+                title={tr('The redundant trunk between SW1 P4 and SW2 P4.')}
+                className="col-span-2 min-h-11 rounded-lg border border-black/10 glass-1 px-2 py-1.5 text-[13px] font-semibold leading-tight text-ink-1"
+              >
+                {tr('Redundant link P4')} {linkUp('B') ? tr('up') : tr('DOWN')}
+              </button>
+            </div>
+            <p className="mt-2 text-xs leading-snug text-ink-2">
+              {tr('Root:')} <strong className="text-ink-1">{root.id}</strong> {tr('— lowest priority wins, then lowest MAC.')}
+            </p>
+
+            <div className="mt-3 space-y-2">
+              <label className="block">
+                <span className="text-[13px] font-semibold text-ink-1">{tr('SW1 STP priority')}</span>
+                <select
+                  value={switchById(network, 'SW1').priority}
+                  onChange={(e) => changePriority('SW1', e.target.value)}
+                  aria-label={tr('SW1 STP priority')}
+                  className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
+                >
+                  <option value={4096}>{tr('4096 (root)')}</option>
+                  <option value={32768}>{tr('32768 (default)')}</option>
+                </select>
+              </label>
+              <label className="block">
+                <span className="text-[13px] font-semibold text-ink-1">{tr('SW2 STP priority')}</span>
+                <select
+                  value={switchById(network, 'SW2').priority}
+                  onChange={(e) => changePriority('SW2', e.target.value)}
+                  aria-label={tr('SW2 STP priority')}
+                  className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
+                >
+                  <option value={32768}>{tr('32768 (default)')}</option>
+                  <option value={0}>{tr('0 (root — beats 4096)')}</option>
+                </select>
+              </label>
+            </div>
+
+            <div className="mt-3 border-t border-black/10 pt-3">
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Send a frame')}</p>
+              <div className="mt-2 space-y-2">
+                <label className="block">
+                  <span className="text-[13px] font-semibold text-ink-1">{tr('From')}</span>
+                  <select
+                    value={srcHost}
+                    onChange={(e) => setSrcHost(e.target.value)}
+                    aria-label={tr('Source host')}
+                    className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
+                  >
+                    {HOSTS.map((h) => (
+                      <option key={h.id} value={h.id}>{h.id} — VLAN {h.vlan} ({h.switchId} {h.portId})</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="block">
+                  <span className="text-[13px] font-semibold text-ink-1">{tr('To')}</span>
+                  <select
+                    value={dstChoice}
+                    onChange={(e) => setDstChoice(e.target.value)}
+                    aria-label={tr('Destination MAC')}
+                    className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1"
+                  >
+                    {HOSTS.map((h) => (
+                      <option key={h.id} value={h.mac}>{h.id} — {h.mac}</option>
+                    ))}
+                    <option value={UNKNOWN_MAC}>{tr('Unknown MAC')} — {UNKNOWN_MAC}</option>
+                    <option value={BROADCAST_MAC}>{tr('Broadcast')} — {BROADCAST_MAC}</option>
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  onClick={() => { sendFrame(sim, srcHost, dstChoice); bump(); }}
+                  className="glass-btn min-h-11 w-full rounded-lg px-2 py-1.5 text-[13px] font-semibold"
+                >
+                  {tr('Send frame')}
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-3 border-t border-black/10 pt-3">
+              <label className="block">
+                <span className="text-[13px] font-semibold text-ink-1">{tr('Auto traffic — {n} frames/s', { n: traffic })}</span>
+                <input type="range" min="0" max="20" value={traffic} onChange={(e) => setTraffic(Number(e.target.value))} className="mt-0.5 w-full accent-[#7C3AED]" aria-label={tr('Auto traffic in frames per second')} />
+              </label>
+              <div className="mt-2 grid grid-cols-2 gap-1.5">
+                <button type="button" onClick={() => setPaused((p) => !p)} className="min-h-11 rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
+                  {paused ? tr('Resume') : tr('Pause')}
+                </button>
+                <button type="button" onClick={reset} className="min-h-11 rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
+                  {tr('Reset')}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* CLI panel */}
+          <div className=" flex flex-col lg:flex-1">
+            <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Switch CLI — updates live')}</p>
+            <pre className="max-h-32 overflow-y-auto whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900] lg:min-h-32 lg:max-h-none lg:flex-1 lg:basis-0">{switchCli(network)}</pre>
+          </div>
+        </div>
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-3 lg:row-start-1">
 
           {/* Right rail: the front panel */}
           <div className="flex flex-col gap-2.5">
@@ -570,7 +593,7 @@ export default function SwitchSimulator() {
                       type="button"
                       onClick={() => setPanelSwitch(id)}
                       aria-pressed={panelSwitch === id}
-                      className={`px-2 py-0.5 text-[12px] font-semibold ${panelSwitch === id ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
+                      className={`min-h-11 px-3 py-0.5 text-[12px] font-semibold ${panelSwitch === id ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
                     >
                       {id}
                     </button>
@@ -587,7 +610,7 @@ export default function SwitchSimulator() {
                     <div key={port.id} className="rounded-md border border-black/10 px-1 py-1.5 text-center">
                       <span className="mx-auto mb-1 block h-2 w-2 rounded-full" style={{ backgroundColor: ledColor(port.state) }} title={`${port.id}: ${ledLabel(port.state)}`} />
                       <p className="text-[11px] font-bold leading-none text-ink-1">{port.id}</p>
-                      <p className="mt-0.5 text-[9px] leading-none text-ink-3">{port.mode === 'access' ? `VLAN ${port.vlan}` : tr('trunk')}</p>
+                      <p className="mt-0.5 text-[11px] leading-none text-ink-3">{port.mode === 'access' ? `VLAN ${port.vlan}` : tr('trunk')}</p>
                     </div>
                   ))}
                 </div>
@@ -614,7 +637,7 @@ export default function SwitchSimulator() {
                       bump();
                     }}
                     aria-pressed={fanFault}
-                    className="ml-auto rounded-lg border border-black/10 px-2 py-0.5 text-[11px] font-semibold text-ink-1"
+                    className="ml-auto min-h-11 rounded-lg border border-black/10 px-2 py-0.5 text-[11px] font-semibold text-ink-1"
                   >
                     {fanFault ? tr('Clear fan fault') : tr('Simulate fan fault')}
                   </button>
@@ -736,7 +759,7 @@ export default function SwitchSimulator() {
                 {revealed[i] ? (
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{tr(item.a)}</p>
                 ) : (
-                  <button type="button" onClick={() => toggleReveal(i)} className="mt-1.5 rounded-lg border border-black/10 px-2 py-1 text-xs font-semibold text-ink-1">
+                  <button type="button" onClick={() => toggleReveal(i)} className="mt-1.5 min-h-11 rounded-lg border border-black/10 px-3 py-1 text-xs font-semibold text-ink-1">
                     {tr('Reveal answer')}
                   </button>
                 )}

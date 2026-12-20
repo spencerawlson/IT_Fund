@@ -70,7 +70,13 @@ describe('Switch Visual Lab subject', () => {
     act(() => {
       rendered = TestRenderer.create(React.createElement(RENDERERS['switch']));
     });
+    // Regression guard: the gallery must render the real simulator
+    // (CAM/STP/storm/CLI, as the blurb promises), not the retired
+    // SwitchWorkbench toy.
     expect(hasText(rendered.root, 'Managed Ethernet switch')).toBe(true);
+    expect(hasText(rendered.root, 'CAM table — learned live')).toBe(true);
+    expect(hasText(rendered.root, 'Switch CLI — updates live')).toBe(true);
+    expect(hasText(rendered.root, 'Reach the printer VLAN')).toBe(false);
     act(() => rendered.unmount());
   });
 
@@ -90,6 +96,26 @@ describe('Switch Visual Lab subject', () => {
     expect(hasText(root.root, 'Exercises — in order')).toBe(true);
     expect(hasText(root.root, 'Debrief — what you should have seen')).toBe(true);
     expect(cliText(root.root)).toContain('Root bridge: SW1');
+    act(() => root.unmount());
+  });
+
+  it('hero first: topology precedes controls in DOM order, inspector task card drives the mission', () => {
+    const root = renderSimulator();
+    const texts = root.root.findAll((node) => typeof node.props?.children === 'string')
+      .map((node) => node.props.children);
+    const heroAt = texts.findIndex((t) => t.includes('Two switches · two VLANs'));
+    const controlsAt = texts.findIndex((t) => t === 'Spanning tree');
+    expect(heroAt).toBeGreaterThanOrEqual(0);
+    expect(controlsAt).toBeGreaterThan(heroAt);
+    // Task card: mission + live status + one contextual action.
+    expect(hasText(root.root, 'Learn the CAM table, elect the root, survive the storm')).toBe(true);
+    expect(hasText(root.root, 'Nothing learned yet — send the first frame')).toBe(true);
+    act(() => { buttonWithText(root.root, 'Send the first frame').props.onClick(); });
+    expect(hasText(root.root, 'Root bridge SW1')).toBe(true);
+    act(() => { buttonWithText(root.root, 'Turn STP off — start the storm').props.onClick(); });
+    expect(hasText(root.root, 'Broadcast storm')).toBe(true);
+    act(() => { buttonWithText(root.root, 'Re-enable STP').props.onClick(); });
+    expect(buttonWithText(root.root, 'STP on')).toBeDefined();
     act(() => root.unmount());
   });
 
