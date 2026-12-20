@@ -99,7 +99,7 @@ describe('i18n phase 2A core surfaces', () => {
         const text = readFileSync(path, 'utf8');
         for (const m of text.matchAll(keyRe)) {
           const key = m[1];
-          if (key.endsWith('.') || /\.(log|csv|json|js|jsx|md|txt|docx)$/.test(key)) continue; // dynamic prefix / filenames
+          if (key.endsWith('.') || /\.(log|csv|json|js|jsx|md|txt|docx|glb)$/.test(key)) continue; // dynamic prefix / filenames
           if (!(key in MESSAGES.en) && !(`${key}.one` in MESSAGES.en)) {
             missing.add(`${key} (${path})`);
           }

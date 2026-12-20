@@ -940,4 +940,8 @@ export default {
   "The branch loses its reachable path.": { fr: "La succursale perd son chemin joignable.", es: "La sucursal pierde su ruta alcanzable." },
   "The response provides an IPv6 address if one exists.": { fr: "La réponse fournit une adresse IPv6 s’il en existe une.", es: "La respuesta proporciona una dirección IPv6 si existe una." },
   "The response provides an IPv4 address if one exists.": { fr: "La réponse fournit une adresse IPv4 s’il en existe une.", es: "La respuesta proporciona una dirección IPv4 si existe una." },
+  "Lab view": { fr: "Vue du labo", es: "Vista del laboratorio" },
+  "Practice": { fr: "Pratique", es: "Práctica" },
+  "Inspect equipment": { fr: "Inspecter l’équipement", es: "Inspeccionar el equipo" },
+  "Explore": { fr: "Explorer", es: "Explorar" },
 };

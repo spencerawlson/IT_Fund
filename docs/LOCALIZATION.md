@@ -588,3 +588,43 @@ whole in fr-FR (`vous`) + neutral es (`tú`), lessons and cards alike.
   Untranslated content keeps serving English and reporting it.
   Deploy: FedServ pull + restart `itfund-backend` for premium lesson/
   card bodies; frontend (excerpts, deck titles) via Vercel.
+
+## Phase 2 — Python first 8 lessons (2026-12-19)
+
+Next batch after Git, chosen by learner-path order: IT Foundations,
+Networking and Linux lesson bodies are done, and Python & Automation
+is the next beginner path in `paths.js` (recommended before Cloud,
+Cybersecurity, DevSecOps, AI and Software Development). Continuing
+Cyber Operations was again deferred — its next 8 lessons carry 149
+untranslated cards and would still leave that track 16/37. Python's
+first 8 lessons also close a free-funnel gap: `py-basics` is a free
+lesson whose cards were translated but whose body was English-only.
+
+- **Lesson bodies 8/9** (`py-basics` … `py-testing-packaging`;
+  `py-security-tools` remains), authored in
+  `src/data/catalog/lessons/i18n/python.<lang>.js`, structure strictly
+  parallel to the English source (parity pinned by
+  `src/i18n/lessonI18n.test.js`). Census: 84/228 translated lessons
+  per language. `py-basics` joins `freeLessonContentI18n` in the
+  public bundle (4 of 5 free lessons now translated; `cl-concepts`
+  is the last English-only free lesson).
+- **Cards 75/75 + puzzles 6/6** (7 decks `py-flow` …
+  `py-testing-packaging`; `py-basics` cards/puzzles were already in
+  the free tranche), authored in `src/data/academy/i18n/python.<lang>.js`,
+  keyed by the shared card/puzzle UUIDs (progress/rev untouched),
+  deck titles/summaries reused from the catalogue tranche. Options
+  are length-balanced: the correct answer is never the longest and
+  the shortest option is at least 80% of the longest (short code
+  options carry a translated gloss). Census: `translatedCards`
+  852/3,349, `translatedDecks` 60/228, puzzles 27 per language.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind the
+  entitled content API; only excerpts, deck titles and the free
+  `py-basics` body join the public bundle.
+- Remaining: 144/228 lesson bodies and 2,497/3,349 cards per
+  language (Cyber Operations 8/37 lessons is still the largest
+  partial track; Python's last lesson `py-security-tools` is a
+  one-lesson finisher). Untranslated content keeps serving English
+  and reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium lesson/
+  card bodies; frontend (excerpts, free lesson, deck titles) via Vercel.
