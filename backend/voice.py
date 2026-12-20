@@ -146,12 +146,17 @@ OPENAI_REALTIME_MODEL = os.getenv("OPENAI_REALTIME_MODEL") or (
 #: Voices the Realtime API accepts (onyx, the old Sentinel speech voice,
 #: is not one of them — Sentinel maps to cedar).
 REALTIME_VOICES = {"alloy", "ash", "ballad", "coral", "echo", "sage", "shimmer", "verse", "marin", "cedar"}
-_OPENAI_VOICE_DEFAULTS = {"cypher": "marin", "sentinel": "cedar", "patch": "echo"}
-OPENAI_REALTIME_VOICE = {
-    c: (os.getenv(f"{c.upper()}_OPENAI_VOICE", "") or default)
-    if (os.getenv(f"{c.upper()}_OPENAI_VOICE", "") or default) in REALTIME_VOICES else default
-    for c, default in _OPENAI_VOICE_DEFAULTS.items()
-}
+#: ONE pinned fallback voice per character, in every language, code-side
+#: only — deliberately NOT env-overridable (2026-12-19 live: Cypher spoke
+#: French in two voices, female and male, inside one mission). Cypher was
+#: pinned to marin, a female voice, while the instruction below told the
+#: model to sound like a warm male instructor; each chunk is its own
+#: Realtime session, so the model resolved that conflict differently per
+#: chunk. ash is a warm male voice matching Cypher's designed ElevenLabs
+#: voice; cedar (deep male) is Sentinel, echo (casual male) is Patch.
+#: The voice is part of the fallback cache namespace, so this pin change
+#: orphans every marin-era cached chunk instead of replaying it.
+OPENAI_REALTIME_VOICE = {"cypher": "ash", "sentinel": "cedar", "patch": "echo"}
 #: Cost guards for the Realtime fallback (audio output is billed per
 #: token, ~$20/1M for gpt-realtime-2.1-mini): a hard daily character
 #: budget across all users, on top of the per-user rate limit and the
@@ -162,10 +167,27 @@ OPENAI_REALTIME_DAILY_CHAR_BUDGET = int(os.getenv("OPENAI_REALTIME_DAILY_CHAR_BU
 #: After a Realtime failure, skip it for this long and degrade straight
 #: to text-only instead of paying the failure latency on every request.
 OPENAI_REALTIME_CIRCUIT_SECONDS = float(os.getenv("OPENAI_REALTIME_CIRCUIT_SECONDS", "600"))
-LANG_INSTRUCTIONS = {
- "en": "Warm, friendly male instructor voice, clear North American English.",
- "fr": "Voix masculine chaleureuse d'instructeur, français de France natif (fr-FR). Les commandes techniques restent en anglais.",
- "es": "Voz masculina cálida de instructor, español nativo neutro. Los comandos técnicos quedan en inglés.",
+#: Per-character delivery instruction per language. It must AGREE with
+#: the pinned voice above (all three characters are male voices on both
+#: providers) and with the character's persona — one shared "male
+#: instructor" line previously described Sentinel and Patch too, and
+#: contradicted Cypher's then-female fallback voice (see above).
+CHARACTER_LANG_INSTRUCTIONS = {
+    "cypher": {
+        "en": "Warm, friendly male instructor voice, clear North American English.",
+        "fr": "Voix masculine chaleureuse d'instructeur, français de France natif (fr-FR). Les commandes techniques restent en anglais.",
+        "es": "Voz masculina cálida de instructor, español nativo neutro. Los comandos técnicos quedan en inglés.",
+    },
+    "sentinel": {
+        "en": "Deep, authoritative male commander voice, clear North American English.",
+        "fr": "Voix masculine grave et autoritaire de commandant, français de France natif (fr-FR). Les commandes techniques restent en anglais.",
+        "es": "Voz masculina grave y autoritaria de comandante, español neutro nativo. Los comandos técnicos quedan en inglés.",
+    },
+    "patch": {
+        "en": "Upbeat, casual male engineer voice, clear North American English.",
+        "fr": "Voix masculine enjouée et décontractée d'ingénieur, français de France natif (fr-FR). Les commandes techniques restent en anglais.",
+        "es": "Voz masculina alegre y desenfadada de ingeniero, español neutro nativo. Los comandos técnicos quedan en inglés.",
+    },
 }
 
 #: Character -> env var holding that character's ElevenLabs voice ID.
@@ -587,9 +609,10 @@ class OpenAIProvider:
         if _realtime_circuit_open():
             raise RuntimeError("Realtime circuit open after a recent failure")
         _reserve_realtime_chars(len(text))
-        voice = OPENAI_REALTIME_VOICE.get(character, "marin")
+        voice = OPENAI_REALTIME_VOICE.get(character, "ash")
+        persona = CHARACTER_LANG_INSTRUCTIONS.get(character, CHARACTER_LANG_INSTRUCTIONS["cypher"])
         instructions = (
-            f"{LANG_INSTRUCTIONS.get(lang, LANG_INSTRUCTIONS['en'])} "
+            f"{persona.get(lang, persona['en'])} "
             "Say exactly the following text, word for word, without adding, "
             f"omitting or translating anything:\n{text}"
         )
@@ -657,7 +680,7 @@ class OpenAIProvider:
 def _fallback_cache_provider(character: str) -> str:
     """Cache namespace for Realtime audio: model + voice, so changing
     either re-synthesizes instead of replaying the old voice."""
-    return f"openai-realtime:{OPENAI_REALTIME_MODEL}:{OPENAI_REALTIME_VOICE.get(character, 'marin')}"
+    return f"openai-realtime:{OPENAI_REALTIME_MODEL}:{OPENAI_REALTIME_VOICE.get(character, 'ash')}"
 
 
 def get_fallback_provider() -> Optional[OpenAIProvider]:
@@ -765,6 +788,23 @@ def _fallback_envelope(character: str, speakable: str, reason: str) -> dict:
     }
 
 
+def _cached_audios_for(provider_name: str, character: str, chunks: list[str], voice_id: Optional[str], lang: str) -> list:
+    """Cached chunk audio from ONE provider namespace only.
+
+    One response = one voice (2026-12-19 live: Cypher's French mission
+    briefing switched female/male mid-line). The cache read used to take
+    each chunk from whichever provider had it — ElevenLabs' designed
+    male Cypher for cached chunks, the OpenAI fallback voice for the
+    rest — so a partially-cached briefing literally changed voice
+    between chunks. Now a response is served entirely from one
+    provider's namespace: a full hit in either namespace serves as-is;
+    otherwise the synthesizing provider fills only its own namespace's
+    gaps and the other provider's chunks are ignored (re-synthesized),
+    never mixed in. The legacy pre-Realtime "openai" namespace is no
+    longer read at all, so its audio can never resurface."""
+    return [_cache_read(cache_key(character, c, voice_id, lang, provider_name)) for c in chunks]
+
+
 @router.post("/voice/speak")
 def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
     character = body.character.lower()
@@ -798,7 +838,10 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
     # cache read: after an env-file voice swap the old voice's cached
     # audio simply never matches, and the new voice synthesizes fresh.
     voice_id = voice_id_for(character)
-    cached_audios = [_cache_read(cache_key(character, c, voice_id, lang)) or _cache_read(cache_key(character, c, voice_id, lang, _fallback_cache_provider(character))) or _cache_read(cache_key(character, c, voice_id, lang, "openai")) for c in chunks]
+    # Per-provider cache views — never merged (see _cached_audios_for).
+    eleven_cached = _cached_audios_for("elevenlabs", character, chunks, voice_id, lang)
+    realtime_cached = _cached_audios_for(_fallback_cache_provider(character), character, chunks, voice_id, lang)
+    cached_audios = eleven_cached if all(a is not None for a in eleven_cached) else realtime_cached
     if all(a is not None for a in cached_audios):
         # Full hit: serve without a provider or a key, exactly as the old
         # whole-text cache did — a lesson already spoken once still speaks
@@ -816,7 +859,7 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
         fb = get_fallback_provider()
         if fb is not None:
             try:
-                audios = _synthesize_missing(fb, voice_id or "", character, chunks, cached_audios, lang, _fallback_cache_provider(character))
+                audios = _synthesize_missing(fb, voice_id or "", character, chunks, realtime_cached, lang, _fallback_cache_provider(character))
                 _log_call(user_id, character, len(speakable), cached=False, error=False, model=OPENAI_REALTIME_MODEL)
                 return _audio_envelope(character, speakable, audios, cached=False)
             except Exception:
@@ -831,14 +874,14 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
     # for mission briefings. Only the chunks still to synthesize cost
     # anything; an unknown balance (None) never blocks.
     if purpose == "lesson" and LESSON_RESERVE_CREDITS > 0:
-        cost = sum(len(c) for c, a in zip(chunks, cached_audios) if a is None)
+        cost = sum(len(c) for c, a in zip(chunks, eleven_cached) if a is None)
         left = remaining_credits(provider)
         if left is not None and left - cost < LESSON_RESERVE_CREDITS:
             log.info("lesson voice held back: %s credits left, reserve %s", left, LESSON_RESERVE_CREDITS)
             fb = get_fallback_provider()
             if fb is not None:
                 try:
-                    audios = _synthesize_missing(fb, voice_id or "", character, chunks, cached_audios, lang, _fallback_cache_provider(character))
+                    audios = _synthesize_missing(fb, voice_id or "", character, chunks, realtime_cached, lang, _fallback_cache_provider(character))
                     _log_call(user_id, character, len(speakable), cached=False, error=False, model=OPENAI_REALTIME_MODEL)
                     return _audio_envelope(character, speakable, audios, cached=False)
                 except Exception:
@@ -847,7 +890,10 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
             return _fallback_envelope(character, speakable, "voice_budget_reserved")
 
     try:
-        audios = _synthesize_missing(provider, voice_id, character, chunks, cached_audios)
+        # lang must reach the cache write too: without it French/Spanish
+        # ElevenLabs chunks were cached under the English key and never
+        # hit on the next French request.
+        audios = _synthesize_missing(provider, voice_id, character, chunks, eleven_cached, lang)
         _reset_eleven_circuit()
     except Exception:
         _trip_eleven_circuit()
@@ -857,7 +903,7 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
         fb = get_fallback_provider()
         if fb is not None:
             try:
-                audios = _synthesize_missing(fb, voice_id or "", character, chunks, cached_audios, lang, _fallback_cache_provider(character))
+                audios = _synthesize_missing(fb, voice_id or "", character, chunks, realtime_cached, lang, _fallback_cache_provider(character))
                 _log_call(user_id, character, len(speakable), cached=False, error=False, model=OPENAI_REALTIME_MODEL)
                 return _audio_envelope(character, speakable, audios, cached=False)
             except Exception:
@@ -865,6 +911,6 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
         _log_call(user_id, character, len(speakable), cached=False, error=True)
         return _fallback_envelope(character, speakable, "voice_unavailable")
 
-    _spend_credits(sum(len(c) for c, a in zip(chunks, cached_audios) if a is None))
+    _spend_credits(sum(len(c) for c, a in zip(chunks, eleven_cached) if a is None))
     _log_call(user_id, character, len(speakable), cached=False, error=False)
     return _audio_envelope(character, speakable, audios, cached=False)
