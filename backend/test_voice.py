@@ -826,3 +826,55 @@ def test_elevenlabs_failure_falls_back_without_mixing_cached_chunks(monkeypatch)
     segments = [base64.b64decode(s) for s in r.json()["audio_segments"]]
     assert segments == [b"realtime-fresh", b"realtime-fresh"]
     assert len(fb.calls) == 2
+
+
+# ---------- SOC silence after PR #331 (2026-12-19) ----------
+# PR #331 orphaned the mixed-provider cache, so every decision-mission
+# SOC line had to synthesize fresh — and two latent bugs made that
+# silent: Realtime chunks were cache-WRITTEN under voice_id="" but
+# cache-READ under the ElevenLabs voice id (never a hit, every line
+# re-synthesized), and one transient chunk failure killed the whole
+# response with no retry.
+
+def test_realtime_fallback_audio_cache_hits_on_repeat(monkeypatch):
+    calls = {"eleven": 0, "realtime": 0}
+    class Boom:
+        def synthesize(self, *a, **k):
+            calls["eleven"] += 1
+            raise RuntimeError("payment failed")
+    class FakeRealtime:
+        def synthesize(self, voice_id, text, settings=None, lang="en", character="cypher"):
+            calls["realtime"] += 1
+            return b"RIFF" + b"\x00" * 40
+    monkeypatch.setattr(voice, "get_provider", lambda: Boom())
+    monkeypatch.setattr(voice, "get_fallback_provider", lambda: FakeRealtime())
+    monkeypatch.setenv("CYPHER_VOICE_ID", "voice-cypher-test")
+    _signed_in_user("voice-test", "v@example.com")
+    body = {"character": "cypher", "text": "Bonjour, agent.", "purpose": "briefing", "lang": "fr"}
+    r1 = client.post("/api/voice/speak", json=body)
+    assert r1.json()["fallback"] is False
+    r2 = client.post("/api/voice/speak", json=body)
+    assert r2.json()["fallback"] is False
+    assert r2.json()["cached"] is True
+    assert calls == {"eleven": 1, "realtime": 1}  # repeat served from cache
+
+
+def test_realtime_chunk_failure_retries_missing_chunk_once(monkeypatch):
+    text, chunks = _two_chunk_french_text()
+    calls = []
+    class FlakyRealtime:
+        def synthesize(self, voice_id, text, settings=None, lang="en", character="cypher"):
+            calls.append(text)
+            if text == chunks[0] and calls.count(chunks[0]) == 1:
+                raise RuntimeError("transient realtime error")
+            return b"RIFF" + text[:8].encode()
+    monkeypatch.setattr(voice, "get_provider", lambda: FakeProvider(error=RuntimeError("eleven down")))
+    monkeypatch.setattr(voice, "get_fallback_provider", lambda: FlakyRealtime())
+    monkeypatch.setenv("CYPHER_VOICE_ID", "voice-cypher-test")
+    _signed_in_user("voice-test", "v@example.com")
+    r = client.post("/api/voice/speak", json={"character": "cypher", "text": text, "purpose": "briefing", "lang": "fr"})
+    assert r.json()["fallback"] is False
+    assert len(r.json()["audio_segments"]) == 2
+    # First attempt: both chunks in parallel (one fails); retry: only
+    # the missing chunk re-synthesizes, the cached sibling is reused.
+    assert len(calls) == 3
