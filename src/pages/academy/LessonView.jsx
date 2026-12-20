@@ -248,6 +248,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3-verbatim-16x9.mp4',
     poster: '/cissp-d3-video-poster.jpg',
   },
+  // Dec 20 batch: CISSP cissp-d3b/cissp-d4/cissp-d4b, EN/fr-FR/es together.
+  'cissp-d3b': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3b-verbatim-16x9.mp4',
+    poster: '/cissp-d3b-video-poster.jpg',
+  },
+  'cissp-d4': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4-verbatim-16x9.mp4',
+    poster: '/cissp-d4-video-poster.jpg',
+  },
+  'cissp-d4b': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4b-verbatim-16x9.mp4',
+    poster: '/cissp-d4b-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -431,6 +444,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cissp-d3': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3-fr-verbatim-16x9.mp4', poster: '/cissp-d3-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3-es-verbatim-16x9.mp4', poster: '/cissp-d3-es-video-poster.jpg' },
+  },
+  // Dec 20 batch: CISSP cissp-d3b/cissp-d4/cissp-d4b FR/ES.
+  'cissp-d3b': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3b-fr-verbatim-16x9.mp4', poster: '/cissp-d3b-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3b-es-verbatim-16x9.mp4', poster: '/cissp-d3b-es-video-poster.jpg' },
+  },
+  'cissp-d4': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4-fr-verbatim-16x9.mp4', poster: '/cissp-d4-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4-es-verbatim-16x9.mp4', poster: '/cissp-d4-es-video-poster.jpg' },
+  },
+  'cissp-d4b': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4b-fr-verbatim-16x9.mp4', poster: '/cissp-d4b-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4b-es-verbatim-16x9.mp4', poster: '/cissp-d4b-es-video-poster.jpg' },
   },
 };
 
