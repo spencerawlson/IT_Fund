@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import * as THREE from 'three';
 import ModelViewer from './ModelViewer';
+import { dressVpcDevice } from './vpcEquipment';
 import { addLabel } from './labels';
 import { useVizT } from '../viz/vizI18n';
 import { useLanguage } from '@/i18n/LanguageContext';
+import '../lab/hardwareWorkbench.css';
 
 // Scene builders also run via deviceModels (no tr supplied there): fall back
 // to English with {placeholder} substitution, exactly as before.
@@ -55,13 +57,13 @@ function addEdges(scene, o) {
   scene.add(line);
 }
 
-function addLine(scene, a, b, color = 0x475569) {
+function addLine(scene, a, b, color = 0x475569, radius = .07) {
   // Solid cylinder link — readable at any zoom, unlike a 1px Line.
   const start = new THREE.Vector3(a[0], a[1], a[2]);
   const end = new THREE.Vector3(b[0], b[1], b[2]);
   const dir = new THREE.Vector3().subVectors(end, start);
   const len = dir.length();
-  const geo = new THREE.CylinderGeometry(0.07, 0.07, len, 10);
+  const geo = new THREE.CylinderGeometry(radius, radius, len, 10);
   const mat = new THREE.MeshStandardMaterial({
     color,
     roughness: 0.4,
@@ -75,17 +77,20 @@ function addLine(scene, a, b, color = 0x475569) {
   mesh.position.copy(start).addScaledVector(dir, 0.5);
   mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
   scene.add(mesh);
+  return mesh;
 }
 
 export function buildVpc(scene, opts) {
   const tr = pickT(opts);
   const parts = [];
+  const workbench = opts?.workbench;
+  const natX = workbench ? -2.4 : 0;
 
   // VPC boundary (wireframe only — visual, not clickable)
   addEdges(scene, { w: 26, h: 9, d: 16, x: 0, y: 2, z: 0, color: 0x6366f1, opacity: 0.45 });
 
-  // VPC corner tag (clickable)
-  addBox(scene, parts, {
+  // Legacy VPC marker used by the topology device model.
+  if (!workbench) addBox(scene, parts, {
     w: 2.4, h: 1, d: 1, x: -12, y: 6.6, z: -7.5,
     color: 0x312e81, emissive: 0x4338ca, emissiveIntensity: 0.4,
     label: tr('VPC (Virtual Private Cloud)'),
@@ -133,7 +138,7 @@ export function buildVpc(scene, opts) {
 
   // NAT Gateway (between subnets)
   addBox(scene, parts, {
-    w: 2.2, h: 2.2, d: 2.2, x: 0, y: 2.6, z: 0,
+    w: 2.2, h: 2.2, d: 2.2, x: natX, y: 2.6, z: 0,
     color: 0x14b8a6, metalness: 0.4, emissive: 0x0d9488, emissiveIntensity: 0.3,
     label: tr('NAT Gateway'),
     desc: tr('Lets private-subnet instances reach the internet for updates/API calls while staying unreachable from inbound connections. Outbound only.'),
@@ -164,8 +169,8 @@ export function buildVpc(scene, opts) {
   addLine(scene, [-6.5, 2.7, 0], [-6.5, 2.6, 5], 0x38bdf8);           // LB → Web
   addLine(scene, [-6.5, 2.7, 0], [4.5, 2.6, -4], 0x818cf8);           // LB → App1
   addLine(scene, [-6.5, 2.7, 0], [4.5, 2.6, 4], 0x818cf8);            // LB → App2
-  addLine(scene, [0, 2.6, 0], [4.5, 2.6, -4], 0x2dd4bf);              // NAT → App1
-  addLine(scene, [0, 2.6, 0], [4.5, 2.6, 4], 0x2dd4bf);               // NAT → App2
+  const appToNat = addLine(scene, [natX, 2.6, 0], [4.5, 2.6, -4], 0x2dd4bf, workbench ? .24 : .07);              // NAT → App1
+  const secondAppToNat = addLine(scene, [natX, 2.6, 0], [4.5, 2.6, 4], 0x2dd4bf);               // NAT → App2
   addLine(scene, [4.5, 2.6, -4], [9.8, 2.6, 0], 0xa78bfa);            // App1 → DB
   addLine(scene, [4.5, 2.6, 4], [9.8, 2.6, 0], 0xa78bfa);             // App2 → DB
 
@@ -174,19 +179,129 @@ export function buildVpc(scene, opts) {
   addLabel(scene, tr('Internet Gateway'), -12.8, 4.6, 0);
   addLabel(scene, tr('Load Balancer'), -6.5, 4.7, 0);
   addLabel(scene, tr('Web Server'), -6.5, 4.6, 5);
-  addLabel(scene, tr('NAT Gateway'), 0, 4.6, 0);
+  addLabel(scene, tr('NAT Gateway'), natX, 4.6, 0);
   addLabel(scene, tr('App Servers'), 4.5, 4.6, 0);
   addLabel(scene, tr('Database'), 9.8, 4.9, 0);
   addLabel(scene, tr('Public Subnet'), -6.5, 1.1, -6.2, { height: 0.75 });
   addLabel(scene, tr('Private Subnet'), 6.5, 1.1, -6.2, { height: 0.75 });
 
-  return parts;
+  if (!workbench) return parts;
+  secondAppToNat.visible = false;
+  const outbound = [
+    appToNat,
+    addLine(scene, [natX, 2.6, 0], [natX, 2.6, -4], 0x168d70, .24),
+    addLine(scene, [natX, 2.6, -4], [-12.8, 2.6, -4], 0x168d70, .24),
+    addLine(scene, [-12.8, 2.6, -4], [-12.8, 2.6, 0], 0x168d70, .24),
+    addLine(scene, [-12.8, 2.6, 0], [-17, 2.6, 0], 0x168d70, .24),
+  ];
+  addCyl(scene, parts, {
+    r: 1.15, h: 1.5, x: -17, y: 2.6, z: 0, color: 0x647b82,
+    label: tr('Internet endpoint'), desc: tr('The update server used for the outbound connection test.'),
+  });
+  addLabel(scene, tr('Internet endpoint'), -17, 4.6, 0);
+  const equipment = {
+    'Internet Gateway': 'router', 'NAT Gateway': 'nat', 'Load Balancer': 'balancer',
+    'App Server': 'server', 'Web Server': 'server', 'Database': 'storage', 'Internet endpoint': 'monitor',
+  };
+  const secondApp = scene.children.find(object => object.isMesh && object.position.x === 4.5 && object.position.z === 4);
+  if (secondApp) dressVpcDevice(secondApp, 'server');
+  for (const part of parts) {
+    const entry = Object.entries(equipment).find(([label]) => tr(label) === part.label);
+    if (entry) dressVpcDevice(part.mesh, entry[1]);
+  }
+  const blocker = new THREE.Mesh(new THREE.OctahedronGeometry(.55), new THREE.MeshBasicMaterial({ color: 0xff4d4d }));
+  blocker.position.set(3.2, 2.6, -3.25);
+  scene.add(blocker);
+  const marker = new THREE.Mesh(new THREE.SphereGeometry(.34, 14, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffe178 }));
+  scene.add(marker);
+  const route = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(4.5, 2.65, -4), new THREE.Vector3(natX, 2.65, 0),
+    new THREE.Vector3(natX, 2.65, -4), new THREE.Vector3(-12.8, 2.65, -4),
+    new THREE.Vector3(-12.8, 2.65, 0), new THREE.Vector3(-17, 2.65, 0),
+  ], false, 'catmullrom', 0);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  for (const part of parts) part.id = part.label;
+  function tick(time) {
+    const { installed, result, selected } = workbench.current;
+    blocker.visible = result === 'dropped';
+    outbound.forEach((link, i) => {
+      link.visible = result === 'reachable' || (installed && i === 0);
+      link.material.color.setHex(result === 'reachable' ? 0x12d594 : 0x677e84);
+      link.material.emissive.copy(link.material.color);
+      link.material.opacity = result === 'reachable' ? 1 : .45;
+    });
+    marker.visible = result === 'reachable' && !reducedMotion.matches;
+    if (marker.visible) route.getPoint((time % 4) / 4, marker.position);
+    for (const part of parts) {
+      part.mesh.material.emissive?.setHex(part.id === selected ? 0x1c6ba6 : 0x000000);
+      part.mesh.material.emissiveIntensity = .45;
+    }
+  }
+  tick(0);
+  return { parts, tick };
 }
+
+const nodes = ['App Server', 'Private Subnet', 'NAT Gateway', 'Public Subnet', 'Internet Gateway', 'Internet endpoint'];
+const details = {
+  'App Server': '10.0.2.10 · The private instance needs to reach an update server.',
+  'Private Subnet': '10.0.2.0/24 · Its route table decides where non-local traffic goes.',
+  'NAT Gateway': 'Public subnet · Translates outbound connections from the private subnet.',
+  'Public Subnet': '10.0.1.0/24 · Its default route already points to the internet gateway.',
+  'Internet Gateway': 'Connects this VPC to the internet.',
+  'Internet endpoint': 'Receives the outbound connection after the NAT gateway translates it.',
+};
 
 export default function Vpc3D() {
   const tr = useVizT();
   const { lang } = useLanguage();
-  // key={lang}: ModelViewer builds the scene once, so remount to rebuild
-  // the floating labels / part info in the newly chosen language.
-  return <ModelViewer key={lang} buildScene={(scene, opts) => buildVpc(scene, { ...opts, tr })} cameraPos={[20, 14, 24]} target={[0, 2, 0]} />;
+  const [selected, setSelected] = useState('App Server');
+  const [installed, setInstalled] = useState(false);
+  const [result, setResult] = useState(null);
+  const workbench = useRef(null);
+  workbench.current = { installed, result, selected: tr(selected) };
+
+  return <section className="hw-workbench" aria-label={tr('Virtual network workbench')}>
+    <div className="hw-visual">
+      <div className="hw-toolbar"><strong>{tr('Virtual network')}</strong><span>10.0.0.0/16</span></div>
+      <div className="hw-board-canvas relative">
+        {result && <div className={'pointer-events-none absolute left-3 top-3 z-10 rounded-md px-3 py-2 text-sm font-semibold text-white ' +
+          (result === 'reachable' ? 'bg-[#11634d]' : 'bg-[#a43333]')}>
+          {tr(result === 'reachable' ? 'Route active: connection verified' : 'Traffic stopped: no default route')}
+        </div>}
+        <ModelViewer key={lang} buildScene={(scene) => buildVpc(scene, { tr, workbench })}
+          cameraPos={[1, 35, 35]} target={[-3, 2, 0]} background="#e6e9e8" reducedMotion tickUnderReducedMotion
+          onInspect={label => {
+            const node = nodes.find(name => tr(name) === label);
+            if (node) setSelected(node);
+          }} />
+      </div>
+    </div>
+    <aside className="hw-inspector">
+      <h3>{tr('Restore outbound access')}</h3>
+      <p>{tr('The private app server cannot reach its update service. Inspect the subnet route and test a repair.')}</p>
+      <label className="grid gap-2">{tr('Inspect a component')}
+        <select value={selected} onChange={event => setSelected(event.target.value)}>
+          {nodes.map(node => <option key={node} value={node}>{tr(node)}</option>)}
+        </select>
+      </label>
+      <p>{tr(details[selected])}</p>
+      <div className="hw-readout" role="status">
+        <b>{tr('Private route table')}</b>
+        <span>10.0.0.0/16 → {tr('Local')}</span>
+        <span>{installed ? '0.0.0.0/0 → ' + tr('NAT Gateway') : tr('No default route')}</span>
+        {result && <b>{tr(result === 'reachable' ? 'Connection verified' : 'Dropped: no route to the endpoint')}</b>}
+        {result === 'reachable' && <span>{tr('App Server → NAT Gateway → Internet Gateway → Internet endpoint')}</span>}
+      </div>
+      <button type="button" onClick={() => { setInstalled(!installed); setResult(null); }}>
+        {tr(installed ? 'Remove default route' : 'Add default route via NAT')}
+      </button>
+      <button type="button" className="hw-action" onClick={() => setResult(installed ? 'reachable' : 'dropped')}>
+        {tr('Test outbound connection')}
+      </button>
+      <button type="button" onClick={() => { setInstalled(false); setResult(null); setSelected('App Server'); }}>
+        {tr('Reset')}
+      </button>
+    </aside>
+  </section>;
 }
