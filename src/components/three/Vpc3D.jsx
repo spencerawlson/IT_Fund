@@ -224,7 +224,7 @@ export function buildVpc(scene, opts) {
   for (const part of parts) part.id = part.label;
   function tick(time) {
     const { installed, result, selected } = workbench.current;
-    blocker.visible = result === 'dropped';
+    blocker.visible = result === 'dropped' || result === 'private-source';
     outbound.forEach((link, i) => {
       link.visible = result === 'reachable' || (installed && i === 0);
       link.material.color.setHex(result === 'reachable' ? 0x12d594 : 0x677e84);
@@ -232,7 +232,7 @@ export function buildVpc(scene, opts) {
       link.material.opacity = result === 'reachable' ? 1 : .45;
     });
     marker.visible = result === 'reachable' && !reducedMotion.matches;
-    if (marker.visible) route.getPoint((time % 4) / 4, marker.position);
+    if (marker.visible) route.getPoint(1 - Math.abs(1 - (time % 8) / 4), marker.position);
     for (const part of parts) {
       part.mesh.material.emissive?.setHex(part.id === selected ? 0x1c6ba6 : 0x000000);
       part.mesh.material.emissiveIntensity = .45;
@@ -256,7 +256,8 @@ export default function Vpc3D() {
   const tr = useVizT();
   const { lang } = useLanguage();
   const [selected, setSelected] = useState('App Server');
-  const [installed, setInstalled] = useState(false);
+  const [nextHop, setNextHop] = useState('none');
+  const installed = nextHop === 'nat';
   const [result, setResult] = useState(null);
   const workbench = useRef(null);
   workbench.current = { installed, result, selected: tr(selected) };
@@ -267,7 +268,7 @@ export default function Vpc3D() {
       <div className="hw-board-canvas relative">
         {result && <div className={'pointer-events-none absolute left-3 top-3 z-10 rounded-md px-3 py-2 text-sm font-semibold text-white ' +
           (result === 'reachable' ? 'bg-[#11634d]' : 'bg-[#a43333]')}>
-          {tr(result === 'reachable' ? 'Route active: connection verified' : 'Traffic stopped: no default route')}
+          {tr(result === 'reachable' ? 'Route active: connection verified' : 'Traffic stopped: outbound test failed')}
         </div>}
         <ModelViewer key={lang} buildScene={(scene) => buildVpc(scene, { tr, workbench })}
           cameraPos={[1, 35, 35]} target={[-3, 2, 0]} background="#e6e9e8" reducedMotion tickUnderReducedMotion
@@ -289,17 +290,22 @@ export default function Vpc3D() {
       <div className="hw-readout" role="status">
         <b>{tr('Private route table')}</b>
         <span>10.0.0.0/16 → {tr('Local')}</span>
-        <span>{installed ? '0.0.0.0/0 → ' + tr('NAT Gateway') : tr('No default route')}</span>
-        {result && <b>{tr(result === 'reachable' ? 'Connection verified' : 'Dropped: no route to the endpoint')}</b>}
-        {result === 'reachable' && <span>{tr('App Server → NAT Gateway → Internet Gateway → Internet endpoint')}</span>}
+        <span>{nextHop === 'none' ? tr('No default route') : '0.0.0.0/0 → ' + tr(installed ? 'NAT Gateway' : 'Internet Gateway')}</span>
+        {result && <b>{tr(result === 'reachable' ? 'Connection verified' : result === 'private-source' ? 'Dropped: the instance has no public address' : 'Dropped: no route to the endpoint')}</b>}
+        {result === 'reachable' && <><span>{tr('Matched 0.0.0.0/0. NAT translates the source for the outbound connection.')}</span>
+          <span>{tr('The reply returns through NAT to the private app server.')}</span></>}
       </div>
-      <button type="button" onClick={() => { setInstalled(!installed); setResult(null); }}>
-        {tr(installed ? 'Remove default route' : 'Add default route via NAT')}
-      </button>
-      <button type="button" className="hw-action" onClick={() => setResult(installed ? 'reachable' : 'dropped')}>
+      <label className="grid gap-2">{tr('Default route next hop')}
+        <select value={nextHop} onChange={event => { setNextHop(event.target.value); setResult(null); }}>
+          <option value="none">{tr('No default route')}</option>
+          <option value="gateway">{tr('Internet Gateway')}</option>
+          <option value="nat">{tr('NAT Gateway')}</option>
+        </select>
+      </label>
+      <button type="button" className="hw-action" onClick={() => setResult(installed ? 'reachable' : nextHop === 'gateway' ? 'private-source' : 'dropped')}>
         {tr('Test outbound connection')}
       </button>
-      <button type="button" onClick={() => { setInstalled(false); setResult(null); setSelected('App Server'); }}>
+      <button type="button" onClick={() => { setNextHop('none'); setResult(null); setSelected('App Server'); }}>
         {tr('Reset')}
       </button>
     </aside>

@@ -127,6 +127,12 @@ function DecodePanel({ packet }) {
   return (
     <section className="glass-1 rounded-2xl p-4" aria-live="polite">
       <h4 className="text-base font-bold text-[rgb(var(--ink-1-rgb))]">{tr('Packet {no} — {title}', { no: packet.no, title: tr(decode.title) })}</h4>
+      <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-ink-2">
+        <span><strong>{tr('Source')}</strong> {packet.source}</span>
+        <span aria-hidden="true">→</span>
+        <span><strong>{tr('Destination')}</strong> {packet.dest}</span>
+        <span className="rounded bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-800">{packet.protocol}</span>
+      </p>
       <div className="mt-3 space-y-3">
         {decode.fields.map((f) => (
           <div key={f.name} className="rounded-xl bg-white/70 px-3 py-2">
@@ -223,7 +229,8 @@ function CheckQuestions({ questions }) {
 export default function PacketJourney({ journey }) {
   const tr = useVizT();
   const [selectedNo, setSelectedNo] = useState(journey.packets[0]?.no ?? null);
-  const selected = journey.packets.find((p) => p.no === selectedNo) ?? null;
+  const packetIndex = journey.packets.findIndex(packet => packet.no === selectedNo);
+  const selected = journey.packets[packetIndex] ?? null;
   return (
     <div className="space-y-6">
       <p className="flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
@@ -231,32 +238,33 @@ export default function PacketJourney({ journey }) {
         <span><strong>{tr('Simulated walkthrough.')}</strong> {tr(journey.simulatedNote)}</span>
       </p>
 
-      <section aria-label={tr('Who is talking')}>
-        <h3 className="mb-2 text-lg font-bold text-[rgb(var(--ink-1-rgb))]">{tr('Who is talking')}</h3>
-        <EndpointStrip endpoints={journey.endpoints} />
-      </section>
-
-      <section aria-label={tr('The journey')}>
-        <h3 className="mb-2 text-lg font-bold text-[rgb(var(--ink-1-rgb))]">{tr('The journey')}</h3>
-        <FlowDiagram nodes={journey.nodes} />
-      </section>
-
-      <section aria-label={tr('Protocols involved')}>
-        <h3 className="mb-2 text-lg font-bold text-[rgb(var(--ink-1-rgb))]">{tr('Protocols involved')}</h3>
-        <ProtocolCards protocols={journey.protocols} />
-      </section>
-
-      {journey.records && <RecordTypes records={journey.records} />}
-
-      <section aria-label={tr('Packet capture')}>
-        <h3 className="mb-2 flex items-center gap-2 text-lg font-bold text-[rgb(var(--ink-1-rgb))]">
+      <section aria-label={tr('Packet capture')} className="space-y-3">
+        <h3 className="flex items-center gap-2 text-lg font-bold text-[rgb(var(--ink-1-rgb))]">
           <Clock className="h-4 w-4 text-[rgb(var(--action-rgb))]" aria-hidden="true" />
           {tr('Packet capture')}
         </h3>
-        <PacketTable packets={journey.packets} selected={selectedNo} onSelect={setSelectedNo} />
+        <p className="text-sm text-ink-2">{tr('Follow one packet at a time. Read who sent it, then inspect the fields that explain what happens next.')}</p>
+        {selected && <div className="flex flex-wrap items-center gap-2">
+          <button type="button" className="glass-btn min-h-11 rounded-lg px-3 text-sm disabled:opacity-50"
+            disabled={packetIndex === 0} onClick={() => setSelectedNo(journey.packets[packetIndex - 1].no)}>{tr('Previous packet')}</button>
+          <button type="button" className="glass-btn min-h-11 rounded-lg px-3 text-sm disabled:opacity-50"
+            disabled={packetIndex === journey.packets.length - 1} onClick={() => setSelectedNo(journey.packets[packetIndex + 1].no)}>{tr('Next packet')}</button>
+          <span className="text-sm text-ink-2">{packetIndex + 1} / {journey.packets.length}</span>
+        </div>}
+        <DecodePanel packet={selected} />
+        <details className="rounded-xl glass-1 p-3">
+          <summary className="cursor-pointer font-semibold">{tr('All captured packets')}</summary>
+          <PacketTable packets={journey.packets} selected={selectedNo} onSelect={setSelectedNo} />
+        </details>
       </section>
 
-      <DecodePanel packet={selected} />
+      <details className="space-y-3 rounded-xl glass-1 p-3">
+        <summary className="cursor-pointer font-semibold">{tr('Endpoints and protocol reference')}</summary>
+        <EndpointStrip endpoints={journey.endpoints} />
+        <FlowDiagram nodes={journey.nodes} />
+        <ProtocolCards protocols={journey.protocols} />
+        {journey.records && <RecordTypes records={journey.records} />}
+      </details>
 
       {journey.callouts && (
         <section aria-label={tr('Worth knowing')} className="space-y-2">

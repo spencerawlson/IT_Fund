@@ -44,6 +44,8 @@ describe('AnimationShell transport (slice 3)', () => {
     const root = render(<TcpAnimation />);
     expect(allText(root.root).join(' ')).toContain('Step 1 / 10');
     expect(buttonByLabel(root.root, 'Previous step').props.disabled).toBe(true);
+    act(() => vi.advanceTimersByTime(10000));
+    expect(allText(root.root).join(' ')).toContain('Step 1 / 10');
 
     act(() => buttonByLabel(root.root, 'Next step').props.onClick());
     expect(allText(root.root).join(' ')).toContain('Step 2 / 10');

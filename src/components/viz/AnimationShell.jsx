@@ -14,7 +14,7 @@ import { useVizT } from './vizI18n';
 
 export function useAnimationShell(steps, interval = 2400, deps = []) {
   const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const total = steps.length;
   const atStart = step <= 0;
   const atEnd = step >= total - 1;
@@ -34,11 +34,11 @@ export function useAnimationShell(steps, interval = 2400, deps = []) {
   }, [total]);
   const prev = useCallback(() => goTo(step - 1), [goTo, step]);
   const next = useCallback(() => goTo(step + 1), [goTo, step]);
-  const reset = useCallback(() => { setStep(0); setPlaying(true); }, []);
+  const reset = useCallback(() => { setStep(0); setPlaying(false); }, []);
   const toggle = useCallback(() => {
-    if (atEnd) { reset(); return; }
+    if (atEnd) { setStep(0); setPlaying(true); return; }
     setPlaying((p) => !p);
-  }, [atEnd, playing, reset]);
+  }, [atEnd]);
 
   return {
     step, setStep, playing, setPlaying, total, atStart, atEnd,

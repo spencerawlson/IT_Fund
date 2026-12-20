@@ -538,7 +538,7 @@ export const PROTOCOL_JOURNEYS = {
       { label: 'Server', ip: '93.184.216.34', role: 'www.example.com' },
     ],
     nodes: [
-      { title: 'TCP handshake', icon: ArrowRightLeft, accent: 'teal', body: 'TLS needs a reliable connection first — the usual three-packet handshake, on port 443.' },
+      { title: 'TCP handshake', icon: ArrowRightLeft, accent: 'teal', body: 'This capture uses HTTPS over TCP. The TCP connection opens on port 443 before the TLS handshake.' },
       { title: 'ClientHello', icon: Send, accent: 'blue', body: 'The client offers its TLS versions, cipher suites, and a key share — plus the name it wants (SNI).' },
       { title: 'ServerHello', icon: Server, accent: 'blue', body: 'The server picks TLS 1.3 and a cipher, and sends its own key share.' },
       { title: 'Certificate + Finished', icon: ShieldCheck, accent: 'amber', body: 'The server proves who it is with its certificate — then both sides switch to encrypted messages.' },
@@ -559,7 +559,7 @@ export const PROTOCOL_JOURNEYS = {
             { name: 'Destination port', value: '443', meaning: 'HTTPS — the TLS port. Port 443 is what tells the server “expect TLS, not plain HTTP.”' },
             { name: 'Flags', value: 'SYN', meaning: 'Open the connection.' },
           ],
-          note: 'TLS cannot run without TCP underneath — the handshake comes first.',
+          note: 'In this TCP-based capture, the TCP handshake comes first. HTTP/3 uses QUIC with TLS instead.',
         },
       },
       {
