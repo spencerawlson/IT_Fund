@@ -14,8 +14,8 @@ vi.mock('@/api/voice', async () => {
   function useCypherVoice() {
     const [playing, setPlaying] = React.useState(false);
     const [subtitle, setSubtitle] = React.useState('');
-    const play = React.useCallback(async (text, character, purpose) => {
-      voiceControl.plays.push({ text, character, purpose });
+    const play = React.useCallback(async (text, character, purpose, lang) => {
+      voiceControl.plays.push({ text, character, purpose, lang });
       setSubtitle(text);
       setPlaying(true);
       setTimeout(() => { setPlaying(false); setSubtitle(''); }, 2000);
@@ -78,6 +78,9 @@ describe('SocClosing', () => {
     expect(voiceControl.plays[1].text).toBe(MISSIONS['net-acl-001'].closingExplain);
     expect(voiceControl.plays[1].purpose).toBe('briefing'); // explain is reserve-protected + element-routed (2026-12-17)
     expect(voiceControl.plays.filter((p, i) => i !== 1).every((p) => p.purpose === 'briefing')).toBe(true);
+    // Lang reaches play(): without it FR/ES closing lines synthesized
+    // as English on the backend path (2026-12-19 SOC silence audit).
+    expect(voiceControl.plays.every((p) => p.lang === 'en')).toBe(true);
     expect(voiceControl.plays[4].text).toContain('you helped us solve the problem we had');
     expect(hasText(r.root, 'Mission complete — well done!')).toBe(true);
     expect(hasText(r.root, 'Operation Packet Flood')).toBe(true);

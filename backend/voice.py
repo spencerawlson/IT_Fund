@@ -103,7 +103,12 @@ MAX_CHUNK_WORKERS = 6
 #: + OpenAI 60 s, with no frontend deadline at all. A provider that
 #: misses this budget degrades to the next provider / text fallback
 #: instead of holding the panel indefinitely.
-SYNTH_DEADLINE_SECONDS = float(os.getenv("VOICE_SYNTH_DEADLINE_SECONDS", "40"))
+#: 25 s, not 40: ElevenLabs then the Realtime fallback run sequentially
+#: inside one request, and the frontend aborts the speak fetch at 55 s
+#: (SPEAK_TIMEOUT_MS in src/api/voice.js). Two 40 s attempts could never
+#: both finish inside that window, so a slow ElevenLabs failure plus a
+#: working fallback still arrived as silence (2026-12-19 SOC room).
+SYNTH_DEADLINE_SECONDS = float(os.getenv("VOICE_SYNTH_DEADLINE_SECONDS", "25"))
 ELEVENLABS_TIMEOUT = float(os.getenv("ELEVENLABS_TIMEOUT", "20"))
 OPENAI_REALTIME_TIMEOUT = float(os.getenv("OPENAI_REALTIME_TIMEOUT", os.getenv("OPENAI_TTS_TIMEOUT", "35")))
 #: After an ElevenLabs synthesis failure (payment/credits/outage),
@@ -740,11 +745,23 @@ def _synthesize_missing(provider, voice_id: str, character: str, chunks: list[st
         futures = [pool.submit(_one, i) for i in missing]
         deadline = time.monotonic() + SYNTH_DEADLINE_SECONDS
         try:
+            first_error = None
             for f in futures:
                 # One shared deadline for the whole attempt, not per
                 # chunk: a stalled provider raises here and the caller
                 # falls back, instead of the panel hanging forever.
-                f.result(timeout=max(0.1, deadline - time.monotonic()))
+                # A failed chunk does not abandon its siblings: they
+                # finish and cache, so a retry only re-synthesizes the
+                # chunk that actually failed.
+                try:
+                    f.result(timeout=max(0.1, deadline - time.monotonic()))
+                except FuturesTimeoutError:
+                    raise
+                except Exception as exc:  # noqa: BLE001 - re-raised below
+                    if first_error is None:
+                        first_error = exc
+            if first_error is not None:
+                raise first_error
         except FuturesTimeoutError as exc:
             raise TimeoutError(
                 f"{provider_name} synthesis exceeded {SYNTH_DEADLINE_SECONDS}s deadline"
@@ -754,6 +771,29 @@ def _synthesize_missing(provider, voice_id: str, character: str, chunks: list[st
             # does finish still lands in the disk cache for the retry.
             pool.shutdown(wait=False, cancel_futures=True)
     return [a for a in audios if a is not None]
+
+
+def _synthesize_fallback_with_retry(provider, voice_id: str, character: str, chunks: list[str], cached_audios: list, lang: str) -> list[bytes]:
+    """Realtime fallback synthesis with one retry of the missing chunks.
+
+    One transient chunk failure (a Realtime error event, a transcript
+    mismatch, a stalled session) used to kill the whole response: the
+    SOC briefing went silent even though the sibling chunk had already
+    synthesized and cached (2026-12-19, after PR #331 orphaned the
+    mixed-provider cache and every SOC line had to synthesize fresh).
+    The retry re-reads this provider's cache namespace, so it only
+    re-synthesizes the chunk that failed, in the same pinned voice.
+    The circuit breaker a failed chunk tripped is reset for the retry;
+    if the retry also fails it re-trips and the caller degrades to
+    text-only as before."""
+    provider_name = _fallback_cache_provider(character)
+    try:
+        return _synthesize_missing(provider, voice_id, character, chunks, cached_audios, lang, provider_name)
+    except Exception:
+        log.warning("Realtime fallback chunk failed; retrying missing chunks once", exc_info=True)
+        _reset_realtime_circuit()
+        fresh_cached = _cached_audios_for(provider_name, character, chunks, voice_id, lang)
+        return _synthesize_missing(provider, voice_id, character, chunks, fresh_cached, lang, provider_name)
 
 
 def _audio_envelope(character: str, speakable: str, audios: list[bytes], cached: bool) -> dict:
@@ -859,7 +899,7 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
         fb = get_fallback_provider()
         if fb is not None:
             try:
-                audios = _synthesize_missing(fb, voice_id or "", character, chunks, realtime_cached, lang, _fallback_cache_provider(character))
+                audios = _synthesize_fallback_with_retry(fb, voice_id, character, chunks, realtime_cached, lang)
                 _log_call(user_id, character, len(speakable), cached=False, error=False, model=OPENAI_REALTIME_MODEL)
                 return _audio_envelope(character, speakable, audios, cached=False)
             except Exception:
@@ -881,7 +921,7 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
             fb = get_fallback_provider()
             if fb is not None:
                 try:
-                    audios = _synthesize_missing(fb, voice_id or "", character, chunks, realtime_cached, lang, _fallback_cache_provider(character))
+                    audios = _synthesize_fallback_with_retry(fb, voice_id, character, chunks, realtime_cached, lang)
                     _log_call(user_id, character, len(speakable), cached=False, error=False, model=OPENAI_REALTIME_MODEL)
                     return _audio_envelope(character, speakable, audios, cached=False)
                 except Exception:
@@ -903,7 +943,7 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
         fb = get_fallback_provider()
         if fb is not None:
             try:
-                audios = _synthesize_missing(fb, voice_id or "", character, chunks, realtime_cached, lang, _fallback_cache_provider(character))
+                audios = _synthesize_fallback_with_retry(fb, voice_id, character, chunks, realtime_cached, lang)
                 _log_call(user_id, character, len(speakable), cached=False, error=False, model=OPENAI_REALTIME_MODEL)
                 return _audio_envelope(character, speakable, audios, cached=False)
             except Exception:

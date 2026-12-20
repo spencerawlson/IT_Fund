@@ -35,7 +35,7 @@ export const LABS_REDIRECT_S = 6;
  */
 export default function SocClosing({ turns, nextMission, onReview, background = '#F8F7FF' }) {
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const voiceRef = useRef({ talking: false, level: 0 });
   const voice = useCypherVoice(voiceRef);
   const speakerRef = useRef('wide');
@@ -77,8 +77,8 @@ export default function SocClosing({ turns, nextMission, onReview, background = 
       // of silent-advancing if playback is refused.
       spokenRef.current = idx;
       sawPlayingRef.current = -1;
-      lastPlayRef.current = { text, character: turn.speaker, purpose };
-      playRef.current?.(text, turn.speaker, purpose);
+      lastPlayRef.current = { text, character: turn.speaker, purpose, lang };
+      playRef.current?.(text, turn.speaker, purpose, lang);
       if (capRef.current) clearTimeout(capRef.current);
       capRef.current = setTimeout(() => setIdx((i) => i + 1), (turn.explain ? EXPLAIN_CAP_S : TURN_CAP_S) * 1000);
       return undefined;
@@ -89,7 +89,7 @@ export default function SocClosing({ turns, nextMission, onReview, background = 
       return () => clearTimeout(t);
     }
     return undefined;
-  }, [idx, ended, turns, voice.loading, voice.playing, voice.needsGesture]);
+  }, [idx, ended, turns, lang, voice.loading, voice.playing, voice.needsGesture]);
 
   // Held for a tap: the safety cap must not advance the turn either.
   useEffect(() => {
@@ -105,7 +105,7 @@ export default function SocClosing({ turns, nextMission, onReview, background = 
     const last = lastPlayRef.current;
     if (!last) return;
     sawPlayingRef.current = -1;
-    playRef.current?.(last.text, last.character, last.purpose);
+    playRef.current?.(last.text, last.character, last.purpose, last.lang);
     if (capRef.current) clearTimeout(capRef.current);
     capRef.current = setTimeout(() => setIdx((i) => i + 1), (turns[idx]?.explain ? EXPLAIN_CAP_S : TURN_CAP_S) * 1000);
   };
