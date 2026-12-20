@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Play, Pause, RotateCcw, HelpCircle } from 'lucide-react';
+import { HelpCircle } from 'lucide-react';
 import { useVizT } from './vizI18n';
+import { useAnimationShell, AnimationTransport, AnimationSections, AnimationNote } from './AnimationShell';
 
 const STEPS = [
   { dir: 'right', label: 'Client → Server', badge: 'SYN', state: 'Client: SYN_SENT', seq: 'seq=0', ack: '—', size: '—', windows: [], note: 'analogy: "Hi, can we talk? Here is my starting number (0)."', explain: 'The client asks the server to open a connection. SYN means synchronize — the client proposes an initial sequence number so both sides agree where data starts. No data is sent yet.' },
@@ -26,18 +27,8 @@ const colorMap = {
 
 export default function TcpAnimation() {
   const tr = useVizT();
-  const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(true);
-
-  useEffect(() => {
-    if (!playing || step >= STEPS.length - 1) return;
-    const t = setTimeout(() => setStep((s) => s + 1), 2600);
-    return () => clearTimeout(t);
-  }, [step, playing]);
-
-  const current = STEPS[step];
-  const reset = () => { setStep(0); setPlaying(true); };
-  const toggle = () => setPlaying((p) => !p);
+  const shell = useAnimationShell(STEPS, 2600);
+  const { step, current } = shell;
 
   // Packet is centered on its position (-translate-x-1/2), so keep travel within the stage padding
   // to avoid clipping the packet (and the endpoint cards) against the overflow-hidden edges.
@@ -100,22 +91,9 @@ export default function TcpAnimation() {
       </div>
 
       {/* Concept + controls */}
-      <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]">
-        <div className="rounded-lg border border-black/10 bg-black/[0.06] px-4 py-3 text-sm">
-          <p className="font-semibold text-ink-1">{tr(current.label)}</p>
-          <p className="text-ink-3">{tr(current.note)}</p>
-          <p className="mt-1.5 text-ink-2">{tr(current.explain)}</p>
-        </div>
-        <div className="flex sm:flex-col items-center gap-2">
-          <button onClick={toggle} className="flex items-center gap-2 rounded-lg bg-black/[0.04] px-3 py-2 text-xs font-semibold text-ink-1 transition hover:bg-black/[0.05]">
-            {playing && step < STEPS.length - 1 ? <Pause size={14} /> : <Play size={14} />}
-            {playing && step < STEPS.length - 1 ? tr('Pause') : tr('Play')}
-          </button>
-          <button onClick={reset} className="flex items-center gap-2 rounded-lg border border-black/10 px-3 py-2 text-xs font-semibold text-ink-2 transition hover:bg-black/[0.03]">
-            <RotateCcw size={14} /> {tr('Restart')}
-          </button>
-        </div>
-      </div>
+      <AnimationNote label={current.label} note={current.note} badge={current.badge}>
+        <p className="mt-1.5 text-ink-2">{tr(current.explain)}</p>
+      </AnimationNote>
 
       {/* Quick legend */}
       <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px] text-ink-3">
@@ -126,12 +104,8 @@ export default function TcpAnimation() {
         <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1">{tr('seq/ack = ordering numbers')}</span>
       </div>
 
-      {/* Scrubber */}
-      <div className="mt-4 flex items-center gap-1.5">
-        {STEPS.map((_, i) => (
-          <button key={i} onClick={() => setStep(i)} aria-label={tr('Go to step {n}', { n: i + 1 })} className="flex h-8 items-center px-0.5"><span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-blue-400' : 'w-1.5 bg-black/[0.06]'}`} /></button>
-        ))}
-      </div>
+      <AnimationTransport shell={shell} accent="bg-blue-400" />
+      <AnimationSections steps={STEPS} />
     </div>
   );
 }

@@ -139,3 +139,64 @@ describe('SIMULATOR_IDS (src/pages/Lab.jsx)', () => {
     expect(SIMULATOR_IDS.size).toBe(expected.length);
   });
 });
+
+describe('LabGallery search + sticky bar (slice 3)', () => {
+  function typeQuery(renderer, value) {
+    const input = renderer.root.findByType('input');
+    act(() => input.props.onChange({ target: { value } }));
+  }
+
+  it('search narrows by name and keyword, accent-insensitively', () => {
+    const root = renderGallery();
+    typeQuery(root, 'tcp');
+    expect(cardLabels(root)).toEqual(['TCP Handshake']);
+    typeQuery(root, 'SUBNET calculator');
+    expect(cardLabels(root)).toEqual(['Subnet Calculator']);
+    typeQuery(root, 'blueprint');
+    expect(cardLabels(root)).toContain('OSI Model Blueprint');
+    act(() => root.unmount());
+  });
+
+  it('no match shows the empty state and Clear search restores all', () => {
+    const root = renderGallery();
+    typeQuery(root, 'zzzz');
+    expect(cardLabels(root)).toEqual([]);
+    const clear = root.root.findAllByType('button').find((b) => textOf(b).trim() === 'Clear search');
+    expect(clear).toBeDefined();
+    act(() => clear.props.onClick());
+    expect(cardLabels(root)).toHaveLength(SUBJECTS.length);
+    act(() => root.unmount());
+  });
+
+  it('controlled search/filter survive unmount and remount (return from a subject)', () => {
+    function Harness() {
+      const [filter, setFilter] = React.useState('all');
+      const [query, setQuery] = React.useState('');
+      const [open, setOpen] = React.useState(false);
+      if (open) {
+        return <button type="button" onClick={() => setOpen(false)}>back</button>;
+      }
+      return (
+        <LabGallery
+          subjects={SUBJECTS} categories={CATEGORIES}
+          onSelect={() => setOpen(true)} isSimulator={isSimulator} displayLabel={displayLabel}
+          filter={filter} onFilterChange={setFilter} query={query} onQueryChange={setQuery}
+        />
+      );
+    }
+    let root;
+    act(() => { root = TestRenderer.create(<Harness />); });
+    typeQuery(root, 'tcp');
+    expect(cardLabels(root)).toEqual(['TCP Handshake']);
+    // Open the subject (gallery unmounts), then come back.
+    const card = root.root.findAllByType('button')
+      .find((b) => b.findAllByType('h3').some((h) => textOf(h).trim() === 'TCP Handshake'));
+    act(() => card.props.onClick());
+    const back = root.root.findAllByType('button').find((b) => textOf(b).trim() === 'back');
+    expect(back).toBeDefined();
+    act(() => back.props.onClick());
+    expect(root.root.findByType('input').props.value).toBe('tcp');
+    expect(cardLabels(root)).toEqual(['TCP Handshake']);
+    act(() => root.unmount());
+  });
+});

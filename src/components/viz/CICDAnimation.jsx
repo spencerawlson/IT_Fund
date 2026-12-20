@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Play, Pause, RotateCcw } from 'lucide-react';
+
 import { useVizT } from './vizI18n';
+import { useAnimationShell, AnimationTransport, AnimationSections, AnimationNote } from './AnimationShell';
 
 const STAGES = [
   { left: 10, label: 'COMMIT', sub: 'Git push', note: 'A developer commits code and pushes to the repo. The pipeline triggers automatically on every push.' },
@@ -13,18 +14,8 @@ const STAGES = [
 
 export default function CICDAnimation() {
   const tr = useVizT();
-  const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(true);
-
-  useEffect(() => {
-    if (!playing || step >= STAGES.length - 1) return;
-    const t = setTimeout(() => setStep((s) => s + 1), 2600);
-    return () => clearTimeout(t);
-  }, [step, playing]);
-
-  const current = STAGES[step];
-  const reset = () => { setStep(0); setPlaying(true); };
-  const toggle = () => setPlaying((p) => !p);
+  const shell = useAnimationShell(STAGES, 2600);
+  const { step, current } = shell;
 
   return (
     <div>
@@ -73,39 +64,11 @@ export default function CICDAnimation() {
       </div>
 
       {/* Note */}
-      <div className="mt-4 rounded-lg border border-black/10 bg-black/[0.06] px-4 py-3 text-sm">
-        <p className="font-semibold text-ink-1">{tr(current.label)}: {tr(current.sub)}</p>
-        <p className="text-ink-3">{tr(current.note)}</p>
-      </div>
+      <AnimationNote label={current.label} note={current.note} badge={current.sub} />
 
       {/* Controls */}
-      <div className="mt-4 flex items-center gap-3">
-        <button
-          onClick={toggle}
-          className="flex items-center gap-2 rounded-lg bg-black/[0.04] px-4 py-2 text-sm font-semibold text-ink-1 transition hover:bg-black/[0.05]"
-        >
-          {playing && step < STAGES.length - 1 ? <Pause size={15} /> : <Play size={15} />}
-          {playing && step < STAGES.length - 1 ? tr('Pause') : tr('Play')}
-        </button>
-        <button
-          onClick={reset}
-          className="flex items-center gap-2 rounded-lg border border-black/10 px-4 py-2 text-sm font-semibold text-ink-2 transition hover:bg-black/[0.03]"
-        >
-          <RotateCcw size={15} /> Restart
-        </button>
-        <div className="ml-auto flex gap-1.5">
-          {STAGES.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setStep(i)}
-              aria-label={tr('Go to step {n}', { n: i + 1 })}
-              className="flex h-8 items-center px-0.5"
-            >
-              <span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-green-400' : 'w-1.5 bg-black/[0.06]'}`} />
-            </button>
-          ))}
-        </div>
-      </div>
+      <AnimationTransport shell={shell} accent="bg-green-400" />
+      <AnimationSections steps={STAGES} />
     </div>
   );
 }

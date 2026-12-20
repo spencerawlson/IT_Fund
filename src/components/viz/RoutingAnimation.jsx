@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Play, Pause, RotateCcw, HelpCircle, AlertTriangle } from 'lucide-react';
+import React, { useState } from 'react';
+import { HelpCircle, AlertTriangle } from 'lucide-react';
 import BreakItControls, { BREAK_SCENARIOS } from '@/components/lab/BreakItControls';
 import { useVizT } from './vizI18n';
+import { useAnimationShell, AnimationTransport, AnimationSections, AnimationNote } from './AnimationShell';
 
 const STEPS = [
   { label: 'Packet In', badge: 'Flow', note: 'A packet arrives at a router. The router reads the destination IP and consults its routing table.', scenarioNote: { 'packet-loss': 'Packet arrives but gets dropped before lookup completes.', 'router-down': 'No path available; router interface is offline.', 'nat-exhaust': 'Session is accepted, but NAT translation has no free port.', 'vpn-down': 'Encrypted tunnel is down; IPSec SA is unavailable.' } },
@@ -24,18 +25,9 @@ const PATHS = [
 
 export default function RoutingAnimation() {
   const tr = useVizT();
-  const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(true);
   const [scenario, setScenario] = useState('none');
-  useEffect(() => {
-    if (!playing || step >= STEPS.length - 1) return;
-    const t = setTimeout(() => setStep((s) => s + 1), 2600);
-    return () => clearTimeout(t);
-  }, [step, playing, scenario]);
-
-  const current = STEPS[step];
-  const reset = () => { setStep(0); setPlaying(true); };
-  const toggle = () => setPlaying((p) => !p);
+  const shell = useAnimationShell(STEPS, 2600, [scenario]);
+  const { step, current, setStep, setPlaying } = shell;
 
   const activePathUpTo = step + 1;
   const note = current.scenarioNote?.[scenario];
@@ -102,32 +94,17 @@ export default function RoutingAnimation() {
         </div>
       )}
 
-      <div className="mt-4 rounded-lg border border-black/10 bg-black/[0.06] px-4 py-3 text-sm">
-        <p className="font-semibold text-ink-1">{tr(current.label)}</p>
-        <p className="text-ink-3">{tr(current.note)}</p>
-      </div>
+      <AnimationNote label={current.label} note={current.note} badge={current.badge} />
 
       <BreakItControls scenarios={BREAK_SCENARIOS} scenario={scenario} onScenarioChange={(id) => { setScenario(id); setStep(0); setPlaying(true); }} />
 
-      <div className="mt-4 flex items-center gap-3">
-        <button onClick={toggle} className="flex items-center gap-2 rounded-lg bg-black/[0.04] px-4 py-2 text-sm font-semibold text-ink-1 transition hover:bg-black/[0.05]">
-          {playing && step < STEPS.length - 1 ? <Pause size={15} /> : <Play size={15} />}
-          {playing && step < STEPS.length - 1 ? tr('Pause') : tr('Play')}
-        </button>
-        <button onClick={reset} className="flex items-center gap-2 rounded-lg border border-black/10 px-4 py-2 text-sm font-semibold text-ink-2 transition hover:bg-black/[0.03]">
-          <RotateCcw size={15} /> {tr('Restart')}
-        </button>
-        <div className="ml-auto flex gap-1.5">
-          {STEPS.map((_, i) => (
-            <button key={i} onClick={() => setStep(i)} aria-label={tr('Go to step {n}', { n: i + 1 })} className="flex h-8 items-center px-0.5"><span className={`block h-1.5 rounded-full transition-all ${i === step ? 'w-6 bg-teal-400' : 'w-1.5 bg-black/[0.06]'}`} /></button>
-          ))}
-        </div>
-      </div>
+      <AnimationTransport shell={shell} accent="bg-teal-400" />
 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px] text-ink-3">
         <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1"><HelpCircle size={10}/> {tr('Routing table lookup')}</span>
         <span className="inline-flex items-center gap-1 rounded border border-black/10 bg-black/[0.06] px-2 py-1">{tr('NAT + VPN protections')}</span>
       </div>
+      <AnimationSections steps={STEPS} />
     </div>
   );
 }

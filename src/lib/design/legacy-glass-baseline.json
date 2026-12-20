@@ -17,7 +17,7 @@
   "src/components/academy/tutor/TutorChat.jsx": 4,
   "src/components/lab/BreakItControls.jsx": 3,
   "src/components/lab/FlowDiagram.jsx": 5,
-  "src/components/lab/LabGallery.jsx": 4,
+  "src/components/lab/LabGallery.jsx": 3,
   "src/components/three/ModelViewer.jsx": 1,
   "src/components/tools/NumberSystemConverter.jsx": 9,
   "src/components/tools/SubnetCalculator.jsx": 4,

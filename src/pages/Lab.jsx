@@ -103,7 +103,7 @@ export const SUBJECTS = [
   { id: 'auto-scaling', category: 'Cloud & Scale', kind: 'anim', icon: Gauge, label: 'Auto-Scaling', blurb: 'Watch instances scale out and back in with demand.' },
   { id: 'kubernetes', category: 'Cloud & Scale', kind: 'anim', icon: Container, label: 'Kubernetes', blurb: 'Deploy → pods → service → health → autoscale → config.' },
   { id: 'cicd', category: 'Cloud & Scale', kind: 'anim', icon: GitBranch, label: 'CI/CD Pipeline', blurb: 'Follow code from commit through build, test, and deploy.' },
-  { id: 'aws', category: 'Cloud & Scale', kind: 'anim', icon: CloudCog, label: 'Cloud Architecture', blurb: 'Trace a request across edge, load balancer, compute, and data.' },
+  { id: 'aws', category: 'Cloud & Scale', kind: 'anim', icon: CloudCog, label: 'AWS Architecture', blurb: 'Trace a request across edge, load balancer, compute, and data.' },
   // Security
   { id: 'tls', category: 'Security', kind: 'anim', icon: Lock, label: 'TLS Handshake', blurb: 'Certificate validation, key exchange, and encrypted records.' },
   { id: 'encryption', category: 'Security', kind: 'anim', icon: KeyRound, label: 'Encryption', blurb: 'Watch plaintext become ciphertext, and back again.' },
@@ -361,6 +361,11 @@ export default function Lab() {
     return item && RENDERERS[resolveId(item)] ? resolveId(item) : null;
   });
   const topRef = useRef(null);
+  // Gallery search/filter live here, not in LabGallery: opening a subject
+  // unmounts the gallery, and returning must restore it as left (slice 3).
+  const [galleryFilter, setGalleryFilter] = useState('all');
+  const [galleryQuery, setGalleryQuery] = useState('');
+  const galleryScrollRef = useRef(null);
 
   // Keep the URL in sync so a subject can be shared/deep-linked. Opening a
   // subject from the list pushes a history entry, so the browser Back button
@@ -375,7 +380,14 @@ export default function Lab() {
       url.searchParams.delete('item');
       window.history.replaceState(null, '', url);
     }
-    if (topRef.current) topRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (active) {
+      if (topRef.current) topRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (galleryScrollRef.current != null) {
+      // Back from a subject: land where the learner left the gallery,
+      // not at the top of 43 subjects.
+      window.scrollTo({ top: galleryScrollRef.current });
+      galleryScrollRef.current = null;
+    }
   }, [active]);
 
   useEffect(() => {
@@ -387,7 +399,10 @@ export default function Lab() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  const open = useCallback((id) => setActive(resolveId(id)), []);
+  const open = useCallback((id) => {
+    galleryScrollRef.current = window.scrollY;
+    setActive(resolveId(id));
+  }, []);
   // Return to the subject list. If we pushed this subject's history entry,
   // step back through it so Back/Forward stay consistent.
   const back = useCallback(() => {
@@ -434,7 +449,7 @@ export default function Lab() {
           </div>
         </header>}
 
-        {active ? <Stage key={active} id={active} /> : <LabGallery subjects={SUBJECTS} categories={CATEGORIES} onSelect={open} isSimulator={isSimulator} displayLabel={displayLabel} />}
+        {active ? <Stage key={active} id={active} /> : <LabGallery subjects={SUBJECTS} categories={CATEGORIES} onSelect={open} isSimulator={isSimulator} displayLabel={displayLabel} filter={galleryFilter} onFilterChange={setGalleryFilter} query={galleryQuery} onQueryChange={setGalleryQuery} />}
 
       </div>
     </div>

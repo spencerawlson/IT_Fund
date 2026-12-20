@@ -1,9 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 // Visual gallery for the Visual Lab. Replaces the old single dropdown: subjects are shown as
 // premium cards grouped by category, with a kind filter. Selecting a card opens it in the stage.
+// Slice 3: accent-insensitive search + a sticky search/filter bar; the
+// search and filter state can be lifted to the page (controlled props)
+// so returning from a subject restores the gallery exactly as left.
 
 export const KINDS = {
   '3d': { label: 'visual.kind.3d', dot: 'bg-teal-400', pill: 'border-teal-400/30 bg-teal-400/10 text-teal-700', grad: 'from-teal-500/30 to-cyan-500/10', icon: 'text-teal-700' },
@@ -23,6 +26,13 @@ const CATEGORY_KEY = {
   DevOps: 'visual.category.devops',
 };
 const FILTERS = [['all', 'visual.filter.all'], ['3d', 'visual.filter.3d'], ['blueprint', 'visual.filter.blueprint'], ['anim', 'visual.filter.anim'], ['tool', 'visual.filter.tool'], ['flow', 'visual.filter.flow']];
+
+// Accent- and case-insensitive matching, so "reseau" finds "Réseau" and
+// "tcp handshake" matches word-by-word in any order.
+export const normalizeSearch = (text) => (text || '')
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '');
 
 function Tile({ subject, onSelect, isSimulator, displayLabel }) {
   const { t, tOr, lang } = useLanguage();
@@ -52,59 +62,118 @@ function Tile({ subject, onSelect, isSimulator, displayLabel }) {
   );
 }
 
-export default function LabGallery({ subjects, categories, onSelect, isSimulator = () => false, displayLabel = (s) => s.label }) {
-  const { t, tOr } = useLanguage();
-  const [filter, setFilter] = useState('all');
+export default function LabGallery({
+  subjects, categories, onSelect, isSimulator = () => false, displayLabel = (s) => s.label,
+  filter: filterProp, onFilterChange, query: queryProp, onQueryChange,
+}) {
+  const { t, tOr, lang } = useLanguage();
+  const [filterState, setFilterState] = useState('all');
+  const [queryState, setQueryState] = useState('');
+  const filter = filterProp ?? filterState;
+  const query = queryProp ?? queryState;
+  const setFilter = onFilterChange ?? setFilterState;
+  const setQuery = onQueryChange ?? setQueryState;
 
   // The Interactive filter shows the hands-on tools AND the simulators: a
   // simulator's kind stays 'blueprint' (or 'anim' for the load balancer), so
   // it would otherwise be hidden here even though it is driven live.
-  const shown = useMemo(
-    () => (filter === 'all'
+  const shown = useMemo(() => {
+    const byKind = filter === 'all'
       ? subjects
       : filter === 'tool'
         ? subjects.filter((s) => s.kind === 'tool' || isSimulator(s.id))
-        : subjects.filter((s) => s.kind === filter)),
-    [subjects, filter, isSimulator],
-  );
+        : subjects.filter((s) => s.kind === filter);
+    const words = normalizeSearch(query).split(/\s+/).filter(Boolean);
+    if (!words.length) return byKind;
+    return byKind.filter((s) => {
+      const k = isSimulator(s.id) ? KINDS.simulator : (KINDS[s.kind] || KINDS.anim);
+      const haystack = normalizeSearch([
+        s.id, s.label, displayLabel(s, lang === 'en' ? undefined : tOr),
+        s.blurb, tOr(`visual.subject.${s.id}.blurb`, s.blurb),
+        s.category, tOr(CATEGORY_KEY[s.category] || '', s.category), t(k.label),
+      ].join(' '));
+      return words.every((w) => haystack.includes(w));
+    });
+  }, [subjects, filter, query, isSimulator, displayLabel, lang, t, tOr]);
   const byCategory = useMemo(
     () => categories.map((cat) => [cat, shown.filter((s) => s.category === cat)]).filter(([, list]) => list.length),
     [categories, shown],
   );
+  const clearAll = () => { setQuery(''); setFilter('all'); };
 
   return (
     <div>
-      {/* Kind filter */}
-      <div className="mb-6 flex flex-wrap gap-2">
-        {FILTERS.map(([id, labelKey]) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setFilter(id)}
-            aria-pressed={filter === id}
-            className={`min-h-[44px] rounded-full border px-4 py-1.5 text-small font-semibold transition ${
-              filter === id ? 'border-black/25 bg-black/[0.04] text-ink-1' : 'border-black/10 text-ink-2 hover:border-black/20 hover:text-ink-1'
-            }`}
-          >
-            {t(labelKey)}
-          </button>
-        ))}
+      {/* Search + kind filter, sticky under the mobile top bar (h-14 +
+          safe-area) so they stay reachable through all 43 subjects. */}
+      <div className="sticky top-[calc(3.5rem_+_min(env(safe-area-inset-top,0px),60px))] z-20 mb-6 rounded-2xl border border-black/10 bg-white/95 p-3 shadow-sm backdrop-blur lg:top-4">
+        <div className="relative">
+          <Search size={18} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label={t('visual.search')}
+            placeholder={t('visual.searchPlaceholder')}
+            className="min-h-11 w-full rounded-xl border border-black/10 bg-slate-50 py-2 pl-10 pr-11 text-base text-ink-1 placeholder:text-ink-3 focus:border-black/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/25 sm:text-small"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label={t('visual.clearSearch')}
+              className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl text-ink-2 transition hover:bg-slate-100 hover:text-ink-1"
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          {FILTERS.map(([id, labelKey]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setFilter(id)}
+              aria-pressed={filter === id}
+              className={`min-h-11 rounded-full border px-3.5 py-1.5 text-small font-semibold transition ${
+                filter === id ? 'border-black/25 bg-slate-100 text-ink-1' : 'border-black/10 text-ink-2 hover:border-black/20 hover:text-ink-1'
+              }`}
+            >
+              {t(labelKey)}
+            </button>
+          ))}
+          <span className="ml-auto text-caption text-ink-3" aria-live="polite">
+            {t('visual.shown', { n: shown.length })}
+          </span>
+        </div>
       </div>
 
-      <div className="space-y-9">
-        {byCategory.map(([cat, list]) => (
-          <section key={cat} aria-labelledby={`cat-${cat}`}>
-            <div className="mb-3 flex items-center gap-3">
-              <h2 id={`cat-${cat}`} className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tOr(CATEGORY_KEY[cat] || '', cat)}</h2>
-              <span className="h-px flex-1 bg-black/[0.04]" />
-              <span className="text-caption text-ink-3">{list.length}</span>
-            </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((s) => <Tile key={s.id} subject={s} onSelect={onSelect} isSimulator={isSimulator} displayLabel={displayLabel} />)}
-            </div>
-          </section>
-        ))}
-      </div>
+      {shown.length === 0 ? (
+        <div className="rounded-2xl glass-1 px-5 py-10 text-center">
+          <p className="text-body text-ink-2">{t('visual.noResults', { query: query.trim() })}</p>
+          <button
+            type="button"
+            onClick={clearAll}
+            className="mt-4 inline-flex min-h-11 items-center rounded-full border border-black/15 px-4 py-2 text-small font-semibold text-ink-1 transition hover:border-black/30 hover:bg-slate-100"
+          >
+            {t('visual.clearSearch')}
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-9">
+          {byCategory.map(([cat, list]) => (
+            <section key={cat} aria-labelledby={`cat-${cat}`}>
+              <div className="mb-3 flex items-center gap-3">
+                <h2 id={`cat-${cat}`} className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tOr(CATEGORY_KEY[cat] || '', cat)}</h2>
+                <span className="h-px flex-1 bg-black/[0.04]" />
+                <span className="text-caption text-ink-3">{list.length}</span>
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {list.map((s) => <Tile key={s.id} subject={s} onSelect={onSelect} isSimulator={isSimulator} displayLabel={displayLabel} />)}
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
