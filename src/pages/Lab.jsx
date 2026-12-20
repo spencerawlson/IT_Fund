@@ -99,7 +99,7 @@ export const SUBJECTS = [
   // Cloud & Scale
   { id: 'vpc', category: 'Cloud & Scale', kind: '3d', icon: Cloud, label: 'Virtual Network', blurb: 'Fly through a VPC: subnets, gateways, load balancer, and instances.' },
   { id: 'cloud', category: 'Cloud & Scale', kind: 'blueprint', icon: Cloud, label: 'Cloud Architecture Blueprint', blurb: 'Drive a live cloud on one screen — scale out under traffic, fail over across availability zones, watch the bill move.' },
-  { id: 'load-balancer', category: 'Cloud & Scale', kind: 'anim', icon: Shuffle, label: 'Load Balancer', blurb: 'Drive a live balancer on one screen — six strategies on the left, the flow in the middle, the server pool on the right.' },
+  { id: 'load-balancer', category: 'Cloud & Scale', kind: 'anim', icon: Shuffle, label: 'Load Balancer', blurb: 'Drive a live balancer on one screen — six strategies, a live flow diagram, and a server pool you can kill and revive.' },
   { id: 'auto-scaling', category: 'Cloud & Scale', kind: 'anim', icon: Gauge, label: 'Auto-Scaling', blurb: 'Watch instances scale out and back in with demand.' },
   { id: 'kubernetes', category: 'Cloud & Scale', kind: 'anim', icon: Container, label: 'Kubernetes', blurb: 'Deploy → pods → service → health → autoscale → config.' },
   { id: 'cicd', category: 'Cloud & Scale', kind: 'anim', icon: GitBranch, label: 'CI/CD Pipeline', blurb: 'Follow code from commit through build, test, and deploy.' },
@@ -207,7 +207,7 @@ const BUILD_IN_LAB = {
   'python-lab': ['py-basics-001', 'py-netauto-001', 'py-automation-001'],
 };
 
-const isWorkbench = (id) => id === 'motherboard' || id === 'server-rack' || id === 'switch' || id === 'rack-server';
+const isWorkbench = (id) => id === 'motherboard' || id === 'server-rack' || id === 'switch' || id === 'rack-server' || id === 'cloud' || id === 'load-balancer' || id === 'git-workflow';
 const is3D = (id) => (SUBJECT_BY_ID[id]?.kind || '') === '3d';
 
 // Stage shell visibility (Visual Labs redesign slice 1, P0): the

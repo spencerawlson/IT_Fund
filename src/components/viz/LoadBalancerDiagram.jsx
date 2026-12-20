@@ -40,29 +40,29 @@ export function LoadBalancerCounters({ p95, errors503, healthy }) {
   );
 }
 
-export default function LoadBalancerDiagram({ servers, dots = [], balancerLabel = 'LOAD BALANCER' }) {
+export default function LoadBalancerDiagram({ servers, dots = [], balancerLabel = 'LOAD BALANCER', selectedIndex = -1, onSelect }) {
   const tr = useVizT();
   const serverName = (name) => {
     const m = /^Server (\d+)$/.exec(name);
     return m ? tr('Server {n}', { n: m[1] }) : name;
   };
   return (
-    <div className="relative h-60 overflow-hidden rounded-xl border border-black/10 bg-gradient-to-b from-white via-violet-50 to-white lg:h-64">
+    <div className="relative overflow-hidden rounded-xl border border-black/10 bg-gradient-to-b from-white via-violet-50 to-white" style={{ height: Math.max(256, servers.length * 68) }}>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(99,102,241,0.06)_1px,transparent_0)] bg-[length:22px_22px]" />
 
       {/* Client */}
-      <div className="absolute left-[3%] top-1/2 z-10 -translate-y-1/2 rounded-xl border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-center backdrop-blur">
+      <div className="absolute left-[2%] top-1/2 z-10 max-w-[27%] -translate-y-1/2 rounded-xl border border-sky-500/40 bg-sky-500/10 px-2 py-2 text-center backdrop-blur">
         <p className="text-xs font-bold text-sky-700">{tr('CLIENTS')}</p>
-        <p className="mt-0.5 flex items-center gap-2 text-[10px] text-ink-3">
+        <p className="mt-0.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[11px] text-ink-3">
           <span className="inline-block h-2 w-2 rounded-full bg-blue-500" /> {tr('page view')}
           <span className="inline-block h-2 w-2 rounded-full bg-amber-500" /> {tr('checkout')}
         </p>
       </div>
 
       {/* Load balancer */}
-      <div className="absolute left-[40%] top-[16%] z-10 -translate-x-1/2 rounded-xl border border-indigo-500/60 bg-indigo-500/15 px-4 py-2.5 text-center shadow-2xl shadow-indigo-500/20 backdrop-blur">
+      <div className="absolute left-[40%] top-[16%] z-10 max-w-[36%] -translate-x-1/2 rounded-xl border border-indigo-500/60 bg-indigo-500/15 px-2 py-2.5 text-center shadow-2xl shadow-indigo-500/20 backdrop-blur">
         <p className="text-[11px] font-bold tracking-wide text-indigo-700">{tr('LOAD BALANCER')}</p>
-        <p className="mt-0.5 text-[10px] text-indigo-700/80">{tr(balancerLabel)}</p>
+        <p className="mt-0.5 text-[11px] text-indigo-700/80">{tr(balancerLabel)}</p>
       </div>
 
       {/* Servers */}
@@ -70,9 +70,13 @@ export default function LoadBalancerDiagram({ servers, dots = [], balancerLabel 
         const isDown = server.status === 'down';
         const isOverloaded = server.status === 'overloaded';
         return (
-          <div
+          <button
             key={server.name}
-            className={`absolute right-[4%] z-10 w-[26%] min-w-[92px] -translate-y-1/2 rounded-xl border px-2 py-2 text-center backdrop-blur transition-colors duration-300 ${
+            type="button"
+            onClick={() => onSelect?.(i)}
+            aria-pressed={selectedIndex === i}
+            aria-label={tr('Select {name}', { name: serverName(server.name) })}
+            className={`absolute right-[3%] z-10 min-h-11 w-[27%] min-w-[84px] -translate-y-1/2 rounded-xl border px-2 py-2 text-center backdrop-blur transition-colors duration-300 ${selectedIndex === i ? 'ring-2 ring-violet-500 ' : ''}${
               isDown
                 ? 'border-red-500/50 bg-red-500/10'
                 : isOverloaded
@@ -85,7 +89,7 @@ export default function LoadBalancerDiagram({ servers, dots = [], balancerLabel 
               <span className={`h-2 w-2 shrink-0 rounded-full ${isDown ? 'bg-red-500' : isOverloaded ? 'animate-pulse bg-amber-500' : 'bg-emerald-500'}`} />
               <p className={`truncate text-[11px] font-bold ${isDown ? 'text-red-700' : 'text-ink-1'}`}>{serverName(server.name)}</p>
             </div>
-            <p className={`mt-0.5 text-[10px] ${isDown ? 'text-red-600/80' : 'text-ink-3'}`}>
+            <p className={`mt-0.5 text-[11px] ${isDown ? 'text-red-600/80' : 'text-ink-3'}`}>
               {isDown ? tr('DOWN') : tr('{n} conns', { n: server.conns })}
             </p>
             <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
@@ -94,7 +98,7 @@ export default function LoadBalancerDiagram({ servers, dots = [], balancerLabel 
                 style={{ width: `${Math.min(100, (server.conns / server.max) * 100)}%` }}
               />
             </div>
-          </div>
+          </button>
         );
       })}
 

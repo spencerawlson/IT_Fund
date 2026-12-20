@@ -99,6 +99,8 @@ export default function LoadBalancerSimulator() {
   const [checkoutMix, setCheckoutMix] = useState(20);
   const [serverCount, setServerCount] = useState(3);
   const [paused, setPaused] = useState(false);
+  const [selectedServer, setSelectedServer] = useState(0);
+  const [revealed, setRevealed] = useState({});
   const [, setVersion] = useState(0);
   const simRef = useRef(freshSim(3));
   const settingsRef = useRef({ algorithm, traffic, pattern, checkoutMix });
@@ -282,7 +284,7 @@ export default function LoadBalancerSimulator() {
 
   const metric = (label, value) => (
     <div className="rounded-xl border border-black/10 glass-1 px-2 py-1.5 text-center">
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr(label)}</p>
       <p className="mt-0.5 text-base font-bold tabular-nums text-ink-1">{value}</p>
     </div>
   );
@@ -291,9 +293,62 @@ export default function LoadBalancerSimulator() {
   // and metrics in the middle, the server pool on the right. The response
   // time (avg / p95 / p99, then the p95 chart) sits under req/s and
   // completed. On narrow screens the rails stack in reading order.
+  const selIndex = Math.min(selectedServer, sim.servers.length - 1);
+  const selServer = sim.servers[selIndex];
+
   return (
-    <div className="grid gap-4 lg:grid-cols-[232px_minmax(0,1fr)_272px]">
-      <div className="flex min-w-0 flex-col gap-4 lg:col-start-1">
+    <div>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="flex min-w-0 flex-col gap-4">
+
+        {/* Middle: diagram, live metrics, response-time chart */}
+        <div className="min-w-0">
+          <LoadBalancerCounters p95={stats.p95} errors503={sim.failed503} healthy={`${healthyCount}/${sim.servers.length}`} />
+          <LoadBalancerDiagram
+            servers={diagramServers}
+            dots={dots}
+            selectedIndex={selIndex}
+            onSelect={setSelectedServer}
+            balancerLabel={ALGORITHMS.find((a) => a.id === algorithm)?.label || 'LOAD BALANCER'}
+          />
+
+          {/* Live metrics: request counts on top, response time underneath. */}
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {metric('req/s', reqPerSec)}
+            {metric('completed', sim.completed)}
+            {metric('503s', sim.failed503)}
+            {metric('avg', `${stats.avg} ms`)}
+            {metric('p95', `${stats.p95} ms`)}
+            {metric('p99', `${stats.p99} ms`)}
+          </div>
+
+          <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
+            <P95Chart history={sim.p95History} />
+          </div>
+        </div>
+      </div>
+              <div className="flex min-w-0 flex-col gap-4">
+          <aside aria-label={tr('Load balancer mission')} className="rounded-xl border border-black/10 glass-1 p-3">
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-3">{tr('Load balancer mission')}</p>
+            <h3 className="mt-1 text-lg font-bold leading-snug text-ink-1">{tr('Spread the load, not just the requests')}</h3>
+            <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr('Tap a server in the diagram — or pick it below — then kill it and watch health checks route around it. Try every strategy on the same traffic.')}</p>
+            <p className="mt-2 rounded-lg border-l-4 border-amber-500 bg-amber-500/5 px-2.5 py-2 text-[13px] font-semibold leading-snug text-ink-1" role="status" aria-live="polite">
+              {tr('{strategy} · {healthy} healthy · p95 {p95} ms · {errors} 503s. Selected {name}: {state}, {active} connections.', { strategy: tr(ALGORITHMS.find((a) => a.id === algorithm)?.label), healthy: `${healthyCount}/${sim.servers.length}`, p95: stats.p95, errors: sim.failed503, name: serverName(selServer.name), state: selServer.healthy ? tr('healthy') : tr('DOWN'), active: selServer.active })}
+            </p>
+            <label className="mt-2 block">
+              <span className="text-[13px] font-semibold text-ink-1">{tr('Selected server')}</span>
+              <select value={selIndex} onChange={(e) => setSelectedServer(Number(e.target.value))} aria-label={tr('Selected server')} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1">
+                {sim.servers.map((server, i) => <option key={server.id} value={i}>{serverName(server.name)} — {server.healthy ? tr('healthy') : tr('DOWN')} · {tr('{active} / {capacity} conns', { active: server.active, capacity: SERVER_CAPACITY })}</option>)}
+              </select>
+            </label>
+            {selServer.healthy ? (
+              <button type="button" onClick={() => toggleServer(selIndex)} className="mt-2 min-h-11 w-full rounded-lg border border-red-500/40 bg-red-500/5 px-2 py-2 text-[13px] font-semibold text-red-700">{tr('Kill selected server')}</button>
+            ) : (
+              <button type="button" onClick={() => toggleServer(selIndex)} className="glass-btn mt-2 min-h-11 w-full rounded-lg px-2 py-2 text-[13px] font-semibold">{tr('Revive selected server')}</button>
+            )}
+          </aside>
+
+<div className="flex min-w-0 flex-col gap-4">
         {/* Left rail: balancing strategy + traffic controls */}
         <div className="rounded-xl glass-1 p-3">
           <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Balancing strategy')}</p>
@@ -305,7 +360,7 @@ export default function LoadBalancerSimulator() {
                 onClick={() => setAlgorithm(algo.id)}
                 aria-pressed={algorithm === algo.id}
                 title={tr(algo.blurb)}
-                className={`rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight transition ${
+                className={`min-h-11 rounded-lg px-2 py-1.5 text-[13px] font-semibold leading-tight transition ${
                   algorithm === algo.id ? 'glass-btn' : 'border border-black/10 glass-1 text-ink-2'
                 }`}
               >
@@ -335,7 +390,7 @@ export default function LoadBalancerSimulator() {
                   type="button"
                   onClick={() => setPattern(p)}
                   aria-pressed={pattern === p}
-                  className={`px-2.5 py-1 text-[13px] font-semibold capitalize ${pattern === p ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
+                  className={`min-h-11 px-2.5 py-1 text-[13px] font-semibold capitalize ${pattern === p ? 'glass-btn rounded-none' : 'glass-1 text-ink-2'}`}
                 >
                   {tr(p)}
                 </button>
@@ -343,20 +398,20 @@ export default function LoadBalancerSimulator() {
             </div>
             <div className="flex items-center gap-1 rounded-lg border border-black/10 px-1.5 py-0.5">
               <span className="text-[13px] font-semibold text-ink-1">{tr('Servers')}</span>
-              <button type="button" onClick={() => changeServerCount(Math.max(2, serverCount - 1))} disabled={serverCount <= 2} aria-label={tr('Fewer servers')} className="rounded px-1.5 py-0.5 text-sm font-bold text-ink-1 disabled:opacity-40">−</button>
+              <button type="button" onClick={() => changeServerCount(Math.max(2, serverCount - 1))} disabled={serverCount <= 2} aria-label={tr('Fewer servers')} className="min-h-11 rounded px-1.5 py-0.5 text-sm font-bold text-ink-1 disabled:opacity-40">−</button>
               <span className="w-4 text-center text-sm font-bold tabular-nums">{serverCount}</span>
-              <button type="button" onClick={() => changeServerCount(Math.min(6, serverCount + 1))} disabled={serverCount >= 6} aria-label={tr('More servers')} className="rounded px-1.5 py-0.5 text-sm font-bold text-ink-1 disabled:opacity-40">+</button>
+              <button type="button" onClick={() => changeServerCount(Math.min(6, serverCount + 1))} disabled={serverCount >= 6} aria-label={tr('More servers')} className="min-h-11 rounded px-1.5 py-0.5 text-sm font-bold text-ink-1 disabled:opacity-40">+</button>
             </div>
           </div>
 
           <div className="mt-2.5 grid grid-cols-3 gap-1.5">
-            <button type="button" onClick={burst} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
+            <button type="button" onClick={burst} className="min-h-11 whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
               {tr('Burst ×25')}
             </button>
-            <button type="button" onClick={() => setPaused((p) => !p)} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
+            <button type="button" onClick={() => setPaused((p) => !p)} className="min-h-11 whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
               {paused ? tr('Resume') : tr('Pause')}
             </button>
-            <button type="button" onClick={() => reset()} className="whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
+            <button type="button" onClick={() => reset()} className="min-h-11 whitespace-nowrap rounded-lg border border-black/10 glass-1 px-1 py-1.5 text-xs font-semibold text-ink-1">
               {tr('Reset')}
             </button>
           </div>
@@ -380,33 +435,7 @@ export default function LoadBalancerSimulator() {
           </div>
         </div>
       </div>
-      <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
-
-        {/* Middle: diagram, live metrics, response-time chart */}
-        <div className="min-w-0">
-          <LoadBalancerCounters p95={stats.p95} errors503={sim.failed503} healthy={`${healthyCount}/${sim.servers.length}`} />
-          <LoadBalancerDiagram
-            servers={diagramServers}
-            dots={dots}
-            balancerLabel={ALGORITHMS.find((a) => a.id === algorithm)?.label || 'LOAD BALANCER'}
-          />
-
-          {/* Live metrics: request counts on top, response time underneath. */}
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            {metric('req/s', reqPerSec)}
-            {metric('completed', sim.completed)}
-            {metric('503s', sim.failed503)}
-            {metric('avg', `${stats.avg} ms`)}
-            {metric('p95', `${stats.p95} ms`)}
-            {metric('p99', `${stats.p99} ms`)}
-          </div>
-
-          <div className="mt-3 rounded-xl border border-black/10 glass-1 p-3">
-            <P95Chart history={sim.p95History} />
-          </div>
-        </div>
-      </div>
-      <div className="flex min-w-0 flex-col gap-4 lg:col-start-3">
+      <div className="flex min-w-0 flex-col gap-4">
 
         {/* Right rail: the server pool */}
         <div className="flex flex-col gap-2.5">
@@ -430,23 +459,23 @@ export default function LoadBalancerSimulator() {
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <span className="flex items-center gap-1 text-xs font-semibold text-ink-1">
                   {tr('Weight')}
-                  <button type="button" onClick={() => updateServer(i, { weight: Math.max(1, server.weight - 1) })} disabled={server.weight <= 1} aria-label={tr('Lower weight of {name}', { name: serverName(server.name) })} className="rounded border border-black/10 px-1.5 py-0.5 disabled:opacity-40">−</button>
+                  <button type="button" onClick={() => updateServer(i, { weight: Math.max(1, server.weight - 1) })} disabled={server.weight <= 1} aria-label={tr('Lower weight of {name}', { name: serverName(server.name) })} className="min-h-11 rounded border border-black/10 px-1.5 py-0.5 disabled:opacity-40">−</button>
                   <span className="w-3 text-center tabular-nums">{server.weight}</span>
-                  <button type="button" onClick={() => updateServer(i, { weight: Math.min(3, server.weight + 1) })} disabled={server.weight >= 3} aria-label={tr('Raise weight of {name}', { name: serverName(server.name) })} className="rounded border border-black/10 px-1.5 py-0.5 disabled:opacity-40">+</button>
+                  <button type="button" onClick={() => updateServer(i, { weight: Math.min(3, server.weight + 1) })} disabled={server.weight >= 3} aria-label={tr('Raise weight of {name}', { name: serverName(server.name) })} className="min-h-11 rounded border border-black/10 px-1.5 py-0.5 disabled:opacity-40">+</button>
                 </span>
                 <button
                   type="button"
                   onClick={() => updateServer(i, { speed: server.speed < 1 ? 1 : 0.5 })}
                   aria-pressed={server.speed < 1}
                   title={tr('A slow server answers late and holds connections open.')}
-                  className={`rounded-lg px-2 py-1 text-xs font-semibold ${server.speed < 1 ? 'bg-amber-500/15 text-amber-700' : 'border border-black/10 text-ink-2'}`}
+                  className={`min-h-11 rounded-lg px-2 py-1 text-xs font-semibold ${server.speed < 1 ? 'bg-amber-500/15 text-amber-700' : 'border border-black/10 text-ink-2'}`}
                 >
                   {server.speed < 1 ? tr('Slow server') : tr('Normal speed')}
                 </button>
                 <button
                   type="button"
                   onClick={() => toggleServer(i)}
-                  className={`ml-auto rounded-lg px-2 py-1 text-xs font-semibold ${server.healthy ? 'border border-red-500/40 text-red-700' : 'glass-btn'}`}
+                  className={`min-h-11 ml-auto rounded-lg px-2 py-1 text-xs font-semibold ${server.healthy ? 'border border-red-500/40 text-red-700' : 'glass-btn'}`}
                 >
                   {server.healthy ? tr('Kill server') : tr('Revive server')}
                 </button>
@@ -460,6 +489,69 @@ export default function LoadBalancerSimulator() {
           <p className="mb-1 text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('nginx.conf — updates live')}</p>
           <pre className="whitespace-pre-wrap break-words rounded-xl bg-[#002B36] p-3 font-mono text-[11px] leading-relaxed text-[#859900] lg:flex-1">{translateNginx(nginxConf(algorithm, sim.servers))}</pre>
         </div>
+      </div>
+        </div>
+      </div>
+
+      {/* Below the fold: brief, exercises, debrief — collapsed. */}
+      <div className="mt-8 space-y-6">
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Lab brief — the load balancer')}</summary>
+          <p className="mt-1 text-sm leading-relaxed text-ink-2">{tr('Drive the balancer yourself. Pick a strategy, push traffic, make a server slow, kill one — and watch p95, the 503s and the config move. Round robin spreads requests evenly; it does not spread the load.')}</p>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            <div>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Objectives')}</p>
+              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-2">
+                <li>{tr('Compare the six balancing strategies under the same traffic.')}</li>
+                <li>{tr('See why a slow server hurts round robin more than least connections.')}</li>
+                <li>{tr('Kill a server and watch health checks route around it.')}</li>
+                <li>{tr('Read the live nginx.conf each strategy produces.')}</li>
+              </ul>
+            </div>
+            <div>
+              <p className="text-caption font-semibold uppercase tracking-wider text-ink-2">{tr('Exam lens')}</p>
+              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-2">
+                <li><strong className="text-ink-1">{tr('Round robin')}</strong> {tr('— even counts, blind to load.')}</li>
+                <li><strong className="text-ink-1">{tr('Least connections')}</strong> {tr('— sends work where connections are fewest.')}</li>
+                <li><strong className="text-ink-1">{tr('Health checks')}</strong> {tr('— a failing server leaves the pool until it recovers.')}</li>
+                <li><strong className="text-ink-1">{tr('p95')}</strong> {tr('— the latency 95% of requests beat; averages hide the tail.')}</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Exercises — in order')}</summary>
+          <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-2">
+            <li><strong className="text-ink-1">{tr('Slow one server down.')}</strong> {tr('On round robin, mark a server slow and raise checkouts — watch its connections pile up and p95 climb. Switch to least connections and compare.')}</li>
+            <li><strong className="text-ink-1">{tr('Kill a server.')}</strong> {tr('Tap a server in the diagram, kill it, and watch traffic route around it until its health check brings it back.')}</li>
+            <li><strong className="text-ink-1">{tr('Burst the pool.')}</strong> {tr('Hit Burst ×25, then add servers until the 503s stop — capacity, not strategy, is the limit.')}</li>
+            <li><strong className="text-ink-1">{tr('Read the config.')}</strong> {tr('Flip through all six strategies and read the nginx.conf each one writes.')}</li>
+          </ol>
+        </details>
+        <details className="rounded-xl glass-1 p-4">
+          <summary className="cursor-pointer text-base font-bold text-ink-1">{tr('Debrief — what you should have seen')}</summary>
+          <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-2">
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('Round robin kept sending the slow server its share; least connections routed around it.')}</li>
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('A killed server left the pool, then rejoined on its own after the health check.')}</li>
+            <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" /> {tr('Past pool capacity every strategy returns 503s — no algorithm creates capacity.')}</li>
+          </ul>
+          <h4 className="mt-4 text-sm font-bold text-ink-1">{tr('Check yourself')}</h4>
+          <div className="mt-2 space-y-2">
+            {[
+              { q: 'One server is twice as slow as the others. Why does round robin still send it a third of the requests?', a: 'Round robin only counts turns — it never looks at load or latency. Least connections (or weighted round robin) is the fix when servers differ.' },
+              { q: 'Every server is healthy, yet clients get 503s. What is wrong?', a: 'The pool is at capacity: each server caps its concurrent connections, so extra requests fail. Add servers or shed load — changing strategy cannot create capacity.' },
+            ].map((item, i) => (
+              <div key={item.q} className="rounded-lg border border-black/10 p-3">
+                <p className="text-sm font-semibold text-ink-1">{tr(item.q)}</p>
+                {revealed[i] ? (
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{tr(item.a)}</p>
+                ) : (
+                  <button type="button" onClick={() => setRevealed((prev) => ({ ...prev, [i]: true }))} className="mt-1.5 min-h-11 rounded-lg border border-black/10 px-3 py-1 text-xs font-semibold text-ink-1">{tr('Reveal answer')}</button>
+                )}
+              </div>
+            ))}
+          </div>
+        </details>
       </div>
     </div>
   );
