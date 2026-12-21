@@ -58,6 +58,19 @@ describe('vizI18n coverage', () => {
     expect(out).not.toContain(`{${name}}`);
   });
 
+  it('equipment model chrome translates (dynamic view keys, 2026-12-20)', () => {
+    // EquipmentModel renders tr(key) for its view buttons, so the literal
+    // scan above never sees Angle/Front/Rear/Top/Internal/Exploded.
+    for (const text of ['Equipment model', 'Angle', 'Front', 'Rear', 'Top', 'Internal', 'Exploded',
+      'Equipment preview', 'Loading equipment model', 'Select a component',
+      '3D model unavailable. Showing the equipment preview.']) {
+      expect(VIZ_MESSAGES[text]?.fr, text).toBeTruthy();
+      expect(VIZ_MESSAGES[text]?.es, text).toBeTruthy();
+      if (text !== 'Angle') expect(translateViz('fr', text), text).not.toBe(text); // Angle is the same word in French
+      expect(translateViz('es', text), text).not.toBe(text);
+    }
+  });
+
   it('dictionary has no empty translations', () => {
     const bad = Object.entries(VIZ_MESSAGES)
       .filter(([, v]) => !v.fr?.trim() || !v.es?.trim())
