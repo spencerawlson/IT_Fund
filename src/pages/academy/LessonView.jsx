@@ -391,6 +391,27 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-crypto-verbatim-16x9.mp4',
     poster: '/cy-crypto-video-poster.jpg',
   },
+  // Dec 21 videos20 batch: Lessons cy-concepts/cy-risk/cy-governance/secplus-soc-scenarios/secplus-hardening-vuln, EN/fr-FR/es together.
+  'cy-concepts': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-concepts-verbatim-16x9.mp4',
+    poster: '/cy-concepts-video-poster.jpg',
+  },
+  'cy-risk': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-risk-verbatim-16x9.mp4',
+    poster: '/cy-risk-video-poster.jpg',
+  },
+  'cy-governance': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-governance-verbatim-16x9.mp4',
+    poster: '/cy-governance-video-poster.jpg',
+  },
+  'secplus-soc-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-soc-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-soc-scenarios-video-poster.jpg',
+  },
+  'secplus-hardening-vuln': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-hardening-vuln-verbatim-16x9.mp4',
+    poster: '/secplus-hardening-vuln-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -716,6 +737,27 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cy-crypto': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-crypto-fr-verbatim-16x9.mp4', poster: '/cy-crypto-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-crypto-es-verbatim-16x9.mp4', poster: '/cy-crypto-es-video-poster.jpg' },
+  },
+  // Dec 21 videos20 batch: Lessons cy-concepts/cy-risk/cy-governance/secplus-soc-scenarios/secplus-hardening-vuln FR/ES.
+  'cy-concepts': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-concepts-fr-verbatim-16x9.mp4', poster: '/cy-concepts-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-concepts-es-verbatim-16x9.mp4', poster: '/cy-concepts-es-video-poster.jpg' },
+  },
+  'cy-risk': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-risk-fr-verbatim-16x9.mp4', poster: '/cy-risk-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-risk-es-verbatim-16x9.mp4', poster: '/cy-risk-es-video-poster.jpg' },
+  },
+  'cy-governance': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-governance-fr-verbatim-16x9.mp4', poster: '/cy-governance-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-governance-es-verbatim-16x9.mp4', poster: '/cy-governance-es-video-poster.jpg' },
+  },
+  'secplus-soc-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-soc-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-soc-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-soc-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-soc-scenarios-es-video-poster.jpg' },
+  },
+  'secplus-hardening-vuln': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-hardening-vuln-fr-verbatim-16x9.mp4', poster: '/secplus-hardening-vuln-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-hardening-vuln-es-verbatim-16x9.mp4', poster: '/secplus-hardening-vuln-es-video-poster.jpg' },
   },
 };
 
