@@ -287,6 +287,32 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7b-verbatim-16x9.mp4',
     poster: '/cissp-d7b-video-poster.jpg',
   },
+  // Dec 20 final: CISSP cissp-d8/cissp-d8b/cissp-cap-d1, EN/fr-FR/es together.
+  'cissp-d8': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8-verbatim-16x9.mp4',
+    poster: '/cissp-d8-video-poster.jpg',
+  },
+  'cissp-d8b': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8b-verbatim-16x9.mp4',
+    poster: '/cissp-d8b-video-poster.jpg',
+  },
+  'cissp-cap-d1': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d1-verbatim-16x9.mp4',
+    poster: '/cissp-cap-d1-video-poster.jpg',
+  },
+  // Dec 20 final: CISSP cissp-cap-d2/cissp-cap-d3/cissp-cap-d4, EN/fr-FR/es together.
+  'cissp-cap-d2': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d2-verbatim-16x9.mp4',
+    poster: '/cissp-cap-d2-video-poster.jpg',
+  },
+  'cissp-cap-d3': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d3-verbatim-16x9.mp4',
+    poster: '/cissp-cap-d3-video-poster.jpg',
+  },
+  'cissp-cap-d4': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d4-verbatim-16x9.mp4',
+    poster: '/cissp-cap-d4-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -508,6 +534,32 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cissp-d7b': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7b-fr-verbatim-16x9.mp4', poster: '/cissp-d7b-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7b-es-verbatim-16x9.mp4', poster: '/cissp-d7b-es-video-poster.jpg' },
+  },
+  // Dec 20 final: CISSP cissp-d8/cissp-d8b/cissp-cap-d1 FR/ES.
+  'cissp-d8': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8-fr-verbatim-16x9.mp4', poster: '/cissp-d8-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8-es-verbatim-16x9.mp4', poster: '/cissp-d8-es-video-poster.jpg' },
+  },
+  'cissp-d8b': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8b-fr-verbatim-16x9.mp4', poster: '/cissp-d8b-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8b-es-verbatim-16x9.mp4', poster: '/cissp-d8b-es-video-poster.jpg' },
+  },
+  'cissp-cap-d1': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d1-fr-verbatim-16x9.mp4', poster: '/cissp-cap-d1-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d1-es-verbatim-16x9.mp4', poster: '/cissp-cap-d1-es-video-poster.jpg' },
+  },
+  // Dec 20 final: CISSP cissp-cap-d2/cissp-cap-d3/cissp-cap-d4 FR/ES.
+  'cissp-cap-d2': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d2-fr-verbatim-16x9.mp4', poster: '/cissp-cap-d2-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d2-es-verbatim-16x9.mp4', poster: '/cissp-cap-d2-es-video-poster.jpg' },
+  },
+  'cissp-cap-d3': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d3-fr-verbatim-16x9.mp4', poster: '/cissp-cap-d3-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d3-es-verbatim-16x9.mp4', poster: '/cissp-cap-d3-es-video-poster.jpg' },
+  },
+  'cissp-cap-d4': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d4-fr-verbatim-16x9.mp4', poster: '/cissp-cap-d4-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d4-es-verbatim-16x9.mp4', poster: '/cissp-cap-d4-es-video-poster.jpg' },
   },
 };
 
