@@ -616,9 +616,14 @@ export function validateCisspPhase2(
   if (!Array.isArray(backlog) || backlog.length !== 2 || backlog.some((b) => b.status !== 'backlog')) {
     fail('scenario backlog must hold exactly 2 backlog-only entries');
   }
-  // Diagnostic pre-test: exactly 40 questions, 5 per domain, each mapped
-  // to a real objective in its domain and routed to a lesson, with the
-  // correct option never the longest (length-bias guard, PR #302 lesson).
+  // Diagnostic pre-test: exactly 41 questions — every one of the 35
+  // current-outline objectives covered at least once, at least 5 per
+  // domain (Domain 2 has 6 objectives, so it carries 6 questions; the
+  // rest carry 5) — each mapped to a real objective in its domain and
+  // routed to a lesson, with the correct option never the longest
+  // (length-bias guard, PR #302 lesson). Objective 2.2 was the one gap
+  // in the original 40 (5 slots, 6 objectives); coverage is now asserted
+  // so no objective can silently drop out again.
   const diagPerDomain = {};
   for (const q of diagnosticQuestions) {
     if (!UUID_V4.test(q.id || '')) fail(`diagnostic question ${q.id} needs a UUID v4 id`);
@@ -641,9 +646,14 @@ export function validateCisspPhase2(
     }
   }
   for (let domain = 1; domain <= 8; domain += 1) {
-    if (diagPerDomain[domain] !== 5) fail(`expected 5 diagnostic questions for domain ${domain}, got ${diagPerDomain[domain] || 0}`);
+    const expected = domain === 2 ? 6 : 5;
+    if (diagPerDomain[domain] !== expected) fail(`expected ${expected} diagnostic questions for domain ${domain}, got ${diagPerDomain[domain] || 0}`);
   }
-  if (diagnosticQuestions.length !== 40) fail(`expected 40 diagnostic questions, got ${diagnosticQuestions.length}`);
+  if (diagnosticQuestions.length !== 41) fail(`expected 41 diagnostic questions, got ${diagnosticQuestions.length}`);
+  const diagObjectives = new Set(diagnosticQuestions.map((q) => q.objectiveId));
+  for (const objectiveId of objectiveIds) {
+    if (!diagObjectives.has(objectiveId)) fail(`diagnostic does not cover objective ${objectiveId}`);
+  }
   validateI18nOverlay(diagnosticI18n, diagnosticQuestions, 'diagnosticI18n');
   return { objectiveMap, relevance, judgmentQuestions: questions, judgmentI18n, diagnosticQuestions, diagnosticI18n, scenarioBacklog: backlog };
 }

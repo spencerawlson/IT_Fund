@@ -14,6 +14,8 @@
 - [Security+ study guide](https://www.road2cissp.com/guides/security-plus-study-guide): How to prepare for SY0-701 — the five domains and their weights, a weekly plan, labs and flashcards. Also in French and Spanish (see below).
 - [CISSP study guide](https://www.road2cissp.com/guides/cissp-study-guide): The eight domains, the experience requirement, and a realistic plan alongside full-time work. Also in French and Spanish (see below).
 - [CISSP roadmap](https://www.road2cissp.com/academy/roadmap): Seven steps that follow the path most successful candidates take, from IT foundations to the CISSP.
+- [CISSP glossary](https://www.road2cissp.com/academy/cissp/glossary): Searchable key terms of all 8 CISSP domains, defined in plain language in English, French and Spanish.
+- [CISSP diagnostic](https://www.road2cissp.com/academy/cissp/diagnostic): 41-question pre-test covering every CISSP objective, free with a free account, with a ranked weak-objective report and study plan.
 - [Career paths](https://www.road2cissp.com/academy/paths): Role-based routes — each path chains the right courses, labs, and drills into one plan.
 - [Courses](https://www.road2cissp.com/academy/courses): Every course is a sequence of modules, and each module a sequence of lessons. Every course is open at every level.
 - [Badges](https://www.road2cissp.com/academy/badges): Badges awarded automatically as you study — streaks, deck mastery, and milestones.

@@ -104,7 +104,7 @@ pentest scope argument, Metrics that hide the breach.
 
 - FR/ES translation of both missions (briefing voices included) — until
   then they are labelled English-first. (The twenty-four judgment
-  questions and the 40 diagnostic questions are translated; see below.)
+  questions and the 41 diagnostic questions are translated; see below.)
 - Verify 2027 objective wording against the published outline; switch
   production weights only on/after 15 April 2027 as its own change.
 - Signed-in + phone visual verification of the decision board after merge
@@ -122,7 +122,7 @@ pentest scope argument, Metrics that hide the breach.
 - Distractor repair: earlier 12 judgment questions rewritten length-balanced (correct was longest in 12/12); length test now covers all 24 (correct never longest, shortest ≥80% of longest).
 
 ## Game-plan slice 3 (Dec 19, 2026)
-- Diagnostic pre-test (`/academy/cissp/diagnostic`): 40 original questions, 5 per domain (equal counts, not exam-weighted), each mapped to a current-outline objective and routed to the lesson that teaches it. No timer, no pass/fail; report ranks weak domains/objectives weakest-first with an ordered study plan. Free with a signed-in account (Spencer, 2026-12-19): `GET /api/content/cissp-diagnostic` serves questions with answers withheld, `POST /api/content/cissp-diagnostic/score` scores server-side — breakdown + study plan free, missed-question review subscriber-only. Correct option is never the longest (exporter + backend tests pin this). FR/ES shipped 2026-12-19 (see Diagnostic FR/ES below).
+- Diagnostic pre-test (`/academy/cissp/diagnostic`): 41 original questions covering every one of the 35 current-outline objectives, at least 5 per domain (Domain 2 carries 6 — it has 6 objectives; objective 2.2 was the one gap in the original 40), each routed to the lesson that teaches it. Near-equal counts, not exam-weighted. The exporter asserts full objective coverage so none can silently drop out. No timer, no pass/fail; report ranks weak domains/objectives weakest-first with an ordered study plan. Free with a signed-in account (Spencer, 2026-12-19): `GET /api/content/cissp-diagnostic` serves questions with answers withheld, `POST /api/content/cissp-diagnostic/score` scores server-side — breakdown + study plan free, missed-question review subscriber-only. Correct option is never the longest (exporter + backend tests pin this). FR/ES shipped 2026-12-19 (see Diagnostic FR/ES below).
 - Domain 6 Deep Dive (`cissp-d6b`): objectives-first lesson (6.1–6.5) + 20 original cards. FR/ES body + cards translated 2026-12-19 (queue entry removed).
 - Census: 225 decks/lessons, 3,289 cards, sitemap 359.
 
@@ -143,7 +143,7 @@ pentest scope argument, Metrics that hide the breach.
 - Census: 228 decks/lessons, 3,349 cards, sitemap 362.
 
 ## Diagnostic FR/ES (Dec 19, 2026)
-- All 40 diagnostic questions translated fr-FR (`vous`) + neutral es (`tú`): stem, 4 options, 4 rationales and takeaway each, in exporter-only `src/data/academy/i18n/cissp-diagnostic.{fr,es}.js`, keyed by the shared question UUID with options in authored order (`correctIndex` unchanged). Commands/code and exam acronyms (MFA, DLP, SSD, BIA, SIEM, SBOM…) stay English.
+- All 41 diagnostic questions translated fr-FR (`vous`) + neutral es (`tú`): stem, 4 options, 4 rationales and takeaway each, in exporter-only `src/data/academy/i18n/cissp-diagnostic.{fr,es}.js`, keyed by the shared question UUID with options in authored order (`correctIndex` unchanged). Commands/code and exam acronyms (MFA, DLP, SSD, BIA, SIEM, SBOM…) stay English.
 - Exporter validates completeness (40/40 per language, no extras, 4 options) and the length-bias guard in each translated language (correct never longest/tied, shortest ≥80% of longest); overlays ship only in `backend/data/content.json` (`cisspPhase2.diagnosticI18n`), never the public bundle (canary-tested). `translationsPending` is now `[]` for the diagnostic; census reports `cisspDiagnosticTranslated {fr: 40, es: 40}`.
 - Serving: `GET /content/cissp-diagnostic?lang=fr|es` and `POST .../score?lang=fr|es` serve the overlay (all-or-nothing per language, unknown language → English); the response `lang` names what was served. Answers stay withheld in the GET payload in every language; the subscriber missed review is translated, scoring unchanged. The page passes the UI language; domain titles localize via `exam.domain.cissp.*` and objective titles via `diagnostic.objectiveTitle.*` locale keys. The old "questions are in English" note is removed.
 

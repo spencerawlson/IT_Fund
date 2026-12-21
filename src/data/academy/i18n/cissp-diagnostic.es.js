@@ -1,5 +1,6 @@
-// Traducción al español de las 40 preguntas del diagnóstico CISSP
-// (src/data/academy/cisspPhase2.js, 5 por dominio). SOLO FUENTE DE AUTOR:
+// Traducción al español de las 41 preguntas del diagnóstico CISSP
+// (src/data/academy/cisspPhase2.js, cada objetivo cubierto, al menos 5
+// por dominio; el dominio 2 tiene 6). SOLO FUENTE DE AUTOR:
 // la lee scripts/export-content-lib.mjs, que la coloca en
 // backend/data/content.json (cisspPhase2.diagnosticI18n.es) detrás de la
 // API de contenido — nunca importarla desde el código de la aplicación,
@@ -71,6 +72,16 @@ export default {
       { "text": "Pedir a los proveedores que clasifiquen en tu lugar los datos que alojan para tu empresa", "rationale": "Incorrecto: la clasificación y la responsabilidad quedan en el propietario de los datos, no en el proveedor." }
     ],
     "takeaway": "No puedes proteger ni gobernar datos que no has inventariado y clasificado."
+  },
+  "d8c54b36-9f87-4d88-ae05-8358b9bebcd5": {
+    "stem": "Una base de datos de clientes tiene un propietario del negocio responsable, un administrador que revisa las solicitudes de acceso y personal de TI que gestiona las copias. ¿Quién decide su clasificación y quién puede usarla?",
+    "options": [
+      { "text": "Los custodios de TI que gestionan las copias, ya que operan cada día los sistemas que la almacenan", "rationale": "Incorrecto: los custodios operan y protegen los sistemas, pero aplican las decisiones del propietario; no fijan la clasificación ni aprueban el uso." },
+      { "text": "El administrador de datos que revisa las solicitudes de acceso, ya que allí se decide el manejo diario", "rationale": "Incorrecto: el administrador supervisa la calidad del manejo diario y el flujo de accesos, bajo la clasificación y aprobaciones del propietario." },
+      { "text": "El propietario de los datos responsable, que clasifica los datos y aprueba quién puede usarlos", "rationale": "Correcto: la clasificación y el uso autorizado son decisiones del propietario de los datos; la administración y la custodia las ejecutan." },
+      { "text": "El personal que usa la base de datos con más frecuencia, ya que el uso diario lo convierte en dueño", "rationale": "Incorrecto: el uso frecuente no otorga propiedad; los usuarios trabajan dentro de la clasificación y el acceso aprobados por el propietario." }
+    ],
+    "takeaway": "Los propietarios deciden la clasificación y el uso; los administradores supervisan el manejo; los custodios operan los sistemas."
   },
   "968b0d7f-e11c-4c23-af19-94b715aae921": {
     "stem": "Un formulario recoge fecha de nacimiento, ingresos y notas de salud para reservar un corte de pelo. ¿Qué principio se viola?",

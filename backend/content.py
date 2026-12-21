@@ -768,9 +768,11 @@ def _diagnostic_served_lang(data: dict, lang: str) -> str:
 
 
 def build_diagnostic(data: dict, rng: random.Random | None = None, lang: str = "en") -> dict:
-    """The 40-question CISSP diagnostic pre-test: 5 questions per domain
-    (equal counts, not exam-weighted, so every domain gets a readable
-    signal), each mapped to a current-outline objective and routed to the
+    """The 41-question CISSP diagnostic pre-test: every objective covered,
+    at least 5 questions per domain (Domain 2 carries 6 for its 6
+    objectives; near-equal counts, not exam-weighted, so every domain
+    gets a readable signal), each mapped to a current-outline objective
+    and routed to the
     lesson that teaches it. Authored option order is preserved; question
     order is shuffled within the whole set. `lang` fr/es serves the
     translated overlay (diagnosticI18n, same UUIDs/option order) when it

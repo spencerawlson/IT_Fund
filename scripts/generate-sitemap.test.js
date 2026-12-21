@@ -1,6 +1,6 @@
 // SEO Phase 2 (2.2) + lesson excerpts (decision (b)) + guides
 // (AI-visibility fix, Nov 2026) + localized front door (2026-12-17): the
-// generated sitemap lists exactly what is prerendered — 25 static + 12
+// generated sitemap lists exactly what is prerendered — 26 static + 12
 // localized (/fr + /es twins of /, /pricing, /academy/courses,
 // /academy/paths and the two study guides) + 21 courses + 63 modules +
 // 13 paths + all 228 lessons
@@ -27,9 +27,9 @@ describe('generate-sitemap (SEO Phase 2)', () => {
   const urls = collectSitemapUrls();
   const locs = urls.map((u) => u.loc);
 
-  it('lists 362 URLs: 37 static (incl. 12 localized) + 21 courses + 63 modules + 13 paths + 228 lessons', () => {
-    expect(urls).toHaveLength(362);
-    expect(locs.filter((l) => !isDynamic(l))).toHaveLength(37);
+  it('lists 363 URLs: 38 static (incl. 12 localized) + 21 courses + 63 modules + 13 paths + 228 lessons', () => {
+    expect(urls).toHaveLength(363);
+    expect(locs.filter((l) => !isDynamic(l))).toHaveLength(38);
     expect(locs.filter(isCourse)).toHaveLength(21);
     expect(locs.filter(isModule)).toHaveLength(63);
     expect(locs.filter(isPath)).toHaveLength(13);
@@ -48,7 +48,7 @@ describe('generate-sitemap (SEO Phase 2)', () => {
     }
     // Every /academy/* URL is a course, module, path, lesson, or one of the
     // static academy pages (/academy/courses, /academy/paths, /academy/roadmap…).
-    const staticAcademy = ['/academy/courses', '/academy/paths', '/academy/roadmap', '/academy/badges', '/academy/exam',
+    const staticAcademy = ['/academy/courses', '/academy/paths', '/academy/roadmap', '/academy/cissp/glossary', '/academy/badges', '/academy/exam',
       '/fr/academy/courses', '/fr/academy/paths', '/es/academy/courses', '/es/academy/paths'];
     for (const loc of locs.filter((l) => l.includes('/academy/'))) {
       const path = new URL(loc).pathname;
@@ -100,7 +100,7 @@ describe('generate-sitemap (SEO Phase 2)', () => {
     const xml = readFileSync(join(ROOT, 'public', 'sitemap.xml'), 'utf8');
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
     expect((xml.match(/hreflang="fr-FR"/g) || [])).toHaveLength(18);
-    expect((xml.match(/<loc>/g) || [])).toHaveLength(362);
+    expect((xml.match(/<loc>/g) || [])).toHaveLength(363);
   });
 
   it('is deterministic: two collections are identical', () => {

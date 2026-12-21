@@ -13,7 +13,8 @@ import Seo from '@/components/Seo';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import { useLanguage } from '@/i18n/LanguageContext';
 
-// CISSP diagnostic pre-test: 40 questions, 5 per domain, no timer and no
+// CISSP diagnostic pre-test: 41 questions (every objective, at least 5
+// per domain), no timer and no
 // pass/fail. The report ranks weak domains/objectives and routes the
 // learner to the lesson that teaches each missed objective. Free with a
 // signed-in account (Spencer, 2026-12-19): questions are built server-side
@@ -87,6 +88,11 @@ export default function CisspDiagnostic() {
                 {startError && <p className="mt-3 text-small text-red-600">{t('diagnostic.startFailed')}</p>}
               </div>
               <p className="mt-3 text-small text-ink-2">{t('diagnostic.noTimer')}</p>
+              <p className="mt-3 text-small">
+                <Link to="/academy/cissp/glossary" className="font-semibold text-ink-1 underline decoration-black/30 underline-offset-4 hover:decoration-black/60">
+                  {t('glossary.open')}
+                </Link>
+              </p>
             </Card>
           </div>
         )}

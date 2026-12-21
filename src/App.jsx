@@ -32,6 +32,7 @@ import SignIn from './pages/SignIn';
 const Academy = React.lazy(() => import('./pages/Academy'));
 const AcademyTrack = React.lazy(() => import('./pages/AcademyTrack'));
 const CisspRoadmap = React.lazy(() => import('./pages/CisspRoadmap'));
+const CisspGlossary = React.lazy(() => import('./pages/academy/CisspGlossary'));
 const Practice = React.lazy(() => import('./pages/Practice'));
 const Pricing = React.lazy(() => import('./pages/Pricing'));
 const Privacy = React.lazy(() => import('./pages/Privacy'));
@@ -140,6 +141,7 @@ const AuthenticatedApp = () => {
         <Route path="/app" element={<Academy />} />
         <Route path="/academy" element={<Navigate to="/app" replace />} />
         <Route path="/academy/roadmap" element={<CisspRoadmap />} />
+        <Route path="/academy/cissp/glossary" element={<CisspGlossary />} />
         <Route path="/academy/paths" element={<PathsIndex />} />
         <Route path="/fr/academy/paths" element={<PathsIndex />} />
         <Route path="/es/academy/paths" element={<PathsIndex />} />
