@@ -13,8 +13,8 @@ import Seo from '@/components/Seo';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import { useLanguage } from '@/i18n/LanguageContext';
 
-// CISSP diagnostic pre-test: 41 questions (every objective, at least 5
-// per domain), no timer and no
+// CISSP diagnostic pre-test: 62 questions (one per official ISC2
+// objective), no timer and no
 // pass/fail. The report ranks weak domains/objectives and routes the
 // learner to the lesson that teaches each missed objective. Free with a
 // signed-in account (Spencer, 2026-12-19): questions are built server-side

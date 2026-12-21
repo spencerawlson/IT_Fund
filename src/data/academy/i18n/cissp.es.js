@@ -144,6 +144,30 @@ export default {
     "title": "Dominio 1: Seguridad y gestión de riesgos (16 %)",
     "summary": "Gobernanza, riesgos, legal, BCP y seguridad del personal.",
     "cards": {
+      "74bb6469-2052-4141-8ee4-e0de9ee46a12": {
+        "q": "Antes de mover procesamiento a otro país, ¿qué debe responderse?",
+        "a": "Base de transferencia, soberanía y subprocesadores",
+        "x": "El flujo transfronterizo exige base legal y control.",
+        "wrong": ["Alquiler de oficina, personal y feriados", "Ancho de banda, latencia y horarios de soporte, con la decisión registrada para revisión", "Marca, idioma y planes de marketing"]
+      },
+      "4c80ca4c-85c2-454b-8662-338f4ff63027": {
+        "q": "¿Qué leyes nombran deberes de privacidad en el esquema ISC2?",
+        "a": "GDPR, CCPA, PIPL y POPIA juntos en la práctica",
+        "x": "El esquema nombra esas cuatro como ejemplos.",
+        "wrong": ["HIPAA, SOX, GLBA y FERPA juntos, con la decisión registrada para revisión", "PCI DSS, COBIT, SABSA y FedRAMP", "ISO, NIST, COBIT y SABSA juntos"]
+      },
+      "3bcd67e8-e9f6-42b2-baf8-e05585e70cf5": {
+        "q": "FedRAMP autoriza servicios en la nube para ¿qué usuarios?",
+        "a": "Agencias federales de EE. UU. y sus proveedores",
+        "x": "FedRAMP es el programa federal de autorización en la nube.",
+        "wrong": ["Bancos europeos y procesadores de pago", "Hospitales canadienses y redes de salud, con la decisión registrada para revisión", "Minoristas globales y mercados en línea"]
+      },
+      "c888c87a-26a9-499a-8b84-aa46bf4dce9c": {
+        "q": "¿Desde qué construye SABSA la arquitectura de seguridad?",
+        "a": "Requisitos del negocio y contexto de riesgo",
+        "x": "SABSA es arquitectura impulsada por el negocio.",
+        "wrong": ["Catálogos de productos de proveedores y precios", "Diagramas de red y planos de cableado", "Listas de auditoría y muestras de evidencia"]
+      },
       "415ce75b-cbf8-4ec1-adb1-ea4d1ff630bb": {
         "q": "¿Análisis de riesgos cuantitativo o cualitativo?",
         "a": "Valores monetarios (ALE) frente a calificaciones como alto, medio o bajo",
@@ -289,6 +313,42 @@ export default {
     "title": "Dominio 1: GRC en profundidad (16 %)",
     "summary": "BCP/DRP, tipos de controles, jerarquía de políticas y seguridad del personal.",
     "cards": {
+      "26cc6283-e066-4449-959a-5da72e68b511": {
+        "q": "¿Por qué los rankings punitivos de clics se revierten?",
+        "a": "Suprimen reportes y enseñan ocultación en la práctica",
+        "x": "El miedo impide reportar mensajes reales.",
+        "wrong": ["Hacen las simulaciones demasiado fáciles de aprobar, con la decisión registrada para revisión", "Cuestan más que los programas de acompañamiento", "Retrasan la entrega de correo en los equipos"]
+      },
+      "32544c17-2daf-4555-be8e-01fce1b59d86": {
+        "q": "¿Qué mide mejor la eficacia del programa de concienciación?",
+        "a": "Tasa, calidad y tiempo de reporte en la práctica",
+        "x": "Medidas de conducta superan conteos de asistencia.",
+        "wrong": ["Hojas de asistencia e insignias de finalización, con la decisión registrada para revisión", "Conteos de carteles y tasas de apertura", "Presupuesto gastado y tamaño del contrato"]
+      },
+      "ca0cdd7d-246a-44b5-95e6-4c2abc3082a0": {
+        "q": "¿Qué investigación necesita prueba más allá de duda razonable?",
+        "a": "Investigación penal por fuerzas del orden",
+        "x": "El estándar penal es el nivel más alto de prueba.",
+        "wrong": ["Investigación administrativa por recursos humanos", "Disputa civil entre partes contractuales", "Revisión del sector por un organismo de normas"]
+      },
+      "8722425b-5406-4493-962a-bd06b57e77c3": {
+        "q": "Una investigación de RR. HH. sobre gastos es ¿qué tipo de investigación?",
+        "a": "Administrativa, bajo política de empleo en la práctica",
+        "x": "La política interna gobierna investigaciones administrativas.",
+        "wrong": ["Penal, bajo poderes de las fuerzas del orden", "Civil, bajo reglas de disputa contractual", "Regulatoria, bajo compulsión legal del regulador, con la decisión registrada para revisión"]
+      },
+      "54a13d68-73cc-4504-8ece-7e1bf5536e3c": {
+        "q": "Un emisor niega haber aprobado un pago. ¿Qué control responde mejor?",
+        "a": "Firma digital con identidad verificada",
+        "x": "Firma más identidad establecida dan no repudio.",
+        "wrong": ["Copias de respaldo del registro del pago", "Cifrado del pago durante su tránsito", "Suma de control guardada junto al registro"]
+      },
+      "c77a0f6f-9dc7-493a-bf70-a87346cb0344": {
+        "q": "¿Qué par completa los cinco pilares junto a CIA?",
+        "a": "Autenticidad y no repudio juntos en la práctica",
+        "x": "La autenticidad prueba origen; el no repudio impide negar.",
+        "wrong": ["Disponibilidad y responsabilidad juntas, con la decisión registrada para revisión", "Cifrado y hash usados juntos siempre", "Auditoría y monitoreo usados juntos"]
+      },
       "4487b48f-c9b0-431f-86af-e2f90a99700e": {
         "q": "¿BCP o DRP?",
         "a": "El BCP mantiene el negocio en marcha; el DRP restaura los sistemas de TI",
@@ -561,6 +621,18 @@ export default {
     "title": "Dominio 2: Seguridad de activos en profundidad (10 %)",
     "summary": "Ciclo de vida de los datos, retenciones legales, DLP y controles de datos en la nube.",
     "cards": {
+      "d223a8c5-18dc-4631-816a-875bf5fe8c8d": {
+        "q": "Un sistema sin soporte debe quedarse. ¿Qué lo gobierna?",
+        "a": "Excepción con aislamiento, responsable y vencimiento",
+        "x": "Controles compensatorios más reemplazo financiado.",
+        "wrong": ["Tolerancia silenciosa sin responsable registrado", "Respaldos adicionales y un arreglo de discos más grande", "Nueva política de contraseñas para sus usuarios"]
+      },
+      "1c930926-5f8b-46e3-be22-c849c446ab46": {
+        "q": "¿En qué difiere fin de soporte de fin de vida?",
+        "a": "Parches y ayuda del proveedor cesan al fin del soporte",
+        "x": "Activos sin soporte se vuelven vulnerabilidades permanentes.",
+        "wrong": ["Las ventas cesan mientras los parches continúan", "El desarrollo cesa mientras el soporte se expande, con la decisión registrada para revisión", "Las licencias vencen mientras el hardware mejora"]
+      },
       "2f1ab5e8-0aa0-49ff-a340-af20275e3db3": {
         "q": "¿Cuáles son las fases del ciclo de vida de los datos?",
         "a": "Crear, almacenar, usar, compartir, archivar, destruir",
@@ -867,6 +939,18 @@ export default {
     "title": "Dominio 3: Arquitectura e ingeniería de seguridad (13 %)",
     "summary": "Modelos de seguridad, diseño seguro, criptografía y seguridad física.",
     "cards": {
+      "841222d9-e4e6-4fe8-88b7-dd56881d85ad": {
+        "q": "Un generador nunca cargado es ¿qué?",
+        "a": "Un hallazgo, no un control de instalación probado",
+        "x": "Controles no probados no son confiables.",
+        "wrong": ["Energía redundante lista para cualquier interrupción", "Generación de respaldo con capacidad asegurada", "Control ambiental para el centro de datos"]
+      },
+      "242afe8e-d705-47a6-a00a-483b5cb94190": {
+        "q": "¿Por qué cuartos de cableado necesitan control de acceso de sala de servidores?",
+        "a": "El acceso de red allí llega a todas partes en la práctica",
+        "x": "Puntos de distribución son controles críticos de instalación.",
+        "wrong": ["Los cables son costosos y se dañan fácilmente", "Los cuartos guardan suministros de limpieza", "Las visitas necesitan acompañamiento por pasillos, con la decisión registrada para revisión"]
+      },
       "2a7755d9-41f8-4129-b37b-c6c347b9ac9d": {
         "q": "¿Qué objetivo aplica Bell-LaPadula?",
         "a": "La confidencialidad: no leer hacia arriba, no escribir hacia abajo",
@@ -993,6 +1077,66 @@ export default {
     "title": "Dominio 3: Arquitectura en profundidad (13 %)",
     "summary": "Ciclo de vida criptográfico y HSM, modelos en profundidad, evaluación, sistemas industriales y diseño físico.",
     "cards": {
+      "cc870165-765c-42b0-b0f4-94c9c053bc04": {
+        "q": "Los sistemas retirados comúnmente dejan ¿qué riesgo detrás?",
+        "a": "Datos, cuentas, reglas y licencias huérfanas",
+        "x": "Huérfanos son hallados por atacantes y auditores.",
+        "wrong": ["Rendimiento más rápido para sistemas restantes", "Inventarios más limpios y menos hallazgos", "Revocación automática de todo acceso"]
+      },
+      "bce6eece-a581-49f2-87f4-2bd6d57f585f": {
+        "q": "El ciclo de vida SI termina con ¿qué etapa?",
+        "a": "Retiro y disposición del sistema en la práctica",
+        "x": "El ciclo va de necesidades a disposición.",
+        "wrong": ["Verificación y validación de la construcción, con la decisión registrada para revisión", "Transición a operaciones y soporte", "Diseño de arquitectura de componentes"]
+      },
+      "80b637df-7b69-41c7-97fc-05712fcf7641": {
+        "q": "Un sitio de respaldo que comparte la llanura inundable principal es ¿qué?",
+        "a": "No un verdadero sitio alterno para desastres",
+        "x": "Huella de desastre compartida derrota la alternancia.",
+        "wrong": ["Un sitio tibio con recuperación rápida lista, con la decisión registrada para revisión", "Un sitio frío esperando entrega del equipo", "Un sitio espejo con datos síncronos"]
+      },
+      "78a8f299-4036-404b-bfff-3f8b451205e8": {
+        "q": "CPTED disuade intrusión usando ¿qué herramientas de diseño?",
+        "a": "Iluminación, líneas de vista, paisajismo, territorio",
+        "x": "El diseño ambiental expone y disuade intrusos.",
+        "wrong": ["Firewalls, proxies, filtros y pasarelas", "Contraseñas, tokens, credenciales y biometría, con la decisión registrada para revisión", "Respaldos, réplicas, clústeres y conmutación"]
+      },
+      "6d326af4-c73e-4049-84fc-dcdccebdec69": {
+        "q": "Los ataques de canal lateral filtran secretos por ¿qué?",
+        "a": "Señales de tiempo, potencia o comportamiento de caché",
+        "x": "Filtraciones de implementación rodean matemáticas fuertes.",
+        "wrong": ["Patrones de frecuencia en texto cifrado débil", "Hashes robados reutilizados para autenticación, con la decisión registrada para revisión", "Tickets abusados en entornos Kerberos"]
+      },
+      "000f2e1e-0972-462b-b510-a7034a482d73": {
+        "q": "Ataque de texto plano elegido significa que el atacante puede ¿qué?",
+        "a": "Enviar mensajes elegidos y leer cifrados",
+        "x": "Entradas controladas sondean el cifrado.",
+        "wrong": ["Leer solo la salida cifrada interceptada, con la decisión registrada para revisión", "Medir tiempo durante el funcionamiento", "Perturbar hardware para filtrar claves"]
+      },
+      "b43b3a26-be05-4a8b-a699-b0dd1aaf27ae": {
+        "q": "CRL y OCSP sirven ¿qué propósito PKI?",
+        "a": "Revocar confianza en certificados comprometidos",
+        "x": "La revocación retira confianza antes del vencimiento.",
+        "wrong": ["Emitir certificados a nuevos solicitantes, con la decisión registrada para revisión", "Cifrar tráfico entre dos servidores", "Guardar claves privadas de propietarios"]
+      },
+      "2398d838-60cc-4937-8ed4-d95b64dab0d4": {
+        "q": "Diffie-Hellman proporciona ¿qué servicio de seguridad?",
+        "a": "Acuerdo de secreto compartido por canal no confiable",
+        "x": "Acuerda claves; debe añadirse autenticación.",
+        "wrong": ["Cifrado en volumen de grandes cantidades de datos, con la decisión registrada para revisión", "Firmas digitales que prueban origen del mensaje", "Hash que prueba solamente integridad de datos"]
+      },
+      "554d066c-48a5-44dc-89a4-f8aa57cc98b9": {
+        "q": "Los datos deben quedar en el país y volver en cuatro horas. ¿Qué controles trazan?",
+        "a": "Fijación regional, custodia de claves, restauración probada",
+        "x": "Cada control responde a un requisito declarado.",
+        "wrong": ["Herramientas de moda con replicación global", "Contraseñas más largas y concienciación anual", "Firewalls más grandes y conmutación de red más rápida, con la decisión registrada para revisión"]
+      },
+      "35c8e402-aa35-4b46-9446-0d9bce9696f4": {
+        "q": "La selección de controles debería partir de ¿qué?",
+        "a": "Requisitos de seguridad del sistema y modelo de amenazas",
+        "x": "Traza requisitos a controles y luego pruébalos.",
+        "wrong": ["Paquetes de proveedor y plazos de descuento", "Conjuntos de controles de pares copiados sin revisión", "Funciones de herramientas listadas en material comercial, con la decisión registrada para revisión"]
+      },
       "4828e07f-163c-4a0b-9e9e-0214dbb27756": {
         "a": "Custodia HSM/KMS, separada de los datos",
         "q": "Una plataforma de pagos guarda su clave maestra en la misma base de datos que los datos de tarjeta cifrados, protegida solo por una contraseña de aplicación. ¿Cuál es la MEJOR corrección?",
@@ -2613,6 +2757,18 @@ export default {
 
   "cissp-d7b": {
     "cards": {
+      "a0097b35-4159-46ad-b9c8-390e278bd413": {
+        "q": "Un plan de continuidad no probado se describe mejor como ¿qué?",
+        "a": "Una hipótesis hasta que ejercicios prueben ejecución",
+        "x": "Ejercicios convierten planes en capacidad probada.",
+        "wrong": ["Una garantía de recuperación dentro de objetivos, con la decisión registrada para revisión", "Un artefacto de cumplimiento para expedientes", "Un sustituto de pruebas de recuperación"]
+      },
+      "7ad6adef-d1d2-4ecb-aa33-e1a4ef33cab3": {
+        "q": "Los ejercicios BC deben involucrar a ¿quién más allá de IT?",
+        "a": "Unidades del negocio practicando alternativas manuales",
+        "x": "La continuidad pertenece al negocio.",
+        "wrong": ["Solo ingenieros de red ensayando conmutación", "Solo auditores revisando documentos del plan", "Solo proveedores demostrando sus herramientas, con la decisión registrada para revisión"]
+      },
       "d09cb0dc-c865-4a01-af8f-349268dfc4f8": {
         "a": "Capturar la memoria volátil antes del disco o el apagado",
         "q": "Un portátil sospechoso sigue encendido, su volumen cifrado desbloqueado y malware en ejecución. ¿Qué deben capturar primero los respondedores?",

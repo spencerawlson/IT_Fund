@@ -1,6 +1,5 @@
-// Traduction fr-FR (français de France, registre « vous ») des 41 questions
-// du diagnostic CISSP (src/data/academy/cisspPhase2.js, chaque objectif
-// couvert, au moins 5 par domaine ; le domaine 2 en compte 6).
+// Traduction fr-FR (français de France, registre « vous ») des 62 questions
+// du diagnostic CISSP (src/data/academy/cisspPhase2.js, un par objectif officiel ISC2 (62), répartition 12/6/10/3/6/5/15/5).
 // SOURCE D'AUTEUR UNIQUEMENT : lue par scripts/export-content-lib.mjs, qui
 // la place dans backend/data/content.json (cisspPhase2.diagnosticI18n.fr)
 // derrière l'API de contenu — ne jamais importer depuis le code de
@@ -143,16 +142,6 @@ export default {
     ],
     "takeaway": "Les clés exigent une garde séparée, idéalement un HSM ou un service de clés géré."
   },
-  "a6719900-095d-4c25-b76c-1e75310e77bd": {
-    "stem": "Deux parties ont besoin d'un secret partagé sur un réseau non fiable, sans contact préalable. Quel mécanisme convient ?",
-    "options": [
-      { "text": "Échange de clés asymétrique ou certificats pour établir une clé de session symétrique", "rationale": "Correct : la cryptographie asymétrique résout la distribution des clés ; la symétrique fait le gros du travail." },
-      { "text": "Envoyer une clé symétrique par courriel et confirmer sa réception par un appel téléphonique", "rationale": "Incorrect : la clé transite en clair sur le réseau non fiable ; la confirmation téléphonique n'y change rien." },
-      { "text": "Utiliser le même mot de passe sur les deux systèmes et le hacher avec un sel aléatoire", "rationale": "Incorrect : un mot de passe partagé sans canal sûr retombe sur le problème de distribution à résoudre." },
-      { "text": "Chiffrer avec une clé publique et déchiffrer ensuite avec la même clé publique partagée", "rationale": "Incorrect : ce qui est chiffré avec la clé publique se déchiffre avec la clé privée correspondante, pas la publique." }
-    ],
-    "takeaway": "La cryptographie asymétrique résout la distribution des clés ; la symétrique fait le gros du travail."
-  },
   "e9c5b0b7-a83b-4ff4-9a15-238c3bca0cf3": {
     "stem": "La porte d'un centre de données doit se déverrouiller en cas d'alarme incendie, tout en protégeant les serveurs du vol. Comment concilier les deux ?",
     "options": [
@@ -172,16 +161,6 @@ export default {
       { "text": "Renommer les hôtes pour que les attaquants ne devinent pas quels systèmes comptent le plus", "rationale": "Incorrect : l'obscurité des noms n'est pas une frontière ; les systèmes restent joignables et plats." }
     ],
     "takeaway": "La segmentation contient la compromission ; un réseau plat lui donne partout où aller."
-  },
-  "26454621-076d-4344-8985-16b0c549ef15": {
-    "stem": "Des succursales se connectent par Internet aux applications du siège. Quelle conception protège le mieux le trafic ?",
-    "options": [
-      { "text": "Des adresses IP privées, car elles ne peuvent pas être routées sur le réseau Internet public", "rationale": "Incorrect : l'adressage privé ne chiffre rien ; le trafic traverse Internet en clair sans tunnel." },
-      { "text": "Un mot de passe partagé unique pour tous les routeurs et pare-feux des succursales du groupe", "rationale": "Incorrect : un secret partagé partout fait d'une seule compromission la compromission de toutes les succursales." },
-      { "text": "La redirection de ports du siège vers chaque serveur de succursale exposé sur Internet", "rationale": "Incorrect : exposer chaque serveur multiplie la surface d'attaque au lieu de protéger le trafic entre sites." },
-      { "text": "Des tunnels chiffrés de site à site, avec segmentation à chaque frontière du réseau", "rationale": "Correct : confidentialité et intégrité en transit, plus des frontières qui contiennent les défaillances." }
-    ],
-    "takeaway": "Confidentialité et intégrité en transit, plus des frontières qui contiennent les défaillances."
   },
   "aa0b30d7-d97b-458a-bf5d-c0d677bf115f": {
     "stem": "Les utilisateurs du réseau local du bureau peuvent joindre directement les interfaces de gestion des serveurs. Que faut-il changer ?",
@@ -212,16 +191,6 @@ export default {
       { "text": "Archiver tous les courriels envoyés pour pouvoir désavouer les messages usurpés ultérieurement", "rationale": "Incorrect : l'archive aide après coup, mais n'empêche pas les destinataires d'accepter l'usurpation." }
     ],
     "takeaway": "SPF, DKIM et DMARC ensemble permettent aux destinataires de vérifier vos courriels."
-  },
-  "dd7e45f4-e119-416b-a3d8-f4e5a52704e0": {
-    "stem": "Le personnel en télétravail a besoin d'une seule application interne, pas de tout le réseau. Quel modèle d'accès convient le mieux ?",
-    "options": [
-      { "text": "Un VPN en tunnel complet donnant la même portée que si l'on était assis au bureau même", "rationale": "Incorrect : le tunnel complet accorde tout le réseau pour un besoin d'une seule application." },
-      { "text": "La redirection de port de l'application directement vers le réseau Internet public ouvert", "rationale": "Incorrect : exposer l'application à tout Internet remplace un problème d'accès par un problème d'exposition." },
-      { "text": "Un hôte de bureau à distance partagé, avec un seul compte pour toute l'équipe concernée", "rationale": "Incorrect : un compte partagé détruit l'imputabilité et donne à chacun les droits de tous." },
-      { "text": "Un accès par application, avec contrôles d'identité et d'appareil, sans VPN large", "rationale": "Correct : accordez l'application, pas le réseau — le moindre privilège à la périphérie." }
-    ],
-    "takeaway": "Accordez l'application, pas le réseau : le moindre privilège à la périphérie."
   },
   "2f90a3e7-8b23-4b83-8a18-daa60fd2e944": {
     "stem": "Un employé change d'équipe et conserve les approbations de l'ancienne équipe plus celles de la nouvelle. Qu'est-ce que c'est, et quelle est la correction ?",
@@ -262,16 +231,6 @@ export default {
       { "text": "Une élévation juste-à-temps : temporaire, liée à la tâche, approuvée et journalisée", "rationale": "Correct : un privilège permanent fait de tout compte volé un domaine volé." }
     ],
     "takeaway": "Un privilège permanent fait de tout compte volé un domaine volé."
-  },
-  "7abc336e-bdbd-46d5-8682-91c490bc847f": {
-    "stem": "Des managers approuvent 300 droits en dix minutes, y compris des droits d'administrateur dormants. Quelle est la meilleure étape suivante ?",
-    "options": [
-      { "text": "Relancer avec données d'usage et classement par risque ; le privilège dormant expire sauf justification", "rationale": "Correct : une revue que personne ne lit est de la paperasse, pas un contrôle." },
-      { "text": "Accepter la revue, puisque les managers sont responsables des approbations qu'ils signent pour leurs équipes", "rationale": "Incorrect : la responsabilité sans examen réel laisse les droits dormants en place indéfiniment." },
-      { "text": "Retirer immédiatement les 300 droits et les restaurer ensuite sur simple demande des équipes concernées", "rationale": "Incorrect : tout retirer sans discernement casse le travail légitime et invite une restauration en bloc." },
-      { "text": "Former les managers et exiger des attestations signées au prochain cycle de revue seulement, l'an prochain", "rationale": "Incorrect : attendre le prochain cycle laisse les droits d'administrateur dormants actifs entre-temps." }
-    ],
-    "takeaway": "Une revue que personne ne lit est de la paperasse, pas un contrôle."
   },
   "f8c71dec-8dbf-49ec-8110-42db421ad06c": {
     "stem": "Un test d'intrusion est limité au niveau web, tandis que la base de données de paiement derrière lui est exemptée. Quel est le défaut ?",
@@ -403,16 +362,6 @@ export default {
     ],
     "takeaway": "Sachez ce que vous livrez : SCA et SBOM rendent le risque des composants visible."
   },
-  "b690e17a-4694-46f7-a05e-4449f6cb351b": {
-    "stem": "Les développeurs déploient directement en production depuis leurs portables, avec des identifiants partagés. Quelle est la meilleure correction ?",
-    "options": [
-      { "text": "Des mots de passe partagés plus longs, renouvelés à tour de rôle dans l'équipe de développement", "rationale": "Incorrect : un secret partagé plus long reste partagé ; l'imputabilité et l'approbation manquent toujours." },
-      { "text": "Une page wiki demandant aux développeurs de déployer prudemment, surtout le vendredi après-midi", "rationale": "Incorrect : une recommandation wiki ne contrôle ni qui déploie ni ce qui part en production." },
-      { "text": "Déploiement uniquement par pipeline, identité individuelle, approbations et piste d'audit", "rationale": "Correct : le chemin de livraison est un contrôle — identité, approbation, traçabilité." },
-      { "text": "Des sauvegardes avant chaque déploiement pour pouvoir annuler les mauvaises livraisons éventuelles", "rationale": "Incorrect : pouvoir annuler ne remplace ni l'identité individuelle ni l'approbation du déploiement." }
-    ],
-    "takeaway": "Le chemin de livraison est un contrôle : identité, approbation, traçabilité."
-  },
   "08ceb1aa-0287-4698-b22e-1d8e2afea905": {
     "stem": "Un assistant de codage IA génère du code que les développeurs fusionnent sans relecture. Quel est le contrôle du risque ?",
     "options": [
@@ -422,5 +371,265 @@ export default {
       { "text": "Relecture humaine plus SAST et SCA sur le code généré, comme pour le code humain", "rationale": "Correct : le code généré est une entrée non fiable jusqu'à relecture et tests." }
     ],
     "takeaway": "Le code généré est une entrée non fiable jusqu'à relecture et tests."
-  }
+  },
+  "bfa9026b-d72b-49e0-a741-c9573c8ef7c9": {
+    "stem": "Un manager vous demande de cacher aux régulateurs une violation touchant la sécurité pour protéger le trimestre. Qu’est-ce qui gouverne d’abord votre réponse ?",
+    "options": [
+      { "text": "Protéger la société et agir honorablement, même sous pression de l’employeur", "rationale": "Correct : Les canons d’éthique s’appliquent dans l’ordre : société et honneur avant loyauté." },
+      { "text": "Servir d’abord l’employeur, car la loyauté envers les mandants prime tout autre devoir", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Faire avancer d’abord la profession, en publiant les détails pour revue par les pairs", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Suivre d’abord l’instruction du manager, puis consigner votre désaccord en privé", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "Les canons d’éthique s’appliquent dans l’ordre : société et honneur avant loyauté."
+  },
+  "153f812e-0662-4289-bdfa-f3f35205fba7": {
+    "stem": "Une instruction de paiement signée est ensuite niée par son émetteur. Quel pilier de sécurité répond directement à ce déni ?",
+    "options": [
+      { "text": "La disponibilité, appuyée par des copies redondantes de l’instruction de paiement", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "La non-répudiation, appuyée par l’authenticité du signataire et du document", "rationale": "Correct : La non-répudiation empêche le déni ; l’authenticité prouve l’origine." },
+      { "text": "La confidentialité, appuyée par le chiffrement de l’instruction pendant le transit", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "L’intégrité seule, appuyée par une somme de contrôle stockée près de l’instruction", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "La non-répudiation empêche le déni ; l’authenticité prouve l’origine."
+  },
+  "e7fa7852-709a-4d3c-946c-94fcb7ab05f6": {
+    "stem": "Un conseil veut aligner la sécurité sur la stratégie, avec COBIT, SABSA, ISO et NIST cités. Quelle est la tâche de gouvernance ?",
+    "options": [
+      { "text": "Adopter tous les référentiels à la fois pour ne laisser aucun domaine sans couverture", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Choisir seulement le référentiel le plus récent, les anciens ne gouvernant plus le risque", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Relier chaque référentiel aux décisions, responsables et mesures du conseil", "rationale": "Correct : La gouvernance relie référentiels, stratégie, responsables et mesures." },
+      { "text": "Laisser chaque équipe choisir son référentiel, sans rapport commun au conseil", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "La gouvernance relie référentiels, stratégie, responsables et mesures."
+  },
+  "d8597c90-0de8-4038-ab1d-243792ea8f6b": {
+    "stem": "Les RH enquêtent sur des frais, la police sur un vol, un régulateur sur des rapports. Qu’est-ce qui diffère d’abord ?",
+    "options": [
+      { "text": "Le type d’enquête ne change rien, les trois suivant des règles strictement identiques", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Seul le dossier pénal exige des preuves, les autres peuvent suivre l’avis du manager", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Seul le régulateur exige des dossiers, les autres doivent éviter les notes écrites, documenté pour revue", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Le type d’enquête fixe pouvoirs, preuve requise et notifications, avec responsables nommés", "rationale": "Correct : Enquêtes administrative, pénale, civile, réglementaire et sectorielle diffèrent." }
+    ],
+    "takeaway": "Enquêtes administrative, pénale, civile, réglementaire et sectorielle diffèrent."
+  },
+  "ddaff768-db96-40bb-a855-208329c5d330": {
+    "stem": "Une équipe de conception liste usurpation, altération et élévation par flux avant de construire. Que fait-elle ?",
+    "options": [
+      { "text": "Elle modélise les menaces de la conception, mesures choisies tôt, documenté pour revue", "rationale": "Correct : La modélisation trouve les menaces de conception quand corriger coûte peu." },
+      { "text": "Elle teste l’intrusion de la conception, exploits prouvés avant tout code écrit, documenté pour revue", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Elle accepte le risque de la conception, signature des responsables avant le code", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Elle scanne les vulnérabilités de la conception, niveaux de correctifs connus, suivi jusqu’à clôture", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "La modélisation trouve les menaces de conception quand corriger coûte peu."
+  },
+  "5494edde-125e-4a7d-9132-2a1a875b8e17": {
+    "stem": "Un fournisseur propose du matériel réseau bon marché sans provenance, sans SBOM ni droit d’audit. Quelle est la réponse SCRM ?",
+    "options": [
+      { "text": "Accepter si le prix est bas, le risque matériel prenant fin à l’installation même", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Refuser ou conditionner : provenance, SBOM et droits d’audit exigés", "rationale": "Correct : Le SCRM gère altération, contrefaçons et implants avant leur entrée." },
+      { "text": "Accepter après un seul scan, les contrefaçons ne pouvant cacher de micrologiciel", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Refuser tous les fournisseurs également, le risque supply chain étant ingérable", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "Le SCRM gère altération, contrefaçons et implants avant leur entrée."
+  },
+  "03b24217-8cbf-48a1-a489-b015ba6bf984": {
+    "stem": "Les clics d’hameçonnage baissent, mais les signalements réels aussi, par peur du blâme. Comment changer le programme ?",
+    "options": [
+      { "text": "Publier un classement nominatif des cliqueurs pour que la honte réduise les clics", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Retirer des bonus aux cliqueurs répétés pour rendre le clic personnellement coûteux", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Récompenser les signalements, accompagner en privé, mesurer la qualité", "rationale": "Correct : La sensibilisation marche quand signaler est sûr et mesuré." },
+      { "text": "Arrêter toutes les simulations, tout clic signifiant l’échec de la formation", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "La sensibilisation marche quand signaler est sûr et mesuré."
+  },
+  "d62195da-c926-4843-bbae-580b3328158b": {
+    "stem": "Un système doit empêcher un utilisateur peu habilité de lire des données sensibles, sans rien dire des données altérées. Quel modèle convient ?",
+    "options": [
+      { "text": "Biba, conçu pour l’intégrité par interdiction d’écrire vers le haut et lire vers le bas", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Clark-Wilson, conçu pour les transactions commerciales et la séparation des tâches", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Brewer-Nash, conçu pour les murs de conflit d’intérêts selon l’historique d’accès", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Bell-LaPadula, conçu pour la confidentialité par interdiction de lire vers le haut", "rationale": "Correct : Nommez d’abord la propriété : confidentialité mène à Bell-LaPadula." }
+    ],
+    "takeaway": "Nommez d’abord la propriété : confidentialité mène à Bell-LaPadula."
+  },
+  "b39d7cc9-9190-49e2-822e-9f84c73d2c4c": {
+    "stem": "Les exigences disent que les données patient restent au pays et reviennent en quatre heures. Quelle est l’étape suivante ?",
+    "options": [
+      { "text": "Choisir des mesures traçables vers ces exigences, puis tester chacune", "rationale": "Correct : Les mesures se choisissent depuis les exigences, jamais du catalogue." },
+      { "text": "Acheter d’abord le lot produit standard, puis y mapper les exigences ensuite", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Copier les mesures d’un hôpital voisin, taille semblable signifiant besoins semblables", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Demander au fournisseur ce qu’il vend, puis écrire les exigences en conséquence", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "Les mesures se choisissent depuis les exigences, jamais du catalogue."
+  },
+  "fb009288-c590-40d7-9a45-f4f37897d6a3": {
+    "stem": "Un portable doit prouver que sa chaîne de démarrage est intacte avant de libérer les clés disque. Quelle capacité aide ?",
+    "options": [
+      { "text": "Un disque plus grand chiffrant les fichiers plus vite après le démarrage système", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Un TPM mesurant l’état de démarrage et scellant les clés aux valeurs attendues", "rationale": "Correct : Le démarrage mesuré avec TPM lie les clés à un état connu." },
+      { "text": "Un verrouillage d’écran masquant le bureau pendant un démarrage non vérifié", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Une image de sauvegarde restaurant le système après altération du démarrage", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "Le démarrage mesuré avec TPM lie les clés à un état connu."
+  },
+  "ccb2ae50-f3b8-45aa-a804-cb4aaf52baf0": {
+    "stem": "Un attaquant pouvant soumettre des messages choisis et lire les chiffrés mène quelle classe d’attaque ?",
+    "options": [
+      { "text": "Cryptanalyse à chiffré seul, travaillant uniquement depuis la sortie interceptée", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Cryptanalyse par canal auxiliaire, mesurant temps ou puissance en fonctionnement", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Cryptanalyse à texte clair choisi, sondant le chiffrement avec ses entrées", "rationale": "Correct : Texte clair choisi : l’attaquant contrôle les entrées, observe les sorties." },
+      { "text": "Cryptanalyse par injection de fautes, perturbant le matériel pour fuiter la clé", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "Texte clair choisi : l’attaquant contrôle les entrées, observe les sorties."
+  },
+  "0b713b4d-0790-4368-8288-4dc335248477": {
+    "stem": "Une salle serveur a un seul refroidissement, aucune détection de fuite et des sprinklers sur les baies. Quel est le manque de conception ?",
+    "options": [
+      { "text": "Mesures réseau : commutation plus rapide, bande passante et câblage plus propre", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Mesures d’identité : mots de passe plus forts, MFA et sessions plus courtes", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Mesures logicielles : correctifs, revue de code et scan des dépendances", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Mesures d’installation : HVAC, alimentation, détection et suppression", "rationale": "Correct : Les mesures de site couvrent HVAC, énergie, feu, eau et zones restreintes." }
+    ],
+    "takeaway": "Les mesures de site couvrent HVAC, énergie, feu, eau et zones restreintes."
+  },
+  "6a6eacee-7711-4bde-b11d-a4bde87bfd4f": {
+    "stem": "Un système est retiré, mais ses données, licences et règles réseau demeurent. Quelle étape du cycle a échoué ?",
+    "options": [
+      { "text": "Retrait et élimination, étape finale du cycle de vie du système, documenté pour revue", "rationale": "Correct : Le cycle SI va des besoins des parties au retrait et à l’élimination." },
+      { "text": "Analyse des exigences, première étape où les besoins des parties sont fixés, avec un responsable assigné", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Conception d’architecture, où composants et frontières de confiance sont dessinés, suivi jusqu’à clôture", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Vérification et validation, où le système construit est contrôlé à la spécification, documenté pour revue", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "Le cycle SI va des besoins des parties au retrait et à l’élimination."
+  },
+  "84337d71-094f-4941-8603-35874b669201": {
+    "stem": "Une entreprise partenaire doit laisser son personnel utiliser votre portail sans que vous stockiez leurs mots de passe. Qu’est-ce qui convient ?",
+    "options": [
+      { "text": "Mots de passe partagés, synchronisés chaque nuit entre les deux annuaires", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Identité fédérée, confiance aux assertions signées de leur fournisseur", "rationale": "Correct : La fédération fait confiance aux assertions du partenaire, sans mots de passe stockés." },
+      { "text": "Un compte admin commun, délivré au partenaire pour ses besoins d’accès portail", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Réutilisation des mots de passe par le personnel, pour un sentiment de connexion unique", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "La fédération fait confiance aux assertions du partenaire, sans mots de passe stockés."
+  },
+  "dc4bb756-3483-4bf9-a25a-7ae92e9792e5": {
+    "stem": "Les utilisateurs approuvent des pushes MFA non demandés et les réinitialisations help-desk sont faibles. Qu’est-ce qui renforce l’authentification ?",
+    "options": [
+      { "text": "Mots de passe plus longs seulement, la fatigue push étant un problème de formation du personnel", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Plus de prompts push, les répétitions finissant par atteindre le vrai utilisateur", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Appariement de numéro ou facteurs anti-hameçonnage, réinitialisations vérifiées", "rationale": "Correct : L’authentification doit résister fatigue, hameçonnage et récupération faible." },
+      { "text": "Liens de réinitialisation par e-mail seulement, les boîtes étant protégées par MFA", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "L’authentification doit résister fatigue, hameçonnage et récupération faible."
+  },
+  "61155742-b477-4b3c-819b-1eb3dba8982e": {
+    "stem": "Les serveurs dérivent de la construction approuvée et nul ne sait quel changement l’a causé. Quelle discipline manque ?",
+    "options": [
+      { "text": "Gestion des incidents : déclaration, confinement et leçons apprises ensuite", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Formation sensibilisation : champions, simulations et mesures d’efficacité", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Modélisation des menaces : flux, frontières de confiance et cas d’abus", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Gestion des configurations : références et changements tracés", "rationale": "Correct : Références et automatisation empêchent la dérive silencieuse." }
+    ],
+    "takeaway": "Références et automatisation empêchent la dérive silencieuse."
+  },
+  "6a92f648-cfa7-46ae-9919-63dc028e7885": {
+    "stem": "Un opérateur détient des droits admin permanents, ne tourne jamais et approuve son travail. Quels concepts sont violés ?",
+    "options": [
+      { "text": "Moindre privilège, séparation des tâches, contrôle des comptes privilégiés", "rationale": "Correct : Opérations fondamentales : moindre privilège, SoD, PAM, rotation, SLA." },
+      { "text": "Défense en profondeur, conception fail-secure et vie privée dès la conception", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Classification des données, étiquettes de traitement et règles de rétention", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Codage sécurisé, revue de code et gestion des dépendances du pipeline", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "Opérations fondamentales : moindre privilège, SoD, PAM, rotation, SLA."
+  },
+  "1693061b-3f0b-469d-96d1-c0ca5e1b5abd": {
+    "stem": "Des bandes de sauvegarde avec données clients traînent sans étiquette dans un couloir public. Quelle protection manque ?",
+    "options": [
+      { "text": "Segmentation réseau séparant le trafic de sauvegarde du trafic des utilisateurs", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Gestion et protection des médias selon la classification des données", "rationale": "Correct : La protection des ressources suit les médias partout où ils vont." },
+      { "text": "Identité fédérée laissant les partenaires atteindre les consoles sans délai", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Signature de code prouvant que le logiciel vient de l’éditeur approuvé", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "La protection des ressources suit les médias partout où ils vont."
+  },
+  "7fe60fe0-af5b-43f1-b327-9263c1372919": {
+    "stem": "Un malware est détoné en sandbox avant livraison au personnel. Quelle mesure est-ce ?",
+    "options": [
+      { "text": "Une mesure de reprise, avec sauvegardes, bascule et sites alternatifs", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Une mesure de gouvernance, avec politique, normes et rapports au conseil", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Une mesure de détection préventive, avec IDS, WAF et anti-malware", "rationale": "Correct : Sandbox, honeypots, IDS/IPS et NGFW sont des couches de détection." },
+      { "text": "Une mesure personnel, avec vérification, rotation et congés obligatoires", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "Sandbox, honeypots, IDS/IPS et NGFW sont des couches de détection."
+  },
+  "e6ffda00-c047-4304-85b1-f2b41cf27095": {
+    "stem": "Une faille critique est exploitée activement, mais le correctif attend la fenêtre mensuelle. Que changer ?",
+    "options": [
+      { "text": "Priorisation alphabétique : corriger les fournisseurs par nom chaque mois", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Priorisation par âge : failles les plus anciennes d’abord, exploitation ignorée", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Priorisation par taille : plus petits correctifs d’abord pour les compteurs", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Priorisation par le risque : correctif d’urgence pour failles exploitées", "rationale": "Correct : La priorité suit exploitabilité et exposition, pas le calendrier." }
+    ],
+    "takeaway": "La priorité suit exploitabilité et exposition, pas le calendrier."
+  },
+  "c0c4d902-92ec-46f0-8046-e64c922ebc08": {
+    "stem": "Un service doit survivre à la perte de son seul centre de données avec quelques minutes d’arrêt. Quelle stratégie convient ?",
+    "options": [
+      { "text": "Plusieurs sites de traitement, réplication et bascule testée", "rationale": "Correct : La stratégie suit RTO/RPO : HA et sites multiples pour des minutes." },
+      { "text": "Sauvegardes nocturnes seules, restaurées sur matériel neuf après achat", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Contrat de site froid seul, équipement commandé après le sinistre survenu", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Limites d’assurance plus hautes seules, indemnisant après la panne", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "La stratégie suit RTO/RPO : HA et sites multiples pour des minutes."
+  },
+  "18c3d5a8-627c-4840-b7f1-db504746f430": {
+    "stem": "Après une inondation, qui déclare le sinistre, qui communique, qui restaure d’abord ? Qu’est-ce qui doit déjà le définir ?",
+    "options": [
+      { "text": "Le programme de sensibilisation : champions, formation et simulations", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Le processus DR : réponse, personnel, communications, restauration", "rationale": "Correct : Les processus DR prédéfinissent personnes, communications et restauration." },
+      { "text": "La norme de codage : validation d’entrée, encodage de sortie, journaux", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Le schéma de classification : étiquettes, traitement et rétention", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "Les processus DR prédéfinissent personnes, communications et restauration."
+  },
+  "79429b5b-4716-4f49-a68d-507bacee3b18": {
+    "stem": "L’IT répète la bascule chaque année, mais les métiers ne pratiquent jamais les contournements manuels. Que manque-t-il ?",
+    "options": [
+      { "text": "Plus de sauvegardes chaque nuit, points de restauration toujours récents", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Pare-feu périmétriques plus forts, sinistres gardés hors du réseau", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Exercices de continuité avec les métiers, pas seulement tests IT", "rationale": "Correct : Les exercices BC testent personnes et processus, pas seulement systèmes." },
+      { "text": "Rétentions plus longues, anciens dossiers survivant à tout sinistre", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "Les exercices BC testent personnes et processus, pas seulement systèmes."
+  },
+  "aa64b0e4-9278-4db1-ae7e-8aaa2d8cf4d5": {
+    "stem": "Le talonnage est fréquent, les badges visiteurs non vérifiés, la porte serveur calée ouverte. Qu’est-ce qui a échoué ?",
+    "options": [
+      { "text": "Contrôle d’accès logique : rôles, attributs et points de décision quotidiens", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Contrôle cryptographique : garde des clés, rotation et choix d’algorithme", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Contrôle logiciel : analyse statique, dépendances et revue de code", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Sécurité physique : contrôles périmétriques et internes en couches", "rationale": "Correct : Les couches physiques doivent travailler ensemble : périmètre, interne, restreint." }
+    ],
+    "takeaway": "Les couches physiques doivent travailler ensemble : périmètre, interne, restreint."
+  },
+  "1914b48c-bb40-469a-b30d-0017c5b9c331": {
+    "stem": "Le personnel voyage en région à haut risque avec données clients sur portables et sans plan de contact. Qu’est-ce qui vient d’abord ?",
+    "options": [
+      { "text": "Sécurité du personnel : briefing voyage, minimisation, plan d’urgence", "rationale": "Correct : Les personnes d’abord : voyage, contrainte et urgence avant matériel." },
+      { "text": "Valeur des actifs : assurer les portables au coût complet de remplacement", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Vitesse réseau : acheter des données roaming pour travailler partout", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Risque d’image : préparer un communiqué si un portable est perdu", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "Les personnes d’abord : voyage, contrainte et urgence avant matériel."
+  },
+  "6fe43152-d7ca-45f6-a9a6-500abe9fccb2": {
+    "stem": "Un composant acheté arrive en fin de support pendant que votre produit le livre encore. Quelle est la tâche d’impact sécurité ?",
+    "options": [
+      { "text": "Ignorer, le statut de support fournisseur n’affectant jamais votre produit, documenté pour revue", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Évaluer le risque du logiciel acquis : remplacer ou isoler, documenté pour revue, suivi jusqu’à clôture", "rationale": "Correct : Le logiciel acquis hérite du cycle fournisseur, fin de support incluse." },
+      { "text": "Cacher aux clients, la divulgation créant plus de risque que le silence, suivi jusqu’à clôture", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." },
+      { "text": "Forker en silence, maintenir du code inconnu ne créant aucun risque nouveau, avec un responsable assigné", "rationale": "Incorrect : ceci ne répond pas à l’objectif testé ; voir la leçon indiquée." }
+    ],
+    "takeaway": "Le logiciel acquis hérite du cycle fournisseur, fin de support incluse."
+  },
 };

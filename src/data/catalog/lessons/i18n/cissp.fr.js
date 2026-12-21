@@ -126,6 +126,20 @@ export default {
           "La gouvernance transforme ces décisions en structure. La direction générale approuve les politiques et accepte le risque ; un comité de pilotage de la sécurité aligne la sécurité sur les priorités de l'entreprise dans tous les services ; le RSSI conseille et met en œuvre, mais ne détient pas le risque de l'entreprise. Les politiques énoncent l'intention obligatoire, les normes donnent les précisions, les procédures donnent les étapes et les lignes directrices recommandent. Quand un scénario demande qui décide, la réponse est presque toujours le propriétaire métier, pas l'équipe de sécurité.",
         ],
       },
+      {
+        heading: "Objectif 1.3 — Référentiels de gouvernance en pratique",
+        body: [
+          "La gouvernance aligne la fonction sécurité sur la stratégie, les objectifs et l’appétit pour le risque, avec des responsables nommés et une voie d’escalade vers le conseil. Les référentiels sont des outils d’alignement, pas des badges : ISO/IEC 27001 structure un SMSI, les publications NIST donnent le langage des mesures et du risque, COBIT gouverne les décisions informatiques d’entreprise, SABSA construit l’architecture de sécurité depuis les exigences métier, PCI DSS lie les paiements par carte, et FedRAMP autorise les services cloud pour l’usage fédéral américain.",
+          "La tâche managériale est de cartographier, pas de collectionner. Pour chaque référentiel adopté, nommez les décisions qu’il éclaire, le responsable qui en répond, les mesures que le conseil examine, et ses recoupements avec d’autres référentiels pour ne pas auditer deux fois la même mesure. La due diligence est l’enquête avant décision ; le due care est agir raisonnablement sur ce que vous avez trouvé — la gouvernance échoue quand une moitié manque.",
+        ],
+      },
+      {
+        heading: "Objectif 1.4 — Vie privée, frontières et propriété intellectuelle",
+        body: [
+          "Le droit de la vie privée suit la donnée et la personne, pas seulement votre bureau. RGPD, loi californienne, PIPL chinoise, POPIA sud-africaine et PIPEDA canadienne diffèrent en portée, droits et délais de notification, mais partagent limitation de finalité, base légale, minimisation et responsabilité. Le flux transfrontalier ajoute mécanismes de transfert et souveraineté : où la donnée est stockée, quels tribunaux peuvent la contraindre et quels sous-traitants la touchent doivent être tranchés avant qu’un fournisseur déplace le traitement dans un autre pays.",
+          "Propriété intellectuelle et contrôles commerciaux relèvent du même objectif. Droit d’auteur, brevet, marque et secret commercial protègent des choses différentes pour des durées différentes, variables selon la juridiction — nommez la juridiction avant de citer un nombre d’années. Les contrôles d’import-export peuvent restreindre la cryptographie forte et les technologies à double usage. La bonne réponse met revue juridique et base documentée avant la commodité technique.",
+        ],
+      },
     ],
     examples: [
       {
@@ -196,6 +210,27 @@ export default {
         body: [
           "Les sites de reprise arbitrent entre coût et rapidité. Un site chaud (hot site) est prêt à prendre le relais immédiatement, avec des données et des systèmes en direct ; un site tiède (warm site) dispose du matériel et de la connectivité, mais les données doivent y être restaurées ; un site froid (cold site) n'est qu'un espace vide avec de l'électricité. Les accords de réciprocité, où deux organisations hébergent mutuellement leur reprise, sont peu coûteux mais fragiles : le partenaire peut être touché par le même sinistre. Le choix découle des chiffres de la BIA, pas seulement du budget.",
           "Le temps d'arrêt maximal tolérable est le budget de reprise tout entier : il égale l'objectif de temps de reprise (RTO) plus le temps de reprise du travail, le temps nécessaire après le retour des systèmes avant que les personnes puissent réellement retravailler. Les mesures elles-mêmes doivent être évaluées, pas seulement installées : vérifiez qu'une mesure est bien conçue et qu'elle fonctionne efficacement dans la durée, car une mesure qui existe sur le papier et échoue en pratique est pire qu'aucune mesure — elle crée une fausse confiance.",
+        ],
+      },
+      {
+        heading: "Objectif 1.2 — Cinq piliers, pas trois",
+        body: [
+          "Confidentialité, intégrité et disponibilité ne sont que trois des cinq piliers. L’authenticité prouve qu’une personne, un appareil ou un enregistrement est bien ce qu’il prétend être, et la non-répudiation empêche un émetteur de nier ensuite une action accomplie. Une instruction de paiement signée montre la différence : le chiffrement protège la confidentialité en transit, une somme de contrôle appuie l’intégrité, mais la signature liée à une identité vérifiée donne authenticité et non-répudiation en cas de contestation.",
+          "Les scénarios d’examen testent quel pilier une mesure livre réellement. Sauvegardes et redondance servent la disponibilité, pas l’authenticité. Le contrôle d’accès sert la confidentialité, pas la non-répudiation. Quand une question parle de déni, d’approbation contestée ou de preuve d’origine, cherchez signatures numériques, horodatage de confiance et journaux infalsifiables — et vérifiez que clés et identités ont été correctement établies, sinon la preuve s’effondre.",
+        ],
+      },
+      {
+        heading: "Objectif 1.5 — Types d’enquête",
+        body: [
+          "Enquêtes administrative, pénale, civile, réglementaire et sectorielle diffèrent par qui mène, quels pouvoirs s’appliquent, quel niveau de preuve vaut et qui doit être notifié. Une enquête RH sur des frais est administrative, régie par la politique d’emploi. Le vol est pénal, avec pouvoirs policiers et preuve hors de tout doute raisonnable. Un litige contractuel est civil, tranché à la prépondérance des probabilités. Un régulateur contraint les dossiers par la loi, et un organisme sectoriel impose ses normes par contrat.",
+          "Choisir le mauvais type abîme le dossier : interroger un suspect avant avis juridique, fouiller des appareils personnels sans autorité, ou détruire des dossiers qu’un régulateur peut contraindre. Décidez le type tôt avec un juriste, préservez les preuves au niveau le plus strict probable, limitez la connaissance au besoin d’en connaître, et consignez la chaîne de possession dès la première collecte. Les enquêtes parallèles doivent être coordonnées pour ne pas se contaminer.",
+        ],
+      },
+      {
+        heading: "Objectif 1.12 — Sensibilisation qui change les comportements",
+        body: [
+          "Un programme de sensibilisation, éducation et formation se conçoit, il ne s’annonce pas. Segmentez les publics par rôle et risque, avec des méthodes adaptées : simulations d’hameçonnage avec accompagnement, champions sécurité dans les équipes métier, gamification quand elle motive vraiment, et éducation ciblée pour développeurs, dirigeants et utilisateurs privilégiés. Les revues de contenu doivent suivre les technologies et tendances émergentes comme l’hameçonnage généré par IA, les arnaques crypto et la fraude blockchain, sinon la formation enseigne l’attaque de l’an passé.",
+          "Mesurez l’efficacité par le comportement, pas la présence. Suivez taux et qualité des signalements, délai de signalement, résultats d’accompagnement des cliqueurs répétés et motifs d’incidents réels, puis ajustez le contenu. Classements punitifs et pénalités sur bonus suppriment les signalements et enseignent la dissimulation. Le programme réussit quand le personnel signale tôt, que les managers renforcent et que les leçons des incidents nourrissent le cycle suivant.",
         ],
       },
     ],
@@ -349,6 +384,13 @@ export default {
           "Le droit de la protection des données donne aux personnes des droits sur leurs données, et l'examen attend que vous en connaissiez la forme. Dans le RGPD, une personne concernée peut demander l'accès à ses données, la rectification des erreurs, l'effacement et la portabilité vers un autre fournisseur. L'effacement doit atteindre les sauvegardes et les archives dans la mesure du possible — « nous avons supprimé l'enregistrement en production » n'est pas une réponse complète quand les mêmes données se trouvent dans la sauvegarde du mois dernier. Quand une demande arrive, la première étape consiste à vérifier l'identité du demandeur avant de divulguer quoi que ce soit.",
         ],
       },
+      {
+        heading: "Objectif 2.5 — Fin de vie, fin de support",
+        body: [
+          "Fin de vie et fin de support sont des risques différents. Fin de vie signifie que le produit n’est plus vendu ni développé ; fin de support signifie que correctifs de sécurité et aide fournisseur cessent, moment où l’actif devient une vulnérabilité permanente. Les décisions de rétention couvrent les deux : combien de temps garder actif et données, quelles mesures compensatoires l’isolent entre-temps, et quoi le remplace avant la fin du support.",
+          "Les actifs non supportés exigent une exception encadrée, pas une tolérance silencieuse : inventoriez-les, segmentez-les, restreignez les données qu’ils peuvent porter, surveillez-les davantage, et consignez responsable, date d’expiration et plan de remplacement financé. La rétention des données s’applique toujours — les dossiers d’un système retiré peuvent devoir migrer sous obligation légale, et les médias quittant le contrôle exigent une sanitisation selon leur classification.",
+        ],
+      },
     ],
     examples: [
       {
@@ -422,6 +464,13 @@ export default {
           "Le matériel donne aux clés un foyer que le logiciel ne peut pas copier. Un module de sécurité matériel (hardware security module, HSM) est un matériel dédié qui génère et stocke les clés et effectue les opérations sans que la clé quitte jamais l'appareil ; un service de gestion de clés offre la même discipline comme service cloud géré. Les modules validés portent une validation FIPS 140-3, l'assurance que l'examen recherche. Le démarrage sécurisé et le démarrage mesuré étendent la même idée à la machine elle-même : chaque étape vérifie la suivante avant de lui passer le contrôle, et le TPM enregistre les mesures afin qu'un système modifié puisse être détecté et refusé.",
         ],
       },
+      {
+        heading: "Objectif 3.9 — Mesures d’installation qui tiennent",
+        body: [
+          "Les mesures d’installation protègent les conditions dont les systèmes ont besoin : alimentation redondante et génération de secours, HVAC dimensionné pour la charge thermique avec détection de fuite, prévention, détection et suppression d’incendie mettant la vie d’abord, et surveillance environnementale eau, fumée et température. Armoires de câblage et répartiteurs intermédiaires exigent le même contrôle d’accès que les salles serveurs, car l’accès réseau là est l’accès réseau partout.",
+          "Stockage de médias et de preuves exige un espace contrôlé, journalisé, résistant au feu, à entrée restreinte. Zones restreintes et de travail séparent visiteurs, nettoyeurs et fournisseurs des fonctions critiques, avec escorte et vérification de badges réelles. Testez les mesures : un générateur jamais chargé, une suppression jamais inspectée et une porte calée ouverte sont des constats, pas des mesures.",
+        ],
+      },
     ],
     examples: [
       {
@@ -455,7 +504,7 @@ export default {
     "cheatSheet": [
       [
         "Objectifs",
-        "3.1 modèles/conception, 3.2 crypto/clés, 3.3 physique, 3.4 systèmes/cloud"
+        "3.2 modèles, 3.3 choix des mesures, 3.6 crypto, 3.7 cryptanalyse, 3.8/3.9 site, 3.10 cycle de vie"
       ],
       [
         "Garde des clés",
@@ -521,28 +570,28 @@ export default {
           "Chiffrer avec la clé à côté des données, c'est de la décoration. La question d'architecture est la garde : qui peut utiliser la clé, avec quel quorum, avec quel audit, et que se passe-t-il quand cette personne part. Les modules de sécurité matériels (hardware security modules, HSM) et les services de clés gérés existent pour que le matériel de clé n'apparaisse jamais dans la mémoire d'une application ni dans une ligne de base de données ; le double contrôle (dual control) et la connaissance partagée (split knowledge) existent pour qu'aucune personne seule — contrainte, négligente ou malveillante — ne puisse reconstruire une clé racine.",
           "Planifiez tout le cycle de vie avant de générer la première clé : génération avec une source aléatoire éprouvée, distribution, stockage séparé des données, rotation selon le calendrier et immédiatement en cas d'exposition soupçonnée, sauvegarde sous le même quorum, et destruction attestée et enregistrée. L'agilité cryptographique (crypto-agility) appartient au même plan : les algorithmes vieillissent, et les données qui doivent rester secrètes pendant des décennies font face dès aujourd'hui à la collecte « récolter maintenant, déchiffrer plus tard » (harvest-now-decrypt-later), ce qui explique pourquoi la migration post-quantique commence par l'inventaire des endroits où la cryptographie à clé publique protège des données de longue durée."
         ],
-        "heading": "Objectif 3.2 — La garde des clés est la mesure de sécurité"
+        "heading": "Objectif 3.6 — La garde des clés est la mesure de sécurité"
       },
       {
         "body": [
           "Bell-LaPadula protège la confidentialité et ne dit rien de l'intégrité ; Biba protège l'intégrité et ne dit rien de la confidentialité ; Clark-Wilson ajoute les transactions bien formées et la séparation des tâches pour l'intégrité commerciale ; Brewer-Nash fait dépendre l'accès de l'historique pour prévenir les conflits d'intérêts. Les pièges de l'examen associent un modèle correct à la mauvaise propriété — nommez d'abord la propriété, puis le modèle.",
           "Sous chaque modèle se trouve le moniteur de référence (reference monitor) : inviolable, toujours invoqué, assez petit pour être vérifié. La médiation complète signifie aucun contournement pour la performance, aucune porte dérobée d'administrateur, aucune décision en cache qui survit à son contexte. La confiance zéro (zero trust) est la même idée à l'échelle du réseau : authentifier et autoriser à chaque requête, avec l'appareil et le contexte, jamais selon l'emplacement ni selon une connexion de ce matin."
         ],
-        "heading": "Objectif 3.1 — Les modèles résolvent une propriété à la fois"
+        "heading": "Objectif 3.2 — Les modèles résolvent une propriété à la fois"
       },
       {
         "body": [
           "Les niveaux d'assurance d'évaluation (Evaluation Assurance Levels, EAL) des Critères communs (Common Criteria) mesurent la rigueur avec laquelle un produit a été évalué, pas la solidité de ses fonctions. Un EAL plus élevé donne plus d'assurance sur les affirmations formulées ; il ne transforme pas une conception faible en conception solide, et il ne remplace pas votre propre revue d'architecture.",
           "Les systèmes embarqués et industriels brisent l'hypothèse « tout corriger » : identifiants codés en dur, protocoles non authentifiés et durées de service de dix ans y sont normaux. La réponse managériale est une architecture compensatoire — cellules segmentées, flux de données à sens unique, hôtes de rebond (jump hosts), listes d'autorisation et surveillance — plus des exigences d'achat pour que la génération de remplacement arrive gérable. Dans le cloud, la même question de garde revient : clés gérées par le fournisseur, apportez votre propre clé (bring-your-own-key, BYOK) et gardez votre propre clé (hold-your-own-key, HYOK) diffèrent selon qui peut réellement utiliser la clé, et seule la dernière laisse le fournisseur incapable de déchiffrer."
         ],
-        "heading": "Objectif 3.4 — Évaluation, systèmes embarqués et architecture cloud"
+        "heading": "Objectifs 3.4/3.5 — Évaluation, systèmes embarqués et architecture cloud"
       },
       {
         "body": [
           "La conception physique, c'est la défense en profondeur avec des murs : espace public au périmètre, fonctions sensibles au cœur, chaque couche exigeant un justificatif plus fort et laissant une trace. Le choix du site en fait partie — une installation de secours partageant la plaine inondable, l'alimentation électrique ou la zone d'incendie du site principal n'est pas un site de repli, aussi bonnes que soient ses baies.",
           "La sécurité des personnes prime sur l'équipement dans chaque décision d'extinction, et la conception compte quand même : les systèmes à préaction et les agents propres protègent les personnes sans faire d'un déclenchement accidentel le sinistre. La prévention de la criminalité par l'aménagement du milieu (Crime Prevention Through Environmental Design, CPTED) — éclairage, lignes de vue, aménagement paysager, définition territoriale — dissuade avant même qu'une serrure soit mise à l'épreuve."
         ],
-        "heading": "Objectif 3.3 — Le bâtiment est une mesure en couches"
+        "heading": "Objectifs 3.8/3.9 — Le bâtiment est une mesure en couches"
       },
       {
         "body": [
@@ -550,10 +599,45 @@ export default {
           "Scénario de labo écrit : un hôpital exploite des appareils d'imagerie avec des mots de passe codés en dur sur le même réseau que la facturation, les clés de l'archive se trouvent dans la base de données de l'archive, et la salle de secours est de l'autre côté du couloir. Décidez, dans l'ordre, ce que vous isolez aujourd'hui, quelle garde vous déplacez ce trimestre, et ce que vous écrivez dans le prochain achat — puis défendez chaque choix par numéro d'objectif."
         ],
         "heading": "Essentiel de l'examen — récapitulatif à haut rendement"
-      }
+      },
+      {
+        heading: "Objectif 3.3 — Choisir les mesures depuis les exigences",
+        body: [
+          "Le choix des mesures part des exigences de sécurité du système : classification des données, obligations réglementaires, objectifs de reprise, modèle de menace et propriétés de sécurité à prouver. Tracez chaque exigence vers des mesures candidates, comparez efficacité, coût, utilisabilité et risque résiduel, puis consignez pourquoi l’ensemble choisi satisfait l’exigence. Acheter d’abord un lot standard et y mapper les exigences ensuite inverse la logique et laisse des trous sans responsable.",
+          "Les exigences décident aussi quoi ne pas acheter. Si les données patient doivent rester au pays et revenir en quatre heures, épinglage régional, garde des clés et restauration testée sont les mesures choisies ; un outil à la mode ne satisfaisant ni l’une ni l’autre n’en est pas une. Revisitez le choix quand exigences, menaces ou architecture changent, et testez que chaque mesure fonctionne toujours comme conçue.",
+        ],
+      },
+      {
+        heading: "Objectif 3.6 — Algorithmes et PKI en un passage",
+        body: [
+          "Le chiffrement symétrique comme AES utilise une clé partagée et va vite pour les gros volumes ; les méthodes asymétriques comme RSA et la cryptographie sur courbes elliptiques utilisent des paires de clés pour échange, signatures et identité. Diffie-Hellman convient d’un secret partagé sur un canal non fiable, et les signatures numériques prouvent origine et intégrité, pas confidentialité. Le hachage prouve l’intégrité, jamais le secret. Le choix d’algorithme suit durée de vie des données, performance et crypto-agilité, y compris la migration post-quantique pour les secrets durables.",
+          "L’infrastructure à clés publiques rend ces clés dignes de confiance : une autorité de certification émet des certificats liant identité et clé publique, l’enregistrement vérifie le demandeur, et la révocation par CRL ou OCSP retire la confiance quand une clé est compromise. Les échecs managériaux sont certificats expirés, départs non révoqués, clés stockées près des données et absence d’inventaire de ce que la cryptographie protège.",
+        ],
+      },
+      {
+        heading: "Objectif 3.7 — Attaques cryptanalytiques",
+        body: [
+          "La cryptanalyse attaque les mathématiques ou l’implémentation. L’attaquant à chiffré seul travaille depuis la sortie interceptée ; à texte clair connu, il détient des paires ; à texte clair ou chiffré choisi, il soumet des entrées et observe les résultats ; l’analyse de fréquence exploite les motifs des chiffrements faibles. La force brute essaie les clés jusqu’à trouver la bonne, d’où l’importance de la longueur de clé et de l’entropie des mots de passe plutôt que du secret de l’algorithme.",
+          "Les attaques d’implémentation contournent des mathématiques fortes : canaux auxiliaires fuyant par temps, puissance ou cache, injection de fautes perturbant le matériel jusqu’à révéler les clés, homme du milieu défaisant un échange de clés non authentifié, pass-the-hash réutilisant du matériel d’identification volé, et exploitation Kerberos abusant tickets et clés de service faibles. Le rançongiciel utilise la cryptographie contre la disponibilité. La défense combine algorithmes éprouvés, implémentation correcte, garde des clés et authentification du protocole.",
+        ],
+      },
+      {
+        heading: "Objectif 3.8 — Principes de conception des sites",
+        body: [
+          "La conception des sites et installations applique la défense en couches au lieu : choisissez un site loin des zones inondables, dangers chimiques et ciblage évident, puis arrangez zones publiques, restreintes et critiques pour que chaque couche exige un justificatif plus fort et laisse une trace. La prévention du crime par l’environnement utilise éclairage, lignes de vue, paysagement et définition territoriale claire pour dissuader et exposer l’intrusion avant qu’une serrure soit testée.",
+          "Les décisions de conception se rattrapent mal, donc elles appartiennent aux exigences : flux visiteurs ne traversant jamais les zones serveurs, quais de livraison séparés des bureaux, installations de secours hors de l’empreinte du sinistre principal, et espace d’expansion ne forçant pas les fonctions sensibles en zones publiques. Une belle mesure dans un bâtiment mal situé reste un bâtiment mal situé.",
+        ],
+      },
+      {
+        heading: "Objectif 3.10 — Cycle de vie du système d’information",
+        body: [
+          "Le cycle de vie du système d’information est plus large que le développement logiciel : besoins et exigences des parties, analyse des exigences, conception d’architecture, développement ou implémentation, intégration, vérification et validation, transition vers les opérations, exploitation et maintenance, puis retrait et élimination. Le travail de sécurité appartient à chaque étape, de la classification des données avant conception à la sanitisation des médias à l’élimination.",
+          "Le retrait teste la discipline du cycle. Les systèmes retirés laissent données, licences, règles pare-feu, comptes et entrées réseau orphelins que attaquants et auditeurs trouvent. Un retrait encadré migre les dossiers sous rétention et obligation légale, révoque accès et certificats, retire les règles, sanitise les médias et consigne qui a approuvé chaque étape.",
+        ],
+      },
     ],
     "overview": [
-      "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 3.1 principes et modèles de conception sécurisée ; 3.2 cryptographie et gestion des clés ; 3.3 conception de la sécurité physique et des sites ; 3.4 architecture sécurisée des systèmes et du cloud. Cette leçon en profondeur suppose le socle du domaine 3 acquis et va là où une seule leçon ne peut pas aller : la garde des clés, les limites des modèles, l'assurance de l'évaluation, les systèmes impossibles à corriger et les bâtiments comme mesure de sécurité.",
+      "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 3.2 modèles de sécurité ; 3.3 choix des mesures selon les exigences ; 3.5 vulnérabilités d’architecture ; 3.6 solutions cryptographiques ; 3.7 attaques cryptanalytiques ; 3.8 conception des sites ; 3.10 cycle de vie du système.2 cryptographie et gestion des clés ; 3.3 conception de la sécurité physique et des sites ; 3.4 architecture sécurisée des systèmes et du cloud. Cette leçon en profondeur suppose le socle du domaine 3 acquis et va là où une seule leçon ne peut pas aller : la garde des clés, les limites des modèles, l'assurance de l'évaluation, les systèmes impossibles à corriger et les bâtiments comme mesure de sécurité.",
       "Comment utiliser cette leçon : lisez pour les décisions, pas pour les définitions. Chaque section se termine par un choix qu'un responsable de la sécurité doit défendre — où vivent les clés, quelle propriété de modèle manque, ce qu'une note d'évaluation ne prouve pas, et comment protéger un système que vous ne pouvez pas changer."
     ]
   },
@@ -632,7 +716,7 @@ export default {
       "cheatSheet": [
         [
           "Objectifs",
-          "4.1 architecture, 4.2 composants, 4.3 canaux, 4.4 attaques"
+          "4.1 architecture, 4.2 composants, 4.3 canaux"
         ],
         [
           "Piège multicouche",
@@ -734,7 +818,7 @@ export default {
             "Les attaques réseau s'atténuent là où elles opèrent, et les couches mal assorties sont la mauvaise réponse classique. Le déni de service distribué volumétrique sature votre lien avant que votre pare-feu puisse aider, si bien que l'absorption vit en amont, chez les fournisseurs, les services de nettoyage, l'anycast et la capacité CDN ; les inondations à la couche applicative se traitent à la bordure par limitation de débit et pare-feu applicatif web. L'usurpation abuse de la confiance dans les adresses : la validation des adresses sources et le filtrage en sortie empêchent votre réseau de lancer du trafic usurpé, la surveillance DHCP (DHCP snooping) avec inspection ARP dynamique empêche l'interception sur le LAN, et l'authentification du courrier empêche l'usurpation de domaine. Le détournement abuse de la confiance dans le routage et les sessions : autorisation d'origine de route RPKI et surveillance des annonces pour BGP, jetons de session protégés et TLS pour le type applicatif.",
             "Les attaques DNS et sans-fil abusent de canaux dont tout le monde a besoin. L'empoisonnement de cache trouve sa réponse dans la validation DNSSEC, la tunnelisation et l'exfiltration dans les résolveurs approuvés, le contrôle en sortie et la surveillance des requêtes, et le DNS-over-HTTPS incontrôlé dans une politique qui garde la résolution visible pour l'organisation. Les points d'accès jumeaux maléfiques (evil twin) réussissent lorsque les clients ne valident pas le certificat du serveur d'authentification ; les points d'accès pirates réussissent lorsque personne ne regarde. Les attaques sur le chemin (on-path) réussissent en général là où l'authentification est optionnelle, où les certificats sont acceptés sans critique, ou où des protocoles en clair survivent « à l'intérieur » du réseau. Le schéma de gestion est constant : nommez la confiance dont on abuse, retirez-la ou vérifiez-la, et surveillez la tentative — former les utilisateurs à être prudents est la couche la plus faible, jamais la conception."
           ],
-          "heading": "Objectif 4.4 — Attaques : atténuer à la couche où elles vivent"
+          "heading": "Attaques (Objectifs 4.1–4.3) — Atténuer : atténuer à la couche où elles vivent"
         },
         {
           "body": [
@@ -1310,6 +1394,13 @@ export default {
         "Enquêtes : quatre types, charge de la preuve différente, service juridique tôt, ordre de volatilité, images hachées, chaîne de possession, appât légal et provocation non. Surveillance : corrélation SIEM, journaux centraux protégés conservés au-delà du délai de détection, surveillance des flux sortants, UEBA pour les abus d'apparence autorisée, chasse aux menaces pour ce qui n'a pas de nom. Maîtrise quotidienne : configurations de référence avec détection de la dérive, moindre privilège, séparation des tâches, accès privilégiés gérés, rotation des postes, supports chiffrés et suivis en transit. Incidents : détecter, répondre et confiner, atténuer, signaler, reprendre, corriger, leçons apprises — jamais restaurer dans un réseau non confiné, jamais fermer au rétablissement. Défenses : WAF pour les attaques applicatives, l'IDS détecte et l'IPS prévient, pots de miel comme signal pur, bac à sable, listes d'autorisation contre listes de blocage, les outils d'IA ont encore besoin de propriétaires. Correctifs et changements : prioriser selon l'exploitabilité et l'exposition, mesures compensatoires avec propriétaires et expirations, changement d'urgence accéléré et documenté, jamais sauté. Reprise : sauvegardes immuables ou hors ligne avec restaurations testées, sites froids, tièdes et chauds selon l'indisponibilité tolérée, tests du plan de reprise de la relecture à l'interruption complète, la continuité d'activité couvre les personnes et les locaux, les couches physiques empêchent le talonnage, et les personnes passent toujours en premier.",
         "Scénario de labo écrit : une entreprise conserve sept jours de journaux locaux, partage un seul compte administrateur, envoie les bandes de sauvegarde dans une fourgonnette non verrouillée, restaure les victimes d'un rançongiciel avant de confiner la propagation, saute en silence un correctif critique parce qu'il casse une application héritée, déploie des correctifs d'urgence sans enregistrement de changement, n'a jamais testé une restauration et laisse le personnel talonner pour entrer dans le centre de données. Classez les corrections par rayon d'impact, nommez l'objectif derrière chacune et énoncez quelle preuve montrerait que chaque mesure fonctionne réellement.",
       ]},
+      {
+        heading: "Objectif 7.13 — Exercices de continuité d’activité",
+        body: [
+          "La planification de continuité appartient au métier, et les exercices prouvent que les personnes peuvent l’exécuter. Discussions sur table parcourent les décisions, exercices fonctionnels pratiquent contournements manuels et communications, et exercices complets font tourner les processus alternatifs pour de vrai. La seule répétition de bascule IT ne teste pas si paie, contact client, notification réglementaire et coordination fournisseur fonctionnent quand le bâtiment ou un système clé disparaît.",
+          "Chaque exercice exige objectifs, participants des unités métier, contraintes réalistes, observateurs consignant les écarts, et actions correctives suivies avec responsables et dates. Exercez les parties gênantes : autorité de décision quand les dirigeants sont injoignables, listes de contact périmées, dépendances à un seul fournisseur. Un plan de continuité non testé est une hypothèse.",
+        ],
+      },
     ],
     examples: [{ title: "Quel objectif, et qu'est-ce qui prouve que la mesure fonctionne ?", code: "Constat                          Objectif  Preuve de fonctionnement\n-------------------------------  --------  ------------------------------\nJournaux disparus avant détection 7.2      Conservation centrale au-delà du délai\nCompte administrateur partagé    7.4       Usage privilégié en coffre, enregistré\nBandes dans une fourgonnette ouverte 7.5   Supports chiffrés, registres de possession\nRestauration avant confinement   7.6       Chronologie d'incident, confiné d'abord\nCorrectif critique sauté en silence 7.8    Propriétaire, mesure compensatoire, expiration\nCorrectif d'urgence sans enregistrement 7.9 Approbation accélérée, documenté après\nSauvegardes jamais testées en restauration 7.10 Résultats de tests de restauration chronométrés\nTalonnage vers le centre de données 7.14   Portes verrouillées entre elles, journaux d'entrée", explanation: "Chaque constat opérationnel se rattache à un objectif nommé. Corrigez le processus derrière et exigez une preuve de fonctionnement, pas un nettoyage ponctuel." }],
     cheatSheet: [

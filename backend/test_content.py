@@ -96,7 +96,7 @@ def test_catalog_anonymous_has_no_premium_bodies():
     for canary in CANARIES:
         assert canary not in body
     data = r.json()
-    assert data["counts"] == {"decks": 228, "cards": 3349, "lessons": 228, "notes": 426}
+    assert data["counts"] == {"decks": 228, "cards": 3375, "lessons": 228, "notes": 426}
     assert data["freeDecks"] == ["net-osi", "cy-linux", "py-basics", "lx-cli", "cl-concepts"]
     assert data["freeLessons"] == ["net-osi", "sec-concepts", "py-basics", "lx-cli", "cl-concepts"]
     # Structure is complete (ids + counts) but premium decks carry stubs only.
@@ -344,7 +344,7 @@ def test_cissp_d3_pool_shrunk_and_d6_grew():
     d6 = [c for c in cards if (decks[c["deckId"]].get("cissp") or [None])[0] == 6]
     # 361 + the Security+ cloud and crypto scenario decks (50 cards), which
     # the 2026-11 audit retagged from D7 to D3 (architecture + cryptography).
-    assert len(d3) == 431
+    assert len(d3) == 443  # +12 audit thin-objective D3 cards
     assert len(d6) >= 36
 
 
@@ -410,8 +410,9 @@ def test_translated_cissp_lesson_serves_french_and_spanish():
     assert r.status_code == 200
     assert r.json()["lang"] == "es"
     assert r.json()["content"]["overview"][0].startswith("Los escenarios del dominio 8")
-    # Deep dives: bodies and 20/20 cards in both languages.
-    for deck_id in ("cissp-d3b", "cissp-d4b", "cissp-d5b", "cissp-d6b", "cissp-d7b", "cissp-d8b"):
+    # Deep dives: bodies and all cards in both languages (d3b 30 and d7b 22
+    # after audit thin-objective cards; the rest 20).
+    for deck_id, expected_cards in (("cissp-d3b", 30), ("cissp-d4b", 20), ("cissp-d5b", 20), ("cissp-d6b", 20), ("cissp-d7b", 22), ("cissp-d8b", 20)):
         for lang, prefix in (("fr", "Objectifs couverts"), ("es", "Objetivos cubiertos")):
             r = client.get(f"/api/content/lesson/{deck_id}?lang={lang}", cookies=cookies)
             assert r.status_code == 200
@@ -420,7 +421,7 @@ def test_translated_cissp_lesson_serves_french_and_spanish():
             r = client.get(f"/api/content/deck/{deck_id}?lang={lang}", cookies=cookies)
             assert r.status_code == 200
             assert r.json()["lang"] == lang
-            assert r.json()["translatedCards"] == r.json()["cardCount"] == 20
+            assert r.json()["translatedCards"] == r.json()["cardCount"] == expected_cards
 
 
 def test_translated_intro_and_network_lessons_serve_fr_es():
@@ -685,7 +686,7 @@ def test_cissp_phase2_map_is_premium_and_versions_stay_separate():
     assert sum(d["weight"] for d in upcoming["domains"]) == 100
     assert data["relevance"]["weightsUnchanged"] is True
     assert data["judgmentQuestionCount"] == 64
-    assert data["diagnosticQuestionCount"] == 41
+    assert data["diagnosticQuestionCount"] == 62
     assert len(data["scenarioBacklog"]) == 2
     assert all(b["status"] == "backlog" for b in data["scenarioBacklog"])
     # Judgment bodies never ride the map endpoint.
@@ -705,15 +706,15 @@ def test_cissp_diagnostic_free_account_breakdown_free_review_gated():
     data = r.json()
     assert data["lang"] == "en" and data["reviewEntitled"] is False
     questions = data["questions"]
-    assert len(questions) == 41
-    expected_quotas = {d: (6 if d == 2 else 5) for d in range(1, 9)}
+    assert len(questions) == 62
+    expected_quotas = {1: 12, 2: 6, 3: 10, 4: 3, 5: 6, 6: 5, 7: 15, 8: 5}  # one per official objective
     assert data["quotas"] == {str(d): n for d, n in expected_quotas.items()} or data["quotas"] == expected_quotas
     # Every objective covered, incl. 2.2 (the original 40 missed it:
     # Domain 2 has 6 objectives, so it carries 6 questions).
     assert {q["objectiveId"] for q in questions} == {
         o["id"] for d in data["objectiveMap"]["domains"] for o in d["objectives"]}
     assert "2.2" in {q["objectiveId"] for q in questions}
-    assert len({q["id"] for q in questions}) == 41
+    assert len({q["id"] for q in questions}) == 62
     for q in questions:
         assert q["diagnostic"] is True
         assert q["objectiveId"].startswith(f"{q['domain']}.")
@@ -727,10 +728,10 @@ def test_cissp_diagnostic_free_account_breakdown_free_review_gated():
     r = client.post("/api/content/cissp-diagnostic/score", json={"answers": answers}, cookies=cookies)
     assert r.status_code == 200
     result = r.json()
-    assert result["total"] == 41 and result["reviewEntitled"] is False
+    assert result["total"] == 62 and result["reviewEntitled"] is False
     assert len(result["rankedDomains"]) == 8
-    assert sum(d["total"] for d in result["rankedDomains"]) == 41
-    assert result["missed"] == [] and result["missedCount"] == 41 - result["correct"]
+    assert sum(d["total"] for d in result["rankedDomains"]) == 62
+    assert result["missed"] == [] and result["missedCount"] == 62 - result["correct"]
     assert result["weakObjectives"] and result["studyPlan"]
     # Subscriber: same questions, review included with answers/explanations.
     cookies, _ = _subscriber()
@@ -759,11 +760,11 @@ def test_cissp_diagnostic_fr_es_overlay_served_and_scored():
     cookies, _ = _signed_in()
     for lang in ("fr", "es"):
         overlay = phase2["diagnosticI18n"][lang]
-        assert len(overlay) == 41
+        assert len(overlay) == 62
         r = client.get(f"/api/content/cissp-diagnostic?lang={lang}", cookies=cookies)
         assert r.status_code == 200
         data = r.json()
-        assert data["lang"] == lang and len(data["questions"]) == 41
+        assert data["lang"] == lang and len(data["questions"]) == 62
         for q in data["questions"]:
             # Translated stem/options from the overlay, same UUID/order,
             # answers still withheld from a free account.
@@ -797,7 +798,7 @@ def test_cissp_diagnostic_fr_es_overlay_served_and_scored():
         assert r.status_code == 200
         result = r.json()
         assert result["lang"] == lang and result["correct"] == 0
-        assert len(result["missed"]) == 41
+        assert len(result["missed"]) == 62
         for q in result["missed"]:
             assert q["language"] == lang
             assert q["correct"] == truth[q["id"]]

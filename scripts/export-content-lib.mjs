@@ -65,6 +65,7 @@ import {
   CISSP_RELEVANCE,
   CISSP_JUDGMENT_QUESTIONS,
   CISSP_DIAGNOSTIC_QUESTIONS,
+  CISSP_OBJECTIVE_TRACEABILITY,
   CISSP_SCENARIO_BACKLOG,
 } from '../src/data/academy/cisspPhase2.js';
 import { LESSON_CONTENT } from '../src/data/catalog/lessonContent.js';
@@ -514,6 +515,7 @@ export function validateCisspPhase2(
   diagnosticQuestions = CISSP_DIAGNOSTIC_QUESTIONS,
   judgmentI18n = CISSP_JUDGMENT_I18N,
   diagnosticI18n = CISSP_DIAGNOSTIC_I18N,
+  traceability = CISSP_OBJECTIVE_TRACEABILITY,
 ) {
   const fail = (msg) => { throw new Error(`export-content: cisspPhase2 ${msg}`); };
   const checkWeights = (domains, expected, label) => {
@@ -545,6 +547,19 @@ export function validateCisspPhase2(
   const objectiveIds = new Set(
     objectiveMap.current.domains.flatMap((d) => d.objectives.map((o) => o.id)),
   );
+  // Official ISC2 outline effective 15 April 2024: 62 numbered objectives
+  // (12+6+10+3+6+5+15+5). The pre-audit internal map had 35 invented
+  // objectives reusing official ids with different meanings (A-001).
+  const EXPECTED_OBJECTIVES = { 1: 12, 2: 6, 3: 10, 4: 3, 5: 6, 6: 5, 7: 15, 8: 5 };
+  if (objectiveIds.size !== 62) fail(`current outline must list 62 objectives, got ${objectiveIds.size}`);
+  for (const d of objectiveMap.current.domains) {
+    if (d.objectives.length !== EXPECTED_OBJECTIVES[d.id]) {
+      fail(`domain ${d.id} must list ${EXPECTED_OBJECTIVES[d.id]} objectives, got ${d.objectives.length}`);
+    }
+    for (const o of d.objectives) {
+      if (!String(o.id).startsWith(`${d.id}.`) || !isText(o.title)) fail(`objective ${o.id} malformed`);
+    }
+  }
   const seen = new Set();
   const perDomain = {};
   for (const q of questions) {
@@ -619,14 +634,11 @@ export function validateCisspPhase2(
   if (!Array.isArray(backlog) || backlog.length !== 2 || backlog.some((b) => b.status !== 'backlog')) {
     fail('scenario backlog must hold exactly 2 backlog-only entries');
   }
-  // Diagnostic pre-test: exactly 41 questions — every one of the 35
-  // current-outline objectives covered at least once, at least 5 per
-  // domain (Domain 2 has 6 objectives, so it carries 6 questions; the
-  // rest carry 5) — each mapped to a real objective in its domain and
-  // routed to a lesson, with the correct option never the longest
-  // (length-bias guard, PR #302 lesson). Objective 2.2 was the one gap
-  // in the original 40 (5 slots, 6 objectives); coverage is now asserted
-  // so no objective can silently drop out again.
+  // Diagnostic pre-test: exactly 62 questions — one per official ISC2
+  // objective (12/6/10/3/6/5/15/5 per domain) — each mapped to a real
+  // objective in its domain and routed to a lesson, with the correct
+  // option never the longest (length-bias guard, PR #302 lesson).
+  // Coverage is asserted so no objective can silently drop out again.
   const diagPerDomain = {};
   for (const q of diagnosticQuestions) {
     if (!UUID_V4.test(q.id || '')) fail(`diagnostic question ${q.id} needs a UUID v4 id`);
@@ -649,16 +661,42 @@ export function validateCisspPhase2(
     }
   }
   for (let domain = 1; domain <= 8; domain += 1) {
-    const expected = domain === 2 ? 6 : 5;
+    const expected = EXPECTED_OBJECTIVES[domain];
     if (diagPerDomain[domain] !== expected) fail(`expected ${expected} diagnostic questions for domain ${domain}, got ${diagPerDomain[domain] || 0}`);
   }
-  if (diagnosticQuestions.length !== 41) fail(`expected 41 diagnostic questions, got ${diagnosticQuestions.length}`);
+  if (diagnosticQuestions.length !== 62) fail(`expected 62 diagnostic questions, got ${diagnosticQuestions.length}`);
   const diagObjectives = new Set(diagnosticQuestions.map((q) => q.objectiveId));
   for (const objectiveId of objectiveIds) {
     if (!diagObjectives.has(objectiveId)) fail(`diagnostic does not cover objective ${objectiveId}`);
   }
   validateI18nOverlay(diagnosticI18n, diagnosticQuestions, 'diagnosticI18n');
-  return { objectiveMap, relevance, judgmentQuestions: questions, judgmentI18n, diagnosticQuestions, diagnosticI18n, scenarioBacklog: backlog };
+  // Traceability: all 62 objectives, lessons/decks must exist; enrich with
+  // the judgment/diagnostic question ids mapped to each objective so
+  // coverage is provable from the export alone (audit A-001/A-007).
+  if (!Array.isArray(traceability) || traceability.length !== 62) {
+    fail(`objective traceability must list 62 objectives, got ${traceability?.length}`);
+  }
+  const deckIds = new Set(allDecks.map((d) => d.id));
+  const traced = new Set();
+  const enrichedTraceability = traceability.map((entry) => {
+    if (!objectiveIds.has(entry.objectiveId)) fail(`traceability names unknown objective ${entry.objectiveId}`);
+    if (traced.has(entry.objectiveId)) fail(`traceability duplicates objective ${entry.objectiveId}`);
+    traced.add(entry.objectiveId);
+    if (!Array.isArray(entry.lessonIds) || !entry.lessonIds.length) fail(`traceability ${entry.objectiveId} needs lessons`);
+    for (const id of entry.lessonIds) if (!LESSON_CONTENT[id]) fail(`traceability ${entry.objectiveId} names unknown lesson ${id}`);
+    if (!Array.isArray(entry.deckIds) || !entry.deckIds.length) fail(`traceability ${entry.objectiveId} needs decks`);
+    for (const id of entry.deckIds) if (!deckIds.has(id)) fail(`traceability ${entry.objectiveId} names unknown deck ${id}`);
+    if (!Array.isArray(entry.labSlugs)) fail(`traceability ${entry.objectiveId} labSlugs must be a list`);
+    return {
+      ...entry,
+      judgmentQuestionIds: questions.filter((q) => q.objectiveId === entry.objectiveId).map((q) => q.id),
+      diagnosticQuestionIds: diagnosticQuestions.filter((q) => q.objectiveId === entry.objectiveId).map((q) => q.id),
+    };
+  });
+  for (const objectiveId of objectiveIds) {
+    if (!traced.has(objectiveId)) fail(`traceability missing objective ${objectiveId}`);
+  }
+  return { objectiveMap, relevance, judgmentQuestions: questions, judgmentI18n, diagnosticQuestions, diagnosticI18n, objectiveTraceability: enrichedTraceability, scenarioBacklog: backlog };
 }
 const CISSP_PHASE2 = validateCisspPhase2();
 

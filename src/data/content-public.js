@@ -20216,6 +20216,30 @@ export const tracks = [
                 "trackId": "cissp",
                 "rev": 1,
                 "legacyId": "cissp-d1-11"
+              },
+              {
+                "id": "c888c87a-26a9-499a-8b84-aa46bf4dce9c",
+                "deckId": "cissp-d1",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "3bcd67e8-e9f6-42b2-baf8-e05585e70cf5",
+                "deckId": "cissp-d1",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "4c80ca4c-85c2-454b-8662-338f4ff63027",
+                "deckId": "cissp-d1",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "74bb6469-2052-4141-8ee4-e0de9ee46a12",
+                "deckId": "cissp-d1",
+                "trackId": "cissp",
+                "rev": 1
               }
             ],
             "trackId": "cissp",
@@ -20367,6 +20391,42 @@ export const tracks = [
                 "trackId": "cissp",
                 "rev": 1,
                 "legacyId": "cissp-d1b-14"
+              },
+              {
+                "id": "c77a0f6f-9dc7-493a-bf70-a87346cb0344",
+                "deckId": "cissp-d1b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "54a13d68-73cc-4504-8ece-7e1bf5536e3c",
+                "deckId": "cissp-d1b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "8722425b-5406-4493-962a-bd06b57e77c3",
+                "deckId": "cissp-d1b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "ca0cdd7d-246a-44b5-95e6-4c2abc3082a0",
+                "deckId": "cissp-d1b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "32544c17-2daf-4555-be8e-01fce1b59d86",
+                "deckId": "cissp-d1b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "26cc6283-e066-4449-959a-5da72e68b511",
+                "deckId": "cissp-d1b",
+                "trackId": "cissp",
+                "rev": 1
               }
             ],
             "trackId": "cissp",
@@ -20724,6 +20784,18 @@ export const tracks = [
                 "trackId": "cissp",
                 "rev": 1,
                 "legacyId": "cissp-d2b-29"
+              },
+              {
+                "id": "1c930926-5f8b-46e3-be22-c849c446ab46",
+                "deckId": "cissp-d2b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "d223a8c5-18dc-4631-816a-875bf5fe8c8d",
+                "deckId": "cissp-d2b",
+                "trackId": "cissp",
+                "rev": 1
               }
             ],
             "trackId": "cissp",
@@ -20849,6 +20921,18 @@ export const tracks = [
                 "trackId": "cissp",
                 "rev": 1,
                 "legacyId": "cissp-d3-11"
+              },
+              {
+                "id": "242afe8e-d705-47a6-a00a-483b5cb94190",
+                "deckId": "cissp-d3",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "841222d9-e4e6-4fe8-88b7-dd56881d85ad",
+                "deckId": "cissp-d3",
+                "trackId": "cissp",
+                "rev": 1
               }
             ],
             "trackId": "cissp",
@@ -21019,6 +21103,66 @@ export const tracks = [
                 "trackId": "cissp",
                 "rev": 1,
                 "legacyId": "cissp-d3b-19"
+              },
+              {
+                "id": "35c8e402-aa35-4b46-9446-0d9bce9696f4",
+                "deckId": "cissp-d3b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "554d066c-48a5-44dc-89a4-f8aa57cc98b9",
+                "deckId": "cissp-d3b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "2398d838-60cc-4937-8ed4-d95b64dab0d4",
+                "deckId": "cissp-d3b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "b43b3a26-be05-4a8b-a699-b0dd1aaf27ae",
+                "deckId": "cissp-d3b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "000f2e1e-0972-462b-b510-a7034a482d73",
+                "deckId": "cissp-d3b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "6d326af4-c73e-4049-84fc-dcdccebdec69",
+                "deckId": "cissp-d3b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "78a8f299-4036-404b-bfff-3f8b451205e8",
+                "deckId": "cissp-d3b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "80b637df-7b69-41c7-97fc-05712fcf7641",
+                "deckId": "cissp-d3b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "bce6eece-a581-49f2-87f4-2bd6d57f585f",
+                "deckId": "cissp-d3b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "cc870165-765c-42b0-b0f4-94c9c053bc04",
+                "deckId": "cissp-d3b",
+                "trackId": "cissp",
+                "rev": 1
               }
             ],
             "trackId": "cissp",
@@ -22380,6 +22524,18 @@ export const tracks = [
                 "trackId": "cissp",
                 "rev": 1,
                 "legacyId": "cissp-d7b-19"
+              },
+              {
+                "id": "7ad6adef-d1d2-4ecb-aa33-e1a4ef33cab3",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1
+              },
+              {
+                "id": "a0097b35-4159-46ad-b9c8-390e278bd413",
+                "deckId": "cissp-d7b",
+                "trackId": "cissp",
+                "rev": 1
               }
             ],
             "trackId": "cissp",
@@ -32927,9 +33083,9 @@ export const lessonExcerpts = {
   "cissp-d2": "Domain 2 (10%) is about knowing what information you hold, who is responsible for it, how it is classified, how long you keep it and how you destroy it. It sounds administrative, but data that was never inventoried or never destroyed is behind many breaches.",
   "cissp-d2b": "This deep dive extends Domain 2 beyond classification and sanitisation into the full life of data: the lifecycle phases protection must follow, the roles that govern data, how long data is kept and when destruction must stop, how data loss prevention works across network, endpoint and cloud, and the controls that protect data in cloud environments.",
   "cissp-d3": "Domain 3 (13%) covers how secure systems are designed and built, from formal security models to hardware roots of trust, cryptography choices and the physical protection of facilities.",
-  "cissp-d3b": "Objectives covered (ISC2 outline, effective 15 April 2024): 3.1 secure design principles and models; 3.2 cryptography and key management; 3.3 physical and site security design; 3.4 secure architecture for systems and cloud. This deep dive assumes Domain 3 core and goes where one lesson cannot: key custody, model limits, evaluation assurance, systems that cannot be patched, and buildings as a control.",
+  "cissp-d3b": "Objectives covered (ISC2 outline, effective 15 April 2024): 3.2 security models; 3.3 selecting controls from requirements; 3.5 architecture vulnerabilities; 3.6 cryptographic solutions; 3.7 cryptanalytic attacks; 3.8 site design; 3.10 system lifecycle. This deep dive assumes Domain 3 core and goes where one lesson cannot: key custody, model limits, evaluation assurance, systems that cannot be patched, and buildings as a control.",
   "cissp-d4": "Domain 4 (13%) is secure network architecture: protecting data as it moves, isolating what should not talk, and giving users access to exactly what they need without trusting the network itself.",
-  "cissp-d4b": "Objectives covered (ISC2 outline, effective 15 April 2024): 4.1 secure design principles in network architectures; 4.2 secure network components; 4.3 secure communication channels; 4.4 preventing and mitigating network attacks.",
+  "cissp-d4b": "Objectives covered (ISC2 outline, effective 15 April 2024): 4.1 secure design principles in network architectures; 4.2 secure network components; 4.3 secure communication channels. Attack mitigation is taught under those three objectives — ISC2 has no objective 4.4.",
   "cissp-d5": "Domain 5 (13%) is identity and access management: making sure the right people, and only they, reach the right resources, and that everything they do is attributable to them.",
   "cissp-d5b": "Objectives covered (ISC2 outline, effective 15 April 2024): 5.1 access to assets; 5.2 identification and authentication; 5.3 federation; 5.4 authorisation mechanisms; 5.5 identity and access provisioning lifecycle; 5.6 authentication systems.",
   "cissp-d6": "Domain 6 (12%) asks how you know your controls actually work. Assessment and testing range from automated scans to independent audits, and their results must reach leadership in terms the business understands.",
@@ -35244,7 +35400,7 @@ export const lessonExcerptsI18n = {
     "cissp-d2": "Le domaine 2 (10 %) consiste à savoir quelles informations vous détenez, qui en est responsable, comment elles sont classées, combien de temps vous les conservez et comment vous les détruisez. Cela semble administratif, mais des données jamais inventoriées ou jamais détruites sont à l'origine de nombreuses violations.",
     "cissp-d2b": "Cette plongée approfondie prolonge le domaine 2 au-delà de la classification et de l'assainissement, sur toute la vie des données : les phases du cycle de vie que la protection doit suivre, les rôles qui gouvernent les données, la durée de conservation et le moment où la destruction doit s'arrêter, le fonctionnement de la prévention des pertes de données sur le réseau, le poste et le cloud, et les mesures qui protègent les données dans les environnements cloud.",
     "cissp-d3": "Le domaine 3 (13 %) couvre la façon dont les systèmes sécurisés sont conçus et construits, des modèles de sécurité formels aux racines de confiance matérielles, en passant par les choix de cryptographie et la protection physique des installations.",
-    "cissp-d3b": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 3.1 principes et modèles de conception sécurisée ; 3.2 cryptographie et gestion des clés ; 3.3 conception de la sécurité physique et des sites ; 3.4 architecture sécurisée des systèmes et du cloud. Cette leçon en profondeur suppose le socle du domaine 3 acquis et va là où une seule leçon ne peut pas aller : la garde des clés, les limites des modèles, l'assurance de l'évaluation, les systèmes impossibles à corriger et les bâtiments comme mesure de sécurité.",
+    "cissp-d3b": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 3.2 modèles de sécurité ; 3.3 choix des mesures selon les exigences ; 3.5 vulnérabilités d’architecture ; 3.6 solutions cryptographiques ; 3.7 attaques cryptanalytiques ; 3.8 conception des sites ; 3.10 cycle de vie du système.2 cryptographie et gestion des clés ; 3.3 conception de la sécurité physique et des sites ; 3.4 architecture sécurisée des systèmes et du cloud. Cette leçon en profondeur suppose le socle du domaine 3 acquis et va là où une seule leçon ne peut pas aller : la garde des clés, les limites des modèles, l'assurance de l'évaluation, les systèmes impossibles à corriger et les bâtiments comme mesure de sécurité.",
     "cissp-d4": "Le domaine 4 (13 %) est l'architecture réseau sécurisée : protéger les données pendant qu'elles circulent, isoler ce qui ne devrait pas communiquer et donner aux utilisateurs accès à exactement ce dont ils ont besoin sans faire confiance au réseau lui-même.",
     "cissp-d4b": "Objectifs couverts (référentiel ISC2, en vigueur le 15 avril 2024) : 4.1 principes de conception sécurisée dans les architectures réseau ; 4.2 composants réseau sécurisés ; 4.3 canaux de communication sécurisés ; 4.4 prévention et atténuation des attaques réseau.",
     "cissp-d5": "Le domaine 5 (13 %) est la gestion des identités et des accès : s'assurer que les bonnes personnes, et elles seules, atteignent les bonnes ressources, et que tout ce qu'elles font leur est attribuable.",
@@ -35370,7 +35526,7 @@ export const lessonExcerptsI18n = {
     "cissp-d2": "El dominio 2 (10 %) trata de saber qué información tienes, quién es responsable de ella, cómo se clasifica, cuánto tiempo la conservas y cómo la destruyes. Suena administrativo, pero los datos que nunca se inventariaron o nunca se destruyeron están detrás de muchas brechas.",
     "cissp-d2b": "Esta inmersión profunda extiende el dominio 2 más allá de la clasificación y la sanitización, a toda la vida de los datos: las fases del ciclo de vida que la protección debe seguir, los roles que gobiernan los datos, cuánto tiempo se conservan y cuándo debe detenerse la destrucción, cómo funciona la prevención de pérdida de datos en red, endpoint y nube, y los controles que protegen los datos en entornos de nube.",
     "cissp-d3": "El dominio 3 (13 %) cubre cómo se diseñan y construyen los sistemas seguros, desde los modelos formales de seguridad hasta las raíces de confianza de hardware, las decisiones de criptografía y la protección física de las instalaciones.",
-    "cissp-d3b": "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 3.1 principios y modelos de diseño seguro; 3.2 criptografía y gestión de claves; 3.3 diseño de seguridad física y de sitios; 3.4 arquitectura segura de sistemas y nube. Esta lección en profundidad supone adquirido el núcleo del dominio 3 y va adonde una sola lección no puede: la custodia de claves, los límites de los modelos, la garantía de la evaluación, los sistemas que no se pueden parchear y los edificios como control.",
+    "cissp-d3b": "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 3.2 modelos de seguridad; 3.3 selección de controles según requisitos; 3.5 vulnerabilidades de arquitectura; 3.6 soluciones criptográficas; 3.7 ataques criptoanalíticos; 3.8 diseño de sitios; 3.10 ciclo de vida del sistema.2 criptografía y gestión de claves; 3.3 diseño de seguridad física y de sitios; 3.4 arquitectura segura de sistemas y nube. Esta lección en profundidad supone adquirido el núcleo del dominio 3 y va adonde una sola lección no puede: la custodia de claves, los límites de los modelos, la garantía de la evaluación, los sistemas que no se pueden parchear y los edificios como control.",
     "cissp-d4": "El dominio 4 (13 %) es la arquitectura de red segura: proteger los datos mientras se mueven, aislar lo que no debe comunicarse y dar a los usuarios acceso a exactamente lo que necesitan sin confiar en la propia red.",
     "cissp-d4b": "Objetivos cubiertos (esquema ISC2, vigente desde el 15 de abril de 2024): 4.1 principios de diseño seguro en arquitecturas de red; 4.2 componentes de red seguros; 4.3 canales de comunicación seguros; 4.4 prevención y mitigación de ataques de red.",
     "cissp-d5": "El dominio 5 (13 %) es la gestión de identidades y accesos: asegurar que las personas correctas, y solo ellas, lleguen a los recursos correctos, y que todo lo que hacen sea atribuible a ellas.",

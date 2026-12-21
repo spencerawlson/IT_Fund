@@ -239,8 +239,8 @@ export async function getModuleNote(key, fallbackDetail) {
  * server-side, so an incomplete pool serves the full English exam and
  * the response `lang` says so. Not cached: every call is a fresh exam.
  */
-/** The 41-question CISSP diagnostic pre-test (every objective, at least
- * 5 per domain, objective-
+/** The 62-question CISSP diagnostic pre-test (one per official ISC2
+ * objective, objective-
  * mapped, routed to lessons). Free with a signed-in account; answers are
  * withheld server-side. `lang` fr/es serves the translated overlay; the
  * response `lang` names what was actually served. */

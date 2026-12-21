@@ -69,7 +69,7 @@ export const COUNTS = {
     },
     "cissp": {
       "decks": 25,
-      "cards": 334,
+      "cards": 360,
       "decksPlus": "20+",
       "cardsPlus": "300+"
     },
@@ -134,7 +134,7 @@ export const COUNTS = {
       "cardsPlus": "70+"
     }
   },
-  "totalCards": 3349,
+  "totalCards": 3375,
   "totalCardsPlus": "3,000+",
   "totalDecks": 228,
   "totalDecksPlus": "200+",
