@@ -370,6 +370,27 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-malware-verbatim-16x9.mp4',
     poster: '/cy-malware-video-poster.jpg',
   },
+  // Dec 21 videos20 batch: Lessons cy-vulns/cy-cloud-arch/cy-net-arch/cy-secure-proto/cy-crypto, EN/fr-FR/es together.
+  'cy-vulns': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-vulns-verbatim-16x9.mp4',
+    poster: '/cy-vulns-video-poster.jpg',
+  },
+  'cy-cloud-arch': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-cloud-arch-verbatim-16x9.mp4',
+    poster: '/cy-cloud-arch-video-poster.jpg',
+  },
+  'cy-net-arch': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-net-arch-verbatim-16x9.mp4',
+    poster: '/cy-net-arch-video-poster.jpg',
+  },
+  'cy-secure-proto': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-secure-proto-verbatim-16x9.mp4',
+    poster: '/cy-secure-proto-video-poster.jpg',
+  },
+  'cy-crypto': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-crypto-verbatim-16x9.mp4',
+    poster: '/cy-crypto-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -674,6 +695,27 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cy-malware': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-malware-fr-verbatim-16x9.mp4', poster: '/cy-malware-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-malware-es-verbatim-16x9.mp4', poster: '/cy-malware-es-video-poster.jpg' },
+  },
+  // Dec 21 videos20 batch: Lessons cy-vulns/cy-cloud-arch/cy-net-arch/cy-secure-proto/cy-crypto FR/ES.
+  'cy-vulns': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-vulns-fr-verbatim-16x9.mp4', poster: '/cy-vulns-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-vulns-es-verbatim-16x9.mp4', poster: '/cy-vulns-es-video-poster.jpg' },
+  },
+  'cy-cloud-arch': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-cloud-arch-fr-verbatim-16x9.mp4', poster: '/cy-cloud-arch-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-cloud-arch-es-verbatim-16x9.mp4', poster: '/cy-cloud-arch-es-video-poster.jpg' },
+  },
+  'cy-net-arch': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-net-arch-fr-verbatim-16x9.mp4', poster: '/cy-net-arch-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-net-arch-es-verbatim-16x9.mp4', poster: '/cy-net-arch-es-video-poster.jpg' },
+  },
+  'cy-secure-proto': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-secure-proto-fr-verbatim-16x9.mp4', poster: '/cy-secure-proto-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-secure-proto-es-verbatim-16x9.mp4', poster: '/cy-secure-proto-es-video-poster.jpg' },
+  },
+  'cy-crypto': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-crypto-fr-verbatim-16x9.mp4', poster: '/cy-crypto-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-crypto-es-verbatim-16x9.mp4', poster: '/cy-crypto-es-video-poster.jpg' },
   },
 };
 
