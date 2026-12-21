@@ -681,7 +681,7 @@ def test_cissp_phase2_map_is_premium_and_versions_stay_separate():
     assert {d["id"]: d["weight"] for d in upcoming["domains"]}[1] == 13.6
     assert sum(d["weight"] for d in upcoming["domains"]) == 100
     assert data["relevance"]["weightsUnchanged"] is True
-    assert data["judgmentQuestionCount"] == 54
+    assert data["judgmentQuestionCount"] == 64
     assert data["diagnosticQuestionCount"] == 40
     assert len(data["scenarioBacklog"]) == 2
     assert all(b["status"] == "backlog" for b in data["scenarioBacklog"])
@@ -850,7 +850,7 @@ def test_cissp_judgment_translations_complete_in_dataset():
     data = content_mod.load_data()
     phase2 = data["cisspPhase2"]
     questions = phase2["judgmentQuestions"]
-    assert len(questions) == 54
+    assert len(questions) == 64
     for lang in ("fr", "es"):
         overlay = phase2["judgmentI18n"][lang]
         assert set(overlay) == {q["id"] for q in questions}

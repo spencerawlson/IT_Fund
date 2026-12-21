@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-20T18:51:53.274Z",
+  "generatedAt": "2026-12-21T04:30:14.262Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -161986,6 +161986,376 @@
         ],
         "correctIndex": 3,
         "takeaway": "No privileged secret survives shipping to an untrusted device: backend-issued, short-lived, per-user scoped tokens — and revoke what already shipped."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "1.2",
+          "upcoming2027": "1.2"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "baff1472-5449-4df3-91d8-aee71d803351",
+        "domain": 1,
+        "objectiveId": "1.2",
+        "difficulty": "advanced",
+        "stem": "The board of fictional insurer Tarnmoor Mutual set a low risk appetite for customer-data exposure. A new partner portal would exceed that appetite, and the business vice-president offers to sign a risk acceptance so the launch stays on schedule. What is the BEST action?",
+        "options": [
+          {
+            "text": "Accept the vice-president's signed risk acceptance and launch on schedule, since the business owns the revenue and has now formally taken responsibility for the exposure.",
+            "rationale": "Wrong: a risk that exceeds board-set appetite cannot be accepted below the level that set it. A signature does not move the decision to the right authority."
+          },
+          {
+            "text": "Have the CISO sign the acceptance instead, since security understands the exposure best and its signature will satisfy audit while the launch date is protected.",
+            "rationale": "Wrong: security advises on risk; it does not own business risk acceptance, and it certainly cannot accept beyond the board's appetite on the board's behalf."
+          },
+          {
+            "text": "Escalate to the board or its risk committee with options, compensating controls, cost and expiry; only that level can revise appetite or accept beyond it.",
+            "rationale": "Correct: appetite is a board decision, so exceeding it is a board decision. Present options and a time-boxed, monitored acceptance or a change to appetite itself."
+          },
+          {
+            "text": "Launch quietly to a limited partner group first, since a smaller pilot keeps the exposure inside appetite while the paperwork catches up with the schedule.",
+            "rationale": "Wrong: a pilot still exceeds the stated appetite and hides a governance breach behind a smaller blast radius. Scale does not cure missing authority."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "Risk acceptance must sit at the level that set the appetite: beyond board appetite means a board decision, time-boxed and monitored — never a local signature."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "1.3",
+          "upcoming2027": "1.3"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "5c404ebe-db3e-43ae-b5db-fbe017b8b99d",
+        "domain": 1,
+        "objectiveId": "1.3",
+        "difficulty": "advanced",
+        "stem": "On Friday evening, fictional retailer Sable & Fern finds an intruder copied a customer database; whether personal data was taken is unconfirmed. Privacy law starts a short notification clock once a breach is known, and outside counsel is unreachable until Monday. What should happen FIRST?",
+        "options": [
+          {
+            "text": "Activate the incident and privacy plan now: escalate to counsel and the privacy lead, preserve evidence, scope the data, and prepare notification in time.",
+            "rationale": "Correct: the clock and the evidence do not wait for Monday or for certainty. Escalate through on-call routes, document decisions, and assess while preparing to notify."
+          },
+          {
+            "text": "Wait until Monday for counsel and forensic certainty, since notifying before personal-data theft is proven would alarm customers and regulators without legal need.",
+            "rationale": "Wrong: waiting burns the notification window and lets evidence age. Uncertainty is assessed and documented; it is not a reason to pause the response."
+          },
+          {
+            "text": "Notify every customer tonight that their data was stolen, since fast transparency always beats accuracy when a database copy has been discovered on a Friday.",
+            "rationale": "Wrong: speculating beyond the facts misleads customers and regulators and can create legal exposure. Notify on assessed facts, inside the legal clock."
+          },
+          {
+            "text": "Contact the intruder, offer payment for deletion, and prepare a statement that there is no evidence of misuse, since quiet resolution avoids the notification duty.",
+            "rationale": "Wrong: paying an intruder proves nothing about deletion, may break policy or law, and a no-evidence statement made before scoping is indefensible."
+          }
+        ],
+        "correctIndex": 0,
+        "takeaway": "A breach clock starts on knowledge, not certainty: escalate to counsel and privacy at once, preserve evidence, scope, document, and prepare notification in time."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "3.2",
+          "upcoming2027": "3.2"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "7907677b-2c09-47de-ae37-8ed6aea7b62b",
+        "domain": 3,
+        "objectiveId": "3.2",
+        "difficulty": "advanced",
+        "stem": "Fictional bank Corvid Financial must keep some records confidential for 25 years. Its traffic uses RSA key exchange with algorithms hard-coded in applications, and a vendor advises waiting until quantum computers are practical before changing anything. What is the BEST response?",
+        "options": [
+          {
+            "text": "Wait as the vendor advises, since no practical quantum computer exists today and changing cryptography early only adds cost, complexity and interoperability risk.",
+            "rationale": "Wrong: traffic captured today can be decrypted later. For 25-year data, waiting spends the exact window in which migration is still possible."
+          },
+          {
+            "text": "Double every RSA key size across all applications this quarter, since longer keys restore the same safety margin against quantum attack as against classical attack.",
+            "rationale": "Wrong: larger RSA keys do not resist a cryptographically relevant quantum computer, and a rushed estate-wide change without inventory breaks interoperability."
+          },
+          {
+            "text": "Encrypt sensitive traffic twice with the same algorithm and keys, since two layers of the current cryptography double the work an attacker must do later.",
+            "rationale": "Wrong: repeating a broken primitive adds no meaningful strength. The weakness is the algorithm family, not the number of times it is applied."
+          },
+          {
+            "text": "Inventory cryptography and data shelf-life, prioritise long-lived data, build crypto-agility with hybrid post-quantum options, and set vendor migration dates.",
+            "rationale": "Correct: harvest-now-decrypt-later makes shelf-life the driver. Know where crypto lives, make it replaceable, and migrate the longest-lived data first."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "Harvest now, decrypt later: match migration urgency to data shelf-life, inventory every algorithm, and build crypto-agility before you are forced to move."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "3.4",
+          "upcoming2027": "3.4"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "7fcd9eaf-4608-4e51-9c12-47541403fb22",
+        "domain": 3,
+        "objectiveId": "3.4",
+        "difficulty": "advanced",
+        "stem": "Fictional clinic group Merrivale Health moves mail and files to a SaaS provider and cancels its own backups, assuming the vendor will restore deleted or ransomed data indefinitely. The contract offers a 30-day trash folder and no point-in-time restore. What is the BEST action?",
+        "options": [
+          {
+            "text": "Rely on the vendor's uptime SLA and brand reputation, since a large SaaS provider's platform resilience makes customer-side backup an unnecessary duplicate cost.",
+            "rationale": "Wrong: uptime is not data protection. The contract already says deleted data survives 30 days with no point-in-time restore; reputation does not amend it."
+          },
+          {
+            "text": "Map shared responsibility, contract retention, restore and exit terms, and run independent tested backups or exports under Merrivale's own control and keys.",
+            "rationale": "Correct: the customer still owns its data and its recovery. Contract what the vendor actually provides and keep an independent, tested copy you control."
+          },
+          {
+            "text": "Sync a copy of every mailbox and drive to staff laptops, since distributed copies on endpoints give the clinic many restorable versions without a backup contract.",
+            "rationale": "Wrong: synced copies faithfully sync deletions and ransomware encryption too, and scatter patient data across endpoints with no retention or restore discipline."
+          },
+          {
+            "text": "Ask the vendor's account manager for written assurance that restores will be handled case by case, since a named contact can escalate beyond the standard contract.",
+            "rationale": "Wrong: an assurance outside the contract is unenforceable in a crisis. Retention, restore and exit belong in contracted terms, tested before they are needed."
+          }
+        ],
+        "correctIndex": 1,
+        "takeaway": "SaaS shifts operations, not ownership: map shared responsibility, contract retention/restore/exit, and keep independent tested backups under your control."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "4.1",
+          "upcoming2027": "4.1"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "492f703a-dcd7-4bcc-9de8-6e5f1a1befee",
+        "domain": 4,
+        "objectiveId": "4.1",
+        "difficulty": "advanced",
+        "stem": "At fictional manufacturer Aldergrove Components, administrators manage domain controllers and production servers from the same laptops and network segment they use for email and web browsing. One phished administrator could reach every server. What is the BEST action?",
+        "options": [
+          {
+            "text": "Install stronger anti-malware and browser filtering on administrator laptops, since stopping the phishing payload at the endpoint protects the servers behind it.",
+            "rationale": "Wrong: endpoint tools reduce one path but leave flat reachability intact. One successful phish or stolen session still lands beside every production server."
+          },
+          {
+            "text": "Rename administrator accounts and require longer passwords, since harder-to-guess privileged identities make the flat network acceptable for daily administration work.",
+            "rationale": "Wrong: obscurity and password length do not segment anything. The phished laptop still holds live sessions and network reach to the domain controllers."
+          },
+          {
+            "text": "Tier administration: privileged access workstations or jump hosts, separate admin accounts, block admin protocols from the user segment, MFA and session recording.",
+            "rationale": "Correct: separate the admin plane from daily browsing by device, account and network path, so one phish cannot become domain-wide control."
+          },
+          {
+            "text": "Require every employee to connect through the corporate VPN before reaching servers, since encrypted tunnels make administration traffic safe on the shared segment.",
+            "rationale": "Wrong: a VPN encrypts a path; it does not authorise or segment it. The phished laptop inside the tunnel still reaches every server it could before."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "Tier the admin plane: separate devices, accounts and network paths for privilege, so a phished daily laptop cannot reach domain controllers."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "4.3",
+          "upcoming2027": "4.3"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "51ab9fab-665a-4c59-8e40-e125f048a583",
+        "domain": 4,
+        "objectiveId": "4.3",
+        "difficulty": "advanced",
+        "stem": "During its peak sale, fictional retailer Northgate Outfitters faces a volumetric denial-of-service attack that saturates its internet link. The firewall drops the packets, but legitimate customers still cannot reach the store. There is no upstream scrubbing contract. What is the BEST response?",
+        "options": [
+          {
+            "text": "Divert traffic through upstream scrubbing or CDN/ISP mitigation, protect DNS, degrade extra features, and communicate status while the attack is absorbed off-link.",
+            "rationale": "Correct: a saturated link cannot be fixed on-premises. Move absorption upstream where capacity exists, keep DNS and core trading alive, and tell customers what is happening."
+          },
+          {
+            "text": "Buy a larger on-premises firewall with higher packet throughput, since dropping attack traffic faster at the perimeter will restore capacity for legitimate customers.",
+            "rationale": "Wrong: the bottleneck is the link itself, already full before packets reach any firewall. A bigger box behind a saturated pipe changes nothing."
+          },
+          {
+            "text": "Block all traffic from foreign address ranges at the firewall, since most attack sources are overseas and domestic customers generate nearly all peak-sale revenue.",
+            "rationale": "Wrong: sources are spoofed and distributed, legitimate customers travel, and the link stays saturated regardless of which packets the firewall then drops."
+          },
+          {
+            "text": "Take the store offline until the attack ends and post an apology, since riding out a volumetric attack quietly costs less than emergency upstream mitigation fees.",
+            "rationale": "Wrong: going offline completes the attacker's goal and forfeits peak revenue. Upstream mitigation, even emergency-priced, defends the trading the attack targets."
+          }
+        ],
+        "correctIndex": 0,
+        "takeaway": "Volumetric attacks are absorbed upstream, not at your firewall: scrubbing or CDN diversion, protected DNS, graceful degradation, honest status updates."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "7.4",
+          "upcoming2027": "7.4"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "bf2c2142-1465-486b-8e36-4160bb120294",
+        "domain": 7,
+        "objectiveId": "7.4",
+        "difficulty": "advanced",
+        "stem": "At fictional bank Corvid Financial, a manager suspects an analyst is leaking customer lists and asks security to install a keylogger on the analyst's work and personal phones, read all their mail, and search their home laptop. HR and Legal have not been involved. What is the BEST action?",
+        "options": [
+          {
+            "text": "Install the keylogger and read the mail as requested, since a manager's suspicion of data theft authorises security to gather evidence by the fastest available means.",
+            "rationale": "Wrong: suspicion is not authorisation. Blanket keylogging and personal-device intrusion can break privacy and employment law and poison any evidence for discipline or court."
+          },
+          {
+            "text": "Engage HR, Legal and privacy; run targeted, proportionate, lawful monitoring of company systems under documented authorisation, preserving evidence and chain of custody.",
+            "rationale": "Correct: insider investigations are legal and HR matters with security support. Scope narrowly to company systems, authorise in writing, and keep evidence admissible."
+          },
+          {
+            "text": "Confront the analyst today, search their desk and bag, and suspend them on the spot, since swift visible action deters other insiders and stops the leak immediately.",
+            "rationale": "Wrong: confrontation before evidence is preserved warns the suspect, invites destruction, and a search without authority creates legal exposure for the bank."
+          },
+          {
+            "text": "Decline to investigate at all, since any monitoring of an employee's communications violates privacy and the bank must simply accept the leakage risk as a cost of business.",
+            "rationale": "Wrong: lawful, proportionate monitoring of company systems is legitimate. Refusing to investigate abandons customer data and the bank's duty of care."
+          }
+        ],
+        "correctIndex": 1,
+        "takeaway": "Insider investigations run through HR and Legal: targeted, proportionate, lawful monitoring of company systems, authorised in writing, evidence preserved."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "7.1",
+          "upcoming2027": "7.1"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "04f9f2b0-0a21-4c67-8613-2d66ff2d5033",
+        "domain": 7,
+        "objectiveId": "7.1",
+        "difficulty": "advanced",
+        "stem": "At fictional insurer Pellinore Mutual, the emergency break-glass administrator account was used 14 times last quarter. Most uses match no outage or ticket, the password is unchanged, and the whole operations team shares it. What is the BEST action?",
+        "options": [
+          {
+            "text": "Delete the break-glass account today, since an emergency account that is abused this often creates more risk than the rare outage it was created to solve.",
+            "rationale": "Wrong: deleting it removes the last-resort path when identity systems fail. The failure is governance of the account, not its existence."
+          },
+          {
+            "text": "Remind the operations team to reserve the account for real emergencies, since clear expectations and professional trust are the proportionate control for senior staff.",
+            "rationale": "Wrong: fourteen unexplained uses prove reminders are not a control. Shared, unchanged credentials with no review will keep being used casually."
+          },
+          {
+            "text": "Rename the account and email the team a new password each month, since regular rotation and obscurity restore the emergency-only character of the credential.",
+            "rationale": "Wrong: a shared secret emailed monthly is still shared and unaccountable. Nobody can say who used it, and rotation does not create review."
+          },
+          {
+            "text": "Treat unexplained uses as unaudited access: rotate and seal the credential, review sessions, require checkout with MFA, ticket, alerting and retrospective approval.",
+            "rationale": "Correct: break-glass must be rare, alarmed and attributable. Investigate past use, seal the secret, and make every future use check out, alert and get reviewed."
+          }
+        ],
+        "correctIndex": 3,
+        "takeaway": "Break-glass access must be rare, alarmed and attributable: sealed credential, checkout with MFA and ticket, alerting, and review of every use."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "8.2",
+          "upcoming2027": "8.2"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "a6f77692-34de-4a4f-8f96-68e7794bcf18",
+        "domain": 8,
+        "objectiveId": "8.2",
+        "difficulty": "advanced",
+        "stem": "The customer portal of fictional SaaS provider Brightpath Systems accepts profile images, checks only the file extension, and stores uploads in a web-accessible folder where scripts can execute. Developers propose blocklisting dangerous extensions. What is the BEST response?",
+        "options": [
+          {
+            "text": "Validate content server-side, re-encode images, use random names, store outside the web root with execution disabled, scan uploads, and serve with safe headers.",
+            "rationale": "Correct: trust content, not names. Re-encoding destroys embedded payloads, non-executable storage removes the shell path, and scanning plus safe serving closes the rest."
+          },
+          {
+            "text": "Accept the extension blocklist and add more entries as new script types appear, since keeping known-dangerous extensions out of the upload folder stops web shells.",
+            "rationale": "Wrong: blocklists chase bypasses — double extensions, case tricks, server misparsing. The folder still executes whatever slips past the list."
+          },
+          {
+            "text": "Move the extension check into browser JavaScript with a clearer error message, since stopping bad files before upload protects the server and improves user experience.",
+            "rationale": "Wrong: client-side checks are advisory; an attacker calls the API directly. The server still stores and can execute whatever it receives."
+          },
+          {
+            "text": "Scan the upload folder weekly with anti-malware and delete anything flagged, since regular cleaning removes shells before attackers can make use of them.",
+            "rationale": "Wrong: a shell needs minutes, not a week. Weekly cleaning is detection after compromise, while the executable upload path stays open every day."
+          }
+        ],
+        "correctIndex": 0,
+        "takeaway": "Uploads are untrusted content: validate and re-encode server-side, random names, non-executable storage outside the web root, scanning, safe headers."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
+          "current": "8.3",
+          "upcoming2027": "8.3"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "id": "44611e9d-77b2-4927-8278-7fffa2592ecf",
+        "domain": 8,
+        "objectiveId": "8.3",
+        "difficulty": "advanced",
+        "stem": "At fictional fintech Valebridge Pay, senior developers can bypass branch protection and deploy unreviewed hotfixes straight to production. The bypass is used weekly for convenience, and an auditor has flagged it. What is the BEST action?",
+        "options": [
+          {
+            "text": "Keep the bypass for senior developers and audit their deployments monthly, since experienced staff plus retrospective review balances speed against control in a fintech.",
+            "rationale": "Wrong: monthly audit finds bad changes after customers are affected, and weekly convenience use proves the bypass is the normal path, not an emergency one."
+          },
+          {
+            "text": "Remove all production deployment rights from developers immediately, including for emergencies, since only a separate operations team should ever release payment software.",
+            "rationale": "Wrong: abolishing the emergency path guarantees a slower, improvised one during a real incident. The goal is a governed emergency route, not none."
+          },
+          {
+            "text": "Enforce protected branches with required review and checks; keep a dual-approved, time-boxed emergency path that is logged, alerted and retrospectively reviewed.",
+            "rationale": "Correct: normal change goes through review and automated checks, while true emergencies keep a fast but dual-controlled, fully logged path with after-the-fact review."
+          },
+          {
+            "text": "Add a warning banner to the bypass screen asking developers to confirm the change is urgent, since a deliberate click creates accountability without slowing delivery.",
+            "rationale": "Wrong: a banner everyone clicks weekly is not a control. It creates neither review, nor dual approval, nor evidence an auditor can rely on."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "Protect the release path: required review and checks for normal change, and a dual-approved, logged, retrospectively reviewed emergency route — no silent bypass."
       }
     ],
     "judgmentI18n": {
@@ -163177,6 +163547,226 @@
             }
           ],
           "takeaway": "Aucun secret privilégié ne survit à la livraison sur un appareil non fiable : jetons courts par utilisateur émis par le backend, et révocation de l'exposé."
+        },
+        "baff1472-5449-4df3-91d8-aee71d803351": {
+          "stem": "Le conseil d'administration de l'assureur fictif Tarnmoor Mutual a fixé une faible appétence au risque pour l'exposition des données clients. Un nouveau portail partenaire la dépasserait, et le vice-président métier propose de signer une acceptation du risque pour tenir le calendrier. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Accepter l'acceptation signée par le vice-président et lancer à la date prévue, puisque le métier porte le revenu et a formellement pris la responsabilité de l'exposition.",
+              "rationale": "Incorrect : un risque qui dépasse l'appétence fixée par le conseil ne peut pas être accepté en dessous du niveau qui l'a fixée. Une signature ne déplace pas la décision au bon niveau."
+            },
+            {
+              "text": "Faire signer l'acceptation par le RSSI à la place, puisque la sécurité comprend le mieux l'exposition et que sa signature satisfera l'audit en protégeant la date.",
+              "rationale": "Incorrect : la sécurité conseille sur le risque ; elle ne porte pas l'acceptation métier et ne peut pas accepter au-delà de l'appétence du conseil en son nom."
+            },
+            {
+              "text": "Escalader au conseil ou à son comité des risques avec options, contrôles compensatoires, coût et échéance ; seul ce niveau peut réviser l'appétence ou accepter au-delà.",
+              "rationale": "Correct : l'appétence est une décision du conseil, la dépasser aussi. Présentez les options et une acceptation limitée dans le temps et supervisée, ou un changement d'appétence."
+            },
+            {
+              "text": "Lancer discrètement auprès d'un groupe partenaire limité, puisqu'un pilote plus petit garde l'exposition dans l'appétence pendant que les papiers rattrapent le calendrier.",
+              "rationale": "Incorrect : un pilote dépasse toujours l'appétence énoncée et cache une entorse de gouvernance derrière un rayon d'impact réduit. L'échelle ne guérit pas l'absence d'autorité."
+            }
+          ],
+          "takeaway": "L'acceptation du risque siège au niveau qui a fixé l'appétence : au-delà de l'appétence du conseil, décision du conseil, limitée et supervisée — jamais une signature locale."
+        },
+        "5c404ebe-db3e-43ae-b5db-fbe017b8b99d": {
+          "stem": "Un vendredi soir, le détaillant fictif Sable & Fern découvre qu'un intrus a copié une base clients ; le vol de données personnelles n'est pas confirmé. La loi sur la vie privée lance un court délai de notification dès qu'une violation est connue, et l'avocat externe est injoignable jusqu'à lundi. Que faut-il faire EN PREMIER ?",
+          "options": [
+            {
+              "text": "Activer le plan d'incident et de vie privée : escalader vers l'avocat et le responsable vie privée, préserver les preuves, évaluer, préparer la notification.",
+              "rationale": "Correct : le délai et les preuves n'attendent ni lundi ni la certitude. Escaladez par les astreintes, documentez les décisions et évaluez en préparant la notification."
+            },
+            {
+              "text": "Attendre lundi, l'avocat et la certitude forensique, puisque notifier avant la preuve du vol de données personnelles alarmerait clients et régulateurs sans besoin légal.",
+              "rationale": "Incorrect : attendre brûle la fenêtre de notification et laisse vieillir les preuves. L'incertitude s'évalue et se documente ; elle ne met pas la réponse en pause."
+            },
+            {
+              "text": "Notifier ce soir chaque client que ses données ont été volées, puisque la transparence rapide bat toujours l'exactitude quand une copie de base est découverte un vendredi.",
+              "rationale": "Incorrect : spéculer au-delà des faits trompe clients et régulateurs et peut créer une exposition légale. Notifiez sur des faits évalués, dans le délai légal."
+            },
+            {
+              "text": "Contacter l'intrus, offrir un paiement contre suppression, et préparer un communiqué sans preuve d'abus, puisque la résolution discrète évite le devoir de notification.",
+              "rationale": "Incorrect : payer un intrus ne prouve rien sur la suppression, peut enfreindre politique ou loi, et un communiqué avant évaluation est indéfendable."
+            }
+          ],
+          "takeaway": "Le délai de violation part à la connaissance, pas à la certitude : avocat et vie privée tout de suite, preuves préservées, périmètre, documentation, notification à temps."
+        },
+        "7907677b-2c09-47de-ae37-8ed6aea7b62b": {
+          "stem": "La banque fictive Corvid Financial doit garder certains dossiers confidentiels 25 ans. Son trafic utilise l'échange de clés RSA avec des algorithmes codés en dur dans les applications, et un fournisseur conseille d'attendre des ordinateurs quantiques pratiques avant tout changement. Quelle est la MEILLEURE réponse ?",
+          "options": [
+            {
+              "text": "Attendre comme le conseille le fournisseur, puisqu'aucun ordinateur quantique pratique n'existe et que changer tôt la cryptographie n'ajoute que coût et risque d'interopérabilité.",
+              "rationale": "Incorrect : le trafic capturé aujourd'hui peut se déchiffrer plus tard. Pour des données de 25 ans, attendre brûle la fenêtre où la migration reste possible."
+            },
+            {
+              "text": "Doubler chaque taille de clé RSA dans toutes les applications ce trimestre, puisque des clés plus longues restaurent la même marge contre l'attaque quantique que classique.",
+              "rationale": "Incorrect : des clés RSA plus grandes ne résistent pas à un ordinateur quantique pertinent, et un changement précipité sans inventaire casse l'interopérabilité."
+            },
+            {
+              "text": "Chiffrer le trafic sensible deux fois avec le même algorithme et les mêmes clés, puisque deux couches de la cryptographie actuelle doublent le travail futur de l'attaquant.",
+              "rationale": "Incorrect : répéter une primitive cassée n'ajoute aucune force réelle. La faiblesse est la famille d'algorithmes, pas le nombre d'applications."
+            },
+            {
+              "text": "Inventorier cryptographie et durée de vie des données, prioriser les données durables, bâtir l'agilité cryptographique hybride post-quantique, fixer des dates fournisseurs.",
+              "rationale": "Correct : la collecte maintenant et le déchiffrement plus tard font de la durée de vie le moteur. Sachez où vit la crypto, rendez-la remplaçable, migrez d'abord le durable."
+            }
+          ],
+          "takeaway": "Collecte maintenant, déchiffrement plus tard : urgence selon la durée de vie, inventaire de chaque algorithme, agilité cryptographique avant d'y être forcé."
+        },
+        "7fcd9eaf-4608-4e51-9c12-47541403fb22": {
+          "stem": "Le groupe de cliniques fictif Merrivale Health déplace courriel et fichiers chez un fournisseur SaaS et annule ses propres sauvegardes, supposant que le fournisseur restaurera indéfiniment les données supprimées ou chiffrées. Le contrat offre une corbeille de 30 jours et aucune restauration à un instant donné. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "S'appuyer sur le SLA de disponibilité et la réputation du fournisseur, puisque la résilience d'une grande plateforme SaaS rend la sauvegarde côté client inutilement redondante.",
+              "rationale": "Incorrect : la disponibilité n'est pas la protection des données. Le contrat dit déjà 30 jours sans restauration ponctuelle ; la réputation ne l'amende pas."
+            },
+            {
+              "text": "Cartographier la responsabilité partagée, contracter rétention, restauration et sortie, et tenir des sauvegardes indépendantes testées sous contrôle et clés de Merrivale.",
+              "rationale": "Correct : le client reste propriétaire de ses données et de sa reprise. Contractez ce que le fournisseur fournit vraiment et gardez une copie indépendante testée."
+            },
+            {
+              "text": "Synchroniser une copie de chaque boîte et lecteur sur les portables du personnel, puisque des copies distribuées donnent beaucoup de versions restaurables sans contrat.",
+              "rationale": "Incorrect : les copies synchronisées synchronisent aussi suppressions et chiffrement par rançongiciel, et éparpillent les données patients sans discipline de rétention."
+            },
+            {
+              "text": "Demander au chargé de compte une assurance écrite que les restaurations se traiteront au cas par cas, puisqu'un contact nommé peut escalader au-delà du contrat standard.",
+              "rationale": "Incorrect : une assurance hors contrat est inapplicable en crise. Rétention, restauration et sortie appartiennent aux termes contractuels, testés avant le besoin."
+            }
+          ],
+          "takeaway": "Le SaaS déplace l'exploitation, pas la propriété : responsabilité partagée cartographiée, rétention/restauration/sortie contractées, sauvegardes indépendantes testées."
+        },
+        "492f703a-dcd7-4bcc-9de8-6e5f1a1befee": {
+          "stem": "Chez le fabricant fictif Aldergrove Components, les administrateurs gèrent contrôleurs de domaine et serveurs de production depuis les mêmes portables et le même segment réseau que le courriel et la navigation web. Un administrateur hameçonné pourrait atteindre chaque serveur. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Installer un anti-logiciel et un filtrage web plus forts sur les portables des administrateurs, puisque arrêter la charge d'hameçonnage au poste protège les serveurs derrière.",
+              "rationale": "Incorrect : les outils de poste réduisent un chemin mais laissent l'accessibilité plate intacte. Un hameçonnage réussi atterrit encore à côté de chaque serveur."
+            },
+            {
+              "text": "Renommer les comptes administrateurs et exiger des mots de passe plus longs, puisque des identités privilégiées plus dures à deviner rendent le réseau plat acceptable au quotidien.",
+              "rationale": "Incorrect : l'obscurité et la longueur ne segmentent rien. Le portable hameçonné garde des sessions actives et un accès réseau aux contrôleurs de domaine."
+            },
+            {
+              "text": "Niveler l'admin : postes d'accès privilégié ou bastions, comptes admin séparés, protocoles admin bloqués depuis le segment utilisateurs, MFA et enregistrement des sessions.",
+              "rationale": "Correct : séparez le plan d'administration de la navigation quotidienne par appareil, compte et chemin réseau, pour qu'un hameçonnage ne devienne pas un contrôle du domaine."
+            },
+            {
+              "text": "Exiger que chaque employé passe par le VPN d'entreprise avant les serveurs, puisque les tunnels chiffrés rendent le trafic d'administration sûr sur le segment partagé.",
+              "rationale": "Incorrect : un VPN chiffre un chemin ; il ne l'autorise ni ne le segmente. Le portable hameçonné dans le tunnel atteint encore chaque serveur comme avant."
+            }
+          ],
+          "takeaway": "Nivelez le plan d'administration : appareils, comptes et chemins séparés pour le privilège, pour qu'un portable quotidien hameçonné n'atteigne pas les contrôleurs."
+        },
+        "51ab9fab-665a-4c59-8e40-e125f048a583": {
+          "stem": "Pendant sa vente de pointe, le détaillant fictif Northgate Outfitters subit une attaque par déni de service volumétrique qui sature son lien Internet. Le pare-feu jette les paquets, mais les clients légitimes n'atteignent toujours pas la boutique. Aucun contrat de nettoyage en amont n'existe. Quelle est la MEILLEURE réponse ?",
+          "options": [
+            {
+              "text": "Détourner le trafic vers un nettoyage en amont ou une atténuation CDN/FAI, protéger le DNS, dégrader le non-essentiel et communiquer pendant l'absorption hors lien.",
+              "rationale": "Correct : un lien saturé ne se répare pas sur place. Déplacez l'absorption en amont où la capacité existe, gardez DNS et vente centrale vivants, informez les clients."
+            },
+            {
+              "text": "Acheter un pare-feu sur place plus grand au débit de paquets supérieur, puisque jeter plus vite le trafic d'attaque au périmètre restaurera la capacité des clients légitimes.",
+              "rationale": "Incorrect : le goulot est le lien lui-même, déjà plein avant que les paquets atteignent un pare-feu. Une plus grosse boîte derrière un tuyau saturé ne change rien."
+            },
+            {
+              "text": "Bloquer au pare-feu tout trafic des plages d'adresses étrangères, puisque la plupart des sources sont à l'étranger et que les clients nationaux font presque tout le revenu.",
+              "rationale": "Incorrect : les sources sont usurpées et distribuées, les clients légitimes voyagent, et le lien reste saturé quels que soient les paquets ensuite jetés."
+            },
+            {
+              "text": "Mettre la boutique hors ligne jusqu'à la fin de l'attaque avec des excuses, puisque traverser discrètement une attaque volumétrique coûte moins que l'atténuation d'urgence.",
+              "rationale": "Incorrect : passer hors ligne accomplit le but de l'attaquant et abandonne le revenu de pointe. L'atténuation en amont, même au prix d'urgence, défend la vente visée."
+            }
+          ],
+          "takeaway": "Les attaques volumétriques s'absorbent en amont, pas au pare-feu : nettoyage ou détournement CDN, DNS protégé, dégradation gracieuse, statut honnête."
+        },
+        "bf2c2142-1465-486b-8e36-4160bb120294": {
+          "stem": "À la banque fictive Corvid Financial, un manager soupçonne un analyste de fuiter des listes de clients et demande à la sécurité d'installer un enregistreur de frappe sur ses téléphones pro et personnel, de lire tout son courriel et de fouiller son portable domestique. RH et juridique ne sont pas impliqués. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Installer l'enregistreur et lire le courriel comme demandé, puisque le soupçon de vol de données d'un manager autorise la sécurité à recueillir des preuves au plus vite.",
+              "rationale": "Incorrect : un soupçon n'est pas une autorisation. L'enregistrement total et l'intrusion personnelle peuvent enfreindre vie privée et droit du travail et empoisonner les preuves."
+            },
+            {
+              "text": "Impliquer RH, juridique et vie privée ; supervision ciblée, proportionnée et légale des systèmes d'entreprise sous autorisation documentée, preuves préservées.",
+              "rationale": "Correct : les enquêtes internes sont des affaires RH et juridiques avec appui sécurité. Périmètre étroit aux systèmes d'entreprise, autorisation écrite, preuves recevables."
+            },
+            {
+              "text": "Confronter l'analyste aujourd'hui, fouiller bureau et sac, et le suspendre sur place, puisque l'action visible rapide dissuade les autres internes et arrête la fuite aussitôt.",
+              "rationale": "Incorrect : confronter avant de préserver les preuves avertit le suspect, invite la destruction, et une fouille sans autorité crée une exposition légale pour la banque."
+            },
+            {
+              "text": "Refuser toute enquête, puisque toute supervision des communications d'un employé viole la vie privée et que la banque doit accepter le risque de fuite comme coût d'affaires.",
+              "rationale": "Incorrect : une supervision légale et proportionnée des systèmes d'entreprise est légitime. Refuser d'enquêter abandonne les données clients et le devoir de diligence."
+            }
+          ],
+          "takeaway": "Les enquêtes internes passent par RH et juridique : supervision ciblée, proportionnée et légale des systèmes d'entreprise, autorisée par écrit, preuves préservées."
+        },
+        "04f9f2b0-0a21-4c67-8613-2d66ff2d5033": {
+          "stem": "Chez l'assureur fictif Pellinore Mutual, le compte administrateur d'urgence « break-glass » a été utilisé 14 fois le trimestre dernier. La plupart des usages ne correspondent à aucune panne ni ticket, le mot de passe est inchangé et toute l'équipe d'exploitation le partage. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Supprimer le compte break-glass aujourd'hui, puisqu'un compte d'urgence abusé si souvent crée plus de risque que la panne rare pour laquelle il a été créé au départ.",
+              "rationale": "Incorrect : le supprimer retire le dernier recours quand les systèmes d'identité tombent. La faille est la gouvernance du compte, pas son existence."
+            },
+            {
+              "text": "Rappeler à l'équipe d'exploitation de réserver le compte aux vraies urgences, puisque des attentes claires et la confiance professionnelle sont le contrôle proportionné ici.",
+              "rationale": "Incorrect : quatorze usages inexpliqués prouvent que les rappels ne sont pas un contrôle. Un identifiant partagé inchangé sans revue continuera d'être utilisé à la légère."
+            },
+            {
+              "text": "Renommer le compte et courrieller chaque mois un nouveau mot de passe à l'équipe, puisque rotation régulière et obscurité restaurent le caractère d'urgence de l'identifiant.",
+              "rationale": "Incorrect : un secret partagé courriellé chaque mois reste partagé et sans responsable. Personne ne peut dire qui l'a utilisé, et la rotation ne crée pas de revue."
+            },
+            {
+              "text": "Traiter les usages inexpliqués en accès privilégié : rotater et sceller, revoir les sessions, exiger retrait avec MFA, ticket, alerte et approbation rétrospective.",
+              "rationale": "Correct : le break-glass doit être rare, alarmé et attribuable. Enquêtez sur le passé, scellez le secret, et que chaque usage futur se retire, alerte et soit revu."
+            }
+          ],
+          "takeaway": "L'accès break-glass doit être rare, alarmé et attribuable : identifiant scellé, retrait avec MFA et ticket, alerte, et revue de chaque usage."
+        },
+        "a6f77692-34de-4a4f-8f96-68e7794bcf18": {
+          "stem": "Le portail client du fournisseur SaaS fictif Brightpath Systems accepte des images de profil, ne vérifie que l'extension du fichier et stocke les envois dans un dossier accessible par le web où les scripts peuvent s'exécuter. Les développeurs proposent une liste noire d'extensions dangereuses. Quelle est la MEILLEURE réponse ?",
+          "options": [
+            {
+              "text": "Valider le contenu côté serveur, réencoder les images, noms aléatoires, stockage hors racine web sans exécution, analyse des envois et service avec en-têtes sûrs.",
+              "rationale": "Correct : croyez le contenu, pas les noms. Le réencodage détruit les charges embarquées, le stockage non exécutable retire le chemin de shell, analyse et service sûr ferment le reste."
+            },
+            {
+              "text": "Accepter la liste noire d'extensions et ajouter des entrées quand de nouveaux types de script apparaissent, puisque exclure les extensions dangereuses arrête les web shells.",
+              "rationale": "Incorrect : les listes noires chassent les contournements — doubles extensions, casse, mauvaise analyse serveur. Le dossier exécute encore ce qui passe la liste."
+            },
+            {
+              "text": "Déplacer la vérification d'extension dans le JavaScript du navigateur avec un message plus clair, puisque arrêter les mauvais fichiers avant envoi protège le serveur.",
+              "rationale": "Incorrect : les contrôles côté client sont consultatifs ; un attaquant appelle l'API directement. Le serveur stocke et peut exécuter ce qu'il reçoit."
+            },
+            {
+              "text": "Analyser chaque semaine le dossier d'envoi avec un anti-logiciel et supprimer ce qui est signalé, puisque le nettoyage régulier retire les shells avant leur usage.",
+              "rationale": "Incorrect : un shell demande des minutes, pas une semaine. Le nettoyage hebdomadaire détecte après compromission pendant que le chemin exécutable reste ouvert."
+            }
+          ],
+          "takeaway": "Les envois sont du contenu non fiable : validez et réencodez côté serveur, noms aléatoires, stockage non exécutable hors racine web, analyse, en-têtes sûrs."
+        },
+        "44611e9d-77b2-4927-8278-7fffa2592ecf": {
+          "stem": "Chez la fintech fictive Valebridge Pay, les développeurs seniors peuvent contourner la protection de branche et déployer des correctifs non revus directement en production. Le contournement sert chaque semaine par commodité, et un auditeur l'a signalé. Quelle est la MEILLEURE action ?",
+          "options": [
+            {
+              "text": "Garder le contournement pour les seniors et auditer leurs déploiements chaque mois, puisque l'expérience plus la revue rétrospective équilibre vitesse et contrôle en fintech.",
+              "rationale": "Incorrect : l'audit mensuel trouve les mauvais changements après l'impact client, et l'usage hebdomadaire prouve que le contournement est le chemin normal, pas d'urgence."
+            },
+            {
+              "text": "Retirer immédiatement tous droits de déploiement production aux développeurs, urgences comprises, puisque seule une équipe d'exploitation séparée doit livrer du logiciel de paiement.",
+              "rationale": "Incorrect : abolir le chemin d'urgence garantit un chemin improvisé plus lent pendant un vrai incident. Le but est une route d'urgence gouvernée, pas aucune."
+            },
+            {
+              "text": "Appliquer des branches protégées avec revue et contrôles requis ; garder une voie d'urgence à double approbation, limitée, journalisée, alertée et revue rétrospectivement.",
+              "rationale": "Correct : le changement normal passe revue et contrôles automatisés, pendant que les vraies urgences gardent une voie rapide mais doublement contrôlée et journalisée."
+            },
+            {
+              "text": "Ajouter une bannière d'avertissement à l'écran de contournement demandant de confirmer l'urgence, puisqu'un clic délibéré crée la responsabilité sans ralentir la livraison.",
+              "rationale": "Incorrect : une bannière cliquée chaque semaine n'est pas un contrôle. Elle ne crée ni revue, ni double approbation, ni preuve sur laquelle un auditeur peut s'appuyer."
+            }
+          ],
+          "takeaway": "Protégez le chemin de livraison : revue et contrôles requis pour le changement normal, voie d'urgence doublement approuvée, journalisée et revue — aucun contournement silencieux."
         }
       },
       "es": {
@@ -164367,6 +164957,226 @@
             }
           ],
           "takeaway": "Ningún secreto privilegiado sobrevive al envío a un dispositivo no confiable: tokens cortos por usuario desde el backend, y revoca lo expuesto."
+        },
+        "baff1472-5449-4df3-91d8-aee71d803351": {
+          "stem": "La junta de la aseguradora ficticia Tarnmoor Mutual fijó un apetito de riesgo bajo para la exposición de datos de clientes. Un nuevo portal de socios lo superaría, y el vicepresidente de negocio ofrece firmar una aceptación del riesgo para mantener el calendario. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Aceptar la aceptación firmada por el vicepresidente y lanzar en la fecha prevista, porque el negocio lleva los ingresos y ya asumió formalmente la responsabilidad.",
+              "rationale": "Incorrecto: un riesgo que supera el apetito fijado por la junta no puede aceptarse por debajo del nivel que lo fijó. Una firma no mueve la decisión a la autoridad correcta."
+            },
+            {
+              "text": "Hacer que firme la aceptación el CISO en su lugar, porque seguridad entiende mejor la exposición y su firma satisfará la auditoría protegiendo la fecha de lanzamiento.",
+              "rationale": "Incorrecto: seguridad asesora sobre el riesgo; no es dueña de la aceptación del negocio y no puede aceptar más allá del apetito de la junta en su nombre."
+            },
+            {
+              "text": "Escalar a la junta o a su comité de riesgos con opciones, controles compensatorios, costo y vencimiento; solo ese nivel puede revisar el apetito o aceptar más allá.",
+              "rationale": "Correcto: el apetito es una decisión de la junta, superarlo también. Presenta opciones y una aceptación con plazo y monitoreo, o un cambio del propio apetito."
+            },
+            {
+              "text": "Lanzar discretamente a un grupo limitado de socios primero, porque un piloto más pequeño mantiene la exposición dentro del apetito mientras el papeleo alcanza el calendario.",
+              "rationale": "Incorrecto: un piloto sigue superando el apetito declarado y oculta una falta de gobierno tras un radio menor. La escala no cura la falta de autoridad."
+            }
+          ],
+          "takeaway": "La aceptación del riesgo vive en el nivel que fijó el apetito: más allá del apetito de la junta, decide la junta, con plazo y monitoreo, nunca una firma local."
+        },
+        "5c404ebe-db3e-43ae-b5db-fbe017b8b99d": {
+          "stem": "Un viernes por la noche, el minorista ficticio Sable & Fern descubre que un intruso copió una base de clientes; no está confirmado si se llevaron datos personales. La ley de privacidad inicia un plazo corto de notificación cuando se conoce una brecha, y el abogado externo no responde hasta el lunes. ¿Qué debe ocurrir PRIMERO?",
+          "options": [
+            {
+              "text": "Activar ya el plan de incidentes y privacidad: escalar al abogado y al responsable de privacidad, preservar evidencia, evaluar el alcance y preparar la notificación.",
+              "rationale": "Correcto: el plazo y la evidencia no esperan al lunes ni a la certeza. Escala por las guardias, documenta las decisiones y evalúa mientras preparas la notificación."
+            },
+            {
+              "text": "Esperar hasta el lunes al abogado y a la certeza forense, porque notificar antes de probar el robo de datos personales alarmaría a clientes y reguladores sin necesidad.",
+              "rationale": "Incorrecto: esperar quema la ventana de notificación y deja envejecer la evidencia. La incertidumbre se evalúa y se documenta; no pausa la respuesta."
+            },
+            {
+              "text": "Notificar esta noche a cada cliente que sus datos fueron robados, porque la transparencia rápida siempre supera a la exactitud cuando una copia se descubre un viernes.",
+              "rationale": "Incorrecto: especular más allá de los hechos engaña a clientes y reguladores y puede crear exposición legal. Notifica con hechos evaluados, dentro del plazo."
+            },
+            {
+              "text": "Contactar al intruso, ofrecer pago por el borrado y preparar un comunicado sin evidencia de abuso, porque la resolución discreta evita el deber de notificación.",
+              "rationale": "Incorrecto: pagar a un intruso no prueba el borrado, puede violar la política o la ley, y un comunicado antes de evaluar es indefendible."
+            }
+          ],
+          "takeaway": "El plazo de una brecha corre desde el conocimiento, no desde la certeza: abogado y privacidad de inmediato, evidencia preservada, alcance, registro y notificación a tiempo."
+        },
+        "7907677b-2c09-47de-ae37-8ed6aea7b62b": {
+          "stem": "El banco ficticio Corvid Financial debe mantener algunos registros confidenciales durante 25 años. Su tráfico usa intercambio de claves RSA con algoritmos fijos en las aplicaciones, y un proveedor aconseja esperar a que existan computadoras cuánticas prácticas antes de cambiar nada. ¿Cuál es la MEJOR respuesta?",
+          "options": [
+            {
+              "text": "Esperar como aconseja el proveedor, porque hoy no existe una computadora cuántica práctica y cambiar la criptografía temprano solo añade costo, complejidad e interoperabilidad.",
+              "rationale": "Incorrecto: el tráfico capturado hoy puede descifrarse después. Para datos de 25 años, esperar quema la ventana en la que migrar aún es posible."
+            },
+            {
+              "text": "Duplicar cada tamaño de clave RSA en todas las aplicaciones este trimestre, porque las claves más largas restauran el mismo margen ante el ataque cuántico que ante el clásico.",
+              "rationale": "Incorrecto: las claves RSA más grandes no resisten una computadora cuántica relevante, y un cambio apresurado sin inventario rompe la interoperabilidad."
+            },
+            {
+              "text": "Cifrar el tráfico sensible dos veces con el mismo algoritmo y las mismas claves, porque dos capas de la criptografía actual duplican el trabajo futuro del atacante.",
+              "rationale": "Incorrecto: repetir una primitiva rota no añade fuerza real. La debilidad es la familia de algoritmos, no el número de veces que se aplica."
+            },
+            {
+              "text": "Inventariar la criptografía y la vida útil de los datos, priorizar los datos duraderos, crear agilidad criptográfica híbrida poscuántica y fijar fechas a proveedores.",
+              "rationale": "Correcto: cosechar ahora y descifrar después hace de la vida útil el motor. Sabe dónde vive la criptografía, hazla reemplazable y migra primero lo duradero."
+            }
+          ],
+          "takeaway": "Cosechar ahora, descifrar después: urgencia según la vida útil del dato, inventario de cada algoritmo y agilidad criptográfica antes de verte forzado."
+        },
+        "7fcd9eaf-4608-4e51-9c12-47541403fb22": {
+          "stem": "El grupo de clínicas ficticio Merrivale Health mueve correo y archivos a un proveedor SaaS y cancela sus propias copias, suponiendo que el proveedor restaurará indefinidamente los datos eliminados o cifrados por ransomware. El contrato ofrece una papelera de 30 días y ninguna restauración a un punto en el tiempo. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Confiar en el SLA de disponibilidad y la reputación del proveedor, porque la resiliencia de una gran plataforma SaaS hace innecesaria la copia del lado del cliente.",
+              "rationale": "Incorrecto: disponibilidad no es protección de datos. El contrato ya dice 30 días sin restauración puntual; la reputación no lo modifica."
+            },
+            {
+              "text": "Mapear la responsabilidad compartida, contratar retención, restauración y salida, y mantener copias independientes probadas bajo control y claves de Merrivale.",
+              "rationale": "Correcto: el cliente sigue siendo dueño de sus datos y de su recuperación. Contrata lo que el proveedor realmente ofrece y guarda una copia independiente probada."
+            },
+            {
+              "text": "Sincronizar una copia de cada buzón y unidad en los portátiles del personal, porque las copias distribuidas dan muchas versiones restaurables sin contrato de copias.",
+              "rationale": "Incorrecto: las copias sincronizadas también sincronizan borrados y cifrado por ransomware, y dispersan datos de pacientes sin disciplina de retención."
+            },
+            {
+              "text": "Pedir al gerente de cuenta una garantía escrita de que las restauraciones se tratarán caso por caso, porque un contacto nombrado puede escalar más allá del contrato.",
+              "rationale": "Incorrecto: una garantía fuera del contrato es inaplicable en una crisis. Retención, restauración y salida van en términos contratados, probados antes de necesitarlos."
+            }
+          ],
+          "takeaway": "SaaS mueve la operación, no la propiedad: mapea la responsabilidad compartida, contrata retención/restauración/salida y guarda copias independientes probadas."
+        },
+        "492f703a-dcd7-4bcc-9de8-6e5f1a1befee": {
+          "stem": "En el fabricante ficticio Aldergrove Components, los administradores gestionan controladores de dominio y servidores de producción desde los mismos portátiles y segmento de red que usan para correo y navegación web. Un administrador engañado por phishing podría llegar a cada servidor. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Instalar antimalware y filtrado web más fuertes en los portátiles de administradores, porque detener la carga de phishing en el equipo protege los servidores detrás.",
+              "rationale": "Incorrecto: las herramientas de equipo reducen un camino pero dejan intacto el alcance plano. Un phishing exitoso sigue aterrizando junto a cada servidor."
+            },
+            {
+              "text": "Renombrar las cuentas de administrador y exigir contraseñas más largas, porque las identidades privilegiadas difíciles de adivinar hacen aceptable la red plana a diario.",
+              "rationale": "Incorrecto: la oscuridad y la longitud no segmentan nada. El portátil engañado conserva sesiones activas y alcance de red a los controladores de dominio."
+            },
+            {
+              "text": "Nivelar la admin: estaciones de acceso privilegiado o bastiones, cuentas admin separadas, protocolos admin bloqueados desde usuarios, MFA y registro de sesiones.",
+              "rationale": "Correcto: separa el plano de administración de la navegación diaria por dispositivo, cuenta y ruta de red, para que un phishing no se vuelva control del dominio."
+            },
+            {
+              "text": "Exigir que cada empleado pase por la VPN corporativa antes de los servidores, porque los túneles cifrados hacen seguro el tráfico de administración en el segmento.",
+              "rationale": "Incorrecto: una VPN cifra una ruta; no la autoriza ni la segmenta. El portátil engañado dentro del túnel sigue llegando a cada servidor como antes."
+            }
+          ],
+          "takeaway": "Nivela el plano de administración: dispositivos, cuentas y rutas separados para el privilegio, para que un portátil diario engañado no llegue a los controladores."
+        },
+        "51ab9fab-665a-4c59-8e40-e125f048a583": {
+          "stem": "Durante su venta pico, el minorista ficticio Northgate Outfitters enfrenta un ataque volumétrico de denegación de servicio que satura su enlace de internet. El cortafuegos descarta los paquetes, pero los clientes legítimos siguen sin llegar a la tienda. No hay contrato de limpieza en origen. ¿Cuál es la MEJOR respuesta?",
+          "options": [
+            {
+              "text": "Desviar el tráfico por limpieza en origen o mitigación CDN/ISP, proteger el DNS, degradar lo no esencial y comunicar el estado mientras el ataque se absorbe en origen.",
+              "rationale": "Correcto: un enlace saturado no se arregla en el sitio. Mueve la absorción a donde hay capacidad, mantén vivos DNS y ventas centrales e informa a los clientes."
+            },
+            {
+              "text": "Comprar un cortafuegos local más grande con mayor rendimiento de paquetes, porque descartar más rápido el ataque en el perímetro restaurará la capacidad de los clientes.",
+              "rationale": "Incorrecto: el cuello es el enlace mismo, ya lleno antes de que los paquetes lleguen a un cortafuegos. Una caja mayor tras un tubo saturado no cambia nada."
+            },
+            {
+              "text": "Bloquear en el cortafuegos todo el tráfico de rangos extranjeros, porque la mayoría de fuentes están fuera y los clientes nacionales generan casi todo el ingreso pico.",
+              "rationale": "Incorrecto: las fuentes son suplantadas y distribuidas, los clientes legítimos viajan y el enlace sigue saturado sin importar qué paquetes se descarten después."
+            },
+            {
+              "text": "Poner la tienda fuera de línea hasta que acabe el ataque y publicar una disculpa, porque aguantar en silencio cuesta menos que las tarifas de mitigación de emergencia.",
+              "rationale": "Incorrecto: salir de línea completa la meta del atacante y entrega el ingreso pico. La mitigación en origen, aun a precio de emergencia, defiende la venta atacada."
+            }
+          ],
+          "takeaway": "Los ataques volumétricos se absorben en origen, no en tu cortafuegos: limpieza o desvío CDN, DNS protegido, degradación elegante y estado honesto."
+        },
+        "bf2c2142-1465-486b-8e36-4160bb120294": {
+          "stem": "En el banco ficticio Corvid Financial, un gerente sospecha que un analista filtra listas de clientes y pide a seguridad instalar un registrador de teclas en sus teléfonos laboral y personal, leer todo su correo y revisar su portátil de casa. RR. HH. y Legal no han participado. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Instalar el registrador y leer el correo como se pidió, porque la sospecha de robo de datos de un gerente autoriza a seguridad a reunir evidencia por el medio más rápido.",
+              "rationale": "Incorrecto: la sospecha no es autorización. El registro total y la intrusión personal pueden violar la privacidad y el derecho laboral y envenenar la evidencia."
+            },
+            {
+              "text": "Involucrar a RR. HH., Legal y privacidad; monitoreo dirigido, proporcionado y legal de sistemas de la empresa con autorización documentada, evidencia preservada.",
+              "rationale": "Correcto: las investigaciones internas son asuntos de RR. HH. y Legal con apoyo de seguridad. Alcance estrecho a sistemas de la empresa, autorización escrita, evidencia admisible."
+            },
+            {
+              "text": "Confrontar hoy al analista, revisar su escritorio y bolso y suspenderlo en el acto, porque la acción visible rápida disuade a otros internos y detiene la filtración ya.",
+              "rationale": "Incorrecto: confrontar antes de preservar la evidencia avisa al sospechoso, invita a destruirla y una revisión sin autoridad crea exposición legal para el banco."
+            },
+            {
+              "text": "Negarse a investigar, porque todo monitoreo de comunicaciones de un empleado viola la privacidad y el banco debe aceptar el riesgo de filtración como costo del negocio.",
+              "rationale": "Incorrecto: el monitoreo legal y proporcionado de sistemas de la empresa es legítimo. Negarse a investigar abandona los datos de clientes y el deber de cuidado."
+            }
+          ],
+          "takeaway": "Las investigaciones internas van por RR. HH. y Legal: monitoreo dirigido, proporcionado y legal de sistemas de la empresa, autorizado por escrito, evidencia preservada."
+        },
+        "04f9f2b0-0a21-4c67-8613-2d66ff2d5033": {
+          "stem": "En la aseguradora ficticia Pellinore Mutual, la cuenta administradora de emergencia «break-glass» se usó 14 veces el trimestre pasado. La mayoría de usos no coincide con ninguna caída ni ticket, la contraseña no ha cambiado y todo el equipo de operaciones la comparte. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Eliminar hoy la cuenta break-glass, porque una cuenta de emergencia abusada tan seguido crea más riesgo que la caída rara para la que fue creada en un principio.",
+              "rationale": "Incorrecto: eliminarla quita el último recurso cuando fallan los sistemas de identidad. La falla es el gobierno de la cuenta, no su existencia."
+            },
+            {
+              "text": "Recordar al equipo de operaciones que reserve la cuenta para emergencias reales, porque las expectativas claras y la confianza profesional son el control proporcionado.",
+              "rationale": "Incorrecto: catorce usos sin explicación prueban que los recordatorios no son un control. Una credencial compartida sin revisión seguirá usándose a la ligera."
+            },
+            {
+              "text": "Renombrar la cuenta y enviar cada mes una contraseña nueva al equipo, porque la rotación regular y la oscuridad restauran el carácter de emergencia de la credencial.",
+              "rationale": "Incorrecto: un secreto compartido enviado cada mes sigue compartido y sin responsable. Nadie puede decir quién lo usó y la rotación no crea revisión."
+            },
+            {
+              "text": "Tratar los usos sin explicación como acceso privilegiado: rotar y sellar, revisar sesiones, exigir retiro con MFA, ticket, alerta y aprobación retrospectiva.",
+              "rationale": "Correcto: el break-glass debe ser raro, alarmado y atribuible. Investiga el uso pasado, sella el secreto y que cada uso futuro se retire, alerte y se revise."
+            }
+          ],
+          "takeaway": "El acceso break-glass debe ser raro, alarmado y atribuible: credencial sellada, retiro con MFA y ticket, alerta y revisión de cada uso."
+        },
+        "a6f77692-34de-4a4f-8f96-68e7794bcf18": {
+          "stem": "El portal de clientes del proveedor SaaS ficticio Brightpath Systems acepta imágenes de perfil, verifica solo la extensión del archivo y guarda las subidas en una carpeta accesible por web donde los scripts pueden ejecutarse. Los desarrolladores proponen una lista negra de extensiones peligrosas. ¿Cuál es la MEJOR respuesta?",
+          "options": [
+            {
+              "text": "Validar el contenido en el servidor, recodificar imágenes, nombres únicos, guardar fuera de la raíz web sin ejecución, escanear subidas y servir con encabezados seguros.",
+              "rationale": "Correcto: confía en el contenido, no en los nombres. Recodificar destruye cargas incrustadas, el almacenamiento no ejecutable quita la ruta de shell y el escaneo cierra el resto."
+            },
+            {
+              "text": "Aceptar la lista negra de extensiones y añadir entradas cuando aparezcan nuevos tipos de script, porque excluir extensiones peligrosas detiene las web shells conocidas.",
+              "rationale": "Incorrecto: las listas negras persiguen evasiones: dobles extensiones, mayúsculas, mala interpretación del servidor. La carpeta aún ejecuta lo que pase la lista."
+            },
+            {
+              "text": "Mover la verificación de extensión al JavaScript del navegador con un mensaje más claro, porque detener archivos malos antes de subirlos protege el servidor y al usuario.",
+              "rationale": "Incorrecto: los controles del cliente son orientativos; un atacante llama la API directamente. El servidor aún guarda y puede ejecutar lo que recibe."
+            },
+            {
+              "text": "Escanear cada semana la carpeta de subidas con antimalware y eliminar lo marcado, porque la limpieza regular retira las shells antes de que los atacantes las usen.",
+              "rationale": "Incorrecto: una shell necesita minutos, no una semana. La limpieza semanal detecta tras el compromiso mientras la ruta ejecutable sigue abierta cada día."
+            }
+          ],
+          "takeaway": "Las subidas son contenido no confiable: valida y recodifica en el servidor, nombres aleatorios, almacenamiento no ejecutable fuera de la raíz web, escaneo."
+        },
+        "44611e9d-77b2-4927-8278-7fffa2592ecf": {
+          "stem": "En la fintech ficticia Valebridge Pay, los desarrolladores senior pueden saltarse la protección de ramas y desplegar correcciones sin revisar directamente a producción. El salto se usa cada semana por comodidad y un auditor lo ha señalado. ¿Cuál es la MEJOR acción?",
+          "options": [
+            {
+              "text": "Mantener el salto para los senior y auditar sus despliegues cada mes, porque la experiencia más la revisión retrospectiva equilibra velocidad y control en una fintech.",
+              "rationale": "Incorrecto: la auditoría mensual encuentra cambios malos tras afectar a clientes, y el uso semanal prueba que el salto es la ruta normal, no la de emergencia."
+            },
+            {
+              "text": "Quitar de inmediato todos los derechos de despliegue a producción a los desarrolladores, emergencias incluidas, porque solo un equipo de operaciones debe entregar pagos.",
+              "rationale": "Incorrecto: abolir la ruta de emergencia garantiza una improvisada y más lenta durante un incidente real. La meta es una ruta de emergencia gobernada, no ninguna."
+            },
+            {
+              "text": "Aplicar ramas protegidas con revisión y controles requeridos; mantener una vía de emergencia con doble aprobación, plazo, registro, alerta y revisión retrospectiva.",
+              "rationale": "Correcto: el cambio normal pasa revisión y controles automatizados, mientras las emergencias reales conservan una vía rápida pero doblemente controlada y registrada."
+            },
+            {
+              "text": "Añadir un aviso en la pantalla de salto pidiendo confirmar que el cambio es urgente, porque un clic deliberado crea responsabilidad sin frenar la entrega del software.",
+              "rationale": "Incorrecto: un aviso que todos pulsan cada semana no es un control. No crea revisión, ni doble aprobación, ni evidencia en la que un auditor pueda apoyarse."
+            }
+          ],
+          "takeaway": "Protege la ruta de entrega: revisión y controles requeridos para el cambio normal, y una vía de emergencia con doble aprobación, registro y revisión retrospectiva."
         }
       }
     },
@@ -167700,13 +168510,13 @@
     },
     "scenarioBacklog": [
       {
-        "title": "Harvest now, decrypt later: crypto-agility planning",
-        "domain": 3,
+        "title": "Autonomous AI agent delegated access, least privilege",
+        "domain": 5,
         "status": "backlog"
       },
       {
-        "title": "Insider investigation, lawful monitoring limits",
-        "domain": 7,
+        "title": "Detection validation: purple-team findings vs control claims",
+        "domain": 6,
         "status": "backlog"
       }
     ]

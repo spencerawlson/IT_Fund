@@ -570,13 +570,10 @@ export function validateCisspPhase2(
       fail(`question ${q.id} must be English-authored with fr/es shipped (translationsPending [])`);
     }
   }
-  for (const domain of [2, 5, 6]) {
+  for (let domain = 1; domain <= 8; domain += 1) {
     if (perDomain[domain] !== 8) fail(`expected 8 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
   }
-  for (const domain of [1, 3, 4, 7, 8]) {
-    if (perDomain[domain] !== 6) fail(`expected 6 judgment questions for domain ${domain}, got ${perDomain[domain] || 0}`);
-  }
-  if (questions.length !== 54) fail(`expected 54 judgment questions, got ${questions.length}`);
+  if (questions.length !== 64) fail(`expected 64 judgment questions, got ${questions.length}`);
   // Translation overlays (judgment + diagnostic): complete fr + es for
   // EVERY question, keyed by the shared UUID, options in authored order
   // (correctIndex is language-neutral). A missing/extra UUID, a short
