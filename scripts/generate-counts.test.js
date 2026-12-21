@@ -27,7 +27,7 @@ describe('generate-counts', () => {
 
   it('pins the numbers the landing page claims', () => {
     // Totals across the catalogue.
-    expect(COUNTS.totalCards).toBe(3349);
+    expect(COUNTS.totalCards).toBe(3375);
     expect(COUNTS.totalDecks).toBe(228);
     // Labs: 31 mock + 30 docker (backend/labs/registry.list_labs()).
     expect(COUNTS.labs).toBe(61);

@@ -126,6 +126,20 @@ export default {
           'Governance turns these decisions into structure. Senior management approves policy and accepts risk; a security steering committee aligns security with business priorities across departments; the CISO advises and implements but does not own the business risk. Policies state mandatory intent, standards give the specifics, procedures give the steps, and guidelines recommend. When a scenario asks who decides, the answer is almost always the business owner, not the security team.',
         ],
       },
+      {
+        heading: "Objective 1.3 — Governance frameworks in practice",
+        body: [
+          "Governance aligns the security function to business strategy, goals and risk appetite, with named owners and a steering route to the board. Frameworks are tools for that alignment, not badges: ISO/IEC 27001 structures an ISMS, NIST publications give control and risk language, COBIT governs enterprise IT decisions, SABSA builds security architecture from business requirements, PCI DSS binds card payments, and FedRAMP authorises cloud services for US federal use.",
+          "The managerial task is mapping, not collecting. For each framework you adopt, name the decisions it informs, the owner who answers for it, the measures the board reviews, and where it overlaps another framework so teams are not audited twice for the same control. Due diligence is the investigation before a decision; due care is acting reasonably on what you found — governance fails when either half is missing.",
+        ],
+      },
+      {
+        heading: "Objective 1.4 — Privacy, borders and intellectual property",
+        body: [
+          "Privacy law follows the data and the person, not only your office. GDPR, California privacy law, China PIPL, South Africa POPIA and Canada PIPEDA differ in scope, rights and breach clocks, but share purpose limitation, lawful basis, minimisation and accountability. Transborder data flow adds transfer mechanisms and sovereignty questions: where data is stored, whose courts can compel it, and which sub-processors touch it must be answered before a vendor moves processing to another country.",
+          "Intellectual property and trade controls sit in the same objective. Copyright, patent, trademark and trade secret protect different things for different terms, and terms vary by jurisdiction — state the jurisdiction before quoting a number of years. Import and export controls can restrict strong cryptography and dual-use technology. The exam answer usually puts legal review and documented basis before technical convenience.",
+        ],
+      },
     ],
     examples: [
       {
@@ -200,6 +214,27 @@ export default {
         body: [
           'Recovery sites trade cost against speed. A hot site is ready to take over immediately, with live data and systems; a warm site has hardware and connectivity but needs data restored; a cold site is empty space and power. Reciprocal agreements, where two organisations host each other’s recovery, are cheap but fragile — the partner may be hit by the same disaster. The choice follows from the BIA numbers, not from budget alone.',
           'The maximum tolerable downtime is the whole recovery budget: it equals the recovery time objective plus the work recovery time, the time needed after systems return before people can actually work again. Controls themselves must be assessed, not just installed: test whether a control is designed correctly and whether it operates effectively over time, because a control that exists on paper and fails in practice is worse than no control — it creates false confidence.',
+        ],
+      },
+      {
+        heading: "Objective 1.2 — Five pillars, not three",
+        body: [
+          "Confidentiality, integrity and availability are only three of the five pillars. Authenticity proves a person, device or record is genuinely what it claims to be, and nonrepudiation stops a sender later denying an action they took. A signed payment instruction shows the difference: encryption protects confidentiality in transit, a checksum supports integrity, but the signature bound to a verified identity gives authenticity and nonrepudiation when the sender disputes it.",
+          "Exam scenarios test which pillar a control actually delivers. Backups and redundancy serve availability, not authenticity. Access control serves confidentiality, not nonrepudiation. When a question involves denial, disputed approval or proving origin, look for digital signatures, trusted timestamps and tamper-evident logs — and check that keys and identities behind them were properly proofed, or the proof collapses.",
+        ],
+      },
+      {
+        heading: "Objective 1.5 — Investigation types",
+        body: [
+          "Administrative, criminal, civil, regulatory and industry-standards investigations differ in who leads, what powers they hold, what standard of proof applies and who must be notified. An HR expense inquiry is administrative and governed by employment policy. Theft is criminal, with law-enforcement powers and proof beyond reasonable doubt. A contract dispute is civil, decided on balance of probabilities. A regulator compels records under statute, and an industry body enforces its own standards contractually.",
+          "Choosing the wrong type damages the case: interviewing a suspect before legal advice, searching personal devices without authority, or destroying records a regulator can compel. Decide the type early with legal counsel, preserve evidence to the strictest likely standard, limit knowledge to those who need it, and record chain of custody from the first collection. Parallel investigations must be coordinated so one does not contaminate another.",
+        ],
+      },
+      {
+        heading: "Objective 1.12 — Awareness that changes behaviour",
+        body: [
+          "An awareness, education and training programme is designed, not announced. Segment audiences by role and risk, use methods that fit each group — phishing simulations with coaching, security champions in business teams, gamification where it genuinely motivates, and targeted education for developers, executives and privileged users. Content reviews must keep pace with emerging technology and trends such as AI-generated phishing, cryptocurrency scams and blockchain fraud, or training teaches last year attack.",
+          "Measure effectiveness by behaviour, not attendance. Track reporting rate and quality, time to report, repeat-clicker coaching outcomes and real incident patterns, then adjust content. Punitive leaderboards and bonus penalties suppress reporting and teach concealment. The programme succeeds when staff report early, managers reinforce the behaviour, and lessons from incidents feed the next cycle.",
         ],
       },
     ],
@@ -361,6 +396,13 @@ export default {
           'Privacy law gives individuals rights over their data, and the exam expects you to know the shape of them. Under GDPR, a data subject can request access to their data, correction of errors, erasure, and portability to another provider. Erasure must reach backups and archives as far as feasible — “we deleted the live record” is not a complete answer when the same data sits in last month’s backup. When a request arrives, the first step is to verify the requester’s identity before disclosing anything.',
         ],
       },
+      {
+        heading: "Objective 2.5 — End of life, end of support",
+        body: [
+          "End of life and end of support are different risks. End of life means the product is no longer sold or developed; end of support means security patches and vendor help stop, which is when an asset becomes a standing vulnerability. Retention decisions must cover both: how long the asset and its data are kept, what compensating controls isolate it meanwhile, and what replaces it before support ends.",
+          "Unsupported assets need a governed exception, not quiet tolerance: inventory them, segment them, restrict what data they may hold, monitor them harder, and record an owner, an expiry date and a funded replacement plan. Data retention still applies — records on a retired system may need migration under legal hold, and media leaving control needs sanitisation matched to classification.",
+        ],
+      },
     ],
     examples: [
       {
@@ -438,6 +480,13 @@ export default {
           'Hardware gives keys a home that software cannot copy. A hardware security module is dedicated hardware that generates and stores keys and performs operations without the key ever leaving the device; a key management service provides the same discipline as a managed cloud service. Validated modules carry a FIPS 140-3 validation, which is the assurance the exam looks for. Secure boot and measured boot extend the same idea to the machine itself: each stage verifies the next before handing over control, and the TPM records the measurements so a changed system can be detected and refused.',
         ],
       },
+      {
+        heading: "Objective 3.9 — Facility controls that keep working",
+        body: [
+          "Facility controls protect the conditions systems need: redundant power and backup generation, HVAC sized for heat load with leak detection, fire prevention, detection and suppression that put life safety first, and environmental monitoring for water, smoke and temperature. Wiring closets and intermediate distribution frames need the same access control as server rooms, because network access there is network access everywhere.",
+          "Media storage and evidence storage need controlled, logged, fire-rated space with restricted entry. Restricted and work areas separate visitors, cleaners and vendors from critical functions, with escorting and badge checks that actually happen. Test the controls: a generator never run under load, a suppression system never inspected and a door propped open are findings, not controls.",
+        ],
+      },
     ],
     examples: [
       {
@@ -473,26 +522,61 @@ export default {
 
   'cissp-d3b': {
     overview: [
-      'Objectives covered (ISC2 outline, effective 15 April 2024): 3.1 secure design principles and models; 3.2 cryptography and key management; 3.3 physical and site security design; 3.4 secure architecture for systems and cloud. This deep dive assumes Domain 3 core and goes where one lesson cannot: key custody, model limits, evaluation assurance, systems that cannot be patched, and buildings as a control.',
+      'Objectives covered (ISC2 outline, effective 15 April 2024): 3.2 security models; 3.3 selecting controls from requirements; 3.5 architecture vulnerabilities; 3.6 cryptographic solutions; 3.7 cryptanalytic attacks; 3.8 site design; 3.10 system lifecycle. This deep dive assumes Domain 3 core and goes where one lesson cannot: key custody, model limits, evaluation assurance, systems that cannot be patched, and buildings as a control.',
       'How to use this lesson: read for decisions, not definitions. Every section ends in a choice a security manager must defend — where keys live, which model property is missing, what an evaluation rating does not prove, and how to protect a system you cannot change.',
     ],
     learn: [
-      { heading: 'Objectives 3.2 — Key custody is the control', body: [
+      { heading: 'Objective 3.6 — Key custody is the control', body: [
         'Encryption with the key beside the data is decoration. The architecture question is custody: who can use the key, under what quorum, with what audit, and what happens when that person leaves. Hardware security modules and managed key services exist so key material never appears in application memory or a database row; dual control and split knowledge exist so no single person — coerced, careless or malicious — can reconstruct a root key alone.',
         'Plan the whole lifecycle before the first key is generated: generation with a vetted random source, distribution, storage separated from data, rotation on schedule and immediately on suspected exposure, backup under the same quorum, and destruction that is witnessed and recorded. Crypto-agility belongs in the same plan: algorithms age, and data that must stay secret for decades faces harvest-now-decrypt-later collection today, which is why post-quantum migration starts with inventorying where public-key crypto protects long-lived data.',
       ]},
-      { heading: 'Objectives 3.1 — Models solve one property at a time', body: [
+      { heading: 'Objective 3.2 — Models solve one property at a time', body: [
         'Bell-LaPadula protects confidentiality and says nothing about integrity; Biba protects integrity and says nothing about confidentiality; Clark-Wilson adds well-formed transactions and separation of duties for commercial integrity; Brewer-Nash makes access depend on history to prevent conflicts of interest. Exam traps pair a correct model with the wrong property — name the property first, then the model.',
         'Underneath every model sits the reference monitor: tamper-proof, always invoked, small enough to verify. Complete mediation means no performance bypass, no admin back door, no cached decision that outlives its context. Zero trust is the same idea at network scale: authenticate and authorise per request with device and context, never by location or by a login from this morning.',
       ]},
-      { heading: 'Objectives 3.4 — Evaluation, embedded and cloud architecture', body: [
+      { heading: 'Objectives 3.4/3.5 — Evaluation, embedded and cloud architecture', body: [
         'Common Criteria Evaluation Assurance Levels measure how rigorously a product was evaluated, not how strong its functions are. A higher EAL is more assurance about the claims made; it does not turn a weak design into a strong one, and it does not substitute for your own architecture review.',
         'Embedded and industrial systems break the patch-everything assumption: hard-coded credentials, unauthenticated protocols and ten-year service lives are normal. The managerial answer is compensating architecture — segmented cells, one-way data flows, jump hosts, allow-listing and monitoring — plus procurement requirements so the replacement generation arrives manageable. In cloud, the same custody question returns: provider-managed keys, bring-your-own-key and hold-your-own-key differ in who can actually use the key, and only the last keeps the provider unable to decrypt.',
       ]},
-      { heading: 'Objectives 3.3 — The building is a layered control', body: [
+      { heading: 'Objectives 3.8/3.9 — The building is a layered control', body: [
         'Physical design is defence in depth with walls: public space at the perimeter, sensitive functions at the core, each layer requiring a stronger credential and leaving a record. Site selection is part of it — a backup facility sharing the primary site flood plain, power feed or fire zone is not an alternate site, however good its racks are.',
         'Life safety outranks equipment in every suppression decision, and design still matters: pre-action systems and clean agents protect people without making an accidental discharge the disaster. Crime Prevention Through Environmental Design — lighting, sightlines, landscaping, territorial definition — deters before a lock is tested.',
       ]},
+      {
+        heading: "Objective 3.3 — Selecting controls from requirements",
+        body: [
+          "Control selection starts from system security requirements: data classification, regulatory duties, recovery targets, threat model and the security properties the system must prove. Trace each requirement to candidate controls, compare them on effectiveness, cost, usability and residual risk, then record why the chosen set satisfies the requirement. Buying a standard bundle first and mapping requirements onto it afterwards reverses the logic and leaves gaps nobody owns.",
+          "Requirements also decide what not to buy. If patient data must stay in-country and recover within four hours, region pinning, key custody and tested restore are selected controls; a fashionable tool that meets neither requirement is not. Revisit selection when requirements, threats or architecture change, and test that each selected control still operates as designed.",
+        ],
+      },
+      {
+        heading: "Objective 3.6 — Algorithms and PKI in one pass",
+        body: [
+          "Symmetric encryption such as AES uses one shared key and is fast for bulk data; asymmetric methods such as RSA and elliptic-curve cryptography use key pairs for exchange, signatures and identity. Diffie-Hellman agrees a shared secret over an untrusted channel, and digital signatures prove origin and integrity, not confidentiality. Hashing proves integrity, never secrecy. Algorithm choice follows data lifetime, performance and crypto-agility, including post-quantum migration for long-lived secrets.",
+          "Public key infrastructure makes those keys trustworthy: a certificate authority issues certificates binding identity to public key, registration checks the requester, and revocation through CRL or OCSP withdraws trust when a key is compromised. The managerial failures are expired certificates, unrevoked departed staff, keys stored beside data and no inventory of where cryptography protects what.",
+        ],
+      },
+      {
+        heading: "Objective 3.7 — Cryptanalytic attacks",
+        body: [
+          "Cryptanalysis attacks the mathematics or the implementation. Ciphertext-only attackers work from intercepted output; known-plaintext attackers hold some pairs; chosen-plaintext and chosen-ciphertext attackers submit inputs and observe results; frequency analysis exploits patterns in weak ciphers. Brute force tries keys until one works, which is why key length and password entropy matter more than algorithm secrecy.",
+          "Implementation attacks bypass strong mathematics entirely: side channels leak through timing, power or cache behaviour, fault injection disturbs hardware into revealing keys, man-in-the-middle defeats unauthenticated key exchange, pass-the-hash reuses stolen credential material, and Kerberos exploitation abuses tickets and weak service keys. Ransomware uses cryptography against availability. Defence is vetted algorithms, correct implementation, key custody and protocol authentication together.",
+        ],
+      },
+      {
+        heading: "Objective 3.8 — Site design principles",
+        body: [
+          "Site and facility design applies layered defence to place: choose a site away from flood plains, chemical hazards and obvious targeting, then arrange public, restricted and critical zones so each layer demands stronger credentials and leaves a record. Crime Prevention Through Environmental Design uses lighting, sightlines, landscaping and clear territorial definition to deter and expose intrusion before a lock is tested.",
+          "Design decisions are hard to retrofit, so they belong in requirements: visitor flow that never crosses server areas, delivery docks separated from offices, backup facilities outside the primary disaster footprint, and expansion space that does not force sensitive functions into public zones. A beautiful control inside a badly sited building is still a badly sited building.",
+        ],
+      },
+      {
+        heading: "Objective 3.10 — The information system lifecycle",
+        body: [
+          "The information system lifecycle runs wider than software development: stakeholder needs and requirements, requirements analysis, architectural design, development or implementation, integration, verification and validation, transition to operations, operations and maintenance, and finally retirement and disposal. Security work belongs in every stage, from classifying data before design to sanitising media at disposal.",
+          "Retirement is where lifecycle discipline is tested. Retired systems leave orphaned data, licences, firewall rules, accounts and network entries that attackers and auditors both find. A governed retirement migrates records under retention and legal hold, revokes access and certificates, removes rules, sanitises media and records who approved each step.",
+        ],
+      },
       { heading: 'Exam essentials — high-yield recap', body: [
         'Keys: custody separated from data, HSM/KMS, dual control, rotate on suspicion, plan post-quantum migration by secrecy lifetime. Models: BLP confidentiality, Biba integrity, Clark-Wilson transactions and separation of duties, Brewer-Nash conflicts. Reference monitor: tamper-proof, always invoked, verifiable; complete mediation, no bypass. Evaluation: EAL is assurance rigour, not strength. Unpatchable systems: segment, one-way flows, monitor, fix procurement. Physical: layers outside-in, alternate site outside the disaster footprint, life safety first.',
         'Written-lab scenario: a hospital runs imaging devices with hard-coded passwords on the same network as billing, keys for the archive sit in the archive database, and the backup room is across the corridor. Decide, in order, what you isolate today, what custody you move this quarter, and what you write into the next procurement — then defend each choice by objective number.',
@@ -500,7 +584,7 @@ export default {
     ],
     examples: [{ title: 'Custody decision', code: 'Option              Who can decrypt alone?   Provider access?\n------------------  -----------------------  ----------------\nKey in database     Anyone with DB + app     Yes\nProvider KMS        Provider systems         Yes, by design\nBYOK in cloud HSM   Cloud service on request Limited\nHYOK external HSM   Customer quorum only     No', explanation: 'Choose by who must be unable to decrypt, not by convenience.' }],
     cheatSheet: [
-      ['Objectives', '3.1 models/design, 3.2 crypto/keys, 3.3 physical, 3.4 systems/cloud'],
+      ['Objectives', '3.2 models, 3.3 control selection, 3.6 crypto, 3.7 cryptanalysis, 3.8/3.9 site, 3.10 lifecycle'],
       ['Key custody', 'HSM/KMS, separated from data, dual control'],
       ['Suspected key exposure', 'Rotate/revoke now, do not wait for schedule'],
       ['Harvest-now-decrypt-later', 'Inventory long-lived data, plan post-quantum migration'],
@@ -594,7 +678,7 @@ export default {
 
   'cissp-d4b': {
     overview: [
-      'Objectives covered (ISC2 outline, effective 15 April 2024): 4.1 secure design principles in network architectures; 4.2 secure network components; 4.3 secure communication channels; 4.4 preventing and mitigating network attacks.',
+      'Objectives covered (ISC2 outline, effective 15 April 2024): 4.1 secure design principles in network architectures; 4.2 secure network components; 4.3 secure communication channels. Attack mitigation is taught under those three objectives — ISC2 has no objective 4.4.',
       'This deep dive assumes Domain 4 core and asks the manager question behind every network diagram: who can reach what, over which path, with what proof, and what happens when that path is abused or fails? A network control is only as good as the traffic it actually sees and the trust it actually removes. Read for the choices you must defend: segmentation, inspection points, channel protection, third-party reach, and failover behaviour.',
     ],
     learn: [
@@ -614,7 +698,7 @@ export default {
         'Every communication channel carries its own data and its own abuse. Voice over IP needs encrypted signalling and media and authenticated registrations, or eavesdropping, toll fraud and registration hijacking follow; multimedia collaboration creates recordings, transcripts and chat exports whose classification, retention, vendor use and participant consent must be settled before rollout, not discovered in a settings page. Data communications inherit the same discipline: protect the channel appropriate to the data, authenticate both ends where the risk demands it, and remember that a channel you cannot inspect is a channel you have chosen to trust.',
         'Remote access is the sharpest version of the choice. A traditional VPN extends the network to the user; split tunnelling then decides which traffic bypasses inspection, DNS control and logging, and that bypass must be an explicit risk acceptance covered by endpoint controls, not a performance default. Zero trust network access grants per-application reach after identity and device checks and never lands the user "on the network". Virtualised networks — SD-WAN direct breakout, SASE enforcement at the edge — move the perimeter to every branch and laptop, so policy must be centrally managed and identity-aware or fifty branches become fifty perimeters. Third-party connectivity gets the strictest treatment of all: no always-on vendor VPN into production, but time-boxed, per-system access with approval, multifactor authentication, session logging and a contract that says so.',
       ]},
-      { heading: 'Objective 4.4 — Attacks: mitigate at the layer where they live', body: [
+      { heading: 'Attacks (Objectives 4.1–4.3) — mitigate at the layer where they live', body: [
         'Network attacks are mitigated where they operate, and mismatched layers are the classic wrong answer. Volumetric distributed denial of service saturates your link before your firewall can help, so absorption lives upstream with providers, scrubbing services, anycast and CDN capacity; application-layer floods are handled at the edge with rate limiting and a web application firewall. Spoofing abuses trust in addresses: source-address validation and egress filtering stop your network launching spoofed traffic, DHCP snooping with dynamic ARP inspection stops LAN interception, and mail authentication stops domain spoofing. Hijacking abuses trust in routing and sessions: RPKI route origin authorisation and announcement monitoring for BGP, protected session tokens and TLS for the application kind.',
         'DNS and wireless attacks abuse channels everyone needs. Cache poisoning is answered by DNSSEC validation, tunnelling and exfiltration by approved resolvers, egress control and query monitoring, and uncontrolled DNS-over-HTTPS by policy that keeps resolution visible to the organisation. Evil-twin access points succeed when clients do not validate the authentication server certificate; rogue access points succeed when nobody looks. On-path attacks generally succeed where authentication is optional, certificates are accepted uncritically, or clear-text protocols survive "inside" the network. The managerial pattern is constant: name the trust being abused, remove or verify it, and monitor for the attempt — training users to be careful is the weakest layer, never the design.',
       ]},
@@ -625,7 +709,7 @@ export default {
     ],
     examples: [{ title: 'Who can reach what, and what can the control see?', code: 'Path                         Sees / trusts              Design answer\n---------------------------  -------------------------  ------------------------------\nTLS inside IPsec tunnel      IDS sees ciphertext only   Detect at endpoint or gateway\nWorkstation -> storage array Flat LAN, QoS tags only    Segment; QoS is not authorisation\nLeaver knows Wi-Fi key       Shared secret, no revoke   802.1X per-user certificates\nSplit-tunnel SaaS + DNS      Bypasses inspection/logs   Route it, or cover the bypass\nVendor always-on VPN         Standing third-party reach Time-boxed, per-system, logged\n5G failover link             Bypasses head-office rules Same tunnel and policy as internet\nDirect-to-origin attack      CDN/WAF bypassed entirely  Origin accepts CDN egress only', explanation: 'For every path, ask what the control on it can actually see and what trust it actually removes. Most network findings are paths nobody drew.' }],
     cheatSheet: [
-      ['Objectives', '4.1 architecture, 4.2 components, 4.3 channels, 4.4 attacks'],
+      ['Objectives', '4.1 architecture, 4.2 components, 4.3 channels'],
       ['Multilayer trap', 'Inner encryption blinds outer inspection points'],
       ['Converged rule', 'Shared media needs designed-back isolation; QoS is not security'],
       ['Segmentation', 'Smallest needed conversation; micro-segment per workload'],
@@ -997,6 +1081,13 @@ export default {
         "Investigations: four types, burden of proof differs, legal early, order of volatility, hashed images, chain of custody, enticement legal and entrapment not. Monitoring: SIEM correlation, central protected logs retained past detection time, egress monitoring, UEBA for authorised-looking abuse, threat hunting for the unnamed. Everyday control: baselines with drift detection, least privilege, separation of duties, managed privileged access, job rotation, media encrypted and tracked in transit. Incidents: detect, respond and contain, mitigate, report, recover, remediate, lessons learned — never restore into an uncontained network, never close at restoration. Defences: WAF for application attacks, IDS detects and IPS prevents, honeypots as pure signal, sandboxing, allow versus deny lists, AI tools still need owners. Patching and change: prioritise by exploitability and exposure, compensating controls with owners and expiries, emergency change expedited and documented, never skipped. Recovery: immutable or offline backups with tested restores, cold/warm/hot sites by tolerated downtime, DRP tests read-through to full interruption, BC covers people and premises, physical layers prevent tailgating, and people always come first.",
         "Written-lab scenario: a firm keeps seven days of local logs, shares one administrator account, sends backup tapes in an unlocked van, restores ransomware victims before containing the spread, skips a critical patch silently because it breaks a legacy application, deploys emergency fixes with no change record, has never tested a restore, and lets staff tailgate into the data centre. Rank the fixes by blast radius, name the objective behind each, and state what evidence would prove each control actually operates.",
       ]},
+      {
+        heading: "Objective 7.13 — Business continuity exercises",
+        body: [
+          "Business continuity planning is owned by the business, and exercises prove people can execute it. Tabletop discussions walk decisions, functional exercises practise manual workarounds and communications, and full exercises run alternate processes for real. IT failover rehearsal alone does not test whether payroll, customer contact, regulatory notification and supplier coordination work when the building or a key system is gone.",
+          "Each exercise needs objectives, participants from the business units, realistic constraints, observers who record gaps, and tracked corrective actions with owners and dates. Exercise the awkward parts: decision authority when executives are unreachable, contact lists that are out of date, and dependencies on a single supplier. An untested continuity plan is a hypothesis.",
+        ],
+      },
     ],
     examples: [{ title: "Which objective, and what proves the control operates?", code: "Finding                          Objective  Evidence it operates\n-------------------------------  ---------  ------------------------------\nLogs gone before incidents found 7.2        Central retention past detection\nShared administrator account     7.4        Vaulted, recorded privileged use\nTapes in an unlocked van         7.5        Encrypted media, custody records\nRestore before containment       7.6        Incident timeline, contained first\nCritical patch silently skipped  7.8        Owner, compensating control, expiry\nEmergency fix, no change record  7.9        Expedited approval, documented after\nBackups never restore-tested     7.10       Timed restore test results\nTailgating into the data centre  7.14       Interlocked doors, entry logs", explanation: "Every operational finding traces to a named objective. Fix the process behind it and demand operating evidence, not a one-time cleanup." }],
     cheatSheet: [

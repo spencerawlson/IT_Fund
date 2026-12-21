@@ -50,7 +50,7 @@ describe('bundled premium stubs carry no bodies', () => {
       expect(card.a).toBeUndefined();
       expect(card.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
       expect(Number.isInteger(card.rev) && card.rev >= 1).toBe(true);
-      expect(typeof card.legacyId).toBe('string');
+      expect(card.legacyId === undefined || typeof card.legacyId === 'string').toBe(true); // post-migration cards have no legacyId
     }
     // cissp-d3 has no puzzles; cissp-d1 does — its stubs carry exactly
     // {id, legacyId, deckId} and no puzzle bodies.

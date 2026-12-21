@@ -126,6 +126,20 @@ export default {
           'El gobierno convierte estas decisiones en estructura. La alta dirección aprueba las políticas y acepta el riesgo; un comité directivo de seguridad alinea la seguridad con las prioridades del negocio en todos los departamentos; el CISO asesora e implementa, pero no es dueño del riesgo del negocio. Las políticas expresan la intención obligatoria, las normas dan los detalles, los procedimientos dan los pasos y las directrices recomiendan. Cuando un escenario pregunta quién decide, la respuesta casi siempre es el propietario del negocio, no el equipo de seguridad.',
         ],
       },
+      {
+        heading: "Objetivo 1.3 — Marcos de gobernanza en la práctica",
+        body: [
+          "La gobernanza alinea la función de seguridad con la estrategia, los objetivos y el apetito de riesgo, con responsables nombrados y una vía de escalada al consejo. Los marcos son herramientas de alineación, no insignias: ISO/IEC 27001 estructura un SGSI, las publicaciones NIST dan lenguaje de controles y riesgo, COBIT gobierna decisiones de TI empresarial, SABSA construye arquitectura de seguridad desde requisitos del negocio, PCI DSS vincula pagos con tarjeta, y FedRAMP autoriza servicios en la nube para uso federal de EE. UU.",
+          "La tarea gerencial es mapear, no coleccionar. Para cada marco adoptado, nombra las decisiones que informa, el responsable que responde por él, las medidas que revisa el consejo y dónde se solapa con otro marco para no auditar dos veces el mismo control. La diligencia debida es la investigación antes de decidir; el cuidado debido es actuar razonablemente sobre lo hallado — la gobernanza falla cuando falta una mitad.",
+        ],
+      },
+      {
+        heading: "Objetivo 1.4 — Privacidad, fronteras y propiedad intelectual",
+        body: [
+          "El derecho de privacidad sigue al dato y a la persona, no solo a tu oficina. GDPR, la ley de California, PIPL de China, POPIA de Sudáfrica y PIPEDA de Canadá difieren en alcance, derechos y plazos de notificación, pero comparten limitación de finalidad, base legal, minimización y responsabilidad. El flujo transfronterizo añade mecanismos de transferencia y soberanía: dónde se guardan los datos, qué tribunales pueden compelerlos y qué subprocesadores los tocan debe responderse antes de que un proveedor mueva el procesamiento a otro país.",
+          "Propiedad intelectual y controles comerciales están en el mismo objetivo. Derecho de autor, patente, marca y secreto comercial protegen cosas distintas por plazos distintos, variables según jurisdicción — nombra la jurisdicción antes de citar años. Los controles de importación y exportación pueden restringir criptografía fuerte y tecnología de doble uso. La respuesta de examen pone revisión legal y base documentada antes que conveniencia técnica.",
+        ],
+      },
     ],
     examples: [
       {
@@ -196,6 +210,27 @@ export default {
         body: [
           'Los sitios de recuperación equilibran costo y velocidad. Un sitio caliente (hot site) está listo para asumir de inmediato, con datos y sistemas en vivo; un sitio tibio (warm site) tiene hardware y conectividad, pero necesita que se restauren los datos; un sitio frío (cold site) es espacio vacío y energía. Los acuerdos recíprocos, donde dos organizaciones alojan mutuamente su recuperación, son baratos pero frágiles: el socio puede verse afectado por el mismo desastre. La elección se deriva de las cifras del BIA, no solo del presupuesto.',
           'El tiempo máximo de inactividad tolerable es todo el presupuesto de recuperación: equivale al objetivo de tiempo de recuperación (RTO) más el tiempo de recuperación del trabajo, el tiempo necesario después de que los sistemas vuelven antes de que las personas puedan realmente trabajar de nuevo. Los controles mismos deben evaluarse, no solo instalarse: prueba si un control está bien diseñado y si funciona eficazmente con el tiempo, porque un control que existe en el papel y falla en la práctica es peor que ningún control: crea una falsa confianza.',
+        ],
+      },
+      {
+        heading: "Objetivo 1.2 — Cinco pilares, no tres",
+        body: [
+          "Confidencialidad, integridad y disponibilidad son solo tres de los cinco pilares. La autenticidad prueba que una persona, dispositivo o registro es genuinamente lo que dice ser, y el no repudio impide que un emisor niegue después una acción realizada. Una instrucción de pago firmada muestra la diferencia: el cifrado protege la confidencialidad en tránsito, una suma de control apoya la integridad, pero la firma ligada a una identidad verificada da autenticidad y no repudio cuando el emisor lo disputa.",
+          "Los escenarios de examen prueban qué pilar entrega realmente un control. Respaldos y redundancia sirven a la disponibilidad, no a la autenticidad. El control de acceso sirve a la confidencialidad, no al no repudio. Cuando una pregunta habla de negación, aprobación disputada o probar origen, busca firmas digitales, marcas de tiempo confiables y registros a prueba de manipulación — y verifica que claves e identidades se establecieron bien, o la prueba se derrumba.",
+        ],
+      },
+      {
+        heading: "Objetivo 1.5 — Tipos de investigación",
+        body: [
+          "Investigaciones administrativa, penal, civil, regulatoria y de normas del sector difieren en quién lidera, qué poderes tiene, qué nivel de prueba aplica y a quién notificar. Una investigación de RR. HH. sobre gastos es administrativa, regida por política de empleo. El robo es penal, con poderes policiales y prueba más allá de duda razonable. Una disputa contractual es civil, decidida por preponderancia de probabilidades. Un regulador compele registros por ley, y un organismo del sector impone sus normas por contrato.",
+          "Elegir el tipo equivocado daña el caso: entrevistar a un sospechoso antes de asesoría legal, registrar dispositivos personales sin autoridad o destruir registros que un regulador puede compeler. Decide el tipo temprano con asesoría legal, preserva evidencia al estándar más estricto probable, limita el conocimiento a quien necesita saber y registra cadena de custodia desde la primera recolección. Las investigaciones paralelas deben coordinarse para no contaminarse.",
+        ],
+      },
+      {
+        heading: "Objetivo 1.12 — Concienciación que cambia conductas",
+        body: [
+          "Un programa de concienciación, educación y formación se diseña, no se anuncia. Segmenta audiencias por rol y riesgo, con métodos adecuados: simulaciones de phishing con acompañamiento, campeones de seguridad en equipos del negocio, gamificación cuando motiva de verdad y educación dirigida a desarrolladores, ejecutivos y usuarios privilegiados. Las revisiones de contenido deben seguir tecnologías y tendencias emergentes como phishing generado por IA, estafas cripto y fraude blockchain, o la formación enseña el ataque del año pasado.",
+          "Mide eficacia por conducta, no asistencia. Sigue tasa y calidad de reportes, tiempo de reporte, resultados de acompañamiento a quienes repiten clics y patrones de incidentes reales, luego ajusta contenido. Rankings punitivos y penalizaciones en bonos suprimen reportes y enseñan ocultación. El programa funciona cuando el personal reporta temprano, los gerentes refuerzan y las lecciones de incidentes alimentan el ciclo siguiente.",
         ],
       },
     ],
@@ -349,6 +384,13 @@ export default {
           'La ley de privacidad da a las personas derechos sobre sus datos, y el examen espera que conozcas su forma. En el RGPD, un titular puede solicitar acceso a sus datos, corrección de errores, supresión y portabilidad a otro proveedor. La supresión debe llegar a las copias de seguridad y archivos en la medida de lo posible: «eliminamos el registro en vivo» no es una respuesta completa cuando los mismos datos están en la copia del mes pasado. Cuando llega una solicitud, el primer paso es verificar la identidad del solicitante antes de revelar nada.',
         ],
       },
+      {
+        heading: "Objetivo 2.5 — Fin de vida, fin de soporte",
+        body: [
+          "Fin de vida y fin de soporte son riesgos distintos. Fin de vida significa que el producto ya no se vende ni desarrolla; fin de soporte significa que cesan parches de seguridad y ayuda del proveedor, cuando un activo se vuelve vulnerabilidad permanente. Las decisiones de retención cubren ambos: cuánto tiempo guardar activo y datos, qué controles compensatorios lo aíslan mientras tanto y qué lo reemplaza antes de que acabe el soporte.",
+          "Los activos sin soporte exigen excepción gobernada, no tolerancia silenciosa: inventaríalos, segméntalos, restringe qué datos pueden guardar, monitóralos más y registra responsable, fecha de vencimiento y plan de reemplazo financiado. La retención de datos sigue aplicando — registros en un sistema retirado pueden necesitar migración bajo retención legal, y los medios que salen de control necesitan sanitización según clasificación.",
+        ],
+      },
     ],
     examples: [
       {
@@ -422,6 +464,13 @@ export default {
           'El hardware da a las claves un hogar que el software no puede copiar. Un módulo de seguridad de hardware (hardware security module, HSM) es hardware dedicado que genera y almacena claves y realiza operaciones sin que la clave salga jamás del dispositivo; un servicio de gestión de claves ofrece la misma disciplina como servicio de nube gestionado. Los módulos validados llevan una validación FIPS 140-3, que es la garantía que busca el examen. El arranque seguro y el arranque medido extienden la misma idea a la propia máquina: cada etapa verifica la siguiente antes de ceder el control, y el TPM registra las mediciones para que un sistema modificado pueda detectarse y rechazarse.',
         ],
       },
+      {
+        heading: "Objetivo 3.9 — Controles de instalación que siguen funcionando",
+        body: [
+          "Los controles de instalación protegen las condiciones que los sistemas necesitan: energía redundante y generación de respaldo, HVAC dimensionado para carga térmica con detección de fugas, prevención, detección y supresión de incendios poniendo la vida primero, y monitoreo ambiental de agua, humo y temperatura. Cuartos de cableado y distribuidores intermedios necesitan el mismo control de acceso que salas de servidores, porque acceso de red ahí es acceso de red en todas partes.",
+          "Almacenamiento de medios y evidencia necesita espacio controlado, registrado, resistente al fuego y de entrada restringida. Zonas restringidas y de trabajo separan visitas, limpieza y proveedores de funciones críticas, con acompañamiento y verificación de credenciales reales. Prueba los controles: un generador nunca cargado, una supresión nunca inspeccionada y una puerta calzada abierta son hallazgos, no controles.",
+        ],
+      },
     ],
     examples: [
       {
@@ -455,7 +504,7 @@ export default {
     "cheatSheet": [
       [
         "Objetivos",
-        "3.1 modelos/diseño, 3.2 cripto/claves, 3.3 físico, 3.4 sistemas/nube"
+        "3.2 modelos, 3.3 selección de controles, 3.6 cripto, 3.7 criptoanálisis, 3.8/3.9 sitio, 3.10 ciclo de vida"
       ],
       [
         "Custodia de claves",
@@ -521,28 +570,28 @@ export default {
           "Cifrar con la clave junto a los datos es decoración. La pregunta de arquitectura es la custodia: quién puede usar la clave, con qué quórum, con qué auditoría y qué pasa cuando esa persona se va. Los módulos de seguridad de hardware (hardware security modules, HSM) y los servicios de claves gestionados existen para que el material de clave nunca aparezca en la memoria de una aplicación ni en una fila de base de datos; el control dual (dual control) y el conocimiento dividido (split knowledge) existen para que ninguna persona sola —coaccionada, descuidada o maliciosa— pueda reconstruir una clave raíz.",
           "Planifica todo el ciclo de vida antes de generar la primera clave: generación con una fuente aleatoria probada, distribución, almacenamiento separado de los datos, rotación según el calendario e inmediata ante una exposición sospechada, respaldo bajo el mismo quórum y destrucción atestiguada y registrada. La agilidad criptográfica (crypto-agility) pertenece al mismo plan: los algoritmos envejecen, y los datos que deben permanecer secretos durante décadas enfrentan hoy la recolección «cosechar ahora, descifrar después» (harvest-now-decrypt-later), razón por la cual la migración poscuántica empieza por inventariar dónde la criptografía de clave pública protege datos de larga vida."
         ],
-        "heading": "Objetivo 3.2 — La custodia de claves es el control"
+        "heading": "Objetivo 3.6 — La custodia de claves es el control"
       },
       {
         "body": [
           "Bell-LaPadula protege la confidencialidad y no dice nada de la integridad; Biba protege la integridad y no dice nada de la confidencialidad; Clark-Wilson añade transacciones bien formadas y separación de funciones para la integridad comercial; Brewer-Nash hace depender el acceso del historial para prevenir conflictos de interés. Las trampas del examen emparejan un modelo correcto con la propiedad equivocada: nombra primero la propiedad, luego el modelo.",
           "Debajo de cada modelo está el monitor de referencia (reference monitor): a prueba de manipulación, siempre invocado, lo bastante pequeño para verificarse. La mediación completa significa ningún atajo por rendimiento, ninguna puerta trasera de administrador, ninguna decisión en caché que sobreviva a su contexto. La confianza cero (zero trust) es la misma idea a escala de red: autenticar y autorizar por solicitud, con el dispositivo y el contexto, nunca por ubicación ni por un inicio de sesión de esta mañana."
         ],
-        "heading": "Objetivo 3.1 — Los modelos resuelven una propiedad a la vez"
+        "heading": "Objetivo 3.2 — Los modelos resuelven una propiedad a la vez"
       },
       {
         "body": [
           "Los niveles de garantía de evaluación (Evaluation Assurance Levels, EAL) de los Criterios Comunes (Common Criteria) miden con qué rigor se evaluó un producto, no qué tan fuertes son sus funciones. Un EAL más alto es más garantía sobre las afirmaciones hechas; no convierte un diseño débil en uno fuerte, y no sustituye tu propia revisión de arquitectura.",
           "Los sistemas embebidos e industriales rompen el supuesto de parchearlo todo: credenciales codificadas, protocolos no autenticados y vidas de servicio de diez años son normales. La respuesta gerencial es la arquitectura compensatoria —celdas segmentadas, flujos de datos unidireccionales, hosts de salto (jump hosts), listas de permitidos y monitoreo— más requisitos de compra para que la generación de reemplazo llegue gestionable. En la nube vuelve la misma pregunta de custodia: claves gestionadas por el proveedor, trae tu propia clave (bring-your-own-key, BYOK) y conserva tu propia clave (hold-your-own-key, HYOK) difieren en quién puede realmente usar la clave, y solo la última deja al proveedor incapaz de descifrar."
         ],
-        "heading": "Objetivo 3.4 — Evaluación, sistemas embebidos y arquitectura en la nube"
+        "heading": "Objetivos 3.4/3.5 — Evaluación, sistemas embebidos y arquitectura en la nube"
       },
       {
         "body": [
           "El diseño físico es defensa en profundidad con muros: espacio público en el perímetro, funciones sensibles en el núcleo, cada capa exigiendo una credencial más fuerte y dejando un registro. La selección del sitio es parte de ello: una instalación de respaldo que comparte la llanura de inundación, la alimentación eléctrica o la zona de incendio del sitio principal no es un sitio alterno, por buenos que sean sus bastidores.",
           "La seguridad de las personas supera al equipo en cada decisión de extinción, y el diseño aun así importa: los sistemas de preacción y los agentes limpios protegen a las personas sin hacer de una descarga accidental el desastre. La prevención del delito mediante el diseño ambiental (Crime Prevention Through Environmental Design, CPTED) —iluminación, líneas de visión, paisajismo, definición territorial— disuade antes de que se ponga a prueba una cerradura."
         ],
-        "heading": "Objetivo 3.3 — El edificio es un control en capas"
+        "heading": "Objetivos 3.8/3.9 — El edificio es un control en capas"
       },
       {
         "body": [
@@ -550,10 +599,45 @@ export default {
           "Escenario de laboratorio escrito: un hospital opera dispositivos de imágenes con contraseñas codificadas en la misma red que facturación, las claves del archivo están en la base de datos del archivo y la sala de respaldo está al otro lado del pasillo. Decide, en orden, qué aíslas hoy, qué custodia mueves este trimestre y qué escribes en la próxima compra; luego defiende cada elección por número de objetivo."
         ],
         "heading": "Esencial del examen — resumen de alto rendimiento"
-      }
+      },
+      {
+        heading: "Objetivo 3.3 — Elegir controles desde requisitos",
+        body: [
+          "La selección de controles parte de requisitos de seguridad del sistema: clasificación de datos, deberes regulatorios, objetivos de recuperación, modelo de amenazas y propiedades de seguridad a probar. Traza cada requisito a controles candidatos, compáralos en eficacia, costo, usabilidad y riesgo residual, y registra por qué el conjunto elegido satisface el requisito. Comprar primero un paquete estándar y mapear requisitos después invierte la lógica y deja huecos sin responsable.",
+          "Los requisitos también deciden qué no comprar. Si datos de pacientes deben quedar en el país y volver en cuatro horas, fijación regional, custodia de claves y restauración probada son controles elegidos; una herramienta de moda que no cumple ninguno no lo es. Revisa la selección cuando cambien requisitos, amenazas o arquitectura, y prueba que cada control sigue operando como se diseñó.",
+        ],
+      },
+      {
+        heading: "Objetivo 3.6 — Algoritmos y PKI en una pasada",
+        body: [
+          "El cifrado simétrico como AES usa una clave compartida y es rápido para datos en volumen; métodos asimétricos como RSA y criptografía de curva elíptica usan pares de claves para intercambio, firmas e identidad. Diffie-Hellman acuerda un secreto compartido por un canal no confiable, y las firmas digitales prueban origen e integridad, no confidencialidad. El hash prueba integridad, nunca secreto. La elección de algoritmo sigue vida útil del dato, rendimiento y criptoagilidad, incluida migración poscuántica para secretos duraderos.",
+          "La infraestructura de clave pública hace confiables esas claves: una autoridad de certificación emite certificados que ligan identidad a clave pública, el registro verifica al solicitante y la revocación por CRL u OCSP retira confianza cuando una clave se compromete. Los fallos gerenciales son certificados vencidos, salidas no revocadas, claves junto a datos y falta de inventario de qué protege la criptografía.",
+        ],
+      },
+      {
+        heading: "Objetivo 3.7 — Ataques criptoanalíticos",
+        body: [
+          "El criptoanálisis ataca las matemáticas o la implementación. El atacante solo con cifrado trabaja desde la salida interceptada; con texto plano conocido tiene pares; con texto plano o cifrado elegido envía entradas y observa resultados; el análisis de frecuencia explota patrones en cifrados débiles. La fuerza bruta prueba claves hasta que una funciona, por eso importan longitud de clave y entropía de contraseñas más que el secreto del algoritmo.",
+          "Los ataques de implementación rodean matemáticas fuertes: canales laterales filtran por tiempo, potencia o caché, la inyección de fallos perturba hardware hasta revelar claves, el hombre en el medio derrota intercambio de claves sin autenticar, pass-the-hash reutiliza material de credencial robado y la explotación Kerberos abusa tickets y claves de servicio débiles. El ransomware usa criptografía contra la disponibilidad. La defensa combina algoritmos probados, implementación correcta, custodia de claves y autenticación de protocolo.",
+        ],
+      },
+      {
+        heading: "Objetivo 3.8 — Principios de diseño de sitios",
+        body: [
+          "El diseño de sitios e instalaciones aplica defensa en capas al lugar: elige un sitio lejos de llanuras inundables, peligros químicos y objetivo evidente, luego ordena zonas públicas, restringidas y críticas para que cada capa exija credencial más fuerte y deje registro. La prevención del delito mediante diseño ambiental usa iluminación, líneas de vista, paisajismo y definición territorial clara para disuadir y exponer intrusión antes de probar una cerradura.",
+          "Las decisiones de diseño son difíciles de modernizar, así que pertenecen a requisitos: flujo de visitas que nunca cruza zonas de servidores, muelles de entrega separados de oficinas, instalaciones de respaldo fuera de la huella del desastre principal y espacio de expansión que no fuerce funciones sensibles a zonas públicas. Un control hermoso dentro de un edificio mal ubicado sigue siendo un edificio mal ubicado.",
+        ],
+      },
+      {
+        heading: "Objetivo 3.10 — Ciclo de vida del sistema de información",
+        body: [
+          "El ciclo de vida del sistema de información es más amplio que el desarrollo de software: necesidades y requisitos de interesados, análisis de requisitos, diseño de arquitectura, desarrollo o implementación, integración, verificación y validación, transición a operaciones, operación y mantenimiento, y finalmente retiro y disposición. El trabajo de seguridad pertenece a cada etapa, desde clasificar datos antes del diseño hasta sanitizar medios en la disposición.",
+          "El retiro prueba la disciplina del ciclo. Los sistemas retirados dejan datos, licencias, reglas de firewall, cuentas y entradas de red huérfanas que atacantes y auditores encuentran. Un retiro gobernado migra registros bajo retención y retención legal, revoca acceso y certificados, retira reglas, sanitiza medios y registra quién aprobó cada paso.",
+        ],
+      },
     ],
     "overview": [
-      "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 3.1 principios y modelos de diseño seguro; 3.2 criptografía y gestión de claves; 3.3 diseño de seguridad física y de sitios; 3.4 arquitectura segura de sistemas y nube. Esta lección en profundidad supone adquirido el núcleo del dominio 3 y va adonde una sola lección no puede: la custodia de claves, los límites de los modelos, la garantía de la evaluación, los sistemas que no se pueden parchear y los edificios como control.",
+      "Objetivos cubiertos (esquema de ISC2, vigente desde el 15 de abril de 2024): 3.2 modelos de seguridad; 3.3 selección de controles según requisitos; 3.5 vulnerabilidades de arquitectura; 3.6 soluciones criptográficas; 3.7 ataques criptoanalíticos; 3.8 diseño de sitios; 3.10 ciclo de vida del sistema.2 criptografía y gestión de claves; 3.3 diseño de seguridad física y de sitios; 3.4 arquitectura segura de sistemas y nube. Esta lección en profundidad supone adquirido el núcleo del dominio 3 y va adonde una sola lección no puede: la custodia de claves, los límites de los modelos, la garantía de la evaluación, los sistemas que no se pueden parchear y los edificios como control.",
       "Cómo usar esta lección: lee para las decisiones, no para las definiciones. Cada sección termina en una elección que un gerente de seguridad debe defender: dónde viven las claves, qué propiedad de modelo falta, qué no prueba una calificación de evaluación y cómo proteger un sistema que no puedes cambiar."
     ]
   },
@@ -632,7 +716,7 @@ export default {
       "cheatSheet": [
         [
           "Objetivos",
-          "4.1 arquitectura, 4.2 componentes, 4.3 canales, 4.4 ataques"
+          "4.1 arquitectura, 4.2 componentes, 4.3 canales"
         ],
         [
           "Trampa multicapa",
@@ -734,7 +818,7 @@ export default {
             "Los ataques de red se mitigan donde operan, y las capas desajustadas son la respuesta incorrecta clásica. La denegación de servicio distribuida volumétrica satura tu enlace antes de que tu firewall pueda ayudar, así que la absorción vive aguas arriba, con proveedores, servicios de limpieza, anycast y capacidad CDN; las inundaciones de capa de aplicación se manejan en el borde con limitación de velocidad y un firewall de aplicaciones web. La suplantación abusa de la confianza en direcciones: la validación de dirección de origen y el filtrado de salida impiden que tu red lance tráfico suplantado, DHCP snooping con inspección ARP dinámica detiene la interceptación en la LAN, y la autenticación de correo detiene la suplantación de dominio. El secuestro abusa de la confianza en el enrutamiento y las sesiones: autorización de origen de ruta RPKI y monitoreo de anuncios para BGP, tokens de sesión protegidos y TLS para el tipo de aplicación.",
             "Los ataques DNS e inalámbricos abusan de canales que todos necesitan. El envenenamiento de caché se responde con validación DNSSEC, la tunelización y exfiltración con resolutores aprobados, control de salida y monitoreo de consultas, y el DNS-over-HTTPS descontrolado con política que mantiene la resolución visible para la organización. Los puntos de acceso gemelo malvado (evil twin) tienen éxito cuando los clientes no validan el certificado del servidor de autenticación; los puntos de acceso piratas tienen éxito cuando nadie mira. Los ataques en el camino (on-path) generalmente tienen éxito donde la autenticación es opcional, los certificados se aceptan sin crítica, o protocolos en texto claro sobreviven «dentro» de la red. El patrón gerencial es constante: nombra la confianza abusada, retírala o verifícala, y monitorea el intento — entrenar a los usuarios a tener cuidado es la capa más débil, nunca el diseño."
           ],
-          "heading": "Objetivo 4.4 — Ataques: mitigar en la capa donde viven"
+          "heading": "Ataques (Objetivos 4.1–4.3) — Ataques: mitigar en la capa donde viven"
         },
         {
           "body": [
@@ -1394,7 +1478,14 @@ export default {
           "Escenario de laboratorio escrito: una firma guarda siete días de registros locales, comparte una cuenta administradora, envía cintas de copia en una furgoneta sin llave, restaura víctimas de ransomware antes de contener la propagación, omite en silencio un parche crítico porque rompe una aplicación heredada, despliega arreglos de emergencia sin registro de cambio, nunca ha probado una restauración, y deja que el personal se cuele en el centro de datos. Clasifica las correcciones por radio de impacto, nombra el objetivo detrás de cada una y di qué evidencia probaría que cada control realmente opera."
         ],
         "heading": "Esenciales del examen — resumen de alto rendimiento"
-      }
+      },
+      {
+        heading: "Objetivo 7.13 — Ejercicios de continuidad del negocio",
+        body: [
+          "La planificación de continuidad pertenece al negocio, y los ejercicios prueban que las personas pueden ejecutarla. Discusiones de mesa recorren decisiones, ejercicios funcionales practican alternativas manuales y comunicaciones, y ejercicios completos ejecutan procesos alternos de verdad. Ensayar solo la conmutación de IT no prueba si nómina, contacto con clientes, notificación regulatoria y coordinación de proveedores funcionan cuando falta el edificio o un sistema clave.",
+          "Cada ejercicio necesita objetivos, participantes de unidades del negocio, restricciones realistas, observadores que registren huecos y acciones correctivas seguidas con responsables y fechas. Ejercita las partes incómodas: autoridad de decisión cuando ejecutivos no responden, listas de contacto vencidas y dependencias de un solo proveedor. Un plan de continuidad no probado es una hipótesis.",
+        ],
+      },
     ],
     "overview": [
       "Objetivos cubiertos (esquema ISC2, vigente desde el 15 de abril de 2024): 7.1 investigaciones; 7.2 registro/monitoreo; 7.3 gestión de configuración; 7.4 operaciones fundamentales; 7.5 protección de recursos; 7.6 gestión de incidentes; 7.7 medidas detectivas/preventivas; 7.8 gestión de parches/vulnerabilidades; 7.9 gestión de cambios; 7.10 estrategias de recuperación; 7.11 procesos de recuperación ante desastres; 7.12 pruebas del DRP; 7.13 continuidad del negocio; 7.14 seguridad física; 7.15 seguridad del personal.",

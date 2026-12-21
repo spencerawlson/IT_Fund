@@ -129,10 +129,10 @@ describe('content export', () => {
       'secplus-social-web-scenarios', 'secplus-vuln-scenarios',
       'secplus-cloud-scenarios'];
     const TRANSLATED_DECKS = [...LIB_FREE_DECKS, ...SECURITY_DECKS, ...CISSP_DECKS, ...CYBER_BEGINNER_DECKS, ...GIT_DECKS, ...PYTHON_DECKS, ...ROUTING_DECKS, ...CLOUD_DECKS, ...CYBER_NEXT_DECKS];
-    it('exports free + Security+ + CISSP + Cyber beginner/next + Git + Python + Routing 10 + Cloud 8 decks fr/es, census 1538/96, all 228 deck titles', () => {
+    it('exports free + Security+ + CISSP + Cyber beginner/next + Git + Python + Routing 10 + Cloud 8 decks fr/es, census 1564/96, all 228 deck titles', () => {
       const full = buildContentJson();
       for (const lang of ['fr', 'es']) {
-        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(1538);
+        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(1564);
         expect(Object.keys(full.puzzlesI18n[lang])).toHaveLength(31);
         expect(Object.keys(full.deckI18n[lang]).sort()).toEqual(allDecks.map((d) => d.id).sort());
       }
@@ -141,7 +141,7 @@ describe('content export', () => {
       const translatedCardIds = new Set(
         allDecks.filter((d) => TRANSLATED_DECKS.includes(d.id)).flatMap((d) => d.cards.map((c) => c.id)),
       );
-      expect(translatedCardIds.size).toBe(1538);
+      expect(translatedCardIds.size).toBe(1564);
       for (const lang of ['fr', 'es']) {
         expect(new Set(Object.keys(full.cardsI18n[lang]))).toEqual(translatedCardIds);
       }
@@ -154,7 +154,7 @@ describe('content export', () => {
           expect(fresh.deckTitlesI18n[lang][d.id].summary, `${lang} ${d.id} summary`).toBeTruthy();
         }
       }
-      expect(census().translatedCards).toEqual({ fr: 1538, es: 1538 });
+      expect(census().translatedCards).toEqual({ fr: 1564, es: 1564 });
       expect(census().translatedDecks).toEqual({ fr: 96, es: 96 });
       expect(census().translatedDeckTitles).toEqual({ fr: 228, es: 228 });
       expect(census().translatedCatalogue).toEqual({
@@ -498,7 +498,7 @@ function allExportedPuzzles(content) {
 describe('PR 2: frozen legacy map (test areas #1, #2)', () => {
   it('scripts/legacy-card-ids.json exists with exactly 3,349 card + 76 puzzle entries', () => {
     const map = loadLegacyMap();
-    expect(map.cards).toHaveLength(3349);
+    expect(map.cards).toHaveLength(3349); // closed map; 26 audit cards are post-migration
     expect(map.puzzles).toHaveLength(76);
   });
 
@@ -526,7 +526,7 @@ describe('PR 2: frozen legacy map (test areas #1, #2)', () => {
     const content = buildContentJson();
     const cards = allExportedCards(content);
     const puzzles = allExportedPuzzles(content);
-    expect(cards).toHaveLength(3349);
+    expect(cards).toHaveLength(3375);
     expect(puzzles).toHaveLength(76);
 
     const cardByUuid = new Map(cards.map((c) => [c.id, c]));
@@ -647,8 +647,10 @@ describe('PR 2: premium/free consistency (test area #12)', () => {
         expect(c.wrong).toBeUndefined();
         expect(c.id).toMatch(UUID_V4);
         expect(Number.isInteger(c.rev) && c.rev >= 1).toBe(true);
-        // All current premium cards are pre-migration, so each has a legacyId.
-        expect(typeof c.legacyId).toBe('string');
+        // Pre-migration cards carry a legacyId from the closed frozen map;
+        // cards added after the migration (e.g. audit thin-objective cards)
+        // export with UUID only and no invented positional id.
+        expect(c.legacyId === undefined || typeof c.legacyId === 'string').toBe(true);
       }
     }
   });
@@ -949,7 +951,7 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
 
   it('diagnostic questions are fully translated fr + es, length-balanced', () => {
     const { diagnosticQuestions, diagnosticI18n } = buildContentJson().cisspPhase2;
-    expect(diagnosticQuestions).toHaveLength(41);
+    expect(diagnosticQuestions).toHaveLength(62);
     expect(Object.keys(diagnosticI18n).sort()).toEqual(['es', 'fr']);
     for (const lang of ['fr', 'es']) {
       // Every question, no extras, keyed by the shared UUID.
@@ -973,27 +975,39 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
         expect(Math.min(...lengths)).toBeGreaterThanOrEqual(0.8 * Math.max(...lengths));
       }
     }
-    expect(census().cisspDiagnosticTranslated).toEqual({ fr: 41, es: 41 });
+    expect(census().cisspDiagnosticTranslated).toEqual({ fr: 62, es: 62 });
   });
 
-  it('diagnostic covers every objective incl. 2.2, at least 5 per domain', () => {
-    const { objectiveMap, diagnosticQuestions } = buildContentJson().cisspPhase2;
+  it('objective map is the official 62; diagnostic covers each exactly once', () => {
+    const { objectiveMap, diagnosticQuestions, objectiveTraceability } = buildContentJson().cisspPhase2;
     const allObjectives = objectiveMap.current.domains.flatMap((d) => d.objectives.map((o) => o.id));
-    expect(allObjectives).toHaveLength(35);
-    const covered = new Set(diagnosticQuestions.map((q) => q.objectiveId));
-    // Objective 2.2 (ownership/stewardship/custodianship) was the one gap
-    // in the original 40: Domain 2 has 6 objectives and only 5 slots.
-    expect(covered.has('2.2')).toBe(true);
-    for (const objectiveId of allObjectives) expect(covered.has(objectiveId), objectiveId).toBe(true);
+    // ISC2 outline effective 15 April 2024: 62 objectives (12+6+10+3+6+5+15+5).
+    // The pre-audit internal map invented 35 objectives reusing official ids.
+    expect(allObjectives).toHaveLength(62);
+    expect(objectiveMap.current.domains.map((d) => d.objectives.length))
+      .toEqual([12, 6, 10, 3, 6, 5, 15, 5]);
+    const covered = diagnosticQuestions.map((q) => q.objectiveId);
+    expect(new Set(covered).size).toBe(62);
+    for (const objectiveId of allObjectives) expect(covered, objectiveId).toContain(objectiveId);
     const perDomain = {};
     for (const q of diagnosticQuestions) perDomain[q.domain] = (perDomain[q.domain] || 0) + 1;
-    expect(perDomain).toEqual({ 1: 5, 2: 6, 3: 5, 4: 5, 5: 5, 6: 5, 7: 5, 8: 5 });
+    expect(perDomain).toEqual({ 1: 12, 2: 6, 3: 10, 4: 3, 5: 6, 6: 5, 7: 15, 8: 5 });
     const q22 = diagnosticQuestions.find((q) => q.objectiveId === '2.2');
     expect(q22.domain).toBe(2);
-    expect(q22.lessonId).toBe('cissp-d2b');
-    const lengths = q22.options.map((o) => o.text.length);
-    expect(lengths[q22.correctIndex]).toBeLessThan(Math.max(...lengths.filter((_, i) => i !== q22.correctIndex)));
-    expect(Math.min(...lengths)).toBeGreaterThanOrEqual(0.8 * Math.max(...lengths));
+    expect(q22.lessonId).toBe('cissp-d2');
+    // Traceability: every objective mapped to lessons/decks + its questions.
+    expect(objectiveTraceability).toHaveLength(62);
+    for (const entry of objectiveTraceability) {
+      expect(entry.lessonIds.length, entry.objectiveId).toBeGreaterThan(0);
+      expect(entry.deckIds.length, entry.objectiveId).toBeGreaterThan(0);
+      expect(entry.diagnosticQuestionIds, entry.objectiveId).toHaveLength(1);
+      expect(Array.isArray(entry.labSlugs), entry.objectiveId).toBe(true);
+    }
+    // Audit thin objectives each carry a diagnostic question + traceability.
+    for (const thin of ['1.2', '1.3', '1.4', '1.5', '1.12', '2.5', '3.3', '3.6', '3.7', '3.8', '3.9', '3.10', '7.13']) {
+      expect(covered, thin).toContain(thin);
+      expect(objectiveTraceability.some((e) => e.objectiveId === thin), thin).toBe(true);
+    }
   });
 
   it('judgment bodies are API-only: absent from the public build (canary)', () => {

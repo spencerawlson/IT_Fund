@@ -145,6 +145,30 @@ export default {
     "title": "Domaine 1 : Sécurité et gestion des risques (16 %)",
     "summary": "Gouvernance, risques, juridique, BCP et sécurité du personnel.",
     "cards": {
+      "74bb6469-2052-4141-8ee4-e0de9ee46a12": {
+        "q": "Avant de déplacer le traitement dans un autre pays, que faut-il trancher ?",
+        "a": "Base de transfert, souveraineté et sous-traitants",
+        "x": "Le flux transfrontalier exige base légale et contrôle.",
+        "wrong": ["Loyer de bureau, personnel et jours fériés", "Bande passante, latence et heures de support, avec la décision consignée pour revue", "Image de marque, langue et plans marketing"]
+      },
+      "4c80ca4c-85c2-454b-8662-338f4ff63027": {
+        "q": "Quelles lois nomment les devoirs de vie privée dans le référentiel ISC2 ?",
+        "a": "RGPD, CCPA, PIPL et POPIA ensemble",
+        "x": "Le référentiel nomme ces quatre comme exemples.",
+        "wrong": ["HIPAA, SOX, GLBA et FERPA ensemble, avec la décision consignée pour revue", "PCI DSS, COBIT, SABSA et FedRAMP", "ISO, NIST, COBIT et SABSA ensemble"]
+      },
+      "3bcd67e8-e9f6-42b2-baf8-e05585e70cf5": {
+        "q": "FedRAMP autorise les services cloud pour quels utilisateurs ?",
+        "a": "Agences fédérales américaines et leurs fournisseurs",
+        "x": "FedRAMP est le programme fédéral américain d’autorisation cloud.",
+        "wrong": ["Banques européennes et processeurs de paiement", "Hôpitaux canadiens et réseaux de santé", "Détaillants mondiaux et places de marché en ligne, avec la décision consignée pour revue"]
+      },
+      "c888c87a-26a9-499a-8b84-aa46bf4dce9c": {
+        "q": "Depuis quoi SABSA construit-il l’architecture de sécurité ?",
+        "a": "Exigences métier et contexte de risque",
+        "x": "SABSA est une architecture pilotée par le métier.",
+        "wrong": ["Catalogues produits fournisseurs et leurs prix", "Diagrammes réseau et plans de câblage", "Listes d’audit et échantillons de preuves"]
+      },
       "415ce75b-cbf8-4ec1-adb1-ea4d1ff630bb": {
         "q": "Analyse des risques quantitative ou qualitative ?",
         "a": "Valeurs monétaires (ALE) contre évaluations comme élevé, moyen ou faible",
@@ -290,6 +314,42 @@ export default {
     "title": "Domaine 1 : GRC en profondeur (16 %)",
     "summary": "BCP/DRP, types de mesures, hiérarchie des politiques et sécurité du personnel.",
     "cards": {
+      "26cc6283-e066-4449-959a-5da72e68b511": {
+        "q": "Pourquoi les classements punitifs de cliqueurs se retournent-ils ?",
+        "a": "Ils suppriment les signalements et enseignent la dissimulation",
+        "x": "La peur empêche de signaler les vrais messages.",
+        "wrong": ["Ils rendent les simulations trop faciles à réussir", "Ils coûtent plus cher que les programmes d’accompagnement, avec la décision consignée pour revue", "Ils ralentissent la livraison des e-mails"]
+      },
+      "32544c17-2daf-4555-be8e-01fce1b59d86": {
+        "q": "Qu’est-ce qui mesure le mieux l’efficacité du programme de sensibilisation ?",
+        "a": "Taux, qualité et délai des signalements en pratique",
+        "x": "Les mesures de comportement battent les présences.",
+        "wrong": ["Feuilles de présence et badges de complétion", "Nombre d’affiches et taux d’ouverture des e-mails, avec la décision consignée pour revue", "Budget dépensé et taille du contrat fournisseur"]
+      },
+      "ca0cdd7d-246a-44b5-95e6-4c2abc3082a0": {
+        "q": "Quelle enquête exige une preuve hors de tout doute raisonnable ?",
+        "a": "Enquête pénale par les forces de l’ordre en pratique",
+        "x": "Le niveau pénal est le plus haut niveau de preuve.",
+        "wrong": ["Enquête administrative par les ressources humaines", "Litige civil entre parties contractantes", "Revue sectorielle par un organisme de normalisation, avec la décision consignée pour revue"]
+      },
+      "8722425b-5406-4493-962a-bd06b57e77c3": {
+        "q": "Une enquête RH sur des frais est quel type d’enquête ?",
+        "a": "Administrative, sous politique d’emploi en pratique",
+        "x": "La politique interne gouverne les enquêtes administratives.",
+        "wrong": ["Pénale, sous pouvoirs des forces de l’ordre", "Civile, sous règles de litige contractuel", "Réglementaire, sous contrainte légale du régulateur, avec la décision consignée pour revue"]
+      },
+      "54a13d68-73cc-4504-8ece-7e1bf5536e3c": {
+        "q": "Un émetteur nie avoir approuvé un paiement. Quelle mesure répond le mieux ?",
+        "a": "Signature numérique avec identité vérifiée en pratique",
+        "x": "Signature plus identité établie donnent la non-répudiation.",
+        "wrong": ["Copies de sauvegarde de l’enregistrement du paiement, avec la décision consignée pour revue", "Chiffrement du paiement pendant son transit", "Somme de contrôle stockée à côté de l’enregistrement"]
+      },
+      "c77a0f6f-9dc7-493a-bf70-a87346cb0344": {
+        "q": "Quelle paire complète les cinq piliers à côté de CIA ?",
+        "a": "Authenticité et non-répudiation ensemble",
+        "x": "L’authenticité prouve l’origine ; la non-répudiation empêche le déni.",
+        "wrong": ["Disponibilité et redevabilité ensemble", "Chiffrement et hachage utilisés ensemble, avec la décision consignée pour revue", "Audit et surveillance utilisés ensemble"]
+      },
       "4487b48f-c9b0-431f-86af-e2f90a99700e": {
         "q": "BCP ou DRP ?",
         "a": "Le BCP fait fonctionner l'entreprise ; le DRP restaure les systèmes informatiques",
@@ -562,6 +622,18 @@ export default {
     "title": "Domaine 2 : Sécurité des actifs en profondeur (10 %)",
     "summary": "Cycle de vie des données, obligations de conservation légale, DLP et contrôles des données cloud.",
     "cards": {
+      "d223a8c5-18dc-4631-816a-875bf5fe8c8d": {
+        "q": "Un système non supporté doit rester. Qu’est-ce qui le gouverne ?",
+        "a": "Exception avec isolation, responsable et expiration",
+        "x": "Mesures compensatoires plus remplacement financé.",
+        "wrong": ["Tolérance silencieuse sans responsable consigné", "Sauvegardes supplémentaires et baie de disques plus grande", "Nouvelle politique de mots de passe pour ses utilisateurs"]
+      },
+      "1c930926-5f8b-46e3-be22-c849c446ab46": {
+        "q": "En quoi la fin de support diffère-t-elle de la fin de vie ?",
+        "a": "Correctifs et aide fournisseur cessent à la fin du support",
+        "x": "Les actifs non supportés deviennent des vulnérabilités permanentes.",
+        "wrong": ["Les ventes cessent pendant que les correctifs continuent, avec la décision consignée pour revue", "Le développement cesse pendant que le support s’étend", "Les licences expirent pendant que le matériel s’améliore"]
+      },
       "2f1ab5e8-0aa0-49ff-a340-af20275e3db3": {
         "q": "Quelles sont les phases du cycle de vie des données ?",
         "a": "Créer, stocker, utiliser, partager, archiver, détruire",
@@ -868,6 +940,18 @@ export default {
     "title": "Domaine 3 : Architecture et ingénierie de sécurité (13 %)",
     "summary": "Modèles de sécurité, conception sécurisée, cryptographie et sécurité physique.",
     "cards": {
+      "841222d9-e4e6-4fe8-88b7-dd56881d85ad": {
+        "q": "Un générateur jamais chargé est quoi ?",
+        "a": "Un constat, pas une mesure d’installation prouvée",
+        "x": "Les mesures non testées ne sont pas fiables.",
+        "wrong": ["Alimentation redondante prête pour toute panne", "Génération de secours avec capacité assurée", "Contrôle environnemental pour le centre de données"]
+      },
+      "242afe8e-d705-47a6-a00a-483b5cb94190": {
+        "q": "Pourquoi les armoires de câblage exigent-elles le contrôle d’accès des salles serveurs ?",
+        "a": "L’accès réseau là atteint partout ailleurs en pratique",
+        "x": "Les points de distribution sont des mesures critiques.",
+        "wrong": ["Les câbles sont coûteux et facilement endommagés", "Les armoires stockent fournitures de nettoyage", "Les visiteurs exigent une escorte dans les couloirs, avec la décision consignée pour revue"]
+      },
       "2a7755d9-41f8-4129-b37b-c6c347b9ac9d": {
         "q": "Quel objectif Bell-LaPadula applique-t-il ?",
         "a": "La confidentialité : pas de lecture vers le haut, pas d'écriture vers le bas",
@@ -994,6 +1078,66 @@ export default {
     "title": "Domaine 3 : Architecture en profondeur (13 %)",
     "summary": "Cycle de vie cryptographique et HSM, modèles en profondeur, évaluation, systèmes industriels et conception physique.",
     "cards": {
+      "cc870165-765c-42b0-b0f4-94c9c053bc04": {
+        "q": "Les systèmes retirés laissent communément quel risque derrière ?",
+        "a": "Données, comptes, règles et licences orphelins",
+        "x": "Les orphelins sont trouvés par attaquants et auditeurs.",
+        "wrong": ["Performance plus rapide pour les systèmes restants", "Inventaires plus propres et moins de constats", "Révocation automatique de tous les accès"]
+      },
+      "bce6eece-a581-49f2-87f4-2bd6d57f585f": {
+        "q": "Le cycle de vie SI se termine par quelle étape ?",
+        "a": "Retrait et élimination du système en pratique",
+        "x": "Le cycle va des besoins à l’élimination.",
+        "wrong": ["Vérification et validation de la construction, avec la décision consignée pour revue", "Transition vers les opérations et le support", "Conception d’architecture des composants"]
+      },
+      "80b637df-7b69-41c7-97fc-05712fcf7641": {
+        "q": "Un site de secours partageant la plaine inondable principale est quoi ?",
+        "a": "Pas un vrai site alternatif pour les sinistres",
+        "x": "Une empreinte de sinistre partagée défait l’alternance.",
+        "wrong": ["Un site tiède avec reprise rapide prête, avec la décision consignée pour revue", "Un site froid attendant la livraison", "Un site miroir avec données synchrones"]
+      },
+      "78a8f299-4036-404b-bfff-3f8b451205e8": {
+        "q": "CPTED dissuade l’intrusion avec quels outils de conception ?",
+        "a": "Éclairage, lignes de vue, paysagement, territoire",
+        "x": "La conception environnementale expose et dissuade les intrus.",
+        "wrong": ["Pare-feu, proxys, filtres et passerelles", "Mots de passe, jetons, badges et biométrie, avec la décision consignée pour revue", "Sauvegardes, réplicas, grappes et bascule"]
+      },
+      "6d326af4-c73e-4049-84fc-dcdccebdec69": {
+        "q": "Les attaques par canal auxiliaire fuient les secrets par quoi ?",
+        "a": "Signaux de temps, puissance ou comportement du cache",
+        "x": "Les fuites d’implémentation contournent des mathématiques fortes.",
+        "wrong": ["Motifs de fréquence dans un texte chiffré faible", "Hachages volés réutilisés pour l’authentification, avec la décision consignée pour revue", "Tickets abusés dans les environnements Kerberos"]
+      },
+      "000f2e1e-0972-462b-b510-a7034a482d73": {
+        "q": "Attaque à texte clair choisi signifie que l’attaquant peut faire quoi ?",
+        "a": "Soumettre des messages choisis et lire les chiffrés",
+        "x": "Des entrées contrôlées sondent le chiffrement.",
+        "wrong": ["Lire seulement la sortie chiffrée interceptée, avec la décision consignée pour revue", "Mesurer le temps pendant le fonctionnement", "Perturber le matériel pour fuiter la clé"]
+      },
+      "b43b3a26-be05-4a8b-a699-b0dd1aaf27ae": {
+        "q": "CRL et OCSP servent quel but PKI ?",
+        "a": "Révoquer la confiance des certificats compromis",
+        "x": "La révocation retire la confiance avant expiration.",
+        "wrong": ["Émettre des certificats aux nouveaux demandeurs, avec la décision consignée pour revue", "Chiffrer le trafic entre deux serveurs", "Stocker les clés privées des propriétaires"]
+      },
+      "2398d838-60cc-4937-8ed4-d95b64dab0d4": {
+        "q": "Diffie-Hellman fournit quel service de sécurité ?",
+        "a": "Accord de secret partagé sur canal non fiable en pratique",
+        "x": "Il convient des clés ; l’authentification doit s’ajouter.",
+        "wrong": ["Chiffrement en volume de grandes quantités de données, avec la décision consignée pour revue", "Signatures numériques prouvant l’origine du message", "Hachage prouvant seulement l’intégrité des données"]
+      },
+      "554d066c-48a5-44dc-89a4-f8aa57cc98b9": {
+        "q": "Les données doivent rester au pays et revenir en quatre heures. Quelles mesures tracent ?",
+        "a": "Épinglage régional, garde des clés, restauration testée",
+        "x": "Chaque mesure répond à une exigence énoncée.",
+        "wrong": ["Outillage à la mode avec réplication mondiale", "Mots de passe plus longs et sensibilisation annuelle, avec la décision consignée pour revue", "Pare-feu plus gros et commutation réseau plus rapide"]
+      },
+      "35c8e402-aa35-4b46-9446-0d9bce9696f4": {
+        "q": "Le choix des mesures devrait partir de quoi ?",
+        "a": "Exigences de sécurité du système et modèle de menace",
+        "x": "Tracez exigences vers mesures, puis testez-les.",
+        "wrong": ["Lots fournisseurs et échéances de remise", "Ensembles de mesures pairs copiés sans revue", "Fonctions d’outils listées dans le matériel commercial"]
+      },
       "4828e07f-163c-4a0b-9e9e-0214dbb27756": {
         "a": "Garde HSM/KMS, séparée des données",
         "q": "Une plateforme de paiement stocke sa clé maîtresse dans la même base de données que les données de carte chiffrées, protégée seulement par un mot de passe d'application. Quelle est la MEILLEURE correction ?",
@@ -2616,6 +2760,18 @@ export default {
     "title": "Domaine 7 : Opérations de sécurité en profondeur (13 %)",
     "summary": "Enquêtes et criminalistique numérique, journalisation et surveillance, configuration et opérations privilégiées, gestion des incidents, correctifs et changements, reprise et reprise après sinistre, sécurité physique et sécurité des personnes.",
     "cards": {
+      "a0097b35-4159-46ad-b9c8-390e278bd413": {
+        "q": "Un plan de continuité non testé se décrit le mieux comme quoi ?",
+        "a": "Une hypothèse jusqu’à preuve par les exercices",
+        "x": "Les exercices transforment les plans en capacité prouvée.",
+        "wrong": ["Une garantie de reprise dans les objectifs", "Un artefact de conformité pour les dossiers, avec la décision consignée pour revue", "Un substitut aux tests de reprise"]
+      },
+      "7ad6adef-d1d2-4ecb-aa33-e1a4ef33cab3": {
+        "q": "Les exercices BC doivent impliquer qui au-delà de l’IT ?",
+        "a": "Unités métier pratiquant les contournements manuels",
+        "x": "La continuité appartient au métier.",
+        "wrong": ["Seuls les ingénieurs réseau répétant la bascule, avec la décision consignée pour revue", "Seuls les auditeurs relisant les documents", "Seuls les fournisseurs démontrant leurs outils"]
+      },
       "d09cb0dc-c865-4a01-af8f-349268dfc4f8": {
         "q": "Un portable suspect est encore allumé, son volume chiffré déverrouillé et un logiciel malveillant en cours d'exécution. Que doivent capturer d'abord les intervenants ?",
         "a": "Capturer d'abord la mémoire volatile avant le disque ou l'arrêt",

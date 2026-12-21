@@ -74,22 +74,13 @@ describe('glossary + diagnostic locale completeness', () => {
   });
 
   it('every diagnostic objective title exists in all three languages, incl. 2.2', () => {
-    const objectives = [
-      '1.1', '1.2', '1.3', '1.4', '1.5',
-      '2.1', '2.2', '2.3', '2.4', '2.5', '2.6',
-      '3.1', '3.2', '3.3', '3.4',
-      '4.1', '4.2', '4.3',
-      '5.1', '5.2', '5.3', '5.4', '5.5',
-      '6.1', '6.2', '6.3', '6.4', '6.5',
-      '7.1', '7.2', '7.3', '7.4',
-      '8.1', '8.2', '8.3',
-    ];
-    expect(objectives).toHaveLength(35);
+    const objectives = ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '2.1', '2.2', '2.3', '2.4', '2.5', '2.6', '3.1', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.8', '3.9', '3.10', '4.1', '4.2', '4.3', '5.1', '5.2', '5.3', '5.4', '5.5', '5.6', '6.1', '6.2', '6.3', '6.4', '6.5', '7.1', '7.2', '7.3', '7.4', '7.5', '7.6', '7.7', '7.8', '7.9', '7.10', '7.11', '7.12', '7.13', '7.14', '7.15', '8.1', '8.2', '8.3', '8.4', '8.5'];
+    expect(objectives).toHaveLength(62);
     for (const lang of GLOSSARY_LANGS) {
       for (const id of objectives) {
         expect(MESSAGES[lang][`diagnostic.objectiveTitle.${id}`], `${lang} ${id}`).toBeTruthy();
       }
-      expect(MESSAGES[lang]['diagnostic.questions'], lang).toContain('41');
+      expect(MESSAGES[lang]['diagnostic.questions'], lang).toContain('62');
     }
   });
 });
