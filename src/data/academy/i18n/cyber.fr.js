@@ -1,7 +1,11 @@
 // Traduction fr-FR (français de France), registre « vous » des decks
-// Cyber niveau débutant restants (cy-frameworks … cy-malware : 6 decks,
-// 182 cartes, 1 puzzle) — quatrième tranche de contenu cartes
-// (2026-12-17), après les decks gratuits, Security+ et CISSP.
+// Cyber (cy-frameworks … cy-malware, puis cy-threat-intel,
+// cy-detection-labs et cy-vulns : 9 decks, 242 cartes, 1 puzzle) —
+// quatrième tranche de contenu cartes (2026-12-17), après les decks
+// gratuits, Security+ et CISSP, plus la tranche du 2026-12-21
+// (60 cartes ; cy-threat-actors/cy-malware étaient déjà traduits).
+// Options équilibrées en longueur : bonne réponse jamais la plus
+// longue, plus courte au moins 80 % de la plus longue.
 // cy-linux était déjà traduit (deck gratuit). SOURCE D'AUTEUR
 // UNIQUEMENT : lue par scripts/export-content.mjs via cardsI18n.js ;
 // ne jamais importer depuis le code de l'application (les réponses
@@ -1881,6 +1885,624 @@ export default {
           "Toujours inoffensif une fois que l'utilisateur a fermé les publicités",
           "Un bogue de navigateur, jamais un logiciel installé"
         ]
+      }
+    }
+  },
+  "cy-threat-intel": {
+    "title": "Renseignement sur les menaces et chasse aux menaces",
+    "summary": "Transformer le renseignement en chasses et les chasses en détections.",
+    "cards": {
+      "7f015e06-1e60-4f7e-8b36-8b079577e791": {
+        "a": "Tendances long terme pour dirigeants contre TTP/IoC défenseurs",
+        "q": "Renseignement stratégique contre tactique sur les menaces ?",
+        "wrong": [
+          "Flux commerciaux payants contre flux open source gratuits d'IoC",
+          "Sources internes contre sources externes de renseignement brut",
+          "Ce sont exactement la même chose pour les équipes de défense"
+        ],
+        "x": "Le renseignement opérationnel couvre des campagnes précises."
+      },
+      "cc73fe96-bf1b-429a-992d-3a183ceedcc2": {
+        "a": "Orientation, collecte, traitement, analyse, diffusion, retour",
+        "q": "Qu'est-ce que le cycle de vie du renseignement ?",
+        "wrong": [
+          "Planifier, attaquer, rapporter, puis répéter le cycle chaque trimestre",
+          "Détecter, contenir, récupérer les systèmes après un incident",
+          "Scanner, corriger, vérifier les vulnérabilités des systèmes"
+        ],
+        "x": "Partez des besoins, pas des flux."
+      },
+      "6e59a3ef-2482-46e5-9b14-00a5bcd1ebbb": {
+        "a": "Une hypothèse de chasse est un énoncé testable sur le comportement attaquant dans votre environnement : sans vérification dans les journaux, rien à prouver",
+        "q": "Pourquoi une hypothèse de chasse doit-elle être testable contre la télémétrie, plutôt qu'un soupçon vague ?",
+        "wrong": [
+          "Parce qu'une hypothèse est une signature de détection du fournisseur : sa règle dit déjà quoi chercher, la tester ne confirme que la règle du fournisseur dans la pratique",
+          "Parce qu'une hypothèse doit nommer une seule vulnérabilité d'hôte au quotidien dans ce contexte pour les équipes sur le terrain en environnement réel",
+          "Parce qu'une hypothèse est une alerte qui s'est déjà déclenchée dans ce contexte pour les équipes sur le terrain en environnement réel dans les faits"
+        ],
+        "x": "Par ex. « Les attaquants utilisent les tâches planifiées pour la persistance sur les serveurs. »"
+      },
+      "e6b5cc6b-45f4-4673-9ea5-c32f7c3bd489": {
+        "a": "Lister les vulnérabilités connues exploitées dans la nature",
+        "q": "À quoi sert le catalogue KEV de la CISA ?",
+        "wrong": [
+          "Lister chaque CVE publié avec son score CVSS et avis fournisseur",
+          "Noter la sévérité technique des vulnérabilités connues ici",
+          "Stocker des échantillons de malware pour analyse ultérieure"
+        ],
+        "x": "Corrigez les éléments KEV d'abord. Les agences fédérales américaines ont des délais."
+      },
+      "a0739ea3-e546-450d-adaf-ccb83c1401c1": {
+        "a": "La probabilité qu'une vulnérabilité soit exploitée bientôt",
+        "q": "Qu'estime EPSS ?",
+        "wrong": [
+          "La sévérité technique de la faille si elle était exploitée ici",
+          "Si un correctif du fournisseur existe déjà pour cette faille",
+          "Quel acteur de menace exploitera cette vulnérabilité précise"
+        ],
+        "x": "Combinez-le avec CVSS et le contexte des actifs pour prioriser."
+      },
+      "37445ac5-714e-4afc-9a2e-7efd7fdfa318": {
+        "a": "Identifier qui est derrière une attaque précise ici même",
+        "q": "Qu'est-ce que l'attribution en renseignement sur les menaces ?",
+        "wrong": [
+          "Noter le risque qu'une attaque pose pour l'entreprise visée",
+          "Bloquer les adresses IP de l'attaquant sur le pare-feu ici",
+          "Écrire le rapport d'incident après la compromission subie"
+        ],
+        "x": "Difficile et souvent moins utile que connaître les TTP."
+      },
+      "0b727ad0-afe8-40e4-8628-e3ec44bd816e": {
+        "a": "Des étiquettes sur l'ampleur de partage du renseignement",
+        "q": "Qu'est-ce que le TLP (Traffic Light Protocol) ?",
+        "wrong": [
+          "Une échelle de sévérité des échantillons, faible à critique",
+          "Un ensemble de modèles de règles de pare-feu prêts à l'emploi",
+          "Un réglage de qualité de service réseau pour les flux voix"
+        ],
+        "x": "TLP:RED (destinataires nommés) à TLP:CLEAR (public)."
+      },
+      "faf6588b-d25d-4547-9f66-e4c3fdf4f424": {
+        "a": "Compter les occurrences d'une valeur pour trouver les rares",
+        "q": "Qu'est-ce que le stack counting en chasse ?",
+        "wrong": [
+          "Compter les paquets par hôte pour trouver les machines chargées",
+          "Mesurer l'usage mémoire par processus sur chaque serveur ici",
+          "Compter les tickets de support par catégorie de problème reçu"
+        ],
+        "x": "Les autoruns ou processus rares dans un parc ressortent."
+      },
+      "fd3ee9b6-820c-430d-aee9-369b093aa16f": {
+        "a": "Une détection automatisée nouvelle ou améliorée en place",
+        "q": "Que devrait produire une chasse réussie ?",
+        "wrong": [
+          "Rien du tout, si aucun attaquant n'a été trouvé dans le parc",
+          "Un test d'intrusion de la zone chassée par l'équipe sécurité",
+          "Une nouvelle règle de pare-feu bloquant les adresses vues ici"
+        ],
+        "x": "Les chasses qui ne trouvent rien documentent quand même la couverture."
+      },
+      "791a5b12-9cb6-4a7d-9646-d2166d2fe0ae": {
+        "a": "Alertes haute fidélité : les légitimes ne touchent pas les leurres",
+        "q": "Quel est l'avantage clé de la technologie de déception ?",
+        "wrong": [
+          "Elle bloque chaque attaque avant les systèmes réels de prod dans la pratique",
+          "Elle bloque chaque attaque avant les systèmes de production réels au quotidien",
+          "Elle n'exige aucune maintenance une fois déployée en production"
+        ],
+        "x": "Les honeytokens comme de faux identifiants en mémoire attrapent le déplacement latéral."
+      }
+    }
+  },
+  "cy-detection-labs": {
+    "title": "Exercices pratiques de détection",
+    "summary": "Traquez les traces réelles des simulations CyberSecurity_Lab (exécutez-les, puis détectez-les).",
+    "cards": {
+      "4e9bc9e4-5f87-4738-b099-461bc3d7a16f": {
+        "a": "Une rafale de 401 avec de nombreux utilisateurs distincts, une source, sur /login",
+        "q": "Dans le lab d'attaques web, qu'est-ce qui trahit le credential stuffing (T1110) ?",
+        "wrong": [
+          "Un pic de 404 sur de nombreux chemins différents, une source, en peu de temps dans la pratique",
+          "Une source touchant de nombreux ports en séquence rapide ici au quotidien dans ce contexte",
+          "Une seule connexion lente tenue ouverte pendant des minutes dans ce contexte"
+        ],
+        "x": "L'événement auth_failure_threshold_exceeded du lab marque où l'alerte se déclenche ; poursuivez toute rafale de 401 finissant en 200."
+      },
+      "b74b05b6-ab50-4251-95c3-65fee3d13646": {
+        "a": "Un pic de 404 sur de nombreux chemins distincts, une source, quelques 200 révélant du contenu",
+        "q": "Quelle est la signature d'énumération / dir-busting (T1595) ?",
+        "wrong": [
+          "Une rafale de 401 sur un point de connexion, nombreux utilisateurs dans la pratique au quotidien",
+          "De gros corps POST entrants vers un formulaire d'envoi ici au quotidien dans ce contexte",
+          "Des connexions sortantes régulièrement espacées dans le temps dans ce contexte"
+        ],
+        "x": "Chassez le taux de 404 et le nombre d'URL distinctes par source ; les accès à /.git, /.env, /wp-admin sont un signal fort."
+      },
+      "3fa7b3f2-e272-47db-8be9-b841fd47e28a": {
+        "a": "C'est le point de terminaison des métadonnées d'instance cloud",
+        "q": "L'exercice SSRF vise un paramètre url= vers 169.254.169.254 — pourquoi est-ce le joyau de la couronne ?",
+        "wrong": [
+          "C'est un serveur racine DNS joignable depuis chaque instance dans la pratique",
+          "C'est la passerelle par défaut du VPC de production concerné au quotidien",
+          "C'est un nœud périphérique CDN public près des utilisateurs dans ce contexte"
+        ],
+        "x": "Un niveau web ne devrait jamais récupérer une URL fournie par l'utilisateur qui résout en link-local/loopback ; imposez IMDSv2 et bloquez la sortie link-local."
+      },
+      "432db3a9-6cb4-453b-a5a6-b7e1b0e96102": {
+        "a": "Décoder une fois avant de comparer, et surveiller le double encodage qu'un décodage laisse en %2e pour les équipes",
+        "q": "Un paramètre file= arrive en ..%2f..%2fetc/passwd. Quelle est la leçon de détection ?",
+        "wrong": [
+          "Bloquer seulement la chaîne littérale ../ et sa forme Windows à barre inverse, sans décoder l'entrée d'abord dans la règle",
+          "Faire confiance au navigateur pour normaliser le chemin reçu au quotidien dans ce contexte pour les équipes",
+          "Comparer les octets bruts sans décoder l'entrée au préalable dans ce contexte pour les équipes sur le terrain"
+        ],
+        "x": "Le path traversal (T1083) se cache sous des formes encodées et à barres mixtes ; canonicalisez, puis confinez à un répertoire de base."
+      },
+      "06b94d82-542e-4a46-a1be-95be99308f69": {
+        "a": "Volumétrique : requêtes par seconde très élevées ; slowloris : peu de requêtes tenant de nombreuses connexions",
+        "q": "Dans le lab DDoS, comment distinguer un flood volumétrique de slowloris ?",
+        "wrong": [
+          "Volumétrique : peu de connexions longues ; slowloris : requêtes par seconde très élevées sur connexions réutilisées en continu",
+          "Par le port source de chaque connexion ouverte vers la victime au quotidien dans ce contexte pour les équipes",
+          "Par la méthode HTTP utilisée dans les requêtes de l'attaque dans ce contexte pour les équipes sur le terrain"
+        ],
+        "x": "Le lab expose peak_rps contre peak_concurrent contre total_requests, donc la métrique révélatrice diffère par attaque."
+      },
+      "637c5016-da6e-40f1-a279-8ca6aa8fdace": {
+        "a": "Les flux/requêtes initiés dépassent largement ceux terminés pour les équipes",
+        "q": "Le vecteur rapidreset du lab DDoS modélise CVE-2023-44487. Quelle est sa signature ?",
+        "wrong": [
+          "Une saturation de bande passante constante, de nombreuses sources à la fois au quotidien",
+          "Des requêtes pour de nombreuses URL uniques sur le site visé au quotidien",
+          "Une connexion longue durée tenue ouverte pendant des heures dans ce contexte"
+        ],
+        "x": "La métrique aborted_connections du lab grimpe pendant que total_requests reste bas ; en vrai HTTP/2, vous voyez HEADERS puis RST_STREAM."
+      },
+      "14c20096-0377-4843-81b0-0834f02a47b6": {
+        "a": "connflood ouvre un socket neuf par requête ; volumétrique réutilise le keep-alive",
+        "q": "connflood contre volumétrique — qu'est-ce qui les distingue chez la victime ?",
+        "wrong": [
+          "Ils envoient un trafic identique à la victime dans tous les cas dans la pratique au quotidien",
+          "connflood utilise seulement des datagrammes UDP sans connexion au quotidien",
+          "Le trafic volumétrique ne termine jamais un handshake complet dans ce contexte"
+        ],
+        "x": "Comparez total_connections à total_requests ; le renouvellement de connexions épuise la file d'acceptation et les ports éphémères."
+      },
+      "79fef7a9-30d7-4805-ba2d-9973d5307c30": {
+        "a": "Il ne falsifie aucune IP source dans ses requêtes envoyées",
+        "q": "Pourquoi le lab d'amplification peut-il mesurer un facteur mais jamais attaquer personne ?",
+        "wrong": [
+          "Il utilise TCP, qui ne peut pas atteindre une victime forgée ici",
+          "Ses réponses sont chiffrées de bout en bout pour la sécurité",
+          "Il tourne avec des droits administrateur sur la machine hôte"
+        ],
+        "x": "La vraie réflexion forge l'IP de la victime comme source de la requête ; sans falsification, vous étudiez le facteur en sécurité."
+      },
+      "5313b218-44e7-41cf-abe0-01de4d0e7bfb": {
+        "a": "memcached sur UDP 11211, à 10 000x ou plus en pratique",
+        "q": "Quel vecteur de réflexion UDP a le plus haut facteur d'amplification publié ?",
+        "wrong": [
+          "NTP monlist sur UDP 123, à environ 556x en pratique courante",
+          "SSDP sur UDP 1900, à environ 31x en pratique courante ici",
+          "DNS sur UDP 53, à environ 54x en pratique courante ici même"
+        ],
+        "x": "Le tableau d'amplification de la CISA liste memcached à 10 000x–51 000x, NTP monlist (UDP 123) à ~556x, SSDP (UDP 1900) ~31x et DNS (UDP 53) ~28x–54x."
+      },
+      "b835cedd-81f8-4dd1-a01f-3c6fd42c5406": {
+        "a": "Une extension double ou incohérente avec le type réel",
+        "q": "Dans le lab carte-cadeau, quel trait sur disque signale le leurre déguisé (T1036) ?",
+        "wrong": [
+          "Une taille de fichier inhabituellement grande pour son type ici",
+          "Une extension .docx sur le fichier téléchargé par l'utilisateur",
+          "Un attribut lecture seule sur le fichier téléchargé reçu ici"
+        ],
+        "x": "Corréléz un fichier téléchargé (MOTW / Zone.Identifier) avec une création de processus ultérieure où il s'exécute."
+      },
+      "13b123d8-ea18-43eb-9426-5028b3534583": {
+        "a": "Event ID Sysmon 12/13 sur ...\\CurrentVersion\\Run, ou un diff Autoruns",
+        "q": "L'étape de persistance du lab écrit une clé Run. Quelle télémétrie l'attrape ?",
+        "wrong": [
+          "Event ID Sysmon 3 (connexion réseau) du processus ayant défini la clé dans la pratique",
+          "Un 404 dans les journaux du serveur web de l'entreprise ici au quotidien",
+          "Une erreur de certificat TLS sur la connexion sortante visée dans ce contexte"
+        ],
+        "x": "Alertez sur les nouvelles valeurs Run/RunOnce qui lancent un interpréteur ou un fichier dans un chemin inscriptible par l'utilisateur."
+      },
+      "4bf55836-4065-4423-afda-9c32bd6dbd3b": {
+        "a": "Event ID Security 4698, ou schtasks.exe en télémétrie processus pour les équipes",
+        "q": "L'étape de persistance simule aussi une tâche planifiée. Quel est le journal révélateur ?",
+        "wrong": [
+          "Event ID 4624 (connexion réussie) du compte ayant créé la tâche dans la pratique au quotidien",
+          "Une requête DNS vers le domaine de la tâche planifiée créée au quotidien dans ce contexte",
+          "Une règle d'autorisation de pare-feu pour le trafic sortant dans ce contexte"
+        ],
+        "x": "Une nouvelle tâche avec déclencheur de connexion/démarrage lançant un script est une persistance classique ; baselinez les tâches et différez."
+      },
+      "589a5e59-432e-482e-b766-d6ef18ff6422": {
+        "a": "Cherchez la périodicité des check-ins, pas le volume",
+        "q": "Comment chassez-vous le beacon C2 du lab (T1071) ?",
+        "wrong": [
+          "Cherchez un gros téléchargement unique depuis le poste visé ici",
+          "Cherchez un nouveau port aléatoire à chaque connexion sortante",
+          "Cherchez une rafale de trafic suivie d'un long silence radio"
+        ],
+        "x": "Graphiquez les horodatages c2_beacon_sent régulièrement espacés ; peu d'octets plus haute régularité est le signal, même avec jitter."
+      },
+      "41c04dc3-a0fd-42cd-9a0c-1b5665e0d72d": {
+        "a": "C'est le corrigé de l'exercice de détection du lab",
+        "q": "À quoi sert l'écriture d'un fichier events.jsonl par chaque lab ?",
+        "wrong": [
+          "Il envoie les données capturées à l'instructeur du cours suivi",
+          "Il stocke les identifiants utilisés dans le lab de détection",
+          "C'est la charge utile de l'attaque simulée par le lab ici même"
+        ],
+        "x": "Lancez l'exercice, capturez avec Sysmon/EDR/Wireshark, puis comparez vos détections au rapport et à la détection."
+      }
+    }
+  },
+  "cy-vulns": {
+    "title": "Types de vulnérabilités et mesures d'atténuation",
+    "summary": "Des failles zero-day aux conditions de course : les catégories de failles évaluées dans Security+.",
+    "cards": {
+      "1a1409be-81e1-4927-84e3-cd86612c6643": {
+        "a": "Une faille exploitée avant que le fournisseur la connaisse ou la corrige pour les équipes",
+        "q": "Qu'est-ce qu'une vulnérabilité zero-day ?",
+        "wrong": [
+          "Une faille corrigée par le fournisseur mais que beaucoup d'organisations n'ont pas encore installée",
+          "Une faille connue en attente de son correctif planifié ici au quotidien dans ce contexte",
+          "Une faille avec du code d'exploit public disponible en ligne dans ce contexte pour les équipes"
+        ],
+        "x": "Aucun correctif n'existe encore — atténuez par isolation et surveillance."
+      },
+      "a4d944fa-f25d-4d39-99e5-0661795776f8": {
+        "a": "Signaler une faille en privé et laisser au fournisseur le temps de corriger",
+        "q": "Qu'est-ce que la divulgation responsable ?",
+        "wrong": [
+          "Vendre l'exploit à un courtier qui promet de le passer au fournisseur dans la pratique",
+          "Garder le silence complet sur la faille découverte par hasard au quotidien",
+          "Publier la faille le jour même de sa découverte publique ici dans ce contexte"
+        ],
+        "x": "Contre la divulgation complète : publier immédiatement."
+      },
+      "009f8312-947a-4c7f-b1e5-e91263f76ca6": {
+        "a": "Écrire au-delà des limites d'un tampon pour corrompre la mémoire ou détourner l'exécution",
+        "q": "Qu'est-ce qu'un dépassement de tampon ?",
+        "wrong": [
+          "Un disque qui se remplit jusqu'à ce que le programme ne puisse plus écrire ses fichiers temporaires",
+          "Trop de connexions simultanées vers un serveur web exposé ici au quotidien dans ce contexte",
+          "Une fonction récursive épuisant la pile d'appels du programme dans ce contexte pour les équipes"
+        ],
+        "x": "Atténué par les langages sûrs, ASLR, DEP/NX et les canaris de pile."
+      },
+      "c7785ef2-439b-47ba-891e-2e221748760f": {
+        "a": "Randomise la disposition mémoire pour que les exploits ne trouvent pas leurs cibles",
+        "q": "Qu'est-ce qu'ASLR ?",
+        "wrong": [
+          "Une valeur secrète placée sur la pile qui détecte les écrasements avant le retour d'une fonction",
+          "Effacer la mémoire à l'arrêt pour que rien ne fuie du système au quotidien dans ce contexte",
+          "Un plafond sur la mémoire qu'un processus peut utiliser ici dans ce contexte pour les équipes"
+        ],
+        "x": "Address Space Layout Randomization ; contourné via les fuites d'information."
+      },
+      "2cd9854a-2990-4107-ae00-3ed01113b3b4": {
+        "a": "Exploiter l'écart entre un contrôle de sécurité et son usage",
+        "q": "Qu'est-ce qu'une condition de course (TOCTOU) ?",
+        "wrong": [
+          "Deux paquets réseau arrivant dans le désordre et corrompant une session",
+          "Un CPU trop lent pour finir une tâche dans les délais impartis",
+          "Deux utilisateurs éditant le même document en même temps ici"
+        ],
+        "x": "Time-of-check to time-of-use : le contrôle passe, puis le fichier est échangé."
+      },
+      "b71874aa-bf8f-4bb8-84c8-41ab06e83391": {
+        "a": "Insérer du SQL dans l'entrée pour manipuler la base de données",
+        "q": "Qu'est-ce que l'injection SQL ?",
+        "wrong": [
+          "Une instruction mal écrite qui ralentit la base pour chaque utilisateur",
+          "Une sauvegarde de base copiée hors site pour la reprise ici",
+          "Une procédure stockée qui tourne selon un horaire planifié"
+        ],
+        "x": "Corrigez avec des requêtes paramétrées — ne concaténez jamais de chaînes SQL."
+      },
+      "cdf9c2d8-6734-42d7-9853-1cb7e7822281": {
+        "a": "SQLi où l'attaquant déduit les données de réponses vrai/faux",
+        "q": "Qu'est-ce que l'injection SQL aveugle ?",
+        "wrong": [
+          "Une requête que la base exécute sans l'écrire au journal d'audit",
+          "Injection SQL transportée dans des paramètres chiffrés ici même",
+          "Une requête planifiée pour tourner après minuit chaque nuit"
+        ],
+        "x": "Plus lente que la SQLi classique mais tout aussi dangereuse."
+      },
+      "e12a5037-bc44-4379-b661-2ccea5508d75": {
+        "a": "Injecter des scripts qui s'exécutent dans les navigateurs des victimes",
+        "q": "Qu'est-ce que le cross-site scripting (XSS) ?",
+        "wrong": [
+          "Un plugin navigateur qui injecte des publicités dans chaque page visitée",
+          "Une faille côté serveur qui exécute des commandes OS ici même",
+          "Une faille qui forge des requêtes depuis une victime connectée"
+        ],
+        "x": "Vole des sessions ; corrigez par encodage de sortie et Content Security Policy."
+      },
+      "ade88310-520a-460b-a360-a39ddf7c5c05": {
+        "a": "Stocké : sur serveur ; réfléchi : une requête ; DOM : JS côté client",
+        "q": "XSS stocké contre réfléchi contre DOM ?",
+        "wrong": [
+          "Le stocké dure une requête ; le réfléchi persiste sur le serveur dans la pratique",
+          "Le XSS DOM tourne sur le serveur, pas sur le client visé ici au quotidien",
+          "Ce sont trois noms pour exactement la même attaque web ici dans ce contexte"
+        ],
+        "x": "Le stocké est le pire : chaque visiteur est touché."
+      },
+      "d07a61de-48c7-40fa-b994-26002d2c958d": {
+        "a": "Tromper un navigateur connecté pour des actions non voulues pour les équipes",
+        "q": "Qu'est-ce que le CSRF ?",
+        "wrong": [
+          "Voler un cookie de session via un script injecté et le réutiliser ailleurs au quotidien",
+          "Planter un jeton de session forgé dans le navigateur victime au quotidien",
+          "Phisher le mot de passe de l'utilisateur via un faux formulaire dans ce contexte"
+        ],
+        "x": "Les jetons anti-CSRF et les cookies SameSite l'atténuent."
+      },
+      "b623e7d1-1dd2-4139-9416-177fc4dcbe40": {
+        "a": "Parseurs XML résolvant des entités externes pour lire des fichiers ou déclencher SSRF",
+        "q": "Qu'est-ce que XXE ?",
+        "wrong": [
+          "Un schéma XML qui définit quelles balises un document peut contenir dans la pratique au quotidien",
+          "Cacher du code malveillant dans des commentaires XML du fichier au quotidien dans ce contexte",
+          "Un sitemap XML qui liste chaque page du site web concerné dans ce contexte pour les équipes"
+        ],
+        "x": "Désactivez la résolution d'entités externes ; préférez JSON."
+      },
+      "bbbbdf7c-518f-4a3e-b0d4-b978908c3148": {
+        "a": "Capturer des données valides — comme un jeton d'auth — et les renvoyer",
+        "q": "Qu'est-ce qu'une attaque par rejeu ?",
+        "wrong": [
+          "Restaurer une vieille sauvegarde sur les données actuelles, perdant les changements",
+          "Renvoyer un e-mail de réinitialisation de mot de passe ici au quotidien",
+          "Relancer une transaction échouée dans le système de paiement dans ce contexte"
+        ],
+        "x": "Atténuez avec nonces et horodatages."
+      },
+      "2d6ab43c-29c2-4b78-8d68-cfff236b9116": {
+        "a": "Forcer une victime à utiliser un ID de session connu de l'attaquant pour les équipes",
+        "q": "Qu'est-ce que la fixation de session ?",
+        "wrong": [
+          "Un délai de session qui déconnecte les utilisateurs après trente minutes d'inactivité",
+          "Corriger un bug dans la gestion des sessions de l'application au quotidien",
+          "Une règle de pare-feu épinglée à une session précise ici même dans ce contexte"
+        ],
+        "x": "Régénérez les ID de session à la connexion."
+      },
+      "8bb22b73-511a-48e5-a541-1e170a6f3c4a": {
+        "a": "Forcer une crypto plus faible, par ex. dépouiller TLS en HTTP",
+        "q": "Qu'est-ce qu'une attaque par rétrogradation ?",
+        "wrong": [
+          "Revenir à la version précédente de l'application après une mise à jour ratée",
+          "Deviner un mot de passe faible par force brute automatisée au quotidien",
+          "Désactiver les droits administrateur d'un utilisateur du système"
+        ],
+        "x": "HSTS et l'imposition de version de protocole l'atténuent."
+      },
+      "1b23d679-50d0-4360-a882-852abb1fe1f2": {
+        "a": "Extraire des secrets du timing, de la puissance ou du cache",
+        "q": "Qu'est-ce qu'une attaque par canal auxiliaire ?",
+        "wrong": [
+          "Une réponse lente causée par la congestion réseau entre deux sites",
+          "Un canal caché utilisé pour faire sortir des données en douce",
+          "Injecter du code via un port inutilisé du serveur exposé ici"
+        ],
+        "x": "Spectre et Meltdown abusaient de l'exécution spéculative CPU (atténué par microcode, isolation des tables de pages noyau et barrières compilateur) ; le code à temps constant défend la crypto contre le timing."
+      },
+      "462fa952-cc2f-4c7d-9434-f867c5620e29": {
+        "a": "Arithmétique qui boucle, corrompant tailles et allocations pour les équipes",
+        "q": "Qu'est-ce qu'un dépassement d'entier ?",
+        "wrong": [
+          "Une erreur d'arrondi qui perd une fraction de centime à chaque transaction au quotidien",
+          "Un fichier trop grand pour tenir sur le disque de stockage au quotidien",
+          "Un nombre trop grand pour s'afficher à l'écran de l'utilisateur dans ce contexte"
+        ],
+        "x": "Une primitive classique de corruption mémoire."
+      },
+      "47d212ae-faf4-44c8-8381-6a68e0b862d8": {
+        "a": "Utiliser la mémoire après libération, laissant les attaquants la contrôler",
+        "q": "Qu'est-ce que use-after-free ?",
+        "wrong": [
+          "Un programme qui ne rend jamais la mémoire inutile, utilisant lentement toute la RAM",
+          "Un bloc libéré rendu au pool mémoire du système d'exploitation au quotidien",
+          "Une liste libre de blocs en attente de réutilisation par l'app dans ce contexte"
+        ],
+        "x": "Une primitive courante d'exploit navigateur."
+      },
+      "ec98d851-b5ae-4ef1-b422-67fe191ff196": {
+        "a": "Manipuler les requêtes d'annuaire via une entrée non assainie pour les équipes",
+        "q": "Qu'est-ce que l'injection LDAP ?",
+        "wrong": [
+          "Un travail nocturne qui copie les utilisateurs RH dans l'annuaire sans validation",
+          "Exporter chaque utilisateur de l'annuaire vers un fichier plat au quotidien",
+          "Une recherche rapide contre le catalogue global de l'annuaire dans ce contexte"
+        ],
+        "x": "Même famille de correction que SQLi : requêtes paramétrées et échappées."
+      },
+      "1ce544a6-60c9-40a0-bf6f-a799700b3abc": {
+        "a": "Injecter une syntaxe de template qui s'exécute sur le serveur en environnement réel",
+        "q": "Qu'est-ce que l'injection de template côté serveur (SSTI) ?",
+        "wrong": [
+          "Une mise en page HTML que le serveur remplit de contenu ici dans la pratique",
+          "Un publipostage rempli depuis un tableur de contacts clients pour les équipes pour les équipes",
+          "Injecter un script dans un template e-mail qui tourne chez le destinataire sur le terrain"
+        ],
+        "x": "Peut escalader en exécution de code à distance ; sandboxez les templates."
+      },
+      "846654fc-fcdb-4e5d-8ac4-01ee2ac396b9": {
+        "a": "Désynchroniser front-end et back-end pour empoisonner les requêtes",
+        "q": "Qu'est-ce que le HTTP request smuggling ?",
+        "wrong": [
+          "Empoisonner un cache partagé pour servir une réponse malveillante stockée",
+          "Tunneliser HTTP dans des requêtes DNS vers l'extérieur ici au quotidien",
+          "Un proxy lent qui retarde les requêtes des utilisateurs ici"
+        ],
+        "x": "Désyncs CL.TE et TE.CL ; corrigez par un parsing strict."
+      },
+      "5c871295-b309-40b8-9f11-3bc68a7af17f": {
+        "a": "JavaScript : polluer Object.prototype pour altérer le comportement de l'app",
+        "q": "Qu'est-ce que la prototype pollution ?",
+        "wrong": [
+          "Remplir un cache partagé d'entrées périmées servies au mauvais utilisateur dans la pratique",
+          "Injecter du SQL via un objet JavaScript de l'application web au quotidien",
+          "Une fuite mémoire dans un moteur JavaScript du navigateur ici dans ce contexte"
+        ],
+        "x": "Gelez les prototypes et validez les clés de fusion."
+      },
+      "e44614ac-3a6b-41b1-96db-9cff60e5b26a": {
+        "a": "Une app redirigeant vers une URL attaquant via un paramètre",
+        "q": "Qu'est-ce qu'une redirection ouverte ?",
+        "wrong": [
+          "Un raccourcisseur d'URL qui transforme les liens longs en minuscules",
+          "Renvoyer les utilisateurs à la page d'où ils venaient après connexion",
+          "Une redirection de HTTP vers HTTPS pour la sécurité du site"
+        ],
+        "x": "Carburant de phishing : liste d'autorisation des cibles de redirection."
+      },
+      "dab723d0-37fc-4b5b-9911-288febdb5a4d": {
+        "a": "Un calque transparent trompant les clics vers des actions cachées pour les équipes",
+        "q": "Qu'est-ce que le clickjacking ?",
+        "wrong": [
+          "Une fenêtre pop-up qui s'ouvre sur la page quand l'utilisateur clique n'importe où au quotidien",
+          "Un bouton que la page garde invisible jusqu'au survol souris au quotidien dans ce contexte",
+          "Un malware qui enregistre les clics de souris de l'utilisateur dans ce contexte"
+        ],
+        "x": "X-Frame-Options et frame-ancestors l'atténuent."
+      },
+      "0e84d0ee-7c1a-4a6a-b25d-77ac4feb5ebf": {
+        "a": "Revendiquer un enregistrement DNS pendant pointant vers un service mort",
+        "q": "Qu'est-ce que la prise de sous-domaine ?",
+        "wrong": [
+          "Un attaquant réécrivant des enregistrements DNS vivants vers son serveur",
+          "Un domaine acheté et parqué avec des publicités affichées ici",
+          "Enregistrer des noms de domaine sosies de marques connues ici"
+        ],
+        "x": "Auditez les enregistrements DNS contre les ressources réelles."
+      },
+      "edbb5ef6-55c3-4c6a-8fd3-281e6af86a24": {
+        "a": "Corrompre les caches des résolveurs pour rediriger le trafic pour les équipes",
+        "q": "Qu'est-ce que l'empoisonnement de cache DNS ?",
+        "wrong": [
+          "Un vieil enregistrement DNS gardé passé son TTL par un résolveur mal configuré",
+          "Une entrée locale du fichier hosts sur un poste de travail au quotidien",
+          "Enregistrer un domaine similaire à celui de la victime visée dans ce contexte"
+        ],
+        "x": "DNSSEC et les ports sources randomisés l'atténuent."
+      },
+      "ce031678-c8e7-4c2b-89af-89461e5a9b22": {
+        "a": "Empoisonner les tables ARP pour intercepter le trafic LAN pour les équipes",
+        "q": "Qu'est-ce que l'ARP spoofing ?",
+        "wrong": [
+          "Une entrée ARP statique configurée à la main sur un commutateur pour épingler une passerelle",
+          "Usurper une adresse MAC pour contourner la sécurité de port au quotidien dans ce contexte",
+          "Inonder la table MAC d'un commutateur du réseau local ici dans ce contexte"
+        ],
+        "x": "Dynamic ARP Inspection l'atténue."
+      },
+      "390d70b2-cc96-44df-9c61-9e6b8daad5c9": {
+        "a": "Relayer ou altérer secrètement le trafic entre deux parties pour les équipes",
+        "q": "Qu'est-ce qu'une attaque man-in-the-middle ?",
+        "wrong": [
+          "Un tap réseau qui copie le trafic entre deux parties pour surveillance légale",
+          "Un proxy direct par lequel le personnel navigue au bureau ici au quotidien",
+          "Rejouer des paquets capturés plus tard contre le système visé dans ce contexte"
+        ],
+        "x": "L'authentification mutuelle et l'épinglage de certificat l'atténuent."
+      },
+      "b6020976-853a-4012-8d48-a3822cd169df": {
+        "a": "Autoriser le connu bon ; refuser le connu mauvais — l'autorisation gagne",
+        "q": "Validation d'entrée liste d'autorisation contre liste de refus ?",
+        "wrong": [
+          "La liste de refus gagne parce qu'elle bloque chaque chaîne d'attaque connue",
+          "Ce sont exactement la même approche de validation d'entrée ici",
+          "Aucune n'est utile ; seul l'encodage de sortie fonctionne ici"
+        ],
+        "x": "Les listes de refus manquent toujours le prochain contournement."
+      },
+      "3a478541-b04b-4363-b51b-975b4c32f9a2": {
+        "a": "Échapper les données pour leur contexte afin qu'elles ne s'exécutent pas",
+        "q": "Qu'est-ce que l'encodage de sortie ?",
+        "wrong": [
+          "Choisir le jeu de caractères qu'une page utilise pour afficher le texte dans la pratique",
+          "Un filtre qui bloque les mots interdits dans les entrées ici au quotidien",
+          "Chiffrer la sortie avant de l'envoyer au navigateur client dans ce contexte"
+        ],
+        "x": "La correction XSS : encodez pour HTML, JS ou URL selon le cas."
+      },
+      "9fca8864-ff15-423a-92ef-de1aa1fe6964": {
+        "a": "Séparer le code SQL des données pour que l'entrée ne devienne jamais du code",
+        "q": "Qu'est-ce que les requêtes paramétrées ?",
+        "wrong": [
+          "Mettre les résultats en cache pour que la base ne soit jamais touchée par l'entrée",
+          "Échapper les apostrophes dans l'entrée utilisateur du formulaire au quotidien",
+          "Une procédure stockée bâtie de chaînes concaténées à la main dans ce contexte"
+        ],
+        "x": "La correction définitive de l'injection SQL."
+      },
+      "6041a79c-28ea-4a37-b1d0-bc2f0a737adf": {
+        "a": "N'accorder que l'accès nécessaire à la tâche précise",
+        "q": "Qu'est-ce que le moindre privilège ?",
+        "wrong": [
+          "Accorder l'accès à tout le monde pour que personne ne soit bloqué",
+          "N'accorder l'accès à personne dans tout le système concerné",
+          "Un compte administrateur partagé par toute l'équipe projet ici"
+        ],
+        "x": "Il limite le rayon d'impact de toute compromission."
+      },
+      "92836d40-9c55-4b64-ab4e-41d15d6f8fbc": {
+        "a": "Des contrôles en couches pour qu'un échec ne soit jamais fatal",
+        "q": "Qu'est-ce que la défense en profondeur ?",
+        "wrong": [
+          "Un grand pare-feu périmétrique autour de tout le réseau ici",
+          "Un seul contrôle assez fort pour ne jamais échouer sous aucune attaque",
+          "Une porte verrouillée sur la salle des serveurs du bâtiment"
+        ],
+        "x": "Pare-feu plus corrections plus EDR plus sauvegardes — pas une boîte magique."
+      },
+      "11ec6cf1-5811-44af-b35f-3d39faa0616f": {
+        "a": "Retirer services, ports et code inutiles du système visé pour les équipes",
+        "q": "Qu'est-ce que la réduction de surface d'attaque ?",
+        "wrong": [
+          "Ajouter plus de pare-feux devant chaque service pour bloquer les attaquants",
+          "Ajouter plus de capteurs de surveillance sur le réseau interne",
+          "Ajouter plus de logiciels de sécurité sur les hôtes du parc dans ce contexte"
+        ],
+        "x": "Vous ne pouvez pas exploiter ce qui n'est pas là."
+      },
+      "7a6f05b4-79ba-44f1-8a98-d48c3fac62d9": {
+        "a": "Cacher les détails échoue dès qu'ils sont découverts",
+        "q": "Pourquoi la « sécurité par l'obscurité » ne suffit-elle pas ?",
+        "wrong": [
+          "Elle suffit si les détails sont bien cachés aux attaquants ici",
+          "Elle arrête les attaquants de façon permanente et définitive",
+          "Elle arrête les initiés qui ne peuvent pas voir les détails"
+        ],
+        "x": "Principe de Kerckhoffs : le système doit être sûr même entièrement connu."
+      },
+      "0cc89182-2ad4-4502-8364-549c4a0b37b1": {
+        "a": "Horaire routinier pour les corrections normales ; hors bande pour les exploits critiques actifs",
+        "q": "Cadence de correction contre correction d'urgence ?",
+        "wrong": [
+          "Tout corriger immédiatement à chaque sortie, sans aucun test préalable dans la pratique au quotidien",
+          "Corriger une fois par an selon un horaire fixe et rigide ici au quotidien dans ce contexte",
+          "Corriger seulement après une compromission confirmée du système dans ce contexte"
+        ],
+        "x": "La criticité et l'exploitation écrasent le calendrier."
+      },
+      "cf708257-4c14-46b1-8188-68f878e87fb3": {
+        "a": "Règle WAF/IPS protégeant une faille jusqu'à sa correction",
+        "q": "Qu'est-ce que la correction virtuelle ?",
+        "wrong": [
+          "Un hotfix fournisseur appliqué en production sans redémarrage",
+          "Un faux correctif utilisé pour piéger les attaquants curieux",
+          "Restaurer depuis une sauvegarde d'avant la faille découverte"
+        ],
+        "x": "Gagne du temps pour les systèmes hérités incorrigibles."
       }
     }
   }

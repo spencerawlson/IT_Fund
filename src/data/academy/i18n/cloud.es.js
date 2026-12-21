@@ -1,9 +1,8 @@
 // Traducción es (español neutro, registro « tú ») de los mazos de
-// Cloud cl-core-services … cl-containers-iac (5 mazos, 70 tarjetas,
-// 2 puzles) — tramo de tarjetas del 2026-12-20, que acompaña a las
-// 5 lecciones de Cloud traducidas (cl-concepts, mazo gratuito, ya
-// estaba traducido en free-decks.es.js; quedan cl-security, cl-ccsp
-// y cl-sre).
+// Cloud cl-core-services … cl-sre (8 mazos, 101 tarjetas,
+// 3 puzles) — tramos de tarjetas del 2026-12-20/21, que acompañan
+// a las lecciones de Cloud traducidas (cl-concepts, mazo gratuito,
+// ya estaba traducido en free-decks.es.js; Cloud completo 9/9).
 // SOLO FUENTE DE AUTORÍA: la lee scripts/export-content.mjs vía
 // cardsI18n.js; nunca importar desde el código de la aplicación
 // (las respuestas premium no deben entrar en el paquete público).
@@ -760,6 +759,340 @@ export default {
           "La práctica que lo limita es ejecutar el contenedor con más CPU asignada, para que el proceso escapado se sature antes y el kernel del anfitrión lo termine a tiempo"
         ],
         "x": "Retira también capacidades y usa sistemas de archivos de solo lectura."
+      }
+    }
+  },
+  "cl-security": {
+    "title": "Ingeniería de seguridad en la nube",
+    "summary": "Políticas IAM, cifrado, detección y gestión de postura.",
+    "cards": {
+      "676fa4d9-534e-4953-a352-a70905b315bc": {
+        "a": "Un Deny explícito, dondequiera que esté en las políticas",
+        "q": "En la evaluación de políticas IAM de AWS, ¿qué siempre gana?",
+        "wrong": [
+          "Un Allow explícito, dondequiera que esté en las políticas",
+          "La política más reciente adjunta a la cuenta en cuestión aquí",
+          "La política de recurso adjunta al servicio objetivo aquí mismo"
+        ],
+        "x": "Por defecto, denegación implícita; se necesita un allow explícito; el deny explícito anula todo."
+      },
+      "4626af37-605d-4db5-971c-bd551fce30de": {
+        "a": "Una Service Control Policy que limita los permisos de la cuenta",
+        "q": "¿Qué es un SCP?",
+        "wrong": [
+          "Un grupo de seguridad, cortafuegos alrededor de cada instancia en la práctica",
+          "Una política de bucket S3, que controla el acceso a objetos en el día a día",
+          "Una política de clave KMS, que controla quién usa las claves en este contexto"
+        ],
+        "x": "Las SCP no conceden permisos; fijan barreras de protección."
+      },
+      "f2a27425-b78a-43e2-9c66-bca24065b6ed": {
+        "a": "Los roles dan credenciales cortas, rotadas automáticamente",
+        "q": "¿Por qué preferir roles IAM a claves de acceso de larga duración?",
+        "wrong": [
+          "Los roles cuestan menos que usuarios IAM con claves de acceso",
+          "Las claves de acceso no pueden usarse en el código fuente aquí",
+          "Los roles IAM no tienen ningún permiso adjunto por defecto aquí"
+        ],
+        "x": "Usa roles para EC2, Lambda y CI (federación OIDC)."
+      },
+      "5230c583-a647-42b1-a470-39edb8e307ac": {
+        "a": "Cifrado envolvente: la clave de datos hace el cifrado local rápido, la clave maestra (en KMS) solo protege la clave de datos",
+        "q": "¿Por qué cifrar la clave de datos con una clave maestra en lugar de cifrar todos tus datos directamente con la clave maestra?",
+        "wrong": [
+          "Porque cifrar correos exige dos claves distintas a la vez aquí en la práctica en el día a día en este contexto",
+          "Porque cifrar dos veces con AES exige dos claves maestras: la primera cifra los datos, la segunda cifra la primera, eso es la envoltura",
+          "Porque aplicar hash dos veces es más seguro que hacerlo una vez en este contexto para los equipos sobre el terreno"
+        ],
+        "x": "KMS guarda la clave maestra; las claves de datos se usan localmente."
+      },
+      "8fdf9784-b73e-419f-9431-264b3b2d635f": {
+        "a": "Una mala configuración en la nube: CSPM escanea continuamente frente a referencias; no bloquea tráfico en línea como un cortafuegos",
+        "q": "Un escaneo CSPM marca un bucket S3 público. ¿Qué clase de problema encontró y qué no hace CSPM?",
+        "wrong": [
+          "Un hallazgo de pentest, atacando activamente el sistema: un escaneo CSPM sondea la nube como un pentester, explotando el bucket público",
+          "Un problema de costo, siguiendo el gasto en la nube por equipo en el día a día en este contexto para los equipos",
+          "Un fallo de copia de seguridad, faltan instantáneas de recursos en este contexto para los equipos sobre el terreno"
+        ],
+        "x": "Comprobaciones frente a referencias como CIS."
+      },
+      "742e2b84-5681-457f-8ae3-183efbfc0fab": {
+        "a": "Una plataforma que combina CSPM, CWPP y CIEM juntos para los equipos",
+        "q": "¿Qué es CNAPP?",
+        "wrong": [
+          "Una VPN en la nube, tunelizando tráfico a la oficina central",
+          "Solo un SIEM, recopilando registros de todas partes aquí mismo",
+          "Una distribución de Kubernetes, el clúster empaquetado de un proveedor"
+        ],
+        "x": "Cloud-Native Application Protection Platform."
+      },
+      "249db65c-ccd5-4cf4-a339-d5bd8ab8e0e5": {
+        "a": "Detección de amenazas desde CloudTrail, Flow Logs y DNS",
+        "q": "¿Qué hace AWS GuardDuty?",
+        "wrong": [
+          "Bloquea todos los ataques, deteniendo cada amenaza en seco aquí",
+          "Cifra los datos, mezclándolos antes de cualquier almacenamiento",
+          "Gestiona IAM, controlando quién puede hacer qué en la cuenta"
+        ],
+        "x": "Azure: Defender for Cloud; GCP: Security Command Center."
+      },
+      "3933fbe6-2c2b-4e2b-b6dc-b2e7de9658cc": {
+        "a": "Requiere un token de sesión, bloqueando la mayoría de robos SSRF",
+        "q": "¿Por qué exigir IMDSv2 en EC2?",
+        "wrong": [
+          "Acelera el arranque almacenando metadatos en caché local aquí en la práctica",
+          "Cuesta menos que el antiguo servicio de metadatos de instancia en el día a día",
+          "Activa IPv6 en todas las instancias de la cuenta en cuestión en este contexto"
+        ],
+        "x": "La brecha de Capital One (2019) usó SSRF contra los metadatos de instancia."
+      },
+      "8c5cb75c-4f79-4aff-a3ac-2af50e92dd0b": {
+        "a": "Ajustes que anulan cualquier ACL o política pública",
+        "q": "¿Qué es S3 Block Public Access?",
+        "wrong": [
+          "Cifrado en reposo, mezclando cada objeto almacenado en S3 aquí",
+          "Versionado, guardando cada copia anterior de los objetos aquí",
+          "Una CDN, almacenando objetos públicos cerca de los clientes"
+        ],
+        "x": "Actívalo a nivel de cuenta por defecto."
+      },
+      "42e81859-8fd3-4e83-acb5-5782844f377d": {
+        "a": "Gestionar derechos para encontrar permisos excesivos aquí",
+        "q": "¿Qué es CIEM?",
+        "wrong": [
+          "Correo en la nube, buzones alojados para la empresa completa",
+          "Imágenes de contenedores, aplicaciones empaquetadas listas aquí",
+          "Informes de costos, desglosando la factura mensual de la nube"
+        ],
+        "x": "La mayoría de las identidades en la nube usa una fracción mínima de lo que se les concede."
+      },
+      "ab6a2daf-7b57-47c9-8adf-d059d531a4ea": {
+        "a": "Una cuenta de administrador de emergencia estrictamente controlada",
+        "q": "¿Qué es una cuenta break-glass?",
+        "wrong": [
+          "Un admin compartido, un inicio de sesión para todo el equipo en la práctica",
+          "Una cuenta de prueba, usada para probar cosas sin riesgo aquí en el día a día",
+          "Una cuenta de servicio, usada por aplicaciones, no personas en este contexto"
+        ],
+        "x": "Monitoreada, protegida con MFA, usada solo cuando el acceso normal falla."
+      }
+    }
+  },
+  "cl-ccsp": {
+    "title": "Gobierno de seguridad en la nube (conceptos CCSP)",
+    "summary": "Ciclo de vida de los datos, aspectos legales y aseguramiento en la nube.",
+    "cards": {
+      "f0f7b380-b47c-4f7d-b710-1c0a8964feed": {
+        "a": "Crear, almacenar, usar, compartir, archivar, destruir",
+        "q": "¿Cuáles son las etapas del ciclo de vida de datos en la nube de la CSA?",
+        "wrong": [
+          "Recopilar, procesar, eliminar los datos al final del ciclo aquí",
+          "Planificar, construir, operar los sistemas en la nube pública",
+          "Ingerir, analizar, visualizar los datos en tableros de control"
+        ],
+        "x": "Aplica controles en cada etapa."
+      },
+      "06404bec-51bc-4b2d-9b4d-f772087bd9bf": {
+        "a": "Destruir las claves para que los datos sean irrecuperables",
+        "q": "¿Qué es el crypto-shredding?",
+        "wrong": [
+          "Triturar físicamente los discos, reduciéndolos a trozos finos",
+          "Eliminar los archivos, quitándolos del disco de almacenamiento",
+          "Sobrescribir con ceros, borrando cada sector del disco duro"
+        ],
+        "x": "La forma práctica de sanitizar datos en la nube."
+      },
+      "d6c17b98-90fa-43d6-a830-3ec0c311ce41": {
+        "a": "Soberanía de datos: los datos están sujetos a las leyes del país donde residen, así que la región debe mantenerlos bajo la ley de la UE",
+        "q": "Un cliente europeo exige que sus datos nunca salgan de la UE. ¿Qué requisito es y qué debe cumplir la región en la nube?",
+        "wrong": [
+          "Tener tu propio centro de datos, construido en tu terreno aquí en la práctica en el día a día en este contexto para los equipos",
+          "Cifrar los datos, mezclándolos antes de cualquier almacenamiento en el día a día en este contexto para los equipos sobre el terreno",
+          "Autoalojar las claves, guardándolas en tus servidores: si tienes las claves localmente, los datos quedan bajo tu ley donde estén en este contexto"
+        ],
+        "x": "Las reglas de residencia impulsan la selección de región para datos regulados."
+      },
+      "e04ebb09-632c-42f4-b754-9b0e5d68c17d": {
+        "a": "Un marco de controles de seguridad específico para la nube",
+        "q": "¿Qué es la Cloud Controls Matrix de la CSA?",
+        "wrong": [
+          "Una hoja de precios, lo que cuesta cada servicio por hora aquí",
+          "Un diagrama de red, que muestra cómo se conectan los sistemas",
+          "Una política de Kubernetes, reglas para pods y namespaces aquí"
+        ],
+        "x": "El registro CSA STAR publica evaluaciones de proveedores."
+      },
+      "eab88895-f195-4b7b-99c5-a0680bdbb224": {
+        "a": "Bring your own key / hold your own key para el cifrado del proveedor",
+        "q": "¿Qué significa BYOK / HYOK?",
+        "wrong": [
+          "Trae tu propio teclado para escribir en las consolas en la nube en la práctica",
+          "Un modelo de licencias donde traes tus licencias de software en el día a día",
+          "Un método de copia de seguridad hacia otro proveedor en la nube"
+        ],
+        "x": "Más control sobre las claves, más responsabilidad operativa."
+      },
+      "56a1713c-b8b7-4576-b955-a4f7fee6f51c": {
+        "a": "Datos distribuidos, controlados por el proveedor en la nube",
+        "q": "¿Por qué el e-discovery es más difícil en la nube?",
+        "wrong": [
+          "Los datos en la nube están cifrados, mezclados antes de guardar",
+          "No hay datos, nada se almacena en ninguna parte de la nube aquí",
+          "Las leyes no aplican, la nube no está regulada en absoluto aquí"
+        ],
+        "x": "Los contratos deben definir legal hold y soporte de acceso."
+      },
+      "85f51735-e61d-4961-b356-60c8ee9a00d0": {
+        "a": "Fallos de aislamiento que exponen datos entre clientes aquí",
+        "q": "¿Qué es el riesgo multi-tenant?",
+        "wrong": [
+          "Demasiados usuarios por cuenta, compartiendo un inicio de sesión",
+          "Pagar dos veces, facturado otra vez por el mismo servicio aquí",
+          "Solapamiento DNS, dos zonas reclamando los mismos nombres aquí"
+        ],
+        "x": "Los proveedores mitigan con aislamiento de hipervisor y lógico."
+      },
+      "bf7ed338-c265-4139-bede-e65ea1cd81d2": {
+        "a": "Objetivos de disponibilidad, respuesta de soporte y remedios",
+        "q": "¿Qué debe definir un SLA en la nube?",
+        "wrong": [
+          "Solo precios, lo que cuesta cada servicio por hora exacta aquí",
+          "Nombres de empleados, quién trabaja en el equipo de soporte",
+          "El código fuente, el código de la aplicación en sí completo"
+        ],
+        "x": "Los créditos de servicio rara vez cubren pérdidas reales del negocio."
+      },
+      "bd8e4fad-d6c3-43bc-8ade-b865f772a4be": {
+        "a": "Los proveedores rara vez permiten auditorías de clientes; dependes de informes de terceros",
+        "q": "¿Cuál es el problema del «derecho a auditar» en la nube?",
+        "wrong": [
+          "Los clientes siempre pueden auditar centros de datos aquí mismo en la práctica en el día a día",
+          "Los clientes pueden auditar cualquier centro de datos a pedido en el día a día",
+          "Solo para servicios SaaS alojados en el proveedor en la nube en este contexto"
+        ],
+        "x": "Usa atestaciones SOC 2, ISO 27001 y FedRAMP."
+      },
+      "16e71936-a28f-40f4-a4fb-2b00ca0973ce": {
+        "a": "Autorización del gobierno de EE. UU. para servicios en la nube",
+        "q": "¿Qué es FedRAMP?",
+        "wrong": [
+          "Una ley europea de privacidad, que regula datos personales aquí",
+          "Una región en la nube, zona geográfica de centros de datos aquí",
+          "Un estándar de tarjetas, reglas para manejar tarjetas de pago"
+        ],
+        "x": "Líneas base Low, Moderate y High basadas en NIST SP 800-53."
+      }
+    }
+  },
+  "cl-sre": {
+    "title": "Confiabilidad y observabilidad",
+    "summary": "SLO, presupuestos de error, los tres pilares e ingeniería del caos.",
+    "cards": {
+      "eae1a4e7-01c4-4922-8fc9-45a6c6678808": {
+        "a": "Indicador medido, meta interna, promesa contractual aquí",
+        "q": "¿SLI frente a SLO frente a SLA?",
+        "wrong": [
+          "SLI, SLO y SLA son la misma medida de confiabilidad del servicio",
+          "El SLA es interno, nunca compartido con clientes del servicio",
+          "El SLO es contractual, escrito en cada acuerdo con clientes"
+        ],
+        "x": "P. ej. SLI latencia; SLO 99,9 % bajo 300 ms; SLA con penalizaciones."
+      },
+      "40da65bd-32e6-41b3-80a5-c2794e826c18": {
+        "a": "La falta de confiabilidad permitida que implica el SLO",
+        "q": "¿Qué es un presupuesto de error?",
+        "wrong": [
+          "Un presupuesto financiero, cuánto dinero hay disponible aquí mismo",
+          "Un conteo de errores, cuántos defectos están abiertos ahora aquí",
+          "Una cuota de copia de seguridad, cuánto puede almacenarse seguro"
+        ],
+        "x": "99,9 % mensual permite unos 43 minutos de inactividad."
+      },
+      "747c221d-2014-4ca3-b219-1c9dac2e0990": {
+        "a": "Métricas, registros y trazas de solicitudes del servicio",
+        "q": "¿Cuáles son los tres pilares de la observabilidad?",
+        "wrong": [
+          "CPU, RAM y disco de los servidores que alojan el servicio aquí",
+          "Alertas, tickets y tableros del equipo de guardia de turno aquí",
+          "Dev, test y prod, los entornos de entrega del código fuente"
+        ],
+        "x": "OpenTelemetry es el estándar abierto para recopilar los tres."
+      },
+      "b1056e1a-0913-4609-852c-881e0c4e561a": {
+        "a": "Latencia, tráfico, errores y saturación del servicio",
+        "q": "¿Cuáles son las cuatro señales doradas?",
+        "wrong": [
+          "CPU, RAM, disco y red de las máquinas del centro de datos aquí",
+          "Disponibilidad, costo, usuarios y errores del producto en línea",
+          "RPO, RTO, MTTR y MTBF de los planes de recuperación aquí"
+        ],
+        "x": "Del libro SRE de Google."
+      },
+      "fd32ebd2-03d5-4071-90f1-c7b9f050005e": {
+        "a": "Seguir una solicitud a través de muchos servicios aquí",
+        "q": "¿Para qué sirve el rastreo distribuido?",
+        "wrong": [
+          "Contar líneas de registro por servicio en el sistema completo",
+          "Seguir los costos de cada servicio en la nube facturado al mes",
+          "Mapear las subredes de la VPC de producción por completo aquí"
+        ],
+        "x": "Encuentra el salto lento o fallido."
+      },
+      "28b936c1-758c-46f0-882b-8754586c313e": {
+        "a": "Inyectar fallos deliberadamente para probar la resiliencia",
+        "q": "¿Qué es la ingeniería del caos?",
+        "wrong": [
+          "Despliegues aleatorios, entregar código sin ningún plan preciso",
+          "Sin pruebas, entregar código directo a producción sin red aquí",
+          "Un método de hackeo, entrar desde fuera del sistema objetivo"
+        ],
+        "x": "Empieza pequeño en staging, con un radio de impacto definido."
+      },
+      "a5387a4d-5fad-447f-ac7e-34ce87e1e14c": {
+        "a": "Señala impacto en el usuario con una respuesta clara",
+        "q": "¿Qué hace accionable una alerta?",
+        "wrong": [
+          "Se dispara a menudo, varias veces al día en promedio aquí mismo",
+          "Usa el rojo, el color del peligro en las consolas de monitoreo",
+          "Va a todo el mundo en la empresa al mismo tiempo siempre aquí"
+        ],
+        "x": "Alerta sobre síntomas (consumo del SLO), no cada causa."
+      },
+      "2d6c2074-6cca-4f04-b677-be782cc49e6c": {
+        "a": "Una revisión centrada en sistemas, no en individuos aquí",
+        "q": "¿Qué es un postmortem sin culpa?",
+        "wrong": [
+          "Despedir personal, echar a quien causó la caída mayor del servicio",
+          "Saltar las revisiones, seguir adelante sin aprender nada aquí",
+          "Un proceso legal, con abogados y presentaciones judiciales"
+        ],
+        "x": "Fomenta reportes honestos."
+      },
+      "39c57341-4f83-4a8d-87b3-7ec460d5ad25": {
+        "a": "Trabajo operativo manual, repetitivo y automatizable aquí",
+        "q": "¿Qué es el toil en SRE?",
+        "wrong": [
+          "Trabajo de ingeniería difícil en funciones nuevas del producto",
+          "El pago de guardia por noches y fines de semana trabajados aquí",
+          "La planificación de proyectos con las partes interesadas aquí"
+        ],
+        "x": "Google SRE busca mantenerlo bajo el 50 % del tiempo."
+      },
+      "21b50971-7a8f-4c4f-a4e4-f7dc33e53b4a": {
+        "a": "Mantiene el tráfico lejos hasta que el pod puede servir",
+        "q": "¿Qué hace una sonda de readiness en Kubernetes?",
+        "wrong": [
+          "Reinicia pods, matándolos y recreándolos desde cero aquí mismo",
+          "Escala nodos, añadiendo más máquinas worker al clúster aquí",
+          "Rota secretos, reemplazando contraseñas con frecuencia aquí"
+        ],
+        "x": "Las sondas de liveness reinician contenedores atascados."
+      }
+    },
+    "puzzles": {
+      "cd93d211-317e-43b8-8d53-0d9db0d1f0d4": {
+        "prompt": "Un mes de 30 días con un SLO de disponibilidad del 99,9 % permite ¿cuántos minutos de inactividad?",
+        "x": "30 × 24 × 60 = 43.200 minutos, y el 0,1 % de eso es 43,2 minutos. Ese es tu presupuesto de error."
       }
     }
   }

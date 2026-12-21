@@ -1,5 +1,7 @@
 // Traducción al español de las lecciones de Operaciones de
-// Ciberseguridad — solo fuente de autoría, leída por
+// Ciberseguridad (13/37: cy-linux … cy-vulns en orden de lecciones;
+// cy-threat-intel … cy-vulns añadidas el 2026-12-21) — solo fuente
+// de autoría, leída por
 // scripts/export-content.mjs. Nunca importar desde el código de la
 // aplicación: los cuerpos premium traducidos pasan por la API de
 // contenido con derecho de acceso, igual que el inglés.
@@ -563,4 +565,584 @@ export default {
       { title: 'Descripción general del acceso condicional de Microsoft Entra', url: 'https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview' },
     ],
   },
+  "cy-threat-intel": {
+    "cheatSheet": [
+      [
+        "Estratégica / operacional / táctica",
+        "Líderes / campañas / TTP e IoC"
+      ],
+      [
+        "Ciclo de vida",
+        "Dirección, recopilación, procesamiento, análisis, difusión, retroalimentación"
+      ],
+      [
+        "CISA KEV",
+        "Explotadas conocidas: corregir primero"
+      ],
+      [
+        "EPSS",
+        "Probabilidad de explotación pronta"
+      ],
+      [
+        "Atribución",
+        "Quién: difícil, menos accionable que los TTP"
+      ],
+      [
+        "TLP",
+        "RED, AMBER, GREEN, CLEAR"
+      ],
+      [
+        "Hipótesis",
+        "Afirmación comprobable sobre el comportamiento atacante"
+      ],
+      [
+        "Stack counting",
+        "Valores raros en la flota"
+      ],
+      [
+        "Resultado de la caza",
+        "Una detección nueva o mejor"
+      ],
+      [
+        "Honeytokens",
+        "Credenciales señuelo: alertas de alta fidelidad"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Pirámide del dolor\nValores hash        d41d8cd9...        trivial de cambiar para el atacante\nDirecciones IP      185.220.101.4      fácil\nDominios            upd-check[.]net    simple\nArtefactos          clave Run 'Updater' molesto\nHerramientas        Cobalt Strike      desafiante\nTTP                 T1003.001 LSASS    duro: obliga a una técnica nueva",
+        "explanation": "Bloquear un hash le cuesta al atacante una recompilación; detectar el acceso a la memoria LSASS le cuesta su método. Prioriza la inteligencia que puedas convertir en detecciones de comportamiento.",
+        "title": "Del IOC al TTP"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "CISA Known Exploited Vulnerabilities Catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "FIRST — Exploit Prediction Scoring System (EPSS)",
+        "url": "https://www.first.org/epss/"
+      },
+      {
+        "title": "FIRST — Traffic Light Protocol",
+        "url": "https://www.first.org/tlp/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "La inteligencia de amenazas viene en tres niveles, desde la sala de juntas hasta la consola del SOC.",
+          {
+            "stack": {
+              "items": [
+                {
+                  "badge": "S",
+                  "does": "Tendencias y riesgos a largo plazo para quienes deciden.",
+                  "name": "Estratégica",
+                  "tag": "Líderes"
+                },
+                {
+                  "badge": "O",
+                  "does": "Campañas específicas en el medio: quién, qué y cuándo.",
+                  "name": "Operacional",
+                  "tag": "Planificadores"
+                },
+                {
+                  "badge": "T",
+                  "does": "TTP e IoC para detectar y bloquear.",
+                  "name": "Táctica",
+                  "tag": "Defensores"
+                }
+              ],
+              "title": "Niveles de inteligencia"
+            }
+          },
+          "El ciclo de vida de la inteligencia parte de las preguntas que tu organización necesita responder, no de los feeds que puedas comprar.",
+          {
+            "stack": {
+              "items": [
+                {
+                  "badge": "1",
+                  "does": "Fijar requisitos: ¿qué decisiones debe apoyar esta inteligencia?",
+                  "name": "Dirección"
+                },
+                {
+                  "badge": "2",
+                  "does": "Reunir datos de feeds, registros, OSINT y socios.",
+                  "name": "Recopilación"
+                },
+                {
+                  "badge": "3",
+                  "does": "Normalizar, traducir y deduplicar los datos brutos.",
+                  "name": "Procesamiento"
+                },
+                {
+                  "badge": "4",
+                  "does": "Convertir datos en juicios que responden a los requisitos.",
+                  "name": "Análisis"
+                },
+                {
+                  "badge": "5",
+                  "does": "Entregarla a la audiencia correcta en forma utilizable.",
+                  "name": "Difusión"
+                },
+                {
+                  "badge": "6",
+                  "does": "Preguntar a los consumidores qué ayudó y refinar el ciclo siguiente.",
+                  "name": "Retroalimentación"
+                }
+              ],
+              "title": "El ciclo de vida de la inteligencia"
+            }
+          }
+        ],
+        "heading": "Niveles y ciclo de vida de la inteligencia"
+      },
+      {
+        "body": [
+          "El catálogo Known Exploited Vulnerabilities (KEV) de CISA lista vulnerabilidades confirmadas como explotadas en el mundo real; corrige esas primero (las agencias federales de EE. UU. tienen plazos obligatorios). EPSS, de FIRST, estima la probabilidad de que una vulnerabilidad se explote pronto. Combina KEV, EPSS, CVSS y el contexto de tus activos en lugar de ordenar solo por CVSS.",
+          "La atribución — identificar quién está detrás de un ataque — es difícil y a menudo menos útil para un defensor que conocer los TTP, que es lo que realmente puedes detectar."
+        ],
+        "heading": "Priorizar qué corregir"
+      },
+      {
+        "body": [
+          "El Traffic Light Protocol etiqueta cuán ampliamente puede compartirse la inteligencia: TLP:RED (solo destinatarios nombrados), AMBER, GREEN y TLP:CLEAR (público).",
+          "Una caza parte de una hipótesis comprobable sobre el comportamiento del atacante en tu entorno, como «los atacantes usan tareas programadas para persistencia en servidores». El stack counting cuenta ocurrencias de un valor en la flota para revelar valores raros: un autorun en 3 de 5.000 equipos destaca de inmediato.",
+          "Una caza exitosa debería producir una detección automatizada nueva o mejorada. Las cacerías que no encuentran nada igualmente documentan la cobertura."
+        ],
+        "heading": "Compartición y caza"
+      },
+      {
+        "body": [
+          "La ventaja clave de la tecnología de engaño (deception) son alertas de muy alta fidelidad, porque los usuarios legítimos nunca tocan los señuelos. Los honeytokens, como credenciales falsas plantadas en memoria o archivos, atrapan a los atacantes durante el movimiento lateral."
+        ],
+        "heading": "Engaño"
+      },
+      {
+        "body": [
+          "Empieza con un informe real: la inteligencia dice que un afiliado de ransomware explota appliances VPN expuestos a Internet, y lista las direcciones IP y user-agents de sus escaneos. El informe solo no cambia nada: la caza es lo que lo convierte en defensa.",
+          "Formula una hipótesis comprobable: «Si el afiliado nos sondeó, los registros de nuestra puerta de enlace VPN mostrarán intentos de autenticación desde esas direcciones en los últimos 30 días». Busca en los registros y verifica si algún intento tuvo éxito: un sondeo es ruido, un inicio de sesión exitoso es un incidente.",
+          "Encuentres lo que encuentres, cierra el ciclo. Un hallazgo se convierte en contención, una dirección bloqueada y una nueva detección del patrón de escaneo. Ningún hallazgo igualmente produce algo: una detección que ahora vigila el patrón y una nota de que la cobertura existe. Esa es la diferencia entre recopilar inteligencia y usarla."
+        ],
+        "heading": "Una caza trabajada: de la inteligencia a la detección"
+      }
+    ],
+    "overview": [
+      "La inteligencia de amenazas solo es útil cuando cambia lo que hacen los defensores: qué vulnerabilidad corregir primero, qué comportamiento cazar, qué detección escribir. La caza (hunting) cierra el ciclo probando la inteligencia contra tu propio entorno.",
+      "Esta lección cubre los niveles de inteligencia y su ciclo de vida, la priorización de vulnerabilidades con KEV y EPSS, la atribución, las reglas de compartición (TLP), hipótesis y técnicas de caza, y el engaño (deception)."
+    ]
+  },
+  "cy-detection-labs": {
+    "cheatSheet": [
+      [
+        "T1110 credential stuffing",
+        "Ráfaga de 401, muchos usuarios, una fuente"
+      ],
+      [
+        "T1595 enumeración",
+        "Pico de 404, muchas rutas distintas"
+      ],
+      [
+        "T1552.005 SSRF",
+        "url= a 169.254.169.254"
+      ],
+      [
+        "T1083 traversal",
+        "Decodificar primero; vigilar %252e doble codificación"
+      ],
+      [
+        "Volumétrica frente a slowloris",
+        "RPS alto frente a concurrencia que nunca completa"
+      ],
+      [
+        "connflood",
+        "Conexiones ≈ solicitudes"
+      ],
+      [
+        "Rapid reset",
+        "CVE-2023-44487: abiertos ≫ completados"
+      ],
+      [
+        "NTP monlist",
+        "~556x, puerto UDP de origen 123"
+      ],
+      [
+        "Reflexión memcached",
+        "10.000x+, UDP 11211"
+      ],
+      [
+        "T1036 disfraz",
+        "Extensión doble o incoherente"
+      ],
+      [
+        "T1547.001 / T1053.005",
+        "Clave Run (Sysmon 12/13) / tarea (4698)"
+      ],
+      [
+        "T1071 beacon",
+        "Periodicidad, no volumen"
+      ],
+      [
+        "events.jsonl",
+        "Verdad fundamental para calificar detecciones"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "rule: encoded_powershell\ntest:\n  given:  process.command_line = \"powershell.exe -nop -enc SQBFAFgA\"\n  expect: alert\n  given:  process.command_line = \"powershell.exe -File backup.ps1\"\n  expect: no_alert",
+        "explanation": "Cada regla viene con una muestra maliciosa y una benigna, así un cambio que rompe la detección o inunda a los analistas con falsos positivos falla en CI, no en producción.",
+        "title": "Una prueba de detección como código"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "DetectionLab — Chris Long",
+        "url": "https://github.com/clong/DetectionLab"
+      },
+      {
+        "title": "Atomic Red Team",
+        "url": "https://github.com/redcanaryco/atomic-red-team"
+      },
+      {
+        "title": "Splunk Attack Range",
+        "url": "https://github.com/splunk/attack_range"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "El credential stuffing (T1110) se ve como una ráfaga de respuestas 401 para muchos nombres de usuario distintos desde una fuente contra `/login`. La enumeración y el directory busting (T1595) se ven como un pico de 404 en muchas rutas distintas desde una fuente, con algunos 200 que revelan contenido real; los accesos a `/.git`, `/.env` o rutas de administración merecen atención.",
+          "El ejercicio SSRF apunta un parámetro `url=` a `169.254.169.254`, el endpoint de metadatos de instancia en la nube, donde SSRF puede filtrar credenciales IAM (T1552.005). Un nivel web nunca debería obtener URL arbitrarias suministradas por el usuario. Para path traversal (T1083), un valor `file=` como `..%2f..%2fetc/passwd` enseña la regla de coincidencia: decodifica una vez antes de comparar y vigila la doble codificación (`%252e`) que una sola decodificación deja como `%2e`."
+        ],
+        "heading": "Rastros de ataques web"
+      },
+      {
+        "body": [
+          "En la víctima, una inundación volumétrica muestra muchas solicitudes por segundo en conexiones reutilizadas; slowloris muestra la concurrencia subiendo mientras las solicitudes nunca se completan. Una inundación de conexiones abre un socket nuevo por solicitud (conexiones ≈ solicitudes), mientras una volumétrica reutiliza conexiones keep-alive (solicitudes muy superiores a las conexiones).",
+          "El vector rapid-reset modela CVE-2023-44487: los flujos iniciados superan ampliamente a los completados, y las conexiones se abren y luego abortan o se reinician casi de inmediato.",
+          "El lab de amplificación mide el factor de amplificación de cada protocolo sin atacar a nadie, porque nunca falsifica una IP de origen: las respuestas grandes vuelven al remitente. NTP `monlist` amplifica unas 556x, respondiendo desde el puerto UDP de origen 123; memcached sobre UDP 11211 es mucho mayor (CISA lista 10.000x a 51.000x), por eso servidores memcached expuestos estuvieron detrás de inundaciones récord."
+        ],
+        "heading": "DDoS y amplificación"
+      },
+      {
+        "body": [
+          "El señuelo se disfraza (T1036) con una extensión doble o incoherente: el nombre afirma `.pdf` o `.txt`, pero el tipo real es ejecutable. Correlaciona la Mark of the Web (Zone.Identifier) del archivo descargado con su ejecución posterior.",
+          "La etapa de persistencia escribe una clave Run, atrapada por los Event ID 12 y 13 de Sysmon (clave y valor de registro establecidos) en `...\\CurrentVersion\\Run` o por un diff de Autoruns (T1547.001), y simula una tarea programada, atrapada por el Event ID 4698 de Security o `schtasks.exe` en la telemetría de procesos (T1053.005). Su beacon C2 (T1071) se encuentra por la periodicidad, no el volumen: pequeños check-ins repetidos a un destino en un intervalo casi constante."
+        ],
+        "heading": "La cadena del señuelo de tarjeta de regalo"
+      },
+      {
+        "body": [
+          "Cada lab escribe un archivo `events.jsonl`: una línea de tiempo de verdad fundamental de exactamente lo que hizo la simulación. Ejecuta un ejercicio, captúralo con Sysmon, EDR o Wireshark y luego compara tus alertas con la clave. Todo lo que esté en la clave y no hayas atrapado es tu próxima detección por escribir."
+        ],
+        "heading": "Califícate con la clave de respuestas"
+      }
+    ],
+    "overview": [
+      "Leer sobre detecciones solo llega hasta cierto punto. Las simulaciones CyberSecurity_Lab generan rastros reales de ataque de forma segura, para que puedas ejecutar un ejercicio, capturarlo con tus propias herramientas y verificar qué atrapaste realmente.",
+      "Esta lección recorre los cuatro labs (ataques web, DDoS, amplificación y la cadena del señuelo de tarjeta de regalo), cómo se ve cada ataque en la telemetría y cómo usar la clave de respuestas de cada lab para calificar tus detecciones."
+    ]
+  },
+  "cy-threat-actors": {
+    "cheatSheet": [
+      [
+        "APT",
+        "Con recursos, paciente, dirigida (a menudo Estado-nación)"
+      ],
+      [
+        "Hacktivista",
+        "Causa política, quiere publicidad"
+      ],
+      [
+        "Tipos de insider",
+        "Malicioso, negligente, comprometido"
+      ],
+      [
+        "TTP",
+        "Tácticas, técnicas, procedimientos"
+      ],
+      [
+        "Whaling",
+        "Spear phishing dirigido a ejecutivos"
+      ],
+      [
+        "Vishing / smishing",
+        "Phishing por voz / SMS"
+      ],
+      [
+        "BEC",
+        "Fraude de correo ejecutivo, normalmente sin malware"
+      ],
+      [
+        "Pretexting",
+        "Escenario inventado para extraer información"
+      ],
+      [
+        "Baiting",
+        "Señuelo tentador: USB, descarga falsa"
+      ],
+      [
+        "Tailgating",
+        "Seguir a alguien por una puerta segura"
+      ],
+      [
+        "Watering hole",
+        "Comprometer sitios que visita el objetivo"
+      ],
+      [
+        "Typosquatting",
+        "Dominios parecidos para phishing"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Tipo de actor      Motivo          Objetivo típico       Relevancia para un hospital regional\n-----------------  --------------  --------------------  ------------------------------------\nBanda ransomware   Dinero          Quien pague           Alta\nEstado-nación      Espionaje       Investigación, gob.   Media (datos de ensayos clínicos)\nHacktivista        Ideología       Sitios públicos       Baja-media\nInsider            Dinero/rencor   Su empleador          Media",
+        "explanation": "El modelado de amenazas empieza por quién probablemente vendrá por ti y por qué; eso, no los titulares, decide adónde va el presupuesto.",
+        "title": "Perfilar un actor para tu organización"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "MITRE ATT&CK — Groups",
+        "url": "https://attack.mitre.org/groups/"
+      },
+      {
+        "title": "The DFIR Report",
+        "url": "https://thedfirreport.com/"
+      },
+      {
+        "title": "CISA — Actores cibernéticos de Estado-nación",
+        "url": "https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Las amenazas persistentes avanzadas (APT), normalmente respaldadas por un Estado-nación, tienen recursos, paciencia y objetivo: permanecen meses en redes persiguiendo espionaje o sabotaje. Los atacantes oportunistas rocían ransomware y phishing ampliamente, optimizando el volumen en lugar de una víctima específica.",
+          "Los hacktivistas actúan por causas políticas o sociales y quieren publicidad: las desfiguraciones y el DDoS son su firma. El crimen organizado quiere dinero y opera ransomware-as-a-service como un negocio. Los insiders vienen en tres sabores: malicioso, negligente (el usuario que hizo clic) y comprometido (cuya cuenta ahora maneja un externo). El shadow IT — aplicaciones no sancionadas con datos reales — es un riesgo adyacente al insider que vive por completo fuera de la visibilidad de seguridad.",
+          "TTP significa tácticas, técnicas y procedimientos: el manual del atacante. MITRE ATT&CK cataloga los TTP para que los defensores detecten patrones de comportamiento en lugar de perseguir indicadores individuales. Perfilar qué actores atacan tu sector te dice qué TTP priorizar."
+        ],
+        "heading": "Quién ataca y por qué"
+      },
+      {
+        "body": [
+          "El phishing es engaño masivo por correo; el spear phishing apunta a personas específicas; el whaling apunta a altos ejecutivos con pretextos muy investigados. El vishing traslada la estafa a llamadas de voz («soporte de TI» pidiendo tu código MFA) y el smishing a mensajes de texto, a menudo falsas alertas de entrega o bancarias.",
+          "El compromiso de correo empresarial (BEC) rara vez lleva malware: una cuenta ejecutiva suplantada o secuestrada ordena una transferencia o un cambio de factura solo por confianza, por eso los equipos de finanzas necesitan su propia capacitación. El pretexting inventa un escenario para extraer información, el baiting ofrece algo tentador (el USB en el estacionamiento) y el tailgating sigue a una persona autorizada por una puerta segura.",
+          "Los ataques watering hole comprometen sitios web que los objetivos ya visitan en lugar de atacarlos directamente. El typosquatting registra dominios parecidos para cosechar credenciales. Las campañas de influencia coordinan desinformación mediante personas falsas. El clone phishing copia un correo real y cambia los enlaces por maliciosos, mientras el pharming envenena DNS para que incluso URL bien escritas aterricen en la copia del atacante. La defensa contra todo eso es proceso y cultura: verifica fuera de banda."
+        ],
+        "heading": "Vectores de ingeniería social"
+      },
+      {
+        "body": [
+          "Saber quién podría atacarte solo es útil si cambia lo que haces. Empieza con los actores realistamente interesados en tu organización y busca las técnicas que se sabe que usan; los grupos de MITRE ATT&CK y los informes de amenazas de proveedores las listan. Luego verifica si tus registros verían esas técnicas y si tus controles las detendrían. Esa lista de brechas es una hoja de ruta de seguridad mucho mejor que un top diez genérico.",
+          "La capacidad y el motivo también fijan expectativas para la respuesta a incidentes. Una banda de ransomware motivada por dinero quiere un pago rápido y pasará del acceso al cifrado en días. Un grupo patrocinado por un Estado puede permanecer oculto meses, así que encontrar un implante debería iniciar una caza de otros en lugar de terminar reinstalando una máquina."
+        ],
+        "heading": "Convertir el conocimiento de actores en defensa"
+      }
+    ],
+    "overview": [
+      "Toda defensa empieza por saber quién podría atacar y por qué. Un banco enfrenta al crimen organizado que persigue dinero; un contratista de defensa enfrenta a Estados-nación que persiguen secretos; todos enfrentan phishing. Los actores de amenazas difieren en recursos, paciencia y objetivos, y esas diferencias dictan qué controles importan más.",
+      "Esta lección cubre los principales tipos de actores (APT de Estado-nación, hacktivistas, insiders, crimen organizado), el concepto de TTP y los vectores de ingeniería social que Security+ espera que reconozcas: variantes de phishing, BEC, pretexting, watering holes y más."
+    ]
+  },
+  "cy-malware": {
+    "cheatSheet": [
+      [
+        "Ransomware",
+        "Cifra datos, exige pago"
+      ],
+      [
+        "Doble extorsión",
+        "Cifrar + amenazar con filtrar"
+      ],
+      [
+        "Troyano / RAT",
+        "Instalador disfrazado / control remoto"
+      ],
+      [
+        "Gusano frente a virus",
+        "Se propaga solo frente a anfitrión + usuario"
+      ],
+      [
+        "Sin archivos",
+        "Solo memoria mediante herramientas legítimas"
+      ],
+      [
+        "Rootkit / bootkit",
+        "Se esconde en el SO / en el arranque"
+      ],
+      [
+        "Bomba lógica",
+        "Se activa por condición o fecha"
+      ],
+      [
+        "Puerta trasera",
+        "Acceso oculto saltando la autenticación"
+      ],
+      [
+        "Packer",
+        "Evade firmas mediante cifrado"
+      ],
+      [
+        "Polimórfico",
+        "Vuelve a cifrar cada copia"
+      ],
+      [
+        "Process hollowing",
+        "Código malicioso en memoria de proceso legítimo"
+      ],
+      [
+        "Wiper",
+        "Destruye datos, sin rescate (NotPetya)"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "$ sha256sum invoice.exe\n7a1c...9e3f  invoice.exe          -> buscar en VirusTotal\n$ file invoice.exe\nPE32 executable (GUI) Intel 80386  -> binario Windows pese a 'invoice'\n$ strings -n 8 invoice.exe | grep -Ei 'http|\\.onion|vssadmin'\nvssadmin delete shadows /all /quiet  -> comportamiento ransomware",
+        "explanation": "Hash, tipo de archivo y cadenas toman un minuto y no necesitan ejecución. Eliminar copias de sombra es un fuerte indicador de ransomware. Ejecuta cualquier cosa más solo en un sandbox aislado.",
+        "title": "Triaje estático de una muestra"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "MITRE ATT&CK — Software",
+        "url": "https://attack.mitre.org/software/"
+      },
+      {
+        "title": "MalwareBazaar — abuse.ch",
+        "url": "https://bazaar.abuse.ch/"
+      },
+      {
+        "title": "NIST SP 800-83 Rev. 1: Guide to Malware Incident Prevention and Handling",
+        "url": "https://csrc.nist.gov/pubs/sp/800/83/r1/final"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "El ransomware cifra datos y exige pago; las cepas modernas añaden doble extorsión, amenazando con publicar datos robados, por eso las copias de seguridad por sí solas ya no lo vencen. Un troyano se disfraza de software legítimo que el usuario instala voluntariamente, y un RAT (Remote Access Trojan) luego da al atacante control remoto total de la máquina.",
+          "Los gusanos se propagan solos por las redes mientras los virus necesitan un archivo anfitrión y acción del usuario para extenderse. El malware sin archivos se ejecuta por completo en memoria mediante herramientas legítimas como PowerShell y WMI, sin dejar binario que el antivirus encuentre, pero EDR y Sysmon aún pueden verlo. Los rootkits se esconden subvirtiendo el propio sistema operativo, y los bootkits van más lejos, infectando el proceso de arranque para sobrevivir incluso a una reinstalación del SO; Secure Boot es la mitigación.",
+          "Los keyloggers registran pulsaciones para robar credenciales, el spyware monitorea actividad en secreto, las bombas lógicas esperan una condición de activación (la clásica venganza del admin descontento) y las puertas traseras proporcionan acceso oculto saltando la autenticación normal. Los droppers y downloaders son malware de primera etapa cuyo único trabajo es entregar la carga real."
+        ],
+        "heading": "El zoológico del malware"
+      },
+      {
+        "body": [
+          "Los atacantes esconden malware con packers y crypters que comprimen o cifran el binario para vencer la detección por firmas: los ejecutables empaquetados de alta entropía son en sí una señal de alerta. El malware polimórfico vuelve a cifrar cada copia mientras el metamórfico reescribe su propio código, ambos venciendo la detección por hash. El process hollowing reemplaza la memoria de un proceso legítimo con código malicioso, y la inyección DLL obliga a procesos confiables a cargar bibliotecas hostiles.",
+          "Las botnets conectan máquinas comprometidas para DDoS, spam y cryptojacking — el robo de cómputo para minar criptomonedas, delatado por picos de CPU inexplicados. Los wipers destruyen datos sin opción de recuperación (NotPetya se hizo pasar por ransomware pero era un wiper), y el ransomware-as-a-service permite a delincuentes alquilar kits de ataque a afiliados, bajando la barrera de habilidad para todos."
+        ],
+        "heading": "Evasión y análisis"
+      },
+      {
+        "body": [
+          "Ningún control único detiene el malware, así que las defensas cubren cada etapa. Antes de la ejecución: filtrado de correo, bloqueo de macros de Internet, listas de aplicaciones permitidas y parcheo de navegadores y lectores de documentos. Durante la ejecución: EDR que vigila comportamientos como Office lanzando PowerShell o renombrados masivos de archivos, y reglas de reducción de superficie de ataque. Después de la ejecución: filtrado de salida de red para romper el command and control, y mínimo privilegio para que un usuario comprometido no pueda alcanzar todo.",
+          "La recuperación es parte de la defensa. Copias de seguridad fuera de línea o inmutables, probadas regularmente, convierten el ransomware de un evento existencial en uno costoso. Combina eso con un plan de incidentes que diga quién aísla equipos y quién decide reconstrucciones, y la organización puede responder en horas en lugar de improvisar por días."
+        ],
+        "heading": "Defenderse del malware en capas"
+      }
+    ],
+    "overview": [
+      "El malware no es una sola cosa: un gusano que se propaga solo, un troyano que el usuario instala voluntariamente y código sin archivos que vive solo en memoria exigen defensas completamente distintas. Security+ espera que los distingas y sepas qué implica cada uno para la detección y la respuesta.",
+      "Esta lección cubre los principales tipos de malware — ransomware (incluida la doble extorsión), troyanos y RAT, gusanos frente a virus, malware sin archivos, rootkits y bootkits, spyware, bombas lógicas, puertas traseras — más las técnicas de evasión (packers, polimorfismo, process hollowing) que los hacen difíciles de atrapar."
+    ]
+  },
+  "cy-vulns": {
+    "cheatSheet": [
+      [
+        "Zero-day",
+        "Explotado antes de que el proveedor sepa/parchee"
+      ],
+      [
+        "Desbordamiento de búfer",
+        "Escribir más allá de límites; corrección: lenguajes seguros, ASLR, DEP"
+      ],
+      [
+        "Condición de carrera",
+        "Brecha entre comprobación y uso (TOCTOU)"
+      ],
+      [
+        "Corrección SQLi",
+        "Consultas parametrizadas"
+      ],
+      [
+        "Corrección XSS",
+        "Codificación de salida + CSP"
+      ],
+      [
+        "XSS almacenado / reflejado / DOM",
+        "Persiste / rebota / JS del lado del cliente"
+      ],
+      [
+        "Corrección CSRF",
+        "Tokens anti-CSRF, cookies SameSite"
+      ],
+      [
+        "Corrección repetición",
+        "Nonces y marcas de tiempo"
+      ],
+      [
+        "Lista permitida > lista denegada",
+        "Las listas de denegación pierden la siguiente evasión"
+      ],
+      [
+        "Mínimo privilegio",
+        "Solo el acceso necesario"
+      ],
+      [
+        "Defensa en profundidad",
+        "En capas; sin punto único de fallo"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H   = 9,8 Crítico\n\nAV:N  ataque por la red\nAC:L  sin condiciones especiales\nPR:N  sin cuenta necesaria\nUI:N  sin interacción del usuario\nC/I/A:H  compromiso total",
+        "explanation": "El vector te dice por qué es crítico: un atacante de red sin autenticar obtiene control total. CVSS v4.0 ya está publicado; lee sus vectores igual, con métricas suplementarias añadidas.",
+        "title": "Leer un vector CVSS v3.1"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "National Vulnerability Database",
+        "url": "https://nvd.nist.gov/"
+      },
+      {
+        "title": "Programa CVE",
+        "url": "https://www.cve.org/"
+      },
+      {
+        "title": "FIRST — Common Vulnerability Scoring System",
+        "url": "https://www.first.org/cvss/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Un zero-day se explota antes de que el proveedor lo conozca o lo parchee, así que la respuesta es aislamiento y monitoreo en lugar de parcheo. Los desbordamientos de búfer escriben más allá de los límites de un búfer para secuestrar la ejecución, mitigados por lenguajes seguros, ASLR (que aleatoriza la disposición de memoria) y DEP/NX. Las condiciones de carrera (time-of-check to time-of-use) explotan la brecha entre una comprobación de seguridad y la acción que aprobó.",
+          "Las fallas de inyección comparten una causa raíz: entrada no confiable tratada como código. La inyección SQL manipula bases de datos (corrección: consultas parametrizadas), el cross-site scripting inyecta scripts en los navegadores de las víctimas (corrección: codificación de salida más Content Security Policy), y la familia se extiende a inyección LDAP, inyección de plantillas y XXE, donde los analizadores XML resuelven entidades externas para leer archivos. El cross-site request forgery engaña a un navegador con sesión iniciada para acciones no deseadas, contrarrestado por tokens anti-CSRF.",
+          "Los ataques de repetición reenvían datos válidos capturados, vencidos por nonces y marcas de tiempo. Los ataques de degradación fuerzan cripto más débil, contrarrestados por HSTS y aplicación de versiones. Los ataques de canal lateral extraen secretos del tiempo o del comportamiento de caché — la clase Spectre — mitigados con código de tiempo constante."
+        ],
+        "heading": "Clases de fallas por reconocer"
+      },
+      {
+        "body": [
+          "Valida la entrada contra una lista de valores conocidos buenos; las listas de denegación siempre pierden la siguiente evasión. Codifica la salida para su contexto para que los datos nunca puedan ejecutarse. Separa código de datos con consultas parametrizadas. Nada de esto es opcional: son las correcciones reales, no sugerencias.",
+          "El mínimo privilegio concede solo el acceso que una tarea necesita, limitando el radio de impacto de cualquier compromiso. La defensa en profundidad capas controles para que un solo fallo nunca sea fatal. La reducción de superficie de ataque elimina lo que los atacantes podrían atacar en primer lugar. Y la «seguridad por oscuridad» — esconder detalles — falla en cuanto se descubre, así que úsala solo como una capa entre muchas, según el principio de Kerckhoffs."
+        ],
+        "heading": "Mitigaciones que funcionan"
+      },
+      {
+        "body": [
+          "Distintas técnicas encuentran distintas fallas. El análisis estático (SAST) lee código fuente buscando patrones como entrada sin sanitizar que llega a una consulta. Las pruebas dinámicas (DAST) atacan la aplicación en ejecución desde fuera. El análisis de composición de software verifica bibliotecas de terceros contra CVE conocidos, lo que importa porque la mayoría del código de aplicación hoy son dependencias de código abierto. El fuzzing alimenta entrada malformada para encontrar fallos que a menudo señalan errores de seguridad de memoria.",
+          "Nada de esto reemplaza la revisión de diseño. El modelado de amenazas, por ejemplo con STRIDE, pregunta qué podría salir mal antes de que exista código y atrapa clases enteras de problemas, como una comprobación de autorización faltante en una API, que los escáneres luchan por ver. Usa las comprobaciones automatizadas baratas en cada commit y reserva la revisión manual y las pruebas de penetración para los componentes de mayor riesgo."
+        ],
+        "heading": "Encontrar vulnerabilidades antes que los atacantes"
+      }
+    ],
+    "overview": [
+      "Las vulnerabilidades son la materia prima de todo ataque, y Security+ evalúa si puedes nombrar la clase de falla, explicar cómo se explota y enunciar la corrección. Memorizar CVE individuales es inútil; reconocer que entrada sin sanitizar más SQL construido con cadenas equivale a inyección es la habilidad.",
+      "Esta lección cubre las principales clases de vulnerabilidades — zero-days, desbordamientos de búfer, condiciones de carrera, fallas de inyección (SQL, XSS, CSRF, XXE, LDAP, plantillas), debilidades criptográficas y de protocolo — y las mitigaciones que realmente funcionan: validación de entrada, consultas parametrizadas, codificación de salida, mínimo privilegio y defensa en profundidad."
+    ]
+  }
 };

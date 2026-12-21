@@ -1,6 +1,7 @@
 // Traduction fr-FR (français de France, registre « vous ») des leçons
-// Cloud (6/9 : cl-concepts … cl-containers-iac, traduites les
-// 2026-12-20 ; cl-security, cl-ccsp et cl-sre restent — les cartes
+// Cloud (9/9 : cl-concepts … cl-sre ; cl-concepts …
+// cl-containers-iac traduites les 2026-12-20, cl-security,
+// cl-ccsp et cl-sre les 2026-12-21 — les cartes
 // de cl-concepts étaient déjà dans free-decks.fr.js) —
 // source d'auteur uniquement, lue par scripts/export-content.mjs.
 // Ne jamais importer depuis le code de l'application : le corps
@@ -746,6 +747,351 @@ export default {
     "overview": [
       "Les conteneurs emballent une application avec tout ce qu'il lui faut ; Kubernetes les exécute à l'échelle ; l'infrastructure comme code définit l'environnement où ils tournent. Ensemble, ils rendent les déploiements répétables, et ils introduisent leurs propres défauts de sécurité que vous devez corriger.",
       "Cette leçon couvre les conteneurs contre les VM, les Dockerfile, les objets Kubernetes essentiels, les Secrets et NetworkPolicies, le plan et l'état Terraform, GitOps et le durcissement des conteneurs."
+    ]
+  },
+  "cl-security": {
+    "cheatSheet": [
+      [
+        "Évaluation IAM",
+        "Refus implicite → allow explicite → le deny explicite gagne"
+      ],
+      [
+        "SCP",
+        "Permissions maximales ; n'accorde rien"
+      ],
+      [
+        "Rôles contre clés",
+        "Courte durée et renouvelés contre statiques et divulguables"
+      ],
+      [
+        "Fédération OIDC",
+        "La CI obtient des rôles sans clés stockées"
+      ],
+      [
+        "Chiffrement par enveloppe",
+        "Clé de données chiffrée par une clé maîtresse KMS"
+      ],
+      [
+        "CSPM",
+        "Détection des mauvaises configurations (CIS)"
+      ],
+      [
+        "CIEM",
+        "Permissions excessives"
+      ],
+      [
+        "CNAPP",
+        "Plateforme CSPM + CWPP + CIEM"
+      ],
+      [
+        "GuardDuty",
+        "Détection des menaces depuis CloudTrail, flux et DNS"
+      ],
+      [
+        "IMDSv2",
+        "Le jeton de session bloque la SSRF (Capital One 2019)"
+      ],
+      [
+        "S3 Block Public Access",
+        "Écrase les ACL/politiques publiques"
+      ],
+      [
+        "Compte break-glass",
+        "Admin d'urgence : MFA, surveillé"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\"s3:GetObject\"],\n      \"Resource\": \"arn:aws:s3:::reports-bucket/*\"\n    },\n    {\n      \"Effect\": \"Deny\",\n      \"Action\": \"s3:*\",\n      \"Resource\": [\"arn:aws:s3:::reports-bucket\", \"arn:aws:s3:::reports-bucket/*\"],\n      \"Condition\": { \"Bool\": { \"aws:SecureTransport\": \"false\" } }\n    }\n  ]\n}",
+        "explanation": "Accès en lecture seule à un bucket, et toute requête en HTTP simple est explicitement refusée, ce qui écrase l'autorisation.",
+        "title": "Politique de moindre privilège avec garde-fou de refus explicite"
+      },
+      {
+        "code": "aws ec2 modify-instance-metadata-options \\\n  --instance-id i-0abc123 \\\n  --http-tokens required --http-endpoint enabled",
+        "explanation": "Avec les jetons exigés, un simple GET issu d'un bug SSRF ne peut plus lire les identifiants de l'instance.",
+        "title": "Exiger IMDSv2 sur une instance existante (AWS CLI)"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Documentation AWS Identity and Access Management",
+        "url": "https://docs.aws.amazon.com/iam/"
+      },
+      {
+        "title": "Documentation Microsoft Entra",
+        "url": "https://learn.microsoft.com/en-us/entra/"
+      },
+      {
+        "title": "Cloud Security Alliance — Cloud Controls Matrix",
+        "url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "L'évaluation IAM d'AWS part d'un refus implicite : rien n'est autorisé tant qu'une politique ne l'autorise pas explicitement. Un Deny explicite, où qu'il soit, gagne toujours et écrase tout Allow.",
+          "Les Service Control Policies d'AWS Organizations fixent les permissions maximales des comptes. Les SCP n'accordent jamais rien ; ce sont des garde-fous, par exemple « personne dans ce compte ne peut désactiver CloudTrail ».",
+          "Préférez les rôles IAM aux clés d'accès de longue durée. Les rôles fournissent des identifiants de courte durée, renouvelés automatiquement ; utilisez-les pour EC2, Lambda et les pipelines CI via la fédération OIDC, pour qu'aucune clé statique ne puisse fuiter."
+        ],
+        "heading": "Comment IAM décide"
+      },
+      {
+        "body": [
+          "Le chiffrement par enveloppe chiffre les données avec une clé de données, puis chiffre cette clé de données avec une clé maîtresse détenue dans KMS. Le chiffrement en masse se fait localement et vite, tandis que la clé maîtresse ne quitte jamais KMS et que chaque usage en est journalisé."
+        ],
+        "heading": "Chiffrement et clés"
+      },
+      {
+        "body": [
+          "Le CSPM (cloud security posture management) détecte en continu les mauvaises configurations par rapport à des référentiels comme CIS. Le CIEM gère les droits cloud pour repérer les permissions excessives ; la plupart des identités cloud n'utilisent qu'une infime part de ce qui leur est accordé. Le CNAPP (cloud-native application protection platform) unifie CSPM, CWPP (protection des charges de travail), CIEM et plus dans une seule plateforme.",
+          "Les services de détection des menaces analysent CloudTrail, les VPC Flow Logs et les journaux DNS à la recherche d'attaques : GuardDuty sur AWS, Microsoft Defender for Cloud sur Azure, Security Command Center sur GCP."
+        ],
+        "heading": "Posture et droits d'accès"
+      },
+      {
+        "body": [
+          "Imposez IMDSv2 sur EC2. Il exige un jeton de session pour le service de métadonnées d'instance, ce qui bloque la plupart des vols d'identifiants par SSRF ; la compromission de Capital One en 2019 passait par une SSRF vers les métadonnées d'instance. Activez S3 Block Public Access au niveau du compte : il écrase toute ACL ou politique de bucket publique.",
+          "Gardez un compte break-glass : un compte administrateur d'urgence strictement contrôlé, protégé par MFA, surveillé, et utilisé uniquement quand l'accès normal échoue."
+        ],
+        "heading": "Les réglages par défaut qui évitent les compromissions"
+      }
+    ],
+    "overview": [
+      "Dans le cloud, l'identité et la configuration forment le périmètre. La plupart des compromissions cloud viennent d'IAM trop permissif, de clés divulguées et de ressources publiques, pas d'exploits exotiques : elles sont donc évitables avec les bons réglages par défaut.",
+      "Cette leçon couvre l'évaluation des politiques IAM, les garde-fous SCP, les rôles contre les clés d'accès, le chiffrement par enveloppe avec KMS, la gestion de la posture et les acronymes d'outils (CSPM, CIEM, CNAPP), la détection des menaces, IMDSv2, S3 Block Public Access et les comptes break-glass."
+    ]
+  },
+  "cl-ccsp": {
+    "cheatSheet": [
+      [
+        "Cycle de vie des données",
+        "Créer, stocker, utiliser, partager, archiver, détruire"
+      ],
+      [
+        "Crypto-shredding",
+        "Détruire les clés pour assainir les données"
+      ],
+      [
+        "Souveraineté des données",
+        "Les lois du pays de stockage s'appliquent"
+      ],
+      [
+        "BYOK / HYOK",
+        "Fournir votre clé / la garder hors du fournisseur"
+      ],
+      [
+        "Risque multi-tenant",
+        "Défaut d'isolation entre clients"
+      ],
+      [
+        "E-discovery",
+        "Les contrats doivent couvrir le legal hold"
+      ],
+      [
+        "SLA",
+        "Disponibilité, support, recours ; crédits ≠ pertes"
+      ],
+      [
+        "Droit d'audit",
+        "S'appuyer sur SOC 2, ISO 27001, FedRAMP"
+      ],
+      [
+        "CSA CCM / STAR",
+        "Cadre de contrôles cloud / registre d'évaluations"
+      ],
+      [
+        "FedRAMP",
+        "Gouv. US : Low, Moderate, High (NIST 800-53)"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Phase     Exemple de contrôle\n--------  ----------------------------------------\nCréer     classifier à la création, étiquetage\nStocker   chiffrement au repos, politiques d'accès\nUtiliser  DLP, surveillance d'activité\nPartager  IRM, URL signées qui expirent\nArchiver  stockage immuable, règles de rétention\nDétruire  crypto-shredding (supprimer les clés)",
+        "explanation": "Dans le cloud, vous ne pouvez pas démagnétiser les disques du fournisseur : détruire les clés de chiffrement (crypto-shredding) est donc le moyen pratique de rendre les données irrécupérables.",
+        "title": "Cycle de vie des données cloud avec contrôles"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Certification ISC2 CCSP",
+        "url": "https://www.isc2.org/certifications/ccsp"
+      },
+      {
+        "title": "Cloud Security Alliance — Security Guidance v4",
+        "url": "https://cloudsecurityalliance.org/artifacts/security-guidance-v4"
+      },
+      {
+        "title": "Texte intégral du RGPD",
+        "url": "https://gdpr-info.eu/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "La Cloud Security Alliance définit six étapes du cycle de vie des données. Appliquez des contrôles à chacune.",
+          {
+            "stack": {
+              "items": [
+                {
+                  "badge": "1",
+                  "does": "Les données sont générées ou capturées. Classez-les ici.",
+                  "name": "Créer"
+                },
+                {
+                  "badge": "2",
+                  "does": "Enregistrées dans le stockage. Chiffrez-les et contrôlez l'accès.",
+                  "name": "Stocker"
+                },
+                {
+                  "badge": "3",
+                  "does": "Consultées ou traitées. Appliquez le moindre privilège et journalisez l'accès.",
+                  "name": "Utiliser"
+                },
+                {
+                  "badge": "4",
+                  "does": "Mises à disposition d'autres. Appliquez la DLP et un transfert sécurisé.",
+                  "name": "Partager"
+                },
+                {
+                  "badge": "5",
+                  "does": "Déplacées en stockage long terme. Suivez les règles de rétention.",
+                  "name": "Archiver"
+                },
+                {
+                  "badge": "6",
+                  "does": "Supprimées définitivement. Assainissez ou crypto-shreddez.",
+                  "name": "Détruire"
+                }
+              ],
+              "title": "Le cycle de vie des données selon la CSA"
+            }
+          },
+          "Vous ne pouvez pas démagnétiser les disques d'un fournisseur : le crypto-shredding est donc le moyen pratique d'assainir des données cloud — détruisez les clés de chiffrement et les données chiffrées deviennent irrécupérables."
+        ],
+        "heading": "Le cycle de vie des données et leur destruction"
+      },
+      {
+        "body": [
+          "La souveraineté des données signifie que les données sont soumises aux lois du pays où elles sont stockées. Elle pilote le choix des régions et les contrôles de résidence des données.",
+          "BYOK (bring your own key) vous laisse fournir la clé que le fournisseur utilise pour chiffrer ; HYOK (hold your own key) la garde entièrement hors du fournisseur. Plus de contrôle sur les clés signifie plus de responsabilité opérationnelle : perdez la clé et vous perdez les données."
+        ],
+        "heading": "Souveraineté et contrôle des clés"
+      },
+      {
+        "body": [
+          "Le risque du multi-tenant est qu'un défaut d'isolation expose les données d'un client à un autre ; les fournisseurs l'atténuent par l'isolation de l'hyperviseur et l'isolation logique. L'e-discovery est plus difficile dans le cloud parce que les données sont distribuées, multi-tenant et contrôlées par le fournisseur : les contrats doivent donc définir le support des legal holds et de l'accès aux données."
+        ],
+        "heading": "Infrastructure partagée et procédure juridique"
+      },
+      {
+        "body": [
+          "Un SLA cloud doit définir les objectifs de disponibilité, les délais de réponse du support et les recours. Les crédits de service couvrent rarement les vraies pertes métier : planifiez donc la résilience vous-même.",
+          "Les fournisseurs autorisent rarement les audits individuels des clients (le problème du « droit d'audit ») : vous vous appuyez donc sur des attestations tierces — SOC 2, ISO 27001 et FedRAMP. La Cloud Controls Matrix de la CSA est un cadre de contrôles spécifique au cloud, et le registre CSA STAR publie les auto-évaluations et audits des fournisseurs par rapport à elle.",
+          "FedRAMP est le programme d'autorisation du gouvernement américain pour les services cloud, avec des référentiels Low, Moderate et High bâtis sur les contrôles NIST SP 800-53."
+        ],
+        "heading": "Assurance"
+      }
+    ],
+    "overview": [
+      "Déplacer des données vers le cloud ne déplace pas la responsabilité juridique. Les questions de gouvernance (où vivent les données, qui peut auditer, comment elles sont détruites) sont le cœur de la certification CCSP, et ce que les régulateurs et les clients demandent.",
+      "Cette leçon couvre le cycle de vie des données cloud, le crypto-shredding, la souveraineté des données, les options de gestion des clés, la Cloud Controls Matrix de la CSA, le multi-tenant, l'e-discovery, les SLA, le droit d'audit et FedRAMP."
+    ]
+  },
+  "cl-sre": {
+    "cheatSheet": [
+      [
+        "SLI / SLO / SLA",
+        "Mesure / cible interne / contrat"
+      ],
+      [
+        "Budget d'erreurs",
+        "Non-fiabilité autorisée : 99,9 % ≈ 43 min/mois"
+      ],
+      [
+        "Trois piliers",
+        "Métriques, journaux, traces"
+      ],
+      [
+        "OpenTelemetry",
+        "Standard ouvert pour la télémétrie"
+      ],
+      [
+        "Signaux dorés",
+        "Latence, trafic, erreurs, saturation"
+      ],
+      [
+        "Alerte actionnable",
+        "Impact utilisateur + réponse claire"
+      ],
+      [
+        "Traçage distribué",
+        "Trouver le saut lent"
+      ],
+      [
+        "Ingénierie du chaos",
+        "Injecter des pannes ; petit rayon d'impact"
+      ],
+      [
+        "Postmortem sans blâme",
+        "Les systèmes, pas les personnes"
+      ],
+      [
+        "Toil",
+        "Travail manuel répétitif ; sous 50 %"
+      ],
+      [
+        "Readiness / liveness",
+        "Retenir le trafic / redémarrer les bloqués"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "SLO 99,9 % sur 30 jours\n30 jours x 24 h x 60 min = 43 200 minutes\nBudget d'erreurs = 0,1 % x 43 200 = 43,2 minutes\n\nSLO 99,99 %  ->  4,3 minutes par mois",
+        "explanation": "Chaque neuf supplémentaire divise le budget par dix : la cible doit donc correspondre à ce dont les utilisateurs ont réellement besoin.",
+        "title": "Arithmétique du budget d'erreurs"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Site Reliability Engineering — Google SRE Book",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      },
+      {
+        "title": "The Site Reliability Workbook",
+        "url": "https://sre.google/workbook/table-of-contents/"
+      },
+      {
+        "title": "AWS Well-Architected Framework — pilier Fiabilité",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Un SLI (service level indicator) est une mesure, par exemple la part des requêtes servies en moins de 300 ms. Un SLO (objective) est la cible interne, par exemple 99,9 % des requêtes sous 300 ms sur 30 jours. Un SLA (agreement) est la promesse contractuelle aux clients, avec pénalités, et il est en général plus lâche que le SLO.",
+          "Le budget d'erreurs est la non-fiabilité que le SLO autorise. À 99,9 % sur un mois de 30 jours, cela fait environ 43 minutes d'indisponibilité. Tant qu'il reste du budget, livrez des fonctionnalités ; quand il est dépensé, priorisez le travail de fiabilité."
+        ],
+        "heading": "SLI, SLO, SLA et budgets d'erreurs"
+      },
+      {
+        "body": [
+          "Les trois piliers sont les métriques (des chiffres dans le temps), les journaux (des événements discrets) et les traces (le parcours d'une requête à travers les services). OpenTelemetry est le standard ouvert pour collecter les trois. Le traçage distribué trouve le saut lent ou en échec dans une requête qui traverse de nombreux services.",
+          "Les quatre signaux dorés de Google sont la latence, le trafic, les erreurs et la saturation. Une alerte actionnable signale un vrai impact utilisateur et a une réponse claire : alertez sur les symptômes, comme le taux de consommation du SLO, plutôt que sur chaque cause possible."
+        ],
+        "heading": "Observabilité"
+      },
+      {
+        "body": [
+          "L'ingénierie du chaos injecte délibérément des pannes, comme tuer des instances ou ajouter de la latence, pour tester la résilience. Commencez petit, en staging, avec un rayon d'impact défini.",
+          "Un postmortem sans blâme examine un incident en termes de systèmes et de processus, pas d'individus, ce qui encourage les signalements honnêtes et les vraies corrections. Le toil est le travail opérationnel manuel, répétitif et automatisable ; Google SRE vise à le garder sous 50 % du temps d'un ingénieur et à automatiser le reste.",
+          "Dans Kubernetes, une sonde de readiness tient le trafic à l'écart d'un pod jusqu'à ce qu'il puisse servir, et une sonde de liveness redémarre un conteneur bloqué."
+        ],
+        "heading": "Culture et pratique"
+      }
+    ],
+    "overview": [
+      "L'ingénierie de fiabilité des sites (SRE) traite la fiabilité comme un problème d'ingénierie avec des chiffres. Au lieu de « ne jamais tomber », les équipes conviennent de la fiabilité requise, la mesurent, et dépensent la marge restante à livrer des changements.",
+      "Cette leçon couvre les SLI, SLO et SLA, les budgets d'erreurs, l'observabilité et les signaux dorés, l'alerte actionnable, l'ingénierie du chaos, les postmortems sans blâme, le toil et les sondes de santé Kubernetes."
     ]
   }
 };
