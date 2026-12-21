@@ -326,6 +326,11 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d7-verbatim-16x9.mp4',
     poster: '/cissp-cap-d7-video-poster.jpg',
   },
+  // Dec 20 final: CISSP cissp-cap-d8, EN/fr-FR/es together.
+  'cissp-cap-d8': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d8-verbatim-16x9.mp4',
+    poster: '/cissp-cap-d8-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -586,6 +591,11 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cissp-cap-d7': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d7-fr-verbatim-16x9.mp4', poster: '/cissp-cap-d7-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d7-es-verbatim-16x9.mp4', poster: '/cissp-cap-d7-es-video-poster.jpg' },
+  },
+  // Dec 20 final: CISSP cissp-cap-d8 FR/ES.
+  'cissp-cap-d8': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d8-fr-verbatim-16x9.mp4', poster: '/cissp-cap-d8-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d8-es-verbatim-16x9.mp4', poster: '/cissp-cap-d8-es-video-poster.jpg' },
   },
 };
 
