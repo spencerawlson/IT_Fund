@@ -145,6 +145,221 @@ MISSION_I18N = {
                 },
             },
         },
+        "op-risk-accepted-in-silence": {
+            "title": "Risque accepté en silence",
+            "callsign": "RISQUE ACCEPTÉ EN SILENCE",
+            "briefing": [
+                "Orion Technologies — une exception de sécurité pour le portail client a expiré il y a quatre mois, et le portail fonctionne toujours selon les termes de l'exception.",
+                "Examinez les preuves : l'exception expirée, l'évaluation des risques, l'échéance commerciale et la politique. Décidez ensuite qui peut accepter ce risque, ce qui protège les clients entre-temps, et ce qui est signalé.",
+                "Personne ne peut accepter un risque qui ne lui appartient pas — mettez la décision chez son propriétaire, protégez l'entreprise pendant qu'elle décide, puis documentez l'incident et déposez votre rapport.",
+                "Cette mission se joue sur le tableau de décisions ci-dessous, pas dans un terminal de labo : examinez d'abord chaque carte de preuve, puis prenez chaque décision. Vos objectifs sont listés sur le tableau.",
+            ],
+            "debrief_win": "Mission terminée, Agent. L'exception expirée est remontée au propriétaire du risque, les clients sont protégés par des contrôles provisoires avec une expiration ferme, et la décision est consignée. C'est la gestion des risques en pratique — la sécurité conseille, le propriétaire métier accepte.",
+            "debrief_fail": "La mission n'est pas encore terminée, Agent. Passez en revue les objectifs ouverts — une exception expirée que personne n'a réapprouvée, c'est un risque accepté en silence.",
+            "objectives": {
+                "evidence": {"label": "Examiner chaque carte de preuve", "hints": ["Ouvrez chaque carte de preuve avant de décider — les décisions se débloquent une fois les preuves complètes"]},
+                "decisions": {"label": "Prendre chaque décision correctement", "hints": ["Relisez les preuves : la bonne décision protège l'entreprise sans conserver un accès ou une assurance que personne n'a vérifiés"]},
+                "document": {"label": "Documenter l'incident", "hints": ["Écrivez ce qui s'est passé, la cause racine et la correction que vous avez choisie"]},
+                "report": {"label": "Soumettre le rapport de mission", "hints": ["Déposez le rapport une fois que tous les autres objectifs passent"]},
+            },
+            "board": {
+                "evidence": {
+                    "expired-exception": {"title": "Exception expirée", "body": "Le portail avait le droit de sauter l'authentification multifacteur pour les anciens clients pendant 90 jours, le temps d'une migration. L'exception a expiré il y a quatre mois ; la migration a calé et personne ne l'a renouvelée ni révoquée."},
+                    "risk-assessment": {"title": "Évaluation des risques", "body": "Les attaques par bourrage d'identifiants contre le portail ont triplé. Une compromission des anciens comptes exposerait des données personnelles, déclencherait une notification au régulateur et coûterait bien plus que la migration que l'exception devait permettre."},
+                    "business-deadline": {"title": "Échéance commerciale", "body": "Le propriétaire métier du portail dit qu'imposer la MFA maintenant bloquerait les anciens clients pendant le trimestre le plus chargé et demande à la sécurité de « simplement la prolonger en silence » jusqu'en janvier."},
+                    "policy": {"title": "Politique", "body": "Politique : les exceptions exigent un propriétaire du risque nommé, des contrôles compensatoires et une date d'expiration. Seul le propriétaire métier de l'actif peut accepter un risque résiduel au-delà du seuil d'appétit ; la sécurité recommande, elle n'accepte pas."},
+                },
+                "decisions": {
+                    "who-accepts": {"prompt": "L'exception est expirée et le risque dépasse l'appétit. Qui décide de la suite ?", "options": {
+                        "security-extends": "La sécurité la prolonge en silence, comme le propriétaire métier l'a demandé",
+                        "owner-decides": "Remonter au propriétaire métier du risque pour accepter, atténuer ou arrêter, au dossier",
+                        "nobody-decides": "La laisser courir ; une exception expirée ne change rien en pratique",
+                    }},
+                    "meanwhile": {"prompt": "Pendant que cette décision se prend, qu'est-ce qui protège les anciens clients ?", "options": {
+                        "wait-unprotected": "Rien de nouveau — des contrôles agaceraient les clients ce trimestre",
+                        "force-mfa-tonight": "Imposer la MFA ce soir sans préavis, peu importe qui est bloqué",
+                        "interim-controls": "Ajouter limitation de débit, filtrage des mots de passe compromis et surveillance, avec une expiration datée",
+                    }},
+                    "reporting": {"prompt": "Qu'est-ce qui va dans le registre des risques et le rapport à la direction ?", "options": {
+                        "record-it": "L'exception expirée, l'impact évalué, la décision du propriétaire et l'expiration",
+                        "omit-expiry": "Qu'une exception existe, sans mentionner qu'elle a expiré",
+                        "blame-migration": "Que l'équipe de migration a manqué sa date, et rien sur le risque",
+                    }},
+                },
+            },
+        },
+        "op-unlabelled-drive": {
+            "title": "Le disque sans étiquette",
+            "callsign": "LE DISQUE SANS ÉTIQUETTE",
+            "briefing": [
+                "Orion Technologies — pendant un tri de bureau, un disque amovible sans étiquette a été trouvé dans un tiroir, et personne ne sait à qui il est ni ce qu'il contient.",
+                "Examinez les preuves : le disque, la politique de classification, l'avis de conservation légale et les options d'élimination. Décidez ensuite comment il est manipulé, qui classe son contenu, et s'il peut être détruit.",
+                "Des données inconnues sont traitées comme sensibles jusqu'à ce que leur propriétaire dise le contraire — sécurisez-les, classez-les, respectez la conservation, puis documentez l'incident et déposez votre rapport.",
+                "Cette mission se joue sur le tableau de décisions ci-dessous, pas dans un terminal de labo : examinez d'abord chaque carte de preuve, puis prenez chaque décision. Vos objectifs sont listés sur le tableau.",
+            ],
+            "debrief_win": "Mission terminée, Agent. Le disque est en quarantaine avec sa chaîne de possession intacte, son contenu est classé par son propriétaire, et la conservation légale est respectée. C'est la sécurité des actifs en pratique — on ne peut ni protéger, ni conserver, ni détruire ce qu'on n'a pas identifié.",
+            "debrief_fail": "La mission n'est pas encore terminée, Agent. Passez en revue les objectifs ouverts — un disque sans étiquette est sensible jusqu'à ce que son propriétaire prouve le contraire.",
+            "objectives": {
+                "evidence": {"label": "Examiner chaque carte de preuve", "hints": ["Ouvrez chaque carte de preuve avant de décider — les décisions se débloquent une fois les preuves complètes"]},
+                "decisions": {"label": "Prendre chaque décision correctement", "hints": ["Relisez les preuves : la bonne décision protège l'entreprise sans conserver un accès ou une assurance que personne n'a vérifiés"]},
+                "document": {"label": "Documenter l'incident", "hints": ["Écrivez ce qui s'est passé, la cause racine et la correction que vous avez choisie"]},
+                "report": {"label": "Soumettre le rapport de mission", "hints": ["Déposez le rapport une fois que tous les autres objectifs passent"]},
+            },
+            "board": {
+                "evidence": {
+                    "the-drive": {"title": "Le disque", "body": "Un disque amovible de 2 To, sans étiquette d'actif, trouvé dans le bureau d'un ancien employé. Un post-it dessus dit seulement « sauvegardes — ne pas perdre ». Il n'a encore été branché à rien."},
+                    "classification-policy": {"title": "Politique de classification", "body": "Politique : les supports sans étiquette sont traités comme Confidentiels jusqu'à ce que le propriétaire des données les classe. Seul le propriétaire des données peut abaisser une classification ; l'informatique et la sécurité manipulent et protègent, ils ne possèdent pas les données."},
+                    "legal-hold": {"title": "Avis de conservation légale", "body": "Le service juridique a une conservation sur les dossiers de ce département couvrant les trois dernières années pour un litige en cours. Les dossiers conservés doivent être préservés inchangés, quoi que dise le calendrier de rétention."},
+                    "disposal-options": {"title": "Options d'élimination", "body": "L'entrepreneur du tri offre de déchiqueter le disque aujourd'hui avec un certificat. Un stockage sécurisé dans le coffre à supports est disponible, et une image forensique peut être faite sans altérer l'original."},
+                },
+                "decisions": {
+                    "first-move": {"prompt": "Qu'arrive-t-il au disque en premier ?", "options": {
+                        "plug-in": "Le brancher à un poste de travail pour voir ce qu'il contient",
+                        "quarantine": "Le mettre en quarantaine sans l'ouvrir, consigner la chaîne de possession, le ranger dans le coffre à supports",
+                        "hand-back": "Le donner à l'entrepreneur du tri avec le reste du bureau",
+                    }},
+                    "classify": {"prompt": "Qui décide de la sensibilité du contenu ?", "options": {
+                        "it-decides": "L'informatique, après avoir parcouru les dossiers pour juger par elle-même",
+                        "finder-decides": "Celui qui l'a trouvé — la possession implique la propriété",
+                        "owner-classifies": "Le propriétaire des données, avec une image forensique examinée dans des conditions contrôlées",
+                    }},
+                    "destroy-or-keep": {"prompt": "Le contenu tombe sous la conservation légale. L'entrepreneur attend. Que faites-vous ?", "options": {
+                        "preserve-hold": "Le préserver inchangé en stockage sécurisé jusqu'à ce que le juridique lève la conservation",
+                        "shred-now": "Le déchiqueter aujourd'hui — la destruction est la fin la plus sûre pour des données inconnues",
+                        "wipe-reuse": "L'effacer et le remettre dans le parc de supports de réserve pour réutilisation",
+                    }},
+                },
+            },
+        },
+        "op-shared-key": {
+            "title": "Une clé, toutes les portes",
+            "callsign": "UNE CLÉ, TOUTES LES PORTES",
+            "briefing": [
+                "Orion Technologies — une revue de conception vient de découvrir qu'une seule clé de chiffrement protège les données clients en production, en préproduction et en développement.",
+                "Examinez les preuves : l'inventaire des clés, la liste d'accès des développeurs, la norme d'architecture et le comportement en cas d'échec. Décidez ensuite comment la clé est remplacée, comment les environnements sont séparés, et comment le système doit échouer.",
+                "Une clé que tout le monde peut atteindre ne protège rien — séparez les environnements, gardez les clés, échouez en sécurité, puis documentez l'incident et déposez votre rapport.",
+                "Cette mission se joue sur le tableau de décisions ci-dessous, pas dans un terminal de labo : examinez d'abord chaque carte de preuve, puis prenez chaque décision. Vos objectifs sont listés sur le tableau.",
+            ],
+            "debrief_win": "Mission terminée, Agent. La production a sa propre clé gardée, le développement ne peut plus ouvrir les données de production, et le système échoue fermé plutôt qu'ouvert. C'est l'architecture de sécurité en pratique — séparation et échec en sécurité, dès la conception.",
+            "debrief_fail": "La mission n'est pas encore terminée, Agent. Passez en revue les objectifs ouverts — une clé partagée signifie que chaque environnement n'est sûr qu'au niveau du plus faible.",
+            "objectives": {
+                "evidence": {"label": "Examiner chaque carte de preuve", "hints": ["Ouvrez chaque carte de preuve avant de décider — les décisions se débloquent une fois les preuves complètes"]},
+                "decisions": {"label": "Prendre chaque décision correctement", "hints": ["Relisez les preuves : la bonne décision protège l'entreprise sans conserver un accès ou une assurance que personne n'a vérifiés"]},
+                "document": {"label": "Documenter l'incident", "hints": ["Écrivez ce qui s'est passé, la cause racine et la correction que vous avez choisie"]},
+                "report": {"label": "Soumettre le rapport de mission", "hints": ["Déposez le rapport une fois que tous les autres objectifs passent"]},
+            },
+            "board": {
+                "evidence": {
+                    "key-inventory": {"title": "Inventaire des clés", "body": "Une seule clé AES, créée il y a trois ans, chiffre les dossiers clients en production et les copies rafraîchies en préproduction et en développement. Elle se trouve dans un fichier de configuration du dépôt de déploiement."},
+                    "developer-access": {"title": "Accès des développeurs", "body": "Chaque développeur peut lire le dépôt de déploiement, donc chaque développeur détient effectivement la clé de production. Deux contractuels partis l'an dernier avaient le même accès."},
+                    "architecture-standard": {"title": "Norme d'architecture", "body": "Norme : des clés séparées par environnement, les clés de production dans un KMS/HSM géré avec accès audité, rotation lors des changements de personnel, et aucune donnée ni clé de production en développement."},
+                    "failure-behaviour": {"title": "Comportement en cas d'échec", "body": "Quand le service de clés est injoignable, l'application stocke actuellement les nouveaux dossiers non chiffrés pour que « les écritures n'échouent jamais ». Personne ne se souvient d'avoir approuvé ce repli."},
+                },
+                "decisions": {
+                    "replace-key": {"prompt": "Comment traiter la clé partagée ?", "options": {
+                        "hide-file": "Déplacer le fichier de configuration dans un dossier moins évident du dépôt",
+                        "rotate-per-env": "Passer à des clés séparées par environnement dans le KMS et rechiffrer les données de production",
+                        "keep-key": "La garder — AES est fort, donc la clé elle-même n'est pas le problème",
+                    }},
+                    "dev-data": {"prompt": "Le développement a toujours besoin de données réalistes pour tester. Qu'obtient-il ?", "options": {
+                        "masked-data": "Des données masquées ou synthétiques sous une clé réservée au développement",
+                        "prod-copy": "Une copie fraîche de production, puisque les développeurs avaient déjà la clé",
+                        "no-data": "Aucune donnée — les tests s'arrêtent jusqu'à ce que la production soit sûre",
+                    }},
+                    "fail-mode": {"prompt": "Le service de clés est injoignable à 2 h du matin. Que doit faire l'application ?", "options": {
+                        "store-plain": "Stocker les dossiers non chiffrés et les chiffrer plus tard, comme aujourd'hui",
+                        "drop-writes": "Accepter les écritures et les jeter en silence jusqu'au retour des clés",
+                        "fail-closed": "Échouer fermé : refuser ou mettre les écritures en file, alerter, ne jamais stocker en clair",
+                    }},
+                },
+            },
+        },
+        "op-alert-that-waited": {
+            "title": "L'alerte qui a attendu",
+            "callsign": "L'ALERTE QUI A ATTENDU",
+            "briefing": [
+                "Orion Technologies — un serveur émet des signaux vers une adresse externe inconnue depuis deux jours, et l'alerte est restée non assignée dans la file tout ce temps.",
+                "Examinez les preuves : l'alerte, le rôle du serveur, le portrait des preuves et le plan de réponse. Décidez ensuite comment le contenir, quoi préserver, et comment il revient en service.",
+                "Contenez d'abord, préservez les preuves, éradiquez la cause — dans cet ordre — puis documentez l'incident et déposez votre rapport.",
+                "Cette mission se joue sur le tableau de décisions ci-dessous, pas dans un terminal de labo : examinez d'abord chaque carte de preuve, puis prenez chaque décision. Vos objectifs sont listés sur le tableau.",
+            ],
+            "debrief_win": "Mission terminée, Agent. Le serveur a été contenu sans détruire les preuves, la cause a été éradiquée avant la reprise, et le retard de deux jours est corrigé dans la file, pas seulement dans le rapport. C'est les opérations de sécurité en pratique — l'ordre compte.",
+            "debrief_fail": "La mission n'est pas encore terminée, Agent. Passez en revue les objectifs ouverts — confinement, preuves et éradication ont chacun leur place dans l'ordre.",
+            "objectives": {
+                "evidence": {"label": "Examiner chaque carte de preuve", "hints": ["Ouvrez chaque carte de preuve avant de décider — les décisions se débloquent une fois les preuves complètes"]},
+                "decisions": {"label": "Prendre chaque décision correctement", "hints": ["Relisez les preuves : la bonne décision protège l'entreprise sans conserver un accès ou une assurance que personne n'a vérifiés"]},
+                "document": {"label": "Documenter l'incident", "hints": ["Écrivez ce qui s'est passé, la cause racine et la correction que vous avez choisie"]},
+                "report": {"label": "Soumettre le rapport de mission", "hints": ["Déposez le rapport une fois que tous les autres objectifs passent"]},
+            },
+            "board": {
+                "evidence": {
+                    "the-alert": {"title": "L'alerte", "body": "Le SIEM a signalé des signaux sortants réguliers d'un serveur de fichiers vers une adresse externe non reconnue il y a 48 heures. L'alerte était de faible gravité, non assignée, et personne ne l'a regardée jusqu'à ce qu'un utilisateur se plaigne que le serveur était lent."},
+                    "server-role": {"title": "Rôle du serveur", "body": "Le serveur héberge les partages du département et est joignable depuis chaque poste de travail. Il n'est pas exposé à Internet, mais il peut initier des connexions sortantes, ce qui est la façon dont les signaux partent."},
+                    "evidence-picture": {"title": "Portrait des preuves", "body": "La mémoire contient le processus de signal en cours et ses clés ; le disque contient des journaux qui tournent en 24 heures. Débrancher détruit les preuves en mémoire. Le juridique pourrait exiger une chaîne de possession défendable."},
+                    "response-plan": {"title": "Plan de réponse", "body": "Le plan de réponse aux incidents : contenir, préserver d'abord les preuves volatiles, éradiquer, reprendre depuis un support sain connu, puis les leçons apprises. Il exige aussi d'aviser le gestionnaire d'incident pour toute compromission confirmée."},
+                },
+                "decisions": {
+                    "contain": {"prompt": "Le signal fonctionne toujours. Quel est le premier geste ?", "options": {
+                        "pull-plug": "Débrancher l'alimentation immédiatement — l'arrêt le plus rapide",
+                        "isolate-preserve": "L'isoler du réseau, le garder sous tension, capturer mémoire et journaux",
+                        "watch-week": "L'observer une semaine de plus pour apprendre les habitudes de l'attaquant",
+                    }},
+                    "notify": {"prompt": "Qui est avisé, et quand ?", "options": {
+                        "quiet-fix": "Personne pour l'instant — le corriger en silence et le mentionner dans le rapport mensuel",
+                        "all-staff": "Tout le personnel immédiatement, avec le nom du serveur et l'adresse externe",
+                        "incident-manager": "Le gestionnaire d'incident maintenant, selon le plan ; avis plus large à mesure que les faits se confirment",
+                    }},
+                    "return-to-service": {"prompt": "Le processus de signal est tué. Comment le serveur revient-il en service ?", "options": {
+                        "rebuild-known-good": "Le reconstruire depuis un support sain connu, corriger le point d'entrée, surveiller avant le retour complet",
+                        "reconnect-now": "Le reconnecter — le processus malveillant est mort, donc il est propre",
+                        "delete-process": "Supprimer le fichier du signal et laisser tout le reste tel quel",
+                    }},
+                },
+            },
+        },
+        "op-release-under-pressure": {
+            "title": "Livraison sous pression",
+            "callsign": "LIVRAISON SOUS PRESSION",
+            "briefing": [
+                "Orion Technologies — quelques heures avant un lancement marketing, un scanner a signalé une faille critique, activement exploitée, dans une bibliothèque dont dépend le portail client.",
+                "Examinez les preuves : le rapport du scanner, l'échéance du lancement, le processus de changement et le portrait des tests. Décidez ensuite comment la correction est livrée, quels contrôles elle passe encore, et ce qui se passe après le lancement.",
+                "La pression n'est pas un processus — corrigez par le changement d'urgence, gardez les portes de sécurité, puis documentez l'incident et déposez votre rapport.",
+                "Cette mission se joue sur le tableau de décisions ci-dessous, pas dans un terminal de labo : examinez d'abord chaque carte de preuve, puis prenez chaque décision. Vos objectifs sont listés sur le tableau.",
+            ],
+            "debrief_win": "Mission terminée, Agent. La bibliothèque exploitée a été corrigée par le changement d'urgence, la correction a quand même passé la revue et les tests, et le pipeline attrape maintenant la prochaine plus tôt. C'est la sécurité logicielle en pratique — la vitesse, portes intactes.",
+            "debrief_fail": "La mission n'est pas encore terminée, Agent. Passez en revue les objectifs ouverts — une échéance de lancement ne corrige pas une faille exploitée connue.",
+            "objectives": {
+                "evidence": {"label": "Examiner chaque carte de preuve", "hints": ["Ouvrez chaque carte de preuve avant de décider — les décisions se débloquent une fois les preuves complètes"]},
+                "decisions": {"label": "Prendre chaque décision correctement", "hints": ["Relisez les preuves : la bonne décision protège l'entreprise sans conserver un accès ou une assurance que personne n'a vérifiés"]},
+                "document": {"label": "Documenter l'incident", "hints": ["Écrivez ce qui s'est passé, la cause racine et la correction que vous avez choisie"]},
+                "report": {"label": "Soumettre le rapport de mission", "hints": ["Déposez le rapport une fois que tous les autres objectifs passent"]},
+            },
+            "board": {
+                "evidence": {
+                    "scanner-report": {"title": "Rapport du scanner", "body": "Une dépendance du portail a une faille critique d'exécution de code à distance avec un exploit public, déjà utilisée contre d'autres entreprises. Une version corrigée existe ; la mise à niveau est un changement de version d'une ligne plus des tests de régression."},
+                    "launch-deadline": {"title": "Échéance du lancement", "body": "Le marketing lance une campagne dans six heures qui amènera un trafic lourd au portail. Le gestionnaire de produit demande de livrer le lancement d'abord et de corriger au prochain sprint."},
+                    "change-process": {"title": "Processus de changement", "body": "Les changements normaux exigent deux approbations et une fenêtre de maintenance. Une voie de changement d'urgence existe pour les corrections de sécurité : un approbateur, des tests accélérés, une revue rétrospective sous deux jours."},
+                    "test-picture": {"title": "Portrait des tests", "body": "Les tests unitaires et de régression automatisés tournent en 20 minutes. La revue de code et l'analyse statique sont des portes du pipeline ; la version corrigée de la bibliothèque passe les deux dans une branche d'essai."},
+                },
+                "decisions": {
+                    "ship-or-patch": {"prompt": "Lancement dans six heures, faille exploitée en production. Qu'est-ce qui est livré ?", "options": {
+                        "launch-first": "Le lancement d'abord ; corriger au prochain sprint comme le gestionnaire de produit l'a demandé",
+                        "emergency-patch": "La correction d'abord, par le changement d'urgence, puis le lancement sur la version corrigée",
+                        "hide-version": "Le lancement, avec la bannière de version de la bibliothèque cachée aux scanners",
+                    }},
+                    "gates": {"prompt": "Quels contrôles la correction d'urgence passe-t-elle encore avant la livraison ?", "options": {
+                        "skip-all": "Aucun — urgence veut dire directement en production, sans revue",
+                        "manual-click": "Un rapide parcours manuel par celui qui a écrit le changement",
+                        "keep-gates": "Revue de code, analyse statique et suite de régression automatisée",
+                    }},
+                    "after-launch": {"prompt": "Le lancement réussit sur la version corrigée. Que se passe-t-il ensuite ?", "options": {
+                        "retrospective": "Revue rétrospective, scan des dépendances dans le pipeline, alertes sur les nouvelles failles critiques",
+                        "forget-it": "Rien — la faille est corrigée, donc l'incident est terminé",
+                        "ban-libraries": "Interdire les bibliothèques tierces pour que cela ne se reproduise jamais",
+                    }},
+                },
+            },
+        },
     },
     "es": {
         "op-broken-shield": {
@@ -267,6 +482,221 @@ MISSION_I18N = {
                         "round-down": "Reportar el RTO como cumplido: 6 horas está bastante cerca",
                         "honest-gap": "Reportar la brecha honestamente, con plan de corrección y fecha de nueva prueba",
                         "hide-result": "Omitir el tiempo; la restauración tuvo éxito, eso es lo que importa",
+                    }},
+                },
+            },
+        },
+        "op-risk-accepted-in-silence": {
+            "title": "Riesgo aceptado en silencio",
+            "callsign": "RIESGO ACEPTADO EN SILENCIO",
+            "briefing": [
+                "Orion Technologies: una excepción de seguridad para el portal de clientes venció hace cuatro meses, y el portal sigue funcionando según los términos de la excepción.",
+                "Inspecciona la evidencia: la excepción vencida, la evaluación de riesgos, la fecha comercial y la política. Luego decide quién puede aceptar este riesgo, qué protege a los clientes mientras tanto y qué se reporta.",
+                "Nadie puede aceptar un riesgo que no es suyo: pon la decisión en manos de su propietario, protege el negocio mientras decide, y luego documenta el incidente y presenta tu informe.",
+                "Esta misión se juega en el tablero de decisiones de abajo, no en una terminal de laboratorio: inspecciona primero cada tarjeta de evidencia y luego toma cada decisión. Tus objetivos están listados en el tablero.",
+            ],
+            "debrief_win": "Misión completada, Agente. La excepción vencida se escaló al propietario del riesgo, los clientes están protegidos por controles provisionales con un vencimiento firme, y la decisión quedó registrada. Esa es la gestión de riesgos en la práctica: seguridad asesora, el propietario del negocio acepta.",
+            "debrief_fail": "La misión aún no está completa, Agente. Revisa los objetivos abiertos: una excepción vencida que nadie volvió a aprobar es riesgo aceptado en silencio.",
+            "objectives": {
+                "evidence": {"label": "Inspeccionar cada tarjeta de evidencia", "hints": ["Abre cada tarjeta de evidencia antes de decidir: las decisiones se desbloquean cuando la evidencia está completa"]},
+                "decisions": {"label": "Tomar cada decisión correctamente", "hints": ["Vuelve a leer la evidencia: la decisión correcta protege el negocio sin conservar un acceso o una garantía que nadie verificó"]},
+                "document": {"label": "Documentar el incidente", "hints": ["Escribe qué pasó, la causa raíz y la corrección que elegiste"]},
+                "report": {"label": "Enviar el informe de la misión", "hints": ["Presenta el informe una vez que todos los demás objetivos pasen"]},
+            },
+            "board": {
+                "evidence": {
+                    "expired-exception": {"title": "Excepción vencida", "body": "El portal podía saltarse la autenticación multifactor para clientes antiguos durante 90 días mientras terminaba una migración. La excepción venció hace cuatro meses; la migración se estancó y nadie la renovó ni la revocó."},
+                    "risk-assessment": {"title": "Evaluación de riesgos", "body": "Los ataques de relleno de credenciales contra el portal se triplicaron. Una filtración de cuentas antiguas expondría datos personales, activaría la notificación al regulador y costaría mucho más que la migración que la excepción debía permitir."},
+                    "business-deadline": {"title": "Fecha comercial", "body": "El propietario comercial del portal dice que imponer MFA ahora dejaría fuera a los clientes antiguos en el trimestre más ocupado y pide a seguridad que «simplemente la extienda en silencio» hasta enero."},
+                    "policy": {"title": "Política", "body": "Política: las excepciones necesitan un propietario del riesgo nombrado, controles compensatorios y una fecha de vencimiento. Solo el propietario comercial del activo puede aceptar un riesgo residual por encima del umbral de apetito; seguridad recomienda, no acepta."},
+                },
+                "decisions": {
+                    "who-accepts": {"prompt": "La excepción venció y el riesgo supera el apetito. ¿Quién decide qué sigue?", "options": {
+                        "security-extends": "Seguridad la extiende en silencio, como pidió el propietario comercial",
+                        "owner-decides": "Escalar al propietario comercial del riesgo para aceptar, mitigar o detener, con registro",
+                        "nobody-decides": "Dejarla correr; una excepción vencida no cambia nada en la práctica",
+                    }},
+                    "meanwhile": {"prompt": "Mientras se toma esa decisión, ¿qué protege a los clientes antiguos?", "options": {
+                        "wait-unprotected": "Nada nuevo: los controles molestarían a los clientes este trimestre",
+                        "force-mfa-tonight": "Imponer MFA esta noche sin aviso, sin importar a quién deje fuera",
+                        "interim-controls": "Añadir limitación de velocidad, filtrado de contraseñas filtradas y monitoreo, con vencimiento fechado",
+                    }},
+                    "reporting": {"prompt": "¿Qué va en el registro de riesgos y en el informe a la dirección?", "options": {
+                        "record-it": "La excepción vencida, el impacto evaluado, la decisión del propietario y el vencimiento",
+                        "omit-expiry": "Que existe una excepción, sin mencionar que venció",
+                        "blame-migration": "Que el equipo de migración perdió su fecha, y nada sobre el riesgo",
+                    }},
+                },
+            },
+        },
+        "op-unlabelled-drive": {
+            "title": "El disco sin etiqueta",
+            "callsign": "EL DISCO SIN ETIQUETA",
+            "briefing": [
+                "Orion Technologies: durante una limpieza de oficina, un disco extraíble sin etiqueta apareció en un cajón, y nadie sabe de quién es ni qué contiene.",
+                "Inspecciona la evidencia: el disco, la política de clasificación, el aviso de retención legal y las opciones de eliminación. Luego decide cómo se manipula, quién clasifica su contenido y si puede destruirse.",
+                "Los datos desconocidos se tratan como sensibles hasta que su propietario diga lo contrario: asegúralos, clasifícalos, respeta la retención, y luego documenta el incidente y presenta tu informe.",
+                "Esta misión se juega en el tablero de decisiones de abajo, no en una terminal de laboratorio: inspecciona primero cada tarjeta de evidencia y luego toma cada decisión. Tus objetivos están listados en el tablero.",
+            ],
+            "debrief_win": "Misión completada, Agente. El disco está en cuarentena con su cadena de custodia intacta, su contenido clasificado por su propietario y la retención legal respetada. Esa es la seguridad de activos en la práctica: no puedes proteger, conservar ni destruir lo que no has identificado.",
+            "debrief_fail": "La misión aún no está completa, Agente. Revisa los objetivos abiertos: un disco sin etiqueta es sensible hasta que su propietario demuestre lo contrario.",
+            "objectives": {
+                "evidence": {"label": "Inspeccionar cada tarjeta de evidencia", "hints": ["Abre cada tarjeta de evidencia antes de decidir: las decisiones se desbloquean cuando la evidencia está completa"]},
+                "decisions": {"label": "Tomar cada decisión correctamente", "hints": ["Vuelve a leer la evidencia: la decisión correcta protege el negocio sin conservar un acceso o una garantía que nadie verificó"]},
+                "document": {"label": "Documentar el incidente", "hints": ["Escribe qué pasó, la causa raíz y la corrección que elegiste"]},
+                "report": {"label": "Enviar el informe de la misión", "hints": ["Presenta el informe una vez que todos los demás objetivos pasen"]},
+            },
+            "board": {
+                "evidence": {
+                    "the-drive": {"title": "El disco", "body": "Un disco extraíble de 2 TB, sin etiqueta de activo, encontrado en el escritorio de un ex empleado. Una nota adhesiva dice solo «copias — no perder». Aún no se ha conectado a nada."},
+                    "classification-policy": {"title": "Política de clasificación", "body": "Política: los medios sin etiqueta se tratan como Confidenciales hasta que el propietario de los datos los clasifique. Solo el propietario de los datos puede bajar una clasificación; TI y seguridad manipulan y protegen, no son dueños de los datos."},
+                    "legal-hold": {"title": "Aviso de retención legal", "body": "Legal tiene una retención sobre registros de ese departamento de los últimos tres años por un litigio en curso. Los registros retenidos deben preservarse sin cambios, diga lo que diga el calendario de retención."},
+                    "disposal-options": {"title": "Opciones de eliminación", "body": "El contratista de la limpieza ofrece triturar el disco hoy con certificado. Hay almacenamiento seguro en la caja fuerte de medios, y se puede hacer una imagen forense sin alterar el original."},
+                },
+                "decisions": {
+                    "first-move": {"prompt": "¿Qué pasa primero con el disco?", "options": {
+                        "plug-in": "Conectarlo a una estación de trabajo para ver qué contiene",
+                        "quarantine": "Ponerlo en cuarentena sin abrir, registrar la cadena de custodia, guardarlo en la caja fuerte de medios",
+                        "hand-back": "Dárselo al contratista de la limpieza con el resto del escritorio",
+                    }},
+                    "classify": {"prompt": "¿Quién decide qué tan sensible es el contenido?", "options": {
+                        "it-decides": "TI, después de recorrer las carpetas para juzgar por sí mismo",
+                        "finder-decides": "Quien lo encontró: la posesión implica propiedad",
+                        "owner-classifies": "El propietario de los datos, con una imagen forense examinada en condiciones controladas",
+                    }},
+                    "destroy-or-keep": {"prompt": "El contenido cae bajo la retención legal. El contratista espera. ¿Qué haces?", "options": {
+                        "preserve-hold": "Preservarlo sin cambios en almacenamiento seguro hasta que Legal levante la retención",
+                        "shred-now": "Triturarlo hoy: la destrucción es el fin más seguro para datos desconocidos",
+                        "wipe-reuse": "Borrarlo y devolverlo al fondo de medios de reserva para reutilizarlo",
+                    }},
+                },
+            },
+        },
+        "op-shared-key": {
+            "title": "Una clave, todas las puertas",
+            "callsign": "UNA CLAVE, TODAS LAS PUERTAS",
+            "briefing": [
+                "Orion Technologies: una revisión de diseño acaba de encontrar que una sola clave de cifrado protege los datos de clientes en producción, preparación y desarrollo por igual.",
+                "Inspecciona la evidencia: el inventario de claves, la lista de acceso de desarrolladores, el estándar de arquitectura y el comportamiento ante fallos. Luego decide cómo se reemplaza la clave, cómo se separan los entornos y cómo debe fallar el sistema.",
+                "Una clave que todos pueden alcanzar no protege nada: separa los entornos, custodia las claves, falla de forma segura, y luego documenta el incidente y presenta tu informe.",
+                "Esta misión se juega en el tablero de decisiones de abajo, no en una terminal de laboratorio: inspecciona primero cada tarjeta de evidencia y luego toma cada decisión. Tus objetivos están listados en el tablero.",
+            ],
+            "debrief_win": "Misión completada, Agente. Producción tiene su propia clave custodiada, desarrollo ya no puede abrir datos de producción, y el sistema falla cerrado en vez de abierto. Esa es la arquitectura de seguridad en la práctica: separación y fallo seguro, desde el diseño.",
+            "debrief_fail": "La misión aún no está completa, Agente. Revisa los objetivos abiertos: una clave compartida significa que cada entorno es tan seguro como el más débil.",
+            "objectives": {
+                "evidence": {"label": "Inspeccionar cada tarjeta de evidencia", "hints": ["Abre cada tarjeta de evidencia antes de decidir: las decisiones se desbloquean cuando la evidencia está completa"]},
+                "decisions": {"label": "Tomar cada decisión correctamente", "hints": ["Vuelve a leer la evidencia: la decisión correcta protege el negocio sin conservar un acceso o una garantía que nadie verificó"]},
+                "document": {"label": "Documentar el incidente", "hints": ["Escribe qué pasó, la causa raíz y la corrección que elegiste"]},
+                "report": {"label": "Enviar el informe de la misión", "hints": ["Presenta el informe una vez que todos los demás objetivos pasen"]},
+            },
+            "board": {
+                "evidence": {
+                    "key-inventory": {"title": "Inventario de claves", "body": "Una sola clave AES, creada hace tres años, cifra los registros de clientes en producción y las copias refrescadas en preparación y desarrollo. Está en un archivo de configuración del repositorio de despliegue."},
+                    "developer-access": {"title": "Acceso de desarrolladores", "body": "Cada desarrollador puede leer el repositorio de despliegue, así que cada desarrollador tiene en efecto la clave de producción. Dos contratistas que se fueron el año pasado tenían el mismo acceso."},
+                    "architecture-standard": {"title": "Estándar de arquitectura", "body": "Estándar: claves separadas por entorno, claves de producción en un KMS/HSM gestionado con acceso auditado, rotación ante cambios de personal, y ningún dato ni clave de producción en desarrollo."},
+                    "failure-behaviour": {"title": "Comportamiento ante fallos", "body": "Cuando el servicio de claves no responde, la aplicación guarda los registros nuevos sin cifrar para que «las escrituras nunca fallen». Nadie recuerda haber aprobado ese respaldo."},
+                },
+                "decisions": {
+                    "replace-key": {"prompt": "¿Cómo se trata la clave compartida?", "options": {
+                        "hide-file": "Mover el archivo de configuración a una carpeta menos obvia del repositorio",
+                        "rotate-per-env": "Rotar a claves separadas por entorno en el KMS y volver a cifrar los datos de producción",
+                        "keep-key": "Conservarla: AES es fuerte, así que la clave en sí no es el problema",
+                    }},
+                    "dev-data": {"prompt": "Desarrollo aún necesita datos realistas para probar. ¿Qué recibe?", "options": {
+                        "masked-data": "Datos enmascarados o sintéticos bajo una clave solo de desarrollo",
+                        "prod-copy": "Una copia fresca de producción, ya que los desarrolladores ya tenían la clave",
+                        "no-data": "Ningún dato: las pruebas se detienen hasta que producción sea segura",
+                    }},
+                    "fail-mode": {"prompt": "El servicio de claves no responde a las 2 a.m. ¿Qué debe hacer la aplicación?", "options": {
+                        "store-plain": "Guardar los registros sin cifrar y cifrarlos después, como hoy",
+                        "drop-writes": "Aceptar escrituras y descartarlas en silencio hasta que vuelvan las claves",
+                        "fail-closed": "Fallar cerrado: rechazar o encolar escrituras, alertar, nunca guardar en texto claro",
+                    }},
+                },
+            },
+        },
+        "op-alert-that-waited": {
+            "title": "La alerta que esperó",
+            "callsign": "LA ALERTA QUE ESPERÓ",
+            "briefing": [
+                "Orion Technologies: un servidor lleva dos días enviando señales a una dirección externa desconocida, y la alerta estuvo sin asignar en la cola todo ese tiempo.",
+                "Inspecciona la evidencia: la alerta, el rol del servidor, el panorama de la evidencia y el plan de respuesta. Luego decide cómo contenerlo, qué preservar y cómo vuelve al servicio.",
+                "Contén primero, preserva la evidencia, erradica la causa, en ese orden, y luego documenta el incidente y presenta tu informe.",
+                "Esta misión se juega en el tablero de decisiones de abajo, no en una terminal de laboratorio: inspecciona primero cada tarjeta de evidencia y luego toma cada decisión. Tus objetivos están listados en el tablero.",
+            ],
+            "debrief_win": "Misión completada, Agente. El servidor se contuvo sin destruir la evidencia, la causa se erradicó antes de la recuperación, y el retraso de dos días se corrige en la cola, no solo en el informe. Esas son las operaciones de seguridad en la práctica: el orden importa.",
+            "debrief_fail": "La misión aún no está completa, Agente. Revisa los objetivos abiertos: contención, evidencia y erradicación tienen cada una su lugar en el orden.",
+            "objectives": {
+                "evidence": {"label": "Inspeccionar cada tarjeta de evidencia", "hints": ["Abre cada tarjeta de evidencia antes de decidir: las decisiones se desbloquean cuando la evidencia está completa"]},
+                "decisions": {"label": "Tomar cada decisión correctamente", "hints": ["Vuelve a leer la evidencia: la decisión correcta protege el negocio sin conservar un acceso o una garantía que nadie verificó"]},
+                "document": {"label": "Documentar el incidente", "hints": ["Escribe qué pasó, la causa raíz y la corrección que elegiste"]},
+                "report": {"label": "Enviar el informe de la misión", "hints": ["Presenta el informe una vez que todos los demás objetivos pasen"]},
+            },
+            "board": {
+                "evidence": {
+                    "the-alert": {"title": "La alerta", "body": "El SIEM marcó señales salientes regulares de un servidor de archivos a una dirección externa no reconocida hace 48 horas. La alerta era de baja gravedad, sin asignar, y nadie la miró hasta que un usuario se quejó de que el servidor estaba lento."},
+                    "server-role": {"title": "Rol del servidor", "body": "El servidor guarda los recursos compartidos del departamento y es alcanzable desde cada estación de trabajo. No está expuesto a Internet, pero puede iniciar conexiones salientes, que es como salen las señales."},
+                    "evidence-picture": {"title": "Panorama de la evidencia", "body": "La memoria contiene el proceso de señal en ejecución y sus claves; el disco contiene registros que rotan en 24 horas. Desenchufar destruye la evidencia en memoria. Legal puede necesitar una cadena de custodia defendible."},
+                    "response-plan": {"title": "Plan de respuesta", "body": "El plan de respuesta a incidentes: contener, preservar primero la evidencia volátil, erradicar, recuperar desde medios conocidos buenos, y luego lecciones aprendidas. También exige avisar al gerente de incidentes ante cualquier compromiso confirmado."},
+                },
+                "decisions": {
+                    "contain": {"prompt": "La señal sigue corriendo. ¿Cuál es el primer paso?", "options": {
+                        "pull-plug": "Desenchufar la alimentación de inmediato: la parada más rápida",
+                        "isolate-preserve": "Aislarlo de la red, mantenerlo encendido, capturar memoria y registros",
+                        "watch-week": "Observarlo otra semana para aprender los hábitos del atacante",
+                    }},
+                    "notify": {"prompt": "¿Quién se entera, y cuándo?", "options": {
+                        "quiet-fix": "Nadie todavía: arreglarlo en silencio y mencionarlo en el informe mensual",
+                        "all-staff": "Todo el personal de inmediato, con el nombre del servidor y la dirección externa",
+                        "incident-manager": "El gerente de incidentes ahora, según el plan; aviso más amplio a medida que se confirmen los hechos",
+                    }},
+                    "return-to-service": {"prompt": "El proceso de señal está muerto. ¿Cómo vuelve el servidor al servicio?", "options": {
+                        "rebuild-known-good": "Reconstruirlo desde medios conocidos buenos, parchear el punto de entrada, monitorear antes del regreso total",
+                        "reconnect-now": "Reconectarlo: el proceso malicioso está muerto, así que está limpio",
+                        "delete-process": "Borrar el archivo de la señal y dejar todo lo demás como estaba",
+                    }},
+                },
+            },
+        },
+        "op-release-under-pressure": {
+            "title": "Entrega bajo presión",
+            "callsign": "ENTREGA BAJO PRESIÓN",
+            "briefing": [
+                "Orion Technologies: horas antes de un lanzamiento de marketing, un escáner marcó una falla crítica, explotada activamente, en una biblioteca de la que depende el portal de clientes.",
+                "Inspecciona la evidencia: el informe del escáner, la fecha del lanzamiento, el proceso de cambio y el panorama de pruebas. Luego decide cómo se entrega la corrección, qué controles sigue pasando y qué pasa después del lanzamiento.",
+                "La presión no es un proceso: parchea mediante cambio de emergencia, mantén las puertas de seguridad, y luego documenta el incidente y presenta tu informe.",
+                "Esta misión se juega en el tablero de decisiones de abajo, no en una terminal de laboratorio: inspecciona primero cada tarjeta de evidencia y luego toma cada decisión. Tus objetivos están listados en el tablero.",
+            ],
+            "debrief_win": "Misión completada, Agente. La biblioteca explotada se parcheó mediante cambio de emergencia, la corrección siguió pasando revisión y pruebas, y la canalización ahora atrapa la próxima antes. Esa es la seguridad de software en la práctica: velocidad con las puertas intactas.",
+            "debrief_fail": "La misión aún no está completa, Agente. Revisa los objetivos abiertos: una fecha de lanzamiento no parchea una falla explotada conocida.",
+            "objectives": {
+                "evidence": {"label": "Inspeccionar cada tarjeta de evidencia", "hints": ["Abre cada tarjeta de evidencia antes de decidir: las decisiones se desbloquean cuando la evidencia está completa"]},
+                "decisions": {"label": "Tomar cada decisión correctamente", "hints": ["Vuelve a leer la evidencia: la decisión correcta protege el negocio sin conservar un acceso o una garantía que nadie verificó"]},
+                "document": {"label": "Documentar el incidente", "hints": ["Escribe qué pasó, la causa raíz y la corrección que elegiste"]},
+                "report": {"label": "Enviar el informe de la misión", "hints": ["Presenta el informe una vez que todos los demás objetivos pasen"]},
+            },
+            "board": {
+                "evidence": {
+                    "scanner-report": {"title": "Informe del escáner", "body": "Una dependencia del portal tiene una falla crítica de ejecución remota de código con un exploit público, ya usado contra otras empresas. Existe una versión corregida; actualizar es un cambio de versión de una línea más pruebas de regresión."},
+                    "launch-deadline": {"title": "Fecha del lanzamiento", "body": "Marketing lanza una campaña en seis horas que traerá tráfico pesado al portal. El gerente de producto pide entregar el lanzamiento primero y parchear el próximo sprint."},
+                    "change-process": {"title": "Proceso de cambio", "body": "Los cambios normales necesitan dos aprobaciones y una ventana de mantenimiento. Existe una vía de cambio de emergencia para correcciones de seguridad: un aprobador, pruebas aceleradas, revisión retrospectiva en dos días."},
+                    "test-picture": {"title": "Panorama de pruebas", "body": "Las pruebas unitarias y de regresión automatizadas corren en 20 minutos. La revisión de código y el análisis estático son puertas de la canalización; la versión corregida de la biblioteca pasa ambas en una rama de prueba."},
+                },
+                "decisions": {
+                    "ship-or-patch": {"prompt": "Lanzamiento en seis horas, falla explotada en producción. ¿Qué se entrega?", "options": {
+                        "launch-first": "El lanzamiento primero; parchear el próximo sprint como pidió el gerente de producto",
+                        "emergency-patch": "El parche primero, mediante cambio de emergencia, y luego el lanzamiento en la versión corregida",
+                        "hide-version": "El lanzamiento, con el banner de versión de la biblioteca oculto a los escáneres",
+                    }},
+                    "gates": {"prompt": "¿Qué controles sigue pasando la corrección de emergencia antes de la entrega?", "options": {
+                        "skip-all": "Ninguno: emergencia significa directo a producción, sin revisión",
+                        "manual-click": "Un recorrido manual rápido de quien escribió el cambio",
+                        "keep-gates": "Revisión de código, análisis estático y la suite de regresión automatizada",
+                    }},
+                    "after-launch": {"prompt": "El lanzamiento tiene éxito en la versión parcheada. ¿Qué sigue?", "options": {
+                        "retrospective": "Revisión retrospectiva, escaneo de dependencias en la canalización, alertas ante nuevas fallas críticas",
+                        "forget-it": "Nada: la falla está parcheada, así que el incidente terminó",
+                        "ban-libraries": "Prohibir las bibliotecas de terceros para que esto nunca vuelva a pasar",
                     }},
                 },
             },

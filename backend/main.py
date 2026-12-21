@@ -369,3 +369,18 @@ def health_db():
         return {"db": "ok"}
     except Exception:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="database unavailable")
+
+
+@app.get("/health/ready")
+def health_ready():
+    """Readiness for monitors (audit 2026-12-21, D-101): process up AND
+    database answering. This is the URL external uptime monitoring and
+    deploy/healthcheck.sh poll; /health alone only proves the process
+    answers, which stays true behind a dead database. Failure detail is
+    logged server-side, never returned to the caller."""
+    try:
+        db.ping()
+    except Exception:
+        log.warning("health/ready: database ping failed")
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="not ready")
+    return {"status": "ok", "db": "ok"}

@@ -14,6 +14,11 @@ export const MISSION_TITLES = {
   'tools-wireshark-001': { en: 'Operation Packet Flood', fr: 'Opération Inondation de paquets', es: 'Operación Inundación de paquetes' },
   'op-access-after-transfer': { en: 'Access After the Transfer', fr: 'Accès après la mutation', es: 'Acceso después del traslado' },
   'op-restore-before-signoff': { en: 'Restore Before You Sign Off', fr: 'Restaurer avant de signer', es: 'Restaurar antes de firmar' },
+  'op-risk-accepted-in-silence': { en: 'Risk Accepted in Silence', fr: 'Risque accepté en silence', es: 'Riesgo aceptado en silencio' },
+  'op-unlabelled-drive': { en: 'The Unlabelled Drive', fr: 'Le disque sans étiquette', es: 'El disco sin etiqueta' },
+  'op-shared-key': { en: 'One Key, Every Door', fr: 'Une clé, toutes les portes', es: 'Una clave, todas las puertas' },
+  'op-alert-that-waited': { en: 'The Alert That Waited', fr: "L'alerte qui a attendu", es: 'La alerta que esperó' },
+  'op-release-under-pressure': { en: 'Release Under Pressure', fr: 'Livraison sous pression', es: 'Entrega bajo presión' },
 };
 
 export const GENERIC_CLOSING_EXPLAIN_I18N = {

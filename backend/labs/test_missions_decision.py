@@ -45,6 +45,31 @@ CORRECT = {
         "test-method": "isolated-restore",
         "after-test": "honest-gap",
     },
+    "op-risk-accepted-in-silence": {
+        "who-accepts": "owner-decides",
+        "meanwhile": "interim-controls",
+        "reporting": "record-it",
+    },
+    "op-unlabelled-drive": {
+        "first-move": "quarantine",
+        "classify": "owner-classifies",
+        "destroy-or-keep": "preserve-hold",
+    },
+    "op-shared-key": {
+        "replace-key": "rotate-per-env",
+        "dev-data": "masked-data",
+        "fail-mode": "fail-closed",
+    },
+    "op-alert-that-waited": {
+        "contain": "isolate-preserve",
+        "notify": "incident-manager",
+        "return-to-service": "rebuild-known-good",
+    },
+    "op-release-under-pressure": {
+        "ship-or-patch": "emergency-patch",
+        "gates": "keep-gates",
+        "after-launch": "retrospective",
+    },
 }
 
 
@@ -112,8 +137,13 @@ def _play_through(cookies, mission_id):
 
 
 def test_decision_mission_definitions_are_lab_optional_and_translated():
-    for mission_id, domain in (("op-access-after-transfer", 5),
-                               ("op-restore-before-signoff", 6)):
+    for mission_id, domain in (("op-risk-accepted-in-silence", 1),
+                               ("op-unlabelled-drive", 2),
+                               ("op-shared-key", 3),
+                               ("op-access-after-transfer", 5),
+                               ("op-restore-before-signoff", 6),
+                               ("op-alert-that-waited", 7),
+                               ("op-release-under-pressure", 8)):
         definition = mission_defs.get_mission(mission_id)
         assert definition is not None
         assert definition.shape == "decision-board"
@@ -253,13 +283,18 @@ def test_decision_missions_are_premium_only():
     assert r.status_code == 402
 
 
-def test_catalogue_lists_all_four_missions_with_shapes():
+def test_catalogue_lists_all_nine_missions_with_shapes():
     cookies = _user("dec7")
     r = client.get("/api/missions/definitions", cookies=cookies)
     assert r.status_code == 200
     by_id = {m["id"]: m for m in r.json()["missions"]}
     assert set(by_id) == {"op-broken-shield", "op-packet-flood",
-                          "op-access-after-transfer", "op-restore-before-signoff"}
+                          "op-access-after-transfer", "op-restore-before-signoff",
+                          "op-risk-accepted-in-silence", "op-unlabelled-drive",
+                          "op-shared-key", "op-alert-that-waited",
+                          "op-release-under-pressure"}
+    # Audit 2026-12-21 C-101: missions now cover every CISSP domain.
+    assert {m["cissp_domain"] for m in by_id.values()} == set(range(1, 9))
     assert by_id["op-broken-shield"]["shape"] == "lab-soc"
     assert by_id["op-packet-flood"]["shape"] == "lab-terminal"
     assert by_id["op-access-after-transfer"]["shape"] == "decision-board"
@@ -278,3 +313,46 @@ def test_catalogue_lists_all_four_missions_with_shapes():
         assert "Maya" in body["board"]["evidence"][0]["body"]
         assert "transfer ticket" not in str(body).lower()
         assert body["objectives"][0]["label"] != "Inspect every evidence card"
+
+
+def test_audit5_missions_complete_end_to_end():
+    """Domains 1, 2, 3, 7, 8 (audit item 5): gated decisions, wrong
+    answers give count-only feedback, completion pays 80 XP once."""
+    for i, mission_id in enumerate((
+            "op-risk-accepted-in-silence", "op-unlabelled-drive",
+            "op-shared-key", "op-alert-that-waited",
+            "op-release-under-pressure")):
+        cookies = _user(f"audit5-{i}")
+        # Wrong first decision: stored, count-only feedback, not passed.
+        started = _start(cookies, mission_id)
+        attempt_id = started["attempt"]["id"]
+        board = started["mission"]["board"]
+        assert len(board["evidence"]) == 4
+        assert len(board["decisions"]) == 3
+        for card in board["evidence"]:
+            _action(cookies, attempt_id,
+                    {"type": "inspect_evidence", "evidence_id": card["id"]})
+        first = board["decisions"][0]
+        wrong = next(o["id"] for o in first["options"]
+                     if o["id"] != CORRECT[mission_id][first["id"]])
+        r = _action(cookies, attempt_id,
+                    {"type": "make_decision", "decision_id": first["id"],
+                     "option_id": wrong})
+        assert r.status_code == 200, r.text
+        objectives = {o["id"]: o for o in r.json()["objectives"]}
+        assert objectives["decisions"]["passed"] is False
+        assert "0 of 3" in objectives["decisions"]["message"]
+        # Correct playthrough on the same attempt completes for 80 XP.
+        _attempt_id, result = _play_through(cookies, mission_id)
+        assert result["score"] == 100
+        assert result["xp_awarded"] == 80
+        assert all(o["passed"] for o in result["objectives"])
+        # FR/ES serve the whole mission, nothing pending.
+        for lang in ("fr", "es"):
+            r = client.get(f"/api/missions/{mission_id}?lang={lang}",
+                           cookies=cookies)
+            assert r.status_code == 200
+            body = r.json()
+            assert body["language"] == lang
+            assert body["translations_pending"] == []
+            assert body["title"] != started["mission"]["title"]

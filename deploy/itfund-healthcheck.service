@@ -1,0 +1,12 @@
+# Local health check + alert webhook (audit D-101). Pair with an external
+# monitor — this unit cannot report its own host being down.
+[Unit]
+Description=IT_Fund backend health check
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/itfund/backend.env
+ExecStart=%h/IT_Fund/deploy/healthcheck.sh
+NoNewPrivileges=true
+PrivateTmp=true

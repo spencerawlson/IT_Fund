@@ -219,7 +219,11 @@ def test_definitions_hide_validator_internals():
     missions = r.json()["missions"]
     assert {m["id"] for m in missions} == {MISSION_ID, "op-packet-flood",
                                             "op-access-after-transfer",
-                                            "op-restore-before-signoff"}
+                                            "op-restore-before-signoff",
+                                            "op-risk-accepted-in-silence",
+                                            "op-unlabelled-drive", "op-shared-key",
+                                            "op-alert-that-waited",
+                                            "op-release-under-pressure"}
     shield = next(m for m in missions if m["id"] == MISSION_ID)
     assert shield["callsign"] == "OPERATION BROKEN SHIELD"
     assert "validator" not in r.text

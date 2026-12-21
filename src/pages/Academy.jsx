@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Repeat, Crown, ArrowRight, Zap, Award, Play, Crosshair, Shield, Waves, FlaskConical, KeyRound, ArchiveRestore } from 'lucide-react';
+import { Repeat, Crown, ArrowRight, Zap, Award, Play, Crosshair, Shield, Waves, FlaskConical, KeyRound, ArchiveRestore, Scale, HardDrive, Lock, Siren, Rocket } from 'lucide-react';
 import { Button, Card, IconTile, PageContainer, PageHeader, ProgressBar, SectionHeader } from '@/components/ui-glass';
 import { ContinueLearning, LearningPathCard } from '@/components/academy/ui/cards';
 import { StreakFlame } from '@/components/Celebration';
@@ -149,6 +149,43 @@ const HOME_MISSIONS = [
     icon: ArchiveRestore,
     title: 'Restore Before You Sign Off',
     textKey: 'academy.mission.restoreSignoff',
+    metaKey: 'academy.meta.decision',
+  },
+  // Audit 2026-12-21 item 5: decision-board missions for CISSP domains
+  // 1, 2, 3, 7 and 8, so missions cover all eight domains.
+  {
+    to: '/missions/op-risk-accepted-in-silence',
+    icon: Scale,
+    title: 'Risk Accepted in Silence',
+    textKey: 'academy.mission.riskSilence',
+    metaKey: 'academy.meta.decision',
+  },
+  {
+    to: '/missions/op-unlabelled-drive',
+    icon: HardDrive,
+    title: 'The Unlabelled Drive',
+    textKey: 'academy.mission.unlabelledDrive',
+    metaKey: 'academy.meta.decision',
+  },
+  {
+    to: '/missions/op-shared-key',
+    icon: Lock,
+    title: 'One Key, Every Door',
+    textKey: 'academy.mission.sharedKey',
+    metaKey: 'academy.meta.decision',
+  },
+  {
+    to: '/missions/op-alert-that-waited',
+    icon: Siren,
+    title: 'The Alert That Waited',
+    textKey: 'academy.mission.alertWaited',
+    metaKey: 'academy.meta.decision',
+  },
+  {
+    to: '/missions/op-release-under-pressure',
+    icon: Rocket,
+    title: 'Release Under Pressure',
+    textKey: 'academy.mission.releasePressure',
     metaKey: 'academy.meta.decision',
   },
 ];
