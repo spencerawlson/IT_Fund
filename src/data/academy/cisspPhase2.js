@@ -14,8 +14,8 @@
 //   2. The CISSP relevance tier (core vs supplementary) used by the exam
 //      sampler. Tiering changes WHICH cards fill a domain quota, never the
 //      quota itself — domain weights are unchanged.
-//   3. Fifty-four reviewed judgment questions (8 each: Domains 2, 5, 6;
-//      6 each: Domains 1, 3, 4, 7, 8). Original,
+//   3. Sixty-four reviewed judgment questions (8 each in every domain).
+//      Original,
 //      fictional scenarios. Translated fr-FR + es in
 //      src/data/academy/i18n/cissp-judgment.{fr,es}.js (shared UUIDs, same
 //      option order); the exporter validates completeness and the backend
@@ -178,10 +178,11 @@ const judgment = (q) => ({
   ...q,
 });
 
-// Fifty-four reviewed judgment questions. correctIndex is deliberately varied
+// Sixty-four reviewed judgment questions. correctIndex is deliberately varied
 // (first six 2, 0, 1, 3, 1, 2; queue-1 batch 1, 3, 0, 2, 3, 1;
 // audit P2 slice A 1, 3, 0, 2, 3, 1, 2, 0, 1, 3; grow batch
-// 2, 0, 3, 1, 2, 3, 1, 0, 2, 3; slice-3 batch 1, 3, 0, 2, 3, 1, 2, 0, 1, 3)
+// 2, 0, 3, 1, 2, 3, 1, 0, 2, 3; slice-3 batch 1, 3, 0, 2, 3, 1, 2, 0, 1, 3;
+// final batch 2, 0, 3, 1, 2, 0, 1, 3, 0, 2)
 // and the
 // server preserves authored option order for these, so the variety
 // survives into the exam. Never reuse or edit a UUID.
@@ -1090,6 +1091,139 @@ export const CISSP_JUDGMENT_QUESTIONS = [
     correctIndex: 3,
     takeaway: "No privileged secret survives shipping to an untrusted device: backend-issued, short-lived, per-user scoped tokens — and revoke what already shipped.",
   }),
+  // Final batch (Dec 20, 2026): 2 more each for Domains 1, 3, 4, 7, 8
+  // (8 each in every domain, 64 total), including both backlog scenarios
+  // (D3 crypto-agility, D7 insider investigation). Length-balanced EN/FR/ES.
+  judgment({
+    id: 'baff1472-5449-4df3-91d8-aee71d803351',
+    domain: 1, objectiveId: '1.2', difficulty: 'advanced',
+    stem: "The board of fictional insurer Tarnmoor Mutual set a low risk appetite for customer-data exposure. A new partner portal would exceed that appetite, and the business vice-president offers to sign a risk acceptance so the launch stays on schedule. What is the BEST action?",
+    options: [
+      { text: "Accept the vice-president's signed risk acceptance and launch on schedule, since the business owns the revenue and has now formally taken responsibility for the exposure.", rationale: "Wrong: a risk that exceeds board-set appetite cannot be accepted below the level that set it. A signature does not move the decision to the right authority." },
+      { text: "Have the CISO sign the acceptance instead, since security understands the exposure best and its signature will satisfy audit while the launch date is protected.", rationale: "Wrong: security advises on risk; it does not own business risk acceptance, and it certainly cannot accept beyond the board's appetite on the board's behalf." },
+      { text: "Escalate to the board or its risk committee with options, compensating controls, cost and expiry; only that level can revise appetite or accept beyond it.", rationale: "Correct: appetite is a board decision, so exceeding it is a board decision. Present options and a time-boxed, monitored acceptance or a change to appetite itself." },
+      { text: "Launch quietly to a limited partner group first, since a smaller pilot keeps the exposure inside appetite while the paperwork catches up with the schedule.", rationale: "Wrong: a pilot still exceeds the stated appetite and hides a governance breach behind a smaller blast radius. Scale does not cure missing authority." },
+    ],
+    correctIndex: 2,
+    takeaway: "Risk acceptance must sit at the level that set the appetite: beyond board appetite means a board decision, time-boxed and monitored — never a local signature.",
+  }),
+  judgment({
+    id: '5c404ebe-db3e-43ae-b5db-fbe017b8b99d',
+    domain: 1, objectiveId: '1.3', difficulty: 'advanced',
+    stem: "On Friday evening, fictional retailer Sable & Fern finds an intruder copied a customer database; whether personal data was taken is unconfirmed. Privacy law starts a short notification clock once a breach is known, and outside counsel is unreachable until Monday. What should happen FIRST?",
+    options: [
+      { text: "Activate the incident and privacy plan now: escalate to counsel and the privacy lead, preserve evidence, scope the data, and prepare notification in time.", rationale: "Correct: the clock and the evidence do not wait for Monday or for certainty. Escalate through on-call routes, document decisions, and assess while preparing to notify." },
+      { text: "Wait until Monday for counsel and forensic certainty, since notifying before personal-data theft is proven would alarm customers and regulators without legal need.", rationale: "Wrong: waiting burns the notification window and lets evidence age. Uncertainty is assessed and documented; it is not a reason to pause the response." },
+      { text: "Notify every customer tonight that their data was stolen, since fast transparency always beats accuracy when a database copy has been discovered on a Friday.", rationale: "Wrong: speculating beyond the facts misleads customers and regulators and can create legal exposure. Notify on assessed facts, inside the legal clock." },
+      { text: "Contact the intruder, offer payment for deletion, and prepare a statement that there is no evidence of misuse, since quiet resolution avoids the notification duty.", rationale: "Wrong: paying an intruder proves nothing about deletion, may break policy or law, and a no-evidence statement made before scoping is indefensible." },
+    ],
+    correctIndex: 0,
+    takeaway: "A breach clock starts on knowledge, not certainty: escalate to counsel and privacy at once, preserve evidence, scope, document, and prepare notification in time.",
+  }),
+  judgment({
+    id: '7907677b-2c09-47de-ae37-8ed6aea7b62b',
+    domain: 3, objectiveId: '3.2', difficulty: 'advanced',
+    stem: "Fictional bank Corvid Financial must keep some records confidential for 25 years. Its traffic uses RSA key exchange with algorithms hard-coded in applications, and a vendor advises waiting until quantum computers are practical before changing anything. What is the BEST response?",
+    options: [
+      { text: "Wait as the vendor advises, since no practical quantum computer exists today and changing cryptography early only adds cost, complexity and interoperability risk.", rationale: "Wrong: traffic captured today can be decrypted later. For 25-year data, waiting spends the exact window in which migration is still possible." },
+      { text: "Double every RSA key size across all applications this quarter, since longer keys restore the same safety margin against quantum attack as against classical attack.", rationale: "Wrong: larger RSA keys do not resist a cryptographically relevant quantum computer, and a rushed estate-wide change without inventory breaks interoperability." },
+      { text: "Encrypt sensitive traffic twice with the same algorithm and keys, since two layers of the current cryptography double the work an attacker must do later.", rationale: "Wrong: repeating a broken primitive adds no meaningful strength. The weakness is the algorithm family, not the number of times it is applied." },
+      { text: "Inventory cryptography and data shelf-life, prioritise long-lived data, build crypto-agility with hybrid post-quantum options, and set vendor migration dates.", rationale: "Correct: harvest-now-decrypt-later makes shelf-life the driver. Know where crypto lives, make it replaceable, and migrate the longest-lived data first." },
+    ],
+    correctIndex: 3,
+    takeaway: "Harvest now, decrypt later: match migration urgency to data shelf-life, inventory every algorithm, and build crypto-agility before you are forced to move.",
+  }),
+  judgment({
+    id: '7fcd9eaf-4608-4e51-9c12-47541403fb22',
+    domain: 3, objectiveId: '3.4', difficulty: 'advanced',
+    stem: "Fictional clinic group Merrivale Health moves mail and files to a SaaS provider and cancels its own backups, assuming the vendor will restore deleted or ransomed data indefinitely. The contract offers a 30-day trash folder and no point-in-time restore. What is the BEST action?",
+    options: [
+      { text: "Rely on the vendor's uptime SLA and brand reputation, since a large SaaS provider's platform resilience makes customer-side backup an unnecessary duplicate cost.", rationale: "Wrong: uptime is not data protection. The contract already says deleted data survives 30 days with no point-in-time restore; reputation does not amend it." },
+      { text: "Map shared responsibility, contract retention, restore and exit terms, and run independent tested backups or exports under Merrivale's own control and keys.", rationale: "Correct: the customer still owns its data and its recovery. Contract what the vendor actually provides and keep an independent, tested copy you control." },
+      { text: "Sync a copy of every mailbox and drive to staff laptops, since distributed copies on endpoints give the clinic many restorable versions without a backup contract.", rationale: "Wrong: synced copies faithfully sync deletions and ransomware encryption too, and scatter patient data across endpoints with no retention or restore discipline." },
+      { text: "Ask the vendor's account manager for written assurance that restores will be handled case by case, since a named contact can escalate beyond the standard contract.", rationale: "Wrong: an assurance outside the contract is unenforceable in a crisis. Retention, restore and exit belong in contracted terms, tested before they are needed." },
+    ],
+    correctIndex: 1,
+    takeaway: "SaaS shifts operations, not ownership: map shared responsibility, contract retention/restore/exit, and keep independent tested backups under your control.",
+  }),
+  judgment({
+    id: '492f703a-dcd7-4bcc-9de8-6e5f1a1befee',
+    domain: 4, objectiveId: '4.1', difficulty: 'advanced',
+    stem: "At fictional manufacturer Aldergrove Components, administrators manage domain controllers and production servers from the same laptops and network segment they use for email and web browsing. One phished administrator could reach every server. What is the BEST action?",
+    options: [
+      { text: "Install stronger anti-malware and browser filtering on administrator laptops, since stopping the phishing payload at the endpoint protects the servers behind it.", rationale: "Wrong: endpoint tools reduce one path but leave flat reachability intact. One successful phish or stolen session still lands beside every production server." },
+      { text: "Rename administrator accounts and require longer passwords, since harder-to-guess privileged identities make the flat network acceptable for daily administration work.", rationale: "Wrong: obscurity and password length do not segment anything. The phished laptop still holds live sessions and network reach to the domain controllers." },
+      { text: "Tier administration: privileged access workstations or jump hosts, separate admin accounts, block admin protocols from the user segment, MFA and session recording.", rationale: "Correct: separate the admin plane from daily browsing by device, account and network path, so one phish cannot become domain-wide control." },
+      { text: "Require every employee to connect through the corporate VPN before reaching servers, since encrypted tunnels make administration traffic safe on the shared segment.", rationale: "Wrong: a VPN encrypts a path; it does not authorise or segment it. The phished laptop inside the tunnel still reaches every server it could before." },
+    ],
+    correctIndex: 2,
+    takeaway: "Tier the admin plane: separate devices, accounts and network paths for privilege, so a phished daily laptop cannot reach domain controllers.",
+  }),
+  judgment({
+    id: '51ab9fab-665a-4c59-8e40-e125f048a583',
+    domain: 4, objectiveId: '4.3', difficulty: 'advanced',
+    stem: "During its peak sale, fictional retailer Northgate Outfitters faces a volumetric denial-of-service attack that saturates its internet link. The firewall drops the packets, but legitimate customers still cannot reach the store. There is no upstream scrubbing contract. What is the BEST response?",
+    options: [
+      { text: "Divert traffic through upstream scrubbing or CDN/ISP mitigation, protect DNS, degrade extra features, and communicate status while the attack is absorbed off-link.", rationale: "Correct: a saturated link cannot be fixed on-premises. Move absorption upstream where capacity exists, keep DNS and core trading alive, and tell customers what is happening." },
+      { text: "Buy a larger on-premises firewall with higher packet throughput, since dropping attack traffic faster at the perimeter will restore capacity for legitimate customers.", rationale: "Wrong: the bottleneck is the link itself, already full before packets reach any firewall. A bigger box behind a saturated pipe changes nothing." },
+      { text: "Block all traffic from foreign address ranges at the firewall, since most attack sources are overseas and domestic customers generate nearly all peak-sale revenue.", rationale: "Wrong: sources are spoofed and distributed, legitimate customers travel, and the link stays saturated regardless of which packets the firewall then drops." },
+      { text: "Take the store offline until the attack ends and post an apology, since riding out a volumetric attack quietly costs less than emergency upstream mitigation fees.", rationale: "Wrong: going offline completes the attacker's goal and forfeits peak revenue. Upstream mitigation, even emergency-priced, defends the trading the attack targets." },
+    ],
+    correctIndex: 0,
+    takeaway: "Volumetric attacks are absorbed upstream, not at your firewall: scrubbing or CDN diversion, protected DNS, graceful degradation, honest status updates.",
+  }),
+  judgment({
+    id: 'bf2c2142-1465-486b-8e36-4160bb120294',
+    domain: 7, objectiveId: '7.4', difficulty: 'advanced',
+    stem: "At fictional bank Corvid Financial, a manager suspects an analyst is leaking customer lists and asks security to install a keylogger on the analyst's work and personal phones, read all their mail, and search their home laptop. HR and Legal have not been involved. What is the BEST action?",
+    options: [
+      { text: "Install the keylogger and read the mail as requested, since a manager's suspicion of data theft authorises security to gather evidence by the fastest available means.", rationale: "Wrong: suspicion is not authorisation. Blanket keylogging and personal-device intrusion can break privacy and employment law and poison any evidence for discipline or court." },
+      { text: "Engage HR, Legal and privacy; run targeted, proportionate, lawful monitoring of company systems under documented authorisation, preserving evidence and chain of custody.", rationale: "Correct: insider investigations are legal and HR matters with security support. Scope narrowly to company systems, authorise in writing, and keep evidence admissible." },
+      { text: "Confront the analyst today, search their desk and bag, and suspend them on the spot, since swift visible action deters other insiders and stops the leak immediately.", rationale: "Wrong: confrontation before evidence is preserved warns the suspect, invites destruction, and a search without authority creates legal exposure for the bank." },
+      { text: "Decline to investigate at all, since any monitoring of an employee's communications violates privacy and the bank must simply accept the leakage risk as a cost of business.", rationale: "Wrong: lawful, proportionate monitoring of company systems is legitimate. Refusing to investigate abandons customer data and the bank's duty of care." },
+    ],
+    correctIndex: 1,
+    takeaway: "Insider investigations run through HR and Legal: targeted, proportionate, lawful monitoring of company systems, authorised in writing, evidence preserved.",
+  }),
+  judgment({
+    id: '04f9f2b0-0a21-4c67-8613-2d66ff2d5033',
+    domain: 7, objectiveId: '7.1', difficulty: 'advanced',
+    stem: "At fictional insurer Pellinore Mutual, the emergency break-glass administrator account was used 14 times last quarter. Most uses match no outage or ticket, the password is unchanged, and the whole operations team shares it. What is the BEST action?",
+    options: [
+      { text: "Delete the break-glass account today, since an emergency account that is abused this often creates more risk than the rare outage it was created to solve.", rationale: "Wrong: deleting it removes the last-resort path when identity systems fail. The failure is governance of the account, not its existence." },
+      { text: "Remind the operations team to reserve the account for real emergencies, since clear expectations and professional trust are the proportionate control for senior staff.", rationale: "Wrong: fourteen unexplained uses prove reminders are not a control. Shared, unchanged credentials with no review will keep being used casually." },
+      { text: "Rename the account and email the team a new password each month, since regular rotation and obscurity restore the emergency-only character of the credential.", rationale: "Wrong: a shared secret emailed monthly is still shared and unaccountable. Nobody can say who used it, and rotation does not create review." },
+      { text: "Treat unexplained uses as unaudited access: rotate and seal the credential, review sessions, require checkout with MFA, ticket, alerting and retrospective approval.", rationale: "Correct: break-glass must be rare, alarmed and attributable. Investigate past use, seal the secret, and make every future use check out, alert and get reviewed." },
+    ],
+    correctIndex: 3,
+    takeaway: "Break-glass access must be rare, alarmed and attributable: sealed credential, checkout with MFA and ticket, alerting, and review of every use.",
+  }),
+  judgment({
+    id: 'a6f77692-34de-4a4f-8f96-68e7794bcf18',
+    domain: 8, objectiveId: '8.2', difficulty: 'advanced',
+    stem: "The customer portal of fictional SaaS provider Brightpath Systems accepts profile images, checks only the file extension, and stores uploads in a web-accessible folder where scripts can execute. Developers propose blocklisting dangerous extensions. What is the BEST response?",
+    options: [
+      { text: "Validate content server-side, re-encode images, use random names, store outside the web root with execution disabled, scan uploads, and serve with safe headers.", rationale: "Correct: trust content, not names. Re-encoding destroys embedded payloads, non-executable storage removes the shell path, and scanning plus safe serving closes the rest." },
+      { text: "Accept the extension blocklist and add more entries as new script types appear, since keeping known-dangerous extensions out of the upload folder stops web shells.", rationale: "Wrong: blocklists chase bypasses — double extensions, case tricks, server misparsing. The folder still executes whatever slips past the list." },
+      { text: "Move the extension check into browser JavaScript with a clearer error message, since stopping bad files before upload protects the server and improves user experience.", rationale: "Wrong: client-side checks are advisory; an attacker calls the API directly. The server still stores and can execute whatever it receives." },
+      { text: "Scan the upload folder weekly with anti-malware and delete anything flagged, since regular cleaning removes shells before attackers can make use of them.", rationale: "Wrong: a shell needs minutes, not a week. Weekly cleaning is detection after compromise, while the executable upload path stays open every day." },
+    ],
+    correctIndex: 0,
+    takeaway: "Uploads are untrusted content: validate and re-encode server-side, random names, non-executable storage outside the web root, scanning, safe headers.",
+  }),
+  judgment({
+    id: '44611e9d-77b2-4927-8278-7fffa2592ecf',
+    domain: 8, objectiveId: '8.3', difficulty: 'advanced',
+    stem: "At fictional fintech Valebridge Pay, senior developers can bypass branch protection and deploy unreviewed hotfixes straight to production. The bypass is used weekly for convenience, and an auditor has flagged it. What is the BEST action?",
+    options: [
+      { text: "Keep the bypass for senior developers and audit their deployments monthly, since experienced staff plus retrospective review balances speed against control in a fintech.", rationale: "Wrong: monthly audit finds bad changes after customers are affected, and weekly convenience use proves the bypass is the normal path, not an emergency one." },
+      { text: "Remove all production deployment rights from developers immediately, including for emergencies, since only a separate operations team should ever release payment software.", rationale: "Wrong: abolishing the emergency path guarantees a slower, improvised one during a real incident. The goal is a governed emergency route, not none." },
+      { text: "Enforce protected branches with required review and checks; keep a dual-approved, time-boxed emergency path that is logged, alerted and retrospectively reviewed.", rationale: "Correct: normal change goes through review and automated checks, while true emergencies keep a fast but dual-controlled, fully logged path with after-the-fact review." },
+      { text: "Add a warning banner to the bypass screen asking developers to confirm the change is urgent, since a deliberate click creates accountability without slowing delivery.", rationale: "Wrong: a banner everyone clicks weekly is not a control. It creates neither review, nor dual approval, nor evidence an auditor can rely on." },
+    ],
+    correctIndex: 2,
+    takeaway: "Protect the release path: required review and checks for normal change, and a dual-approved, logged, retrospectively reviewed emergency route — no silent bypass.",
+  }),
 ];
 
 
@@ -1358,10 +1492,10 @@ export const CISSP_DIAGNOSTIC_QUESTIONS = [
 
 // Remaining Phase 2 scenarios: backlog only (2). The previous backlog
 // shipped as judgment questions (audit P2 slice A + Dec 19, 2026 grow
-// batch + Dec 20, 2026 slice-3 batch, which took acquisition due
-// diligence and the lookalike domain). Titles/domains for planning;
-// neither is implemented or served.
+// batch + Dec 20, 2026 slice-3 batch + Dec 20, 2026 final batch, which
+// took crypto-agility and the insider investigation). Titles/domains for
+// planning; neither is implemented or served.
 export const CISSP_SCENARIO_BACKLOG = [
-  { title: 'Harvest now, decrypt later: crypto-agility planning', domain: 3, status: 'backlog' },
-  { title: 'Insider investigation, lawful monitoring limits', domain: 7, status: 'backlog' },
+  { title: 'Autonomous AI agent delegated access, least privilege', domain: 5, status: 'backlog' },
+  { title: 'Detection validation: purple-team findings vs control claims', domain: 6, status: 'backlog' },
 ];
