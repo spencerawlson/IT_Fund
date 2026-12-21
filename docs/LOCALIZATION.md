@@ -790,3 +790,39 @@ lesson order after the Cloud finisher: `cy-cloud-arch` …
   Untranslated content keeps serving English and reporting it.
   Deploy: FedServ pull + restart `itfund-backend` for premium
   lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
+
+## Phase 2 — Cyber secplus scenarios next 8 (2026-12-21)
+
+Next batch of 8 lessons, continuing Cybersecurity Operations in
+lesson order: the Security+ scenario decks
+`secplus-hardening-vuln` … `secplus-cloud-scenarios`
+(Cyber 29/37 lessons).
+
+- **Lesson bodies 8** (`secplus-hardening-vuln`,
+  `secplus-secops-tooling`, `secplus-ir-scenarios`,
+  `secplus-threat-scenarios`, `secplus-malware-scenarios`,
+  `secplus-social-web-scenarios`, `secplus-vuln-scenarios`,
+  `secplus-cloud-scenarios`), authored in
+  `src/data/catalog/lessons/i18n/cyber.<lang>.js`, structure strictly
+  parallel to the English sources (parity pinned by
+  `src/i18n/lessonI18n.test.js`). Census: 124/228 translated
+  lessons per language.
+- **Cards 200/200, no puzzles** (the same 8 decks, 25 cards each),
+  authored in `src/data/academy/i18n/cyber.<lang>.js`, keyed by the
+  shared card UUIDs (progress/rev untouched), deck
+  titles/summaries reused from the catalogue tranche. Options are
+  hand-balanced in length: the correct answer is never the longest
+  option in this tranche, by words or by characters, in either
+  language. Census: `translatedCards` 1,538/3,349,
+  `translatedDecks` 96/228, puzzles 31 per language.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind
+  the entitled content API; only excerpts and deck titles join the
+  public bundle (canary-pinned in `scripts/export-content.test.js`).
+- Remaining: 104/228 lesson bodies and 1,811/3,349 cards per
+  language (Cyber Operations 29/37 lessons; its next lessons are
+  the remaining secplus scenario decks,
+  `secplus-netarch-scenarios` onward).
+  Untranslated content keeps serving English and reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium
+  lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
