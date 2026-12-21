@@ -517,9 +517,9 @@ def test_security_deck_serves_french_and_spanish_complete():
 
 def test_cissp_deck_serves_french_and_spanish_complete():
     # Third tranche: cissp-d5 (premium, 26 cards) is complete in fr and
-    # es behind the same entitlement gate, on the same UUIDs/revs. The
-    # CISSP exam still serves English: its cert pool spans 136 decks /
-    # 2,296 cards across tracks (all-or-nothing per pool).
+    # es behind the same entitlement gate, on the same UUIDs/revs. Since
+    # audit B-013 the CISSP exam pool is the translated core pool only,
+    # so the exam flips to fr/es too (all-or-nothing per pool).
     assert client.get("/api/content/deck/cissp-d5?lang=fr").status_code == 401
     cookies, _ = _subscriber()
     en = client.get("/api/content/deck/cissp-d5", cookies=cookies).json()
@@ -537,7 +537,7 @@ def test_cissp_deck_serves_french_and_spanish_complete():
     for lang in ("fr", "es"):
         r = client.get(f"/api/content/exam/cissp?count=5&lang={lang}", cookies=cookies)
         assert r.status_code == 200
-        assert r.json()["lang"] == "en"
+        assert r.json()["lang"] == lang
 
 
 def test_deck_partial_overlay_per_card_counts_and_gate(monkeypatch):
@@ -618,8 +618,11 @@ def test_exam_lang_endpoint_reports_served_lang_without_building_exam(monkeypatc
             r = client.get(f"/api/content/exam/{cert}/lang?lang={lang}", cookies=cookies)
             assert r.status_code == 200
             body = r.json()
-            # No pool is fully translated yet: English, reported honestly.
-            assert body == {"cert": cert, "requestedLang": lang, "lang": "en"}
+            # CISSP's core-only pool is fully translated fr/es (B-013);
+            # the other certs' pools are not, so they report honest "en"
+            # and the start-screen English notice stays up for them.
+            expected = lang if cert == "cissp" else "en"
+            assert body == {"cert": cert, "requestedLang": lang, "lang": expected}
     assert client.get(
         "/api/content/exam/nope/lang?lang=fr", cookies=cookies).status_code == 404
     # A complete pool flips the reported lang (same all-or-nothing rule).
@@ -810,7 +813,7 @@ def test_cissp_diagnostic_fr_es_overlay_served_and_scored():
             assert min(lengths) >= 0.8 * max(lengths)
 
 
-def test_cissp_exam_includes_judgment_questions_and_core_floor():
+def test_cissp_exam_is_100_percent_cissp_material_domain_weighted():
     import random as _random
 
     data = content_mod.load_data()
@@ -832,24 +835,126 @@ def test_cissp_exam_includes_judgment_questions_and_core_floor():
             assert q["options"][q["correct"]] == q["card"]["a"]
         # Varied correct positions survive (authored order preserved).
         assert len({q["correct"] for q in judgment}) >= 3
-        # Core floor: at least half of every domain quota is core.
+        # Audit B-013: 100% CISSP material. Every question is core,
+        # every card is CISSP-track, each domain fills exactly its
+        # ISC2-weighted quota (16/10/13/13/13/12/13/10, outline
+        # effective 15 April 2024 — not the 2027 weights), and every
+        # question carries an explanation and a usable answer key.
+        assert exam["shortfalls"] == []
+        assert exam["composition"] == {
+            "core": 100, "supplementary": 0, "judgment": 16, "cards": 84,
+            "perDomain": exam["quotas"], "outlineVersion": "2024-04-15",
+        }
         for domain, quota in exam["quotas"].items():
-            core = [q for q in exam["questions"]
-                    if q["domain"] == domain and q.get("relevanceTier") == "core"]
-            assert len(core) * 2 >= quota, (domain, len(core), quota)
+            in_domain = [q for q in exam["questions"] if q["domain"] == domain]
+            assert len(in_domain) == quota, (domain, len(in_domain), quota)
+            assert all(q.get("relevanceTier") == "core" for q in in_domain)
+        for q in exam["questions"]:
+            assert q["card"]["trackId"] == "cissp", q
+            assert len(q["options"]) == 4 and len(set(q["options"])) == 4
+            assert q["options"][q["correct"]] == q["card"]["a"]
+            assert q["card"]["q"] and q["card"]["x"]  # stem + explanation
         # No duplicate questions.
         assert len({q["id"] for q in exam["questions"]}) == 100
 
 
-def test_cissp_exam_french_request_serves_english_honestly_with_judgment():
-    # The CISSP pool is not fully translated, so fr serves the English exam
-    # labelled "en" — judgment questions included, never falsely labelled.
+def test_cissp_core_pool_is_sufficient_per_domain():
+    # The 100%-core exam must be fillable from CISSP material alone in
+    # every domain, with headroom for seen-question rotation: core cards
+    # per domain at least twice the card quota (quota minus the 2
+    # judgment questions), judgment pool at least twice the served 2.
+    data = content_mod.load_data()
+    weights = {d["id"]: d["weight"] for d in data["domains"]["cissp"]}
+    assert weights == {1: 16, 2: 10, 3: 13, 4: 13, 5: 13, 6: 12, 7: 13, 8: 10}
+    assert data["cisspPhase2"]["relevance"]["coreFloorFraction"] == 1
+    decks = content_mod._deck_index(data)
+    core_by_domain = {}
+    for card in content_mod._cert_pool_cards(data, "cissp"):
+        assert card["trackId"] == "cissp"
+        domain = (decks[card["deckId"]].get("cissp") or [None])[0]
+        core_by_domain.setdefault(domain, []).append(card)
+        assert card["q"] and card["a"] and card["x"]
+        assert len({w for w in card.get("wrong") or [] if w != card["a"]}) >= 3
+    quotas = content_mod.domain_quotas(data["domains"]["cissp"], 100)
+    judgment_by_domain = {}
+    for q in data["cisspPhase2"]["judgmentQuestions"]:
+        judgment_by_domain.setdefault(q["domain"], []).append(q)
+    for domain, quota in quotas.items():
+        card_quota = quota - content_mod.JUDGMENT_PER_DOMAIN
+        assert len(core_by_domain[domain]) >= 2 * card_quota, (
+            domain, len(core_by_domain[domain]), card_quota)
+        assert len(judgment_by_domain[domain]) >= 2 * content_mod.JUDGMENT_PER_DOMAIN
+
+
+def test_cissp_exam_shortfall_never_pads_with_non_cissp_cards():
+    # If core supply in a domain ever fell short, the exam serves short
+    # and names the domain — it must not backfill with other tracks'
+    # cards (or wrong-domain core cards, which would falsify the
+    # per-domain report).
+    import copy as _copy
+    import random as _random
+
+    data = _copy.deepcopy(content_mod.load_data())
+    kept = 0
+    for track in data["tracks"]:
+        for tier in track["tiers"]:
+            for deck in tier["decks"]:
+                if deck["trackId"] == "cissp" and (deck.get("cissp") or [None])[0] == 2:
+                    # Keep 3 D2 core cards in total; the D2 card quota is 8.
+                    deck["cards"] = deck["cards"][: max(0, 3 - kept)]
+                    kept += len(deck["cards"])
+    exam = content_mod.build_exam(data, "cissp", rng=_random.Random(0))
+    assert exam["shortfalls"] == [2]
+    assert len(exam["questions"]) == 95  # 100 - 5 missing D2 cards
+    assert exam["composition"]["supplementary"] == 0
+    assert exam["composition"]["perDomain"][2] == 5  # 3 cards + 2 judgment
+    assert all(q["card"]["trackId"] == "cissp" for q in exam["questions"])
+
+
+def test_cissp_exam_fr_es_serve_translated_core_pool():
+    # Audit B-013/B-019: the CISSP pool is now the core pool only, and
+    # every core card + judgment question is translated fr/es, so a fr/es
+    # request serves a real fr/es exam (100% core, explanations included)
+    # instead of the old English exam padded with untranslated
+    # supplementary cards. The English notice keys off `lang`, so it
+    # correctly stays down; a missing overlay flips back to honest "en"
+    # (tests below).
     cookies, _ = _subscriber()
-    r = client.get("/api/content/exam/cissp?lang=fr", cookies=cookies)
-    assert r.status_code == 200
-    data = r.json()
-    assert data["lang"] == "en"
-    assert len([q for q in data["questions"] if q.get("judgment")]) == 16
+    for lang in ("fr", "es"):
+        r = client.get(f"/api/content/exam/cissp?lang={lang}", cookies=cookies)
+        assert r.status_code == 200
+        data = r.json()
+        assert data["lang"] == lang
+        assert len(data["questions"]) == 100
+        assert data["composition"]["core"] == 100
+        assert data["composition"]["supplementary"] == 0
+        assert len([q for q in data["questions"] if q.get("judgment")]) == 16
+        for q in data["questions"]:
+            assert q["card"]["trackId"] == "cissp"
+            assert q["card"]["q"] and q["card"]["a"] and q["card"]["x"]
+            assert q["options"][q["correct"]] == q["card"]["a"]
+        lang_body = client.get(
+            f"/api/content/exam/cissp/lang?lang={lang}", cookies=cookies).json()
+        assert lang_body["lang"] == lang
+
+
+def test_cissp_exam_stays_english_if_a_core_card_translation_is_missing(monkeypatch):
+    # All-or-nothing honesty: one missing/incomplete core-card overlay
+    # keeps the whole CISSP exam English (labelled "en", notice up)
+    # rather than mixing English cards into a fr/es exam.
+    import copy as _copy
+
+    data = content_mod.load_data()
+    cards_i18n = _copy.deepcopy(data["cardsI18n"])
+    core_id = content_mod._cert_pool_cards(data, "cissp")[0]["id"]
+    del cards_i18n["fr"][core_id]
+    cards_i18n["es"][core_id] = {**cards_i18n["es"][core_id], "x": ""}
+    monkeypatch.setattr(content_mod, "_data", {**data, "cardsI18n": cards_i18n})
+    cookies, _ = _subscriber()
+    for lang in ("fr", "es"):
+        body = client.get(f"/api/content/exam/cissp?lang={lang}", cookies=cookies).json()
+        assert body["lang"] == "en"
+        assert body["composition"]["core"] == 100
 
 
 def test_cissp_judgment_translations_complete_in_dataset():
@@ -887,10 +992,10 @@ def _cissp_pool_overlay(data, lang):
 
 
 def test_cissp_exam_serves_translated_judgment_when_pool_complete(monkeypatch):
-    # The real CISSP card pool is not fully translated yet, so a fr/es
-    # request still serves the English exam honestly (test above). Inject a
-    # complete card pool to prove the flip: judgment questions then serve
-    # their real fr/es overlays, same UUIDs/order/correct index.
+    # The real core pool is fully translated (test above), so this now
+    # proves the flip against synthetic card overlays as well: judgment
+    # questions serve their real fr/es overlays, same UUIDs/order/correct
+    # index.
     data = content_mod.load_data()
     fake = {
         **data,

@@ -186,3 +186,25 @@ pentest scope argument, Metrics that hide the breach.
   deprioritisation rotates all domains to unseen questions.
 - Backlog refreshed to 2 new ideas (D1 acquisition due diligence, D4
   lookalike domain / email authentication).
+
+## Audit B-013 — CISSP exam is 100% CISSP material (Dec 21, 2026)
+- Supersedes the 50% core floor above: only 52 of 100 exam questions were
+  CISSP material (16 judgment + 36 CISSP-track cards); the other 48 were
+  other tracks' domain-tagged recall cards. The core pool is now 334
+  CISSP-track cards (D1 42, D2 44, D3 35, D4 35, D5 49, D6 49, D7 35,
+  D8 45) + 64 judgment questions (8/domain), so every domain fills its
+  quota from core alone with at least twice the needed card supply.
+- Sampler (`backend/content.py`): CISSP pool = CISSP-track cards only;
+  supplementary cards are excluded entirely, including shortfall filler
+  and fallback distractors. A domain whose core supply ever fell short
+  serves short and is named in `shortfalls` instead of padding. The
+  payload reports `composition` (core/supplementary/judgment/cards,
+  per-domain counts, outline version) so the guarantee is checkable.
+- Weights unchanged: current ISC2 outline effective 15 April 2024
+  (16/10/13/13/13/12/13/10). The 15 April 2027 weights are NOT adopted
+  early. `coreFloorFraction` is 1 and the exporter hard-fails below 1.
+- FR/ES (B-019): every core card and judgment question is translated, so
+  fr/es requests now serve a real fr/es CISSP exam; the all-or-nothing
+  flip still returns honest English (`lang: "en"`, notice up) if any
+  core overlay is missing or incomplete. Note ISC2 offers the real exam
+  in Spanish but not French — the French exam is a study aid.

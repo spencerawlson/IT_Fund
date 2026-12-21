@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-21T17:27:27.883Z",
+  "generatedAt": "2026-12-21T20:27:23.653Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -184703,9 +184703,9 @@
     "relevance": {
       "tiers": {
         "core": "CISSP-track cards and reviewed judgment questions",
-        "supplementary": "Cards from other tracks tagged for a CISSP domain"
+        "supplementary": "Cards from other tracks tagged for a CISSP domain — excluded from the CISSP exam"
       },
-      "coreFloorFraction": 0.5,
+      "coreFloorFraction": 1,
       "weightsUnchanged": true,
       "productionOutlineVersion": "2024-04-15"
     },
