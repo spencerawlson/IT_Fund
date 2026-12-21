@@ -18,6 +18,11 @@ function click(view, label) {
   act(() => button(view, label).props.onClick());
 }
 
+function layerButton(view, level) {
+  return view.root.findAllByType('button').find(node =>
+    Array.isArray(node.props.children) && node.props.children[0]?.props?.children === level);
+}
+
 describe('Visual Lab guided outcomes', () => {
   it('shows flooding, learning from a reply, then single-port forwarding', () => {
     const view = render(SwitchFoundations);
@@ -39,12 +44,15 @@ describe('Visual Lab guided outcomes', () => {
     const receive = view.root.findAllByType('button').find(node => String(node.props.children).startsWith('Receive'));
     act(() => receive.props.onClick());
     act(() => view.root.findByType('select').props.onChange({target:{value:'damaged'}}));
-    click(view,'Next layer');
-    expect(button(view,'Next layer').props.disabled).toBe(true);
+    expect(button(view,'Next layer')).toBeUndefined();
+    act(() => layerButton(view, 2).props.onClick());
+    expect(layerButton(view, 2).props['aria-pressed']).toBe(true);
+    expect(layerButton(view, 3).props.disabled).toBe(true);
     expect(view.root.findAllByType('p').some(node => String(node.props.children).includes('Frame dropped at Layer 2'))).toBe(true);
     act(() => view.root.findByType('select').props.onChange({target:{value:'valid'}}));
-    click(view,'Next layer');
-    expect(button(view,'Next layer').props.disabled).toBe(false);
+    expect(layerButton(view, 3).props.disabled).toBe(false);
+    act(() => layerButton(view, 3).props.onClick());
+    expect(layerButton(view, 3).props['aria-pressed']).toBe(true);
     act(() => view.unmount());
   });
 });

@@ -1,15 +1,14 @@
-import React, { useState } from 'react';
-import { HelpCircle, AlertTriangle } from 'lucide-react';
-import BreakItControls, { BREAK_SCENARIOS } from '@/components/lab/BreakItControls';
+import React from 'react';
+import { HelpCircle } from 'lucide-react';
 import { useVizT } from './vizI18n';
 import { useAnimationShell, AnimationTransport, AnimationSections, AnimationNote } from './AnimationShell';
 
 const STEPS = [
-  { label: 'Packet In', badge: 'Flow', note: 'A packet arrives at a router. The router reads the destination IP and consults its routing table.', scenarioNote: { 'packet-loss': 'Packet arrives but gets dropped before lookup completes.', 'router-down': 'No path available; router interface is offline.', 'nat-exhaust': 'Session is accepted, but NAT translation has no free port.', 'vpn-down': 'Encrypted tunnel is down; IPSec SA is unavailable.' } },
-  { label: 'Route Lookup', badge: 'FIB', note: 'Longest-prefix match selects the best route. Next-hop is chosen by administrative distance and metric.', scenarioNote: { 'packet-loss': 'Dropped after lookup due to queue overflow.', 'router-down': 'Routing table still holds routes, but no egress exists.', 'nat-exhaust': 'NAT lookup returns no translation slot.', 'vpn-down': 'Tunnel route still exists in table but no encrypted path.' } },
-  { label: 'Forward', badge: 'Egress', note: 'The packet is forwarded out the chosen interface toward the next hop or destination subnet.', scenarioNote: { 'packet-loss': 'Egress queue is full; packet is tail-dropped.', 'router-down': 'Forwarding aborted on failed interface.', 'nat-exhaust': 'Cannot forward: untranslatable source address.', 'vpn-down': 'Next hop unreachable through tunnel.' } },
-  { label: 'NAT', badge: 'PAT', note: 'NAT rewrites private source addresses to a public address, tracking sessions so replies return correctly.', scenarioNote: { 'packet-loss': 'Return path drops translated packet.', 'router-down': 'NAT table is unreachable after control-plane failure.', 'nat-exhaust': 'PAT table full; new flows reset.', 'vpn-down': 'Return path must traverse plain Internet with no tunnel.' } },
-  { label: 'VPN', badge: 'IPsec', note: 'IPsec tunnels encapsulate and encrypt traffic across untrusted links between sites or clouds.', scenarioNote: { 'packet-loss': 'Encrypted chunks are missing; reassembly fails.', 'router-down': 'Tunnel endpoint goes offline with router.', 'nat-exhaust': 'ESP/UDP packets are translated incorrectly.', 'vpn-down': 'Tunnel drops; plaintext may be exposed.' } },
+  { label: 'Packet In', badge: 'Flow', note: 'A packet arrives at a router. The router reads the destination IP and consults its routing table.' },
+  { label: 'Route Lookup', badge: 'FIB', note: 'Longest-prefix match selects the best route. Next-hop is chosen by administrative distance and metric.' },
+  { label: 'Forward', badge: 'Egress', note: 'The packet is forwarded out the chosen interface toward the next hop or destination subnet.' },
+  { label: 'NAT', badge: 'PAT', note: 'NAT rewrites private source addresses to a public address, tracking sessions so replies return correctly.' },
+  { label: 'VPN', badge: 'IPsec', note: 'IPsec tunnels encapsulate and encrypt traffic across untrusted links between sites or clouds.' },
 ];
 
 const NODES = [
@@ -25,16 +24,10 @@ const PATHS = [
 
 export default function RoutingAnimation() {
   const tr = useVizT();
-  const [scenario, setScenario] = useState('none');
-  const shell = useAnimationShell(STEPS, 2600, [scenario]);
-  const { step, current, setStep, setPlaying } = shell;
+  const shell = useAnimationShell(STEPS, 2600);
+  const { step, current } = shell;
 
   const activePathUpTo = step + 1;
-  const note = current.scenarioNote?.[scenario];
-
-  const routerFaulty = scenario === 'router-down';
-  const saturate = scenario === 'nat-exhaust' && step >= 3;
-  const tunnelDown = scenario === 'vpn-down' && step >= 4;
 
   return (
     <div>
@@ -43,12 +36,7 @@ export default function RoutingAnimation() {
           {PATHS.map(([a, b], idx) => {
             const A = NODES.find(n => n.id === a);
             const B = NODES.find(n => n.id === b);
-            const failed =
-              (routerFaulty) ||
-              (scenario === 'packet-loss' && step % 2 === 0) ||
-              (scenario === 'nat-exhaust' && step === 3) ||
-              tunnelDown;
-            const active = !failed && idx < activePathUpTo;
+            const active = idx < activePathUpTo;
             const lineActive = active;
             return (
               <g key={idx}>
@@ -66,17 +54,16 @@ export default function RoutingAnimation() {
         <div className="absolute inset-0">
           {NODES.map((node) => {
             const isRouter = node.id === 'router';
-            const isDown = routerFaulty && isRouter;
             return (
               <div
                 key={node.id}
                 className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border px-3 py-2 text-center backdrop-blur transition ${
-                  isDown ? 'border-red-500/60 bg-red-500/15 shadow-lg shadow-red-500/20' : isRouter ? 'border-teal-300/60 bg-teal-500/15 shadow-lg shadow-teal-500/20' : 'border-black/20 bg-black/[0.04]'
+                  isRouter ? 'border-teal-300/60 bg-teal-500/15 shadow-lg shadow-teal-500/20' : 'border-black/20 bg-black/[0.04]'
                 }`}
                 style={{ left: `${node.x}%`, top: `${node.y}%` }}
               >
-                <p className={`text-[11px] font-bold ${isDown ? 'text-red-700' : isRouter ? 'text-teal-700' : 'text-ink-1'}`}>{tr(node.label)}</p>
-                {isRouter && <p className="text-[10px] text-teal-700/80">{isDown ? tr('OFFLINE') : saturate ? tr('PAT FULL') : tunnelDown ? tr('VPN DOWN') : tr('NAT + route')}</p>}
+                <p className={`text-[11px] font-bold ${isRouter ? 'text-teal-700' : 'text-ink-1'}`}>{tr(node.label)}</p>
+                {isRouter && <p className="text-[10px] text-teal-700/80">{tr('NAT + route')}</p>}
               </div>
             );
           })}
@@ -87,16 +74,7 @@ export default function RoutingAnimation() {
         </div>
       </div>
 
-      {note && (
-        <div className="mt-3 rounded-lg border border-rose-500/20 bg-rose-500/[0.04] px-4 py-2.5 text-xs text-rose-700">
-          <span className="mr-1 inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-[10px]"><AlertTriangle size={10} /> {tr('Failure mode')}</span>
-          <span className="text-ink-2">{tr(note)}</span>
-        </div>
-      )}
-
       <AnimationNote label={current.label} note={current.note} badge={current.badge} />
-
-      <BreakItControls scenarios={BREAK_SCENARIOS} scenario={scenario} onScenarioChange={(id) => { setScenario(id); setStep(0); setPlaying(true); }} />
 
       <AnimationTransport shell={shell} accent="bg-teal-400" />
 

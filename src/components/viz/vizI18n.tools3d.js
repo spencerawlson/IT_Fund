@@ -549,7 +549,6 @@ export default {
   "Damaged frame": { fr: "Trame endommagée", es: "Trama dañada" },
   "Frame dropped at Layer 2. The IP layer never receives it.": { fr: "Trame rejetée à la couche 2. La couche IP ne la reçoit jamais.", es: "Trama descartada en la capa 2. La capa IP nunca la recibe." },
   "Protocol data unit": { fr: "Unité de données de protocole", es: "Unidad de datos de protocolo" },
-  "Next layer": { fr: "Couche suivante", es: "Capa siguiente" },
   "Internet endpoint": { fr: "Point de terminaison Internet", es: "Extremo de Internet" },
   "The update server used for the outbound connection test.": { fr: "Le serveur de mise à jour utilisé pour le test de connexion sortante.", es: "El servidor de actualización usado para la prueba de conexión saliente." },
   "Virtual network workbench": { fr: "Atelier réseau virtuel", es: "Banco de trabajo de red virtual" },

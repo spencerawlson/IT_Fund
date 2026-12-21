@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { HelpCircle, AlertTriangle } from 'lucide-react';
-import BreakItControls from '@/components/lab/BreakItControls';
 import { useVizT } from './vizI18n';
 import { useAnimationShell, AnimationTransport, AnimationSections, AnimationNote } from './AnimationShell';
 
@@ -13,7 +12,6 @@ const STEPS = [
     statusColor: 'text-emerald-600',
     statusLabel: 'build.succeeded',
     metric: { cpu: '124m/500m', mem: '210Mi/1Gi', restarts: 0 },
-    scenarioNote: { 'ci-fail': 'lint/test fails; image never built.', 'registry-down': 'Image build succeeds but registry push fails.', 'rollback-needed': 'Post-deploy alerts detect regression immediately.' },
   },
   {
     label: 'Image pushed to registry',
@@ -23,7 +21,6 @@ const STEPS = [
     statusColor: 'text-sky-600',
     statusLabel: 'image.pushed',
     metric: { cpu: '98m/500m', mem: '186Mi/1Gi', restarts: 0 },
-    scenarioNote: { 'ci-fail': 'No image to push due to earlier CI failure.', 'registry-down': 'Push times out; promotion halted.', 'rollback-needed': 'Image exists but is later found to be bad.' },
   },
   {
     label: 'Rollout: old → new ReplicaSets',
@@ -33,7 +30,6 @@ const STEPS = [
     statusColor: 'text-amber-600',
     statusLabel: 'RollingUpdate',
     metric: { cpu: '243m/500m', mem: '410Mi/1Gi', restarts: 1 },
-    scenarioNote: { 'ci-fail': 'Not reached; upstream image missing.', 'registry-down': 'Pod creation blocked by image pull backoff.', 'rollback-needed': 'New ReplicaSet is stable until traffic shift.' },
   },
   {
     label: 'Service routing + readiness',
@@ -43,7 +39,6 @@ const STEPS = [
     statusColor: 'text-emerald-600',
     statusLabel: 'Serving traffic',
     metric: { cpu: '243m/500m', mem: '410Mi/1Gi', restarts: 1 },
-    scenarioNote: { 'ci-fail': 'Not reached.', 'registry-down': 'Pods stuck at ImagePullBackOff; no endpoints.', 'rollback-needed': 'Endpoints update succeeds, but SLO degrades.' },
   },
   {
     label: 'Health failure + rollout pause',
@@ -53,7 +48,6 @@ const STEPS = [
     statusColor: 'text-red-600',
     statusLabel: 'paused: CrashLoopBackOff',
     metric: { cpu: '170m/500m', mem: '290Mi/1Gi', restarts: 3 },
-    scenarioNote: { 'ci-fail': 'Not reached.', 'registry-down': 'CrashLoopBackOff from invalid image digest.', 'rollback-needed': 'Rollout undo is exactly the mitigation.' },
   },
   {
     label: 'Autoscaler + rollout undo',
@@ -63,26 +57,16 @@ const STEPS = [
     statusColor: 'text-indigo-600',
     statusLabel: 'healthy',
     metric: { cpu: '387m/500m', mem: '520Mi/1Gi', restarts: 0 },
-    scenarioNote: { 'ci-fail': 'Not reached.', 'registry-down': 'HPA raises count; unschedulable pods queue.', 'rollback-needed': 'Undo completes; old ReplicaSet scales back up.' },
   },
 ];
 
 const LANES = ['Build', 'Registry', 'Rollout', 'Service', 'Health', 'Ops'].map((label, i) => ({ label, x: 6 + i * 17.5, y: 50 }));
 
-const SCENARIOS = [
-  { id: 'none', label: 'Normal', icon: null, description: 'Baseline operation' },
-  { id: 'ci-fail', label: 'CI Fail', icon: AlertTriangle, description: 'Tests fail; image promotion stops.' },
-  { id: 'registry-down', label: 'Registry Down', icon: AlertTriangle, description: 'Registry unreachable; image pull fails.' },
-  { id: 'rollback-needed', label: 'Rollback', icon: AlertTriangle, description: 'Bad deployment requires immediate rollback.' },
-];
-
 export default function KubernetesAnimation() {
   const tr = useVizT();
-  const [scenario, setScenario] = useState('none');
-  const shell = useAnimationShell(STEPS, 2600, [scenario]);
-  const { step, current, setStep, setPlaying } = shell;
+  const shell = useAnimationShell(STEPS, 2600);
+  const { step, current } = shell;
   const visibleCount = Math.min(step + 1, LANES.length);
-  const note = current.scenarioNote?.[scenario];
 
   return (
     <div>
@@ -109,16 +93,7 @@ export default function KubernetesAnimation() {
         </div>
       </div>
 
-      {note && (
-        <div className="mt-3 rounded-lg border border-rose-500/20 bg-rose-500/[0.04] px-4 py-2.5 text-xs text-rose-700">
-          <span className="mr-1 inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-[10px]"><span className="text-rose-600">⚠</span> {tr('Failure mode')}</span>
-          <span className="text-ink-2">{tr(note)}</span>
-        </div>
-      )}
-
       <AnimationNote label={current.label} note={current.note} badge={current.badge} />
-
-      <BreakItControls scenarios={SCENARIOS.map((s) => ({ ...s, label: tr(s.label), description: tr(s.description) }))} scenario={scenario} onScenarioChange={(id) => { setScenario(id); setStep(0); setPlaying(true); }} />
 
       <AnimationTransport shell={shell} accent="bg-indigo-400" />
 

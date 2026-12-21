@@ -77,9 +77,9 @@ export const SUBJECTS = [
   // Hardware
   { id: 'motherboard', category: 'Hardware', kind: '3d', icon: Cpu, label: '3D Motherboard', blurb: 'Inspect the CPU socket, memory slots and expansion connectors.' },
   { id: 'switch', category: 'Hardware', kind: '3d', icon: Network, label: 'Network Switch', blurb: 'Inspect the ports and link indicators.' },
-  { id: 'server-rack', category: 'Hardware', kind: '3d', icon: Server, label: 'Server Rack', blurb: 'Inspect the 42U cabinet and watch how its two power feeds work.' },
+  { id: 'server-rack', category: 'Hardware', kind: '3d', icon: Server, label: 'Server Rack', blurb: 'Inspect the 42U cabinet and its two power feeds.' },
   { id: 'rack-server', category: 'Hardware', kind: '3d', icon: Server, label: 'Rack Server', blurb: 'Inspect the drive bays, fans and power supplies.' },
-  { id: 'ups', category: 'Hardware', kind: '3d', icon: BatteryCharging, label: 'UPS', blurb: 'Inspect the UPS and watch it switch to battery power.' },
+  { id: 'ups', category: 'Hardware', kind: '3d', icon: BatteryCharging, label: 'UPS', blurb: 'Inspect the UPS, its battery and its outlets.' },
   { id: 'patch-panel', category: 'Hardware', kind: '3d', icon: Network, label: 'Patch Panel', blurb: 'Inspect the RJ45 jacks, rear terminations and Ethernet cable.' },
   // Networking
   { id: 'osi', category: 'Networking', kind: 'blueprint', icon: Layers, label: 'OSI Model Blueprint', blurb: 'All seven layers — functions, protocols, encapsulation, and the PDU at each layer.' },

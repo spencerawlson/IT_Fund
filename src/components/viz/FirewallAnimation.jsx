@@ -1,24 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useVizT } from './vizI18n';
 import { useAnimationShell, AnimationTransport, AnimationSections } from './AnimationShell';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Shield } from 'lucide-react';
-import BreakItControls from '@/components/lab/BreakItControls';
-
-const SCENARIOS = [
-  { id: 'none', label: 'Normal', icon: null, description: 'Baseline policy behavior' },
-  { id: 'rule-missing', label: 'Rule Missing', icon: Shield, description: 'Expected allow rule is absent; traffic falls to default deny or leaks through.' },
-  { id: 'rule-order', label: 'Rule Order', icon: Shield, description: 'A broader allow appears before a specific deny, changing effective policy.' },
-  { id: 'state-invalidation', label: 'State Invalid', icon: Shield, description: 'Asymmetric timeout or NAT mutation breaks stateful tracking.' },
-  { id: 'spoofed-source', label: 'Spoofed Source', icon: Shield, description: 'Packets arrive with forged source IP; anti-spoof checks are bypassed.' },
-];
 
 const PACKETS = [
-  { port: 443, proto: 'TCP', verdict: 'allow', note: 'HTTPS on 443 — explicit allow rule.', scenarioNote: { 'rule-missing': 'No allow for 443; default-deny blocks it.', 'rule-order': 'If allow-any precedes this, it may still leak.', 'state-invalidation': 'Session table expired mid-flow.', 'spoofed-source': 'Spoofed 443 packet hits forwarding checks.' } },
-  { port: 80, proto: 'TCP', verdict: 'allow', note: 'HTTP on 80 — allowed.', scenarioNote: { 'rule-missing': 'Missing allow for 80 drops web traffic.', 'rule-order': 'Earlier deny may override this allow.', 'state-invalidation': 'Connection resets on state loss.', 'spoofed-source': 'Spoofed 80 packet classified.' } },
-  { port: 22, proto: 'TCP', verdict: 'deny', note: 'SSH on 22 — explicit deny.', scenarioNote: { 'rule-missing': 'No explicit deny; matching allow makes SSH exposed.', 'rule-order': 'Wide preceding allow may permit SSH.', 'state-invalidation': 'Scanner bypasses state checks.', 'spoofed-source': 'Spoofed SSH still denied by explicit rule.' } },
-  { port: 3389, proto: 'TCP', verdict: 'deny', note: 'RDP on 3389 — default deny.', scenarioNote: { 'rule-missing': 'No rule; default-deny still blocks.', 'rule-order': 'If allow-all exists first, RDP exposes.', 'state-invalidation': 'Scanner bypass on reset state.', 'spoofed-source': 'Default-deny rejects spoofed RDP.' } },
-  { port: 443, proto: 'TCP', verdict: 'allow', note: 'Health-checked HTTPS — allowed.', scenarioNote: { 'rule-missing': 'Health checker also blocked.', 'rule-order': 'Preceding deny may remove health exemptions.', 'state-invalidation': 'Probe timeout marks endpoint unhealthy.', 'spoofed-source': 'Source-spoofed health probe hits anti-spoof.' } },
+  { port: 443, proto: 'TCP', verdict: 'allow', note: 'HTTPS on 443 — explicit allow rule.' },
+  { port: 80, proto: 'TCP', verdict: 'allow', note: 'HTTP on 80 — allowed.' },
+  { port: 22, proto: 'TCP', verdict: 'deny', note: 'SSH on 22 — explicit deny.' },
+  { port: 3389, proto: 'TCP', verdict: 'deny', note: 'RDP on 3389 — default deny.' },
+  { port: 443, proto: 'TCP', verdict: 'allow', note: 'Health-checked HTTPS — allowed.' },
 ];
 
 const RULES = [
@@ -31,12 +22,8 @@ const RULES = [
 
 export default function FirewallAnimation() {
   const tr = useVizT();
-  const [scenario, setScenario] = useState('none');
-  const shell = useAnimationShell(PACKETS, 2800, [scenario]);
-  const { step, current, setStep, setPlaying } = shell;
-  const note = current.scenarioNote?.[scenario];
-  const effective = scenario === 'rule-order' ? 'effective: ordered match' : 'effective: first-match';
-  const ordered = scenario === 'rule-order';
+  const shell = useAnimationShell(PACKETS, 2800);
+  const { step, current } = shell;
 
   return (
     <div>
@@ -52,7 +39,7 @@ export default function FirewallAnimation() {
             <Shield size={16} className="text-amber-700" />
             <p className="text-[11px] font-bold text-amber-700 tracking-wide">{tr('FIREWALL')}</p>
           </div>
-          <p className="mt-1 text-[10px] text-amber-700/80">{ordered ? tr('rule-order active') : tr('stateful inspection')}</p>
+          <p className="mt-1 text-[10px] text-amber-700/80">{tr('stateful inspection')}</p>
         </div>
 
         <div className="absolute left-[88%] top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-center backdrop-blur">
@@ -63,7 +50,7 @@ export default function FirewallAnimation() {
 
         <AnimatePresence>
           <motion.div
-            key={`${step}-${current.port}-${current.verdict}-${scenario}`}
+            key={`${step}-${current.port}-${current.verdict}`}
             className="absolute top-1/2 -translate-x-1/2 -translate-y-[140%]"
             initial={{ left: '12%', opacity: 0, scale: 0.8 }}
             animate={{
@@ -108,13 +95,6 @@ export default function FirewallAnimation() {
         </div>
       </div>
 
-      {note && (
-        <div className="mt-3 rounded-lg border border-rose-500/20 bg-rose-500/[0.04] px-4 py-2.5 text-xs text-rose-700">
-          <span className="mr-1 inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-[10px]"><span className="text-rose-600">⚠</span> {tr('Failure mode')}</span>
-          <span className="text-ink-2">{tr(note)}</span>
-        </div>
-      )}
-
       <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_auto]">
         <div className="rounded-xl border border-black/10 bg-black/[0.06] p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">{tr('Rules (top-down)')}</p>
@@ -136,8 +116,6 @@ export default function FirewallAnimation() {
           <p className="text-ink-3">{tr(current.note)}</p>
         </div>
       </div>
-
-      <BreakItControls scenarios={SCENARIOS.map((sc) => ({ ...sc, label: tr(sc.label), description: tr(sc.description) }))} scenario={scenario} onScenarioChange={(id) => { setScenario(id); setStep(0); setPlaying(true); }} accent="amber" />
 
       <AnimationTransport shell={shell} accent="bg-amber-400">
         <span className="hidden items-center gap-2 sm:flex">
