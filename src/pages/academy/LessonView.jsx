@@ -344,6 +344,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-verbatim-16x9.mp4',
     poster: '/cy-detection-video-poster.jpg',
   },
+  // Dec 21 batch 2: Cybersecurity cy-ir-forensics/cy-ad-cloud-attacks/cy-threat-intel, EN/fr-FR/es together.
+  'cy-ir-forensics': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ir-forensics-verbatim-16x9.mp4',
+    poster: '/cy-ir-forensics-video-poster.jpg',
+  },
+  'cy-ad-cloud-attacks': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ad-cloud-attacks-verbatim-16x9.mp4',
+    poster: '/cy-ad-cloud-attacks-video-poster.jpg',
+  },
+  'cy-threat-intel': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-intel-verbatim-16x9.mp4',
+    poster: '/cy-threat-intel-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -622,6 +635,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cy-detection': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-fr-verbatim-16x9.mp4', poster: '/cy-detection-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-es-verbatim-16x9.mp4', poster: '/cy-detection-es-video-poster.jpg' },
+  },
+  // Dec 21 batch 2: Cybersecurity cy-ir-forensics/cy-ad-cloud-attacks/cy-threat-intel FR/ES.
+  'cy-ir-forensics': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ir-forensics-fr-verbatim-16x9.mp4', poster: '/cy-ir-forensics-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ir-forensics-es-verbatim-16x9.mp4', poster: '/cy-ir-forensics-es-video-poster.jpg' },
+  },
+  'cy-ad-cloud-attacks': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ad-cloud-attacks-fr-verbatim-16x9.mp4', poster: '/cy-ad-cloud-attacks-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ad-cloud-attacks-es-verbatim-16x9.mp4', poster: '/cy-ad-cloud-attacks-es-video-poster.jpg' },
+  },
+  'cy-threat-intel': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-intel-fr-verbatim-16x9.mp4', poster: '/cy-threat-intel-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-intel-es-verbatim-16x9.mp4', poster: '/cy-threat-intel-es-video-poster.jpg' },
   },
 };
 
