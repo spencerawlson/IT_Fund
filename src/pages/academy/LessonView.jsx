@@ -357,6 +357,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-intel-verbatim-16x9.mp4',
     poster: '/cy-threat-intel-video-poster.jpg',
   },
+  // Dec 21 batch 3: Cybersecurity cy-detection-labs/cy-threat-actors/cy-malware, EN/fr-FR/es together.
+  'cy-detection-labs': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-labs-verbatim-16x9.mp4',
+    poster: '/cy-detection-labs-video-poster.jpg',
+  },
+  'cy-threat-actors': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-actors-verbatim-16x9.mp4',
+    poster: '/cy-threat-actors-video-poster.jpg',
+  },
+  'cy-malware': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-malware-verbatim-16x9.mp4',
+    poster: '/cy-malware-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -648,6 +661,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cy-threat-intel': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-intel-fr-verbatim-16x9.mp4', poster: '/cy-threat-intel-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-intel-es-verbatim-16x9.mp4', poster: '/cy-threat-intel-es-video-poster.jpg' },
+  },
+  // Dec 21 batch 3: Cybersecurity cy-detection-labs/cy-threat-actors/cy-malware FR/ES.
+  'cy-detection-labs': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-labs-fr-verbatim-16x9.mp4', poster: '/cy-detection-labs-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-labs-es-verbatim-16x9.mp4', poster: '/cy-detection-labs-es-video-poster.jpg' },
+  },
+  'cy-threat-actors': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-actors-fr-verbatim-16x9.mp4', poster: '/cy-threat-actors-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-actors-es-verbatim-16x9.mp4', poster: '/cy-threat-actors-es-video-poster.jpg' },
+  },
+  'cy-malware': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-malware-fr-verbatim-16x9.mp4', poster: '/cy-malware-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-malware-es-verbatim-16x9.mp4', poster: '/cy-malware-es-video-poster.jpg' },
   },
 };
 
