@@ -1,15 +1,16 @@
 // Traducción al español neutro, registro « tú », de los mazos Cyber
 // Cyber (cy-frameworks … cy-malware, luego cy-threat-intel,
-// cy-detection-labs y cy-vulns, luego cy-cloud-arch, cy-net-arch,
-// cy-secure-proto, cy-risk, cy-governance y
-// secplus-soc-scenarios: 15 mazos, 455 tarjetas,
+// cy-detection-labs y cy-vulns, luego cy-cloud-arch …
+// secplus-soc-scenarios, luego secplus-hardening-vuln …
+// secplus-cloud-scenarios: 23 mazos, 655 tarjetas,
 // 1 rompecabezas) — cuarta entrega de contenido de tarjetas
 // (2026-12-17), tras los mazos gratuitos, Security+ y CISSP, más
-// los tramos del 2026-12-21 (60 y luego 213 tarjetas;
+// los tramos del 2026-12-21 (60, 213 y luego 200 tarjetas;
 // cy-threat-actors/cy-malware y cy-crypto/cy-concepts ya estaban
 // traducidos). Opciones equilibradas en
-// longitud: la correcta nunca es la más larga y la más corta es
-// al menos el 80 % de la más larga.
+// longitud: en el tramo secplus-hardening-vuln …
+// secplus-cloud-scenarios, la correcta nunca es la más larga
+// (ni en palabras ni en caracteres).
 // cy-linux ya estaba traducido (mazo gratuito). FUENTE DE AUTORÍA
 // ÚNICAMENTE: la lee scripts/export-content.mjs vía cardsI18n.js;
 // nunca importarla desde el código de la aplicación (las respuestas
@@ -4675,5 +4676,2053 @@ export default {
         ]
       }
     }
+  },
+  "secplus-hardening-vuln": {
+    "cards": {
+      "018dc9b8-cd68-49c3-be77-84710ce5a580": {
+        "a": "Reaplicar la línea base con gestión de configuración, exigir tickets para desvíos y alertar sobre la deriva",
+        "q": "Una auditoría trimestral encuentra 40 de 200 servidores desviados del benchmark CIS: sobre todo registro de auditoría desactivado y cuentas admin locales extra. El equipo de servidores dice que fue «necesario para diagnosticar». ¿Qué corrección sistémica es más defendible?",
+        "wrong": [
+          "Actualizar la línea base para reflejar el estado actual de los servidores, de modo que los cambios de diagnóstico se vuelvan el estándar aprobado del próximo trimestre",
+          "Corregir los 40 servidores a mano esta semana y repetir la auditoría el próximo trimestre",
+          "Dar al equipo de servidores excepciones permanentes para diagnosticar"
+        ],
+        "x": "La deriva es enemiga del hardening: línea base impuesta como código y excepciones monitoreadas convierten el «necesario para diagnosticar» en estado rastreado, temporal y aprobado."
+      },
+      "1dbabd01-c03d-4c96-a7bb-81cf0aecb6db": {
+        "a": "Reconstruir la imagen dorada cada mes en un pipeline que la parchee y escanee antes de publicarla",
+        "q": "Tu equipo despliega 50 VM nuevas al mes desde una imagen dorada construida en 2021. Cada VM nueva llega con los mismos 40 parches faltantes. ¿Corrección más defendible?",
+        "wrong": [
+          "Parchear cada VM tras el despliegue como paso de la lista de construcción, y auditar una muestra de VM nuevas cada mes sin excepción",
+          "Conservar la imagen 2021 por consistencia, parchearla una vez al año",
+          "Desplegar menos VM hasta reconstruir la imagen"
+        ],
+        "x": "Cada construcción manual multiplica la misma deuda: un pipeline de imágenes hace lo seguro el defecto, en vez de un simulacro mensual."
+      },
+      "2e844563-8fda-4d57-8685-dee244aa9eeb": {
+        "a": "Parche de emergencia fuera de ciclo para Exchange hoy; el resto por cambio normal",
+        "q": "Es martes. Tu escáner marca: (1) un RCE crítico en un servidor Exchange expuesto a Internet, con exploit público, (2) un RCE crítico en un servidor interno de RR. HH., sin exploit conocido, (3) una falla de severidad alta en 200 laptops de desarrolladores. El comité de cambios se reúne el viernes y odia las urgencias. ¿Qué defiendes?",
+        "wrong": [
+          "Esperar al comité del viernes y presentar los tres hallazgos juntos, con un plan detallado y presupuestado para cada uno de ellos",
+          "Parchear primero las 200 laptops, la población expuesta más grande, y plantear los servidores el viernes",
+          "Parchear primero el servidor de RR. HH., porque sus datos son los más sensibles"
+        ],
+        "x": "La exposición más la explotabilidad activa superan al calendario: un RCE expuesto a Internet y explotado públicamente no puede esperar al comité. El proceso sirve al riesgo, no al revés."
+      },
+      "32d6fbd0-5b52-46ee-83c8-e28d8db2f1a8": {
+        "a": "Los activos desconocidos quedan sin parche: descubrimiento continuo reconciliado con la CMDB y escaneo de lo que encuentre",
+        "q": "Una prueba de penetración halla un servidor Jenkins olvidado, expuesto a Internet, con credenciales por defecto — nunca estuvo en la CMDB. El CISO pregunta cómo pasa esto. ¿Qué respuesta y corrección son más defendibles?",
+        "wrong": [
+          "Sancionar a quien construyó el servidor Jenkins y exigir aprobación escrita del CISO antes de crear cualquier servidor nuevo, sea cual sea su propósito",
+          "Escanear más seguido los rangos CMDB existentes, mismos ajustes",
+          "Tratarlo como error aislado y retirar el servidor"
+        ],
+        "x": "Los escaneos solo ven lo que se les apunta; la CMDB vale lo que valen sus entradas. El descubrimiento debe ser continuo y reconciliado, nunca supuesto."
+      },
+      "4a2c8292-2d6d-408d-b6f4-91ef338c734f": {
+        "a": "Corregir la exposición de credenciales de inmediato como cambio de emergencia; programar el resto por riesgo, con dueños",
+        "q": "Un reporte de prueba de penetración lista 15 hallazgos. La gerencia quiere todo corregido el viernes. El primero: «credenciales admin de dominio en un script de soporte». ¿Priorización más defendible?",
+        "wrong": [
+          "Corregir los 15 para el viernes, saltando las pruebas habituales y desplegando directo a producción en cuanto cada parche esté listo",
+          "Cuestionar la exactitud del reporte antes de corregir nada",
+          "Aceptar los 15 como riesgos conocidos hasta la próxima prueba"
+        ],
+        "x": "Credenciales admin de dominio en texto plano son invitación permanente, no tarea del viernes: separa la emergencia del plan y da dueño a cada hallazgo."
+      },
+      "514adc91-f0c2-4562-8ae6-92f577ab8d0b": {
+        "a": "Comprar soporte extendido si existe, aislar el segmento ERP, endurecer el monitoreo y financiar la actualización como proyecto rastreado",
+        "q": "Tu ERP corre en un sistema operativo que llega a fin de vida en 60 días. La ruta de actualización soportada cuesta 180 k$ y seis meses. ¿Plan más defendible?",
+        "wrong": [
+          "Seguir con el ERP sin cambios tras el fin de vida hasta aprobar el presupuesto de actualización, y revisar el plan el próximo año fiscal completo",
+          "Migrar el ERP a un sistema nuevo en un fin de semana sin el proveedor",
+          "Desconectar el ERP de la red permanentemente"
+        ],
+        "x": "Fin de vida sin plan es elegir ser comprometido: puente con soporte del proveedor y segmentación mientras la migración real recibe presupuesto y fecha."
+      },
+      "75fccd04-319f-4b66-9ceb-b3d50b153777": {
+        "a": "Revocar las sesiones de correo del dispositivo y borrar datos corporativos con el borrado remoto de la plataforma de correo",
+        "q": "Ventas usa teléfonos personales para correo bajo BYOD, sin MDM. Roban un teléfono con el buzón del CEO. ¿Acción inmediata más defendible, y qué debió existir?",
+        "wrong": [
+          "Cambiar la contraseña del CEO y esperar a ver si el teléfono se usa, vigilando los inicios de sesión entrantes durante algunos días seguidos",
+          "Prohibir teléfonos personales desde mañana y dar equipos de empresa",
+          "Reportar el robo a la policía y esperar la recuperación"
+        ],
+        "x": "Sin MDM, tu plano de control es la capa de identidad: mata sesiones y borra el contenedor corporativo. BYOD sin contenedorización es solo esperanza."
+      },
+      "7b38637f-ba61-47a5-895f-a4d8777206f5": {
+        "a": "Reconstruir la imagen base ahora, priorizar servicios expuestos a Internet, resto en plan de sprint rastreado con riesgo formalmente aceptado mientras tanto",
+        "q": "Un escaneo de tu registro de contenedores halla CVE críticos en la imagen base de 40 microservicios. Reconstruir todo tomará dos sprints. ¿Plan más defendible?",
+        "wrong": [
+          "Reconstruir y redesplegar los 40 servicios esta noche sin las pruebas habituales, porque un CVE crítico en imagen compartida justifica saltárselas, según el procedimiento estándar aplicado en este tipo de situación común",
+          "Ignorarlo: los contenedores viven poco y se reemplazan seguido",
+          "Suprimir los hallazgos hasta la próxima reconstrucción planeada"
+        ],
+        "x": "Las imágenes base compartidas son puntos únicos de falla: corrige la fuente, secuencia por exposición y haz explícito y con dueño el riesgo residual — no silencioso."
+      },
+      "7dd0afc5-da03-4021-ba71-3a9db43ffdbd": {
+        "a": "Escalar para remediación inmediata o aceptación formal del riesgo al nivel de autoridad correcto",
+        "q": "Una excepción para una base de datos sin parche, aprobada «temporalmente» hace 18 meses, se renovó dos veces sin revisión. Contiene datos personales de clientes y el control compensatorio (una regla WAF) se retiró el año pasado. ¿Qué acción es más defendible?",
+        "wrong": [
+          "Renovar la excepción otro año, porque la base no ha sido comprometida y su dueño conoce el riesgo que se viene asumiendo desde el inicio",
+          "Que el dueño acepte el riesgo verbalmente y anotarlo en el ticket",
+          "Marcar el hallazgo como aceptado en el escáner para que desaparezca de los reportes"
+        ],
+        "x": "Las excepciones son aceptaciones de riesgo limitadas en el tiempo, no indultos permanentes: cuando el control compensatorio muere o vencen las revisiones, la excepción muere con ellos."
+      },
+      "7f4d797b-73f1-4f07-aa05-7493eed1982a": {
+        "a": "Aislarlo en una VLAN dedicada, firewall estricto solo para el historiador, monitoreo reforzado",
+        "q": "Una línea de manufactura corre Windows XP que controla una prensa de 2 M$. El proveedor desapareció; no existe parche. El sistema debe seguir conectado al historiador de planta. ¿Qué control compensatorio es más defendible?",
+        "wrong": [
+          "Permitir la vieja herramienta de acceso remoto del proveedor desaparecido a través del firewall para mantener soporte posible, registrando cada sesión abierta",
+          "Reemplazar la prensa de inmediato, cueste lo que cueste, porque XP no se puede asegurar",
+          "Aceptar el riesgo informalmente, la prensa lleva años sin incidentes"
+        ],
+        "x": "Cuando parchear es imposible, reduce la exposición al mínimo viable: segmentación, tráfico en lista blanca y vigilancia, documentados como excepción de riesgo con revisión."
+      },
+      "8554f2fe-abe7-4506-83bf-b4c99bfe87e7": {
+        "a": "Aislarlos de inmediato, verificar que no haya dependencias de producción, luego darlos de baja y retirarlos del dominio",
+        "q": "Una auditoría halla 30 servidores dados de baja aún encendidos en un rack remoto, sin parche por dos años, aún unidos al dominio. ¿Acción más defendible?",
+        "wrong": [
+          "Desenchufar los 30 de inmediato y retirarlos del rack hoy mismo, y luego preguntar a los dueños de aplicaciones si algo dejó de funcionar",
+          "Dejarlos corriendo por si un equipo los necesita",
+          "Parchearlos y guardarlos como repuestos"
+        ],
+        "x": "Los servidores zombi son infraestructura de atacante en espera: encendidos, sin parche y unidos al dominio, la peor combinación. Verifica dependencias antes de desenchufar."
+      },
+      "afcd11bf-fdc1-45b6-8fdb-31820555ecba": {
+        "a": "Moverlos a una VLAN IoT aislada sin Internet, cambiar las credenciales cambiables y monitorear el segmento",
+        "q": "Instalaciones puso 60 termostatos inteligentes en la red corporativa, contraseñas admin por defecto, sin mecanismo de actualización. El proveedor quebró. ¿Enfoque más defendible?",
+        "wrong": [
+          "Dejarlos en la red corporativa, cambiar las contraseñas cambiables e inscribir los termostatos en la próxima auditoría anual de seguridad de la empresa",
+          "Reemplazar los 60 de inmediato por una marca soportada antes que nada",
+          "Moverlos al Wi-Fi de invitados, separado de la LAN corporativa"
+        ],
+        "x": "El IoT sin parche recibe el mismo trato que el legacy: segmentar, restringir y vigilar. Credenciales por defecto en red plana son una invitación."
+      },
+      "b19fcd8f-cceb-4a99-94a6-be9d6ea472ee": {
+        "a": "Imponer bloqueo de acceso público por defecto en toda la organización y un control CI que falle builds que creen almacenamiento público",
+        "q": "Un desarrollador despliega almacenamiento cloud para un sitio de marketing y deja el bucket público: 50.000 registros de clientes expuestos. Tercera vez este año. ¿Corrección sistémica más defendible?",
+        "wrong": [
+          "Enviar al desarrollador y a todo su equipo a capacitación de seguridad cloud sobre permisos de almacenamiento, y añadir un aviso en la consola",
+          "Revisar manualmente cada bucket nuevo antes de publicarlo",
+          "Aceptar buckets públicos ocasionales, costo de ir rápido"
+        ],
+        "x": "Las malas configuraciones repetidas son fallo de guardarraíles, no de capacitación: haz imposible el estado inseguro por defecto y atrápalo antes del despliegue."
+      },
+      "c1379640-4b70-4197-beca-485d2e5a24b6": {
+        "a": "Reportar tiempo medio de remediación de KEV/críticos expuestos, envejecimiento de excepciones y hallazgos repetidos — resultados",
+        "q": "El consejo pregunta «¿estamos más seguros?» Tu programa reporta «10.000 hallazgos cerrados este trimestre». ¿Respuesta más defendible?",
+        "wrong": [
+          "Reportar los 10.000 hallazgos cerrados con un gráfico comparativo trimestre a trimestre, mostrando los tickets cerrados por cada equipo involucrado",
+          "Mostrar al consejo el panel del escáner en vivo",
+          "Responder que sí y ofrecer una sesión detallada después"
+        ],
+        "x": "Los conteos de tickets cerrados premian hallazgos fáciles: el consejo debe saber qué tan rápido mueren los peligrosos y si vuelven."
+      },
+      "ccfe7ca1-4313-4f9d-95a2-9c51b74964a1": {
+        "a": "Parchear de inmediato, aceptar la ruptura del cliente legacy y comunicar la alternativa",
+        "q": "Sale un parche crítico zero-day para tus concentradores VPN. El proveedor advierte problemas conocidos con un cliente legacy de ventas. Hay explotación activa. ¿Decisión más defendible?",
+        "wrong": [
+          "Esperar la próxima versión del proveedor que corrija el cliente legacy, monitoreando la VPN muy de cerca mientras tanto y registrando todas las conexiones",
+          "Parchear la mitad de los concentradores ahora y el resto al corregirse el cliente",
+          "Desactivar la VPN hasta un parche sin problemas conocidos"
+        ],
+        "x": "La matemática del riesgo: la explotación activa segura de tu borde de acceso remoto supera una experiencia degradada para un cliente legacy. Prueba en paralelo, sin demorar."
+      },
+      "cd385ec2-88a2-498a-903d-0539cb25f5b8": {
+        "a": "Aceptación formal del riesgo firmada al nivel de autoridad correcto, controles compensatorios y plan de remediación con fecha",
+        "q": "El negocio quiere lanzar un portal de clientes en dos semanas con dos hallazgos de severidad alta sin corregir. ¿Vía más defendible?",
+        "wrong": [
+          "Lanzar en la fecha prevista y corregir los hallazgos en el próximo sprint, informando al negocio de los riesgos residuales con un simple correo",
+          "Bloquear el lanzamiento hasta corregir todo, sea cual sea el impacto",
+          "Reclasificar los hallazgos como medios para poder lanzar"
+        ],
+        "x": "«El negocio acepta el riesgo» solo es real escrito, firmado, limitado en el tiempo y con dueño: la aceptación verbal se evapora en el primer incidente."
+      },
+      "d7464012-dd00-42f5-908d-2348cb4a830a": {
+        "a": "Ponerla bajo gobernanza: revisar su seguridad, asegurar datos e integraciones, luego aprobar o migrar",
+        "q": "Finanzas adoptó una app cloud de gastos sin revisión de TI. Contiene datos bancarios de empleados y se integra con nómina por API. ¿Acción inmediata más defendible?",
+        "wrong": [
+          "Bloquear la app en el firewall de inmediato y decir a finanzas que vuelva al proceso anterior hasta comprar y aprobar un reemplazo adecuado",
+          "Borrar los datos de empleados de la app y cancelar la suscripción",
+          "Dejar que finanzas la conserve, ya integrada con nómina"
+        ],
+        "x": "El shadow IT es un fallo de gobernanza, no solo violación de política: los datos ya viven ahí, la prioridad es asegurarlos y evitar el próximo, no castigar."
+      },
+      "d82b2ca1-ab5b-4875-bf9a-ab88e64c5482": {
+        "a": "Limitados en el tiempo por explotabilidad y exposición: KEV expuestos en días, medios internos en meses",
+        "q": "Ingeniería ignora los hallazgos del escáner porque «todo es crítico». Propones SLA. ¿Estructura más defendible?",
+        "wrong": [
+          "Cada hallazgo, sea cual sea su severidad o exposición, corregido en 24 horas desde su detección, con escalación al CTO pasado ese plazo",
+          "Sin SLA; ingeniería decide qué corregir y cuándo",
+          "Solo los hallazgos que pidan los auditores"
+        ],
+        "x": "«Todo es crítico» significa que nada lo es: los SLA deben codificar el riesgo para distinguir un RCE expuesto de un medio teórico."
+      },
+      "d9be531b-fb88-489a-8f6f-b38a39c4f349": {
+        "a": "Empujar la actualización con la plataforma de gestión de endpoints, por oleadas desde los de mayor riesgo, cumplimiento rastreado centralmente",
+        "q": "Se anuncia una vulnerabilidad crítica en el cliente VPN de 800 trabajadores remotos. La actualización automática del proveedor está rota; manual toma 20 minutos cada una. ¿Enfoque más defendible?",
+        "wrong": [
+          "Escribir a los 800 trabajadores remotos instrucciones paso a paso con plazo de una semana, y recordar a quienes aún no hayan actualizado su cliente",
+          "Esperar a que el proveedor arregle la actualización automática",
+          "Bloquear sin aviso de la VPN a todo usuario sin parche"
+        ],
+        "x": "La escala exige empuje central, no buena voluntad: despliegue por etapas con rastreo de cumplimiento convierte 800 actualizaciones manuales en una operación controlada."
+      },
+      "e1dcf0a9-c5e2-4b1a-8136-fd966da610ef": {
+        "a": "Faltaron plan de reversión probado y despliegue por fases: revertir el parche y redesplegar por anillos",
+        "q": "Un parche de seguridad provoca pantalla azul en 10 % de las estaciones. Soporte está desbordado. ¿Qué faltó, y acción inmediata más defendible?",
+        "wrong": [
+          "Empujar el parche al 90 % restante más rápido para acabar con la interrupción, y que soporte reinstale todo lo que se rompa en el camino",
+          "Reinstalar cada máquina afectada desde cero",
+          "Dejar de parchear hasta que el proveedor confirme la corrección"
+        ],
+        "x": "Parchear sin anillos ni reversión es apostar la flota: piloto, anillo, monitoreo — y saber revertir antes de empezar."
+      },
+      "e8b959b0-24b4-4715-9a95-61e8cfc5cf56": {
+        "a": "Las credenciales de escaneo fallan o carecen de privilegios",
+        "q": "Un escaneo con credenciales de la flota de servidores casi no devuelve hallazgos, pero un escaneo de red sin agente de la misma flota encuentra cientos de parches faltantes. ¿Causa más probable?",
+        "wrong": [
+          "Los servidores están totalmente parcheados; el escaneo de red produce falsos positivos en masa porque desconoce el estado real de los parches instalados",
+          "Los plug-ins del escáner de red están desactualizados",
+          "Los escaneos con credenciales solo reportan parches del sistema operativo, no de aplicaciones"
+        ],
+        "x": "Un escaneo con credenciales sospechosamente limpio suele significar que nunca se autenticó de verdad; verifica el propio escaneo antes de celebrar."
+      },
+      "f2cbcb76-7ff2-41bd-b820-19f86f85c6be": {
+        "a": "Descubrirlos e inventariarlos, luego segmentarlos fuera de la LAN corporativa",
+        "q": "Heredas una red con 200 dispositivos IoT no gestionados (cámaras, impresoras, sensores) en la LAN corporativa plana. No hay inventario. ¿Primer paso más defendible?",
+        "wrong": [
+          "Cambiar cada contraseña por defecto a mano hoy, empezando por las cámaras, y luego verificar qué dispositivos siguen funcionando correctamente",
+          "Desconectar los 200 dispositivos de inmediato",
+          "Instalar agentes en cada dispositivo"
+        ],
+        "x": "No puedes endurecer lo que no ves: inventario primero, segmentación después. Las redes planas vuelven cada cámara un punto de pivote."
+      },
+      "fe2d29eb-246f-41aa-b5fd-4e70c7f6d278": {
+        "a": "Restaurar la GPO según política, excepción documentada y con vencimiento para el VIP, alerta ante futuros cambios GPO de seguridad",
+        "q": "Una auditoría CIS de estaciones muestra almacenamiento USB activado en todas partes, aunque la política exige desactivarlo. Soporte lo reactivó «para un VIP» hace meses vía GPO. ¿Corrección más defendible?",
+        "wrong": [
+          "Dejar USB activado para todos, el VIP aún lo necesita, y añadir a la política de uso aceptable una línea pidiendo no copiar datos sensibles",
+          "Desactivar USB en el BIOS de cada estación a mano",
+          "Sancionar al técnico que cambió la GPO"
+        ],
+        "x": "Una excepción VIP se volvió en silencio el estándar de la flota: las excepciones deben ser acotadas, con vencimiento y monitoreadas — y las GPO de seguridad, alertadas al cambiar."
+      },
+      "fe363006-4a91-4abb-8061-c2ed461ba932": {
+        "a": "Automatizar copias de configuración en cada cambio en control de versiones y probar restauraciones",
+        "q": "Un empuje de firewall mal configurado deja al SOC fuera de la interfaz de gestión. La última copia de configuración tiene seis meses. ¿Lección y corrección más defendibles?",
+        "wrong": [
+          "Restablecer el firewall de fábrica y reconstruir las reglas de memoria y tickets viejos de cambio, y luego tomar una copia fresca completa",
+          "Congelar cambios de firewall hasta escribir un proceso nuevo",
+          "Sancionar al ingeniero que empujó el cambio"
+        ],
+        "x": "Una copia de seis meses apenas es copia: configuración como código con restauración probada convierte un bloqueo en reversión de diez minutos."
+      },
+      "ffcd5420-6568-4f17-929e-6fed9f46c041": {
+        "a": "Controlador de credenciales primero, luego tarjetas UPS, luego impresoras",
+        "q": "Un escaneo halla credenciales por defecto en 12 impresoras de red, 3 tarjetas de gestión de UPS y el controlador del sistema de credenciales físicas. ¿Orden de remediación más defendible?",
+        "wrong": [
+          "Impresoras primero, porque son las más numerosas y las más fáciles de corregir rápidamente en una sola pasada de mantenimiento programado",
+          "Todo en un solo cambio, sin orden particular",
+          "Controlador y UPS solamente; las impresoras no importan"
+        ],
+        "x": "Prioriza por radio de impacto: control de acceso físico y energía superan a las impresoras. Luego elimina la clase de problema con un runbook de cambio de credenciales."
+      }
+    },
+    "summary": "Priorización de parches, líneas base seguras y decisiones sobre activos como escenarios tipo examen. (Dominio 4.0)",
+    "title": "Operaciones de seguridad: escenarios de hardening y vulnerabilidades"
+  },
+  "secplus-secops-tooling": {
+    "cards": {
+      "16c7e070-4803-42b7-afbc-276d192ec1ec": {
+        "a": "La comprobación de salud NAC lee una caché de cumplimiento vieja o una fuente de actualización equivocada",
+        "q": "La laptop de un contratista nuevo entra en cuarentena NAC por «parches faltantes», pero Windows Update la muestra totalmente parcheada. No puede trabajar. ¿Causa y corrección más probables?",
+        "wrong": [
+          "Dar a la laptop una excepción NAC permanente para que pueda trabajar, y revisar la lista de excepciones al final del contrato del contratista",
+          "Desactivar las comprobaciones de salud NAC para todos los contratistas",
+          "Decir al contratista que reinstale Windows"
+        ],
+        "x": "Los bucles de cuarentena suelen ser desajuste de telemetría, no un mentiroso: verifica la definición NAC de «parcheado» contra la del endpoint antes de saltar el control."
+      },
+      "1bfc8b49-5f1f-4bc7-a28d-1ce437fe86d7": {
+        "a": "Cuentas break-glass probadas y procedimientos fuera de línea debieron existir; úsalos para coordinar y restaurar",
+        "q": "Tu proveedor de identidad SSO cayó. Nadie puede entrar a correo, VPN ni tickets — incluido el SOC. ¿Qué debió existir, y acción inmediata más defendible?",
+        "wrong": [
+          "Esperar a que el proveedor de identidad restaure el servicio antes de hacer nada, y enviar un estado cuando el correo vuelva a funcionar",
+          "Enviar a todos una contraseña maestra compartida mientras tanto",
+          "Desactivar MFA para inicios directos"
+        ],
+        "x": "SSO es punto único de falla por diseño: el control son accesos break-glass probados y runbooks que no viven tras el SSO perdido."
+      },
+      "1d3cec76-0ef6-4c2a-b7d7-bdab95ebf305": {
+        "a": "Ajustar el patrón DLP y añadir una excepción acotada al flujo documental de legal, con aprobación",
+        "q": "DLP bloquea al equipo legal que envía un contrato anotado con números «tipo SSN» que en realidad son referencias de cláusulas. Legal está furioso y exige apagar DLP para ellos. ¿Respuesta más defendible?",
+        "wrong": [
+          "Eximir al equipo legal de DLP de forma permanente y sin condiciones, para que nunca vuelva a bloquearse al enviar sus contratos anotados",
+          "Decir a legal que deje las referencias numéricas de cláusulas",
+          "Apagar DLP globalmente hasta corregir el patrón"
+        ],
+        "x": "Bloquear el negocio es como DLP se apaga para siempre: ajusta el detector y exceptúa estrechamente el flujo legítimo, con visto bueno, en vez de rendir el control."
+      },
+      "21c054ee-c3cf-42b1-816e-078087a13b65": {
+        "a": "Impulsar aprovisionamiento y desaprovisionamiento desde el sistema de RR. HH. de registro, plantillas por rol y revocación el mismo día",
+        "q": "La incorporación de RR. HH. es manual: TI crea cuentas desde hojas enviadas por correo. El mes pasado dos contrataciones esperaron una semana y un excontratista conservó VPN un mes. ¿Corrección sistémica más defendible?",
+        "wrong": [
+          "Contratar más personal de TI para procesar las hojas por correo más rápido, y añadir un recordatorio semanal de revisar salidas a mano, e informando a las partes interesadas en la próxima reunión de seguimiento",
+          "Dar a las contrataciones acceso amplio el primer día",
+          "Conservar las hojas; el excontratista fue caso aislado"
+        ],
+        "x": "El JML manual es donde nacen las cuentas huérfanas: RR. HH. sabe quién entró, se movió y salió — hazlo la fuente de verdad de identidad."
+      },
+      "27bc2919-a0d5-4505-8ac0-6c229d9a6d24": {
+        "a": "Federar los proveedores de identidad para que los usuarios de la startup entren con sus cuentas existentes",
+        "q": "Tras adquirir una startup, sus usuarios de Google Workspace necesitan tus apps de Azure AD. TI propone cuentas duplicadas para todos. ¿Enfoque más defendible?",
+        "wrong": [
+          "Crear cuentas duplicadas, porque es más simple de implementar y cada quien tendrá así una cuenta en cada sistema involucrado en el acceso",
+          "Compartir las contraseñas admin de la startup con tu TI",
+          "Bloquear a los usuarios de la startup hasta completar la migración"
+        ],
+        "x": "Las cuentas duplicadas duplican superficie de ataque y carga de desaprovisionamiento: la federación conserva una identidad, una política MFA, un interruptor de apagado."
+      },
+      "2a782543-4336-448c-9c18-697b55b63ccd": {
+        "a": "NAC sin agente con perfilado de dispositivos, sensores en un segmento restringido",
+        "q": "Instalaciones quiere 200 sensores inteligentes en la LAN corporativa. No pueden correr agentes y usan credenciales por defecto compartidas. ¿Enfoque NAC más defendible?",
+        "wrong": [
+          "Poner los sensores en la LAN principal con sus credenciales por defecto, porque no pueden correr agentes y NAC los bloquearía al conectarse",
+          "Desactivar NAC para la VLAN de sensores",
+          "Reemplazar sensores por laptops con agentes"
+        ],
+        "x": "Los dispositivos sin agente se perfilan, no se confía en ellos: huella más microsegmentación dan a dispositivos no gestionables un hogar de red gestionable."
+      },
+      "375b95d4-a19c-40a3-8db5-c9a42aa6a278": {
+        "a": "Aislar el host de la red de inmediato",
+        "q": "Alerta EDR: un proceso acaba de desactivar el servicio del agente de endpoint y luego borró el registro de eventos del sistema. El host es una estación de desarrollador con admin local. ¿Primera acción más defendible?",
+        "wrong": [
+          "Reiniciar el agente EDR y confirmar que sigue corriendo antes de investigar lo ocurrido en la estación del desarrollador afectado por la alerta",
+          "Preguntar al desarrollador si probaba algo con admin",
+          "Reinstalar el agente y cerrar la alerta"
+        ],
+        "x": "Los atacantes matan el agente antes del trabajo real: manipulación del servicio y borrado de registros no es un fallo, es técnica. Aísla primero."
+      },
+      "3fc8cd80-e46e-44b0-943e-d01318b43b3d": {
+        "a": "Concederlo con grabación impuesta; la grabación es la condición del acceso de emergencia",
+        "q": "Un admin de base de datos necesita acceso de emergencia a producción a las 2 a. m. PAM puede darlo con grabación completa de sesión. El DBA objeta: «grabar me frena». ¿Postura más defendible?",
+        "wrong": [
+          "Saltar la grabación esta vez, porque la velocidad importa a las 2 a. m. y el DBA es de confianza, y anotar la excepción en el ticket",
+          "Negar el acceso hasta horario laboral",
+          "Dejar que el DBA use un login admin compartido"
+        ],
+        "x": "La grabación de sesión es la mitad de responsabilidad del acceso privilegiado: elevación JIT sin registro es solo privilegio permanente con pasos extra."
+      },
+      "59401922-63fd-42b9-aff2-be43530d0d94": {
+        "a": "Delimitar qué toca, reemplazar su función con una cuenta gestionada de privilegio mínimo y luego desactivarla",
+        "q": "Una auditoría halla una cuenta de servicio con admin de dominio, sin dueño, contraseña sin cambiar en seis años, entrando cada noche a 40 servidores para «copias» inexplicables. ¿Secuencia más defendible?",
+        "wrong": [
+          "Desactivarla de inmediato sin investigar, y esperar a ver qué copias o servicios fallan durante la noche siguiente a la desactivación",
+          "Dejarla tranquila, quizá sea importante",
+          "Cambiar su contraseña y seguir usándola tal cual"
+        ],
+        "x": "Las viejas cuentas de servicio privilegiadas son persistencia de atacante en espera: entiende la dependencia antes de cortar, o rompes las copias a las 2 a. m."
+      },
+      "6f7ed760-b169-4095-b9e1-382b6b22066f": {
+        "a": "Ajustar y probar EDR específicamente para cargas de servidor, con emulación de adversario",
+        "q": "Un ejercicio de equipo rojo muestra que EDR perdió una carga útil personalizada en memoria en servidores, aunque atrapó malware común en estaciones. ¿Conclusión más defendible?",
+        "wrong": [
+          "El producto EDR es ineficaz y debe reemplazarse por otro, más adecuado para las cargas de trabajo de los servidores críticos de producción",
+          "Los servidores no necesitan EDR si las estaciones están cubiertas",
+          "Los métodos del equipo rojo fueron irreales, ignóralos"
+        ],
+        "x": "EDR no es un control sino configuración por plataforma: los servidores exigen sus políticas, revisión de exclusiones y emulación — atrapar malware común es lo mínimo."
+      },
+      "991d36f5-621e-45d0-992f-7d2f5fd9f5d1": {
+        "a": "Aislar el host e investigar la DLL, su fuente y la conexión saliente",
+        "q": "EDR marca: rundll32.exe lanzándose con una DLL desde Descargas de un usuario, luego abriendo conexión saliente. El usuario dice «instalar un controlador de impresora». ¿Acción más defendible?",
+        "wrong": [
+          "Permitirlo, porque rundll32 es componente firmado de Windows y los controladores de impresora suelen usarlo para registrar sus DLL del sistema",
+          "Ayudar al usuario a terminar de instalar el controlador",
+          "Poner rundll32 en lista blanca global para reducir alertas"
+        ],
+        "x": "Los LOLBins abusan de herramientas legítimas: la relación padre-hijo más la ubicación de la DLL más la salida cuentan la historia, no la firma. Las explicaciones no superan la telemetría."
+      },
+      "9b6e7d68-c253-4432-8252-6cba5fea86a0": {
+        "a": "Aislar por completo el tráfico de invitados, términos de portal cautivo y límites de velocidad",
+        "q": "El registro Wi-Fi de invitados solo pide un correo y luego da Internet completo. Un probador pivota de un dispositivo invitado a la LAN corporativa. ¿Corrección más defendible?",
+        "wrong": [
+          "Exigir una contraseña Wi-Fi de invitados que cambie cada mes, impresa en una tarjeta en recepción para los visitantes que pasen por las oficinas",
+          "Prohibir invitados en el edificio",
+          "Monitorear el tráfico de invitados más de cerca"
+        ],
+        "x": "Las redes de invitados no son confiables por definición: la falla no fue el registro débil, fue el aislamiento faltante entre invitados y corporativo."
+      },
+      "9fd2eced-97d8-4382-954d-e6887acdb8b7": {
+        "a": "Reenviar registros en tiempo real al SIEM o a un colector",
+        "q": "Un atacante con admin local detiene el servicio de registro de eventos de Windows antes de correr ransomware. El SIEM muestra un hueco. ¿Qué control habría preservado la evidencia?",
+        "wrong": [
+          "Archivos de registro locales más grandes, para conservar más historial en cada estación antes de que los eventos viejos se sobrescriban por completo",
+          "Contraseñas admin locales más fuertes",
+          "Desactivar el servicio de registro antes que los atacantes"
+        ],
+        "x": "Un atacante admin posee el almacén local de registros: el reenvío en tiempo real hace del SIEM la copia inmutable, la manipulación local deja hueco visible en vez de pizarra limpia."
+      },
+      "a387171d-830f-4c2c-aa75-93bf1288a0bc": {
+        "a": "Imponer bloqueo de almacenamiento USB con GPO/MDM bien vinculada, monitorear violaciones y proceso de excepción USB cifrada aprobada",
+        "q": "Una prueba de penetración exfiltra 2 GB por USB desde una estación pese a política «sin USB». La GPO nunca se vinculó. ¿Corrección más defendible?",
+        "wrong": [
+          "Bloquear físicamente los puertos USB de cada estación",
+          "Enviar otro recordatorio de política USB a todo el personal, y pedir a los gerentes confirmar que sus equipos lo leyeron y entendieron",
+          "Añadir la prohibición USB al manual del empleado"
+        ],
+        "x": "Política sin aplicar es teatro: aplicación técnica más monitoreo más vía legítima de excepción vencen una regla imposible de seguir."
+      },
+      "a4b32562-c0f1-4856-8795-71587b8daf0f": {
+        "a": "Simplificar a tres etiquetas utilizables con ejemplos claros, capacitar con documentos reales y ajustar DLP a las etiquetas que importan",
+        "q": "Los ingenieros marcan todo «Confidencial», DLP bloquea el trabajo rutinario y la gente lo rodea. ¿Corrección más defendible?",
+        "wrong": [
+          "Marcar cada documento Público por defecto para que DLP deje de bloquear el trabajo rutinario, confiando en que ingeniería restrinja lo importante",
+          "Quitar DLP para no bloquear el trabajo",
+          "Sancionar a ingenieros que etiquetan mal"
+        ],
+        "x": "Clasificación que grita lobo enseña a ignorarla: etiquetas utilizables y aplicación ajustada vencen una taxonomía perfecta que nadie sigue."
+      },
+      "a788b39b-337f-4ca9-8db2-eaef7d4d37e1": {
+        "a": "Volver el playbook a aprobación humana para acciones de alto impacto, y período de prueba solo-alerta para automatizaciones nuevas",
+        "q": "Un playbook SOAR nuevo aísla automáticamente todo host con alerta «malware detectado». De noche aisló 30 hosts — incluido el servidor de nómina — por una firma luego confirmada falso positivo. ¿Corrección más defendible?",
+        "wrong": [
+          "Dejar el playbook sin cambios, nómina se recuperará y los brotes reales de malware necesitan la respuesta más rápida posible siempre",
+          "Dejarlo corriendo; nómina se recuperará",
+          "Hacer el playbook más agresivo para atrapar malware real"
+        ],
+        "x": "La remediación automática sin período de prueba convierte un falso positivo en caída: gradúa la automatización de solo-alerta a aprobación a autónoma, por radio de impacto."
+      },
+      "adb569e6-fde2-4cc2-8f41-65aebd857a63": {
+        "a": "Una respuesta coordinada única, un comandante de incidente cubriendo malware y privacidad",
+        "q": "Un archivo está en cuarentena EDR como malware y marcado por DLP como conteniendo datos personales. IR y privacidad abren tickets. ¿Coordinación más defendible?",
+        "wrong": [
+          "Dejar que IR y privacidad trabajen independientemente, cada uno en su ticket, con sus propias prioridades y su propio calendario de tratamiento",
+          "Cerrar el ticket DLP, el malware tiene prioridad",
+          "Borrar el archivo y cerrar ambos tickets"
+        ],
+        "x": "Un incidente, un comandante: contención de malware y evaluación de brecha son fases de la misma respuesta, no tickets en competencia."
+      },
+      "af3c17a6-57c4-42f5-a55e-81d8b8dfe996": {
+        "a": "Entregarla según el procedimiento break-glass: testigo, registro, tiempo limitado y rotación después",
+        "q": "La bóveda PAM está en mantenimiento de emergencia y una base de producción cayó. El DBA de guardia pide la contraseña admin de dominio break-glass. ¿Procedimiento más defendible?",
+        "wrong": [
+          "Negarse: sin la bóveda no hay vía de acceso aprobada, así que producción sigue caída hasta terminar el mantenimiento PAM en curso",
+          "Enviar la contraseña por correo al DBA y al equipo",
+          "Dar al DBA admin de dominio permanente"
+        ],
+        "x": "Break-glass existe justo para esto — pero es excepción controlada: cada uso se atestigua, se registra y se rota después, o se vuelve puerta trasera."
+      },
+      "b70a2360-f846-42b3-bfda-f4c190e46244": {
+        "a": "Identidades por servicio en la bóveda PAM, credenciales de corta duración, retiradas por despliegue y totalmente auditadas",
+        "q": "Los desarrolladores comparten una clave SSH «deploy» en un canal de chat para acceso a producción. ¿Reemplazo más defendible?",
+        "wrong": [
+          "Mover la clave compartida a un gestor de contraseñas de equipo compartido, para que ya no se pegue en el chat pero todos puedan seguir usándola",
+          "Rotar la clave compartida cada mes",
+          "Conservarla, el canal de chat es privado"
+        ],
+        "x": "Las credenciales compartidas destruyen responsabilidad y rotación: identidades individuales, en bóveda y de corta duración hacen respondible «quién hizo qué»."
+      },
+      "ca86bad6-c91e-4181-9ffb-859674c1b8ef": {
+        "a": "Retirar el acceso de inmediato y corregir el proceso para que las concesiones temporales venzan",
+        "q": "La revisión trimestral de accesos muestra que el becario de marketing tiene escritura en la base de clientes de producción, concedida «temporalmente» hace ocho meses. ¿Corrección más defendible?",
+        "wrong": [
+          "Dejar el acceso, el becario aún lo necesita para su proyecto, y anotar revisarlo en el próximo trimestre de revisión de accesos programado",
+          "Advertir al becario que tenga cuidado y dejar el acceso",
+          "Borrar por completo la cuenta del becario"
+        ],
+        "x": "La deriva de privilegios es fallo de proceso: acceso temporal sin vencimiento impuesto es permanente. La revisión lo atrapó — el proceso debe ahora impedirlo."
+      },
+      "ccd10592-4005-4c7a-b843-ca1594d2bdd1": {
+        "a": "Automatizar el ciclo de vida de certificados: propiedad, alerta de vencimiento y renovación automática donde se pueda",
+        "q": "Un certificado TLS vencido deja el portal de clientes fuera seis horas. El certificado se seguía en una hoja sin dueño. ¿Corrección más defendible?",
+        "wrong": [
+          "Comprar los certificados de mayor validez disponibles en el mercado, para empujar el problema lo más lejos posible en el tiempo futuro",
+          "Sancionar al dueño de la hoja",
+          "Servir el portal por HTTP hasta corregir el proceso"
+        ],
+        "x": "Los certificados son infraestructura de identidad: vencimiento seguido en hoja es caída programada por adelantado. Automatiza emisión y renovación."
+      },
+      "e4844acb-e779-4efd-a91e-dbe74d9bb102": {
+        "a": "Verificar por un canal independiente, devolviendo la llamada a un número del directorio o confirmando con su gerente",
+        "q": "Soporte recibe una llamada: «Hola, soy el director financiero, estoy bloqueado, restablece mi MFA». El identificador muestra su número y la voz suena bien. El técnico es nuevo. ¿Procedimiento más defendible?",
+        "wrong": [
+          "Restablecer el MFA, porque el identificador coincide con el móvil del director financiero y la voz suena bien al técnico de guardia en la llamada",
+          "Pedir a quien llama su contraseña actual como verificación",
+          "Rechazar todo restablecimiento MFA por política"
+        ],
+        "x": "El identificador se falsifica y las voces se clonan: la verificación para restablecimientos privilegiados debe usar un canal que el atacante no controle."
+      },
+      "f3644839-a509-4531-9ca6-5834dc6646b8": {
+        "a": "Comprobar si la política DLP cubre subidas de navegador a apps cloud no aprobadas y si el agente corría",
+        "q": "Un empleado sube la lista de clientes a un Google Drive personal desde una laptop gestionada. DLP de endpoint está instalado pero no se disparó. ¿Paso de investigación más defendible?",
+        "wrong": [
+          "Borrar la laptop de inmediato para detener más subidas, y luego pedir al empleado que explique por qué usó un drive personal propio",
+          "Suponer que DLP funcionó y la subida estaba permitida",
+          "Bloquear todo google.com para la empresa"
+        ],
+        "x": "Un control que no se disparó es un hallazgo sobre el control: verifica alcance, salud del agente y cobertura antes de culpar al usuario."
+      },
+      "f5149cfe-1e22-4ef1-85c7-52cbc05838c7": {
+        "a": "Imponer VPN siempre activa con comportamiento kill-switch vía política de endpoint",
+        "q": "Los trabajadores remotos desactivan seguido la VPN «porque es lenta», exponiendo su tráfico en Wi-Fi público. ¿Control técnico más defendible?",
+        "wrong": [
+          "Enviar un correo recordatorio sobre uso de VPN a todos los trabajadores remotos, explicando los riesgos del Wi-Fi público sin protección activa",
+          "Aceptar que el trabajo remoto es menos seguro",
+          "Prohibir Wi-Fi público en la política de trabajo remoto"
+        ],
+        "x": "La seguridad que depende de la diligencia del usuario falla a escala: haz el camino seguro el único camino, luego corrige la queja de rendimiento que impulsó el rodeo."
+      },
+      "fccdff06-ba71-4dfe-9b20-e22a33bb8542": {
+        "a": "Mostrar a cada gerente qué cambió desde la última revisión y qué acceso usó realmente la persona",
+        "q": "Los gerentes aprueban revisiones trimestrales de acceso sin leerlas. ¿Mejora más defendible?",
+        "wrong": [
+          "Dejar las revisiones trimestrales y confiar en auditorías anuales para detectar accesos excesivos acumulados durante todo el año transcurrido",
+          "Sancionar a gerentes que aprueban sin leer",
+          "Hacer las revisiones cada mes en su lugar"
+        ],
+        "x": "Aprobar en automático es fallo de experiencia: se aprueba lo que se entiende. Deltas más datos de uso convierten la atestación en decisión real."
+      }
+    },
+    "summary": "EDR, NAC, DLP, operaciones IAM y automatización como escenarios tipo examen. (Dominio 4.0)",
+    "title": "Operaciones de seguridad: escenarios de herramientas e identidad"
+  },
+  "secplus-ir-scenarios": {
+    "cards": {
+      "0c3d078a-4085-4e91-a1e6-47c410406276": {
+        "a": "Capturar primero datos volátiles (memoria, estado de red), luego imagen del disco",
+        "q": "Llegas a un servidor en marcha sospechado de alojar un rootkit. Un analista junior sugiere cortar la energía para «congelar todo». ¿Orden de adquisición más defendible?",
+        "wrong": [
+          "Cortar la energía de inmediato, para que el rootkit no pueda ocultar ni borrar nada antes de la imagen completa del disco duro",
+          "Imagen del disco primero, luego capturar memoria",
+          "Reiniciar en modo seguro e investigar"
+        ],
+        "x": "Orden de volatilidad: registros, caché, RAM, estado de red, luego disco. Un rootkit vive en memoria; una caja apagada es callejón sin salida."
+      },
+      "10b036cc-522e-449a-a8c0-308c6e5834e8": {
+        "a": "Emitir de inmediato una retención legal y suspender la purga de los registros relevantes, luego traer a legal",
+        "q": "Durante una investigación de brecha activa, la purga de retención va a borrar registros proxy de 90 días que pueden mostrar el acceso inicial. Legal aún no participa. ¿Acción más defendible?",
+        "wrong": [
+          "Dejar correr la purga, tarea automatizada ya aprobada por legal en la política de retención de registros vigente de la empresa entera",
+          "Copiar los registros a un USB sin decir a nadie",
+          "Esperar a que legal participe antes de cambiar nada"
+        ],
+        "x": "La expoliación — destruir evidencia relevante — puede ser peor que la brecha: el deber de preservar nace cuando el litigio es razonablemente anticipado, y el reloj ya corre."
+      },
+      "1f6b1c19-421a-4029-80f6-51d364f59d08": {
+        "a": "Iniciar el proceso de notificación con legal ahora, en paralelo a la investigación",
+        "q": "Una brecha expuso 50.000 registros de clientes, incluidos SSN. Ingeniería quiere «terminar la investigación primero» antes de avisar a nadie. ¿Guía más defendible?",
+        "wrong": [
+          "Terminar la investigación primero, para que la notificación contenga hechos completos y exactos que no necesiten corrección posterior alguna",
+          "No notificar, para proteger el precio de la acción",
+          "Publicar aviso en redes sociales de inmediato"
+        ],
+        "x": "Completitud de investigación y deber de notificación corren en paralelo: los reguladores cuentan desde el descubrimiento, y «seguíamos investigando» no es defensa."
+      },
+      "2e6b8de8-9263-427a-b0df-1efe76b85c03": {
+        "a": "Identidad e infraestructura central primero, luego apps críticas del negocio por prioridad",
+        "q": "Ransomware cifró 200 servidores. Existen copias limpias. El negocio exige correo primero, el equipo IR dice infraestructura de identidad primero. ¿Orden de restauración más defendible?",
+        "wrong": [
+          "Correo primero, porque el negocio dijo que es la prioridad y decide el orden de restauración de los servicios afectados por el ataque",
+          "Restaurar los 200 servidores al mismo tiempo",
+          "Pagar el rescate en vez de restaurar"
+        ],
+        "x": "Restaura el tejido de confianza antes que la carga: levantar correo sobre identidad aún comprometida lo reinfecta. La prioridad del negocio aplica dentro de secuencia segura."
+      },
+      "47c6d617-5ac8-4e54-b6f5-715f34c10062": {
+        "a": "Poder investigar sin correr: empezar con registro centralizado, retenido y probado",
+        "q": "Tras investigación dolorosa obstaculizada por registros faltantes, el CISO pregunta qué habría significado «preparación forense». ¿Definición y primera inversión más defendibles?",
+        "wrong": [
+          "Contratar más analistas, para que la próxima investigación tenga gente suficiente para reconstruir a mano los registros faltantes del sistema",
+          "Comprar la suite forense más cara",
+          "Esperar que el próximo incidente sea más simple"
+        ],
+        "x": "La preparación forense es trabajo de fase de preparación: la visibilidad no se compra durante un incidente. Registros centralizados, retenidos y probados son la base."
+      },
+      "50603ae6-b7df-4fc8-aebb-b092e250736d": {
+        "a": "Revocar sesiones y claves, adjuntar política denegar-todo al rol, instantáneas de recursos afectados para forense",
+        "q": "Un atacante comprometió una sesión de consola admin cloud y está lanzando recursos. El playbook local dice «aislar el host». ¿Contención cloud nativa más defendible?",
+        "wrong": [
+          "Aislar una instancia EC2 creada por el atacante, luego esperar a ver si aparecen más recursos en la cuenta cloud afectada por el ataque",
+          "Apagar todos los recursos de la cuenta",
+          "Borrar la cuenta de inmediato"
+        ],
+        "x": "La contención cloud apunta a la identidad, no a hosts: matar sesiones y claves más denegar-todo detiene la hemorragia; las instantáneas preservan evidencia antes de terminar."
+      },
+      "572930f2-ebda-4b92-9f37-4922f1f1f45e": {
+        "a": "Se pierde la cronología defendible: escriba dedicado y registro en tiempo real",
+        "q": "Durante incidente rápido, el escriba deja de tomar notas «para ayudar en el trabajo real». ¿Qué se pierde, y corrección más defendible?",
+        "wrong": [
+          "Nada importante: las notas frenan a los respondedores, y la cronología puede reconstruirse desde registros una vez terminado el incidente",
+          "Reconstruir la cronología de memoria después",
+          "Grabar el audio de la llamada sin decir a nadie"
+        ],
+        "x": "La cronología se construye durante el incidente o nunca: es tu registro legal, tu insumo de lecciones y tu evidencia de notificación. Escribir ES el trabajo real."
+      },
+      "5f71dff3-2732-4c63-8bdc-777a025fbc70": {
+        "a": "Sí — un retainer compra SLA de respuesta garantizados, herramientas pre-posicionadas y contactos practicados",
+        "q": "Una empresa mediana no tiene equipo IR. El director financiero pregunta si el retainer IR de 50 k$/año vale la pena. ¿Respuesta más defendible?",
+        "wrong": [
+          "No: TI interno puede manejar incidentes, y el dinero estaría mejor en más herramientas de seguridad y capacitación del personal entero",
+          "Comprar ciberseguro en su lugar",
+          "Esperar a la primera brecha y luego decidir"
+        ],
+        "x": "La respuesta a incidentes se compra antes de necesitarla: sin retainer, llamas firmas en frío durante la peor semana del año, a tarifas de emergencia."
+      },
+      "6111eec0-9bfb-482a-8a7a-1c16f85f81f2": {
+        "a": "Los ejercicios de mesa prueban personas y plan bajo presión, exponiendo huecos antes de un incidente real",
+        "q": "El CISO propone ejercicio de mesa simulando ransomware en el ERP. Ingeniería gruñe: «conocemos el plan». ¿Argumento más defendible para hacerlo?",
+        "wrong": [
+          "Saltarlo: el plan está documentado, aprobado por la gerencia y guardado en la intranet donde todos pueden leerlo con calma cuando quieran",
+          "Correr un ransomware real contra el ERP en su lugar",
+          "Invitar solo al equipo de seguridad"
+        ],
+        "x": "Nadie «conoce el plan» hasta haberlo discutido: estos ejercicios sacan números faltantes, autoridades confusas y huecos legales antes de la llamada real de las 2 a. m."
+      },
+      "674e2b9a-41db-4953-9783-3bb3fe8f1076": {
+        "a": "Memoria del servidor web primero, luego imagen de disco del servidor de archivos, laptop apagada al final",
+        "q": "Tres sistemas: servidor web (paciente cero, en marcha), laptop de admin (apagada por el usuario), servidor de archivos (en producción). ¿En qué orden adquieres evidencia?",
+        "wrong": [
+          "La laptop primero, ya apagada y fácil de imagen, luego los dos servidores en marcha en cualquier orden de procesamiento que convenga",
+          "En orden alfabético",
+          "Los tres a la vez, sin prioridad"
+        ],
+        "x": "Volatilidad más valor investigativo fijan el orden: memoria viva del paciente cero primero, luego sistemas vivos, luego cajas muertas — que esperan."
+      },
+      "6b4dbeea-761f-4f71-8a77-01e57f7043ba": {
+        "a": "Hacer imagen de disco y memoria ahora, luego dar una laptop limpia de préstamo para la presentación",
+        "q": "La laptop del director financiero es paciente cero de una brecha sospechada. Forense la quiere intacta para imagen; presentación al consejo en dos horas. ¿Resolución más defendible?",
+        "wrong": [
+          "Dejar que el director use la laptop para la presentación, y hacer su imagen en cuanto termine la reunión del consejo de administración",
+          "Incautar la laptop y cancelar la presentación",
+          "Hacer la imagen la próxima semana, cuando convenga"
+        ],
+        "x": "«Forense contra negocio» es falsa elección cuando la imagen toma una hora: captura primero, restaura la función después. El plan debió preceder al incidente."
+      },
+      "702182fd-876d-4fec-9e77-f9e051f72dc4": {
+        "a": "Activar el proceso de incidente con el proveedor como parte, usar reversión pre-planeada",
+        "q": "Tu proveedor EDR empuja una mala actualización que pone pantalla azul en 5.000 endpoints — el proveedor es el incidente. ¿Respuesta más defendible?",
+        "wrong": [
+          "Desinstalar el agente EDR de cada endpoint para que las máquinas arranquen, y reemplazar el producto después por otro proveedor distinto",
+          "Esperar a que el proveedor lo arregle",
+          "Demandarlo de inmediato"
+        ],
+        "x": "Cuando la herramienta es la amenaza, vuelve al proceso: procedimientos de reversión pre-planeados y comunicaciones fuera de banda importan más que la consola inalcanzable."
+      },
+      "770cb775-ff68-4d38-bfdc-6df33f0d0fc3": {
+        "a": "Establecer comando de incidente: un comandante, roles definidos y observadores solo-escucha",
+        "q": "Incidente mayor en curso y 40 personas en la llamada, todas hablando. Nada se decide. ¿Estructura más defendible?",
+        "wrong": [
+          "Dejar que todos contribuyan por igual, para que ningún detalle importante se pierda limitando quién puede hablar en la llamada del incidente",
+          "Retirar a todos de la llamada y empezar de nuevo",
+          "Esperar a que la discusión se calme naturalmente"
+        ],
+        "x": "Los incidentes se gestionan, no se reúnen: estructura de comando con escriba convierte caos en decisiones y cronología defendible."
+      },
+      "8fdab702-f547-47a7-ab72-dfc608049c91": {
+        "a": "Qué pasó, causa raíz, qué se corrigió y verificó, qué riesgo residual queda y qué lo detectaría la próxima vez",
+        "q": "El consejo pregunta «¿podría pasar otra vez?» tras brecha contenida. ¿Estructura de respuesta más defendible?",
+        "wrong": [
+          "Tranquilizar al consejo de que cada vulnerabilidad involucrada se corrigió, así que no puede volver a pasar en el futuro en la empresa",
+          "Culpar al CISO anterior",
+          "Mostrar el panel del firewall"
+        ],
+        "x": "«Nunca más» es mentira; la respuesta defendible muestra la cadena causal rota, verificada y monitoreada — los consejos respetan riesgo residual dicho claramente."
+      },
+      "927285fd-1ffb-4545-9e77-758a80349a89": {
+        "a": "Declarar el incidente y delimitarlo (paciente cero y ruta de infección) antes de reinstalar nada",
+        "q": "A las 8 a. m. soporte reporta «ventanas raras» en tres máquinas de ventas. A las 9 a. m. son once máquinas en dos departamentos. El gerente de TI quiere reinstalar las once de inmediato. ¿Primer movimiento más defendible?",
+        "wrong": [
+          "Reinstalar las once máquinas ahora, para detener la propagación antes de que más departamentos sean afectados a su vez en la empresa",
+          "Esperar una hora a ver si se propaga más",
+          "Escribir a toda la empresa para advertir del virus"
+        ],
+        "x": "Reinstalar destruye evidencia y no detiene el vector: delimita primero — paciente cero y ruta de infección — o reinstalarás las mismas máquinas dos veces."
+      },
+      "931a6de0-5f72-4472-abb8-50a65afae133": {
+        "a": "La custodia nunca se estableció: sin manejo documentado y controlado de la imagen ni de su hash",
+        "q": "Un analista hace imagen de un disco sospechoso, guarda la imagen en carpeta compartida «para el equipo» y envía el hash por correo a un colega. Dos semanas después legal pide la cadena de custodia. ¿Qué se rompió?",
+        "wrong": [
+          "Nada se rompió: el hash prueba que la imagen no cambió, así que dónde se guardó no importa para un tribunal competente en el caso",
+          "El analista debió guardar la imagen en un disco más grande",
+          "El hash debió enviarse por correo cifrado"
+        ],
+        "x": "La cadena de custodia es registro documentado e ininterrumpido de quién manejó la evidencia y cuándo: carpeta compartida y hash por correo son huecos por donde pasará un abogado defensor."
+      },
+      "9ad0f256-ab41-4053-a352-78245dbfe50e": {
+        "a": "Medir MTTD y MTTR hasta erradicación completa y recuperación verificada",
+        "q": "El MTTR baja trimestre a trimestre, pero los analistas cierran tickets en «contención» para parecer rápidos, mientras la erradicación se arrastra. ¿Corrección de métrica más defendible?",
+        "wrong": [
+          "Nada: el MTTR baja cada trimestre, lo que prueba que el programa mejora y debe reportarse a la gerencia de la empresa entera",
+          "Dejar de medir tiempos de respuesta",
+          "Medir solo tiempos de cierre de tickets"
+        ],
+        "x": "Las métricas impulsan conducta: definir «resuelto» en contención optimiza parecer rápido. Mide hasta recuperación real y vigila el retorno de la misma causa."
+      },
+      "a11c6edb-f874-4756-b987-de538b17550c": {
+        "a": "Sin contacto sin dirección de la gerencia y legal, incluida verificación de sanciones",
+        "q": "Ransomware golpeó de noche. Los atacantes dejaron nota con enlace de chat. El CEO quiere «solo hablar con ellos a ver». ¿Postura más defendible?",
+        "wrong": [
+          "Dejar que el CEO abra el chat para conocer la demanda, mientras nada se acuerde ni pague sin aprobación del consejo de administración",
+          "Pagar de inmediato para ahorrar tiempo",
+          "Borrar la nota para que el personal no entre en pánico"
+        ],
+        "x": "Negociar es decisión de negocio y legal con riesgos de sanciones y fiabilidad, no recado de curiosidad: el CEO por su cuenta puede crear responsabilidad."
+      },
+      "a3435b24-c0bd-4a07-89da-510ee80820cc": {
+        "a": "Cazar ahora indicadores de exfiltración y priorizar contención de rutas de datos junto a hosts",
+        "q": "En pleno incidente, inteligencia reporta que el grupo ransomware suele exfiltrar antes de cifrar, con 72 h de permanencia. Vas en 24 h. ¿Uso más defendible de esa inteligencia?",
+        "wrong": [
+          "Archivar el reporte para la revisión post-incidente, para no perturbar el plan de contención actual en pleno incidente en curso ahora",
+          "Suponer que aún no hubo exfiltración",
+          "Compartir la inteligencia públicamente"
+        ],
+        "x": "La inteligencia solo sirve si cambia la acción: conocer el playbook del grupo reordena tu caza hacia evidencia de exfiltración mientras la ventana sigue abierta."
+      },
+      "a7f2c96f-7a61-417e-bd0b-64846b3cb63a": {
+        "a": "Falló el control del ejercicio: la actividad de equipo rojo debe etiquetarse, limitarse en tiempo y conocerla un agente de confianza",
+        "q": "Un ejercicio de equipo rojo y una intrusión real se solapan: el SOC no distingue alertas del ejercicio. ¿Qué falló, y corrección más defendible?",
+        "wrong": [
+          "Cancelar todos los futuros ejercicios de equipo rojo, porque siempre harán las intrusiones reales más difíciles de detectar para el SOC",
+          "Dejar que el SOC descifre qué alertas son cuáles",
+          "Nunca avisar a nadie de ejercicios por adelantado"
+        ],
+        "x": "Ejercicios sin control envenenan la detección real: modelo de agente de confianza más señales claras de inicio/fin mantienen fiables las alertas reales del SOC."
+      },
+      "b417fe83-a25c-4c0a-acbf-2878ba27a78b": {
+        "a": "Una retención legal debe suspender el borrado automático; la salida debe revisar retenciones primero",
+        "q": "Legal necesita correos del buzón SaaS de un exempleado para litigio. TI ya borró la cuenta según política de 30 días. ¿Lección más defendible?",
+        "wrong": [
+          "Pedir al proveedor SaaS restaurar discretamente el buzón desde sus propias copias, sin involucrar al equipo legal interno de la empresa",
+          "Recrear la cuenta y esperar que vuelva el correo",
+          "Nada, se siguió la política de 30 días"
+        ],
+        "x": "El borrado automático es expoliación cuando existe retención o es previsible: el flujo de salida necesita revisión legal antes del botón borrar."
+      },
+      "cfc3c9a1-fb6e-471b-b54b-dfb29640db1b": {
+        "a": "Herramienta validada, proceso documentado, hashes verificados al adquirir, cada paso en la cadena de custodia",
+        "q": "El abogado defensor impugna tus hallazgos forenses: «¿Cómo sabes que tu herramienta de imagen funciona bien?» ¿Respuesta más defendible?",
+        "wrong": [
+          "El examinador está certificado y usa esta herramienta desde hace años en muchos casos sin ningún problema de fiabilidad constatado",
+          "Es la herramienta más popular de la industria",
+          "El hash es opcional para imágenes de disco"
+        ],
+        "x": "La admisibilidad descansa en herramientas validadas más proceso documentado: imágenes verificadas por hash y custodia ininterrumpida responden antes de la pregunta."
+      },
+      "d0e63a26-dda8-4740-a7af-8b7e99e8a261": {
+        "a": "El seguimiento de remediación post-incidente: sin dueños, fechas y verificación, las recomendaciones son deseos, no correcciones",
+        "q": "La revisión post-incidente muestra brecha por VPN sin parche — mismo vector que hace ocho meses. La revisión anterior recomendó parchearlo. ¿Qué falló?",
+        "wrong": [
+          "El proveedor VPN falló: debió empujar el parche automáticamente a cada cliente en cuanto lo publicó oficialmente en el mercado global",
+          "Los atacantes eran demasiado sofisticados para detenerlos",
+          "Ocho meses es demasiado para recordar una recomendación"
+        ],
+        "x": "Lecciones aprendidas es una fase, no una reunión: cada recomendación necesita dueño, plazo y verificación, o el mismo vector gana dos veces."
+      },
+      "eca44e61-fc61-4e27-bf33-dc439f5b7a64": {
+        "a": "Reconocer pronto la investigación con una declaración de espera fáctica",
+        "q": "Un periodista tuitea que tu empresa fue brechada, con capturas. Comunicación quiere negarlo hasta «saber todo». ¿Guía más defendible?",
+        "wrong": [
+          "Negar hasta que la investigación confirme exactamente qué pasó y qué clientes fueron afectados por la brecha de datos en cuestión",
+          "Ignorar al periodista",
+          "Confirmar cada detalle en redes sociales"
+        ],
+        "x": "Negar una afirmación no verificada crea la segunda crisis cuando resulta cierta: una declaración de espera fáctica compra tiempo sin crear responsabilidad."
+      },
+      "eed87d96-27a9-4527-adda-7939b6f739d1": {
+        "a": "Reenfocar en sistemas: ¿por qué un clic pudo llevar a comprometer el dominio?",
+        "q": "La revisión post-incidente se vuelve señalar al admin junior que hizo clic en el phishing. La participación colapsa. ¿Facilitación más defendible?",
+        "wrong": [
+          "Sancionar públicamente al admin junior, para que todos entiendan el costo de hacer clic en correos de phishing en el trabajo diario",
+          "Cancelar la revisión para evitar conflicto",
+          "Culpar al proveedor de seguridad de correo"
+        ],
+        "x": "Revisiones sin culpa corrigen sistemas, la culpa no corrige nada: la pregunta nunca es «quién hizo clic» sino «por qué la arquitectura dejó que un clic importara»."
+      }
+    },
+    "summary": "El ciclo de vida completo de la respuesta a incidentes, de la preparación a las lecciones aprendidas, en escenarios tipo examen. (Dominio 4.0)",
+    "title": "Operaciones de seguridad: escenarios de respuesta a incidentes"
+  },
+  "secplus-threat-scenarios": {
+    "cards": {
+      "015ea1fb-cab5-4857-9a7f-e7c705063b87": {
+        "a": "Malvertising: la red publicitaria sirve creatividades maliciosas vía tu página legítima",
+        "q": "Clientes de una empresa SaaS reportan avisos de malware desde su propia página de descargas. La página carga anuncios de una red tercera. ¿Conclusión más defendible?",
+        "wrong": [
+          "Tu equipo web fue comprometido y alguien plantó los anuncios maliciosos directamente en la página oficial de descargas de la empresa",
+          "Los clientes se equivocan sobre los avisos",
+          "Retirar todas las descargas permanentemente"
+        ],
+        "x": "Tu página es el portador, la red publicitaria el vector. Retira la red primero, determina exposición después — los clientes confían en tu dominio, prestado por los atacantes."
+      },
+      "0e8308dd-b91f-4884-95d1-15dde00bacf6": {
+        "a": "Solicitud de retiro al registrador, restablecimientos forzados de clientes afectados, aviso nombrando el dominio exacto y monitoreo de variantes",
+        "q": "Atacantes registran yourbank-secure-login.com (eres «yourbank») y cosechan credenciales de clientes una semana antes de ser notados. ¿Respuesta en capas más defendible?",
+        "wrong": [
+          "Comprar el dominio parecido a los atacantes para que ya no pueda usarse, y redirigirlo al sitio real del banco afectado por el fraude, e informando a las partes interesadas en la próxima reunión de seguimiento",
+          "Demandar al registrador",
+          "Decir a los clientes que tengan cuidado en línea"
+        ],
+        "x": "El typosquatting se combate en cuatro frentes: matar el dominio, contener el robo de credenciales, avisar con detalles y vigilar parecidos. Uno solo deja viva la campaña."
+      },
+      "1802b6f5-23d5-406c-9729-28da7d7439ce": {
+        "a": "Los códigos MFA nunca se comparten con nadie por ninguna razón",
+        "q": "Un socio de bufete recibe llamada: «Soporte TI, necesitamos tu código MFA para arreglar la caída de correo». No hay caída. ¿Política más defendible?",
+        "wrong": [
+          "Compartir el código solo si quien llama da el número de empleado del socio y el número de ticket de soporte correspondiente al caso",
+          "Pedir a quien llama enviar la solicitud por correo",
+          "Desactivar MFA para socios"
+        ],
+        "x": "El vishing fabrica urgencia para robar lo único que derrota el phishing. La regla debe ser absoluta: los códigos nunca se dicen en voz alta y «soporte» nunca llama pidiéndolos."
+      },
+      "1bff5c11-7920-4bed-aa17-afe43a957ac8": {
+        "a": "Revocar concesiones de la app, limitar todo OAuth tercero al mínimo necesario, revisión de seguridad antes de conceder y auditar qué tocó la app",
+        "q": "Una startup SaaS da a una app de analítica tercera amplios alcances OAuth «para probarla». Meses después, el proveedor de la app es brechado y aparecen sesiones de atacante en clientes. ¿Corrección más defendible?",
+        "wrong": [
+          "Volver a conceder la app con los mismos alcances tras confirmar el proveedor que la brecha está corregida y terminada por completo, siguiendo el proceso habitual del equipo sin otra verificación previa alguna",
+          "Prohibir integraciones OAuth por completo",
+          "Tratarlo como problema del proveedor"
+        ],
+        "x": "Concesiones OAuth son acceso: alcances amplios dados a la ligera se vuelven llaves del atacante. Trata apps terceras como acceso de proveedor — privilegio mínimo, revisado, revocable."
+      },
+      "1c163c60-96ef-42a6-b295-886304b1a3bf": {
+        "a": "Pagar te marca como dispuesto a pagar, y algunas cargas son destructivas de todos modos",
+        "q": "Una empresa paga rescate, luego la misma banda la golpea seis semanas después — esta vez wipers, sin nota, sin descifrador. ¿Lección más defendible?",
+        "wrong": [
+          "Negarse a pagar la próxima vez, porque una negativa garantiza que la banda pasará a otras víctimas más fáciles de extorsionar luego",
+          "Pagar doble para obtener descifrador",
+          "El seguro cubre todo"
+        ],
+        "x": "Pagar rescate no es transacción con proveedor — financia el próximo ataque y enseña a la banda que pagarás. Los wipers prueban que «descifrar» nunca estuvo garantizado."
+      },
+      "26610e53-4a4a-4b47-86f1-e2350588a259": {
+        "a": "Keylogger físico: todas las credenciales tecleadas ahí están comprometidas, reemplazar hardware, revisar video y endurecimiento de quioscos",
+        "q": "Un quiosco de tus tiendas tiene un pequeño dispositivo de hardware entre teclado y PC. ¿Conclusión y respuesta más defendibles?",
+        "wrong": [
+          "Probablemente es un hub USB añadido por la tienda para conectar un escáner de códigos de barras; dejarlo en su lugar tal cual, y luego documentar la decisión en el ticket de seguimiento del equipo afectado",
+          "Borrar el quiosco y seguir",
+          "Reportar al gerente de tienda a la policía"
+        ],
+        "x": "Hardware entre teclado y PC es keylogger hasta probar lo contrario — cada contraseña tecleada está quemada. Corrección: restablecimientos más quioscos con evidencia de manipulación."
+      },
+      "285e87f2-9aba-4b5f-8d4a-dee2352df243": {
+        "a": "Tratarlo como incidente real hasta que el líder del equipo rojo confirme en persona o con la frase de parada acordada",
+        "q": "Tu SOC recibe alerta a las 2 a. m. La IP «atacante» es el rango documentado de tu equipo rojo, pero el encargo debía terminar el viernes — es domingo. ¿Acción más defendible?",
+        "wrong": [
+          "Ignorarlo, porque la IP está en el rango documentado del equipo rojo y casi seguro son ellos terminando tarde su encargo contratado",
+          "Apagar toda la red",
+          "Terminar el contrato del equipo rojo"
+        ],
+        "x": "Equipos rojos que exceden su ventana se vuelven indistinguibles de atacantes. El modelo de agente de confianza exige confirmación fuera de banda; suponer «es solo el equipo rojo» oculta brechas reales."
+      },
+      "2b1e3bb3-66a1-4766-a9d3-d108f0627a16": {
+        "a": "Retirar VPN permanente del proveedor: acceso temporal, privilegio mínimo, MFA, por caso de soporte",
+        "q": "El proveedor de facturación de un hospital es brechado. Tenía acceso VPN a la red hospitalaria «para soporte». Forense halla pivote de la red del proveedor a la tuya. ¿Corrección estructural más defendible?",
+        "wrong": [
+          "Dar al proveedor una contraseña VPN más fuerte y exigir cambiarla cada 90 días sin excepción para todo su personal de soporte",
+          "Prohibir todo acceso remoto a proveedores",
+          "Monitorear la red del proveedor en su nombre"
+        ],
+        "x": "Acceso de tercero confiable es invitación permanente: la corrección elimina túneles siempre activos por acceso temporal de privilegio mínimo con MFA."
+      },
+      "3f3092fb-b154-4f9d-b1df-c5abd23bd7b3": {
+        "a": "Credential stuffing con listas de contraseñas brechadas: añadir MFA y limitación por anomalía",
+        "q": "Un minorista ve 40.000 intentos de inicio en una hora: miles de usuarios, 2-3 contraseñas cada uno, desde IP residenciales mundiales. ¿Caracterización y respuesta más defendibles?",
+        "wrong": [
+          "Un ataque DDoS: llamar al ISP para filtrar el tráfico río arriba antes de que alcance los servidores de inicio del minorista afectado",
+          "Tráfico normal de fiestas",
+          "Bloquear todo tráfico de rangos IP residenciales"
+        ],
+        "x": "Lento y bajo sobre muchos usuarios es stuffing, no fuerza bruta — los bloqueos no se dispararán y las contraseñas son reales de otras brechas. MFA y limitación por anomalía responden."
+      },
+      "479ec123-40b1-4930-bb01-1b6a4708be0a": {
+        "a": "Parchear la VPN de emergencia ahora y cazar puntos de apoyo existentes",
+        "q": "Tu fuente de inteligencia dice que un afiliado ransomware compra acceso a «cualquier empresa con VPN de borde sin parche». Tu VPN de borde va dos versiones atrás. ¿Acción más defendible hoy?",
+        "wrong": [
+          "Esperar la próxima versión programada del proveedor y parchear entonces, porque la VPN solo va dos versiones atrás de la última",
+          "Comprar más fuentes de inteligencia",
+          "Tratar la VPN como bastante interna para esperar"
+        ],
+        "x": "Cuando la inteligencia nombra tu configuración exacta como blanco, parchear se vuelve cambio de emergencia, no trabajo del próximo trimestre. Y parchea el hueco antes de suponer que nadie pasó."
+      },
+      "5102a9aa-a286-4c89-9d3c-8ab5edb02844": {
+        "a": "Tratarlo como elicitación dirigida: reportarlo, avisar al personal habilitado y revisar si se envió datos",
+        "q": "Un ingeniero habilitado de contratista gubernamental es reclutado en red profesional con oferta falsa, luego invitado a «revisar» documentos que son depósitos de exfiltración. ¿Respuesta de programa más defendible?",
+        "wrong": [
+          "Ignorarlo: es solo oferta de reclutador, y el ingeniero no ha reportado enviar nada a nadie en ningún momento hasta ahora mismo",
+          "Despedir al ingeniero de inmediato",
+          "Prohibir redes profesionales"
+        ],
+        "x": "Reclutamiento por contacto confiable es vector clásico de elicitación contra personal habilitado. Respuesta: conciencia más reporte — y revisar en silencio si el anzuelo ya prendió."
+      },
+      "5938e51f-662c-4d45-8c89-e87c8526359c": {
+        "a": "Dos actores distintos: espionaje paciente en tu red y banda de ransomware oportunista en el proveedor",
+        "q": "Tu empresa manufacturera halla una brecha: 11 meses de permanencia, planos CAD robados lentamente, sin nota de rescate, herramientas personalizadas. Una banda de ransomware golpea a tu proveedor la misma semana — ruidosa, rápida, doble extorsión. ¿Lectura de atribución más defendible?",
+        "wrong": [
+          "Un solo actor atacó ambas empresas: el calendario es demasiado cercano para coincidencia, así que los incidentes deben fusionarse en uno",
+          "La banda de ransomware es falsa bandera del APT",
+          "Ambos son trabajos internos"
+        ],
+        "x": "Permanencia, herramientas y objetivos separan APT de bandas de ransomware: robo lento de propiedad intelectual sin nota es espionaje; extorsión ruidosa y rápida es e-crime. Nunca fusiones incidentes solo por calendario."
+      },
+      "59a700c9-071d-494a-a032-f8278c378bde": {
+        "a": "Desfiguración hacktivista: restaurar desde estado conocido bueno, revisar endurecimiento web, tratarlo como ataque publicitario y no brecha de datos",
+        "q": "El sitio de una universidad es desfigurado con consignas políticas la noche antes de una charla controversial. Sin datos robados, sin rescate. ¿Caracterización y respuesta más defendibles?",
+        "wrong": [
+          "Ransomware que falló al desplegarse, así que el incidente debe tratarse como brecha completa de datos con notificación formal inmediata, siguiendo el proceso habitual del equipo sin otra verificación previa alguna",
+          "Una broma interna para ignorar",
+          "Un Estado-nación preparando guerra"
+        ],
+        "x": "Los hacktivistas quieren audiencia, no activos: la desfiguración es ruidosa por diseño. Restaura, endurece y no sobrerreacciones con respuesta completa de brecha por un grafiti."
+      },
+      "61c7345c-9232-4150-9731-86d96b114b38": {
+        "a": "Abuso interno: acceso legítimo actuando por agravio",
+        "q": "Credenciales de un ingeniero usadas a las 3 a. m. desde IP extranjera, sin malware ni correo de phishing; jura nunca viajar. RR. HH. nota que fue pasado por alto para un ascenso el trimestre pasado. ¿Hipótesis a probar primero, más defendible?",
+        "wrong": [
+          "Un APT estatal con herramientas zero-day que no dejan malware tras de sí en la estación de trabajo del ingeniero afectado por el caso",
+          "Fuerza bruta de una botnet",
+          "Un correo de phishing que el ingeniero oculta"
+        ],
+        "x": "Las amenazas internas dejan registros de acceso en vez de malware: credenciales autorizadas, horas raras, datos sin proyecto. Prueba el vector humano antes que el técnico."
+      },
+      "69373102-128d-4849-95fb-7c92decf528b": {
+        "a": "Aislar equipos y software del proveedor, verificar su compromiso fuera de banda y cazar la huella de la actualización",
+        "q": "Tres hospitales golpeados el mismo día por ransomware idéntico. Único factor común: mismo proveedor de resonancia, que empujó una «actualización de firmware» ayer. ¿Primer movimiento más defendible?",
+        "wrong": [
+          "Reinstalar las resonancias desde los últimos medios del proveedor y restaurar los sistemas hospitalarios desde las copias disponibles, y luego documentar la decisión en el ticket de seguimiento del equipo afectado",
+          "Pagar el rescate de inmediato",
+          "Suponer clic de phishing del personal"
+        ],
+        "x": "Un tercero compartido golpeando varios clientes es compromiso de cadena de suministro: la actualización firmada es el vector. Contén el acceso del proveedor primero, confirma directo — no por correo, quizá comprometido también."
+      },
+      "756b85f9-3ce7-41b8-abaf-b175f65652b5": {
+        "a": "La infraestructura de actualización misma está comprometida y la clave de firma está quemada",
+        "q": "Un distribuidor nota que su servidor de actualizaciones empuja una actualización firmada que nadie escribió. La clave de firma estaba en ese mismo servidor. ¿Conclusión más defendible?",
+        "wrong": [
+          "Empujar una nueva actualización firmada para reemplazar la mala, porque la firma aún prueba que la actualización viene de ti mismo",
+          "La clave está bien porque la actualización está firmada",
+          "Culpar a quien entró último al servidor"
+        ],
+        "x": "Clave de firma en servidor de construcción es punto único de falla: caído el servidor, cada artefacto «firmado» es sospechoso. Revoca la clave y reconstruye el pipeline desde fuentes limpias."
+      },
+      "8410102b-6152-443b-921e-16dcadf3d828": {
+        "a": "Probable C2 abusando de servicio cloud confiable: investigar el proceso y aislar las laptops",
+        "q": "Laptops de tus desarrolladores emiten balizas a un dominio de almacenamiento cloud cada 90 segundos con cargas cifradas diminutas. El dominio es servicio legítimo de archivos. ¿Conclusión más defendible?",
+        "wrong": [
+          "Es el agente de copia sincronizando archivos pequeños; añadir el dominio a la lista blanca del firewall de la empresa entera hoy",
+          "Bloquear todo el proveedor cloud",
+          "Reinstalar cada laptop hoy"
+        ],
+        "x": "Los atacantes se ocultan en infraestructura confiable: balizar a servicio legítimo sigue siendo balizar. La reputación del servicio no absuelve la conducta."
+      },
+      "8c9ed471-00b6-4017-b7d5-e0bea13289c8": {
+        "a": "Verificación fuera de banda de datos de pago cambiados, por teléfono a un número conocido",
+        "q": "Finanzas recibe factura de proveedor de años, datos bancarios cambiados. El hilo de correo es genuino — el atacante secuestró el buzón del proveedor a mitad de hilo e insertó nuevas instrucciones de transferencia. ¿Control más defendible que lo habría detenido?",
+        "wrong": [
+          "Filtrado antispam reforzado con protección anti-suplantación en el buzón de finanzas, ajustado para fraude de facturas y transferencias",
+          "Responder en el mismo hilo para confirmar los datos nuevos",
+          "Exigir firma del director financiero en cada pago"
+        ],
+        "x": "El compromiso de correo empresarial derrota la verificación por correo porque el canal mismo está poseído. Datos cambiados siempre exigen segundo canal independiente."
+      },
+      "8e0bff89-c9e6-49b4-866d-4fb029251fd3": {
+        "a": "Nunca fusionar redes antes de líneas base de seguridad: aislar, evaluar, remediar, luego conectar",
+        "q": "Durante una fusión, la red de la empresa adquirida — topología plana, sin EDR — se conecta a la tuya «temporalmente». Seis semanas después, malware se propaga de su segmento al tuyo. ¿Lección más defendible?",
+        "wrong": [
+          "Conectar las redes primero y añadir EDR y segmentación después, porque el calendario de fusión no puede deslizarse ni una semana",
+          "Las fusiones no pueden asegurarse",
+          "Culpar al equipo TI de la empresa adquirida"
+        ],
+        "x": "Fusiones y adquisiciones son vector mayor porque conexiones «temporales» se vuelven permanentes sin tus controles. Orden de integración: aislar, evaluar, remediar, luego conectar."
+      },
+      "9e8d9e20-3ba3-4513-9dcf-b356edd78eea": {
+        "a": "Tratarlo como smishing contra la flota: avisar a todos los conductores, revisar teléfonos MDM y bloquear el enlace",
+        "q": "Conductores de una logística reciben SMS: «Tu ruta cambió, toca para ver» con enlace. Varios tocan en teléfonos personales que también tienen el perfil MDM de la empresa. ¿Respuesta más defendible?",
+        "wrong": [
+          "Ignorarlo, porque los teléfonos personales están fuera de responsabilidad de TI incluso con el perfil de empresa instalado por sistemas",
+          "Decir a los conductores que compren teléfonos nuevos",
+          "Bloquear SMS en todos los teléfonos"
+        ],
+        "x": "El smishing apunta a la persona, y dispositivos personales más trabajo borran el radio de impacto. Respuesta: aviso a toda la flota más verificación MDM — son endpoints gestionados."
+      },
+      "a5379962-73c3-46a3-a0ae-85a10945a17b": {
+        "a": "Técnicas living-off-the-land evaden antivirus por firmas; la detección debe ser conductual",
+        "q": "Tras una brecha, forense halla que los atacantes usaron solo herramientas Windows integradas — PowerShell, WMI, PsExec — sin dejar binario de malware. ¿Qué dice eso de la detección?",
+        "wrong": [
+          "El antivirus es inútil y debe retirarse de cada endpoint para reducir carga en las máquinas de los usuarios finales afectados",
+          "Los atacantes deben ser internos",
+          "Bloquear PowerShell en todas partes"
+        ],
+        "x": "Ataques sin binario derrotan por completo defensas por archivos. Si tu detección empieza en «archivo malicioso», los LOLBins pasan directo."
+      },
+      "b133d1f4-deb6-4c36-b7c6-95eb6ffadf26": {
+        "a": "Tratar el foro como watering hole: bloquearlo, barrer cada máquina visitante y avisar al foro",
+        "q": "Doce ingenieros de un estudio de juegos reciben malware la misma semana. Cada máquina infectada visitó el mismo foro indie de desarrollo el mes pasado. ¿Respuesta más defendible?",
+        "wrong": [
+          "Reinstalar solo las doce máquinas infectadas y cerrar el incidente, porque las infecciones ya son conocidas y están delimitadas con precisión",
+          "Prohibir todos los foros en la empresa",
+          "Sancionar a los ingenieros por navegar"
+        ],
+        "x": "Un sitio benigno compartido infectando visitantes de una industria es watering hole. El sitio es el vector: bloqueo, barrido de todos los visitantes y aviso — las víctimas eligieron el sitio, los atacantes a las víctimas."
+      },
+      "beb78b35-0d6c-490f-b127-e3b40ae5f07a": {
+        "a": "Acceso y ransomware suelen ser negocios separados: corta el acceso inicial para matar de hambre a ambos",
+        "q": "Aparece anuncio de corredor de acceso inicial en un foro: «Manufacturera Fortune 500, admin de dominio, 15 k$». Tres semanas después, ransomware en esa manufacturera. ¿Enseñanza más defendible?",
+        "wrong": [
+          "El corredor de acceso es el autor del ransomware, así que retirar el anuncio del foro detiene el ataque antes de que ocurra de verdad",
+          "Los anuncios de foro son rumores",
+          "Las manufactureras no pueden defenderse"
+        ],
+        "x": "El ecosistema ransomware es especializado: corredores venden acceso, afiliados cifran. Matar el acceso inicial (phishing, servicios expuestos, cuentas válidas) mata de hambre toda la cadena."
+      },
+      "cf89d62f-f9fd-4ca8-a5c2-1940847baf6e": {
+        "a": "Aislar la PC, escanear y bloquear los ID de dispositivos USB en toda la flota, recordar que medios hallados van a TI desconectados",
+        "q": "Un atacante deja USB infectados etiquetados «Bonos Q3» en tu estacionamiento. Uno aparece conectado en una PC de recepción. ¿Respuesta inmediata más defendible?",
+        "wrong": [
+          "Prohibir USB en toda la empresa y cerrar el incidente, porque el dispositivo ya fue retirado de la estación de recepción afectada, según el procedimiento estándar aplicado en este tipo de situación común",
+          "Sancionar a la recepcionista",
+          "Conectar los otros USB para revisarlos"
+        ],
+        "x": "El cebo juega con la curiosidad: contención del dispositivo conectado, higiene USB en toda la flota y cultura donde los USB hallados se reportan, no se conectan."
+      },
+      "ed5c8a51-282c-40a0-adf9-d8c75f6460a0": {
+        "a": "Explotación externa de servicio remoto expuesto: RDP con contraseña débil",
+        "q": "El panel admin de una fintech es brechado. Evidencia: sin correo de phishing, pero portal admin expuesto a Internet con RDP abierto y contraseña débil, primer inicio desde proxy residencial. ¿Conclusión de acceso inicial más defendible?",
+        "wrong": [
+          "Una campaña de phishing sofisticada aún no encontrada, así que la forense de correo debe continuar con prioridad absoluta antes que todo",
+          "Un interno que sabía la contraseña",
+          "Un zero-day en el firewall"
+        ],
+        "x": "Los atacantes toman el camino más fácil: RDP expuesto con credenciales débiles no necesita phishing. La corrección es retirar la exposición y MFA, no más capacitación de correo."
+      }
+    },
+    "summary": "Pistas de atribución, decisiones de acceso inicial y respuesta a vectores en escenarios tipo examen. (Dominio 2.0)",
+    "title": "Amenazas y vectores de ataque: escenarios"
+  },
+  "secplus-malware-scenarios": {
+    "cards": {
+      "089a408e-ded4-41e4-886d-33a9205f4f1d": {
+        "a": "Troyano ladrón de credenciales: tratarlo como compromiso de credenciales",
+        "q": "«Optimizador de sistema gratis» descargado por un empleado llama a casa con cookies y contraseñas guardadas. ¿Clasificación y respuesta más defendibles?",
+        "wrong": [
+          "Software potencialmente no deseado; desinstalarlo y recordar al empleado preguntar antes de instalar herramientas de trabajo nuevas",
+          "Freeware que puede conservarse",
+          "Nada; las herramientas gratis son seguras"
+        ],
+        "x": "Los troyanos llegan como software querido y luego traicionan al usuario: la respuesta sigue un compromiso de credenciales, no solo desinstalación."
+      },
+      "1091ac87-6abb-4ca0-b2b8-b414fab48424": {
+        "a": "Verificar que el descifrador coincide con tu cepa y probarlo en copias aisladas",
+        "q": "Descifrador para la cepa exacta publicado por investigadores (No More Ransom). ¿Primer paso más defendible antes de restaurar?",
+        "wrong": [
+          "Pagar el rescate de todos modos, más rápido que probar herramienta gratis en cada servidor de la empresa afectado por el ataque",
+          "Suponer que descifradores públicos son trampas",
+          "Borrar todo y reconstruir"
+        ],
+        "x": "Descifradores públicos existen para muchas cepas: revisa antes de pagar o reconstruir. Prueba en copias primero, el descifrador equivocado puede dañar archivos."
+      },
+      "1edf598c-6e85-4aad-92c1-6d44292b6c7f": {
+        "a": "Desactivar autorun en toda la flota, escanear y limpiar cada USB compartido, re-limpiar estaciones muerto el vector",
+        "q": "Estaciones limpias se reinfectan en horas. Factor común: USB compartido del equipo, carga autorun oculta. ¿Corrección más defendible?",
+        "wrong": [
+          "Limpiar las estaciones otra vez con escaneo más profundo y monitorearlas otra semana antes de cerrar el incidente en curso ahora",
+          "Tirar todos los USB",
+          "Confiar en el USB tras un escaneo limpio"
+        ],
+        "x": "Reinfección significa vector aún vivo: limpiar hosts mientras el USB lleva la carga es trapear con la llave abierta. Mata el vector, luego limpia."
+      },
+      "342dc0c9-a985-4659-8649-0f5e3214c26b": {
+        "a": "Tratar cada credencial tecleada en ese terminal como comprometida y restablecerlas todas",
+        "q": "Un terminal compartido de almacén muestra proceso nuevo registrando tecleos. Cincuenta trabajadores lo comparten; alcanza el sistema de inventario. ¿Alcance de respuesta más defendible?",
+        "wrong": [
+          "Borrar y reconstruir el terminal, luego restablecer solo la contraseña admin usada ahí la semana pasada por el equipo de almacén",
+          "Restablecer solo la cuenta de servicio del inventario",
+          "Dejar de usar terminales compartidos en almacén"
+        ],
+        "x": "Un keylogger en terminal compartido quema cada credencial tecleada ahí. El radio de impacto son todas las cuentas, no solo la máquina."
+      },
+      "3d519050-2b34-4035-a020-b09a60a887c9": {
+        "a": "Probable wiper, no ransomware: no hay vía de recuperación",
+        "q": "La nota de rescate exige pago sin forma de identificar tus archivos, sin chat, sin prueba de descifrado — solo dirección de billetera. ¿Lectura más defendible?",
+        "wrong": [
+          "Pagar la dirección de billetera y esperar que los atacantes contacten con la clave de descifrado de tus archivos cifrados luego",
+          "Suponer ransomware con mal servicio al cliente",
+          "Negociar por mensajes blockchain"
+        ],
+        "x": "Operaciones reales de ransomware tienen servicio al cliente; billetera sin ID ni comunicaciones es destrucción disfrazada. Pagar compra literalmente nada."
+      },
+      "46b9c76c-0446-4afa-8d7d-66ea773339f4": {
+        "a": "No involucrarse directo: gerencia, legal y negociadores profesionales deciden, con verificación de sanciones",
+        "q": "El director financiero quiere negociar directo con la banda ransomware «para ahorrar honorarios de consultor». ¿Guía más defendible?",
+        "wrong": [
+          "Dejar al director negociar directo para ahorrar, mientras legal revise cualquier acuerdo antes del pago del rescate exigido por la banda",
+          "Tratarlo como regateo ordinario",
+          "Pagar de inmediato para terminar"
+        ],
+        "x": "Negociar rescate es campo minado legal y táctico: riesgo de sanciones, manejo de evidencia y negociadores profesionales existen por una razón. Aficionados pagan más y arriesgan más."
+      },
+      "46f8bf9e-20bd-4bd2-9cfb-e892d9d020bd": {
+        "a": "Tratar el dispositivo como comprometido: revocar sesiones, borrar datos corporativos e imponer MDM",
+        "q": "El teléfono personal de un ejecutivo — usado para correo laboral — fue infectado por app «productividad» sideloaded que lee mensajes y ubicación. ¿Respuesta más defendible?",
+        "wrong": [
+          "Pedir al ejecutivo borrar la app y cambiar su contraseña de correo, luego cerrar el ticket de soporte correspondiente al caso abierto",
+          "Borrar todo el teléfono personal, fotos incluidas",
+          "No hacer nada, los teléfonos personales no son problema de TI"
+        ],
+        "x": "BYOD hace del dispositivo personal superficie de ataque corporativa. Apps sideloaded con permisos amplios obtienen todo; respuesta: revocación más MDM impuesto."
+      },
+      "77350077-c7ff-4a52-bf73-d88e0d6b171f": {
+        "a": "Bloquear macros desde Internet por política de grupo y detonar adjuntos en sandbox",
+        "q": "Adjunto «invoice.docm», al abrirse, lanza PowerShell que descarga carga útil. ¿Corrección empresarial más defendible?",
+        "wrong": [
+          "Capacitar usuarios a nunca abrir facturas de remitentes desconocidos, y simular phishing cada trimestre completo del año laboral",
+          "Desinstalar Microsoft Office",
+          "Permitir macros solo de remitentes conocidos"
+        ],
+        "x": "El malware de macros necesita macros activadas: corrección empresarial por política (bloquear macros de Internet) más detonación, no solo capacitación."
+      },
+      "8e5f0b4e-4883-40a9-9221-81a74dbc3bd8": {
+        "a": "Bomba lógica plantada antes del despido: restaurar, auditar persistencia al salir, revocar acceso el mismo día",
+        "q": "Un admin resentido es despedido el viernes. El lunes, la base de nómina está borrada. Registros muestran tarea programada creada hace tres meses por su cuenta. ¿Conclusión y corrección más defendibles?",
+        "wrong": [
+          "Falla de hardware o almacenamiento coincidiendo con el despido, porque la tarea databa de varios meses antes de los hechos ocurridos",
+          "Un atacante aleatorio que halló su contraseña",
+          "No pudo prevenirse"
+        ],
+        "x": "Las bombas lógicas son sabotaje interno diferido: corrección técnica (restaurar, auditar persistencia al salir) y de procedimiento (revocación el mismo día)."
+      },
+      "a22de697-4d50-457a-8c08-35d9adf50723": {
+        "a": "Spyware con exfiltración visual: tratar todo lo visible en pantalla como comprometido",
+        "q": "App de protector de pantalla en laptop del CEO graba la pantalla cada 30 segundos y sube a sitio gratuito. ¿Clasificación más defendible?",
+        "wrong": [
+          "Protector de pantalla inofensivo con actualización automática que sube estadísticas de uso al proveedor de la app instalada en la laptop",
+          "Aceptable, porque el CEO lo instaló",
+          "No es robo de datos, porque no salieron archivos"
+        ],
+        "x": "Captura de pantalla salta cada control que vigila archivos y tecleos: lo visible es lo robado. Respuesta de compromiso visual completo."
+      },
+      "b4426780-0955-4d60-a817-67aa615dc4aa": {
+        "a": "Troyano de acceso remoto con operador humano: aislar, capturar memoria, rotar credenciales",
+        "q": "Una estación de finanzas emite balizas a IP externa cada 120 segundos y alguien claramente nota el tecleo: ventanas abiertas en ausencia del usuario, archivos en orden raro. ¿Conclusión más defendible?",
+        "wrong": [
+          "Una tarea programada de copia o sincronización que abre archivos en orden fijo y contacta su servidor regularmente cada cierto tiempo",
+          "Adware que refresca anuncios con temporizador",
+          "La sesión de escritorio remoto del usuario desde casa"
+        ],
+        "x": "Conducta interactiva — ventanas que se mueven, archivos explorados — significa RAT con operador vivo, no malware automatizado. Aislamiento más forense de memoria, credenciales quemadas."
+      },
+      "b56475d3-3a9f-4df0-b712-388a3e03b6c2": {
+        "a": "Aislar cámaras en VLAN IoT dedicada sin Internet ni LAN más allá del NVR, planear reemplazo",
+        "q": "Docenas de cámaras IP de oficina empiezan a escanear la red interna. Firmware antiguo que el proveedor ya no parchea. ¿Respuesta más defendible?",
+        "wrong": [
+          "Pedir al proveedor actualización de firmware y mantener cámaras en la red corporativa hasta que llegue eventualmente algún día futuro",
+          "Ignorarlo; las cámaras no pueden hackearse",
+          "Dar Internet a las cámaras para que llamen a casa"
+        ],
+        "x": "IoT sin parche se vuelve infraestructura de atacante: sin poder corregir firmware, contienes dispositivos. La segmentación es el control compensatorio."
+      },
+      "b7ec1cb5-24be-460b-a1d2-bd7917b8a2fc": {
+        "a": "Adware con conducta spyware: retirarlo en todas partes y tratar datos de navegación como expuestos",
+        "q": "PC de marketing lentas y llenas de ventanas, sin datos saliendo de la red. Forense halla adware incluido con herramienta PDF «gratis» — que también registra navegación. ¿Lectura más defendible?",
+        "wrong": [
+          "Adware inofensivo que solo frena las PC; desinstalar la herramienta PDF cuando haya tiempo disponible para hacerlo con calma",
+          "Reinstalar una PC como ejemplo",
+          "Bloquear Internet a marketing"
+        ],
+        "x": "«Solo adware» igual exfiltra: el bundling convierte molestia en recolección de datos. La respuesta sigue el riesgo de datos, no el nivel de molestia."
+      },
+      "b9f0f3c3-507a-477c-8f78-bae7b77e7aed": {
+        "a": "Retirar la extensión en toda la flota por política de navegador, revocar todas las sesiones activas, lista blanca de extensiones después",
+        "q": "Extensión de navegador instalada por 200 empleados exporta en silencio cookies de sesión a servidor externo. ¿Respuesta más defendible?",
+        "wrong": [
+          "Desinstalarla de tu máquina y enviar aviso al personal para retirarla de las suyas lo antes posible durante esta semana laboral, siguiendo el proceso habitual del equipo sin otra verificación previa alguna",
+          "Ignorarlo; las extensiones no pueden leer cookies",
+          "Cambiar la contraseña Wi-Fi de la oficina"
+        ],
+        "x": "Cookies de sesión son autenticación: su robo salta contraseñas y MFA. Mata la extensión, mata las sesiones, recupera el catálogo de extensiones."
+      },
+      "bcc51c77-8f67-453c-9ca6-3c0e3baf4d3d": {
+        "a": "No pagar: restaurar desde copias, involucrar legal y autoridades, preparar notificación de brecha",
+        "q": "Ransomware golpea, nota: «también tenemos 2 TB de tus datos». Existen copias fuera de línea limpias. ¿Respuesta a la demanda más defendible?",
+        "wrong": [
+          "Pagar rápido para impedir publicar los 2 TB, luego restaurar desde copias para ahorrar tiempo de descifrado completo de archivos",
+          "Publicar los datos tú mismo primero",
+          "Borrar las copias por seguridad"
+        ],
+        "x": "La doble extorsión derrota la defensa «tenemos copias»: los datos ya fueron robados. Pagar no los desroba; notificación y proceso legal hacen el trabajo real."
+      },
+      "c8810f4d-1b79-41af-a719-b1cd9345ea98": {
+        "a": "Detección conductual y heurística vía EDR, más detección de anomalías",
+        "q": "Nueva cepa de malware cambia su código en cada infección. Las firmas atrapan 10 % de muestras. ¿Estrategia de detección más defendible?",
+        "wrong": [
+          "Escribir más firmas más rápido, y compartirlas con la comunidad de inteligencia de amenazas de todo el sector industrial afectado",
+          "Abandonar detección y confiar en copias",
+          "Bloquear cada ejecutable en cada endpoint"
+        ],
+        "x": "El polimorfismo existe para vencer firmas: la defensa pasa a conducta — árboles de procesos, patrones de red y anomalías indiferentes a los bytes."
+      },
+      "cbe5fc36-2335-48dd-9d8a-410502a76767": {
+        "a": "Inspeccionar subidas por contenido y conducta, sanitizar archivos que cruzan fronteras de confianza",
+        "q": "Imágenes en wiki interno contienen datos ocultos exfiltrados por esteganografía. DLP solo ve «subidas de imágenes». ¿Mejora de detección más defendible?",
+        "wrong": [
+          "Prohibir subidas de imágenes al wiki y confiar en enlaces a biblioteca de imágenes aprobada por el equipo de seguridad interno",
+          "Ignorarlo; la esteganografía es un mito",
+          "Apagar DLP, porque perdió las subidas"
+        ],
+        "x": "La esteganografía derrota DLP por tipo: defensa conductual — quién sube cuánto a dónde — más sanitizar archivos que cruzan fronteras de confianza."
+      },
+      "d57652d6-ef67-4441-be0b-d9da8b66e3ca": {
+        "a": "Rootkit a nivel kernel: arrancar desde medio conocido bueno o reinstalar desde oro",
+        "q": "Un servidor infectado reaparece tras cada limpieza: procesos ocultos del Administrador de tareas, antivirus desactivado al arrancar, escaneo «limpio» sin hallazgos. ¿Conclusión más defendible?",
+        "wrong": [
+          "Correr un escaneo antivirus fuera de línea más profundo desde las propias herramientas del servidor infectado y poner en cuarentena hallazgos",
+          "Declarar el servidor limpio tras el último escaneo",
+          "Reiniciarlo y monitorear"
+        ],
+        "x": "Los rootkits subvierten el propio sistema operativo: cada herramienta en el sistema infectado puede mentirte. La confianza debe venir de fuera del entorno comprometido."
+      },
+      "daa6b717-d59c-4eec-809e-5afeecd516b8": {
+        "a": "Malware POS raspador de memoria: aislar terminales, involucrar marcas de tarjetas y forense, reconstruir desde imágenes conocidas buenas",
+        "q": "Terminales de punto de venta de tres tiendas envían datos de tarjetas a servidor desconocido. El malware raspa RAM, escaneos de disco no hallan nada. ¿Respuesta más defendible?",
+        "wrong": [
+          "Tratarlo como fallo de red y reiniciar terminales, porque los escaneos de disco no hallaron malware en ellos durante la revisión, y luego documentar la decisión en el ticket de seguimiento del equipo afectado",
+          "Borrar un terminal como prueba",
+          "Seguir vendiendo y monitorear el tráfico"
+        ],
+        "x": "Raspadores RAM viven para el momento del paso de tarjeta: forense de disco halla poco, respuesta por aislamiento, notificación a marcas y reconstrucción — más P2PE para reducir alcance futuro."
+      },
+      "e44c8317-9c03-407a-83d9-c9a1605f11af": {
+        "a": "Los adversarios cronometran equipos esqueleto: preautorizar contención y probar escalación fuera de horario",
+        "q": "Ransomware detona viernes 6 p. m. en fin de semana festivo. Analista de guardia solo, firma IR bajo contrato responde lento. ¿Lección de preparación más defendible?",
+        "wrong": [
+          "Fines de semana festivos son bastante raros para que personal de horario laboral y el contrato cubran el riesgo real existente siempre",
+          "Un analista basta para cualquier fin de semana",
+          "Los planes solo deben cubrir horario laboral"
+        ],
+        "x": "El momento es táctica: supone ataques cuando estás más delgado. Preautorización de contención y comunicaciones de respaldo probadas hacen funcionar el plan viernes 6 p. m."
+      },
+      "e4b3117a-6094-43f3-9ab8-328e03e20e40": {
+        "a": "Malware sin archivo en memoria: capturar memoria y apoyarse en detección conductual",
+        "q": "Un endpoint muestra conducta maliciosa — conexiones salientes, hilos inyectados — pero cada escaneo antivirus sale limpio y no hay archivo malicioso en disco. ¿Conclusión más defendible?",
+        "wrong": [
+          "Un falso positivo del EDR, porque una infección real dejaría un archivo que al menos un motor antivirus marcaría tarde o temprano",
+          "Reinstalar Windows por seguridad y cerrar el caso",
+          "Reemplazar el antivirus por otro proveedor"
+        ],
+        "x": "El malware sin archivo vive en RAM y procesos legítimos: sin archivo, sin firma. Adquisición de memoria más detección conductual es la única vía."
+      },
+      "e8a02c72-65be-41c7-bd82-4e0526b4f52e": {
+        "a": "Cryptojacking: los atacantes minan en tu cómputo",
+        "q": "VM cloud muestran 100 % CPU a las 3 a. m. sin cambio de carga, factura se dispara. Sin exfiltración hallada. ¿Conclusión más defendible?",
+        "wrong": [
+          "El proveedor cloud sobrecobra un problema de vecino ruidoso en el host compartido entre varios clientes de la misma plataforma cloud",
+          "Las VM son demasiado pequeñas y necesitan redimensionarse",
+          "Minar es legal, así que puede ignorarse"
+        ],
+        "x": "Cómputo robado es monetización silenciosa: sin robo de datos, solo tu factura. Respuesta: expulsión más hallar la entrada, alertas de facturación como detección."
+      },
+      "f8acad32-f9aa-44a0-8cd4-251df0ad05a5": {
+        "a": "Persistencia a nivel firmware: reflashear desde medio del proveedor o reemplazar hardware",
+        "q": "Escaneo de firmware UEFI marca módulo desconocido. La máquina fue «limpiada» dos veces reinstalando el sistema, la persistencia vuelve. ¿Conclusión más defendible?",
+        "wrong": [
+          "Reinstalar el sistema una tercera vez, esta vez con cifrado de disco completo activado antes del primer arranque del sistema operativo",
+          "El firmware no puede infectarse",
+          "Restaurar el sistema desde copia del mes pasado"
+        ],
+        "x": "Persistencia bajo el sistema sobrevive cada reinstalación: corrección por reflasheo de firmware desde medio confiable o reemplazo de hardware, más revisión de cadena de suministro."
+      },
+      "fc049267-fdbc-49ec-8c98-10b41d11f263": {
+        "a": "Las copias deben estar realmente aisladas: fuera de línea o inmutables, credenciales separadas",
+        "q": "Ransomware golpea, pero copias «fuera de línea» también están cifradas — servidor de copias unido al dominio y alcanzable. ¿Lección más defendible?",
+        "wrong": [
+          "Las copias no protegen contra ransomware, el dinero estaría mejor en prevención y ciberseguro para toda la empresa afectada siempre",
+          "Pagar el rescate la próxima vez",
+          "Ocultar el servidor de copias en la misma red"
+        ],
+        "x": "El ransomware caza copias primero. «Fuera de línea» aún alcanzable por red no está fuera de línea. Inmutabilidad y credenciales separadas son los controles reales."
+      },
+      "fe5c8e76-d747-4d49-aeb0-5b13546d6e8f": {
+        "a": "Segmentar la red para detener propagación lateral (bloquear SMB entre hosts), luego limpiar",
+        "q": "Un gusano se propaga por tus compartidos SMB: paciente cero, una laptop; ahora 40 máquinas infectadas, cada una infectando otras sin acción de usuario. ¿Respuesta inmediata más defendible?",
+        "wrong": [
+          "Limpiar las 40 máquinas infectadas por turno con la herramienta EDR, empezando por el paciente cero, mientras la red sigue activa",
+          "Escribir a todos que dejen de abrir adjuntos",
+          "Apagar el router de Internet"
+        ],
+        "x": "Los gusanos se autopropagan por la red: limpiar hosts uno a uno en red plana solo los reinfecta. Detén la propagación en la capa de red primero."
+      }
+    },
+    "summary": "Identificar malware por su comportamiento y elegir la respuesta en escenarios tipo examen. (Dominio 2.0)",
+    "title": "Escenarios de malware e intrusión"
+  },
+  "secplus-social-web-scenarios": {
+    "cards": {
+      "03714618-667c-4e2e-8f13-e9fade088f99": {
+        "a": "Hacer el flujo ambiguo (mismo mensaje en ambos casos) y limitarlo",
+        "q": "Atacantes usan tu flujo «olvidé mi usuario» para cosechar qué correos tienen cuentas, luego apuntan a esos usuarios con phishing. ¿Corrección más defendible?",
+        "wrong": [
+          "Conservar mensajes serviciales, los usuarios los hallan útiles, y añadir CAPTCHA tras tres intentos en el flujo de recuperación",
+          "Ignorarlo; la enumeración es inofensiva",
+          "Retirar el flujo de usuario olvidado"
+        ],
+        "x": "Mensajes de error serviciales son reconocimiento: el patrón seguro no confirma nada mientras sirve a usuarios legítimos por correo."
+      },
+      "05b3d76b-db98-4fdc-9b60-aa48cc7132df": {
+        "a": "Página de phishing cosechadora de credenciales: cerrarla, reportarla y, si se ingresó algo, restablecer credenciales y vigilar fraude",
+        "q": "El gestor de contraseñas de una página de inicio se niega a autocompletar, la URL es yourb4nk.com y la página pide tu número completo de tarjeta «para verificación». ¿Conclusión más defendible?",
+        "wrong": [
+          "El gestor está desactualizado; actualizarlo e ingresar los datos manualmente en el formulario de la página de inicio mostrada, y luego documentar la decisión en el ticket de seguimiento del equipo afectado",
+          "Ingresar los datos, el sitio se ve bien",
+          "Suponer que es el sitio nuevo del banco"
+        ],
+        "x": "Los gestores de contraseñas son detectores de phishing: negativa a autocompletar más dominio parecido más sobrecolección de datos es la firma completa."
+      },
+      "092a56eb-6de4-4984-aa6b-14f2b8dd2959": {
+        "a": "Tratarlo como spear phishing: no hacer clic, verificar por el portal real y reportarlo",
+        "q": "Tu directora financiera recibe correo idéntico a notificación del portal del consejo, con su nombre, fecha real de reunión y enlace «ver documentos» a dominio parecido. ¿Respuesta más defendible?",
+        "wrong": [
+          "Hacer clic en el enlace, porque la fecha real de reunión y su nombre muestran que vino del proveedor del portal del consejo",
+          "Reenviarlo a todo el consejo como aviso",
+          "Responder preguntando si es legítimo"
+        ],
+        "x": "El spear phishing arma el contexto real: cuanto más exactos los detalles, más sospechoso el enlace. La verificación debe usar canal que el atacante no controle."
+      },
+      "161a785a-e98e-4013-894b-fab097b5434c": {
+        "a": "Hacer el canje atómico del lado servidor (restricción de base de datos o transacción)",
+        "q": "Un código de cupón puede aplicarse dos veces con doble clic rápido en «canjear», dando doble crédito. ¿Corrección más defendible?",
+        "wrong": [
+          "Desactivar doble clic en el botón canjear en JavaScript y mostrar indicador de carga mientras se procesa la solicitud enviada",
+          "Ignorarlo; los cupones valen poco",
+          "Bloquear usuarios que hacen clic rápido"
+        ],
+        "x": "Condiciones de carrera explotan la brecha entre verificar y usar: solo operaciones atómicas del lado servidor la cierran. Correcciones del cliente son decoración."
+      },
+      "3631d618-f6a1-42bf-863a-406074c32539": {
+        "a": "Validar contenido del lado servidor, guardar subidas fuera de raíz web y nunca ejecutar el directorio de subidas",
+        "q": "Subida de archivo acepta «.jpg» sin revisar contenido; atacantes suben webshells renombrados a .jpg. ¿Corrección más defendible?",
+        "wrong": [
+          "Bloquear subidas .jpg y aceptar solo archivos .png, revisados por el navegador del usuario antes de subirlos al servidor web",
+          "Renombrar subidas aleatoriamente",
+          "Confiar en la extensión del archivo"
+        ],
+        "x": "Revisiones de extensión son teatro: corrección con validación de contenido más ubicación de subida no ejecutable y no accesible por web."
+      },
+      "36b58c85-6557-4a15-aeff-c8f3476cf284": {
+        "a": "Credential stuffing con pares brechados, bajo umbrales de bloqueo: imponer MFA y limitación conductual",
+        "q": "Atacantes prueban miles de pares usuario/contraseña de una filtración contra tu VPN: 3 intentos por usuario, IP rotando. Los bloqueos nunca se disparan. ¿Respuesta más defendible?",
+        "wrong": [
+          "Password spraying: bajar el umbral de bloqueo a un intento fallido para cada cuenta VPN de toda la empresa desde ahora mismo",
+          "Esperar; los bloqueos eventualmente lo atraparán",
+          "Tratar registros VPN como ruido"
+        ],
+        "x": "Pares brechados probados pocas veces es credential stuffing (spraying prueba pocas contraseñas comunes contra muchas cuentas). Ambos quedan bajo umbrales por diseño; todo éxito en la ventana es compromiso."
+      },
+      "3834a12a-294a-4cd0-9a33-6786e7ba6635": {
+        "a": "Consultas parametrizadas en todas partes: separar código de datos en el driver de base de datos",
+        "q": "App legacy concatena entrada de usuario en SQL: admin' OR '1'='1' -- inicia como admin. ¿Corrección permanente más defendible?",
+        "wrong": [
+          "Escapar comillas en entrada de usuario con filtro de lista negra y poner un WAF frente a la página de inicio de la app legacy",
+          "Aceptar el riesgo porque la app es legacy",
+          "Prohibir la palabra OR en entradas"
+        ],
+        "x": "Inyección es falla de frontera código/datos: parámetros imponen la frontera estructuralmente, listas negras y escape son saltables."
+      },
+      "41d3217f-26b0-4987-8b90-70962c5f3d4d": {
+        "a": "Verificar identidad con factor que el atacante no puede tener, como devolución de llamada al número en archivo",
+        "q": "Un atacante llama a soporte con nombre, ID y nombre del gerente de un empleado — todo de LinkedIn — y pide restablecer contraseña «porque mi teléfono murió». ¿Procedimiento más defendible?",
+        "wrong": [
+          "Restablecerla, porque quien llama sabía el ID del empleado y el nombre del gerente, que solo el personal conocería normalmente",
+          "Pedir el apellido de soltera de su madre",
+          "Restablecerla y avisar al gerente después"
+        ],
+        "x": "El pretexto ensambla hechos públicos en historia convincente. La verificación de soporte debe apoyarse en secretos o confirmación fuera de banda, nunca hechos googleables."
+      },
+      "4ea35d51-4ad5-4f34-881b-70fc98153385": {
+        "a": "Revocar y rotar la clave de inmediato, auditar todo uso en esa ventana por fraude y añadir escaneo de secretos en CI",
+        "q": "Clave API de tu procesador de pagos hallada en repo público de GitHub, commit hace 8 meses. ¿Respuesta más defendible?",
+        "wrong": [
+          "Borrar el repositorio, lo que retira la clave de GitHub y termina la exposición de la clave API del procesador de pagos afectado",
+          "Ignorarlo, porque la clave es vieja",
+          "Hacer privado el repositorio"
+        ],
+        "x": "Clave pública es clave comprometida: la ventana de exposición exige rotación más auditoría de uso, y la prevención impide que secretos lleguen al repo mediante escaneo."
+      },
+      "5261037b-d5b2-410f-aee2-4bd638e5cc70": {
+        "a": "No conectarlo: entregarlo a TI para inspección en aislamiento",
+        "q": "USB etiquetado «Revisión salarial 2026» hallado en el vestíbulo. Un becario quiere conectarlo para «ver de quién es». ¿Respuesta más defendible?",
+        "wrong": [
+          "Conectarlo a laptop de repuesto fuera de red, para ver de quién es y devolverlo a su dueño legítimo después de revisarlo",
+          "Devolverlo a RR. HH. sin abrir",
+          "Abrirlo en una Mac, que no se afecta"
+        ],
+        "x": "El cebo convierte curiosidad en acceso inicial. Regla absoluta: medios hallados nunca tocan máquina de producción; TI los inspecciona en aislamiento."
+      },
+      "56f72092-cb2c-48d3-8053-d4ba08924b11": {
+        "a": "Regenerar el ID de sesión al iniciar sesión",
+        "q": "Enlace de restablecimiento permite a cualquiera fijar valor de cookie de sesión antes de iniciar, conservando esa sesión tras iniciar. ¿Corrección más defendible?",
+        "wrong": [
+          "Acortar el tiempo de sesión a cinco minutos para que toda sesión plantada expire rápido antes de poder usarse en el sistema",
+          "Hacer sesiones más largas",
+          "Pedir a usuarios borrar sus cookies"
+        ],
+        "x": "Fijación de sesión planta la sesión antes de autenticar para que el atacante ya la tenga: corrección emitiendo ID de sesión fresco al iniciar."
+      },
+      "575d025e-d309-4f24-bd33-8788e9c9f16f": {
+        "a": "XXE: el parser resuelve entidades externas, desactivarlas y tratar subidas como hostiles",
+        "q": "Subida de factura XML dispara conexiones salientes a endpoints internos de metadatos. ¿Conclusión y corrección más defendibles?",
+        "wrong": [
+          "Poner la IP de metadatos en lista blanca para que el parser la alcance seguro, y registrar cada solicitud que haga el parser",
+          "XML es seguro; investigar la red en su lugar",
+          "Retirar la función de subida"
+        ],
+        "x": "Parsers XML con entidades externas se vuelven motores SSRF: en cloud, ese camino lleva a credenciales de instancia. Desactiva XXE y trata subidas como hostiles."
+      },
+      "6d743ef1-b0fc-41ed-938c-21c2e69ce6a0": {
+        "a": "Fijar X-Frame-Options/DENY o frame-ancestors y exigir tokens anti-CSRF en acciones que cambian estado",
+        "q": "Panel admin puede ser iframed por cualquier sitio, y página tramposa engaña admins a hacer clic en botones ocultos «borrar usuario». ¿Corrección más defendible?",
+        "wrong": [
+          "Capacitar admins a revisar elementos ocultos antes de hacer clic en cualquier cosa del panel de administración de la aplicación",
+          "Dejarlo; encuadrar es una función",
+          "Mover el panel admin a URL oculta"
+        ],
+        "x": "Clickjacking abusa del navegador autenticado del usuario: niega encuadre y exige tokens por acción para que solicitudes forjadas fallen incluso encuadradas."
+      },
+      "72b9ea05-3bb7-4a1e-bffb-0bc1f5a815fc": {
+        "a": "Prohibir herramientas de acceso remoto no autorizadas en todo dispositivo que toque la red, auditar qué expuso e imponer cumplimiento de endpoint antes de acceso VPN",
+        "q": "Laptop de contratista, usada en tu VPN, corre herramienta de acceso remoto que instaló «por conveniencia». ¿Respuesta de política más defendible?",
+        "wrong": [
+          "Permitir herramientas que contratistas hallen convenientes, mientras se instalen desde el sitio oficial del proveedor de la herramienta, según el procedimiento estándar aplicado en este tipo de situación común",
+          "Confiar en contratistas para gestionar sus dispositivos",
+          "Confiar en que la VPN hace seguro el dispositivo"
+        ],
+        "x": "Herramientas de acceso remoto en la sombra son puertas traseras no gestionadas: corrección con política más aplicación técnica — endpoints no conformes no obtienen VPN."
+      },
+      "79076253-1c5b-4c31-8d59-234869fa4015": {
+        "a": "Codificar la reflexión en la salida y añadir Content-Security-Policy",
+        "q": "Tu caja de búsqueda refleja la consulta en la página sin codificar, y enlace tramposo hace saltar alerta en navegadores de víctimas. ¿Corrección más defendible?",
+        "wrong": [
+          "Añadir CAPTCHA a la caja de búsqueda para que ataques automatizados no puedan enviar consultas tramposas al sitio web público",
+          "Dejarlo; solo muestra una alerta",
+          "Retirar la caja de búsqueda"
+        ],
+        "x": "XSS reflejado necesita clic de víctima, pero los clics ocurren: codifica salida en el sumidero y superpone CSP como defensa en profundidad."
+      },
+      "801bb10f-663b-4eee-ab50-10b7be5aa2f4": {
+        "a": "Imponer autorización del lado servidor en cada acceso a objeto",
+        "q": "Cambiar /invoice?id=1042 a id=1043 muestra factura de otro cliente. ¿Corrección más defendible?",
+        "wrong": [
+          "Cambiar a ID de factura aleatorios largos para que nadie adivine el número de otro cliente del sistema de facturación usado",
+          "Ocultar los ID de la URL",
+          "Dejarlo; los clientes no adivinarán ID"
+        ],
+        "x": "IDOR es autorización faltante, no autenticación: el usuario está conectado, solo mira datos ajenos. Cada recuperación de objeto debe verificar propiedad."
+      },
+      "88bfd7b6-4924-4b02-a909-d127a8759407": {
+        "a": "Colgar y llamar al banco al número publicado",
+        "q": "El CEO recibe llamada del «departamento de fraude del banco» sobre «transferencias sospechosas», presionado a aprobar una «reversión» de inmediato. ¿Política más defendible?",
+        "wrong": [
+          "Aprobarlo, porque quien llama conoce los datos de la cuenta y el equipo de fraude del banco suele tener razón en estas alertas",
+          "Pedir primero el ID de empleado de quien llama",
+          "Devolver llamada al número que dio quien llama"
+        ],
+        "x": "Whaling más vishing fabrican autoridad y urgencia. La defensa siempre es la misma: terminar el contacto y restablecerlo por canal confiable."
+      },
+      "a2a1878f-e95c-42fc-b860-87c382ea8d9a": {
+        "a": "Limitar solicitudes de restablecimiento, avisar a usuarios del patrón y capacitar a soporte que inundación seguida de llamadas «serviciales» es ataque coordinado",
+        "q": "Atacantes ordenan restablecimientos de contraseña para cientos de usuarios a la vez, inundando buzones y soporte — luego llaman fingiendo ser TI «ayudando con los correos de restablecimiento». ¿Respuesta más defendible?",
+        "wrong": [
+          "Tratar inundaciones como normales y restablecer la contraseña de cualquiera que llame a soporte técnico de la empresa afectada hoy, e informando a las partes interesadas en la próxima reunión de seguimiento",
+          "Ayudar a cada llamante que mencione los correos de restablecimiento",
+          "Desactivar restablecimientos de contraseña"
+        ],
+        "x": "La inundación es la preparación: usuarios desbordados más llamante «servicial» igual a entrega de credenciales. Limitación más conciencia del patrón rompe la jugada."
+      },
+      "a77f61af-2f20-4ce8-a6ac-9a827cafc43b": {
+        "a": "Exigir POST con tokens anti-CSRF en todas las acciones que cambian estado",
+        "q": "Acción que cambia estado (cambiar correo) ocurre vía GET sin token. Enlace malicioso la dispara para usuarios conectados. ¿Corrección más defendible?",
+        "wrong": [
+          "Conservar GET para cambios pequeños pero registrar cada solicitud para poder revertir cambios si es necesario después del hecho",
+          "Confiar en que usuarios no hagan clic en enlaces desconocidos",
+          "Cerrar sesión de usuarios más rápido"
+        ],
+        "x": "CSRF cabalga el navegador autenticado de la víctima: corrección con tokens en cada mutación más disciplina de método HTTP que hace GET seguro."
+      },
+      "aa67b18d-ae0a-4713-88a2-51ccf6233c25": {
+        "a": "Nunca escanear códigos QR no solicitados para pagos: pagar por el sitio oficial",
+        "q": "Multas de estacionamiento aparecen en parabrisas con código QR para «pagar la multa». El QR lleva a página de pago que también instala perfil malicioso. ¿Guía más defendible?",
+        "wrong": [
+          "Escanearlo pero verificar que la página usa HTTPS y muestra candado antes de pagar la multa indicada en el parabrisas del auto",
+          "Tratar códigos QR impresos como seguros",
+          "Pagar en efectivo a la persona cercana"
+        ],
+        "x": "El quishing oculta la URL maliciosa tras píxeles: no puedes pasar el cursor sobre un QR. Demandas de pago QR no solicitadas se verifican por canales oficiales, nunca escaneando."
+      },
+      "ad57182c-9344-419e-a31f-c2b608b4a450": {
+        "a": "Devolver «credenciales inválidas» genérico en ambos casos y añadir limitación de velocidad más detección de anomalías en el endpoint de inicio",
+        "q": "Tu formulario de inicio devuelve distinto «usuario no encontrado» y «contraseña incorrecta», y atacantes enumeran cuentas válidas. ¿Corrección más defendible?",
+        "wrong": [
+          "Conservar mensajes detallados por usabilidad, y bloquear cuentas tras cinco intentos fallidos de inicio de sesión en el servicio, siguiendo el proceso habitual del equipo sin otra verificación previa alguna",
+          "Ignorarlo; la enumeración no es riesgo real",
+          "Ocultar la URL de la página de inicio"
+        ],
+        "x": "Mensajes de error distintos son oráculo de enumeración de cuentas. Errores genéricos más limitación cierran la fuga de información sin dañar usuarios reales."
+      },
+      "d629cb56-dfeb-4eb9-9333-2124d67e4bf0": {
+        "a": "Avisar a la empresa, bloquear dominios y recordar que transportistas nunca piden credenciales por texto",
+        "q": "Empleados reciben textos sobre «paquete no entregado» con enlace de rastreo. El enlace lleva a página cosechadora imitando al transportista. ¿Respuesta más defendible?",
+        "wrong": [
+          "Tocar el enlace para ver qué paquete es, sin ingresar ninguna contraseña en la página que se abrirá luego en el navegador",
+          "Ignorarlo como spam ordinario",
+          "Responder STOP para cancelar"
+        ],
+        "x": "El smishing explota eventos rutinarios. Respuesta organizacional: aviso difundido más bloqueo de dominios; regla individual: textos de entrega nunca necesitan tu contraseña."
+      },
+      "e559b941-3eaf-4539-9c2d-51c7e5c60f92": {
+        "a": "Verificar nombre de red con organizadores, VPN siempre, tratar todo portal cautivo que pida credenciales corporativas como hostil hasta verificar",
+        "q": "Asistentes a tu conferencia industrial hallan la página de inicio Wi-Fi del evento reemplazada por falsa convincente que cosecha credenciales. ¿Guía más defendible para el personal?",
+        "wrong": [
+          "Usar el Wi-Fi del evento normal, los organizadores revisan sus redes, e ingresar credenciales solo en páginas HTTPS con candado, según el procedimiento estándar aplicado en este tipo de situación común",
+          "Usar solo datos celulares y nunca conectarse a Wi-Fi",
+          "Iniciar sesión como todos"
+        ],
+        "x": "Evil-twin y phishing de portal prosperan en eventos: corrección con VPN por defecto más regla permanente de que credenciales corporativas nunca van a portales no verificados."
+      },
+      "e681753f-e72d-4817-b6ef-72ceee9ee6aa": {
+        "a": "Dejar de confiar en estado del cliente: sesiones del lado servidor con cookie de ID de sesión aleatorio",
+        "q": "Tu app serializa estado de sesión en cookie firmada pero no cifrada, y atacantes manipulan roles. ¿Corrección más defendible?",
+        "wrong": [
+          "Cifrar la cookie además de firmarla, para que atacantes ya no puedan leer ni cambiar los valores de rol almacenados dentro",
+          "Firmar la cookie con clave más larga",
+          "No hacer nada; cookies firmadas no se manipulan"
+        ],
+        "x": "Estado de cliente firmado aún permite reproducir y sondear: corrección con sesiones del lado servidor donde la cookie es solo identificador aleatorio."
+      },
+      "ff596a54-6574-448d-9b2f-6e6193710e65": {
+        "a": "XSS almacenado con impacto de secuestro de sesión: codificar salida, endurecer cookies y limpiar cargas almacenadas",
+        "q": "Campo de ticket de soporte refleja entrada de cliente en navegadores de agentes sin escapar, y ticket de atacante corre script en sesión de admin. ¿Clasificación y corrección más defendibles?",
+        "wrong": [
+          "Error de visualización del visor de tickets que solo afecta formato; corregirlo en la próxima versión del producto de software",
+          "Decir a agentes no abrir tickets nuevos",
+          "Self-XSS que solo afecta al atacante"
+        ],
+        "x": "XSS almacenado convierte tu app en entrega del atacante: cada visitante es víctima. Codificación de salida más cookies endurecidas contiene; luego limpia cargas almacenadas."
+      }
+    },
+    "summary": "Variantes de phishing, ataques a credenciales y explotación web en escenarios tipo examen. (Dominio 2.0)",
+    "title": "Escenarios de ingeniería social y ataques a aplicaciones"
+  },
+  "secplus-vuln-scenarios": {
+    "cards": {
+      "12783f9c-4e24-40d1-87af-a05a4b31051d": {
+        "a": "Actualizar la cadena de dependencias de inmediato y añadir SCA a CI para que bibliotecas vulnerables no fusionen",
+        "q": "Escaneo de composición de software halla CVE crítico en biblioteca de registro enterrada tres dependencias en tu app insignia. ¿Respuesta más defendible?",
+        "wrong": [
+          "Tratarlo como problema del mantenedor de la biblioteca, porque está tres dependencias adentro y no es tu código propio",
+          "Esperar el próximo ciclo de versión",
+          "Retirar todo registro de la app"
+        ],
+        "x": "Tu app hereda vulnerabilidades de sus dependencias: corrección con actualización ahora más escaneo de composición automatizado en el pipeline."
+      },
+      "2edc29f4-fc1e-4cfb-bb05-fdd68886230d": {
+        "a": "Escanear en ventanas de mantenimiento con intensidad limitada, más escaneo por agente para hosts frágiles",
+        "q": "Escaneos de vulnerabilidades siguen tumbando el sistema legacy de pedidos en horario laboral. ¿Postura de escaneo más defendible?",
+        "wrong": [
+          "Eximir el sistema legacy de pedidos del escaneo y registrarlo como riesgo aceptado por la empresa de forma permanente siempre",
+          "Escanearlo más agresivamente",
+          "Dejar de escanearlo por completo"
+        ],
+        "x": "Escaneo disruptivo se salta, y activos saltados quedan vulnerables: corrección con métodos más suaves y mejores ventanas, no exenciones."
+      },
+      "3217bb72-347e-4fae-9014-0c2ac1ba35c2": {
+        "a": "Cambiar todos los defectos por gestión centralizada, escanear restantes y añadir revisiones de credenciales por defecto al aprovisionamiento",
+        "q": "Prueba de penetración halla credenciales por defecto en 200 impresoras y cámaras. ¿Corrección de programa más defendible?",
+        "wrong": [
+          "Cambiar credenciales de los dispositivos usados por los probadores, y pedirles re-probar solo esos dispositivos precisamente ahora, e informando a las partes interesadas en la próxima reunión de seguimiento",
+          "Ignorarlo; impresoras y cámaras son bajo riesgo",
+          "Dejar de permitir probar dispositivos IoT"
+        ],
+        "x": "Un hallazgo de credenciales por defecto nunca es único: corrección en toda la flota más control de aprovisionamiento para que no recurra."
+      },
+      "4eec2b48-d6a5-4872-a7c2-2e057dafd36d": {
+        "a": "Desactivar protocolos y cifrados débiles, probar compatibilidad de clientes por etapas y monitorear ruptura",
+        "q": "Servidor negocia 3DES y TLS 1.0 con clientes. ¿Corrección más defendible?",
+        "wrong": [
+          "Mover el servidor a TLS 1.1 con cifrados fuertes, lo que retira la exposición 3DES y TLS 1.0 de los clientes conectados",
+          "Dejarlo; cifrados débiles están bien internamente",
+          "Suponer que clientes se adaptarán en silencio"
+        ],
+        "x": "Negociación de protocolo deja a atacantes elegir la opción más débil: corrección retirando opciones débiles del lado servidor, despliegue por etapas para clientes legacy."
+      },
+      "549b4662-6d10-463d-b5d0-ea597b7e4eb7": {
+        "a": "El programa optimiza victorias fáciles: seguir envejecimiento y métricas ponderadas por exposición",
+        "q": "Tiempo medio de remediación de críticos subió de 9 a 41 días en dos trimestres, mientras conteos de tickets cerrados se ven geniales. ¿Lectura más defendible?",
+        "wrong": [
+          "El programa mejora, porque el conteo de tickets cerrados es la mejor medida del trabajo de remediación de los equipos involucrados",
+          "Las métricas no importan",
+          "El equipo de remediación es demasiado lento y necesita reemplazo"
+        ],
+        "x": "Cuando MTTR sube mientras cierres se ven bien, el equipo cierra hallazgos fáciles. La gerencia necesita envejecimiento y métricas ponderadas por exposición, no conteos."
+      },
+      "5eee3dd8-d837-4d89-9695-82ec9faa3f54": {
+        "a": "Rotar credenciales de inmediato, acotar las nuevas a privilegio mínimo, auditar uso y mover secretos a bóveda con escaneo CI anti-recurrencia",
+        "q": "Escaneo halla credenciales de base de datos codificadas en app móvil enviada a 50.000 usuarios. ¿Respuesta más defendible?",
+        "wrong": [
+          "Rotar credenciales con la próxima versión de la app, para que usuarios reciban corrección y credenciales nuevas juntas en una actualización, siguiendo el proceso habitual del equipo sin otra verificación previa alguna",
+          "Aceptar que es tarde una vez enviada la app",
+          "Suponer que nadie descompilará la app"
+        ],
+        "x": "Secretos enviados son secretos públicos: rotación primero, pero la ventana exige auditoría de uso, y la prevención impide que secretos se compilen en la app."
+      },
+      "6db07baa-bbe1-42fd-9786-41798357e3c0": {
+        "a": "Aceptación formal de riesgo con vencimiento de 30 días y monitoreo compensatorio",
+        "q": "Hallazgo crítico afecta sistema a dar de baja en 30 días; corrección cuesta 80 k$ y caída de fin de semana. ¿Decisión más defendible?",
+        "wrong": [
+          "Gastar los 80 k$ y tomar la caída de fin de semana, porque un hallazgo crítico siempre debe corregirse sin ninguna excepción",
+          "Ignorarlo en silencio hasta dar de baja",
+          "Tratar dar de baja como exención automática"
+        ],
+        "x": "Aceptación de riesgo es decisión con papeles y vencimiento, no encogerse de hombros. Dar de baja a tiempo es la remediación; la aceptación cubre la brecha."
+      },
+      "75de101a-9c26-4894-bf07-aeb9ed8afb0f": {
+        "a": "Comparación en tiempo constante y manejo uniforme de respuesta para usuarios válidos e inválidos",
+        "q": "Tu API de inicio responde 2 ms más rápido para usuarios válidos que inválidos, y atacantes lo cronometran. ¿Corrección más defendible?",
+        "wrong": [
+          "Añadir retraso aleatorio hasta 50 ms a cada respuesta para que la diferencia de 2 ms se pierda en el ruido de la red",
+          "Ignorarlo; 2 ms no puede medirse por Internet",
+          "Tratarlo como canal lateral teórico"
+        ],
+        "x": "Diferencias de tiempo son información: corrección haciendo ambos caminos de código igual de costosos, más errores genéricos y limitación habituales."
+      },
+      "78e293ac-6911-4b33-aff9-695696437cb6": {
+        "a": "Parchear la plataforma de copias primero, luego probar integridad de copias restaurando",
+        "q": "Vulnerabilidad hallada en el propio software de copias, con acceso admin a cada trabajo de copia. ¿Respuesta más defendible?",
+        "wrong": [
+          "Tratarlo como baja prioridad, porque las copias están separadas de producción y no están expuestas a Internet desde fuera",
+          "Dejarlo al proveedor de copias",
+          "Air-gap del software de copias"
+        ],
+        "x": "Infraestructura de copias es la joya de la corona: falla ahí amenaza la recuperación misma. Parchearla, luego probar que copias siguen confiables restaurando."
+      },
+      "994a9ede-5ca2-41f3-a0d5-77b3ed8cf708": {
+        "a": "Aislarla en segmento clínico dedicado con solo tráfico requerido, monitorear el segmento y documentar excepción con fecha de revisión",
+        "q": "Estación junto a resonancia corre Windows 7, sin parche, en red clínica. ¿Postura más defendible?",
+        "wrong": [
+          "Actualizarla a Windows 11 de todos modos y pedir al proveedor de resonancia soportar el nuevo sistema después de actualizar, según el procedimiento estándar aplicado en este tipo de situación común",
+          "Air-gap y mover archivos por USB para siempre",
+          "Confiar en el firewall perimetral"
+        ],
+        "x": "Sistemas médicos sin parche reciben trato estándar: microsegmentación, tráfico en lista blanca, monitoreo y excepción de riesgo fechada — no esperanza."
+      },
+      "9b3008b9-87e2-4617-a474-7fb0871eff9f": {
+        "a": "Falso positivo de datos de escaneo viejos o detección de versión: verificar, luego corregir el escaneo",
+        "q": "El escaneo marca «parche crítico faltante» en servidores parcheados el mes pasado. Revisiones puntuales muestran parches instalados. ¿Conclusión más defendible?",
+        "wrong": [
+          "Los parches fallaron en silencio al reiniciar, así que cada servidor marcado debe parchearse otra vez esta semana sin excepción",
+          "Re-parchear todo por seguridad",
+          "El escáner tiene razón y las revisiones puntuales no"
+        ],
+        "x": "Los escaneos mienten de formas predecibles: plug-ins viejos y revisiones de banner marcan sistemas parcheados. Verifica el hallazgo antes de rehacer el trabajo."
+      },
+      "9e3756b0-9f60-4ec6-9db4-21862729ef1a": {
+        "a": "Resultados inválidos: corregir cuenta de servicio y re-escanear, alertar ante fallos de autenticación de escaneo",
+        "q": "Escaneo de este mes muestra mitad de hallazgos habituales. La contraseña de la cuenta de servicio de escaneo venció a mitad de escaneo. ¿Conclusión más defendible?",
+        "wrong": [
+          "La red está más segura este mes, porque mitad de hallazgos habituales fueron corregidos por los equipos responsables de sistemas",
+          "Celebrar el conteo menor",
+          "Las credenciales no importan para escaneos"
+        ],
+        "x": "Escaneo que se degrada en silencio a no autenticado es peor que ningún escaneo: reporta confianza que no tiene. Salud de credenciales es parte de integridad del escaneo."
+      },
+      "9efec776-4a42-4081-82e5-095b3bce489e": {
+        "a": "Borrar el registro DNS colgante de inmediato y auditar todo DNS por referencias cloud muertas",
+        "q": "Registro DNS apunta a bucket cloud borrado el año pasado. Investigador lo reclama y sirve tu página de phishing con marca. ¿Corrección más defendible?",
+        "wrong": [
+          "Pedir al investigador devolver el nombre del bucket, y dejar el registro DNS en su lugar para cuando se necesite otra vez luego",
+          "Tratar al investigador como atacante",
+          "Dejarlo; nadie teclea subdominios"
+        ],
+        "x": "Toma de subdominio solo necesita registro colgante: corrección con higiene DNS — retirar referencias muertas y auditar continuamente contra recursos vivos."
+      },
+      "a0d5c33e-e3c1-4d00-8164-80d92da32929": {
+        "a": "Tokens criptográficamente aleatorios, de un solo uso y con vencimiento, generados del lado servidor",
+        "q": "Investigador reporta que tus tokens de restablecimiento son predecibles: pedir dos revela el patrón. ¿Corrección más defendible?",
+        "wrong": [
+          "Conservar el patrón de token pero alargar cada token, para que la secuencia tome más tiempo de deducir para un atacante",
+          "Añadir limitación de velocidad y cerrar el reporte",
+          "Pedir al investigador dejar de probar el flujo"
+        ],
+        "x": "Predecibilidad de tokens es falla de diseño, no bug: aleatoriedad más un solo uso más vencimiento, generados donde el atacante no puede observar el algoritmo."
+      },
+      "b1b4973d-95a0-4216-b1bc-e293bf074c33": {
+        "a": "Control compensatorio documentado: aislar terminal en su segmento, monitorear todo su tráfico, restringir al procesador de pagos",
+        "q": "Terminal de pago legacy requiere TLS 1.0, que PCI prohíbe. Reemplazarlo toma nueve meses. ¿Postura interina más defendible?",
+        "wrong": [
+          "Aceptar TLS 1.0 en la terminal nueve meses, porque el procesador de pagos aún lo soporta para sus clientes comerciantes actuales",
+          "Desactivar la terminal hoy y cobrar manualmente",
+          "Dejarla fuera del alcance dado al auditor"
+        ],
+        "x": "Cuando el estándar aún no puede cumplirse, controles compensatorios más plazo son la vía defendible. «Lo arreglaremos algún día» no es control."
+      },
+      "bf41aa50-7827-461e-bab1-cd08fd417976": {
+        "a": "Hacerlo privado de inmediato, determinar exactamente qué se accedió desde registros y disparar notificación de brecha con legal",
+        "q": "Herramienta CSPM marca bucket de almacenamiento público con exportaciones de clientes. Registros muestran GET anónimos por tres semanas. ¿Respuesta más defendible?",
+        "wrong": [
+          "Hacerlo privado y cerrar el hallazgo, porque nada prueba que las descargas fueron maliciosas o no autorizadas por los clientes, y luego documentar la decisión en el ticket de seguimiento del equipo afectado",
+          "Suponer que registros de acceso están mal",
+          "Dejarlo público, las exportaciones son para compartir"
+        ],
+        "x": "Bucket público es hallazgo; descargas anónimas lo hacen brecha. Remediación instantánea, pero los registros deciden si se disparan deberes de notificación."
+      },
+      "c03d2e22-b2b9-44bf-b4ae-ba6ff00be524": {
+        "a": "Corregir configuración del proxy, auditar registros de acceso por lo leído, agradecer y acreditar al investigador",
+        "q": "Investigador externo reporta leer tu wiki interno vía proxy inverso mal configurado. ¿Respuesta más defendible?",
+        "wrong": [
+          "Bloquear la IP del investigador, corregir el proxy y enviar aviso legal sobre acceso no autorizado al wiki interno de la empresa",
+          "Suponer que el wiki no contiene nada sensible",
+          "Suponer que el proxy no puede mal configurarse"
+        ],
+        "x": "Trata hallazgos de reporteros como inteligencia de incidente: remedia, delimita vía registros y conserva la relación — respuestas hostiles a ayudantes terminan la ayuda."
+      },
+      "c26723ec-eb24-4d85-8b1d-297fd5b3061a": {
+        "a": "Acusar recibo pronto, validar, corregir dentro de la ventana, acreditar al investigador y publicar divulgación coordinada",
+        "q": "Investigador envía reporte detallado de vulnerabilidad con plazo de divulgación de 90 días. ¿Proceso más defendible?",
+        "wrong": [
+          "Ignorarlo hasta que el investigador dé seguimiento, porque muchos reportes detallados resultan estafas dirigidas a empresas blanco",
+          "Enviar al investigador advertencia legal",
+          "Corregirlo en silencio y negar el reporte"
+        ],
+        "x": "Divulgación coordinada es contrato: investigadores de buena fe reciben validación, calendario de corrección y crédito. Ignorarlos convierte aliados en divulgación completa."
+      },
+      "c56dc275-c902-43f9-abbd-77e4c70e2106": {
+        "a": "Shadow IT y activos desconocidos: contenerlos, identificar dueños y reconciliar con el inventario",
+        "q": "Escaneo de red descubre 60 dispositivos desconocidos: cámaras, impresora 3D y varias VM «de prueba». ¿Conclusión más defendible?",
+        "wrong": [
+          "Dispositivos desconocidos probablemente son equipo de prueba inofensivo, pueden esperar hasta el próximo inventario completo de la flota",
+          "Escanear dispositivos desconocidos más agresivamente",
+          "Ignorar todo sin dueño"
+        ],
+        "x": "No puedes proteger lo que no conoces: el descubrimiento debe ser continuo y reconciliado. Dispositivos desconocidos se contienen primero, se identifican después."
+      },
+      "cc073beb-6601-4c73-821e-97e9f224aa05": {
+        "a": "Cambio de emergencia ahora: KEV más explotación activa más exposición a Internet es la emergencia de libro",
+        "q": "Tu concentrador VPN tiene vulnerabilidad en lista KEV con explotación activa, y el parche necesita ventana de mantenimiento. ¿Decisión más defendible?",
+        "wrong": [
+          "Programarlo para la ventana de mantenimiento del próximo mes, porque control de cambios exige ventana planeada para la VPN",
+          "Suponer que la VPN probablemente está bien",
+          "Bloquear cambios de emergencia por política"
+        ],
+        "x": "En lista KEV y explotado en la naturaleza colapsa el debate de gestión de cambios: para esto existen ventanas de emergencia."
+      },
+      "d5c54089-8ae7-4cc6-8f55-a9d1190dee02": {
+        "a": "Aplicar controles compensatorios ahora: restringir acceso de gestión, mitigaciones del proveedor, monitorear explotación",
+        "q": "Zero-day anunciado para tu modelo exacto de firewall, explotación activa, sin parche aún. ¿Postura inmediata más defendible?",
+        "wrong": [
+          "Esperar el parche del proveedor y monitorear registros del firewall, porque ninguna otra acción es posible hasta que salga",
+          "Desconectar el firewall hasta que salga el parche",
+          "Tratarlo como exageración hasta que aparezca parche"
+        ],
+        "x": "Zero-days invierten el orden: sin parche, reducción de exposición y detección se vuelven el parche. Esperar al proveedor sin protección no es estrategia."
+      },
+      "d60160b5-961f-4469-9c47-7e95a677e95e": {
+        "a": "Cambiar a imagen base mínima, reconstruir regularmente y escanear en CI",
+        "q": "Escaneo de imagen de contenedor reporta 300 vulnerabilidades en capa de sistema base. ¿Corrección de construcción más defendible?",
+        "wrong": [
+          "Enviarlo: 300 hallazgos de imagen base son normales, y el aislamiento de contenedores significa que no pueden explotarse nunca",
+          "Parchear cada uno de los 300 hallazgos a mano",
+          "Eximir contenedores del escaneo"
+        ],
+        "x": "Imágenes base gordas importan cientos de vulnerabilidades irrelevantes: bases mínimas más reconstrucciones automatizadas reducen el escaneo a lo que importa."
+      },
+      "dd696195-10de-4156-96a4-855a90fed422": {
+        "a": "Probables falsos positivos de detección por banners: confirmar con escaneo con credenciales",
+        "q": "Escaneo no autenticado reporta 4.000 hallazgos «críticos», sobre todo banners de versión en flota Linux endurecida totalmente parcheada. ¿Interpretación más defendible?",
+        "wrong": [
+          "Los 4.000 son vulnerabilidades reales, porque un escaneo no autenticado ve exactamente lo que un atacante vería desde fuera",
+          "Parchear todo de inmediato",
+          "Reemplazar el escáner por otro producto"
+        ],
+        "x": "Escaneos no autenticados adivinan desde banners; con credenciales verifican desde el gestor de paquetes. Tratar coincidencias de banner como hallazgos quema el trimestre en fantasmas."
+      },
+      "df36da70-2ef9-46a6-a543-a3c869f2876e": {
+        "a": "Deduplicar al primer reportero, pagar según política, corregir una vez y añadir el patrón a tus pruebas de seguridad",
+        "q": "Tu bug bounty recibe mismo reporte XSS de cinco investigadores en una semana. ¿Respuesta de programa más defendible?",
+        "wrong": [
+          "Pagar a los cinco investigadores la recompensa completa, porque cada uno halló la falla independientemente y merece el premio prometido",
+          "Cerrar los cinco como duplicados sin revisión",
+          "Terminar el programa de recompensas"
+        ],
+        "x": "Reportes duplicados significan clase de falla extendida o tus pruebas la perdieron: paga justo, corrige la instancia, luego caza el patrón."
+      },
+      "ea596526-a1ae-409e-9677-ee20cdb58be5": {
+        "a": "Parchear la VPN: CVSS mide severidad, el riesgo tu exposición — explotabilidad más alcanzabilidad superan el número",
+        "q": "Vulnerabilidad CVSS 9,8 en máquina de laboratorio aislada sin ruta a producción; CVSS 7,5 en VPN expuesta a Internet. Una ventana de emergencia. ¿Elección más defendible?",
+        "wrong": [
+          "Parchear la máquina de laboratorio, porque un CVSS 9,8 siempre es mayor prioridad sea cual sea la red donde esté ahora",
+          "No parchear ninguno en esta ventana",
+          "Dividir la ventana entre ambos sistemas"
+        ],
+        "x": "El número describe la falla; tu red describe el peligro. Un 7,5 expuesto con exploit público vence un 9,8 inalcanzable siempre."
+      }
+    },
+    "summary": "Interpretación de escaneos, zero-days y controles compensatorios en escenarios tipo examen. (Dominio 2.0)",
+    "title": "Escenarios de respuesta y mitigación de vulnerabilidades"
+  },
+  "secplus-cloud-scenarios": {
+    "cards": {
+      "14798aa4-4cce-4a6a-80c5-abe9356cdfa6": {
+        "a": "Desaprovisionar de inmediato e instituir revisiones trimestrales de acceso con desaprovisionamiento automatizado en eventos de RR. HH.",
+        "q": "Usuarios IAM de tres años con acceso a consola y sin MFA pertenecen a gente que se fue. ¿Corrección de programa más defendible?",
+        "wrong": [
+          "Desactivar acceso a consola de usuarios viejos pero conservar sus claves de acceso por si la automatización depende de ellas aún, e informando a las partes interesadas en la próxima reunión de seguimiento",
+          "Dejarlos por si la gente vuelve",
+          "Tratar cuentas dormidas como inofensivas"
+        ],
+        "x": "Cuentas huérfanas son invitaciones permanentes: corrección con automatización ingreso-movimiento-salida para que el acceso muera con el empleo."
+      },
+      "368d2e35-dc0f-4791-b6be-982153df2a74": {
+        "a": "Reactivarlo en todas partes de inmediato — registro de auditoría no es línea opcional",
+        "q": "CloudTrail desactivado en dos regiones «para ahorrar almacenamiento». ¿Respuesta más defendible?",
+        "wrong": [
+          "Dejarlo, porque atacantes apuntan sobre todo a la región principal donde corren todas las cargas de producción de la empresa",
+          "Tratar costos de almacenamiento como intercambio justo",
+          "Activarlo solo tras un incidente"
+        ],
+        "x": "Las regiones sin rastros son las que los atacantes hallarán. El registro es el control más barato del edificio; cortarlo no es ahorro."
+      },
+      "395c65a6-6b8c-479e-a76f-bef237ba2544": {
+        "a": "Restringir el bucket a privado de inmediato, delimitar exactamente qué se accedió desde registros y disparar notificación de brecha con legal si hubo datos de clientes",
+        "q": "Admin junior hace público un bucket S3 «temporalmente» para compartir un build, y registros muestran GET anónimos por tres días antes de notarse. ¿Respuesta más defendible?",
+        "wrong": [
+          "Hacerlo privado y cerrar el ticket, porque tres días es ventana corta y el build no era sensible para la empresa afectada en esto, y luego documentar la decisión en el ticket de seguimiento del equipo afectado",
+          "Tratar buckets públicos como forma normal de compartir builds",
+          "Sancionar al admin junior y seguir"
+        ],
+        "x": "Bucket público es hallazgo; descargas anónimas lo hacen brecha. Remediación instantánea, pero los registros deciden si se disparan deberes de notificación."
+      },
+      "39b61d35-ef48-4bab-af62-d93a78d028f9": {
+        "a": "Migrar cargas a la organización con SSO, SCP y registro, y corregir el cuello de botella de compras",
+        "q": "Desarrollador corre cargas de la empresa en cuenta AWS personal «porque compras es lento». Sin CloudTrail ni SSO. ¿Movimiento más defendible?",
+        "wrong": [
+          "Aprobarlo como piloto y dejarlo corriendo en la cuenta personal hasta que compras alcance el retraso acumulado en el proceso",
+          "Tratarlo como problema personal del desarrollador",
+          "Bloquear su tarjeta corporativa"
+        ],
+        "x": "Cloud en la sombra no tiene registro, guardarraíles ni desaprovisionamiento — trabajo fuera de la frontera de la organización es invisible para seguridad."
+      },
+      "3eaea96f-4c46-4cfa-acb4-44853c000ed4": {
+        "a": "Migrar datos a región UE y documentar el control de residencia",
+        "q": "Clientes UE aprenden que sus datos están en región US, y contratos prometen residencia UE. ¿Respuesta más defendible?",
+        "wrong": [
+          "Conservar datos en región US pero cifrarlos, porque el cifrado hace irrelevante su ubicación física para los clientes afectados",
+          "Explicar que la nube es global",
+          "Pedir a clientes no preocuparse"
+        ],
+        "x": "Residencia de datos la deciden contratos y reguladores, no latencia. Cuando el contrato dice UE, la elección de región es cumplimiento, no conveniencia."
+      },
+      "4602c21b-4d74-4dc8-8ac2-77092fa7b4d8": {
+        "a": "Credenciales por cliente con alcances, rotación y limitación de velocidad por clave",
+        "q": "Gateway API frente a 200 microservicios con una sola clave API compartida. ¿Cambio más defendible?",
+        "wrong": [
+          "Conservar la clave compartida pero rotarla cada año y limitarla a rangos IP internos de la organización que la utiliza siempre",
+          "Sin claves para API internas",
+          "Conservar una clave compartida por simplicidad"
+        ],
+        "x": "Clave compartida significa que una filtración revoca a todos o a nadie: claves por cliente hacen sobrevivible el compromiso."
+      },
+      "50636ca2-4dae-4fb3-860e-64afdbe84e6f": {
+        "a": "Reemplazarla con rol IAM adjunto a la instancia",
+        "q": "App de producción se autentica a AWS con clave de acceso estática horneada en la AMI, de dos años. ¿Corrección más defendible?",
+        "wrong": [
+          "Rotar la clave estática cada año y guardarla en variable de entorno en vez de la AMI de la instancia afectada por el problema",
+          "Dejarlo, porque AMI privadas son seguras",
+          "Mover la clave al archivo de configuración"
+        ],
+        "x": "Claves estáticas son credenciales permanentes que nunca vencen solas: roles para cómputo dan mismo acceso sin secreto que robar, y rotación es automática."
+      },
+      "583eeaad-93f0-47a0-8d5a-7c7f84b06e2a": {
+        "a": "Reemplazarla con rol acotado a namespace otorgando solo los verbos que el pipeline necesita",
+        "q": "Sistema CI despliega a Kubernetes con cuenta de servicio cluster-admin. ¿Cambio más defendible?",
+        "wrong": [
+          "Conservar cluster-admin pero rotar el token de la cuenta de servicio cada mes y alertar ante uso inusual constatado en registros",
+          "Conservarlo; CI necesita admin para funcionar",
+          "Tratar cuentas de servicio como intocables"
+        ],
+        "x": "Automatización con cluster-admin es privilegio permanente que nunca duerme: token de pipeline comprometido se vuelve toma del clúster. Acota el rol al trabajo."
+      },
+      "87dc745d-7f0a-42f8-bbdf-f3136a93d5ca": {
+        "a": "Aislar la instancia, preservarla para forense y rotar credenciales que pudiera alcanzar",
+        "q": "Criptominero hallado en VM de producción, factura subió 40 %. ¿Primera acción más defendible?",
+        "wrong": [
+          "Terminar la instancia de inmediato para detener el costo, y abrir ticket para revisar las otras instancias de la cuenta cloud",
+          "Tratarlo solo como problema de costo",
+          "Aumentar el presupuesto y pagar la factura"
+        ],
+        "x": "Minar es síntoma de compromiso, no problema de facturación: la instancia es evidencia, y las claves del atacante siguen válidas hasta rotar."
+      },
+      "9561f7c1-0150-4f71-b31a-71659654a49a": {
+        "a": "Acotar la política de confianza a la cuenta y rol específicos, y exigir ID externo para acceso de terceros",
+        "q": "Rol entre cuentas confía en «*» como principal por «flexibilidad». ¿Corrección más defendible?",
+        "wrong": [
+          "Conservar el comodín pero añadir condición exigiendo MFA, para que solo llamantes autenticados puedan asumir el rol buscado, siguiendo el proceso habitual del equipo sin otra verificación previa alguna",
+          "Suponer que el comodín solo cubre tus cuentas",
+          "Tratar políticas de confianza como consultivas"
+        ],
+        "x": "Principal comodín es puerta abierta con tapete de bienvenida: políticas de confianza deben nombrar exactamente quién puede asumir el rol, e ID externos detienen confused deputy."
+      },
+      "97bd4f47-511a-4e94-b512-768856c69658": {
+        "a": "Imponer IMDSv2, que exige token de sesión, y corregir el SSRF",
+        "q": "Prueba de penetración muestra app web vulnerable a SSRF, y servicio de metadatos cloud aún en modo IMDSv1. ¿Corrección más defendible?",
+        "wrong": [
+          "Bloquear 169.254.169.254 solo en código de la app, y conservar IMDSv1 por compatibilidad con herramientas viejas de la flota",
+          "Conservar IMDSv1 tras el firewall",
+          "Tratar SSRF como severidad baja"
+        ],
+        "x": "SSRF a 169.254.169.254 es el robo clásico de credenciales cloud: IMDSv2 rompe el robo de una solicitud exigiendo PUT para el token primero."
+      },
+      "9c0b43a3-e673-4814-80be-7eb0c3d9be5e": {
+        "a": "Reconstruir con grupos de seguridad y subredes por niveles para web, app y datos",
+        "q": "Migración lift-and-shift conservó reglas planas de firewall local «por compatibilidad». ¿Rediseño más defendible?",
+        "wrong": [
+          "Conservar reglas planas por compatibilidad y añadir firewall cloud frente a todo el entorno migrado en la nube pública usada",
+          "Confiar en que el proveedor lo segmente",
+          "Conservar red plana por velocidad"
+        ],
+        "x": "Lift-and-shift transporta debilidades viejas: compatibilidad con mal diseño no es razón para conservarlo. Segmenta en primitivas propias de la nube."
+      },
+      "a4e46fa5-ce5a-4056-b411-e6ea414d5ec1": {
+        "a": "Reconstruir el pipeline: base mínima endurecida, reconstrucciones mensuales y escaneo antes de desplegar",
+        "q": "Pipeline de imagen dorada roto hace dos años, cada VM nueva parte de base 2023 y se parchea al arrancar. ¿Corrección más defendible?",
+        "wrong": [
+          "Seguir parcheando al arrancar, porque el estado final es el mismo que imagen fresca y evita el trabajo de pipeline requerido",
+          "Abandonar imágenes doradas como anticuadas",
+          "Conservar la base 2023"
+        ],
+        "x": "Las imágenes se pudren: cada parche manual al arrancar es copo no probado ni auditado. Construye una vez, escanea, despliega en todas partes."
+      },
+      "b4f0a494-5ef1-4ad9-81e6-2cf84d834306": {
+        "a": "Agregar en un inventario con etiquetado consistente vía CSPM o CMDB",
+        "q": "La empresa corre AWS, Azure y GCP, y nadie puede listar todos los activos de producción en un lugar. ¿Primer paso más defendible?",
+        "wrong": [
+          "Dejar que cada equipo cloud conserve su lista de activos, y fusionar las tres listas en una hoja cada trimestre del año actual",
+          "Confiar en facturas cloud para mostrar activos",
+          "Tratar visibilidad como agradable de tener"
+        ],
+        "x": "Multi-cloud sin vista única de activos son tres puntos ciegos. Estándares de etiquetado más agregación convierten dispersión en inventario."
+      },
+      "bb3fe637-0d65-469c-9cf2-32f1fa22d246": {
+        "a": "Cuenta de copias separada con inmutabilidad Object Lock",
+        "q": "Copias cloud viven en la misma cuenta que producción, y ransomware acaba de cifrar ambas. ¿Rediseño más defendible?",
+        "wrong": [
+          "Copiar cada hora dentro de la misma cuenta para que una copia reciente siempre esté disponible tras un ataque de ransomware",
+          "Conservar copias en misma cuenta por simplicidad",
+          "Cifrar copias con clave más fuerte"
+        ],
+        "x": "Copia que un atacante puede borrar es copia, no plan de recuperación. Inmutabilidad más cuenta separada ponen la recuperación fuera del radio de impacto."
+      },
+      "c1415314-2756-4e4c-b900-63d9dc91df7c": {
+        "a": "Separar cuentas bajo la organización con guardarraíles SCP",
+        "q": "Desarrollo, staging y producción viven en una cuenta AWS para «mantener facturación simple». ¿Cambio más defendible?",
+        "wrong": [
+          "Conservar una cuenta pero separar entornos con etiquetas y condiciones IAM en cada recurso de toda la organización completa",
+          "Conservar una cuenta por simplicidad",
+          "Aceptar el riesgo por facturación más simple"
+        ],
+        "x": "Una cuenta significa un dominio de falla: error de desarrollo puede borrar producción, y no sabes de quién es cada gasto. Las cuentas son el aislamiento más barato de la nube."
+      },
+      "c23a709d-149f-4995-b2bf-135d63778e74": {
+        "a": "Acotar el rol exactamente a las API que la función llama, por función, sin comodines",
+        "q": "Función serverless procesa pagos con rol IAM AdministratorAccess «porque el ejemplo de la documentación lo hacía». ¿Corrección más defendible?",
+        "wrong": [
+          "Conservar admin, porque funciones serverless son de corta vida y un atacante no puede mantener punto de apoyo en ellas nunca",
+          "Dejarlo; las funciones son demasiado pequeñas para atacarse",
+          "Añadir más permisos por seguridad"
+        ],
+        "x": "Código efímero con privilegio admin permanente es lo peor de ambos mundos: radio pequeño solo si el rol es pequeño. Acótalo a llamadas reales."
+      },
+      "c3dd3780-cc08-4ee3-a25e-b63dd2dc14ce": {
+        "a": "Al menos multi-AZ para resiliencia, con plan entre regiones probado solo si RTO/RPO justifican el costo",
+        "q": "Toda la plataforma corre en una región; plan DR dice «ya veremos». ¿Arquitectura más defendible?",
+        "wrong": [
+          "Conservar una región, porque grandes proveedores cloud están diseñados para nunca perder una región entera de su infraestructura",
+          "Dejar planes DR a los bancos",
+          "Tratar multi-región como gasto desperdiciado"
+        ],
+        "x": "Elección de región es decisión de negocio expresada en RTO/RPO: multi-AZ sobrevive pérdida de centro de datos, entre regiones pérdida regional, y ambos necesitan pruebas."
+      },
+      "c518cb84-e0ba-44f9-a021-5edc9330e59e": {
+        "a": "Tus usuarios, controles de acceso, clasificación de datos, ajustes de compartido y tu propia respuesta a incidentes",
+        "q": "Proveedor SaaS del que dependes anuncia brecha exponiendo datos de clientes que guardas con él. ¿Qué sigue siendo TU responsabilidad?",
+        "wrong": [
+          "Nada, porque la brecha del proveedor es responsabilidad del proveedor bajo el modelo de responsabilidad compartida cloud moderno",
+          "Migrar a nuevo proveedor de inmediato",
+          "Demandar al proveedor"
+        ],
+        "x": "Responsabilidad compartida no termina en la notificación del proveedor: tu mitad del modelo sigue siendo tuya. Revisa tu lado, rota claves, audita compartido."
+      },
+      "c64ba80d-555a-4f54-964c-5167c9508c39": {
+        "a": "Clasificar antes de tocar nada: por exposición, estrechar reglas necesarias y retirar el resto",
+        "q": "Escaneo CSPM marca 300 grupos de seguridad abiertos a 0.0.0.0/0 en 12 cuentas. Equipos de app dicen «algunos se necesitan». ¿Enfoque más defendible?",
+        "wrong": [
+          "Borrar las 300 reglas de una vez y dejar que equipos de app abran tickets por lo que se rompa después en producción real",
+          "Dejarlas hasta que algo malo pase",
+          "Abrir un ticket por regla y esperar"
+        ],
+        "x": "Borrar a ciegas 300 reglas es caída; ignorarlas es exposición. La vía defendible es clasificar, estrechar y controlar."
+      },
+      "ca17341c-5f21-45bc-8417-b2b9d2319303": {
+        "a": "Exigir imágenes firmadas e imponer política de admisión para que solo imágenes firmadas corran en producción",
+        "q": "Registro de contenedores permite empujar imágenes sin firmar, y producción despliega lo etiquetado latest. ¿Control más defendible?",
+        "wrong": [
+          "Fijar producción a etiquetas de versión específicas en vez de latest, y confiar en toda imagen empujada al registro interno usado",
+          "Dejarlo; firmar frena desarrolladores",
+          "Tratar imágenes internas como confiables"
+        ],
+        "x": "Imágenes sin firmar en producción significa que quien tenga acceso push posee el clúster. Firma más control de admisión hacen del registro una puerta, no un estante."
+      },
+      "dcdeed3f-e2b4-4142-81f4-8efb2f53b874": {
+        "a": "Rotar cada clave expuesta ahora, mover secretos a bóveda inyectada en tiempo de ejecución y añadir escaneo de secretos en CI",
+        "q": "Claves API cometidas en repo de app móvil y también horneadas en imagen de contenedor. ¿Respuesta más defendible?",
+        "wrong": [
+          "Dejar las claves en su lugar, porque el repositorio es privado y la imagen está en registro privado de la empresa anfitriona",
+          "Rotarlas en la próxima versión",
+          "Ofuscar las claves en el código"
+        ],
+        "x": "Secreto cometido es secreto público: rotación cierra la ventana, pero solo bóveda en ejecución más escaneo la mantiene cerrada."
+      },
+      "e6918d4a-5d1b-497d-8e59-22e499dbfea9": {
+        "a": "Si el requisito es HSM dedicados de un solo inquilino bajo tu control exclusivo, usa CloudHSM",
+        "q": "Cumplimiento exige hardware criptográfico dedicado, pero el equipo propone KMS. ¿Elección más defendible?",
+        "wrong": [
+          "KMS siempre basta, porque sus HSM están validados FIPS y eso es lo que cada estándar pide a las organizaciones que lo usan",
+          "Hardware dedicado siempre es mejor",
+          "Tratar requisitos de cumplimiento como sugerencias"
+        ],
+        "x": "AWS KMS corre en HSM validados FIPS 140-3 Nivel 3, pero multi-inquilino; cuando el auditor exige fronteras de hardware dedicadas, solo HSM dedicado satisface."
+      },
+      "f08da77c-a3a6-45ae-9257-7b8593d8c2d4": {
+        "a": "Reconciliar el hotfix en código y reaplicar para que el estado coincida",
+        "q": "Despliegue del viernes bien, pero plan Terraform del lunes muestra 40 recursos desviados del código tras hotfix de fin de semana. ¿Respuesta más defendible?",
+        "wrong": [
+          "Ignorar la deriva, porque el hotfix funciona y el próximo despliegue planeado lo sobrescribirá de todos modos al ejecutarse",
+          "Borrar los recursos y redesplegar desde código",
+          "Desactivar planes Terraform"
+        ],
+        "x": "La deriva es deuda con temporizador: cuanto más viven hotfixes fuera del código, más sorprende el próximo despliegue. Codifícalo o pierde el rastro de auditoría."
+      },
+      "f9bcc72f-7bd3-4681-99a4-c278e7a1db93": {
+        "a": "Añadir autenticación y autorización de todos modos; alcanzabilidad interna no es control",
+        "q": "API interna sin autenticación «porque solo es alcanzable internamente». ¿Corrección más defendible?",
+        "wrong": [
+          "Dejarlo, porque solo sistemas internos pueden alcanzarla y el firewall perimetral bloquea acceso desde fuera de la red interna",
+          "Añadir autenticación solo tras un ataque",
+          "Tratar API internas como confiables"
+        ],
+        "x": "El perímetro es poroso: una vez dentro el atacante, API «internas» sin autenticación son movimientos gratis. Autentica cada API."
+      }
+    },
+    "summary": "Responsabilidad compartida, IaC, contenedores y controles en la nube en escenarios tipo examen. (Dominio 3.0)",
+    "title": "Arquitectura de seguridad: escenarios de nube y virtualización"
   }
 };

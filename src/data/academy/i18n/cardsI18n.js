@@ -91,7 +91,13 @@
 // cy-detection-labs and cy-vulns (60/60 cards — cyber.<lang>.js;
 // cy-threat-actors/cy-malware cards were already translated),
 // with their lesson bodies (Cyber 13/37 lessons); census 1,125
-// cards / 82 decks / 31 puzzles.
+// cards / 82 decks / 31 puzzles. Tenth tranche (2026-12-21):
+// Cyber cy-cloud-arch … secplus-soc-scenarios (213/213 cards —
+// Cyber 21/37 lessons; census 1,338 cards / 88 decks).
+// Eleventh tranche (2026-12-21): secplus-hardening-vuln …
+// secplus-cloud-scenarios (200/200
+// cards, no puzzles — Cyber 29/37 lessons), with their lesson
+// bodies; census 1,538 cards / 96 decks / 31 puzzles.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
