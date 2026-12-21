@@ -1,7 +1,7 @@
 // Traducción es (español neutro, registro « tú ») de las lecciones
-// de Cloud (1/9: cl-concepts, la lección gratuita del recorrido,
-// traducida el 2026-12-20 — era la última lección gratuita solo en
-// inglés; sus tarjetas ya estaban en free-decks.es.js) — solo
+// de Cloud (6/9: cl-concepts … cl-containers-iac, traducidas el
+// 2026-12-20; quedan cl-security, cl-ccsp y cl-sre — las tarjetas
+// de cl-concepts ya estaban en free-decks.es.js) — solo
 // fuente de autoría, leída por scripts/export-content.mjs. Nunca
 // importar desde el código de la aplicación: el cuerpo gratuito
 // traducido entra en el paquete público vía freeLessonContentI18n,
@@ -195,6 +195,556 @@ export default {
     "overview": [
       "La computación en la nube cambió cómo las organizaciones compran y operan la TI: capacidad bajo demanda, pagada según se usa, gestionada mediante API. También cambió quién es responsable de qué, y malinterpretar esa división está detrás de muchas brechas en la nube.",
       "Esta lección cubre la definición del NIST, los modelos de servicio y de despliegue, el modelo de responsabilidad compartida, CapEx frente a OpEx, la elasticidad, las regiones, las zonas de disponibilidad y las ubicaciones perimetrales (edge), y la dependencia del proveedor (vendor lock-in)."
+    ]
+  },
+  "cl-core-services": {
+    "cheatSheet": [
+      [
+        "VM",
+        "EC2 · Azure VMs · Compute Engine"
+      ],
+      [
+        "Almacén de objetos",
+        "S3 · Blob Storage · Cloud Storage"
+      ],
+      [
+        "Bloque / archivos",
+        "EBS (una instancia) / EFS (compartido)"
+      ],
+      [
+        "Archivo",
+        "S3 Glacier (Deep Archive el más barato)"
+      ],
+      [
+        "BD relacional",
+        "RDS/Aurora · Azure SQL · Cloud SQL"
+      ],
+      [
+        "NoSQL",
+        "DynamoDB · Cosmos DB · Firestore/Bigtable"
+      ],
+      [
+        "Red",
+        "VPC · VNet · VPC (global en GCP)"
+      ],
+      [
+        "Identidad",
+        "IAM · Entra ID · Cloud IAM"
+      ],
+      [
+        "Auditoría de API",
+        "CloudTrail · Activity Log · Cloud Audit Logs"
+      ],
+      [
+        "Monitoreo",
+        "CloudWatch · Azure Monitor · Cloud Monitoring"
+      ],
+      [
+        "Kubernetes",
+        "EKS · AKS · GKE"
+      ],
+      [
+        "AWS Organizations",
+        "Gestión multicuenta con SCP"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Necesidad          AWS            Azure                 Google Cloud\n-----------------  -------------  --------------------  ---------------\nMáquinas virtuales EC2            Virtual Machines      Compute Engine\nAlmacén de objetos S3             Blob Storage          Cloud Storage\nFunciones serverless Lambda         Functions             Cloud Run functions\nSQL gestionado     RDS            Azure SQL Database    Cloud SQL\nKubernetes         EKS            AKS                   GKE",
+        "explanation": "Los conceptos se transfieren entre proveedores; aprende primero la categoría y después el nombre del producto.",
+        "title": "La misma necesidad, tres nubes"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "AWS documentation",
+        "url": "https://docs.aws.amazon.com/"
+      },
+      {
+        "title": "Google Cloud products",
+        "url": "https://cloud.google.com/products"
+      },
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Las máquinas virtuales son EC2 en AWS, Virtual Machines en Azure y Compute Engine en GCP. Kubernetes gestionado es EKS, AKS y GKE.",
+          "El almacenamiento de objetos (S3, Azure Blob Storage, Google Cloud Storage) guarda archivos como objetos en buckets, accesibles por HTTPS: barato, duradero y prácticamente ilimitado. El almacenamiento en bloque (EBS en AWS) es un disco virtual conectado a una instancia; EFS ofrece almacenamiento de archivos compartido. Para archivos rara vez consultados, las clases S3 Glacier son mucho más baratas, con Deep Archive la más barata, pero la recuperación tarda de minutos a horas."
+        ],
+        "heading": "Cómputo y almacenamiento"
+      },
+      {
+        "body": [
+          "Las bases de datos relacionales gestionadas (RDS y Aurora en AWS, Azure SQL Database, Cloud SQL) se encargan de parches, copias de seguridad y conmutación por error. Los almacenes clave-valor NoSQL gestionados incluyen DynamoDB, Cosmos DB y Firestore o Bigtable.",
+          "Tu red virtual aislada es una VPC en AWS, una VNet en Azure y una VPC en GCP (donde las VPC son globales en vez de regionales)."
+        ],
+        "heading": "Bases de datos y redes"
+      },
+      {
+        "body": [
+          "La identidad es IAM en AWS (con IAM Identity Center para inicio de sesión único), Microsoft Entra ID en Azure y Cloud IAM en GCP. Cada llamada a la API puede registrarse para auditoría: CloudTrail en AWS, Activity Log en Azure y Cloud Audit Logs en GCP. Las métricas y registros van a CloudWatch, Azure Monitor o Cloud Monitoring y Logging.",
+          "AWS Organizations gestiona centralmente muchas cuentas con Service Control Policies. Cuentas separadas para producción, desarrollo y seguridad son el límite de aislamiento recomendado, porque un problema en una cuenta no puede tocar directamente otra."
+        ],
+        "heading": "Identidad, auditoría y monitoreo"
+      },
+      {
+        "body": [
+          "Toma una aplicación simple de tres niveles y coloca cada parte en los servicios anteriores. El frontend estático —HTML, CSS e imágenes— vive en almacenamiento de objetos, servido directamente por HTTPS sin servidor que parchear. La lógica de la aplicación corre en máquinas virtuales o contenedores detrás de un balanceador de carga, así una instancia fallida nunca tumba el sitio.",
+          "Los datos de usuario viven en una base de datos relacional gestionada, que maneja copias y conmutación por ti, mientras el estado de sesión va en un almacén clave-valor gestionado. El DNS apunta el dominio al balanceador, y cada llamada a la API se registra en la pista de auditoría para responder después «¿quién cambió esto?».",
+          "Lo importante es el patrón, no el proveedor: contenido estático en almacenamiento de objetos, cómputo sin estado, datos gestionados y pista de auditoría. Aprende a dibujar esa imagen una vez y podrás reconstruirla en cualquier nube cambiando los nombres de producto de la tabla anterior."
+        ],
+        "heading": "Un ejemplo trabajado: una pequeña aplicación web"
+      }
+    ],
+    "overview": [
+      "Cada nube ofrece las mismas piezas con nombres distintos: máquinas virtuales, almacenamiento, bases de datos, redes, identidad y registro. Cuando conoces las categorías y los nombres de un proveedor, los demás se corresponden rápido.",
+      "Esta lección corresponde los servicios principales entre AWS, Azure y Google Cloud, cubre las clases de almacenamiento y las bases de datos gestionadas, y explica por qué la organización multicuenta es el verdadero límite de aislamiento."
+    ]
+  },
+  "cl-billing-support": {
+    "cheatSheet": [
+      [
+        "Spot",
+        "Hasta ~90 % menos; aviso de reclamación de 2 minutos"
+      ],
+      [
+        "Reserved / Savings Plans",
+        "Comprometer 1–3 años por descuentos"
+      ],
+      [
+        "Salida (egress)",
+        "Los datos salientes cuestan; la entrada suele ser gratis"
+      ],
+      [
+        "Etiquetas",
+        "owner, environment, cost-center"
+      ],
+      [
+        "Alerta de presupuesto",
+        "Ponla el primer día"
+      ],
+      [
+        "Redimensionamiento",
+        "Ajustar el tamaño al uso real"
+      ],
+      [
+        "FinOps",
+        "Informar, optimizar, operar"
+      ],
+      [
+        "TCO",
+        "Incluir electricidad, personal, renovación de hardware"
+      ],
+      [
+        "Cuenta root",
+        "MFA, bajo llave, nunca a diario"
+      ],
+      [
+        "Landing zone",
+        "Base multicuenta segura (Control Tower)"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Concepto                     Cant.       Precio unitario (ejemplo) Mensual\n---------------------------  ----------  ---------------------  -------\nVM (2 vCPU, 8 GB), 24/7     730 h       $0.083/h               $60.59\nAlmacenamiento en bloque     100 GB      $0.08/GB-mes           $8.00\nAlmacenamiento de objetos    500 GB      $0.023/GB-mes          $11.50\nTransferencia de datos salida 200 GB     $0.09/GB               $18.00\nTotal                                                           ~$98",
+        "explanation": "Los precios varían por región y cambian; usa la calculadora de precios del proveedor. Observa que la salida es una partida real, mientras la transferencia entrante suele ser gratuita.",
+        "title": "Estimar una factura mensual pequeña"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "AWS Cost Explorer documentation",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      },
+      {
+        "title": "Microsoft Learn — Azure Cost Management and Billing",
+        "url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/"
+      },
+      {
+        "title": "FinOps Foundation",
+        "url": "https://www.finops.org/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "El precio bajo demanda (on-demand) es flexible y el más caro por hora. Reserved Instances y Savings Plans dan grandes descuentos por comprometer un uso estable de uno a tres años. Las instancias Spot son las más baratas, hasta cerca de un 90 % menos, pero AWS puede reclamarlas con dos minutos de aviso, así que convienen a trabajos interrumpibles como procesamiento por lotes y CI.",
+          "La salida (egress), los datos que salen de la nube a Internet o cruzan regiones, se cobra; la entrada suele ser gratuita. Las arquitecturas que sacan muchos datos pueden costar mucho más que el cómputo."
+        ],
+        "heading": "Modelos de precios"
+      },
+      {
+        "body": [
+          "Etiqueta cada recurso (owner, environment, cost-center) para asignación de costos, propiedad, automatización y políticas. Pon una alerta de presupuesto el primer día de cualquier cuenta, para que te avise cuando el gasto cruce un umbral.",
+          "El redimensionamiento (rightsizing), ajustar el tamaño de instancia al uso real, suele ser la ganancia de costo más rápida. FinOps es la gestión financiera colaborativa de la nube entre ingeniería y finanzas, en un ciclo de informar, optimizar y operar. Las comparaciones de TCO (costo total de propiedad) deben incluir costos ocultos locales como electricidad, refrigeración, personal y renovación de hardware."
+        ],
+        "heading": "Mantener los costos visibles"
+      },
+      {
+        "body": [
+          "La cuenta root tiene poder sin restricción y no puede limitarse con políticas IAM. Activa MFA en ella, guarda las credenciales bajo llave y haz el trabajo diario con cuentas de administración basadas en roles.",
+          "Una landing zone es una base multicuenta segura y preconfigurada (cuentas, registro, barreras, redes) desde la que parte cada carga nueva. AWS Control Tower y Azure Landing Zones construyen una por ti."
+        ],
+        "heading": "Gobierno de cuentas"
+      },
+      {
+        "body": [
+          "Los proveedores venden niveles de soporte. El básico cubre preguntas de facturación y documentación. Los planes de nivel desarrollador añaden ayuda técnica en horario laboral. Los planes business o producción añaden soporte 24/7 con respuestas más rápidas para casos de producción caída. Los planes enterprise añaden un gerente técnico de cuenta nombrado y revisiones de arquitectura. El precio suele ser un porcentaje de la factura mensual con un mínimo, así que revisa la página actual del proveedor.",
+          "Elige el nivel por el impacto de una caída, no por costumbre. Un proyecto personal solo necesita soporte básico; un sistema que genera ingresos suele justificar un plan con respuesta en una hora para casos que afectan producción. Sea cual sea el nivel, usa primero el panel de salud del proveedor y la página de cuotas: muchas «caídas» resultan ser un límite de cuota que puedes subir tú mismo."
+        ],
+        "heading": "Planes de soporte y cuándo usarlos"
+      }
+    ],
+    "overview": [
+      "Las facturas de la nube sorprenden porque todo se mide y nada te impide gastar. El control de costos y el gobierno básico de cuentas pertenecen al primer día, no después de la primera factura impactante.",
+      "Esta lección cubre modelos de precios, etiquetado, presupuestos, cargos de salida, redimensionamiento, FinOps y TCO, proteger la cuenta root y las landing zones."
+    ]
+  },
+  "cl-networking": {
+    "architecture": {
+      "caption": "Una VPC clásica de dos niveles en dos zonas de disponibilidad. Solo el balanceador de carga es alcanzable desde Internet.",
+      "diagram": "                      Internet\n                         |\n                 [ Internet Gateway ]\n                         |\n   AZ a                  |                  AZ b\n +--- subred pública -----+--- subred pública -----+\n |  [ nodo ALB ]  [ NAT GW ]      [ nodo ALB ]   |\n +-----------------------------------------------+\n        |   (SG: 443 solo desde el ALB)   |\n +--- subred privada ------ subred privada -------+\n |  [ app ]  [ app ]            [ app ]  [ app ] |   salida vía NAT GW\n |  [ BD primaria ]  == sync ==  [ BD en espera ] |   S3 vía punto de enlace\n +-----------------------------------------------+"
+    },
+    "cheatSheet": [
+      [
+        "Subred pública",
+        "Tabla de rutas → Internet Gateway"
+      ],
+      [
+        "Puerta NAT",
+        "Solo salida desde subredes privadas"
+      ],
+      [
+        "Grupo de seguridad",
+        "Con estado, nivel instancia, solo permitir"
+      ],
+      [
+        "ACL de red",
+        "Sin estado, nivel subred, permitir + denegar, por número de regla"
+      ],
+      [
+        "Emparejamiento de VPC",
+        "Privado, no transitivo (Transit Gateway escala)"
+      ],
+      [
+        "Direct Connect",
+        "Enlace dedicado al sitio local (ExpressRoute, Interconnect)"
+      ],
+      [
+        "Punto de enlace de VPC",
+        "Acceso privado a servicios (PrivateLink)"
+      ],
+      [
+        "ALB / NLB",
+        "Enrutamiento por ruta en capa 7 / rendimiento en capa 4"
+      ],
+      [
+        "Route 53",
+        "DNS + comprobaciones de salud + políticas de enrutamiento"
+      ],
+      [
+        "Session Manager",
+        "Acceso de administración sin puertos entrantes"
+      ],
+      [
+        "Flow Logs",
+        "Metadatos de tráfico, sin cargas útiles"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "VPC 10.0.0.0/16\n  public-a  10.0.1.0/24   ruta 0.0.0.0/0 -> internet gateway   (balanceador de carga, puerta NAT)\n  public-b  10.0.2.0/24   ruta 0.0.0.0/0 -> internet gateway\n  private-a 10.0.11.0/24  ruta 0.0.0.0/0 -> NAT gateway        (app, base de datos)\n  private-b 10.0.12.0/24  ruta 0.0.0.0/0 -> NAT gateway",
+        "explanation": "Una subred es «pública» solo porque su tabla de rutas apunta a una internet gateway. Las subredes privadas salen por NAT pero no pueden alcanzarse desde Internet.",
+        "title": "Un diseño de VPC de dos niveles"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Amazon VPC documentation",
+        "url": "https://docs.aws.amazon.com/vpc/"
+      },
+      {
+        "title": "Microsoft Learn — Azure Virtual Network",
+        "url": "https://learn.microsoft.com/en-us/azure/virtual-network/"
+      },
+      {
+        "title": "Google Cloud VPC documentation",
+        "url": "https://cloud.google.com/vpc/docs"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "En AWS una subred es «pública» solo porque su tabla de rutas tiene una ruta a una Internet Gateway. Las subredes privadas no tienen esa ruta; salen a Internet por una puerta NAT, que permite conexiones salientes (para parches y llamadas a la API) pero nunca deja que Internet inicie una conexión hacia dentro.",
+          "Planifica el espacio IP centralmente antes de construir: las VPC con bloques CIDR solapados no pueden emparejarse ni enrutarse limpiamente, y corregirlo después significa reconstruir."
+        ],
+        "heading": "Subredes y enrutamiento"
+      },
+      {
+        "body": [
+          "Los grupos de seguridad tienen estado (stateful) y se conectan a instancias (interfaces de red): el tráfico de retorno se permite automáticamente y las reglas solo pueden permitir. Las ACL de red no tienen estado (stateless) y aplican a subredes enteras: pueden permitir y denegar, se evalúan en orden de número de regla y necesitan reglas explícitas para el retorno.",
+          "VPC Flow Logs registra metadatos de tráfico IP (origen, destino, puertos, bytes, aceptado o rechazado) de las interfaces de red. Es esencial para investigaciones, pero no contiene cargas útiles."
+        ],
+        "heading": "Filtrar el tráfico"
+      },
+      {
+        "body": [
+          "El emparejamiento de VPC (peering) conecta en privado dos VPC pero no es transitivo: A a B y B a C no da A a C. Transit Gateway escala a un diseño hub-and-spoke. Direct Connect (AWS), ExpressRoute (Azure) y Cloud Interconnect (GCP) son enlaces privados dedicados desde el sitio local.",
+          "Los puntos de enlace de VPC (PrivateLink) alcanzan servicios de la nube en privado sin Internet público: puntos de enlace de puerta para S3 y DynamoDB, de interfaz para la mayoría de los demás.",
+          "El Application Load Balancer trabaja en capa 7 con enrutamiento por ruta y host; el Network Load Balancer trabaja en capa 4 con rendimiento extremo e IP estáticas. Route 53 ofrece DNS con comprobaciones de salud y enrutamiento por latencia, ponderado, de conmutación y por geolocalización."
+        ],
+        "heading": "Conectar redes y servicios"
+      },
+      {
+        "body": [
+          "Un bastión es una máquina de salto reforzada por la que los administradores pasan con SSH. La alternativa moderna, AWS Systems Manager Session Manager, no necesita puertos entrantes abiertos y registra cada sesión."
+        ],
+        "heading": "Acceso de administración"
+      }
+    ],
+    "overview": [
+      "Las redes en la nube se parecen a las locales con los cables reemplazados por llamadas a la API. Aplican los mismos conceptos (subredes, rutas, cortafuegos, DNS), pero una sola entrada en la tabla de rutas puede exponer una base de datos a Internet.",
+      "Esta lección cubre subredes públicas y privadas, puertas NAT, grupos de seguridad frente a ACL de red, conectar VPC y redes locales, puntos de enlace privados, balanceadores de carga, Route 53, planificación IP, acceso de administración seguro y registros de flujo."
+    ]
+  },
+  "cl-architecture": {
+    "cheatSheet": [
+      [
+        "6 pilares",
+        "Excelencia op., seguridad, fiabilidad, rendimiento, costos, sostenibilidad"
+      ],
+      [
+        "Pilar más reciente",
+        "Sostenibilidad (2021)"
+      ],
+      [
+        "Horizontal frente a vertical",
+        "Más instancias frente a una instancia más grande"
+      ],
+      [
+        "Nivel sin estado",
+        "Sesiones en caché/BD compartida"
+      ],
+      [
+        "Acoplamiento débil",
+        "Colas/API: SQS, SNS, EventBridge"
+      ],
+      [
+        "Grupo de Auto Scaling",
+        "Número correcto, reemplaza las no saludables"
+      ],
+      [
+        "BD multi-AZ",
+        "Espera síncrona, conmutación automática"
+      ],
+      [
+        "Réplica de lectura",
+        "Escalar lecturas (a menudo asíncrona)"
+      ],
+      [
+        "Escala DR",
+        "Copia/restauración → pilot light → warm standby → activo/activo"
+      ],
+      [
+        "Infra inmutable",
+        "Reemplazar, no parchear en el sitio"
+      ],
+      [
+        "Azul/verde frente a canary",
+        "Cambiar todo frente a desplazar primero una parte"
+      ],
+      [
+        "VPC / VNet",
+        "Red virtual aislada; las subredes dividen los niveles."
+      ],
+      [
+        "Grupo de seguridad",
+        "Cortafuegos virtual por nivel."
+      ],
+      [
+        "Balanceador de carga",
+        "Reparte el tráfico; la salud retira instancias muertas."
+      ],
+      [
+        "Almacenamiento de objetos",
+        "Copias, medios, registros: escala sin servidores."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Pilar                    Pregunta de ejemplo\n-----------------------  -----------------------------------------------\nExcelencia operativa     ¿Cómo despliegas cambios y los reviertes?\nSeguridad                ¿Cómo gestionas identidades y permisos?\nFiabilidad               ¿Cómo sobrevive la carga a un fallo de AZ?\nEficiencia de rendimiento ¿Cómo eliges los tipos de instancia?\nOptimización de costos   ¿Cómo sigues el gasto por equipo?\nSostenibilidad           ¿Cómo reduces los recursos ociosos?",
+        "explanation": "Los seis pilares dan una lista de comprobación para revisiones de diseño; los compromisos entre ellos, como costo frente a fiabilidad, se deciden explícitamente.",
+        "title": "Preguntas de revisión Well-Architected"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/"
+      },
+      {
+        "title": "Microsoft Cloud Adoption Framework",
+        "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/"
+      },
+      {
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "El marco de AWS tiene seis pilares: excelencia operativa, seguridad, fiabilidad, eficiencia de rendimiento, optimización de costos y sostenibilidad, el más reciente (añadido en 2021), que minimiza el impacto ambiental de las cargas. Azure y Google publican marcos equivalentes."
+        ],
+        "heading": "El Well-Architected Framework"
+      },
+      {
+        "body": [
+          "El escalado horizontal añade más instancias; el vertical hace una instancia más grande. El horizontal necesita niveles de aplicación sin estado, donde cualquier instancia puede atender cualquier solicitud, así que guarda las sesiones en una caché o base de datos compartida. Un grupo de Auto Scaling mantiene y ajusta el número de instancias según salud y demanda, reemplazando automáticamente las fallidas.",
+          "El acoplamiento débil significa que los componentes interactúan por colas o API para que un fallo no se propague en cascada. SQS (colas), SNS (pub/sub) y EventBridge (eventos) desacoplan servicios en AWS.",
+          "Un despliegue de base de datos multi-AZ mantiene una réplica en espera síncrona en otra AZ con conmutación automática. Las réplicas de lectura son distintas: escalan lecturas, suelen ser asíncronas y no garantizan la conmutación."
+        ],
+        "heading": "Patrones de escalado y resiliencia"
+      },
+      {
+        "body": [
+          "La hoja siguiente es un mapa de una: una red virtual (una VPC o VNet, 10.0.0.0/16) dividida en tres subredes: pública (10.0.1.0/24) para el nivel web, app (10.0.2.0/24) para contenedores y el clúster de Kubernetes, y datos (10.0.3.0/24) para la base de datos. Cada subred lleva su propio grupo de seguridad, un cortafuegos virtual que solo permite lo que ese nivel necesita, así la subred de base de datos nunca acepta tráfico de Internet.",
+          "El tráfico entra por un cortafuegos/WAF de protección contra amenazas y luego un balanceador de carga (capa 7, HTTP/HTTPS, con comprobaciones de salud) lo reparte entre las instancias web sin estado: el escalado horizontal de la sección anterior hecho concreto, con las instancias muertas retiradas de rotación automáticamente. El almacenamiento de objetos guarda copias, medios y registros, escalando sin servidor que gestionar.",
+          "Dos cosas mantienen unido el conjunto. La gestión de identidad y acceso decide quién y qué puede tocar cada pieza, y el monitoreo —métricas, registros, trazas y alertas— lo vigila todo. El cifrado usa TLS 1.3 en tránsito y AES-256 en reposo, y los administradores se conectan por una VPN cifrada, nunca por Internet abierto. Ejecuta la misma pila en más de una zona de disponibilidad y el fallo de una zona se convierte en conmutación, no en caída: el diseño multi-AZ que la referencia califica con 99,9 % de disponibilidad."
+        ],
+        "heading": "La anatomía de una arquitectura en la nube"
+      },
+      {
+        "body": [
+          "De la más barata y lenta a la más cara y rápida: copia de seguridad y restauración; piloto encendido (pilot light: datos centrales replicados y servicios mínimos en marcha, escalados al conmutar); espera cálida (warm standby: una copia reducida pero totalmente funcional); y multisitio activo/activo. Elige según el RTO y el RPO que el negocio realmente necesita."
+        ],
+        "heading": "Estrategias de recuperación ante desastres"
+      },
+      {
+        "body": [
+          "La infraestructura inmutable reemplaza servidores con imágenes nuevas en vez de parchearlos en su sitio, eliminando la deriva de configuración. El despliegue azul/verde ejecuta dos entornos y cambia el tráfico al nuevo, con vuelta atrás instantánea cambiando de nuevo. Una versión canary desplaza primero una pequeña parte del tráfico a la versión nueva y vigila las métricas antes de seguir."
+        ],
+        "heading": "Desplegar con seguridad"
+      }
+    ],
+    "overview": [
+      "La nube abarata construir sistemas que sobreviven a fallos, pero solo si diseñas para ello. El Well-Architected Framework y unos pocos patrones (sin estado, acoplamiento débil, multi-AZ, despliegues inmutables) cubren casi todo lo que significa una buena arquitectura en la nube.",
+      "Esta lección cubre los seis pilares, el escalado horizontal y los niveles sin estado, el acoplamiento débil, Auto Scaling, las bases de datos multi-AZ, las cuatro estrategias de recuperación ante desastres, la infraestructura inmutable y los patrones de despliegue seguro."
+    ]
+  },
+  "cl-containers-iac": {
+    "cheatSheet": [
+      [
+        "Contenedor frente a VM",
+        "Kernel compartido (ligero) frente a SO completo (aislado)"
+      ],
+      [
+        "Dockerfile",
+        "Receta de imagen; cada instrucción una capa"
+      ],
+      [
+        "Pod",
+        "Unidad más pequeña; contenedores comparten red/almacenamiento"
+      ],
+      [
+        "Deployment",
+        "Réplicas + actualizaciones progresivas"
+      ],
+      [
+        "Service",
+        "IP/DNS estables hacia los pods"
+      ],
+      [
+        "Secrets",
+        "Solo base64 salvo cifrado en reposo"
+      ],
+      [
+        "NetworkPolicy",
+        "Los pods están abiertos hasta restringirlos"
+      ],
+      [
+        "Readiness / liveness",
+        "Retener tráfico / reiniciar atascados"
+      ],
+      [
+        "terraform plan",
+        "Previsualizar cambios; revisar en PR"
+      ],
+      [
+        "Estado remoto + bloqueo",
+        "Compartir seguro; cifrarlo"
+      ],
+      [
+        "GitOps",
+        "Git es la verdad; Argo CD / Flux reconcilian"
+      ],
+      [
+        "Contenedores no root",
+        "Limitar el radio de impacto"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nRUN useradd --uid 10001 --no-create-home app\nUSER app                      # nunca ejecutar como root\nCMD [\"python\", \"server.py\"]",
+        "explanation": "Las dependencias se copian antes que el código, así la capa lenta de instalación queda en caché cuando solo cambia el código.",
+        "title": "Un Dockerfile reforzado"
+      },
+      {
+        "code": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: api-allow-frontend\nspec:\n  podSelector:\n    matchLabels: { app: api }\n  policyTypes: [Ingress]\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels: { app: frontend }\n      ports:\n        - port: 8080",
+        "explanation": "Cuando una política selecciona los pods api, solo los pods frontend pueden alcanzarlos en 8080. Todo lo demás se deniega.",
+        "title": "Denegar por defecto y luego permitir una ruta (NetworkPolicy de Kubernetes)"
+      },
+      {
+        "code": "terraform init\nterraform fmt -check && terraform validate\nterraform plan -out=tfplan      # revisar esto en la pull request\nterraform apply tfplan",
+        "explanation": "Aplicar un plan guardado garantiza desplegar exactamente lo revisado.",
+        "title": "El ciclo de revisión de Terraform"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Kubernetes documentation",
+        "url": "https://kubernetes.io/docs/home/"
+      },
+      {
+        "title": "Docker documentation",
+        "url": "https://docs.docker.com/"
+      },
+      {
+        "title": "Terraform documentation",
+        "url": "https://developer.hashicorp.com/terraform/docs"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Los contenedores comparten el kernel del anfitrión, mientras cada máquina virtual ejecuta un sistema operativo completo. Eso hace los contenedores más ligeros y rápidos de arrancar; las VM dan un aislamiento más fuerte.",
+          "Un Dockerfile es la receta para construir una imagen y cada instrucción crea una capa en caché. Ejecuta contenedores como usuario no root, retira las capacidades de Linux innecesarias y usa sistemas de archivos de solo lectura cuando sea posible, para limitar el daño si un contenedor se ve comprometido."
+        ],
+        "heading": "Contenedores"
+      },
+      {
+        "body": [
+          "El Pod es la unidad desplegable más pequeña: uno o más contenedores que comparten red y almacenamiento. Un Deployment mantiene un número deseado de réplicas de pods en marcha y hace actualizaciones progresivas, usando ReplicaSets por debajo. Un Service da una IP y un nombre DNS estables que balancean entre un conjunto de pods (tipos ClusterIP, NodePort y LoadBalancer).",
+          "Dos valores por defecto sorprenden. Los Secrets de Kubernetes solo están codificados en base64 salvo que configures cifrado en reposo para etcd o uses un gestor de secretos externo. Y los pods pueden hablarse libremente hasta que una NetworkPolicy restringe qué pods pueden hablar con cuáles.",
+          "Comprobaciones de salud: una sonda de disponibilidad (readiness) mantiene el tráfico lejos de un pod hasta que puede servir; una sonda de vida (liveness) reinicia un contenedor atascado."
+        ],
+        "heading": "Objetos de Kubernetes"
+      },
+      {
+        "body": [
+          "`terraform plan` muestra los cambios que Terraform haría sin hacerlos; revisa el plan en pull requests antes de `terraform apply`. Guarda el estado de Terraform en remoto con bloqueo para evitar corrupción concurrente. El estado puede contener secretos, así que cífralo y restringe el acceso.",
+          "GitOps hace de Git la fuente de verdad: un agente como Argo CD o Flux reconcilia continuamente el clúster con lo que hay en el repositorio, así cada cambio es un commit revisado y la deriva se corrige automáticamente."
+        ],
+        "heading": "Infraestructura como código y GitOps"
+      }
+    ],
+    "overview": [
+      "Los contenedores empaquetan una aplicación con todo lo que necesita; Kubernetes los ejecuta a escala; la infraestructura como código define el entorno donde corren. Juntos hacen los despliegues repetibles e introducen sus propios valores de seguridad por defecto que debes corregir.",
+      "Esta lección cubre contenedores frente a VM, Dockerfiles, los objetos principales de Kubernetes, Secrets y NetworkPolicies, el plan y el estado de Terraform, GitOps y el refuerzo de contenedores."
     ]
   }
 };

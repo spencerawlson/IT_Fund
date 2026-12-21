@@ -78,7 +78,14 @@
 // decks rt-fundamentals … rt-isis (61/61 cards, no puzzles —
 // routing.<lang>.js), with their lesson bodies and the free
 // cl-concepts lesson body (its cards were already in the free
-// tranche); census 923 cards / 67 decks / 28 puzzles.
+// tranche); census 923 cards / 67 decks / 28 puzzles. Eighth
+// tranche (2026-12-20): the last 4 Routing decks rt-bgp,
+// rt-redistribution, rt-routing-security and
+// rt-routing-troubleshooting (41/41 cards — Routing complete 10/10
+// lessons and decks) plus Cloud cl-core-services …
+// cl-containers-iac (70/70 cards, 2 puzzles — cloud.<lang>.js),
+// with their lesson bodies; census 1,034 cards / 76 decks /
+// 30 puzzles.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
@@ -98,12 +105,14 @@ import pythonFr from './python.fr.js';
 import pythonEs from './python.es.js';
 import routingFr from './routing.fr.js';
 import routingEs from './routing.es.js';
+import cloudFr from './cloud.fr.js';
+import cloudEs from './cloud.es.js';
 import catalogueTitlesFr from './catalogue-titles.fr.js';
 import catalogueTitlesEs from './catalogue-titles.es.js';
 
 export const CARDS_I18N = {
   // Catalogue title/summary overlays first: card-complete deck overlays
   // spread after them replace their title-only entries whole.
-  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr },
-  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs },
+  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr },
+  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs },
 };

@@ -1,0 +1,766 @@
+// Traducción es (español neutro, registro « tú ») de los mazos de
+// Cloud cl-core-services … cl-containers-iac (5 mazos, 70 tarjetas,
+// 2 puzles) — tramo de tarjetas del 2026-12-20, que acompaña a las
+// 5 lecciones de Cloud traducidas (cl-concepts, mazo gratuito, ya
+// estaba traducido en free-decks.es.js; quedan cl-security, cl-ccsp
+// y cl-sre).
+// SOLO FUENTE DE AUTORÍA: la lee scripts/export-content.mjs vía
+// cardsI18n.js; nunca importar desde el código de la aplicación
+// (las respuestas premium no deben entrar en el paquete público).
+// Regla del UUID compartido: cada traducción cubre el UUID inglés de
+// la misma tarjeta (el progreso se clave por UUID), nunca un UUID
+// nuevo ni un rev aumentado. Comandos, código y siglas quedan en
+// inglés; las opciones están equilibradas en longitud: la respuesta
+// correcta nunca es la más larga y la más corta es al menos el 80 %
+// de la más larga. Títulos/resúmenes tomados del tramo de catálogo.
+// Authoring source only — exporter-read; shared-UUID overlays, see cardsI18n.js.
+export default {
+  "cl-core-services": {
+    "title": "Servicios principales en AWS, Azure y GCP",
+    "summary": "Equivalentes de cómputo, almacenamiento, bases de datos y redes.",
+    "cards": {
+      "5d0f0097-fcad-488f-937e-6dec2d6f583a": {
+        "a": "EC2, el servicio de máquinas virtuales de AWS",
+        "q": "Las máquinas virtuales de AWS se llaman…",
+        "wrong": [
+          "S3, el servicio de almacenamiento de objetos de Amazon",
+          "Lambda, el servicio de funciones serverless de AWS",
+          "RDS, el servicio de bases de datos relacionales de AWS"
+        ],
+        "x": "Azure: Virtual Machines; GCP: Compute Engine."
+      },
+      "535495ce-f77d-4f0d-a14e-44f3015ad43b": {
+        "a": "S3, el almacenamiento de objetos de Amazon en este caso",
+        "q": "El almacenamiento de objetos de AWS es…",
+        "wrong": [
+          "EBS, el almacenamiento en bloque conectado a instancias EC2",
+          "EFS, el almacenamiento de archivos compartido de Amazon",
+          "Solo Glacier, la clase de archivo del almacenamiento S3"
+        ],
+        "x": "Azure: Blob Storage; GCP: Cloud Storage."
+      },
+      "464275e3-1d85-4872-9bf9-589d5f755c85": {
+        "a": "EBS, el almacenamiento en bloque de instancias EC2 a este nivel en este dominio",
+        "q": "El almacenamiento en bloque de AWS conectado a EC2 es…",
+        "wrong": [
+          "S3, el almacenamiento de objetos de Amazon Web Services para este servicio en este contexto",
+          "EFS, el almacenamiento de archivos compartido de Amazon según la política a esta escala",
+          "DynamoDB, la base NoSQL clave-valor de Amazon en este dominio según la política a esta escala"
+        ],
+        "x": "Como un disco virtual. EFS es almacenamiento de archivos compartido."
+      },
+      "e5ee4b7e-b08a-42e1-87ed-b78d7d2894b6": {
+        "a": "RDS (y Aurora), las bases relacionales de AWS a este nivel en este dominio",
+        "q": "El servicio de base de datos relacional gestionada de AWS es…",
+        "wrong": [
+          "DynamoDB, el servicio de base de datos NoSQL clave-valor en este dominio según la política",
+          "Redshift, el almacén de datos para analítica de Amazon según la política a esta escala",
+          "ElastiCache, la caché en memoria para Redis de Amazon en este contexto en la práctica"
+        ],
+        "x": "Azure SQL Database; GCP Cloud SQL."
+      },
+      "ea6e94ba-f952-43b9-9d8a-49537fbc7189": {
+        "a": "DynamoDB, la base NoSQL clave-valor de AWS en producción",
+        "q": "La base de datos NoSQL clave-valor gestionada de AWS es…",
+        "wrong": [
+          "RDS, el servicio de bases relacionales gestionadas de AWS",
+          "Aurora, la base relacional compatible con MySQL de AWS",
+          "Redshift, el almacén de datos analítico de Amazon"
+        ],
+        "x": "Azure Cosmos DB; GCP Firestore/Bigtable."
+      },
+      "404aded3-58ca-490e-87a8-5471897771b6": {
+        "a": "VPC, la red virtual aislada de Amazon en este dominio",
+        "q": "¿Cómo se llama la red virtual aislada de AWS?",
+        "wrong": [
+          "Grupo de subredes, un conjunto de subredes de la cuenta",
+          "Direct Connect, el enlace dedicado al sitio local de AWS",
+          "Transit Gateway, el centro de redes VPC de Amazon"
+        ],
+        "x": "Azure: VNet; GCP: VPC (global)."
+      },
+      "54f64cb7-2a0d-4391-87ab-96cd98734286": {
+        "a": "IAM (más IAM Identity Center para SSO) para este servicio",
+        "q": "El servicio de identidad de AWS es…",
+        "wrong": [
+          "Solo Cognito, para registro e inicio de sesión de usuarios",
+          "KMS, que gestiona claves de cifrado para servicios de AWS",
+          "GuardDuty, el servicio de monitoreo y detección de amenazas"
+        ],
+        "x": "Azure: Entra ID; GCP: Cloud IAM."
+      },
+      "33852afd-10e0-462b-83dc-51c6efaf404e": {
+        "a": "CloudTrail, el registro de auditoría de llamadas API",
+        "q": "¿Servicio de AWS que registra llamadas a la API para auditoría?",
+        "wrong": [
+          "CloudWatch, el servicio de métricas y registros de AWS",
+          "Config, el servicio de inventario de recursos de AWS",
+          "Inspector, el servicio de evaluación de vulnerabilidades"
+        ],
+        "x": "Azure: Activity Log; GCP: Cloud Audit Logs."
+      },
+      "e99a30c2-40ab-4748-b13a-27e27f69a405": {
+        "a": "CloudWatch, las métricas y registros de AWS en este contexto en la práctica",
+        "q": "¿Servicio de AWS de monitoreo de métricas y registros?",
+        "wrong": [
+          "CloudTrail, el registro de auditoría de llamadas API de AWS en la práctica para esta red",
+          "Solo X-Ray, el servicio de trazado de Amazon en la práctica para esta red",
+          "Trusted Advisor, las recomendaciones de buenas prácticas a este nivel en este dominio"
+        ],
+        "x": "Azure Monitor; GCP Cloud Monitoring/Logging."
+      },
+      "875bca5c-cb45-4e54-b7c1-40e8045f9a57": {
+        "a": "EKS, el Kubernetes gestionado de Amazon a esta escala",
+        "q": "Kubernetes gestionado en AWS es…",
+        "wrong": [
+          "ECS, el servicio de orquestación de contenedores de AWS",
+          "Fargate, el motor de contenedores serverless de AWS",
+          "Lightsail, los servidores virtuales simplificados de Amazon"
+        ],
+        "x": "Azure AKS; GCP GKE."
+      },
+      "7a42b63e-5ced-4d7e-a539-2bf3a53b4447": {
+        "a": "Glacier (Deep Archive para lo más barato) en la práctica",
+        "q": "¿Qué clase de almacenamiento S3 conviene a archivos rara vez consultados?",
+        "wrong": [
+          "S3 Standard, la clase por defecto del almacenamiento de objetos",
+          "Solo Intelligent-Tiering, la clase de niveles automáticos",
+          "EBS gp3, el volumen en bloque SSD de uso general de Amazon"
+        ],
+        "x": "La recuperación tarda de minutos a horas."
+      },
+      "a9f3724d-89e8-4dcc-9ff7-e8c0e79cdf91": {
+        "a": "La gestión central de múltiples cuentas de AWS en este caso",
+        "q": "¿Qué aporta AWS Organizations?",
+        "wrong": [
+          "Una calculadora de facturación que estima costos mensuales",
+          "Una VPN, que tuneliza tráfico de administración a la oficina",
+          "Una CDN, que cachea páginas de cuenta cerca de los usuarios"
+        ],
+        "x": "Multicuenta es el límite de aislamiento recomendado."
+      },
+      "461cafc2-be29-426c-aeb9-dbdfb3670b11": {
+        "a": "Azure Virtual Machines, las VM de Microsoft para esta red",
+        "q": "El servicio de máquinas virtuales de Azure se llama…",
+        "wrong": [
+          "Blob Storage, el almacenamiento de objetos para máquinas virtuales",
+          "Azure SQL, el servicio de base relacional gestionada en producción",
+          "Azure Functions, VM serverless que corren por eventos en este dominio"
+        ],
+        "x": "El equivalente directo de EC2."
+      },
+      "2fe91bec-676f-4e0c-821f-52d253dd48f5": {
+        "a": "Compute Engine, las máquinas virtuales de GCP a este nivel",
+        "q": "El servicio de máquinas virtuales de GCP se llama…",
+        "wrong": [
+          "Cloud Storage, el almacenamiento de objetos de Google Cloud",
+          "BigQuery, el almacén de datos analítico de Google",
+          "Solo App Engine, la plataforma PaaS clásica de Google"
+        ],
+        "x": "El equivalente directo de EC2."
+      },
+      "8dc9c75e-a70e-451a-9c4d-832007bed7e9": {
+        "a": "Blob Storage, el almacenamiento de objetos de Microsoft en este dominio",
+        "q": "El servicio de almacenamiento de objetos de Azure es…",
+        "wrong": [
+          "Solo Azure Files, el recurso compartido SMB de Azure para este servicio",
+          "Azure SQL, el servicio de base relacional gestionada según la política",
+          "Azure DNS, el servicio de alojamiento DNS de Microsoft según la política"
+        ],
+        "x": "El equivalente directo de S3."
+      },
+      "88762b71-877e-49dd-a32f-808b756349c4": {
+        "a": "Cloud Storage, el almacenamiento de objetos de Google para este servicio",
+        "q": "El servicio de almacenamiento de objetos de GCP es…",
+        "wrong": [
+          "Persistent Disk, el almacenamiento en bloque de Google Cloud a esta escala",
+          "Bigtable, la base NoSQL a gran escala de Google según la política",
+          "Cloud SQL, el servicio de base relacional gestionada de GCP en la práctica"
+        ],
+        "x": "El equivalente directo de S3."
+      },
+      "8b759542-0668-4d58-9908-57680acf71e9": {
+        "a": "Azure SQL Database, la base relacional gestionada para este servicio",
+        "q": "La base de datos relacional gestionada de Azure es…",
+        "wrong": [
+          "Cosmos DB, la base NoSQL distribuida globalmente de Azure a esta escala",
+          "Blob Storage, el almacenamiento de objetos para tablas relacionales a esta escala",
+          "Azure Cache, la caché en memoria para aplicaciones a esta escala en este caso"
+        ],
+        "x": "El equivalente directo de RDS; Azure también ofrece PostgreSQL/MySQL gestionados."
+      },
+      "765b9558-40f3-44b6-904e-b5b2d7371e2a": {
+        "a": "Cloud SQL, la base relacional gestionada de GCP",
+        "q": "La base de datos relacional gestionada de GCP es…",
+        "wrong": [
+          "BigQuery, el almacén de datos analítico de Google",
+          "Firestore, la base NoSQL documental de Google Cloud",
+          "Solo Spanner, la base distribuida global de Google"
+        ],
+        "x": "El equivalente directo de RDS para MySQL, PostgreSQL y SQL Server."
+      },
+      "46f55342-0f8c-455e-afe3-7b93d92ad81d": {
+        "a": "Virtual Network (VNet), la red aislada de Azure",
+        "q": "La red virtual aislada de Azure se llama…",
+        "wrong": [
+          "ExpressRoute, el enlace dedicado al sitio local de Azure",
+          "Azure DNS, el servicio de alojamiento DNS de Microsoft",
+          "Load Balancer, el balanceador de carga de Microsoft"
+        ],
+        "x": "El equivalente directo de una VPC de AWS; subredes y emparejamiento funcionan parecido."
+      },
+      "4e60041c-f8b8-4b40-afb0-e478175281cf": {
+        "a": "Una VPC, y es global en vez de regional a esta escala",
+        "q": "La red virtual de GCP es…",
+        "wrong": [
+          "Solo una subred, un rango dentro de una sola región",
+          "Cloud NAT, que deja recursos privados salir a Internet",
+          "Cloud Router, que intercambia rutas con redes locales"
+        ],
+        "x": "Una VPC de GCP abarca todas las regiones, a diferencia de las redes regionales de AWS y Azure."
+      },
+      "7ba74d7d-6fa4-4236-a43f-39209a637c60": {
+        "a": "Microsoft Entra ID (antes Azure AD) de Microsoft en la práctica",
+        "q": "El servicio de identidad de Azure es…",
+        "wrong": [
+          "Azure Key Vault, que guarda secretos y certificados en este caso",
+          "Azure Policy, que aplica reglas a todos los recursos a este nivel",
+          "Defender, el servicio de monitoreo y protección contra amenazas"
+        ],
+        "x": "El equivalente directo de AWS IAM para usuarios y SSO."
+      },
+      "3a020460-c73f-4298-8e9e-c75a5e07003d": {
+        "a": "Cloud IAM, el servicio de identidad de Google en este caso",
+        "q": "El servicio de identidad de GCP es…",
+        "wrong": [
+          "Cloud KMS, el servicio de gestión de claves de Google",
+          "Cloud Audit Logs, el registro de auditoría de Google Cloud",
+          "Solo BeyondCorp, el acceso zero-trust de Google en producción"
+        ],
+        "x": "El equivalente directo de AWS IAM para usuarios, grupos y roles."
+      },
+      "02cea836-20b2-4496-8cc1-4603d7054e9e": {
+        "a": "Azure Monitor (métricas, registros, alertas) para esta red",
+        "q": "El servicio de monitoreo de Azure es…",
+        "wrong": [
+          "Azure Advisor, recomendaciones de costos y fiabilidad",
+          "Azure Sentinel, el SIEM para analítica de seguridad",
+          "Application Gateway, el balanceador de carga para tráfico web"
+        ],
+        "x": "El equivalente directo de CloudWatch."
+      },
+      "2d101476-6feb-44df-a8ac-87c5634458c2": {
+        "a": "Cloud Monitoring (antes Stackdriver) de Google a este nivel",
+        "q": "El servicio de monitoreo de GCP es…",
+        "wrong": [
+          "Solo Cloud Trace, el servicio de trazado de Google en este dominio",
+          "BigQuery, el almacén de datos analítico de Google en este dominio",
+          "Cloud Debugger, la herramienta de depuración de Google Cloud"
+        ],
+        "x": "El equivalente directo de CloudWatch."
+      },
+      "9fde0ec1-c7a8-4a18-a334-b5d561ba078a": {
+        "a": "Azure Functions, las funciones serverless de Azure",
+        "q": "El servicio de funciones serverless de Azure es…",
+        "wrong": [
+          "Solo Azure Logic Apps, los flujos de trabajo de integración",
+          "Azure VMs, las máquinas virtuales de Microsoft Azure",
+          "AKS, el servicio Kubernetes gestionado de Microsoft Azure"
+        ],
+        "x": "El equivalente directo de AWS Lambda."
+      },
+      "85db0977-c7eb-4c2c-9f64-77d34a72a148": {
+        "a": "Cloud Functions y Cloud Run, el serverless de GCP",
+        "q": "Las opciones de cómputo serverless de GCP son…",
+        "wrong": [
+          "Compute Engine, máquinas virtuales que gestionas tú mismo",
+          "Solo GKE, los clústeres Kubernetes gestionados de GCP",
+          "Solo App Engine, el PaaS clásico para aplicaciones web"
+        ],
+        "x": "Cloud Run ejecuta cualquier contenedor serverless; ambos encajan con casos Lambda."
+      },
+      "81b43e33-9824-4291-892c-7776634bb7b1": {
+        "a": "AKS (Azure Kubernetes Service) de Microsoft para este servicio",
+        "q": "Kubernetes gestionado en Azure es…",
+        "wrong": [
+          "Azure Container Instances, contenedores sin servidores a esta escala",
+          "Azure VMs, máquinas virtuales que gestionas tú mismo en la práctica",
+          "Azure Functions, Kubernetes serverless que corre por eventos en la práctica"
+        ],
+        "x": "El equivalente directo de EKS; el de GCP es GKE."
+      }
+    }
+  },
+  "cl-billing-support": {
+    "title": "Conceptos básicos de precios, soporte y gobierno",
+    "summary": "Modelos de precios, herramientas de costos y etiquetado.",
+    "cards": {
+      "556888f9-c887-4b0b-bce5-dc9f812c2af3": {
+        "a": "Instancias Spot, la capacidad sobrante barata de AWS",
+        "q": "¿Qué modelo de precios EC2 es más barato para trabajos interrumpibles?",
+        "wrong": [
+          "Bajo demanda, la tarifa por hora estándar de instancias EC2",
+          "Reservado, el compromiso de uno a tres años en instancias",
+          "Dedicated Hosts, los anfitriones físicos dedicados de Amazon"
+        ],
+        "x": "Hasta ~90 % menos, pero AWS puede reclamarlas con 2 minutos de aviso."
+      },
+      "2e31a3a1-aab0-4cca-b4db-62e6ce91303b": {
+        "a": "Reserved Instances o Savings Plans de Amazon en este caso en producción",
+        "q": "¿Qué modelo de precios conviene a cargas estables de 1 a 3 años?",
+        "wrong": [
+          "Spot, la capacidad sobrante con gran descuento en Amazon a este nivel",
+          "Bajo demanda, pagando la tarifa por hora estándar de AWS en este dominio",
+          "Free Tier, la asignación gratuita para cuentas nuevas para este servicio"
+        ],
+        "x": "Comprométete a cambio de grandes descuentos."
+      },
+      "c06e4120-c557-4422-b41d-1f847016d3fe": {
+        "a": "Asignación de costos, propiedad, automatización y políticas",
+        "q": "¿Por qué etiquetar recursos en la nube?",
+        "wrong": [
+          "Rendimiento más rápido para los recursos etiquetados",
+          "Cifrado de los datos de los recursos etiquetados en producción",
+          "Lo exige TCP para enrutar el tráfico de los recursos"
+        ],
+        "x": "P. ej. etiquetas owner, environment, cost-center."
+      },
+      "ec78e016-965d-46c7-82c5-fb57a6d146d5": {
+        "a": "Te avisa cuando el gasto cruza un umbral fijado a este nivel",
+        "q": "¿Qué hace una alerta de presupuesto?",
+        "wrong": [
+          "Detiene todos los recursos, apagando toda la cuenta en este dominio",
+          "Elimina recursos, borrando datos e instancias de la cuenta",
+          "Negocia el precio con el proveedor en tu nombre para este servicio"
+        ],
+        "x": "Pon una el primer día de cualquier cuenta en la nube."
+      },
+      "6e850e58-e040-4abb-8264-c06a1a4e53b1": {
+        "a": "Cargos por los datos que salen de la nube en producción",
+        "q": "¿Qué es el costo de salida (egress)?",
+        "wrong": [
+          "Cargos por los datos que entran desde Internet en este dominio",
+          "Costo de almacenamiento, pagar cada gigabyte guardado",
+          "Costo de soporte, pagar ayuda de ingenieros del proveedor"
+        ],
+        "x": "La entrada suele ser gratuita; la salida entre regiones y a Internet cuesta."
+      },
+      "cfb23edc-8eda-4d0c-95f2-274e1c5fdcfb": {
+        "a": "Ajustar el tamaño de instancia al uso real medido",
+        "q": "¿Qué es el redimensionamiento (rightsizing)?",
+        "wrong": [
+          "Comprar servidores más grandes, por si crece la demanda",
+          "Añadir regiones, repartiendo cargas por todo el mundo",
+          "Usar solo Spot, pujando por la capacidad libre de Amazon"
+        ],
+        "x": "A menudo la ganancia de costo más rápida."
+      },
+      "61d7e20c-0957-4489-8995-fe31885b982a": {
+        "a": "Gestión financiera colaborativa de la nube entre ingeniería y finanzas",
+        "q": "¿Qué es FinOps?",
+        "wrong": [
+          "Una app financiera que paga facturas de la nube automáticamente a esta escala",
+          "Una región de la nube donde desplegar las cargas en este contexto a esta escala",
+          "Una auditoría de cuentas y gastos del proveedor de la nube en este caso"
+        ],
+        "x": "Informar, optimizar, operar."
+      },
+      "397660db-dc35-4b1f-b12a-5f624024e598": {
+        "a": "Costo total de propiedad, costos ocultos incluidos según la política en este contexto",
+        "q": "¿Qué es el TCO?",
+        "wrong": [
+          "La factura mensual de la nube, excluyendo personal, electricidad y costos de migración del proyecto",
+          "Un plan de soporte que paga acceso a ingenieros de la nube a esta escala en la práctica",
+          "Un crédito fiscal por mover cargas a la nube del proveedor en la práctica en este caso"
+        ],
+        "x": "Compara electricidad, personal y renovación de hardware locales con la nube."
+      },
+      "26b11b60-fcd2-4ae7-af73-d50606ba2e40": {
+        "a": "Poder sin restricción, no limitable por políticas IAM",
+        "q": "¿Por qué la cuenta root no debería usarse a diario?",
+        "wrong": [
+          "Es más lenta, la consola tarda muchísimo en cargar bien",
+          "Se cobra extra, un recargo en cada inicio de sesión",
+          "No tiene acceso a consola, solo funciona la API para ella"
+        ],
+        "x": "Activa MFA, guarda las credenciales bajo llave, usa cuentas de administración por roles."
+      },
+      "0f69f589-5c09-4075-a2cf-7fb0ed14d92b": {
+        "a": "Una base multicuenta segura y preconfigurada a esta escala",
+        "q": "¿Qué es una landing zone?",
+        "wrong": [
+          "Una AZ, un centro de datos aislado dentro de una región para esta red",
+          "Un borde CDN, que cachea contenido cerca de los usuarios para esta red",
+          "Un extremo VPN, donde termina el túnel de la red en producción"
+        ],
+        "x": "AWS Control Tower, Azure Landing Zones."
+      }
+    }
+  },
+  "cl-networking": {
+    "title": "Redes en la nube",
+    "summary": "Diseño de VPC, subredes, puertas de enlace y conectividad.",
+    "cards": {
+      "2c951737-566d-4624-9725-8544a5dba761": {
+        "a": "Su tabla de rutas tiene una ruta a una Internet Gateway",
+        "q": "¿Qué hace «pública» a una subred en AWS?",
+        "wrong": [
+          "Tiene un nombre DNS público asignado por AWS al crearla",
+          "Usa IPv6 para direccionar todas sus instancias para esta red",
+          "No tiene ningún grupo de seguridad conectado a instancias"
+        ],
+        "x": "Las subredes privadas salen por una puerta NAT."
+      },
+      "b781ffd3-04bd-4c57-a21d-62a766246628": {
+        "a": "Internet saliente solo desde subredes privadas en este caso en producción para este servicio",
+        "q": "¿Qué permite una puerta NAT?",
+        "wrong": [
+          "Tráfico web entrante, usuarios que alcanzan los servidores a este nivel según la política",
+          "Acceso VPN, tunelizando desde la oficina hasta la VPC en este dominio en este contexto en la práctica",
+          "Resolución DNS, convirtiendo nombres en direcciones IP para este servicio en este contexto en la práctica"
+        ],
+        "x": "Se usa para parches y llamadas a la API desde instancias privadas."
+      },
+      "14e3a9d3-562a-4b17-aac6-9073adc384d2": {
+        "a": "Con estado, nivel instancia frente a sin estado, nivel subred",
+        "q": "¿Grupo de seguridad frente a ACL de red?",
+        "wrong": [
+          "Grupos de seguridad y NACL son el mismo control a este nivel",
+          "El grupo de seguridad no tiene estado, olvida cada conexión",
+          "La NACL es por instancia, conectada directamente a cada servidor"
+        ],
+        "x": "Los grupos de seguridad solo permiten; las NACL permiten y deniegan, evaluadas por número de regla."
+      },
+      "1ddce465-3ec8-403e-8b3f-f8da74ac0d74": {
+        "a": "Una conexión privada entre dos VPC de la nube a este nivel",
+        "q": "¿Qué es el emparejamiento de VPC (peering)?",
+        "wrong": [
+          "Una VPN al sitio local, tunelizando a la oficina de la empresa",
+          "Una CDN, que cachea tráfico VPC cerca de los usuarios finales",
+          "Un balanceador de carga, que reparte tráfico entre servidores"
+        ],
+        "x": "No transitivo. Transit Gateway escala en hub-and-spoke."
+      },
+      "674e4c20-4b40-4cb0-b67d-c62c1c21da33": {
+        "a": "Direct Connect, el enlace dedicado de Amazon en producción para este servicio",
+        "q": "¿Enlace privado dedicado del sitio local a AWS?",
+        "wrong": [
+          "VPN sitio a sitio, el túnel cifrado por Internet público para este servicio en este contexto",
+          "Emparejamiento de VPC, la conexión privada entre dos VPC en este contexto en la práctica",
+          "CloudFront, la red de entrega de contenido de Amazon a esta escala en este caso"
+        ],
+        "x": "Azure ExpressRoute; GCP Cloud Interconnect."
+      },
+      "c481b6a2-9bc1-4c10-8183-1bb4751ced04": {
+        "a": "Alcanza servicios de la nube en privado sin Internet público",
+        "q": "¿Qué hace un punto de enlace de VPC (PrivateLink)?",
+        "wrong": [
+          "Abre la VPC a Internet por una puerta gestionada para este servicio",
+          "Reemplaza IAM para controlar el acceso a los servicios en este contexto",
+          "Crea una subred dentro de la VPC de la cuenta en la nube en la práctica"
+        ],
+        "x": "Puntos de enlace de puerta para S3/DynamoDB; de interfaz para otros."
+      },
+      "707fa318-a791-46ea-a12e-c8112cc921bb": {
+        "a": "Application Load Balancer, el balanceador de capa 7",
+        "q": "¿Qué balanceador de carga trabaja en capa 7 con enrutamiento por ruta?",
+        "wrong": [
+          "Network Load Balancer, el balanceador de capa 4 de AWS",
+          "Solo Classic LB, el antiguo balanceador de Amazon",
+          "Gateway LB, el balanceador para aparatos virtuales"
+        ],
+        "x": "NLB es capa 4, rendimiento extremo, IP estáticas."
+      },
+      "0ad3ce58-3b78-4a59-b6b3-2d08b55a747a": {
+        "a": "DNS con comprobaciones de salud y políticas de enrutamiento",
+        "q": "¿Qué ofrece Route 53?",
+        "wrong": [
+          "Almacenamiento de objetos, archivos guardados en buckets en línea",
+          "Un cortafuegos, que bloquea tráfico no deseado en el borde",
+          "Una VPN, que tuneliza consultas DNS hasta la oficina en la práctica"
+        ],
+        "x": "Enrutamiento por latencia, ponderado, de conmutación y por geolocalización."
+      },
+      "b5cfdbb5-f59c-4a60-a38d-94a9d0437173": {
+        "a": "Los rangos solapados no pueden emparejarse limpiamente",
+        "q": "¿Por qué evitar bloques CIDR solapados entre VPC?",
+        "wrong": [
+          "Ralentiza el DNS, las consultas tardan mucho más",
+          "Rompe IAM, así nadie puede iniciar sesión en la cuenta",
+          "Aumenta el costo, la factura crece cada mes en la cuenta"
+        ],
+        "x": "Planifica el espacio IP centralmente antes de construir."
+      },
+      "c3bd1024-816c-4a5d-a1fa-39020be5a248": {
+        "a": "Una máquina de salto reforzada, ahora a menudo reemplazada por SSM",
+        "q": "¿Qué es un bastión y la alternativa moderna?",
+        "wrong": [
+          "Un balanceador de carga; ALB, que reparte tráfico entre destinos en la práctica",
+          "Un servidor DNS; Route 53, que resuelve nombres a direcciones para esta red",
+          "Un NAT; IGW, que deja subredes privadas salir a Internet a este nivel"
+        ],
+        "x": "Session Manager no necesita puertos entrantes abiertos y registra sesiones."
+      },
+      "7cb45c36-555a-42f4-b570-897cd639661b": {
+        "a": "Registros de metadatos de tráfico IP entrante y saliente de interfaces de red",
+        "q": "¿Qué son VPC Flow Logs?",
+        "wrong": [
+          "Capturas completas de paquetes del tráfico de toda la VPC en este caso a este nivel",
+          "Registros de cada llamada a la API hecha contra la VPC para esta red en producción",
+          "Registros de aplicación de los servidores de la subred privada a este nivel en producción"
+        ],
+        "x": "Esenciales para investigaciones; no contienen cargas útiles."
+      }
+    },
+    "puzzles": {
+      "8dbb188a-2563-4a14-a4b7-9a4b76d694a6": {
+        "prompt": "Tu VPC es 10.0.0.0/16. Desliza hasta el prefijo que da a cada subred 4.096 direcciones.",
+        "x": "/20 deja 12 bits de host: 2^12 = 4.096 direcciones, así el /16 se divide en 16 subredes. AWS reserva 5 IP en cada subred."
+      }
+    }
+  },
+  "cl-architecture": {
+    "title": "Diseño Well-Architected",
+    "summary": "Los seis pilares, patrones HA/DR y escalado.",
+    "cards": {
+      "380508df-92a4-4ac2-83d4-ab2ad3f70307": {
+        "a": "6 pilares en el marco Well-Architected de AWS",
+        "q": "¿Cuántos pilares tiene el Well-Architected Framework de AWS?",
+        "wrong": [
+          "4 pilares en el marco Well-Architected de Amazon",
+          "5 pilares en el marco Well-Architected de Amazon",
+          "7 pilares en el marco Well-Architected de Amazon"
+        ],
+        "x": "Excelencia operativa, seguridad, fiabilidad, eficiencia de rendimiento, optimización de costos, sostenibilidad."
+      },
+      "9ffd1020-e125-4da8-bd03-afd1a00d2c3f": {
+        "a": "Sostenibilidad, el pilar añadido en 2021 en este caso",
+        "q": "¿Qué pilar se añadió más recientemente (2021)?",
+        "wrong": [
+          "Seguridad, el pilar de protección de las cargas de trabajo",
+          "Optimización de costos, el pilar del gasto en la nube",
+          "Fiabilidad, el pilar de sobrevivir a fallos de las cargas"
+        ],
+        "x": "Minimiza el impacto ambiental de las cargas."
+      },
+      "3ddb32bd-1b05-482f-888b-3625681158f7": {
+        "a": "Añadir más instancias para repartir la carga para esta red en producción",
+        "q": "¿Qué es el escalado horizontal?",
+        "wrong": [
+          "Hacer un servidor más grande para llevar más carga en este dominio",
+          "Añadir más almacenamiento a las instancias de la carga para este servicio",
+          "Actualizar el SO de las instancias de la carga de trabajo para este servicio"
+        ],
+        "x": "El escalado vertical hace una instancia más grande."
+      },
+      "52331a73-fd86-4a86-8fd6-0269cc6e3b41": {
+        "a": "Cualquier instancia atiende cualquier solicitud, escalando con facilidad",
+        "q": "¿Por qué diseñar niveles de aplicación sin estado?",
+        "wrong": [
+          "Es más barato en licencias, menos tarifas que pagar en producción",
+          "Evita el cifrado, los datos quedan en texto plano en este dominio",
+          "No necesita balanceador, el tráfico encuentra su camino para este servicio"
+        ],
+        "x": "Guarda sesiones en una caché o base de datos compartida."
+      },
+      "f02c13a1-dff4-4574-99f7-ad78053747ed": {
+        "a": "Copia de seguridad y restauración, la más barata",
+        "q": "¿Estrategia DR de menor costo y recuperación más lenta?",
+        "wrong": [
+          "Pilot light, sistemas centrales al ralentí y listos",
+          "Warm standby, sistemas reducidos ya en marcha",
+          "Multisitio, copias completas en marcha en dos lugares"
+        ],
+        "x": "Luego pilot light, warm standby y multisitio activo/activo."
+      },
+      "788d8f17-29fe-40d3-b535-7666cc6c46b0": {
+        "a": "Pilot light: los datos centrales se replican y servicios mínimos corren al ralentí; escalas al conmutar en este dominio para este servicio según la política",
+        "q": "Tu presupuesto DR no puede pagar un entorno duplicado completo, pero copia y restauración es demasiado lento. ¿Qué estrategia encaja y qué queda en marcha?",
+        "wrong": [
+          "Un duplicado completo en marcha, todo en vivo a la vez: una configuración multisitio activo/activo, la única estrategia bastante rápida cuando copia y restauración es demasiado lento",
+          "Solo copias sin conexión, cintas guardadas en una bóveda lejos del sitio, que hay que restaurar por completo antes de poder servir tráfico alguno a los usuarios del sistema",
+          "Ningún DR, nada preparado para un desastre eventual, confiando en reconstruir todo el entorno después de la caída del sitio principal de producción de la empresa"
+        ],
+        "x": "Más rápido que copia/restauración, más barato que warm standby."
+      },
+      "2e2b9827-d2a2-41d0-a709-200af61ab264": {
+        "a": "Los componentes interactúan por colas o API para que los fallos no se propaguen",
+        "q": "¿Qué es el acoplamiento débil?",
+        "wrong": [
+          "Integración estrecha entre todos los componentes del sistema según la política",
+          "Servicios que comparten una base para ver siempre los mismos datos en este caso",
+          "Diseño de un solo servidor para toda la aplicación a esta escala en la práctica en este caso"
+        ],
+        "x": "SQS, SNS y EventBridge desacoplan servicios."
+      },
+      "2ff0069e-c507-4169-ab73-7a934ca7420f": {
+        "a": "Ajusta el número de instancias según salud y demanda según la política",
+        "q": "¿Qué hace un grupo de Auto Scaling?",
+        "wrong": [
+          "Copia las instancias, copiando discos cada noche en este contexto en este caso",
+          "Cifra los discos, mezclando todo lo guardado localmente en ellos para esta red",
+          "Enruta el DNS, convirtiendo nombres en direcciones IP en este caso para esta red"
+        ],
+        "x": "Reemplaza automáticamente las instancias fallidas."
+      },
+      "11b9d83b-598d-4917-a979-92dd642a2d55": {
+        "a": "Una réplica en espera síncrona en otra AZ de la nube",
+        "q": "¿Qué es un despliegue de base de datos multi-AZ?",
+        "wrong": [
+          "Una réplica de lectura en otra región para escalar lecturas",
+          "Una copia diaria, copiada a almacenamiento cada noche",
+          "Una caché, que guarda datos calientes en memoria rápida"
+        ],
+        "x": "Las réplicas de lectura escalan lecturas, a menudo asíncronas."
+      },
+      "c0dcc79d-5b69-4896-850a-f048bf08e71f": {
+        "a": "Los servidores nunca se parchean en su sitio: se reemplazan con imágenes nuevas, así las modificaciones del atacante se borran en el siguiente despliegue",
+        "q": "Un atacante logra persistencia en un servidor modificando sus binarios. ¿Por qué la infraestructura inmutable hace fallar esa persistencia?",
+        "wrong": [
+          "Porque los discos se montan de solo lectura y nada puede escribirse en ellos, así los binarios modificados por el atacante simplemente no pueden guardarse en el servidor",
+          "Porque los servidores nunca se actualizan, así los cambios del atacante quedan congelados en la imagen vieja y nunca pasan cuando se despliega un servidor nuevo en producción",
+          "Porque los servidores inmutables están bloqueados y nadie puede iniciar sesión, ni el atacante ni los administradores, lo que hace imposible modificar los binarios del sistema"
+        ],
+        "x": "Reduce la deriva de configuración."
+      },
+      "07adef09-36c9-4c20-b544-4e6e861d87f8": {
+        "a": "Ejecutar dos entornos y cambiar el tráfico al nuevo en la práctica en este caso",
+        "q": "¿Qué es el despliegue azul/verde?",
+        "wrong": [
+          "Codificar flujos de registro por colores para separar errores azules y verdes del sistema",
+          "Ejecutar dos regiones activo-activo y repartir el tráfico por igual para esta red",
+          "Una prueba de recuperación que conmuta a un segundo sitio a este nivel en producción"
+        ],
+        "x": "Canary desplaza primero una pequeña parte del tráfico."
+      }
+    },
+    "puzzles": {
+      "fef7f4b3-2ac9-4f47-97d8-2338db5f4ec0": {
+        "prompt": "Ordena las estrategias DR de la más barata (la más lenta) a la más cara (la más rápida).",
+        "x": "Elige la más barata que aún cumpla el RTO y el RPO del negocio.",
+        "items": [
+          "Copia de seguridad y restauración",
+          "Pilot light (piloto encendido)",
+          "Warm standby (espera cálida)",
+          "Multisitio activo/activo"
+        ]
+      }
+    }
+  },
+  "cl-containers-iac": {
+    "title": "Contenedores, Kubernetes e IaC",
+    "summary": "Docker, objetos de Kubernetes, Terraform y CI/CD.",
+    "cards": {
+      "c9cb70f4-3775-455c-800e-183249b9c063": {
+        "a": "Las VM ejecutan un SO invitado completo con su propio kernel, dando aislamiento más fuerte; los contenedores comparten el kernel del anfitrión, así un escape de kernel afecta al anfitrión",
+        "q": "Necesitas ejecutar una carga no confiable con aislamiento fuerte del anfitrión. ¿Por qué elegir una VM sobre un contenedor?",
+        "wrong": [
+          "Porque contenedores y máquinas virtuales son lo mismo, con el mismo kernel compartido y el mismo nivel de aislamiento frente al anfitrión que los ejecuta a ambos a la vez en este caso para esta red",
+          "Porque las VM comparten un kernel, igual que los contenedores: ambos corren en el SO del anfitrión, así el aislamiento entre una VM y un contenedor es el mismo en producción",
+          "Porque los contenedores necesitan un hipervisor, como las máquinas virtuales, y ese hipervisor es precisamente lo que los aísla del kernel del anfitrión físico de la red"
+        ],
+        "x": "Los contenedores son más ligeros; las VM dan aislamiento más fuerte."
+      },
+      "04e4d1e2-1361-46e9-8d80-dcfdbb5347e1": {
+        "a": "Las capas sin cambios se reutilizan de la caché: solo se reconstruyen la instrucción cambiada y las posteriores, así reconstruir es rápido en este caso",
+        "q": "Cada instrucción de un Dockerfile crea una capa en caché. ¿Cómo acelera esa caché las reconstrucciones?",
+        "wrong": [
+          "Hace que el contenedor en marcha arranque en milisegundos, porque las capas en caché ya están descomprimidas y listas para ejecutar al lanzar el contenedor en el nodo",
+          "Reemplaza la necesidad de un registro para las imágenes, porque cada capa en caché puede compartirse directamente entre las máquinas del equipo de desarrollo del proyecto",
+          "Permite a un Dockerfile definir varios contenedores a la vez: cada instrucción arranca un contenedor distinto, así una reconstrucción solo reinicia los cambiados"
+        ],
+        "x": "Cada instrucción crea una capa en caché."
+      },
+      "5aa0e0b5-744f-417e-a47f-a9ce327a3b9f": {
+        "a": "Un Pod, la unidad desplegable más pequeña de Kubernetes; Kubernetes programa Pods, no contenedores sueltos, y un Pod envuelve uno o más contenedores que comparten red y almacenamiento",
+        "q": "¿Por qué no puedes desplegar un solo contenedor directamente en Kubernetes: qué debe envolverlo?",
+        "wrong": [
+          "Un Node, la máquina de trabajo que ejecuta los pods del clúster y sobre la que Kubernetes programa directamente cada contenedor desplegado por los equipos de desarrollo",
+          "Un Deployment, que mantiene el número deseado de réplicas y envuelve directamente el contenedor sin pasar por una unidad de programación intermedia del clúster en este dominio",
+          "Un Container: Kubernetes programa contenedores directamente en nodos, así despliegas la imagen del contenedor misma y Kubernetes solo añade una envoltura Pod para red y almacenamiento en este dominio"
+        ],
+        "x": "Uno o más contenedores que comparten red y almacenamiento."
+      },
+      "0ae83c0c-a4ca-4cd6-9636-0af9a246abd0": {
+        "a": "Réplicas de pods deseadas y actualizaciones progresivas",
+        "q": "¿Qué gestiona un Deployment de Kubernetes?",
+        "wrong": [
+          "Solo redes, enrutando tráfico entre los pods del clúster",
+          "Secrets, guardando contraseñas y tokens con seguridad",
+          "Nodes, las máquinas de trabajo que ejecutan los pods"
+        ],
+        "x": "Usa ReplicaSets por debajo."
+      },
+      "d517c253-84ad-49e3-8f94-898d65319c46": {
+        "a": "Una IP y nombre DNS estables que balancean a un conjunto de pods",
+        "q": "¿Qué ofrece un Service de Kubernetes?",
+        "wrong": [
+          "Almacenamiento persistente compartido por un conjunto de pods",
+          "Una construcción de contenedor desde un Dockerfile para este servicio",
+          "Un registro de imágenes para los contenedores del clúster"
+        ],
+        "x": "Tipos: ClusterIP, NodePort, LoadBalancer."
+      },
+      "51d1d8f6-7a62-4cf2-865d-3191c3400a75": {
+        "a": "No, solo codificados en base64 por defecto en este dominio",
+        "q": "¿Los Secrets de Kubernetes están cifrados por defecto?",
+        "wrong": [
+          "Sí, siempre, cifrados por defecto en todo el clúster",
+          "Solo en AWS, otras nubes los dejan abiertos en este contexto",
+          "Solo en namespaces, el resto queda abierto en este contexto"
+        ],
+        "x": "Activa cifrado de etcd o usa un gestor de secretos externo."
+      },
+      "d6870c5b-cb7c-47b1-9323-800dbbfc1b2c": {
+        "a": "Solo el tráfico que la política permite llega a ese pod; todo lo demás se deniega; hasta que una política selecciona un pod, el defecto es permitir todo",
+        "q": "Por defecto, los pods de un namespace pueden hablarse libremente. ¿Qué cambia al aplicar una NetworkPolicy que selecciona un pod?",
+        "wrong": [
+          "Configura el DNS, resolviendo nombres a direcciones de pods: cuando una política selecciona un pod, su nombre solo resuelve a los pods que la política le permite alcanzar",
+          "Fija límites de recursos, poniendo tope a CPU y memoria de los pods seleccionados, sin cambiar en absoluto qué pods pueden hablarse dentro del namespace del clúster",
+          "Construye imágenes, compilando código en capas de contenedor para el clúster, y luego despliega esas imágenes en los pods seleccionados por la política del namespace"
+        ],
+        "x": "Los pods pueden hablarse libremente hasta que aplican políticas."
+      },
+      "cf4d5256-cf52-4579-bfee-c2babb41c33b": {
+        "a": "Plan muestra los cambios que Terraform haría sin aplicarlos: revisarlo atrapa cambios destructivos antes de que toquen infraestructura real",
+        "q": "¿Por qué la salida de `terraform plan` debería revisarse en una pull request antes de que alguien ejecute `apply`?",
+        "wrong": [
+          "Porque plan aplica los cambios, creando recursos reales en la nube: revisar la salida en una pull request es demasiado tarde cuando los recursos ya existen en la cuenta",
+          "Porque plan elimina el estado, borrando el registro de todo lo que existe, y revisar la pull request es la única forma de conservar una copia de ese estado compartido",
+          "Porque plan formatea el código, ordenando sangría y espacios del archivo, y la pull request sirve para verificar ese formato antes de fusionar en la rama principal"
+        ],
+        "x": "Revisa el plan en pull requests antes de apply."
+      },
+      "4b733a9b-1bcc-4036-877e-9755332fa077": {
+        "a": "Previene corrupción concurrente y comparte el estado con seguridad",
+        "q": "¿Por qué guardar el estado de Terraform en remoto con bloqueo?",
+        "wrong": [
+          "Planes más rápidos, porque el estado está en caché local en este caso",
+          "Lo exige AWS para todo despliegue de Terraform en la práctica en este caso",
+          "Para evitar proveedores en la configuración de Terraform a este nivel"
+        ],
+        "x": "El estado puede contener secretos: cífralo y restringe el acceso."
+      },
+      "108334a8-aab7-4fcf-9266-2f6812925932": {
+        "a": "Git es la fuente de verdad para el clúster a esta escala",
+        "q": "¿Qué es GitOps?",
+        "wrong": [
+          "Alojar Git en Kubernetes, ejecutando el servidor en pods",
+          "Cambios kubectl manuales, escribiendo comandos a mano",
+          "Un método de copia de Git, copiando repositorios cada noche"
+        ],
+        "x": "Argo CD y Flux son herramientas comunes."
+      },
+      "e03e223a-e9eb-4727-aaf0-407ca2e0bcdd": {
+        "a": "Un escape como root posee el anfitrión: ejecutar contenedores no root, retirar capacidades y usar sistemas de archivos de solo lectura limita el daño en la práctica",
+        "q": "Un contenedor que corre como root escapa al anfitrión. ¿Cuál es el impacto en el peor caso y qué práctica lo limita?",
+        "wrong": [
+          "El contenedor simplemente reinicia: un escape no puede alcanzar el anfitrión, porque los contenedores están aislados por defecto y root en un contenedor no tiene privilegios del anfitrión",
+          "El peor caso es un arranque de contenedor más lento de lo previsto, porque el anfitrión debe verificar cada capacidad del contenedor escapado antes de dejarlo seguir en la máquina",
+          "La práctica que lo limita es ejecutar el contenedor con más CPU asignada, para que el proceso escapado se sature antes y el kernel del anfitrión lo termine a tiempo"
+        ],
+        "x": "Retira también capacidades y usa sistemas de archivos de solo lectura."
+      }
+    }
+  }
+};

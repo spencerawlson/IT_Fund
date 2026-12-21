@@ -1,8 +1,9 @@
 // Traducción es (español neutro, registro « tú ») de los mazos de
-// enrutamiento rt-fundamentals … rt-isis (6 mazos, 61 tarjetas,
-// ningún puzle) — tramo de tarjetas del 2026-12-20, que acompaña a
-// las 6 lecciones de enrutamiento traducidas (rt-routing-security,
-// lección ya traducida, mantiene sus tarjetas en inglés por ahora).
+// enrutamiento rt-fundamentals … rt-routing-troubleshooting
+// (10 mazos, 102 tarjetas, ningún puzle) — tramos de tarjetas del
+// 2026-12-20, que acompañan a las 10 lecciones de enrutamiento
+// traducidas (recorrido completo, incluidas las tarjetas de
+// rt-routing-security).
 // SOLO FUENTE DE AUTORÍA: la lee scripts/export-content.mjs vía
 // cardsI18n.js; nunca importar desde el código de la aplicación
 // (las respuestas premium no deben entrar en el paquete público).
@@ -657,6 +658,440 @@ export default {
           "IS-IS es de vector distancia, como RIP aquí"
         ],
         "x": "Esto hace el plano de control de IS-IS más difícil de atacar desde el plano de datos IP."
+      }
+    }
+  },
+  "rt-bgp": {
+    "title": "BGP: enrutamiento por vector de ruta",
+    "summary": "Sistemas autónomos, eBGP frente a iBGP, atributos y selección de ruta.",
+    "cards": {
+      "aacf6435-abfa-4e0f-ad1c-b1ccf2f8239a": {
+        "a": "Enrutar entre sistemas autónomos (el protocolo interdominio de Internet)",
+        "q": "¿Cuál es el trabajo de BGP?",
+        "wrong": [
+          "Enrutar dentro de una zona de la red de una sola organización a este nivel",
+          "Conmutar tramas entre los puertos de un conmutador local para esta red a este nivel",
+          "Asignar direcciones IP a los hosts de una subred local a este nivel en este dominio"
+        ],
+        "x": "BGP intercambia accesibilidad (NLRI) y atributos de ruta entre AS, no mejores costos internos."
+      },
+      "0b97fefb-d59d-4515-a0c4-1b850d5687ad": {
+        "a": "Una red bajo una sola política administrativa y de enrutamiento, identificada por un ASN",
+        "q": "¿Qué es un sistema autónomo (AS)?",
+        "wrong": [
+          "Un solo router BGP sin ningún vecino configurado en absoluto para esta red en este dominio",
+          "Una VLAN, es decir un dominio de difusión lógico local a este nivel en producción para este servicio",
+          "Una subred, es decir un rango de direcciones IP local en producción en este dominio para este servicio"
+        ],
+        "x": "eBGP funciona entre ASN; iBGP funciona dentro de un ASN."
+      },
+      "6214ca4a-6083-4e17-be20-b584cd15bb90": {
+        "a": "TCP puerto 179, el puerto reservado a las sesiones BGP a este nivel",
+        "q": "¿Qué transporte usa BGP?",
+        "wrong": [
+          "UDP 520, el puerto que usa el protocolo RIP clásico en producción",
+          "Protocolo IP 89, el número que usa el protocolo OSPF en este dominio",
+          "TCP 80, el puerto que usa el tráfico web HTTP clásico en este dominio"
+        ],
+        "x": "TCP fiable evita que BGP inunde por su cuenta; los pares deben configurarse explícitamente."
+      },
+      "b55b04fd-c6ce-4b91-9d2c-504765908873": {
+        "a": "Los pares eBGP están en AS distintos; los pares iBGP en el mismo AS",
+        "q": "¿Cuál es la diferencia entre eBGP e iBGP?",
+        "wrong": [
+          "eBGP es el emparejamiento interno de un AS e iBGP une los AS entre sí",
+          "Usan puertos TCP distintos para sus sesiones de enrutamiento",
+          "iBGP solo sirve para tráfico IPv6, nunca para tráfico IPv4"
+        ],
+        "x": "Las rutas eBGP tienen AD 20; iBGP 200. iBGP necesita malla completa o reflectores de ruta."
+      },
+      "153f3a71-36ed-4799-b43e-c771df7df15f": {
+        "a": "Weight (el más alto), un valor local de Cisco en producción",
+        "q": "¿Qué atributo BGP se comprueba PRIMERO en la selección de la mejor ruta (en Cisco)?",
+        "wrong": [
+          "AS_PATH, cuyo más corto gana siempre primero en la selección",
+          "MED, cuyo valor más bajo gana primero en la selección",
+          "Origin, cuyo valor más bajo gana primero en la selección"
+        ],
+        "x": "Luego Local Preference (la más alta), origen local, AS_PATH más corto, MED más bajo, eBGP antes que iBGP…"
+      },
+      "a341c093-5037-47a1-9387-80b07bfa98f2": {
+        "a": "La lista de AS que una ruta ha atravesado en el camino en este dominio",
+        "q": "¿Qué registra el atributo AS_PATH?",
+        "wrong": [
+          "La IP del siguiente salto que indica dónde reenviar el paquete después",
+          "El ancho de banda del enlace que atravesó la ruta anunciada en este contexto",
+          "El costo OSPF calculado para la ruta interna del anuncio en este contexto"
+        ],
+        "x": "Sirve para prevenir bucles (rechazar tu propio ASN) y preferir la ruta más corta."
+      },
+      "8d61a34e-0181-4331-bdf7-89ec48684877": {
+        "a": "Elegir la salida preferida de tu AS (gana la más alta) para este servicio",
+        "q": "¿Para qué se usa LOCAL_PREF?",
+        "wrong": [
+          "Influir en el tráfico entrante de los pares anunciándoles un MED más bajo a ellos",
+          "Prevenir bucles rechazando rutas que contengan nuestro ASN en este contexto",
+          "Fijar el siguiente salto que el router usará para reenviar a esta escala"
+        ],
+        "x": "Solo se anuncia dentro del AS (iBGP), lo que lo hace la principal palanca de política saliente."
+      },
+      "8c243ea8-74e4-4bee-99c6-8905a11568f6": {
+        "a": "Qué punto de entrada debería usar un AS vecino hacia tu AS (gana el más bajo)",
+        "q": "¿Qué influye MED?",
+        "wrong": [
+          "Solo la ruta saliente, dejando que el router local elija su propia salida preferida del AS",
+          "La longitud de la ruta de AS que atravesó la ruta anunciada a esta escala en la práctica",
+          "El puerto TCP usado para establecer la sesión BGP del par en la práctica en este caso"
+        ],
+        "x": "MED es una sugerencia a un vecino sobre la preferencia de ruta entrante; no es transitivo."
+      },
+      "0093730d-9df9-4796-a1b6-ab0378142118": {
+        "a": "El requisito de escala de la malla completa iBGP en este contexto",
+        "q": "¿Qué problema resuelven los reflectores de ruta?",
+        "wrong": [
+          "La prevención de bucles eBGP entre AS distintos de Internet en este caso",
+          "La convergencia lenta de las sesiones eBGP entre proveedores en este caso",
+          "El soporte de IPv6 en los anuncios de prefijos de los pares a este nivel"
+        ],
+        "x": "Un reflector vuelve a anunciar rutas iBGP, así evitas n(n-1)/2 emparejamientos."
+      },
+      "c63c4f2d-70d7-4902-88c1-a7bcf0881b1a": {
+        "a": "Para prevenir fugas y secuestros de rutas, y aplicar la política a esta escala en la práctica",
+        "q": "¿Por qué filtrar los prefijos que anuncias y aceptas en BGP?",
+        "wrong": [
+          "Para acelerar los cálculos SPF reduciendo la base de estado de enlaces de cada router del dominio",
+          "Para reducir el número de saltos hasta los destinos anunciados en este caso para esta red",
+          "Para elegir un router designado en el segmento de red local para esta red a este nivel"
+        ],
+        "x": "Listas de prefijos, filtros AS_PATH y límites max-prefix te protegen a ti y a Internet."
+      },
+      "9bfc6ae6-be9f-4b23-b357-805a16727c61": {
+        "a": "Las comunidades, etiquetas pegadas a las rutas BGP en la práctica",
+        "q": "¿Qué lleva las etiquetas para agrupar rutas y señalar política en BGP?",
+        "wrong": [
+          "Los LSA, los anuncios de estado de enlaces del protocolo OSPF a este nivel",
+          "Los K-values, las constantes de la métrica del protocolo EIGRP a este nivel",
+          "Los paquetes Hello, que descubren vecinos de un protocolo en este dominio"
+        ],
+        "x": "Las comunidades permiten etiquetar prefijos para que los pares apliquen la política acordada (p. ej. no-export)."
+      }
+    }
+  },
+  "rt-redistribution": {
+    "title": "Redistribución de rutas",
+    "summary": "Traslado de rutas entre protocolos: métricas iniciales, etiquetado, filtrado y riesgos de bucles.",
+    "cards": {
+      "e319c558-afc3-45c8-90dd-6e9a41a1206a": {
+        "a": "Inyectar rutas aprendidas por un protocolo de enrutamiento en otro en la práctica",
+        "q": "¿Qué es la redistribución de rutas?",
+        "wrong": [
+          "Resumir rutas en agregados más grandes para reducir la tabla de enrutamiento del router local",
+          "Cifrar las rutas para que los vecinos no puedan leerlas para esta red a este nivel",
+          "Balancear la carga de rutas entre varios caminos iguales a este nivel en producción"
+        ],
+        "x": "P. ej. anunciar rutas OSPF en EIGRP para que ambos dominios se alcancen."
+      },
+      "b6624f53-1462-4057-8cf6-4f7575197e81": {
+        "a": "Las métricas no son comparables entre protocolos distintos en este caso para esta red",
+        "q": "¿Por qué debes fijar una métrica inicial (predeterminada) al redistribuir?",
+        "wrong": [
+          "Para cifrar las rutas y que los vecinos no lean los prefijos redistribuidos anunciados en el dominio",
+          "Para acortar la ruta de AS que atravesó la ruta inyectada a este nivel en producción",
+          "Para elegir un router designado en el segmento multiacceso local en producción en este dominio"
+        ],
+        "x": "El costo OSPF no significa nada para EIGRP, así que aportas una métrica de partida para las rutas inyectadas."
+      },
+      "9470c4fc-fb7c-4a83-a056-a68652b0d5e0": {
+        "a": "Bucles de enrutamiento y rutas subóptimas en la red",
+        "q": "¿Cuál es el mayor riesgo de la redistribución bidireccional entre dos protocolos?",
+        "wrong": [
+          "Un SPF más lento solamente, sin ningún otro efecto en la red",
+          "Paquetes Hello más grandes entre los vecinos del dominio",
+          "Identificadores de router duplicados en el mismo dominio"
+        ],
+        "x": "Las rutas pueden reinyectarse en el dominio de origen; usa etiquetas/filtros y ajusta la AD."
+      },
+      "bcc2dbce-826f-468e-ac03-447a49e8f558": {
+        "a": "Marcan las rutas para poder filtrarlas al volver a este nivel en producción",
+        "q": "¿Cómo ayudan las etiquetas de ruta a la redistribución?",
+        "wrong": [
+          "Cifran las rutas al cruzar el límite para que el otro dominio no pueda leerlas en absoluto",
+          "Aceleran la convergencia de ambos dominios de enrutamiento en este dominio",
+          "Fijan la métrica inicial de las rutas redistribuidas para este servicio según la política"
+        ],
+        "x": "Etiqueta las rutas al salir del dominio A; deniega que las etiquetadas vuelvan a entrar en A."
+      },
+      "a5f5a8d9-f595-4c37-9171-5f0f7569f033": {
+        "a": "Que un router prefiera una copia redistribuida frente a la ruta nativa en producción",
+        "q": "Ajustar la distancia administrativa durante la redistribución ayuda a prevenir…",
+        "wrong": [
+          "Fallos de autenticación entre los vecinos emparejados en el punto límite de la redistribución mutua",
+          "Incompatibilidades de MTU entre las interfaces de ambos dominios para este servicio",
+          "Elecciones de router designado en los segmentos multiacceso según la política en este contexto"
+        ],
+        "x": "Subir la AD de las rutas redistribuidas mantiene preferidas las nativas."
+      },
+      "0a047585-a34f-46a0-a982-2ab4d394847d": {
+        "a": "Externa tipo 2 (E2), el tipo por defecto de OSPF en este dominio",
+        "q": "Al redistribuir en OSPF, ¿qué tipo de ruta se crea por defecto?",
+        "wrong": [
+          "Intraárea (O), el tipo de las rutas internas de un área OSPF según la política",
+          "Interárea (IA), el tipo de las rutas entre áreas OSPF a esta escala",
+          "Conectada (C), el tipo de las redes directamente conectadas en la práctica"
+        ],
+        "x": "E2 conserva solo el costo externo (inicial); E1 añade el costo interno por el camino."
+      },
+      "a16c80cc-b56b-44fc-80be-f19e0477b571": {
+        "a": "Filtrado de rutas (distribute-lists / route-maps) y etiquetas para este servicio",
+        "q": "Un punto de redistribución mutua entre OSPF y EIGRP se protege mejor con…",
+        "wrong": [
+          "Desactivar por completo un protocolo para que quede un solo dominio de enrutamiento activo",
+          "Solo rutas predeterminadas estáticas, sin ningún filtrado en este contexto",
+          "Interfaces pasivas en todos los enlaces entre los dominios a esta escala en la práctica"
+        ],
+        "x": "Esto rompe la ruta de retorno que causa bucles en el límite."
+      },
+      "527bdadc-87fd-43e2-bfed-468a4e7e886f": {
+        "a": "Varios límites multiplican el riesgo de bucles y rutas subóptimas según la política",
+        "q": "¿Por qué preferir un único punto de redistribución cuando sea posible?",
+        "wrong": [
+          "Es más rápido de escribir y documentar que configurar varios límites de redistribución en la red",
+          "No necesita ninguna métrica inicial para las rutas inyectadas a esta escala en la práctica",
+          "Desactiva el filtrado de rutas entre ambos dominios de la red en la práctica en este caso"
+        ],
+        "x": "Un límite controlado es mucho más fácil de razonar y asegurar."
+      },
+      "179cccba-f78e-4945-a388-0b356ee716ea": {
+        "a": "Subredes de gestión o tránsito que no querías anunciar en este contexto a esta escala",
+        "q": "Redistribuir rutas conectadas puede filtrar ¿qué?",
+        "wrong": [
+          "Nada: las rutas conectadas son fiables, así que redistribuirlas nunca puede filtrar nada en la red",
+          "Solo las rutas predeterminadas configuradas en el router local en la práctica en este caso",
+          "Solo las rutas IPv6 de las interfaces directamente conectadas en este caso para esta red"
+        ],
+        "x": "Usa redistribute connected con un route-map para anunciar solo lo que quieres."
+      },
+      "04b21402-a14e-4b56-9e70-88c663d55a3d": {
+        "a": "Verificar las tablas de enrutamiento de ambos dominios en busca de bucles y rutas que falten",
+        "q": "¿Qué deberías hacer siempre tras configurar la redistribución?",
+        "wrong": [
+          "Recargar cada router de ambos dominios para que la nueva configuración surta efecto limpiamente",
+          "Desactivar el registro en todos los routers de ambos dominios en este caso para esta red",
+          "Quitar todas las rutas estáticas de ambos dominios de la red para esta red a este nivel"
+        ],
+        "x": "show ip route más traceroute confirman que las rutas son correctas y sin bucles."
+      }
+    }
+  },
+  "rt-routing-security": {
+    "title": "Seguridad del enrutamiento",
+    "summary": "Routers maliciosos, secuestro de rutas y prefijos, autenticación, filtrado y RPKI.",
+    "cards": {
+      "0174056e-0cf9-4c74-9362-75aa7e5fdac4": {
+        "a": "Un dispositivo no autorizado que forma adyacencias de enrutamiento e inyecta rutas",
+        "q": "¿Qué es una amenaza de router no autorizado?",
+        "wrong": [
+          "Un router con CPU alta porque procesa demasiadas actualizaciones de enrutamiento a la vez",
+          "Una VLAN mal configurada en un conmutador de acceso de la red para esta red",
+          "Una dirección IP duplicada solamente, sin efecto de enrutamiento a este nivel"
+        ],
+        "x": "Puede crear un agujero negro, redirigir o capturar tráfico. Autentica vecinos y usa interfaces pasivas."
+      },
+      "b65152ba-46a2-4f86-997f-27c9e2e05bd7": {
+        "a": "Un AS que anuncia prefijos IP que no le pertenecen en este caso en producción",
+        "q": "¿Qué es el secuestro de prefijos BGP?",
+        "wrong": [
+          "Inundar LSA de OSPF para saturar la base de estado de enlaces a este nivel",
+          "Un temporizador RIP que expira en un router del dominio en este dominio",
+          "Una incompatibilidad de MTU entre dos interfaces de routers para este servicio"
+        ],
+        "x": "El tráfico a esos prefijos se atrae al atacante; el incidente YouTube/Pakistán de 2008 es el ejemplo clásico."
+      },
+      "486e7e8b-8072-4f0c-a466-92d7651ad3f5": {
+        "a": "Anunciar rutas contra la política (p. ej. un cliente que vuelve a anunciar rutas del proveedor)",
+        "q": "¿Qué es una fuga de rutas BGP?",
+        "wrong": [
+          "Cifrar las actualizaciones BGP para que solo los pares autenticados lean los prefijos anunciados",
+          "Una malla completa iBGP entre todos los routers del AS en producción en este dominio",
+          "Una ruta estática flotante configurada como respaldo local en este dominio para este servicio"
+        ],
+        "x": "Puede atraer tráfico de tránsito por una red que no debería llevarlo."
+      },
+      "56e4b507-1641-4562-98cd-c12eed1cbe0b": {
+        "a": "Autenticación criptográfica (p. ej. llaveros HMAC-SHA / MD5, TCP-AO para BGP) a este nivel",
+        "q": "¿Cómo autenticas vecinos OSPF/EIGRP/BGP?",
+        "wrong": [
+          "Filtrar vecinos por dirección IP de origen con una lista de acceso en cada interfaz del router local",
+          "Usar solo texto claro para las adyacencias de enrutamiento en este dominio para este servicio",
+          "La inspección ARP en los puertos de acceso del conmutador local para este servicio"
+        ],
+        "x": "Esto impide que pares no autorizados o suplantados inyecten rutas."
+      },
+      "87f47003-1dd5-44c2-bc6f-4805471fc6f3": {
+        "a": "Validación criptográfica de que un AS está autorizado a originar un prefijo (ROA)",
+        "q": "¿Qué aporta RPKI a BGP?",
+        "wrong": [
+          "Cifrado del tráfico de usuario que pasa por los routers que validan cada ruta anunciada en la red",
+          "Un SPF más rápido en los dominios de enrutamiento internos para este servicio según la política",
+          "Límites de número de saltos para las rutas anunciadas según la política en este contexto"
+        ],
+        "x": "La validación de origen permite a los routers descartar orígenes inválidos, reduciendo secuestros."
+      },
+      "966f3f8b-1311-4142-8fb6-71c248f1358f": {
+        "a": "Limitar la velocidad del tráfico hacia el plano de control del router en este dominio",
+        "q": "¿Para qué es la limitación del plano de control (CoPP)?",
+        "wrong": [
+          "Filtrar solo datos de usuario, dejando pasar todo el tráfico de protocolos de enrutamiento intacto",
+          "Elegir el router designado en el segmento multiacceso local según la política en este contexto",
+          "Resumir rutas antes de anunciarlas a los vecinos del dominio en este contexto a esta escala"
+        ],
+        "x": "Protege la CPU y el proceso de enrutamiento de inundaciones y denegación de servicio contra el plano de control."
+      },
+      "ca219783-914c-444b-b4a3-326614d5744b": {
+        "a": "No formar adyacencias en interfaces hacia hosts o en el borde para este servicio",
+        "q": "Una interfaz pasiva mejora la seguridad al…",
+        "wrong": [
+          "Cifrar la subred para que el tráfico de la interfaz hacia hosts no pueda leerse en la red local",
+          "Bloquear todo el tráfico que cruza la interfaz del router en este contexto a esta escala",
+          "Subir la métrica de las rutas aprendidas por esa interfaz a esta escala en la práctica"
+        ],
+        "x": "Esto impide que un dispositivo no autorizado en un puerto de acceso se empareje e inyecte rutas."
+      },
+      "c4f57eed-07c9-4fb1-aed8-e7571815a9ae": {
+        "a": "Aceptar o propagar prefijos falsos o filtrados según la política",
+        "q": "El filtrado de prefijos en los bordes BGP previene sobre todo…",
+        "wrong": [
+          "Convergencia lenta después de que un par oscile entre estados en la práctica",
+          "Tormentas de elección de router designado en el segmento local en la práctica",
+          "Agujeros negros de MTU en los enlaces entre los routers para esta red"
+        ],
+        "x": "Combina listas de prefijos, filtros AS_PATH, límites max-prefix y RPKI."
+      },
+      "a415beb6-bce5-449f-ae40-03f1486a4e31": {
+        "a": "Monitorear y registrar cambios de enrutamiento (SIEM, monitoreo BGP, syslog) en este contexto",
+        "q": "Detectar la manipulación de rutas depende mucho de…",
+        "wrong": [
+          "Desactivar el registro para que el router no gaste CPU escribiendo eventos de enrutamiento en disco",
+          "Quitar la autenticación de las adyacencias de enrutamiento en la práctica en este caso",
+          "Bajar la AD de las rutas aprendidas de los vecinos del dominio en este caso para esta red"
+        ],
+        "x": "Alerta sobre vecinos inesperados, cambios de origen de prefijos y agitación repentina de la tabla."
+      },
+      "d0b5cdbe-e27a-4937-ae2c-914742111a06": {
+        "a": "Autenticación OSPF más interfaces pasivas y monitoreo a esta escala en la práctica",
+        "q": "Un ataque OSPF que inyecta LSA falsos se mitiga mejor con…",
+        "wrong": [
+          "Un ancho de banda de referencia mayor para calcular los costos OSPF con más precisión en el dominio",
+          "Solo resumen de rutas, sin autenticación de adyacencias en este caso para esta red",
+          "Usar RIP en vez de OSPF en todo el dominio de enrutamiento para esta red a este nivel"
+        ],
+        "x": "Adyacencias autenticadas y ningún emparejamiento en puertos de borde detienen el vector de inyección."
+      }
+    }
+  },
+  "rt-routing-troubleshooting": {
+    "title": "Resolución de problemas de enrutamiento",
+    "summary": "Un enfoque metódico y los comandos show/ping/traceroute que lo respaldan.",
+    "cards": {
+      "6c970137-0b11-428f-b748-6eccdfd25c73": {
+        "a": "¿Hay una ruta coincidente en la tabla de enrutamiento? en la práctica en este caso",
+        "q": "¿Primera pregunta cuando un destino es inalcanzable?",
+        "wrong": [
+          "¿El cable es nuevo o se dañó desde que el enlace funcionó por última vez en esta red local?",
+          "¿Funciona el DNS para resolver el nombre del destino aquí? para esta red a este nivel",
+          "¿El cortafuegos registra el tráfico hacia ese destino aquí? a este nivel en producción"
+        ],
+        "x": "show ip route <dest> te dice si el router reenviaría el paquete y cómo."
+      },
+      "e93c0ff4-4146-4d75-9d2f-df18372ff27b": {
+        "a": "show ip route, la tabla de enrutamiento IPv4 en vivo",
+        "q": "¿Qué comando muestra la tabla de enrutamiento en vivo?",
+        "wrong": [
+          "show running-config, la configuración en curso del router",
+          "show interfaces, el estado de las interfaces del router",
+          "show cdp neighbors, los vecinos Cisco descubiertos en enlaces"
+        ],
+        "x": "show ipv6 route para IPv6. Lee el código (C/S/O/D/B) para ver cómo se aprendió cada ruta."
+      },
+      "0ae2137a-b449-4833-ae88-578c69d3fe24": {
+        "a": "show ip protocols, el resumen de protocolos en marcha para esta red",
+        "q": "¿Qué comando resume los protocolos de enrutamiento en marcha y sus fuentes?",
+        "wrong": [
+          "show version, la versión de software y hardware del router",
+          "show ip route, la tabla de enrutamiento IPv4 en vivo en producción",
+          "show vlan brief para enumerar las VLAN configuradas en el conmutador"
+        ],
+        "x": "Enumera protocolos, redes anunciadas, vecinos y distancias administrativas."
+      },
+      "9e2848af-e321-4c72-902c-e1201d74728b": {
+        "a": "show ip ospf neighbor, las adyacencias OSPF del router",
+        "q": "¿Qué comando verifica las adyacencias OSPF?",
+        "wrong": [
+          "show ip eigrp neighbors, las adyacencias EIGRP del router",
+          "show bgp summary, el estado de las sesiones BGP del router",
+          "show ip route ospf, las rutas OSPF de la tabla de rutas"
+        ],
+        "x": "Un estado atascado (EXSTART/2-WAY) apunta a incompatibilidades de MTU, temporizadores o área."
+      },
+      "0f1b5f77-3b61-4372-a066-79824c7e955b": {
+        "a": "show ip eigrp topology, la tabla topológica EIGRP en producción en este dominio",
+        "q": "¿Qué comando muestra sucesores y sucesores factibles de EIGRP?",
+        "wrong": [
+          "show ip ospf database para inspeccionar la LSDB y los LSA anunciados por los routers del dominio",
+          "show bgp, la tabla BGP completa del router en cuestión para este servicio según la política",
+          "show ip protocols, el resumen de protocolos de enrutamiento según la política en este contexto"
+        ],
+        "x": "show ip eigrp neighbors confirma la adyacencia en sí."
+      },
+      "3f332b1e-f6cb-4202-855b-88d5387ef898": {
+        "a": "show ip bgp summary, el resumen de pares BGP activos",
+        "q": "¿Qué comando comprueba el estado de emparejamiento BGP?",
+        "wrong": [
+          "show ip ospf neighbor, las adyacencias OSPF del router",
+          "show ip eigrp topology, la tabla topológica EIGRP del router",
+          "show ip route bgp, las rutas BGP de la tabla de rutas"
+        ],
+        "x": "Un estado Idle/Active significa que la sesión no está establecida (problema TCP/ASN/autenticación)."
+      },
+      "08203b81-80ba-4730-98bc-aea868c41a1c": {
+        "a": "La ruta salto a salto y dónde se rompe exactamente",
+        "q": "¿Qué revela traceroute que ping no revela?",
+        "wrong": [
+          "La tabla MAC del conmutador que une hosts a puertos",
+          "El registro DNS del nombre del destino probado en la red",
+          "La caché ARP que une direcciones IP con direcciones MAC"
+        ],
+        "x": "Ping prueba accesibilidad; traceroute expone bucles, agujeros negros y rutas asimétricas."
+      },
+      "3d1e010e-9201-49a5-a326-a1443767723b": {
+        "a": "Una incompatibilidad de MTU entre las interfaces de los routers",
+        "q": "Un vecino OSPF atascado en EXSTART suele significar…",
+        "wrong": [
+          "Un ASN incorrecto configurado en uno de los dos routers en este contexto",
+          "Una ruta predeterminada que falta en la tabla de rutas en la práctica",
+          "Una dirección MAC duplicada en el segmento de red local en este caso"
+        ],
+        "x": "Iguala la MTU (o usa ip ospf mtu-ignore con cautela) para que el intercambio termine."
+      },
+      "e661ca8a-a5d4-4721-9a9c-8466222411cd": {
+        "a": "Área, subred/máscara, temporizadores, autenticación y tipo de red coincidentes en este contexto",
+        "q": "Si dos routers no se hacen vecinos OSPF, comprueba…",
+        "wrong": [
+          "La base de VLAN, comprobando que el trunk permite las VLAN correctas por el enlace del conmutador",
+          "La raíz STP del dominio de conmutación de la red local en la práctica en este caso",
+          "El ámbito DHCP configurado para los hosts de la subred local en este caso para esta red"
+        ],
+        "x": "Cualquier incompatibilidad de estos parámetros Hello impide la adyacencia."
+      },
+      "a296f7cb-df97-4521-be8a-e80ed0031490": {
+        "a": "La red no se anuncia (falta la instrucción network) o está filtrada a esta escala en la práctica",
+        "q": "Falta una ruta aunque el protocolo está activo: ¿causa probable?",
+        "wrong": [
+          "El cable es demasiado largo, así la señal se degrada antes de llegar al router del otro lado del enlace",
+          "NTP está mal, así los relojes de los routers divergen en este caso para esta red a este nivel",
+          "El nombre de host del router es inválido para el protocolo para esta red a este nivel"
+        ],
+        "x": "Comprueba show ip protocols para redes anunciadas y cualquier distribute-list o route-map."
       }
     }
   }

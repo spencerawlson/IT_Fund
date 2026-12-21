@@ -673,3 +673,44 @@ again deferred (8/37, its next lessons carry far more cards).
   Deploy: FedServ pull + restart `itfund-backend` for premium
   lesson/card bodies; frontend (excerpts, free lesson, deck
   titles) via Vercel.
+
+## Phase 2 — Routing finisher, Cloud next 5 (2026-12-20)
+
+Next batch of 8 lessons, chosen by learner-path order: finish
+Routing first (`rt-bgp`, `rt-redistribution`,
+`rt-routing-troubleshooting` bodies plus the
+`rt-routing-security` deck, whose body was already translated —
+Routing complete 10/10 lessons and decks), then the next path in
+`paths.js` order, Cloud Computing (`cl-core-services` …
+`cl-containers-iac`; Cloud 6/9 with the free `cl-concepts`).
+Cyber Operations (8/37) deferred again.
+
+- **Lesson bodies 8** (`rt-bgp` … `rt-routing-troubleshooting`,
+  `cl-core-services` … `cl-containers-iac`), authored in
+  `src/data/catalog/lessons/i18n/{routing,cloud}.<lang>.js`,
+  structure strictly parallel to the English sources (parity pinned
+  by `src/i18n/lessonI18n.test.js`, including the `cl-networking`
+  architecture diagram). Census: 100/228 translated lessons per
+  language.
+- **Cards 111/111 + puzzles 2/2** (9 decks: the 4 remaining
+  Routing decks, 41 cards, no puzzles, plus 5 Cloud decks, 70
+  cards with the `cl-networking` CIDR and `cl-architecture` DR
+  puzzles), authored in
+  `src/data/academy/i18n/{routing,cloud}.<lang>.js`, keyed by the
+  shared card/puzzle UUIDs (progress/rev untouched), deck
+  titles/summaries reused from the catalogue tranche. Options are
+  length-balanced: the correct answer is never the longest and
+  the shortest option is at least 80% of the longest (short code
+  options carry a translated gloss). Census: `translatedCards`
+  1,034/3,349, `translatedDecks` 76/228, puzzles 30 per language.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind
+  the entitled content API; only excerpts and deck titles join the
+  public bundle (canary-pinned in `scripts/export-content.test.js`).
+- Remaining: 128/228 lesson bodies and 2,315/3,349 cards per
+  language (Cloud's last 3 lessons `cl-security`, `cl-ccsp`,
+  `cl-sre` are the nearest finishers; Cyber Operations 8/37
+  lessons is still the largest partial track). Untranslated
+  content keeps serving English and reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium
+  lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
