@@ -18,23 +18,25 @@ import { getLessonExcerpt } from '@/data/academy';
 // (cissp-mindset, cissp-d1..cissp-d8, all eight deep dives
 // cissp-d1b..cissp-d8b, cissp-cap-d1..cissp-cap-d8),
 // Introduction to IT complete (6/6), Networking complete (9/9),
-// Linux complete (10/10) and first 13 Cybersecurity Operations
-// lessons (cy-linux..cy-vulns in lesson order) and Git complete
+// Linux complete (10/10) and first 21 Cybersecurity Operations
+// lessons (cy-linux..secplus-soc-scenarios in lesson order) and Git complete
 // (8/8) and Python complete (9/9) and Routing complete (10/10) and
 // Cloud complete (9/9),
-// fr-FR + es — 108 lessons per language.
+// fr-FR + es — 116 lessons per language.
 // LESSON_I18N_QUEUE is empty.
-const CYBER13 = ['cy-linux', 'cy-frameworks', 'cy-soc', 'cy-web', 'cy-pentest',
+const CYBER21 = ['cy-linux', 'cy-frameworks', 'cy-soc', 'cy-web', 'cy-pentest',
   'cy-detection', 'cy-ir-forensics', 'cy-ad-cloud-attacks', 'cy-threat-intel',
-  'cy-detection-labs', 'cy-threat-actors', 'cy-malware', 'cy-vulns'];
+  'cy-detection-labs', 'cy-threat-actors', 'cy-malware', 'cy-vulns',
+  'cy-cloud-arch', 'cy-net-arch', 'cy-secure-proto', 'cy-crypto',
+  'cy-concepts', 'cy-risk', 'cy-governance', 'secplus-soc-scenarios'];
 const ROUTING10 = Object.keys(routingEn);
 const CLOUD9 = Object.keys(cloudEn);
 const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn),
   ...Object.keys(introItEn), ...Object.keys(networkEn), ...Object.keys(linuxEn),
-  ...CYBER13, ...Object.keys(gitEn),
+  ...CYBER21, ...Object.keys(gitEn),
   ...Object.keys(pythonEn), ...ROUTING10, ...CLOUD9];
 const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn,
-  ...Object.fromEntries(CYBER13.map((id) => [id, cyberEn[id]])), ...gitEn,
+  ...Object.fromEntries(CYBER21.map((id) => [id, cyberEn[id]])), ...gitEn,
   ...pythonEn, ...routingEn,
   ...Object.fromEntries(CLOUD9.map((id) => [id, cloudEn[id]])) };
 
@@ -50,8 +52,8 @@ function shape(lesson) {
   };
 }
 
-describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber 13 + Git + Python + Routing 10 + Cloud 9, fr/es)', () => {
-  it('translates all Security+, CISSP, Intro IT, Networking, Linux, first 13 Cyber, all Git, all Python, all Routing and all Cloud lessons in fr and es', () => {
+describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber 21 + Git + Python + Routing 10 + Cloud 9, fr/es)', () => {
+  it('translates all Security+, CISSP, Intro IT, Networking, Linux, first 21 Cyber, all Git, all Python, all Routing and all Cloud lessons in fr and es', () => {
     for (const lang of ['fr', 'es']) {
       expect(Object.keys(LESSON_CONTENT_I18N[lang]).sort()).toEqual([...TRANSLATED].sort());
     }
@@ -166,7 +168,11 @@ describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber
     expect(getLessonExcerpt('cy-threat-intel', 'fr')).toContain('Le renseignement sur les menaces');
     expect(getLessonExcerpt('cy-threat-intel', 'es')).toContain('La inteligencia de amenazas');
     expect(getLessonExcerpt('cy-vulns', 'fr')).not.toBe(getLessonExcerpt('cy-vulns', 'en'));
-    expect(getLessonExcerpt('cy-cloud-arch', 'fr')).toBe(getLessonExcerpt('cy-cloud-arch', 'en'));
+    expect(getLessonExcerpt('cy-cloud-arch', 'fr')).toContain('La sécurité du cloud');
+    expect(getLessonExcerpt('cy-cloud-arch', 'es')).toContain('La seguridad en la nube');
+    expect(getLessonExcerpt('cy-governance', 'fr')).not.toBe(getLessonExcerpt('cy-governance', 'en'));
+    expect(getLessonExcerpt('secplus-soc-scenarios', 'es')).not.toBe(getLessonExcerpt('secplus-soc-scenarios', 'en'));
+    expect(getLessonExcerpt('secplus-hardening-vuln', 'fr')).toBe(getLessonExcerpt('secplus-hardening-vuln', 'en'));
     expect(getLessonExcerpt('no-such-lesson', 'fr')).toBe('');
     expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual([]);
     // Deep dives serve translated excerpts in both languages.
