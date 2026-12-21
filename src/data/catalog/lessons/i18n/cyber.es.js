@@ -1,6 +1,7 @@
 // Traducción al español de las lecciones de Operaciones de
-// Ciberseguridad (13/37: cy-linux … cy-vulns en orden de lecciones;
-// cy-threat-intel … cy-vulns añadidas el 2026-12-21) — solo fuente
+// Ciberseguridad (21/37: cy-linux … secplus-soc-scenarios en orden
+// de lecciones; cy-cloud-arch … secplus-soc-scenarios añadidas el
+// 2026-12-21) — solo fuente
 // de autoría, leída por
 // scripts/export-content.mjs. Nunca importar desde el código de la
 // aplicación: los cuerpos premium traducidos pasan por la API de
@@ -1143,6 +1144,919 @@ export default {
     "overview": [
       "Las vulnerabilidades son la materia prima de todo ataque, y Security+ evalúa si puedes nombrar la clase de falla, explicar cómo se explota y enunciar la corrección. Memorizar CVE individuales es inútil; reconocer que entrada sin sanitizar más SQL construido con cadenas equivale a inyección es la habilidad.",
       "Esta lección cubre las principales clases de vulnerabilidades — zero-days, desbordamientos de búfer, condiciones de carrera, fallas de inyección (SQL, XSS, CSRF, XXE, LDAP, plantillas), debilidades criptográficas y de protocolo — y las mitigaciones que realmente funcionan: validación de entrada, consultas parametrizadas, codificación de salida, mínimo privilegio y defensa en profundidad."
+    ]
+  },
+  "cy-cloud-arch": {
+    "cheatSheet": [
+      [
+        "IaaS / PaaS / SaaS",
+        "Gestionas el SO / el código / datos+acceso"
+      ],
+      [
+        "Causa n.º 1 de brechas en la nube",
+        "Mala configuración del cliente"
+      ],
+      [
+        "CSPM",
+        "Análisis continuo de malas configuraciones"
+      ],
+      [
+        "Hipervisor tipo 1 / 2",
+        "Metal desnudo / sobre el SO anfitrión"
+      ],
+      [
+        "Escape de VM",
+        "El invitado se escapa al hipervisor"
+      ],
+      [
+        "Riesgo de contenedores",
+        "Kernel compartido; ejecutar como no root"
+      ],
+      [
+        "Imagen dorada",
+        "Plantilla aprobada y endurecida"
+      ],
+      [
+        "Infraestructura inmutable",
+        "Reemplazar, no parchear"
+      ],
+      [
+        "Regla de secretos",
+        "Inyectar en ejecución, nunca incrustar"
+      ],
+      [
+        "Confianza cero",
+        "Nunca confiar, siempre verificar"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Carga de trabajo: aplicación web en VM IaaS\nProveedor: centro de datos físico, anfitriones, hipervisor, tejido de red\nCliente:   parches del SO invitado, reglas del cortafuegos, IAM, código de la app, datos, claves de cifrado\n\nLa misma app en un servicio PaaS gestionado:\nEl proveedor añade: parches del SO y del runtime\nEl cliente conserva: IAM, código de la app, datos, configuración",
+        "explanation": "Subir en la pila entrega más capas al proveedor, pero la identidad, los datos y la configuración siempre quedan con el cliente; ahí ocurren la mayoría de las brechas en la nube.",
+        "title": "Responsabilidad compartida para una carga de trabajo"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/"
+      },
+      {
+        "title": "Microsoft Cloud Adoption Framework",
+        "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/"
+      },
+      {
+        "title": "Google Cloud Architecture Framework",
+        "url": "https://cloud.google.com/architecture/framework"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "IaaS alquila infraestructura en bruto (gestionas el sistema operativo hacia arriba), PaaS alquila una plataforma (gestionas el código y los datos), SaaS alquila software terminado (gestionas usuarios, accesos y datos). Cuanto más alta la pila, menos controlas, y más asegura el proveedor. Las nubes públicas son multiinquilino y compartidas, las privadas son dedicadas, la híbrida mezcla ambas y las comunitarias sirven a organizaciones pares.",
+          "Las malas configuraciones —buckets de almacenamiento públicos, grupos de seguridad abiertos, claves expuestas— causan más brechas que los zero-days. La gestión de la postura de seguridad en la nube (CSPM) las busca continuamente. Las migraciones «lift-and-shift» mueven las cargas de trabajo sin cambios, lo que es rápido pero traslada las debilidades locales a la nube."
+        ],
+        "heading": "Modelos y la línea compartida"
+      },
+      {
+        "body": [
+          "Los hipervisores de tipo 1 se ejecutan sobre el metal desnudo, mientras que los de tipo 2 se ejecutan sobre un sistema operativo anfitrión. La proliferación de VM —máquinas virtuales sin seguimiento ni parches— es un fallo de gestión de activos, y el escape de VM (el invitado que se escapa al hipervisor) es raro pero catastrófico. Los contenedores comparten el kernel del anfitrión, así que un error del kernel libera a todos los contenedores del anfitrión: ejecútalos como no root, mantén imágenes mínimas y analízalas en CI.",
+          "Endurece con imágenes doradas (plantillas aprobadas), infraestructura inmutable (reemplazar en vez de parchear), análisis de infraestructura como código y secretos inyectados en tiempo de ejecución, nunca incrustados en las imágenes. La confianza cero («nunca confiar, siempre verificar») reemplaza la red plana de la era VPN por un acceso por solicitud, consciente de la identidad; la microsegmentación y las mallas de servicios (TLS mutuo entre servicios) son su expresión en la red."
+        ],
+        "heading": "Virtualización, contenedores y confianza cero"
+      },
+      {
+        "body": [
+          "La mayoría de las brechas en la nube provienen de la configuración, no de ataques contra el proveedor. Los errores recurrentes son buckets o blobs de almacenamiento dejados públicos, permisos IAM demasiado amplios como acciones comodín o roles de administración sin usar, claves de acceso de larga duración confirmadas en el código, grupos de seguridad abiertos a 0.0.0.0/0 en puertos de gestión y registros que nunca se activaron, de modo que no queda constancia cuando algo sale mal.",
+          "Las soluciones son sobre todo barreras de protección, no heroísmo: bloquea el acceso público a nivel de cuenta, impone el privilegio mínimo con políticas revisadas por herramientas como IAM Access Analyzer, usa roles y credenciales de corta duración en vez de claves, analiza la infraestructura como código antes del despliegue y ejecuta controles continuos de postura (CSPM) que alerten cuando un recurso se desvíe de la línea base."
+        ],
+        "heading": "Malas configuraciones frecuentes en la nube"
+      }
+    ],
+    "overview": [
+      "La seguridad en la nube empieza con una verdad incómoda: la mayoría de las brechas en la nube son una mala configuración del cliente, no un fallo del proveedor. El modelo de responsabilidad compartida traza la línea, y Security+ espera que la traces de forma distinta para IaaS, PaaS y SaaS.",
+      "Esta lección cubre los modelos de servicio y despliegue en la nube, la seguridad de la virtualización y los contenedores, y la dirección de confianza cero (zero trust) hacia la que avanza la arquitectura moderna, además de los controles prácticos (CSPM, imágenes doradas, gestión de secretos) que mantienen seguros los entornos en la nube."
+    ]
+  },
+  "cy-net-arch": {
+    "cheatSheet": [
+      [
+        "DMZ",
+        "Red intermedia; cortafuegos en ambos lados"
+      ],
+      [
+        "Nunca en la DMZ",
+        "Las bases de datos"
+      ],
+      [
+        "Objetivo de la segmentación",
+        "Limitar el movimiento lateral"
+      ],
+      [
+        "Host bastión",
+        "Única entrada admin endurecida"
+      ],
+      [
+        "Honeypot",
+        "Señuelo; cualquier contacto = alerta"
+      ],
+      [
+        "Honeytoken",
+        "Credencial falsa como trampa"
+      ],
+      [
+        "Aislamiento físico",
+        "Ningún camino de red en absoluto"
+      ],
+      [
+        "Diodo de datos",
+        "Flujo unidireccional en el hardware"
+      ],
+      [
+        "WAF",
+        "Filtra ataques HTTP"
+      ],
+      [
+        "IDS frente a IPS",
+        "Solo alertar frente a bloquear en línea"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Zona      Entrante permitido desde     Puertos\n--------  ---------------------------  ---------\nDMZ/web   Internet                     443\nApp       Solo nivel web               8443\nBD        Solo nivel app               5432\nGestión   Solo host de salto admin     22, 3389\nDefecto   denegar todo, registrar denegaciones",
+        "explanation": "Cada nivel habla solo con su vecino, de modo que un servidor web comprometido no puede alcanzar la base de datos directamente. La denegación por defecto y el registro hacen visible el movimiento lateral.",
+        "title": "Reglas de segmentación de tres niveles"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-41 Rev. 1: directrices sobre cortafuegos y su política",
+        "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+      },
+      {
+        "title": "Modelo de madurez de confianza cero de CISA",
+        "url": "https://www.cisa.gov/zero-trust-maturity-model"
+      },
+      {
+        "title": "NIST SP 800-207: arquitectura de confianza cero",
+        "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Una DMZ (subred filtrada) es una red intermedia entre Internet y la LAN interna, protegida por cortafuegos en ambos lados. Ahí pertenecen los servidores web, los relés de correo y los concentradores VPN; las bases de datos nunca: si un host de la DMZ cae, los datos permanecen dentro.",
+          "La segmentación limita el movimiento lateral y el radio de impacto: un portátil comprometido nunca debería alcanzar la tecnología operacional. Las VLAN separan en la capa 2 (cuidado con el salto de VLAN por doble etiquetado) mientras que las subredes separan en la capa 3, y la microsegmentación lleva la política hasta cargas de trabajo individuales. Un host de salto (bastión) es el único punto de entrada endurecido para la administración: protégelo con MFA, registra todo y nunca uses RDP hacia los servidores directamente desde las VLAN de usuarios."
+        ],
+        "heading": "Zonas y segmentación"
+      },
+      {
+        "body": [
+          "Los honeypots son sistemas señuelo que alertan en cuanto se tocan: ningún usuario legítimo lo haría, así que la señal es casi pura. Las honeynets escalan la idea a redes falsas enteras, y los honeytokens son credenciales o archivos falsos (una clave AWS falsa en el código) que disparan una alerta inmediata. Los aislamientos físicos aíslan sin ningún camino de red (aunque los USB y los internos los puentean), mientras que los diodos de datos imponen un flujo unidireccional en el hardware.",
+          "Los cortafuegos con estado siguen las conexiones en vez de juzgar paquetes aislados, y las políticas de zonas deniegan por defecto entre zonas de confianza. Un WAF filtra ataques de la capa HTTP frente a las aplicaciones web, un IDS solo alerta mientras que un IPS bloquea en línea (ajústalo primero en modo IDS para evitar caídas por falsos positivos), y los proxies inversos terminan las conexiones de los clientes para que los servidores de origen permanezcan ocultos."
+        ],
+        "heading": "Engaño, aislamiento y cumplimiento"
+      },
+      {
+        "body": [
+          "Un diagrama de segmentación es una afirmación; las pruebas lo convierten en evidencia. Desde un host de cada zona, intenta alcanzar los servicios que el diseño dice que deben estar bloqueados, por ejemplo el puerto de la base de datos desde la VLAN de usuarios, y confirma que la conexión falla y que el cortafuegos registra la denegación. Herramientas como nmap desde dentro de cada segmento, o la simulación automatizada de brechas y ataques, lo hacen repetible.",
+          "Vuelve a probar después de los cambios. Las reglas se acumulan con el tiempo: un «any-any» temporal añadido para una migración, un grupo de objetos demasiado amplio, una ruta VPN olvidada. Una revisión regular de reglas que elimine las no usadas y las eclipsadas, combinada con un control de cambios que exija un responsable del negocio para cada regla, mantiene la segmentación que el diseño pretendía."
+        ],
+        "heading": "Verificar que la segmentación funciona"
+      }
+    ],
+    "overview": [
+      "La arquitectura de red es donde la política de seguridad se convierte en geografía: qué está en la DMZ, qué VLAN pueden alcanzarse entre sí y dónde está el único punto de entrada vigilado. Si la topología es correcta, la mayoría de los ataques se quedan sin camino.",
+      "Esta lección cubre las DMZ, la segmentación (VLAN, microsegmentación), los hosts bastión, el engaño (honeypots, honeynets, honeytokens), los aislamientos físicos (air gaps) y los diodos de datos, y los conceptos de cortafuegos e IDS/IPS que hacen cumplir todo ello."
+    ]
+  },
+  "cy-secure-proto": {
+    "cheatSheet": [
+      [
+        "TLS 1.3",
+        "Más rápido, cifrados débiles abandonados"
+      ],
+      [
+        "HSTS",
+        "Fuerza HTTPS, bloquea la degradación"
+      ],
+      [
+        "S/MIME",
+        "Cifrado + firma de correo"
+      ],
+      [
+        "SFTP frente a FTPS",
+        "Sobre SSH:22 frente a FTP sobre TLS"
+      ],
+      [
+        "SNMPv3",
+        "Añade autenticación + cifrado"
+      ],
+      [
+        "Túnel / ESP IPSec",
+        "Paquete entero / cifrar+autenticar"
+      ],
+      [
+        "Túnel dividido frente a completo",
+        "Solo corporativo frente a todo el tráfico por VPN"
+      ],
+      [
+        "SAE de WPA3",
+        "Resiste diccionarios fuera de línea"
+      ],
+      [
+        "Enterprise frente a Personal",
+        "802.1X por usuario frente a PSK compartida"
+      ],
+      [
+        "Gemelo malvado",
+        "AP falso que clona un SSID real"
+      ],
+      [
+        "Mitigación de desautenticación",
+        "Tramas de gestión protegidas 802.11w"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Inseguro   Puerto  Reemplazar con      Puerto\n---------  ------  ------------------  ------\nTelnet     23      SSH                 22\nFTP        21      SFTP / FTPS         22 / 990\nHTTP       80      HTTPS (TLS 1.2+)    443\nLDAP       389     LDAPS               636\nSNMPv1/2c  161     SNMPv3 (authPriv)   161\nPOP3/IMAP  110/143 POP3S/IMAPS         995/993",
+        "explanation": "Los protocolos heredados envían las credenciales en texto claro. Sus versiones seguras añaden cifrado y autenticación, normalmente en otro puerto.",
+        "title": "Reemplazos de protocolos inseguros"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "RFC 8446: el protocolo Transport Layer Security (TLS) versión 1.3",
+        "url": "https://www.rfc-editor.org/info/rfc8446/"
+      },
+      {
+        "title": "RFC 4301: arquitectura de seguridad para el protocolo de Internet",
+        "url": "https://www.rfc-editor.org/info/rfc4301/"
+      },
+      {
+        "title": "Mozilla — TLS del lado del servidor",
+        "url": "https://wiki.mozilla.org/Security/Server_Side_TLS"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "TLS proporciona confidencialidad, integridad y autenticación del servidor; la versión 1.3 es más rápida, abandona los cifrados débiles y cifra más del saludo: desactiva SSL y todo lo inferior a 1.2. Las autoridades de certificación avalan las claves públicas, las cabeceras HSTS fuerzan a los navegadores a usar HTTPS (derrotando los ataques de degradación), y la fijación de certificados hace que una app confíe solo en certificados específicos sin importar el almacén de CA.",
+          "SSH reemplaza a Telnet en texto claro para todo, SFTP (sobre SSH) supera a FTPS (FTP sobre TLS) para transferir archivos, SNMPv3 añade la autenticación y el cifrado que les faltan a las cadenas de comunidad de v1/v2c, LDAPS cifra las consultas de directorio, y DNSSEC valida las respuestas DNS contra el envenenamiento de caché. El modo ESP de IPSec (cifrar más autenticar) en modo túnel es la construcción estándar de la VPN sitio a sitio."
+        ],
+        "heading": "TLS, certificados y servicios seguros"
+      },
+      {
+        "body": [
+          "Las VPN de túnel dividido envían solo el tráfico corporativo por el túnel (más rápido), mientras que el túnel completo envía todo (inspeccionable y controlado). Las VPN sitio a sitio enlazan redes; las de acceso remoto enlazan usuarios itinerantes. La VPN siempre activa se conecta antes del inicio de sesión del usuario, de modo que la política y los parches se aplican fuera de la red.",
+          "WPA3 reemplaza los saludos rompibles de WPA2 con SAE, que resiste los ataques de diccionario fuera de línea; WPA2-Enterprise añade autenticación 802.1X por usuario vía RADIUS en vez de una única PSK compartida. Los puntos de acceso no autorizados y los gemelos malvados (evil twins, AP falsos que clonan un SSID real) se contrarrestan con prevención de intrusiones inalámbrica y NAC en el lado cableado. Los ataques de desautenticación falsifican tramas de desconexión para capturar saludos: las tramas de gestión protegidas 802.11w los mitigan. Bluetooth y NFC traen riesgos de corto alcance (intercepción de emparejamiento, ataques de retransmisión); mantén apagado el modo detectable."
+        ],
+        "heading": "Diseños VPN e inalámbricos"
+      },
+      {
+        "body": [
+          "Una buena elección de protocolo se socava fácilmente con ajustes débiles, así que prueba lo que un servidor ofrece realmente. `openssl s_client -connect host:443 -tls1_1` debería fallar en un servidor moderno, y herramientas como testssl.sh o la prueba Qualys SSL Labs enumeran las versiones de protocolo admitidas, los conjuntos de cifrado, los problemas de la cadena de certificados y la falta de HSTS.",
+          "Una línea base sólida hoy es solo TLS 1.2 y 1.3, intercambio de claves con secreto hacia adelante (ECDHE), cifrados AEAD como AES-GCM o ChaCha20-Poly1305, una cadena de certificados completa, certificados renovados automáticamente antes de caducar y HSTS en los servicios web. Desactiva los protocolos antiguos como SSL 3.0, TLS 1.0 y 1.1 en todas partes, incluidos los servicios internos fáciles de olvidar."
+        ],
+        "heading": "Comprobar una configuración TLS"
+      }
+    ],
+    "overview": [
+      "Los protocolos son promesas sobre cómo se mueven los datos, y las versiones seguras de los protocolos familiares son donde vive la mayor parte de la seguridad diaria: la S que convierte HTTP en HTTPS, el 3 que convierte SNMPv2c en SNMPv3, el túnel que convierte el acceso remoto de una exposición en un no-evento.",
+      "Esta lección cubre TLS y los certificados, los protocolos seguros de gestión y transferencia de archivos, IPSec, los diseños VPN y la seguridad inalámbrica desde WPA3 hasta Bluetooth: el conocimiento de protocolos que Security+ examina directamente."
+    ]
+  },
+  "cy-crypto": {
+    "cheatSheet": [
+      [
+        "Diffie-Hellman",
+        "Acordar un secreto por un canal público"
+      ],
+      [
+        "Sobre digital",
+        "Clave de mensaje simétrica, cifrada asimétricamente"
+      ],
+      [
+        "DV / OV / EV",
+        "Validación de dominio / organización / extendida"
+      ],
+      [
+        "Comodín frente a SAN",
+        "Subdominios *.dominio frente a varios nombres distintos"
+      ],
+      [
+        "Autofirmado",
+        "Cifra bien; sin aval confiable"
+      ],
+      [
+        "Depósito de claves",
+        "Un tercero guarda copias para recuperación"
+      ],
+      [
+        "HSM frente a TPM",
+        "Bóveda de red frente a chip de placa base"
+      ],
+      [
+        "AES-GCM",
+        "Cifrado autenticado: confidencialidad + integridad"
+      ],
+      [
+        "Pasos de la firma",
+        "Hash, luego cifrar el hash con la clave privada"
+      ],
+      [
+        "Validación de cadena",
+        "Hoja → intermedio → raíz confiable"
+      ],
+      [
+        "Fijación",
+        "La app acepta solo una clave específica"
+      ],
+      [
+        "ECC P-256",
+        "≈ fuerza RSA-3072, mucho menos cómputo"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "$ echo -n 'hello' | sha256sum\n2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824   (unidireccional)\n\n$ openssl enc -aes-256-gcm ...          # reversible con la clave (confidencialidad)\n$ openssl dgst -sha256 -sign key.pem file  # la clave privada firma, la pública verifica (integridad + origen)",
+        "explanation": "El hashing prueba que el contenido no cambió, el cifrado lo oculta y una firma prueba quién lo produjo. Las contraseñas se almacenan con hashes lentos con sal (Argon2id, bcrypt), nunca cifradas.",
+        "title": "Hashing frente a cifrado frente a firma"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-175B Rev. 1: guía para usar estándares criptográficos",
+        "url": "https://csrc.nist.gov/pubs/sp/800/175/b/r1/final"
+      },
+      {
+        "title": "RFC 5280: infraestructura de clave pública de Internet X.509, perfil de certificado y CRL",
+        "url": "https://www.rfc-editor.org/info/rfc5280/"
+      },
+      {
+        "title": "OWASP — hoja de referencia de almacenamiento criptográfico",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Dos partes que nunca se han conocido pueden aun así acordar un secreto por un canal público usando Diffie-Hellman: cada una combina un valor privado con el valor público de la otra, y ambas llegan al mismo secreto mientras los espías no pueden. Resuelve la distribución de claves sin transmitir nunca la clave misma.",
+          "Los sistemas reales rara vez usan un solo tipo de cifrado. Un sobre digital cifra el mensaje con una clave simétrica rápida y luego cifra esa clave con la clave pública del destinatario: velocidad simétrica para los datos en masa, comodidad asimétrica para la clave. Los saludos TLS funcionan igual, y las claves efímeras por sesión dan secreto hacia adelante perfecto.",
+          "Los cifrados por bloques como AES cifran trozos de tamaño fijo; los cifrados de flujo cifran bit a bit. Prefiere modos autenticados como AES-GCM, que agrupan confidencialidad e integridad, frente al CBC simple, que necesita un HMAC separado para detectar manipulaciones. Y recuerda la división fundamental: el hashing es unidireccional sin clave, el cifrado es reversible con una."
+        ],
+        "heading": "Acordar secretos y mezclar cifrados"
+      },
+      {
+        "body": [
+          "Un certificado vincula una clave pública a una identidad, avalada por una autoridad de certificación. Los certificados de validación de dominio (DV) solo prueban el control del dominio; los de validación de organización (OV) verifican la empresa; los de validación extendida (EV) examinan rigurosamente. Los tres cifran idénticamente: la diferencia es cuánta identidad se comprobó.",
+          "Elige comodines (*.example.com) para muchos subdominios de un dominio, y certificados SAN cuando un certificado debe cubrir varios nombres distintos. Los certificados autofirmados cifran bien, pero ningún tercero confiable los avala, así que los navegadores advierten: aceptable en un laboratorio, no en producción.",
+          "La confianza baja por una cadena: la hoja fue firmada por un intermedio, firmado por una raíz en la que tu sistema confía. Los intermedios existen para que la clave raíz pueda permanecer fuera de línea; si un intermedio se compromete, puede revocarse sin reemplazar la raíz. La fijación de certificados va más lejos —una app acepta solo una clave específica—, derrotando ataques de CA fraudulenta a costa de rotaciones dolorosas."
+        ],
+        "heading": "Certificados y la PKI que los respalda"
+      },
+      {
+        "body": [
+          "Una firma digital es un hash del mensaje cifrado con la clave privada del remitente. La verificación descifra con la clave pública, vuelve a aplicar el hash y compara. Prueba origen e integridad, pero no confidencialidad, ya que cualquiera puede leer un mensaje firmado.",
+          "Las claves necesitan hogares y ciclos de vida. Un módulo de seguridad de hardware (HSM) es una bóveda conectada a la red que sirve claves a muchos sistemas; un TPM es un chip que vincula claves a una sola placa base. Rota las claves según un calendario e inmediatamente ante una sospecha de compromiso, y nunca las incrustes en el software entregado: quien descargue la app posee la clave.",
+          "La criptografía de curva elíptica da más fuerza por bit que RSA: una curva de 256 bits rivaliza con RSA-3072, por lo que ECC domina en teléfonos y dispositivos restringidos. Y cuando el secreto también debe ocultar la existencia misma del mensaje, la esteganografía esconde datos dentro de archivos inocentes, pero, a diferencia del cifrado, no ofrece ninguna garantía matemática una vez descubierta."
+        ],
+        "heading": "Claves, firmas y dónde viven"
+      }
+    ],
+    "overview": [
+      "La criptografía es la maquinaria silenciosa bajo casi cada control de seguridad: el TLS que protege un inicio de sesión, el hash que prueba que un archivo está intacto, la firma que hace confiable una actualización de software. Security+ espera que conozcas no solo los nombres, sino también cuándo encaja cada herramienta.",
+      "Esta lección cubre cómo los desconocidos acuerdan secretos (intercambio de claves), cómo el cifrado híbrido obtiene lo mejor de ambos mundos, qué prueban realmente los certificados y cómo las piezas —cifrados, hashes, firmas— se combinan en sistemas funcionales."
+    ]
+  },
+  "cy-concepts": {
+    "cheatSheet": [
+      [
+        "Ransomware cifrando archivos",
+        "Disponibilidad (+ confidencialidad si robados)"
+      ],
+      [
+        "Saldos erróneos, sin caída",
+        "Integridad"
+      ],
+      [
+        "DDoS en la tienda web",
+        "Disponibilidad"
+      ],
+      [
+        "Credenciales HTTP espiadas",
+        "Confidencialidad"
+      ],
+      [
+        "AAA",
+        "Autenticar, autorizar, registrar"
+      ],
+      [
+        "Denegación implícita",
+        "Denegar salvo permiso explícito"
+      ],
+      [
+        "Confianza cero",
+        "Nunca confiar, siempre verificar, continuamente"
+      ],
+      [
+        "Microsegmentación",
+        "Zonas diminutas aisladas limitan el movimiento lateral"
+      ],
+      [
+        "Bolardos / esclusa / Faraday",
+        "Antiariete / anti-seguimiento / antirradio"
+      ],
+      [
+        "FAR frente a FRR",
+        "Admitir erróneamente frente a denegar erróneamente; el CER compara"
+      ],
+      [
+        "Trampa biométrica",
+        "No se puede revocar una huella"
+      ],
+      [
+        "Separación de funciones",
+        "Ninguna persona sola completa el fraude"
+      ],
+      [
+        "Vacaciones obligatorias",
+        "El fraude que necesita cobertura se deshace"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Activo: base de datos de clientes\nPolítica   clasificación de datos, revisiones de acceso\nFísica     centro de datos controlado por credencial\nPerímetro  cortafuegos, WAF\nRed        BD en subred aislada\nHost       SO endurecido, EDR\nApp        consultas parametrizadas, usuario BD de privilegio mínimo\nDatos      cifrado en reposo, enmascaramiento de columnas",
+        "explanation": "Ninguna capa sola es perfecta; un atacante que evita el WAF aún se encuentra con el privilegio mínimo y el cifrado.",
+        "title": "Defensa en profundidad alrededor de un activo"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Marco de Ciberseguridad del NIST",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "Certificación CompTIA Security+",
+        "url": "https://www.comptia.org/en-us/certifications/security/"
+      },
+      {
+        "title": "ISO/IEC 27001 — gestión de la seguridad de la información",
+        "url": "https://www.iso.org/standard/27001"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "La confidencialidad mantiene los secretos en secreto, la integridad mantiene los datos confiables, la disponibilidad mantiene los sistemas alcanzables. El ransomware que cifra tus archivos ataca la disponibilidad; cuando también los roba para una doble extorsión, la confidencialidad también cae. Una base de datos con saldos erróneos pero sin caída es un fallo de integridad, y solo una copia limpia verificada la restaura, no cualquier copia de seguridad.",
+          "La redundancia —RAID, clústeres, generadores— compra disponibilidad. Los hashes, las sumas de verificación y el control de versiones compran integridad detectando cambios. El cifrado compra confidencialidad. La mayoría de los controles reales sirven principalmente a un objetivo; saber cuál te dice qué rompe realmente un ataque dado.",
+          "AAA separa tres preguntas: autenticación (probar quién eres), autorización (qué puedes hacer) y registro (una constancia de lo que hiciste). Una credencial que abre la puerta pero no registra nada falló en el registro, y sin esa constancia la respuesta a incidentes está ciega. La autorización debería denegar implícitamente por defecto: nada está permitido salvo concesión explícita."
+        ],
+        "heading": "CIA y AAA en la práctica"
+      },
+      {
+        "body": [
+          "El viejo modelo del castillo y el foso confiaba en todo lo que estaba dentro de la red. La confianza cero no supone ninguna confianza implícita por ubicación: cada solicitud se verifica continuamente, según la identidad, la salud del dispositivo y el contexto. Un portátil comprometido en la LAN no obtiene ningún pase libre.",
+          "La microsegmentación corta la red en zonas diminutas y aisladas, de modo que penetrar una no abre el resto. La validación continua vuelve a comprobar durante toda la sesión en vez de una sola vez al iniciar sesión. El motor de políticas decide, el administrador configura y el punto de aplicación aplica: las tres piezas lógicas de una arquitectura NIST 800-207.",
+          "La defensa en profundidad apila controles para que un fallo no sea una brecha: si el phishing vence a la formación, MFA y EDR aún se interponen. «Suponer la brecha» diseña la detección, la segmentación y el privilegio mínimo como si los atacantes ya estuvieran dentro, porque eventualmente lo estarán."
+        ],
+        "heading": "Confianza cero y defensa en capas"
+      },
+      {
+        "body": [
+          "Los controles físicos son la capa más externa. Los bolardos detienen vehículos ariete; una esclusa —dos puertas entrelazadas donde la segunda se abre solo tras cerrarse la primera— derrota el seguimiento pegado (tailgating); una jaula de Faraday bloquea todas las señales de radio para salas donde preocupa la exfiltración inalámbrica. Los cables de seguridad disuaden el robo oportunista de portátiles, y los registros de visitantes con escoltas mantienen responsables a los no empleados.",
+          "La biometría autentica «algo que eres»: huella, iris, rostro, voz. Dos tasas de error la gobiernan —la tasa de falsa aceptación (admitir erróneamente) y la tasa de falso rechazo (denegar erróneamente)— y bajar una sube la otra. La tasa de error cruzado, donde ambas son iguales, permite comparar sistemas objetivamente.",
+          "La trampa de la biometría es la permanencia: no puedes revocar una huella comprometida. Úsala por comodidad y combínala con algo revocable —un PIN o un token— donde lo que está en juego es alto."
+        ],
+        "heading": "Seguridad física y biometría"
+      },
+      {
+        "body": [
+          "La separación de funciones divide las tareas críticas para que ninguna persona sola pueda completar un fraude: quien aprueba los pagos no puede también emitirlos. El doble control va más lejos, exigiendo dos personas autorizadas para una acción sensible, como en las ceremonias de claves y las grandes transferencias.",
+          "La rotación de puestos expone el fraude poniendo ojos frescos en un rol, y las vacaciones obligatorias fuerzan una pausa en cualquier esquema que necesite cobertura constante: ambos son controles antifraude clásicos, especialmente en finanzas. La «necesidad de saber» limita el acceso a la información a quienes su rol lo requiere.",
+          "Estos principios se componen: la clasificación etiqueta los datos, la necesidad de saber limita quién los ve, el privilegio mínimo limita qué pueden hacer con ellos, y la separación de funciones garantiza que ninguna persona controle toda la cadena."
+        ],
+        "heading": "Principios de diseño que previenen el fraude"
+      }
+    ],
+    "overview": [
+      "Antes que cualquier herramienta o protocolo, la seguridad descansa en un puñado de ideas que aparecen en cada examen y en cada revisión de diseño real: qué proteges (la tríada CIA), quién entra (AAA) y cómo organizas la confianza (confianza cero, defensa en profundidad, privilegio mínimo).",
+      "Esta lección convierte esas abstracciones en instintos de trabajo: qué objetivo golpea un ataque de ransomware, por qué una esclusa vence a un cartel cortés y cómo se compensan realmente las tasas de error biométrico."
+    ]
+  },
+  "cy-risk": {
+    "cheatSheet": [
+      [
+        "Cualitativo frente a cuantitativo",
+        "Calificaciones frente a cifras en dólares (ALE)"
+      ],
+      [
+        "Matriz de riesgos",
+        "Probabilidad × impacto"
+      ],
+      [
+        "Inherente frente a residual",
+        "Antes de los controles frente a después"
+      ],
+      [
+        "Apetito frente a tolerancia",
+        "Cuánto se acepta frente a variación permitida"
+      ],
+      [
+        "Propietario del riesgo",
+        "El negocio, no seguridad"
+      ],
+      [
+        "ALE $50k × 0,5 ARO",
+        "$25k justifican controles más baratos"
+      ],
+      [
+        "Resultados del BIA",
+        "Funciones críticas, RTO/RPO, dependencias"
+      ],
+      [
+        "MTD",
+        "El RTO debe caber dentro"
+      ],
+      [
+        "BCP frente a DRP",
+        "Del negocio frente a de TI; DRP ⊂ BCP"
+      ],
+      [
+        "Caliente / tibio / frío",
+        "Listo / horas / espacio vacío"
+      ],
+      [
+        "Incremental frente a diferencial",
+        "Desde la última copia frente a desde la última completa"
+      ],
+      [
+        "Escalera de pruebas",
+        "De mesa → funcional → interrupción completa"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "ID del riesgo: R-014\nEscenario:     Un ransomware cifra los servidores de archivos vía phishing\nProbabilidad:  Probable (4/5)\nImpacto:       Mayor (4/5)           -> Riesgo inherente 16 (Alto)\nControles:     EDR, copias fuera de línea, formación anti-phishing\nResidual:      Posible (3) x Moderado (3) = 9 (Medio)\nTratamiento:   Mitigar; responsable CIO; revisión trimestral",
+        "explanation": "El registro consigna el riesgo inherente, los controles y el riesgo residual, con un responsable. La dirección decide luego si el residual está dentro del apetito.",
+        "title": "Entrada cualitativa en el registro de riesgos"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-30 Rev. 1: guía para realizar evaluaciones de riesgos",
+        "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final"
+      },
+      {
+        "title": "NIST SP 800-37 Rev. 2: marco de gestión de riesgos",
+        "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final"
+      },
+      {
+        "title": "Instituto FAIR — análisis factorial del riesgo de información",
+        "url": "https://www.fairinstitute.org/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Las evaluaciones cualitativas califican los riesgos alto, medio o bajo: rápido y barato. Las cuantitativas les ponen números: la expectativa de pérdida única por la tasa anualizada de ocurrencia da la expectativa de pérdida anualizada en dólares. Usa lo cualitativo para velocidad, lo cuantitativo cuando necesites justificar un presupuesto.",
+          "Una matriz de riesgos traza la probabilidad contra el impacto, de modo que la esquina roja —probabilidad alta por impacto alto— exige acción primero. El riesgo inherente es el que enfrentas antes de los controles; el riesgo residual es lo que queda después. El objetivo nunca es riesgo cero; es un riesgo residual igual o inferior al apetito que fijó la dirección.",
+          "Existen cuatro respuestas para cualquier riesgo: mitigarlo con controles, transferirlo con seguros o subcontratación, aceptarlo con aprobación formal o evitarlo deteniendo la actividad. La aceptación es una decisión documentada con fecha de caducidad, no negligencia, y la transferencia nunca elimina tu responsabilidad residual."
+        ],
+        "heading": "Medir y responder al riesgo"
+      },
+      {
+        "body": [
+          "El análisis de impacto en el negocio identifica las funciones críticas, fija para cada una los objetivos de tiempo y punto de recuperación, y mapea las dependencias que necesitan. Sus resultados —no la intuición de nadie— impulsan el presupuesto de continuidad. El tiempo máximo de inactividad tolerable lo corona todo: el RTO debe caber dentro del MTD o la recuperación es teatro.",
+          "El plan de continuidad del negocio mantiene en marcha a toda la organización y pertenece a la dirección del negocio; el plan de recuperación ante desastres restaura los sistemas de TI y pertenece a TI. El DRP es un subconjunto del BCP. La planificación de sucesión nombra suplentes capacitados para cada rol crítico, porque los incidentes no esperan a que vuelva el único experto.",
+          "Ajusta los sitios alternos al RTO: los sitios calientes funcionan listos para una recuperación de segundos a minutos, los tibios necesitan horas, los fríos son espacio vacío para reconstrucciones de días. Separa geográficamente los sitios principal y de recuperación —un desastre regional no debe llevarse ambos— y considera las redes eléctricas y las llanuras de inundación, no solo el kilometraje."
+        ],
+        "heading": "Análisis de impacto en el negocio y continuidad"
+      },
+      {
+        "body": [
+          "Las copias completas copian todo; la incremental copia los cambios desde la última copia de cualquier tipo (rápida a diario, lenta de restaurar); la diferencial copia los cambios desde la última completa (el camino intermedio). Alinea la frecuencia de copias con el objetivo de punto de recuperación: una cinta semanal no puede servir un RPO de cuatro horas.",
+          "Prueba el realismo por etapas: los ejercicios de mesa hablan de un escenario, los ejercicios funcionales realmente conmutan los sistemas, las pruebas de interrupción completa ejecutan el negocio desde el sitio alterno. Escala gradualmente, porque las pruebas más realistas arriesgan una interrupción real. Prueba los generadores bajo carga cada mes: un generador sin probar es una esperanza, no un control.",
+          "La continuidad vive o muere por la comunicación: quién contacta a quién, por qué canales fuera de banda, con mensajes redactados de antemano para el personal, los clientes, los reguladores y los medios. Ensaya los árboles de llamadas: la gente cambia de número, y un simulacro encuentra las ramas muertas antes que las 2 a. m."
+        ],
+        "heading": "Copias de seguridad, pruebas y comunicación"
+      }
+    ],
+    "overview": [
+      "La seguridad existe para gestionar el riesgo, no para eliminarlo, y el riesgo es un lenguaje de negocios, no técnico. Los líderes deciden cuánto riesgo aceptar; tu trabajo es medirlo honestamente, ponerle precio en dólares o calificaciones claras y bajarlo hasta la línea que trazaron.",
+      "Esta lección cubre cómo se evalúan y responden los riesgos, qué produce un análisis de impacto en el negocio y cómo la planificación de continuidad mantiene viva a la organización cuando los controles fallan."
+    ]
+  },
+  "cy-governance": {
+    "cheatSheet": [
+      [
+        "HIPAA",
+        "PHI; aviso de brecha en 60 días"
+      ],
+      [
+        "SOX 404",
+        "TI controlada para información financiera"
+      ],
+      [
+        "CCPA/CPRA",
+        "Saber, eliminar, optar por no vender"
+      ],
+      [
+        "PCI DSS",
+        "12 familias; el volumen fija SAQ frente a ROC"
+      ],
+      [
+        "Derechos RGPD",
+        "Acceso, rectificación, supresión, portabilidad, oposición"
+      ],
+      [
+        "RMF del NIST",
+        "Preparar→Categorizar→Seleccionar→Implementar→Evaluar→Autorizar→Supervisar"
+      ],
+      [
+        "27001 frente a 27002",
+        "SGSI certificable frente a código de práctica"
+      ],
+      [
+        "CIS IG1/2/3",
+        "Higiene básica → madura"
+      ],
+      [
+        "Criterios SOC 2",
+        "Seguridad + D, IP, C, P"
+      ],
+      [
+        "Gobernar CSF 2.0",
+        "Contexto, estrategia de riesgo, cadena de suministro"
+      ],
+      [
+        "Contraseñas 800-63B",
+        "Largas, sin rotación forzada, comprobación de listas filtradas"
+      ],
+      [
+        "Auditoría interna frente a externa",
+        "Dirección/continua frente a reguladores/puntual"
+      ],
+      [
+        "Minimización / limitación de finalidad",
+        "Solo lo que necesitas / solo para lo recogido"
+      ],
+      [
+        "Responsable frente a encargado",
+        "Decide el porqué frente a actúa según instrucciones"
+      ],
+      [
+        "Riesgo de cuarta parte",
+        "Los proveedores de tus proveedores"
+      ],
+      [
+        "Requisitos de un SLA",
+        "Niveles, medición, remedios"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Política      «Todo acceso remoto debe usar MFA.»              (obligatorio, alto nivel)\nEstándar      «MFA debe ser FIDO2 o app autenticadora.»        (obligatorio, específico)\nProcedimiento «1. Abrir el portal  2. Registrar la clave  3. Probar ...»  (pasos obligatorios)\nDirectriz     «Guarda una clave de respaldo en un lugar seguro.»  (recomendado)",
+        "explanation": "Las políticas enuncian la intención y las aprueba la dirección; los estándares y procedimientos las hacen medibles; las directrices son consejos.",
+        "title": "Política, estándar, procedimiento, directriz"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Texto completo del RGPD",
+        "url": "https://gdpr-info.eu/"
+      },
+      {
+        "title": "NIST SP 800-53 Rev. 5: controles de seguridad y privacidad",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      },
+      {
+        "title": "Estándares PCI DSS",
+        "url": "https://www.pcisecuritystandards.org/standards/pci-dss/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "HIPAA protege la información de salud en manos de entidades cubiertas y sus socios comerciales, con notificación de brecha en 60 días. Sarbanes-Oxley exige información financiera confiable, lo que fuerza sistemas de TI controlados bajo la Sección 404. La Regla de Salvaguardas de la GLBA exige programas de seguridad escritos en instituciones financieras, definidas con amplitud suficiente para incluir concesionarios de autos que ofrecen financiación.",
+          "La CCPA/CPRA de California otorga a los consumidores derechos a saber, eliminar y optar por no participar en la venta o el intercambio de datos personales. FERPA protege los registros educativos de los estudiantes. FISMA hace que los sistemas federales se categoricen, controlen, evalúen, autoricen y supervisen continuamente mediante el Marco de Gestión de Riesgos del NIST.",
+          "PCI DSS es un estándar de la industria, no una ley, pero sus doce familias de requisitos atan a cualquiera que maneje datos de tarjetas, y el volumen de transacciones decide si te autoevalúas o enfrentas un Informe de Cumplimiento en sitio. El RGPD añade derechos de los interesados —acceso, rectificación, supresión, portabilidad, oposición— y la Directiva ePrivacy superpone el consentimiento de cookies."
+        ],
+        "heading": "El panorama del cumplimiento"
+      },
+      {
+        "body": [
+          "El Marco de Gestión de Riesgos del NIST se ejecuta en siete pasos, siendo la autorización una decisión de riesgo explícita.",
+          {
+            "stack": {
+              "items": [
+                {
+                  "badge": "1",
+                  "does": "Fijar el contexto, los roles y la estrategia de riesgo antes de cualquier trabajo en el sistema.",
+                  "name": "Preparar"
+                },
+                {
+                  "badge": "2",
+                  "does": "Calificar el sistema por el impacto de perder confidencialidad, integridad o disponibilidad.",
+                  "name": "Categorizar"
+                },
+                {
+                  "badge": "3",
+                  "does": "Elegir una línea base de controles y adaptarla.",
+                  "name": "Seleccionar"
+                },
+                {
+                  "badge": "4",
+                  "does": "Poner los controles en su sitio y documentarlos.",
+                  "name": "Implementar"
+                },
+                {
+                  "badge": "5",
+                  "does": "Probar que los controles funcionan como se pretendía.",
+                  "name": "Evaluar"
+                },
+                {
+                  "badge": "6",
+                  "does": "Un alto funcionario acepta explícitamente el riesgo residual.",
+                  "name": "Autorizar"
+                },
+                {
+                  "badge": "7",
+                  "does": "Vigilar los controles y el riesgo continuamente, y reevaluar ante cambios.",
+                  "name": "Supervisar"
+                }
+              ],
+              "title": "Marco de Gestión de Riesgos del NIST (SP 800-37)"
+            }
+          },
+          "ISO 27001 enuncia requisitos certificables para un sistema de gestión de seguridad de la información; ISO 27002 es el código de práctica complementario, e ISO 27701 extiende ambos a la privacidad.",
+          "Los Controles CIS v8 organizan dieciocho controles en Grupos de Implementación: IG1 es la higiene cibernética básica que toda organización debería alcanzar, IG2 e IG3 añaden profundidad para las maduras. SOC 2 informa sobre cinco criterios de servicios de confianza —Seguridad más Disponibilidad, Integridad del Procesamiento, Confidencialidad y Privacidad según se necesite— bajo el estándar de auditoría SSAE 18.",
+          "El CSF 2.0 del NIST añadió Gobernar como sexta función de alto nivel, colocando el contexto organizacional, la estrategia de riesgo y la supervisión de la cadena de suministro sobre las cinco originales.",
+          {
+            "stack": {
+              "items": [
+                {
+                  "badge": "GV",
+                  "does": "Contexto organizacional, estrategia de riesgo, política y supervisión de la cadena de suministro; se sitúa sobre las otras cinco.",
+                  "name": "Gobernar",
+                  "tag": "Nuevo en 2.0"
+                },
+                {
+                  "badge": "ID",
+                  "does": "Entender los activos, los riesgos y el contexto del negocio.",
+                  "name": "Identificar"
+                },
+                {
+                  "badge": "PR",
+                  "does": "Salvaguardas que limitan o contienen un incidente.",
+                  "name": "Proteger"
+                },
+                {
+                  "badge": "DE",
+                  "does": "Encontrar rápidamente eventos de ciberseguridad.",
+                  "name": "Detectar"
+                },
+                {
+                  "badge": "RS",
+                  "does": "Actuar ante un incidente detectado.",
+                  "name": "Responder"
+                },
+                {
+                  "badge": "RC",
+                  "does": "Restaurar capacidades y servicios.",
+                  "name": "Recuperar"
+                }
+              ],
+              "title": "Funciones del CSF 2.0 del NIST"
+            }
+          },
+          "Para la nube, la Matriz de Controles en la Nube de la CSA mapea los controles de proveedores a ISO, SOC 2 y otros, y FedRAMP estandariza la autorización para el uso federal estadounidense de la nube."
+        ],
+        "heading": "Marcos que organizan la seguridad"
+      },
+      {
+        "body": [
+          "Recoge y conserva solo lo que necesitas —la minimización de datos reduce tanto el radio de impacto de una brecha como la carga de cumplimiento— y úsalo solo para el fin recogido, que es la limitación de finalidad. Conoce tus regímenes de datos: la PII identifica a una persona, la PHI es datos de salud, la PCI es datos de titulares de tarjetas, cada uno desencadena leyes y manejos distintos.",
+          "La soberanía de datos significa que los datos responden a las leyes donde residen, impulsando las decisiones de residencia y región en la nube. El derecho de supresión es fácil de prometer y difícil de entregar: cada copia debe encontrarse entre copias de seguridad, registros, analíticas y sistemas de proveedores. La verdadera anonimización escapa del alcance del RGPD; la mera desidentificación, donde la reidentificación sigue siendo posible, no.",
+          "Incorpora la privacidad desde el principio en vez de añadirla después. El responsable decide los fines y medios y carga con la responsabilidad principal; el encargado actúa solo según instrucciones. Mover datos personales a través de fronteras necesita una decisión de adecuación, Cláusulas Contractuales Tipo o Normas Corporativas Vinculantes, y el tratamiento de alto riesgo desencadena primero una Evaluación de Impacto en la Protección de Datos."
+        ],
+        "heading": "Principios de privacidad y derechos sobre los datos"
+      },
+      {
+        "body": [
+          "Las políticas fijan la intención: el uso aceptable define el comportamiento permitido y las consecuencias; la retención de datos fija cuánto vive cada tipo y cómo muere; el BYOD descansa en la inscripción MDM más la contenedorización; y la política de IR autoriza, el plan organiza, el playbook ejecuta. NIST 800-63B modernizó el pensamiento sobre contraseñas: frases de paso largas, sin rotación forzada sin causa y comprobaciones contra listas filtradas.",
+          "Las auditorías internas sirven a la dirección y pueden ejecutarse continuamente; las externas sirven a reguladores o clientes y son puntuales. Un buen alcance enuncia objetivos, sistemas, período y criterios antes del trabajo de campo. Los hallazgos significan que un control falló y exigen respuestas con fecha; la auditoría continua reemplaza el muestreo anual con pruebas automatizadas siempre activas.",
+          "Examina a los proveedores antes de firmar —postura de seguridad, salud financiera, evidencia de cumplimiento, historial de incidentes— porque la palanca se evapora tras firmar el contrato. Exige cláusulas de derecho de auditoría, define SLA con medición y remedios (no deseos), y recuerda el riesgo de cuarta parte: los proveedores de tus proveedores, a quienes nunca examinaste. Da de baja por completo: las cuentas VPN huérfanas de proveedores son una vía clásica de brecha."
+        ],
+        "heading": "Políticas, auditorías y riesgo de terceros"
+      }
+    ],
+    "overview": [
+      "Alguien tiene que decidir qué significa «suficientemente seguro», probarlo ante terceros y mantener honestos a los proveedores. Eso es la gobernanza: las leyes que te constriñen, los marcos que te organizan, las auditorías que te verifican y los contratos que atan a tus terceros.",
+      "Esta lección mapea el panorama de cumplimiento que Security+ examina —HIPAA, SOX, PCI DSS, RGPD y compañía— además de los marcos, los principios de privacidad y las prácticas de riesgo de proveedores que convierten la política en prueba."
+    ]
+  },
+  "secplus-soc-scenarios": {
+    "cheatSheet": [
+      [
+        "Orden de clasificación",
+        "Contener → investigar → recuperar"
+      ],
+      [
+        "Viaje imposible",
+        "Dos lugares a la vez = compromiso hasta demostrar lo contrario"
+      ],
+      [
+        "Bombardeo push",
+        "Muchas solicitudes y luego una aprobación; mata la sesión"
+      ],
+      [
+        "Correlación",
+        "Señales débiles se componen en indicadores fuertes"
+      ],
+      [
+        "Ajuste de alertas",
+        "Estrechar el alcance, medir, nunca solo eliminar"
+      ],
+      [
+        "Caída silenciosa de EPS",
+        "Hueco de ingestión: una caída de detección"
+      ],
+      [
+        "Niveles de retención",
+        "Caliente 90 d / tibio meses / frío archivo de cumplimiento"
+      ],
+      [
+        "Método de caza",
+        "Hipótesis + línea base + investigación de atípicos"
+      ],
+      [
+        "Graduación SOAR",
+        "Solo alerta → humano en el bucle → autónomo"
+      ],
+      [
+        "Buen relevo",
+        "Cronología, IoC, preguntas abiertas, próximos pasos"
+      ],
+      [
+        "MTTD / MTTR",
+        "Medir hasta la recuperación completa, no la contención"
+      ],
+      [
+        "NTP",
+        "La sincronización de reloj es un control de seguridad para la correlación"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Escenario: los usuarios informan ventanas emergentes; el EDR muestra muchos hosts\n           contactando un dominio nuevo cada 5 minutos.\n\nPaso 1  ¿Qué está pasando?   Balizado -> C2 probable\nPaso 2  ¿Qué se pregunta?    «MEJOR primera acción»\nPaso 3  Eliminar:            reinstalar todo (demasiado pronto), ignorar (mal)\nPaso 4  Respuesta:           bloquear el dominio y aislar los hosts afectados",
+        "explanation": "Identifica el ataque y luego lee exactamente lo que pregunta la cuestión: primero, mejor o más probable. La contención suele venir antes que la erradicación.",
+        "title": "Trabajar una pregunta de escenario"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "title": "Sigma — formato de firma genérico para sistemas SIEM",
+        "url": "https://github.com/SigmaHQ/sigma"
+      },
+      {
+        "title": "SANS Internet Storm Center",
+        "url": "https://isc.sans.edu/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "La clasificación responde una pregunta: ¿es malicioso y sigue activo? Hasta saberlo, la postura defendible es la contención: desactivar la cuenta, aislar el host, revocar las sesiones. La investigación procede luego sin que el atacante observe o se propague. Cada minuto de acceso autenticado del atacante es una posible pérdida de datos.",
+          "El viaje imposible es física, no política: una cuenta en dos lugares a la vez está comprometida hasta demostrar lo contrario, y ninguna garantía de un gerente lo anula. El bombardeo de notificaciones push, el movimiento lateral a un controlador de dominio y el balizado comparten la misma señal: comportamiento de máquina que ninguna explicación humana justifica. Verifica después de la contención, nunca antes.",
+          "La correlación es la razón de ser de los SIEM: un inicio de sesión fallido desde un país nuevo significa poco solo, pero un fallo seguido de un éxito desde ese país seguido de una descarga grande es un patrón. Entrénate para leer combinaciones, no alertas."
+        ],
+        "heading": "Clasificación: contener primero, investigar después"
+      },
+      {
+        "body": [
+          "La fatiga de alertas es un fallo de proceso con una solución técnica: las reglas ruidosas necesitan precisión, no eliminación. Estrecha el alcance de la regla —exige un inicio de sesión admin, excluye fuentes conocidas buenas, añade correlación— y luego mide durante dos semanas. Cerrar en masa es un problema de cultura que el ajuste solo no arreglará.",
+          "La canalización de registros es invisible hasta que se rompe: colectores y reenviadores, análisis, normalización, retención caliente/tibia/fría. Una caída silenciosa de EPS o una fuente sin analizar tras una actualización de firmware es una caída de detección: trátala como tal, arregla el analizador y rellena desde los registros en bruto para que el hueco siga siendo buscable.",
+          "Mide resultados, no ruido: tasa de verdaderos positivos, tiempo medio de detección y respuesta hasta la recuperación completa, y causas repetidas. El volumen de alertas mide cuán ruidoso es el SOC; MTTD/MTTR mide cuán bueno es."
+        ],
+        "heading": "Ajuste, canalizaciones y métricas honestas"
+      },
+      {
+        "body": [
+          "La caza de amenazas parte de una hipótesis y una línea base: enumera un mecanismo en toda la flota e investiga los valores atípicos. Contar en pila las tareas programadas o las suscripciones WMI funciona porque la actividad legítima se repite miles de veces: los atacantes se esconden en las desviaciones raras.",
+          "Los relevos de turno son donde mueren las investigaciones. Un buen relevo documenta la cronología, los IoC, lo que se bloqueó y, crucialmente, lo que aún no se comprobó —persistencia, movimiento lateral— con próximos pasos explícitos. Los supuestos no dichos se convierten en seguimientos perdidos.",
+          "SOAR se gana su sitio en el trabajo de alto volumen y bajo juicio: clasificación de phishing, enriquecimiento, tickets, bloqueo de IoC. Las automatizaciones nuevas se gradúan de solo alerta a humano en el bucle a autónomas según el radio de impacto: un falso positivo en un playbook de aislamiento automático es una caída que causaste tú mismo."
+        ],
+        "heading": "Caza, relevos y la capa humana"
+      }
+    ],
+    "overview": [
+      "Las operaciones de seguridad son la disciplina de convertir señales en decisiones bajo presión. Cada escenario de esta lección es un juicio que un analista enfrenta realmente: una alerta que podría ser nada o todo, una regla ruidosa que todos han aprendido a ignorar, un usuario que jura que «solo estaba navegando». El movimiento correcto rara vez es primero el técnico: es el operacional: contener, verificar, escalar, comunicar.",
+      "Esta lección cubre la clasificación y correlación SIEM, el ajuste de alertas, los playbooks SOAR, las canalizaciones de registros y la retención, las hipótesis de caza de amenazas, y los relevos y métricas que mantienen honesto a un SOC. Si los mazos de fundamentos te enseñaron el vocabulario, estos escenarios te enseñan los reflejos."
     ]
   }
 };

@@ -1,9 +1,12 @@
 // Traduction fr-FR (français de France), registre « vous » des decks
 // Cyber (cy-frameworks … cy-malware, puis cy-threat-intel,
-// cy-detection-labs et cy-vulns : 9 decks, 242 cartes, 1 puzzle) —
+// cy-detection-labs et cy-vulns, puis cy-cloud-arch, cy-net-arch,
+// cy-secure-proto, cy-risk, cy-governance et
+// secplus-soc-scenarios : 15 decks, 455 cartes, 1 puzzle) —
 // quatrième tranche de contenu cartes (2026-12-17), après les decks
-// gratuits, Security+ et CISSP, plus la tranche du 2026-12-21
-// (60 cartes ; cy-threat-actors/cy-malware étaient déjà traduits).
+// gratuits, Security+ et CISSP, plus les tranches du 2026-12-21
+// (60 puis 213 cartes ; cy-threat-actors/cy-malware et
+// cy-crypto/cy-concepts étaient déjà traduits).
 // Options équilibrées en longueur : bonne réponse jamais la plus
 // longue, plus courte au moins 80 % de la plus longue.
 // cy-linux était déjà traduit (deck gratuit). SOURCE D'AUTEUR
@@ -2503,6 +2506,2172 @@ export default {
           "Restaurer depuis une sauvegarde d'avant la faille découverte"
         ],
         "x": "Gagne du temps pour les systèmes hérités incorrigibles."
+      }
+    }
+  },
+  "cy-cloud-arch": {
+    "title": "Modèles cloud et sécurité de la virtualisation",
+    "summary": "Responsabilité partagée, hyperviseurs, conteneurs et confiance zéro.",
+    "cards": {
+      "1e9deb32-e6d7-425e-96ae-9e3171b1b92e": {
+        "q": "IaaS contre PaaS contre SaaS, en une ligne chacun ?",
+        "a": "IaaS : gérer l'OS et au-dessus ; PaaS : code+données ; SaaS : données+accès",
+        "x": "Plus on monte dans la pile, moins on contrôle.",
+        "wrong": [
+          "IaaS : le fournisseur gère l'OS ; PaaS : vous gérez l'OS ; SaaS : vous gérez le code",
+          "SaaS : vous hébergez le logiciel sur vos propres serveurs",
+          "IaaS : uniquement les outils de messagerie et de collaboration"
+        ]
+      },
+      "92b4a3b6-299b-429d-ac59-396c0fa10205": {
+        "q": "Responsabilité partagée en IaaS : qui sécurise quoi ?",
+        "a": "Le fournisseur sécurise le matériel et l'hyperviseur ; vous sécurisez l'OS, les applications, les données et les accès",
+        "x": "Mal configurer votre moitié cause la plupart des compromissions cloud.",
+        "wrong": [
+          "Le fournisseur sécurise tout, y compris votre OS et vos données",
+          "Le fournisseur sécurise l'OS ; vous ne sécurisez que les données",
+          "La responsabilité est optionnelle et peut être laissée au fournisseur"
+        ]
+      },
+      "8b5c98ae-206e-4df5-a37d-4eee64eaebdb": {
+        "q": "Responsabilité partagée en SaaS : qu'est-ce qui reste VOTRE travail ?",
+        "a": "Les utilisateurs, les accès, la classification des données et les réglages de partage",
+        "x": "Le fournisseur sécurise presque tout le reste.",
+        "wrong": [
+          "Rien : le fournisseur SaaS gère les utilisateurs, les données et chaque réglage",
+          "Le matériel physique",
+          "L'hyperviseur"
+        ]
+      },
+      "27356f73-b13e-49e7-8c81-b4a3ab404c22": {
+        "q": "Cloud public contre privé contre hybride contre communautaire ?",
+        "a": "Public : partagé multilocataire ; privé : dédié ; hybride : les deux ; communautaire : partagé par des pairs",
+        "x": "L'hybride est la réalité courante des entreprises.",
+        "wrong": [
+          "Le cloud communautaire est ouvert à tous ; le cloud public est partagé par des pairs",
+          "Le cloud privé est multilocataire ; le public est dédié",
+          "L'hybride affaiblit toujours la sécurité"
+        ]
+      },
+      "c8ef0c0f-db15-4343-9e19-61c91a41abd9": {
+        "q": "Qu'est-ce que la migration « lift and shift » ?",
+        "a": "Déplacer les charges de travail vers le cloud sans les modifier",
+        "x": "Rapide — mais elle emporte les faiblesses du sur-site.",
+        "wrong": [
+          "Réécrire chaque charge pour utiliser des services managés natifs du cloud avant de la déplacer",
+          "Ramener les charges du cloud vers le sur-site",
+          "Retirer les serveurs au lieu de les migrer"
+        ]
+      },
+      "14a3a859-5c09-4d22-b532-9385301a5fd1": {
+        "q": "Cloud contre sur-site : le compromis de sécurité ?",
+        "a": "Le cloud apporte l'échelle et des contrôles managés, mais un destin partagé et un risque de configuration",
+        "x": "Vous échangez le contrôle physique contre l'agilité.",
+        "wrong": [
+          "Le cloud est toujours plus sûr par défaut, car le fournisseur gère la sécurité",
+          "Le sur-site est toujours plus sûr",
+          "Il n'y a aucun compromis de sécurité"
+        ]
+      },
+      "a51ab2cc-3f1f-43f7-a000-83b197a20cb3": {
+        "q": "Quelle est la cause n° 1 des compromissions cloud ?",
+        "a": "La mauvaise configuration : buckets publics, groupes de sécurité ouverts, clés exposées",
+        "x": "Automatisez les garde-fous pour que la voie sûre soit le défaut.",
+        "wrong": [
+          "Des exploits zero-day contre l'hyperviseur et le matériel partagé du fournisseur",
+          "Des initiés malveillants chez le fournisseur cloud",
+          "Des attaques DDoS contre le fournisseur"
+        ]
+      },
+      "a61af466-ab9e-41f6-8c43-f62c6a66b3fd": {
+        "q": "Qu'est-ce que le CSPM ?",
+        "a": "Gestion de la posture de sécurité cloud : analyse continue des mauvaises configurations",
+        "x": "Il signale le bucket public avant que les attaquants le trouvent.",
+        "wrong": [
+          "Un pare-feu devant les charges cloud qui bloque le trafic malveillant en ligne",
+          "Une alerte de facturation pour des dépenses inattendues",
+          "Un rapport de conformité trimestriel"
+        ]
+      },
+      "c992a4d2-a5a6-4522-af35-77be754966b5": {
+        "q": "Hyperviseur de type 1 contre type 2 ?",
+        "a": "Type 1 : métal nu ; type 2 : sur un OS hôte",
+        "x": "ESXi et Hyper-V contre VirtualBox et VMware Workstation.",
+        "wrong": [
+          "Le type 1 tourne sur un OS hôte ; le type 2 tourne sur le métal nu",
+          "Le type 2 surpasse toujours le type 1",
+          "Les hyperviseurs de type 2 ne font tourner que des conteneurs"
+        ]
+      },
+      "4a7ac221-f385-487e-894a-071218d28b95": {
+        "q": "Qu'est-ce que la prolifération de VM ?",
+        "a": "Des VM non suivies qui s'accumulent sans propriétaires ni correctifs",
+        "x": "Des VM inconnues sont des VM non corrigées.",
+        "wrong": [
+          "Des VM qui grandissent jusqu'à consommer tout le disque et la mémoire de l'hôte",
+          "Des VM réglées pour une performance maximale",
+          "Prendre trop d'instantanés d'une seule VM"
+        ]
+      },
+      "35787613-87e1-40f7-a84a-7293eec92480": {
+        "q": "Qu'est-ce que l'évasion de VM ?",
+        "a": "S'échapper d'un invité vers l'hyperviseur ou l'hôte",
+        "x": "Rare mais catastrophique : une faille compromet chaque locataire.",
+        "wrong": [
+          "Une VM qui migre à chaud vers un autre hôte pendant la maintenance",
+          "Éteindre une VM de façon inattendue",
+          "Redémarrer un invité pour dégager un service bloqué"
+        ]
+      },
+      "812f9376-c3d8-40ef-b29e-f276982639bf": {
+        "q": "Conteneur contre VM : la différence de frontière de sécurité ?",
+        "a": "Les VM isolent via l'hyperviseur ; les conteneurs partagent le noyau de l'hôte",
+        "x": "Un bug du noyau fait échapper chaque conteneur de l'hôte.",
+        "wrong": [
+          "Les conteneurs isolent via un hyperviseur ; les VM partagent le noyau de l'hôte",
+          "Elles ont une isolation identique",
+          "Les VM partagent un noyau entre invités"
+        ]
+      },
+      "277c3982-5232-44e1-a8a2-810445656f6b": {
+        "q": "Pourquoi les images de conteneurs gonflées comptent-elles ?",
+        "a": "Elles livrent des CVE connus dans des paquets inutilisés",
+        "x": "Utilisez des images minimales ou distroless et analysez en CI.",
+        "wrong": [
+          "Elles échouent à se construire au déploiement",
+          "La taille de l'image n'a aucun impact de sécurité",
+          "Elles n'augmentent que les coûts de stockage du registre"
+        ]
+      },
+      "de876a46-a71d-4ebd-9232-aa0fcedb9f25": {
+        "q": "Pourquoi exécuter les conteneurs en non-root ?",
+        "a": "Une évasion en root possède l'hôte",
+        "x": "Associez à des systèmes de fichiers en lecture seule.",
+        "wrong": [
+          "Les conteneurs root sont isolés par défaut, donc cela ne compte pas",
+          "Il n'y a aucune raison de sécurité",
+          "Les conteneurs non-root démarrent plus vite"
+        ]
+      },
+      "ffd4f2b5-47b7-4737-8761-f9d4bcf1ce7c": {
+        "q": "À quoi sert le RBAC Kubernetes ?",
+        "a": "Un accès au moindre privilège aux ressources du cluster",
+        "x": "Pas de cluster-admin pour les robots CI.",
+        "wrong": [
+          "Limiter combien de pods chaque nœud peut exécuter pour qu'un locataire n'affame pas les autres",
+          "Chiffrer le trafic entre pods",
+          "Accélérer les déploiements"
+        ]
+      },
+      "2aab81b4-0237-458f-a1fd-ec81fd18d6e9": {
+        "q": "Qu'est-ce qu'un maillage de services ?",
+        "a": "mTLS et politique entre microservices, par ex. Istio ou Linkerd",
+        "x": "Il chiffre le trafic est-ouest par défaut.",
+        "wrong": [
+          "Une file de messages qui tamponne les tâches entre services",
+          "Une passerelle API pour le trafic entrant dans le cluster",
+          "Un répartiteur de charge qui étale les requêtes également entre réplicas"
+        ]
+      },
+      "b8b41002-3ed1-4f05-ad13-9e50145f9d16": {
+        "q": "Serverless (FaaS) : quel est le piège de sécurité ?",
+        "a": "Une énorme surface d'attaque par les dépendances ; éphémère ne veut pas dire invisible",
+        "x": "Analysez les fonctions comme tout code ; limitez les rôles IAM par fonction.",
+        "wrong": [
+          "Les fonctions sont éphémères, donc elles n'exigent aucune revue de sécurité",
+          "Il n'y a aucun code à analyser en serverless",
+          "Les fonctions inactives fuient leur mémoire vers l'appelant suivant"
+        ]
+      },
+      "b6167618-7ed7-4fc4-a3f5-b6e34e79e765": {
+        "q": "Pourquoi le service de métadonnées cloud est-il dangereux ?",
+        "a": "Une SSRF vers 169.254.169.254 peut fuiter des identifiants IAM",
+        "x": "Imposez IMDSv2, qui exige un jeton.",
+        "wrong": [
+          "Il est joignable depuis Internet sans authentification",
+          "Il stocke le mot de passe de chaque instance en clair",
+          "Il est sûr, car seule l'instance peut le joindre"
+        ]
+      },
+      "26c5619f-d516-4820-ac00-3381233daeaa": {
+        "q": "Zone de disponibilité contre région ?",
+        "a": "Une AZ est un centre de données isolé ; une région regroupe des AZ",
+        "x": "Étalez les charges entre AZ pour la résilience.",
+        "wrong": [
+          "Ce sont la même chose",
+          "Une région est un rack de serveurs dans un seul bâtiment de centre de données",
+          "Une AZ est un sous-réseau dans une région"
+        ]
+      },
+      "49d18b21-da95-49f4-b0d1-a80fed029a9e": {
+        "q": "Qu'est-ce que la résidence des données ?",
+        "a": "L'exigence légale que les données restent dans certaines géographies",
+        "x": "Choisissez les régions pour satisfaire le RGPD et les contrats.",
+        "wrong": [
+          "L'adresse postale du centre de données hébergeant les serveurs",
+          "Une seconde région détenant des copies de sauvegarde",
+          "Là où le fournisseur cloud a son siège"
+        ]
+      },
+      "04fd284d-298a-4361-bf43-5f94646851f6": {
+        "q": "Qu'est-ce qu'une image dorée ?",
+        "a": "Un modèle de VM ou de conteneur durci et pré-approuvé",
+        "x": "Construisez une fois, analysez-la, déployez-la partout.",
+        "wrong": [
+          "Une VM en marche gelée en pleine tâche pour reprendre plus tard",
+          "L'image par défaut du marché du fournisseur",
+          "Une sauvegarde des données de production"
+        ]
+      },
+      "fb7fe9f8-0cdc-4ed8-a9c9-cd93b7d539ac": {
+        "q": "Qu'est-ce que l'infrastructure immuable ?",
+        "a": "Ne jamais corriger les systèmes en marche — les remplacer par de nouvelles images",
+        "x": "Elle tue la dérive de configuration et la persistance des attaquants.",
+        "wrong": [
+          "Monter chaque disque en lecture seule pour que rien ne puisse s'écrire",
+          "Ne jamais mettre à jour les systèmes en marche",
+          "Verrouiller les serveurs pour que personne ne puisse se connecter"
+        ]
+      },
+      "1b8d03c5-345c-42b5-9da2-317be2484a3a": {
+        "q": "Sécurité IaC : que recherchez-vous ?",
+        "a": "Les mauvaises configurations dans Terraform ou CloudFormation avant le déploiement",
+        "x": "Checkov et tfsec tournent en CI.",
+        "wrong": [
+          "Les variables inutilisées dans les modèles",
+          "Les fautes d'orthographe dans les noms et étiquettes de ressources avant l'application du plan",
+          "Les ports ouverts sur les serveurs en marche uniquement"
+        ]
+      },
+      "6479c055-e610-4d68-91be-7dfaa931a359": {
+        "q": "Secrets dans les images ou dépôts : quelle est la règle ?",
+        "a": "Ne jamais les intégrer — les injecter à l'exécution depuis un coffre",
+        "x": "Utilisez un gestionnaire de secrets, pas des fichiers d'environnement dans git.",
+        "wrong": [
+          "Les intégrer convient si le dépôt est privé",
+          "Chiffrez le dépôt et gardez les secrets dedans",
+          "Faites tourner les secrets intégrés une fois par an"
+        ]
+      },
+      "e58015b8-5a1b-432a-b6ae-6b826c0f42b5": {
+        "q": "Qu'est-ce qu'un CASB ?",
+        "a": "Un courtier de sécurité d'accès cloud entre les utilisateurs et les services cloud",
+        "x": "Il découvre l'informatique fantôme et impose la DLP.",
+        "wrong": [
+          "Un pare-feu cloud qui protège les charges IaaS",
+          "Un service de stockage cloud pour fichiers synchronisés",
+          "Une autorité de certification pour applications cloud"
+        ]
+      },
+      "ced008b7-d1e8-4b61-999b-2ce5739f0e2d": {
+        "q": "Qu'est-ce que SASE ?",
+        "a": "Secure Access Service Edge (bord de service d'accès sécurisé)",
+        "x": "SASE fait converger le réseau (SD-WAN) avec le bord de services de sécurité (ZTNA, passerelle web sécurisée, CASB, pare-feu en service), livré depuis le cloud.",
+        "wrong": [
+          "Une passerelle VPN pour le personnel distant",
+          "Un lien SD-WAN entre succursales",
+          "Un seul boîtier matériel dans chaque succursale"
+        ]
+      },
+      "660f7d16-2293-40d9-bc15-f3f053b3415f": {
+        "q": "Qu'est-ce que l'architecture confiance zéro ?",
+        "a": "Ne jamais faire confiance, toujours vérifier",
+        "x": "Supposer la compromission ; vérifier explicitement.",
+        "wrong": [
+          "Faire confiance à tout dans le réseau",
+          "Un pare-feu de nouvelle génération",
+          "Un périmètre plus fort"
+        ]
+      },
+      "639b7c32-269e-4e77-bdf7-2dbc0efe4128": {
+        "q": "Confiance zéro contre VPN traditionnel ?",
+        "a": "Le VPN fait confiance au réseau ; la confiance zéro vérifie chaque requête",
+        "x": "ZTNA remplace l'accès VPN plat.",
+        "wrong": [
+          "Un VPN vérifie chaque requête ; la confiance zéro fait confiance au réseau",
+          "Un VPN est déjà de la confiance zéro",
+          "La confiance zéro exige un VPN pour chaque requête"
+        ]
+      },
+      "623250b1-a4f7-4c18-b075-f167a45d104b": {
+        "q": "Qu'est-ce que la microsegmentation dans le cloud ?",
+        "a": "Des politiques réseau par charge de travail limitant le mouvement latéral",
+        "x": "Un niveau web compromis ne peut pas joindre le niveau base de données.",
+        "wrong": [
+          "Diviser le VPC en quelques grands sous-réseaux pour web, app et base de données",
+          "Exécuter les charges sur de très petites instances",
+          "Exécuter un processus par VM"
+        ]
+      },
+      "fe267f7c-05a0-44ff-8130-4e0d0daeba0b": {
+        "q": "Pourquoi limiter les rôles IAM par fonction en serverless ?",
+        "a": "Une fonction compromise ne détient alors que des permissions minimales",
+        "x": "Contrôle du rayon d'impact pour le code éphémère.",
+        "wrong": [
+          "Cela fait tourner les fonctions plus vite",
+          "Cela baisse la facture cloud",
+          "Cela rend chaque fonction impossible à compromettre d'emblée"
+        ]
+      }
+    }
+  },
+  "cy-net-arch": {
+    "title": "Architecture réseau et segmentation",
+    "summary": "DMZ, VLAN, bastions, pots de miel et topologies sécurisées.",
+    "cards": {
+      "6c928094-44b7-4203-b7f5-631a96efa5bf": {
+        "q": "Qu'est-ce qu'une DMZ ?",
+        "a": "Un réseau tampon entre Internet non fiable et le LAN interne",
+        "x": "Protégée par un pare-feu des deux côtés.",
+        "wrong": [
+          "Un tunnel chiffré qui laisse le personnel distant joindre le LAN",
+          "Un réseau Wi-Fi invité pour les visiteurs",
+          "Le réseau interne derrière le pare-feu"
+        ]
+      },
+      "9379c41b-9155-4a9d-808b-6734d1e81051": {
+        "q": "Qu'est-ce qui appartient à une DMZ — et qu'est-ce qui n'y va jamais ?",
+        "a": "Serveurs web, relais de messagerie, concentrateurs VPN dedans ; bases de données jamais",
+        "x": "Si l'hôte DMZ tombe, la base de données reste à l'intérieur.",
+        "wrong": [
+          "Tout ce qui fait face à Internet, y compris les serveurs de bases de données",
+          "Rien ; les services restent à l'intérieur",
+          "Seul le niveau base de données"
+        ]
+      },
+      "33bad1ec-c40b-474d-8cec-e948f7d6e6d5": {
+        "q": "VLAN contre sous-réseau ?",
+        "a": "VLAN : séparation de diffusion couche 2 ; sous-réseau : adressage couche 3",
+        "x": "Souvent appariés 1:1 ; le double étiquetage permet le saut de VLAN.",
+        "wrong": [
+          "Les VLAN routent le trafic entre réseaux ; les sous-réseaux non",
+          "Un VLAN et un sous-réseau sont la même chose",
+          "Les sous-réseaux séparent les diffusions à la couche 2"
+        ]
+      },
+      "39089f23-3377-4fc3-a0a4-eec94e39ab70": {
+        "q": "À quoi sert la segmentation du réseau ?",
+        "a": "Limiter le mouvement latéral et le rayon d'impact",
+        "x": "Un portable RH compromis ne devrait jamais joindre l'OT.",
+        "wrong": [
+          "Économiser les adresses IP pour que l'espace d'adressage dure plus longtemps",
+          "Cacher les serveurs de chaque scanner",
+          "Améliorer la bande passante entre bâtiments"
+        ]
+      },
+      "a554d7c7-69a0-4395-bba0-b56af52a6558": {
+        "q": "Qu'est-ce que la microsegmentation ?",
+        "a": "Des politiques par charge de travail, jusqu'aux hôtes individuels",
+        "x": "Réseau confiance zéro : chaque flux exige une règle explicite.",
+        "wrong": [
+          "Diviser le réseau en quelques grands VLAN",
+          "Un pare-feu au bord du réseau",
+          "Un pare-feu hôte sur chaque machine sans politique centrale"
+        ]
+      },
+      "ef33ff2f-ded5-4ef9-845a-66c1fd248346": {
+        "q": "Qu'est-ce qu'un serveur de rebond (hôte bastion) ?",
+        "a": "Un point d'entrée unique et durci vers les réseaux d'administration",
+        "x": "Protégez-le par MFA, journalisez tout, listez les sources autorisées.",
+        "wrong": [
+          "Un répartiteur de charge qui étale le trafic entre serveurs",
+          "Un concentrateur VPN pour le personnel distant",
+          "Un serveur de fichiers pour outils d'administration"
+        ]
+      },
+      "f879b198-baf1-43af-801c-12a0815deb0c": {
+        "q": "Pourquoi ne pas faire de RDP vers les serveurs directement depuis les VLAN utilisateurs ?",
+        "a": "Cela expose le plan de gestion à chaque portable compromis",
+        "x": "Faites passer tout accès admin par le bastion.",
+        "wrong": [
+          "C'est la façon normale dont les admins travaillent",
+          "RDP est chiffré de bout en bout, donc l'exposer aux VLAN utilisateurs est sûr",
+          "C'est trop lent sur les VLAN utilisateurs"
+        ]
+      },
+      "5e73a41c-136d-44a6-9880-37e6ed114775": {
+        "q": "Qu'est-ce qu'un pot de miel ?",
+        "a": "Un système leurre qui alerte dès qu'on le touche",
+        "x": "Aucun utilisateur légitime ne le touche jamais — les alertes sont donc de haute fidélité.",
+        "wrong": [
+          "Un bac à sable pour exécuter des fichiers suspects loin de la production",
+          "Un faux fichier qui appelle la maison quand on l'ouvre",
+          "Un serveur de production avec journalisation supplémentaire"
+        ]
+      },
+      "c57c1fa1-b5d9-4c4b-ad2d-8603f2b09826": {
+        "q": "Qu'est-ce qu'un réseau de miel ?",
+        "a": "Un réseau de pots de miel simulant une entreprise",
+        "x": "Il fait perdre du temps aux attaquants et révèle leurs TTP.",
+        "wrong": [
+          "Un réseau de labo pour tester des changements de configuration",
+          "Un réseau de capteurs IDS autour du périmètre",
+          "De l'espace d'adressage inutilisé surveillé pour les scans"
+        ]
+      },
+      "ad97e41d-437a-4dac-94d2-bcdc328a539f": {
+        "q": "Qu'est-ce qu'un jeton de miel ?",
+        "a": "Un faux identifiant ou fichier qui déclenche une alerte quand on l'utilise",
+        "x": "Une fausse clé AWS dans le code est un piège instantané.",
+        "wrong": [
+          "Un serveur leurre sur lequel les attaquants perdent du temps avant les vrais systèmes",
+          "Un vrai identifiant stocké dans un coffre",
+          "Un jeton de mot de passe à usage unique"
+        ]
+      },
+      "0bb3c696-be97-4bcc-bd26-fa75adf6eab7": {
+        "q": "Qu'est-ce qu'une coupure physique ?",
+        "a": "Une isolation physique sans aucun chemin réseau",
+        "x": "Forte — mais les clés USB et les initiés franchissent les coupures (Stuxnet).",
+        "wrong": [
+          "Une politique de pare-feu qui bloque tout trafic entrant depuis Internet",
+          "Une cage de Faraday qui bloque les signaux radio",
+          "Un VLAN séparé sans route Internet"
+        ]
+      },
+      "a02aee1a-4b5d-4021-a655-4c253f8f634a": {
+        "q": "Qu'est-ce qu'une diode de données ?",
+        "a": "Du matériel ne permettant le flux de données que dans un sens",
+        "x": "L'OT envoie la télémétrie dehors ; rien ne revient dedans.",
+        "wrong": [
+          "Un pare-feu configuré avec des règles à sens unique pour le trafic sortant seulement",
+          "Un tunnel VPN unidirectionnel",
+          "Une prise réseau (tap)"
+        ]
+      },
+      "1a8201a6-a49d-4720-8b36-02e90097f8a8": {
+        "q": "Trafic est-ouest contre nord-sud ?",
+        "a": "Est-ouest : latéral interne ; nord-sud : entrée et sortie du réseau",
+        "x": "Les pare-feu surveillaient le nord-sud ; la confiance zéro surveille les deux.",
+        "wrong": [
+          "Le nord-sud est interne ; l'est-ouest entre et sort du réseau",
+          "L'est est entrant ; l'ouest est sortant",
+          "Les deux décrivent le trafic Internet"
+        ]
+      },
+      "61eb8e1d-4206-461f-948e-b58d930cf56d": {
+        "q": "Qu'est-ce qu'un point d'étranglement réseau ?",
+        "a": "Un passage unique et contrôlé que tout le trafic doit traverser",
+        "x": "Placez-y l'inspection — IDS, proxy.",
+        "wrong": [
+          "Le chemin de plus grande bande passante que le trafic préfère dans le cœur",
+          "Un lien congestionné qui ralentit le trafic",
+          "Le plus grand commutateur de cœur"
+        ]
+      },
+      "414dbed8-faf2-4719-b21a-f7ba32fc9952": {
+        "q": "Qu'est-ce que la sécurité des ports de commutateur ?",
+        "a": "Limiter les adresses MAC par port contre les appareils pirates",
+        "x": "MAC collantes plus fermeture en cas de violation.",
+        "wrong": [
+          "Scanner régulièrement les ports du commutateur pour voir lesquels répondent",
+          "Une armoire verrouillée autour du commutateur",
+          "Désactiver les VLAN inutilisés"
+        ]
+      },
+      "f8bc2df2-ccee-4147-99b1-ada8d8eab012": {
+        "q": "Qu'est-ce que la surveillance DHCP (snooping) ?",
+        "a": "Une fonction de commutateur ne faisant confiance qu'aux serveurs DHCP légitimes",
+        "x": "Elle bloque les attaques DHCP pirates.",
+        "wrong": [
+          "Un agent relais transmettant les requêtes DHCP à un serveur sur un autre sous-réseau",
+          "Écouter le trafic DHCP",
+          "Prolonger les baux DHCP"
+        ]
+      },
+      "07990756-45f1-47fd-897c-9c0042731406": {
+        "q": "Qu'est-ce que l'inspection ARP dynamique ?",
+        "a": "Elle valide ARP contre la table de surveillance DHCP",
+        "x": "Elle arrête l'usurpation ARP et l'homme du milieu sur le LAN.",
+        "wrong": [
+          "Une règle de pare-feu pour les paquets ARP",
+          "Une sauvegarde de la table ARP",
+          "Un audit qui compare les configurations des commutateurs à une référence"
+        ]
+      },
+      "422233b1-f657-4fec-be62-0832caa4ea9a": {
+        "q": "Qu'est-ce qu'un VLAN privé ?",
+        "a": "Il isole les hôtes les uns des autres au sein du même VLAN",
+        "x": "Pour les hôtes DMZ qui ne devraient jamais se parler.",
+        "wrong": [
+          "Un réseau Wi-Fi qui cache son SSID",
+          "Un VLAN sans route Internet",
+          "Un VLAN invité dont les hôtes joignent Internet mais aucun système interne"
+        ]
+      },
+      "ce960c89-5d9b-4775-9a55-c9ebd19e5479": {
+        "q": "Qu'est-ce qu'un réseau de gestion hors bande ?",
+        "a": "Un réseau séparé pour les interfaces d'administration comme iDRAC et la gestion des commutateurs",
+        "x": "Il garde le trafic de gestion hors du LAN de production.",
+        "wrong": [
+          "Une ligne Internet de secours utilisée en cas de panne",
+          "Un câble de console série",
+          "Un VLAN pour téléphones VoIP"
+        ]
+      },
+      "717476c1-c825-4c1e-8ae1-c5ddf2d17896": {
+        "q": "Pare-feu à état contre sans état ?",
+        "a": "À état suit les connexions ; sans état filtre chaque paquet seul",
+        "x": "À état est le défaut moderne.",
+        "wrong": [
+          "Ce sont les mêmes",
+          "À état filtre chaque paquet seul",
+          "Sans état suit chaque session"
+        ]
+      },
+      "c8c05002-960b-4e56-9d0b-053e4cc3ab46": {
+        "q": "Qu'est-ce qu'un WAF ?",
+        "a": "Pare-feu d'applications web : il filtre les attaques HTTP comme SQLi et XSS",
+        "x": "Déployez-le devant les applications web et réglez-le pour ne pas les casser.",
+        "wrong": [
+          "Un serveur web qui sert des pages aux navigateurs",
+          "Un répartiteur de charge pour trafic web",
+          "Un pare-feu réseau qui filtre les ports"
+        ]
+      },
+      "b9014636-134a-4c59-9f68-f7328c091870": {
+        "q": "IDS contre IPS ?",
+        "a": "L'IDS ne fait qu'alerter ; l'IPS bloque en ligne",
+        "x": "L'IPS risque des pannes par faux positifs — réglez d'abord en mode IDS.",
+        "wrong": [
+          "L'IPS ne fait qu'alerter ; l'IDS bloque en ligne",
+          "Les deux bloquent le trafic en ligne",
+          "L'IDS bloque les attaques ; l'IPS les journalise"
+        ]
+      },
+      "2c3508ee-1043-4b75-a785-22bdefa2a88c": {
+        "q": "À quoi sert un proxy inverse pour la sécurité ?",
+        "a": "Il termine les connexions des clients et cache les serveurs d'origine",
+        "x": "Le WAF et la terminaison TLS vivent ici.",
+        "wrong": [
+          "Un appareil NAT réécrivant les adresses privées",
+          "Un proxy direct par lequel le personnel navigue vers Internet",
+          "Un miroir du site web"
+        ]
+      },
+      "ff3cf35e-1754-4e25-917a-94d9576b894e": {
+        "q": "Qu'est-ce qu'un sous-réseau filtré ?",
+        "a": "Un autre nom pour l'architecture DMZ",
+        "x": "CompTIA adore ce terme.",
+        "wrong": [
+          "Un VLAN où seules les adresses MAC approuvées peuvent se connecter",
+          "Un sous-réseau sans route Internet",
+          "Un seul hôte bastion"
+        ]
+      },
+      "645e320e-0455-4783-a8a5-5d3990831643": {
+        "q": "Pourquoi placer DNS ou NTP publics dans la DMZ ?",
+        "a": "Ils doivent faire face à Internet, mais une compromission ne doit pas atteindre l'intérieur",
+        "x": "Durcissez-les ; ce sont des cibles de grande valeur.",
+        "wrong": [
+          "Ils n'exigent aucun correctif une fois dans la DMZ",
+          "Ils appartiennent au LAN interne",
+          "Ils ne peuvent pas être attaqués"
+        ]
+      }
+    }
+  },
+  "cy-secure-proto": {
+    "title": "Protocoles sécurisés, VPN et sans-fil",
+    "summary": "TLS, IPSec, architectures VPN et sécurisation du Wi-Fi.",
+    "cards": {
+      "3728a3ad-e3a7-422e-99cc-1231c84a9f99": {
+        "q": "TLS 1.2 contre 1.3 : pourquoi préférer 1.3 ?",
+        "a": "Poignées de main plus rapides, chiffrements faibles retirés, davantage de la poignée de main chiffré",
+        "x": "Désactivez SSL et TLS 1.0/1.1 partout.",
+        "wrong": [
+          "TLS 1.3 garde les suites RC4 et CBC pour compatibilité mais ajoute une poignée de main plus rapide",
+          "TLS 1.2 est la version plus récente",
+          "TLS 1.3 double le temps de poignée de main pour plus de sécurité"
+        ]
+      },
+      "2719de8e-d25c-4788-becd-63d0efa25140": {
+        "q": "Que fournit réellement TLS ?",
+        "a": "Confidentialité, intégrité et authentification du serveur",
+        "x": "Les certificats clients ajoutent l'authentification mutuelle.",
+        "wrong": [
+          "L'anonymat : il cache quels sites un utilisateur visite à tous sur le chemin",
+          "L'authentification du client dans chaque connexion",
+          "Seulement des chargements de pages plus rapides"
+        ]
+      },
+      "36c286b9-d838-41d6-9600-0e91576a8b34": {
+        "q": "Qu'est-ce qu'une autorité de certification ?",
+        "a": "Un tiers de confiance qui se porte garant des clés publiques",
+        "x": "Votre navigateur livre un magasin d'autorités de confiance.",
+        "wrong": [
+          "Un serveur qui génère des paires de clés pour chaque utilisateur et en garde des copies",
+          "Un registraire de domaines qui vend des noms de sites web",
+          "Une agence gouvernementale qui émet chaque certificat"
+        ]
+      },
+      "cf8a9aa4-ec21-40d9-8e43-b68f09fef1d9": {
+        "q": "Certificat auto-signé : quel est le risque ?",
+        "a": "Aucune confiance tierce — les utilisateurs apprennent à cliquer à travers les avertissements",
+        "x": "Très bien pour les labos ; jamais pour la production.",
+        "wrong": [
+          "Il expire après quelques jours et ne peut pas être renouvelé automatiquement",
+          "Il ne peut pas chiffrer le trafic",
+          "Il coûte plus cher qu'un certificat émis par une autorité"
+        ]
+      },
+      "e7f609a5-8b04-48eb-829d-60248175cf29": {
+        "q": "Qu'est-ce que l'épinglage de certificat ?",
+        "a": "Une application n'acceptant que des certificats précis, ignorant le magasin d'autorités",
+        "x": "Il déjoue l'homme du milieu par autorité malveillante pour cette application.",
+        "wrong": [
+          "Une application récupérant un certificat frais de l'autorité à chaque lancement",
+          "Mettre un certificat en cache pour accélérer les poignées de main",
+          "Faire confiance à chaque certificat du magasin du système"
+        ]
+      },
+      "ad376b90-bfef-48e9-98f6-ea3b8e8ea7c4": {
+        "q": "Qu'est-ce que HSTS ?",
+        "a": "Un en-tête forçant les navigateurs à utiliser HTTPS, bloquant les rétrogradations",
+        "x": "Il atténue les attaques par suppression de SSL.",
+        "wrong": [
+          "Une redirection côté serveur qui envoie les visiteurs HTTP vers HTTPS à chaque requête",
+          "Un drapeau de cookie qui n'envoie les cookies que sur HTTPS",
+          "Un en-tête qui bloque le contenu mixte"
+        ]
+      },
+      "12a56802-cc10-4564-ae80-00dcde182336": {
+        "q": "Qu'est-ce que S/MIME ?",
+        "a": "Chiffrement et signature des e-mails via certificats",
+        "x": "Il protège le contenu des messages de bout en bout.",
+        "wrong": [
+          "Une passerelle qui note les courriers entrants pour spam et hameçonnage",
+          "TLS entre serveurs de messagerie",
+          "Une politique d'expéditeur publiée dans le DNS"
+        ]
+      },
+      "e90174a6-bf38-4323-8a35-5ffac9043596": {
+        "q": "Qu'est-ce que STARTTLS ?",
+        "a": "Il élève une connexion en clair comme SMTP vers TLS",
+        "x": "Vulnérable à la suppression si non imposé.",
+        "wrong": [
+          "Un port dédié qui ne parle que SMTP chiffré dès le premier octet",
+          "Un relais qui transmet le courrier à sa destination",
+          "Une extension qui signe chaque message"
+        ]
+      },
+      "457b9b68-3c71-4501-b1e0-1fa95812cf2c": {
+        "q": "SSH contre Telnet ?",
+        "a": "SSH chiffre tout ; Telnet est en clair — n'utilisez jamais Telnet",
+        "x": "SSH tunnelise aussi le trafic et transfère des fichiers via SCP/SFTP.",
+        "wrong": [
+          "SSH envoie les frappes en clair ; Telnet les chiffre",
+          "Telnet est plus sûr parce qu'il n'a aucune clé à voler",
+          "Les deux chiffrent le trafic de la même façon"
+        ]
+      },
+      "e77f836e-93c2-4052-9728-6275cd177315": {
+        "q": "SFTP contre FTPS ?",
+        "a": "SFTP : sur SSH:22 ; FTPS : FTP sur TLS",
+        "x": "Préférez SFTP ; les deux battent FTP en clair.",
+        "wrong": [
+          "Ce sont le même protocole",
+          "FTPS tourne sur SSH au port 22",
+          "SFTP est FTP simple avec un mot de passe ; FTPS ajoute TLS"
+        ]
+      },
+      "0797917e-92c1-44f5-a26a-125c7f92c866": {
+        "q": "SNMPv3 contre v1/v2c ?",
+        "a": "v3 ajoute authentification et chiffrement ; v1/v2c utilisent des chaînes de communauté en clair",
+        "x": "Les chaînes « public » et « private » ne sont pas de la sécurité.",
+        "wrong": [
+          "v3 retire l'authentification pour simplifier la gestion",
+          "v1 est plus sûr parce qu'il est plus simple",
+          "v1 chiffre ses chaînes de communauté"
+        ]
+      },
+      "b8d427a7-9539-4147-a957-108d9c90957e": {
+        "q": "Qu'est-ce que LDAPS ?",
+        "a": "LDAP sur TLS, habituellement au port 636",
+        "x": "Il chiffre les requêtes d'annuaire.",
+        "wrong": [
+          "Une copie de sauvegarde de l'arbre d'annuaire LDAP pour la reprise après sinistre",
+          "Une seule requête de recherche LDAP",
+          "LDAP avec signature seulement, au port 389"
+        ]
+      },
+      "6a7d03f2-95f9-46ea-b3ab-84bc8f5aa149": {
+        "q": "Qu'est-ce que DNSSEC ?",
+        "a": "Des signatures cryptographiques validant les réponses DNS",
+        "x": "Il arrête l'empoisonnement de cache — pas l'écoute (c'est DoT/DoH).",
+        "wrong": [
+          "Chiffrer les requêtes DNS pour que personne sur le chemin ne puisse les lire",
+          "Un pare-feu pour le trafic DNS",
+          "Un cache qui accélère les résolutions"
+        ]
+      },
+      "36f3d040-a578-4242-93ed-f45da8436a5c": {
+        "q": "DoT contre DoH ?",
+        "a": "DoT : port 853 ; DoH : port 443",
+        "x": "DoH se mélange au trafic web, compliquant la surveillance.",
+        "wrong": [
+          "Ce sont le même protocole sur des ports différents",
+          "DoH utilise le port 853 ; DoT utilise 443",
+          "Les deux utilisent le port 443"
+        ]
+      },
+      "3010b47f-2959-4244-9a84-018cf1acde30": {
+        "q": "Mode transport contre tunnel IPSec ?",
+        "a": "Transport ne chiffre que la charge utile ; tunnel chiffre le paquet entier",
+        "x": "Le mode tunnel sert aux VPN site à site.",
+        "wrong": [
+          "Transport chiffre le paquet entier ; tunnel ne chiffre que la charge utile",
+          "Tunnel ne chiffre que les en-têtes, laissant la charge utile en clair",
+          "Les deux chiffrent le paquet entier"
+        ]
+      },
+      "b1d59116-0b7c-411c-b972-d72d88d1cf49": {
+        "q": "AH contre ESP dans IPSec ?",
+        "a": "AH authentifie ; ESP chiffre et authentifie",
+        "x": "ESP est le choix moderne.",
+        "wrong": [
+          "AH chiffre la charge utile ; ESP n'authentifie que l'en-tête",
+          "Les deux chiffrent et authentifient",
+          "ESP n'authentifie que et ne chiffre jamais"
+        ]
+      },
+      "97f6c5a1-ae06-4277-9588-ced4d0704be3": {
+        "q": "Qu'est-ce que SRTP ?",
+        "a": "Protocole de transport en temps réel sécurisé : voix et vidéo chiffrées",
+        "x": "ZRTP ajoute l'accord de clés pour la VoIP.",
+        "wrong": [
+          "Un codec vocal qui compresse la parole pour que les appels utilisent moins de bande passante",
+          "Un protocole de signalisation qui établit les appels",
+          "Un protocole pour envoyer des e-mails"
+        ]
+      },
+      "6f09caa2-a86e-411a-b704-a831dcc231c0": {
+        "q": "VPN à tunnel divisé contre tunnel complet ?",
+        "a": "Divisé n'envoie que le trafic d'entreprise via VPN ; complet envoie tout",
+        "x": "Divisé est plus rapide ; complet donne inspection et contrôle.",
+        "wrong": [
+          "Divisé envoie tout le trafic dans le VPN ; complet n'envoie que le trafic d'entreprise",
+          "Le tunnel divisé n'envoie rien dans le VPN",
+          "Ils ne diffèrent que par la force du chiffrement"
+        ]
+      },
+      "fcdb3b60-e8bc-4185-b7ea-bdac03ae12ed": {
+        "q": "VPN site à site contre accès distant ?",
+        "a": "Site à site relie des réseaux ; accès distant relie des utilisateurs individuels",
+        "x": "IPSec habituellement site à site ; le VPN SSL convient aux utilisateurs nomades.",
+        "wrong": [
+          "Site à site connecte un portable nomade ; accès distant relie des succursales",
+          "Site à site utilise des lignes commutées",
+          "Accès distant relie des réseaux entiers"
+        ]
+      },
+      "814752cc-ea87-4bd2-a825-4351f9b12e0f": {
+        "q": "Qu'est-ce qu'un VPN toujours actif ?",
+        "a": "Il se connecte automatiquement, même avant l'ouverture de session",
+        "x": "Il garantit que la politique et les correctifs s'appliquent hors réseau.",
+        "wrong": [
+          "Un VPN qui ne démarre que quand une application précise a besoin du réseau d'entreprise",
+          "Un VPN toujours plus lent",
+          "Un VPN qui ne se déconnecte jamais une fois démarré manuellement"
+        ]
+      },
+      "5414a9d5-29f1-45e8-a45e-6fd8e7618eee": {
+        "q": "WPA2 contre WPA3 ?",
+        "a": "WPA3 ajoute SAE contre les attaques par dictionnaire hors ligne plus un chiffrement plus fort",
+        "x": "WPA2-PSK tombe face aux poignées de main capturées.",
+        "wrong": [
+          "WPA3 repose encore sur des clés WEP en dessous",
+          "WPA2 est la norme plus récente",
+          "Les réseaux WPA3 n'ont besoin d'aucun mot de passe"
+        ]
+      },
+      "6e948424-5663-406a-9493-e1d5cb45b363": {
+        "q": "WPA2-Enterprise contre Personal ?",
+        "a": "Enterprise utilise l'authentification 802.1X par utilisateur via RADIUS ; Personal utilise une PSK partagée",
+        "x": "Les PSK partagées ne peuvent pas être révoquées par utilisateur.",
+        "wrong": [
+          "Personal utilise RADIUS ; Enterprise utilise une clé partagée",
+          "Personal est plus sûr parce qu'il n'y a aucun serveur à attaquer",
+          "Enterprise donne à chaque utilisateur la même clé"
+        ]
+      },
+      "f93d464b-ecfb-4a86-8414-7e0f88add9be": {
+        "q": "Qu'est-ce que SAE dans WPA3 ?",
+        "a": "Authentification simultanée d'égaux : un échange de clés par mot de passe qui résiste aux devinettes hors ligne",
+        "x": "SAE (la poignée de main Dragonfly) remplace la poignée de main en quatre temps PSK de WPA2, donc le trafic capturé ne peut pas être cassé hors ligne.",
+        "wrong": [
+          "Un coffre central détenant chaque mot de passe Wi-Fi",
+          "Un mot de passe partagé que chaque appareil utilise",
+          "Un échange direct de mots de passe Wi-Fi entre appareils"
+        ]
+      },
+      "ec670da7-3460-49ca-a03d-d69b0e46b73f": {
+        "q": "Qu'est-ce qu'un point d'accès pirate ?",
+        "a": "Un AP non autorisé, ou un jumeau maléfique usurpant le vôtre",
+        "x": "L'IPS sans-fil et le NAC côté filaire les détectent.",
+        "wrong": [
+          "Un point d'accès légitime qui utilise encore un mot de passe par défaut faible",
+          "Un routeur qui redémarre sans cesse",
+          "Un AP sur le mauvais canal"
+        ]
+      },
+      "6622b8fb-d026-431b-a567-821177c99051": {
+        "q": "Qu'est-ce qu'un jumeau maléfique ?",
+        "a": "Un faux AP clonant un SSID légitime pour récolter des identifiants",
+        "x": "Vérifiez les certificats et méfiez-vous des « WiFi gratuit » ouverts.",
+        "wrong": [
+          "Un SSID invité diffusé à côté de celui d'entreprise par le même AP",
+          "Un serveur en double avec la même IP",
+          "Un point d'accès de secours pour basculement"
+        ]
+      },
+      "ce18a9fa-856b-4965-a35f-475ceb35e54a": {
+        "q": "Qu'est-ce que le brouillage sans-fil ?",
+        "a": "Une interférence radio refusant la disponibilité Wi-Fi",
+        "x": "Un déni de service de couche physique ; détectez par analyse de spectre.",
+        "wrong": [
+          "Trop de réseaux voisins partageant le même canal",
+          "Un routeur étranglant les gros utilisateurs",
+          "Un pare-feu bloquant le trafic Wi-Fi"
+        ]
+      },
+      "5c864fc4-fad2-47b5-85d1-32a949cf3f1d": {
+        "q": "Qu'est-ce qu'une attaque de désauthentification ?",
+        "a": "Des trames de désauthentification usurpées éjectant les clients de l'AP",
+        "x": "Elle capture des poignées de main à casser ; 802.11w (PMF) atténue.",
+        "wrong": [
+          "Beaucoup de devinettes de mot de passe tirées sur le point d'accès en peu de temps",
+          "Un utilisateur fermant sa session du réseau",
+          "Un compte verrouillé après des échecs de connexion"
+        ]
+      },
+      "7ca31c66-adb1-4263-bde7-9b66adea6fba": {
+        "q": "Risques de sécurité NFC ?",
+        "a": "Écoute et attaques par relais à courte portée",
+        "x": "La tokénisation des paiements limite les dégâts.",
+        "wrong": [
+          "Aucun, parce que la portée n'est que de quelques centimètres",
+          "Cloner des cartes à des dizaines de mètres",
+          "Lire des cartes depuis l'autre côté de la rue"
+        ]
+      },
+      "56225012-ae57-4f03-a04b-1eb3ff801089": {
+        "q": "Surface d'attaque Bluetooth ?",
+        "a": "Bluejacking, Bluesnarfing et interception d'appairage",
+        "x": "Gardez le mode découvrable éteint et corrigez le micrologiciel.",
+        "wrong": [
+          "Aucune une fois les appareils appairés",
+          "Fuiter les mots de passe Wi-Fi sauvegardés de chaque appareil appairé à proximité",
+          "Seulement l'épuisement de batterie"
+        ]
+      },
+      "8c6551a0-2aa6-491a-9ae4-82e3feeaa7d2": {
+        "q": "EAP-TLS contre PEAP ?",
+        "a": "EAP-TLS utilise des certificats dans les deux sens ; PEAP tunnelise les identifiants dans TLS",
+        "x": "EAP-TLS est la référence pour WPA3-Enterprise.",
+        "wrong": [
+          "EAP-TLS utilise des mots de passe ; PEAP utilise des certificats des deux côtés",
+          "PEAP exige des certificats clients sur chaque appareil",
+          "Ce sont la même méthode"
+        ]
+      },
+      "bece4859-2d62-4ff9-ae74-af317e460204": {
+        "q": "Portail captif : quel est le risque ?",
+        "a": "C'est habituellement un réseau ouvert et non chiffré, donc le trafic peut être reniflé ou usurpé",
+        "x": "Utilisez un VPN sur tout portail captif.",
+        "wrong": [
+          "Il déconnecte les utilisateurs toutes les quelques minutes",
+          "La page de connexion chiffre toute la navigation",
+          "Se connecter prouve que le réseau est digne de confiance"
+        ]
+      },
+      "826f8838-7bd5-4c62-b1e0-67eade4f6ec0": {
+        "q": "Pourquoi désactiver WPS ?",
+        "a": "Son PIN est forçable en quelques heures",
+        "x": "C'est une porte dérobée sur la plupart des routeurs grand public.",
+        "wrong": [
+          "Il ralentit le réseau sans-fil pour chaque client connecté",
+          "Il désactive le chiffrement WPA",
+          "Il ne peut pas être forcé"
+        ]
+      },
+      "ca9545f8-60a1-4cc1-815c-0856fe8613f5": {
+        "q": "Qu'est-ce que 802.11w (PMF) ?",
+        "a": "Trames de gestion protégées : il authentifie les trames de désauthentification et de désassociation",
+        "x": "Il émousse les attaques de désauthentification.",
+        "wrong": [
+          "Une norme Wi-Fi pour une itinérance plus rapide entre AP",
+          "Un pare-feu pour clients sans-fil",
+          "Un schéma de mot de passe Wi-Fi plus fort"
+        ]
+      },
+      "bbae7f76-a6c7-4da8-8db0-8a3002cf7165": {
+        "q": "Pourquoi préférer 5 GHz à 2,4 GHz pour un usage sensible à la sécurité ?",
+        "a": "Moins d'encombrement et une portée plus courte réduisent l'empreinte d'écoute",
+        "x": "Pas du chiffrement — juste la physique travaillant pour vous.",
+        "wrong": [
+          "Les signaux 5 GHz sont chiffrés par défaut, contrairement à 2,4 GHz",
+          "5 GHz porte plus loin que 2,4 GHz",
+          "Les radios 5 GHz coûtent moins cher"
+        ]
+      }
+    }
+  },
+  "cy-risk": {
+    "title": "Gestion des risques et continuité d'activité",
+    "summary": "Analyse des risques, BIA et maintien de l'activité. (Domaine 5.1–5.2)",
+    "cards": {
+      "6aa9788e-ebe3-4d8e-9361-2fa0e9115ff7": {
+        "q": "Évaluation des risques qualitative contre quantitative ?",
+        "a": "La qualitative utilise des notes ; la quantitative utilise des nombres",
+        "x": "La qualitative est rapide et peu coûteuse ; la quantitative exige des données mais justifie les budgets.",
+        "wrong": [
+          "La quantitative utilise des notes ; la qualitative utilise des nombres",
+          "La qualitative utilise des valeurs en dollars",
+          "La quantitative est de la devinette sans données"
+        ]
+      },
+      "fcdfff1b-7062-4dd0-ac9b-21c7aa9373a0": {
+        "q": "Une matrice des risques trace quoi contre quoi ?",
+        "a": "La probabilité contre l'impact",
+        "x": "Un risque « probabilité élevée × impact élevé » tombe dans le coin rouge exigeant une action.",
+        "wrong": [
+          "Le coût contre le temps de correction",
+          "Les menaces contre les actifs",
+          "Les contrôles contre les référentiels"
+        ]
+      },
+      "c79937cc-0170-4ab0-8613-27bfa8c90c09": {
+        "q": "Risque inhérent contre résiduel ?",
+        "a": "Inhérent : risque avant les contrôles ; résiduel : risque restant après les contrôles",
+        "x": "Vous gérez le risque résiduel jusqu'à la ligne d'appétit — le risque zéro n'est pas le but.",
+        "wrong": [
+          "Ce sont la même chose",
+          "Le résiduel est le risque avant les contrôles ; l'inhérent est ce qui reste après",
+          "Le risque inhérent est toujours zéro"
+        ]
+      },
+      "1bebb2a6-a507-4c53-9698-087c51c74727": {
+        "q": "Appétit pour le risque contre tolérance au risque ?",
+        "a": "Appétit : combien de risque la direction acceptera ; tolérance : variation acceptable autour",
+        "x": "L'appétit est stratégique (« nous acceptons un risque modéré ») ; la tolérance fixe les garde-fous.",
+        "wrong": [
+          "L'appétit est la variation ; la tolérance est le niveau global",
+          "La tolérance est toujours plus élevée que l'appétit",
+          "L'appétit n'est qu'une métrique technique"
+        ]
+      },
+      "f80bea1f-7ac6-4119-b4b0-c461426157ce": {
+        "q": "Qui possède un risque ?",
+        "a": "Le propriétaire d'affaires responsable s'il se matérialise",
+        "x": "La sécurité conseille et mesure ; l'activité décide et possède.",
+        "wrong": [
+          "Le RSSI",
+          "L'auditeur externe",
+          "Quiconque a trouvé le risque, parce qu'il le comprend le mieux"
+        ]
+      },
+      "b7a7baa7-dad5-4f46-ae05-10b8732827c6": {
+        "q": "Menace contre vulnérabilité contre risque, en une ligne chacun ?",
+        "a": "Menace : ce qui pourrait vous nuire ; vulnérabilité : la faiblesse ; risque : probabilité × impact de leur rencontre",
+        "x": "Pas de vulnérabilité, pas de risque — même avec des menaces actives.",
+        "wrong": [
+          "Menace : la faiblesse ; vulnérabilité : l'attaquant ; risque : le coût",
+          "Le risque vient d'abord, puis les menaces et vulnérabilités",
+          "Les menaces sont toujours internes"
+        ]
+      },
+      "a4fcec0b-5903-40c4-8418-600dcd07d458": {
+        "q": "Quand une évaluation des risques doit-elle être menée ?",
+        "a": "Avant la mise en service de nouveaux systèmes, après de grands changements, et selon un calendrier récurrent",
+        "x": "Aussi après des incidents et quand le paysage des menaces bouge.",
+        "wrong": [
+          "Une fois par an au moment du budget",
+          "Une fois, quand le système est d'abord conçu, et plus jamais ensuite",
+          "Jamais pour les systèmes cloud"
+        ]
+      },
+      "1a8e3e9a-e1a1-482a-b3c7-cabd5168691b": {
+        "q": "SLE de 50 000 $ avec un ARO de 0,5. Quelle est l'ALE, et que justifie-t-elle ?",
+        "a": "ALE de 25 000 $ : un contrôle coûtant moins que cela par an est financièrement justifié",
+        "x": "L'ALE transforme les dépenses de sécurité en décision d'affaires.",
+        "wrong": [
+          "ALE de 100 000 $ : le double de la perte unique, donc seuls les contrôles au-dessus sont justifiés",
+          "50 000 $ : l'espérance de perte unique",
+          "12 500 $ : un quart de la SLE"
+        ]
+      },
+      "f57de392-42c1-4f29-8a93-b6e11ad18bd4": {
+        "q": "Un contrôle de 40 k$ réduit une ALE de 100 k$ à 30 k$. Cela vaut-il le coup ?",
+        "a": "Oui : une réduction de risque de 70 k$ bat un coût de 40 k$",
+        "x": "Comparez le coût annuel du contrôle à la réduction annuelle du risque, pas au prix affiché.",
+        "wrong": [
+          "Non : 40 k$ dépasse l'ALE résiduelle de 30 k$",
+          "Seulement si le contrôle est gratuit",
+          "Non : on ne peut pas faire confiance aux chiffres d'ALE"
+        ]
+      },
+      "43f6b9c3-d694-444b-ab4f-d1b9d4b9959b": {
+        "q": "Qu'exige l'« acceptation du risque » ?",
+        "a": "Une approbation formelle du propriétaire du risque avec documentation",
+        "x": "L'acceptation est une décision, pas de la négligence — et elle expire.",
+        "wrong": [
+          "Ignorer le risque jusqu'à ce qu'il arrive, puis le signaler",
+          "Acheter une assurance",
+          "Un accord verbal d'un gestionnaire"
+        ]
+      },
+      "5a8abac3-c6b5-48f7-b823-b52b71a6b107": {
+        "q": "Transfert de risque : quelles sont deux méthodes courantes ?",
+        "a": "L'assurance cyber et l'externalisation de la fonction risquée",
+        "x": "Le transfert ne supprime jamais tout le risque : vous gardez la surveillance et la responsabilité résiduelle.",
+        "wrong": [
+          "Corriger et durcir",
+          "Pare-feu et segmentation",
+          "Formation de sensibilisation du personnel et règles de mots de passe plus fortes"
+        ]
+      },
+      "d7769b4f-35e3-4fb3-9a53-2a7490e9d1e4": {
+        "q": "Quand l'évitement du risque est-il le bon choix ?",
+        "a": "Quand le risque de l'activité dépasse sa valeur et que les contrôles ne peuvent pas le corriger",
+        "x": "Exemple : décommissionner un système hérité non corrigeable au lieu de le protéger.",
+        "wrong": [
+          "Toujours",
+          "Seulement quand l'éviter ne coûte rien et que personne ne s'oppose au changement",
+          "Seulement pour les petits risques"
+        ]
+      },
+      "54e30336-1bde-4c2b-8503-fdc5177355b2": {
+        "q": "Qu'est-ce qu'un indicateur clé de risque (KRI) ?",
+        "a": "Une métrique qui avertit que le risque augmente avant que la perte n'arrive",
+        "x": "Exemple : des critiques non corrigées en hausse prédisent la probabilité de compromission.",
+        "wrong": [
+          "Un énoncé de combien de risque le conseil est prêt à accepter",
+          "Un score d'un scanner de vulnérabilités",
+          "La date du prochain audit"
+        ]
+      },
+      "3a11d95c-4538-44e0-b69c-3d65aff670c0": {
+        "q": "À quelle fréquence le registre des risques devrait-il être revu ?",
+        "a": "En continu, avec une revue formelle au moins trimestrielle ou après de grands changements",
+        "x": "Un registre périmé est de la décoration.",
+        "wrong": [
+          "Une fois par décennie",
+          "Seulement après qu'un audit externe a demandé une version à jour",
+          "Seulement avant une introduction en bourse"
+        ]
+      },
+      "d9dc8ac3-6ee9-4935-91ab-8c9381e71987": {
+        "q": "Une BIA est terminée. Quels sont ses trois résultats clés ?",
+        "a": "Fonctions critiques, RTO/RPO par fonction et dépendances de ressources",
+        "x": "Ces résultats pilotent toute la stratégie et le budget de continuité.",
+        "wrong": [
+          "Un inventaire de serveurs",
+          "Le périmètre du test d'intrusion et la liste des systèmes à exclure",
+          "L'organigramme"
+        ]
+      },
+      "14bad93f-9161-43b5-9293-9d02a937a929": {
+        "q": "Qu'est-ce que la durée maximale d'interruption tolérée (MTD) ?",
+        "a": "Le plus long qu'une panne peut durer avant que l'activité n'affronte un dommage existentiel",
+        "x": "Le RTO doit tenir dans le MTD, sinon la reprise est du théâtre.",
+        "wrong": [
+          "La même chose que le RTO",
+          "La fenêtre de sauvegarde nocturne",
+          "Le temps que l'équipe de surveillance prend pour détecter une panne après son début"
+        ]
+      },
+      "cb855287-0548-4a26-84ac-8ee3b5c06911": {
+        "q": "BCP contre DRP : qui possède chacun ?",
+        "a": "BCP : direction d'affaires pour la continuité de toute l'organisation ; DRP : informatique pour la reprise des systèmes",
+        "x": "Le DRP est un sous-ensemble du BCP.",
+        "wrong": [
+          "L'informatique possède les deux",
+          "Les deux appartiennent à l'informatique, puisque la reprise des systèmes est toute la planification de continuité",
+          "Les auditeurs possèdent les deux"
+        ]
+      },
+      "b7817c14-ae9e-43bd-911d-4499108a05db": {
+        "q": "Qu'est-ce que la planification de la relève en continuité ?",
+        "a": "Des remplaçants nommés pour chaque rôle critique, documentés et formés",
+        "x": "Les incidents n'attendent pas que l'unique expert revienne de congé.",
+        "wrong": [
+          "Embaucher plus de personnel",
+          "Remplacer les dirigeants après un incident par des gens de l'extérieur",
+          "Une échelle de promotion pour le personnel"
+        ]
+      },
+      "8d4cb2a9-b1a7-49ae-a959-b59190edcb19": {
+        "q": "Sauvegarde complète contre incrémentielle contre différentielle ?",
+        "a": "Complète : tout ; incrémentielle : changements depuis la dernière sauvegarde de tout type ; différentielle : changements depuis la dernière complète",
+        "x": "L'incrémentielle est la plus rapide au quotidien mais la plus lente à restaurer ; la différentielle équilibre les deux.",
+        "wrong": [
+          "Complète : tout ; différentielle : changements depuis la dernière sauvegarde de tout type ; incrémentielle : changements depuis la dernière complète",
+          "La complète est la plus rapide à exécuter chaque jour",
+          "Les restaurations incrémentielles n'exigent aucune sauvegarde complète"
+        ]
+      },
+      "65cd5261-1fc4-4d61-8604-4a7ca8ab4a70": {
+        "q": "Tests de continuité sur table contre fonctionnels contre interruption complète ?",
+        "a": "Sur table : en parler ; fonctionnel : basculer les systèmes ; interruption complète : faire tourner l'activité depuis le site alternatif",
+        "x": "Montez le réalisme graduellement ; l'interruption complète risque une vraie perturbation.",
+        "wrong": [
+          "Sur table : basculer les systèmes ; fonctionnel : parler du plan ; interruption complète : une visite avec la haute direction",
+          "Sur table est un basculement en direct",
+          "L'interruption complète n'est qu'une discussion"
+        ]
+      },
+      "19af4188-ab0c-4b48-a8c7-2bb7d53b8d42": {
+        "q": "Comment choisir les sites alternatifs chaud, tiède ou froid ?",
+        "a": "Apparier la préparation et le coût du site au RTO de chaque fonction",
+        "x": "Un RTO de secondes à minutes achète du chaud ; des jours de RTO tolèrent du froid.",
+        "wrong": [
+          "Toujours le site le moins cher (froid), puisque la reprise est rarement nécessaire",
+          "Toujours le site le plus proche",
+          "Ce que l'assureur recommande"
+        ]
+      },
+      "b3bc0cbb-6cc0-416a-a7a9-8af5486340de": {
+        "q": "MTBF contre MTTR ?",
+        "a": "Temps moyen entre défaillances contre temps moyen de réparation",
+        "x": "Disponibilité ≈ MTBF / (MTBF + MTTR).",
+        "wrong": [
+          "MTBF mesure le temps de réparation ; MTTR mesure le temps de fonctionnement",
+          "Les deux mesurent le coût des défaillances",
+          "Les deux mesurent le temps de fonctionnement total"
+        ]
+      },
+      "4d4e8f39-55a6-495a-9c43-025677bd28e1": {
+        "q": "Qu'est-ce qu'un point unique de défaillance, et comment les trouver ?",
+        "a": "Un composant dont la perte tue le service",
+        "x": "Éliminez par redondance ou acceptez formellement.",
+        "wrong": [
+          "Avoir deux serveurs au lieu d'un",
+          "Une paire redondante de serveurs qui se partagent la charge",
+          "Un serveur de secours qui prend le relais"
+        ]
+      },
+      "5798b405-f8fe-4744-b8bf-9b05da847b24": {
+        "q": "Pourquoi séparer géographiquement les sites principal et de reprise ?",
+        "a": "Un sinistre régional ne doit pas emporter les deux",
+        "x": "Pensez aux réseaux électriques, plaines inondables et chemins réseau — pas seulement au kilométrage.",
+        "wrong": [
+          "Il coûte moins cher de faire tourner deux sites distants que deux sites proches",
+          "Pour des raisons fiscales",
+          "Cela rend le basculement plus rapide"
+        ]
+      },
+      "239d0140-9dc8-4a16-b007-1e36d8002589": {
+        "q": "Générateurs de secours : pourquoi tester en charge chaque mois ?",
+        "a": "Les générateurs non testés échouent quand on en a besoin",
+        "x": "Un générateur qui n'a jamais porté le bâtiment est un espoir, pas un contrôle.",
+        "wrong": [
+          "Les tests en charge usent les générateurs plus vite qu'ils ne les prouvent",
+          "Un test annuel suffit",
+          "Les tests sont optionnels"
+        ]
+      },
+      "1d8be35b-66ab-47a1-9e27-f11cfa5ae70a": {
+        "q": "Qu'est-ce qui appartient à un plan de communications de continuité ?",
+        "a": "Qui contacte qui, par quels canaux hors bande, avec des messages pré-rédigés",
+        "x": "Incluez clients, familles du personnel, régulateurs et médias — avec des remplaçants pour chaque rôle.",
+        "wrong": [
+          "Seulement la liste de diffusion e-mail du personnel et l'adresse du site alternatif",
+          "Les adresses domiciliaires du personnel",
+          "Les mots de passe des réseaux sociaux"
+        ]
+      },
+      "1274aa5e-da7e-48fe-a9e2-0060ddc34a19": {
+        "q": "Pourquoi répéter les arbres d'appels plutôt que simplement les publier ?",
+        "a": "Les gens changent de numéro et de rôle",
+        "x": "Un arbre d'appels non testé échoue à 2 h du matin exactement quand on en a besoin.",
+        "wrong": [
+          "Les exercices améliorent le moral",
+          "Publier l'arbre sur l'intranet suffit pour que le personnel le suive",
+          "Les coordonnées ne changent jamais"
+        ]
+      },
+      "82c254c8-5332-4909-aee9-4c8effa616cc": {
+        "q": "Quelle est la distinction entre site de « traitement alternatif » et d'« activité alternative » ?",
+        "a": "Traitement : basculement des systèmes informatiques ; activité : les gens ont un endroit où travailler",
+        "x": "Il faut les deux, sinon la reprise cale.",
+        "wrong": [
+          "Les sites de traitement hébergent le personnel ; les sites d'activité font tourner l'informatique",
+          "Seuls les systèmes informatiques exigent un site alternatif",
+          "Seules les personnes exigent un site alternatif"
+        ]
+      },
+      "5b32195c-534d-433d-a2ab-89d68af2f06e": {
+        "q": "Le RPO d'un service est de 4 heures, mais sa seule sauvegarde est une bande hebdomadaire. Qu'est-ce qui ne va pas ?",
+        "a": "Jusqu'à une semaine de données pourrait être perdue, bien au-delà du RPO de 4 heures",
+        "x": "Le RPO est la perte de données tolérable, donc il fixe la fréquence des sauvegardes ; le RTO est l'interruption tolérable, donc il fixe la vitesse de reprise.",
+        "wrong": [
+          "Le RTO est trop long pour l'activité",
+          "La bande ne peut pas être restaurée en 4 heures",
+          "Rien, tant que la bande hebdomadaire est stockée hors site dans un coffre sûr"
+        ]
+      },
+      "edd8209b-5b25-486b-993f-aab9067464ee": {
+        "q": "Pourquoi impliquer les RH dans la planification de la continuité d'activité ?",
+        "a": "Relève, contacts d'urgence, continuité de la paie et bien-être du personnel pendant la perturbation",
+        "x": "Les gens sont l'actif de continuité le plus critique.",
+        "wrong": [
+          "Les RH possèdent l'infrastructure informatique",
+          "Les RH font tourner les sauvegardes",
+          "Les RH organisent la restauration et le transport du personnel au site alternatif"
+        ]
+      },
+      "8141d733-4a30-4eb0-a4a5-a80e6cce83e6": {
+        "q": "Quel est le premier travail d'une équipe d'évaluation des dommages après un sinistre ?",
+        "a": "Déterminer ce qui est blessé, ce qui fonctionne encore, et si le site est sûr à entrer",
+        "x": "Aucune reprise ne commence avant que la sécurité soit confirmée.",
+        "wrong": [
+          "Restaurer les serveurs",
+          "Informer la presse",
+          "Déposer la réclamation d'assurance et commander immédiatement l'équipement de remplacement"
+        ]
+      },
+      "96724325-fb6a-47bd-995c-809726926484": {
+        "q": "Comment l'assurance cyber s'insère-t-elle dans la continuité/reprise ?",
+        "a": "Elle transfère le risque financier ; elle ne restaure pas les systèmes",
+        "x": "Elle finance la reprise — ce n'est pas un plan de reprise.",
+        "wrong": [
+          "Elle remplace les sauvegardes",
+          "Elle arrête les attaques",
+          "Elle est légalement exigée pour chaque entreprise"
+        ]
+      },
+      "a76f3164-6f05-4f2e-867a-6fc357e03595": {
+        "q": "Qu'est-ce qui rend une évaluation des risques « continue » plutôt que périodique ?",
+        "a": "Alimenter les notes de risque en télémétrie en direct — scans de vulnérabilités, renseignement sur les menaces, état des contrôles",
+        "x": "Les tableurs annuels manquent les risques qui émergent en mars.",
+        "wrong": [
+          "Tenir des réunions de risque plus fréquentes, mensuelles au lieu d'annuelles",
+          "Écrire des rapports plus longs",
+          "Dépenser un plus gros budget"
+        ]
+      },
+      "149cf4d2-ed66-4784-912e-75999d713bd1": {
+        "q": "Une compromission chez un fournisseur expose les données de vos clients. À qui appartient l'incident ?",
+        "a": "À vous : vous possédez le risque envers vos clients, peu importe qui a été compromis",
+        "x": "Les contrats devraient définir à l'avance les devoirs et délais de notification.",
+        "wrong": [
+          "Seulement au fournisseur, parce que la compromission a eu lieu dans ses systèmes",
+          "À personne",
+          "Aux clients"
+        ]
+      },
+      "c05a148c-4917-4efd-abf3-62dbe4f6b106": {
+        "q": "Qu'est-ce que l'agrégation des risques ?",
+        "a": "De petits risques acceptés se combinant en une exposition inacceptable",
+        "x": "Dix risques « faibles » sur le même système joyau de la couronne égalent un gros problème.",
+        "wrong": [
+          "Acheter une assurance pour plusieurs risques",
+          "Additionner les ALE de systèmes sans rapport pour produire un chiffre total",
+          "Combiner les sauvegardes en un seul magasin"
+        ]
+      },
+      "6f7afad6-5fff-4cb3-91e9-5c1cd2dfed07": {
+        "q": "Pourquoi documenter l'acceptation du risque avec une date d'expiration ?",
+        "a": "Les risques acceptés doivent être réévalués",
+        "x": "Les acceptations permanentes deviennent des trous invisibles.",
+        "wrong": [
+          "Pour garder la paperasse en ordre",
+          "Parce que les auditeurs l'exigent",
+          "Pour limiter la responsabilité de l'assureur si le risque se réalise"
+        ]
+      },
+      "dfd4c70e-cb0e-4d14-8133-ec31e391c415": {
+        "q": "Quelle est la différence entre un acteur de la menace et un vecteur de menace ?",
+        "a": "Acteur : qui attaque ; vecteur : comment l'attaque arrive",
+        "x": "E-mail d'hameçonnage (vecteur) envoyé par un groupe criminel (acteur).",
+        "wrong": [
+          "Le vecteur est qui attaque ; l'acteur est comment elle arrive",
+          "Les vecteurs sont toujours des personnes",
+          "Les acteurs sont des outils logiciels"
+        ]
+      },
+      "7d4f51d1-a12c-45a3-befc-d8c3d6673ccd": {
+        "q": "Une nouvelle réglementation apparaît en milieu d'année. Quel est le processus de risque ?",
+        "a": "Évaluer l'applicabilité, analyser les écarts des contrôles actuels, planifier la remédiation, mettre à jour le registre",
+        "x": "Le risque de conformité reste du risque.",
+        "wrong": [
+          "Demander au régulateur un délai d'un an pendant que l'équipe de sécurité étudie la règle",
+          "Escalader immédiatement au conseil",
+          "Attendre la première amende"
+        ]
+      },
+      "522ff174-dbe6-401d-9ba5-23c783b09c59": {
+        "q": "Que signifie la priorisation des vulnérabilités « fondée sur le risque » ?",
+        "a": "Corriger selon l'exploitabilité et la valeur de l'actif",
+        "x": "Un moyen sur un joyau de la couronne bat un critique sur une imprimante de labo.",
+        "wrong": [
+          "Tout corriger immédiatement",
+          "Ignorer complètement CVSS",
+          "Corriger d'abord les constats les plus anciens, quelle que soit leur gravité"
+        ]
+      },
+      "055f189c-ed80-4ef7-8f14-1c13839e6f96": {
+        "q": "Pourquoi suivre le « temps de remédiation » des constats critiques ?",
+        "a": "Il mesure si le programme de vulnérabilités réduit l'exposition",
+        "x": "Un critique ouvert depuis 200 jours est un risque accepté déguisé.",
+        "wrong": [
+          "Pour calculer les primes du personnel de l'équipe vulnérabilités",
+          "C'est optionnel",
+          "Les auditeurs aiment les graphiques"
+        ]
+      },
+      "fb16cb82-8ddf-4b9d-9926-d7fd1f4f0161": {
+        "q": "Qu'est-ce qu'un plan de traitement des risques ?",
+        "a": "Pour chaque risque : la réponse choisie, les actions, les responsables, les délais et la note résiduelle",
+        "x": "Le pont entre l'évaluation et l'action.",
+        "wrong": [
+          "Une police d'assurance",
+          "Un registre des risques qui liste chaque risque et sa note, sans actions attachées",
+          "Un ordre du jour de réunion"
+        ]
+      },
+      "1baa4a60-e2d6-49af-9130-8173a7891ba1": {
+        "q": "Qui approuve un plan de traitement des risques ?",
+        "a": "Les propriétaires des risques, avec la haute direction quand il engage un budget ou accepte un risque résiduel important",
+        "x": "ISO/IEC 27001 (clause 6.1.3) exige que les propriétaires des risques approuvent le plan de traitement et acceptent le risque résiduel. La sécurité propose ; l'activité décide.",
+        "wrong": [
+          "L'analyste de sécurité qui a identifié le risque, parce qu'il le comprend le mieux",
+          "Le fournisseur qui livre le contrôle",
+          "L'auditeur externe"
+        ]
+      },
+      "5c914def-5676-47c7-a2f5-f09459917302": {
+        "q": "Qu'est-ce que la « communication des risques » ?",
+        "a": "Rapporter les risques en termes d'affaires sur lesquels la direction peut agir",
+        "x": "« ALE de 2 M$ avec 30 % de probabilité » bat « CVE-2024-1234 est critique ».",
+        "wrong": [
+          "Effrayer les dirigeants pour les faire dépenser",
+          "Des plongées techniques pleines de numéros CVE",
+          "Sauter les rapports quand rien n'a changé depuis le dernier trimestre"
+        ]
+      }
+    }
+  },
+  "cy-governance": {
+    "title": "Conformité, référentiels et risque tiers",
+    "summary": "Lois, référentiels, audits, vie privée et risque fournisseur. (Domaine 5.3–5.5)",
+    "cards": {
+      "bb4c9a68-153d-4b7f-8b09-eec406f842a0": {
+        "q": "HIPAA : qui doit s'y conformer et qu'est-ce qui est protégé ?",
+        "a": "Les entités couvertes et leurs associés d'affaires ; les informations de santé protégées",
+        "x": "La règle de sécurité impose des mesures administratives, physiques et techniques.",
+        "wrong": [
+          "Toute entreprise américaine qui stocke les détails d'assurance santé des employés, y compris les données de paie sur les avantages",
+          "Seulement les hôpitaux ; assureurs et cliniques sont exemptés",
+          "Les données de cartes de paiement détenues par les fournisseurs de soins"
+        ]
+      },
+      "35144cf4-960a-40d2-9219-2fc8c74c6a89": {
+        "q": "Notification de compromission HIPAA : quels sont les délais ?",
+        "a": "Les individus sans délai déraisonnable et sous 60 jours ; le HHS sous 60 jours pour 500 personnes et plus",
+        "x": "Les compromissions touchant moins de 500 personnes sont rapportées au HHS chaque année ; les grandes exigent aussi un avis aux médias.",
+        "wrong": [
+          "Sous 72 heures au régulateur, et les individus seulement s'ils le demandent",
+          "Sous un an après la découverte",
+          "Aucun délai tant que la compromission est contenue"
+        ]
+      },
+      "825d60bd-c317-48d2-8a55-581e1a706ba7": {
+        "q": "SOX : qu'exige-t-elle de l'informatique ?",
+        "a": "Une information financière fiable, qui exige des systèmes informatiques contrôlés",
+        "x": "Gestion des changements, contrôles d'accès et pistes d'audit sur les systèmes financiers.",
+        "wrong": [
+          "Le chiffrement de chaque e-mail mentionnant des résultats ou prévisions financiers",
+          "Une interdiction des appareils personnels pour le personnel des finances",
+          "Un test d'intrusion annuel des systèmes financiers"
+        ]
+      },
+      "4e825962-7ba6-40ee-8d9f-53cc5cc01af3": {
+        "q": "CCPA/CPRA : quels droits les consommateurs californiens obtiennent-ils ?",
+        "a": "Savoir, supprimer et refuser la vente/le partage de leurs données personnelles",
+        "x": "S'applique au-dessus de seuils de revenu ou de volume de données ; amendes par violation.",
+        "wrong": [
+          "Notification de compromission seulement, sans autres droits",
+          "Aucun droit sauf si l'entreprise a son siège en Californie et vend des données",
+          "Exactement les mêmes droits que le RGPD"
+        ]
+      },
+      "521ff040-6922-4466-afa5-6ea0a408d01a": {
+        "q": "Règle de sauvegarde GLBA : qui frappe-t-elle ?",
+        "a": "Les institutions financières : banques, prêteurs, même les concessionnaires automobiles offrant du financement",
+        "x": "Elle exige un programme de sécurité écrit avec évaluation des risques.",
+        "wrong": [
+          "Les hôpitaux et fournisseurs de soins qui facturent les assureurs électroniquement",
+          "Les écoles et universités",
+          "Seulement les banques de plus d'un milliard de dollars d'actifs"
+        ]
+      },
+      "e61786ab-2d68-4e31-b9bd-f96d758ac39e": {
+        "q": "FERPA protège quoi ?",
+        "a": "Les dossiers scolaires des étudiants : les écoles ont besoin de consentement pour les divulguer",
+        "x": "Les parents (ou les étudiants adultes) peuvent inspecter et modifier les dossiers.",
+        "wrong": [
+          "Les dossiers médicaux détenus par les infirmières scolaires et traités sous HIPAA plutôt",
+          "Les dossiers fiscaux des employés scolaires",
+          "Les casiers judiciaires des étudiants"
+        ]
+      },
+      "4e450833-2e8a-41eb-8c65-03f0b88e6553": {
+        "q": "FISMA : qu'exige-t-elle des systèmes fédéraux américains ?",
+        "a": "Catégoriser, sélectionner les contrôles NIST 800-53, évaluer, autoriser et surveiller en continu",
+        "x": "Le RMF opérationnalise la conformité FISMA.",
+        "wrong": [
+          "Un seul rapport annuel d'évaluation des risques",
+          "Un changement annuel de mot de passe pour chaque employé fédéral, plus un quiz de sécurité annuel",
+          "Une interdiction des services cloud pour les agences"
+        ]
+      },
+      "30d57509-a744-4a03-bee6-ee108ba0e3de": {
+        "q": "PCI DSS : combien de familles d'exigences, et quel est le titre ?",
+        "a": "Douze : construire des réseaux sûrs, protéger les données des titulaires, gérer les vulnérabilités, contrôler l'accès, surveiller, tester et maintenir la politique",
+        "x": "S'applique à quiconque stocke, traite ou transmet des données de cartes.",
+        "wrong": [
+          "Six : les six objectifs de contrôle sont les exigences elles-mêmes",
+          "Trois : réseau, données et accès",
+          "Cinquante, une pour chaque type de canal de paiement"
+        ]
+      },
+      "94158c00-0a86-4163-ace2-77e549b5466d": {
+        "q": "Niveaux de marchands PCI DSS : qu'est-ce qui détermine SAQ contre ROC ?",
+        "a": "Le volume de transactions et l'historique de compromissions décident de l'auto-évaluation contre l'audit sur site",
+        "x": "Les marchands de niveau 1 exigent un rapport de conformité par un QSA.",
+        "wrong": [
+          "L'effectif du marchand et le nombre de magasins, quel que soit son volume de cartes",
+          "La sélection aléatoire de la marque de paiement",
+          "Le revenu annuel seul"
+        ]
+      },
+      "6874be13-c312-4cac-9728-871e771df279": {
+        "q": "Droits des personnes concernées RGPD au-delà de l'avis de compromission ?",
+        "a": "Accès, rectification, effacement, portabilité et opposition au traitement",
+        "x": "Le « droit à l'oubli » est le célèbre — avec des exceptions légales.",
+        "wrong": [
+          "Aucun au-delà de la notification de compromission, seul droit que le RGPD donne aux individus",
+          "Seulement le droit d'accès",
+          "Seulement le droit à l'effacement"
+        ]
+      },
+      "2b1e2504-b8f3-4783-8cca-a0e441690ee9": {
+        "q": "Qu'est-ce que la directive ePrivacy (« loi cookies ») ?",
+        "a": "Des règles européennes exigeant le consentement avant de stocker des cookies non essentiels ou de suivre",
+        "x": "Elle complète le RGPD pour les communications électroniques.",
+        "wrong": [
+          "Une loi fédérale américaine exigeant des bannières de consentement aux cookies sur chaque site utilisé par les Américains",
+          "Une règle européenne sur le stockage des mots de passe",
+          "Une directive abrogée partout"
+        ]
+      },
+      "3beac139-d77f-4a34-846c-d74045121ace": {
+        "q": "Les sept étapes du RMF du NIST dans l'ordre ?",
+        "a": "Préparer, Catégoriser, Sélectionner, Mettre en œuvre, Évaluer, Autoriser, Surveiller",
+        "x": "L'autorisation est une décision de risque du responsable autorisant.",
+        "wrong": [
+          "Identifier, Protéger, Détecter, Répondre, Rétablir, Gouverner, Améliorer",
+          "Planifier, Faire, Vérifier, Agir, Revoir, Rapporter, Répéter",
+          "Catégoriser, Sélectionner, Mettre en œuvre, Évaluer, Autoriser, Surveiller, puis Retirer le système"
+        ]
+      },
+      "60347994-6e27-48eb-8c5c-2b535883ced6": {
+        "q": "ISO 27001 contre 27002 ?",
+        "a": "27001 : exigences certifiables pour un SMSI ; 27002 : le code de pratique avec guidance de contrôles",
+        "x": "Faites-vous certifier contre 27001 en utilisant les contrôles de 27002.",
+        "wrong": [
+          "27001 n'est que guidance ; 27002 est la norme certifiable",
+          "Les deux sont certifiables de la même façon",
+          "Les deux sont des lois nationales"
+        ]
+      },
+      "64fc3b7d-0a21-456d-9b14-bb1eb0aa387f": {
+        "q": "ISO 27701 ajoute quoi à 27001 ?",
+        "a": "La gestion des informations de vie privée : contrôles PIMS pour responsables et sous-traitants",
+        "x": "Elle relie le management de sécurité ISO et les devoirs de vie privée type RGPD.",
+        "wrong": [
+          "Des contrôles de sécurité réseau pour pare-feu de périmètre, segmentation et prévention d'intrusion",
+          "Un processus d'audit plus rapide pour 27001",
+          "Une documentation supplémentaire sans nouveaux contrôles"
+        ]
+      },
+      "e308d5fb-4570-43a3-ac5b-431e7e3d9f0e": {
+        "q": "Contrôles CIS v8 : comment les 18 contrôles sont-ils étagés ?",
+        "a": "Groupes de mise en œuvre IG1, IG2, IG3",
+        "x": "Commencez à IG1 : inventaire, configurations sûres, correctifs, contrôle d'accès, sauvegardes.",
+        "wrong": [
+          "Par coût de mise en œuvre",
+          "Par le fournisseur qui livre l'outil",
+          "Par secteur d'industrie"
+        ]
+      },
+      "59922058-ef39-4a90-810a-c041b5f48919": {
+        "q": "SOC 2 : quels sont les cinq critères de services de confiance ?",
+        "a": "Sécurité, Disponibilité, Intégrité du traitement, Confidentialité, Vie privée",
+        "x": "La Sécurité est obligatoire ; les autres s'ajoutent selon la mission.",
+        "wrong": [
+          "Vitesse, Coût, Disponibilité, Support, Évolutivité",
+          "Sécurité, Disponibilité et Vie privée seulement",
+          "Confidentialité, Intégrité, Disponibilité, Authenticité, Responsabilité"
+        ]
+      },
+      "a704af22-0b03-4631-ba1a-bf08606e8b11": {
+        "q": "Qu'est-ce que la matrice de contrôles cloud (CCM) de la CSA ?",
+        "a": "Un référentiel de contrôles propre au cloud cartographié vers ISO, SOC 2 et d'autres",
+        "x": "Utilisez-la pour évaluer la sécurité des fournisseurs cloud de façon cohérente.",
+        "wrong": [
+          "Un modèle de contrat standard que les fournisseurs cloud doivent signer avec chaque client",
+          "Un examen de certification pour auditeurs cloud",
+          "Une liste de fournisseurs cloud approuvés"
+        ]
+      },
+      "f5cdeb1e-f00f-41e0-816d-af1259b07bae": {
+        "q": "COBIT en une ligne ?",
+        "a": "Un référentiel de gouvernance reliant les buts de l'entreprise aux processus et contrôles informatiques",
+        "x": "La réponse d'ISACA à « l'informatique livre-t-elle de la valeur d'affaires en sécurité ? »",
+        "wrong": [
+          "Une boîte à outils de test d'intrusion d'ISACA pour vérifier les contrôles généraux informatiques",
+          "Une norme de chiffrement d'ISACA",
+          "Une liste à cocher pour l'audit annuel"
+        ]
+      },
+      "2c965484-562f-472a-9b2a-7112ea55e13c": {
+        "q": "Qu'a ajouté la nouvelle fonction Gouverner du CSF 2.0 du NIST ?",
+        "a": "Contexte organisationnel, stratégie de risque et surveillance de la chaîne d'approvisionnement comme fonction de haut niveau",
+        "x": "La gouvernance se situe maintenant au-dessus d'Identifier, Protéger, Détecter, Répondre, Rétablir.",
+        "wrong": [
+          "Rien de nouveau : elle a renommé la fonction Identifier et gardé les mêmes catégories en dessous",
+          "Elle a retiré la fonction Identifier",
+          "Seulement de nouveaux noms pour les catégories existantes"
+        ]
+      },
+      "818f8052-d616-4c49-9576-75e3257a5ce2": {
+        "q": "FedRAMP : à quoi sert-il ?",
+        "a": "Une autorisation de sécurité normalisée pour les services cloud fédéraux américains",
+        "x": "Une autorisation FedRAMP épargne à chaque agence une revue séparée.",
+        "wrong": [
+          "Des règles européennes gouvernant quels services cloud les gouvernements des États membres peuvent acheter et utiliser",
+          "Un service VPN pour le personnel fédéral",
+          "Un catalogue de logiciels fédéraux approuvés"
+        ]
+      },
+      "0a9a39d7-b249-4341-a096-39f72338df4c": {
+        "q": "Que doit couvrir une politique d'utilisation acceptable ?",
+        "a": "Usages permis et interdits des systèmes, manipulation des données et conséquences",
+        "x": "Tout le monde la signe ; l'application doit être cohérente pour survivre aux contestations.",
+        "wrong": [
+          "Seulement à quelle fréquence les mots de passe doivent changer, et quels caractères ils doivent contenir",
+          "Les heures de travail et de pause",
+          "Le code vestimentaire du personnel"
+        ]
+      },
+      "42298cd4-3dac-456c-9163-bf3b275f5d32": {
+        "q": "Politique de mots de passe à l'ère NIST 800-63B ?",
+        "a": "Phrases de passe longues, pas de rotation forcée sans cause, vérification contre les listes compromises",
+        "x": "Le théâtre de la complexité est fini ; la longueur et l'unicité sont là.",
+        "wrong": [
+          "Changer les mots de passe chaque mois et exiger symboles, chiffres et majuscules dans chaque mot de passe",
+          "Des mots de passe d'au plus huit caractères",
+          "Les phrases de passe longues rendent MFA inutile"
+        ]
+      },
+      "3b6e6946-be8e-4a5f-8646-6fb03151d5ee": {
+        "q": "Que définit une politique de rétention des données ?",
+        "a": "Combien de temps chaque type de données est conservé, et comment il est éliminé",
+        "x": "Gardez pour le besoin légal, pas pour toujours : la rétention est aussi un multiplicateur de compromission.",
+        "wrong": [
+          "Le calendrier des sauvegardes nocturnes et hebdomadaires, et sur quels médias chacune est écrite",
+          "La longueur minimale de mot de passe",
+          "Quelles règles de pare-feu garder"
+        ]
+      },
+      "626d2b0f-ac77-454e-a5dd-c57fc7e46a78": {
+        "q": "Politique BYOD : quels sont les deux piliers techniques ?",
+        "a": "Enrôlement MDM et conteneurisation séparant données de travail et personnelles",
+        "x": "Plus des droits d'effacement à distance que l'utilisateur accepte explicitement.",
+        "wrong": [
+          "Un téléphone payé par l'entreprise pour chaque membre du personnel, configuré et possédé par l'informatique",
+          "Aucun contrôle technique, juste une politique signée",
+          "Un client VPN comme seul contrôle"
+        ]
+      },
+      "8577277e-638f-4d2f-a044-f4042bcd5b40": {
+        "q": "De quoi une politique de télétravail a-t-elle besoin au-delà de « utiliser un VPN » ?",
+        "a": "Appareils approuvés, stockage chiffré, attentes de Wi-Fi sûr et signalement des incidents",
+        "x": "Les réseaux domestiques sont un territoire hostile.",
+        "wrong": [
+          "Rien de plus : un VPN couvre chaque risque de télétravail, y compris l'appareil et le réseau domestique",
+          "Un haut débit domestique plus rapide",
+          "De nouveaux portables pour tout le personnel distant"
+        ]
+      },
+      "993cb5f9-1426-43f4-a971-e290641aa5f8": {
+        "q": "Pourquoi avoir une politique de réseaux sociaux ?",
+        "a": "Pour empêcher le personnel de fuiter des informations sensibles ou d'endommager la marque en ligne",
+        "x": "Couvrez comptes personnels contre officiels et revue avant publication pour les rôles sensibles.",
+        "wrong": [
+          "Pour encourager chaque membre du personnel à promouvoir la marque sur ses comptes personnels",
+          "Pour encourager le personnel à promouvoir la marque",
+          "Pour faire croître le nombre d'abonnés de l'entreprise"
+        ]
+      },
+      "511ff6b8-02c7-4474-a34e-fda88be327e8": {
+        "q": "Politique de classification des données : qu'assigne-t-elle ?",
+        "a": "Des étiquettes (Public/Interne/Confidentiel/Restreint) plus des règles de manipulation par étiquette",
+        "x": "La classification sans règles de manipulation est de la décoration.",
+        "wrong": [
+          "Des bandes salariales pour chaque rôle",
+          "Des titres de poste et lignes hiérarchiques pour chaque service, pour que l'accès suive l'organigramme",
+          "Des emplacements de bureau pour chaque équipe"
+        ]
+      },
+      "a1d811b5-2a30-4632-a7f2-bd2984dad606": {
+        "q": "Politique de chiffrement : que doit-elle préciser ?",
+        "a": "Quelles données, quels algorithmes et longueurs de clés, et qui gère les clés",
+        "x": "Imposez TLS 1.2+, AES-256 et des clés d'autorité soutenues par HSM quand le risque le justifie.",
+        "wrong": [
+          "Une longueur de clé approuvée pour toutes les données",
+          "Le mot de passe Wi-Fi du bureau",
+          "Quels fournisseurs peuvent vendre des produits de chiffrement à l'entreprise, et à quel prix"
+        ]
+      },
+      "f112afaf-609b-42a6-a8d8-a2c3d3b39dcf": {
+        "q": "Politique IR contre plan IR contre playbook ?",
+        "a": "Politique : intention de la direction ; plan : approche à l'échelle de l'organisation ; playbook : pas à pas pour un scénario",
+        "x": "La politique autorise, le plan organise, le playbook exécute.",
+        "wrong": [
+          "La politique donne les actions pas à pas ; le plan énonce l'intention de la direction ; le playbook couvre toute l'organisation",
+          "Seuls les playbooks comptent en pratique",
+          "La politique est écrite comme du code"
+        ]
+      },
+      "6eb6e58d-5e93-4cf3-94a4-b3ee9066c706": {
+        "q": "Politique de gestion des changements : qu'exige-t-elle ?",
+        "a": "Approbation, analyse d'impact, tests, fenêtres planifiées et plans de retour arrière",
+        "x": "Les changements d'urgence suivent une voie rapide — toujours documentée.",
+        "wrong": [
+          "Un gel de tous les changements de production",
+          "Une approbation verbale de n'importe quel gestionnaire",
+          "Les changements peuvent se faire à tout moment, tant que l'ingénieur les documente après"
+        ]
+      },
+      "5c6e7999-3cfe-49f2-b906-fd99fb990bf1": {
+        "q": "Audit interne contre externe : qui servent-ils ?",
+        "a": "L'interne sert la direction et le conseil ; l'externe sert les régulateurs, les clients ou le public",
+        "x": "L'interne peut être continu ; l'externe est ponctuel et indépendant.",
+        "wrong": [
+          "L'interne sert les régulateurs et le public ; l'externe sert la direction et le conseil, qui le commandent",
+          "Les deux ne servent que le service informatique",
+          "Aucun n'a d'audience définie"
+        ]
+      },
+      "607f8a03-3cdf-4588-a80c-a253c95f09a2": {
+        "q": "Qu'est-ce qui définit un bon périmètre d'audit ?",
+        "a": "Objectifs, systèmes, période et critères clairs",
+        "x": "La dérive de périmètre gaspille l'effort ; les trous de périmètre manquent le risque.",
+        "wrong": [
+          "Des buts larges laissés ouverts pour que les auditeurs suivent toute piste trouvée",
+          "Aucune période, pour que tout l'historique soit dans le périmètre",
+          "Chaque système de l'organisation"
+        ]
+      },
+      "1ee00426-30d5-46b5-ab7e-5fb208d63e32": {
+        "q": "SSAE 18 : qu'est-ce que c'est ?",
+        "a": "La norme d'audit derrière les rapports SOC 1, 2 et 3",
+        "x": "Un auditeur opine sur la conception et l'efficacité opérationnelle des contrôles.",
+        "wrong": [
+          "Une norme de chiffrement qui définit comment les preuves d'audit doivent être stockées",
+          "Une loi américaine sur la protection des données",
+          "Une méthodologie de test d'intrusion"
+        ]
+      },
+      "f343f3d2-0cb9-4a4d-b178-0061e6d890e4": {
+        "q": "Qu'est-ce qui compte comme preuve d'audit ?",
+        "a": "Documents, journaux, configurations, entretiens et observation directe",
+        "x": "Une preuve plus forte est indépendante et corroborée.",
+        "wrong": [
+          "Des rumeurs du personnel",
+          "Les diapositives marketing du fournisseur, témoignages de clients et assurances de l'équipe de vente",
+          "Les hypothèses de l'auditeur"
+        ]
+      },
+      "755c7f8b-b3cf-4fb6-a8c9-1ed3563eb459": {
+        "q": "Constatation d'audit contre observation contre recommandation ?",
+        "a": "Constatation : le contrôle a échoué ; observation : faiblesse notée ; recommandation : comment corriger",
+        "x": "Les constatations exigent une réponse de la direction et des dates.",
+        "wrong": [
+          "Les observations sont des constatations sous un autre nom",
+          "Les constatations signifient qu'un contrôle a bien fonctionné",
+          "Les recommandations prouvent que le contrôle a échoué"
+        ]
+      },
+      "e8c6de31-c5a0-4b55-9e7c-19d218f35b8e": {
+        "q": "Tests de conformité contre tests substantifs dans les audits ?",
+        "a": "Conformité : les contrôles fonctionnent-ils comme conçus ; substantif : les nombres/données sont-ils justes",
+        "x": "Testez la serrure et vérifiez aussi que la porte est restée fermée.",
+        "wrong": [
+          "Les tests substantifs vérifient les contrôles ; la conformité vérifie les nombres",
+          "Un seul type est utilisé dans les audits",
+          "Aucun n'est utilisé dans les audits modernes"
+        ]
+      },
+      "832ab0c8-fde7-40cc-a072-01fd033d0376": {
+        "q": "Qu'est-ce que l'audit continu ?",
+        "a": "Des tests de contrôles automatisés et permanents au lieu d'un échantillonnage annuel",
+        "x": "Des tableaux de bord plutôt que des tableurs.",
+        "wrong": [
+          "Des auditeurs testant chaque contrôle à la main toute l'année au lieu d'échantillonner",
+          "Arrêter les audits une fois les contrôles automatisés",
+          "Tester les contrôles une fois par an"
+        ]
+      },
+      "074651eb-ac45-4efb-869b-d51209a60e12": {
+        "q": "Qu'est-ce que la minimisation des données ?",
+        "a": "Ne collecter et ne conserver que les données personnelles dont vous avez besoin",
+        "x": "Moins de données signifie un rayon d'impact de compromission plus petit et une conformité plus facile.",
+        "wrong": [
+          "Tout collecter qui pourrait servir plus tard, mais le chiffrer",
+          "Garder chaque enregistrement indéfiniment",
+          "Chiffrer tout ce que vous collectez"
+        ]
+      },
+      "9f489810-6061-4820-871b-43aae19800a4": {
+        "q": "Qu'est-ce que la limitation des finalités ?",
+        "a": "N'utiliser les données personnelles qu'aux fins pour lesquelles elles ont été collectées",
+        "x": "La réutilisation marketing des données de tickets de support la viole.",
+        "wrong": [
+          "Utiliser les données personnelles à toute fin une fois collectées légalement",
+          "Vendre les données à des partenaires",
+          "Aucune limite pour l'usage interne"
+        ]
+      },
+      "8be5ad90-05ce-4375-a19e-0c155a03cc15": {
+        "q": "Données PII contre PHI contre PCI ?",
+        "a": "PII : identifie une personne ; PHI : données de santé ; PCI : données de titulaires de cartes",
+        "x": "Lois différentes, manipulations différentes : sachez quel régime chaque ensemble déclenche.",
+        "wrong": [
+          "PII : données de santé ; PHI : données de titulaires ; PCI : toute information sur une personne",
+          "Seules les PII sont réglementées",
+          "Les données PHI et PCI sont la même chose"
+        ]
+      },
+      "ece3db6e-f9b8-4a3f-a027-ccf0e7780f04": {
+        "q": "Qu'est-ce que la souveraineté des données ?",
+        "a": "Des données soumises aux lois du pays où elles résident",
+        "x": "Elle pilote les exigences de résidence et les choix de région cloud.",
+        "wrong": [
+          "Posséder les serveurs où les données sont stockées",
+          "Un document qui laisse les données franchir toute frontière sans autres vérifications",
+          "Le centre de données qu'un fournisseur utilise"
+        ]
+      },
+      "4febccda-f55a-4cd8-a262-5f6ff7d2f1b3": {
+        "q": "Droit à l'effacement : quelle est la partie difficile ?",
+        "a": "Trouver chaque copie : sauvegardes, journaux, analyses, systèmes des fournisseurs",
+        "x": "L'effacement doit être vérifiable sur tout le cycle de vie des données.",
+        "wrong": [
+          "Supprimer une ligne de base de données",
+          "Rien ; l'effacement est facile",
+          "Obtenir l'approbation écrite du régulateur avant chaque suppression"
+        ]
+      },
+      "1aa6ff32-a581-4c89-97c3-0f17a9439f59": {
+        "q": "Consentement opt-in contre opt-out ?",
+        "a": "Opt-in : consentement avant la collecte ; opt-out : collecter jusqu'au refus",
+        "x": "Le RGPD exige l'opt-in pour la plupart des traitements ; l'opt-out est plus faible.",
+        "wrong": [
+          "Opt-in : collecter d'abord et demander après ; opt-out : demander avant toute collecte",
+          "L'opt-out protège mieux la vie privée",
+          "Le consentement est optionnel dans les deux cas"
+        ]
+      },
+      "50fa4c88-53d8-42c3-8d17-de5d2b945881": {
+        "q": "Vie privée dès la conception : qu'exige-t-elle ?",
+        "a": "Intégrer la vie privée aux systèmes dès le départ",
+        "x": "Les sept principes fondateurs d'Ann Cavoukian.",
+        "wrong": [
+          "Ajouter les contrôles de vie privée après le lancement",
+          "Ajouter les contrôles de vie privée après le lancement une fois l'usage réel connu",
+          "Un avis de vie privée sur le site web"
+        ]
+      },
+      "8cb138a1-90df-4feb-b58a-b59a63ffa992": {
+        "q": "Responsable du traitement contre sous-traitant : qui décide le « pourquoi » ?",
+        "a": "Le responsable décide des finalités et moyens ; le sous-traitant n'agit que sur instructions",
+        "x": "Les deux ont des devoirs RGPD, mais le responsable porte la responsabilité première.",
+        "wrong": [
+          "Ce sont le même rôle",
+          "Le sous-traitant décide des finalités et moyens ; le responsable ne suit que les instructions",
+          "Aucun ; le régulateur décide"
+        ]
+      },
+      "bae85109-24b2-4b16-bde4-a7e6968aee7b": {
+        "q": "Transferts transfrontaliers sous le RGPD : quels mécanismes ?",
+        "a": "Décisions d'adéquation, clauses contractuelles types ou règles d'entreprise contraignantes",
+        "x": "Schrems II (2020) a invalidé Privacy Shield ; le cadre de protection des données UE-États-Unis (2023) donne maintenant l'adéquation pour les entreprises américaines certifiées. Les CCT exigent encore des analyses d'impact des transferts.",
+        "wrong": [
+          "Le chiffrement seul, sans aucun mécanisme légal de transfert",
+          "Aucun mécanisme n'est nécessaire quand le transfert reste dans le même groupe d'entreprise",
+          "Envoyer par e-mail avec le consentement du destinataire"
+        ]
+      },
+      "45582ae4-f156-4158-92e9-d9ab1896a96a": {
+        "q": "Dé-identification contre anonymisation ?",
+        "a": "La dé-identification retire les identifiants directs mais la ré-identification peut rester possible ; l'anonymisation l'empêche irréversiblement",
+        "x": "Seule la vraie anonymisation échappe au champ du RGPD.",
+        "wrong": [
+          "L'anonymisation retire les identifiants directs mais peut être inversée ; la dé-identification est permanente et sort les données du champ du RGPD",
+          "Les deux sont entièrement réversibles",
+          "Les deux retirent simplement les noms"
+        ]
+      },
+      "1908c60b-9e87-4a36-96de-61bf026302c6": {
+        "q": "Quand une AIPD est-elle exigée ?",
+        "a": "Avant un traitement à haut risque : nouvelle technologie, profilage à grande échelle ou données sensibles",
+        "x": "Article 35 du RGPD ; consultez le DPO et documentez les atténuations.",
+        "wrong": [
+          "Avant d'envoyer tout e-mail contenant des données personnelles à quelqu'un hors de l'entreprise",
+          "Après le lancement, une fois les vraies données en circulation",
+          "Seulement après une compromission"
+        ]
+      },
+      "6f80ae55-5d90-41c9-834d-43f0b9b9d39a": {
+        "q": "Diligence raisonnable fournisseur : que vérifiez-vous réellement ?",
+        "a": "Posture de sécurité, santé financière, certificats de conformité et historique d'incidents",
+        "x": "Questionnaires plus preuves : SOC 2, résumés de tests d'intrusion et références.",
+        "wrong": [
+          "Leur réputation de marque et logos de clients",
+          "La taille de leurs bureaux",
+          "À quelle vitesse leur équipe de vente répond aux demandes et à quel point leur proposition est soignée"
+        ]
+      },
+      "07a84bce-06db-45fd-b447-9a5fb02e9659": {
+        "q": "Que devrait vous donner une clause de droit d'audit ?",
+        "a": "Le droit d'évaluer les contrôles du fournisseur vous-même ou via un tiers",
+        "x": "Sans elle, vous dépendez entièrement de leur marketing.",
+        "wrong": [
+          "Un remboursement si les contrôles échouent",
+          "Un rabais au renouvellement",
+          "Des mises à niveau gratuites vers les nouvelles versions du produit pour la durée du contrat"
+        ]
+      },
+      "1c69e30b-8127-4271-b06a-0c09320bfe58": {
+        "q": "SolarWinds a enseigné quelle leçon de chaîne d'approvisionnement ?",
+        "a": "Les mises à jour de fournisseurs de confiance peuvent porter un logiciel malveillant à des milliers à la fois",
+        "x": "Examinez les pipelines de construction, exigez des SBOM et segmentez l'accès des fournisseurs.",
+        "wrong": [
+          "Les mises à jour des fournisseurs sont toujours sûres à installer immédiatement dès leur sortie",
+          "Les fournisseurs de confiance ne font pas d'erreurs",
+          "Coupez physiquement chaque système qui reçoit des mises à jour"
+        ]
+      },
+      "d6fc404c-b569-46c4-b651-4c64fe3e3afa": {
+        "q": "SLA : quelles trois choses doit-il définir ?",
+        "a": "Niveaux de service, comment ils sont mesurés, et remèdes/crédits pour les manquements",
+        "x": "Sans remèdes, c'est un souhait, pas un accord.",
+        "wrong": [
+          "Les prix seulement",
+          "Les lignes directrices de marque et règles d'usage du logo du fournisseur",
+          "Les calendriers de réunions"
+        ]
+      },
+      "4d732312-b229-47f6-86c9-ef2d9e29e2e7": {
+        "q": "SLA contre SLO contre SLI ?",
+        "a": "SLA : promesse contractuelle ; SLO : cible interne ; SLI : la métrique mesurée",
+        "x": "Les SLI alimentent les SLO ; les violations de SLO déclenchent les conséquences SLA.",
+        "wrong": [
+          "SLI : la promesse contractuelle ; SLA : la métrique mesurée",
+          "Seuls les SLA existent en pratique",
+          "Les SLO sont la promesse contractuelle"
+        ]
+      },
+      "30169aca-806e-42c7-941c-3ec713fdb164": {
+        "q": "Qu'est-ce que le risque de quatrième partie ?",
+        "a": "Le risque des fournisseurs de vos fournisseurs, que vous n'avez jamais examinés",
+        "x": "Cartographiez les chaînes d'approvisionnement critiques au moins une couche plus profonde.",
+        "wrong": [
+          "Le risque d'une quatrième couche de pare-feu que personne ne gère",
+          "Il n'existe aucun tel risque",
+          "Le risque des fournisseurs directs seulement"
+        ]
+      },
+      "e4d407bd-26e1-448f-a841-572348366efd": {
+        "q": "Débarquement d'un fournisseur : que doit-il se passer ?",
+        "a": "Révoquer l'accès, récupérer les données, confirmer la suppression et fermer les comptes",
+        "x": "Les comptes VPN orphelins de fournisseurs sont une voie de compromission classique.",
+        "wrong": [
+          "Laisser le fournisseur garder des copies des données",
+          "Envoyer une lettre de clôture confirmant la date de fin",
+          "Garder leur accès ouvert au cas où le fournisseur serait à nouveau nécessaire"
+        ]
+      },
+      "00f936af-b80f-41c3-8410-62000d3f33db": {
+        "q": "Pourquoi inclure les exigences de sécurité dans l'approvisionnement, pas après la signature ?",
+        "a": "Le levier disparaît après la signature du contrat",
+        "x": "Intégrez chiffrement, droits d'audit, avis de compromission et retour des données dès le départ.",
+        "wrong": [
+          "Les exigences de sécurité coûtent moins cher à négocier une fois le contrat signé",
+          "Les fournisseurs préfèrent les demandes de sécurité tardives",
+          "Les clauses de sécurité ne font que retarder la signature"
+        ]
+      }
+    }
+  },
+  "secplus-soc-scenarios": {
+    "title": "Opérations de sécurité : scénarios SOC",
+    "summary": "Triage SIEM/SOAR, analyse de journaux et décisions sur les alertes sous forme de scénarios type examen. (Domaine 4.0)",
+    "cards": {
+      "e89233b9-f7c4-4889-bdda-64d169ff41bb": {
+        "q": "Il est 23 h 47 un vendredi. Votre SIEM déclenche une alerte critique : le compte backup_svc vient de s'authentifier de façon interactive à un contrôleur de domaine depuis un poste du VLAN comptabilité, puis a exécuté whoami et net user. Ce compte ne s'authentifie normalement que depuis le serveur de sauvegarde à 2 h du matin. Vous êtes le seul analyste de quart. Quelle est la première action la plus défendable ?",
+        "a": "Désactiver le compte et isoler le poste du réseau",
+        "x": "Une source d'authentification anormale plus des commandes de reconnaissance est un motif de mouvement latéral ; le confinement vient avant l'enquête parce que chaque minute d'accès est une perte de données.",
+        "wrong": [
+          "Écrire à l'équipe de sauvegarde pour demander si elle mène un test hors heures",
+          "Attendre une deuxième alerte pour confirmer le motif",
+          "Redémarrer le poste pour dégager tout logiciel malveillant"
+        ]
+      },
+      "175eded5-c28c-4f36-afe3-d722bc3b080b": {
+        "q": "L'alerte principale de votre SOC se déclenche 2 400 fois par jour : « mouvement latéral possible » sur le port 445 entre postes et serveur d'impression. En six mois, elle a produit un vrai positif. Les analystes ont commencé à la fermer en masse sans la lire. Quel est le changement de réglage le plus défendable ?",
+        "a": "Restreindre la règle aux sources non-serveurs et exiger une connexion admin",
+        "x": "La correction des alertes bruyantes est la précision, pas le silence : resserrez le périmètre de la règle pour qu'elle se déclenche sur des conditions vraiment suspectes au lieu de la désactiver ou de laisser les analystes se noyer.",
+        "wrong": [
+          "Supprimer entièrement la règle pour arrêter le bruit",
+          "Baisser sa gravité à informationnel et continuer à la fermer en masse pendant les périodes calmes",
+          "La router vers une boîte partagée pour revue hebdomadaire"
+        ]
+      },
+      "c4b60347-b127-4398-8988-3f57bc3ee79e": {
+        "q": "Un commis aux finances signale un e-mail suspect avec une facture en pièce jointe à 9 h 05. À 9 h 20, trois autres employés signalent le même e-mail, et la passerelle de messagerie montre 60 copies livrées. L'empreinte de la pièce jointe est inconnue. Que devrait faire d'abord le playbook SOAR ?",
+        "a": "Faire détoner la pièce jointe dans le bac à sable tout en cherchant le message dans toutes les boîtes et en le retenant pour quarantaine",
+        "x": "Le triage passe à l'échelle en contenant d'abord le rayon d'impact : trouvez chaque copie, analysez la charge utile, puis retirez-la — un analyste ne peut pas courir après 60 boîtes à la main.",
+        "wrong": [
+          "Supprimer la copie signalée et rappeler au commis d'être prudent",
+          "Bloquer le domaine de l'expéditeur et fermer l'incident",
+          "Transférer la pièce jointe à l'équipe de sécurité pour avis"
+        ]
+      },
+      "28f86d7d-4fab-44af-aa07-761677763c77": {
+        "q": "Lundi matin, votre SIEM montre que l'EPS a chuté de 40 % pendant la nuit pour le flux du pare-feu. Aucune alerte ne s'est déclenchée sur le flux lui-même. Le gestionnaire du SOC demande si quelque chose a été manqué. Quelle est la première vérification la plus défendable ?",
+        "a": "Vérifier le collecteur/transmetteur côté pare-feu et chercher un trou d'ingestion dans les journaux bruts",
+        "x": "Une chute silencieuse d'ingestion est un échec de visibilité, pas une normalité calme — le SIEM ne peut pas alerter sur des journaux jamais reçus.",
+        "wrong": [
+          "Supposer que le week-end était simplement calme",
+          "Redémarrer le SIEM et voir si le flux se rétablit",
+          "Augmenter la licence EPS"
+        ]
+      },
+      "bf7f25db-6032-4ecf-8ef9-909b3a17c6e2": {
+        "q": "Deux alertes se déclenchent pour le même utilisateur en une heure : un échec de connexion VPN depuis un nouveau pays, puis une connexion réussie depuis ce pays suivie d'un gros téléchargement SharePoint. Individuellement, chaque alerte a un taux de faux positifs élevé. Quelle est l'action la plus défendable ?",
+        "a": "Le traiter comme un compte probablement compromis et le contenir",
+        "x": "La corrélation est tout l'intérêt du SIEM : des signaux individuellement bruyants se composent en indicateur fort. Agissez sur le motif, pas sur l'alerte seule.",
+        "wrong": [
+          "Fermer les deux alertes, puisque la connexion a réussi",
+          "Écrire à l'utilisateur pour demander s'il voyage",
+          "Désactiver l'accès VPN pour tous jusqu'à ce que l'utilisateur réponde pour confirmer le voyage"
+        ]
+      },
+      "d44ef4bf-9594-4e28-b3ec-25d72fa45e51": {
+        "q": "Le service juridique demande des journaux de pare-feu d'il y a 14 mois pour un procès. Votre politique de rétention garde les journaux chauds 90 jours, tièdes 12 mois et les archives froides 7 ans. Le chef du SOC dit que les bandes d'archives sont « quelque part ». Quelle est la réponse opérationnelle correcte ?",
+        "a": "Restaurer l'archive froide pour cette période, documenter la chaîne de garde et remettre au juridique les journaux vérifiés",
+        "x": "Les niveaux de rétention existent précisément pour cela : le stockage froid est l'archive de conformité. « Quelque part » signifie que le processus de récupération n'a jamais été testé — corrigez cela après cette demande.",
+        "wrong": [
+          "Dire au juridique que les journaux sont partis après 90 jours",
+          "Envoyer les journaux tièdes des 12 derniers mois et dire au juridique que les deux mois supplémentaires n'ont jamais été collectés",
+          "Demander au juridique de resserrer la demande à 90 jours"
+        ]
+      },
+      "2ddab55d-8e52-4681-a9db-1812a74ac132": {
+        "q": "NetFlow montre un poste ouvrant une connexion HTTPS vers la même IP externe toutes les 60 secondes, ±2 secondes, transférant environ 4 Ko chaque fois, pendant six heures. L'IP n'a aucun nom de domaine ni entrée de renseignement sur les menaces. L'utilisateur insiste qu'il « naviguait juste ». Quelle est la conclusion la plus défendable ?",
+        "a": "Le traiter comme un balisage C2 probable : isoler l'hôte et capturer la mémoire avant remédiation",
+        "x": "Des intervalles réguliers comme une machine avec de minuscules charges cohérentes sont la signature du balisage ; l'absence des flux de renseignement ne prouve rien sur un C2 frais ou privé.",
+        "wrong": [
+          "Accepter l'explication de l'utilisateur qu'il naviguait et fermer le ticket",
+          "Bloquer l'IP et fermer le dossier",
+          "Attendre que l'agent de poste le mette en quarantaine"
+        ]
+      },
+      "87e957bf-afbc-41ee-8e08-5d3361987b7a": {
+        "q": "Vous chassez les menaces dans un parc de 2 000 postes. Votre hypothèse : un attaquant utilise les tâches planifiées pour la persistance. Quelle chasse a le plus de chances de le révéler ?",
+        "a": "Compter en pile les événements de création de tâches planifiées et enquêter sur les écarts rares",
+        "x": "La chasse fonctionne par anomalie, pas par volume : les tâches planifiées légitimes se répètent des milliers de fois, donc les écarts rares sont là où les attaquants se cachent.",
+        "wrong": [
+          "Lire manuellement chaque tâche planifiée sur chaque poste",
+          "Compter le nombre total de tâches planifiées du parc et le comparer au mois dernier",
+          "Chercher le mot malware dans les noms de tâches"
+        ]
+      },
+      "0a9adb7c-0e2f-4b82-af9d-0ce4e1b35a3e": {
+        "q": "Les journaux de votre fournisseur d'identité montrent qu'un utilisateur a reçu 47 invites push MFA en 20 minutes à 3 h du matin, puis en a approuvé une. Dix minutes plus tard, le compte a accédé à la base de données clients qu'il ne touche jamais normalement. Quelle est la première action la plus défendable ?",
+        "a": "Désactiver le compte, révoquer ses sessions et exiger un réenrôlement MFA résistant à l'hameçonnage",
+        "x": "47 invites puis une approbation, c'est du bombardement push, et l'accès anormal à la base confirme la compromission de session. La session doit mourir, et SMS/push seuls ne doivent pas être la voie de rentrée.",
+        "wrong": [
+          "Demander à l'utilisateur s'il a approuvé l'invite",
+          "Bloquer la base de données pour le service de l'utilisateur",
+          "Réinitialiser le mot de passe de l'utilisateur mais laisser les sessions existantes actives pour qu'il continue à travailler"
+        ]
+      },
+      "15e1433a-b0f9-4299-abf5-7638ba83b5eb": {
+        "q": "La DLP signale un ingénieur téléversant 12 Go de code source vers un disque cloud personnel sur trois nuits. Les RH confirment que l'ingénieur a démissionné la semaine dernière et que son dernier jour est vendredi. Aucun logiciel malveillant n'est impliqué. Quelle est la réponse la plus défendable ?",
+        "a": "Escalader immédiatement à la direction et au juridique comme vol de données interne soupçonné, en préservant les journaux DLP",
+        "x": "Des employés partants exfiltrant des données est le motif interne classique ; c'est d'abord une affaire de personnel et juridique, technique ensuite. Préservez les preuves avant de confronter quiconque.",
+        "wrong": [
+          "Bloquer le disque cloud et envoyer un avertissement à l'ingénieur",
+          "Supposer que c'est une sauvegarde personnelle et fermer l'alerte",
+          "Effacer immédiatement le portable de l'ingénieur"
+        ]
+      },
+      "086777e0-634b-4a65-b173-70d331708f27": {
+        "q": "Le compte d'un contractuel se connecte de Chicago à 13 h et de Singapour à 13 h 40. Le gestionnaire du contractuel dit qu'il « voyage beaucoup ». Quelle est l'action la plus défendable ?",
+        "a": "Désactiver le compte et révoquer les sessions en attendant la vérification",
+        "x": "Le voyage impossible est de la physique, pas de la politique : aucune assurance d'un gestionnaire ne l'emporte sur un compte à deux endroits à la fois. Vérifiez après le confinement, jamais avant.",
+        "wrong": [
+          "Accepter l'explication du gestionnaire et mettre le contractuel sur liste d'autorisation",
+          "Demander au contractuel de confirmer par e-mail",
+          "Relever le seuil d'alerte pour les contractuels"
+        ]
+      },
+      "da3fb8e2-6af2-4fb2-9230-38a90eff725f": {
+        "q": "Votre équipe de trois analystes traite 400 signalements d'hameçonnage par mois à la main. Le RSSI a approuvé un projet d'automatisation SOAR ce trimestre. Que devrait-il automatiser d'abord ?",
+        "a": "Extraction d'URL et de pièces jointes, détonation en bac à sable, recherche dans les boîtes et blocage d'IoC pour les hameçonnages signalés",
+        "x": "Automatisez d'abord le flux à plus haut volume et plus faible jugement : le triage d'hameçonnage est répétitif, urgent et éprouvé. Le commandement d'incident reste humain.",
+        "wrong": [
+          "Fermeture automatique des signalements d'hameçonnage à l'arrivée, avec un e-mail résumé hebdomadaire au RSSI sur ce qui a été fermé",
+          "Désactiver automatiquement les utilisateurs qui cliquent sur des liens",
+          "Un robot conversationnel qui rappelle aux utilisateurs de ne pas cliquer"
+        ]
+      },
+      "6e2740a3-b7c7-4290-b454-12e6596621ab": {
+        "q": "Pendant une revue d'incident, vous découvrez que le nouveau système RH cloud n'envoie aucun journal au SIEM. Il détient numéros de sécurité sociale et coordonnées bancaires pour 4 000 employés. Quelle est l'action immédiate la plus défendable ?",
+        "a": "Activer maintenant la transmission de journaux du système RH et ajouter une détection d'exportations massives anormales",
+        "x": "Un système détenant des données joyaux de la couronne avec zéro visibilité SIEM est un angle mort, pas un élément d'arriéré — la couverture vient avant l'analyse parfaite.",
+        "wrong": [
+          "Ajouter le système RH au plan d'intégration SIEM de l'an prochain, avec les autres applications SaaS",
+          "Compter sur la journalisation propre du fournisseur",
+          "Bloquer le système RH d'Internet"
+        ]
+      },
+      "69407531-0dc0-4593-a88d-de6ad807d50e": {
+        "q": "L'analyse chronologique forensique montre que l'horloge d'un poste avait 47 minutes de retard sur le contrôleur de domaine pendant la fenêtre d'incident. Le SIEM a corrélé ses événements aux journaux du pare-feu par horodatage. Quel est l'impact sur votre enquête ?",
+        "a": "L'ordre des événements entre sources est peu fiable jusqu'à correction de l'écart",
+        "x": "La corrélation suppose des horloges synchronisées ; un écart de 47 minutes peut inverser cause et effet. NTP est un contrôle de sécurité, pas juste de l'hygiène.",
+        "wrong": [
+          "Aucun ; les horodatages sont assez proches",
+          "Jeter entièrement les journaux du poste",
+          "Décaler chaque horodatage de pare-feu de 47 minutes et traiter la corrélation comme correcte"
+        ]
+      },
+      "4417807d-ff07-48e7-a855-c482360e1de2": {
+        "q": "Un analyste de niveau 1 voit des extensions de fichiers type rançongiciel apparaître sur un partage de fichiers, plus des copies fantômes désactivées sur deux hôtes. Le manuel dit « escalader un rançongiciel soupçonné ». L'analyste hésite, ne voulant pas « crier au loup » un vendredi soir. Que devraient dicter la culture et le processus du SOC ?",
+        "a": "Escalader immédiatement — un rançongiciel soupçonné atteint toujours la barre d'escalade, et personne n'est puni pour une escalade de bonne foi",
+        "x": "Les critères d'escalade doivent être explicites et sans blâme : le coût d'un appel rançongiciel retardé écrase celui d'une fausse alerte. L'hésitation est un échec de processus.",
+        "wrong": [
+          "Attendre lundi pour que le personnel senior le revoie",
+          "Restaurer discrètement les fichiers sans le dire à personne",
+          "Lancer d'abord un scan antivirus et n'escalader que s'il trouve quelque chose"
+        ]
+      },
+      "61f95335-9eb7-48db-ac5f-6e6229b944f7": {
+        "q": "Le RSSI demande « un rapport sur les tendances d'hameçonnage ce trimestre » et le gestionnaire du SOC demande « un tableau de bord des campagnes d'hameçonnage actuelles ». Quelle est la distinction correcte dans ce que vous livrez ?",
+        "a": "Le RSSI obtient un rapport ponctuel avec tendances ; le gestionnaire du SOC obtient un tableau de bord en direct",
+        "x": "Les rapports répondent « que s'est-il passé et que devrions-nous faire » ; les tableaux de bord répondent « que se passe-t-il maintenant ». Les confondre donne aux dirigeants un écran clignotant et aux analystes un PDF périmé.",
+        "wrong": [
+          "Envoyer aux deux le même lien de tableau de bord",
+          "Envoyer aux deux le même PDF trimestriel",
+          "Le RSSI obtient un tableau de bord en direct ; le gestionnaire du SOC obtient le rapport trimestriel de tendances"
+        ]
+      },
+      "dbb2c4f2-d1da-46d8-b5e8-d41a1a89c892": {
+        "q": "Une alerte se déclenche sur une empreinte sans aucun résultat de réputation. La prochaine étape de l'analyste est l'enrichissement avant escalade. Quel enrichissement a le plus de valeur ?",
+        "a": "Faire détoner le fichier dans un bac à sable et tirer processus parent, ligne de commande et connexions réseau de l'EDR",
+        "x": "Les empreintes inconnues se décident par le comportement, pas la réputation : ce que le fichier a fait sur le poste l'emporte sur ce qu'aucune base ne sait de lui.",
+        "wrong": [
+          "Chercher le nom de fichier en ligne et faire confiance au premier résultat",
+          "Envoyer le fichier par e-mail à l'équipe pour avis",
+          "Vérifier si la taille du fichier est inhabituellement grande"
+        ]
+      },
+      "c9fc58c9-cbdc-481f-a770-0dcaf8e33882": {
+        "q": "Vos journaux DNS montrent un hôte interne générant 40 000 requêtes par heure vers des sous-domaines d'apparence aléatoire d'un seul domaine, chacun de plus de 60 caractères de texte à haute entropie. Les journaux du proxy web ne montrent rien d'inhabituel. Quelle est la conclusion et l'action les plus défendables ?",
+        "a": "Tunnel DNS probable pour exfiltration ou C2 : bloquer le domaine et enquêter sur l'hôte",
+        "x": "Un DNS à haut volume et haute entropie vers un domaine sans trafic web correspondant est la signature du tunnel ; le blocage au niveau DNS l'arrête pour chaque protocole.",
+        "wrong": [
+          "Une application mal configurée réessayant des résolutions ; l'ignorer sauf plaintes des utilisateurs",
+          "Bloquer le port 80 sur l'hôte",
+          "Attendre que l'EDR détecte quelque chose"
+        ]
+      },
+      "c902aba9-80a6-4b8d-b205-35b5945c81f2": {
+        "q": "Votre chef de SOC veut prouver que les nouvelles règles EDR fonctionnent. Elle propose de suivre le volume total d'alertes. Quelle métrique devrait-elle suivre plutôt, et pourquoi ?",
+        "a": "Taux de vrais positifs et délai moyen de détection/réponse",
+        "x": "Le volume d'alertes mesure le bruit, pas la sécurité : une règle se déclenchant 10 000 fois avec 3 vrais positifs est pire qu'une se déclenchant 10 fois avec 9. Mesurez les résultats.",
+        "wrong": [
+          "Le volume total d'alertes",
+          "Le nombre de tableaux de bord construits",
+          "À quelle vitesse les analystes ferment les tickets après chaque nouvelle règle"
+        ]
+      },
+      "eac09f82-d3c9-405a-b3b7-8b7a7a04c52e": {
+        "q": "Après une mise à niveau du micrologiciel du pare-feu, le SIEM cesse d'analyser ses journaux : les événements arrivent mais les champs sont vides, et le tableau « principaux ports bloqués » devient blanc. Aucune alerte ne se déclenche. Quelle est la réponse la plus défendable ?",
+        "a": "Le traiter comme une panne de détection : corriger l'analyseur et retraiter les journaux bruts",
+        "x": "Des journaux non analysés sont des journaux invisibles — tableaux et règles bâtis sur les champs deviennent silencieusement aveugles. La rétention brute rend la panne récupérable.",
+        "wrong": [
+          "Attendre que le fournisseur le corrige dans la prochaine version",
+          "Réécrire l'analyseur de zéro avant de vérifier ce qui a changé dans le format de journal",
+          "Rien n'est perdu, parce que le pare-feu bloque encore"
+        ]
+      },
+      "e17ef1f6-1be6-4241-a28c-e7b211358d78": {
+        "q": "Deux tickets arrivent : (1) un CVE critique sur la page de connexion protégée par WAF du site public, aucun exploit observé ; (2) une alerte de gravité moyenne de préparation de données (grosses archives) sur le serveur de fichiers des finances par un compte de service. Lequel est la priorité opérationnelle supérieure et pourquoi ?",
+        "a": "L'alerte de préparation de données — un comportement d'adversaire observé sur des données joyaux de la couronne l'emporte sur un CVE non exploité, même critique",
+        "x": "La classification de gravité doit peser l'activité malveillante observée au-dessus de la gravité théorique : la préparation est une étape tardive de la chaîne de frappe, tandis que le CVE est une possibilité derrière un WAF.",
+        "wrong": [
+          "Le CVE critique sur la page de connexion, parce qu'une gravité critique l'emporte toujours sur une alerte moyenne, quoi qu'on observe",
+          "Les deux sont égaux ; travaillez-les dans l'ordre d'arrivée",
+          "Le site web, parce qu'il fait face aux clients"
+        ]
+      },
+      "0b9c0c84-f74a-4ad1-a3e6-762c031df9ce": {
+        "q": "Il est 18 h et vous remettez un triage en direct à l'analyste de nuit : un berceau de téléchargement PowerShell suspect a été bloqué sur un poste, l'utilisatrice est l'adjointe de direction du directeur financier, et l'EDR ne montre aucune autre activité. Quelle est la relève la plus défendable ?",
+        "a": "Une relève écrite avec chronologie, IoC, ce qui a été bloqué, ce qui n'a PAS encore été vérifié et prochaines étapes explicites",
+        "x": "Les relèves de quart sont là où les enquêtes meurent : les hypothèses non dites deviennent des suivis manqués. Documentez les questions ouvertes, pas seulement les fermées.",
+        "wrong": [
+          "Leur dire que l'EDR s'en est occupé",
+          "Un résumé verbal rapide que le téléchargement a été bloqué, avec promesse d'envoyer les IoC le matin",
+          "Écrire au directeur financier au sujet de l'incident"
+        ]
+      },
+      "b37b0b5c-57ae-4f78-bb52-4a0bd7ea76fe": {
+        "q": "Votre équipe s'abonne à trois flux commerciaux de renseignement sur les menaces. Les analystes se plaignent que les flux produisent des milliers d'IoC par jour et que personne ne les utilise. Quelle est la correction la plus défendable ?",
+        "a": "Définir d'abord les exigences de détection, puis filtrer et faire expirer les IoC des flux contre elles",
+        "x": "Le renseignement sans exigences est du bruit : les flux doivent être filtrés vers ce sur quoi votre pile peut agir, et les IoC doivent expirer sinon ils deviennent des listes de blocage périmées qui cassent l'activité.",
+        "wrong": [
+          "Acheter un quatrième flux pour une meilleure couverture",
+          "Bloquer immédiatement chaque IoC de chaque flux",
+          "Annuler les flux et compter sur les blogues des fournisseurs et alertes de recherche web pour les nouvelles menaces"
+        ]
+      },
+      "06767b06-3cfb-4781-897f-aea66e5ed8b1": {
+        "q": "L'EDR signale un poste : un binaire signé a chargé latéralement une DLL malveillante, puis ouvert une connexion sortante. L'utilisateur est au milieu d'une présentation client sur cette machine. Quelle est l'action la plus défendable ?",
+        "a": "Isoler immédiatement l'hôte du réseau et déplacer la présentation",
+        "x": "Le chargement latéral de DLL plus C2 est une intrusion active, pas une alerte suspecte ; l'isolation réseau préserve l'hôte pour la forensique tout en arrêtant l'hémorragie. La présentation peut déménager.",
+        "wrong": [
+          "Laisser la présentation finir, puis enquêter",
+          "Tuer le processus malveillant mais laisser le réseau actif pour que la présentation continue",
+          "Demander à l'utilisateur de lancer l'antivirus quand cela lui convient"
+        ]
+      },
+      "394077b9-2588-4806-b5b0-031316fada70": {
+        "q": "Un rapport de renseignement sur les menaces dit qu'un affilié rançongiciel abuse des abonnements d'événements WMI pour la persistance dans les réseaux manufacturiers. Vous exploitez une usine avec 300 hôtes Windows. Quelle est la chasse la plus défendable ?",
+        "a": "Interroger tous les hôtes pour consommateurs, filtres et liaisons d'événements WMI, comparer à une référence connue bonne et enquêter sur les écarts",
+        "x": "La chasse part d'une hypothèse et d'une référence : énumérez le mécanisme partout, et les écarts — pas le volume — révèlent l'attaquant.",
+        "wrong": [
+          "Désactiver WMI sur les 300 hôtes immédiatement par stratégie de groupe, puis attendre de voir si l'activité de l'affilié s'arrête",
+          "Chercher le mot rançongiciel dans les journaux d'événements",
+          "Réimager chaque hôte avant de chasser"
+        ]
       }
     }
   }
