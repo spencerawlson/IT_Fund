@@ -1227,10 +1227,12 @@ export const CISSP_JUDGMENT_QUESTIONS = [
 ];
 
 
-// CISSP diagnostic pre-test: 40 original questions, 5 per domain, each
-// mapped to a current-outline objective and routed to the lesson that
-// teaches it. Equal per-domain counts (not exam-weighted) so every domain
-// gets a readable signal; the report ranks weak objectives and routes the
+// CISSP diagnostic pre-test: 41 original questions, each mapped to a
+// current-outline objective and routed to the lesson that teaches it.
+// Every one of the 35 objectives is covered at least once, with at least
+// 5 questions per domain (Domain 2 has 6 objectives, so it carries 6
+// questions; the other domains carry 5). Near-equal per-domain counts
+// (not exam-weighted) so every domain gets a readable signal; the report ranks weak objectives and routes the
 // learner to those lessons. Translated fr-FR + es in
 // src/data/academy/i18n/cissp-diagnostic.{fr,es}.js (shared UUIDs, same
 // option order); the exporter validates completeness and length balance,
@@ -1284,6 +1286,12 @@ export const CISSP_DIAGNOSTIC_QUESTIONS = [
     { text: 'Ban all SaaS tools until the security team approves each of them, and report the outcome to management at quarter end', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
     { text: 'Ask vendors to classify the data they host on your behalf, supported by the current policy and team procedures', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
   ], correctIndex: 1, takeaway: 'You cannot protect or govern data you have not inventoried and classified.' }),
+  diagnostic({ id: 'd8c54b36-9f87-4d88-ae05-8358b9bebcd5', domain: 2, objectiveId: '2.2', lessonId: 'cissp-d2b', difficulty: 'diagnostic', stem: 'A customer database has an accountable business owner, a steward who reviews access requests, and IT staff who run the backups. Who decides its classification and who may use it?', options: [
+    { text: 'The IT custodians who run the backups, since they operate the systems that store it every day', rationale: 'Wrong: custodians operate and protect the systems, but they implement the owner\'s decisions; they do not set classification or approve use.' },
+    { text: 'The data steward who reviews access requests, since handling decisions are made there daily', rationale: 'Wrong: the steward oversees day-to-day handling quality and access workflow, under the owner\'s classification and approvals.' },
+    { text: 'The accountable data owner, who classifies the data and approves who may use it', rationale: 'Correct: classification and authorised use are the data owner\'s accountable decisions; stewardship and custodianship carry them out.' },
+    { text: 'The staff who use the database most often, since daily use makes them its natural owners', rationale: 'Wrong: frequent use confers no ownership; users work within the classification and access the owner approved.' },
+  ], correctIndex: 2, takeaway: 'Owners decide classification and use; stewards oversee handling; custodians operate the systems.' }),
   diagnostic({ id: '968b0d7f-e11c-4c23-af19-94b715aae921', domain: 2, objectiveId: '2.3', lessonId: 'cissp-d2b', difficulty: 'diagnostic', stem: 'A form collects date of birth, income and health notes to book a haircut. Which principle is violated?', options: [
     { text: 'Data retention: records must be kept for at least seven full years, while keeping the existing process running unchanged', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },
     { text: 'Data portability: customers must export records in open formats, without changing ownership, scope or accountability', rationale: 'Wrong: this does not address the objective being tested; see the routed lesson.' },

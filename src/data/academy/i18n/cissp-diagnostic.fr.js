@@ -1,5 +1,6 @@
-// Traduction fr-FR (français de France, registre « vous ») des 40 questions
-// du diagnostic CISSP (src/data/academy/cisspPhase2.js, 5 par domaine).
+// Traduction fr-FR (français de France, registre « vous ») des 41 questions
+// du diagnostic CISSP (src/data/academy/cisspPhase2.js, chaque objectif
+// couvert, au moins 5 par domaine ; le domaine 2 en compte 6).
 // SOURCE D'AUTEUR UNIQUEMENT : lue par scripts/export-content-lib.mjs, qui
 // la place dans backend/data/content.json (cisspPhase2.diagnosticI18n.fr)
 // derrière l'API de contenu — ne jamais importer depuis le code de
@@ -71,6 +72,16 @@ export default {
       { "text": "Demander aux fournisseurs de classifier à votre place les données qu'ils hébergent pour vous", "rationale": "Incorrect : la classification et la responsabilité restent chez le propriétaire des données, pas chez le fournisseur." }
     ],
     "takeaway": "Vous ne pouvez ni protéger ni gouverner des données que vous n'avez pas inventoriées et classifiées."
+  },
+  "d8c54b36-9f87-4d88-ae05-8358b9bebcd5": {
+    "stem": "Une base de données clients a un propriétaire métier responsable, un intendant qui examine les demandes d’accès et une équipe informatique qui gère les sauvegardes. Qui décide de sa classification et de qui peut l’utiliser ?",
+    "options": [
+      { "text": "Les gardiens informatiques qui gèrent les sauvegardes, car ils exploitent chaque jour les systèmes qui la stockent", "rationale": "Incorrect : les gardiens exploitent et protègent les systèmes, mais ils appliquent les décisions du propriétaire ; ils ne fixent ni la classification ni les usages autorisés." },
+      { "text": "L’intendant des données qui examine les demandes d’accès, car les décisions de traitement y sont prises au quotidien", "rationale": "Incorrect : l’intendant supervise la qualité du traitement quotidien et le circuit des accès, sous la classification et les approbations du propriétaire." },
+      { "text": "Le propriétaire des données responsable, qui classe les données et approuve qui peut les utiliser et à quelle fin", "rationale": "Correct : la classification et les usages autorisés relèvent du propriétaire des données ; l’intendance et la garde technique les mettent en œuvre." },
+      { "text": "Le personnel qui utilise le plus souvent la base de données, car l’usage quotidien en fait les propriétaires naturels", "rationale": "Incorrect : un usage fréquent ne confère aucune propriété ; les utilisateurs travaillent dans la classification et les accès approuvés par le propriétaire." }
+    ],
+    "takeaway": "Les propriétaires décident de la classification et des usages ; les intendants supervisent le traitement ; les gardiens exploitent les systèmes."
   },
   "968b0d7f-e11c-4c23-af19-94b715aae921": {
     "stem": "Un formulaire collecte date de naissance, revenus et notes de santé pour réserver une coupe de cheveux. Quel principe est violé ?",

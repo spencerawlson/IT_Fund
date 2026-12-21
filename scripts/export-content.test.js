@@ -940,7 +940,7 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
 
   it('diagnostic questions are fully translated fr + es, length-balanced', () => {
     const { diagnosticQuestions, diagnosticI18n } = buildContentJson().cisspPhase2;
-    expect(diagnosticQuestions).toHaveLength(40);
+    expect(diagnosticQuestions).toHaveLength(41);
     expect(Object.keys(diagnosticI18n).sort()).toEqual(['es', 'fr']);
     for (const lang of ['fr', 'es']) {
       // Every question, no extras, keyed by the shared UUID.
@@ -964,7 +964,27 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
         expect(Math.min(...lengths)).toBeGreaterThanOrEqual(0.8 * Math.max(...lengths));
       }
     }
-    expect(census().cisspDiagnosticTranslated).toEqual({ fr: 40, es: 40 });
+    expect(census().cisspDiagnosticTranslated).toEqual({ fr: 41, es: 41 });
+  });
+
+  it('diagnostic covers every objective incl. 2.2, at least 5 per domain', () => {
+    const { objectiveMap, diagnosticQuestions } = buildContentJson().cisspPhase2;
+    const allObjectives = objectiveMap.current.domains.flatMap((d) => d.objectives.map((o) => o.id));
+    expect(allObjectives).toHaveLength(35);
+    const covered = new Set(diagnosticQuestions.map((q) => q.objectiveId));
+    // Objective 2.2 (ownership/stewardship/custodianship) was the one gap
+    // in the original 40: Domain 2 has 6 objectives and only 5 slots.
+    expect(covered.has('2.2')).toBe(true);
+    for (const objectiveId of allObjectives) expect(covered.has(objectiveId), objectiveId).toBe(true);
+    const perDomain = {};
+    for (const q of diagnosticQuestions) perDomain[q.domain] = (perDomain[q.domain] || 0) + 1;
+    expect(perDomain).toEqual({ 1: 5, 2: 6, 3: 5, 4: 5, 5: 5, 6: 5, 7: 5, 8: 5 });
+    const q22 = diagnosticQuestions.find((q) => q.objectiveId === '2.2');
+    expect(q22.domain).toBe(2);
+    expect(q22.lessonId).toBe('cissp-d2b');
+    const lengths = q22.options.map((o) => o.text.length);
+    expect(lengths[q22.correctIndex]).toBeLessThan(Math.max(...lengths.filter((_, i) => i !== q22.correctIndex)));
+    expect(Math.min(...lengths)).toBeGreaterThanOrEqual(0.8 * Math.max(...lengths));
   });
 
   it('judgment bodies are API-only: absent from the public build (canary)', () => {

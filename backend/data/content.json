@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-21T11:07:36.850Z",
+  "generatedAt": "2026-12-21T11:33:58.842Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -183148,6 +183148,45 @@
         "relevanceTier": "core",
         "outlineVersion": "2024-04-15",
         "objectiveVersions": {
+          "current": "2.2",
+          "upcoming2027": "2.2"
+        },
+        "language": "en",
+        "translationsPending": [],
+        "fictional": true,
+        "reviewed": true,
+        "diagnostic": true,
+        "id": "d8c54b36-9f87-4d88-ae05-8358b9bebcd5",
+        "domain": 2,
+        "objectiveId": "2.2",
+        "lessonId": "cissp-d2b",
+        "difficulty": "diagnostic",
+        "stem": "A customer database has an accountable business owner, a steward who reviews access requests, and IT staff who run the backups. Who decides its classification and who may use it?",
+        "options": [
+          {
+            "text": "The IT custodians who run the backups, since they operate the systems that store it every day",
+            "rationale": "Wrong: custodians operate and protect the systems, but they implement the owner's decisions; they do not set classification or approve use."
+          },
+          {
+            "text": "The data steward who reviews access requests, since handling decisions are made there daily",
+            "rationale": "Wrong: the steward oversees day-to-day handling quality and access workflow, under the owner's classification and approvals."
+          },
+          {
+            "text": "The accountable data owner, who classifies the data and approves who may use it",
+            "rationale": "Correct: classification and authorised use are the data owner's accountable decisions; stewardship and custodianship carry them out."
+          },
+          {
+            "text": "The staff who use the database most often, since daily use makes them its natural owners",
+            "rationale": "Wrong: frequent use confers no ownership; users work within the classification and access the owner approved."
+          }
+        ],
+        "correctIndex": 2,
+        "takeaway": "Owners decide classification and use; stewards oversee handling; custodians operate the systems."
+      },
+      {
+        "relevanceTier": "core",
+        "outlineVersion": "2024-04-15",
+        "objectiveVersions": {
           "current": "2.3",
           "upcoming2027": "2.3"
         },
@@ -184605,6 +184644,28 @@
           ],
           "takeaway": "Vous ne pouvez ni protéger ni gouverner des données que vous n'avez pas inventoriées et classifiées."
         },
+        "d8c54b36-9f87-4d88-ae05-8358b9bebcd5": {
+          "stem": "Une base de données clients a un propriétaire métier responsable, un intendant qui examine les demandes d’accès et une équipe informatique qui gère les sauvegardes. Qui décide de sa classification et de qui peut l’utiliser ?",
+          "options": [
+            {
+              "text": "Les gardiens informatiques qui gèrent les sauvegardes, car ils exploitent chaque jour les systèmes qui la stockent",
+              "rationale": "Incorrect : les gardiens exploitent et protègent les systèmes, mais ils appliquent les décisions du propriétaire ; ils ne fixent ni la classification ni les usages autorisés."
+            },
+            {
+              "text": "L’intendant des données qui examine les demandes d’accès, car les décisions de traitement y sont prises au quotidien",
+              "rationale": "Incorrect : l’intendant supervise la qualité du traitement quotidien et le circuit des accès, sous la classification et les approbations du propriétaire."
+            },
+            {
+              "text": "Le propriétaire des données responsable, qui classe les données et approuve qui peut les utiliser et à quelle fin",
+              "rationale": "Correct : la classification et les usages autorisés relèvent du propriétaire des données ; l’intendance et la garde technique les mettent en œuvre."
+            },
+            {
+              "text": "Le personnel qui utilise le plus souvent la base de données, car l’usage quotidien en fait les propriétaires naturels",
+              "rationale": "Incorrect : un usage fréquent ne confère aucune propriété ; les utilisateurs travaillent dans la classification et les accès approuvés par le propriétaire."
+            }
+          ],
+          "takeaway": "Les propriétaires décident de la classification et des usages ; les intendants supervisent le traitement ; les gardiens exploitent les systèmes."
+        },
         "968b0d7f-e11c-4c23-af19-94b715aae921": {
           "stem": "Un formulaire collecte date de naissance, revenus et notes de santé pour réserver une coupe de cheveux. Quel principe est violé ?",
           "options": [
@@ -185486,6 +185547,28 @@
             }
           ],
           "takeaway": "No puedes proteger ni gobernar datos que no has inventariado y clasificado."
+        },
+        "d8c54b36-9f87-4d88-ae05-8358b9bebcd5": {
+          "stem": "Una base de datos de clientes tiene un propietario del negocio responsable, un administrador que revisa las solicitudes de acceso y personal de TI que gestiona las copias. ¿Quién decide su clasificación y quién puede usarla?",
+          "options": [
+            {
+              "text": "Los custodios de TI que gestionan las copias, ya que operan cada día los sistemas que la almacenan",
+              "rationale": "Incorrecto: los custodios operan y protegen los sistemas, pero aplican las decisiones del propietario; no fijan la clasificación ni aprueban el uso."
+            },
+            {
+              "text": "El administrador de datos que revisa las solicitudes de acceso, ya que allí se decide el manejo diario",
+              "rationale": "Incorrecto: el administrador supervisa la calidad del manejo diario y el flujo de accesos, bajo la clasificación y aprobaciones del propietario."
+            },
+            {
+              "text": "El propietario de los datos responsable, que clasifica los datos y aprueba quién puede usarlos",
+              "rationale": "Correcto: la clasificación y el uso autorizado son decisiones del propietario de los datos; la administración y la custodia las ejecutan."
+            },
+            {
+              "text": "El personal que usa la base de datos con más frecuencia, ya que el uso diario lo convierte en dueño",
+              "rationale": "Incorrecto: el uso frecuente no otorga propiedad; los usuarios trabajan dentro de la clasificación y el acceso aprobados por el propietario."
+            }
+          ],
+          "takeaway": "Los propietarios deciden la clasificación y el uso; los administradores supervisan el manejo; los custodios operan los sistemas."
         },
         "968b0d7f-e11c-4c23-af19-94b715aae921": {
           "stem": "Un formulario recoge fecha de nacimiento, ingresos y notas de salud para reservar un corte de pelo. ¿Qué principio se viola?",

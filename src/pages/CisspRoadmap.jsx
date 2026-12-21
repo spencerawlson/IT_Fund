@@ -74,7 +74,8 @@ export default function CisspRoadmap() {
             </p>
           </div>
           <Button to="/academy/exam" variant="navy" icon={Timer} className="w-full shrink-0 justify-center sm:w-auto">Start practice exam</Button>
-          <Button to="/academy/cissp/diagnostic" variant="secondary" className="w-full shrink-0 justify-center sm:w-auto">Diagnostic pre-test (40 questions)</Button>
+          <Button to="/academy/cissp/diagnostic" variant="secondary" className="w-full shrink-0 justify-center sm:w-auto">Diagnostic pre-test (41 questions)</Button>
+          <Button to="/academy/cissp/glossary" variant="secondary" className="w-full shrink-0 justify-center sm:w-auto">{t('glossary.open')}</Button>
         </Card>
       </section>
 

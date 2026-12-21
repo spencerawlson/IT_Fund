@@ -1,12 +1,14 @@
 // CISSP diagnostic pre-test scoring and routing (pure, tested).
 //
-// 40 questions, 5 per domain. The report is not a pass/fail: it ranks
+// 41 questions: every objective covered, at least 5 per domain (Domain 2
+// carries 6, one per objective). The report is not a pass/fail: it ranks
 // domains and objectives by weakness and routes the learner to the lesson
 // that teaches each missed objective, weakest first. An objective counts
 // as weak when any question mapped to it was missed; domains are ranked
 // by percentage correct, then by domain weight (heavier first).
 
-export const DIAGNOSTIC_QUESTION_COUNT = 40;
+export const DIAGNOSTIC_QUESTION_COUNT = 41;
+// Minimum per domain; Domain 2 carries one extra (6 objectives).
 export const DIAGNOSTIC_PER_DOMAIN = 5;
 
 /**
@@ -59,7 +61,7 @@ export function scoreDiagnostic(questions, answers, domains, objectiveTitles = {
     .filter((po) => po.correct < po.total)
     .sort((a, b) => (perDomain[a.domain]?.pct ?? 0) - (perDomain[b.domain]?.pct ?? 0) || a.pct - b.pct || a.domain - b.domain || a.objectiveId.localeCompare(b.objectiveId));
   // One routed lesson per weak objective, de-duplicated in weakest-first
-  // order, so the study plan is a short ordered list, not 40 links.
+  // order, so the study plan is a short ordered list, not 41 links.
   const studyPlan = [];
   const seenLessons = new Set();
   for (const po of weakObjectives) {

@@ -682,7 +682,7 @@ def test_cissp_phase2_map_is_premium_and_versions_stay_separate():
     assert sum(d["weight"] for d in upcoming["domains"]) == 100
     assert data["relevance"]["weightsUnchanged"] is True
     assert data["judgmentQuestionCount"] == 64
-    assert data["diagnosticQuestionCount"] == 40
+    assert data["diagnosticQuestionCount"] == 41
     assert len(data["scenarioBacklog"]) == 2
     assert all(b["status"] == "backlog" for b in data["scenarioBacklog"])
     # Judgment bodies never ride the map endpoint.
@@ -702,9 +702,15 @@ def test_cissp_diagnostic_free_account_breakdown_free_review_gated():
     data = r.json()
     assert data["lang"] == "en" and data["reviewEntitled"] is False
     questions = data["questions"]
-    assert len(questions) == 40
-    assert data["quotas"] == {str(d): 5 for d in range(1, 9)} or data["quotas"] == {d: 5 for d in range(1, 9)}
-    assert len({q["id"] for q in questions}) == 40
+    assert len(questions) == 41
+    expected_quotas = {d: (6 if d == 2 else 5) for d in range(1, 9)}
+    assert data["quotas"] == {str(d): n for d, n in expected_quotas.items()} or data["quotas"] == expected_quotas
+    # Every objective covered, incl. 2.2 (the original 40 missed it:
+    # Domain 2 has 6 objectives, so it carries 6 questions).
+    assert {q["objectiveId"] for q in questions} == {
+        o["id"] for d in data["objectiveMap"]["domains"] for o in d["objectives"]}
+    assert "2.2" in {q["objectiveId"] for q in questions}
+    assert len({q["id"] for q in questions}) == 41
     for q in questions:
         assert q["diagnostic"] is True
         assert q["objectiveId"].startswith(f"{q['domain']}.")
@@ -718,10 +724,10 @@ def test_cissp_diagnostic_free_account_breakdown_free_review_gated():
     r = client.post("/api/content/cissp-diagnostic/score", json={"answers": answers}, cookies=cookies)
     assert r.status_code == 200
     result = r.json()
-    assert result["total"] == 40 and result["reviewEntitled"] is False
+    assert result["total"] == 41 and result["reviewEntitled"] is False
     assert len(result["rankedDomains"]) == 8
-    assert sum(d["total"] for d in result["rankedDomains"]) == 40
-    assert result["missed"] == [] and result["missedCount"] == 40 - result["correct"]
+    assert sum(d["total"] for d in result["rankedDomains"]) == 41
+    assert result["missed"] == [] and result["missedCount"] == 41 - result["correct"]
     assert result["weakObjectives"] and result["studyPlan"]
     # Subscriber: same questions, review included with answers/explanations.
     cookies, _ = _subscriber()
@@ -750,11 +756,11 @@ def test_cissp_diagnostic_fr_es_overlay_served_and_scored():
     cookies, _ = _signed_in()
     for lang in ("fr", "es"):
         overlay = phase2["diagnosticI18n"][lang]
-        assert len(overlay) == 40
+        assert len(overlay) == 41
         r = client.get(f"/api/content/cissp-diagnostic?lang={lang}", cookies=cookies)
         assert r.status_code == 200
         data = r.json()
-        assert data["lang"] == lang and len(data["questions"]) == 40
+        assert data["lang"] == lang and len(data["questions"]) == 41
         for q in data["questions"]:
             # Translated stem/options from the overlay, same UUID/order,
             # answers still withheld from a free account.
@@ -788,7 +794,7 @@ def test_cissp_diagnostic_fr_es_overlay_served_and_scored():
         assert r.status_code == 200
         result = r.json()
         assert result["lang"] == lang and result["correct"] == 0
-        assert len(result["missed"]) == 40
+        assert len(result["missed"]) == 41
         for q in result["missed"]:
             assert q["language"] == lang
             assert q["correct"] == truth[q["id"]]
