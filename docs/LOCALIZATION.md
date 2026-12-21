@@ -714,3 +714,44 @@ Cyber Operations (8/37) deferred again.
   content keeps serving English and reporting it.
   Deploy: FedServ pull + restart `itfund-backend` for premium
   lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
+
+## Phase 2 — Cloud finisher, Cyber next 5 (2026-12-21)
+
+Next batch of 8 lessons, chosen by learner-path order: finish
+Cloud first (`cl-security`, `cl-ccsp`, `cl-sre` — Cloud complete
+9/9 lessons and decks), then the next path in `paths.js` order,
+Cybersecurity: Security Fundamentals is already complete, so
+Cybersecurity Operations continues in lesson order
+(`cy-threat-intel` … `cy-vulns`; Cyber 13/37 lessons).
+
+- **Lesson bodies 8** (`cl-security` … `cl-sre`,
+  `cy-threat-intel` … `cy-vulns`), authored in
+  `src/data/catalog/lessons/i18n/{cloud,cyber}.<lang>.js`,
+  structure strictly parallel to the English sources (parity pinned
+  by `src/i18n/lessonI18n.test.js`, including the
+  `cy-threat-intel` level/lifecycle stacks). Census: 108/228
+  translated lessons per language.
+- **Cards 91/91 + puzzles 1/1** (6 decks with new cards: the 3
+  remaining Cloud decks, 31 cards with the `cl-sre` error-budget
+  puzzle, plus `cy-threat-intel`, `cy-detection-labs` and
+  `cy-vulns`, 60 cards, no puzzles; `cy-threat-actors` and
+  `cy-malware` cards were already translated in the beginner
+  tranche), authored in
+  `src/data/academy/i18n/{cloud,cyber}.<lang>.js`, keyed by the
+  shared card/puzzle UUIDs (progress/rev untouched), deck
+  titles/summaries reused from the catalogue tranche. Options are
+  length-balanced: the correct answer is never the longest and
+  the shortest option is at least 80% of the longest (short
+  options carry a translated gloss). Census: `translatedCards`
+  1,125/3,349, `translatedDecks` 82/228, puzzles 31 per language.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind
+  the entitled content API; only excerpts and deck titles join the
+  public bundle (canary-pinned in `scripts/export-content.test.js`).
+- Remaining: 120/228 lesson bodies and 2,224/3,349 cards per
+  language (Cyber Operations 13/37 lessons is still the largest
+  partial track; its next lessons are `cy-cloud-arch` …
+  `cy-governance`, then the secplus scenario decks).
+  Untranslated content keeps serving English and reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium
+  lesson/card bodies; frontend (excerpts, deck titles) via Vercel.

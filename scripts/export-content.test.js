@@ -107,9 +107,10 @@ describe('content export', () => {
       'py-security-tools',
     ];
     // All 10 Routing decks translated 2026-12-20 (Routing complete),
-    // plus Cloud cl-core-services … cl-containers-iac (cl-concepts
-    // is already in LIB_FREE_DECKS; cl-security, cl-ccsp and cl-sre
-    // decks still English).
+    // plus Cloud cl-core-services … cl-sre (cl-concepts is already
+    // in LIB_FREE_DECKS; Cloud complete 2026-12-21), plus Cyber
+    // cy-threat-intel, cy-detection-labs and cy-vulns (2026-12-21;
+    // cy-threat-actors/cy-malware already in CYBER_BEGINNER_DECKS).
     const ROUTING_DECKS = [
       'rt-fundamentals', 'rt-static', 'rt-rip', 'rt-ospf', 'rt-eigrp',
       'rt-isis', 'rt-bgp', 'rt-redistribution', 'rt-routing-security',
@@ -117,14 +118,16 @@ describe('content export', () => {
     ];
     const CLOUD_DECKS = [
       'cl-core-services', 'cl-billing-support', 'cl-networking',
-      'cl-architecture', 'cl-containers-iac',
+      'cl-architecture', 'cl-containers-iac', 'cl-security',
+      'cl-ccsp', 'cl-sre',
     ];
-    const TRANSLATED_DECKS = [...LIB_FREE_DECKS, ...SECURITY_DECKS, ...CISSP_DECKS, ...CYBER_BEGINNER_DECKS, ...GIT_DECKS, ...PYTHON_DECKS, ...ROUTING_DECKS, ...CLOUD_DECKS];
-    it('exports free + Security+ + CISSP + Cyber beginner + Git + Python + Routing 10 + Cloud 5 decks fr/es, census 1034/76, all 228 deck titles', () => {
+    const CYBER_NEXT_DECKS = ['cy-threat-intel', 'cy-detection-labs', 'cy-vulns'];
+    const TRANSLATED_DECKS = [...LIB_FREE_DECKS, ...SECURITY_DECKS, ...CISSP_DECKS, ...CYBER_BEGINNER_DECKS, ...GIT_DECKS, ...PYTHON_DECKS, ...ROUTING_DECKS, ...CLOUD_DECKS, ...CYBER_NEXT_DECKS];
+    it('exports free + Security+ + CISSP + Cyber beginner/next + Git + Python + Routing 10 + Cloud 8 decks fr/es, census 1125/82, all 228 deck titles', () => {
       const full = buildContentJson();
       for (const lang of ['fr', 'es']) {
-        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(1034);
-        expect(Object.keys(full.puzzlesI18n[lang])).toHaveLength(30);
+        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(1125);
+        expect(Object.keys(full.puzzlesI18n[lang])).toHaveLength(31);
         expect(Object.keys(full.deckI18n[lang]).sort()).toEqual(allDecks.map((d) => d.id).sort());
       }
       // Shared-UUID rule: every translated key is a real card id from a
@@ -132,7 +135,7 @@ describe('content export', () => {
       const translatedCardIds = new Set(
         allDecks.filter((d) => TRANSLATED_DECKS.includes(d.id)).flatMap((d) => d.cards.map((c) => c.id)),
       );
-      expect(translatedCardIds.size).toBe(1034);
+      expect(translatedCardIds.size).toBe(1125);
       for (const lang of ['fr', 'es']) {
         expect(new Set(Object.keys(full.cardsI18n[lang]))).toEqual(translatedCardIds);
       }
@@ -145,8 +148,8 @@ describe('content export', () => {
           expect(fresh.deckTitlesI18n[lang][d.id].summary, `${lang} ${d.id} summary`).toBeTruthy();
         }
       }
-      expect(census().translatedCards).toEqual({ fr: 1034, es: 1034 });
-      expect(census().translatedDecks).toEqual({ fr: 76, es: 76 });
+      expect(census().translatedCards).toEqual({ fr: 1125, es: 1125 });
+      expect(census().translatedDecks).toEqual({ fr: 82, es: 82 });
       expect(census().translatedDeckTitles).toEqual({ fr: 228, es: 228 });
       expect(census().translatedCatalogue).toEqual({
         fr: { paths: 13, courses: 21, tracks: 21 },
@@ -234,13 +237,18 @@ describe('content export', () => {
     expect(source).not.toContain('Los reflectores de ruta eliminan');
     expect(source).not.toContain('Les Reserved Instances et les Savings Plans donnent');
     expect(source).not.toContain('Reserved Instances y Savings Plans dan grandes');
+    // Cloud finisher + Cyber next lessons are premium too.
+    expect(source).not.toContain('Les SCP n\'accordent jamais rien');
+    expect(source).not.toContain('Las SCP nunca conceden nada');
+    expect(source).not.toContain('Le stack counting compte les occurrences');
+    expect(source).not.toContain('El stack counting cuenta ocurrencias');
     const full = buildContentJson();
     expect(JSON.stringify(full.lessonsI18n.fr['py-flow'])).toContain('Les valeurs falsy sont');
     expect(JSON.stringify(full.lessonsI18n.es['py-flow'])).toContain('Los valores falsy son');
     expect(JSON.stringify(full.lessonsI18n.fr['sec-malware'])).toContain(frPremium);
     expect(JSON.stringify(full.lessonsI18n.es['sec-malware'])).toContain(esPremium);
-    expect(Object.keys(full.lessonsI18n.fr).sort()).toEqual(['cissp-cap-d1', 'cissp-cap-d2', 'cissp-cap-d3', 'cissp-cap-d4', 'cissp-cap-d5', 'cissp-cap-d6', 'cissp-cap-d7', 'cissp-cap-d8', 'cissp-d1', 'cissp-d1b', 'cissp-d2', 'cissp-d2b', 'cissp-d3', 'cissp-d3b', 'cissp-d4', 'cissp-d4b', 'cissp-d5', 'cissp-d5b', 'cissp-d6', 'cissp-d6b', 'cissp-d7', 'cissp-d7b', 'cissp-d8', 'cissp-d8b', 'cissp-mindset', 'cl-architecture', 'cl-billing-support', 'cl-concepts', 'cl-containers-iac', 'cl-core-services', 'cl-networking', 'cy-ad-cloud-attacks', 'cy-detection', 'cy-frameworks', 'cy-ir-forensics', 'cy-linux', 'cy-pentest', 'cy-soc', 'cy-web', 'git-basics', 'git-branching', 'git-conflicts', 'git-internals-hygiene', 'git-remotes', 'git-staging-commits', 'git-undo', 'git-workflows', 'it-binary-basics', 'it-files-cli', 'it-hardware', 'it-os-boot', 'it-storage-memory', 'it-what-is-it', 'lx-bash', 'lx-cli', 'lx-logs', 'lx-network', 'lx-packages', 'lx-perms', 'lx-secure', 'lx-systemd', 'lx-text', 'lx-users', 'net-devices-media', 'net-ip-subnet', 'net-ops', 'net-osi', 'net-ports', 'net-security', 'net-services-wireless', 'net-switch-route', 'net-troubleshoot', 'py-automation', 'py-basics', 'py-collections', 'py-concurrency', 'py-files-errors', 'py-flow', 'py-oop', 'py-security-tools', 'py-testing-packaging', 'rt-bgp', 'rt-eigrp', 'rt-fundamentals', 'rt-isis', 'rt-ospf', 'rt-redistribution', 'rt-rip', 'rt-routing-security', 'rt-routing-troubleshooting', 'rt-static', 'sec-ai-apps', 'sec-architecture', 'sec-concepts', 'sec-crypto', 'sec-governance', 'sec-iam', 'sec-malware', 'sec-ops', 'sec-threats']);
-    expect(Object.keys(full.lessonsI18n.es).sort()).toEqual(['cissp-cap-d1', 'cissp-cap-d2', 'cissp-cap-d3', 'cissp-cap-d4', 'cissp-cap-d5', 'cissp-cap-d6', 'cissp-cap-d7', 'cissp-cap-d8', 'cissp-d1', 'cissp-d1b', 'cissp-d2', 'cissp-d2b', 'cissp-d3', 'cissp-d3b', 'cissp-d4', 'cissp-d4b', 'cissp-d5', 'cissp-d5b', 'cissp-d6', 'cissp-d6b', 'cissp-d7', 'cissp-d7b', 'cissp-d8', 'cissp-d8b', 'cissp-mindset', 'cl-architecture', 'cl-billing-support', 'cl-concepts', 'cl-containers-iac', 'cl-core-services', 'cl-networking', 'cy-ad-cloud-attacks', 'cy-detection', 'cy-frameworks', 'cy-ir-forensics', 'cy-linux', 'cy-pentest', 'cy-soc', 'cy-web', 'git-basics', 'git-branching', 'git-conflicts', 'git-internals-hygiene', 'git-remotes', 'git-staging-commits', 'git-undo', 'git-workflows', 'it-binary-basics', 'it-files-cli', 'it-hardware', 'it-os-boot', 'it-storage-memory', 'it-what-is-it', 'lx-bash', 'lx-cli', 'lx-logs', 'lx-network', 'lx-packages', 'lx-perms', 'lx-secure', 'lx-systemd', 'lx-text', 'lx-users', 'net-devices-media', 'net-ip-subnet', 'net-ops', 'net-osi', 'net-ports', 'net-security', 'net-services-wireless', 'net-switch-route', 'net-troubleshoot', 'py-automation', 'py-basics', 'py-collections', 'py-concurrency', 'py-files-errors', 'py-flow', 'py-oop', 'py-security-tools', 'py-testing-packaging', 'rt-bgp', 'rt-eigrp', 'rt-fundamentals', 'rt-isis', 'rt-ospf', 'rt-redistribution', 'rt-rip', 'rt-routing-security', 'rt-routing-troubleshooting', 'rt-static', 'sec-ai-apps', 'sec-architecture', 'sec-concepts', 'sec-crypto', 'sec-governance', 'sec-iam', 'sec-malware', 'sec-ops', 'sec-threats']);
+    expect(Object.keys(full.lessonsI18n.fr).sort()).toEqual(['cissp-cap-d1', 'cissp-cap-d2', 'cissp-cap-d3', 'cissp-cap-d4', 'cissp-cap-d5', 'cissp-cap-d6', 'cissp-cap-d7', 'cissp-cap-d8', 'cissp-d1', 'cissp-d1b', 'cissp-d2', 'cissp-d2b', 'cissp-d3', 'cissp-d3b', 'cissp-d4', 'cissp-d4b', 'cissp-d5', 'cissp-d5b', 'cissp-d6', 'cissp-d6b', 'cissp-d7', 'cissp-d7b', 'cissp-d8', 'cissp-d8b', 'cissp-mindset', 'cl-architecture', 'cl-billing-support', 'cl-ccsp', 'cl-concepts', 'cl-containers-iac', 'cl-core-services', 'cl-networking', 'cl-security', 'cl-sre', 'cy-ad-cloud-attacks', 'cy-detection', 'cy-detection-labs', 'cy-frameworks', 'cy-ir-forensics', 'cy-linux', 'cy-malware', 'cy-pentest', 'cy-soc', 'cy-threat-actors', 'cy-threat-intel', 'cy-vulns', 'cy-web', 'git-basics', 'git-branching', 'git-conflicts', 'git-internals-hygiene', 'git-remotes', 'git-staging-commits', 'git-undo', 'git-workflows', 'it-binary-basics', 'it-files-cli', 'it-hardware', 'it-os-boot', 'it-storage-memory', 'it-what-is-it', 'lx-bash', 'lx-cli', 'lx-logs', 'lx-network', 'lx-packages', 'lx-perms', 'lx-secure', 'lx-systemd', 'lx-text', 'lx-users', 'net-devices-media', 'net-ip-subnet', 'net-ops', 'net-osi', 'net-ports', 'net-security', 'net-services-wireless', 'net-switch-route', 'net-troubleshoot', 'py-automation', 'py-basics', 'py-collections', 'py-concurrency', 'py-files-errors', 'py-flow', 'py-oop', 'py-security-tools', 'py-testing-packaging', 'rt-bgp', 'rt-eigrp', 'rt-fundamentals', 'rt-isis', 'rt-ospf', 'rt-redistribution', 'rt-rip', 'rt-routing-security', 'rt-routing-troubleshooting', 'rt-static', 'sec-ai-apps', 'sec-architecture', 'sec-concepts', 'sec-crypto', 'sec-governance', 'sec-iam', 'sec-malware', 'sec-ops', 'sec-threats']);
+    expect(Object.keys(full.lessonsI18n.es).sort()).toEqual(['cissp-cap-d1', 'cissp-cap-d2', 'cissp-cap-d3', 'cissp-cap-d4', 'cissp-cap-d5', 'cissp-cap-d6', 'cissp-cap-d7', 'cissp-cap-d8', 'cissp-d1', 'cissp-d1b', 'cissp-d2', 'cissp-d2b', 'cissp-d3', 'cissp-d3b', 'cissp-d4', 'cissp-d4b', 'cissp-d5', 'cissp-d5b', 'cissp-d6', 'cissp-d6b', 'cissp-d7', 'cissp-d7b', 'cissp-d8', 'cissp-d8b', 'cissp-mindset', 'cl-architecture', 'cl-billing-support', 'cl-ccsp', 'cl-concepts', 'cl-containers-iac', 'cl-core-services', 'cl-networking', 'cl-security', 'cl-sre', 'cy-ad-cloud-attacks', 'cy-detection', 'cy-detection-labs', 'cy-frameworks', 'cy-ir-forensics', 'cy-linux', 'cy-malware', 'cy-pentest', 'cy-soc', 'cy-threat-actors', 'cy-threat-intel', 'cy-vulns', 'cy-web', 'git-basics', 'git-branching', 'git-conflicts', 'git-internals-hygiene', 'git-remotes', 'git-staging-commits', 'git-undo', 'git-workflows', 'it-binary-basics', 'it-files-cli', 'it-hardware', 'it-os-boot', 'it-storage-memory', 'it-what-is-it', 'lx-bash', 'lx-cli', 'lx-logs', 'lx-network', 'lx-packages', 'lx-perms', 'lx-secure', 'lx-systemd', 'lx-text', 'lx-users', 'net-devices-media', 'net-ip-subnet', 'net-ops', 'net-osi', 'net-ports', 'net-security', 'net-services-wireless', 'net-switch-route', 'net-troubleshoot', 'py-automation', 'py-basics', 'py-collections', 'py-concurrency', 'py-files-errors', 'py-flow', 'py-oop', 'py-security-tools', 'py-testing-packaging', 'rt-bgp', 'rt-eigrp', 'rt-fundamentals', 'rt-isis', 'rt-ospf', 'rt-redistribution', 'rt-rip', 'rt-routing-security', 'rt-routing-troubleshooting', 'rt-static', 'sec-ai-apps', 'sec-architecture', 'sec-concepts', 'sec-crypto', 'sec-governance', 'sec-iam', 'sec-malware', 'sec-ops', 'sec-threats']);
     // Translated slides derive from the translated body, localized title.
     expect(full.lessonsI18n.fr['sec-concepts'].slides[0].title).toBe("Vue d'ensemble");
     expect(full.lessonsI18n.es['sec-concepts'].slides[0].title).toBe('Resumen');

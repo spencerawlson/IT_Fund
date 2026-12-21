@@ -85,7 +85,13 @@
 // lessons and decks) plus Cloud cl-core-services …
 // cl-containers-iac (70/70 cards, 2 puzzles — cloud.<lang>.js),
 // with their lesson bodies; census 1,034 cards / 76 decks /
-// 30 puzzles.
+// 30 puzzles. Ninth tranche (2026-12-21): Cloud finisher
+// cl-security, cl-ccsp, cl-sre (31/31 cards, 1 puzzle — Cloud
+// complete 9/9 lessons and decks) plus Cyber cy-threat-intel,
+// cy-detection-labs and cy-vulns (60/60 cards — cyber.<lang>.js;
+// cy-threat-actors/cy-malware cards were already translated),
+// with their lesson bodies (Cyber 13/37 lessons); census 1,125
+// cards / 82 decks / 31 puzzles.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
