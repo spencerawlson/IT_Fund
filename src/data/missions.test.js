@@ -68,6 +68,19 @@ describe('missions', () => {
     expect(MISSION_FOR_LESSON['net-troubleshoot']).toBe('op-packet-flood');
   });
 
+  it('maps every CISSP domain lesson to a mission (audit item 5: 8/8 domains)', () => {
+    expect(MISSION_FOR_LESSON['cissp-d1']).toBe('op-risk-accepted-in-silence');
+    expect(MISSION_FOR_LESSON['cissp-d2']).toBe('op-unlabelled-drive');
+    expect(MISSION_FOR_LESSON['cissp-d3']).toBe('op-shared-key');
+    expect(MISSION_FOR_LESSON['cissp-d5']).toBe('op-access-after-transfer');
+    expect(MISSION_FOR_LESSON['cissp-d6']).toBe('op-restore-before-signoff');
+    expect(MISSION_FOR_LESSON['cissp-d7']).toBe('op-alert-that-waited');
+    expect(MISSION_FOR_LESSON['cissp-d8']).toBe('op-release-under-pressure');
+    expect(localizedMissionTitle('op-shared-key', 'fr')).toBe('Une clé, toutes les portes');
+    expect(localizedMissionTitle('op-alert-that-waited', 'es')).toBe('La alerta que esperó');
+    expect(localizedCallsign('op-release-under-pressure', 'fr')).toBe('LIVRAISON SOUS PRESSION');
+  });
+
   it('hasMission is true only for the three hand-written mission labs (Spencer, 2026-11-23)', () => {
     // Mission labs open in Mission mode by default; every other lab opens
     // in plain mode. getMission falls back to a generated mission for any

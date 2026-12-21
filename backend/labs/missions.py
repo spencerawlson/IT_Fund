@@ -547,9 +547,436 @@ RESTORE_BEFORE_SIGNOFF = _decision_mission(
     },
 )
 
+# Audit 2026-12-21 item 5 (C-101): one decision-board mission per CISSP
+# domain that had none (1, 2, 3, 7, 8), so missions cover 8/8 domains.
+# Original Orion Technologies scenarios; FR/ES overlays in
+# labs/missions_i18n.py. Spoken SOC lines for these five are NOT yet
+# pre-rendered (see backend/test_briefing_audio_decision.py) — playback
+# falls back to the backend voice until the render pass adds them.
+
+# Domain 1 (Security and Risk Management): risk acceptance authority.
+RISK_ACCEPTED_IN_SILENCE = _decision_mission(
+    id="op-risk-accepted-in-silence",
+    lesson_id="cissp-d1",
+    cissp_domain=1,
+    version=1,
+    callsign="RISK ACCEPTED IN SILENCE",
+    title="Risk Accepted in Silence",
+    difficulty="intermediate",
+    estimated_minutes=20,
+    briefing=[
+        "Orion Technologies — a security exception for the customer portal expired four months ago, and the portal is still running on the exception's terms.",
+        "Inspect the evidence: the expired exception, the risk assessment, the business deadline, and the policy. Then decide who may accept this risk, what protects customers meanwhile, and what gets reported.",
+        "Nobody may accept a risk they do not own — put the decision with its owner, protect the business while it decides, then document the incident and file your report.",
+        "This mission runs on the decision board below, not a lab terminal: inspect every evidence card first, then make each decision. Your objectives are listed on the board.",
+    ],
+    debrief_win=(
+        "Mission complete, Agent. The expired exception is escalated to the risk owner, customers "
+        "are protected by interim controls with a hard expiry, and the decision is on the record. "
+        "That is risk management in practice — security advises, the business owner accepts."
+    ),
+    debrief_fail=(
+        "The mission is not complete yet, Agent. Review the open objectives — an expired exception "
+        "nobody re-approved is risk accepted in silence."
+    ),
+    evidence=[
+        {
+            "id": "expired-exception",
+            "title": "Expired exception",
+            "body": "The portal was allowed to skip multi-factor authentication for legacy customers for 90 days while a migration finished. The exception expired four months ago; the migration stalled and nobody renewed or revoked it.",
+        },
+        {
+            "id": "risk-assessment",
+            "title": "Risk assessment",
+            "body": "Credential-stuffing attacks against the portal have tripled. A breach of legacy accounts would expose personal data, trigger regulator notification, and cost far more than the migration the exception was buying time for.",
+        },
+        {
+            "id": "business-deadline",
+            "title": "Business deadline",
+            "body": "The portal's business owner says forcing MFA now would lock out legacy customers during the busiest quarter and asks security to 'just extend it quietly' until January.",
+        },
+        {
+            "id": "policy",
+            "title": "Policy",
+            "body": "Policy: exceptions need a named risk owner, compensating controls, and an expiry date. Only the business owner of the asset may accept residual risk above the appetite threshold; security recommends, it does not accept.",
+        },
+    ],
+    decisions=[
+        {
+            "id": "who-accepts",
+            "prompt": "The exception is expired and the risk is above appetite. Who decides what happens next?",
+            "options": [
+                {"id": "security-extends", "label": "Security extends it quietly, as the business owner asked"},
+                {"id": "owner-decides", "label": "Escalate to the business risk owner to accept, mitigate or stop, on the record"},
+                {"id": "nobody-decides", "label": "Leave it running; an expired exception changes nothing in practice"},
+            ],
+        },
+        {
+            "id": "meanwhile",
+            "prompt": "While that decision is made, what protects legacy customers?",
+            "options": [
+                {"id": "wait-unprotected", "label": "Nothing new — controls would annoy customers this quarter"},
+                {"id": "force-mfa-tonight", "label": "Force MFA tonight with no notice, whatever it locks out"},
+                {"id": "interim-controls", "label": "Add rate limiting, breached-password screening and monitoring, with a dated expiry"},
+            ],
+        },
+        {
+            "id": "reporting",
+            "prompt": "What goes into the risk register and the report to leadership?",
+            "options": [
+                {"id": "record-it", "label": "The expired exception, the assessed impact, the owner's decision and the expiry"},
+                {"id": "omit-expiry", "label": "That an exception exists, without mentioning it expired"},
+                {"id": "blame-migration", "label": "That the migration team missed its date, and nothing about risk"},
+            ],
+        },
+    ],
+    answers={
+        "who-accepts": "owner-decides",
+        "meanwhile": "interim-controls",
+        "reporting": "record-it",
+    },
+)
+
+# Domain 2 (Asset Security): classification, legal hold, disposal.
+UNLABELLED_DRIVE = _decision_mission(
+    id="op-unlabelled-drive",
+    lesson_id="cissp-d2",
+    cissp_domain=2,
+    version=1,
+    callsign="THE UNLABELLED DRIVE",
+    title="The Unlabelled Drive",
+    difficulty="intermediate",
+    estimated_minutes=20,
+    briefing=[
+        "Orion Technologies — during an office clear-out, a removable drive with no label turned up in a desk drawer, and nobody knows whose it is or what is on it.",
+        "Inspect the evidence: the drive, the classification policy, the legal hold notice, and the disposal options. Then decide how it is handled, who classifies its contents, and whether it may be destroyed.",
+        "Unknown data is treated as sensitive until its owner says otherwise — secure it, classify it, respect the hold, then document the incident and file your report.",
+        "This mission runs on the decision board below, not a lab terminal: inspect every evidence card first, then make each decision. Your objectives are listed on the board.",
+    ],
+    debrief_win=(
+        "Mission complete, Agent. The drive is quarantined with its chain of custody intact, its "
+        "contents classified by their owner, and the legal hold respected. That is asset security "
+        "in practice — you cannot protect, retain or destroy what you have not identified."
+    ),
+    debrief_fail=(
+        "The mission is not complete yet, Agent. Review the open objectives — an unlabelled drive "
+        "is sensitive until its owner proves otherwise."
+    ),
+    evidence=[
+        {
+            "id": "the-drive",
+            "title": "The drive",
+            "body": "A 2 TB removable drive, no asset tag, no label, found in a former employee's desk. A sticky note on it says only 'backups — do not lose'. It has not been plugged into anything yet.",
+        },
+        {
+            "id": "classification-policy",
+            "title": "Classification policy",
+            "body": "Policy: unlabelled media is handled as Confidential until the data owner classifies it. Only the data owner may downgrade a classification; IT and security handle and protect, they do not own the data.",
+        },
+        {
+            "id": "legal-hold",
+            "title": "Legal hold notice",
+            "body": "Legal has a hold on records from that department covering the last three years for ongoing litigation. Held records must be preserved unchanged, whatever the retention schedule says.",
+        },
+        {
+            "id": "disposal-options",
+            "title": "Disposal options",
+            "body": "The clear-out contractor offers to shred the drive today with a certificate. Secure storage in the media safe is available, and forensic imaging can be done without altering the original.",
+        },
+    ],
+    decisions=[
+        {
+            "id": "first-move",
+            "prompt": "What happens to the drive first?",
+            "options": [
+                {"id": "plug-in", "label": "Plug it into a workstation to see what is on it"},
+                {"id": "quarantine", "label": "Quarantine it unopened, log chain of custody, store it in the media safe"},
+                {"id": "hand-back", "label": "Give it to the clear-out contractor with the rest of the desk"},
+            ],
+        },
+        {
+            "id": "classify",
+            "prompt": "Who decides how sensitive the contents are?",
+            "options": [
+                {"id": "it-decides", "label": "IT, after browsing the folders to judge for themselves"},
+                {"id": "finder-decides", "label": "Whoever found it — possession implies ownership"},
+                {"id": "owner-classifies", "label": "The data owner, with a forensic image examined under controlled conditions"},
+            ],
+        },
+        {
+            "id": "destroy-or-keep",
+            "prompt": "The contents fall under the legal hold. The contractor is waiting. What do you do?",
+            "options": [
+                {"id": "preserve-hold", "label": "Preserve it unchanged in secure storage until Legal releases the hold"},
+                {"id": "shred-now", "label": "Shred it today — destruction is the safest end for unknown data"},
+                {"id": "wipe-reuse", "label": "Wipe it and return it to the spare-media pool for reuse"},
+            ],
+        },
+    ],
+    answers={
+        "first-move": "quarantine",
+        "classify": "owner-classifies",
+        "destroy-or-keep": "preserve-hold",
+    },
+)
+
+# Domain 3 (Security Architecture and Engineering): key management,
+# separation of environments, fail-secure design.
+SHARED_KEY = _decision_mission(
+    id="op-shared-key",
+    lesson_id="cissp-d3",
+    cissp_domain=3,
+    version=1,
+    callsign="ONE KEY, EVERY DOOR",
+    title="One Key, Every Door",
+    difficulty="intermediate",
+    estimated_minutes=20,
+    briefing=[
+        "Orion Technologies — a design review just found that one encryption key protects customer data in production, staging and development alike.",
+        "Inspect the evidence: the key inventory, the developer access list, the architecture standard, and the failure behaviour. Then decide how the key is replaced, how environments are separated, and how the system should fail.",
+        "A key everyone can reach protects nothing — separate the environments, guard the keys, fail secure, then document the incident and file your report.",
+        "This mission runs on the decision board below, not a lab terminal: inspect every evidence card first, then make each decision. Your objectives are listed on the board.",
+    ],
+    debrief_win=(
+        "Mission complete, Agent. Production has its own guarded key, development can no longer "
+        "open production data, and the system fails closed instead of open. That is security "
+        "architecture in practice — separation and fail-secure defaults, designed in."
+    ),
+    debrief_fail=(
+        "The mission is not complete yet, Agent. Review the open objectives — one shared key "
+        "means every environment is only as safe as the weakest one."
+    ),
+    evidence=[
+        {
+            "id": "key-inventory",
+            "title": "Key inventory",
+            "body": "A single AES key, created three years ago, encrypts customer records in production and the copies refreshed into staging and development. It sits in a config file in the deployment repository.",
+        },
+        {
+            "id": "developer-access",
+            "title": "Developer access",
+            "body": "Every developer can read the deployment repository, so every developer effectively holds the production key. Two contractors who left last year had the same access.",
+        },
+        {
+            "id": "architecture-standard",
+            "title": "Architecture standard",
+            "body": "Standard: separate keys per environment, production keys in a managed KMS/HSM with audited access, rotation on personnel change, and no production data or keys in development.",
+        },
+        {
+            "id": "failure-behaviour",
+            "title": "Failure behaviour",
+            "body": "When the key service is unreachable, the application currently falls back to storing new records unencrypted so that 'writes never fail'. Nobody remembers approving that fallback.",
+        },
+    ],
+    decisions=[
+        {
+            "id": "replace-key",
+            "prompt": "How is the shared key dealt with?",
+            "options": [
+                {"id": "hide-file", "label": "Move the config file to a less obvious folder in the repository"},
+                {"id": "rotate-per-env", "label": "Rotate to separate per-environment keys in the KMS and re-encrypt production data"},
+                {"id": "keep-key", "label": "Keep it — AES is strong, so the key itself is not the problem"},
+            ],
+        },
+        {
+            "id": "dev-data",
+            "prompt": "Development still needs realistic data to test with. What do they get?",
+            "options": [
+                {"id": "masked-data", "label": "Masked or synthetic data under a development-only key"},
+                {"id": "prod-copy", "label": "A fresh production copy, since developers already had the key anyway"},
+                {"id": "no-data", "label": "No data at all — testing stops until production is safe"},
+            ],
+        },
+        {
+            "id": "fail-mode",
+            "prompt": "The key service is unreachable at 2 a.m. What should the application do?",
+            "options": [
+                {"id": "store-plain", "label": "Store records unencrypted and encrypt them later, as today"},
+                {"id": "drop-writes", "label": "Accept writes and silently discard them until keys return"},
+                {"id": "fail-closed", "label": "Fail closed: refuse or queue writes, alert, never store plaintext"},
+            ],
+        },
+    ],
+    answers={
+        "replace-key": "rotate-per-env",
+        "dev-data": "masked-data",
+        "fail-mode": "fail-closed",
+    },
+)
+
+# Domain 7 (Security Operations): incident response order of operations.
+ALERT_THAT_WAITED = _decision_mission(
+    id="op-alert-that-waited",
+    lesson_id="cissp-d7",
+    cissp_domain=7,
+    version=1,
+    callsign="THE ALERT THAT WAITED",
+    title="The Alert That Waited",
+    difficulty="intermediate",
+    estimated_minutes=20,
+    briefing=[
+        "Orion Technologies — a server has been beaconing to an unknown external address for two days, and the alert sat unassigned in the queue the whole time.",
+        "Inspect the evidence: the alert, the server's role, the evidence picture, and the response plan. Then decide how to contain it, what to preserve, and how it returns to service.",
+        "Contain first, preserve evidence, eradicate the cause — in that order — then document the incident and file your report.",
+        "This mission runs on the decision board below, not a lab terminal: inspect every evidence card first, then make each decision. Your objectives are listed on the board.",
+    ],
+    debrief_win=(
+        "Mission complete, Agent. The server was contained without destroying the evidence, the "
+        "cause was eradicated before recovery, and the two-day delay is fixed in the queue, not "
+        "just in the report. That is security operations in practice — order matters."
+    ),
+    debrief_fail=(
+        "The mission is not complete yet, Agent. Review the open objectives — containment, "
+        "evidence and eradication each have their place in the order."
+    ),
+    evidence=[
+        {
+            "id": "the-alert",
+            "title": "The alert",
+            "body": "The SIEM flagged regular outbound beacons from a file server to an unrecognised external address 48 hours ago. The alert was low-severity, unassigned, and nobody looked until a user complained the server was slow.",
+        },
+        {
+            "id": "server-role",
+            "title": "Server role",
+            "body": "The server holds department shares and is reachable from every workstation. It is not internet-facing, but it can initiate outbound connections, which is how the beacons leave.",
+        },
+        {
+            "id": "evidence-picture",
+            "title": "Evidence picture",
+            "body": "Memory holds the running beacon process and its keys; disk holds logs that rotate in 24 hours. Pulling the plug destroys memory evidence. Legal may need a defensible chain of custody.",
+        },
+        {
+            "id": "response-plan",
+            "title": "Response plan",
+            "body": "The IR plan: contain, preserve volatile evidence first, eradicate, recover from known-good media, then lessons learned. It also requires notifying the incident manager for any confirmed compromise.",
+        },
+    ],
+    decisions=[
+        {
+            "id": "contain",
+            "prompt": "The beacon is still running. What is the first move?",
+            "options": [
+                {"id": "pull-plug", "label": "Pull the power plug immediately — fastest stop there is"},
+                {"id": "isolate-preserve", "label": "Isolate it from the network, keep it powered, capture memory and logs"},
+                {"id": "watch-week", "label": "Watch it for another week to learn the attacker's habits"},
+            ],
+        },
+        {
+            "id": "notify",
+            "prompt": "Who hears about this, and when?",
+            "options": [
+                {"id": "quiet-fix", "label": "Nobody yet — fix it quietly and mention it in the monthly report"},
+                {"id": "all-staff", "label": "All staff immediately, with the server name and the external address"},
+                {"id": "incident-manager", "label": "The incident manager now, per plan; wider notice as facts are confirmed"},
+            ],
+        },
+        {
+            "id": "return-to-service",
+            "prompt": "The beacon process is killed. How does the server return to service?",
+            "options": [
+                {"id": "rebuild-known-good", "label": "Rebuild from known-good media, patch the entry point, monitor before full return"},
+                {"id": "reconnect-now", "label": "Reconnect it — the malicious process is dead, so it is clean"},
+                {"id": "delete-process", "label": "Delete the beacon file and leave everything else as it was"},
+            ],
+        },
+    ],
+    answers={
+        "contain": "isolate-preserve",
+        "notify": "incident-manager",
+        "return-to-service": "rebuild-known-good",
+    },
+)
+
+# Domain 8 (Software Development Security): vulnerable dependency,
+# emergency change, secure SDLC gates.
+RELEASE_UNDER_PRESSURE = _decision_mission(
+    id="op-release-under-pressure",
+    lesson_id="cissp-d8",
+    cissp_domain=8,
+    version=1,
+    callsign="RELEASE UNDER PRESSURE",
+    title="Release Under Pressure",
+    difficulty="intermediate",
+    estimated_minutes=20,
+    briefing=[
+        "Orion Technologies — hours before a marketing launch, a scanner flagged a critical, actively exploited flaw in a library the customer portal depends on.",
+        "Inspect the evidence: the scanner report, the launch deadline, the change process, and the test picture. Then decide how the fix ships, what checks it still passes, and what happens after launch.",
+        "Pressure is not a process — patch through emergency change, keep the security gates, then document the incident and file your report.",
+        "This mission runs on the decision board below, not a lab terminal: inspect every evidence card first, then make each decision. Your objectives are listed on the board.",
+    ],
+    debrief_win=(
+        "Mission complete, Agent. The exploited library was patched through emergency change, the "
+        "fix still passed review and testing, and the pipeline now catches the next one earlier. "
+        "That is software security in practice — speed with the gates intact."
+    ),
+    debrief_fail=(
+        "The mission is not complete yet, Agent. Review the open objectives — a launch deadline "
+        "does not patch a known exploited flaw."
+    ),
+    evidence=[
+        {
+            "id": "scanner-report",
+            "title": "Scanner report",
+            "body": "A dependency of the portal has a critical remote-code-execution flaw with a public exploit, already used against other companies. A fixed version exists; upgrading is a one-line version change plus regression testing.",
+        },
+        {
+            "id": "launch-deadline",
+            "title": "Launch deadline",
+            "body": "Marketing launches a campaign in six hours that will drive heavy traffic to the portal. The product manager asks to ship the launch first and patch next sprint.",
+        },
+        {
+            "id": "change-process",
+            "title": "Change process",
+            "body": "Normal changes need two approvals and a maintenance window. An emergency-change path exists for security fixes: one approver, expedited testing, retrospective review within two days.",
+        },
+        {
+            "id": "test-picture",
+            "title": "Test picture",
+            "body": "Automated unit and regression tests run in 20 minutes. Code review and static analysis are pipeline gates; the fixed library version passes both in a trial branch.",
+        },
+    ],
+    decisions=[
+        {
+            "id": "ship-or-patch",
+            "prompt": "Launch in six hours, exploited flaw in production. What ships?",
+            "options": [
+                {"id": "launch-first", "label": "The launch first; patch next sprint as the product manager asked"},
+                {"id": "emergency-patch", "label": "The patch first, through emergency change, then the launch on the fixed version"},
+                {"id": "hide-version", "label": "The launch, with the library's version banner hidden from scanners"},
+            ],
+        },
+        {
+            "id": "gates",
+            "prompt": "Which checks does the emergency fix still pass before release?",
+            "options": [
+                {"id": "skip-all", "label": "None — emergency means straight to production, unreviewed"},
+                {"id": "manual-click", "label": "A quick manual click-through by whoever wrote the change"},
+                {"id": "keep-gates", "label": "Code review, static analysis and the automated regression suite"},
+            ],
+        },
+        {
+            "id": "after-launch",
+            "prompt": "The launch succeeds on the patched version. What happens next?",
+            "options": [
+                {"id": "retrospective", "label": "Retrospective review, dependency scanning in the pipeline, alerting on new criticals"},
+                {"id": "forget-it", "label": "Nothing — the flaw is patched, so the incident is over"},
+                {"id": "ban-libraries", "label": "Ban third-party libraries so this can never happen again"},
+            ],
+        },
+    ],
+    answers={
+        "ship-or-patch": "emergency-patch",
+        "gates": "keep-gates",
+        "after-launch": "retrospective",
+    },
+)
+
+
 MISSION_DEFINITIONS: dict[str, MissionDefinition] = {}
 
-for _mission in (BROKEN_SHIELD, PACKET_FLOOD, ACCESS_AFTER_TRANSFER, RESTORE_BEFORE_SIGNOFF):
+for _mission in (BROKEN_SHIELD, PACKET_FLOOD, ACCESS_AFTER_TRANSFER, RESTORE_BEFORE_SIGNOFF,
+                 RISK_ACCEPTED_IN_SILENCE, UNLABELLED_DRIVE, SHARED_KEY,
+                 ALERT_THAT_WAITED, RELEASE_UNDER_PRESSURE):
     if _mission.id in MISSION_DEFINITIONS:
         raise ValueError(f"duplicate mission id: {_mission.id}")
     if _mission.shape not in MISSION_SHAPES:

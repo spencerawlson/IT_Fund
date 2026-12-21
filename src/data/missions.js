@@ -138,8 +138,13 @@ export const MISSION_FOR_LESSON = {
   'net-security': 'op-broken-shield',
   'net-troubleshoot': 'op-packet-flood',
   // CISSP Phase 2 decision-board missions (FR/ES overlay server-side).
+  'cissp-d1': 'op-risk-accepted-in-silence',
+  'cissp-d2': 'op-unlabelled-drive',
+  'cissp-d3': 'op-shared-key',
   'cissp-d5': 'op-access-after-transfer',
   'cissp-d6': 'op-restore-before-signoff',
+  'cissp-d7': 'op-alert-that-waited',
+  'cissp-d8': 'op-release-under-pressure',
 };
 
 /**

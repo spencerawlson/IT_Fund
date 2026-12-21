@@ -28,7 +28,7 @@ function renderPage() {
 }
 
 describe('Academy home Missions section (audit B-25)', () => {
-  it('names and links all five missions below "Your progress", so a signed-in learner can find them from home', () => {
+  it('names and links all ten missions below "Your progress", so a signed-in learner can find them from home', () => {
     const html = renderPage();
     // The section comes after the progress section — it used to not exist at all.
     expect(html.indexOf('Your progress')).toBeGreaterThan(-1);
@@ -43,6 +43,17 @@ describe('Academy home Missions section (audit B-25)', () => {
     expect(html).toContain('Restore Before You Sign Off');
     expect(html).toContain('href="/missions/op-access-after-transfer"');
     expect(html).toContain('href="/missions/op-restore-before-signoff"');
+    // Audit item 5: decision-board missions for domains 1, 2, 3, 7, 8.
+    for (const [title, href] of [
+      ['Risk Accepted in Silence', '/missions/op-risk-accepted-in-silence'],
+      ['The Unlabelled Drive', '/missions/op-unlabelled-drive'],
+      ['One Key, Every Door', '/missions/op-shared-key'],
+      ['The Alert That Waited', '/missions/op-alert-that-waited'],
+      ['Release Under Pressure', '/missions/op-release-under-pressure'],
+    ]) {
+      expect(html).toContain(title);
+      expect(html).toContain(`href="${href}"`);
+    }
     expect(html).toContain('20 min');
     // Operation Glasshouse has no backend mission record and no /missions
     // page (no op-glasshouse anywhere in src or backend) — it links to its

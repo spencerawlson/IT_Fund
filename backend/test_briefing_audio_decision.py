@@ -61,8 +61,23 @@ def _speaker(i, text):
     return "cypher"
 
 
-def _expected_lines():
-    for mid in ("op-access-after-transfer", "op-restore-before-signoff"):
+# Audit item 5 missions (domains 1, 2, 3, 7, 8): text ships EN/FR/ES, but
+# their 90 unique spoken SOC lines (5 missions x 3 languages x briefing
+# lines 1-3 + summary + complete + debrief; line 4 is shared with the
+# missions above and already rendered) are NOT pre-rendered yet — no
+# ElevenLabs render was available in the remediation session. Playback
+# falls back to the backend voice for those lines. The test below pins the
+# exact remainder so rendering them (or editing a line) forces this list
+# to be updated instead of silently drifting.
+PENDING_AUDIO_MISSIONS = (
+    "op-risk-accepted-in-silence", "op-unlabelled-drive", "op-shared-key",
+    "op-alert-that-waited", "op-release-under-pressure")
+PENDING_AUDIO_LINES = 90
+
+
+def _expected_lines(mission_ids=("op-access-after-transfer",
+                                 "op-restore-before-signoff")):
+    for mid in mission_ids:
         d = MISSION_DEFINITIONS[mid]
         for lang in ("en", "fr", "es"):
             if lang == "en":
@@ -100,3 +115,16 @@ def test_decision_mission_audio_files_exist():
     for url in flat:
         f = ROOT / "public" / url.lstrip("/")
         assert f.exists() and f.stat().st_size > 10000, url
+
+
+def test_audit5_mission_audio_remainder_is_exactly_the_pinned_count():
+    missing = []
+    for mid, lang, speaker, text in _expected_lines(PENDING_AUDIO_MISSIONS):
+        key = json.dumps(f"{speaker}\n{text}", ensure_ascii=False)
+        if key not in MANIFEST:
+            missing.append(f"{mid} {lang} {speaker}")
+    assert len(missing) == PENDING_AUDIO_LINES, (
+        f"{len(missing)} audit-5 SOC lines lack pre-rendered audio "
+        f"(pinned remainder {PENDING_AUDIO_LINES}); if lines were rendered "
+        "or edited, update PENDING_AUDIO_LINES / move the mission into "
+        "the main contract above")

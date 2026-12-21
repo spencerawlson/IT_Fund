@@ -1,0 +1,13 @@
+# Nightly DB backup (audit D-101). Install: see BACKUP_MONITORING.md.
+# Adjust %h/IT_Fund if the repo lives elsewhere on the host.
+[Unit]
+Description=IT_Fund database backup (pg_dump + sha256 + retention)
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/itfund/backend.env
+# Optional: BACKUP_DIR, BACKUP_RETENTION_DAYS, BACKUP_OFFHOST_CMD in backend.env
+ExecStart=%h/IT_Fund/deploy/backup_db.sh
+NoNewPrivileges=true
+PrivateTmp=true
