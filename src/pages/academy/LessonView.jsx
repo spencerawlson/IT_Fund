@@ -412,6 +412,27 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-hardening-vuln-verbatim-16x9.mp4',
     poster: '/secplus-hardening-vuln-video-poster.jpg',
   },
+  // Dec 21 videos20 batch: Lessons secplus-secops-tooling/secplus-ir-scenarios/secplus-threat-scenarios/secplus-malware-scenarios/secplus-social-web-scenarios, EN/fr-FR/es together.
+  'secplus-secops-tooling': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-secops-tooling-verbatim-16x9.mp4',
+    poster: '/secplus-secops-tooling-video-poster.jpg',
+  },
+  'secplus-ir-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-ir-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-ir-scenarios-video-poster.jpg',
+  },
+  'secplus-threat-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-threat-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-threat-scenarios-video-poster.jpg',
+  },
+  'secplus-malware-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-malware-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-malware-scenarios-video-poster.jpg',
+  },
+  'secplus-social-web-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-social-web-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-social-web-scenarios-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -758,6 +779,27 @@ const WALKTHROUGH_VIDEO_I18N = {
   'secplus-hardening-vuln': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-hardening-vuln-fr-verbatim-16x9.mp4', poster: '/secplus-hardening-vuln-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-hardening-vuln-es-verbatim-16x9.mp4', poster: '/secplus-hardening-vuln-es-video-poster.jpg' },
+  },
+  // Dec 21 videos20 batch: Lessons secplus-secops-tooling/secplus-ir-scenarios/secplus-threat-scenarios/secplus-malware-scenarios/secplus-social-web-scenarios FR/ES.
+  'secplus-secops-tooling': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-secops-tooling-fr-verbatim-16x9.mp4', poster: '/secplus-secops-tooling-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-secops-tooling-es-verbatim-16x9.mp4', poster: '/secplus-secops-tooling-es-video-poster.jpg' },
+  },
+  'secplus-ir-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-ir-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-ir-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-ir-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-ir-scenarios-es-video-poster.jpg' },
+  },
+  'secplus-threat-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-threat-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-threat-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-threat-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-threat-scenarios-es-video-poster.jpg' },
+  },
+  'secplus-malware-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-malware-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-malware-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-malware-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-malware-scenarios-es-video-poster.jpg' },
+  },
+  'secplus-social-web-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-social-web-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-social-web-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-social-web-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-social-web-scenarios-es-video-poster.jpg' },
   },
 };
 
