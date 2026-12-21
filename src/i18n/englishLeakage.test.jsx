@@ -164,12 +164,27 @@ describe('visual lab subject catalogue + legal/contact (2026-12-17 leak batch)',
     }
   });
 
+  it('subject titles/blurbs carry no encoding corruption (2026-12-20 UPS title)', () => {
+    // FR UPS shipped as "’onduleur (UPS)" (missing L) and equipment blurbs
+    // carried "?" where accented letters belonged.
+    expect(MESSAGES.fr['visual.subject.ups.label']).toBe('L’onduleur (UPS)');
+    for (const s of SUBJECTS) {
+      for (const part of ['label', 'blurb']) {
+        const key = `visual.subject.${s.id}.${part}`;
+        for (const lang of ['fr', 'es']) {
+          expect(MESSAGES[lang][key], `${lang} ${key}`).not.toContain('?');
+          expect(MESSAGES[lang][key], `${lang} ${key}`).not.toMatch(/^’/);
+        }
+      }
+    }
+  });
+
   it('gallery renders French subject titles/blurbs, not English', () => {
     const html = inLang('fr', (
       <LabGallery subjects={SUBJECTS} categories={['Hardware', 'Networking']} onSelect={() => {}} isSimulator={isSimulator} displayLabel={displayLabel} />
     ));
-    expect(html).toContain('Simulateur de commutateur réseau');
-    expect(html).toContain('table CAM');
+    expect(html).toContain('Commutateur réseau');
+    expect(html).toContain('voyants de liaison');
     expect(html).not.toContain('Network Switch Simulator');
     expect(html).not.toContain('Drive a live 48-port switch');
   });
@@ -178,7 +193,7 @@ describe('visual lab subject catalogue + legal/contact (2026-12-17 leak batch)',
     const html = inLang('es', (
       <LabGallery subjects={SUBJECTS} categories={['Hardware']} onSelect={() => {}} isSimulator={isSimulator} displayLabel={displayLabel} />
     ));
-    expect(html).toContain('Simulador de switch de red');
+    expect(html).toContain('Switch de red');
     expect(html).not.toContain('Network Switch Simulator');
   });
 
