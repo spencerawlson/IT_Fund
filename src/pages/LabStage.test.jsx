@@ -95,32 +95,26 @@ describe('Visual Lab stage shell (rendered)', () => {
     vi.useRealTimers();
   });
 
-  it('UPS offers a battery demonstration and a link to Interactive Labs', () => {
+  it('UPS and rack offer no demonstration button, only the Interactive Labs link', () => {
+    for (const id of ['ups', 'server-rack']) {
+      const renderer = renderStage(id);
+      const root = renderer.root;
+      expect(root.findAllByType('button').map(textOf), id).toEqual([]);
+      expect(root.findAllByType('a').some(link => link.props.href === '/labs'), id).toBe(true);
+      act(() => renderer.unmount());
+    }
     const renderer = renderStage('ups');
-    const root = renderer.root;
-    expect(root.findAllByType('button').map(textOf)).toEqual(['Watch battery backup']);
-    expect(root.findAllByType('a').some(link => link.props.href === '/labs')).toBe(true);
-    expect(hasText(root, 'UPS topology')).toBe(false);
+    expect(hasText(renderer.root, 'UPS topology')).toBe(false);
     act(() => renderer.unmount());
   });
 
-  it('rack demonstration pauses, resumes, and replays its power sequence', () => {
-    const renderer = renderStage('server-rack');
+  it('patch panel keeps its panel/cable toggle', () => {
+    const renderer = renderStage('patch-panel');
     const root = renderer.root;
-    act(() => buttonWithText(root, 'Watch rack power').props.onClick());
-    expect(hasText(root, 'Feed A powers PDU A.')).toBe(true);
-    act(() => buttonWithText(root, 'Pause').props.onClick());
-    act(() => vi.advanceTimersByTime(3000));
-    expect(hasText(root, 'Feed A powers PDU A.')).toBe(true);
-    act(() => buttonWithText(root, 'Resume').props.onClick());
-    act(() => vi.advanceTimersByTime(2700));
-    expect(hasText(root, 'Feed B powers PDU B.')).toBe(true);
-    act(() => vi.advanceTimersByTime(2700));
-    expect(hasText(root, 'Feed A trips. Feed B stays on.')).toBe(true);
-    act(() => vi.advanceTimersByTime(2700));
-    expect(hasText(root, 'Feed A is restored. Both PDUs are on.')).toBe(true);
-    act(() => buttonWithText(root, 'Replay').props.onClick());
-    expect(hasText(root, 'Feed A powers PDU A.')).toBe(true);
+    expect(root.findAllByType('button').map(textOf)).toEqual(['Patch panel', 'Ethernet cable']);
+    act(() => buttonWithText(root, 'Ethernet cable').props.onClick());
+    expect(buttonWithText(root, 'Ethernet cable').props['aria-pressed']).toBe(true);
+    expect(buttonWithText(root, 'Patch panel').props['aria-pressed']).toBe(false);
     act(() => renderer.unmount());
   });
 });

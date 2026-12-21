@@ -400,17 +400,10 @@ export default function GitWorkflowSimulator() {
           <aside aria-label={tr('Git mission')} className="rounded-xl border border-black/10 glass-1 p-3">
             <p className="text-caption font-semibold uppercase tracking-wider text-ink-3">{tr('Git mission')}</p>
             <h3 className="mt-1 text-lg font-bold leading-snug text-ink-1">{tr('Move one change through all four areas')}</h3>
-            <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr('Edit, stage, commit, branch, merge, stash, pull and push. Tap a commit in the graph — or pick it below — to inspect its parents.')}</p>
+            <p className="mt-1 text-[13px] leading-snug text-ink-2">{tr('Edit, stage, commit, branch, merge, stash, pull and push. Tap a commit in the graph or history to inspect its parents.')}</p>
             <p className="mt-2 rounded-lg border-l-4 border-amber-500 bg-amber-500/5 px-2.5 py-2 text-[13px] font-semibold leading-snug text-ink-1" role="status" aria-live="polite">
               {sim.conflict ? tr('Merge conflict in {files} — resolve it on the stage, or abort.', { files: sim.conflict.files.join(', ') }) : tr('Branch {branch} · HEAD {head} · {modified} modified · {staged} staged · {ahead} ahead · {behind} behind.', { branch: sim.branch, head: headCommit ? headCommit.id : '—', modified: c.modified, staged: c.staged, ahead: c.ahead, behind: c.behind })}
             </p>
-            <label className="mt-2 block">
-              <span className="text-[13px] font-semibold text-ink-1">{tr('Selected commit')}</span>
-              <select value={selectedCommit} onChange={(e) => setSelectedCommit(e.target.value)} aria-label={tr('Selected commit')} disabled={graphCommits.length === 0} className="mt-0.5 min-h-11 w-full rounded-lg border border-black/10 bg-white px-2 py-1.5 text-[13px] font-semibold text-ink-1 disabled:opacity-40">
-                <option value="">{graphCommits.length === 0 ? tr('No commits yet') : tr('Pick a commit')}</option>
-                {graphCommits.map((commit) => <option key={commit.id} value={commit.id}>{commit.id} — {translateCommitMessage(commit.message)}</option>)}
-              </select>
-            </label>
             {selectedCommitObj && (
               <p className="mt-1.5 text-[12px] leading-snug text-ink-2">{tr('{id} · parents: {parents} · author: {author}', { id: selectedCommitObj.id, parents: selectedCommitObj.parents.join(', ') || tr('none (root commit)'), author: tr(selectedCommitObj.author) })}</p>
             )}

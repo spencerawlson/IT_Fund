@@ -65,8 +65,6 @@ export default function Osi3D() {
       <div className="flex flex-wrap gap-1" aria-label={tr('Protocol data unit')}>
         {fields.map(field => <span key={field} className="rounded border border-[#aabeb8] bg-[#edf5f1] px-2 py-2 text-xs font-semibold">{tr(field)}</span>)}
       </div>
-      <button type="button" disabled={blocked || selected === order.length - 1} onClick={() => setSelected(selected + 1)}
-        className="self-start rounded-md border border-slate-300 px-3 py-2 text-sm disabled:opacity-50">{tr('Next layer')}</button>
     </div>
   </section>;
 }
