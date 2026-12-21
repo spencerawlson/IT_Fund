@@ -331,6 +331,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d8-verbatim-16x9.mp4',
     poster: '/cissp-cap-d8-video-poster.jpg',
   },
+  // Dec 21: Cybersecurity cy-web/cy-pentest/cy-detection, EN/fr-FR/es together.
+  'cy-web': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-web-verbatim-16x9.mp4',
+    poster: '/cy-web-video-poster.jpg',
+  },
+  'cy-pentest': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-pentest-verbatim-16x9.mp4',
+    poster: '/cy-pentest-video-poster.jpg',
+  },
+  'cy-detection': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-verbatim-16x9.mp4',
+    poster: '/cy-detection-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -596,6 +609,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cissp-cap-d8': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d8-fr-verbatim-16x9.mp4', poster: '/cissp-cap-d8-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d8-es-verbatim-16x9.mp4', poster: '/cissp-cap-d8-es-video-poster.jpg' },
+  },
+  // Dec 21: Cybersecurity cy-web/cy-pentest/cy-detection FR/ES.
+  'cy-web': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-web-fr-verbatim-16x9.mp4', poster: '/cy-web-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-web-es-verbatim-16x9.mp4', poster: '/cy-web-es-video-poster.jpg' },
+  },
+  'cy-pentest': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-pentest-fr-verbatim-16x9.mp4', poster: '/cy-pentest-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-pentest-es-verbatim-16x9.mp4', poster: '/cy-pentest-es-video-poster.jpg' },
+  },
+  'cy-detection': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-fr-verbatim-16x9.mp4', poster: '/cy-detection-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-es-verbatim-16x9.mp4', poster: '/cy-detection-es-video-poster.jpg' },
   },
 };
 
