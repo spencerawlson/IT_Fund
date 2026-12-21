@@ -49,12 +49,11 @@ export const LESSON_CONTENT_I18N = {
 // eight deep dives cissp-d1b..cissp-d8b translated 2026-12-19),
 // Introduction to IT (6/6), Networking (9/9) and Linux & Systems
 // Administration (10/10) are fully translated fr-FR + es, plus
-// rt-routing-security, first 8 Cybersecurity Operations lessons,
-// Git complete (8/8, 2026-12-19), Python complete (9/9,
-// 2026-12-19/20), the free cl-concepts lesson (last English-only
-// free lesson, 2026-12-20) and the first 6 Routing lessons
-// (rt-fundamentals … rt-isis, 2026-12-20; routing 7/10 with
-// rt-routing-security) — 92 lessons per language. Kept as the manifest a future track fills
+// first 8 Cybersecurity Operations lessons, Git complete (8/8,
+// 2026-12-19), Python complete (9/9, 2026-12-19/20), Routing
+// complete (10/10, 2026-12-20, incl. rt-routing-security) and
+// Cloud 6/9 (cl-concepts … cl-containers-iac, 2026-12-20) —
+// 100 lessons per language. Kept as the manifest a future track fills
 // in: lessons not yet translated, in lesson order, with exact
 // English-source counts (verified by lessonI18n.test.js).
 // Counts are per lesson, per language: fr and es each need this much work.

@@ -1,8 +1,8 @@
 // Traduction fr-FR (français de France, registre « vous ») des decks
-// de routage rt-fundamentals … rt-isis (6 decks, 61 cartes, aucun
-// puzzle) — tranche cartes du 2026-12-20, qui accompagne les
-// 6 leçons de routage traduites (rt-routing-security, leçon déjà
-// traduite, garde ses cartes en anglais pour l'instant).
+// de routage rt-fundamentals … rt-routing-troubleshooting
+// (10 decks, 102 cartes, aucun puzzle) — tranches cartes du
+// 2026-12-20, qui accompagnent les 10 leçons de routage traduites
+// (parcours complet, y compris les cartes de rt-routing-security).
 // SOURCE D'AUTEUR UNIQUEMENT : lue par scripts/export-content.mjs via
 // cardsI18n.js ; ne jamais importer depuis le code de l'application
 // (les réponses premium ne doivent pas entrer dans le bundle public).
@@ -658,6 +658,440 @@ export default {
           "IS-IS est à vecteur de distance, comme RIP ici"
         ],
         "x": "Cela rend le plan de contrôle IS-IS plus difficile à attaquer depuis le plan de données IP."
+      }
+    }
+  },
+  "rt-bgp": {
+    "title": "BGP : routage à vecteur de chemin",
+    "summary": "Systèmes autonomes, eBGP contre iBGP, attributs et sélection de chemin.",
+    "cards": {
+      "aacf6435-abfa-4e0f-ad1c-b1ccf2f8239a": {
+        "a": "Router entre systèmes autonomes (le protocole inter-domaines d'Internet)",
+        "q": "Quel est le rôle de BGP ?",
+        "wrong": [
+          "Router dans une zone du réseau d'une seule organisation donnée à ce niveau",
+          "Communiquer les trames entre les ports d'un commutateur local en production",
+          "Attribuer les adresses IP aux hôtes d'un sous-réseau local à ce niveau en production"
+        ],
+        "x": "BGP échange l'accessibilité (NLRI) et les attributs de chemin entre AS, pas les meilleurs coûts internes."
+      },
+      "0b97fefb-d59d-4515-a0c4-1b850d5687ad": {
+        "a": "Un réseau sous une seule politique d'administration et de routage, identifié par un ASN",
+        "q": "Qu'est-ce qu'un système autonome (AS) ?",
+        "wrong": [
+          "Un seul routeur BGP sans aucun voisin configuré du tout pour ce réseau à ce niveau dans ce domaine",
+          "Un VLAN, c'est-à-dire un domaine de diffusion logique local à ce niveau en production dans ce domaine",
+          "Un sous-réseau, c'est-à-dire une plage d'adresses IP locale en production selon la politique"
+        ],
+        "x": "eBGP fonctionne entre ASN ; iBGP fonctionne au sein d'un même ASN."
+      },
+      "6214ca4a-6083-4e17-be20-b584cd15bb90": {
+        "a": "TCP port 179, le port réservé aux sessions BGP",
+        "q": "Quel transport BGP utilise-t-il ?",
+        "wrong": [
+          "UDP 520, le port utilisé par le protocole RIP classique",
+          "Protocole IP 89, le numéro utilisé par le protocole OSPF",
+          "TCP 80, le port utilisé par le trafic web HTTP classique"
+        ],
+        "x": "TCP fiable dispense BGP de ses propres inondations ; les pairs doivent être configurés explicitement."
+      },
+      "b55b04fd-c6ce-4b91-9d2c-504765908873": {
+        "a": "Les pairs eBGP sont dans des AS différents ; les pairs iBGP dans le même AS",
+        "q": "Quelle est la différence entre eBGP et iBGP ?",
+        "wrong": [
+          "eBGP est l'appairage interne d'un AS et iBGP relie les AS entre eux pour ce service",
+          "Ils utilisent des ports TCP différents pour leurs sessions dans ce domaine pour ce service",
+          "iBGP ne sert qu'au trafic IPv6, jamais au trafic IPv4 pour ce service dans ce contexte"
+        ],
+        "x": "Les routes eBGP ont une AD de 20 ; iBGP 200. iBGP exige un maillage complet ou des réflecteurs de route."
+      },
+      "153f3a71-36ed-4799-b43e-c771df7df15f": {
+        "a": "Weight (le plus élevé), une valeur locale à Cisco",
+        "q": "Quel attribut BGP est vérifié EN PREMIER dans la sélection du meilleur chemin (chez Cisco) ?",
+        "wrong": [
+          "AS_PATH, dont le plus court gagne toujours en premier",
+          "MED, dont la valeur la plus basse gagne en premier",
+          "Origin, dont la valeur la plus basse gagne en premier"
+        ],
+        "x": "Puis Local Preference (la plus élevée), origine locale, AS_PATH le plus court, MED le plus bas, eBGP avant iBGP…"
+      },
+      "a341c093-5037-47a1-9387-80b07bfa98f2": {
+        "a": "La liste des AS qu'une route a traversés en chemin dans ce domaine selon la politique",
+        "q": "Qu'enregistre l'attribut AS_PATH ?",
+        "wrong": [
+          "L'IP du prochain saut indiquant où transférer le paquet ensuite selon la politique en pratique",
+          "La bande passante du lien traversé par la route annoncée à cette échelle pour ce réseau",
+          "Le coût OSPF calculé pour le chemin interne de la route en pratique dans ce cas"
+        ],
+        "x": "Il sert à prévenir les boucles (rejeter votre propre ASN) et à préférer le chemin le plus court."
+      },
+      "8d61a34e-0181-4331-bdf7-89ec48684877": {
+        "a": "Choisir la sortie préférée de votre AS (le plus élevé gagne)",
+        "q": "À quoi sert LOCAL_PREF ?",
+        "wrong": [
+          "Influencer le trafic entrant des pairs en leur annonçant un MED plus bas",
+          "Prévenir les boucles en rejetant les routes contenant notre ASN",
+          "Définir le prochain saut que le routeur utilisera pour transférer"
+        ],
+        "x": "Il n'est annoncé qu'au sein de l'AS (iBGP), ce qui en fait le principal levier de politique sortante."
+      },
+      "8c243ea8-74e4-4bee-99c6-8905a11568f6": {
+        "a": "Quel point d'entrée un AS voisin devrait utiliser vers votre AS (le plus bas gagne)",
+        "q": "Qu'influence MED ?",
+        "wrong": [
+          "Le chemin sortant seulement, le routeur local choisissant sa propre sortie préférée de l'AS",
+          "La longueur du chemin d'AS traversé par la route annoncée à cette échelle en pratique",
+          "Le port TCP utilisé pour établir la session BGP du pair en pratique dans ce cas"
+        ],
+        "x": "MED est une suggestion à un voisin sur la préférence de chemin entrant ; il est non transitif."
+      },
+      "0093730d-9df9-4796-a1b6-ab0378142118": {
+        "a": "L'exigence d'échelle du maillage complet iBGP dans ce contexte",
+        "q": "Quel problème les réflecteurs de route résolvent-ils ?",
+        "wrong": [
+          "La prévention des boucles eBGP entre AS différents en pratique dans ce cas",
+          "La convergence lente des sessions eBGP entre fournisseurs à ce niveau",
+          "La prise en charge d'IPv6 dans les annonces de préfixes en production"
+        ],
+        "x": "Un réflecteur réannonce les routes iBGP, ce qui évite n(n-1)/2 appairages."
+      },
+      "c63c4f2d-70d7-4902-88c1-a7bcf0881b1a": {
+        "a": "Empêcher fuites et détournements de routes, et appliquer la politique à cette échelle",
+        "q": "Pourquoi filtrer les préfixes que vous annoncez et acceptez en BGP ?",
+        "wrong": [
+          "Accélérer les calculs SPF en réduisant la base d'état de liens de chaque routeur du domaine",
+          "Réduire le nombre de sauts jusqu'aux destinations annoncées dans ce cas pour ce réseau",
+          "Élire un routeur désigné sur le segment de réseau local pour ce réseau à ce niveau"
+        ],
+        "x": "Listes de préfixes, filtres AS_PATH et limites max-prefix vous protègent, vous et Internet."
+      },
+      "9bfc6ae6-be9f-4b23-b357-805a16727c61": {
+        "a": "Les communautés, des étiquettes attachées aux routes BGP",
+        "q": "Qu'est-ce qui porte les étiquettes pour grouper les routes et signaler la politique en BGP ?",
+        "wrong": [
+          "Les LSA, les annonces d'état de liens du protocole OSPF",
+          "Les K-values, les constantes de la métrique du protocole EIGRP",
+          "Les paquets Hello, qui découvrent les voisins d'un protocole"
+        ],
+        "x": "Les communautés permettent d'étiqueter des préfixes pour que les pairs appliquent la politique convenue (par ex. no-export)."
+      }
+    }
+  },
+  "rt-redistribution": {
+    "title": "Redistribution de routes",
+    "summary": "Transfert de routes entre protocoles : métriques initiales, étiquetage, filtrage et risques de boucles.",
+    "cards": {
+      "e319c558-afc3-45c8-90dd-6e9a41a1206a": {
+        "a": "Injecter des routes apprises par un protocole de routage dans un autre en pratique",
+        "q": "Qu'est-ce que la redistribution de routes ?",
+        "wrong": [
+          "Résumer des routes en agrégats plus grands pour réduire la table de routage du routeur",
+          "Chiffrer les routes pour que les voisins ne puissent pas les lire pour ce réseau",
+          "Équilibrer la charge des routes entre plusieurs chemins égaux à ce niveau"
+        ],
+        "x": "Par ex. annoncer des routes OSPF dans EIGRP pour que les deux domaines se joignent."
+      },
+      "b6624f53-1462-4057-8cf6-4f7575197e81": {
+        "a": "Les métriques ne sont pas comparables entre protocoles dans ce cas pour ce réseau",
+        "q": "Pourquoi devez-vous définir une métrique initiale (par défaut) en redistribuant ?",
+        "wrong": [
+          "Pour chiffrer les routes afin que les voisins ne lisent pas les préfixes redistribués annoncés",
+          "Pour raccourcir le chemin d'AS traversé par la route injectée à ce niveau en production",
+          "Pour élire un routeur désigné sur le segment multi-accès local en production dans ce domaine"
+        ],
+        "x": "Le coût OSPF ne signifie rien pour EIGRP, donc vous fournissez une métrique de départ pour les routes injectées."
+      },
+      "9470c4fc-fb7c-4a83-a056-a68652b0d5e0": {
+        "a": "Des boucles de routage et des chemins sous-optimaux pour ce réseau",
+        "q": "Quel est le plus grand risque d'une redistribution bidirectionnelle entre deux protocoles ?",
+        "wrong": [
+          "Un SPF plus lent seulement, sans aucun autre effet sur le routage en production",
+          "Des paquets Hello plus grands entre les voisins du domaine pour ce service",
+          "Des identifiants de routeur en double dans le même domaine selon la politique"
+        ],
+        "x": "Les routes peuvent être réinjectées dans le domaine d'origine ; utilisez étiquettes/filtres et ajustez l'AD."
+      },
+      "bcc2dbce-826f-468e-ac03-447a49e8f558": {
+        "a": "Elles marquent les routes pour pouvoir les filtrer au retour à ce niveau en production",
+        "q": "Comment les étiquettes de route aident-elles la redistribution ?",
+        "wrong": [
+          "Elles chiffrent les routes à la frontière pour que l'autre domaine ne puisse pas les lire du tout",
+          "Elles accélèrent la convergence des deux domaines de routage dans ce domaine pour ce service",
+          "Elles définissent la métrique initiale des routes redistribuées pour ce service selon la politique"
+        ],
+        "x": "Étiquetez les routes quand elles quittent le domaine A ; refusez aux routes étiquetées de rentrer dans A."
+      },
+      "a5f5a8d9-f595-4c37-9171-5f0f7569f033": {
+        "a": "Qu'un routeur préfère une copie redistribuée à la route native en production dans ce domaine",
+        "q": "Ajuster la distance administrative pendant la redistribution aide à empêcher…",
+        "wrong": [
+          "Les échecs d'authentification entre les voisins appairés au point de frontière de la redistribution",
+          "Les incompatibilités de MTU entre les interfaces des deux domaines pour ce service",
+          "Les élections de routeur désigné sur les segments multi-accès selon la politique dans ce contexte"
+        ],
+        "x": "Augmenter l'AD des routes redistribuées garde les routes natives préférées."
+      },
+      "0a047585-a34f-46a0-a982-2ab4d394847d": {
+        "a": "Externe de type 2 (E2), le type par défaut d'OSPF",
+        "q": "En redistribuant dans OSPF, quel type de route est créé par défaut ?",
+        "wrong": [
+          "Intra-zone (O), le type des routes internes à une zone OSPF",
+          "Inter-zone (IA), le type des routes entre zones OSPF",
+          "Connectée (C), le type des réseaux directement attachés"
+        ],
+        "x": "E2 ne garde que le coût externe (initial) ; E1 ajoute le coût interne en chemin."
+      },
+      "a16c80cc-b56b-44fc-80be-f19e0477b571": {
+        "a": "Le filtrage de routes (distribute-lists / route-maps) et les étiquettes",
+        "q": "Un point de redistribution mutuelle entre OSPF et EIGRP est le mieux protégé par…",
+        "wrong": [
+          "Désactiver entièrement un protocole pour ne garder qu'un seul domaine de routage actif",
+          "Des routes par défaut statiques seulement, sans aucun filtrage dans ce contexte",
+          "Des interfaces passives sur tous les liens entre les domaines à cette échelle"
+        ],
+        "x": "Cela brise le chemin de retour qui cause les boucles à la frontière."
+      },
+      "527bdadc-87fd-43e2-bfed-468a4e7e886f": {
+        "a": "Plusieurs frontières multiplient le risque de boucles et de chemins sous-optimaux",
+        "q": "Pourquoi préférer un seul point de redistribution quand c'est possible ?",
+        "wrong": [
+          "C'est plus rapide à taper et à documenter que configurer plusieurs frontières de redistribution",
+          "Il n'exige aucune métrique initiale pour les routes injectées à cette échelle en pratique",
+          "Il désactive le filtrage des routes entre les deux domaines en pratique dans ce cas"
+        ],
+        "x": "Une frontière contrôlée est bien plus facile à raisonner et à sécuriser."
+      },
+      "179cccba-f78e-4945-a388-0b356ee716ea": {
+        "a": "Des sous-réseaux de gestion ou de transit que vous ne vouliez pas annoncer dans ce contexte",
+        "q": "Redistribuer les routes connectées peut laisser fuiter quoi ?",
+        "wrong": [
+          "Rien — les routes connectées sont fiables, donc les redistribuer ne peut jamais rien laisser fuiter",
+          "Seulement les routes par défaut configurées sur le routeur en pratique dans ce cas",
+          "Seulement les routes IPv6 des interfaces directement connectées dans ce cas pour ce réseau"
+        ],
+        "x": "Utilisez redistribute connected avec une route-map pour n'annoncer que ce que vous voulez."
+      },
+      "04b21402-a14e-4b56-9e70-88c663d55a3d": {
+        "a": "Vérifier les tables de routage des deux domaines pour boucles et routes manquantes à cette échelle",
+        "q": "Que devriez-vous toujours faire après avoir configuré la redistribution ?",
+        "wrong": [
+          "Recharger chaque routeur des deux domaines pour que la nouvelle configuration prenne effet proprement",
+          "Désactiver la journalisation sur tous les routeurs des domaines dans ce cas pour ce réseau",
+          "Retirer toutes les routes statiques des deux domaines de routage pour ce réseau à ce niveau"
+        ],
+        "x": "show ip route plus traceroute confirment que les chemins sont corrects et sans boucle."
+      }
+    }
+  },
+  "rt-routing-security": {
+    "title": "Sécurité du routage",
+    "summary": "Routeurs malveillants, détournement de routes et de préfixes, authentification, filtrage et RPKI.",
+    "cards": {
+      "0174056e-0cf9-4c74-9362-75aa7e5fdac4": {
+        "a": "Un appareil non autorisé formant des adjacences de routage et injectant des routes",
+        "q": "Qu'est-ce qu'une menace de routeur pirate ?",
+        "wrong": [
+          "Un routeur à CPU élevé parce qu'il traite trop de mises à jour de routage à la fois",
+          "Un VLAN mal configuré sur un commutateur d'accès du réseau pour ce réseau",
+          "Une adresse IP en double seulement, sans aucun effet de routage à ce niveau"
+        ],
+        "x": "Il peut créer un trou noir, rediriger ou capturer le trafic. Authentifiez les voisins et utilisez des interfaces passives."
+      },
+      "b65152ba-46a2-4f86-997f-27c9e2e05bd7": {
+        "a": "Un AS annonçant des préfixes IP qui ne lui appartiennent pas pour ce réseau",
+        "q": "Qu'est-ce que le détournement de préfixes BGP ?",
+        "wrong": [
+          "Inonder les LSA OSPF pour saturer la base d'état de liens à ce niveau dans ce domaine",
+          "Un temporisateur RIP qui expire sur un routeur du domaine en production pour ce service",
+          "Une incompatibilité de MTU entre deux interfaces de routeurs en production pour ce service"
+        ],
+        "x": "Le trafic vers ces préfixes est attiré vers l'attaquant ; l'incident YouTube/Pakistan de 2008 est l'exemple classique."
+      },
+      "486e7e8b-8072-4f0c-a466-92d7651ad3f5": {
+        "a": "Annoncer des routes contre la politique (par ex. un client réannonçant les routes du fournisseur)",
+        "q": "Qu'est-ce qu'une fuite de routes BGP ?",
+        "wrong": [
+          "Chiffrer les mises à jour BGP pour que seuls les pairs authentifiés lisent les préfixes annoncés dans ce domaine",
+          "Un maillage complet iBGP entre tous les routeurs de l'AS en production dans ce domaine selon la politique",
+          "Une route statique flottante configurée comme secours local dans ce domaine pour ce service dans ce contexte"
+        ],
+        "x": "Elle peut attirer du trafic de transit par un réseau qui ne devrait pas le porter."
+      },
+      "56e4b507-1641-4562-98cd-c12eed1cbe0b": {
+        "a": "Authentification cryptographique (par ex. trousseaux HMAC-SHA / MD5, TCP-AO pour BGP)",
+        "q": "Comment authentifiez-vous les voisins OSPF/EIGRP/BGP ?",
+        "wrong": [
+          "Filtrer les voisins par adresse IP source avec une liste d'accès sur chaque interface du routeur",
+          "Utiliser du texte clair seulement pour les adjacences de routage dans ce domaine",
+          "L'inspection ARP sur les ports d'accès du commutateur local pour ce service selon la politique"
+        ],
+        "x": "Cela empêche les pairs non autorisés ou usurpés d'injecter des routes."
+      },
+      "87f47003-1dd5-44c2-bc6f-4805471fc6f3": {
+        "a": "Une validation cryptographique qu'un AS est autorisé à originer un préfixe (ROA) en production",
+        "q": "Qu'apporte RPKI à BGP ?",
+        "wrong": [
+          "Le chiffrement du trafic des utilisateurs traversant les routeurs qui valident chaque route annoncée",
+          "Un SPF plus rapide dans les domaines de routage internes pour ce service selon la politique",
+          "Des limites de nombre de sauts pour les routes annoncées selon la politique dans ce contexte"
+        ],
+        "x": "La validation d'origine des routes permet aux routeurs de rejeter les origines invalides, réduisant les détournements."
+      },
+      "966f3f8b-1311-4142-8fb6-71c248f1358f": {
+        "a": "Limiter le débit du trafic vers le plan de contrôle du routeur dans ce domaine pour ce service",
+        "q": "À quoi sert le contrôle du plan de contrôle (CoPP) ?",
+        "wrong": [
+          "Filtrer les données des utilisateurs seulement, en laissant passer tout le trafic des protocoles de routage",
+          "Élire le routeur désigné sur le segment multi-accès local selon la politique dans ce contexte",
+          "Résumer les routes avant de les annoncer aux voisins du domaine dans ce contexte à cette échelle"
+        ],
+        "x": "Il protège le CPU et le processus de routage des inondations et du déni de service contre le plan de contrôle."
+      },
+      "ca219783-914c-444b-b4a3-326614d5744b": {
+        "a": "Ne formant pas d'adjacences sur les interfaces côté hôtes ou en bordure pour ce service",
+        "q": "Une interface passive améliore la sécurité en…",
+        "wrong": [
+          "Chiffrant le sous-réseau pour que le trafic de l'interface côté hôtes ne puisse pas être lu",
+          "Bloquant tout le trafic qui traverse l'interface du routeur dans ce contexte",
+          "Augmentant la métrique des routes apprises par cette interface à cette échelle"
+        ],
+        "x": "Cela empêche un appareil pirate sur un port d'accès de s'appairer et d'injecter des routes."
+      },
+      "c4f57eed-07c9-4fb1-aed8-e7571815a9ae": {
+        "a": "D'accepter ou de propager des préfixes faux ou fuités",
+        "q": "Le filtrage de préfixes aux frontières BGP empêche surtout…",
+        "wrong": [
+          "Une convergence lente après qu'un pair oscille entre états",
+          "Des tempêtes d'élection de routeur désigné sur le segment local",
+          "Des trous noirs de MTU sur les liens entre les routeurs"
+        ],
+        "x": "Combinez listes de préfixes, filtres AS_PATH, limites max-prefix et RPKI."
+      },
+      "a415beb6-bce5-449f-ae40-03f1486a4e31": {
+        "a": "La supervision et la journalisation des changements de routage (SIEM, supervision BGP, syslog)",
+        "q": "Détecter la manipulation de routes repose largement sur…",
+        "wrong": [
+          "Désactiver la journalisation pour que le routeur ne gaspille pas de CPU à écrire les événements sur disque",
+          "Retirer l'authentification des adjacences de routage du domaine en pratique dans ce cas",
+          "Abaisser l'AD des routes apprises des voisins du domaine dans ce cas pour ce réseau à ce niveau"
+        ],
+        "x": "Alertez sur les voisins inattendus, les changements d'origine de préfixes et l'agitation soudaine de la table."
+      },
+      "d0b5cdbe-e27a-4937-ae2c-914742111a06": {
+        "a": "L'authentification OSPF plus les interfaces passives et la supervision à cette échelle",
+        "q": "Une attaque OSPF injectant de faux LSA est le mieux atténuée par…",
+        "wrong": [
+          "Une bande passante de référence plus grande pour calculer les coûts OSPF plus précisément",
+          "Le résumé de routes seul, sans authentification des adjacences dans ce cas",
+          "Utiliser RIP à la place d'OSPF dans tout le domaine de routage pour ce réseau"
+        ],
+        "x": "Des adjacences authentifiées et aucun appairage sur les ports de bordure arrêtent le vecteur d'injection."
+      }
+    }
+  },
+  "rt-routing-troubleshooting": {
+    "title": "Dépannage du routage",
+    "summary": "Une approche méthodique et les commandes show/ping/traceroute qui l'appuient.",
+    "cards": {
+      "6c970137-0b11-428f-b748-6eccdfd25c73": {
+        "a": "Y a-t-il une route correspondante dans la table de routage ? en pratique dans ce cas",
+        "q": "Première question quand une destination est injoignable ?",
+        "wrong": [
+          "Le câble est-il neuf, ou a-t-il été endommagé depuis que le lien fonctionnait la dernière fois ?",
+          "Le DNS fonctionne-t-il pour résoudre le nom de la destination ? pour ce réseau à ce niveau",
+          "Le pare-feu journalise-t-il le trafic vers cette destination ? à ce niveau en production"
+        ],
+        "x": "show ip route <dest> vous dit si et comment le routeur transférerait le paquet."
+      },
+      "e93c0ff4-4146-4d75-9d2f-df18372ff27b": {
+        "a": "show ip route, la table de routage IPv4 en direct dans ce cas",
+        "q": "Quelle commande montre la table de routage en direct ?",
+        "wrong": [
+          "show running-config, la configuration en cours du routeur",
+          "show interfaces, l'état des interfaces du routeur concerné",
+          "show cdp neighbors, les voisins Cisco découverts sur les liens"
+        ],
+        "x": "show ipv6 route pour IPv6. Lisez le code (C/S/O/D/B) pour voir comment chaque route a été apprise."
+      },
+      "0ae2137a-b449-4833-ae88-578c69d3fe24": {
+        "a": "show ip protocols, le résumé des protocoles en marche pour ce réseau",
+        "q": "Quelle commande résume les protocoles de routage en marche et leurs sources ?",
+        "wrong": [
+          "show version, la version du logiciel et du matériel du routeur dans ce domaine",
+          "show ip route, la table de routage IPv4 en direct du routeur pour ce service",
+          "show vlan brief pour lister les VLAN configurés sur le commutateur pour ce service"
+        ],
+        "x": "Elle liste les protocoles, les réseaux annoncés, les voisins et les distances administratives."
+      },
+      "9e2848af-e321-4c72-902c-e1201d74728b": {
+        "a": "show ip ospf neighbor, les adjacences OSPF du routeur",
+        "q": "Quelle commande vérifie les adjacences OSPF ?",
+        "wrong": [
+          "show ip eigrp neighbors, les adjacences EIGRP du routeur",
+          "show bgp summary, l'état des sessions BGP du routeur",
+          "show ip route ospf, les routes OSPF de la table de routage"
+        ],
+        "x": "Un état bloqué (EXSTART/2-WAY) pointe vers des incompatibilités de MTU, de temporisateurs ou de zone."
+      },
+      "0f1b5f77-3b61-4372-a066-79824c7e955b": {
+        "a": "show ip eigrp topology, la table topologique EIGRP en production dans ce domaine",
+        "q": "Quelle commande montre les successeurs et successeurs faisables EIGRP ?",
+        "wrong": [
+          "show ip ospf database pour inspecter la LSDB et les LSA annoncés par les routeurs du domaine",
+          "show bgp, la table BGP complète du routeur concerné pour ce service selon la politique",
+          "show ip protocols, le résumé des protocoles de routage actifs selon la politique"
+        ],
+        "x": "show ip eigrp neighbors confirme l'adjacence elle-même."
+      },
+      "3f332b1e-f6cb-4202-855b-88d5387ef898": {
+        "a": "show ip bgp summary, le résumé des pairs BGP actifs",
+        "q": "Quelle commande vérifie l'état d'appairage BGP ?",
+        "wrong": [
+          "show ip ospf neighbor, les adjacences OSPF du routeur",
+          "show ip eigrp topology, la table topologique EIGRP du routeur",
+          "show ip route bgp, les routes BGP de la table de routage"
+        ],
+        "x": "Un état Idle/Active signifie que la session n'est pas établie (problème TCP/ASN/authentification)."
+      },
+      "08203b81-80ba-4730-98bc-aea868c41a1c": {
+        "a": "Le chemin saut par saut et où il casse exactement",
+        "q": "Que révèle traceroute que ping ne révèle pas ?",
+        "wrong": [
+          "La table MAC du commutateur reliant les hôtes aux ports",
+          "L'enregistrement DNS du nom de la destination testée",
+          "Le cache ARP reliant les adresses IP aux adresses MAC"
+        ],
+        "x": "Ping teste l'accessibilité ; traceroute expose boucles de routage, trous noirs et chemins asymétriques."
+      },
+      "3d1e010e-9201-49a5-a326-a1443767723b": {
+        "a": "Une incompatibilité de MTU entre les interfaces des routeurs",
+        "q": "Un voisin OSPF bloqué en EXSTART signifie en général…",
+        "wrong": [
+          "Un ASN incorrect configuré sur l'un des deux routeurs à cette échelle",
+          "Une route par défaut manquante dans la table de routage en pratique",
+          "Une adresse MAC en double sur le segment de réseau local en pratique"
+        ],
+        "x": "Alignez la MTU (ou utilisez ip ospf mtu-ignore avec prudence) pour laisser l'échange se terminer."
+      },
+      "e661ca8a-a5d4-4721-9a9c-8466222411cd": {
+        "a": "Zone, sous-réseau/masque, temporisateurs, authentification et type de réseau concordants",
+        "q": "Si deux routeurs ne deviennent pas voisins OSPF, vérifiez…",
+        "wrong": [
+          "La base VLAN, en vérifiant que le trunk autorise les bons VLAN à travers le lien du commutateur",
+          "La racine STP du domaine de commutation du réseau local en pratique dans ce cas",
+          "La plage DHCP configurée pour les hôtes du sous-réseau local dans ce cas pour ce réseau"
+        ],
+        "x": "Toute incompatibilité de ces paramètres Hello empêche l'adjacence."
+      },
+      "a296f7cb-df97-4521-be8a-e80ed0031490": {
+        "a": "Le réseau n'est pas annoncé (instruction network manquante) ou est filtré à cette échelle",
+        "q": "Une route manque alors que le protocole est actif — cause probable ?",
+        "wrong": [
+          "Le câble est trop long, donc le signal se dégrade avant d'atteindre le routeur de l'autre côté du lien",
+          "NTP est incorrect, donc les horloges des routeurs divergent dans ce cas pour ce réseau",
+          "Le nom d'hôte du routeur est invalide pour le protocole pour ce réseau à ce niveau en production"
+        ],
+        "x": "Vérifiez show ip protocols pour les réseaux annoncés et toute distribute-list ou route-map."
       }
     }
   }

@@ -1,6 +1,6 @@
 // Traduction fr-FR (français de France) des leçons de routage
-// (7/10 : rt-fundamentals … rt-isis et rt-routing-security ;
-// rt-bgp, rt-redistribution et rt-routing-troubleshooting restent) —
+// (10/10 : rt-fundamentals … rt-routing-troubleshooting, parcours
+// complet depuis le 2026-12-20) —
 // source d'auteur uniquement, lue par scripts/export-content.mjs. Ne
 // jamais importer depuis le code de l'application : les corps premium
 // traduits passent par l'API de contenu avec droit d'accès, comme
@@ -616,6 +616,252 @@ export default {
     "overview": [
       "IS-IS est un protocole à état de liens, comme OSPF, mais il s'exécute directement sur la couche 2 (CLNS) plutôt que sur IP. Cette conception, plus son extensibilité par TLV, en fait un favori des grandes épines dorsales de fournisseurs de services.",
       "Cette leçon couvre la hiérarchie niveau 1 / niveau 2, l'adressage NET (NSAP), les LSP et la base de données d'état de liens, le DIS sur les segments LAN, et pourquoi IS-IS a ajouté IPv6 si facilement."
+    ]
+  },
+  "rt-bgp": {
+    "cheatSheet": [
+      [
+        "Rôle",
+        "Routage inter-AS (Internet) à vecteur de chemin"
+      ],
+      [
+        "Transport",
+        "TCP 179 ; pairs configurés explicitement"
+      ],
+      [
+        "eBGP contre iBGP",
+        "Entre AS (AD 20) contre au sein d'un AS (AD 200)"
+      ],
+      [
+        "AS_PATH",
+        "AS traversés ; prévention des boucles + chemin le plus court"
+      ],
+      [
+        "LOCAL_PREF",
+        "Politique sortante au sein de l'AS (le plus élevé gagne)"
+      ],
+      [
+        "MED",
+        "Suggère le point d'entrée d'un voisin (le plus bas gagne)"
+      ],
+      [
+        "Réflecteur de route",
+        "Supprime le besoin de maillage complet iBGP"
+      ],
+      [
+        "Filtrage",
+        "Listes de préfixes, filtres AS_PATH, max-prefix, RPKI"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "router bgp 65001\n neighbor 203.0.113.1 remote-as 65002\n network 198.51.100.0 mask 255.255.255.0\n neighbor 203.0.113.1 prefix-list OUT out\n neighbor 203.0.113.1 maximum-prefix 1000\n!\nip prefix-list OUT permit 198.51.100.0/24   ! n'annoncer que ce qui nous appartient",
+        "title": "Appairage eBGP avec un filtre par liste de préfixes (Cisco IOS)"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "RFC 4271: A Border Gateway Protocol 4 (BGP-4)",
+        "url": "https://www.rfc-editor.org/info/rfc4271/"
+      },
+      {
+        "title": "RFC 7454: BGP Operations and Security",
+        "url": "https://www.rfc-editor.org/info/rfc7454/"
+      },
+      {
+        "title": "RFC 8212: Default External BGP (EBGP) Route Propagation Behavior without Policies",
+        "url": "https://www.rfc-editor.org/info/rfc8212/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Un système autonome est un réseau sous une seule politique de routage, identifié par un ASN. Les pairs BGP sont configurés explicitement et dialoguent sur TCP 179 — ce transport fiable dispense BGP des inondations des IGP. eBGP fonctionne entre AS différents (AD 20) ; iBGP fonctionne au sein d'un même AS (AD 200) et, comme iBGP ne réannonce pas les routes apprises d'un pair iBGP à un autre, il exige un maillage complet ou des réflecteurs de route.",
+          "Les pairs échangent des messages OPEN (établissement), UPDATE (annonce/retrait de NLRI avec attributs), KEEPALIVE (maintien de session) et NOTIFICATION (erreur/fermeture)."
+        ],
+        "heading": "Systèmes autonomes et sessions"
+      },
+      {
+        "body": [
+          "BGP n'utilise pas une métrique unique ; il parcourt une liste ordonnée d'attributs. Chez Cisco, l'ordre commence par : Weight le plus élevé (local au routeur), puis Local Preference la plus élevée (politique sortante à l'échelle de l'AS), routes d'origine locale, AS_PATH le plus court, Origin le plus bas, MED le plus bas, eBGP avant iBGP, et ainsi de suite.",
+          "AS_PATH liste les AS traversés par une route — il sert à la fois à prévenir les boucles (rejeter les routes contenant votre propre ASN) et à préférer le chemin le plus court. LOCAL_PREF oriente le trafic qui quitte votre AS ; MED suggère à un voisin quel point d'entrée dans votre AS préférer ; les communautés étiquettent les routes pour que les pairs appliquent la politique convenue."
+        ],
+        "heading": "Attributs et sélection du meilleur chemin"
+      },
+      {
+        "body": [
+          "Les réflecteurs de route suppriment l'exigence de maillage complet iBGP en réannonçant les routes iBGP, ce qui évite n(n-1)/2 sessions. Comme BGP croit ce qu'un pair annonce, le filtrage est essentiel : listes de préfixes, filtres AS_PATH, limites max-prefix et validation d'origine RPKI vous protègent — ainsi que le reste d'Internet — des fuites et des détournements."
+        ],
+        "heading": "Échelle et sécurité"
+      }
+    ],
+    "overview": [
+      "BGP est le protocole de routage d'Internet. C'est un protocole à vecteur de chemin qui échange l'accessibilité entre systèmes autonomes et choisit les chemins selon la politique et les attributs, pas selon un coût interne. Si une organisation se connecte à plusieurs fournisseurs (multihoming), c'est BGP qui le permet.",
+      "Cette leçon couvre les systèmes autonomes et les ASN, eBGP contre iBGP, les types de messages BGP, les principaux attributs de chemin, l'ordre de sélection du meilleur chemin et les outils d'échelle et de sécurité comme les réflecteurs de route et le filtrage de préfixes."
+    ]
+  },
+  "rt-redistribution": {
+    "cheatSheet": [
+      [
+        "Redistribution",
+        "Injecter des routes d'un protocole dans un autre"
+      ],
+      [
+        "Métrique initiale",
+        "Métrique de départ requise (les métriques ne traversent pas les protocoles)"
+      ],
+      [
+        "OSPF E2 contre E1",
+        "E2 = coût initial seulement ; E1 ajoute le coût interne"
+      ],
+      [
+        "Étiquette de route",
+        "Marquer les routes pour les filtrer au retour"
+      ],
+      [
+        "Ajustement de l'AD",
+        "Garder les routes natives préférées aux copies redistribuées"
+      ],
+      [
+        "Point unique",
+        "Moins de frontières = moins de boucles"
+      ],
+      [
+        "Vérifier",
+        "show ip route + traceroute sur les deux domaines"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "router eigrp 100\n redistribute ospf 1 metric 1000000 100 255 1 1500 route-map FROM-OSPF\n!\nroute-map FROM-OSPF deny 10\n match tag 110            ! bloquer les routes étiquetées à la sortie\nroute-map FROM-OSPF permit 20\n set tag 100",
+        "title": "Redistribuer OSPF dans EIGRP avec un filtre par étiquette (Cisco IOS)"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "OSPF — FRRouting Documentation",
+        "url": "https://docs.frrouting.org/en/latest/ospfd.html"
+      },
+      {
+        "title": "Zebra — FRRouting Documentation",
+        "url": "https://docs.frrouting.org/en/latest/zebra.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Chaque protocole mesure les chemins différemment — le coût OSPF ne signifie rien pour EIGRP, dont la métrique composite ne signifie rien pour RIP. Quand vous redistribuez, vous devez donc fournir une métrique initiale (par défaut) pour les routes injectées, afin de leur donner une valeur de départ sensée dans le protocole receveur. Lors d'une redistribution dans OSPF, les routes externes sont de type externe 2 (E2) par défaut, ne portant que le coût initial ; E1 ajoute le coût interne en chemin."
+        ],
+        "heading": "Pourquoi les métriques ne se traduisent pas"
+      },
+      {
+        "body": [
+          "Avec une redistribution bidirectionnelle entre deux protocoles, une route peut quitter le domaine A, entrer dans le domaine B et être redistribuée directement dans A — ayant alors l'air d'une route externe — ce qui cause des boucles et des chemins sous-optimaux. Les correctifs sont les étiquettes et les filtres : étiquetez les routes quand elles quittent un domaine et refusez aux routes étiquetées d'y rentrer, et augmentez la distance administrative des routes redistribuées pour que les routes natives restent préférées.",
+          "Préférez un point de redistribution unique et bien contrôlé quand c'est possible ; chaque frontière supplémentaire multiplie le risque."
+        ],
+        "heading": "Le problème de boucle et comment le briser"
+      },
+      {
+        "body": [
+          "Après avoir configuré la redistribution, lisez `show ip route` sur les deux domaines et lancez `traceroute` pour confirmer que les chemins sont corrects et sans boucle. Attention à `redistribute connected` — sans route-map, il peut laisser fuiter des sous-réseaux de gestion ou de transit que vous n'avez jamais voulu annoncer."
+        ],
+        "heading": "Vérifier, toujours"
+      },
+      {
+        "body": [
+          "Considérez deux routeurs, R1 et R2, chacun connecté à un domaine OSPF et à un domaine EIGRP et redistribuant dans les deux sens. Sans contrôles, une route EIGRP entre dans OSPF chez R1, traverse OSPF jusqu'à R2 et est redistribuée dans EIGRP, parfois avec une meilleure métrique que l'originale. Le trafic boucle alors ou prend le chemin le plus long.",
+          "Le correctif standard est l'étiquetage. Quand R1 et R2 redistribuent EIGRP dans OSPF, ils posent l'étiquette 100 ; quand ils redistribuent OSPF dans EIGRP, ils refusent tout ce qui porte l'étiquette 100, et l'inverse pour l'étiquette 200. Posez aussi une métrique initiale explicite pour chaque redistribution, filtrez avec des listes de préfixes pour que seuls les réseaux voulus traversent, et vérifiez sur les deux routeurs avec `show ip route` que chaque préfixe est appris de son protocole natif."
+        ],
+        "heading": "Un exemple de conception en redistribution mutuelle"
+      }
+    ],
+    "overview": [
+      "La redistribution injecte les routes apprises par un protocole de routage dans un autre — par exemple, annoncer des routes OSPF dans EIGRP pour que deux domaines puissent se joindre. Elle est puissante et souvent nécessaire lors de migrations ou à la frontière de domaines d'administration différents, mais c'est aussi l'un des moyens les plus faciles de créer des boucles de routage.",
+      "Cette leçon couvre les métriques initiales, l'étiquetage et le filtrage des routes, l'ajustement de la distance administrative, les types de routes externes OSPF et la discipline qui rend la redistribution mutuelle sûre."
+    ]
+  },
+  "rt-routing-troubleshooting": {
+    "cheatSheet": [
+      [
+        "show ip route",
+        "Y a-t-il une route correspondante, et comment a-t-elle été apprise ?"
+      ],
+      [
+        "show ip protocols",
+        "Protocoles, réseaux annoncés, voisins, AD"
+      ],
+      [
+        "show ip ospf neighbor",
+        "État d'adjacence (EXSTART = incompatibilité de MTU)"
+      ],
+      [
+        "show ip eigrp topology",
+        "Successeurs et successeurs faisables"
+      ],
+      [
+        "show ip bgp summary",
+        "État du pair (Idle/Active = problème de session)"
+      ],
+      [
+        "ping",
+        "Test d'accessibilité"
+      ],
+      [
+        "traceroute",
+        "Chemin saut par saut ; trouve boucles et trous noirs"
+      ]
+    ],
+    "examples": [
+      {
+        "code": "show ip route 10.2.2.0          ! y a-t-il une route correspondante, et comment a-t-elle été apprise ?\nshow ip protocols               ! quels protocoles, quels réseaux annoncés ?\nshow ip ospf neighbor           ! l'adjacence a-t-elle atteint FULL ?\nshow ip bgp summary             ! la session BGP est-elle Established ?\ntraceroute 10.2.2.2             ! où le chemin casse-t-il vraiment ?",
+        "title": "Une séquence de triage du routage (Cisco IOS)"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Linux manual: ip-route(8)",
+        "url": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+      },
+      {
+        "title": "Wireshark documentation",
+        "url": "https://www.wireshark.org/docs/"
+      },
+      {
+        "title": "FRRouting documentation",
+        "url": "https://docs.frrouting.org/en/latest/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Quand une destination est injoignable, la première question est toujours : existe-t-il une route correspondante ? `show ip route <dest>` (ou `show ipv6 route`) vous dit si le routeur transférerait le paquet, et le code de route (C, S, O, D, B) montre comment elle a été apprise. Aucune route signifie que le préfixe n'est pas annoncé ou est filtré ; une route surprenante signifie un problème de métrique, d'AD ou de redistribution.",
+          "`show ip protocols` résume ensuite quels protocoles fonctionnent, quels réseaux ils annoncent, leurs voisins et leurs distances administratives — souvent le moyen le plus rapide de repérer une instruction `network` manquante."
+        ],
+        "heading": "Commencer par la table"
+      },
+      {
+        "body": [
+          "Si un protocole est actif mais que des routes manquent, vérifiez le voisin : `show ip ospf neighbor`, `show ip eigrp neighbors` ou `show ip bgp summary`. Un état bloqué est diagnostique — OSPF bloqué en EXSTART est presque toujours une incompatibilité de MTU ; un pair BGP en Idle/Active signifie que la session TCP, l'ASN ou l'authentification est fausse ; aucun voisin OSPF du tout signifie en général une aire, un sous-réseau/masque, des temporisateurs, une authentification ou un type de réseau incompatibles."
+        ],
+        "heading": "Vérifier l'adjacence"
+      },
+      {
+        "body": [
+          "Enfin, prouvez le chemin de données. `ping` teste l'accessibilité ; `traceroute` expose le chemin saut par saut et montre exactement où il casse — révélant boucles de routage, trous noirs et routage asymétrique qu'un ping seul cache. Parcourez les couches de haut en bas et ne changez qu'une variable à la fois."
+        ],
+        "heading": "Tester le chemin"
+      },
+      {
+        "body": [
+          "Les utilisateurs de 10.20.0.0/24 ne peuvent pas joindre un serveur en 10.50.0.0/24. Sur la passerelle des utilisateurs, `show ip route 10.50.0.5` ne renvoie rien : le problème est le plan de contrôle, pas le chemin de données. `show ip ospf neighbor` montre le voisin vers le serveur bloqué en EXSTART. Cet état signifie en général une incompatibilité de MTU : les deux côtés ne s'accordent pas sur la MTU d'interface, donc les paquets de description de base de données sont rejetés.",
+          "`show interface` confirme un côté à 1500 et l'autre à 9000 après un changement récent. Aligner la MTU amène l'adjacence à FULL, et la route apparaît. La leçon est de suivre l'ordre : la table, puis l'adjacence, puis le chemin. Chaque étape resserre la panne, et l'état d'adjacence seul nomme souvent la cause."
+        ],
+        "heading": "Une panne travaillée : la route manquante"
+      }
+    ],
+    "overview": [
+      "Les problèmes de routage relèvent en général de quelques causes : aucune route correspondante, le mauvais meilleur chemin, ou une adjacence qui ne s'est jamais formée. Une approche méthodique — vérifier la table, vérifier le protocole, vérifier le voisin, tester le chemin — trouve la panne bien plus vite que les suppositions.",
+      "Cette leçon couvre cette méthodologie et les commandes `show`, `ping` et `traceroute` qui appuient chaque étape, avec les motifs de sortie qui pointent directement vers la cause."
     ]
   },
 };
