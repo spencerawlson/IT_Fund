@@ -182,10 +182,10 @@ describe('Router Visual Lab simulator', () => {
 });
 
 describe('Router registry', () => {
-  it('keeps the router subject as kind blueprint with a simulator renderer', () => {
+  it('keeps the router subject as kind 3d with a simulator renderer', () => {
     const subject = SUBJECTS.find((s) => s.id === 'router');
     expect(subject).toBeDefined();
-    expect(subject.kind).toBe('blueprint');
+    expect(subject.kind).toBe('3d');
     expect(subject.category).toBe('Networking');
     expect(RENDERERS['router']).toBeDefined();
   });

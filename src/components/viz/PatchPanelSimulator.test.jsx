@@ -42,10 +42,10 @@ function renderSim() {
 }
 
 describe('Patch Panel Visual Lab subject', () => {
-  it('is registered as a blueprint subject with a renderer', () => {
+  it('is registered as a 3d subject with a renderer', () => {
     const subject = SUBJECTS.find((s) => s.id === 'patch-panel');
     expect(subject).toBeDefined();
-    expect(subject.kind).toBe('blueprint');
+    expect(subject.kind).toBe('3d');
     expect(subject.category).toBe('Hardware');
     expect(RENDERERS['patch-panel']).toBeDefined();
   });

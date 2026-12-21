@@ -50,10 +50,10 @@ describe('42U Rack Visual Lab subject', () => {
     vi.useRealTimers();
   });
 
-  it('is registered as the server-rack blueprint subject with a renderer', () => {
+  it('is registered as the server-rack 3d subject with a renderer', () => {
     const subject = SUBJECTS.find((s) => s.id === 'server-rack');
     expect(subject).toBeDefined();
-    expect(subject.kind).toBe('blueprint');
+    expect(subject.kind).toBe('3d');
     expect(subject.category).toBe('Hardware');
     expect(RENDERERS['server-rack']).toBeDefined();
   });

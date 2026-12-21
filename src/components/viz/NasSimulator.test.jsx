@@ -57,10 +57,10 @@ describe('NAS Visual Lab subject', () => {
     vi.useRealTimers();
   });
 
-  it('is registered as the nas renderer and keeps kind blueprint', () => {
+  it('is registered as the nas renderer and keeps kind 3d', () => {
     const subject = SUBJECTS.find((s) => s.id === 'nas');
     expect(subject).toBeDefined();
-    expect(subject.kind).toBe('blueprint');
+    expect(subject.kind).toBe('3d');
     expect(subject.category).toBe('Data & Systems');
     expect(RENDERERS['nas']).toBeDefined();
   });

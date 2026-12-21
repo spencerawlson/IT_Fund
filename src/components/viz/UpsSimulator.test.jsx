@@ -67,10 +67,10 @@ describe('UPS Visual Lab subject', () => {
     vi.useRealTimers();
   });
 
-  it('is registered as the ups renderer and keeps kind blueprint', () => {
+  it('is registered as the ups renderer and keeps kind 3d', () => {
     const subject = SUBJECTS.find((s) => s.id === 'ups');
     expect(subject).toBeDefined();
-    expect(subject.kind).toBe('blueprint');
+    expect(subject.kind).toBe('3d');
     expect(subject.category).toBe('Hardware');
     expect(RENDERERS['ups']).toBeDefined();
     expect(typeof RENDERERS['ups']).toBe('function');

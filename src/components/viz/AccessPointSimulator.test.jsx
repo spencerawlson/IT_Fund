@@ -65,10 +65,10 @@ describe('Access Point Visual Lab subject', () => {
     vi.useRealTimers();
   });
 
-  it('is registered as the access-point renderer and keeps kind blueprint', () => {
+  it('is registered as the access-point renderer and keeps kind 3d', () => {
     const subject = SUBJECTS.find((s) => s.id === 'access-point');
     expect(subject).toBeDefined();
-    expect(subject.kind).toBe('blueprint');
+    expect(subject.kind).toBe('3d');
     expect(subject.category).toBe('Networking');
     expect(RENDERERS['access-point']).toBeDefined();
     expect(typeof RENDERERS['access-point']).toBe('function');

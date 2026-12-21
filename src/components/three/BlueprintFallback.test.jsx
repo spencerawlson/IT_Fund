@@ -67,8 +67,24 @@ describe('Visual Lab equipment subjects and OSI show their blueprint sheet, not 
 
 describe('the procedural 3D subjects stay 3D (no blueprint sheet exists)', () => {
   it('they render ModelViewer with no fallback image', () => {
-    for (const Component of [Motherboard3D, Vpc3D, LoadBalancer3D]) {
+    for (const Component of [Vpc3D, LoadBalancer3D]) {
       expect(viewerPropsFor(Component).fallbackImage, Component.name).toBeUndefined();
     }
+  });
+
+  // The motherboard is now the GLB equipment workbench (#347): ModelViewer
+  // mounts only after the model asset loads, and until then (or if the load
+  // fails) it shows the equipment preview image — not a blueprint sheet.
+  it('the motherboard workbench shows its equipment preview while the model loads', () => {
+    mockModelViewer.mockClear();
+    let root;
+    act(() => {
+      root = TestRenderer.create(<Motherboard3D />);
+    });
+    expect(mockModelViewer).not.toHaveBeenCalled();
+    const imgs = root.root.findAllByType('img');
+    expect(imgs).toHaveLength(1);
+    expect(imgs[0].props.src).toContain('models/equipment/motherboard-isometric.png');
+    expect(imgs[0].props.src).not.toContain('blueprint');
   });
 });

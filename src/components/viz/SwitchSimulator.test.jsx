@@ -59,10 +59,10 @@ describe('Switch Visual Lab subject', () => {
     vi.useRealTimers();
   });
 
-  it('is registered as the switch renderer and keeps kind blueprint', () => {
+  it('is registered as the switch renderer and keeps kind 3d', () => {
     const subject = SUBJECTS.find((s) => s.id === 'switch');
     expect(subject).toBeDefined();
-    expect(subject.kind).toBe('blueprint');
+    expect(subject.kind).toBe('3d');
     expect(subject.category).toBe('Hardware');
     expect(RENDERERS['switch']).toBeDefined();
     expect(typeof RENDERERS['switch']).toBe('function');

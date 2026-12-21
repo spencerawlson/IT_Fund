@@ -165,10 +165,10 @@ describe('Rack Server Visual Lab subject', () => {
     act(() => root.unmount());
   });
 
-  it('registers rack-server in the Lab gallery as a blueprint with a renderer', () => {
+  it('registers rack-server in the Lab gallery as a 3d subject with a renderer', () => {
     const subject = SUBJECTS.find((s) => s.id === 'rack-server');
     expect(subject).toBeDefined();
-    expect(subject.kind).toBe('blueprint');
+    expect(subject.kind).toBe('3d');
     expect(subject.category).toBe('Hardware');
     expect(RENDERERS['rack-server']).toBeDefined();
   });

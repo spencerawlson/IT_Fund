@@ -75,10 +75,10 @@ describe('NGFW Visual Lab subject', () => {
     vi.useRealTimers();
   });
 
-  it('is registered as the firewall-3d renderer and keeps kind blueprint', () => {
+  it('is registered as the firewall-3d renderer and keeps kind 3d', () => {
     const subject = SUBJECTS.find((s) => s.id === 'firewall-3d');
     expect(subject).toBeDefined();
-    expect(subject.kind).toBe('blueprint');
+    expect(subject.kind).toBe('3d');
     expect(subject.category).toBe('Security');
     expect(RENDERERS['firewall-3d']).toBeDefined();
     expect(typeof RENDERERS['firewall-3d']).toBe('function');
