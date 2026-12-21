@@ -27,6 +27,10 @@ Endpoints (mounted on both /content/* and /api/content/*, like the other routers
   GET /content/exam/{cert_id}     a freshly built timed exam (server-side pool);
                                   ?lang=fr|es is all-or-nothing per cert
                                   pool (see build_exam), else English.
+                                  The CISSP exam is 100% CISSP material:
+                                  CISSP-track cards + reviewed judgment
+                                  questions only, never other tracks'
+                                  cards (audit B-013, 2026-12-21).
                                   The CISSP judgment questions ride the
                                   same flip: translated fr/es overlays
                                   (cisspPhase2.judgmentI18n) are served
@@ -443,12 +447,19 @@ def build_questions(cards: list[dict], pool: list[dict], count: int, rng: random
 
 def _cert_pool_cards(data: dict, cert_id: str) -> list[dict]:
     """Every card that can be sampled for this cert: cards in decks tagged
-    with one of the cert's domains (the by_domain pools in build_exam)."""
+    with one of the cert's domains (the by_domain pools in build_exam).
+
+    CISSP is the exception (audit B-013): its pool is CISSP-track cards
+    ONLY. Other tracks' cards tagged for a CISSP domain (Rust ownership,
+    Linux file modes, Terraform workspaces, ...) are foundation practice,
+    not CISSP examination items, and must never fill a CISSP exam quota —
+    nor decide its served language, nor supply fallback distractors."""
     tag_key, _, _ = CERTS[cert_id]
     decks = _deck_index(data)
     return [
         c for c in _all_cards(data)
         if (decks[c["deckId"]].get(tag_key) or [None])[0]
+        and (cert_id != "cissp" or c.get("trackId") == "cissp")
     ]
 
 
@@ -467,10 +478,26 @@ def _exam_served_lang(data: dict, cert_id: str, lang: str) -> str:
     pool = _cert_pool_cards(data, cert_id)
     if not pool or any(c["id"] not in overlays for c in pool):
         return "en"
+    if cert_id == "cissp":
+        # The CISSP pool is core-only and every core card/judgment item is
+        # translated fr/es, so the exam flips for real — but only on a
+        # COMPLETE overlay (stem, answer, explanation, 3 usable
+        # distractors). A partial overlay would serve English strings
+        # under a fr/es label, so it keeps the whole exam English and the
+        # start screen's English notice stays up (honest, never mixed).
+        for c in pool:
+            overlay = overlays[c["id"]]
+            wrong = {w for w in (overlay.get("wrong") or []) if w and w != overlay.get("a")}
+            if not (overlay.get("q") and overlay.get("a") and overlay.get("x")) or len(wrong) < 3:
+                return "en"
     needs_fallback = any(
         len({w for w in (c.get("wrong") or []) if w != c["a"]}) < 3 for c in pool
     )
-    if needs_fallback and any(c["id"] not in overlays for c in _all_cards(data)):
+    # Fallback distractors are drawn from the cert's own pool for CISSP
+    # (core only, see build_exam) and from the whole dataset for the other
+    # certs, so the translation-completeness requirement follows suit.
+    fallback_pool = pool if cert_id == "cissp" else _all_cards(data)
+    if needs_fallback and any(c["id"] not in overlays for c in fallback_pool):
         return "en"
     if cert_id == "cissp":
         # Judgment questions are part of the CISSP exam in every language:
@@ -486,9 +513,13 @@ def _exam_served_lang(data: dict, cert_id: str, lang: str) -> str:
 
 
 def _cissp_relevance_tier(card: dict) -> str:
-    """CISSP Phase 2 relevance tier: CISSP-track cards are core; cards from
-    other tracks tagged for a domain are supplementary. Tiering never
-    changes domain quotas/weights — only which cards fill them."""
+    """CISSP relevance tier: CISSP-track cards are core; cards from other
+    tracks tagged for a domain are supplementary. Since audit B-013
+    (2026-12-21) supplementary cards are EXCLUDED from the CISSP exam
+    entirely — the tier is still reported per question (always "core" in
+    a built exam) so clients/history keep a stable field, and so a
+    regression that lets a supplementary card in is visible in the
+    payload instead of silent."""
     return "core" if card.get("trackId") == "cissp" else "supplementary"
 
 
@@ -649,19 +680,23 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
         if dom:
             by_domain.setdefault(dom, []).append(card)
 
-    # CISSP Phase 2: relevance-tiered sampling + reviewed judgment
-    # questions. Quotas above come from the CURRENT production weights and
-    # are not touched; within a quota, at least half (coreFloorFraction)
-    # comes from core when supply allows. Judgment questions are core and
-    # are included first within their domain quota, in the served language:
+    # CISSP: 100% CISSP material (audit B-013). Quotas above come from
+    # the CURRENT production ISC2 weights (outline effective 15 April
+    # 2024: 16/10/13/13/13/12/13/10 — NOT the 15 April 2027 weights) and
+    # are not touched. Every quota is filled only by reviewed judgment
+    # questions (core) plus CISSP-track cards (core): other tracks'
+    # domain-tagged cards never enter, not even as shortfall filler — a
+    # domain whose core supply ever fell short would serve short and be
+    # named in `shortfalls`, rather than pad the exam with non-CISSP
+    # trivia and call the score a CISSP result. Judgment questions are
+    # included first within their domain quota, in the served language:
     # English originals in an English exam, the fr/es overlay in a fr/es
     # exam (the all-or-nothing flip in _exam_served_lang guarantees every
-    # judgment question is translated before a fr/es CISSP exam serves).
+    # core card and judgment question is translated before a fr/es CISSP
+    # exam serves).
     phase2 = data.get("cisspPhase2") or {}
     judgment_by_domain: dict[int, list[dict]] = {}
-    core_floor_fraction = 0.5
     if cert_id == "cissp":
-        core_floor_fraction = float((phase2.get("relevance") or {}).get("coreFloorFraction", 0.5))
         for q in phase2.get("judgmentQuestions") or []:
             judgment_by_domain.setdefault(q["domain"], []).append(q)
 
@@ -676,15 +711,12 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
             take_judgment = judgment[: min(quota, JUDGMENT_PER_DOMAIN)]
             picked_judgment.extend(take_judgment)
             remaining = quota - len(take_judgment)
+            # Defence in depth: filter to core here as well as in the
+            # pool construction, so no future pool change can quietly
+            # re-admit supplementary cards into a CISSP exam.
             core = _deprioritise_seen(
                 [c for c in pool if _cissp_relevance_tier(c) == "core"], seen_ids, rng)
-            supplementary = _deprioritise_seen(
-                [c for c in pool if _cissp_relevance_tier(c) != "core"], seen_ids, rng)
-            core_target = min(remaining, max(0, math.ceil(quota * core_floor_fraction) - len(take_judgment)))
-            take = core[:core_target]
-            take += supplementary[: remaining - len(take)]
-            if len(take) < remaining:  # supplementary short: core remainder fills
-                take += core[core_target : core_target + (remaining - len(take))]
+            take = core[:remaining]
             picked.extend((c, d["id"]) for c in take)
             if len(take) + len(take_judgment) < quota:
                 shortfalls.append(d["id"])
@@ -694,16 +726,28 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
             picked.extend((c, d["id"]) for c in take)
             if len(take) < quota:
                 shortfalls.append(d["id"])
-    if shortfalls:
+    if shortfalls and cert_id != "cissp":
+        # Other certs keep the global-pool shortfall filler. CISSP never
+        # pads: a short CISSP exam stays short, with the short domains
+        # named in `shortfalls`, instead of importing other tracks'
+        # cards (or core cards from the wrong domain, which would falsify
+        # the per-domain report).
         seen = {c["id"] for c, _ in picked}
         missing = total - len(picked) - len(picked_judgment)
         rest = _deprioritise_seen([c for c in cards if c["id"] not in seen], seen_ids, rng)
         for card in rest[:missing]:
             picked.append((card, deck_domain.get(card["deckId"]) or shortfalls[0]))
 
+    # Fallback distractors (only used when a card lacks 3 own `wrong`
+    # options) come from the CISSP core pool for CISSP — never another
+    # track's answers — and from the whole dataset for the other certs.
+    distractor_pool = (
+        [c for c in cards if _cissp_relevance_tier(c) == "core"]
+        if cert_id == "cissp" else cards
+    )
     questions = []
     for card, domain in picked:
-        q = build_questions([card], cards, 1, rng)[0]
+        q = build_questions([card], distractor_pool, 1, rng)[0]
         question = {
             "id": card["id"],
             "domain": domain,
@@ -727,7 +771,24 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
         for q in picked_judgment
     )
     rng.shuffle(questions)
-    return {"questions": questions, "quotas": quotas, "shortfalls": shortfalls, "lang": served_lang}
+    result = {"questions": questions, "quotas": quotas, "shortfalls": shortfalls, "lang": served_lang}
+    if cert_id == "cissp":
+        # Composition, reported so the 100%-core guarantee is checkable
+        # from the payload itself (and so any regression is visible):
+        # judgment + CISSP-track cards, zero supplementary, per-domain
+        # counts exactly the ISC2-weighted quotas when no shortfall.
+        result["composition"] = {
+            "core": sum(1 for q in questions if q.get("relevanceTier") == "core"),
+            "supplementary": sum(1 for q in questions if q.get("relevanceTier") != "core"),
+            "judgment": len(picked_judgment),
+            "cards": len(questions) - len(picked_judgment),
+            "perDomain": {
+                d["id"]: sum(1 for q in questions if q["domain"] == d["id"])
+                for d in domains
+            },
+            "outlineVersion": "2024-04-15",
+        }
+    return result
 
 
 @router.get("/cissp-phase2")

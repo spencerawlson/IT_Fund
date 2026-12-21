@@ -149,19 +149,22 @@ export const CISSP_OBJECTIVE_MAP = {
   },
 };
 
-// Relevance tiers for the CISSP simulator pool. Phase 1 audit: the pool was
-// 2,296 cards of which only 214 were CISSP-track, so a domain-weighted draw
-// mostly sampled supporting IT material. Core = CISSP-track cards plus the
-// reviewed judgment questions; supplementary = other tracks' cards tagged
-// for the domain. The sampler fills at least half of each domain quota from
-// core when core supply allows, then supplementary, then core remainder.
-// Domain quotas (the production weights above) are untouched.
+// Relevance tiers for the CISSP simulator pool. Core = CISSP-track cards
+// plus the reviewed judgment questions; supplementary = other tracks'
+// cards tagged for the domain. Audit B-013 (2026-12-21): with a 50% core
+// floor only 52 of 100 exam questions were CISSP material — the rest was
+// other tracks' recall (Rust, Linux modes, Terraform, ...). The core pool
+// (334 cards + 64 judgment, every domain holding at least twice its card
+// quota) is now large enough to fill the whole exam, so the floor is 1:
+// supplementary cards are excluded from the CISSP exam entirely, shortfall
+// filler included. Domain quotas (the production weights above) are
+// untouched.
 export const CISSP_RELEVANCE = {
   tiers: {
     core: 'CISSP-track cards and reviewed judgment questions',
-    supplementary: 'Cards from other tracks tagged for a CISSP domain',
+    supplementary: 'Cards from other tracks tagged for a CISSP domain — excluded from the CISSP exam',
   },
-  coreFloorFraction: 0.5,
+  coreFloorFraction: 1,
   weightsUnchanged: true,
   productionOutlineVersion: '2024-04-15',
 };

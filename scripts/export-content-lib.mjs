@@ -536,8 +536,11 @@ export function validateCisspPhase2(
   checkWeights(objectiveMap.current.domains, CISSP_DOMAINS, 'current outline');
   checkWeights(objectiveMap.upcoming2027.domains, CISSP_DOMAINS_2027, '2027 outline');
   if (relevance.weightsUnchanged !== true) fail('relevance tiering must not change exam weights');
-  if (!(relevance.coreFloorFraction > 0 && relevance.coreFloorFraction <= 1)) {
-    fail('coreFloorFraction must be in (0, 1]');
+  // Audit B-013: the CISSP exam is 100% CISSP material. A floor below 1
+  // would re-admit other tracks' cards into the simulator, so it is a
+  // hard export error, not a tuning knob.
+  if (relevance.coreFloorFraction !== 1) {
+    fail('coreFloorFraction must be 1 (CISSP exam is 100% core; supplementary cards are excluded)');
   }
   const objectiveIds = new Set(
     objectiveMap.current.domains.flatMap((d) => d.objectives.map((o) => o.id)),
