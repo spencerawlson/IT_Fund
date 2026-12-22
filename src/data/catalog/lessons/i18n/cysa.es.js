@@ -1,0 +1,758 @@
+// Traducción al español (registro « tú ») de las lecciones de
+// CySA+ (5/8: cysa-soc-foundations … cysa-vuln-management en orden
+// de lecciones, añadidas el 2026-12-22; quedan
+// cysa-incident-response, cysa-attack-frameworks y cysa-reporting) —
+// fuente de autor únicamente, leída por scripts/export-content.mjs.
+// Nunca importar desde el código de la aplicación: los cuerpos
+// premium traducidos pasan por la API de contenido con derecho de
+// acceso, como el inglés. Estructura estrictamente paralela a
+// ../cysa.js; la prueba de paridad src/i18n/lessonI18n.test.js lo
+// verifica. Los comandos, el código y las siglas quedan en inglés;
+// los comentarios y etiquetas se traducen.
+
+/** @type {Record<string, import('../../schema').LessonContent>} */
+export default {
+  "cysa-soc-foundations": {
+    "cheatSheet": [
+      [
+        "Niveles del SOC",
+        "El nivel 1 clasifica alertas; el nivel 2 investiga escalaciones; el nivel 3 caza amenazas y apoya la respuesta."
+      ],
+      [
+        "Verdadero positivo / falso positivo / falso negativo",
+        "Ataque real alertado / actividad benigna alertada / ataque real perdido. Los falsos negativos son los más peligrosos."
+      ],
+      [
+        "Fatiga de alertas",
+        "Desensibilización por exceso de falsos positivos; se cura con ajuste, correlación y automatización."
+      ],
+      [
+        "SIEM",
+        "Recoge, normaliza y correlaciona registros para detección central; no bloquea tráfico en línea."
+      ],
+      [
+        "Evento frente a incidente",
+        "Un evento es cualquier ocurrencia observable; un incidente es una violación de política o seguridad confirmada."
+      ],
+      [
+        "Gravedad frente a prioridad",
+        "La gravedad es el impacto técnico; la prioridad es el orden de respuesta incluido el contexto de negocio."
+      ],
+      [
+        "Runbook frente a playbook",
+        "Un runbook es paso a paso para un tipo de alerta; un playbook es un plan de respuesta condicional más amplio."
+      ],
+      [
+        "MTTD / MTTR / tiempo de permanencia",
+        "Tiempo medio de detección, tiempo medio de respuesta y cuánto permanece un atacante sin detectar."
+      ],
+      [
+        "Línea base",
+        "Un perfil de comportamiento normal usado para detectar anomalías."
+      ],
+      [
+        "Enriquecimiento",
+        "Añadir automáticamente contexto de activo, inteligencia de amenazas y alertas relacionadas a un ticket."
+      ],
+      [
+        "ZTNA",
+        "Arquitectura de red Zero Trust: acceso por usuario, dispositivo y aplicación tras verificación."
+      ],
+      [
+        "SASE",
+        "Secure access service edge: red + seguridad (SWG, CASB, ZTNA) entregadas desde la nube."
+      ],
+      [
+        "Conceptos de registro",
+        "Ingesta, configuración, integridad y seguridad, sincronización horaria (NTP), retención."
+      ],
+      [
+        "PAM / gestión de secretos",
+        "Guardar y rotar credenciales privilegiadas; mantener claves API y secretos fuera del código."
+      ],
+      [
+        "OT / ICS / SCADA",
+        "Tecnología operativa: disponibilidad primero; parcheo y escaneo siguen restricciones de producción."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Alerta: 25 inicios fallidos para svc_backup desde 10.4.2.88, luego 1 éxito\n1. ¿Es real?           El origen es una estación; svc_backup solo inicia desde BKP01\n2. ¿Qué está afectado? Cuenta de dominio con derechos de copia (alto valor)\n3. ¿Se está propagando? El mismo origen tocó 3 servidores en 10 min\n4. ¿Gravedad/prioridad? Compromiso de credenciales en cuenta privilegiada -> P1\n5. ¿Escalar?           Sí: nivel 2 + desactivar la cuenta según el runbook",
+        "explanation": "Un guion de clasificación coherente convierte una cola ruidosa en decisiones; el valor del activo y la propagación fijan la prioridad, no la gravedad predeterminada de la alerta.",
+        "title": "Clasificar una alerta en cinco preguntas"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "CompTIA Cybersecurity Analyst (CySA+)",
+        "url": "https://www.comptia.org/certifications/cybersecurity-analyst"
+      },
+      {
+        "title": "Marco de Ciberseguridad del NIST",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "title": "NIST SP 800-61 Rev. 3 — Respuesta a incidentes",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Un SOC suele estructurarse en niveles porque no toda alerta merece la misma profundidad de atención. Los analistas de nivel 1 son la primera línea: supervisan la cola de alertas, hacen la clasificación inicial, enriquecen los tickets con contexto y escalan cualquier cosa que parezca genuinamente maliciosa. Su trabajo es filtrar: separar la señal del ruido en volumen, y hacerlo con coherencia.",
+          "Los analistas de nivel 2 toman los casos escalados y hacen la investigación profunda: correlacionar registros entre fuentes, extraer capturas de paquetes, examinar telemetría de endpoints y determinar el alcance. El nivel 3 es donde viven la caza de amenazas y el trabajo proactivo —búsqueda basada en hipótesis de amenazas que evadieron la automatización— junto al apoyo a la respuesta a incidentes y la ingeniería de detección. La ruta de escalación va del nivel 1 al nivel 2 al nivel 3 a la dirección, y está definida en el plan de respuesta a incidentes para que nadie improvise la cadena de mando durante una crisis.",
+          "Lo que hace funcionar la clasificación es la priorización, y la priorización requiere contexto. Una alerta nunca es solo una alerta: es un evento sobre un activo, con una gravedad adjunta, enriquecido por inteligencia de amenazas. La gravedad es el impacto técnico del evento; la prioridad es el orden de respuesta, que incorpora el contexto de negocio. Una alerta crítica en un controlador de dominio supera a la misma alerta en un servidor de impresión, porque la criticidad del activo cambia lo que significa el evento. Los analistas que clasifican sin contexto del activo están adivinando."
+        ],
+        "heading": "Cómo se organiza el SOC"
+      },
+      {
+        "body": [
+          "La precisión empieza por el vocabulario. Un evento es cualquier ocurrencia observable: un inicio de sesión, una conexión bloqueada, una coincidencia de hash de archivo. Un incidente es un evento confirmado como violación de política o de seguridad. Solo los incidentes activan el proceso formal de respuesta a incidentes; todo lo demás es clasificación, investigación o ajuste. Confundirlos desperdicia recursos de respuesta o priva de ellos a los incidentes reales.",
+          "Cada alerta también lleva una clasificación. Un verdadero positivo es una alerta por un evento malicioso real. Un falso positivo señala actividad benigna: molesto, pero el costo es tiempo de analista. Un falso negativo es el peligroso: un ataque real que no produjo ninguna alerta. La fatiga de alertas —la desensibilización que viene de ahogarse en falsos positivos— es cómo se pierden los verdaderos positivos. El ajuste, la correlación y la automatización son las curas, no pedir a los analistas que simplemente se esfuercen más.",
+          "Los runbooks y playbooks mantienen coherente la clasificación. Un runbook es un procedimiento documentado paso a paso para un tipo de alerta específico: revisa este registro, busca ese hash, escala si X. Un playbook es más amplio: un plan de respuesta condicional que enlaza varios runbooks, herramientas y decisiones. Los runbooks hacen coherente al nivel 1; los playbooks hacen repetibles las respuestas complejas. Y el enriquecimiento —añadir automáticamente propietario del activo, inteligencia de amenazas y alertas relacionadas a un ticket— es lo que permite a un analista de nivel 1 tomar una buena decisión en dos minutos en lugar de veinte."
+        ],
+        "heading": "Alertas, eventos y la anatomía de la clasificación"
+      },
+      {
+        "body": [
+          "El SIEM —gestión de información y eventos de seguridad— es el sistema nervioso del SOC. Recoge registros de firewalls, IDS/IPS, EDR, servidores, sistemas de identidad y pistas de auditoría en la nube, los normaliza en un esquema común para que los registros de distintos proveedores puedan buscarse y compararse juntos, y los correlaciona: enlaza eventos relacionados entre fuentes en un solo incidente para que un ataque produzca un caso en lugar de cincuenta alertas.",
+          "La normalización merece énfasis porque es invisible cuando funciona. Un firewall llama a una dirección de origen src_ip, un agente de endpoint la llama srcAddr, y sin normalización el analista no puede preguntar «muéstrame todo lo que tocó esta IP» en ambos. Los analizadores extraen campos de los registros brutos al esquema del SIEM, y la calidad de esos analizadores determina en silencio la calidad de cada detección construida encima.",
+          "Conoce lo que el SIEM no hace. No bloquea tráfico en línea: ese es el trabajo del IPS, y los bloqueos del IPS se convierten en eventos por verificar, no en verdad confiable. No reemplaza a los agentes de endpoint. Proporciona visibilidad central, y su valor está enteramente aguas abajo de la calidad de los registros, la cobertura y el ajuste. Un SIEM con mala telemetría es una fábrica de alertas muy cara."
+        ],
+        "heading": "El SIEM en el centro"
+      },
+      {
+        "body": [
+          "El registro empieza antes del SIEM: la ingesta debe capturar los eventos correctos, la configuración decide qué se registra y con qué detalle, la integridad y la seguridad protegen los registros contra manipulación —hashing, acceso restringido, reenvío a un almacén separado—, la sincronización horaria (NTP) mantiene las marcas de tiempo comparables entre fuentes y la retención fija cuánto tiempo los registros siguen siendo buscables, que es la ventana de revisión forense. Una alerta con el reloj mal es evidencia que no puedes usar.",
+          "El acceso ha superado el perímetro. La arquitectura de red Zero Trust (ZTNA) concede acceso por usuario, dispositivo y aplicación tras verificación, en lugar de confiar en cualquier cosa dentro de la red. El secure access service edge (SASE) combina funciones de red y seguridad —puerta de enlace web segura, agente de seguridad de acceso a la nube, ZTNA— entregadas desde la nube, para que un trabajador remoto obtenga los mismos controles que uno en la oficina. La nube híbrida divide cargas entre local y nube, y el SOC debe ver ambos lados con la misma telemetría.",
+          "En el host, el endurecimiento elimina lo que no hace falta, la estructura de archivos define dónde viven la configuración y los registros, y un puñado de archivos críticos —/etc/passwd, /etc/shadow, la base de datos SAM, los almacenes de tareas programadas— son lo primero que ataca un intruso y lo primero que revisa un analista. Los procesos del sistema revelan compromiso cuando se comportan anormalmente. La identidad es el otro plano de control: la autenticación prueba quién eres, la autorización decide qué puedes hacer, la gestión de acceso privilegiado (PAM) guarda y rota credenciales de administrador, y la gestión de secretos mantiene claves API y contraseñas fuera del código y la configuración.",
+          "El cifrado protege los datos en reposo y en tránsito; los conceptos de protección de datos —clasificación, manejo y prevención de pérdidas— deciden qué recibe los controles más fuertes. La infraestructura debajo es cada vez más nativa de la nube, virtualizada o en contenedores, y se alcanza por API que son en sí mismas una superficie de ataque por supervisar. La gestión de dispositivos cubre flotas móviles y de endpoints: un dispositivo no gestionado es un riesgo no gestionado.",
+          "Por último, la tecnología operativa (OT) —sistemas de control industrial (ICS) y supervisión y adquisición de datos (SCADA)— hace funcionar fábricas, servicios públicos y tuberías, y sigue reglas distintas: la disponibilidad supera a la confidencialidad, las ventanas de parcheo se miden en paradas planificadas y un escaneo rutinario en TI puede detener una línea de producción. El trabajo del analista es supervisar la OT con la misma disciplina, usando el mismo registro y detección, sin tratarla como otra red de oficina."
+        ],
+        "heading": "Conceptos de arquitectura de seguridad (1.1)"
+      },
+      {
+        "body": [
+          "Tres métricas dominan los informes del SOC. El tiempo medio de detección (MTTD) es el tiempo medio desde el compromiso hasta la detección: un MTTD menor limita cuánto opera un atacante sin ser visto. El tiempo medio de respuesta (MTTR) es el tiempo medio desde la detección hasta la contención o remediación: la velocidad con que el SOC convierte conocimiento en acción. El tiempo de permanencia es cuánto permanece un atacante sin detectar en el entorno, y los promedios del sector se miden en días a semanas, razón por la que existe la caza de amenazas.",
+          "Las líneas base hacen significativas estas métricas. Una línea base es un perfil de comportamiento normal —horarios de inicio normales, volúmenes de tráfico normales, árboles de procesos normales— y las desviaciones de ella activan la investigación. Sin línea base, cada anomalía es cara o cruz; con una, el analista puede decir cómo se ve lo «anormal» en este entorno específico.",
+          "Por último, la supervisión continua es la postura permanente del SOC: recogida y análisis continuos de telemetría de seguridad, no una auditoría anual ni una revisión trimestral. Marcos como NIST CSF la esperan, y todo el sentido de la estructura por niveles, los runbooks y el SIEM es hacer sostenible la supervisión continua: bastante precisa para confiar, bastante automatizada para escalar y bastante medida para mejorar."
+        ],
+        "heading": "Medir el SOC"
+      }
+    ],
+    "overview": [
+      "Un centro de operaciones de seguridad (SOC) es donde la detección se convierte en acción. Cada alerta que produce un firewall, un agente de endpoint o un sistema de identidad llega al SOC, y los analistas deciden —normalmente en minutos— si es ruido, una mala configuración o la primera señal de un intruso. La diferencia entre un evento contenido y una brecha a menudo se decide en esa cola de clasificación.",
+      "Esta lección cubre cómo se organiza el SOC, cómo se clasifican y escalan las alertas, qué hace realmente un SIEM con toda esa telemetría y las métricas —MTTD, MTTR, tiempo de permanencia— con las que se mide la eficacia de un SOC."
+    ]
+  },
+  "cysa-vuln-basics": {
+    "cheatSheet": [
+      [
+        "Escaneo de vulnerabilidades",
+        "Descubrimiento automatizado de debilidades conocidas en sistemas."
+      ],
+      [
+        "Con credenciales frente a sin credenciales",
+        "Los escaneos con credenciales se autentican y ven niveles de parche y configuraciones; los sin credenciales solo ven debilidades expuestas en red. Ejecuta ambos."
+      ],
+      [
+        "Escaneo basado en agente",
+        "Un agente ligero en el host informa de vulnerabilidades continuamente; cubre sistemas fuera de línea y efímeros."
+      ],
+      [
+        "CVSS",
+        "Estándar abierto que puntúa gravedad 0,0–10,0; grupos de métricas base, temporales y ambientales. 9,0–10,0 es crítico."
+      ],
+      [
+        "CVE",
+        "Identificador público único para una vulnerabilidad conocida, con formato CVE-AAAA-NNNNN."
+      ],
+      [
+        "NVD",
+        "Base de datos del NIST que enriquece los CVE con puntuaciones CVSS y referencias."
+      ],
+      [
+        "Remediación frente a mitigación frente a aceptación",
+        "Corregir la causa raíz / reducir exposición sin corregir / aceptar formalmente el riesgo con aprobación y expiración."
+      ],
+      [
+        "Control compensatorio",
+        "Segmentación, firmas IPS o supervisión que hacen sobrevivible un fallo imposible de parchear."
+      ],
+      [
+        "Evaluación de vulnerabilidades frente a prueba de penetración",
+        "La evaluación encuentra e informa; la prueba de penetración explota para probar impacto."
+      ],
+      [
+        "CIS Benchmarks",
+        "Guía de configuración segura basada en consenso usada para escaneo de cumplimiento."
+      ],
+      [
+        "Inventario de activos",
+        "No puedes escanear lo que no sabes que existe."
+      ],
+      [
+        "Escaneo interno frente a externo",
+        "Vista interior (tras compromiso) frente a vista del atacante desde fuera."
+      ],
+      [
+        "Escaneo pasivo frente a activo",
+        "Escuchar sin sondear frente a enviar tráfico para respuestas más completas."
+      ],
+      [
+        "Escaneo de línea base",
+        "Revisar la configuración contra PCI DSS, CIS Benchmarks o ISO 27000."
+      ],
+      [
+        "Nmap / Masscan / Angry IP Scanner",
+        "Herramientas de escaneo y mapeo de red."
+      ],
+      [
+        "Burp Suite / ZAP / Nikto",
+        "Escáneres de aplicaciones web."
+      ],
+      [
+        "Nessus / Nuclei / OpenVAS",
+        "Escáneres de vulnerabilidades."
+      ],
+      [
+        "ScoutSuite / Prowler / Trivy / Checkov",
+        "Herramientas de evaluación de infraestructura en la nube."
+      ],
+      [
+        "Atomic Red Team / Caldera",
+        "Simulación de ataque por brecha: ejecutar técnicas de adversario para probar detecciones."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Host 10.0.5.20 (Ubuntu 22.04)\nSin credenciales:  22/tcp OpenSSH 8.9p1 (banner)  -> 3 CVE «posibles»\nCon credenciales:  openssh-server 1:8.9p1-3ubuntu0.10 (dpkg)\n                   -> 0 CVE; el proveedor retroportó las correcciones",
+        "explanation": "Las comprobaciones de banner adivinan desde cadenas de versión y pierden los retroportes de distribución; el escaneo autenticado lee la base de datos de paquetes y elimina los falsos positivos.",
+        "title": "Comparar escaneos con y sin credenciales"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Base de Datos Nacional de Vulnerabilidades",
+        "url": "https://nvd.nist.gov/"
+      },
+      {
+        "title": "Programa CVE",
+        "url": "https://www.cve.org/"
+      },
+      {
+        "title": "FIRST — CVSS",
+        "url": "https://www.first.org/cvss/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Un escáner de vulnerabilidades sondea sistemas y compara lo que encuentra con una base de datos de debilidades conocidas: parches faltantes, malas configuraciones, credenciales débiles, servicios expuestos. Es descubrimiento automatizado, y su valor es la cobertura: revisa cada activo en alcance, de la misma manera, cada vez, sin cansarse ni saltarse los servidores aburridos.",
+          "Los escaneos con credenciales se autentican en el objetivo con las credenciales proporcionadas y ven lo que el escáner nunca podría observar desde fuera: niveles de parche instalados, ajustes del registro, política de seguridad local, correcciones urgentes faltantes. Los escaneos sin credenciales solo ven lo expuesto por la red. Ninguno basta solo —los autenticados encuentran los parches faltantes, los no autenticados confirman qué puede alcanzar realmente un atacante—, así que los programas maduros ejecutan ambos.",
+          "El escaneo basado en agente añade una tercera opción: un agente ligero en el host que informa continuamente de vulnerabilidades sin un escaneo de red programado. Los agentes resuelven los puntos ciegos del escaneo periódico —portátiles dormidos durante la ventana de escaneo, instancias en la nube que viven horas— y recogen continuamente en lugar de según un horario. El compromiso es el despliegue y mantenimiento de la propia flota de agentes.",
+          "El alcance del escaneo es una decisión formal, no una ocurrencia tardía: el conjunto definido de activos incluidos en un escaneo. Escanear fuera de alcance puede violar contratos, normativas o el sentido común, y el escaneo suele programarse fuera de horario porque un escaneo agresivo puede degradar el rendimiento o tumbar sistemas heredados frágiles. Un escaneo que tumba producción no es un escaneo exitoso."
+        ],
+        "heading": "Cómo funciona el escaneo de vulnerabilidades"
+      },
+      {
+        "body": [
+          "Cada hallazgo necesita un lenguaje común para «qué tan malo es esto». CVSS —el Sistema Común de Puntuación de Vulnerabilidades— es el estándar abierto para puntuar la gravedad de vulnerabilidades de 0,0 a 10,0. Tiene tres grupos de métricas: las métricas base describen las propiedades intrínsecas del fallo (vector de ataque, complejidad, privilegios requeridos, impacto), las métricas temporales ajustan factores que cambian con el tiempo (madurez del código de explotación, nivel de remediación) y las métricas ambientales ajustan tu despliegue específico. Una puntuación de 9,0 a 10,0 es crítica; 7,0 a 8,9 es alta.",
+          "Conoce los límites de CVSS, porque el examen los evalúa. CVSS mide gravedad —qué tan mala es la vulnerabilidad en abstracto—, no probabilidad de explotación en tu entorno. Un 9,8 en un sistema aislado sin código de explotación en circulación puede importar menos que un 7,5 con explotación activa. La puntuación guía la atención; no reemplaza el juicio.",
+          "CVE y la NVD son la capa de identificación bajo la puntuación. Un CVE es un identificador público único para una vulnerabilidad conocida, con formato CVE-AAAA-NNNNN, para que todo el sector pueda referirse al mismo fallo sin ambigüedad. La NVD —la Base de Datos Nacional de Vulnerabilidades del NIST— es la principal fuente estadounidense que enriquece cada CVE con puntuaciones CVSS, referencias y productos afectados. Cuando un escáner informa de un hallazgo, en última instancia apunta a una entrada CVE en la NVD."
+        ],
+        "heading": "CVSS, CVE y la NVD"
+      },
+      {
+        "body": [
+          "Cada hallazgo confirmado termina en una de tres disposiciones, y confundirlas es un fallo operativo y de auditoría. La remediación corrige la causa raíz —normalmente parcheando o reconfigurando— para que la vulnerabilidad ya no exista. La mitigación reduce la exposición sin corregir del todo el fallo: una firma IPS, segmentación de red, desactivar una función vulnerable. Una excepción, o aceptación del riesgo, es la aceptación formal documentada de la vulnerabilidad sin corregirla, aprobada por un propietario del riesgo con fecha de expiración.",
+          "La mitigación se prefiere cuando no existe parche: un zero-day, un sistema heredado que el proveedor ya no respalda o un cambio que no puede hacerse en un periodo de negocio crítico. La herramienta elegida es el control compensatorio: segmentación que aísla el servidor imposible de parchear, una firma IPS que bloquea la explotación, supervisión reforzada que detectaría su uso. Los controles compensatorios no hacen desaparecer el hallazgo; lo hacen sobrevivible hasta que la remediación sea posible.",
+          "Las excepciones necesitan un flujo de trabajo, o se vuelven permanentes. Un proceso de excepción sólido exige una solicitud, una evaluación de riesgo, la aprobación de un propietario y una fecha de expiración que fuerce la reevaluación. El riesgo de las excepciones indefinidas es la acumulación silenciosa: cada riesgo aceptado es pequeño, pero la cartera crece hasta convertirse en la ruta de ataque. La aceptación del riesgo es una decisión con vida útil."
+        ],
+        "heading": "Remediación, mitigación y aceptación"
+      },
+      {
+        "body": [
+          "Una evaluación de vulnerabilidades encuentra e informa debilidades; una prueba de penetración intenta explotarlas para probar impacto. La evaluación responde «qué está mal», la prueba de penetración responde «qué puede hacer realmente un atacante con ello». Las evaluaciones son más amplias y seguras de ejecutar con regularidad; las pruebas de penetración son más profundas y normalmente puntuales. Los programas necesitan ambas, con cadencias distintas.",
+          "El escaneo de cumplimiento de configuración revisa sistemas contra líneas base seguras en lugar de CVE conocidos, preguntando «¿está este sistema configurado como decidimos que debía estar?». Los CIS Benchmarks son la referencia estándar aquí: guía de configuración segura basada en consenso para plataformas y aplicaciones, construida por profesionales y disponible gratuitamente. Un sistema puede estar totalmente parcheado y seguir siendo inseguro porque su configuración se desvió de la línea base.",
+          "Esa deriva merece nombrarse explícitamente. La deriva de configuración es que los sistemas divergen gradualmente de sus líneas base seguras con el tiempo: la regla de firewall añadida para un proyecto y nunca retirada, el servicio reactivado por una actualización. El escaneo continuo de cumplimiento existe porque la deriva es constante, y la gestión de vulnerabilidades que solo sigue CVE pierde las malas configuraciones que los atacantes realmente explotan. Y el encadenamiento de vulnerabilidades es por qué incluso los hallazgos de baja gravedad importan: los atacantes combinan varios fallos menores en una ruta de explotación seria, así que el «bajo» que aplazaste puede ser el trampolín al «crítico» que temías."
+        ],
+        "heading": "El escaneo en contexto"
+      },
+      {
+        "body": [
+          "El escaneo empieza con el inventario de activos: no puedes escanear lo que no sabes que existe, y los activos no gestionados son los que los atacantes encuentran primero. La planificación luego sopesa la programación (cuándo se ejecutan los escaneos), las operaciones (qué funciones de negocio se ven afectadas), el rendimiento (el tráfico de escaneo puede saturar enlaces), los niveles de sensibilidad (con qué agresividad sondear), la segmentación (qué zonas de red están en alcance) y los requisitos regulatorios (los escaneos PCI DSS tienen sus propias reglas).",
+          "Los tipos de escaneo se eligen según la pregunta. Los escaneos internos se ejecutan desde dentro de la red y ven lo que vería un host comprometido; los externos se ejecutan desde fuera y ven la vista del atacante. Los escaneos basados en agente informan continuamente desde el host; los sin agente sondean por la red. Los escaneos con credenciales se autentican y ven niveles de parche; los sin credenciales solo ven lo expuesto. Los escaneos pasivos escuchan sin enviar sondas —seguros para sistemas frágiles— mientras que los activos envían tráfico y obtienen respuestas más completas. Los escaneos de descubrimiento y mapeo enumeran hosts y servicios; la huella de dispositivo identifica sistemas operativos y versiones; el escaneo de línea base de seguridad revisa la configuración contra un estándar: PCI DSS, CIS Benchmarks o la serie ISO 27000.",
+          "Las herramientas mismas caen en familias. Escaneo y mapeo de red: Angry IP Scanner y Masscan para descubrimiento rápido de hosts y puertos. Herramientas multipropósito: Nmap para sondear, el Metasploit Framework para validar explotabilidad, Maltego para análisis de enlaces, Recon-ng para reconocimiento basado en OSINT. Escáneres de aplicaciones web: Burp Suite, Zed Attack Proxy (ZAP) y Nikto para encontrar fallos en aplicaciones web. Escáneres de vulnerabilidades: Nessus, Nuclei y OpenVAS para la caza sistemática de CVE. Evaluación de infraestructura en la nube: ScoutSuite, Prowler, Trivy y Checkov para malas configuraciones en cuentas en la nube e infraestructura como código. Simulación de ataque por brecha (BAS): Atomic Red Team y Caldera para ejecutar con seguridad técnicas reales de adversario contra tus propias defensas y probar si las detecciones se activan."
+        ],
+        "heading": "Métodos de escaneo y herramientas de evaluación (2.1 / 2.2)"
+      }
+    ],
+    "overview": [
+      "No puedes defender lo que no has inventariado, y no puedes corregir lo que no has encontrado. El escaneo de vulnerabilidades es el descubrimiento automatizado y sistemático de debilidades conocidas en los sistemas: la linterna que convierte una superficie de ataque desconocida en una lista priorizada de problemas.",
+      "Esta lección cubre cómo funcionan los escaneos, cómo se puntúan y nombran los hallazgos mediante CVSS y CVE, y la decisión fundamental que impone cada hallazgo: remediarlo, mitigarlo o aceptar formalmente el riesgo."
+    ]
+  },
+  "cysa-siem-soar": {
+    "cheatSheet": [
+      [
+        "Correlación",
+        "Enlazar eventos relacionados entre fuentes en un solo incidente."
+      ],
+      [
+        "Regla de correlación",
+        "Lógica que dispara una alerta cuando ocurre un patrón definido de eventos."
+      ],
+      [
+        "Caso de uso SIEM",
+        "Un escenario de detección definido mapeado a una amenaza específica."
+      ],
+      [
+        "Ajuste",
+        "Ajustar umbrales, añadir listas de permitidos y exigir condiciones para reducir falsos positivos."
+      ],
+      [
+        "SOAR",
+        "Orquestación, automatización y respuesta de seguridad: playbooks automatizados que actúan sobre alertas."
+      ],
+      [
+        "Activador de playbook",
+        "La condición de alerta que inicia una secuencia de acciones automatizadas."
+      ],
+      [
+        "Riesgo de automatización",
+        "La contención totalmente automatizada puede perturbar el negocio legítimo; condiciona por confianza y reversibilidad."
+      ],
+      [
+        "IOC frente a IOA",
+        "Un IOC es un artefacto de compromiso (hash, IP); un IOA describe comportamiento de ataque. Los IOA son más duraderos."
+      ],
+      [
+        "STIX / TAXII",
+        "STIX es el formato de inteligencia de amenazas; TAXII es el protocolo para intercambiarla."
+      ],
+      [
+        "UEBA",
+        "Establece la línea base del comportamiento normal de usuarios y entidades para señalar anomalías."
+      ],
+      [
+        "Wireshark / tcpdump",
+        "Captura y análisis de paquetes; Zeek registra conexiones/DNS/archivos, Snort y Suricata son IDS de firmas."
+      ],
+      [
+        "CyberChef",
+        "Decodificación y análisis en el navegador de cargas útiles codificadas."
+      ],
+      [
+        "OTX / MISP / OpenCTI",
+        "Plataformas de inteligencia de amenazas que agregan indicadores y contexto."
+      ],
+      [
+        "EDR / XDR / MDM",
+        "Detección y respuesta en endpoints; XDR la extiende entre telemetrías; MDM cubre dispositivos móviles."
+      ],
+      [
+        "WHOIS / AbuseIPDB / GEO-IP",
+        "Propiedad de dominio, abuso informado y geolocalización IP: comprobaciones de reputación."
+      ],
+      [
+        "Strings / VirusTotal / YARA",
+        "Análisis de archivos: extraer texto, comprobar hashes contra motores, comparar patrones."
+      ],
+      [
+        "Joe Sandbox / Cuckoo Sandbox",
+        "Detonar archivos sospechosos en aislamiento y registrar comportamiento."
+      ],
+      [
+        "EVTX / JSON / YAML",
+        "Registros de eventos de Windows, datos API/registros, configuración: los formatos que leen los analistas."
+      ],
+      [
+        "Riesgos de IA",
+        "Alucinaciones, exposición de datos, envenenamiento de modelo, indicaciones maliciosas (inyección de indicaciones)."
+      ],
+      [
+        "Gobernanza de IA",
+        "El cumplimiento legal/regulatorio y las políticas de uso de IA limitan qué puede ir a un modelo."
+      ],
+      [
+        "API / webhooks / complementos",
+        "Cómo SOAR integra SIEM, firewall, EDR y tickets."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "title: Fuerza bruta y luego éxito desde un origen\nlogsource: { product: windows, service: security }\ndetection:\n  fail:    { EventID: 4625 }\n  success: { EventID: 4624 }\n  condition: fail | count(TargetUserName) by IpAddress > 10 and success\ntimeframe: 10m\nlevel: high",
+        "explanation": "Ningún evento solo es interesante; la secuencia desde una IP en diez minutos sí. Escribir reglas en Sigma te permite convertir la misma lógica a Splunk, Sentinel o Elastic.",
+        "title": "Una regla de correlación (Sigma)"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Tutorial de búsqueda de Splunk",
+        "url": "https://docs.splunk.com/Documentation/Splunk/latest/SearchTutorial/Aboutthesearchapp"
+      },
+      {
+        "title": "Información general de Microsoft Sentinel",
+        "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+      },
+      {
+        "title": "Elastic Security — Motor de detección",
+        "url": "https://www.elastic.co/guide/en/security/current/detection-engine-overview.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "La correlación de eventos es la propuesta de valor central del SIEM: enlazar eventos relacionados entre fuentes en un solo incidente. Cinco inicios fallidos en la VPN, un inicio exitoso desde un país nuevo y una alerta de viaje imposible para el mismo usuario son tres eventos y una historia. Sin correlación, el analista trabaja tres tickets; con ella, trabaja un caso con narrativa.",
+          "Una regla de correlación es la lógica que dispara una alerta cuando ocurre un patrón definido de eventos: una secuencia, un umbral, una combinación entre fuentes. Un caso de uso SIEM es el escenario de detección definido tras la regla, mapeado a una amenaza específica: viaje imposible, fuerza bruta seguida de éxito, patrones de devolución de llamada de malware. Los buenos programas escriben primero los casos de uso y después las reglas, porque una regla sin modelo de amenaza es solo una adivinanza con sintaxis.",
+          "La agregación se sienta junto a la correlación en la caja de herramientas de reducción de ruido: combinar eventos similares en uno para reducir el volumen de alertas. Diez mil denegaciones idénticas de firewall se convierten en un evento agregado con un conteo. La agregación no detecta nada nuevo: hace manejable lo detectable. Y una lista de vigilancia es la lente personalizada del analista: una lista de entidades como IP, usuarios o dominios sobre los que el SIEM alerta cada vez que aparecen, útil para seguir personas de interés, activos críticos o infraestructura de actores de amenaza."
+        ],
+        "heading": "Correlación: convertir eventos en incidentes"
+      },
+      {
+        "body": [
+          "Ninguna regla de correlación sobrevive al primer contacto con un entorno real. El ajuste es cómo una detección ruidosa se vuelve útil: ajustar umbrales para que el comportamiento normal deje de disparar, añadir listas de permitidos para entidades conocidas buenas y exigir condiciones adicionales antes de que una alerta se active. Una regla que se dispara cien veces al día con un verdadero positivo no es una detección: está entrenando a los analistas para ignorarla.",
+          "El ajuste es continuo porque los entornos cambian. Nuevas aplicaciones, nuevos usuarios, nueva infraestructura desplazan la línea base, y cada cambio puede volver ruidosa una regla ajustada, o peor, cegar una regla que funcionaba. La disciplina es revisar regularmente el rendimiento de detección: tasa de verdaderos positivos por regla, tendencias de volumen de alertas y brechas de cobertura frente a las amenazas que realmente enfrentas.",
+          "Conoce los modos de fallo. Una regla sobreajustada suprime ataques reales: los falsos negativos que nadie nota hasta el incidente. Una regla infraajustada ahoga a los analistas: fatiga de alertas que deja pasar verdaderos positivos. El ajuste es el intercambio entre ambos, y nunca termina, solo se mantiene."
+        ],
+        "heading": "Ajuste: el trabajo interminable"
+      },
+      {
+        "body": [
+          "SOAR —orquestación, automatización y respuesta de seguridad— es lo que ocurre cuando los playbooks se vuelven ejecutables. Donde un SIEM detecta, SOAR actúa: ejecuta playbooks automatizados que enriquecen tickets, crean casos, bloquean IP, desactivan cuentas y aíslan endpoints en respuesta a alertas. El activador es la condición de alerta que inicia una secuencia de acciones automatizadas; el playbook es el flujo de trabajo mismo.",
+          "Los objetivos realistas de automatización son las partes repetitivas y de bajo juicio de la clasificación: el enriquecimiento (traer automáticamente propietario del activo, inteligencia de amenazas y alertas relacionadas al ticket), la creación de tickets y la contención reversible como bloquear una IP conocida maliciosa. Son las tareas que consumen horas de analista sin requerir juicio de analista, y automatizarlas es cómo un SOC escala sin contratar linealmente.",
+          "El riesgo principal de la respuesta totalmente automatizada es equivocarse a velocidad de máquina. La contención automatizada puede perturbar el negocio legítimo: aislar el portátil del CEO durante una reunión de la junta por un falso positivo es un evento de carrera. Los programas maduros condicionan la automatización a la confianza: totalmente automática para acciones de alta confianza y reversibles; aprobación humana para las destructivas o que impactan el negocio. La automatización debe multiplicar el juicio del analista, no reemplazarlo.",
+          "La integración es lo que hace real a SOAR: las API conectan el SIEM con el firewall, el EDR y el sistema de tickets; los webhooks empujan eventos entre herramientas en tiempo real; los complementos extienden la plataforma a nuevos productos. Estandarizar procesos —playbooks y runbooks documentados, coordinación clara de equipo— y racionalizar operaciones mediante automatización, enriquecimiento de datos, ajuste de reglas y alertas y paneles es cómo un SOC se vuelve más rápido sin volverse más grande."
+        ],
+        "heading": "SOAR: automatización con juicio"
+      },
+      {
+        "body": [
+          "La integración de fuentes de inteligencia de amenazas da automáticamente a cada alerta su contexto: el SIEM compara indicadores observados —IP, dominios, hashes— contra fuentes de artefactos conocidos maliciosos y adjunta los resultados a la alerta. Una alerta de «la estación habló con 203.0.113.44» se convierte en «la estación habló con un servidor C2 de ransomware conocido», y la primera decisión del analista está medio tomada.",
+          "Dos vocabularios importan aquí. Un IOC —indicador de compromiso— es un artefacto de compromiso como un hash, una IP o un dominio; es evidencia de que algo ya ocurrió. Un IOA —indicador de ataque— describe comportamiento en curso, como un patrón de proceso sospechoso. Los IOC son específicos y expiran rápido cuando los atacantes rotan infraestructura; los IOA describen comportamiento y siguen siendo relevantes más tiempo. Las detecciones construidas sobre IOA son más duraderas que las construidas sobre IOC.",
+          "STIX y TAXII son los estándares que permiten que esta inteligencia se mueva entre organizaciones y herramientas: STIX es el formato para expresar inteligencia de amenazas, TAXII es el protocolo para intercambiarla. Juntos son cómo una fuente de un proveedor, una agencia gubernamental o un grupo de intercambio sectorial llega a tu SIEM en forma legible por máquina. Y UEBA —análisis de comportamiento de usuarios y entidades— extiende la misma idea al comportamiento: establecer la línea base de la actividad normal de usuarios y dispositivos para señalar anomalías, que es cómo atrapas al insider y la cuenta comprometida que ninguna firma reconocería."
+        ],
+        "heading": "Inteligencia de amenazas en el pipeline"
+      },
+      {
+        "body": [
+          "El análisis de paquetes es la primera parada cuando la red cuenta la historia: Wireshark y tcpdump capturan y diseccionan tráfico, mientras Snort, Suricata y Zeek lo vigilan continuamente: Snort y Suricata como detección de intrusiones basada en firmas, Zeek como monitor de seguridad de red que registra conexiones, DNS y archivos en forma estructurada. Cuando una carga útil parece codificada, CyberChef la decodifica y analiza en el navegador sin tocar la red de producción.",
+          "El análisis de registros es el trabajo del SIEM, alimentado por plataformas de inteligencia de amenazas —AlienVault OTX (Open Threat Exchange), MISP (Malware Information Sharing Platform) y OpenCTI (Open Cyber Threat Intelligence)— que agregan indicadores y contexto de la comunidad. La seguridad de endpoints es EDR y su extensión XDR, que correlacionan telemetría de endpoint, red e identidad; la gestión de dispositivos móviles (MDM) cubre teléfonos y tabletas. Las comprobaciones de reputación empiezan con WHOIS para propiedad de dominio, AbuseIPDB para abuso informado y GEO-IP para dónde dice estar una dirección.",
+          "El análisis de archivos responde «¿es malicioso este binario?»: el comando strings extrae texto legible, VirusTotal comprueba un hash contra docenas de motores y las reglas YARA comparan patrones en archivos y memoria. Cuando un archivo o URL debe ejecutarse para entenderse, el sandboxing —Joe Sandbox, Cuckoo Sandbox— lo detona en aislamiento y registra lo que hace. El reconocimiento de patrones lo une todo: las expresiones regulares extraen indicadores de los registros, y leer un comando sospechoso —un one-liner de PowerShell en base64, un curl a un sitio de pegado en bruto— es una habilidad en sí misma. El análisis de correo tiene su propia herramienta en MXToolbox, que comprueba DNS, listas negras y configuración del servidor de correo. El análisis de comportamiento de usuarios y entidades (UEBA), en forma abierta OpenUBA, establece la línea base del comportamiento normal de usuarios y dispositivos para señalar las anomalías que las firmas pierden.",
+          "Los datos mismos vienen en formatos que el analista debe leer: JSON y XML para API y registros, YAML para configuración y EVTX —el formato de registro de eventos de Windows— para evidencia del host. Y cuando las herramientas se acaban, los scripts llenan el hueco: Python para análisis de registros y automatización de API, PowerShell para investigación en Windows, script de shell para Linux."
+        ],
+        "heading": "La caja de herramientas del analista (1.3)"
+      },
+      {
+        "body": [
+          "La IA ha entrado al SOC como herramienta y como riesgo. Del lado de la herramienta, los analistas la usan para comparar artefactos —¿se parece este binario a una muestra conocida?—, para analizar archivos de registro en un volumen que ningún humano puede leer, para redactar documentos e informes, para investigar incidentes correlacionando eventos entre fuentes y para impulsar automatización y orquestación en playbooks SOAR.",
+          "Los riesgos son específicos y evaluables. Las alucinaciones son salidas seguras, plausibles y erróneas: una IA que inventa un indicador o una línea de registro que nunca existió. La exposición de datos ocurre cuando registros sensibles o detalles de incidentes se pegan en un modelo cuyo operador los retiene. El envenenamiento de modelo corrompe los datos de entrenamiento para que el modelo clasifique mal a demanda. Las indicaciones maliciosas —inyección de indicaciones— engañan al modelo para que ignore sus instrucciones, por ejemplo mediante texto oculto en un archivo de registro o un ticket que se le pide resumir.",
+          "La gobernanza es la respuesta: el cumplimiento legal o regulatorio limita qué datos pueden enviarse a un modelo, y las políticas de uso de IA definen qué herramientas están aprobadas, qué puede pegarse en ellas y cuándo un humano debe verificar la salida. La regla para el analista es la misma que para cualquier automatización: la IA acelera el juicio, no lo reemplaza: cada hallazgo asistido por IA se verifica contra la evidencia bruta antes de convertirse en decisión."
+        ],
+        "heading": "IA en operaciones de seguridad (1.6)"
+      }
+    ],
+    "overview": [
+      "Un SIEM que dispara diez mil alertas al día no es una capacidad de detección: es un generador de ruido. La diferencia entre un SIEM que funciona y uno que los analistas ignoran es la correlación, la lógica que convierte eventos dispersos en incidentes coherentes, y el ajuste, la disciplina que mantiene honesta esa lógica.",
+      "Esta lección cubre correlación y ajuste, la automatización SOAR que los extiende y la inteligencia de amenazas que da a cada alerta su contexto, desde IOC e IOA hasta STIX y TAXII."
+    ]
+  },
+  "cysa-threat-hunting": {
+    "cheatSheet": [
+      [
+        "Caza de amenazas",
+        "Búsqueda proactiva, basada en hipótesis, de amenazas que evadieron la detección automatizada."
+      ],
+      [
+        "Bucle de caza",
+        "Hipotetizar, investigar, descubrir e informar."
+      ],
+      [
+        "Impulsada por inteligencia frente a impulsada por datos",
+        "La impulsada por inteligencia parte de informes de amenazas y TTP; la impulsada por datos explora telemetría en busca de anomalías."
+      ],
+      [
+        "Balizamiento C2",
+        "Devoluciones regulares de bajo volumen a intervalos fijos a dominios raros."
+      ],
+      [
+        "Tunneling DNS",
+        "Subdominios largos codificados con alto volumen de consultas a dominios raros."
+      ],
+      [
+        "Análisis NetFlow",
+        "Quién habló con quién, cuándo y cuánto, sin contenido de paquetes."
+      ],
+      [
+        "Living-off-the-land",
+        "Atacantes usando herramientas legítimas (PowerShell, WMI) para evadir detección. Detecta el mal uso, no la herramienta."
+      ],
+      [
+        "Encabezados de correo",
+        "Return-Path, la cadena Received y SPF/DKIM/DMARC muestran el origen verdadero de un mensaje."
+      ],
+      [
+        "Orden de volatilidad",
+        "Recoge primero la evidencia más volátil: caché y RAM antes que disco y registros."
+      ],
+      [
+        "Análisis de línea de tiempo",
+        "Ordenar artefactos por marca de tiempo para reconstruir el ataque."
+      ],
+      [
+        "APT / amenaza interna",
+        "Actor paciente bien dotado frente a persona confiable que malusa acceso."
+      ],
+      [
+        "Pirámide del Dolor",
+        "Hashes e IP son baratos de cambiar para atacantes; las TTP son caras."
+      ],
+      [
+        "Confianza: actualidad, relevancia, exactitud",
+        "Qué tan fresco, aplicable y corroborado es un informe de inteligencia."
+      ],
+      [
+        "OSINT / fuentes cerradas / intercambio",
+        "Fuentes públicas, fuentes privadas e inteligencia compartida entre organizaciones."
+      ],
+      [
+        "IoC atómico frente a conductual",
+        "Un solo hecho (hash, IP) frente a un patrón de actividad; el conductual dura más."
+      ],
+      [
+        "STRIDE",
+        "Suplantación, manipulación, repudio, divulgación de información, DoS, elevación de privilegios."
+      ],
+      [
+        "Mapeo de amenazas / mapas de calor",
+        "Trazar amenazas contra sistemas; visualizar cobertura de detección y puntos ciegos."
+      ],
+      [
+        "Engaño cibernético",
+        "Honeypots y credenciales señuelo que desperdician tiempo del atacante y revelan métodos."
+      ],
+      [
+        "BEC / typosquatting / acortadores de URL",
+        "Fraude por suplantación, dominios parecidos, destinos de enlace ocultos."
+      ],
+      [
+        "Viaje imposible",
+        "Misma cuenta en dos lugares distantes más rápido de lo que una persona podría viajar."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "SELECT run_key_value, COUNT(DISTINCT host) AS hosts\nFROM autoruns\nGROUP BY run_key_value\nORDER BY hosts ASC\nLIMIT 10;\n\n-- resultado: C:\\Users\\Public\\svchost.exe   hosts = 1",
+        "explanation": "El software legítimo se ejecuta en cientos de máquinas; un autorun visto en un host, en una carpeta pública, con nombre de binario del sistema, es donde mirar primero.",
+        "title": "Contar pilas para encontrar autoruns raros"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "title": "MITRE ATT&CK — Técnicas empresariales",
+        "url": "https://attack.mitre.org/techniques/enterprise/"
+      },
+      {
+        "title": "CISA — Amenazas y avisos cibernéticos",
+        "url": "https://www.cisa.gov/topics/cyber-threats-and-advisories"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Una cacería empieza con una hipótesis: una conjetura educada sobre comportamiento atacante para probar contra la telemetría. «Los afiliados de ransomware están abusando de nuestra puerta RDP» es una hipótesis; «miremos los registros» no lo es. La hipótesis enfoca la cacería, define qué evidencia la confirmaría o refutaría y evita que el analista se ahogue en datos.",
+          "El bucle mismo tiene cuatro movimientos: hipotetizar, investigar, descubrir e informar. Formas la hipótesis, excavas en la telemetría para probarla, descubres actividad maliciosa o una hipótesis refutada, e informas a la organización: nuevas detecciones, configuraciones endurecidas, runbooks actualizados. Una cacería que no encuentra nada aún tiene valor si produce una detección o cierra un punto ciego; la única cacería fallida es la que no enseña nada.",
+          "Las cacerías vienen de dos direcciones. La caza impulsada por inteligencia parte de informes de amenazas y TTP conocidas de actores: mapear un playbook de ransomware publicado contra tu propia telemetría. La caza impulsada por datos explora la telemetría en busca de anomalías sin una pista de inteligencia específica, buscando la rareza estadística que resulta ser un intruso. Los programas maduros hacen ambas: la inteligencia te dice dónde mirar primero, los datos te dicen qué no estabas buscando."
+        ],
+        "heading": "El bucle de caza"
+      },
+      {
+        "body": [
+          "La inteligencia de amenazas empieza por quién ataca. Una amenaza persistente avanzada (APT) es un actor paciente y bien dotado —normalmente patrocinado por un Estado— que trabaja un objetivo durante meses. Una amenaza interna es el empleado, contratista o socio que ya tiene acceso y lo malusa. Ambos se juzgan por sus tácticas, técnicas y procedimientos (TTP): qué hacen, cómo lo hacen y las herramientas y comandos específicos que usan.",
+          "No toda la inteligencia es igual de útil. La Pirámide del Dolor clasifica indicadores por cuánto le cuesta al atacante cambiarlos: hashes e IP abajo (triviales de rotar), nombres de dominio y artefactos de red en medio, y TTP arriba: cambiar cómo operas es caro. La confianza en un informe de inteligencia viene de tres factores: actualidad (qué tan fresco es), relevancia (si aplica a tu sector y sistemas) y exactitud (si ha sido corroborado). Baja confianza no significa descartarlo: significa verificar antes de actuar.",
+          "Los métodos de recogida se dividen en tres: inteligencia de fuentes abiertas (OSINT) de material público, inteligencia de fuentes cerradas de fuentes privadas o clasificadas e intercambio de inteligencia de amenazas entre organizaciones: ISAC, fuentes de proveedores, avisos gubernamentales. Los indicadores de compromiso (IoC) vienen en dos tipos: indicadores atómicos (un hash, una IP, un dominio: un solo hecho) e indicadores conductuales (un patrón de actividad). Los atómicos expiran rápido; los conductuales duran.",
+          "El modelado de amenazas hace explícito el pensamiento: STRIDE recorre suplantación, manipulación, repudio, divulgación de información, denegación de servicio y elevación de privilegios para cada componente. El mapeo de amenazas traza esas amenazas contra tus sistemas, y los mapas de calor —incluida la cobertura de ATT&CK Navigator— muestran dónde la detección es fuerte y dónde es ciega. El engaño cibernético completa el conjunto: honeypots y credenciales señuelo que desperdician el tiempo del atacante y revelan sus métodos. El sentido de todo es el mismo: entender al adversario lo bastante para cazarlo, no solo reaccionar a él."
+        ],
+        "heading": "Conceptos de inteligencia de amenazas (1.4)"
+      },
+      {
+        "body": [
+          "La red recuerda lo que los endpoints intentan olvidar. El balizamiento de comando y control (C2) tiene una forma reconocible en los registros: devoluciones regulares de bajo volumen a intervalos fijos, a menudo a dominios raros o recién registrados, con conteos pequeños y coherentes de bytes. Los humanos navegan irregularmente; el malware llama a casa según un horario. Esa regularidad es la señal.",
+          "El tunneling DNS abusa del único protocolo que casi toda red permite en todas partes. En los registros se ve como subdominios largos codificados con alto volumen de consultas a dominios raros: datos exfiltrados o comandos recibidos dentro de consultas DNS que ningún resolvedor legítimo generaría. Diez mil consultas a subdominios de aspecto aleatorio de un solo dominio en una hora no es una mala configuración; es un canal de exfiltración o un túnel estableciéndose.",
+          "El análisis NetFlow responde la pregunta estructural: quién habló con quién, cuándo y cuánto, sin contenido de paquetes. Así detectas la estación subiendo gigabytes a una IP externa a las 2 a. m., el servidor hablando con una dirección que nunca contactó, el patrón de movimiento lateral de un host escaneando a sus vecinos. Los datos de flujo son bastante compactos para retenerse meses, lo que los convierte en el terreno de caza para intrusiones lentas y de larga permanencia."
+        ],
+        "heading": "Leer la telemetría de red"
+      },
+      {
+        "body": [
+          "En el endpoint, las relaciones entre procesos cuentan la historia. Las relaciones padre-hijo inesperadas —Word generando PowerShell, rundll32.exe ejecutándose sin línea de comando y haciendo conexiones externas— son signos clásicos de inyección de procesos y ejecución de carga útil. Los atacantes practican cada vez más living-off-the-land: usar herramientas legítimas del sistema como PowerShell, WMI y PsExec en lugar de malware personalizado, porque las herramientas confiables evaden listas de permitidos y dejan menos residuo forense. La defensa no es bloquear la herramienta sino detectar su mal uso.",
+          "El correo sigue siendo el vector de acceso inicial más común, y los encabezados son la evidencia. Return-Path, la cadena Received y los resultados SPF, DKIM y DMARC muestran de dónde vino realmente un mensaje frente a dónde dice venir. Un correo de «banco» cuya cadena Received empieza en un ISP residencial y falla las tres comprobaciones de autenticación no es un correo de banco. La detonación de URL —abrir con seguridad un enlace sospechoso en un sandbox para observar su comportamiento— responde qué hace el enlace sin arriesgar una estación.",
+          "La persistencia en sistemas de correo es más sutil que el malware: los atacantes crean reglas de reenvío automático o reglas que ocultan su actividad, copiando en silencio el correo entrante a direcciones externas o moviendo notificaciones de seguridad fuera de la bandeja. La revisión de reglas de buzón pertenece a toda investigación de compromiso, porque el atacante que sigue leyendo el correo de la víctima mantiene su acceso a restablecimientos de contraseña.",
+          "Los indicadores de ingeniería social merecen su propio vocabulario. El compromiso de correo empresarial (BEC) es fraude por suplantación: un mensaje que parece venir de un ejecutivo o proveedor, ordenando un pago o un restablecimiento de credenciales. El typosquatting registra dominios parecidos (rnicrosoft.com, your-bank-secure.com) para atrapar el clic descuidado, y los acortadores de URL ocultan el destino real tras un enlace de aspecto confiable. Los indicadores basados en identidad completan el cuadro: un compromiso de cuenta IAM, acceso no autorizado y viaje imposible: la misma cuenta iniciando sesión desde dos lugares distantes más rápido de lo que una persona podría viajar."
+        ],
+        "heading": "Evidencia de endpoint y correo"
+      },
+      {
+        "body": [
+          "Cuando la caza saca a la superficie una pista, la forense la confirma. La forense de memoria encuentra lo que la forense de disco no puede: malware sin archivos, código inyectado y claves de cifrado que solo existen en RAM. Un proceso que se ve limpio en disco pero tiene hilos inyectados en memoria es la firma del oficio moderno, y la captura de memoria a menudo es la única manera de verlo.",
+          "La recogida sigue el orden de volatilidad: reúne primero la evidencia más efímera —caché y registros de CPU, RAM, conexiones de red, procesos en ejecución— antes de pasar a disco y registros. La evidencia volátil desaparece en cuanto un sistema se apaga o reinicia, así que el orden no es una sugerencia. Un analista que hace imagen del disco antes de capturar la memoria ya perdió la carga útil sin archivos.",
+          "El análisis de línea de tiempo reconstruye luego el ataque ordenando artefactos por marca de tiempo —modificaciones de archivos, entradas de registro, cambios de registro— en una sola narrativa de qué pasó cuándo. Y el tallado de archivos (file carving) recupera archivos eliminados del espacio de disco no asignado, útil cuando los atacantes intentan cubrir sus huellas. Juntos convierten un compromiso confirmado en una historia completa: acceso inicial, persistencia, movimiento lateral y exfiltración, cada uno con su marca de tiempo."
+        ],
+        "heading": "Confirmar con forense"
+      }
+    ],
+    "overview": [
+      "La detección automatizada atrapa lo conocido. La caza de amenazas existe para todo lo demás: el malware novedoso, la herramienta legítima mal usada, la exfiltración lenta que ninguna firma describe. Es búsqueda proactiva, basada en hipótesis, en la telemetría de amenazas que evadieron las defensas automatizadas.",
+      "Esta lección cubre cómo se estructuran las cacerías, cómo se ve el comportamiento atacante en telemetría de red, endpoint y correo, y las técnicas forenses que confirman lo que la caza descubre."
+    ]
+  },
+  "cysa-vuln-management": {
+    "cheatSheet": [
+      [
+        "EPSS",
+        "Sistema de Puntuación de Predicción de Explotación: probabilidad estimada de que una vulnerabilidad sea explotada en los próximos 30 días."
+      ],
+      [
+        "KEV de CISA",
+        "Catálogo de vulnerabilidades conocidas por ser explotadas activamente; las inclusiones KEV superan la priorización solo por CVSS."
+      ],
+      [
+        "CVSS frente a probabilidad",
+        "CVSS mide gravedad, no probabilidad de explotación. Emparejalo con EPSS y KEV."
+      ],
+      [
+        "Validación",
+        "Confirmar que un hallazgo del escáner es real y explotable antes de actuar."
+      ],
+      [
+        "SLA de remediación",
+        "Un plazo para corregir vulnerabilidades basado en gravedad, p. ej. críticos en días."
+      ],
+      [
+        "Flujo de excepción",
+        "Solicitud, evaluación de riesgo, aprobación del propietario, fecha de expiración. Las excepciones indefinidas se acumulan en rutas de ataque."
+      ],
+      [
+        "Control compensatorio",
+        "Segmentación, firmas IPS o supervisión que reducen exposición cuando parchear es imposible."
+      ],
+      [
+        "Deriva de configuración",
+        "Sistemas que divergen gradualmente de líneas base seguras; detectada por escaneo continuo de cumplimiento."
+      ],
+      [
+        "Envejecimiento de vulnerabilidades",
+        "Cuánto permanecen abiertas las vulnerabilidades más allá de sus SLA de remediación."
+      ],
+      [
+        "Divulgación coordinada",
+        "El investigador informa en privado, el proveedor remedia, la divulgación pública sigue a la corrección."
+      ],
+      [
+        "Tipos de controles",
+        "Administrativos (políticas), técnicos (firewalls, cifrado), físicos (cerraduras, insignias)."
+      ],
+      [
+        "Funciones de controles",
+        "Preventiva, detectiva, reactiva, correctiva."
+      ],
+      [
+        "Apetito / inherente / residual",
+        "Disposición a aceptar riesgo; riesgo antes de controles; riesgo después de controles."
+      ],
+      [
+        "Aceptar / transferir / evitar / mitigar",
+        "Las cuatro estrategias de gestión de riesgo."
+      ],
+      [
+        "SAST frente a DAST",
+        "SAST lee código fuente; DAST sondea la aplicación en ejecución."
+      ],
+      [
+        "SAMM",
+        "Modelo de Madurez de Aseguramiento de Software: mide madurez de desarrollo seguro."
+      ],
+      [
+        "SCA / SBOM",
+        "El análisis de composición de software inventaría componentes; la SBOM los lista todos."
+      ],
+      [
+        "Gestión de superficie de ataque",
+        "Descubrir y reducir continuamente lo expuesto."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "CVE              CVSS  EPSS   KEV  Activo          Orden\n---------------  ----  -----  ---  --------------  -----\nCVE-2023-4966    9.4   0.97   Sí   NetScaler borde 1\nCVE-2024-1111    9.8   0.01   No   Lab aislado     3\nCVE-2023-2222    7.5   0.62   No   API de pago     2",
+        "explanation": "El 9,8 cae al último: casi ninguna probabilidad de explotación en un host inalcanzable. La probabilidad (EPSS, KEV) por el valor del activo impulsa el orden.",
+        "title": "Clasificación basada en riesgo con EPSS y KEV"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Catálogo de Vulnerabilidades Explotadas Conocidas de CISA",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "title": "NIST SP 800-40 Rev. 4 — Gestión de parches",
+        "url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final"
+      },
+      {
+        "title": "Base de Datos Nacional de Vulnerabilidades",
+        "url": "https://nvd.nist.gov/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "CVSS mide gravedad, no probabilidad de explotación, y esa brecha es donde vive la priorización. EPSS —el Sistema de Puntuación de Predicción de Explotación— la llena: la probabilidad estimada de que una vulnerabilidad sea explotada en circulación en los próximos treinta días, expresada como puntuación de 0 a 1. Un CVSS 9,8 con un EPSS de 0,001 es un problema teórico; un CVSS 7,5 con un EPSS de 0,9 es una emergencia operativa.",
+          "El catálogo KEV de CISA es el instrumento más afilado: la lista de vulnerabilidades conocidas por ser explotadas activamente en circulación, mantenida por CISA. Una inclusión en KEV es verdad sobre el terreno, no predicción: alguien está explotando esto ahora mismo, contra objetivos reales. Las agencias federales deben remediar entradas KEV en plazos vinculantes, y toda organización debe tratar KEV como su anulación de prioridad. El escenario clásico del examen es directo: un CVSS 9,8 sin explotación conocida frente a un CVSS 7,5 listado en KEV: remedia primero la entrada KEV.",
+          "La priorización informada por amenazas generaliza el principio: pondera vulnerabilidades por inteligencia activa de amenazas relevante para tu sector, no solo por puntuación. Una vulnerabilidad en el concentrador VPN que los afiliados de ransomware de tu sector atacan supera un fallo con mayor puntuación en un producto que nadie ataca. La puntuación te dice qué tan malo; la inteligencia de amenazas te dice qué tan probable; la criticidad del activo te dice cuánto te importa. La priorización es los tres multiplicados."
+        ],
+        "heading": "Más allá de CVSS: priorizar por riesgo"
+      },
+      {
+        "body": [
+          "Los hallazgos se mueven por un pipeline: descubrimiento, validación, priorización, remediación o mitigación y verificación. La validación de vulnerabilidad —confirmar que un hallazgo del escáner es real y explotable antes de actuar— es el paso que los programas inmaduros se saltan. Los escáneres producen falsos positivos; parchear una vulnerabilidad fantasma desperdicia una ventana de cambio y erosiona la confianza en el programa. Valida primero, especialmente hallazgos que impulsarán cambios de emergencia.",
+          "La prueba de penetración desempeña un papel definido en este pipeline: valida explotabilidad y demuestra impacto. Donde el escáner dice «esto podría explotarse», la prueba de penetración dice «así es cómo, y esto es lo que rinde». Esa evidencia justifica el parcheo de emergencia ante un propietario de sistema reacio y separa los hallazgos que necesitan un fin de semana de los que pueden esperar al ciclo.",
+          "La gestión continua de vulnerabilidades es el modelo operativo que reemplaza el ciclo trimestral de escanear y entrar en pánico: descubrimiento, priorización y remediación continuos como proceso permanente. Los activos cambian a diario —nuevos sistemas, nuevo software, nuevas exposiciones— y una evaluación puntual se degrada desde que termina. El objetivo es un pipeline que nunca se detiene, no un proyecto que termina."
+        ],
+        "heading": "El flujo de remediación"
+      },
+      {
+        "body": [
+          "Un SLA de remediación es un plazo para corregir vulnerabilidades basado en gravedad: hallazgos críticos en días, altos en semanas, medios en el ciclo. Los SLA convierten «deberíamos parchear eso» en un compromiso responsable con propietario y fecha, y la métrica que importa es el tiempo medio de remediación por gravedad: qué tan rápido cierra realmente la organización lo que prometió cerrar.",
+          "El flujo de excepción maneja los hallazgos que no pueden corregirse a tiempo: una solicitud, una evaluación de riesgo, la aprobación del propietario y una fecha de expiración que fuerza reevaluación. El modo de fallo es la excepción indefinida: riesgo aceptado que nunca expira y se acumula en silencio hasta que las vulnerabilidades aceptadas se convierten en la ruta de ataque. Toda excepción debe tener próxima fecha de revisión, o no es una excepción; es rendición.",
+          "La deriva de configuración es la fuga lenta en todo programa: sistemas que divergen gradualmente de sus líneas base seguras con el tiempo cuando los administradores hacen cambios, las actualizaciones reactivan servicios y las correcciones temporales se vuelven permanentes. La deriva es por qué el escaneo de cumplimiento se ejecuta continuamente y por qué «endurecimos ese servidor el año pasado» no es una postura de seguridad. La línea base es el contrato; la deriva es su ruptura."
+        ],
+        "heading": "SLA, excepciones y deriva"
+      },
+      {
+        "body": [
+          "Un programa de divulgación de vulnerabilidades es el canal oficial para que investigadores externos informen fallos: la página «informar de una vulnerabilidad» con alcance, puerto seguro y compromiso de respuesta. La divulgación coordinada de vulnerabilidades es el proceso que habilita: el investigador informa en privado, el proveedor remedia y el fallo se divulga públicamente solo tras existir una corrección. Las organizaciones sin programa de divulgación aún reciben informes; solo los reciben en redes sociales.",
+          "La salud del programa se mide, no se siente. Las métricas que importan: tiempo medio de remediación por gravedad, porcentaje de activos cubiertos por escaneo, envejecimiento de excepciones —cuánto permanecen abiertas las vulnerabilidades más allá de sus SLA de remediación— y la propia cobertura de escaneo, el porcentaje de activos realmente escaneados durante el periodo. Los activos no escaneados son riesgo no medido, y un programa que no puede informar su cobertura no puede afirmar que gestiona sus vulnerabilidades.",
+          "Une las métricas y cuentan una historia. MTTR creciente con cobertura estable significa que el pipeline de remediación es el cuello de botella. Cobertura decreciente con MTTR estable significa que el inventario de activos se degrada. Envejecimiento de vulnerabilidades creciente significa que las excepciones se acumulan. El analista que puede leer estas tendencias puede corregir el programa, no solo los hallazgos."
+        ],
+        "heading": "Divulgación y salud del programa"
+      },
+      {
+        "body": [
+          "Los controles vienen en tipos y funciones. Por tipo: los controles administrativos son políticas, procedimientos y formación; los controles técnicos son firewalls, cifrado y controles de acceso; los controles físicos son cerraduras, insignias y guardias. Por función: los controles preventivos detienen un evento, los detectivos lo encuentran, los reactivos lo contienen y los correctivos restauran la operación normal. Un programa de vulnerabilidades usa todos: el parche es preventivo, el escaneo es detectivo, la firma IPS es reactiva, la reconstrucción es correctiva.",
+          "El riesgo tiene su propio vocabulario. El apetito de riesgo es cuánto riesgo está dispuesta a aceptar la organización; el riesgo inherente es el riesgo antes de controles; el riesgo residual es lo que queda después de ellos. Las cuatro estrategias de gestión de riesgo son aceptar (tomar el riesgo a sabiendas, con propietario y expiración), transferir (asegurarlo o contratarlo fuera), evitar (dejar de hacer lo arriesgado) y mitigar (reducirlo con controles). Toda disposición de vulnerabilidad es una de estas cuatro disfrazada.",
+          "La seguridad de aplicaciones extiende la gestión de vulnerabilidades al código. Las pruebas estáticas de seguridad de aplicaciones (SAST) leen código fuente en busca de fallos antes de ejecutarse; las pruebas dinámicas de seguridad de aplicaciones (DAST) sondean la aplicación en ejecución. El Modelo de Madurez de Aseguramiento de Software (SAMM) da a las organizaciones una manera de medir cuán maduras son sus prácticas de desarrollo seguro. El riesgo de terceros es el otro flanco: la cadena de suministro —proveedores, bibliotecas y servicios que no escribiste— lleva vulnerabilidades que no creaste. El análisis de composición de software (SCA) inventaría los componentes de código abierto en tu software, y una lista de materiales de software (SBOM) es la lista resultante: cada componente y versión, para que cuando llegue el próximo Log4Shell puedas responder en minutos si estás afectado.",
+          "La gestión de superficie de ataque es la disciplina continua detrás de todo: descubrir y reducir lo expuesto —servicios orientados a internet, subdominios olvidados, TI en la sombra— para que haya menos que escanear, priorizar y parchear."
+        ],
+        "heading": "Controles, riesgo y cadena de suministro (2.4)"
+      }
+    ],
+    "overview": [
+      "El escaneo encuentra vulnerabilidades; la gestión decide qué hacer con ellas. Un escáner informará alegremente de diez mil hallazgos, y la organización que intente corregirlos todos en orden CVSS pasará su año parcheando las cosas equivocadas mientras las explotadas esperan.",
+      "Esta lección cubre la priorización basada en riesgo —EPSS, el catálogo KEV de CISA y la toma de decisiones informada por amenazas— además de los flujos de remediación, SLA y métricas que convierten hallazgos en problemas corregidos."
+    ]
+  }
+};
