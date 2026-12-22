@@ -97,7 +97,15 @@
 // Eleventh tranche (2026-12-21): secplus-hardening-vuln …
 // secplus-cloud-scenarios (200/200
 // cards, no puzzles — Cyber 29/37 lessons), with their lesson
-// bodies; census 1,538 cards / 96 decks / 31 puzzles.
+// bodies; census 1,538 cards / 96 decks / 31 puzzles (1,564 after
+// the 26 CISSP audit cards). Twelfth tranche (2026-12-22):
+// secplus-netarch-scenarios … secplus-thirdparty-scenarios
+// (191/191 cards, no puzzles — Cyber complete 37/37 lessons),
+// with their lesson bodies; census 1,755 cards / 104 decks /
+// 31 puzzles. Correct-answer length ranks in this tranche are
+// near-uniform per language (fr 50/46/48/47, es 46/48/49/48,
+// longest→shortest), keeping every overlay pool inside the
+// exporter's 20–30% per-rank guard.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];

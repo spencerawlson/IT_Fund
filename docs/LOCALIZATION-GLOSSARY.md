@@ -323,3 +323,15 @@ does this (`target point lab` FR, `target punto lab` ES).
 | upstream / tracking branch | amont (upstream) / branche de suivi | upstream / rama de seguimiento | |
 | fast-forward | avance rapide (fast-forward) | avance rápido (fast-forward) | |
 | cherry-pick / squash / rebase / stash / reflog | cherry-pick / squash / rebase / stash / reflog | cherry-pick / squash / rebase / stash / reflog | typed Git vocabulary, keep English |
+
+## Cyber scenario terminology (added with the Cyber finisher, 2026-12-22)
+
+| English | Français (fr-FR) | Español (es) | Note |
+| --- | --- | --- | --- |
+| microsegmentation | microsegmentation | microsegmentación | ZTNA/SASE/SD-WAN stay |
+| data diode | diode de données | diodo de datos | OT boundary |
+| tokenization / masking | tokénisation / masquage | tokenización / enmascaramiento | PAN stays PAN |
+| honeytoken / honeypot | honeytoken / pot de miel | honeytoken / honeypot | deception |
+| mantrap | sas | esclusa | physical access |
+| key risk indicator | indicateur clé de risque | indicador clave de riesgo | KRI stays |
+| fourth party / subprocessor | quatrième partie / sous-traitant ultérieur | cuarta parte / subencargado | MSA/SOW/SLA stay |
