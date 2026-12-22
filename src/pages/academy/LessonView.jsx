@@ -506,6 +506,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-eigrp-verbatim-16x9.mp4',
     poster: '/rt-eigrp-video-poster.jpg',
   },
+  // Dec 22 Routing batch 2: Lessons rt-fundamentals/rt-ospf/rt-isis, EN/fr-FR/es together.
+  'rt-fundamentals': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-fundamentals-verbatim-16x9.mp4',
+    poster: '/rt-fundamentals-video-poster.jpg',
+  },
+  'rt-ospf': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-ospf-verbatim-16x9.mp4',
+    poster: '/rt-ospf-video-poster.jpg',
+  },
+  'rt-isis': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-isis-verbatim-16x9.mp4',
+    poster: '/rt-isis-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -946,6 +959,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'rt-eigrp': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-eigrp-fr-verbatim-16x9.mp4', poster: '/rt-eigrp-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-eigrp-es-verbatim-16x9.mp4', poster: '/rt-eigrp-es-video-poster.jpg' },
+  },
+  // Dec 22 Routing batch 2: Lessons rt-fundamentals/rt-ospf/rt-isis FR/ES.
+  'rt-fundamentals': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-fundamentals-fr-verbatim-16x9.mp4', poster: '/rt-fundamentals-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-fundamentals-es-verbatim-16x9.mp4', poster: '/rt-fundamentals-es-video-poster.jpg' },
+  },
+  'rt-ospf': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-ospf-fr-verbatim-16x9.mp4', poster: '/rt-ospf-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-ospf-es-verbatim-16x9.mp4', poster: '/rt-ospf-es-video-poster.jpg' },
+  },
+  'rt-isis': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-isis-fr-verbatim-16x9.mp4', poster: '/rt-isis-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-isis-es-verbatim-16x9.mp4', poster: '/rt-isis-es-video-poster.jpg' },
   },
 };
 
