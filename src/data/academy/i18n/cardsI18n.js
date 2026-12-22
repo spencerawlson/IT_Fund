@@ -129,7 +129,18 @@
 // 17/18/16/16). With the CySA+ pool complete, the CySA+ exam now
 // serves fr/es under the all-or-nothing pool rule (pinned in
 // backend/test_content.py); the AWS Security pool is not complete
-// yet and still reports English.
+// yet and still reports English. Sixteenth tranche (2026-12-22):
+// AWS Security finisher awss-network-security … awss-governance
+// (94/94 cards — AWS Security complete 10/10 lessons) plus AI
+// Engineering ai-ml-basics … ai-llm-basics (34/34 cards, 2 puzzles —
+// AI 3/9 lessons), with their lesson bodies; census 2,347 cards /
+// 136 decks / 33 puzzles. Correct-answer length ranks in this
+// tranche are near-uniform per language (33/33/32/30,
+// longest→shortest; AWS Security 24/24/23/23, AI 9/9/9/7). With
+// the AWS Security pool complete, the AWS Security exam now serves
+// fr/es under the all-or-nothing pool rule (pinned in
+// backend/test_content.py); the AI pool is not an exam pool and its
+// remaining decks still report English.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
@@ -157,12 +168,14 @@ import cysaFr from './cysa.fr.js';
 import cysaEs from './cysa.es.js';
 import awsSecurityFr from './aws-security.fr.js';
 import awsSecurityEs from './aws-security.es.js';
+import aiFr from './ai.fr.js';
+import aiEs from './ai.es.js';
 import catalogueTitlesFr from './catalogue-titles.fr.js';
 import catalogueTitlesEs from './catalogue-titles.es.js';
 
 export const CARDS_I18N = {
   // Catalogue title/summary overlays first: card-complete deck overlays
   // spread after them replace their title-only entries whole.
-  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr },
-  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs },
+  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr },
+  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs },
 };
