@@ -619,12 +619,13 @@ def test_exam_lang_endpoint_reports_served_lang_without_building_exam(monkeypatc
             r = client.get(f"/api/content/exam/{cert}/lang?lang={lang}", cookies=cookies)
             assert r.status_code == 200
             body = r.json()
-            # CISSP's core-only pool is fully translated fr/es (B-013)
-            # and the AWS SAA pool completed 2026-12-22 (11/11 decks),
-            # so both exams now serve fr/es; the other certs' pools are
+            # CISSP's core-only pool is fully translated fr/es (B-013),
+            # the AWS SAA pool completed 2026-12-22 (11/11 decks) and
+            # the CySA+ pool completed 2026-12-22 (8/8 decks), so
+            # those exams now serve fr/es; the other certs' pools are
             # not complete, so they report honest "en" and the
             # start-screen English notice stays up for them.
-            expected = lang if cert in ("cissp", "aws-saa") else "en"
+            expected = lang if cert in ("cissp", "aws-saa", "cysa") else "en"
             assert body == {"cert": cert, "requestedLang": lang, "lang": expected}
     assert client.get(
         "/api/content/exam/nope/lang?lang=fr", cookies=cookies).status_code == 404

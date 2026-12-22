@@ -1,14 +1,13 @@
 // Traduction fr-FR (français de France, registre « vous ») des leçons
-// CySA+ (5/8 : cysa-soc-foundations … cysa-vuln-management en ordre
-// de leçons, ajoutées le 2026-12-22 ; cysa-incident-response,
-// cysa-attack-frameworks et cysa-reporting restent) — source
-// d'auteur uniquement, lue par scripts/export-content.mjs. Ne jamais
-// importer depuis le code de l'application : les corps premium
-// traduits passent par l'API de contenu avec droit d'accès, comme
-// l'anglais. Structure strictement parallèle à ../cysa.js — le test
-// de parité src/i18n/lessonI18n.test.js le vérifie. Les commandes,
-// le code et les acronymes restent en anglais ; les commentaires et
-// libellés sont traduits.
+// CySA+ (8/8 : cysa-soc-foundations … cysa-reporting en ordre de
+// leçons ; les 3 dernières ajoutées le 2026-12-22, cours complet) —
+// source d'auteur uniquement, lue par scripts/export-content.mjs.
+// Ne jamais importer depuis le code de l'application : les corps
+// premium traduits passent par l'API de contenu avec droit d'accès,
+// comme l'anglais. Structure strictement parallèle à ../cysa.js —
+// le test de parité src/i18n/lessonI18n.test.js le vérifie. Les
+// commandes, le code et les acronymes restent en anglais ; les
+// commentaires et libellés sont traduits.
 
 /** @type {Record<string, import('../../schema').LessonContent>} */
 export default {
@@ -753,6 +752,359 @@ export default {
     "overview": [
       "L'analyse trouve les vulnérabilités ; la gestion décide quoi en faire. Un analyseur rapportera joyeusement dix mille constats, et l'organisation qui essaie de tous les corriger dans l'ordre CVSS passera son année à corriger les mauvaises choses pendant que les exploitées attendent.",
       "Cette leçon couvre la priorisation fondée sur le risque — EPSS, le catalogue KEV de la CISA et la prise de décision informée par les menaces — plus les flux de remédiation, les SLA et les indicateurs qui transforment les constats en problèmes corrigés."
+    ]
+  },
+  "cysa-incident-response": {
+    "cheatSheet": [
+      [
+        "Phases du NIST SP 800-61",
+        "Préparation ; Détection et analyse ; Confinement, éradication et reprise ; Activité post-incident."
+      ],
+      [
+        "Préparation",
+        "Équipe de réponse, outils, playbooks, plans de communication et contrat de réponse — construits avant l'incident."
+      ],
+      [
+        "Confinement court terme contre long terme",
+        "Le court terme isole immédiatement ; le long terme maintient l'activité pendant la réponse."
+      ],
+      [
+        "Éradication",
+        "Retirer toute présence de l'attaquant — logiciel malveillant, portes dérobées, persistance, identifiants compromis — et le vérifier."
+      ],
+      [
+        "Reprise",
+        "Restaurer depuis des sauvegardes saines connues après confirmation de l'éradication, par ordre de priorité."
+      ],
+      [
+        "Image forensique",
+        "Une copie bit à bit du support ; l'analyse se fait sur la copie, jamais sur l'original."
+      ],
+      [
+        "Chaîne de possession",
+        "Registre documenté de qui a manipulé les preuves, quand et comment. Les trous détruisent l'admissibilité."
+      ],
+      [
+        "Blocage en écriture",
+        "Empêche toute écriture sur le support de preuve pendant la collecte."
+      ],
+      [
+        "Incident contre violation",
+        "Une violation est une acquisition non autorisée confirmée de données ; les lois de violation se déclenchent sur les violations."
+      ],
+      [
+        "Règle RGPD des 72 heures",
+        "Les autorités de contrôle doivent être notifiées dans les 72 heures suivant la prise de connaissance d'une violation."
+      ],
+      [
+        "Tabletop contre simulation",
+        "Discuter un scénario contre le travailler dans un environnement contrôlé."
+      ],
+      [
+        "Conservation juridique",
+        "Préserver les données pertinentes quand un litige ou une réglementation est possible ; arrêter la suppression normale."
+      ],
+      [
+        "Libération de l'isolement",
+        "Retourner les systèmes en service seulement après vérification de l'éradication."
+      ],
+      [
+        "Analyse des causes profondes",
+        "Pourquoi l'incident s'est produit, pas seulement ce qui s'est produit."
+      ],
+      [
+        "Développement d'actions correctives",
+        "Transformer les leçons tirées en changements avec responsables et échéances."
+      ],
+      [
+        "NIST SP 800-61 Rév. 3",
+        "Révision d'avril 2025, organisée autour des fonctions du NIST CSF 2.0."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "1. EDR : isoler du réseau l'hôte FIN-WS-14 (garde le canal EDR)\n2. Capturer la mémoire : winpmem.exe C:\\ir\\FIN-WS-14.raw\n3. La hacher :            certutil -hashfile C:\\ir\\FIN-WS-14.raw SHA256\n4. Journaliser la chaîne : qui, quand, empreinte, lieu de stockage\n5. Puis imager le disque, puis éradiquer",
+        "explanation": "L'isolement arrête la propagation tout en gardant la machine sous tension, si bien que la mémoire volatile (processus, clés, code injecté) survit pour l'analyse.",
+        "title": "Confiner un hôte compromis sans perdre les preuves"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-61 Rév. 3 — Réponse aux incidents",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      },
+      {
+        "title": "FIRST — Guides de réponse aux incidents",
+        "url": "https://www.first.org/resources/guides/"
+      },
+      {
+        "title": "CISA — Cybermenaces et avis",
+        "url": "https://www.cisa.gov/topics/cyber-threats-and-advisories"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Le NIST SP 800-61 définit quatre phases : Préparation ; Détection et analyse ; Confinement, éradication et reprise ; et Activité post-incident. Les phases forment un cycle, pas une ligne — les leçons tirées alimentent la préparation, et la préparation détermine la qualité de chaque autre phase. Le NIST SP 800-61 Rév. 3 (avril 2025) a remplacé la Rév. 2 et réorganise la réponse aux incidents autour des fonctions du NIST Cybersecurity Framework 2.0 ; le cycle en quatre phases ci-dessus reste le modèle que suivent la plupart des plans de réponse et l'examen.",
+          "La préparation, c'est tout ce qui est construit avant l'incident : l'équipe de réponse avec des rôles définis, les outils et les accès dont elle aura besoin, les playbooks pour les scénarios probables, et les plans de communication pour les parties prenantes, le service juridique et le public. C'est aussi des relations — un contrat de réponse aux incidents (IR retainer), un cabinet externe pré-contracté pour du renfort, signé avant d'en avoir besoin, car négocier des contrats pendant une violation, c'est perdre des jours que vous n'avez pas.",
+          "La détection et l'analyse, c'est le passage de relais du SOC au processus de réponse : confirmer qu'un événement est un incident, déterminer la portée, et comprendre ce que l'attaquant a fait. La qualité de l'analyse détermine la qualité de la réponse — confinez trop tôt et vous alertez l'attaquant avant de comprendre son implantation ; confinez trop tard et les dommages se propagent. Une salle de crise (war room) — un espace ou un canal de coordination centralisé avec des rôles définis — garde l'analyse et les décisions au même endroit plutôt que dispersées dans des fils de discussion."
+        ],
+        "heading": "Le cycle de vie du NIST SP 800-61"
+      },
+      {
+        "body": [
+          "Quand un rançongiciel est confirmé sur un hôte, la première priorité est le confinement : isolez l'hôte du réseau immédiatement. Chaque minute de retard, c'est du déplacement latéral. Le confinement à court terme isole la menace rapidement — débrancher le câble réseau, désactiver le port du commutateur, révoquer les sessions et les clés d'accès du compte cloud. Le confinement à long terme maintient l'activité pendant que la menace est neutralisée — VLAN segmentés, contrôles temporaires durcis — en gagnant du temps pour une réponse approfondie.",
+          "L'éradication, c'est retirer toute présence de l'attaquant : le logiciel malveillant, les portes dérobées, les mécanismes de persistance, les identifiants compromis. Une éradication partielle, c'est ainsi que les incidents reviennent — la tâche planifiée de l'attaquant ou son compte de service volé survit, et l'environnement « récupéré » est compromis de nouveau en quelques jours. L'éradication doit être vérifiée, pas supposée, et cette vérification est ce qui sépare une réponse d'une pause.",
+          "La reprise restaure les systèmes en fonctionnement normal à partir de sauvegardes saines connues et d'images durcies — jamais à partir de l'état compromis, et jamais avant que l'éradication soit confirmée. Les systèmes reviennent par ordre de priorité, avec une surveillance renforcée guettant toute récidive. La tension entre préservation des preuves et continuité d'activité traverse tout cela : la criminalistique veut les systèmes figés, l'entreprise les veut de retour. Cette tension se résout en préparation, en décidant d'avance qui l'emporte et quand, pas en débat pendant l'incident."
+        ],
+        "heading": "Confinement, éradication, reprise"
+      },
+      {
+        "body": [
+          "La criminalistique numérique est la collecte et l'analyse scientifiques de preuves numériques, et sa première règle est que les preuves doivent résister à l'examen — de la direction, des régulateurs, et potentiellement d'un tribunal. Une image forensique est une copie bit à bit du support de stockage utilisée pour l'analyse ; l'original est préservé intact, et tout l'examen se fait sur la copie. Le blocage en écriture (write-blocking) — matériel ou logiciel qui empêche toute écriture sur le support de preuve — garantit que l'original ne peut pas être modifié pendant l'imagerie.",
+          "La chaîne de possession (chain of custody) est le registre documenté de qui a manipulé les preuves, quand et comment, de la collecte à la présentation. Un trou dans la chaîne, c'est un argument que les preuves ont été altérées, et une chaîne ininterrompue est ce qui rend la preuve numérique admissible. Les analystes qui sautent la paperasse n'ont pas gagné du temps ; ils ont détruit la valeur de la preuve.",
+          "La collecte suit l'ordre de volatilité, l'analyse forensique suit la chronologie, et les deux servent le même but : une reconstruction défendable de ce qui s'est passé. Sachez aussi ce que la criminalistique n'est pas : les analystes devraient généralement éviter l'attribution définitive d'une attaque. Concentrez-vous sur les TTP — ce que l'attaquant a fait et comment — car l'attribution est un jugement politique et de renseignement que la plupart des organisations ne sont pas équipées pour porter, et se tromper publiquement est pire que ne pas la faire."
+        ],
+        "heading": "Criminalistique : des preuves qui tiennent"
+      },
+      {
+        "body": [
+          "Le rôle du conseiller juridique dans la réponse aux incidents est de protéger le privilège, de gérer les obligations de notification de violation, et de guider la manipulation des preuves pour que l'enquête ne crée pas de responsabilité. Quand le service juridique dirige l'enquête, ses conclusions peuvent être protégées par le privilège avocat-client — c'est pourquoi impliquer le juridique tôt est une décision stratégique, pas une courtoisie.",
+          "Un incident n'est pas automatiquement une violation. Une violation est une acquisition non autorisée confirmée de données — un seuil plus élevé avec des conséquences réglementaires. La distinction compte parce que les lois de notification de violation se déclenchent sur les violations, pas sur les incidents : ce qui s'est passé, les types de données touchées, les mesures prises, et ce que les personnes touchées devraient faire. En vertu du RGPD, les autorités de contrôle doivent être notifiées dans les 72 heures suivant la prise de connaissance d'une violation admissible. L'horloge démarre à la prise de connaissance, c'est pourquoi la vitesse de détection et d'analyse est une affaire juridique autant que technique.",
+          "L'activité post-incident boucle la boucle avec la revue des leçons tirées : une analyse sans blâme de ce qui s'est passé, de ce qui a fonctionné, de ce qui a échoué, et de ce qui change, avec des actions assignées et des responsables. Le sans-blâme n'est pas optionnel — une revue qui punit l'honnêteté garantit que la prochaine revue n'entendra rien. Documentez ce qui a bien marché à côté de ce qui n'a pas marché ; cela renforce les contrôles et les décisions qui ont fonctionné et dit à l'équipe que la revue vise l'amélioration, pas la punition."
+        ],
+        "heading": "La couche juridique et d'affaires"
+      },
+      {
+        "body": [
+          "Un plan que personne n'a pratiqué est un espoir, pas un plan. La formation prend deux formes : les exercices sur table (tabletop), où l'équipe discute un scénario autour d'une table et trouve les trous du plan, et les simulations, où l'équipe travaille réellement l'incident dans un environnement contrôlé. Les deux testent les mêmes choses — qui décide, qui communique, et si les playbooks tiennent sous pression — et les deux réinjectent leurs conclusions dans la préparation.",
+          "La manipulation des preuves a un ajout que l'équipe de réponse ne doit pas manquer : une conservation juridique (legal hold). Quand un litige ou une action réglementaire est possible, les données pertinentes doivent être préservées et non supprimées, pivotées ou écrasées — y compris les sauvegardes et les journaux qui expireraient normalement. La validation d'intégrité des données — hacher les preuves à la collecte et les revérifier plus tard — prouve que rien n'a changé entre-temps.",
+          "Clore un incident a ses propres étapes. La libération de l'isolement ne retourne les systèmes en fonctionnement normal qu'après vérification que la menace a disparu — un hôte libéré trop tôt est une réinfection en attente. La restauration remet les services en ordre de priorité avec une surveillance renforcée. L'analyse des causes profondes (RCA) demande ensuite pourquoi l'incident s'est produit, pas seulement ce qui s'est produit : le correctif manquant, la source de journaux non surveillée, le processus qui a échoué. Le développement d'actions correctives transforme la réponse en changements — nouvelles détections, nouveaux contrôles, playbooks mis à jour — avec responsables et échéances, pour que le prochain incident soit un incident différent."
+        ],
+        "heading": "Formation, preuves et clôture (3.3)"
+      }
+    ],
+    "overview": [
+      "Toutes les organisations connaîtront des incidents. Celles qui les traversent bien ne sont pas celles qui ont les meilleurs outils — ce sont celles qui ont décidé, avant la crise, qui fait quoi, dans quel ordre, et avec quelle autorité. La réponse aux incidents, c'est cette décision, écrite et répétée.",
+      "Cette leçon couvre le cycle de réponse du NIST SP 800-61, du confinement à la reprise, la criminalistique numérique qui préserve les preuves en chemin, et les réalités juridiques et d'affaires qui façonnent chaque réponse."
+    ]
+  },
+  "cysa-attack-frameworks": {
+    "cheatSheet": [
+      [
+        "MITRE ATT&CK",
+        "Base de connaissances des tactiques, techniques et procédures des adversaires organisée en matrice."
+      ],
+      [
+        "Tactique contre technique contre procédure",
+        "La tactique est l'objectif de l'adversaire ; la technique est la méthode ; la procédure est la mise en œuvre spécifique."
+      ],
+      [
+        "Cyber kill chain",
+        "Reconnaissance, militarisation, livraison, exploitation, installation, C2, actions sur les objectifs. Brisez n'importe quel maillon pour défaire l'attaque."
+      ],
+      [
+        "Modèle en diamant",
+        "Relie adversaire, capacité, infrastructure et victime pour chaque événement d'intrusion ; pivotez à travers pour étendre les enquêtes."
+      ],
+      [
+        "ATT&CK Navigator",
+        "Visualise la couverture des techniques à travers les défenses en cartes de chaleur, révélant les angles morts."
+      ],
+      [
+        "Défense informée par la menace",
+        "Prioriser les contrôles contre les TTP les plus pertinentes pour votre secteur."
+      ],
+      [
+        "Détections TTP contre IOC",
+        "Les détections fondées sur les TTP décrivent le comportement et sont durables ; celles fondées sur les IOC expirent avec la rotation d'infrastructure."
+      ],
+      [
+        "MITRE D3FEND",
+        "Base de connaissances de techniques défensives reliées à ATT&CK."
+      ],
+      [
+        "Émulation d'adversaire",
+        "Simuler les TTP d'un acteur de la menace spécifique pour tester vos défenses."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Observé                                    Tactique            Technique\n-----------------------------------------  ------------------  ----------------\nConnexion VPN avec mot de passe volé       Accès initial       T1078 Valid Accounts\nBerceau de téléchargement PowerShell       Exécution           T1059.001\nClé Run ajoutée                            Persistance         T1547.001\nLecture de la mémoire LSASS                Accès identifiants  T1003.001\nArchiver vers C:\\temp\\out.7z              Collecte            T1074 Data Staged",
+        "explanation": "La cartographie transforme un récit en lacunes : si vous n'aviez aucune alerte pour T1003.001, c'est votre prochaine détection à construire.",
+        "title": "Relier un incident à ATT&CK"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "title": "MITRE ATT&CK — Atténuations d'entreprise",
+        "url": "https://attack.mitre.org/mitigations/enterprise/"
+      },
+      {
+        "title": "Lockheed Martin — Cyber Kill Chain",
+        "url": "https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "MITRE ATT&CK est une base de connaissances des tactiques, techniques et procédures des adversaires, organisée en matrice devenue le langage commun de l'industrie. Une tactique est l'objectif de l'adversaire — le « pourquoi », comme l'accès initial, la persistance ou l'exfiltration. Une technique est comment il l'atteint — le « comment », comme l'hameçonnage ou les tâches planifiées. Une procédure est la mise en œuvre spécifique — le logiciel malveillant, la commande ou la séquence réelle qu'un acteur particulier utilise. Tactique, technique, procédure : objectif, méthode, mise en œuvre.",
+          "La matrice récompense l'étude parce qu'elle transforme des alertes vagues en énoncés précis. L'extraction d'identifiants via l'accès à LSASS, c'est l'accès aux identifiants (Credential Access, T1003). Les tâches planifiées utilisées pour la persistance, c'est la persistance (T1053). Se déplacer dans l'environnement avec WMI ou PsExec, c'est le déplacement latéral ; obscurcir les charges utiles pour éviter la détection, c'est l'évasion de défense. Quand un analyste dit « nous avons une détection T1053 qui se déclenche », chaque défenseur de l'industrie sait exactement quel comportement est visé.",
+          "ATT&CK améliore les modèles plus anciens en étant non linéaire et granulaire. Les intrusions réelles ne marchent pas à travers les phases dans l'ordre — les attaquants reviennent en arrière, sautent des étapes et poursuivent plusieurs tactiques simultanément. ATT&CK décrit cette réalité : un menu de comportements qui peuvent survenir dans n'importe quelle séquence, chacun relié à des conseils de détection et d'atténuation. C'est une carte du territoire, pas un script du voyage."
+        ],
+        "heading": "MITRE ATT&CK : le playbook de l'adversaire"
+      },
+      {
+        "body": [
+          "La cyber kill chain décrit les sept phases d'une intrusion dans l'ordre : reconnaissance, militarisation (weaponization), livraison, exploitation, installation, commande et contrôle, et actions sur les objectifs. Son idée stratégique est que perturber n'importe quelle phase unique défait l'attaque — vous n'avez pas besoin de tout arrêter, juste un maillon. Sa limite est la linéarité : elle modélise bien la compromission initiale et mal tout ce qui suit.",
+          "Le modèle en diamant de l'analyse d'intrusion complète les deux en reliant quatre éléments de chaque événement d'intrusion : l'adversaire, sa capacité, l'infrastructure qu'il utilise, et la victime. Chaque événement est un diamant connectant qui, avec quoi, à travers quelle infrastructure, contre qui. Pivoter à travers le diamant — d'une IP malveillante aux autres victimes qu'elle a touchées, d'une capacité à l'adversaire connu pour l'utiliser — c'est ainsi que les analystes étendent un indicateur unique en une image complète de l'intrusion.",
+          "Utilisez les référentiels ensemble. La kill chain vous donne le récit de campagne : où en sommes-nous dans l'intrusion ? ATT&CK vous donne le détail comportemental : quelle technique exactement cette alerte décrit-elle ? Le modèle en diamant vous donne les pivots analytiques : quoi d'autre se connecte à ce que nous venons de trouver ? Un analyste à l'aise avec les trois peut prendre une alerte et la déplier en toute l'opération."
+        ],
+        "heading": "La kill chain et le modèle en diamant"
+      },
+      {
+        "body": [
+          "La défense informée par la menace est la discipline de prioriser les contrôles contre les TTP les plus pertinentes pour votre secteur et votre paysage de menaces — pas contre chaque technique de la matrice également. Un hôpital et un entrepreneur de défense font face à des adversaires différents ; leurs investissements en détection devraient différer en conséquence. ATT&CK Navigator visualise cela en cartes de chaleur : la couverture des techniques à travers vos défenses, montrant d'un coup d'œil quels comportements adverses vous pouvez détecter et lesquels sont des angles morts.",
+          "L'argument de durabilité est central. Les détections fondées sur les TTP décrivent le comportement de l'attaquant — motifs d'injection de processus, séquences d'authentification inhabituelles — et elles survivent aux changements d'infrastructure parce que le comportement change lentement. Les détections fondées sur les IOC décrivent des artefacts — une empreinte, un domaine — et elles expirent dès que l'attaquant pivote son infrastructure. Les deux ont leurs usages, mais un programme de détection bâti surtout sur les IOC est un programme qui demande à être nourri constamment ; un programme bâti sur les TTP se bonifie avec le temps.",
+          "MITRE D3FEND étend l'image au côté défensif : une base de connaissances de techniques défensives reliées à ATT&CK, si bien que chaque technique adverse se relie aux contre-mesures qui la défont. Et les exercices d'émulation d'adversaire bouclent la boucle — simuler les TTP d'un acteur de la menace spécifique contre votre propre environnement pour tester si les défenses que vous prétendez avoir fonctionnent réellement. Relier les incidents à ATT&CK après la réponse standardise les rapports et révèle les lacunes systémiques de détection : si chaque incident implique la même technique non couverte, la lacune est la conclusion."
+        ],
+        "heading": "Défense informée par la menace"
+      }
+    ],
+    "overview": [
+      "Les défenseurs qui pensent en alertes isolées perdent contre les attaquants qui pensent en campagnes. Des référentiels comme MITRE ATT&CK, la chaîne d'attaque cyber (cyber kill chain) et le modèle en diamant donnent aux analystes un langage commun pour décrire ce que fait un attaquant — pas seulement quelle alerte s'est déclenchée, mais quelle étape de l'intrusion elle représente.",
+      "Cette leçon couvre les trois référentiels, comment ils se relient à la détection et à la réponse, et la discipline de la défense informée par la menace : prioriser les contrôles contre les comportements adverses qui vous menacent réellement."
+    ]
+  },
+  "cysa-reporting": {
+    "cheatSheet": [
+      [
+        "Indicateurs contre KPI",
+        "Les indicateurs mesurent l'activité ; les KPI relient les mesures aux objectifs d'affaires."
+      ],
+      [
+        "Résumé d'incident pour dirigeants",
+        "Impact d'affaires, portée, actions prises, prochaines étapes — aucun jargon technique."
+      ],
+      [
+        "Rapports de tendance",
+        "MTTD, MTTR, volume d'alertes et taux de vrais positifs tracés dans le temps pour montrer la direction du programme."
+      ],
+      [
+        "Vieillissement des vulnérabilités",
+        "Combien de temps les vulnérabilités restent ouvertes au-delà de leurs SLA de remédiation."
+      ],
+      [
+        "Couverture d'analyse",
+        "Le pourcentage d'actifs analysés pendant la période ; les actifs non analysés sont un risque non mesuré."
+      ],
+      [
+        "Matrice de communication",
+        "Définit qui est informé de quoi, quand et par qui pendant un incident."
+      ],
+      [
+        "Notification de violation",
+        "Ce qui s'est passé, types de données touchées, mesures prises, ce que les personnes devraient faire."
+      ],
+      [
+        "Règle RGPD des 72 heures",
+        "Les autorités de contrôle doivent être notifiées dans les 72 heures suivant la prise de connaissance d'une violation."
+      ],
+      [
+        "Privilège avocat-client",
+        "Le conseiller juridique dirigeant l'enquête protège ses conclusions."
+      ],
+      [
+        "Rapport des leçons tirées",
+        "Analyse post-incident sans blâme avec actions assignées ; documentez aussi ce qui a bien marché."
+      ],
+      [
+        "Tableau de bord de risque",
+        "Classe les unités d'affaires ou les systèmes selon l'exposition aux vulnérabilités."
+      ],
+      [
+        "Inhibiteurs à la remédiation",
+        "Contrats, gouvernance, interruption d'affaires, systèmes hérités ou propriétaires, disponibilité des correctifs."
+      ],
+      [
+        "Déclaration et escalade d'incident",
+        "Le dossier formel qu'un incident existe et qui en est responsable."
+      ],
+      [
+        "Rapport interne de renseignement sur les menaces",
+        "Ce qui a été appris sur l'adversaire, partagé pour la prochaine détection."
+      ],
+      [
+        "Temps moyen de fermeture",
+        "Combien de temps prennent les incidents de la détection à la fermeture."
+      ],
+      [
+        "Taux de clic des campagnes d'hameçonnage",
+        "Si la couche humaine s'améliore."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Ce qui s'est passé : l'hameçonnage a mené à une boîte finance compromise (12 mai).\nImpact :              aucun paiement fait ; 340 e-mails clients exposés.\nActions :             compte désactivé en 20 min ; règles retirées ; MFA imposée.\nObligations :         le juridique évalue la notification RGPD (horloge 72 h depuis le 12 mai 10 h 00).\nProchaines étapes :   MFA résistante à l'hameçonnage pour la finance d'ici le 30 juin (resp. : TI Ops).",
+        "explanation": "Cinq lignes en termes d'affaires, avec responsables et dates. Les empreintes, les IP et les extraits de journaux appartiennent au rapport technique, pas ici.",
+        "title": "Un résumé d'incident pour dirigeants"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "FIRST — CVSS",
+        "url": "https://www.first.org/cvss/"
+      },
+      {
+        "title": "NIST SP 800-53 Rév. 5 — Contrôles de sécurité et de vie privée",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      },
+      {
+        "title": "Cadre de cybersécurité du NIST",
+        "url": "https://www.nist.gov/cyberframework"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Commencez par la distinction que l'examen teste : les indicateurs mesurent l'activité ; les KPI relient les mesures aux objectifs d'affaires. « Nous avons fermé 400 tickets » est un indicateur. « Nous avons réduit le temps moyen de remédiation des vulnérabilités critiques de 30 jours à 9 jours par rapport à notre SLA de 14 jours » est un KPI — il connecte le travail à un objectif que l'entreprise a choisi. Les dirigeants financent les KPI ; ils survolent les indicateurs.",
+          "Le MTTD et le MTTR méritent leur place dans les rapports comme indicateurs de tendance : pas des nombres uniques mais une direction dans le temps, montrant si la détection et la réponse deviennent plus rapides ou plus lentes. Les rapports de tendance — volume d'alertes, taux de vrais positifs et MTTR tracés sur les trimestres — transforment les données opérationnelles en récit sur la santé du programme. Les chiffres d'un seul trimestre sont des anecdotes ; quatre trimestres de mouvement sont des preuves.",
+          "Les programmes de vulnérabilités ont leurs propres indicateurs essentiels : le vieillissement des vulnérabilités, combien de temps les constats restent ouverts au-delà de leurs SLA de remédiation ; et la couverture d'analyse, le pourcentage d'actifs analysés pendant la période. Les actifs non analysés sont un risque non mesuré, et le vieillissement montre si les exceptions et les retards s'accumulent. Avec le temps moyen de remédiation par gravité, ils répondent à la seule question que la direction pose réellement sur les vulnérabilités : devenons-nous plus sûrs ou non ?"
+        ],
+        "heading": "Des indicateurs qui signifient quelque chose"
+      },
+      {
+        "body": [
+          "Différentes parties prenantes ont besoin de rapports différents à partir des mêmes faits. Un résumé d'incident pour dirigeants contient l'impact d'affaires, la portée, les actions prises et les prochaines étapes — sans jargon technique. Les dirigeants ont besoin de décisions, pas de captures de paquets : ce qui est arrivé à l'entreprise, ce que ça coûte, ce qui est fait, et ce qu'ils doivent approuver. Les journaux complets et les empreintes de fichiers appartiennent à l'annexe technique, pas au briefing.",
+          "Quand le conseil demande « sommes-nous en sécurité », la bonne réponse est un cadrage du risque, jamais un oui. Aucun analyste honnête ne prétend à la sécurité absolue ; la réponse professionnelle décrit le risque résiduel en termes d'affaires — ce que le programme couvre, où sont les lacunes, ce que montrent les tendances, et ce qu'un investissement changerait. « Sommes-nous en sécurité » veut vraiment dire « gérons-nous le risque de façon acceptable », et le travail de l'analyste est de rendre cette réponse concrète.",
+          "Les constats techniques atteignent les publics non techniques en commençant par le risque et l'impact d'affaires, puis en appuyant avec juste assez de détail. Une matrice de communication aux parties prenantes rend cela systématique : un plan définissant qui est informé de quoi, quand et par qui pendant un incident — dirigeants, juridique, relations publiques, TI, RH, clients — pour que la notification soit une procédure, pas une improvisation. Et la note de passation de quart du SOC maintient la continuité entre les gens qui font le travail : enquêtes ouvertes, actions en attente et éléments à surveiller, pour que rien ne tombe entre les quarts."
+        ],
+        "heading": "Communiquer avec les parties prenantes"
+      },
+      {
+        "body": [
+          "Plusieurs référentiels de conformité exigent des rapports de gestion des vulnérabilités comme condition d'affaires : PCI DSS, HIPAA, SOC 2 et d'autres demandent chacun des preuves que les vulnérabilités sont trouvées, suivies et remédiées dans des délais définis. Les rapports de conformité ne sont donc pas un fardeau sur le programme de sécurité — pour les organisations réglementées, c'est l'un des produits principaux du programme, et les indicateurs ci-dessus sont sa matière première.",
+          "La notification de violation a ses propres exigences formelles. Une notification doit couvrir ce qui s'est passé, les types de données touchées, les mesures prises et ce que les personnes touchées devraient faire — et les délais sont la loi, pas une courtoisie. En vertu du RGPD, les autorités de contrôle doivent être notifiées dans les 72 heures suivant la prise de connaissance d'une violation admissible. Le privilège avocat-client protège l'enquête elle-même quand le conseiller juridique la dirige, c'est pourquoi le juridique appartient à la structure de réponse dès le départ plutôt que d'être appelé après l'envoi des notifications.",
+          "Le rapport des leçons tirées est le produit de rapport final de chaque incident : une analyse post-incident sans blâme avec des actions assignées et des responsables. Il diffère d'un rapport forensique, qui documente les preuves et les constats techniques pour un usage juridique potentiel — le rapport d'incident couvre la chronologie et l'impact d'affaires, le rapport forensique couvre les artefacts et l'analyse. Documentez ce qui a bien marché à côté de ce qui a échoué ; cela renforce les contrôles qui ont fonctionné et garde la revue honnête. Et la communication de divulgation responsable — des déclarations publiques coordonnées et factuelles faites après la remédiation — est la façon dont l'organisation parle de l'incident au monde extérieur sans créer de nouvelle responsabilité."
+        ],
+        "heading": "Conformité, juridique et le dossier post-incident"
+      },
+      {
+        "body": [
+          "Les rapports d'analyse de vulnérabilités sont les documents de travail du Domaine 2.0 : constats de conformité par rapport à la norme auditée, tableaux de bord de risque qui classent les unités d'affaires ou les systèmes selon leur exposition, et plans d'action avec responsables et dates. Le plan d'action nomme ses dépendances — le correctif qui a besoin d'une fenêtre de maintenance, le correctif du fournisseur qui n'existe pas encore — et ses inhibiteurs à la remédiation : accords contractuels qui limitent le changement, gouvernance organisationnelle, interruption des processus d'affaires, dégradation de la fonctionnalité si le correctif est appliqué, systèmes hérités ou propriétaires que personne ne peut corriger, et la disponibilité du correctif elle-même. Nommer l'inhibiteur transforme « pas corrigé » d'une excuse en un risque géré.",
+          "Les rapports d'incident et d'opérations de sécurité ont leurs propres produits. La déclaration et l'escalade d'incident est le dossier formel qu'un incident existe et qui en est responsable ; le résumé pour dirigeants le porte vers le haut. Le plan de communication nomme chaque public — identification des parties prenantes, équipe juridique, relations publiques, agences de rapports réglementaires, forces de l'ordre, clients — et les canaux que chacun reçoit. La passation de quart et d'incident maintient le travail continu ; le rapport interne de renseignement sur les menaces transforme ce qui a été appris sur l'adversaire en conseils pour le prochain quart et la prochaine détection.",
+          "Les indicateurs derrière les deux rapports sont ceux dont vit le SOC : volume d'alertes, taux de faux positifs et de vrais positifs, temps moyen de fermeture, temps moyen de détection, temps moyen de réponse et temps moyen de remédiation — plus le taux de clic des campagnes d'hameçonnage, qui mesure si la couche humaine s'améliore. Les rapports post-incident bouclent la boucle : le rapport après action, les leçons tirées et l'analyse des causes profondes, chacun avec ses responsables et ses dates. Un rapport sur lequel personne n'agit est un exercice de classement ; un rapport qui change une décision, c'est le travail."
+        ],
+        "heading": "Ce que contiennent les rapports (4.1 / 4.2)"
+      }
+    ],
+    "overview": [
+      "La meilleure analyse du monde ne vaut rien si elle ne change jamais une décision. Les rapports, c'est ainsi que le travail de sécurité devient action d'affaires — comment un incident devient du financement, une tendance de vulnérabilités devient un changement de politique, et le labeur quotidien d'un SOC devient une conversation de conseil d'administration sur le risque.",
+      "Cette leçon couvre les indicateurs de sécurité et ce qui les rend significatifs, comment communiquer avec les dirigeants et les autres parties prenantes, et les obligations de rapports de conformité et juridiques qui façonnent tout programme sérieux."
     ]
   }
 };
