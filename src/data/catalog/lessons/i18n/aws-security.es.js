@@ -1,8 +1,7 @@
 // Traducción es (español neutro, registro « tú ») de las lecciones
-// AWS Security – Specialty (5/10: awss-threat-detect …
-// awss-monitor-analyze en orden de lecciones, añadidas el
-// 2026-12-22; awss-network-security … awss-governance quedan) —
-// fuente de autoría únicamente, leída por
+// AWS Security – Specialty (10/10: awss-threat-detect …
+// awss-governance en orden de lecciones, completadas el
+// 2026-12-22) — fuente de autoría únicamente, leída por
 // scripts/export-content.mjs. Nunca importar desde el código de la
 // aplicación: los cuerpos premium traducidos pasan por la API de
 // contenido con derecho de acceso, como el inglés. Estructura
@@ -486,6 +485,481 @@ export default {
     "overview": [
       "El registro recopila la evidencia; el monitoreo la convierte en juicio. Esta es la capa de control detectivo del programa de seguridad: evaluar continuamente si los recursos están configurados como exige la política, analizar datos de red y API a una escala que ninguna persona puede leer en crudo, y sacar a la superficie la deriva entre «aprobado» y «real» antes de que un atacante la explote.",
       "Esta lección cubre el conjunto de herramientas de monitoreo: AWS Config y sus reglas, paquetes de conformidad y agregadores; análisis de registros a gran escala con Athena y CloudTrail Lake; y el cableado de EventBridge que convierte un cambio de cumplimiento en notificación o corrección automática. (SCS-C03 Dominio 1: Detección.)"
+    ]
+  },
+  "awss-network-security": {
+    "cheatSheet": [
+      [
+        "Grupos de seguridad",
+        "Con estado, solo permiso; retorno automático; referencia grupos pares por ID."
+      ],
+      [
+        "NACL",
+        "Sin estado, permiso y denegación; evaluadas en orden ascendente de regla, gana la primera coincidencia."
+      ],
+      [
+        "VPC de tres niveles",
+        "Subredes públicas solo para balanceadores; aplicación y datos privados en 2+ AZ."
+      ],
+      [
+        "Puntos de enlace de puerta de enlace vs. interfaz",
+        "Puerta de enlace (S3, DynamoDB): destinos de tabla de rutas gratuitos. Interfaz: ENI, cargos por hora más datos."
+      ],
+      [
+        "WAF",
+        "Filtrado de capa 7 (SQLi, XSS, bots) para CloudFront/ALB/API Gateway; grupos administrados más reglas personalizadas."
+      ],
+      [
+        "Modo Count",
+        "Registra coincidencias de WAF sin bloquear: ajusta con seguridad tras falsos positivos."
+      ],
+      [
+        "Shield Standard vs. Advanced",
+        "Standard: protección DDoS automática gratuita. Advanced: acceso DRT, mitigaciones L7, protección de costos."
+      ],
+      [
+        "Network Firewall",
+        "Inspección centralizada con estado L3-7 con reglas Suricata; colócalo en una VPC de seguridad."
+      ],
+      [
+        "Firewall Manager",
+        "Despliega de forma centralizada WAF, Shield Advanced y políticas de grupos de seguridad en Organizations."
+      ],
+      [
+        "Bloqueo de acceso público a nivel de cuenta",
+        "Ningún bucket de la cuenta puede volverse público, sin importar los ajustes del bucket."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Tabla de rutas (subred privada):  pl-s3-prefix-list -> vpce-0123 (punto de enlace de puerta de enlace)\n\nCondición de política de bucket:\n\"Condition\": { \"StringNotEquals\": { \"aws:SourceVpce\": \"vpce-0123\" } }\n-> con Effect: Deny, el bucket solo es alcanzable por ese punto de enlace",
+        "explanation": "El tráfico permanece en la red de AWS sin puerta de enlace NAT, y el bucket rechaza solicitudes de cualquier otro lugar.",
+        "title": "Acceso privado a S3 con un punto de enlace de VPC"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Grupos de seguridad de VPC",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      },
+      {
+        "title": "Registros de flujo de VPC",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+      },
+      {
+        "title": "Guía del desarrollador de AWS WAF",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Los grupos de seguridad y las listas de control de acceso de red (NACL) filtran el tráfico, y se comportan de forma distinta en lo que importa. Los grupos de seguridad tienen estado: el tráfico de retorno de una conexión permitida se autoriza automáticamente, así que nunca piensas en puertos efímeros. También son solo de permiso: no hay regla de denegación en un grupo de seguridad. Las NACL no tienen estado: cada dirección se evalúa de forma independiente, así que una NACL que permite tráfico web entrante también debe permitir el rango de puertos efímeros saliente para la respuesta. Y las NACL admiten reglas de denegación explícitas, evaluadas en orden ascendente de número de regla, ganando la primera coincidencia.",
+          "La disposición canónica de tres niveles coloca los balanceadores de carga en subredes públicas y los niveles de aplicación y datos en subredes privadas en al menos dos zonas de disponibilidad, con puertas de enlace NAT que dan acceso a Internet solo de salida. Un grupo de seguridad web permite 443 desde Internet; el grupo de seguridad de aplicación permite tráfico solo desde el grupo de seguridad web, referenciado por ID de grupo de seguridad, no por IP, así que las reglas siguen siendo correctas cuando las instancias escalan. Ninguna instancia que los usuarios alcancen directamente debería guardar datos.",
+          "Para acceder a servicios de AWS sin exposición a Internet, los puntos de enlace de VPC mantienen el tráfico en la red privada de AWS. Los puntos de enlace de puerta de enlace para S3 y DynamoDB son destinos de tabla de rutas y gratuitos; los puntos de enlace de interfaz para la mayoría de los demás servicios son interfaces de red elásticas con cargos por hora y por datos. Las políticas de punto de enlace añaden otro control: incluso con permisos IAM amplios, una política de punto de enlace puede denegar el acceso a buckets sensibles, conteniendo las vías de exfiltración. Y una instancia sin ruta a Internet aún puede gestionarse: subredes privadas con puntos de enlace de interfaz para SSM, EC2 Messages y SSM Messages te dan Session Manager sin ningún camino a Internet."
+        ],
+        "heading": "Filtrado: grupos de seguridad y NACL"
+      },
+      {
+        "body": [
+          "AWS WAF filtra el tráfico web de capa 7 — inyección SQL, scripting entre sitios (XSS), control de bots — delante de CloudFront, Application Load Balancers y API Gateway. No es un firewall de red; nunca ve las capas 3 y 4 como lo hacen los grupos de seguridad. Empieza con los grupos de reglas administrados por AWS para amenazas comunes como el Top 10 de OWASP, y luego añade reglas personalizadas para la lógica de negocio: bloquear rutas, encabezados o geografías específicas. Si una actualización de una regla administrada empieza a bloquear tráfico legítimo, cámbiala a modo Count: las coincidencias se registran pero no se bloquean, dándote visibilidad para ajustar exclusiones sin una interrupción.",
+          "La protección DDoS viene en dos niveles. Shield Standard es automático y gratuito para CloudFront, Route 53, ALB y Elastic IP. Shield Advanced añade costo pero trae acceso 24/7 al equipo de respuesta DDoS (DDoS Response Team), mitigaciones de capa 7 más profundas y protección de costos contra cargos de escalado durante un ataque. El emparejamiento del examen es deliberado: las reglas de WAF basadas en tasa manejan inundaciones de solicitudes de capa de aplicación por IP, mientras Shield Advanced maneja ataques volumétricos de capas 3, 4 y 7. Usa ambos; ninguno reemplaza al otro.",
+          "Para inspección centralizada con estado entre VPC — reglas compatibles con Suricata en las capas 3 a 7 — AWS Network Firewall se sitúa como punto de inspección de tránsito, típicamente en una VPC de seguridad dedicada en un diseño Transit Gateway de concentrador y radios. AWS Firewall Manager despliega luego reglas de WAF, protecciones de Shield Advanced y políticas de grupos de seguridad de forma centralizada en toda la organización.",
+          "Por último, el límite de red más fuerte en AWS no es una regla de firewall sino una cuenta. Cuentas separadas por entorno, gobernadas por SCP con CloudTrail y Config separados, eliminan clases enteras de vías accidentales de privilegio entre entornos. Combinada con el bloqueo de acceso público de S3 a nivel de cuenta — que garantiza que ningún bucket puede volverse público mediante ACL o políticas sin importar los ajustes individuales — la estructura multicuenta es la base sobre la que descansa todo otro control de red."
+        ],
+        "heading": "WAF, Shield y el límite de cuenta"
+      },
+      {
+        "body": [
+          "El filtrado decide qué se permite; la inspección y el registro te dicen qué pasó en realidad. Los VPC Flow Logs registran conexiones aceptadas y rechazadas a nivel de interfaz de red (direcciones, puertos, bytes, acción) pero no el contenido de los paquetes. AWS Network Firewall añade inspección con estado, filtrado de dominios y reglas IPS compatibles con Suricata para el tráfico entre VPC o hacia Internet.",
+          "Traffic Mirroring copia paquetes desde la interfaz de red de una instancia a un dispositivo de monitoreo cuando se necesita captura completa de paquetes. El firewall DNS de Route 53 Resolver bloquea búsquedas de dominios maliciosos conocidos, lo que detiene mucho tráfico de comando y control antes de que se haga una conexión. Envía estos registros al archivo central y alerta sobre rechazos de fuentes internas, que a menudo indican escaneo."
+        ],
+        "heading": "Inspeccionar y registrar el tráfico"
+      }
+    ],
+    "overview": [
+      "La seguridad de red en AWS es una pila de controles que se solapan, y el examen comprueba si sabes qué capa responde a qué amenaza. Los grupos de seguridad protegen las instancias, las NACL protegen las subredes, WAF protege las aplicaciones web, Shield protege contra DDoS, y los límites de cuenta lo protegen todo. Coloca mal un control — esperar que WAF detenga una inundación volumétrica, o que una NACL se comporte como un grupo de seguridad — y la arquitectura falla donde importa.",
+      "Esta lección mapea la pila de seguridad de red: filtrado con estado frente a sin estado, diseño de VPC de tres niveles, conectividad privada mediante puntos de enlace, protección de capa 7 con WAF, DDoS con Shield, y por qué la estructura multicuenta es en sí misma una decisión de seguridad de red. (SCS-C03 Dominio 3: Seguridad de infraestructura.)"
+    ]
+  },
+  "awss-iam-advanced": {
+    "cheatSheet": [
+      [
+        "SCP",
+        "Permisos máximos a nivel de organización; nunca conceden y no se aplican a la cuenta de gestión."
+      ],
+      [
+        "Límites de permisos",
+        "Limitan lo que los administradores delegados pueden conceder dentro de una cuenta: delegación segura."
+      ],
+      [
+        "Patrón de rol entre cuentas",
+        "Política de confianza limitada a la cuenta socia más un ID externo único, con alcance al recurso."
+      ],
+      [
+        "Diputado confundido (confused deputy)",
+        "El atacante engaña a tu rol mediante un tercero; se evita exigiendo un ID externo."
+      ],
+      [
+        "Identity Center",
+        "SSO centralizado del personal entre cuentas y aplicaciones con conjuntos de permisos."
+      ],
+      [
+        "Cognito",
+        "Los User Pools autentican usuarios; los Identity Pools federan identidades a credenciales temporales de AWS."
+      ],
+      [
+        "Federación OIDC",
+        "CI/CD asume roles de corta duración: sin claves de acceso estáticas en pipelines."
+      ],
+      [
+        "aws:PrincipalOrgID",
+        "Clave de condición que restringe políticas de recurso a llamantes dentro de tu Organization."
+      ],
+      [
+        "Autoridad de la política de clave KMS",
+        "El uso KMS entre cuentas requiere que la política de clave lo permita; el permiso IAM solo es insuficiente."
+      ],
+      [
+        "Rol vinculado al servicio vs. rol de servicio",
+        "Los roles vinculados al servicio son predefinidos por AWS y no editables; los roles de servicio los crea el cliente."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Los desarrolladores pueden crear roles solo si adjuntan este límite:\n\"Condition\": { \"StringEquals\": {\n  \"iam:PermissionsBoundary\": \"arn:aws:iam::111122223333:policy/dev-boundary\" } }\n\ndev-boundary permite: s3, dynamodb, lambda, logs\nPermisos efectivos = política de identidad Y límite",
+        "explanation": "Los desarrolladores pueden crear roles para sus aplicaciones sin poder conceder más de lo que permite el límite, así que no hay escalada de privilegios.",
+        "title": "Límite de permisos para administradores delegados"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Límites de permisos de IAM",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+      },
+      {
+        "title": "Políticas de control de servicio de Organizations",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      },
+      {
+        "title": "Proveedores de identidad OIDC de IAM",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Las políticas de control de servicio (SCP) son el techo de la organización. Adjuntas a unidades organizativas o cuentas en AWS Organizations, definen los permisos máximos disponibles, y la limitación crítica es que nunca conceden nada. Una SCP que permite una acción no significa nada sin una política de identidad que también la permita; el permiso efectivo es la intersección. Las SCP tampoco se aplican a la cuenta de gestión, lo que es una razón más para que esa cuenta permanezca bloqueada y sin cargas de trabajo.",
+          "Los límites de permisos resuelven un problema distinto: la delegación segura dentro de una sola cuenta. Un desarrollador que necesita crear roles para su servicio recibe una política IAM que limita los permisos máximos que cualquier rol que cree puede tener jamás. Es libre de iterar dentro del límite y estructuralmente incapaz de superarlo: delegación sin el riesgo permanente de un administrador descontrolado.",
+          "Ambos se componen de forma natural. Las SCP limitan lo que la cuenta entera puede hacer; los límites de permisos limitan lo que los administradores delegados pueden conceder dentro de ella. Dos techos, dos alcances, ningún conflicto, y el examen te pedirá colocar cada uno en la capa correcta."
+        ],
+        "heading": "Barreras: SCP y límites de permisos"
+      },
+      {
+        "body": [
+          "Cuando un socio necesita acceso a uno de tus buckets S3, el patrón seguro es un rol IAM entre cuentas con una política de confianza limitada a la cuenta del socio, con alcance a ese bucket, y un ID externo. El ID externo existe para derrotar el problema del diputado confundido (confused deputy): sin él, una parte maliciosa que también hace negocios con el socio podría engañar a tu rol para que actúe en su nombre. Toda política de confianza de terceros sin un ID externo único es una respuesta incorrecta en el examen.",
+          "Para el acceso del personal en muchas cuentas, IAM Identity Center (el sucesor de AWS SSO) proporciona inicio de sesión único centralizado con conjuntos de permisos: una identidad, muchas cuentas, ninguna clave de larga duración en ninguna parte. Para aplicaciones orientadas al cliente, Amazon Cognito divide el trabajo en dos: los User Pools manejan la autenticación (registro, inicio de sesión, MFA), mientras los Identity Pools federan esas identidades en credenciales temporales de AWS. Los User Pools son el directorio; los Identity Pools son el intermediario hacia el acceso a AWS.",
+          "Las identidades de máquina merecen el mismo tratamiento de cero secretos. Los pipelines CI/CD deberían autenticarse en AWS mediante federación OIDC — GitHub Actions asumiendo un rol de corta duración, por ejemplo — así no hay claves de acceso estáticas que rotar, filtrar o encontrar en un repositorio seis meses después.",
+          "Dos controles avanzados más completan el panorama. La clave de condición aws:PrincipalOrgID restringe una política de recurso a llamantes dentro de tu organización: una barrera de perímetro de datos que bloquea la exfiltración a cuentas externas incluso cuando las credenciales se filtran. Y KMS es el servicio donde mandan las políticas de clave: el descifrado entre cuentas requiere que la política de clave permita explícitamente la cuenta externa, porque KMS por defecto se rige por la autoridad de la política de clave de una forma que la mayoría de los servicios no hacen."
+        ],
+        "heading": "Confiar en externos: roles entre cuentas y federación"
+      },
+      {
+        "body": [
+          "A medida que las cuentas crecen, escribir una política por equipo no escala. El control de acceso basado en atributos (ABAC) usa etiquetas: un principal etiquetado `project=atlas` puede actuar sobre recursos etiquetados `project=atlas`, usando una condición como `\"StringEquals\": {\"aws:ResourceTag/project\": \"${aws:PrincipalTag/project}\"}`. Los nuevos recursos y personas obtienen acceso al ser etiquetados correctamente, sin ediciones de políticas.",
+          "ABAC solo funciona si las etiquetas son confiables. Restringe quién puede cambiar etiquetas con las condiciones `aws:TagKeys` y `aws:RequestTag`, exige etiquetas requeridas con políticas de etiquetas y SCP, y pasa atributos del proveedor de identidad como etiquetas de sesión al iniciar sesión. De lo contrario, un usuario que puede reetiquetar un recurso puede concederse acceso a él."
+        ],
+        "heading": "Control de acceso basado en atributos con etiquetas"
+      }
+    ],
+    "overview": [
+      "IAM básico responde «quién puede hacer qué». IAM avanzado responde las preguntas más difíciles: cómo limitas lo que una cuenta entera puede hacer, delegas administración sin delegar las llaves del reino, confías en identidades fuera de tu organización y eliminas credenciales de larga duración de máquinas que nunca debieron tenerlas.",
+      "Esta lección cubre el conjunto de herramientas IAM de nivel especialidad: políticas de control de servicio (SCP), límites de permisos, roles entre cuentas y el problema del diputado confundido (confused deputy), Cognito, IAM Identity Center y federación OIDC para cargas de trabajo. (SCS-C03 Dominio 4: Gestión de identidades y accesos.)"
+    ]
+  },
+  "awss-data-protection": {
+    "cheatSheet": [
+      [
+        "Claves administradas por el cliente",
+        "Controlas política, rotación, auditoría: la respuesta de examen para datos regulados."
+      ],
+      [
+        "Política de clave KMS",
+        "Puerta principal; el uso entre cuentas requiere que la política de clave lo permita."
+      ],
+      [
+        "Cifrado de sobre",
+        "Datos cifrados con una clave de datos; la clave de datos cifrada por la clave KMS."
+      ],
+      [
+        "Concesiones KMS (grants)",
+        "Delegación temporal, con alcance, programática sin editar la política de clave."
+      ],
+      [
+        "SSE-S3 vs. SSE-KMS vs. SSE-C",
+        "Claves AWS (gratis) vs. tus claves KMS (auditoría CloudTrail por descifrado) vs. tus claves por completo."
+      ],
+      [
+        "Claves de bucket S3",
+        "Clave de datos KMS a nivel de bucket reutilizada por objeto; recorta costos KMS hasta 99 %."
+      ],
+      [
+        "CloudHSM",
+        "HSM dedicado de un solo inquilino, FIPS 140-2 Nivel 3; para mandatos donde el personal AWS no debe alcanzar claves."
+      ],
+      [
+        "Criptodestrucción",
+        "Destruye el material de clave para hacer el texto cifrado permanentemente irrecuperable."
+      ],
+      [
+        "ACM",
+        "Certificados públicos validados por DNS con renovación automática; claves privadas nunca exportables."
+      ],
+      [
+        "Secrets Manager",
+        "Rotación automática y uso compartido entre cuentas; vence a Parameter Store para secretos verdaderos."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Declaración 1  Principal: role/KeyAdmins   Acciones: kms:Create*, kms:Describe*, kms:Enable*, kms:Put*, kms:ScheduleKeyDeletion ...\nDeclaración 2  Principal: role/AppRole     Acciones: kms:Encrypt, kms:Decrypt, kms:GenerateDataKey*\n(ningún principal obtiene ambas)",
+        "explanation": "Los administradores de clave pueden gestionar la clave pero no usarla para descifrar datos, y la aplicación puede usarla pero no cambiarla: separación de funciones.",
+        "title": "Política de clave KMS que separa administradores y usuarios"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Conceptos de AWS KMS",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+      },
+      {
+        "title": "Cifrado de datos S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+      },
+      {
+        "title": "Guía del usuario de Macie — ¿Qué es?",
+        "url": "https://docs.aws.amazon.com/macie/latest/userguide/what-is-macie.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "KMS ofrece tres tipos de claves. Las claves administradas por AWS son el valor por defecto: AWS controla la política y la rotación. Las claves administradas por el cliente te dan control de la política de clave, la rotación y la granularidad de auditoría, y el examen las espera para datos regulados o muy sensibles. Las claves propiedad de AWS viven por completo dentro de los servicios para su uso interno. La diferencia práctica que más importa: con claves administradas por AWS no puedes ver ni editar la política de clave, lo que limita tanto el control como la auditabilidad.",
+          "KMS evalúa la política de clave como puerta principal. El descifrado entre cuentas solo funciona si la política de clave permite explícitamente la cuenta externa: un permiso IAM en la cuenta del llamante es insuficiente, una inversión de la intuición habitual de «cualquier lado permite» de S3. Las concesiones (grants) proporcionan delegación temporal y programática sin editar la política duradera: un servicio de AWS que necesita uso limitado de la clave recibe una concesión con alcance y expirable en lugar de un cambio de política.",
+          "El cifrado de sobre es la razón por la que KMS escala. Tus datos se cifran con una clave de datos; la clave de datos se cifra con la clave KMS. GenerateDataKey devuelve tanto la clave de datos en texto plano (úsala y luego descártala de la memoria) como la versión cifrada (guárdala junto al texto cifrado). El material de clave en texto plano nunca reposa en ningún lugar más tiempo del necesario. La rotación automática de claves administradas por el cliente genera nuevo material de respaldo cada año conservando el antiguo, así que el texto cifrado existente sigue descifrándose: rotación sin recifrado masivo."
+        ],
+        "heading": "KMS: claves, políticas y cifrado de sobre"
+      },
+      {
+        "body": [
+          "Para S3, la familia SSE es una escalera de control. SSE-S3 es gratuito y simple con claves administradas por AWS. SSE-KMS usa tus claves KMS y te da la pista de auditoría — cada descifrado registrado en CloudTrail con la identidad solicitante — al costo de llamadas a la API de KMS, que las claves de bucket de S3 (Bucket Keys) reducen hasta un 99 % reutilizando una clave de datos a nivel de bucket. SSE-C significa que administras las claves por completo. Exige cifrado con cifrado por defecto del bucket y una política de bucket que deniegue PutObject sin el encabezado de cifrado; exige TLS en tránsito con una política que deniegue solicitudes donde aws:SecureTransport es falso.",
+          "Para los requisitos más estrictos — donde ni siquiera el personal de AWS debe poder acceder al material de clave — CloudHSM proporciona hardware dedicado de un solo inquilino FIPS 140-2 Nivel 3 que tú administras, o KMS con un almacén de claves externo. KMS estándar es multiinquilino y administrado por AWS; elige CloudHSM para mandatos regulatorios y KMS para todo lo demás. Y cuando los datos deben ser demostrablemente irrecuperables, la criptodestrucción (crypto-shredding) — destruir el material de clave KMS para que el texto cifrado nunca pueda descifrarse — es la respuesta aceptada; eliminar solo objetos S3 deja copias replicadas atrás.",
+          "Los certificados y secretos completan el panorama. Los certificados públicos de ACM con validación DNS se renuevan automáticamente mientras persista el registro de validación, y sus claves privadas nunca pueden exportarse: una característica de seguridad, no una limitación. Los secretos de aplicación pertenecen a Secrets Manager con rotación automática, recuperados mediante el SDK en tiempo de ejecución; gana frente a Parameter Store SecureString cuando necesitas rotación, uso compartido entre cuentas o rotación integrada con RDS. Las variables de entorno y archivos de configuración nunca son la respuesta.",
+          "Dos controles de inmutabilidad merecen mención juntos. S3 Object Lock en modo de cumplimiento da garantías WORM — los objetos no pueden eliminarse ni sobrescribirse hasta que expira la retención, ni siquiera por root — para retención regulatoria. Macie cierra el ciclo de descubrimiento: más allá de la clasificación inicial de PII/PHI en S3, monitorea continuamente datos sensibles nuevos y enruta hallazgos a Security Hub, porque la protección de datos es una postura que deriva."
+        ],
+        "heading": "Cifrado en la práctica: S3, EBS, TLS y secretos"
+      },
+      {
+        "body": [
+          "El cifrado protege la confidencialidad; la disponibilidad necesita controles separados. El versionado de S3 (Versioning) conserva versiones anteriores de objetos sobrescritos o eliminados, y S3 Object Lock en modo de cumplimiento impide que cualquiera, incluido el usuario root, elimine una versión hasta su fecha de retención. MFA Delete añade un segundo factor para eliminaciones permanentes.",
+          "Para copias de seguridad entre servicios, AWS Backup con bloqueo de bóveda hace inmutables los puntos de recuperación, y copiar copias a una cuenta separada significa que un atacante que compromete credenciales de producción no puede también eliminar las copias. Monitorea también KMS: la eliminación programada de clave tiene un período de espera de 7 a 30 días precisamente para que una alarma en `ScheduleKeyDeletion` te dé tiempo de cancelar una solicitud maliciosa o errónea."
+        ],
+        "heading": "Proteger datos contra eliminación y ransomware"
+      }
+    ],
+    "overview": [
+      "La protección de datos es el dominio donde el examen es más implacable, porque las distinciones son precisas y la elección incorrecta falla en silencio. SSE-S3 frente a SSE-KMS no es una pregunta de trivia: determina si cada descifrado se registra con una identidad adjunta. Una política de clave no es solo otra política: para KMS es la puerta principal, y malentender eso rompe arquitecturas entre cuentas.",
+      "Esta lección cubre el conjunto completo de cifrado y secretos: tipos de claves KMS y políticas, cifrado de sobre, la familia SSE, CloudHSM, gestión de certificados con ACM, Secrets Manager y el ciclo de descubrimiento de datos con Macie. (SCS-C03 Dominio 5: Protección de datos.)"
+    ]
+  },
+  "awss-secure-compute": {
+    "cheatSheet": [
+      [
+        "Inspector",
+        "Evaluación de vulnerabilidades y alcanzabilidad de red para EC2, imágenes ECR, código Lambda."
+      ],
+      [
+        "GuardDuty vs. Inspector",
+        "GuardDuty encuentra comportamiento malicioso activo; Inspector encuentra CVE parcheables."
+      ],
+      [
+        "Patch Manager",
+        "Parcheo automatizado programado con líneas base e informes de cumplimiento."
+      ],
+      [
+        "Session Manager",
+        "Acceso shell autenticado por IAM sin claves; sin puertos entrantes, totalmente registrado."
+      ],
+      [
+        "IMDSv2",
+        "Servicio de metadatos orientado a sesión resistente a SSRF; impónlo vía SCP más regla Config."
+      ],
+      [
+        "Lección Capital One",
+        "SSRF contra IMDSv1 más rol demasiado amplio: impone IMDSv2 y mínimo privilegio."
+      ],
+      [
+        "Refuerzo EKS",
+        "Punto de enlace de clúster privado; Pod Identity/IRSA para permisos IAM por pod."
+      ],
+      [
+        "Refuerzo Lambda",
+        "Rol de mínimo privilegio, VPC sin Internet salvo necesidad, variables de entorno cifradas con KMS."
+      ],
+      [
+        "Image Builder",
+        "AMI reforzadas, probadas, versionadas automatizadas: imágenes doradas, sin copos de nieve."
+      ],
+      [
+        "Nitro Enclaves",
+        "Cómputo aislado atestiguado para procesamiento muy sensible; sin acceso admin."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "aws ec2 modify-instance-metadata-options --instance-id i-0abc123 \\\n  --http-tokens required --http-put-response-hop-limit 1\n\n# La llamada IMDSv2 necesita primero un token de sesión:\nTOKEN=<redacted>\n  -H 'X-aws-ec2-metadata-token-ttl-seconds: 300')\ncurl -s -H \"X-aws-ec2-metadata-token: $TOKEN\" \\\n  http://169.254.169.254/latest/meta-data/iam/security-credentials/",
+        "explanation": "El paso PUT-para-token y el límite de salto de 1 derrotan la mayoría de ataques SSRF que intentaban leer credenciales de instancia mediante IMDSv1.",
+        "title": "Exigir IMDSv2"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Systems Manager — ¿Qué es?",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
+      },
+      {
+        "title": "Guía del usuario de Inspector — Introducción",
+        "url": "https://docs.aws.amazon.com/inspector/latest/userguide/inspector_introduction.html"
+      },
+      {
+        "title": "Seguridad de Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Amazon Inspector evalúa lo que GuardDuty no: vulnerabilidades de software y alcanzabilidad de red en instancias EC2, imágenes de contenedores ECR y código de funciones Lambda. GuardDuty encuentra comportamiento malicioso activo; Inspector encuentra los CVE parcheables que un atacante explotaría después. Operacionalízalo a escala agregando hallazgos a Security Hub, priorizando por explotabilidad en lugar de gravedad bruta, y conduciendo la remediación mediante Systems Manager Patch Manager: parcheo programado y automatizado con líneas base e informes de cumplimiento en toda la flota. Hallazgos sin pipeline de remediación son solo ruido.",
+          "Desplaza también el escaneo a la izquierda: ejecuta Inspector en imágenes ECR en el pipeline CI/CD para que las compilaciones fallen ante CVE críticos antes de que imágenes vulnerables lleguen a producción. Y produce las imágenes mismas de forma segura con EC2 Image Builder, que construye automáticamente AMI reforzadas, probadas y versionadas: cada instancia arranca desde una base conocida buena en lugar de un servidor copo de nieve que alguien configuró a mano hace tres años.",
+          "Para el acceso diario, SSM Session Manager reemplaza por completo SSH con pares de claves: sin puertos entrantes, sin claves de larga duración, sesiones autenticadas por IAM con registro completo en CloudTrail y CloudWatch. Elimina todo el problema de gestión de claves SSH — distribución, rotación, salida de personal — en un solo movimiento arquitectónico."
+        ],
+        "heading": "Encontrar y corregir: Inspector y Systems Manager"
+      },
+      {
+        "body": [
+          "El servicio de metadatos de instancia merece su reputación. La brecha de Capital One de 2019 enseñó el patrón a la industria: una falsificación de solicitud del lado del servidor (SSRF) contra IMDSv1 permitió a un atacante robar las credenciales del rol de la instancia, y un rol demasiado amplio convirtió el robo en una brecha masiva de datos. La corrección es IMDSv2 — orientado a sesión, resistente a SSRF — impuesto a escala con una SCP o política IAM que deniegue RunInstances a menos que IMDSv2 sea requerido, más una regla de Config vigilando la deriva.",
+          "Haz lo seguro por defecto a nivel de flota: las plantillas de lanzamiento de Auto Scaling deberían imponer IMDSv2 y volúmenes EBS cifrados, así cada instancia que la flota lanza hereda automáticamente la base. Las correcciones por instancia no sobreviven al siguiente evento de escalado.",
+          "Las cargas de contenedor y sin servidor tienen sus propias listas de refuerzo. Los puntos de enlace de clúster EKS deberían ser privados, alcanzables por redes autorizadas, VPN o bastión, nunca un punto de enlace público abierto al mundo. EKS Pod Identity (y su predecesor IRSA) da a cada pod permisos IAM finos sin compartir las credenciales del rol de nodo. Una función Lambda que procesa PII necesita tres cosas juntas: un rol de ejecución de mínimo privilegio, despliegue en VPC sin camino a Internet salvo que se requiera, y variables de entorno cifradas con KMS. Delimita identidad, red y secretos como un solo diseño, no tres ideas tardías.",
+          "Para el procesamiento más sensible, Nitro Enclaves proporciona entornos de cómputo aislados y atestiguados en EC2 — sin almacenamiento persistente, sin acceso de administrador, atestiguación criptográfica del código que corre dentro — para cargas como manejo de claves donde ni siquiera el anfitrión debe ser confiable."
+        ],
+        "heading": "Reforzar el tiempo de ejecución: IMDSv2, EKS y Lambda"
+      },
+      {
+        "body": [
+          "Para contenedores, escanea imágenes en Amazon ECR (Inspector se integra con él), usa imágenes base mínimas, ejecuta como usuario no root y pon el sistema de archivos raíz en solo lectura donde la aplicación lo permita. Da a cada tarea ECS o pod EKS su propio rol IAM (roles de tarea, o EKS Pod Identity / IRSA) en lugar de compartir el rol del nodo, así un contenedor comprometido no hereda cada permiso del anfitrión.",
+          "Para Lambda, da a cada función su propio rol de ejecución de alcance estrecho, guarda secretos en Secrets Manager o Parameter Store en lugar de variables de entorno en texto plano, fija concurrencia reservada para limitar abuso, y habilita firma de código para que solo corran paquetes de despliegue aprobados. Inspector también escanea funciones Lambda en busca de dependencias vulnerables."
+        ],
+        "heading": "Reforzar cargas de contenedor y sin servidor"
+      }
+    ],
+    "overview": [
+      "El cómputo es donde las vulnerabilidades se vuelven brechas. Una biblioteca sin parchear, una instancia alcanzable por SSH desde Internet, un servicio de metadatos que entrega credenciales con demasiada libertad: cada uno es una pequeña mala configuración hasta que un atacante los ensambla en un camino. El examen de especialidad trata el refuerzo de cargas de trabajo como una disciplina con herramientas AWS específicas, no consejos generales.",
+      "Esta lección cubre el conjunto de seguridad de cómputo: Inspector para evaluación de vulnerabilidades, Systems Manager para parcheo y acceso sin claves, imposición de IMDSv2 y la brecha que lo hizo famoso, refuerzo de EKS y Lambda, y el pipeline de imagen dorada que hace lo seguro por defecto. (SCS-C03 Dominio 3: Seguridad de infraestructura.)"
+    ]
+  },
+  "awss-governance": {
+    "cheatSheet": [
+      [
+        "Estructura de cuentas",
+        "Cuenta de gestión más cuentas por carga/entorno; SCP y registro centralizado."
+      ],
+      [
+        "Cuenta de gestión",
+        "Sin cargas de trabajo nunca; superficie de ataque mínima para facturación, Organizations, SCP."
+      ],
+      [
+        "Account Factory",
+        "Aprovisionamiento estandarizado de cuentas conformes con líneas base aplicadas automáticamente."
+      ],
+      [
+        "Preventivo vs. detectivo",
+        "Preventivo (SCP) bloquea; detectivo (reglas Config) señala después."
+      ],
+      [
+        "Administrador delegado",
+        "Gestión central de herramientas de seguridad sin uso diario de la cuenta de gestión."
+      ],
+      [
+        "Cuenta de archivo de registros",
+        "Registros CloudTrail/Config centralizados inmutables; MFA Delete contra manipulación."
+      ],
+      [
+        "Paquetes de conformidad",
+        "Líneas base de cumplimiento del benchmark CIS desplegables; el historial se exporta como evidencia de auditoría."
+      ],
+      [
+        "Audit Manager",
+        "Recopilación continua de evidencia mapeada a CIS, PCI, HIPAA."
+      ],
+      [
+        "Artifact",
+        "Informes de terceros bajo demanda (SOC 2, ISO 27001) para aseguramiento."
+      ],
+      [
+        "Pista de auditoría mínima",
+        "CloudTrail validado en toda la organización a archivo bloqueado, Config en todas partes, retención 1+ año."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    { \"Effect\": \"Deny\", \"Action\": \"organizations:LeaveOrganization\", \"Resource\": \"*\" },\n    { \"Effect\": \"Deny\", \"NotAction\": [\"iam:*\", \"sts:*\", \"organizations:*\", \"support:*\"],\n      \"Resource\": \"*\",\n      \"Condition\": { \"StringNotEquals\": { \"aws:RequestedRegion\": [\"eu-west-1\", \"us-east-1\"] } } }\n  ]\n}",
+        "explanation": "Las SCP fijan los permisos máximos para cada cuenta miembro, incluido su usuario root. Los servicios globales se excluyen para que la barrera de región no rompa IAM.",
+        "title": "SCP que bloquea salir de la organización y regiones sin uso"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Organizations — Introducción",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      },
+      {
+        "title": "AWS Config — ¿Qué es?",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      },
+      {
+        "title": "Control Tower — ¿Qué es?",
+        "url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "La estructura recomendada es una cuenta de gestión más cuentas separadas por carga de trabajo y entorno, gobernadas por SCP con registro centralizado. El límite de cuenta es el aislamiento más fuerte que ofrece AWS: una carga comprometida nunca puede alcanzar facturación, Organizations o controles SCP si esos viven en una cuenta que no ejecuta nada. La cuenta más privilegiada hace lo menos: sin cargas de trabajo en la cuenta de gestión, nunca.",
+          "Las cuentas nuevas deberían nacer conformes. Account Factory de Control Tower aprovisiona cuentas estandarizadas y preaprobadas con líneas base aplicadas automáticamente — destinos de registro, barreras, valores por defecto de cifrado — así los equipos nunca parten de una cuenta vacía y sin gobierno. Las barreras vienen en dos sabores: las preventivas (SCP) bloquean acciones no conformes antes de que ocurran, mientras las detectivas (reglas Config) las señalan después. Prevén lo que puedas; detecta el resto.",
+          "Las operaciones diarias de seguridad corren desde una cuenta de administrador delegado, no la cuenta de gestión. GuardDuty, Security Hub y Macie se gestionan centralmente desde la cuenta delegada, manteniendo mínima la superficie de ataque de la cuenta de gestión. Y la pista de auditoría vive en una cuenta dedicada de archivo de registros: registros CloudTrail y Config inmutables y centralizados de cada cuenta, protegidos con MFA Delete para que ni un administrador comprometido pueda borrar el historial."
+        ],
+        "heading": "La base multicuenta"
+      },
+      {
+        "body": [
+          "El cumplimiento a escala es continuo o es ficción. Despliega paquetes de conformidad de Config — el paquete del benchmark CIS, por ejemplo — en toda la organización mediante un agregador Config, y los recursos no conformes más su historial se vuelven evidencia exportable. La evidencia continua vence a las capturas puntuales, y es lo que los auditores realmente quieren: prueba de que el control se mantuvo cada día, no solo el día de la evaluación.",
+          "AWS Audit Manager convierte datos de Config y CloudTrail en informes listos para auditores mapeados a marcos como CIS, PCI e HIPAA. AWS Artifact suministra la otra mitad de la diligencia debida: informes de auditoría de terceros bajo demanda — SOC 2, ISO 27001 — probando los propios controles de AWS sin auditar tú al proveedor.",
+          "La gobernanza necesita una línea base escrita contra la cual automatizar: las SCP requeridas, reglas Config, destinos de registro, valores por defecto de cifrado y patrones de red, codificados e impuestos en lugar de documentados y esperados. Una estrategia de etiquetado pertenece a esa línea base e impuesta por política, porque SCP, reglas Config, asignación de costos y enrutamiento de hallazgos se basan en etiquetas consistentes: los recursos sin etiquetar escapan por completo a la gobernanza.",
+          "Durante un incidente, la arquitectura se paga sola: CloudTrail entre cuentas se consulta desde la cuenta de archivo de registros con Athena o CloudTrail Lake sobre el bucket centralizado: una superficie de consulta para cada cuenta. Los hallazgos se enrutan automáticamente mediante perspectivas personalizadas de Security Hub y reglas EventBridge, dirigidos por cuenta, gravedad y etiquetas de recurso al canal del equipo propietario. Y la pista de auditoría mínima que un arquitecto SCS-C03 debería diseñar es explícita: CloudTrail en toda la organización con validación de registros a un archivo bloqueado, Config registrando en todas partes y al menos un año de retención. No puedes investigar lo que no registraste."
+        ],
+        "heading": "Cumplimiento continuo y evidencia de auditoría"
+      },
+      {
+        "body": [
+          "Los auditores esperan cada vez más evidencia durante un período, no una instantánea. AWS Audit Manager mapea controles de marcos como CIS, PCI DSS o SOC 2 a evidencia automatizada recopilada de Config, CloudTrail y Security Hub, y ensambla informes de evaluación. AWS Artifact proporciona los propios informes de cumplimiento de AWS, como sus informes SOC y certificaciones, para la mitad del proveedor del modelo compartido.",
+          "Los estándares de seguridad de Security Hub dan una puntuación continua por cuenta y control, que funciona bien como métrica de gobernanza cuando se sigue en el tiempo. Combínalo con remediación automática para hallazgos de bajo riesgo y alto volumen (por ejemplo, habilitar el bloqueo de acceso público de S3) y con excepciones documentadas en un registro con propietarios y fechas de vencimiento."
+        ],
+        "heading": "Probar el cumplimiento continuamente"
+      }
+    ],
+    "overview": [
+      "La seguridad a escala de una cuenta es una lista de verificación. La seguridad a escala de cien cuentas es un sistema de gobierno: quién puede crear cuentas, qué barreras se aplican automáticamente, dónde vive la pista de auditoría y cómo pruebas todo eso a un regulador. El examen de especialidad trata la gobernanza como arquitectura, no papeleo.",
+      "Esta lección cubre gobernar AWS a escala: la estructura multicuenta, el papel austero de la cuenta de gestión, las barreras de Control Tower, la administración delegada, el cumplimiento continuo con Config y el pipeline de evidencia de auditoría. (SCS-C03 Dominio 6: Fundamentos de seguridad y gobernanza.)"
     ]
   }
 };
