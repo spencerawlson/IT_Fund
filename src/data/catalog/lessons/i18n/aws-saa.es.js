@@ -1,14 +1,14 @@
 // Traducción al español (registro « tú ») de las lecciones de
-// AWS Solutions Architect – Associate (8/11: saa-iam …
-// saa-databases en orden de lecciones, añadidas el 2026-12-22;
-// quedan saa-caching-cdn, saa-compute-cost y saa-storage-cost) —
-// fuente de autor únicamente, leída por scripts/export-content.mjs.
-// Nunca importar desde el código de la aplicación: los cuerpos
-// premium traducidos pasan por la API de contenido con derecho de
-// acceso, como el inglés. Estructura estrictamente paralela a
-// ../aws-saa.js; la prueba de paridad src/i18n/lessonI18n.test.js
-// lo verifica. Los comandos, el código y las siglas quedan en
-// inglés; los comentarios y etiquetas se traducen.
+// AWS Solutions Architect – Associate (11/11: saa-iam …
+// saa-storage-cost en orden de lecciones, últimas 3 añadidas el
+// 2026-12-22) — fuente de autor únicamente, leída por
+// scripts/export-content.mjs. Nunca importar desde el código de la
+// aplicación: los cuerpos premium traducidos pasan por la API de
+// contenido con derecho de acceso, como el inglés. Estructura
+// estrictamente paralela a ../aws-saa.js; la prueba de paridad
+// src/i18n/lessonI18n.test.js lo verifica. Los comandos, el código y
+// las siglas quedan en inglés; los comentarios y etiquetas se
+// traducen.
 
 /** @type {Record<string, import('../../schema').LessonContent>} */
 export default {
@@ -769,6 +769,291 @@ export default {
     "overview": [
       "La selección de bases de datos es la prueba más pura del juicio arquitectónico del examen: una docena de motores gestionados, cada uno con una carga que domina y varias que apenas sobrevive. Las preguntas describen patrones de acceso —búsquedas por clave en milisegundos a escala planetaria, uniones de petabytes, recorridos de grafos— y la respuesta correcta es el motor construido para ese patrón.",
       "Esta lección cubre el núcleo relacional (RDS y Aurora), los motores especializados (DynamoDB, ElastiCache, Neptune, Redshift y el resto) y la migración con mínima caída. El marco de decisión es constante en todo: ajusta primero el modelo de datos y el patrón de acceso, y deja que el costo y las operaciones sigan."
+    ]
+  },
+  "saa-caching-cdn": {
+    "cheatSheet": [
+      [
+        "CloudFront",
+        "CDN global que almacena en caché en ubicaciones perimetrales para entrega de baja latencia."
+      ],
+      [
+        "Origin Access Control",
+        "Permite a CloudFront servir contenido privado de S3 de forma segura."
+      ],
+      [
+        "URL/cookies firmadas",
+        "Tokens de acceso de duración limitada para contenido privado de CloudFront."
+      ],
+      [
+        "CloudFront Functions",
+        "Código perimetral ligero en la solicitud/respuesta del visitante."
+      ],
+      [
+        "Lambda@Edge",
+        "Lambda completo en más activadores perimetrales; más pesado que CF Functions."
+      ],
+      [
+        "Global Accelerator",
+        "IP anycast estáticas para TCP/UDP; enrutamiento al punto óptimo fuera de internet."
+      ],
+      [
+        "Cache-aside",
+        "La app consulta la caché, recurre a la base de datos y rellena si falla; ideal con muchas lecturas."
+      ],
+      [
+        "ElastiCache Redis",
+        "Estructuras ricas (conjuntos ordenados, pub/sub) con opciones de persistencia."
+      ],
+      [
+        "ElastiCache Memcached",
+        "Caché simple multihilo; sin replicación ni persistencia."
+      ],
+      [
+        "Clases de precio",
+        "Restringen las ubicaciones perimetrales de CloudFront para recortar costos con audiencias regionales."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "def get_product(pid):\n    key = f'product:{pid}'\n    cached = redis.get(key)\n    if cached:\n        return json.loads(cached)          # acierto de caché\n    row = db.query('SELECT * FROM products WHERE id=%s', (pid,))\n    redis.setex(key, 300, json.dumps(row))  # caché 5 min\n    return row",
+        "explanation": "La aplicación consulta primero la caché y la rellena si falla. El TTL acota cuán obsoletos pueden estar los datos; las escrituras deben eliminar o actualizar la clave.",
+        "title": "Cache-aside con ElastiCache"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Guía para desarrolladores de CloudFront — Introducción",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      },
+      {
+        "title": "ElastiCache para Redis — ¿Qué es?",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/WhatIs.html"
+      },
+      {
+        "title": "Caché de API Gateway",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-caching.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "CloudFront es la red de entrega de contenido: una malla global de ubicaciones perimetrales que almacenan respuestas en caché cerca de los visitantes, para que un usuario en Sídney no espere a un origen en Virginia. Sirve activos estáticos por defecto y también acelera el contenido dinámico, y los orígenes privados de S3 se mantienen privados mediante Origin Access Control: la política del bucket concede acceso a la distribución de CloudFront, nunca al público.",
+          "El contenido restringido usa URL firmadas o cookies firmadas: tokens de duración limitada, opcionalmente vinculados a una IP, que conceden acceso sin exponer el origen. Cuando los despliegues cambian el contenido, la invalidación purga la caché perimetral: eficaz pero medida y facturada, razón por la que los nombres de archivo versionados (app-v2.js en lugar de app.js) son el patrón más limpio: los nombres nuevos evitan la caché de forma natural, sin purga. La conmutación por error de origen añade resiliencia: un grupo de orígenes primario con uno secundario que toma el relevo cuando las comprobaciones de estado fallan.",
+          "El cómputo perimetral se divide por peso. CloudFront Functions ejecuta JavaScript ligero en la solicitud y la respuesta del visitante: reescrituras de encabezados, redirecciones simples, comprobaciones de tokens. Lambda@Edge ejecuta funciones Lambda completas en más puntos de activación, incluida la solicitud y la respuesta de origen, para trabajo más pesado como flujos de autenticación y transformación de contenido. La distinción del examen es el alcance: simple y orientado al visitante significa CloudFront Functions; complejo o que toca el origen significa Lambda@Edge."
+        ],
+        "heading": "CloudFront como puerta de entrada"
+      },
+      {
+        "body": [
+          "CloudFront habla HTTP y HTTPS. Para todo lo demás —protocolos de juegos, VoIP, TCP y UDP personalizados— Global Accelerator proporciona dos direcciones IP anycast estáticas que enrutan a cada usuario al punto de conexión óptimo de AWS. Las IP estáticas resuelven problemas operativos reales: los firewalls de los clientes pueden incluirlas en listas de permitidos, el retraso de propagación DNS desaparece de la conmutación por error y los usuarios obtienen la red troncal de AWS en lugar de la internet pública desde el perímetro más cercano.",
+          "El enrutamiento basado en latencia de Route 53 es el complemento en la capa DNS: cada usuario se resuelve a la región con la latencia medida más baja. La caché de API Gateway desempeña el mismo papel una capa más arriba, almacenando respuestas de API en la puerta de enlace para que las llamadas idénticas repetidas nunca lleguen al backend. El patrón es constante: identifica el trabajo repetido e interceptalo lo más cerca posible del solicitante.",
+          "Las clases de precio son la palanca de costo de CloudFront: restringe la distribución a menos ubicaciones perimetrales —solo Norteamérica y Europa, por ejemplo— cuando la audiencia es regional y la huella global es gasto desperdiciado. El diseño de rendimiento y el diseño de costos son el mismo ejercicio aquí, razón por la que el examen coloca las preguntas de caché tanto en el dominio de rendimiento como en el de costos."
+        ],
+        "heading": "Cuando la CDN no basta"
+      },
+      {
+        "body": [
+          "Detrás del perímetro, las cachés de aplicación protegen la base de datos. Cache-aside es la estrategia predeterminada para cargas con muchas lecturas: la aplicación consulta la caché, recurre a la base de datos si falla y rellena la caché con el resultado: la página de catálogo que se lee mil veces por cada escritura. Write-through conviene a necesidades de coherencia con muchas escrituras, pero es más raro en los escenarios del examen. ElastiCache implementa ambas: Redis para estructuras de datos y persistencia, Memcached para velocidad simple multihilo.",
+          "Cada caché introduce dos modos de fallo que el examen sondea. Datos obsoletos: los TTL deben reflejar cuán fresca debe ser la respuesta, y la invalidación debe ser una ruta diseñada, no una ocurrencia tardía. La estampida (thundering herd): cuando expira una clave popular, mil fallos simultáneos golpean la base de datos; se mitiga con TTL con jitter, expiraciones escalonadas, fusión de solicitudes o sirviendo datos ligeramente obsoletos mientras se actualiza en segundo plano.",
+          "Dos detalles de costo se esconden en los diseños de caché. La transferencia de datos entre AZ se factura, así que los servicios habladores —niveles de aplicación martilleando un clúster de caché— deben estar en la misma AZ que su caché, o usar puntos de conexión zonales para mantener el tráfico local. Y DAX frente a ElastiCache es una cuestión de alcance: DAX es la caché dedicada de microsegundos de DynamoDB, mientras que ElastiCache sirve cualquier carga: elige al especialista cuando la base de datos es DynamoDB y al generalista en caso contrario."
+        ],
+        "heading": "La caché dentro de la arquitectura"
+      }
+    ],
+    "overview": [
+      "El rendimiento en AWS rara vez trata de instancias más grandes; trata de acercar los datos a la solicitud. Las cachés perimetrales absorben el tráfico global, las cachés en memoria absorben la carga de la base de datos, y cada capa que añades multiplica la capacidad de las capas que tiene debajo. El examen evalúa la caché como arquitectura: dónde se sitúa la caché, qué guarda y qué ocurre cuando falla.",
+      "Esta lección cubre CloudFront y Global Accelerator en el perímetro, las estrategias de caché dentro de la arquitectura y los compromisos de costo y coherencia que introduce cada caché. Una caché es una decisión de rendimiento con una factura de corrección adjunta: la lección está en leer ambos lados."
+    ]
+  },
+  "saa-compute-cost": {
+    "cheatSheet": [
+      [
+        "On-Demand",
+        "Sin compromiso; para cargas impredecibles, con picos o de corta vida."
+      ],
+      [
+        "Spot",
+        "Capacidad sobrante hasta ~90 % menos; para batch tolerante a interrupciones."
+      ],
+      [
+        "Compute Savings Plan",
+        "Compromete $/hora por 1–3 años; flexible entre familia, región, Fargate, Lambda."
+      ],
+      [
+        "EC2 Instance Savings Plan",
+        "Descuento más profundo bloqueado a una familia de instancias y una región."
+      ],
+      [
+        "Compute Optimizer",
+        "Recomendaciones de ajuste de tamaño con ML desde el historial de CloudWatch."
+      ],
+      [
+        "Graviton",
+        "Instancias ARM con precio-rendimiento materialmente mejor para cargas compatibles."
+      ],
+      [
+        "Instance Scheduler",
+        "Detiene recursos dev/test según un horario en lugar de 24/7."
+      ],
+      [
+        "CUR",
+        "Cost and Usage Report: detalle línea por línea para análisis profundo de costos."
+      ],
+      [
+        "Facturación consolidada",
+        "Una cuenta pagadora agrega descuentos por volumen entre cuentas."
+      ],
+      [
+        "Dedicated Hosts",
+        "Servidores físicos completos para licencias BYOL basadas en sockets."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Carga                          Opción              Ahorro típico vs On-Demand\n-----------------------------  ------------------  --------------------------\nBase web estable 24/7          Savings Plan (1-3a) hasta ~72 %\nBatch que puede reiniciarse    Spot                hasta ~90 %\nPicos impredecibles            On-Demand           0 %\nServidor atado a licencia      Dedicated Host      (cumplimiento, no costo)",
+        "explanation": "Cubre la base predecible con compromisos, ejecuta el trabajo interrumpible en Spot y deja los picos en On-Demand.",
+        "title": "Mezclar opciones de compra"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Ciclo de vida de las instancias EC2",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html"
+      },
+      {
+        "title": "Guía para desarrolladores de AWS Lambda",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      },
+      {
+        "title": "Optimización de costos — Ajuste de tamaño",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/cost-optimization-laying-the-foundation/right-size.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "On-Demand es lo alto de la escala: sin compromiso, precio más alto, la elección correcta para cargas impredecibles, con picos o de corta vida: la startup cuyo tráfico no se puede prever compra aquí flexibilidad. Las instancias Spot son lo bajo: capacidad EC2 sobrante con descuentos de hasta alrededor del 90 %, recuperable con dos minutos de aviso, perfecta para trabajos batch tolerantes a fallos que se ejecutan de noche y toleran la interrupción. Los Spot Fleets mejoran las solicitudes únicas diversificando entre grupos de instancias y manteniendo la capacidad objetivo cuando cambian los precios.",
+          "Las cargas estables se comprometen. Las Reserved Instances bloquean una configuración por uno o tres años con un descuento profundo; los Savings Plans comprometen en cambio un gasto en dólares por hora, razón por la que el examen los prefiere: un Compute Savings Plan se aplica entre familias de instancias, regiones, sistemas operativos, Fargate e incluso Lambda, cambiando un descuento algo menor por mucha más flexibilidad. Un EC2 Instance Savings Plan profundiza más pero sigue siendo estrecho: una familia, una región.",
+          "El nivel web que funciona 24/7 durante dos años es el caso de compromiso de manual: un Compute Savings Plan para flexibilidad, o un EC2 Instance Savings Plan si la familia es segura. El tráfico impredecible se queda en On-Demand. El batch nocturno interrumpible va a Spot. Las preguntas de costos del examen son casi siempre este ejercicio de emparejamiento disfrazado."
+        ],
+        "heading": "La escala de precios"
+      },
+      {
+        "body": [
+          "La instancia más cara es la que no hace nada. Compute Optimizer aplica aprendizaje automático al historial de CloudWatch y recomienda tipos de instancia más pequeños, y el examen espera que recurras a él cada vez que una pregunta mencione flotas sobreaprovisionadas o infrautilizadas. La versión más silenciosa del mismo desperdicio es el mínimo de Auto Scaling sobreaprovisionado: la capacidad que nunca se reduce sigue facturando las 24 horas.",
+          "La programación ataca la dimensión temporal. Un entorno de desarrollo usado ocho horas al día entre semana no tiene por qué ejecutarse las otras 128 horas: Instance Scheduler detiene e inicia recursos según un horario, y el escalado programado ajusta los mínimos de ASG para patrones conocidos. Los recursos inactivos que nadie recuerda se encuentran con Cost Explorer y Trusted Advisor, que señalan los volúmenes sin adjuntar y las instancias olvidadas que acumula cada cuenta.",
+          "Graviton cambia las propias matemáticas de precio-rendimiento: instancias basadas en ARM que ofrecen un precio-rendimiento materialmente mejor —AWS cita hasta un 40 %— para cargas compatibles, que cada vez son la mayoría. Y Lambda invierte la comparación para API con picos: cuando el tráfico es intermitente, pagar por solicitud supera a pagar por hora una instancia que espera entre solicitudes. Fargate está en medio: contenedores de pago por uso sin gestión de servidores, más baratos que EC2 inactivo con baja utilización, más caros que EC2 bien empaquetado con utilización alta sostenida."
+        ],
+        "heading": "Ajuste de tamaño y programación"
+      },
+      {
+        "body": [
+          "Varias cuentas de AWS son una herramienta de gestión de costos, no solo de seguridad. Las cuentas separadas aíslan el gasto de cada equipo para la refacturación, permiten que las políticas de control de servicios vigilen las acciones caras y aun así se agregan bajo la facturación consolidada para que los descuentos por volumen se apliquen en toda la organización. El Cost and Usage Report aporta el detalle línea por línea —cada hora de cada recurso— que alimenta el análisis serio y la detección de anomalías.",
+          "La tenencia dedicada tiene su propia forma de precios que conviene conocer. Las Dedicated Instances se ejecutan en hardware aislado facturado por instancia: la respuesta de cumplimiento ante vecinos ruidosos. Los Dedicated Hosts asignan servidores físicos completos, facturados por host, y existen para licencias basadas en sockets: trae tus propias licencias de Oracle o Windows Server y la visibilidad a nivel de host satisface a los auditores.",
+          "El Free Tier merece un párrafo de advertencia porque el examen pone trampas ahí. El nivel cubre cantidades específicas de uso de servicios específicos, y nada más. Los recursos olvidados siguen facturando tras terminar el proyecto de prueba, y los servicios que el nivel no cubre, como las horas de puerta de enlace NAT y la transferencia de datos, facturan desde el primer byte. La trampa es suponer que «free tier» significa «cuenta gratuita»."
+        ],
+        "heading": "Estructura y visibilidad"
+      }
+    ],
+    "overview": [
+      "El cómputo suele ser la línea más grande de una factura de AWS, y el examen trata la optimización de costos como una disciplina de diseño, no como una ocurrencia contable tardía. La misma carga puede costar el triple o un tercio según tres decisiones: qué modelo de precios encaja con su forma, si está bien dimensionada y si solo se ejecuta cuando hace falta.",
+      "Esta lección cubre la escala de precios de EC2, los instrumentos de compromiso, el ajuste de tamaño y la programación, y los compromisos de serverless. El modelo mental es simple: paga por flexibilidad donde la necesitas, comprométete donde estás seguro y nunca pagues por inactividad."
+    ]
+  },
+  "saa-storage-cost": {
+    "cheatSheet": [
+      [
+        "Política de ciclo de vida",
+        "Automatiza transiciones de nivel y expiración por edad, prefijo o etiqueta."
+      ],
+      [
+        "S3 Intelligent-Tiering",
+        "Mueve objetos automáticamente según el acceso; para acceso desconocido o cambiante."
+      ],
+      [
+        "Glacier Deep Archive",
+        "Retención a largo plazo más barata; recuperación 12–48 h, mínimo 180 días."
+      ],
+      [
+        "One Zone-IA",
+        "IA más barato en una sola AZ; solo para datos reproducibles."
+      ],
+      [
+        "Duraciones mínimas",
+        "IA 30 días, Glacier Flexible 90, Deep Archive 180: eliminar antes factura el resto."
+      ],
+      [
+        "Subidas multipart incompletas",
+        "Facturadas hasta abortarlas; añade una regla de ciclo de vida para limpiarlas."
+      ],
+      [
+        "S3 Storage Lens",
+        "Visibilidad a escala de la organización del uso, la actividad y los impulsores de costo de S3."
+      ],
+      [
+        "Precios de Athena",
+        "Por TB escaneado; Parquet más particionamiento recorta la factura drásticamente."
+      ],
+      [
+        "Transferencia de datos SALIENTE",
+        "La salida a internet se factura; AWS a AWS en la misma región es generalmente gratuita."
+      ],
+      [
+        "Etiquetas de asignación de costos",
+        "Actívalas en Billing para dividir el gasto por equipo o proyecto en Cost Explorer."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Patrón de acceso                  Clase\n--------------------------------  ----------------------------\nDesconocido / cambiante           S3 Intelligent-Tiering\nLectura mensual, ms necesario     S3 Standard-IA\nLectura anual, minutos OK         S3 Glacier Flexible Retrieval\nArchivo de cumplimiento, 12 h OK  S3 Glacier Deep Archive",
+        "explanation": "Las clases más baratas cobran por recuperación y tienen duraciones mínimas de almacenamiento, así que ajusta la clase a la frecuencia y rapidez con que se leen los datos.",
+        "title": "Comparar clases de almacenamiento para 10 TB"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "Clases de almacenamiento de S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      },
+      {
+        "title": "Consideraciones de transición del ciclo de vida de S3",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+      },
+      {
+        "title": "Guía para desarrolladores de AWS Backup",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Las políticas de ciclo de vida de S3 automatizan la curva de temperatura: los registros recientes están en Standard, envejecen a Infrequent Access tras 30 días, luego a Glacier Flexible y por fin a Deep Archive para la cola de cumplimiento de siete años. Cada nivel cambia velocidad de recuperación por precio, y cada uno lleva una duración mínima de almacenamiento —30 días para IA, 90 para Glacier Flexible, 180 para Deep Archive— facturada a prorrata si eliminas antes. Pasar a Deep Archive datos que recuperarás la próxima semana no es ahorro; es una penalización con pasos extra.",
+          "Elige el nivel por patrón de acceso, no solo por etiqueta de precio. S3 Intelligent-Tiering supervisa el acceso y mueve objetos automáticamente entre niveles frecuente e infrecuente: la respuesta cuando los patrones son desconocidos o cambiantes, por una pequeña tarifa de supervisión. Standard-IA frente a One Zone-IA es una cuestión de durabilidad: One Zone-IA es más barato porque almacena en una sola AZ, apto solo para datos reproducibles como medios transcodificados. Glacier Deep Archive, a aproximadamente un dólar por terabyte-mes, es la retención más barata para el conjunto de copias de auditoría anual, con recuperación de 12 a 48 horas que las auditorías anuales toleran con facilidad.",
+          "Dos sutilezas atrapan a la gente. Los objetos pequeños en niveles Glacier incurren en tamaños mínimos facturables, así que archivar millones de archivos diminutos cuesta más de lo que sugieren los bytes: agrega primero. Y Object Lock en modo Compliance convierte la retención en un compromiso de costo: nadie puede eliminar objetos antes de tiempo, así que un periodo de retención demasiado largo factura completo sin escapatoria."
+        ],
+        "heading": "Clasificación en niveles como estrategia"
+      },
+      {
+        "body": [
+          "S3 cobra por solicitud además de por byte, y las cargas con muchas solicitudes pueden gastar más en GET y LIST que en almacenamiento. Las correcciones son arquitectónicas: menos objetos más grandes en lugar de millones de diminutos; reglas de ciclo de vida en lugar de transiciones impulsadas por la aplicación; CloudFront delante de objetos calientes para que el perímetro absorba las solicitudes repetidas. Una carga que hace diez millones de lecturas pequeñas al día es un problema de costo de solicitudes con disfraz de almacenamiento.",
+          "Las subidas multipart incompletas son desperdicio puro: cada parte subida hasta ahora se factura hasta que la subida se completa o se aborta. La respuesta del examen es una regla de ciclo de vida que aborta las subidas incompletas tras N días: configúrala en cada bucket que reciba subidas grandes. La replicación duplica la factura de almacenamiento más las tarifas de transferencia entre regiones, así que replica selectivamente con filtros por prefijo o etiqueta en lugar de buckets enteros.",
+          "La transferencia de datos tiene su propia geografía. La transferencia hacia AWS es gratuita; la transferencia de salida a internet se factura; la transferencia entre AZ se factura; las transferencias en la misma región entre servicios de AWS —EC2 a S3 en la misma región, por ejemplo— son generalmente gratuitas. CloudFront reduce la factura de salida de dos maneras: el contenido en caché se sirve desde el perímetro y las clases de precio recortan la huella perimetral para audiencias regionales. Las instantáneas de EBS facturan incrementalmente por gigabyte-mes de bloques cambiados, razón por la que las políticas de retención de instantáneas importan tanto como sus calendarios."
+        ],
+        "heading": "Los medidores ocultos: solicitudes y transferencia"
+      },
+      {
+        "body": [
+          "Athena factura por terabyte escaneado, lo que convierte el formato de datos en una decisión de costo. Particionar por fecha permite a las consultas saltar prefijos enteros; los formatos columnares como Parquet permiten leer solo las columnas necesarias; la compresión reduce todo. La misma consulta sobre CSV puede costar órdenes de magnitud más que sobre Parquet particionado: la pregunta de costos del lago de datos del examen siempre se responde con formato y particionamiento, nunca con un presupuesto mayor.",
+          "El ajuste de tamaño de EBS sigue el mismo bucle de «medir, luego ajustar» que el cómputo: CloudWatch revela los IOPS y el rendimiento reales, gp3 te permite ajustar los IOPS y el rendimiento aprovisionados independientemente del tamaño del volumen, y los IOPS aprovisionados sin usar en volúmenes io son dinero a cambio de nada. Reducir es seguro cuando las métricas lo respaldan; el desperdicio está en los volúmenes que nadie midió.",
+          "La visibilidad cierra el bucle. S3 Storage Lens da una visión a escala de la organización del uso, los patrones de acceso y los impulsores de costo en cada bucket: la herramienta para encontrar anomalías. Las etiquetas de asignación de costos, activadas en la consola Billing, permiten a Cost Explorer desglosar el gasto por equipo o proyecto para refacturación. Y antes de construir nada, la AWS Pricing Calculator modela el costo de la arquitectura para que la estimación exista antes que la factura."
+        ],
+        "heading": "Economía de formatos y consultas"
+      }
+    ],
+    "overview": [
+      "Las facturas de almacenamiento se esconden en los detalles: el nivel en el que está un objeto, las solicitudes contra él, las transferencias que lo mueven y las consultas que lo escanean. S3 es barato por gigabyte y caro por error: las preguntas de costos del examen sondean exactamente los errores: objetos en el nivel equivocado, patrones de solicitud habladores, subidas multipart olvidadas y consultas de Athena escaneando terabytes de CSV.",
+      "Esta lección cubre la clasificación en niveles impulsada por el ciclo de vida, los medidores ocultos de solicitudes y transferencia, y la economía de los formatos de datos. La disciplina es pensar en ciclo de vida: los datos tienen una temperatura, y cada temperatura tiene un precio."
     ]
   }
 };

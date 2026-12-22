@@ -902,3 +902,49 @@ AWS SAA 8/11 lessons).
   serving English and reporting it.
   Deploy: FedServ pull + restart `itfund-backend` for premium
   lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
+
+## Phase 2 — AWS SAA finisher + CySA+ first 5 (2026-12-22)
+
+Next batch of 8 lessons, chosen by learner-path order: AWS
+Solutions Architect – Associate's last 3 lessons finish that
+course (11/11), then the earliest incomplete course in
+`paths.js` order is Cybersecurity's third course, CompTIA CySA+
+(`cysa-soc-foundations` … `cysa-vuln-management`; CySA+ 5/8
+lessons).
+
+- **Lesson bodies 8** (`saa-caching-cdn`, `saa-compute-cost`,
+  `saa-storage-cost`, `cysa-soc-foundations`, `cysa-vuln-basics`,
+  `cysa-siem-soar`, `cysa-threat-hunting`,
+  `cysa-vuln-management`), authored in
+  `src/data/catalog/lessons/i18n/aws-saa.<lang>.js` (appended) and
+  `src/data/catalog/lessons/i18n/cysa.<lang>.js` (new), structure
+  strictly parallel to the English sources (parity pinned by
+  `src/i18n/lessonI18n.test.js`). Census: 148/228 translated
+  lessons per language.
+- **Cards 184/184, no puzzles** (the same 8 decks: 18 cards each
+  for the 3 AWS SAA decks, 25/26/27/26/26 for the 5 CySA+ decks),
+  authored in `src/data/academy/i18n/aws-saa.<lang>.js` (appended)
+  and `src/data/academy/i18n/cysa.<lang>.js` (new), keyed by the
+  shared card UUIDs (progress/rev untouched), deck
+  titles/summaries reused from the catalogue tranche.
+  Correct-answer length ranks are near-uniform in this tranche
+  (47/45/47/45 per language, longest→shortest; AWS SAA
+  14/13/14/13, CySA+ 33/32/33/32), so every overlay pool stays
+  inside the exporter's 20–30% per-rank guard (audit
+  B-001/B-011/B-012). Census: `translatedCards` 2,083/3,375,
+  `translatedDecks` 120/228, puzzles 31 per language. With the AWS
+  SAA pool complete, the AWS SAA exam now serves fr/es under the
+  all-or-nothing pool rule (pinned in `backend/test_content.py`);
+  the CySA+ pool is not complete yet and still reports English.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind
+  the entitled content API; only excerpts and deck titles join the
+  public bundle (canary-pinned in `scripts/export-content.test.js`).
+- Remaining: 80/228 lesson bodies and 1,292/3,375 cards per
+  language (CySA+'s last 3 lessons `cysa-incident-response`,
+  `cysa-attack-frameworks`, `cysa-reporting` are the nearest
+  finishers; then AWS Security, AI, Terraform, C++, Go, Rust,
+  SQL, Docker and Kubernetes). Untranslated content keeps serving
+  English and reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium
+  lesson/card bodies; frontend (excerpts, deck titles) via Vercel.

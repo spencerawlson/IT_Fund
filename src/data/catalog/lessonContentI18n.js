@@ -37,14 +37,16 @@ import cloudFr from './lessons/i18n/cloud.fr.js';
 import cloudEs from './lessons/i18n/cloud.es.js';
 import awsSaaFr from './lessons/i18n/aws-saa.fr.js';
 import awsSaaEs from './lessons/i18n/aws-saa.es.js';
+import cysaFr from './lessons/i18n/cysa.fr.js';
+import cysaEs from './lessons/i18n/cysa.es.js';
 
 /** Languages with lesson-body translations (English is the source). */
 export const LESSON_I18N_LANGS = ['fr', 'es'];
 
 /** @type {Record<string, Record<string, import('./schema').LessonContent>>} */
 export const LESSON_CONTENT_I18N = {
-  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr, ...gitFr, ...pythonFr, ...cloudFr, ...awsSaaFr },
-  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs, ...gitEs, ...pythonEs, ...cloudEs, ...awsSaaEs },
+  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr, ...gitFr, ...pythonFr, ...cloudFr, ...awsSaaFr, ...cysaFr },
+  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs, ...gitEs, ...pythonEs, ...cloudEs, ...awsSaaEs, ...cysaEs },
 };
 
 // Translation queue: empty — Security+ (9/9), CISSP (25/25, incl. all
@@ -56,10 +58,11 @@ export const LESSON_CONTENT_I18N = {
 // 2026-12-22), Git complete (8/8,
 // 2026-12-19), Python complete (9/9, 2026-12-19/20), Routing
 // complete (10/10, 2026-12-20, incl. rt-routing-security) and
-// Cloud complete (9/9, 2026-12-20/21) and AWS Solutions
-// Architect – Associate first 8 (8/11, saa-iam … saa-databases,
-// 2026-12-22) —
-// 140 lessons per language. Kept as the manifest a future track fills
+// Cloud complete (9/9, 2026-12-20/21), AWS Solutions
+// Architect – Associate complete (11/11, saa-iam …
+// saa-storage-cost, 2026-12-22) and CySA+ first 5 (5/8,
+// cysa-soc-foundations … cysa-vuln-management, 2026-12-22) —
+// 148 lessons per language. Kept as the manifest a future track fills
 // in: lessons not yet translated, in lesson order, with exact
 // English-source counts (verified by lessonI18n.test.js).
 // Counts are per lesson, per language: fr and es each need this much work.

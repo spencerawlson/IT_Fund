@@ -1,22 +1,20 @@
 // Traducción al español (registro « tú ») de los mazos de
-// AWS Solutions Architect – Associate saa-iam … saa-databases
-// (8 mazos, 144 tarjetas, sin rompecabezas) — tramo de tarjetas del
-// 2026-12-22, que acompaña las lecciones AWS SAA traducidas (8/11).
-// FUENTE DE AUTOR ÚNICAMENTE: leída por scripts/export-content.mjs
-// vía cardsI18n.js; nunca importar desde el código de la aplicación
-// (las respuestas premium no deben entrar en el paquete público).
-// Regla del UUID compartido: cada traducción recubre el UUID inglés
-// de la misma tarjeta (el progreso se clavea por UUID), nunca un
-// UUID nuevo ni un rev aumentado. Los comandos, el código y las
-// siglas quedan en inglés. Rangos de longitud de la respuesta
-// correcta uniformes en este tramo (36/36/36/36 de más larga a más
-// corta), dentro de la barrera 20–30 % del exportador. Títulos y
-// resúmenes tomados del tramo de catálogo.
+// AWS Solutions Architect – Associate saa-iam … saa-storage-cost
+// (11 mazos, 198 tarjetas, sin rompecabezas) — tranche de tarjetas
+// del 2026-12-22 (últimos 3 mazos), que acompaña las lecciones AWS
+// SAA traducidas (11/11). FUENTE DE AUTOR ÚNICAMENTE: leída por
+// scripts/export-content.mjs vía cardsI18n.js; nunca importar desde
+// el código de la aplicación (las respuestas premium no deben entrar
+// en el paquete público). Regla del UUID compartido: cada traducción
+// recubre el UUID inglés de la misma tarjeta (el progreso se clavea
+// por UUID), nunca un UUID nuevo ni un rev aumentado. Comandos,
+// código y siglas quedan en inglés. Rangos de longitud de la
+// respuesta correcta uniformes en esta tranche, dentro de la guarda
+// 20–30 % del exportador. Títulos y resúmenes tomados de la tranche
+// de catálogo.
 // Authoring source only — exporter-read; shared-UUID overlays, see cardsI18n.js.
 export default {
   "saa-iam": {
-    "title": "IAM: identidad y acceso",
-    "summary": "Usuarios, roles, políticas, MFA y diseño de mínimo privilegio. (Dominio 1)",
     "cards": {
       "546ede8a-77c7-4cc9-acc3-63ce717a1dca": {
         "a": "Roles de IAM con credenciales temporales de corta duración",
@@ -198,11 +196,11 @@ export default {
         ],
         "x": "Borra las claves sin usar; rota las claves activas según un calendario."
       }
-    }
+    },
+    "summary": "Usuarios, roles, políticas, MFA y diseño de mínimo privilegio. (Dominio 1)",
+    "title": "IAM: identidad y acceso"
   },
   "saa-network-security": {
-    "title": "VPC y seguridad de red",
-    "summary": "Grupos de seguridad frente a NACL, WAF, Shield, PrivateLink y conectividad privada. (Dominio 1)",
     "cards": {
       "0a58b919-2162-4fe9-acfe-616d2b8ea236": {
         "a": "Grupo de seguridad que permite 443 de entrada desde 0.0.0.0/0",
@@ -384,11 +382,11 @@ export default {
         ],
         "x": "Combinado con un endpoint de VPC, S3 nunca atraviesa la Internet pública."
       }
-    }
+    },
+    "summary": "Grupos de seguridad frente a NACL, WAF, Shield, PrivateLink y conectividad privada. (Dominio 1)",
+    "title": "VPC y seguridad de red"
   },
   "saa-data-protection": {
-    "title": "Cifrado y protección de datos",
-    "summary": "KMS, opciones SSE, Secrets Manager, ACM y protección de S3. (Dominio 1)",
     "cards": {
       "e268ebda-46e8-4688-91e3-47554d679baa": {
         "a": "SSE-S3 usa claves gestionadas por S3; SSE-KMS usa claves de KMS que controlas con pistas de auditoría",
@@ -570,11 +568,11 @@ export default {
         ],
         "x": "Los HSM de KMS están validados FIPS 140-3 Nivel 3, y KMS ofrece endpoints FIPS; comprueba el alcance de cumplimiento de la región."
       }
-    }
+    },
+    "summary": "KMS, opciones SSE, Secrets Manager, ACM y protección de S3. (Dominio 1)",
+    "title": "Cifrado y protección de datos"
   },
   "saa-ha-compute": {
-    "title": "Cómputo de alta disponibilidad",
-    "summary": "Multi-AZ, ALB/NLB, Auto Scaling y enrutamiento de Route 53. (Dominio 2)",
     "cards": {
       "b300be4d-db54-40f6-a412-512a7c3e2078": {
         "a": "Despliegue multi-AZ: ALB entre AZ con un grupo de Auto Scaling que abarca subredes",
@@ -756,11 +754,11 @@ export default {
         ],
         "x": "AZ equilibradas son la buena práctica por defecto."
       }
-    }
+    },
+    "summary": "Multi-AZ, ALB/NLB, Auto Scaling y enrutamiento de Route 53. (Dominio 2)",
+    "title": "Cómputo de alta disponibilidad"
   },
   "saa-decoupling": {
-    "title": "Desacoplamiento con colas y eventos",
-    "summary": "SQS, SNS, EventBridge y Step Functions para flujos resilientes. (Dominio 2)",
     "cards": {
       "0d188eca-1ef4-45d5-9c98-bc9b1a491d38": {
         "a": "Cola SQS entre el nivel web y los trabajadores (amortiguación)",
@@ -942,11 +940,11 @@ export default {
         ],
         "x": "Las colas y patrones asíncronos aíslan fallos y permiten escalado independiente."
       }
-    }
+    },
+    "summary": "SQS, SNS, EventBridge y Step Functions para flujos resilientes. (Dominio 2)",
+    "title": "Desacoplamiento con colas y eventos"
   },
   "saa-backup-dr": {
-    "title": "Respaldo y recuperación ante desastres",
-    "summary": "RTO/RPO, estrategias de DR, Aurora Global y automatización de respaldos. (Dominio 2)",
     "cards": {
       "6c5f7ab4-c718-4b28-8337-cb55d7327601": {
         "a": "RTO: qué tan rápido recuperar; RPO: cuánta pérdida de datos es aceptable",
@@ -1128,11 +1126,11 @@ export default {
         ],
         "x": "Usa claves multirregión o recifra con claves de la región destino."
       }
-    }
+    },
+    "summary": "RTO/RPO, estrategias de DR, Aurora Global y automatización de respaldos. (Dominio 2)",
+    "title": "Respaldo y recuperación ante desastres"
   },
   "saa-storage": {
-    "title": "Selección de almacenamiento",
-    "summary": "S3 frente a EBS, EFS y almacenamiento de instancia: elegir el adecuado. (Dominio 3)",
     "cards": {
       "a7eca3c3-dca7-42b6-8f2a-3d9f378d1458": {
         "a": "Amazon EFS, el sistema de archivos compartido gestionado",
@@ -1314,11 +1312,11 @@ export default {
         ],
         "x": "DataSync automatiza y valida; Snowball envía petabytes físicamente."
       }
-    }
+    },
+    "summary": "S3 frente a EBS, EFS y almacenamiento de instancia: elegir el adecuado. (Dominio 3)",
+    "title": "Selección de almacenamiento"
   },
   "saa-databases": {
-    "title": "Selección de bases de datos",
-    "summary": "RDS frente a Aurora, DynamoDB y Redshift: el motor adecuado. (Dominio 3)",
     "cards": {
       "a1c28a74-b53a-4176-87fe-dccc1e711062": {
         "a": "DynamoDB, el almacén NoSQL gestionado",
@@ -1500,6 +1498,566 @@ export default {
         ],
         "x": "Bajo demanda cuesta más por solicitud pero no necesita planificación de capacidad."
       }
-    }
+    },
+    "summary": "RDS frente a Aurora, DynamoDB y Redshift: el motor adecuado. (Dominio 3)",
+    "title": "Selección de bases de datos"
+  },
+  "saa-caching-cdn": {
+    "cards": {
+      "69dc2c4b-e7aa-46da-8aaf-2c18e5cc4499": {
+        "a": "CDN CloudFront",
+        "q": "Una audiencia global necesita contenido estático de baja latencia. ¿Qué servicio?",
+        "wrong": [
+          "S3 directo (como regla)",
+          "ALB en una sola región",
+          "Route 53 solo (en la práctica estándar)"
+        ],
+        "x": "Almacena en caché en ubicaciones perimetrales; se integra con S3, ALB y WAF."
+      },
+      "df98e1e6-2866-4110-bab4-aef344a527e6": {
+        "a": "Protocolos no HTTP, IP estáticas o la ruta más rápida para contenido dinámico",
+        "q": "CloudFront frente a Global Accelerator: ¿cuándo Global Accelerator?",
+        "wrong": [
+          "Sitio web estático",
+          "Caché HTTP",
+          "Siempre CloudFront, ya que su red perimetral también acelera tráfico TCP y UDP en todo el mundo"
+        ],
+        "x": "Las IP anycast enrutan al perímetro óptimo; CloudFront es caché HTTP(S)."
+      },
+      "442f5b91-8d06-494f-8798-0089c1f7c132": {
+        "a": "URL de duración limitada, opcionalmente vinculadas a IP, para contenido privado, en este diseño",
+        "q": "¿Cómo restringen contenido las URL/cookies firmadas de CloudFront?",
+        "wrong": [
+          "Buckets públicos",
+          "Políticas IAM, concediendo acceso firmado a contenido privado a visitantes anónimos",
+          "Grupos de seguridad"
+        ],
+        "x": "Tu aplicación las genera; CloudFront valida la firma."
+      },
+      "8b925beb-1ab1-4be2-b127-5f86bfcaf3b6": {
+        "a": "CloudFront Functions: lógica perimetral ligera; Lambda@Edge: cómputo completo en el perímetro",
+        "q": "¿CloudFront Functions frente a Lambda@Edge?",
+        "wrong": [
+          "Lambda@Edge: lógica ligera de encabezados; CloudFront Functions: cómputo completo en la región",
+          "Lambda@Edge es más barato, como comúnmente configurado en producción, en una instalación convencional",
+          "Functions se ejecuta en regiones, como parte de la práctica operativa estándar, en despliegues típicos"
+        ],
+        "x": "Functions para reescrituras de encabezados; Lambda@Edge para autenticación y transformaciones más pesadas."
+      },
+      "8ade0bf0-0cd4-4072-9b53-26b6e5f0cd18": {
+        "a": "Redis (conjuntos ordenados)",
+        "q": "ElastiCache para una tabla con puntuaciones ordenadas: ¿Redis o Memcached?",
+        "wrong": [
+          "Memcached, que mantiene sus propios conjuntos ordenados para clasificar puntuaciones en memoria",
+          "DynamoDB (en esta configuración)",
+          "RDS"
+        ],
+        "x": "Las estructuras de datos nativas superan la ordenación a nivel de aplicación."
+      },
+      "7dd61c1a-7b9e-4ba5-b716-29326a11b9fa": {
+        "a": "ElastiCache con carga perezosa (cache-aside)",
+        "q": "¿Cómo almacenas en caché consultas de base de datos sin cambiar código?",
+        "wrong": [
+          "Un RDS más grande",
+          "Más réplicas, como comúnmente configurado en producción, para este diseño",
+          "Sin caché posible, ya que los resultados de consultas solo pueden almacenarse cambiando el código de la aplicación"
+        ],
+        "x": "Consulta la caché, recurre a la base de datos, rellena la caché si falla."
+      },
+      "9664177f-deb2-4a6b-9a9a-d4dd7cf6c054": {
+        "a": "Reducir la carga del backend almacenando respuestas en el perímetro, como comúnmente descrito",
+        "q": "¿Para qué es la caché de API Gateway?",
+        "wrong": [
+          "Caché DNS",
+          "Caché del navegador",
+          "Versionado de S3, guardando copias viejas de respuestas en caché para que la API las sirva otra vez"
+        ],
+        "x": "TTL por método; clave de caché en parámetros."
+      },
+      "267f7d7e-794f-48cc-be1d-8ef821adc4a1": {
+        "a": "Origin Access Control (OAC) con una política de bucket que permite CloudFront",
+        "q": "Una distribución CloudFront debe servir contenido privado de S3. ¿Cómo?",
+        "wrong": [
+          "Bucket público",
+          "Solo cookies firmadas, dejando que cualquier visitante con cookie válida lea el bucket directamente",
+          "WAF"
+        ],
+        "x": "OAC reemplaza al antiguo OAI; el bucket se mantiene privado."
+      },
+      "b81a8e07-7152-45c6-aed1-4a0a5f187ded": {
+        "a": "Crea una invalidación para rutas cambiadas (o versiona nombres de archivo)",
+        "q": "¿Cómo invalidas la caché de CloudFront tras un despliegue?",
+        "wrong": [
+          "Esperar siempre 24 h, para el entorno en cuestión, según el caso presentado",
+          "Eliminar la distribución, en el marco presentado, para la carga descrita, según las condiciones dadas",
+          "Las invalidaciones son gratuitas ilimitadas, según los requisitos enunciados"
+        ],
+        "x": "Las invalidaciones cuestan más allá del nivel gratuito; los nombres versionados las evitan."
+      },
+      "2dd2bee6-acbe-4de0-aa50-a0365390af33": {
+        "a": "Los clientes permiten IP fijas mientras el tráfico se enruta óptimamente, en este escenario",
+        "q": "¿Qué problema resuelven las IP anycast estáticas de Global Accelerator?",
+        "wrong": [
+          "Caché DNS",
+          "Solo HTTP",
+          "Sin ventaja sobre CloudFront, ya que CloudFront ya da a cada cliente las mismas IP fijas"
+        ],
+        "x": "Dos IP estáticas con conmutación de punto de conexión comprobada en salud."
+      },
+      "45fc5c42-4ebb-4394-b960-36f9c63df302": {
+        "a": "Cache-aside (carga perezosa)",
+        "q": "Cache-aside frente a write-through: ¿cuál para un catálogo con muchas lecturas?",
+        "wrong": [
+          "Write-through siempre, cargando la caché perezosamente solo cuando una lectura falla",
+          "Sin caché (la variante común)",
+          "Write-behind (como enunciado aquí)"
+        ],
+        "x": "Rellena si falla; simple y resiliente al fallo de caché."
+      },
+      "f143b8d5-9819-40f6-afbf-79340ecdf4b5": {
+        "a": "Mantén el tráfico en la AZ si es posible; usa puntos de conexión zonales, como esperado",
+        "q": "¿Cómo reduces costos de transferencia entre AZ para servicios habladores?",
+        "wrong": [
+          "Más AZ",
+          "Instancias más grandes",
+          "Ignorar costos, ya que el tráfico entre AZ es gratuito y los puntos zonales no añaden nada"
+        ],
+        "x": "El tráfico entre AZ se factura; diseña enrutamiento consciente de localidad."
+      },
+      "81715479-7198-4c30-8111-1185e2a2d2fa": {
+        "a": "Conmutación automática a un origen de respaldo ante errores",
+        "q": "¿Cuál es el beneficio de la conmutación por error de origen de CloudFront?",
+        "wrong": [
+          "Subidas más rápidas, empujando contenido al origen de respaldo más rápido durante un despliegue",
+          "Más barato",
+          "Sin beneficio, en las condiciones descritas aquí, en operación diaria"
+        ],
+        "x": "Grupos de orígenes: S3 primario, respaldo secundario."
+      },
+      "fefefd78-cc4b-4516-9bb6-44b5cf12fae4": {
+        "a": "Caché específicamente para DynamoDB sin cambios de aplicación, por este medio",
+        "q": "DAX frente a ElastiCache: ¿cuándo DAX?",
+        "wrong": [
+          "Siempre ElastiCache",
+          "Nunca DAX",
+          "Para almacenar resultados de consultas RDS en memoria"
+        ],
+        "x": "DAX habla la API de DynamoDB; ElastiCache es de propósito general."
+      },
+      "73218a1c-d127-43e8-84df-409622315c7e": {
+        "a": "Dirige usuarios a la región de menor latencia",
+        "q": "¿Cómo mejora el rendimiento el enrutamiento basado en latencia de Route 53?",
+        "wrong": [
+          "Almacena contenido, guardando respuestas en el perímetro para que visitantes repetidos salten el origen",
+          "Cifra DNS (en la mayoría de despliegues reales)",
+          "Solo geolocalización (en condiciones operativas normales)"
+        ],
+        "x": "Combínalo con comprobaciones de salud para enrutamiento multirregión resiliente."
+      },
+      "2fef0acd-cee3-41d6-8e23-ade9a48effe0": {
+        "a": "DynamoDB Global Tables con DAX",
+        "q": "Una tabla de juegos necesita lecturas sub-milisegundo globalmente. ¿Qué diseño?",
+        "wrong": [
+          "RDS en una sola región, sirviendo lecturas sub-milisegundo en todo el mundo desde una base primaria",
+          "S3",
+          "Redshift (como normalmente configurado)"
+        ],
+        "x": "Lecturas/escrituras locales en todas partes más caché de microsegundos."
+      },
+      "c0bbd7a8-efc8-4353-80da-2dd5f4ebbab9": {
+        "a": "Limitar ubicaciones perimetrales para reducir costo",
+        "q": "¿Para qué es la opción de clase de precio de CloudFront?",
+        "wrong": [
+          "Entrega más rápida, sirviendo contenido desde más ubicaciones perimetrales por el mismo precio",
+          "Más seguridad (en un entorno típico)",
+          "Sin efecto, en condiciones típicas de producción, para este caso"
+        ],
+        "x": "Clase de precio 100: solo EE. UU./UE; 200 añade Asia; All es global."
+      },
+      "829d1863-1bf0-40d8-8ea3-5af36b6027f7": {
+        "a": "TTL escalonados, fusión de solicitudes o actualización anticipada probabilística",
+        "q": "¿Cómo manejas la estampida al expirar la caché?",
+        "wrong": [
+          "Un nodo de caché más grande para que quepan más claves en memoria a la vez, para la carga descrita",
+          "Sin TTL, según el caso presentado, en el escenario descrito aquí, para el sistema en cuestión",
+          "Más réplicas de base de datos, según las condiciones dadas, para el entorno en cuestión"
+        ],
+        "x": "Evita que todos los clientes golpeen la base de datos simultáneamente."
+      }
+    },
+    "summary": "CloudFront, Global Accelerator, ElastiCache y patrones perimetrales. (Dominio 3)",
+    "title": "Caché y entrega de contenido"
+  },
+  "saa-compute-cost": {
+    "cards": {
+      "1924bfef-1727-4158-815a-4a682e82d55f": {
+        "a": "Compute Savings Plan o Reserved Instances (compromiso 1–3 años)",
+        "q": "Un nivel web estable funciona 24/7 durante 2 años. ¿Opción EC2 más barata?",
+        "wrong": [
+          "Spot",
+          "On-Demand",
+          "Dedicated Hosts, dando la tarifa más barata para una carga estable en hardware compartido"
+        ],
+        "x": "Hasta ~72 % menos que On-Demand; los Savings Plans flexionan entre tipos de instancia."
+      },
+      "87c055eb-bc81-457e-84db-8872055a40f6": {
+        "a": "Instancias Spot",
+        "q": "Trabajos batch que toleran interrupción y se ejecutan de noche. ¿Lo más barato?",
+        "wrong": [
+          "On-Demand, que cuesta menos que Spot para trabajos que se ejecutan cada noche",
+          "Reserved (en la mayoría de entornos)",
+          "Dedicated (en la práctica)"
+        ],
+        "x": "Hasta 90 % menos; diseña para el aviso de interrupción de 2 minutos."
+      },
+      "d5416785-112b-44b5-98d6-34e317778741": {
+        "a": "Compute: flexible entre familia, región, incluso Fargate/Lambda; EC2: descuento más profundo, bloqueado a familia/región, como típicamente implementado en la práctica",
+        "q": "¿EC2 Instance Savings Plan frente a Compute Savings Plan?",
+        "wrong": [
+          "Son idénticos",
+          "El plan EC2 es flexible, cubriendo cualquier familia, región e incluso cargas Fargate y Lambda",
+          "El plan Compute es restrictivo"
+        ],
+        "x": "Elige flexibilidad frente a descuento máximo."
+      },
+      "996c058c-70a2-4259-af82-b8d7562f95d4": {
+        "a": "Ajuste de tamaño: tipos de instancia óptimos desde el historial de utilización, como diseñado",
+        "q": "¿Qué recomienda Compute Optimizer?",
+        "wrong": [
+          "La región más barata para cada carga",
+          "Precios Spot",
+          "Términos Reserved"
+        ],
+        "x": "También cubre EBS, Lambda y ECS; se integra con Cost Explorer."
+      },
+      "0bc487e2-7db7-47c8-ab62-e2aec820bec6": {
+        "a": "Mejor precio-rendimiento (hasta 40 %) para cargas compatibles",
+        "q": "¿Cómo reducen costo las instancias Graviton?",
+        "wrong": [
+          "Son más lentas, cambiando velocidad bruta por menor costo en cada carga que ejecutan",
+          "Sin beneficio",
+          "Solo para Windows, en el escenario descrito aquí, para el sistema en cuestión"
+        ],
+        "x": "Basadas en ARM; prueba compatibilidad antes de migrar."
+      },
+      "1576b917-9eb4-441b-8352-dd875cfecd81": {
+        "a": "Tráfico con picos o infrecuente; pagar por invocación frente a servidores inactivos, en conjunto",
+        "q": "¿Cuándo es Lambda más barato que EC2 para una API?",
+        "wrong": [
+          "Siempre, porque Lambda no tiene costo de inactividad",
+          "Nunca",
+          "Solo para batch"
+        ],
+        "x": "El tráfico alto sostenido suele favorecer EC2 o ECS."
+      },
+      "3a8cb0a7-0f83-4c73-9897-c39d00e031c0": {
+        "a": "Pagar por capacidad inactiva 24/7",
+        "q": "¿Cuál es el riesgo de mínimos ASG sobreaprovisionados?",
+        "wrong": [
+          "Sin riesgo",
+          "Escalado más rápido, ya que instancias de reserva ya están calientes esperando tráfico",
+          "Mejor alta disponibilidad (como típicamente desplegado)"
+        ],
+        "x": "Fija el mínimo en la base verdadera; usa programación o seguimiento de objetivo para picos."
+      },
+      "78c78532-a5d3-4b24-9bac-5fdefc0b8c92": {
+        "a": "Diversifican entre tipos de instancia y AZ con asignación optimizada en capacidad",
+        "q": "¿Cómo mejoran los Spot Fleets las solicitudes Spot únicas?",
+        "wrong": [
+          "Cuestan más, ya que la flota paga una prima por repartirse entre tipos y zonas, en el escenario descrito aquí",
+          "Sin diferencia, para el sistema en cuestión, según los requisitos enunciados, en el marco presentado",
+          "Solo una AZ, para la carga descrita, según las condiciones dadas, para el entorno en cuestión"
+        ],
+        "x": "Reduce la tasa de interrupción; combínalo con una base On-Demand."
+      },
+      "1f32200b-1333-4a08-aabc-0f069bafb2c0": {
+        "a": "Inicio/parada programados (Instance Scheduler)",
+        "q": "Un entorno de desarrollo funciona 8 h/día entre semana. ¿Cómo evitar pagar 24/7?",
+        "wrong": [
+          "Instancias más grandes (en un entorno típico de producción)",
+          "Reserved 3 años, como parte de la práctica operativa estándar, por este medio",
+          "Dejar funcionando, ya que detener e iniciar instancias cada día cuesta más que la inactividad"
+        ],
+        "x": "Noches y fines de semana apagado recorta aproximadamente 70 % del costo."
+      },
+      "2e4cc053-7bf2-48a8-a4fe-ac8213c7917f": {
+        "a": "Flexibilidad: se aplican entre familias, tamaños, regiones y servicios de cómputo, en circunstancias ordinarias",
+        "q": "¿Cuál es la ventaja clave de Savings Plans sobre Reserved Instances?",
+        "wrong": [
+          "Descuentos más profundos que cualquier Reserved Instance, sin compromiso",
+          "Sin compromiso",
+          "Son idénticos"
+        ],
+        "x": "Descuento máximo algo menor que RI estándar a cambio."
+      },
+      "c47ccaf4-a1e3-419f-87c8-13eb22e564ea": {
+        "a": "Cost Explorer + Compute Optimizer; busca menos de 5 % de CPU durante semanas",
+        "q": "¿Cómo encuentras instancias EC2 inactivas desperdiciando dinero?",
+        "wrong": [
+          "Adivinar",
+          "CloudTrail",
+          "Registros WAF, que registran cada solicitud bloqueada y la instancia que la sirvió"
+        ],
+        "x": "Revisa también volúmenes EBS sin adjuntar e instantáneas viejas."
+      },
+      "d9e9fee7-8494-4f1f-bee7-669793667620": {
+        "a": "Fargate: sin costo de host inactivo, pagar por tarea; EC2: más barato con utilización estable alta",
+        "q": "Fargate frente a EC2 para contenedores: ¿la consideración de costo?",
+        "wrong": [
+          "Fargate siempre más barato, ya que pagar por tarea supera un host incluso a plena utilización estable",
+          "EC2 siempre más barato, como parte de la práctica operativa estándar, en una instalación convencional",
+          "Sin diferencia"
+        ],
+        "x": "El punto de equilibrio depende de la utilización; Fargate gana con cargas variables."
+      },
+      "ecede270-dccf-404d-8049-35b7a1489623": {
+        "a": "Superar límites o créditos gratuitos, o dejar recursos funcionando tras terminar el periodo gratuito",
+        "q": "¿Cuál es la principal trampa de costo del Free Tier de AWS?",
+        "wrong": [
+          "Es ilimitado, cubriendo cada servicio a cualquier escala mientras exista la cuenta",
+          "Sin trampas",
+          "Solo para S3"
+        ],
+        "x": "Desde julio de 2025, las cuentas nuevas reciben créditos en un plan gratuito de hasta seis meses; las cuentas antiguas mantienen el Free Tier de 12 meses. Fija presupuestos y alertas de facturación desde el primer día."
+      },
+      "29d5586b-8bc4-4965-bdf4-c0b668ed667b": {
+        "a": "Hosts: control de licencias por socket, costo más alto; Instances: hardware de un solo inquilino",
+        "q": "¿Cómo difieren en costo Dedicated Hosts de Dedicated Instances?",
+        "wrong": [
+          "Los Hosts son más baratos",
+          "Instances: control de licencias por socket, costo más alto; Hosts: hardware compartido",
+          "Las Instances comparten hardware"
+        ],
+        "x": "Los Hosts convienen al cumplimiento BYOL; las instancias a necesidades de aislamiento."
+      },
+      "18b14531-56ec-49d4-87d4-e5beca9e5791": {
+        "a": "Facturas separadas, radio de impacto y barandillas SCP por equipo y entorno, en conjunto",
+        "q": "¿Por qué usar varias cuentas AWS para gestión de costos?",
+        "wrong": [
+          "Cuesta más",
+          "Sin beneficio",
+          "Una cuenta es lo mejor, manteniendo factura, radio de impacto y barandillas de cada equipo en un lugar"
+        ],
+        "x": "Organizations con facturación consolidada mantiene descuentos por volumen."
+      },
+      "cc8468f4-1ffa-4169-bccd-2111706ca94e": {
+        "a": "Datos granulares de facturación por hora para análisis en Athena o QuickSight, para este caso",
+        "q": "¿Qué proporciona el Cost and Usage Report (CUR)?",
+        "wrong": [
+          "Solo alto nivel",
+          "Alertas en tiempo real, avisando al equipo en cuanto el gasto cruza un umbral de presupuesto",
+          "Nada"
+        ],
+        "x": "La fuente de costo más detallada; alimenta paneles FinOps."
+      },
+      "1bb221a2-c167-43c3-98e3-dd89ccb1a012": {
+        "a": "Compute Savings Plans (1 o 3 años)",
+        "q": "¿Cómo te comprometes en cómputo para el mejor descuento con flexibilidad?",
+        "wrong": [
+          "Solo Spot (en condiciones operativas normales)",
+          "On-Demand (en una instalación convencional de producción)",
+          "Sin compromiso, ya que el mejor descuento se aplica automáticamente"
+        ],
+        "x": "Se aplica a EC2, Fargate y Lambda entre regiones."
+      },
+      "53a58274-abfa-4256-a079-bc24752aa2e5": {
+        "a": "On-Demand con Auto Scaling, luego Savings Plans cuando emerjan bases",
+        "q": "El tráfico de una startup es impredecible. ¿Qué precio evita riesgo de compromiso?",
+        "wrong": [
+          "Reserved Instances de 3 años pagadas por adelantado para el pico esperado",
+          "Dedicated Hosts, para la carga descrita, según las condiciones dadas, para el entorno en cuestión",
+          "Solo Spot"
+        ],
+        "x": "Comprométete solo con la base estable que puedas medir."
+      }
+    },
+    "summary": "Modelos de precios de EC2, Savings Plans, ajuste de tamaño y Graviton. (Dominio 4)",
+    "title": "Optimización de costos de cómputo"
+  },
+  "saa-storage-cost": {
+    "cards": {
+      "28a09d96-e27d-428a-b00f-e7ca9a08da3f": {
+        "a": "Ciclo de vida: Standard → Infrequent Access → Glacier Deep Archive",
+        "q": "Los registros rara vez se consultan tras 30 días pero se guardan 7 años. ¿Estrategia S3 más barata?",
+        "wrong": [
+          "Standard para siempre, pagando precio completo por siete años de registros rara vez consultados",
+          "Eliminar tras 30 días, en condiciones típicas de producción, en condiciones estándar",
+          "EBS"
+        ],
+        "x": "Deep Archive cuesta aproximadamente 1 $/TB/mes; la recuperación tarda 12–48 h."
+      },
+      "8373d5fe-e4b0-407c-9a42-8d04234a052b": {
+        "a": "Los patrones de acceso son desconocidos o impredecibles",
+        "q": "S3 Intelligent-Tiering es mejor cuando…",
+        "wrong": [
+          "Los patrones son conocidos, así que el nivel puede predecir cada acceso y mover objetos por adelantado",
+          "Siempre lo más barato, en las condiciones descritas aquí, en este caso",
+          "Nunca usarlo, en las condiciones descritas aquí, en este proceso"
+        ],
+        "x": "Mueve automáticamente entre niveles frecuente, infrecuente y archivo; pequeña tarifa de supervisión."
+      },
+      "b6f4d1ee-d8dd-4896-9756-5a6e05a57a85": {
+        "a": "One Zone-IA es más barato pero almacena en una sola AZ (menos resiliente), a efectos prácticos",
+        "q": "¿S3 Standard-IA frente a One Zone-IA?",
+        "wrong": [
+          "Misma durabilidad",
+          "One Zone es más durable, ya que una zona guarda tres copias mientras Standard-IA las reparte finas",
+          "Sin diferencia"
+        ],
+        "x": "Usa One Zone-IA solo para datos fácilmente reproducibles."
+      },
+      "e9f9322f-9b04-4c57-8205-b44234d09eac": {
+        "a": "Los objetos pequeños incurren en sobrecarga de metadatos por objeto, en la situación descrita",
+        "q": "¿Cuál es la preocupación de tamaño mínimo facturable con Glacier?",
+        "wrong": [
+          "Sin sobrecarga, ya que los objetos se facturan por tamaño",
+          "Mínimo 1 MB",
+          "Solo para Deep Archive"
+        ],
+        "x": "Agrega archivos diminutos antes de archivar."
+      },
+      "a62e5ddd-f918-4ed5-9f76-6a7d8aad81d3": {
+        "a": "Reduce conteos de solicitudes: objetos más grandes, caché, menos operaciones LIST",
+        "q": "¿Cómo evitas que los costos de solicitudes S3 dominen una carga con muchas solicitudes?",
+        "wrong": [
+          "Más solicitudes, ya que cada solicitud es tan barata que el volumen nunca domina la factura",
+          "Objetos más pequeños",
+          "Desactivar caché"
+        ],
+        "x": "Las solicitudes se facturan por millar; los LIST se acumulan rápido."
+      },
+      "b6a0ed6b-11d6-43fd-8f28-20830b532287": {
+        "a": "Por GB-mes de bloques cambiados almacenados en S3",
+        "q": "¿Cómo se acumulan los costos de instantáneas EBS?",
+        "wrong": [
+          "Tarifa fija por instantánea, cobrando lo mismo sin importar cuántos bloques cambiaron",
+          "Gratis",
+          "Por volumen, en un entorno típico de producción, en esta arquitectura"
+        ],
+        "x": "Elimina instantáneas obsoletas; usa políticas de ciclo de vida DLM."
+      },
+      "486d9dec-61ad-4bca-ab0d-aca41ebc7bf9": {
+        "a": "Visibilidad del uso de almacenamiento y anomalías de costo entre cuentas, en este escenario",
+        "q": "¿Para qué es S3 Storage Lens?",
+        "wrong": [
+          "Cifrado",
+          "Replicación",
+          "Una CDN, entregando informes de almacenamiento desde ubicaciones perimetrales más cercanas a cada cuenta"
+        ],
+        "x": "Encuentra subidas multipart incompletas y buckets fríos."
+      },
+      "e041cd7c-77b7-44d0-83c8-1ae6fa8e7ad2": {
+        "a": "Salida a internet ~0,09 $/GB; entre AZ ~0,01 $/GB",
+        "q": "¿Transferencia de datos SALIENTE a internet frente a entre AZ?",
+        "wrong": [
+          "Ambas gratis, según los requisitos enunciados, en el marco presentado",
+          "La transferencia AZ es más cara, según el caso presentado",
+          "Sin diferencia, en el escenario descrito aquí, para el sistema en cuestión"
+        ],
+        "x": "Mantén el tráfico en la AZ o región si es posible."
+      },
+      "017af1af-01ef-429b-9dd8-202bf120ccf4": {
+        "a": "Límites de clase de precio, TTL de caché más largos, Origin Shield, compresión, en muchos casos",
+        "q": "¿Cómo reduces costos CloudFront para un sitio de alto tráfico?",
+        "wrong": [
+          "Desactivar caché",
+          "Más orígenes",
+          "TTL más cortos, manteniendo copias en caché frescas para que el origen sirva menos solicitudes repetidas"
+        ],
+        "x": "La mayoría de ahorros viene de mayores tasas de acierto de caché."
+      },
+      "e97a1e48-4ba5-4588-a042-1e5fc138ced6": {
+        "a": "Partes abandonadas facturadas como almacenamiento Standard hasta abortarlas, para este fin",
+        "q": "¿Qué te cuestan las subidas multipart incompletas?",
+        "wrong": [
+          "Nada",
+          "Se eliminan automáticamente, limpiando subidas incompletas del bucket tras unos días",
+          "Solo metadatos"
+        ],
+        "x": "Añade una regla de ciclo de vida para abortar subidas incompletas tras N días."
+      },
+      "8080833b-0fd5-4a42-9d2c-70820512cbc6": {
+        "a": "Los objetos no pueden eliminarse antes; pagas la retención completa, bajo este modelo",
+        "q": "S3 Object Lock en modo Compliance afecta el costo ¿cómo?",
+        "wrong": [
+          "Es gratis, añadiendo bloqueos de retención sin cambiar lo que cuesta el almacenamiento mismo",
+          "Reduce costo",
+          "Sin impacto"
+        ],
+        "x": "Planifica la retención con cuidado; no hay atajo de eliminación anticipada."
+      },
+      "884e6c09-2f09-4794-9711-e26c920fde05": {
+        "a": "La replicación entre regiones duplica almacenamiento más tarifas de transferencia, como parte de la administración rutinaria",
+        "q": "¿Cuándo aumenta el costo la replicación S3?",
+        "wrong": [
+          "Nunca, ya que el tráfico de replicación entre regiones es gratuito",
+          "La replicación es gratis",
+          "Solo metadatos"
+        ],
+        "x": "Replica selectivamente con filtros, no buckets enteros."
+      },
+      "c8a546a9-f90c-4e0b-aa30-1a89cc853382": {
+        "a": "Supervisa con CloudWatch; reduce gp3 y quita IOPS aprovisionados sin usar",
+        "q": "¿Cómo ajustas el tamaño de volúmenes EBS?",
+        "wrong": [
+          "Más grande es más barato, ya que volúmenes mayores cuestan menos por gigabyte que los pequeños",
+          "No se puede redimensionar, según los requisitos enunciados, en el marco presentado",
+          "Solo io2"
+        ],
+        "x": "gp3 te permite ajustar IOPS y rendimiento independientemente del tamaño."
+      },
+      "1bbf2181-f665-4c00-a164-4c084a853c9a": {
+        "a": "S3 Glacier Deep Archive con Object Lock",
+        "q": "¿Manera más barata de retener 7 años de registros de cumplimiento?",
+        "wrong": [
+          "Standard, en las condiciones descritas aquí, para este fin",
+          "EBS",
+          "Cinta local, almacenando registros en cintas físicas en la oficina durante siete años"
+        ],
+        "x": "Aproximadamente 1 $/TB/mes; Vault Lock para modo cumplimiento."
+      },
+      "3a3fbd29-fcb9-4acc-8b2e-b509346501f1": {
+        "a": "Cost Explorer desglosa gasto por etiqueta para refacturación, como descrito aquí",
+        "q": "¿Por qué etiquetar buckets S3 con etiquetas de centro de costos?",
+        "wrong": [
+          "Acceso más rápido",
+          "Cifrado",
+          "Requerido para versionado, ya que un bucket no puede guardar versiones sin etiquetas de centro de costos"
+        ],
+        "x": "Activa etiquetas de asignación de costos en la consola Billing."
+      },
+      "5b55083e-7ceb-4831-ac56-942530cb4725": {
+        "a": "Particiona, comprime (Parquet) y limita datos escaneados, como comúnmente configurado",
+        "q": "Las consultas Athena de un lago de datos son caras. ¿Cómo reduces costo?",
+        "wrong": [
+          "Ejecutar más consultas más pequeñas sobre CSV sin comprimir",
+          "Formato CSV",
+          "Sin particiones"
+        ],
+        "x": "Athena factura por TB escaneado; el formato importa enormemente."
+      },
+      "f9c05636-b2c3-4005-9837-7572f9a290d2": {
+        "a": "Estimar costo de arquitectura antes de construir",
+        "q": "¿Para qué se usa la AWS Pricing Calculator?",
+        "wrong": [
+          "Facturación en vivo, mostrando cargos del mes actual a medida que se acumulan en tiempo real",
+          "Reembolsos",
+          "Tickets de soporte, en condiciones típicas de producción, para este diseño"
+        ],
+        "x": "Modela alternativas; exporta estimaciones para aprobación."
+      },
+      "a0f4c8a0-4b30-4d6a-9a41-32d8170a1b79": {
+        "a": "S3 Glacier Deep Archive",
+        "q": "Una startup almacena 100 TB de copias consultadas una vez al año para auditorías. ¿Nivel más barato?",
+        "wrong": [
+          "Standard (en esta arquitectura)",
+          "Intelligent-Tiering (en resumen)",
+          "EBS Cold HDD, guardando 100 TB de copias en volúmenes de disco duro baratos para auditorías anuales"
+        ],
+        "x": "Costo de almacenamiento más bajo; recuperación 12–48 h está bien para auditorías anuales."
+      }
+    },
+    "summary": "Niveles de S3, políticas de ciclo de vida, costos de transferencia y Athena. (Dominio 4)",
+    "title": "Optimización de costos de almacenamiento y datos"
   }
 };
