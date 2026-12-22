@@ -2,15 +2,16 @@
 // Cyber (cy-frameworks … cy-malware, luego cy-threat-intel,
 // cy-detection-labs y cy-vulns, luego cy-cloud-arch …
 // secplus-soc-scenarios, luego secplus-hardening-vuln …
-// secplus-cloud-scenarios: 23 mazos, 655 tarjetas,
+// secplus-thirdparty-scenarios: 31 mazos, 846 tarjetas,
 // 1 rompecabezas) — cuarta entrega de contenido de tarjetas
 // (2026-12-17), tras los mazos gratuitos, Security+ y CISSP, más
-// los tramos del 2026-12-21 (60, 213 y luego 200 tarjetas;
+// los tramos del 2026-12-21 (60, 213 y luego 200 tarjetas) y del
+// 2026-12-22 (191 tarjetas, Cyber completo 37/37 lecciones;
 // cy-threat-actors/cy-malware y cy-crypto/cy-concepts ya estaban
 // traducidos). Opciones equilibradas en
-// longitud: en el tramo secplus-hardening-vuln …
-// secplus-cloud-scenarios, la correcta nunca es la más larga
-// (ni en palabras ni en caracteres).
+// longitud: en el tramo del 2026-12-22, el rango de longitud de
+// la correcta es casi uniforme (46/48/49/48 de más larga a más
+// corta).
 // cy-linux ya estaba traducido (mazo gratuito). FUENTE DE AUTORÍA
 // ÚNICAMENTE: la lee scripts/export-content.mjs vía cardsI18n.js;
 // nunca importarla desde el código de la aplicación (las respuestas
@@ -6724,5 +6725,1963 @@ export default {
     },
     "summary": "Responsabilidad compartida, IaC, contenedores y controles en la nube en escenarios tipo examen. (Dominio 3.0)",
     "title": "Arquitectura de seguridad: escenarios de nube y virtualización"
+  },
+  "secplus-netarch-scenarios": {
+    "cards": {
+      "0819ce0b-d120-443f-a230-ac61da13623e": {
+        "a": "Seguridad de puertos con límites MAC, aprendizaje persistente y apagado por violación",
+        "q": "Un ataque de inundación MAC colapsa la tabla CAM del switch de acceso, convirtiéndolo en hub. ¿Mitigación más defendible?",
+        "wrong": [
+          "Reemplazar el switch por un modelo más grande con tabla CAM mayor, para que la inundación tarde más en funcionar",
+          "Ignorarlo; la inundación MAC es teórica",
+          "Dejarlo así; los hubs están bien internamente"
+        ],
+        "x": "El agotamiento CAM es física: limita direcciones por puerto y apaga a los infractores. El switch deja de ser switch solo si lo permites."
+      },
+      "08ed50b2-d12e-47e7-8a75-28de73a88214": {
+        "a": "Captura completa de paquetes o como mínimo NetFlow más un sensor NDR en el borde",
+        "q": "No hay captura de paquetes ni datos de flujo en el borde de internet: «los registros del cortafuegos bastan». ¿Adición más defendible?",
+        "wrong": [
+          "Seguir confiando en los registros del cortafuegos, que ya registran cada conexión permitida y denegada en el borde",
+          "Saltar la captura por cara",
+          "Suponer que el tráfico en la nube no tiene borde que capturar"
+        ],
+        "x": "Los registros del cortafuegos son el diario del portero: para forense necesitas el tráfico real. Captura en el cuello de botella antes de necesitarlo."
+      },
+      "0ff7aa19-0f09-4d1e-ac96-0ec7c06288e5": {
+        "a": "Una VLAN de voz dedicada con autenticación 802.1X para los teléfonos",
+        "q": "Los teléfonos VoIP comparten la VLAN de datos con las estaciones de trabajo. ¿Cambio más defendible?",
+        "wrong": [
+          "Mantener la voz en la VLAN de datos pero activar cifrado SRTP para cada llamada, lo que hace innecesaria la separación",
+          "Tratar la voz como riesgo bajo",
+          "Tratar las VLAN de voz como exageradas"
+        ],
+        "x": "Voz y datos mezclados significan escucha y fraude telefónico por el mismo cable: una VLAN de voz con autenticación los separa."
+      },
+      "12dd6107-200a-48af-a844-0a710c8516c5": {
+        "a": "Un segmento señuelo aislado sin tráfico de producción",
+        "q": "El honeypot está en la VLAN de producción y alerta sin parar sobre los escaneos del servidor de respaldo. ¿Ubicación más defendible?",
+        "wrong": [
+          "Mantenerlo en producción y agregar el servidor de respaldo a una lista blanca para que sus escaneos dejen de alertar",
+          "Poner honeypots en cada VLAN",
+          "Tratar al servidor de respaldo como el atacante"
+        ],
+        "x": "Los señuelos solo funcionan cuando cada toque es sospechoso: el ruido de producción arruina la señal, y atrapar usuarios legítimos crea responsabilidad."
+      },
+      "1b10f736-9621-43c4-81aa-ee82c0f6026c": {
+        "a": "Salida local a internet con aplicación de política SASE",
+        "q": "Todo el tráfico de sucursales pasa por la sede central, y las videollamadas se arrastran. ¿Cambio más defendible?",
+        "wrong": [
+          "Seguir pasando por la sede, ya que la inspección central es más segura, y mejorar el enlace de la sede",
+          "Aceptar llamadas más lentas en cada sucursal",
+          "Bloquear internet en las sucursales por completo"
+        ],
+        "x": "Pasar tráfico SaaS por la sede tenía sentido en 2010: el túnel dividido con seguridad entregada en la nube mantiene la política sin el trombón."
+      },
+      "2b75e7ec-adb5-4bf4-be49-10c285c2d0a5": {
+        "a": "Aislar OT detrás de una DMZ o un diodo de datos con solo los flujos requeridos, y monitorear el límite",
+        "q": "La red OT que opera la planta es enrutable desde la LAN corporativa «por comodidad». ¿Arquitectura más defendible?",
+        "wrong": [
+          "Mantenerla enrutable pero agregar un antivirus a cada estación de ingeniería de la red OT",
+          "Dejarlo así; los sistemas OT no son objetivo",
+          "Mantener la comodidad y monitorear después"
+        ],
+        "x": "La convergencia IT/OT sin límite pone las líneas de producción a un correo de phishing de la mesa de ayuda: el diodo o el cortafuegos hace deliberado el cruce."
+      },
+      "2eaa2e8d-623d-4a34-b1d4-103eba1561df": {
+        "a": "Auditar por conteos de uso, retirar las no usadas, documentar el resto con responsables y vencimiento",
+        "q": "El cortafuegos tiene 4,000 reglas y nadie sabe qué hace la mitad. ¿Limpieza más defendible?",
+        "wrong": [
+          "Dejar la base de reglas tranquila, ya que el cortafuegos funciona y retirar reglas podría romper una aplicación",
+          "Tratar más reglas como más seguridad",
+          "Suponer que las reglas se documentan solas"
+        ],
+        "x": "Las reglas de cortafuegos se acumulan como sedimento: las reglas no usadas son listas blancas sin revisar. Mide, poda y da a cada regla un responsable y una razón."
+      },
+      "3975ad6f-a610-4d4a-bf3e-25ba4e68ddb0": {
+        "a": "Construir un diseño central y de distribución redundante sin puntos únicos de falla",
+        "q": "Todo el centro de datos cuelga de un solo switch central sin redundancia. ¿Corrección más defendible?",
+        "wrong": [
+          "Comprar un switch central de repuesto y guardarlo en su caja en el centro de datos, listo para cambiar tras una falla",
+          "Aceptar el riesgo; los switches rara vez fallan",
+          "Dejar la redundancia a los hiperescaladores"
+        ],
+        "x": "La redundancia pertenece donde la falla más duele: un solo switch central es una fuente de poder fallada antes de la interrupción total."
+      },
+      "3f303e77-5e74-4853-95f9-d699c7e047e4": {
+        "a": "Rutas físicas diversas hacia el edificio, idealmente con proveedores diversos",
+        "q": "Se propone un segundo ISP «para redundancia» pero ambos circuitos entran por el mismo conducto. ¿Diseño más defendible?",
+        "wrong": [
+          "Agregar el segundo ISP como se propone, porque dos contratos separados con dos SLA dan la redundancia necesaria",
+          "Confiar en un ISP con un SLA fuerte",
+          "Suponer que el conducto compartido no se cortará"
+        ],
+        "x": "La redundancia que comparte un modo de falla es teatro: la diversidad de rutas es el control real."
+      },
+      "5265a4c8-b941-428c-bf25-a9d44273b5cc": {
+        "a": "Microsegmentación o cortafuegos de host en los servidores",
+        "q": "El tráfico servidor a servidor dentro del centro de datos no se inspecciona en absoluto. ¿Adición más defendible?",
+        "wrong": [
+          "Confiar en el cortafuegos perimetral, ya que el tráfico entre servidores dentro del centro de datos es confiable",
+          "Tratar la microsegmentación como demasiado compleja",
+          "Suponer que los servidores nunca atacan servidores"
+        ],
+        "x": "El este-oeste es donde vive el ransomware: cifra y regula las rutas laterales, no solo la puerta principal."
+      },
+      "52a7b0c0-2c4f-469b-853d-cf9c50a9cd8f": {
+        "a": "Imponer MFA, cuentas por administrador, grabación de sesiones y lista blanca de orígenes",
+        "q": "El servidor de salto — única ruta a la VLAN de servidores — no tiene MFA y guarda una contraseña de administrador compartida. ¿Endurecimiento más defendible?",
+        "wrong": [
+          "Rotar la contraseña de administrador compartida cada mes y limitar el servidor de salto al horario de oficina",
+          "Dejarlo así, ya que el bastión es interno",
+          "Exigir MFA solo para usuarios remotos"
+        ],
+        "x": "Un bastión concentra todo el acceso de administrador: sin MFA ni responsabilidad individual, una contraseña pescada posee cada servidor."
+      },
+      "6521336a-9eab-4822-b8b0-a89e3a15f16e": {
+        "a": "Acceso por aplicación vía ZTNA o host de salto, credenciales limitadas, sesiones grabadas, limitado al encargo",
+        "q": "Un proveedor necesita acceso a una base de datos por una semana. La respuesta actual es una VPN de túnel completo a toda la red. ¿Alternativa más defendible?",
+        "wrong": [
+          "Mantener la VPN de túnel completo pero desactivar la cuenta del proveedor a mano al final de la semana",
+          "Dar al proveedor una cuenta de administrador del dominio por la semana",
+          "Abrir el cortafuegos a la IP de la oficina del proveedor"
+        ],
+        "x": "Una semana de VPN a toda la red para una base de datos es sobreprivilegio permanente: concede la aplicación, no la red, y haz que expire automáticamente."
+      },
+      "666477b5-73b7-4aeb-95fb-7792493dc563": {
+        "a": "Migrar a ZTNA con controles de postura de dispositivos y MFA resistente al phishing",
+        "q": "El personal remoto aún usa un concentrador VPN heredado, y la mesa de ayuda ve informes semanales de phishing de credenciales. ¿Dirección más defendible?",
+        "wrong": [
+          "Exigir contraseñas VPN más largas cambiadas cada 60 días, con bloqueo tras tres intentos fallidos",
+          "Hacer más capacitación antiphishing para el personal remoto",
+          "Tratar la VPN como si ya fuera confianza cero"
+        ],
+        "x": "Las credenciales VPN son un secreto único pescable que guarda toda la red: ZTNA reduce el radio de impacto a la única aplicación."
+      },
+      "6725d31e-81e6-45b0-9c17-28daa70bea9b": {
+        "a": "Pasar a 802.1X empresarial con credenciales por usuario o por dispositivo",
+        "q": "Doscientos empleados comparten una clave precompartida WPA2, y la contraseña está en una nota adhesiva en la sala de descanso. ¿Cambio más defendible?",
+        "wrong": [
+          "Pasar a WPA3-Personal con una nueva contraseña compartida cambiada cada trimestre",
+          "Cambiar la contraseña de la nota adhesiva cada mes",
+          "Mantener el PSK, que está bien para oficinas"
+        ],
+        "x": "Las claves compartidas fallan dos veces: no puedes decir quién se conectó, y una salida fuerza una rotación en todo el edificio. Las credenciales por usuario resuelven ambas."
+      },
+      "6c456a86-3d5f-4f9b-81c8-66ccc7df29eb": {
+        "a": "SSID separado en su propia VLAN con aislamiento de clientes y portal cautivo",
+        "q": "El Wi-Fi de invitados comparte una VLAN con las terminales de punto de venta. ¿Corrección más defendible?",
+        "wrong": [
+          "Mantener la VLAN compartida pero exigir una contraseña de invitado cambiada cada semana en recepción",
+          "Confiar en el cifrado de POS",
+          "Dejarlo así; los invitados son de confianza"
+        ],
+        "x": "Un dispositivo invitado en la VLAN de POS es una falla PCI y un pivote hacia datos de tarjeta: la segmentación es el control, no esperar que los invitados se comporten."
+      },
+      "71f89db2-ceef-4b74-9f53-6cc5d9b0fd01": {
+        "a": "Definir la política de aplicación, pilotar la aplicación en una VLAN y luego expandir",
+        "q": "NAC está desplegado en modo monitoreo y lleva «casi listo» dos años. ¿Impulso más defendible?",
+        "wrong": [
+          "Mantener NAC en modo monitoreo, ya que la visibilidad sola cumple el requisito y aplicar es demasiado disruptivo",
+          "Pasar otro año ajustando antes de aplicar",
+          "Abandonar NAC"
+        ],
+        "x": "NAC solo funciona cuando puede decir que no: los bloqueos siempre son excepciones y política, así que pilota en pequeño y aplica deliberadamente."
+      },
+      "76139eaa-da3a-4bef-b751-43431438c6e7": {
+        "a": "Segmentar en redes por niveles con flujos impuestos por cortafuegos entre los niveles de usuarios, servidores y controladores de dominio",
+        "q": "Tras una brecha, el equipo forense informa que el atacante pasó de una laptop víctima de phishing a los controladores de dominio en 40 minutos en un /16 plano. ¿Corrección arquitectónica más defendible?",
+        "wrong": [
+          "Mantener la red plana pero desplegar EDR en cada host, para que el movimiento lateral sea detectado y bloqueado por los agentes",
+          "Acortar el vencimiento de contraseñas de todas las cuentas del dominio",
+          "Agregar un segundo controlador de dominio para resiliencia"
+        ],
+        "x": "La velocidad de movimiento lateral es una métrica de diseño de red: las redes planas son un solo dominio de falla. La segmentación convierte una toma de dominio en 40 minutos en un host contenido."
+      },
+      "779374eb-bdcd-4e6b-a6c7-7b606fce76a7": {
+        "a": "Aislar el host, forzar DNS por los resolutores internos e inspeccionar las consultas",
+        "q": "El SOC ve consultas DNS a dominios de apariencia aleatoria cada 30 segundos desde una estación de finanzas. ¿Respuesta más defendible?",
+        "wrong": [
+          "Tratarlo como telemetría de Windows o comprobaciones de actualización, que a menudo consultan muchos nombres generados",
+          "Bloquear permanentemente el acceso a internet de la estación",
+          "Tratar DNS como siempre benigno"
+        ],
+        "x": "DNS es el canal encubierto que los cortafuegos dejan pasar: dominios aleatorios periódicos son la señal. Fuerza DNS por tus resolutores y observa."
+      },
+      "8f37ac92-74fe-4c26-a4c7-803e344cc8ee": {
+        "a": "Comparar una superposición cifrada con política centralizada y monitoreo contra el costo y riesgo de MPLS",
+        "q": "Treinta sucursales usan MPLS caro; la propuesta es SD-WAN sobre internet. ¿Evaluación más defendible?",
+        "wrong": [
+          "Mantener MPLS, porque un circuito privado de operador siempre es más seguro que cualquier superposición cifrada en internet",
+          "Pasar a SD-WAN sin cifrado, ya que es más barato",
+          "Dejar la seguridad de las sucursales al personal local"
+        ],
+        "x": "La decisión de transporte es modelo de amenazas más costo: un SD-WAN sin cifrar es solo internet, mientras que MPLS compraba una ruta privada que estás cediendo."
+      },
+      "91d2efcb-0807-43ae-bdf1-57127736a46e": {
+        "a": "Moverlas a una red de gestión fuera de banda, alcanzable solo vía el bastión",
+        "q": "Las interfaces de gestión (iDRAC, administración de switches) son alcanzables desde la LAN de usuarios. ¿Cambio más defendible?",
+        "wrong": [
+          "Mantenerlas en la LAN de usuarios pero poner contraseñas largas y únicas en cada interfaz de gestión",
+          "Tratar la gestión fuera de banda como heredada",
+          "Confiar en que nadie conoce las IP"
+        ],
+        "x": "Un iDRAC en la LAN de usuarios es una puerta trasera con interfaz web: a una laptop comprometida del control bare-metal. Aísla el plano de gestión."
+      },
+      "95bb7cfa-854c-4bfe-aaa0-922f5c9421ba": {
+        "a": "VLAN IoT dedicada con acceso solo a internet y sin ruta a la LAN",
+        "q": "Cámaras, lectores de credencial y controladores HVAC están en la LAN de usuarios. ¿Ubicación más defendible?",
+        "wrong": [
+          "Mantenerlos en la LAN de usuarios, pero cambiar todas las contraseñas por defecto y actualizar el firmware donde se pueda",
+          "Tratar los dispositivos IoT como riesgo bajo",
+          "Darles acceso completo a la LAN, ya que lo necesitan"
+        ],
+        "x": "Los dispositivos IoT no se pueden parchear por diseño: la VLAN los contiene, y las reglas sin LAN evitan que un momento Mirai se convierta en tu momento."
+      },
+      "a1a4b725-77eb-462a-a2f9-e452d2566e6a": {
+        "a": "Gestionarlo — reglas de cortafuegos, RA guard, monitoreo — o desactivarlo donde no se usa",
+        "q": "IPv6 está activado por defecto en todos los hosts pero ninguna regla de cortafuegos ni monitoreo lo cubre. ¿Postura más defendible?",
+        "wrong": [
+          "Dejar IPv6 activado y sin monitoreo, ya que los atacantes rara vez lo usan dentro de redes corporativas",
+          "Dejarlo así; IPv6 es el futuro",
+          "Desactivar IPv6 en todas partes, incluso donde se necesita"
+        ],
+        "x": "Los atacantes aman el protocolo que olvidaste: los túneles IPv6 y los RA falsos eluden controles solo IPv4. Gestionado o apagado, nunca ignorado."
+      },
+      "c700dd65-7324-4a97-82b8-2f6125fe34a8": {
+        "a": "Retirarla: el nivel web habla con un nivel de aplicación, y solo el nivel de aplicación llega a la base de datos en los puertos requeridos",
+        "q": "El servidor web en la DMZ tiene una regla directa a la base de datos interna en 1433. ¿Corrección más defendible?",
+        "wrong": [
+          "Mantener la regla pero limitarla a la dirección IP del servidor web y registrar cada conexión a la base de datos",
+          "Dejarlo así, ya que el acceso directo es más rápido",
+          "Confiar en la DMZ, ya que tiene cortafuegos"
+        ],
+        "x": "Un servidor web comprometido con ruta directa a la BD es el fin: los niveles hacen que cada capa llegue solo a la siguiente, nunca salte."
+      },
+      "da417497-b11c-4e60-87eb-9b00bec926ae": {
+        "a": "Retirarlo, buscar dispositivos falsos con WIDS, e imponer seguridad de puertos más 802.1X para que dispositivos no autorizados no puedan unirse",
+        "q": "Un empleado conecta un router de viaje personal para «tener mejor Wi-Fi». ¿Respuesta más defendible?",
+        "wrong": [
+          "Pedir al empleado que lo retire y recordar a todo el personal que los routers personales no están permitidos",
+          "Dejarlo, ya que mejor Wi-Fi ayuda a la productividad",
+          "Ignorarlo; los puntos de acceso falsos son inofensivos"
+        ],
+        "x": "Los puntos de acceso falsos puentean tu red segura a una no controlada: la detección los encuentra, 802.1X y la seguridad de puertos los mantienen fuera."
+      },
+      "f11ae286-8aab-452a-96b8-4ba664b4f5ab": {
+        "a": "Funcionar primero en modo solo detección, ajustar los falsos positivos y luego activar el bloqueo por etapas",
+        "q": "El nuevo IPS está en línea y empieza a bloquear tráfico legítimo de nómina. ¿Despliegue más defendible?",
+        "wrong": [
+          "Seguir bloqueando, porque un IPS que bloquea de inmediato demuestra que funciona, y agregar excepciones de nómina según lleguen quejas",
+          "Desactivar el IPS permanentemente",
+          "Dejar que la nómina espere hasta terminar el ajuste"
+        ],
+        "x": "El bloqueo en línea con firmas sin ajustar es una interrupción autoinfligida: el despliegue defendible es ajuste en modo IDS, luego prevención por etapas."
+      }
+    },
+    "summary": "Segmentación, zero trust, opciones de VPN y topologías seguras en escenarios tipo examen. (Dominio 3.0)",
+    "title": "Arquitectura de seguridad: escenarios de diseño de red"
+  },
+  "secplus-dataprotect-scenarios": {
+    "cards": {
+      "0959e1f7-f1a5-454d-9d22-7899d3429f78": {
+        "a": "Enmascarar o tokenizar los datos personales en el pipeline antes de que salgan",
+        "q": "Registros de aplicación con datos personales de clientes se envían a un proveedor externo de analítica. ¿Corrección más defendible?",
+        "wrong": [
+          "Confiar en la política de privacidad y el acuerdo de tratamiento del proveedor, que ya cubren los datos personales",
+          "Tratar los registros como datos no reales",
+          "Agregar un aviso de consentimiento a los registros"
+        ],
+        "x": "Los registros también son datos: una vez que los datos personales están en un proveedor, tu superficie de brecha incluye la suya. Limpia en el límite."
+      },
+      "1150cebf-a9a7-4520-b568-b3fd09e9766b": {
+        "a": "Cifrar los respaldos antes de que salgan del edificio, con claves gestionadas por separado",
+        "q": "Las cintas de respaldo salen del sitio sin cifrar en una camioneta de mensajería. ¿Corrección más defendible?",
+        "wrong": [
+          "Mantener las cintas sin cifrar pero usar un mensajero asegurado con cajas rastreadas y cerradas para cada envío",
+          "Saltar el cifrado porque las cintas están obsoletas",
+          "Saltar el cifrado porque ralentiza las restauraciones"
+        ],
+        "x": "Los medios fuera del sitio están en la naturaleza: cintas sin cifrar convierten al mensajero en vector de brecha. Cifra primero, transporta después."
+      },
+      "193bf15e-3f89-4618-90ff-d9e4ccca1444": {
+        "a": "Rotación programada con claves versionadas y recifrado automatizado",
+        "q": "Las claves de cifrado no se han rotado en cinco años y el administrador que las creó se fue. ¿Corrección de programa más defendible?",
+        "wrong": [
+          "Dejar las claves como están, ya que rotarlas arriesga volver ilegibles los datos viejos",
+          "Tratar las claves como si nunca vencieran, porque las claves no envejecen y el administrador que se fue sigue siendo confiable",
+          "Confiar en el administrador que se fue, ya que conoce el historial de las claves y nunca las usaría contra la empresa"
+        ],
+        "x": "Las claves envejecen como las contraseñas: la rotación limita el radio de impacto de un compromiso que nadie notó. Automatízala para que realmente ocurra."
+      },
+      "2c61cc9c-2ef9-4ad4-8f29-e45fecddc702": {
+        "a": "Automatizar emisión y renovación con ACME, más alertas de vencimiento",
+        "q": "El certificado del sitio público vence a las 3 a. m. en un feriado, y la renovación es un ticket manual. ¿Corrección más defendible?",
+        "wrong": [
+          "Comprar el certificado de mayor validez disponible y poner un recordatorio un mes antes de que venza",
+          "Confiar en un recordatorio de calendario",
+          "Aceptar interrupciones ocasionales"
+        ],
+        "x": "Los procesos manuales de certificados vencen a la peor hora posible: la automatización más alertas de vencimiento hacen aburrida la renovación."
+      },
+      "2e3bfe4a-63d3-453b-b0d3-f5f7a1532142": {
+        "a": "Sincronización aprobada con DLP, controles de postura de dispositivos y compartido controlado por el administrador",
+        "q": "Los ingenieros sincronizan laptops a una unidad en la nube personal sin política. ¿Control más defendible?",
+        "wrong": [
+          "Publicar un memorando prohibiendo la sincronización en la nube personal y pedir a los gerentes que lo recuerden a sus equipos",
+          "Dejar la sincronización a cada usuario, ya que los ingenieros necesitan flexibilidad para trabajar desde cualquier dispositivo personal",
+          "Bloquear todas las herramientas de sincronización, porque bloquear la sincronización dañaría la productividad de los equipos de ingeniería"
+        ],
+        "x": "La sincronización fantasma pone datos de la empresa bajo cuentas personales: tráela bajo política con controles técnicos, no solo un memorando."
+      },
+      "39ce7d12-8fe3-467e-a3f2-2cb346669c68": {
+        "a": "Eso es cifrado de transporte y almacenamiento, no de extremo a extremo: el proveedor puede leer los chats",
+        "q": "La app de mensajería ofrece chats «cifrados», pero el proveedor tiene las claves. ¿Lectura más defendible?",
+        "wrong": [
+          "Es cifrado de extremo a extremo, ya que los mensajes están cifrados en tránsito y en reposo",
+          "Suponer que el proveedor nunca mira",
+          "Tratar E2EE como marketing"
+        ],
+        "x": "Quién tiene las claves decide quién puede leer: claves en manos del proveedor significan acceso del proveedor. E2EE es el único diseño donde el proveedor no puede."
+      },
+      "3e82f16c-d7b0-4883-ad35-1b4d53f4a00c": {
+        "a": "Un calendario de retención por tipo de dato, con un proceso de retención legal",
+        "q": "La empresa guarda cada correo y archivo por diez años «por si acaso». ¿Política más defendible?",
+        "wrong": [
+          "Guardarlo todo, ya que el almacenamiento es barato y los registros viejos pueden ayudar en disputas futuras",
+          "Borrar todo cada año, porque el almacenamiento es barato y los correos viejos pueden servir algún día",
+          "Tratar las retenciones legales como opcionales, ya que la analítica podría necesitar el historial completo para sus modelos predictivos"
+        ],
+        "x": "Acumular es responsabilidad: cada byte retenido es descubrible, violable y almacenable con costo. La retención es un calendario, no un sentimiento."
+      },
+      "3fd9df0f-817a-4787-9207-56722af5d922": {
+        "a": "Emitir desde una CA interna confiable para dispositivos gestionados, o automatizar con ACME",
+        "q": "Una app interna usa un certificado autofirmado y los usuarios están entrenados a hacer clic a través de la advertencia. ¿Corrección más defendible?",
+        "wrong": [
+          "Mantener el certificado autofirmado y explicar en la capacitación de seguridad que esta advertencia es esperada",
+          "Dejarlo así; el autofirmado está bien internamente, ya que es interno y solo los empleados pueden llegar al portal de RR. HH. de la empresa",
+          "Tratar las advertencias como buena práctica, porque hacer clic a través de la advertencia es parte del procedimiento normal de conexión"
+        ],
+        "x": "Entrenar a hacer clic a través es antientrenamiento: cada advertencia eludida enseña que las advertencias no importan. Los certificados correctos restauran la señal."
+      },
+      "42619f99-240e-43ee-bc16-c9ac9312c348": {
+        "a": "Anonimizar o agregar para que los registros no puedan vincularse a individuos",
+        "q": "La analítica necesita datos de clientes, pero privacidad se opone a compartir datos personales crudos. ¿Técnica más defendible?",
+        "wrong": [
+          "Hashear nombres y correos de clientes, lo que vuelve anónimos los registros para el análisis",
+          "Compartir los datos crudos con analistas confiables",
+          "Rechazar la analítica por motivos de privacidad"
+        ],
+        "x": "El enmascaramiento conserva el formato pero no la privacidad: la anonimización real elimina la vinculabilidad. La técnica sigue el caso de uso: la analítica rara vez necesita nombres reales."
+      },
+      "5282e1fb-2aa6-4a4a-9818-83eaad35f8d8": {
+        "a": "Tokenizar con el procesador de pagos para que los números de tarjeta nunca lleguen a tus sistemas",
+        "q": "El nuevo sistema debe guardar números de tarjeta para facturación recurrente. ¿Diseño más defendible?",
+        "wrong": [
+          "Cifrar los números de tarjeta en la base de datos con AES-256 y guardar la clave en una bóveda separada",
+          "Hashear los números de tarjeta",
+          "Guardarlos en texto plano tras el cortafuegos"
+        ],
+        "x": "La mejor forma de proteger datos de tarjeta es no tenerlos: la tokenización retira los PAN de tu alcance por completo. El cifrado aún te deja con las claves."
+      },
+      "679cb05c-ffeb-4928-b574-0730ea2a9cae": {
+        "a": "Retirar o reemplazar el SDK, auditar qué envió y divulgar como se requiera",
+        "q": "Atrapan a un SDK de analítica de terceros en la app móvil enviando listas de contactos a sus servidores. ¿Respuesta más defendible?",
+        "wrong": [
+          "Pedir al proveedor del SDK que deje de recoger contactos en su próxima versión y mantenerlo en la app mientras tanto",
+          "Tratar las listas de contactos como no sensibles",
+          "Confiar en que los usuarios aceptaron"
+        ],
+        "x": "Los permisos de tu app se vuelven los del SDK: verifica los SDK como proveedores, minimiza sus datos y monitorea su tráfico."
+      },
+      "79b29da2-d187-4773-855e-8ae9e8c11a09": {
+        "a": "Recuperación de clave M-of-N con conocimiento dividido entre varios custodios",
+        "q": "La única copia de la clave maestra de cifrado la tiene un administrador que acaba de renunciar. ¿Diseño de recuperación más defendible?",
+        "wrong": [
+          "Pedir al administrador saliente que entregue la clave a su gerente, que se vuelve el nuevo poseedor único",
+          "Mantener un solo poseedor de clave por simplicidad, porque un solo poseedor simplifica la gestión y evita errores de coordinación entre custodios",
+          "Tratar la clave como si no necesitara plan de recuperación, ya que la clave rara vez se usa y el riesgo de pérdida sigue siendo teórico"
+        ],
+        "x": "Los poseedores únicos de claves son puntos únicos de falla y de coerción: la custodia dividida hace que las claves sobrevivan a las personas."
+      },
+      "8c48fa5e-5ad5-4abb-a0b3-e168840ef941": {
+        "a": "Ajustar políticas por clasificación de datos y contexto del usuario con flujos aprobados en lista blanca",
+        "q": "La DLP bloquea a diario los archivos legítimos del equipo de I+D, así que se pasaron a unidades personales. ¿Ajuste más defendible?",
+        "wrong": [
+          "Bloquear con más agresividad y disciplinar a quien use unidades personales para eludir la DLP",
+          "Desactivar la DLP para I+D",
+          "Permitir unidades personales como solución"
+        ],
+        "x": "Una DLP que bloquea el trabajo real enseña a eludirla: políticas precisas más rutas aprobadas mantienen seguridad y productividad."
+      },
+      "8eae2f73-78cb-4333-af42-f6ff1b08b10a": {
+        "a": "Desactivar TLS 1.0/1.1 y los cifrados débiles, por etapas con monitoreo de compatibilidad",
+        "q": "La página de pago aún negocia TLS 1.0 para «clientes viejos». ¿Corrección más defendible?",
+        "wrong": [
+          "Mantener TLS 1.0 para clientes viejos y mostrarles un aviso recomendando actualizar su navegador",
+          "Mantenerlo, ya que TLS 1.0 está bien internamente, ya que aún funciona para navegadores modernos que lo negocian por defecto",
+          "Priorizar clientes viejos sobre la seguridad, porque perder esos clientes costaría más que el riesgo criptográfico asumido"
+        ],
+        "x": "La negociación de protocolo deja que el atacante elija la opción más débil: el servidor debe retirar las opciones débiles, no esperar que los clientes elijan bien."
+      },
+      "a5754396-9275-41e1-a38a-841b95751b92": {
+        "a": "Mover las claves a un KMS o HSM con controles de acceso y auditoría",
+        "q": "La base de datos usa cifrado transparente, pero las claves están en un archivo de configuración junto a la base. ¿Corrección más defendible?",
+        "wrong": [
+          "Mantener las claves en el archivo de configuración pero restringir sus permisos a la cuenta de servicio de la base de datos",
+          "Confiar solo en TDE",
+          "Dejarlo así; nadie sabe que el archivo está ahí"
+        ],
+        "x": "Una clave junto a los datos es decoración: quien lee el disco lee la clave. Separa la clave, controla su acceso, registra cada uso."
+      },
+      "ab78fda2-e564-44b9-b2f6-093c47f94367": {
+        "a": "Definir clases con reglas de manejo, luego etiquetar los datos y aplicar controles por clase",
+        "q": "La empresa no tiene clasificación de datos: cada archivo recibe el mismo trato. ¿Primer paso más defendible?",
+        "wrong": [
+          "Cifrar cada archivo con la misma clave de toda la empresa, para que cada documento reciba la misma protección fuerte",
+          "Tratar la clasificación como burocracia",
+          "Tratar todos los datos como públicos"
+        ],
+        "x": "La protección sin clasificación es adivinanza: no puedes cifrar «todo» sensatamente. Las clases dicen a cada sistema qué protege y con qué fuerza."
+      },
+      "ac917c59-5064-4646-a6ee-7ef12454bf2a": {
+        "a": "Sanitizar según NIST 800-88 — clear, purge o destroy según medio y clasificación — con certificados de destrucción",
+        "q": "Discos dados de baja se venden a un reciclador sin borrado «para ahorrar tiempo». ¿Proceso más defendible?",
+        "wrong": [
+          "Formatear rápido los discos antes de la venta, lo que retira las tablas de archivos para que los datos no se encuentren",
+          "Confiar en que el reciclador los borrará",
+          "Tratar los discos viejos como sin valor"
+        ],
+        "x": "Revender sin sanitizar es una brecha con pasos extra: el comprador recibe tus datos gratis. El nivel de sanitización sigue la clasificación de los datos."
+      },
+      "b304583b-6b19-4fec-8407-d2b1bb3ed12f": {
+        "a": "Marca de agua forense: marcas invisibles por destinatario que identifican la fuente de una fuga",
+        "q": "Una presentación de la junta filtrada se rastrea por su marca de agua única hasta un destinatario. ¿Qué lo hizo posible?",
+        "wrong": [
+          "La gestión de derechos digitales, que impidió reenviar la presentación y registró el intento",
+          "El filtrador confesó",
+          "Los metadatos de la presentación contenían el nombre del autor, porque el nombre del autor en los metadatos basta para identificar la fuente de la fuga"
+        ],
+        "x": "Las marcas de agua no evitan fugas; las atribuyen. La disuasión es saber que la copia es rastreable hasta ti."
+      },
+      "bf198933-42a6-4a4d-a5f5-361d7184f2e3": {
+        "a": "Vistas de privilegio mínimo para soporte más DLP en herramientas de colaboración",
+        "q": "Una sesión de pantalla compartida de un proveedor expuso toda la base de datos de clientes a su técnico de soporte. ¿Control más defendible?",
+        "wrong": [
+          "Confiar en el NDA del proveedor, que cubre todo lo que su personal ve durante sesiones de soporte",
+          "Dar a los proveedores acceso completo para ayudar",
+          "Tratar las pantallas compartidas como temporales"
+        ],
+        "x": "El acceso de soporte debe limitarse al problema: vistas de tabla completa para restablecer una contraseña es sobreexposición por diseño."
+      },
+      "c6dfeedb-d403-490d-94c4-b0d6d08c4b88": {
+        "a": "Migrar a Argon2, bcrypt o scrypt con sales únicas, rehasheando en el próximo inicio de sesión",
+        "q": "Las contraseñas se hashean con MD5 «porque es rápido». ¿Corrección más defendible?",
+        "wrong": [
+          "Agregar una sal única de empresa a los hash MD5, lo que detiene las tablas arcoíris",
+          "Mantener MD5, ya que es un hash",
+          "Tratar la velocidad como una característica"
+        ],
+        "x": "El hashing de contraseñas debe ser lento por diseño: MD5 cae ante GPU en horas. Las sales detienen tablas arcoíris; los factores de trabajo detienen la fuerza bruta."
+      },
+      "c9871b5d-52ba-4808-9ff2-b418ec230e7f": {
+        "a": "Impresión segura con liberación por credencial en la impresora",
+        "q": "A diario se encuentran documentos sensibles en la impresora compartida. ¿Corrección más defendible?",
+        "wrong": [
+          "Escribir a quienes dejan documentos y poner un recordatorio sobre la impresora",
+          "Tratar las impresoras como sin problema de seguridad, porque las impresoras están en locales seguros accesibles solo al personal",
+          "Retirar todas las impresoras, ya que retirar las impresoras dañaría procesos que aún dependen del papel"
+        ],
+        "x": "El papel es datos: la corrección es que la impresora guarde el trabajo hasta que llegue la persona, no esperar que la gente se apure."
+      },
+      "cc4105ee-5fd5-4658-ad67-49db292b3b28": {
+        "a": "DLP y puerta de cifrado de correo para captarlo, más una ruta de acceso remoto aprobada",
+        "q": "Un empleado envía por correo una hoja de cálculo con números de seguro social a una dirección personal «para trabajar desde casa». ¿Respuesta en capas más defendible?",
+        "wrong": [
+          "Pedir al empleado que borre el correo de la cuenta personal y recordarle la política",
+          "Tratar los números de seguro social por correo como normal",
+          "Tratar el monitoreo DLP como espionaje"
+        ],
+        "x": "La gente exfiltra por el hueco más fácil: bloquea la ruta mala Y ofrece la buena, o la solución alternativa solo se mueve."
+      },
+      "d91a2b1e-1af0-41fc-a684-d9caa058cb4e": {
+        "a": "Bloquear por defecto, permitir solo unidades cifradas aprobadas para roles definidos",
+        "q": "Las unidades USB están permitidas en todas las estaciones sin política. ¿Control más defendible?",
+        "wrong": [
+          "Confiar en el antivirus para escanear unidades USB al insertarlas",
+          "Permitir USB por comodidad",
+          "Suponer que nadie usa USB"
+        ],
+        "x": "El USB no controlado es un hueco de doble sentido: los datos salen, el malware entra. Pon la necesidad en lista blanca, cifra el medio, registra el uso."
+      },
+      "f952dcd9-6231-4232-8471-3abebc2a3dba": {
+        "a": "Cifrado de disco completo en todos los endpoints más MDM con borrado remoto",
+        "q": "Roban de un auto una laptop con toda la base de RR. HH., sin cifrar, sin MDM. ¿Corrección de programa más defendible?",
+        "wrong": [
+          "Denunciar el robo a la policía y concentrarse en recuperar la laptop antes de decidir otros cambios",
+          "Tratar los datos de RR. HH. como poco sensibles, porque rara vez roban laptops y los datos de RR. HH. son poco sensibles para un ladrón",
+          "Suponer que rara vez roban laptops, ya que el robo de hardware es raro y la mayoría de ladrones simplemente revende la máquina"
+        ],
+        "x": "El hardware robado es un cuándo, no un si: el cifrado convierte el robo en pérdida de hardware, no en brecha. El MDM agrega el borrado para la ventana."
+      },
+      "ff58f176-d348-4b1d-821c-3d07fafd9531": {
+        "a": "Rotar la credencial de inmediato, limitar el reemplazo a privilegio mínimo, auditar el uso y pasar los secretos a inyección en tiempo de ejecución con escaneo en CI",
+        "q": "La app móvil sale con una contraseña de base de datos incrustada usada por 50,000 instalaciones. ¿Respuesta más defendible?",
+        "wrong": [
+          "Mover la contraseña al código nativo en la próxima versión para que sea mucho más difícil de extraer",
+          "Aceptar que es demasiado tarde",
+          "Suponer que los usuarios no descompilarán la app"
+        ],
+        "x": "Los secretos entregados son secretos públicos: la rotación cierra la ventana, la auditoría dice si se usó, y el escaneo en CI evita que se repita."
+      }
+    },
+    "summary": "Clasificación, cifrado, claves y DLP en escenarios tipo examen. (Dominio 3.0)",
+    "title": "Arquitectura de seguridad: escenarios de protección de datos"
+  },
+  "secplus-resilience-scenarios": {
+    "cards": {
+      "0d1a8071-d0c3-467a-9e4c-6abdf813c902": {
+        "a": "Una región no es un plan de DR: replica y prueba la recuperación a otra región o proveedor",
+        "q": "La estrategia de DR es «estamos en la nube». ¿Corrección más defendible?",
+        "wrong": [
+          "Confiar en el despliegue multi-AZ dentro de una región, que ya cuenta como recuperación ante desastres",
+          "Las nubes no fallan",
+          "Tratar DR como pensamiento heredado"
+        ],
+        "x": "Las regiones en la nube también fallan: sin replicación ni procedimientos probados, «estamos en la nube» es una esperanza con logo."
+      },
+      "10d74b84-bb67-4ae0-914b-6a1f3ad9abd6": {
+        "a": "Un runbook documentado y probado que fije el orden de apagado y arranque",
+        "q": "Nadie conoce el orden de apagado ordenado, y la última interrupción corrompió la base de datos. ¿Corrección más defendible?",
+        "wrong": [
+          "Cortar la energía más rápido durante interrupciones para que la base de datos tenga menos tiempo de escribir transacciones parciales",
+          "Tratarlo como mala suerte, porque fue mala suerte y la próxima interrupción saldrá mejor",
+          "Tratar todos los apagados como iguales, ya que todos los apagados se parecen y el orden no importa realmente"
+        ],
+        "x": "Los apagados desordenados corrompen el estado: el runbook hace el orden explícito y ensayado, no improvisado a las 3 a. m."
+      },
+      "14b37260-61e6-4636-b19e-ed67283bd9aa": {
+        "a": "Agregar replicación o clustering acorde al RPO",
+        "q": "La base de datos corre en un maestro único sin réplica. ¿Cambio más defendible?",
+        "wrong": [
+          "Confiar en respaldos nocturnos, que pueden restaurar el maestro único si falla",
+          "Tratar los maestros como confiables",
+          "Las réplicas solo sirven tráfico de lectura, porque las réplicas solo sirven para descargar lecturas y no para recuperación"
+        ],
+        "x": "La réplica es el RPO hecho real: sin ella, recuperar significa restaurar el respaldo de anoche y perder el día."
+      },
+      "24805345-97b5-442d-b477-b4f44a95ca71": {
+        "a": "Agregar una segunda ruta diversa, idealmente un segundo proveedor con entrada separada al edificio",
+        "q": "La empresa tiene un solo ISP y el SLA promete 99.99% de disponibilidad. ¿Corrección más defendible?",
+        "wrong": [
+          "Confiar en el SLA de 99.99%, ya que el operador está obligado por contrato a mantener el enlace activo",
+          "Un buen ISP basta",
+          "Tratar 99.99% como fácil para un proveedor, porque un solo proveedor con buen SLA alcanza fácilmente ese nivel de disponibilidad"
+        ],
+        "x": "Los SLA de operador pagan créditos, no continuidad: la disponibilidad real viene de rutas diversas, idealmente proveedores y entradas diversos."
+      },
+      "4be235b2-a8be-4ab1-9c31-a7d5b7b041ab": {
+        "a": "99.9% permite unas 9 horas de inactividad al año, incluido mantenimiento, lo que un servidor no puede entregar",
+        "q": "Ventas promete 99.9% de disponibilidad en un despliegue de un solo servidor. ¿Corrección más defendible?",
+        "wrong": [
+          "Aceptar la promesa, ya que el mantenimiento nocturno no cuenta en la cifra de disponibilidad",
+          "Tratar los nueves como marketing",
+          "Los servidores únicos son bastante confiables"
+        ],
+        "x": "La matemática de disponibilidad es implacable: las promesas deben seguir a la arquitectura. La redundancia, no el optimismo, entrega los nueves."
+      },
+      "531f6c7f-b1fc-4523-8803-911615da9b6d": {
+        "a": "3-2-1: tres copias, dos medios distintos, una fuera del sitio",
+        "q": "El único respaldo está en la misma SAN que producción. ¿Rediseño más defendible?",
+        "wrong": [
+          "Agregar una segunda SAN en el mismo rack que replique la primera, para que una falla de disco o controlador no pierda datos",
+          "Mantenerlo en la misma SAN para restauraciones más rápidas",
+          "Mantener una copia, ya que ya existe"
+        ],
+        "x": "Un respaldo que comparte el destino de producción es una copia, no un plan de recuperación. La copia fuera del sitio es la que sobrevive a fuego, inundación y ransomware."
+      },
+      "767359c9-8949-47f8-8562-6bda6e3328c2": {
+        "a": "Rotación real fuera del sitio — instalación distinta, recuperación probada — porque el edificio es la falla compartida",
+        "q": "Los respaldos en cinta rotan a un cuarto de almacenamiento en el mismo edificio. ¿Cambio más defendible?",
+        "wrong": [
+          "Mantener las cintas en el mismo edificio, ya que el cuarto es ignífugo y está en otro piso",
+          "Saltar la rotación fuera del sitio; las cintas están obsoletas",
+          "Suponer que el cuarto protege las cintas"
+        ],
+        "x": "Fuego, inundación y robo no respetan pisos: fuera del sitio significa otra zona de riesgo, y la recuperación debe demostrarse, no suponerse."
+      },
+      "7a27c396-8779-46a9-98fb-d0f05da2d1b6": {
+        "a": "Un plan de comunicación de crisis con responsables nombrados, plantillas y revisión legal",
+        "q": "Una brecha golpea a medianoche y nadie sabe quién notifica a clientes o reguladores. ¿Preparación más defendible?",
+        "wrong": [
+          "Dejarlo al equipo de relaciones públicas, que maneja toda la comunicación externa y puede decidir esa noche",
+          "No decir nada y esperar",
+          "Dejar que el CEO decida en vivo, porque el CEO sabrá decidir en vivo según las circunstancias del momento"
+        ],
+        "x": "Los deberes de notificación tienen relojes: el plan nombra quién decide, quién escribe y quién llama, antes de la llamada de medianoche."
+      },
+      "7d177600-edc2-4c72-b4f5-4cf51beda87c": {
+        "a": "Pruebas de carga mensuales bajo la carga real del edificio",
+        "q": "El generador nunca se ha probado bajo carga; «arranca bien». ¿Programa más defendible?",
+        "wrong": [
+          "Hacerlo funcionar sin carga cinco minutos cada semana, ya que un generador que arranca de forma confiable soportará la carga",
+          "Probarlo durante la próxima interrupción real, porque un generador que arranca de forma confiable necesariamente soportará la carga del edificio",
+          "Suponer que los generadores son confiables"
+        ],
+        "x": "Los generadores no probados son el multiplicador de interrupciones clásico: la prueba debe demostrar que soporta la carga real, no solo que gira."
+      },
+      "87b99366-7c93-4169-acc6-7da286a18e0e": {
+        "a": "Tiempo de reconstrucción y riesgo de error de lectura irrecuperable: pasar a RAID 6/10 o codificación de borrado",
+        "q": "El arreglo corre RAID 5 en doce discos de 12 TB. ¿Preocupación más defendible?",
+        "wrong": [
+          "Agregar un repuesto en caliente, para que un disco fallado se reemplace automáticamente y el arreglo se reconstruya sin riesgo",
+          "Tratar RAID 5 como el estándar",
+          "Discos más grandes hacen RAID 5 más seguro, porque discos más grandes reducen la cantidad de discos y así la probabilidad de falla"
+        ],
+        "x": "Las reconstrucciones RAID 5 leen cada disco sobreviviente: con discos enormes la reconstrucción tarda días, y un sector malo la termina. RAID 6/10 o la codificación de borrado encaja."
+      },
+      "a54d05bf-ec31-4f9c-8020-51e926c4947e": {
+        "a": "Bajar los TTL mucho antes del corte",
+        "q": "La conmutación planeada del centro de datos está fijada, pero los TTL DNS son de 24 horas. ¿Preparación más defendible?",
+        "wrong": [
+          "Bajar los TTL durante la conmutación misma, una vez confirmado que el nuevo sitio funciona",
+          "Ignorar los TTL, ya que los cambios DNS son instantáneos",
+          "Dejar los TTL, ya que no importan"
+        ],
+        "x": "La caché DNS obedece el TTL que publicaste ayer: la velocidad de corte se decide antes del evento, no durante."
+      },
+      "a5f9a1e9-29b1-48af-90f1-e13ccad8011e": {
+        "a": "Replicación continua de configuraciones o reconstrucciones guiadas por IaC",
+        "q": "Las configuraciones del sitio alterno tienen seis meses de atraso. ¿Corrección más defendible?",
+        "wrong": [
+          "Actualizar las configuraciones del sitio alterno durante la conmutación, una vez confirmado que producción cayó",
+          "Tratar las configuraciones viejas como suficientemente cercanas",
+          "Los sitios de DR no necesitan configuraciones actuales, porque los sitios de recuperación no necesitan configuraciones actuales para arrancar"
+        ],
+        "x": "Conmutar a configuraciones viejas falla distinto pero igual: el sitio de recuperación debe seguir a producción, automáticamente."
+      },
+      "aa96512f-8414-4f01-a5c5-c628554f3db2": {
+        "a": "Los sitios fríos no pueden cumplir un RTO de dos horas: usa un sitio caliente o tibio, o cambia el RTO",
+        "q": "Se elige un sitio frío para cumplir un RTO de dos horas. ¿Corrección más defendible?",
+        "wrong": [
+          "Mantener el sitio frío, porque es más barato y el equipo puede restaurar rápido si el equipo se pide por adelantado",
+          "Renegociar el RTO después de un desastre, porque el RTO puede renegociarse una vez declarado el desastre y aclaradas las prioridades",
+          "Dos horas sobran para un sitio frío, ya que el equipo puede adquirir el equipo y restaurar los sistemas esenciales en dos horas"
+        ],
+        "x": "Frío significa edificio vacío: adquirir y restaurar en dos horas es ficción. El tipo de sitio debe coincidir con el RTO que el negocio firmó."
+      },
+      "b3dbaf08-e698-4a62-b2ad-c028f7a4d73f": {
+        "a": "El proceso de lecciones aprendidas está roto: las acciones necesitan responsables, fechas límite y verificación",
+        "q": "La misma causa raíz causó tres interrupciones este año, y cada post-mortem recomendó la misma corrección. ¿Lectura más defendible?",
+        "wrong": [
+          "Los ingenieros son descuidados y necesitan recapacitación en procedimientos de cambio",
+          "Mala suerte",
+          "Los post-mortem mismos son la corrección"
+        ],
+        "x": "Los incidentes repetidos son una falla de gestión, no técnica: sigue cada acción hasta cerrarla o el post-mortem fue teatro."
+      },
+      "bbead82a-71c7-4448-8e66-2cf39a714821": {
+        "a": "Aumentar la frecuencia de respaldos (o agregar replicación) para cumplir el RPO de una hora",
+        "q": "El contrato exige un RPO de una hora, pero los respaldos corren cada noche. ¿Cambio más defendible?",
+        "wrong": [
+          "Mantener respaldos nocturnos, ya que son la norma de la industria, y explicar la brecha en la próxima revisión de servicio",
+          "Tratar el RPO como aspiracional",
+          "Renegociar el contrato a la baja"
+        ],
+        "x": "El RPO es la pérdida máxima de datos que el negocio acepta: respaldos nocturnos garantizan hasta 24 horas de pérdida. El calendario debe satisfacer el contrato."
+      },
+      "bf5114fa-0d3f-4bcc-ae7e-a6755bb1f84d": {
+        "a": "Copias inmutables o fuera de línea — air-gapped, Object Lock o cinta — que ninguna credencial comprometida pueda borrar",
+        "q": "Un ransomware cifró producción y los respaldos en línea la misma noche. ¿Rediseño más defendible?",
+        "wrong": [
+          "Respaldar más seguido, para que la última copia en línea sea más nueva que el cifrado, y mantener los respaldos en la red",
+          "Mantener respaldos en línea, ya que las restauraciones fuera de línea son demasiado lentas",
+          "Pagar el rescate más rápido"
+        ],
+        "x": "Los respaldos en línea viven en el radio de impacto: el ransomware los caza primero. La inmutabilidad pone la recuperación fuera del alcance del atacante."
+      },
+      "c68e73e4-1c8a-48b3-bc9c-e68f72a1ea09": {
+        "a": "Ejercicios de mesa, luego simulaciones, luego pruebas de conmutación completa con una cadencia",
+        "q": "El plan de DR se escribió hace tres años y nunca se ha probado. ¿Programa más defendible?",
+        "wrong": [
+          "Hacer que el plan sea revisado y firmado de nuevo por el equipo directivo, ya que está bien escrito",
+          "Evitar pruebas, que podrían causar interrupciones",
+          "Guardarlo solo para desastres naturales, porque se escribió para desastres naturales y no para incidentes cibernéticos"
+        ],
+        "x": "Los planes se pudren: personal, sistemas y proveedores cambiaron. Las pruebas pasan de discusión a simulación a conmutación real, según calendario."
+      },
+      "da34e00c-b40d-4594-9994-bdde6209210d": {
+        "a": "Cada cambio sale con un plan de reversión probado",
+        "q": "Cada ventana de cambio carece de plan de reversión «porque revertir es admitir el fracaso». ¿Estándar más defendible?",
+        "wrong": [
+          "Corregir hacia adelante en cada cambio, ya que revertir desperdicia tiempo y los buenos ingenieros rara vez lo necesitan",
+          "Tratar revertir como fracaso, porque tratar revertir como fracaso desalienta los cambios necesarios",
+          "Los buenos cambios no necesitan reversión, ya que los buenos cambios, bien probados, no necesitan plan de reversión"
+        ],
+        "x": "Los cambios fallan: la pregunta es si la falla es una reversión de 10 minutos o un incidente de 10 horas. Los planes de reversión son obligatorios."
+      },
+      "e2e749f3-2676-4d49-bddf-230bd40a50ba": {
+        "a": "Revisar y probar el plan después de cada cambio de arquitectura",
+        "q": "El plan de DR se actualizó por última vez antes de la migración a la nube. ¿Mantenimiento más defendible?",
+        "wrong": [
+          "Actualizar el plan después del próximo incidente, cuando las brechas se conozcan por experiencia real",
+          "Tratar el plan como atemporal, porque el plan sigue válido mientras los objetivos de recuperación no cambien",
+          "La nube volvió obsoleto el DR, ya que la nube proporciona redundancia y vuelve obsoleta la recuperación ante desastres"
+        ],
+        "x": "Los planes de DR se pudren con cada migración: la cadencia de revisión debe seguir la cadencia de cambio, o el plan es ficción."
+      },
+      "e78909dc-fbc2-4a28-ab0d-18ba88285055": {
+        "a": "Las instantáneas no son respaldos: copia a medios separados en un sitio separado",
+        "q": "Las instantáneas son el único «respaldo»: mismo arreglo, mismo sitio. ¿Corrección más defendible?",
+        "wrong": [
+          "Las instantáneas cuentan como respaldos, porque pueden restaurar cualquier archivo a un punto anterior rápidamente",
+          "Las instantáneas en el mismo arreglo están bien",
+          "Las instantáneas superan a los respaldos fuera del sitio, porque las instantáneas restauran más rápido que los respaldos tradicionales fuera del sitio"
+        ],
+        "x": "Una instantánea es un puntero, no una copia: falla del arreglo, ransomware o pérdida del sitio se llevan las instantáneas. Medios separados, sitio separado."
+      },
+      "ee3ce63b-071b-425e-acc5-4804ae2bffb1": {
+        "a": "Dimensionar el UPS para puentear el tiempo de arranque del generador con margen",
+        "q": "El UPS dura diez minutos pero el generador necesita veinte para tomar la carga. ¿Corrección más defendible?",
+        "wrong": [
+          "Mantener diez minutos de autonomía de UPS, ya que los generadores arrancan más rápido en interrupciones reales",
+          "Tratar diez minutos como el estándar, porque diez minutos es el estándar de la industria para UPS de centro de datos",
+          "Usar el UPS solo para protección contra sobretensiones, ya que su función real es filtrar sobretensiones y no puentear el arranque del generador"
+        ],
+        "x": "La resiliencia de energía es una cadena: el UPS cubre exactamente el tiempo de arranque del generador más margen. Un puente de diez minutos sobre una brecha de veinte es una interrupción."
+      },
+      "f6b42eb5-6618-43ee-8fbe-27e6c6cc9fa8": {
+        "a": "Pruebas de restauración programadas: un respaldo sin restauración probada es una oración",
+        "q": "Los respaldos terminan cada noche y reportan éxito, pero nadie ha restaurado uno jamás. ¿Programa más defendible?",
+        "wrong": [
+          "Confiar en los informes nocturnos de éxito, que confirman que cada tarea escribió sus datos sin errores",
+          "Suponer que las restauraciones siempre funcionan, porque las restauraciones siempre funcionan cuando los respaldos reportan éxito",
+          "Evitar pruebas de restauración para proteger producción, ya que probar restauraciones arriesga perturbar producción y consumir recursos"
+        ],
+        "x": "Los informes de éxito miden la escritura, no la lectura: las restauraciones fallan por corrupción, claves faltantes y procedimientos equivocados. Prueba la lectura."
+      },
+      "f818c3ff-3090-422c-8eb9-6abebb0b6eaf": {
+        "a": "Par HA o anycast: la puerta principal no puede ser un punto único de falla",
+        "q": "El balanceador de carga es una instancia única frente a todo. ¿Corrección más defendible?",
+        "wrong": [
+          "Mantener un solo balanceador pero monitorearlo de cerca y guardar una configuración de repuesto lista para desplegar",
+          "Mantener uno por simplicidad, porque un solo balanceador simplifica la operación y reduce costos de licencia",
+          "Reemplazarlo con DNS round-robin, ya que DNS puede repartir solicitudes entre servidores sin equipo adicional"
+        ],
+        "x": "Cada solicitud cruza el balanceador: su falla es la falla de todos. Balanceadores redundantes con controles de salud lo resuelven."
+      },
+      "fc695be9-4a92-491c-8a8f-df826214f150": {
+        "a": "Capacitación cruzada más runbooks probados: el factor bus de uno es una interrupción esperando vacaciones",
+        "q": "Solo una ingeniera sabe restaurar los respaldos, y está de vacaciones. ¿Corrección más defendible?",
+        "wrong": [
+          "Confiar en que la ingeniera esté alcanzable por teléfono en vacaciones, y pagarle el tiempo que pase",
+          "Saltar la documentación como gasto general, porque la documentación es un gasto general que solo sirve a los auditores",
+          "Cancelar sus vacaciones, ya que sus vacaciones pueden moverse cuando ocurra un incidente de restauración"
+        ],
+        "x": "La recuperación no puede depender de la memoria de una persona: documenta el procedimiento, entrena un segundo par de manos, prueben juntos."
+      },
+      "fffe6160-bdf3-41d0-8aae-ba582f465fd0": {
+        "a": "Restaurar desde respaldos limpios y verificados; pagar es una decisión legal y de negocio, no un atajo",
+        "q": "Tras un ransomware, el director financiero pregunta si simplemente pagar. ¿Respuesta más defendible?",
+        "wrong": [
+          "Pagar, porque es más rápido que restaurar y la aseguradora reembolsará el rescate",
+          "Pagar en cuotas",
+          "Suponer que el seguro lo cubre"
+        ],
+        "x": "Pagar compra incertidumbre: los descifradores fallan, los datos ya están robados y a quienes pagan los vuelven a atacar. Los respaldos probados son la respuesta."
+      }
+    },
+    "summary": "Respaldos, DR, RTO/RPO y HA en escenarios tipo examen. (Dominio 3.0)",
+    "title": "Arquitectura de seguridad: escenarios de resiliencia y recuperación"
+  },
+  "secplus-concepts-scenarios": {
+    "cards": {
+      "009703fe-6597-4927-aa03-0633a5d7bbe4": {
+        "a": "Separar construcción y despliegue: otra persona o una aprobación del pipeline libera los cambios",
+        "q": "Un desarrollador que escribe código también lo despliega directo a producción. ¿Separación más defendible?",
+        "wrong": [
+          "Dar al desarrollador una segunda cuenta solo para despliegues, para que construcción y despliegue sean identidades separadas",
+          "Confiar en desarrolladores senior para ambas cosas, porque se puede confiar en desarrolladores senior para desplegar su propio código",
+          "Que el desarrollador envíe un correo antes de desplegar, ya que un correo antes del despliegue crea un rastro suficiente de la publicación"
+        ],
+        "x": "La separación de funciones significa que nadie puede crear y liberar un cambio a la vez: bloquea el fraude y la interrupción de «ups, funcionaba en mi laptop»."
+      },
+      "0bc1d3cf-7554-4129-ba0d-1ae635a18ebd": {
+        "a": "Preventiva: detiene el uso no autorizado antes de que ocurra",
+        "q": "El equipo de riesgos pregunta si una política de bloqueo de pantalla es preventiva o detectiva. ¿Clasificación más defendible y por qué importa?",
+        "wrong": [
+          "Detectiva, porque nota que un usuario quedó inactivo y registra el evento",
+          "La distinción es solo académica, porque la distinción entre preventivo y detectivo es solo académica",
+          "Todos los controles son preventivos, ya que todos los controles terminan previniendo algo de una forma u otra"
+        ],
+        "x": "Los controles se clasifican por función (preventivo/detectivo/correctivo) y naturaleza (técnico/administrativo/físico): un análisis de brechas que solo encuentra controles detectivos encontró una brecha real."
+      },
+      "0ee966bc-6748-4dfc-8ac6-192ebe7fb158": {
+        "a": "Autenticación reforzada y revalidación de sesión en acciones sensibles",
+        "q": "Los usuarios se autentican una vez en la mañana y siguen confiables todo el día, incluido el sistema financiero. ¿Endurecimiento más defendible?",
+        "wrong": [
+          "Cerrar sesión a todos cada hora, para que un token de sesión robado valga como máximo sesenta minutos",
+          "Sesiones más largas mejoran la productividad",
+          "Una solicitud MFA al año basta, porque una sola solicitud MFA al año basta para probar la identidad de los usuarios"
+        ],
+        "x": "La validación continua es un pilar de la confianza cero: una sesión secuestrada a las 10 a. m. hereda la confianza de la mañana salvo que las acciones sensibles reverifiquen."
+      },
+      "11242afa-e1b4-4cb7-95e2-441c91fa41e5": {
+        "a": "Controles compensatorios: aislarlo en su propio segmento, permitir acceso solo vía host de salto y monitorearlo fuertemente",
+        "q": "La sucursal opera un sistema de reloj de asistencia de diez años que no puede hacer MFA y no se puede parchear. Finanzas no financiará un reemplazo este año. ¿Enfoque más defendible?",
+        "wrong": [
+          "Dejarlo en la red principal, ya que funciona y nunca ha sido atacado en diez años",
+          "Desconectarlo y usar hojas de tiempo en papel",
+          "Abrirlo a internet para el proveedor"
+        ],
+        "x": "Cuando el control ideal es imposible, los controles compensatorios reducen el riesgo a un nivel aceptable: aislamiento más monitoreo contiene lo que el parcheo y MFA habrían evitado."
+      },
+      "1169a5ec-508e-4e3d-90a4-2fd43fd0318e": {
+        "a": "La confianza no es el tema: las credenciales se roban, y el privilegio mínimo limita el daño",
+        "q": "Un pasante pregunta por qué la empresa se preocupa por el «privilegio mínimo» cuando todos son confiables. ¿Explicación más defendible?",
+        "wrong": [
+          "El personal confiable no necesita controles de acceso, ya que los controles existen para detener empleados maliciosos",
+          "El privilegio mínimo ralentiza demasiado el trabajo",
+          "Los administradores están exentos, porque los administradores necesitan acceso completo para hacer su trabajo"
+        ],
+        "x": "El privilegio mínimo supone que las credenciales serán robadas: el daño lo limita lo que la cuenta podía alcanzar. Al personal «confiable» también lo pescan con phishing."
+      },
+      "17b12e9a-3b07-4242-b0e6-aedaa34b6269": {
+        "a": "Credenciales individuales en cada entrada, incluido el muelle de carga",
+        "q": "El centro de datos instaló bolardos, una esclusa y lectores de credencial, pero la puerta del muelle de carga usa un código compartido. ¿Corrección más defendible?",
+        "wrong": [
+          "Cambiar el código compartido del muelle cada mes y darlo solo al equipo de entregas",
+          "Los códigos compartidos están bien para muelles, porque los códigos compartidos están bien para muelles de carga poco frecuentados",
+          "Retirar la puerta del muelle, ya que retirar la puerta del muelle elimina por completo el problema de acceso"
+        ],
+        "x": "La responsabilidad exige atribución: un código compartido autentica a «alguien con el código», lo que no es autenticación alguna para respuesta a incidentes."
+      },
+      "23960c76-1332-41b7-86f2-e74fa1ebb9d7": {
+        "a": "Describir los tres roles: el motor decide, el administrador configura, el punto de aplicación permite o bloquea",
+        "q": "Una licitación de proveedor pide el «motor de políticas, administrador de políticas y punto de aplicación de políticas» de tu diseño de confianza cero. ¿Forma más defendible de responder?",
+        "wrong": [
+          "Explicar que un aparato realiza las tres funciones y nombrar el producto usado",
+          "Son tres nombres comerciales para un cortafuegos",
+          "La confianza cero no tiene tales componentes"
+        ],
+        "x": "NIST SP 800-207 divide el trabajo: el motor de políticas evalúa confianza, el administrador empuja configuración, y los puntos de aplicación (agentes, puertas) ejecutan permitir/denegar."
+      },
+      "33c5ce52-fe68-483c-8b95-da63bc357402": {
+        "a": "Falló el registro: el lector autenticó pero no registró",
+        "q": "El lector de credencial abre la puerta pero el registro de auditoría no muestra entrada para un visitante que estaba dentro. ¿Qué elemento AAA falló y cuál es la corrección?",
+        "wrong": [
+          "Falló la autenticación, así que las credenciales de visitante deben reemplazarse",
+          "Falló la autorización, así que las reglas de la puerta deben reprogramarse",
+          "Nada falló, ya que el visitante iba escoltado"
+        ],
+        "x": "AAA se divide en tres patas: la credencial autenticó, la puerta autorizó, pero el registro falló. Un evento de acceso que nadie puede reconstruir es una brecha."
+      },
+      "3710b180-f6dd-4d86-8305-70e894fb181b": {
+        "a": "Alarma monitoreada por movimiento en áreas restringidas más grabaciones retenidas",
+        "q": "Las grabaciones de CCTV solo se revisan después de incidentes. ¿Ruta de mejora más defendible?",
+        "wrong": [
+          "Instalar más cámaras para cubrir cada área y guardar grabaciones por más tiempo",
+          "Confiar en las cámaras como disuasión",
+          "Borrar grabaciones viejas para ahorrar disco, porque borrar grabaciones viejas ahorra disco y reduce la exposición"
+        ],
+        "x": "Las cámaras que nadie mira son forenses, no protectoras: combina grabación con alertas en tiempo real en las zonas que importan."
+      },
+      "3a3a3004-6bb1-4dcf-81d9-e349391b946f": {
+        "a": "Rotar entre roles con entregas documentadas y solapamiento",
+        "q": "Se propone rotación de puestos para el SOC pero los analistas temen perder experiencia. ¿Implementación más defendible?",
+        "wrong": [
+          "Mantener a cada quien en su especialidad, ya que la experiencia importa más que la rotación para analistas SOC",
+          "Rotar personas fuera de la empresa",
+          "Rotar solo ejecutivos, porque solo los ejecutivos necesitan entender varios roles en la organización"
+        ],
+        "x": "La rotación es control de seguridad y práctica de resiliencia: evita dependencia de una persona y expone procesos que solo funcionan en la cabeza de una persona."
+      },
+      "3de40785-c9f4-47d8-858a-240e92d038c1": {
+        "a": "Defensa en profundidad significa capas distintas de tipos de control distintos, no dos cajas idénticas",
+        "q": "La junta quiere «defensa en profundidad» pero el presupuesto cubre un proyecto. El CISO propone agregar un segundo cortafuegos detrás del primero, del mismo proveedor. ¿Corrección más defendible?",
+        "wrong": [
+          "Dos cortafuegos son defensa en profundidad, siempre que ambos tengan firmas actualizadas a diario",
+          "Gastarlo en el cortafuegos más caro",
+          "Una capa de clase empresarial basta"
+        ],
+        "x": "Dos cortafuegos idénticos fallan idénticamente ante el mismo exploit. La profundidad real superpone tipos de control distintos — preventivo, detectivo, correctivo — en red, endpoint, identidad y datos."
+      },
+      "6b5388d3-8fec-4e0c-8214-d9d38043e2b2": {
+        "a": "Vacaciones obligatorias: otra persona hace la nómina por dos semanas consecutivas",
+        "q": "La administradora de nómina ha procesado cada nómina sola por seis años y se resiste a las vacaciones. ¿Control más defendible?",
+        "wrong": [
+          "Dejarla seguir trabajando, ya que seis años de nóminas confiables prueban que se puede confiar en ella",
+          "Darle un bono en su lugar",
+          "Pasar la nómina a una contratación nueva, porque una contratación nueva aportaría una mirada fresca al proceso de nómina"
+        ],
+        "x": "Las vacaciones obligatorias son un control detectivo: el fraude que necesita al perpetrador presente para sostenerse se rompe cuando se va."
+      },
+      "72da92b5-f845-42b1-a5bd-777690feeb34": {
+        "a": "Revisión real: evaluación de riesgos por cambio, evidencia de pruebas y plan de reversión",
+        "q": "El comité asesor de cambios aprueba cambios de cortafuegos en masa cada viernes. ¿Reforma más defendible?",
+        "wrong": [
+          "Aprobar cambios más rápido para ayudar al negocio y revisar después los que causen problemas",
+          "Saltar el comité para cambios de seguridad, porque el comité ralentiza los cambios urgentes de seguridad",
+          "Disolver el comité, ya que el comité solo aprueba cambios sin revisión real"
+        ],
+        "x": "La gestión de cambios es un control preventivo: los cambios sin revisar son como se entregan interrupciones y puertas traseras. Cada cambio necesita revisión de riesgo y plan de reversión."
+      },
+      "768958f7-bf15-4c03-9f4b-8563bd70e32d": {
+        "a": "El propietario de los datos lo clasifica y el acceso se limita a quienes necesitan saber",
+        "q": "Una carpeta compartida contiene «salary_2024_final_FINAL.xlsx» visible para toda la empresa. ¿Corrección de clasificación más defendible?",
+        "wrong": [
+          "TI decide cuán sensible es, ya que gestiona la carpeta compartida y sus permisos",
+          "Dejarlo visible por transparencia, porque la transparencia salarial fomenta la confianza en la empresa",
+          "Renombrar el archivo para ocultarlo, ya que renombrar el archivo basta para ocultarlo de empleados curiosos"
+        ],
+        "x": "La clasificación empieza con el propietario de los datos — el lado del negocio que entiende su valor — y la «necesidad de saber» limita el acceso a quienes tienen un propósito legítimo."
+      },
+      "809fa60c-2555-49de-a6fb-ec0e3de2fe6a": {
+        "a": "Denegación por defecto con permisos explícitos y documentados",
+        "q": "La base de reglas del cortafuegos tiene diez años, 3,000 reglas, nadie sabe qué hace la mitad. ¿Principio de reconstrucción más defendible?",
+        "wrong": [
+          "Migrar las 3,000 reglas tal cual, por seguridad, y revisarlas después de la migración",
+          "Permitir por defecto con bloqueos para IP malas conocidas",
+          "Retirar el cortafuegos y usar cortafuegos de host"
+        ],
+        "x": "La denegación implícita es el valor seguro por defecto: todo lo no permitido explícitamente se bloquea. Una década de permisos acumulados es como los atacantes cruzan cortafuegos «empresariales»."
+      },
+      "88404247-88c9-4c81-a2f3-3676adc8245d": {
+        "a": "Segmentación con denegación implícita entre zonas de confianza",
+        "q": "Una prueba de penetración encuentra que el Wi-Fi de invitados puede llegar a la VLAN de finanzas. ¿Principio de diseño más defendible violado?",
+        "wrong": [
+          "El cortafuegos está mal configurado, así que la red de invitados debería eludirlo por completo",
+          "Los invitados a veces necesitan acceso a finanzas",
+          "El Wi-Fi es inherentemente inseguro, porque el Wi-Fi es inherentemente inseguro y no puede segmentarse"
+        ],
+        "x": "La segmentación de red impone privilegio mínimo en la capa de red: la ruta por defecto de la zona de invitados debería ser internet, nunca segmentos internos."
+      },
+      "8aa1ea05-c4aa-41fe-a95d-2217120cb0e6": {
+        "a": "Aprobaciones firmadas y con ticket de un aprobador nombrado",
+        "q": "Las solicitudes de cambio de cortafuegos se aprueban por correo por quien esté en línea. ¿Control de aprobación más defendible?",
+        "wrong": [
+          "La aprobación por correo de un gerente basta, ya que el correo muestra quién aprobó y cuándo",
+          "La aprobación verbal es más rápida, porque la aprobación verbal es más rápida y los gerentes se conocen",
+          "Las aprobaciones ralentizan la seguridad, ya que las aprobaciones ralentizan la seguridad y retrasan cambios urgentes"
+        ],
+        "x": "El no repudio significa que el aprobador no puede negarlo después: las aprobaciones necesitan identidad, marca de tiempo y registro; «quien estuviera en línea» no es nada de eso."
+      },
+      "9074e105-96f3-49b0-9fad-b69f30e26703": {
+        "a": "Tratarla como comprometida: borrarla, rotar sus credenciales y tokens, y revisar su acceso",
+        "q": "Se adopta el principio de «suponer la brecha». Roban una laptop de ventas de un hotel. ¿Respuesta más defendible?",
+        "wrong": [
+          "Borrarla remotamente y cerrar el incidente, ya que el borrado elimina todos los datos del dispositivo",
+          "No hacer nada, ya que tenía cifrado de disco, porque el cifrado de disco vuelve inútil la laptop robada para un ladrón",
+          "Esperar a ver si pasa algo, ya que es mejor esperar a ver si aparecen accesos sospechosos en los registros"
+        ],
+        "x": "Suponer la brecha significa actuar como si el atacante ya tuviera acceso: un comando de borrado puede nunca llegar, pero credenciales rotadas son inútiles para un ladrón de todos modos."
+      },
+      "b2e4050b-32d2-48b1-a6f7-54f3a286b6ac": {
+        "a": "La biometría no se puede revocar: protege las plantillas y nunca la uses como único factor",
+        "q": "La empresa quiere desplegar biometría para el centro de datos. ¿Precaución de registro más defendible?",
+        "wrong": [
+          "Las huellas no se pueden adivinar, así que un solo factor biométrico basta para el centro de datos",
+          "Guardar plantillas en una carpeta compartida, porque las plantillas biométricas pueden guardarse como contraseñas ordinarias",
+          "La biometría reemplaza por completo las contraseñas, ya que la biometría reemplaza por completo contraseñas y otros factores"
+        ],
+        "x": "Tienes diez dedos y dos ojos de por vida: una biometría comprometida está comprometida para siempre. Trata las plantillas como datos de alto valor y nunca como factor único."
+      },
+      "b6aa26e9-c7cf-433c-8a4f-57983d364ad0": {
+        "a": "Ponerlos donde ningún usuario o proceso legítimo los tocaría jamás",
+        "q": "Se proponen honeytokens: credenciales falsas plantadas en el entorno. ¿Despliegue más defendible?",
+        "wrong": [
+          "Plantarlos en la bandeja del CEO, ya que los atacantes siempre apuntan primero a los ejecutivos",
+          "Decir a todo el personal dónde están",
+          "Usarlos en lugar del SIEM, porque los honeytokens pueden reemplazar al SIEM como medio principal de detección"
+        ],
+        "x": "El engaño funciona cuando los falsos positivos son casi cero: un honeytoken en un flujo real te alerta sobre tu propio personal. Ponlo en territorio solo de atacantes."
+      },
+      "c42ed88b-a0dc-4ba9-9942-236e156e620f": {
+        "a": "Identidad fuerte en todas partes primero: MFA en cada cuenta y app, antes de tocar la red",
+        "q": "Tu empresa aún confía en todo lo que está dentro de la red de oficina: sin MFA en apps internas, VLAN planas, carpetas compartidas abiertas a todos. El CEO pregunta dónde debería empezar una migración a confianza cero. ¿Primer paso más defendible?",
+        "wrong": [
+          "Reconstruir primero la red en muchas VLAN, ya que la segmentación es el fundamento de la confianza cero",
+          "Comprar un aparato NAC y llamarlo confianza cero, porque un aparato NAC puede aplicar confianza cero sin tocar las cuentas",
+          "Poner un cortafuegos más grande en el borde de internet"
+        ],
+        "x": "La identidad es el nuevo perímetro: sin autenticación fuerte, la segmentación de red solo reordena a quién suplanta el atacante. MFA mata la ruta de reutilización de credenciales que las redes planas invitan."
+      },
+      "d66ee4b2-ddd6-49bb-9070-8de1536b56f4": {
+        "a": "La oscuridad no es un control: corrige la autenticación",
+        "q": "Un ingeniero propone ocultar el panel de administración en una URL aleatoria en lugar de corregir su autenticación rota. ¿Respuesta más defendible?",
+        "wrong": [
+          "Ocultar la URL es un control principal válido si la ruta es suficientemente larga y aleatoria",
+          "Retirar el panel de administración por completo, porque retirar el panel de administración elimina por completo la superficie de ataque",
+          "Mantener la URL secreta y dejar la autenticación, ya que la URL secreta basta para mantener a los atacantes lejos del panel"
+        ],
+        "x": "La seguridad por oscuridad falla en el momento en que el secreto se filtra, y los escáneres encuentran rutas «ocultas» en minutos. Puede complementar controles reales pero nunca reemplazarlos."
+      },
+      "d6e186fd-6839-4a4d-b385-5242a30bc02c": {
+        "a": "Una esclusa o torniquete con credencial obligatoria en cada entrada",
+        "q": "La oficina nueva tiene una puerta lateral trabada abierta para fumadores, eludiendo el lector de credencial. ¿Corrección física más defendible?",
+        "wrong": [
+          "Poner un letrero pidiendo cerrar la puerta y recordar a los fumadores en la próxima reunión del personal",
+          "Retirar el lector de credencial",
+          "Permitir acceso por la puerta principal solo los fines de semana"
+        ],
+        "x": "El control de acceso físico falla en la puerta más débil: seguir a otro derrota un lector de $50,000 en segundos. Impone credencial en todas las entradas, sin excepciones."
+      },
+      "dbd84aba-a263-4678-a84d-62b0655b050d": {
+        "a": "La pata de registro de AAA: los eventos SSO deben alimentar el SIEM con alertas",
+        "q": "El nuevo despliegue SSO cubre la autenticación pero nadie planeó a dónde van los registros. ¿Brecha más defendible a cerrar?",
+        "wrong": [
+          "SSO reemplaza la necesidad de registro, porque cada inicio de sesión ya se verifica con MFA en el IdP",
+          "Exportar registros trimestralmente para auditores",
+          "Dejar los registros al proveedor IdP, porque el proveedor IdP conserva los registros y puede entregarlos cuando se pidan"
+        ],
+        "x": "AAA es autenticación, autorización y registro: sin registro, no puedes detectar el abuso de credenciales válidas, exactamente el escenario que SSO centraliza."
+      },
+      "e1c6303a-f8d3-4744-8ed4-4e4f2c200d36": {
+        "a": "Sin anulaciones unilaterales: las emergencias usan un segundo aprobador predefinido, porque la anulación es la ruta de ataque",
+        "q": "Las transferencias sobre $50,000 necesitan aprobación de dos personas, pero el CFO puede anular solo «en emergencias». ¿Corrección más defendible?",
+        "wrong": [
+          "Mantener la anulación del CFO, porque las emergencias necesitan velocidad y el CFO es el aprobador más senior",
+          "Subir el umbral a $500,000",
+          "Retirar aprobaciones para acelerar"
+        ],
+        "x": "El doble control falla en el momento en que una persona puede eludirlo: ingenieros sociales y defraudadores apuntan directo al proceso de excepción."
+      }
+    },
+    "summary": "Zero trust, tipos de controles, AAA y controles físicos en decisiones reales.",
+    "title": "Conceptos de seguridad: escenarios"
+  },
+  "secplus-crypto-scenarios": {
+    "cards": {
+      "046a4c93-1a28-4fb4-9224-50cc9a4839ec": {
+        "a": "AES-256 para los datos, con la clave de datos envuelta asimétricamente o por un KMS",
+        "q": "Respaldos de base de datos de 4 TB deben cifrarse. ¿Enfoque más defendible?",
+        "wrong": [
+          "Cifrar directo todo el respaldo de 4 TB con RSA usando la clave pública del servidor de respaldo",
+          "XOR de los datos con una contraseña larga",
+          "Comprimirlo, lo que también lo cifra, porque la compresión vuelve los datos ilegibles y así efectivamente cifrados"
+        ],
+        "x": "Los cifrados simétricos manejan datos en masa; el asimétrico maneja distribución de claves. Cifrar 4 TB directo con RSA es absurdo; el híbrido es el patrón estándar."
+      },
+      "2e12f0e8-ddcc-4be4-8d46-e0418d740bb1": {
+        "a": "Desactivarlo: segmentar los clientes heredados y darles una ruta de migración",
+        "q": "TLS 1.0 sigue activado «para clientes heredados». ¿Acción más defendible?",
+        "wrong": [
+          "Mantener TLS 1.0 activado por compatibilidad, ya que solo un puñado de clientes aún lo negocia",
+          "Activar también SSL 3.0 para los clientes más viejos, porque activar también SSL 3.0 ayudaría a los clientes más viejos a conectarse",
+          "Mover los clientes heredados a HTTP en texto plano, ya que mover clientes heredados a HTTP en texto plano simplifica su migración"
+        ],
+        "x": "TLS 1.0 tiene debilidades conocidas (BEAST y más). Mantenerlo por un puñado de clientes expone a todos los que negocian a la baja hacia él."
+      },
+      "316bd64a-21ce-4af5-9bbe-795377965c0b": {
+        "a": "Monitorear registros de Certificate Transparency para tus dominios y alertar ante emisiones inesperadas",
+        "q": "¿Cómo debería la empresa detectar certificados emitidos fraudulentamente para sus dominios?",
+        "wrong": [
+          "Revisar el certificado del sitio a mano cada mañana y comparar su huella con la de ayer",
+          "Dejar el monitoreo CT a la CA",
+          "Comprar más certificados para desplazar falsos"
+        ],
+        "x": "Los registros CT hacen visible toda emisión pública: monitorearlos atrapa certificados mal emitidos u obtenidos por un atacante para tus nombres."
+      },
+      "35d61e19-7104-437f-8933-cd4a4b0f3a5e": {
+        "a": "HMAC con una clave compartida: integridad más autenticidad del remitente",
+        "q": "Los archivos de registro deben demostrar que no fueron alterados en tránsito al SIEM. ¿Mecanismo más defendible?",
+        "wrong": [
+          "Una suma de comprobación MD5 enviada con cada lote de registros, que el SIEM recalcula y compara",
+          "Un zip de registros protegido con contraseña, porque un zip protegido con contraseña garantiza que los registros no fueron alterados",
+          "Confiar en la red interna"
+        ],
+        "x": "Un hash simple no prueba nada sobre quién lo envió; HMAC vincula la comprobación de integridad a un secreto que solo el remitente tiene."
+      },
+      "3d02b2a9-2d29-47fe-9abf-0186a646e760": {
+        "a": "Firmar artefactos con una clave del pipeline y verificar la firma antes de desplegar",
+        "q": "Las versiones publicadas deben demostrar que vinieron del pipeline de construcción. ¿Mecanismo más defendible?",
+        "wrong": [
+          "Publicar sumas SHA-256 de cada versión en la intranet para que operaciones las compare antes de desplegar",
+          "Confiar en todo lo que venga del servidor de construcción, porque se puede confiar en todo lo que venga del servidor interno de construcción",
+          "Enviar los binarios por correo a operaciones, ya que enviar binarios por correo a operaciones crea un rastro de entrega"
+        ],
+        "x": "La firma de código da autenticidad e integridad: el despliegue confía en la firma, no en la ruta de red que viajó el artefacto."
+      },
+      "3fb657b8-3932-43b4-aa84-d2a826c73df8": {
+        "a": "Reemplazarlo con un token largo de un generador aleatorio criptográficamente seguro",
+        "q": "El flujo de restablecimiento de contraseña genera tokens con MD5 de la marca de tiempo. ¿Corrección más defendible?",
+        "wrong": [
+          "Agregar una sal secreta al MD5 de la marca de tiempo, para que los atacantes no puedan reproducir el token",
+          "Mantener MD5, ya que es un hash",
+          "Hacer tokens más cortos por usabilidad, porque tokens más cortos son más fáciles de teclear para los usuarios"
+        ],
+        "x": "Los tokens de restablecimiento deben ser impredecibles: MD5-de-marca-de-tiempo es predecible para quien sepa aproximadamente cuándo se emitió. Usa la fuente aleatoria del sistema."
+      },
+      "40754308-a006-490d-b65d-f99435694af4": {
+        "a": "Cifrado de disco completo con TPM más PIN",
+        "q": "Las laptops tienen contraseñas de sistema pero no cifrado de disco. ¿Mejora más defendible?",
+        "wrong": [
+          "Poner una contraseña BIOS en cada laptop para que el disco no pueda arrancar por otra persona",
+          "Exigir contraseñas de sistema más largas, porque contraseñas de sistema más largas compensan la ausencia de cifrado",
+          "Saltar el cifrado por lento, ya que el cifrado de disco ralentiza las laptops y daña la productividad"
+        ],
+        "x": "Una contraseña de sistema es una puerta de software en un sistema encendido; retira el disco y desaparece. FDE con claves ligadas al hardware protege los datos en reposo."
+      },
+      "49025397-be47-467d-9306-a21573158548": {
+        "a": "Una ceremonia de clave presenciada en hardware fuera de línea (un HSM), con custodia dividida",
+        "q": "Las claves raíz de la nueva CA se generan en la laptop de un administrador «para ahorrar tiempo». ¿Proceso más defendible?",
+        "wrong": [
+          "Generar la clave raíz en un KMS en la nube, que es más rápido y ya validado FIPS",
+          "Las laptops están bien para generar claves",
+          "Tratar las ceremonias como teatro"
+        ],
+        "x": "Una clave raíz comprometida compromete todo lo que firme jamás. Ceremonias con testigos, hardware fuera de línea y custodia dividida hacen confiable la generación."
+      },
+      "4f8dbc57-9e9f-4d03-878d-b0af847e0afe": {
+        "a": "Desplegar una CA interna, distribuir su raíz a dispositivos gestionados y emitir certificados correctos",
+        "q": "El portal interno de RR. HH. usa un certificado autofirmado y el personal hace clic a través de advertencias a diario. ¿Corrección más defendible?",
+        "wrong": [
+          "Decir al personal que las advertencias son esperadas para este portal y agregar una nota a la capacitación de concientización",
+          "Mover el portal a internet público",
+          "Configurar navegadores para ocultar errores de certificado, porque configurar navegadores para ocultar errores elimina la fatiga de advertencias"
+        ],
+        "x": "La fatiga de advertencias es la vulnerabilidad real: personal entrenado a hacer clic a través de advertencias de certificado también lo hará ante un MITM real. La PKI interna retira las advertencias legítimamente."
+      },
+      "548c53a1-c03a-4747-9994-ed3c0e6cf327": {
+        "a": "S/MIME o PGP con claves gestionadas y una historia clara de recuperación de claves",
+        "q": "Los ejecutivos quieren «correo cifrado» para materiales de la junta. ¿Despliegue más defendible?",
+        "wrong": [
+          "Marcar el asunto CONFIDENCIAL para que las puertas de correo apliquen la protección correcta",
+          "Poner a los miembros de la junta en copia oculta",
+          "Usar cuentas personales de Gmail, porque las cuentas personales de Gmail ya ofrecen cifrado suficiente"
+        ],
+        "x": "El cifrado real de correo necesita gestión de claves: emisión, revocación, recuperación y capacitación. Un aviso no cambia nada sobre quién puede leer el mensaje."
+      },
+      "6c1573aa-401d-40b7-86f7-5aa9fc27fc18": {
+        "a": "Recuperación de clave M-of-N: clave dividida para que M de N custodios puedan reconstruirla",
+        "q": "Los respaldos cifrados necesitan recuperación de clave si el administrador se va, pero nadie debe tener las claves solo. ¿Diseño más defendible?",
+        "wrong": [
+          "Dar al CEO una copia de cada clave de respaldo, guardada en una caja fuerte en su oficina",
+          "Enviar las claves por correo a todo el equipo",
+          "Sin depósito; esperar que nadie se vaya"
+        ],
+        "x": "El depósito debe sobrevivir a la salida y al compromiso: M-of-N significa que ningún custodio único puede abusar de las claves, y la organización no queda bloqueada por una ausencia."
+      },
+      "6fcc28fc-b7bc-4747-81dc-caf37f104cdc": {
+        "a": "Cambiar a un modo autenticado como AES-GCM, o agregar un HMAC (cifrar-luego-MAC)",
+        "q": "La app cifra tokens de sesión con AES-CBC y sin MAC. ¿Corrección más defendible?",
+        "wrong": [
+          "Cambiar a modo ECB, que no tiene IV y así no puede atacarse por errores de padding",
+          "Mantener CBC como está, porque mantener CBC como está evita cambiar un sistema que funciona",
+          "Cifrar dos veces con CBC, ya que cifrar dos veces con CBC compensa la ausencia de MAC"
+        ],
+        "x": "CBC sin integridad deja a los atacantes alterar el texto cifrado y aprender texto plano por oráculos de error. El cifrado autenticado es el estándar."
+      },
+      "89f36739-97ed-4729-ad69-8c6e7d113021": {
+        "a": "Agilidad criptográfica: inventariar dónde se usa cada algoritmo, preferir opciones híbridas poscuánticas donde existan, planear la migración",
+        "q": "La junta pregunta sobre computadoras cuánticas rompiendo el cifrado. ¿Estrategia más defendible?",
+        "wrong": [
+          "Duplicar cada longitud de clave ahora, lo que basta para mantenerse delante de cualquier computadora cuántica",
+          "Ignorarlo; lo cuántico está a décadas",
+          "Migrar todo a algoritmos no probados ahora"
+        ],
+        "x": "Migrar en pánico es tan malo como ignorarlo: la agilidad — poder cambiar algoritmos — más un inventario es la postura defendible mientras los estándares se asientan."
+      },
+      "8cd2e933-be72-4ef7-9d6e-810c98cc6093": {
+        "a": "Rotación programada más rotación por eventos (salida de personal, sospecha de compromiso), automatizada",
+        "q": "Las claves de cifrado se rotan «cuando alguien se acuerda». ¿Programa de rotación más defendible?",
+        "wrong": [
+          "Rotar claves a diario a mano, para que ninguna clave se use más de un día",
+          "Las claves nunca necesitan rotación",
+          "Rotar solo cuando los auditores lo piden"
+        ],
+        "x": "La rotación limita el valor de una clave robada: prográmala como los parches, actívala como respuesta a incidentes y automatiza ambas."
+      },
+      "92555ecb-e5cc-4c60-8072-631a6f63c7dd": {
+        "a": "Un módulo de seguridad de hardware: operaciones de clave resistentes a manipulación, validadas FIPS",
+        "q": "Las claves de tarjeta de pago necesitan la protección más fuerte para PCI. ¿Almacenamiento más defendible?",
+        "wrong": [
+          "Un archivo de configuración legible solo por la cuenta de servicio de pagos, en un disco cifrado",
+          "Mantener las claves en el servidor de aplicaciones",
+          "Dividir la clave entre dos archivos de configuración, porque dividir la clave entre dos archivos de configuración la vuelve imposible de encontrar"
+        ],
+        "x": "Los HSM hacen cripto dentro de hardware endurecido que resiste extracción; los almacenes de claves por software no pueden dar la misma garantía a un auditor."
+      },
+      "97b35949-4daa-4d6f-a102-240dfdb1c16c": {
+        "a": "Rechazar la blockchain: un registro encadenado por hash y firmado da la misma evidencia de manipulación sin la complejidad",
+        "q": "Un proveedor promociona «registros de auditoría basados en blockchain» para un sistema de una sola empresa. ¿Evaluación más defendible?",
+        "wrong": [
+          "Comprarlo, ya que una blockchain da la evidencia de manipulación más fuerte posible para cualquier registro",
+          "Comprarlo para impresionar auditores",
+          "Los registros no necesitan integridad"
+        ],
+        "x": "Las blockchain resuelven confianza multipartita sin autoridad central: el registro de una sola empresa necesita integridad, que firmas y cadenas de hash proporcionan."
+      },
+      "b67c7dfb-27ff-4708-a151-dfde04509792": {
+        "a": "Los hash confirman integridad, pero la deduplicación filtra si un archivo ya existe",
+        "q": "La deduplicación de archivos usa hash SHA-256 para saltar subidas idénticas. ¿Advertencia de seguridad más defendible?",
+        "wrong": [
+          "SHA-256 está roto para este uso, así que el sistema de deduplicación debe cambiar a MD5 por velocidad",
+          "La deduplicación es una forma de cifrado, porque la deduplicación es una forma de cifrado que protege los archivos",
+          "No hay advertencia, ya que no hay ninguna advertencia de seguridad que señalar para la deduplicación"
+        ],
+        "x": "El almacenamiento definido por contenido tiene un canal lateral: un atacante puede sondear la existencia de archivos. El hashing de integridad está bien; el oráculo de deduplicación necesita manejo."
+      },
+      "c7c6cefd-c87f-4c65-b1fc-a3a60a1cf338": {
+        "a": "TLS 1.2+ con suites de cifrado fuertes",
+        "q": "Dos servicios necesitan intercambiar archivos grandes de forma segura por internet. ¿Diseño más defendible?",
+        "wrong": [
+          "Un protocolo de cifrado casero construido por el equipo, para que los atacantes no sepan cómo funciona",
+          "Codificar los archivos en Base64 antes de enviarlos",
+          "FTP en texto plano en un puerto no estándar"
+        ],
+        "x": "Usa protocolos probados: TLS da confidencialidad, integridad y autenticación en un estándar mantenido. La cripto casera es donde nacen las brechas."
+      },
+      "cfa2cafb-a399-41d9-be70-c3df234341d3": {
+        "a": "Cambiar a bcrypt, Argon2 o scrypt",
+        "q": "La app guarda contraseñas con SHA-256 sin sal «porque es rápido». ¿Corrección más defendible?",
+        "wrong": [
+          "Mantener SHA-256 pero agregar una sal única de empresa a cada contraseña antes de hashearla",
+          "Cifrar las contraseñas con AES en su lugar",
+          "Mover los hash a una tabla de base de datos separada"
+        ],
+        "x": "Los hash rápidos están hechos para atacantes: tablas arcoíris y GPU mastican SHA-256. El hashing de contraseñas debe ser deliberadamente lento y único por contraseña."
+      },
+      "d0f9df1d-1fd8-411c-8df8-9ecdae3f005d": {
+        "a": "Un gestor de secretos o bóveda con inyección en tiempo de ejecución, más escaneo de secretos en CI",
+        "q": "Claves API se confirman al repositorio «temporalmente» y terminan en imágenes de contenedor. ¿Práctica más defendible?",
+        "wrong": [
+          "Mantenerlas en el repositorio privado pero rotarlas una vez al año",
+          "Codificarlas en Base64 en el repositorio",
+          "Los repositorios privados lo hacen aceptable"
+        ],
+        "x": "Los secretos confirmados son secretos comprometidos: los repositorios se copian, las imágenes se comparten y «temporal» dura años. Inyecta en tiempo de ejecución desde una bóveda."
+      },
+      "d4e7063a-e26a-4b8b-9b6c-efe69d3e5029": {
+        "a": "Emisión y renovación automatizadas con alertas de vencimiento",
+        "q": "El certificado del sitio público vence el día del lanzamiento y nadie lo notó. ¿Programa más defendible?",
+        "wrong": [
+          "Comprar el certificado de mayor validez disponible y dar a una persona un recordatorio para renovarlo",
+          "Un recordatorio de calendario compartido, porque un recordatorio de calendario compartido basta para seguir vencimientos de certificados",
+          "Una persona renovando cada certificado a mano, ya que una sola persona responsable puede renovar cada certificado a mano"
+        ],
+        "x": "El vencimiento de certificados es un problema operativo resuelto: la automatización renueva, el monitoreo alerta. Una interrupción el día del lanzamiento por un certificado vencido es una falla de proceso."
+      },
+      "dbfb890b-5e5c-4855-a963-432aa9653034": {
+        "a": "Un certificado comodín, entendiendo que una clave comprometida afecta los cuarenta subdominios",
+        "q": "La empresa necesita certificados para cuarenta subdominios de un dominio. ¿Elección más defendible?",
+        "wrong": [
+          "Cuarenta certificados individuales gestionados a mano en una hoja de cálculo, renovados de uno en uno",
+          "Un certificado compartido entre dominios sin relación",
+          "Certificados autofirmados para los cuarenta"
+        ],
+        "x": "Los comodín cambian simplicidad operativa por radio de impacto: limita el riesgo deliberadamente, protege la clave privada en consecuencia y prefiere certificados SAN para nombres distintos."
+      },
+      "f0d9690b-e929-48e5-9e98-f0946ee22311": {
+        "a": "DH no autenticado es MITM trivial: exige ECDHE autenticado",
+        "q": "Un socio propone «Diffie-Hellman» para una integración nueva sin mencionar autenticación. ¿Objeción más defendible?",
+        "wrong": [
+          "Aceptarlo, porque Diffie-Hellman con un grupo de 4096 bits es bastante fuerte para detener la interceptación",
+          "Aceptarlo; DH es irrompible",
+          "Rechazar DH como obsoleto, porque Diffie-Hellman está obsoleto y debería rechazarse por completo"
+        ],
+        "x": "DH sin autenticación deja a un atacante sentarse en medio de ambos apretones de manos. La corrección es autenticar el intercambio, no abandonar DH."
+      },
+      "f94e1c5a-7335-4cae-8c0a-b371393ab5ee": {
+        "a": "OCSP stapling: el servidor presenta una prueba fresca de revocación con el apretón de manos",
+        "q": "El equipo de seguridad quiere comprobación de revocación que no llame a casa por cada usuario. ¿Mecanismo más defendible?",
+        "wrong": [
+          "Hacer que cada cliente descargue la CRL completa cada hora, para que nunca se necesite búsqueda por usuario",
+          "Desactivar la comprobación de revocación, porque desactivar la comprobación de revocación acelera los apretones de manos TLS",
+          "Tratar la revocación como sin importancia, ya que la revocación no importa para certificados de corta duración"
+        ],
+        "x": "El stapling da a los clientes estado de revocación sin consultas OCSP por usuario: sin fuga de privacidad, sin viaje extra, sin presión de degradación suave."
+      },
+      "fd776606-38fa-40f8-8bd1-f9221809a5a8": {
+        "a": "Diffie-Hellman efímero con autenticación: acuerdo de clave con secreto hacia adelante",
+        "q": "Dos empresas sin relación previa deben acordar un secreto compartido por un canal público. ¿Mecanismo más defendible?",
+        "wrong": [
+          "Intercambiar una clave precompartida por correo, cifrada con una contraseña enviada por mensaje de texto",
+          "Usar la misma contraseña en ambos lados",
+          "Diffie-Hellman no autenticado"
+        ],
+        "x": "DH permite a dos partes derivar un secreto compartido por un canal público; claves efímeras más autenticación agregan secreto hacia adelante y resistencia a MITM."
+      }
+    },
+    "summary": "Elección de algoritmos, ciclos de vida de certificados y gestión de claves bajo presión.",
+    "title": "Criptografía y PKI: escenarios"
+  },
+  "secplus-risk-scenarios": {
+    "cards": {
+      "010076fc-6bac-4da3-8f8a-9ae61aa3e3a2": {
+        "a": "Comparar la pérdida esperada contra la prima más el riesgo retenido, y financiar una reserva si se autoasegura",
+        "q": "El director financiero propone autoasegurarse en lugar de comprar seguro cibernético. ¿Análisis más defendible?",
+        "wrong": [
+          "El seguro siempre es más barato que autoasegurarse, así que la propuesta debería rechazarse",
+          "El autoaseguro elimina la necesidad de un plan de incidentes",
+          "Comprar seguro y no guardar reservas"
+        ],
+        "x": "La retención es un tratamiento válido cuando la organización puede absorber la pérdida: financia la reserva, define disparadores y revisa cada año. Saltar el seguro sin reservas es solo esperanza."
+      },
+      "0b666d48-d1f6-4417-95f7-cb0a0d72c285": {
+        "a": "Tratarla como indicador clave de riesgo de ataques de credenciales y activar el umbral del playbook",
+        "q": "Los inicios de sesión fallidos en la VPN se disparan 400% en una semana. ¿Uso más defendible de esta métrica?",
+        "wrong": [
+          "Tratarlo como ruido de usuarios que teclean mal contraseñas y revisarlo si se duplica",
+          "Los KRI son solo para auditores",
+          "Esperar una brecha antes de actuar"
+        ],
+        "x": "Los KRI son métricas de alerta temprana ligadas a riesgos específicos: define el umbral por adelantado para que el pico impulse acción, no solo un gráfico."
+      },
+      "241898ca-0b79-48fb-a8a9-bd816b01d3a1": {
+        "a": "Mitigar el punto único de falla: agregar un segundo administrador, documentar y guardar las credenciales en bóveda",
+        "q": "La evaluación encuentra que las únicas credenciales de administrador DNS las tiene un contratista. ¿Tratamiento más defendible?",
+        "wrong": [
+          "Aceptarlo, ya que el contratista ha sido confiable y conoce mejor la configuración DNS",
+          "Tratar un experto como eficiente",
+          "Terminar el contrato del contratista"
+        ],
+        "x": "El riesgo de persona clave es riesgo operativo: redundancia y documentación lo reducen; el registro refleja entonces el residual menor."
+      },
+      "4a5b4003-cf8c-40fd-ade6-902068de0a7b": {
+        "a": "No: lo que queda es riesgo residual, que el propietario del riesgo debe aceptar",
+        "q": "MFA está desplegado en la VPN. El CISO pregunta si el riesgo de phishing desapareció. ¿Respuesta más defendible?",
+        "wrong": [
+          "Sí: MFA en la VPN elimina el riesgo de phishing, ya que una contraseña robada sola ya no funciona",
+          "El riesgo residual no necesita aceptación",
+          "El riesgo inherente es lo que queda, porque el riesgo inherente es lo que queda después de los controles"
+        ],
+        "x": "Los controles reducen el riesgo inherente al residual; el residual nunca llega a cero y necesita aceptación explícita del propietario del riesgo."
+      },
+      "6306f732-20a0-430d-94a4-bb83a2e5735a": {
+        "a": "El apetito debe ser realista: enunciar un nivel de riesgo aceptable que el negocio pueda financiar",
+        "q": "La junta fija «cero brechas» como apetito de riesgo. ¿Corrección más defendible?",
+        "wrong": [
+          "Aceptar cero como apetito y pedir a TI que reporte cualquier brecha como falla en cumplirlo",
+          "Cero no necesita controles, porque cero brechas no necesita controles para alcanzarse",
+          "Dejar que TI fije el apetito, ya que TI conoce mejor que la junta el nivel de riesgo aceptable"
+        ],
+        "x": "El apetito de riesgo es el nivel de riesgo que la organización acepta persiguiendo objetivos; «cero» es una fantasía que empuja el riesgo bajo tierra."
+      },
+      "648d8da6-6910-4032-b3cd-fdcf44e93595": {
+        "a": "Trimestral, más después de cambios mayores o incidentes",
+        "q": "El registro de riesgos se revisa anualmente. ¿Cadencia más defendible?",
+        "wrong": [
+          "Anualmente, ya que coincide con el ciclo de auditoría y la mayoría de marcos solo exigen revisión anual",
+          "Solo después de incidentes",
+          "Nunca; los registros son estáticos, porque los registros de riesgos son estáticos y rara vez cambian"
+        ],
+        "x": "Las revisiones anuales describen el riesgo del año pasado: liga las revisiones a la cadencia de cambio y al panorama de amenazas."
+      },
+      "7d23180d-b590-4f37-a4b6-6f938578c5f9": {
+        "a": "Evitación del riesgo: darla de baja; eliminar el activo elimina el riesgo",
+        "q": "Una app heredada no se puede asegurar y no tiene datos críticos. ¿Estrategia de riesgo más defendible?",
+        "wrong": [
+          "Aceptar el riesgo indefinidamente, ya que la app no tiene datos críticos y rara vez se usa",
+          "Comprar seguro para ella",
+          "Aislarla con air-gap y olvidarla, porque aislar la app con air-gap y olvidarla basta para asegurarla"
+        ],
+        "x": "La evitación es legítima cuando el valor del activo no justifica su costo de riesgo: retira lo que no puedes defender."
+      },
+      "8010a397-228c-409d-b083-d1f56241c152": {
+        "a": "Agregar fecha de vencimiento y un disparador de reevaluación",
+        "q": "La aceptación de riesgo está documentada «hasta nuevo aviso». ¿Corrección más defendible?",
+        "wrong": [
+          "Mantenerla abierta pero revisarla cuando el propietario del servidor cambie de trabajo",
+          "Tratar «hasta nuevo aviso» como aceptable",
+          "Borrar la aceptación, porque borrar la aceptación elimina el riesgo documentado"
+        ],
+        "x": "El riesgo cambia: una aceptación abierta se vuelve permanente por negligencia. El vencimiento obliga a revisitar la decisión."
+      },
+      "85e2c439-643b-46cc-91e3-77b7b6d9750d": {
+        "a": "No es rentable tal cual: busca un control más barato o acepta el riesgo",
+        "q": "Un control de $80,000 aborda un ALE de $50,000. ¿Conclusión más defendible?",
+        "wrong": [
+          "Comprarlo, porque ningún precio es demasiado alto para la seguridad y el ALE puede estar subestimado",
+          "El ALE debe estar mal, porque el ALE debe estar mal si el control cuesta más",
+          "Comprarlo y un segundo control también, ya que comprar un segundo control además refuerza aún más la protección"
+        ],
+        "x": "Economía de la seguridad: el costo del control debe quedar bajo la reducción de ALE. Un control de $80k sobre un riesgo de $50k destruye valor."
+      },
+      "9452ae82-6942-4fbb-9f2e-6890a30d184c": {
+        "a": "Agregarlos: bajos correlacionados en un activo pueden igualar un medio o un alto",
+        "q": "Tres riesgos «bajos» afectan la misma base de datos de clientes. ¿Lectura más defendible?",
+        "wrong": [
+          "Mantenerlos como tres bajos separados, porque cada uno solo difícilmente cause mucho daño",
+          "Borrar dos de ellos",
+          "La agregación es doble conteo, porque la agregación de riesgos bajos es doble conteo"
+        ],
+        "x": "Agregación de riesgos: los riesgos no son independientes cuando comparten un activo. El registro debe mostrar la exposición combinada."
+      },
+      "9945dad5-33d2-4355-a686-5d6150ed85e1": {
+        "a": "Basada en riesgo: expuestos a internet, explotables, en activos críticos primero",
+        "q": "El escáner lista 5,000 hallazgos; el equipo puede corregir 50 este trimestre. ¿Priorización más defendible?",
+        "wrong": [
+          "Corregir los 50 con puntajes CVSS más altos, estén en el sistema que estén",
+          "Corregir los 50 más viejos",
+          "Corregir 50 al azar"
+        ],
+        "x": "La gestión de vulnerabilidades basada en riesgo pesa explotabilidad y valor del activo, no conteos crudos ni solo CVSS."
+      },
+      "a7beed4d-b904-415a-a740-74a68eba1826": {
+        "a": "Tratarla como riesgo de cumplimiento: evaluar la brecha, planear remediación y actualizar el registro",
+        "q": "Una nueva regulación de privacidad entra en vigor a mitad de año. ¿Proceso de riesgo más defendible?",
+        "wrong": [
+          "Suponer que los controles actuales la cubren, ya que ya cumplen la regulación anterior",
+          "Esperar la primera multa",
+          "Dejarlo solo a legal"
+        ],
+        "x": "El cambio regulatorio es un evento de riesgo: evalúa la brecha entre el estado actual y el nuevo requisito, luego gestiónalo como cualquier riesgo."
+      },
+      "bd31d0b1-9acd-4a7a-9c1a-df599eab86ab": {
+        "a": "Una aceptación de riesgo firmada con el propietario, los controles compensatorios y una fecha de vencimiento",
+        "q": "El negocio acepta el riesgo de operar un servidor sin parchear por seis meses mientras llega una actualización. ¿Documentación más defendible?",
+        "wrong": [
+          "Un correo del gerente del servidor confirmando que el negocio está contento de proceder",
+          "Un OK verbal del gerente",
+          "Una aceptación sin fecha de vencimiento"
+        ],
+        "x": "La aceptación es una decisión formal: propietario nombrado, qué lo mitiga mientras tanto y cuándo vence; la aceptación verbal no es aceptación."
+      },
+      "c1d06701-ce71-4388-b79e-65b181dfcaf8": {
+        "a": "No: eso es transferencia y compartido del riesgo; la responsabilidad queda en la empresa",
+        "q": "La empresa compra seguro cibernético y externaliza el SOC. ¿Se eliminó el riesgo?",
+        "wrong": [
+          "Sí para el SOC, porque externalizar transfiere la responsabilidad de detección al proveedor",
+          "Sí, el seguro lo elimina, porque el seguro elimina el riesgo financiero y así el riesgo mismo",
+          "Retirarlo del registro de riesgos, ya que un riesgo transferido ya no tiene lugar en el registro de riesgos"
+        ],
+        "x": "Transferir mueve el impacto financiero, no el riesgo mismo: clientes y reguladores aún te hacen responsable."
+      },
+      "c5df3980-720d-4e38-bf5f-febf84a5b4f4": {
+        "a": "Asignar un propietario del riesgo — la parte con más en juego y el presupuesto para actuar — y registrarlo",
+        "q": "Dos departamentos disputan quién posee el riesgo de una plataforma SaaS compartida. ¿Resolución más defendible?",
+        "wrong": [
+          "Registrar ambos departamentos como propietarios conjuntos, para que ninguno diga que el riesgo no es suyo",
+          "Dar todos los riesgos compartidos a seguridad",
+          "Dejarlo en disputa, porque dejar el riesgo en disputa obliga a los departamentos a cooperar"
+        ],
+        "x": "La propiedad compartida es ninguna propiedad: un propietario nombrado con autoridad, los demás como interesados."
+      },
+      "cb4a2979-61da-4dd4-aab8-44325c882bc4": {
+        "a": "Análisis cuantitativo para la decisión de la junta manteniendo el triaje cualitativo por velocidad",
+        "q": "La junta quiere el riesgo «en dólares» pero el equipo solo tiene una matriz rojo-amarillo-verde. ¿Enfoque más defendible?",
+        "wrong": [
+          "Convertir cada color a una cifra fija en dólares, para que rojo sea $1M, amarillo $100k y verde $10k",
+          "La matriz basta para la junta, porque la matriz rojo-amarillo-verde basta para decisiones de la junta",
+          "Saltar el análisis cuantitativo por difícil, ya que el análisis cuantitativo es demasiado difícil y toma demasiado tiempo"
+        ],
+        "x": "Lo cuantitativo habla el idioma de la junta — dólares y probabilidades; lo cualitativo es más rápido para priorizar. Usa cada uno donde encaja."
+      },
+      "d65ecf62-d257-45be-bced-a7e08a440150": {
+        "a": "El jefe de la unidad de negocio cuyas operaciones se detienen, porque puede financiar la mitigación o aceptar el riesgo",
+        "q": "El registro de riesgos lista «ransomware» pero sin propietario. ¿Quién debería poseerlo y por qué importa?",
+        "wrong": [
+          "El equipo de seguridad, ya que opera los controles que defienden contra ransomware",
+          "El CEO personalmente",
+          "La propiedad es solo papeleo"
+        ],
+        "x": "Los propietarios de riesgo son propietarios de negocio: tienen autoridad para financiar mitigación o aceptar formalmente. Riesgos sin dueño son riesgos no gestionados."
+      },
+      "d6c18ade-126a-4951-afd1-3926670a9be1": {
+        "a": "Poner la aceptación por escrito con el ALE real expuesto",
+        "q": "Un sistema de $2M de ingresos no tiene respaldo y el negocio «acepta» el riesgo verbalmente. ¿Escalamiento más defendible?",
+        "wrong": [
+          "Aceptar la decisión verbal, ya que el propietario del negocio tiene autoridad para aceptarla",
+          "Tratar $2M como poco, porque $2M no es mucho a escala de la empresa",
+          "Dejar los respaldos a TI, ya que los respaldos son asunto de TI y no del propietario de negocio"
+        ],
+        "x": "La aceptación exige comprensión: cuantifica la pérdida, nombra al propietario, fírmala. Una aceptación sin firmar de una exposición de $2M no es una decisión."
+      },
+      "dcb99078-87a2-4294-b6ad-07278d1d5c31": {
+        "a": "Alimentarla a la evaluación continua de riesgos: actualizar la probabilidad y revisar los controles relevantes",
+        "q": "La inteligencia de amenazas reporta una nueva cepa de ransomware apuntando a tu sector. ¿Uso más defendible?",
+        "wrong": [
+          "Archivarla para la revisión anual de riesgos, donde pueda considerarse con las demás amenazas",
+          "Dejarla al SOC",
+          "Comprar herramientas nuevas de inmediato"
+        ],
+        "x": "La evaluación continua mantiene vivo el registro: la inteligencia actualiza la probabilidad, las pruebas de controles actualizan la eficacia."
+      },
+      "de9f8c73-a84b-4762-96eb-0399b93baa2a": {
+        "a": "ARO 1.5: tres eventos en dos años, porque el ARO es la frecuencia anual esperada",
+        "q": "Tus propios registros muestran 3 eventos de ransomware en los últimos 2 años. ¿Qué ARO debería usar el análisis y por qué?",
+        "wrong": [
+          "ARO 3, porque se registraron tres eventos",
+          "ARO 0.5, para ser conservador sobre el futuro",
+          "ARO 0.67, porque dos años divididos por tres eventos dan la tasa anual"
+        ],
+        "x": "El ARO viene del historial: eventos divididos por años. Donde tu historial es escaso, datos de pares pueden llenar la brecha escalados a tu exposición."
+      },
+      "ede5b5a2-501f-43e0-87c5-5caaf5680cbb": {
+        "a": "Comprarlo: el ALE es $60,000 y el control ahorra $50,000 al año por $40,000",
+        "q": "Un escenario de inundación tiene un SLE de $200,000 y un ARO de 0.3. Un control de $40,000 reduciría el ALE a $10,000. ¿Decisión más defendible?",
+        "wrong": [
+          "No comprarlo: $40,000 es más que los $10,000 de ALE que quedarían tras el control",
+          "Comprar cada control sin hacer las cuentas, porque comprar cada control sin cuentas garantiza protección máxima",
+          "Ignorar el ALE como teórico"
+        ],
+        "x": "ALE = SLE × ARO = $60,000. Un control se justifica cuando su costo está bajo la reducción de ALE ($50,000): las cuentas deciden, no el precio de etiqueta."
+      },
+      "f557f404-1247-489c-94f1-8191cb47086d": {
+        "a": "SLA de tiempo de remediación por severidad, con escalamiento cuando se incumplen",
+        "q": "Hallazgos críticos llevan abiertos 200 días sin SLA. ¿Cambio de programa más defendible?",
+        "wrong": [
+          "Cerrar los hallazgos viejos como riesgos aceptados para que el atraso refleje el trabajo actual",
+          "Evitar SLA porque crean presión, porque los SLA crean presión innecesaria sobre equipos de remediación",
+          "Tratar 200 días como normal, ya que 200 días es un plazo normal para hallazgos críticos complejos"
+        ],
+        "x": "Los SLA de remediación convierten hallazgos en compromisos: críticos en días, altos en semanas, con escalamiento cuando se atrasan."
+      }
+    },
+    "summary": "Cálculos de ALE, tratamientos del riesgo y responsabilidades en decisiones de negocio.",
+    "title": "Gestión de riesgos: escenarios"
+  },
+  "secplus-governance-scenarios": {
+    "cards": {
+      "01223286-0e42-4f4f-8bdf-519aa4dde446": {
+        "a": "Monitoreo automatizado de controles con tableros y datos de tendencia a lo largo del tiempo",
+        "q": "Los reguladores piden prueba de «cumplimiento continuo». ¿Evidencia más defendible?",
+        "wrong": [
+          "El informe de auditoría externa más reciente, junto con el plan de remediación de sus hallazgos",
+          "Un documento de política",
+          "Un compromiso escrito de cumplir"
+        ],
+        "x": "El cumplimiento continuo se demuestra con evidencia continua: monitoreo que muestra controles funcionando cada día."
+      },
+      "252d0344-fa13-435f-91f7-56b115fce0bd": {
+        "a": "Al tomar conciencia: cuando la organización tiene un grado razonable de certeza",
+        "q": "Se confirma una brecha a las 2 a. m. ¿Cuándo empieza el reloj de notificación GDPR de 72 horas?",
+        "wrong": [
+          "Cuando concluye la investigación y se confirma el alcance de registros afectados",
+          "Las 72 horas son una guía, porque las 72 horas son solo una guía sin consecuencia",
+          "Solo cuando los clientes se quejan, ya que el reloj solo empieza cuando los clientes empiezan a quejarse"
+        ],
+        "x": "El reloj empieza cuando sabes, no cuando terminas de investigar: responsables prenombrados y plantillas hacen alcanzables las 72 horas."
+      },
+      "2b87d0ea-f33a-466f-bd15-e0ecc28403e5": {
+        "a": "Reducir primero el alcance PCI DSS, por ejemplo con página de pago alojada y tokenización",
+        "q": "La startup empieza a aceptar tarjetas de crédito directamente. ¿Decisión de alcance más defendible?",
+        "wrong": [
+          "Guardar números de tarjeta cifrados en la base de datos principal, lo que mantiene pequeño el alcance PCI",
+          "PCI solo aplica a empresas grandes, porque PCI solo aplica a empresas grandes que procesan muchas tarjetas",
+          "Dejar que el auditor fije el alcance, ya que dejar que el auditor fije el alcance evita debates internos"
+        ],
+        "x": "La reducción de alcance es el movimiento PCI de mayor retorno: si los datos de tarjeta nunca entran a tu entorno, la mayoría de requisitos desaparecen."
+      },
+      "3226daa1-a427-4874-9d43-128a30cae93d": {
+        "a": "Tratar el GDPR como aplicable: mapear los datos, establecer base legal y poner DPA y procesos de derechos",
+        "q": "La empresa SaaS firma sus primeros clientes de la UE. ¿Movimiento de cumplimiento más defendible?",
+        "wrong": [
+          "El GDPR solo aplica a empresas establecidas en la UE, así que no afecta a una SaaS fuera de la UE",
+          "Ignorarlo hasta la multa",
+          "Bloquear registros de la UE en su lugar"
+        ],
+        "x": "El GDPR sigue al titular de los datos: servir a residentes de la UE lo activa sin importar dónde esté la empresa."
+      },
+      "37177808-9718-4609-b12c-a70182f15c9a": {
+        "a": "Una auditoría externa, que da atestación independiente a las partes que confían",
+        "q": "Clientes empresariales exigen garantía independiente antes de firmar. ¿Auditoría más defendible a encargar?",
+        "wrong": [
+          "Una auditoría interna, ya que es más barata y el equipo de auditoría interna ya conoce bien los sistemas",
+          "Un cuestionario de autoatestación, porque un cuestionario de autoatestación da la misma garantía que una auditoría",
+          "Cualquier auditoría; todas dan la misma garantía, ya que todas las auditorías dan la misma garantía a las partes que confían"
+        ],
+        "x": "Las auditorías externas sirven a externos: la independencia es el punto. La auditoría interna sirve a la preparación de la gerencia."
+      },
+      "4abab8e0-6c58-4285-a5df-03ba226f9c7b": {
+        "a": "Cumplimiento HIPAA con un BAA firmado que cubra cada proveedor que toque PHI",
+        "q": "Una clínica de EE. UU. quiere que la plataforma guarde registros de pacientes. ¿Requisito más defendible?",
+        "wrong": [
+          "Cifrar registros de pacientes en reposo y en tránsito, lo que satisface HIPAA sin más acuerdos",
+          "Dejar HIPAA a la clínica",
+          "Confiar en promesas verbales, porque las promesas verbales bastan entre socios de confianza"
+        ],
+        "x": "PHI en alcance significa HIPAA: salvaguardas administrativas, técnicas y físicas, más acuerdos de asociado de negocio en toda la cadena."
+      },
+      "4bf9a982-1146-4910-9e95-e3161cf3e4b5": {
+        "a": "El cliente es responsable; tú eres encargado, actuando según sus instrucciones",
+        "q": "El contrato debe definir quién es responsable y quién encargado. ¿Asignación más defendible?",
+        "wrong": [
+          "Tú eres el responsable, ya que guardas los datos y operas los sistemas que los procesan",
+          "Los roles no importan en contratos",
+          "Dividir los roles 50/50, porque dividir roles 50/50 refleja la realidad del tratamiento compartido"
+        ],
+        "x": "El responsable decide el «por qué», el encargado maneja el «cómo»: el DPA debe reflejar la realidad, porque las obligaciones siguen al rol."
+      },
+      "4eb5c206-b315-4ff1-80cb-ee94f584c8cd": {
+        "a": "Un ejercicio de mesa con ejecutivos sobre un escenario realista de brecha",
+        "q": "La junta nunca ha ensayado una brecha. ¿Ejercicio más defendible?",
+        "wrong": [
+          "Enviar a la junta el plan de respuesta a incidentes para leer antes de la próxima reunión, con un resumen de sus decisiones",
+          "Las juntas no necesitan ejercicios, porque las juntas no necesitan ejercicios de brecha",
+          "Los ejercicios de mesa son solo para ingenieros, ya que los ejercicios de mesa son solo para ingenieros técnicos"
+        ],
+        "x": "Las juntas toman decisiones de brecha (¿pagar? ¿divulgar? ¿apagar?): ensayarlas en mesa es más barato que improvisar a medianoche."
+      },
+      "619423a7-5cef-4a74-849e-d8120ecede4d": {
+        "a": "El cumplimiento es un piso, no un techo: asegura cada activo, no solo la muestra auditada",
+        "q": "La empresa pasa cada auditoría pero la violan por un servidor de pruebas sin parchear. ¿Lección más defendible?",
+        "wrong": [
+          "El auditor debió encontrar el servidor de pruebas, así que la firma auditora debería reemplazarse",
+          "Las auditorías no valen nada",
+          "Pasar una auditoría significa que la empresa es segura"
+        ],
+        "x": "Las auditorías verifican una muestra contra un estándar en un momento. La seguridad es continua; la lista de verificación es el mínimo."
+      },
+      "6391f6e2-5e48-4251-8bc5-599ecc828865": {
+        "a": "Informes generados por el sistema desde la herramienta de parches, con integridad, no solo capturas de pantalla",
+        "q": "El auditor pide evidencia de que se aplicaron parches. ¿Evidencia más defendible?",
+        "wrong": [
+          "Capturas de la pantalla de actualización en una muestra de servidores, firmadas por el gerente de servidores",
+          "Un correo confirmando que se aplicaron los parches, porque un correo confirmando parches basta como evidencia para el auditor",
+          "La palabra del administrador, ya que la palabra del administrador es evidencia suficiente de la aplicación"
+        ],
+        "x": "La buena evidencia es suficiente, confiable y a prueba de manipulación: la salida de la herramienta supera capturas que cualquiera puede fabricar."
+      },
+      "77bd1103-05d1-4672-80e3-a2751793f651": {
+        "a": "Definir el alcance con precisión: sistemas incluidos, el período y los criterios",
+        "q": "El alcance de auditoría dice «revisar seguridad» sin sistemas, período ni criterios nombrados. ¿Corrección más defendible?",
+        "wrong": [
+          "Mantener el alcance amplio, ya que un encargo vago deja al auditor seguir cualquier problema que encuentre",
+          "Tratar los límites de alcance como sospechosos",
+          "Dejar que el auditor decida todo, porque dejar que el auditor decida todo garantiza una revisión completa"
+        ],
+        "x": "Un buen alcance de auditoría nombra qué, cuándo y contra qué estándar. «Revisar seguridad» deja que el auditor — o el auditado — esquive las partes duras."
+      },
+      "868ea649-4036-438b-972a-d7c3d8f78de5": {
+        "a": "La dirección ejecutiva aprueba; el CISO redacta",
+        "q": "¿Quién debería aprobar la política de seguridad de la información?",
+        "wrong": [
+          "El CISO la aprueba, ya que posee la seguridad y escribió la política",
+          "No se necesita aprobación",
+          "Los auditores externos la aprueban, porque los auditores externos deberían aprobar la política que auditan"
+        ],
+        "x": "La política necesita dientes: la aprobación en la cima le da peso organizacional que un memorando del equipo de seguridad no tiene."
+      },
+      "90a9efe4-790b-48c0-96c3-008e26e0283b": {
+        "a": "Los estándares son reglas obligatorias; las guías son prácticas recomendadas: uno se impone, el otro se aconseja",
+        "q": "Una contratación nueva pregunta la diferencia entre una guía y un estándar. ¿Respuesta más defendible?",
+        "wrong": [
+          "Son lo mismo: ambas son recomendaciones que los equipos pueden seguir si eligen",
+          "Las guías son más estrictas que los estándares",
+          "Nadie sigue ninguna"
+        ],
+        "x": "La jerarquía importa para la aplicación: viola un estándar y enfrenta consecuencias; desviarse de una guía requiere justificación."
+      },
+      "a55f4181-a37d-4aa0-9c85-5de049df36db": {
+        "a": "La política enuncia el requisito, el estándar nombra AES-256, el procedimiento da los pasos de generación de claves",
+        "q": "El CISO debe documentar el requisito de cifrado, los algoritmos aprobados y los pasos de generación de claves. ¿División de documentos más defendible?",
+        "wrong": [
+          "Una política integral que mantenga juntos el requisito, los algoritmos aprobados y los pasos de generación de claves",
+          "Saltar el procedimiento; los ingenieros conocen los pasos",
+          "Hacer el estándar una guía opcional, porque un estándar opcional deja a los equipos elegir algoritmos adecuados"
+        ],
+        "x": "Política (qué y por qué, aprobada por la dirección), estándar (la regla específica), procedimiento (los pasos prácticos): cada uno tiene autor y audiencia distintos."
+      },
+      "b842b24a-78b5-4126-8492-927d82ddd9f2": {
+        "a": "Una política de uso aceptable que defina almacenamiento aprobado, más aplicación técnica",
+        "q": "El personal usa unidades personales en la nube para archivos de trabajo y TI lo descubre durante un incidente. ¿Corrección de política más defendible?",
+        "wrong": [
+          "Prohibir todos los dispositivos personales de la oficina y la red, con acción disciplinaria por infracciones",
+          "Permitir unidades personales por comodidad, porque permitir unidades personales por comodidad ayuda al personal",
+          "Tratar las políticas como papeleo de RR. HH, ya que las políticas son solo papeleo de RR. HH. sin efecto técnico"
+        ],
+        "x": "La política de uso aceptable fija las reglas del camino: qué se permite, qué se monitorea y las consecuencias. La aplicación la hace real."
+      },
+      "cd26c4bd-8487-4fd9-b82a-ab05ca6b88d3": {
+        "a": "Hacer el cambio, documentarlo por completo y realizar la revisión posterior a la implementación",
+        "q": "Se necesita un cambio de emergencia en el cortafuegos durante un ataque activo. ¿Proceso de cambio más defendible?",
+        "wrong": [
+          "Hacer el cambio de inmediato y saltar la documentación, ya que las emergencias están exentas del control de cambios",
+          "Saltar la revisión posterior",
+          "Esperar la preaprobación del comité, porque esperar la preaprobación del comité siempre es más seguro"
+        ],
+        "x": "La gestión de cambios se dobla en emergencias pero no se rompe: la revisión ocurre después, con el mismo rigor."
+      },
+      "d96034c5-9df6-4328-84b6-3c6446e1c827": {
+        "a": "Dejar de recogerlos: minimización de datos",
+        "q": "La app recoge números de seguro social «por si los necesitamos después». ¿Decisión de datos más defendible?",
+        "wrong": [
+          "Seguir recogiéndolos pero cifrar la columna para que una brecha no los exponga",
+          "Recogerlo todo; el almacenamiento es barato",
+          "Guardarlos porque la analítica puede necesitarlos"
+        ],
+        "x": "Cada elemento de dato guardado es responsabilidad de brecha: la minimización borra los campos «por si acaso» que se vuelven el titular."
+      },
+      "d9e3d131-9a32-4447-96ec-27e13ee26276": {
+        "a": "Auditoría continua: automatizar la recolección de evidencia para que los controles sean demostrables cualquier día",
+        "q": "La evidencia de controles se recoge en una carrera de dos semanas antes de cada auditoría. ¿Programa más defendible?",
+        "wrong": [
+          "Empezar la carrera de evidencia un mes antes cada año, para tener más tiempo antes de la auditoría",
+          "Aceptar la carrera anual como normal",
+          "La evidencia solo importa a los auditores"
+        ],
+        "x": "La preparación para auditoría es un estado diario, no pánico estacional: la evidencia automatizada hace la garantía continua y más barata."
+      },
+      "de396184-6af2-4f2c-886d-76ee76a6767c": {
+        "a": "No, no sin una nueva base legal como consentimiento fresco",
+        "q": "Marketing quiere reutilizar transcripciones de chat de soporte para publicidad dirigida. ¿Respuesta más defendible?",
+        "wrong": [
+          "Sí, tras quitar nombres de clientes, ya que las transcripciones ya no cuentan como datos personales",
+          "Sí, porque los chats de soporte son propiedad de la empresa",
+          "Sí, porque nadie lo notará"
+        ],
+        "x": "La limitación de propósito vincula los datos al propósito para el que se recogieron. Un propósito nuevo necesita una base legal nueva."
+      },
+      "df78f620-e089-41b9-b5f6-f5873ad1e820": {
+        "a": "Responder formalmente: refutar con evidencia, o aceptar y dar un plan de remediación con responsable y fecha",
+        "q": "El hallazgo del auditor dice que las revisiones de acceso no están documentadas. El equipo no está de acuerdo. ¿Respuesta más defendible?",
+        "wrong": [
+          "Discutir el punto con el auditor hasta que acepte retirar el hallazgo del informe",
+          "Ignorarlo; los auditores se irán",
+          "Tratar los hallazgos como sugerencias"
+        ],
+        "x": "Los hallazgos de auditoría reciben respuestas de la gerencia: aceptar y remediar con calendario, o refutar con evidencia. Discutir sin fin es la peor opción."
+      },
+      "dfef1bdb-077c-43e3-887d-5c83443d8903": {
+        "a": "SOC 2 Type II durante 6-12 meses contra los criterios de confianza relevantes",
+        "q": "Un prospecto Fortune 500 exige «SOC 2» antes de comprar. ¿Ruta más defendible?",
+        "wrong": [
+          "Un informe SOC 2 Type I, que es más rápido y da al cliente la misma garantía",
+          "Una autoevaluación etiquetada SOC 2, porque una autoevaluación etiquetada SOC 2 da la misma garantía",
+          "SOC 2 solo aplica a empresas en la nube, ya que SOC 2 solo aplica a empresas en la nube y no a otras"
+        ],
+        "x": "Type II prueba eficacia operativa a lo largo del tiempo; Type I es revisión de diseño en un momento. Las compras empresariales quieren el primero."
+      },
+      "f2f5cd8a-515d-4577-af60-68ae7f6dbacd": {
+        "a": "Cumplimiento CCPA/CPRA: exclusión de venta/compartido, flujos de solicitudes de eliminación y acceso",
+        "q": "Usuarios de California se registran en volumen. ¿Postura de privacidad más defendible?",
+        "wrong": [
+          "Agregar un aviso de consentimiento de cookies, que cubre los requisitos de la ley de privacidad de California",
+          "La ley de California no aplica en línea",
+          "Una política de privacidad basta, porque una política de privacidad basta para satisfacer la ley de California"
+        ],
+        "x": "California otorga a los consumidores derechos sobre sus datos: honra exclusiones y eliminaciones con procesos reales, no un correo enterrado."
+      }
+    },
+    "summary": "Políticas, auditorías, regulaciones y privacidad en situaciones reales.",
+    "title": "Gobierno, auditoría y cumplimiento: escenarios"
+  },
+  "secplus-thirdparty-scenarios": {
+    "cards": {
+      "03ae68bd-4607-4de7-b24a-e1273d045937": {
+        "a": "Riesgo de concentración: diversificar o negociar protecciones más fuertes",
+        "q": "Dos funciones críticas del negocio ahora dependen de un solo proveedor. ¿Lectura más defendible?",
+        "wrong": [
+          "Tratarlo como buena consolidación, ya que una relación con proveedor es más simple de gestionar y negociar",
+          "Una sola garganta que apretar es una estrategia",
+          "El riesgo no se concentra, porque el riesgo no se concentra en un solo proveedor"
+        ],
+        "x": "La consolidación de proveedores crea falla correlacionada: evalúa lo que la interrupción, brecha o alza de precio de un proveedor te cuesta dos veces."
+      },
+      "229d8cf3-31eb-48e4-bf4f-aa93fcba8997": {
+        "a": "Pesar el descuento contra el encierro, la viabilidad del proveedor y el costo de salida",
+        "q": "Un proveedor startup ofrece 70% de descuento por prepago de tres años. ¿Evaluación más defendible?",
+        "wrong": [
+          "Tomar el descuento, ya que tres años de servicio prepagado eliminan por completo el riesgo presupuestario",
+          "Los descuentos siempre valen la pena",
+          "Suponer que las startups no fallan, porque las startups no fallan cuando ofrecen grandes descuentos"
+        ],
+        "x": "El prepago cambia efectivo por compromiso: evalúa viabilidad del proveedor y tus opciones de salida antes de que el descuento te seduzca."
+      },
+      "349efb21-d21e-43ad-8232-31c7b185fb55": {
+        "a": "Clasificar proveedores por el impacto RTO/RPO de su falla",
+        "q": "El BIA está completo. ¿Cómo debería guiar la gestión de proveedores?",
+        "wrong": [
+          "Clasificar proveedores por valor de contrato, ya que el mayor gasto lleva el mayor riesgo",
+          "Dar a cada proveedor la misma revisión",
+          "Usar el BIA solo para sistemas internos, porque el BIA solo sirve para sistemas internos de la empresa"
+        ],
+        "x": "El BIA te dice qué no puede perder el negocio: la criticidad del proveedor sigue el impacto de negocio, no el gasto."
+      },
+      "3c9b8562-714e-41eb-9e4f-fe9362ed3a6c": {
+        "a": "Cláusulas de persona clave en el contrato, documentación o doble fuente",
+        "q": "Un ingeniero del proveedor conoce toda tu integración. ¿Mitigación más defendible?",
+        "wrong": [
+          "Seguir confiando en el único ingeniero, que conoce mejor la integración y lleva años ahí",
+          "Tratar un experto como eficiente",
+          "No documentar nada y confiar en él, porque no documentar nada y confiar en el ingeniero basta"
+        ],
+        "x": "El riesgo de sucesión también aplica a proveedores: compromisos contractuales de continuidad o una segunda fuente para funciones críticas."
+      },
+      "3df7d5c0-6b37-47b9-9964-af4859da362b": {
+        "a": "Escalar la revisión al acceso a datos y criticidad del proveedor",
+        "q": "Cada proveedor recibe el mismo cuestionario de seguridad de 200 preguntas. ¿Adaptación más defendible?",
+        "wrong": [
+          "Enviar a cada proveedor el cuestionario completo, para que ningún proveedor sea revisado menos a fondo que otro",
+          "Saltar revisiones para proveedores pequeños",
+          "Abandonar cuestionarios como teatro, porque abandonar cuestionarios como teatro simplifica las revisiones"
+        ],
+        "x": "Diligencia basada en riesgo: un proveedor de catering y un procesador de nómina no merecen el mismo interrogatorio."
+      },
+      "50ebb2c2-b6d1-4d71-a96a-7c2f0aea33fc": {
+        "a": "Una ventana definida de notificación de brecha más tu derecho a invocar tu propia respuesta a incidentes",
+        "q": "El proveedor te notifica una brecha que afecta tus datos, tres semanas después de saberlo. ¿Corrección contractual más defendible?",
+        "wrong": [
+          "Aceptar que los proveedores notifican cuando su propia investigación termina, lo que toma unas semanas",
+          "Tratar tres semanas como estándar",
+          "Tratar el aviso como cortesía, porque el aviso de brecha es una cortesía y no una obligación"
+        ],
+        "x": "El momento de notificación se negocia antes del incidente: el contrato debe fijar el reloj y preservar tus derechos de respuesta."
+      },
+      "59c37ed4-4cd5-4d36-aecc-4cc7dfe93d02": {
+        "a": "Reevaluar: la nueva propiedad puede cambiar postura de seguridad, hojas de ruta y conflictos de interés",
+        "q": "Tu proveedor es adquirido por la matriz de un competidor. ¿Respuesta más defendible?",
+        "wrong": [
+          "Terminar el contrato de inmediato, ya que el competidor ahora controla al proveedor",
+          "No hacer nada; los cambios de propiedad no importan",
+          "Suponer que las adquisiciones mejoran la seguridad"
+        ],
+        "x": "Las adquisiciones reinician supuestos: reevalúa al proveedor como nuevo, porque en sentidos importantes lo es."
+      },
+      "5b235651-1923-4033-b08e-9f9e1a26d755": {
+        "a": "Tú posees tus datos, con términos de devolución y eliminación a la salida",
+        "q": "El contrato SaaS no dice quién posee los datos. ¿Cláusula más defendible a exigir?",
+        "wrong": [
+          "Propiedad conjunta de datos subidos, para que ambas partes puedan usarlos para mejorar el producto",
+          "El proveedor posee lo que subes",
+          "Confiar en garantías verbales, porque las garantías verbales bastan entre socios comerciales"
+        ],
+        "x": "La propiedad de datos por escrito evita el escenario de rehén: sin ella, tus datos son palanca al renovar."
+      },
+      "5b800586-96e0-4d6a-b42f-4250b1000ebd": {
+        "a": "Divulgación y derechos de aprobación sobre cuartas partes (subencargados)",
+        "q": "Tu proveedor usa subcontratistas que nunca has oído nombrar. ¿Requisito más defendible?",
+        "wrong": [
+          "Dejarlo al proveedor, ya que sus subcontratistas están cubiertos por sus propios contratos y políticas",
+          "Las cuartas partes no existen, porque las cuartas partes no existen en la cadena de suministro",
+          "La confianza se transmite automáticamente, ya que la confianza se transmite automáticamente a subcontratistas del proveedor"
+        ],
+        "x": "El riesgo de cuarta parte es tu riesgo: el contrato debe nombrar subencargados y exigir aviso antes de cambios."
+      },
+      "5c8cb109-1e09-4f17-872f-84243521bc97": {
+        "a": "Alinear el contrato al BIA: agregar compromisos de recuperación que cumplan el RTO de 4 horas",
+        "q": "El BIA nombra el sistema de pedidos nivel 1 con RTO de 4 horas, pero su contrato de proveedor no tiene compromiso de recuperación. ¿Corrección más defendible?",
+        "wrong": [
+          "Confiar en las prácticas estándar de recuperación del proveedor, descritas en su página de confianza",
+          "Tratar el BIA como aspiracional, porque tratar el BIA como aspiracional evita compromisos costosos",
+          "Tratar nivel 1 como solo una etiqueta, ya que el nivel 1 es solo una etiqueta sin consecuencia contractual"
+        ],
+        "x": "El análisis de impacto de negocio debe fluir a obligaciones del proveedor: sistemas nivel 1 necesitan recuperación contractual acorde."
+      },
+      "66f17433-9baf-45c3-8c77-3b808feb4988": {
+        "a": "Un ejercicio de mesa conjunto: recorrer juntos un escenario de brecha del proveedor antes de que sea real",
+        "q": "El plan de respuesta a incidentes del proveedor nunca se ha probado con tu equipo. ¿Preparación más defendible?",
+        "wrong": [
+          "Confiar en el propio plan de respuesta del proveedor, que cubre incidentes que afectan a sus clientes",
+          "Tratar las pruebas como trabajo del proveedor",
+          "Evitar ejercicios conjuntos para proteger secretos"
+        ],
+        "x": "Los incidentes compartidos necesitan ensayo compartido: el ejercicio revela quién llama a quién, quién decide y dónde el contrato ayuda o estorba."
+      },
+      "78462bcf-5471-423c-a16a-29ff91134218": {
+        "a": "Subir el nivel: agregar términos de MFA, registro y notificación de brecha",
+        "q": "El contrato de proveedor de tres años llega a renovación. ¿Uso más defendible del momento?",
+        "wrong": [
+          "Renovar en los mismos términos para evitar fricción y plantear preocupaciones de seguridad en la próxima revisión",
+          "Los términos de seguridad nunca cambian, porque los términos de seguridad nunca cambian entre renovaciones",
+          "Cambiar de proveedor en cada renovación, ya que hay que cambiar de proveedor en cada renovación para seguir competitivo"
+        ],
+        "x": "La renovación es cuando tienes poder: incorpora los términos de seguridad que desearías haber tenido, con precio en el acuerdo."
+      },
+      "785fb042-0346-4d96-bc7d-9dff23f790cb": {
+        "a": "Leer el informe completo: alcance, período, excepciones y controles complementarios del usuario",
+        "q": "El proveedor muestra con orgullo una carta de opinión SOC 2 limpia. ¿Revisión más defendible?",
+        "wrong": [
+          "Aceptar la carta de opinión, ya que una opinión limpia significa que el auditor no encontró problemas en ninguna parte",
+          "SOC 2 cubre cada servicio automáticamente, porque SOC 2 cubre cada servicio automáticamente sin excepción",
+          "Las opiniones nunca tienen excepciones, ya que las opiniones de auditoría nunca tienen excepciones que leer"
+        ],
+        "x": "La carta de opinión es el titular; las excepciones y el alcance son la historia. Una opinión limpia sobre sistemas de otro no te ayuda en nada."
+      },
+      "874b8580-648b-4a8b-ad58-d1d04e6f5db0": {
+        "a": "Responsabilidad compartida: el proveedor asegura la nube, tú aseguras lo que pones en ella",
+        "q": "El proveedor en la nube dice «la seguridad es nuestro trabajo». ¿Comprensión más defendible?",
+        "wrong": [
+          "El proveedor asegura todo, incluido el IAM y la configuración de almacenamiento del cliente",
+          "La responsabilidad siempre se divide 50/50",
+          "La nube no necesita equipo de seguridad"
+        ],
+        "x": "El modelo de responsabilidad compartida traza la línea: almacenamiento mal configurado e IAM débil siempre son tu brecha, nunca del proveedor."
+      },
+      "95cfcbdd-d13d-4385-a1bc-023b67f7907f": {
+        "a": "Una evaluación de seguridad completa — SOC 2 Type II o evidencia equivalente — antes de firmar",
+        "q": "Un proveedor nuevo procesará datos de clientes. ¿Puerta de incorporación más defendible?",
+        "wrong": [
+          "Firmar el contrato ahora y completar la evaluación de seguridad en el primer trimestre de la relación",
+          "Confiar en la impresionante demostración de ventas",
+          "Tratar a todos los proveedores como igual de riesgosos, porque todos los proveedores presentan el mismo nivel de riesgo"
+        ],
+        "x": "Confía pero verifica antes del contrato: evalúa la postura de seguridad del proveedor mientras aún tienes palanca, no después de que fluyan los datos."
+      },
+      "99bcf32e-cca4-4133-ba43-a4fe79866ca9": {
+        "a": "Reservar el derecho de auditoría en el contrato, o aceptar atestación independiente en su lugar",
+        "q": "Un proveedor crítico rechaza cualquier derecho de auditoría. ¿Posición más defendible?",
+        "wrong": [
+          "Aceptar el rechazo, ya que pedir derechos de auditoría daña la relación con proveedores críticos",
+          "Los derechos de auditoría nunca se usan, porque los derechos de auditoría nunca se usan en la práctica",
+          "Confiar en su marketing, ya que hay que confiar en el marketing del proveedor crítico"
+        ],
+        "x": "El derecho de auditoría es tu palanca de verificación: un proveedor crítico sin derechos de auditoría es una caja negra con tu riesgo."
+      },
+      "a8083880-3998-41dd-b068-81c7cb4807ce": {
+        "a": "Un NDA mutuo primero, luego divulgación escalada a la revisión",
+        "q": "El proveedor quiere tus diagramas de arquitectura antes de la revisión de seguridad. ¿Secuencia más defendible?",
+        "wrong": [
+          "Enviar los diagramas completos ahora para que el proveedor pueda dimensionar la revisión con precisión",
+          "Saltar el NDA para avanzar más rápido, porque saltar el NDA permite avanzar más rápido en la revisión",
+          "Tratar la revisión como unilateral, ya que la revisión de seguridad es unilateral y solo concierne al proveedor"
+        ],
+        "x": "La diligencia es bidireccional: NDA antes de divulgar, y la revisión escalada a los datos que tocarán."
+      },
+      "e2f31ccf-c033-4439-bfd2-02b06b8fdee7": {
+        "a": "Los créditos compensan; no restauran el servicio: planea la continuidad tú mismo",
+        "q": "El SLA promete 99.9% de disponibilidad con créditos de servicio. ¿Comprensión más defendible?",
+        "wrong": [
+          "Los créditos cubren la pérdida del negocio, así que no se necesita plan de continuidad separado para este servicio",
+          "99.9% no necesita plan de respaldo, porque 99.9% de disponibilidad no necesita plan de respaldo",
+          "Los SLA garantizan la disponibilidad, ya que los SLA garantizan la disponibilidad prometida en el contrato"
+        ],
+        "x": "Los créditos SLA son reembolsos, no recuperación: la protección real es el derecho a salir cuando el desempeño falla crónicamente."
+      },
+      "e73b22e4-b523-40f0-a7af-4e7a1d57674f": {
+        "a": "MSA para términos maestros, SOW para el trabajo específico, SLA para métricas de desempeño y remedios",
+        "q": "El contrato necesita términos, el proyecto descripción del trabajo y la disponibilidad dientes. ¿División de documentos más defendible?",
+        "wrong": [
+          "Un contrato maestro que incluya el trabajo de cada proyecto y los términos de disponibilidad en un solo documento",
+          "Un acuerdo de apretón de manos",
+          "Saltar el papeleo para firmar más rápido"
+        ],
+        "x": "El MSA gobierna la relación, el SOW describe cada encargo y el SLA hace el desempeño medible y exigible."
+      },
+      "e8b087ac-a0a3-4e18-89d6-a37b2bc46c7a": {
+        "a": "Una estrategia de salida probada: exportaciones regulares de datos y un plan de migración documentado",
+        "q": "La empresa depende de un SaaS para facturación sin plan de salida. ¿Preparación más defendible?",
+        "wrong": [
+          "Confiar en la función de exportación del proveedor, que puede usarse si la relación termina algún día",
+          "Suponer que las salidas nunca ocurren, porque las salidas de proveedor nunca ocurren en la práctica",
+          "Planear quedarse para siempre, ya que hay que planear quedarse con el proveedor para siempre"
+        ],
+        "x": "La salida es una capacidad, no una esperanza: demuestra que puedes irte antes de deber hacerlo, mientras la relación es buena."
+      },
+      "ed29b5ca-83d0-4841-9af4-10548db159f0": {
+        "a": "Generar el SBOM, evaluar el riesgo del componente y monitorearlo por vulnerabilidades como cualquier proveedor",
+        "q": "Una biblioteca crítica en tu producto no tiene entrada SBOM y un mantenedor desconocido. ¿Acción más defendible?",
+        "wrong": [
+          "Retirar la biblioteca de inmediato del producto, rompa lo que rompa, hasta poder revisarla",
+          "El código abierto no tiene riesgo de terceros",
+          "Los SBOM son solo para industrias reguladas"
+        ],
+        "x": "El código abierto es código de terceros: inventaríalo, sigue sus vulnerabilidades y ten un plan de reemplazo."
+      },
+      "f1a44e4e-deac-4490-8aeb-eddf52b49db2": {
+        "a": "Cláusulas de residencia de datos y acceso, con verificación y registro del acceso extranjero",
+        "q": "Personal de soporte en el extranjero accederá a datos de clientes. ¿Control más defendible?",
+        "wrong": [
+          "Confiar en la contratación y verificaciones de antecedentes del proveedor, que ya cubren a su personal extranjero",
+          "Dar al personal de soporte acceso sin restricción",
+          "Prohibir por completo el soporte extranjero, porque prohibir por completo el soporte extranjero resuelve el problema"
+        ],
+        "x": "El soporte transfronterizo es una decisión de transferencia de datos: contrata el dónde, el quién y el registro antes de dar acceso."
+      }
+    },
+    "summary": "Evaluación de proveedores, contratos y estrategias de salida que funcionan.",
+    "title": "Gobierno de terceros y continuidad: escenarios"
   }
 };
