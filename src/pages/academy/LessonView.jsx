@@ -433,6 +433,27 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-social-web-scenarios-verbatim-16x9.mp4',
     poster: '/secplus-social-web-scenarios-video-poster.jpg',
   },
+  // Dec 22 videos20 batch D: Lessons secplus-vuln-scenarios/secplus-cloud-scenarios/cl-concepts/cl-core-services/cl-billing-support, EN/fr-FR/es together.
+  'secplus-vuln-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-vuln-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-vuln-scenarios-video-poster.jpg',
+  },
+  'secplus-cloud-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-cloud-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-cloud-scenarios-video-poster.jpg',
+  },
+  'cl-concepts': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-concepts-verbatim-16x9.mp4',
+    poster: '/cl-concepts-video-poster.jpg',
+  },
+  'cl-core-services': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-core-services-verbatim-16x9.mp4',
+    poster: '/cl-core-services-video-poster.jpg',
+  },
+  'cl-billing-support': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-billing-support-verbatim-16x9.mp4',
+    poster: '/cl-billing-support-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -800,6 +821,27 @@ const WALKTHROUGH_VIDEO_I18N = {
   'secplus-social-web-scenarios': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-social-web-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-social-web-scenarios-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-social-web-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-social-web-scenarios-es-video-poster.jpg' },
+  },
+  // Dec 22 videos20 batch D: Lessons secplus-vuln-scenarios/secplus-cloud-scenarios/cl-concepts/cl-core-services/cl-billing-support FR/ES.
+  'secplus-vuln-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-vuln-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-vuln-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-vuln-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-vuln-scenarios-es-video-poster.jpg' },
+  },
+  'secplus-cloud-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-cloud-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-cloud-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-cloud-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-cloud-scenarios-es-video-poster.jpg' },
+  },
+  'cl-concepts': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-concepts-fr-verbatim-16x9.mp4', poster: '/cl-concepts-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-concepts-es-verbatim-16x9.mp4', poster: '/cl-concepts-es-video-poster.jpg' },
+  },
+  'cl-core-services': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-core-services-fr-verbatim-16x9.mp4', poster: '/cl-core-services-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-core-services-es-verbatim-16x9.mp4', poster: '/cl-core-services-es-video-poster.jpg' },
+  },
+  'cl-billing-support': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-billing-support-fr-verbatim-16x9.mp4', poster: '/cl-billing-support-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-billing-support-es-verbatim-16x9.mp4', poster: '/cl-billing-support-es-video-poster.jpg' },
   },
 };
 
