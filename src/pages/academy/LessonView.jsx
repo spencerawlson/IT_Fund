@@ -519,6 +519,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-isis-verbatim-16x9.mp4',
     poster: '/rt-isis-video-poster.jpg',
   },
+  // Dec 22 Routing batch 3: Lessons rt-bgp/rt-redistribution/rt-routing-troubleshooting, EN/fr-FR/es together.
+  'rt-bgp': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-bgp-verbatim-16x9.mp4',
+    poster: '/rt-bgp-video-poster.jpg',
+  },
+  'rt-redistribution': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-redistribution-verbatim-16x9.mp4',
+    poster: '/rt-redistribution-video-poster.jpg',
+  },
+  'rt-routing-troubleshooting': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-troubleshooting-verbatim-16x9.mp4',
+    poster: '/rt-routing-troubleshooting-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -972,6 +985,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'rt-isis': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-isis-fr-verbatim-16x9.mp4', poster: '/rt-isis-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-isis-es-verbatim-16x9.mp4', poster: '/rt-isis-es-video-poster.jpg' },
+  },
+  // Dec 22 Routing batch 3: Lessons rt-bgp/rt-redistribution/rt-routing-troubleshooting FR/ES.
+  'rt-bgp': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-bgp-fr-verbatim-16x9.mp4', poster: '/rt-bgp-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-bgp-es-verbatim-16x9.mp4', poster: '/rt-bgp-es-video-poster.jpg' },
+  },
+  'rt-redistribution': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-redistribution-fr-verbatim-16x9.mp4', poster: '/rt-redistribution-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-redistribution-es-verbatim-16x9.mp4', poster: '/rt-redistribution-es-video-poster.jpg' },
+  },
+  'rt-routing-troubleshooting': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-troubleshooting-fr-verbatim-16x9.mp4', poster: '/rt-routing-troubleshooting-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-troubleshooting-es-verbatim-16x9.mp4', poster: '/rt-routing-troubleshooting-es-video-poster.jpg' },
   },
 };
 
