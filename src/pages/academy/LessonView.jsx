@@ -467,6 +467,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-collections-verbatim-16x9.mp4',
     poster: '/py-collections-video-poster.jpg',
   },
+  // Dec 22 Python batch 2: Lessons py-files-errors/py-oop/py-automation, EN/fr-FR/es together.
+  'py-files-errors': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-files-errors-verbatim-16x9.mp4',
+    poster: '/py-files-errors-video-poster.jpg',
+  },
+  'py-oop': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-oop-verbatim-16x9.mp4',
+    poster: '/py-oop-video-poster.jpg',
+  },
+  'py-automation': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-automation-verbatim-16x9.mp4',
+    poster: '/py-automation-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -868,6 +881,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'py-collections': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-collections-fr-verbatim-16x9.mp4', poster: '/py-collections-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-collections-es-verbatim-16x9.mp4', poster: '/py-collections-es-video-poster.jpg' },
+  },
+  // Dec 22 Python batch 2: Lessons py-files-errors/py-oop/py-automation FR/ES.
+  'py-files-errors': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-files-errors-fr-verbatim-16x9.mp4', poster: '/py-files-errors-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-files-errors-es-verbatim-16x9.mp4', poster: '/py-files-errors-es-video-poster.jpg' },
+  },
+  'py-oop': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-oop-fr-verbatim-16x9.mp4', poster: '/py-oop-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-oop-es-verbatim-16x9.mp4', poster: '/py-oop-es-video-poster.jpg' },
+  },
+  'py-automation': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-automation-fr-verbatim-16x9.mp4', poster: '/py-automation-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-automation-es-verbatim-16x9.mp4', poster: '/py-automation-es-video-poster.jpg' },
   },
 };
 
