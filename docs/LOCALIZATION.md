@@ -865,3 +865,40 @@ lesson order: the remaining Security+ scenario decks
   Untranslated content keeps serving English and reporting it.
   Deploy: FedServ pull + restart `itfund-backend` for premium
   lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
+
+## Phase 2 — AWS SAA first 8 (2026-12-22)
+
+Next batch of 8 lessons, chosen by learner-path order: with
+Cybersecurity Operations complete, the earliest incomplete course
+in `paths.js` order is Cloud Computing's second course, AWS
+Solutions Architect – Associate (`saa-iam` … `saa-databases`;
+AWS SAA 8/11 lessons).
+
+- **Lesson bodies 8** (`saa-iam`, `saa-network-security`,
+  `saa-data-protection`, `saa-ha-compute`, `saa-decoupling`,
+  `saa-backup-dr`, `saa-storage`, `saa-databases`), authored in
+  `src/data/catalog/lessons/i18n/aws-saa.<lang>.js`, structure
+  strictly parallel to the English sources (parity pinned by
+  `src/i18n/lessonI18n.test.js`). Census: 140/228 translated
+  lessons per language.
+- **Cards 144/144, no puzzles** (the same 8 decks, 18 cards
+  each), authored in `src/data/academy/i18n/aws-saa.<lang>.js`,
+  keyed by the shared card UUIDs (progress/rev untouched), deck
+  titles/summaries reused from the catalogue tranche.
+  Correct-answer length ranks are uniform in this tranche
+  (36/36/36/36 per language, longest→shortest), so every overlay
+  pool stays inside the exporter's 20–30% per-rank guard (audit
+  B-001/B-011/B-012). Census: `translatedCards` 1,899/3,375,
+  `translatedDecks` 112/228, puzzles 31 per language.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind
+  the entitled content API; only excerpts and deck titles join the
+  public bundle (canary-pinned in `scripts/export-content.test.js`).
+- Remaining: 88/228 lesson bodies and 1,476/3,375 cards per
+  language (AWS SAA's last 3 lessons `saa-caching-cdn`,
+  `saa-compute-cost`, `saa-storage-cost` are the nearest
+  finishers; then CySA+, AWS Security, AI, Terraform, C++, Go,
+  Rust, SQL, Docker and Kubernetes). Untranslated content keeps
+  serving English and reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium
+  lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
