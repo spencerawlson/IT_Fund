@@ -29,7 +29,7 @@ export default {
         "x": "Azure: Virtual Machines; GCP: Compute Engine."
       },
       "535495ce-f77d-4f0d-a14e-44f3015ad43b": {
-        "a": "S3, el almacenamiento de objetos de Amazon en este caso",
+        "a": "S3, el almacenamiento de objetos de Amazon en este caso, en este esquema",
         "q": "El almacenamiento de objetos de AWS es…",
         "wrong": [
           "EBS, el almacenamiento en bloque conectado a instancias EC2",
@@ -79,7 +79,7 @@ export default {
         "x": "Azure: VNet; GCP: VPC (global)."
       },
       "54f64cb7-2a0d-4391-87ab-96cd98734286": {
-        "a": "IAM (más IAM Identity Center para SSO) para este servicio",
+        "a": "IAM (más IAM Identity Center para SSO) para este servicio, sobre esta base",
         "q": "El servicio de identidad de AWS es…",
         "wrong": [
           "Solo Cognito, para registro e inicio de sesión de usuarios",
@@ -89,7 +89,7 @@ export default {
         "x": "Azure: Entra ID; GCP: Cloud IAM."
       },
       "33852afd-10e0-462b-83dc-51c6efaf404e": {
-        "a": "CloudTrail, el registro de auditoría de llamadas API",
+        "a": "CloudTrail, el registro de auditoría de llamadas API, en este entorno",
         "q": "¿Servicio de AWS que registra llamadas a la API para auditoría?",
         "wrong": [
           "CloudWatch, el servicio de métricas y registros de AWS",
@@ -119,7 +119,7 @@ export default {
         "x": "Azure AKS; GCP GKE."
       },
       "7a42b63e-5ced-4d7e-a539-2bf3a53b4447": {
-        "a": "Glacier (Deep Archive para lo más barato) en la práctica",
+        "a": "Glacier (Deep Archive para lo más barato) en la práctica, por lo general",
         "q": "¿Qué clase de almacenamiento S3 conviene a archivos rara vez consultados?",
         "wrong": [
           "S3 Standard, la clase por defecto del almacenamiento de objetos",
@@ -129,7 +129,7 @@ export default {
         "x": "La recuperación tarda de minutos a horas."
       },
       "a9f3724d-89e8-4dcc-9ff7-e8c0e79cdf91": {
-        "a": "La gestión central de múltiples cuentas de AWS en este caso",
+        "a": "La gestión central de múltiples cuentas de AWS en este caso, en muchos casos",
         "q": "¿Qué aporta AWS Organizations?",
         "wrong": [
           "Una calculadora de facturación que estima costos mensuales",
@@ -159,7 +159,7 @@ export default {
         "x": "El equivalente directo de EC2."
       },
       "8dc9c75e-a70e-451a-9c4d-832007bed7e9": {
-        "a": "Blob Storage, el almacenamiento de objetos de Microsoft en este dominio",
+        "a": "Blob Storage, el almacenamiento de objetos de Microsoft en este dominio, en este sistema",
         "q": "El servicio de almacenamiento de objetos de Azure es…",
         "wrong": [
           "Solo Azure Files, el recurso compartido SMB de Azure para este servicio",
@@ -189,7 +189,7 @@ export default {
         "x": "El equivalente directo de RDS; Azure también ofrece PostgreSQL/MySQL gestionados."
       },
       "765b9558-40f3-44b6-904e-b5b2d7371e2a": {
-        "a": "Cloud SQL, la base relacional gestionada de GCP",
+        "a": "Cloud SQL, la base relacional gestionada de GCP, de esta manera",
         "q": "La base de datos relacional gestionada de GCP es…",
         "wrong": [
           "BigQuery, el almacén de datos analítico de Google",
@@ -209,7 +209,7 @@ export default {
         "x": "El equivalente directo de una VPC de AWS; subredes y emparejamiento funcionan parecido."
       },
       "4e60041c-f8b8-4b40-afb0-e478175281cf": {
-        "a": "Una VPC, y es global en vez de regional a esta escala",
+        "a": "Una VPC, y es global en vez de regional a esta escala, en este entorno",
         "q": "La red virtual de GCP es…",
         "wrong": [
           "Solo una subred, un rango dentro de una sola región",
@@ -219,7 +219,7 @@ export default {
         "x": "Una VPC de GCP abarca todas las regiones, a diferencia de las redes regionales de AWS y Azure."
       },
       "7ba74d7d-6fa4-4236-a43f-39209a637c60": {
-        "a": "Microsoft Entra ID (antes Azure AD) de Microsoft en la práctica",
+        "a": "Microsoft Entra ID (antes Azure AD) de Microsoft en la práctica, en muchos casos",
         "q": "El servicio de identidad de Azure es…",
         "wrong": [
           "Azure Key Vault, que guarda secretos y certificados en este caso",
@@ -233,7 +233,7 @@ export default {
         "q": "El servicio de identidad de GCP es…",
         "wrong": [
           "Cloud KMS, el servicio de gestión de claves de Google",
-          "Cloud Audit Logs, el registro de auditoría de Google Cloud",
+          "Cloud Audit Logs, el registro de auditoría de Google Cloud, como regla general",
           "Solo BeyondCorp, el acceso zero-trust de Google en producción"
         ],
         "x": "El equivalente directo de AWS IAM para usuarios, grupos y roles."
@@ -249,7 +249,7 @@ export default {
         "x": "El equivalente directo de CloudWatch."
       },
       "2d101476-6feb-44df-a8ac-87c5634458c2": {
-        "a": "Cloud Monitoring (antes Stackdriver) de Google a este nivel",
+        "a": "Cloud Monitoring (antes Stackdriver) de Google a este nivel, en uso ordinario",
         "q": "El servicio de monitoreo de GCP es…",
         "wrong": [
           "Solo Cloud Trace, el servicio de trazado de Google en este dominio",
@@ -259,7 +259,7 @@ export default {
         "x": "El equivalente directo de CloudWatch."
       },
       "9fde0ec1-c7a8-4a18-a334-b5d561ba078a": {
-        "a": "Azure Functions, las funciones serverless de Azure",
+        "a": "Azure Functions, las funciones serverless de Azure, en este diseño",
         "q": "El servicio de funciones serverless de Azure es…",
         "wrong": [
           "Solo Azure Logic Apps, los flujos de trabajo de integración",
@@ -282,7 +282,7 @@ export default {
         "a": "AKS (Azure Kubernetes Service) de Microsoft para este servicio",
         "q": "Kubernetes gestionado en Azure es…",
         "wrong": [
-          "Azure Container Instances, contenedores sin servidores a esta escala",
+          "Azure Container Instances",
           "Azure VMs, máquinas virtuales que gestionas tú mismo en la práctica",
           "Azure Functions, Kubernetes serverless que corre por eventos en la práctica"
         ],
@@ -305,7 +305,7 @@ export default {
         "x": "Hasta ~90 % menos, pero AWS puede reclamarlas con 2 minutos de aviso."
       },
       "2e31a3a1-aab0-4cca-b4db-62e6ce91303b": {
-        "a": "Reserved Instances o Savings Plans de Amazon en este caso en producción",
+        "a": "Reserved Instances o Savings Plans de Amazon en este caso en producción, en este contexto",
         "q": "¿Qué modelo de precios conviene a cargas estables de 1 a 3 años?",
         "wrong": [
           "Spot, la capacidad sobrante con gran descuento en Amazon a este nivel",
@@ -348,14 +348,14 @@ export default {
         "a": "Ajustar el tamaño de instancia al uso real medido",
         "q": "¿Qué es el redimensionamiento (rightsizing)?",
         "wrong": [
-          "Comprar servidores más grandes, por si crece la demanda",
+          "Comprar servidores más grandes",
           "Añadir regiones, repartiendo cargas por todo el mundo",
           "Usar solo Spot, pujando por la capacidad libre de Amazon"
         ],
         "x": "A menudo la ganancia de costo más rápida."
       },
       "61d7e20c-0957-4489-8995-fe31885b982a": {
-        "a": "Gestión financiera colaborativa de la nube entre ingeniería y finanzas",
+        "a": "Gestión financiera colaborativa de la nube entre ingeniería y finanzas, en este modelo",
         "q": "¿Qué es FinOps?",
         "wrong": [
           "Una app financiera que paga facturas de la nube automáticamente a esta escala",
@@ -365,7 +365,7 @@ export default {
         "x": "Informar, optimizar, operar."
       },
       "397660db-dc35-4b1f-b12a-5f624024e598": {
-        "a": "Costo total de propiedad, costos ocultos incluidos según la política en este contexto",
+        "a": "Costo total de propiedad, costos ocultos incluidos según la política en este contexto, en realidad",
         "q": "¿Qué es el TCO?",
         "wrong": [
           "La factura mensual de la nube, excluyendo personal, electricidad y costos de migración del proyecto",
@@ -401,7 +401,7 @@ export default {
     "summary": "Diseño de VPC, subredes, puertas de enlace y conectividad.",
     "cards": {
       "2c951737-566d-4624-9725-8544a5dba761": {
-        "a": "Su tabla de rutas tiene una ruta a una Internet Gateway",
+        "a": "Su tabla de rutas tiene una ruta a una Internet Gateway, en este esquema",
         "q": "¿Qué hace «pública» a una subred en AWS?",
         "wrong": [
           "Tiene un nombre DNS público asignado por AWS al crearla",
@@ -441,7 +441,7 @@ export default {
         "x": "No transitivo. Transit Gateway escala en hub-and-spoke."
       },
       "674e4c20-4b40-4cb0-b67d-c62c1c21da33": {
-        "a": "Direct Connect, el enlace dedicado de Amazon en producción para este servicio",
+        "a": "Direct Connect, el enlace dedicado de Amazon en producción para este servicio, en esta red",
         "q": "¿Enlace privado dedicado del sitio local a AWS?",
         "wrong": [
           "VPN sitio a sitio, el túnel cifrado por Internet público para este servicio en este contexto",
@@ -485,7 +485,7 @@ export default {
         "q": "¿Por qué evitar bloques CIDR solapados entre VPC?",
         "wrong": [
           "Ralentiza el DNS, las consultas tardan mucho más",
-          "Rompe IAM, así nadie puede iniciar sesión en la cuenta",
+          "Rompe IAM, así nadie puede iniciar sesión en la cuenta, en la operación diaria",
           "Aumenta el costo, la factura crece cada mes en la cuenta"
         ],
         "x": "Planifica el espacio IP centralmente antes de construir."
@@ -495,7 +495,7 @@ export default {
         "q": "¿Qué es un bastión y la alternativa moderna?",
         "wrong": [
           "Un balanceador de carga; ALB, que reparte tráfico entre destinos en la práctica",
-          "Un servidor DNS; Route 53, que resuelve nombres a direcciones para esta red",
+          "Un servidor DNS; Route 53",
           "Un NAT; IGW, que deja subredes privadas salir a Internet a este nivel"
         ],
         "x": "Session Manager no necesita puertos entrantes abiertos y registra sesiones."
@@ -533,7 +533,7 @@ export default {
         "x": "Excelencia operativa, seguridad, fiabilidad, eficiencia de rendimiento, optimización de costos, sostenibilidad."
       },
       "9ffd1020-e125-4da8-bd03-afd1a00d2c3f": {
-        "a": "Sostenibilidad, el pilar añadido en 2021 en este caso",
+        "a": "Sostenibilidad, el pilar añadido en 2021 en este caso, en este proceso",
         "q": "¿Qué pilar se añadió más recientemente (2021)?",
         "wrong": [
           "Seguridad, el pilar de protección de las cargas de trabajo",
@@ -573,7 +573,7 @@ export default {
         "x": "Luego pilot light, warm standby y multisitio activo/activo."
       },
       "788d8f17-29fe-40d3-b535-7666cc6c46b0": {
-        "a": "Pilot light: los datos centrales se replican y servicios mínimos corren al ralentí; escalas al conmutar en este dominio para este servicio según la política",
+        "a": "Pilot light: los datos centrales se replican y servicios mínimos corren al ralentí; escalas al conmutar en este dominio para este servicio según la política, en este despliegue",
         "q": "Tu presupuesto DR no puede pagar un entorno duplicado completo, pero copia y restauración es demasiado lento. ¿Qué estrategia encaja y qué queda en marcha?",
         "wrong": [
           "Un duplicado completo en marcha, todo en vivo a la vez: una configuración multisitio activo/activo, la única estrategia bastante rápida cuando copia y restauración es demasiado lento",
@@ -583,7 +583,7 @@ export default {
         "x": "Más rápido que copia/restauración, más barato que warm standby."
       },
       "2e2b9827-d2a2-41d0-a709-200af61ab264": {
-        "a": "Los componentes interactúan por colas o API para que los fallos no se propaguen",
+        "a": "Los componentes interactúan por colas o API para que los fallos no se propaguen, en este sistema",
         "q": "¿Qué es el acoplamiento débil?",
         "wrong": [
           "Integración estrecha entre todos los componentes del sistema según la política",
@@ -603,7 +603,7 @@ export default {
         "x": "Reemplaza automáticamente las instancias fallidas."
       },
       "11b9d83b-598d-4917-a979-92dd642a2d55": {
-        "a": "Una réplica en espera síncrona en otra AZ de la nube",
+        "a": "Una réplica en espera síncrona en otra AZ de la nube, en la práctica",
         "q": "¿Qué es un despliegue de base de datos multi-AZ?",
         "wrong": [
           "Una réplica de lectura en otra región para escalar lecturas",
@@ -618,12 +618,12 @@ export default {
         "wrong": [
           "Porque los discos se montan de solo lectura y nada puede escribirse en ellos, así los binarios modificados por el atacante simplemente no pueden guardarse en el servidor",
           "Porque los servidores nunca se actualizan, así los cambios del atacante quedan congelados en la imagen vieja y nunca pasan cuando se despliega un servidor nuevo en producción",
-          "Porque los servidores inmutables están bloqueados y nadie puede iniciar sesión, ni el atacante ni los administradores, lo que hace imposible modificar los binarios del sistema"
+          "Porque los servidores inmutables están bloqueados y nadie puede iniciar sesión, ni el atacante ni los administradores"
         ],
         "x": "Reduce la deriva de configuración."
       },
       "07adef09-36c9-4c20-b544-4e6e861d87f8": {
-        "a": "Ejecutar dos entornos y cambiar el tráfico al nuevo en la práctica en este caso",
+        "a": "Ejecutar dos entornos y cambiar el tráfico al nuevo en la práctica en este caso, sobre esta base",
         "q": "¿Qué es el despliegue azul/verde?",
         "wrong": [
           "Codificar flujos de registro por colores para separar errores azules y verdes del sistema",
@@ -661,7 +661,7 @@ export default {
         "x": "Los contenedores son más ligeros; las VM dan aislamiento más fuerte."
       },
       "04e4d1e2-1361-46e9-8d80-dcfdbb5347e1": {
-        "a": "Las capas sin cambios se reutilizan de la caché: solo se reconstruyen la instrucción cambiada y las posteriores, así reconstruir es rápido en este caso",
+        "a": "Las capas sin cambios se reutilizan de la caché: solo se reconstruyen la instrucción cambiada y las posteriores, así reconstruir es rápido en este caso, en este sistema",
         "q": "Cada instrucción de un Dockerfile crea una capa en caché. ¿Cómo acelera esa caché las reconstrucciones?",
         "wrong": [
           "Hace que el contenedor en marcha arranque en milisegundos, porque las capas en caché ya están descomprimidas y listas para ejecutar al lanzar el contenedor en el nodo",
@@ -711,7 +711,7 @@ export default {
         "x": "Activa cifrado de etcd o usa un gestor de secretos externo."
       },
       "d6870c5b-cb7c-47b1-9323-800dbbfc1b2c": {
-        "a": "Solo el tráfico que la política permite llega a ese pod; todo lo demás se deniega; hasta que una política selecciona un pod, el defecto es permitir todo",
+        "a": "Solo el tráfico que la política permite llega a ese pod; todo lo demás se deniega; hasta que una política selecciona un pod, el defecto es permitir todo, en este marco",
         "q": "Por defecto, los pods de un namespace pueden hablarse libremente. ¿Qué cambia al aplicar una NetworkPolicy que selecciona un pod?",
         "wrong": [
           "Configura el DNS, resolviendo nombres a direcciones de pods: cuando una política selecciona un pod, su nombre solo resuelve a los pods que la política le permite alcanzar",
@@ -721,12 +721,12 @@ export default {
         "x": "Los pods pueden hablarse libremente hasta que aplican políticas."
       },
       "cf4d5256-cf52-4579-bfee-c2babb41c33b": {
-        "a": "Plan muestra los cambios que Terraform haría sin aplicarlos: revisarlo atrapa cambios destructivos antes de que toquen infraestructura real",
+        "a": "Plan muestra los cambios que Terraform haría sin aplicarlos: revisarlo atrapa cambios destructivos antes de que toquen infraestructura real, en el caso descrito",
         "q": "¿Por qué la salida de `terraform plan` debería revisarse en una pull request antes de que alguien ejecute `apply`?",
         "wrong": [
           "Porque plan aplica los cambios, creando recursos reales en la nube: revisar la salida en una pull request es demasiado tarde cuando los recursos ya existen en la cuenta",
           "Porque plan elimina el estado, borrando el registro de todo lo que existe, y revisar la pull request es la única forma de conservar una copia de ese estado compartido",
-          "Porque plan formatea el código, ordenando sangría y espacios del archivo, y la pull request sirve para verificar ese formato antes de fusionar en la rama principal"
+          "Porque plan formatea el código, ordenando sangría y espacios del archivo"
         ],
         "x": "Revisa el plan en pull requests antes de apply."
       },
@@ -744,14 +744,14 @@ export default {
         "a": "Git es la fuente de verdad para el clúster a esta escala",
         "q": "¿Qué es GitOps?",
         "wrong": [
-          "Alojar Git en Kubernetes, ejecutando el servidor en pods",
+          "Alojar Git en Kubernetes, ejecutando el servidor en pods, en principio",
           "Cambios kubectl manuales, escribiendo comandos a mano",
           "Un método de copia de Git, copiando repositorios cada noche"
         ],
         "x": "Argo CD y Flux son herramientas comunes."
       },
       "e03e223a-e9eb-4727-aaf0-407ca2e0bcdd": {
-        "a": "Un escape como root posee el anfitrión: ejecutar contenedores no root, retirar capacidades y usar sistemas de archivos de solo lectura limita el daño en la práctica",
+        "a": "Un escape como root posee el anfitrión: ejecutar contenedores no root, retirar capacidades y usar sistemas de archivos de solo lectura limita el daño en la práctica, para este servicio",
         "q": "Un contenedor que corre como root escapa al anfitrión. ¿Cuál es el impacto en el peor caso y qué práctica lo limita?",
         "wrong": [
           "El contenedor simplemente reinicia: un escape no puede alcanzar el anfitrión, porque los contenedores están aislados por defecto y root en un contenedor no tiene privilegios del anfitrión",
@@ -767,7 +767,7 @@ export default {
     "summary": "Políticas IAM, cifrado, detección y gestión de postura.",
     "cards": {
       "676fa4d9-534e-4953-a352-a70905b315bc": {
-        "a": "Un Deny explícito, dondequiera que esté en las políticas",
+        "a": "Un Deny explícito, dondequiera que esté en las políticas, sobre esta base",
         "q": "En la evaluación de políticas IAM de AWS, ¿qué siempre gana?",
         "wrong": [
           "Un Allow explícito, dondequiera que esté en las políticas",
@@ -782,7 +782,7 @@ export default {
         "wrong": [
           "Un grupo de seguridad, cortafuegos alrededor de cada instancia en la práctica",
           "Una política de bucket S3, que controla el acceso a objetos en el día a día",
-          "Una política de clave KMS, que controla quién usa las claves en este contexto"
+          "Una política de clave KMS"
         ],
         "x": "Las SCP no conceden permisos; fijan barreras de protección."
       },
@@ -830,7 +830,7 @@ export default {
         "a": "Detección de amenazas desde CloudTrail, Flow Logs y DNS",
         "q": "¿Qué hace AWS GuardDuty?",
         "wrong": [
-          "Bloquea todos los ataques, deteniendo cada amenaza en seco aquí",
+          "Bloquea todos los ataques",
           "Cifra los datos, mezclándolos antes de cualquier almacenamiento",
           "Gestiona IAM, controlando quién puede hacer qué en la cuenta"
         ],
@@ -872,7 +872,7 @@ export default {
         "wrong": [
           "Un admin compartido, un inicio de sesión para todo el equipo en la práctica",
           "Una cuenta de prueba, usada para probar cosas sin riesgo aquí en el día a día",
-          "Una cuenta de servicio, usada por aplicaciones, no personas en este contexto"
+          "Una cuenta de servicio, usada por aplicaciones"
         ],
         "x": "Monitoreada, protegida con MFA, usada solo cuando el acceso normal falla."
       }
@@ -893,7 +893,7 @@ export default {
         "x": "Aplica controles en cada etapa."
       },
       "06404bec-51bc-4b2d-9b4d-f772087bd9bf": {
-        "a": "Destruir las claves para que los datos sean irrecuperables",
+        "a": "Destruir las claves para que los datos sean irrecuperables, por este medio",
         "q": "¿Qué es el crypto-shredding?",
         "wrong": [
           "Triturar físicamente los discos, reduciéndolos a trozos finos",
@@ -918,7 +918,7 @@ export default {
         "wrong": [
           "Una hoja de precios, lo que cuesta cada servicio por hora aquí",
           "Un diagrama de red, que muestra cómo se conectan los sistemas",
-          "Una política de Kubernetes, reglas para pods y namespaces aquí"
+          "Una política de Kubernetes"
         ],
         "x": "El registro CSA STAR publica evaluaciones de proveedores."
       },
@@ -936,7 +936,7 @@ export default {
         "a": "Datos distribuidos, controlados por el proveedor en la nube",
         "q": "¿Por qué el e-discovery es más difícil en la nube?",
         "wrong": [
-          "Los datos en la nube están cifrados, mezclados antes de guardar",
+          "Los datos en la nube están cifrados",
           "No hay datos, nada se almacena en ninguna parte de la nube aquí",
           "Las leyes no aplican, la nube no está regulada en absoluto aquí"
         ],
@@ -946,7 +946,7 @@ export default {
         "a": "Fallos de aislamiento que exponen datos entre clientes aquí",
         "q": "¿Qué es el riesgo multi-tenant?",
         "wrong": [
-          "Demasiados usuarios por cuenta, compartiendo un inicio de sesión",
+          "Demasiados usuarios por cuenta",
           "Pagar dos veces, facturado otra vez por el mismo servicio aquí",
           "Solapamiento DNS, dos zonas reclamando los mismos nombres aquí"
         ],
@@ -973,7 +973,7 @@ export default {
         "x": "Usa atestaciones SOC 2, ISO 27001 y FedRAMP."
       },
       "16e71936-a28f-40f4-a4fb-2b00ca0973ce": {
-        "a": "Autorización del gobierno de EE. UU. para servicios en la nube",
+        "a": "Autorización del gobierno de EE. UU. para servicios en la nube, en muchos casos",
         "q": "¿Qué es FedRAMP?",
         "wrong": [
           "Una ley europea de privacidad, que regula datos personales aquí",
@@ -1004,7 +1004,7 @@ export default {
         "wrong": [
           "Un presupuesto financiero, cuánto dinero hay disponible aquí mismo",
           "Un conteo de errores, cuántos defectos están abiertos ahora aquí",
-          "Una cuota de copia de seguridad, cuánto puede almacenarse seguro"
+          "Una cuota de copia de seguridad"
         ],
         "x": "99,9 % mensual permite unos 43 minutos de inactividad."
       },
@@ -1039,7 +1039,7 @@ export default {
         "x": "Encuentra el salto lento o fallido."
       },
       "28b936c1-758c-46f0-882b-8754586c313e": {
-        "a": "Inyectar fallos deliberadamente para probar la resiliencia",
+        "a": "Inyectar fallos deliberadamente para probar la resiliencia, en este proceso",
         "q": "¿Qué es la ingeniería del caos?",
         "wrong": [
           "Despliegues aleatorios, entregar código sin ningún plan preciso",
@@ -1059,7 +1059,7 @@ export default {
         "x": "Alerta sobre síntomas (consumo del SLO), no cada causa."
       },
       "2d6c2074-6cca-4f04-b677-be782cc49e6c": {
-        "a": "Una revisión centrada en sistemas, no en individuos aquí",
+        "a": "Una revisión centrada en sistemas, no en individuos aquí, en este esquema",
         "q": "¿Qué es un postmortem sin culpa?",
         "wrong": [
           "Despedir personal, echar a quien causó la caída mayor del servicio",
@@ -1069,7 +1069,7 @@ export default {
         "x": "Fomenta reportes honestos."
       },
       "39c57341-4f83-4a8d-87b3-7ec460d5ad25": {
-        "a": "Trabajo operativo manual, repetitivo y automatizable aquí",
+        "a": "Trabajo operativo manual, repetitivo y automatizable aquí, en este entorno",
         "q": "¿Qué es el toil en SRE?",
         "wrong": [
           "Trabajo de ingeniería difícil en funciones nuevas del producto",

@@ -78,7 +78,7 @@ export default {
       },
       "b0f426f1-a2b5-4567-a0c9-c63a46081f27": {
         "q": "Que représente un commit ?",
-        "a": "Un instantané des fichiers préparés à un moment donné, avec message et parent",
+        "a": "Un instantané des fichiers préparés à un moment donné, avec message et parent, dans ce système",
         "x": "Git stocke des instantanés, pas seulement des diffs.",
         "wrong": [
           "Un changement d'une seule ligne dans un fichier, stocké comme un diff précis",
@@ -98,7 +98,7 @@ export default {
       },
       "a7eb9c37-dc52-4b59-ab3c-32fdddd29daa": {
         "q": "Pourquoi le côté « distribué » de Git est-il un avantage ?",
-        "a": "Vous travaillez entièrement hors ligne et chaque clone sauvegarde l'historique",
+        "a": "Vous travaillez entièrement hors ligne et chaque clone sauvegarde l'historique, dans ce service",
         "x": "Aucun point de défaillance central unique.",
         "wrong": [
           "Il exige une connexion constante à un serveur central avant chaque commit fait",
@@ -108,7 +108,7 @@ export default {
       },
       "e695ce97-d29c-420f-b6f8-303b51ea54c1": {
         "q": "Que suit un dépôt ?",
-        "a": "L'historique des changements d'un ensemble de fichiers, c'est-à-dire un projet",
+        "a": "L'historique des changements d'un ensemble de fichiers, c'est-à-dire un projet, en usage normal",
         "x": "Les commits forment une chaîne qui remonte dans le temps.",
         "wrong": [
           "Seulement les derniers fichiers du répertoire de travail, sans versions anciennes",
@@ -159,7 +159,7 @@ export default {
         "wrong": [
           "Les changements non committés du répertoire de travail, la modification récente d'abord",
           "L'URL du dépôt distant configuré comme origin pour les fetch et les push",
-          "Le contenu actuel de la zone de préparation, prêt pour le prochain commit"
+          "Le contenu actuel de la zone de préparation, prêt pour le prochain commit, en soi"
         ]
       },
       "7ac841dd-f466-4f17-a064-6decebb39f42": {
@@ -204,7 +204,7 @@ export default {
       },
       "071dd108-b73e-4633-8b91-57e9771a34da": {
         "q": "Qu'affiche `git show <commit>` ?",
-        "a": "Les détails et le diff d'un commit précis de l'historique de votre dépôt local",
+        "a": "Les détails et le diff d'un commit précis de l'historique de votre dépôt local, dans cette application",
         "x": "Pratique pour relire exactement ce qui a changé.",
         "wrong": [
           "La liste des branches, la courante marquée et les distantes affichées à côté",
@@ -214,7 +214,7 @@ export default {
       },
       "86712474-22dd-40fe-8c5c-057e8fad45e7": {
         "q": "Pourquoi ne jamais committer de secrets ?",
-        "a": "Git garde tout l'historique : un secret committé reste récupérable après suppression",
+        "a": "Git garde tout l'historique : un secret committé reste récupérable après suppression, dans l'ensemble",
         "x": "Utilisez .gitignore et un scan pre-commit ; renouvelez ce qui fuit.",
         "wrong": [
           "Ils rendent le dépôt beaucoup trop gros à cloner pour les nouveaux arrivants",
@@ -252,7 +252,7 @@ export default {
       },
       "1befeacf-e6f6-48cd-b7cc-180c7a2888cb": {
         "q": "Que fait `git push` ?",
-        "a": "Il téléverse vos commits locaux vers la branche distante du dépôt de l'équipe",
+        "a": "Il téléverse vos commits locaux vers la branche distante du dépôt de l'équipe, pour ce service",
         "x": "Définissez l'amont une fois avec -u origin <branch>.",
         "wrong": [
           "Il télécharge les commits de la branche distante et les fusionne dans la vôtre",
@@ -272,7 +272,7 @@ export default {
       },
       "93d82b6c-5994-40e8-b93b-73a22b139580": {
         "q": "Que fait `git fetch` que pull ne fait pas ?",
-        "a": "Il télécharge les changements distants SANS les fusionner dans votre travail",
+        "a": "Il télécharge les changements distants SANS les fusionner dans votre travail, pour ce système",
         "x": "Cela vous permet de relire avant d'intégrer.",
         "wrong": [
           "Il pousse vos commits locaux vers le dépôt distant de l'équipe du projet entier",
@@ -282,7 +282,7 @@ export default {
       },
       "c428b37f-e218-4310-8141-90d2d3d6651a": {
         "q": "Qu'est-ce qu'origin ?",
-        "a": "Le nom par défaut conventionnel du dépôt distant depuis lequel vous avez cloné",
+        "a": "Le nom par défaut conventionnel du dépôt distant depuis lequel vous avez cloné, pour ce service",
         "x": "Vous pouvez en ajouter d'autres, comme upstream, avec git remote add.",
         "wrong": [
           "La branche principale du dépôt, celle que chaque clone récupère en premier lieu",
@@ -322,7 +322,7 @@ export default {
       },
       "b65d4631-d8b7-4065-9737-ed0cdb84ef12": {
         "q": "Pourquoi lancer `git pull` avant de commencer à travailler ?",
-        "a": "Pour intégrer tôt les changements des autres et réduire les conflits plus tard",
+        "a": "Pour intégrer tôt les changements des autres et réduire les conflits plus tard, dans l'ensemble",
         "x": "Travailler sur du code périmé cause des fusions pénibles.",
         "wrong": [
           "C'est obligatoire avant de pouvoir committer quoi que ce soit dans votre dépôt local",
@@ -332,7 +332,7 @@ export default {
       },
       "b366df7e-631c-44bb-9138-d2470925bdbe": {
         "q": "Quel est le risque de `git push --force` ?",
-        "a": "Il peut écraser les commits des autres sur une branche partagée : perte de données",
+        "a": "Il peut écraser les commits des autres sur une branche partagée : perte de données, pour ce système",
         "x": "Préférez --force-with-lease, et ne forcez jamais l'historique partagé.",
         "wrong": [
           "Il est toujours sûr, car Git conserve automatiquement une copie de l'ancien état",
@@ -348,7 +348,7 @@ export default {
     "cards": {
       "73c6aadf-914c-47b0-88af-eff2dea1da1a": {
         "q": "Qu'est-ce qu'une branche Git, sous le capot ?",
-        "a": "Un pointeur léger et mobile vers un commit précis de l'historique du dépôt local",
+        "a": "Un pointeur léger et mobile vers un commit précis de l'historique du dépôt local, en usage normal",
         "x": "En créer une est presque gratuit : juste une nouvelle référence.",
         "wrong": [
           "Une copie complète des fichiers, dupliquée dans un répertoire séparé sur le disque",
@@ -362,7 +362,7 @@ export default {
         "x": "Changer de branche déplace HEAD.",
         "wrong": [
           "Le dernier commit de la branche main du dépôt distant hébergé sur le serveur",
-          "Le tout premier commit de l'historique, celui qui a démarré le projet au départ",
+          "Le tout premier commit de l'historique, celui qui a démarré le projet au départ, dans les faits",
           "La zone de préparation, là où les changements attendent le prochain commit local en pratique"
         ]
       },
@@ -382,7 +382,7 @@ export default {
         "x": "Il crée un commit de fusion, sauf s'il peut avancer en avance rapide.",
         "wrong": [
           "Il supprime la branche après avoir déplacé ses commits sur votre branche courante en pratique",
-          "Il change de branche et met à jour votre répertoire de travail pour correspondre",
+          "Il change de branche et met à jour votre répertoire de travail pour correspondre, dans ce dispositif",
           "Il pousse la branche vers le dépôt distant pour que l'équipe puisse la relire"
         ]
       },
@@ -398,7 +398,7 @@ export default {
       },
       "b59ecddc-923c-4dd7-9b16-4eebf0fe5f9e": {
         "q": "Quand un commit de fusion est-il créé ?",
-        "a": "Quand les deux branches ont des commits divergents : une vraie fusion à trois voies",
+        "a": "Quand les deux branches ont des commits divergents : une vraie fusion à trois voies, dans ce système",
         "x": "Il a deux parents et relie les historiques.",
         "wrong": [
           "Toujours, à chaque fusion, même quand l'historique est parfaitement linéaire et simple",
@@ -418,7 +418,7 @@ export default {
       },
       "50e34c45-f461-4efc-940e-93c0fab65e5a": {
         "q": "Comment supprimer une branche fusionnée ?",
-        "a": "git branch -d <name> supprime la branche fusionnée de votre dépôt local courant",
+        "a": "git branch -d <name> supprime la branche fusionnée de votre dépôt local courant (dans ce réseau)",
         "x": "-D force la suppression d'une branche non fusionnée.",
         "wrong": [
           "git remove <name>, qui retire le pointeur de branche et ses commits du dépôt",
@@ -459,7 +459,7 @@ export default {
         "wrong": [
           "N'importe quelle fusion, car combiner deux branches crée toujours des conflits à résoudre",
           "Un push vers le dépôt distant, qui écrase les changements des autres développeurs",
-          "La création d'une nouvelle branche à partir d'un commit ancien de l'historique local"
+          "La création d'une nouvelle branche à partir d'un commit ancien de l'historique local, dans cet environnement"
         ]
       },
       "eed8a948-e460-4975-b612-02da0ac7c5ab": {
@@ -514,7 +514,7 @@ export default {
       },
       "e0c0a94f-288a-4eed-860e-0d387d21a03e": {
         "q": "La règle d'or du rebase ?",
-        "a": "Ne rebasez jamais des commits poussés/partagés : cela réécrit l'historique des autres",
+        "a": "Ne rebasez jamais des commits poussés/partagés : cela réécrit l'historique des autres, dans ce service",
         "x": "Ne rebasez que le travail local non poussé.",
         "wrong": [
           "Rebasez toujours les branches partagées pour garder un historique parfaitement linéaire",
@@ -544,7 +544,7 @@ export default {
       },
       "b3c35fec-130c-4ca1-b8f3-1a103fd36666": {
         "q": "Que fait `git rebase --continue` ?",
-        "a": "Il continue après la résolution d'un conflit en plein rebase, correction préparée",
+        "a": "Il continue après la résolution d'un conflit en plein rebase, correction préparée, pour ce système",
         "x": "--abort annule tout le rebase.",
         "wrong": [
           "Il démarre un nouveau rebase depuis la branche courante vers le dernier main distant",
@@ -627,7 +627,7 @@ export default {
         "wrong": [
           "Il les committe avec un message généré, puis nettoie l'arbre de travail du projet",
           "Il les supprime définitivement du répertoire de travail et de la zone de préparation en pratique",
-          "Il les pousse vers le dépôt distant pour les sauvegarder sur le serveur de l'équipe"
+          "Il les pousse vers le dépôt distant pour les sauvegarder sur le serveur de l'équipe, en réalité"
         ]
       },
       "08d3d710-9d6b-496b-8ea8-cc506fbd42d0": {
@@ -646,7 +646,7 @@ export default {
         "x": "Réécrire l'historique poussé casse les collaborateurs.",
         "wrong": [
           "Les deux conviennent également, le résultat final est exactement le même pour l'équipe en pratique",
-          "Reset est plus sûr, car réécrire la branche localement laisse le distant intact aussi",
+          "Reset est plus sûr, car réécrire la branche localement laisse le distant intact aussi, dans la plupart des cas",
           "Aucun des deux ne fonctionne une fois le commit poussé vers le dépôt distant partagé"
         ]
       },
@@ -667,7 +667,7 @@ export default {
         "wrong": [
           "Il supprime le stash sans l'appliquer, en jetant les changements mis de côté avant en pratique",
           "Il committe le stash avec un message automatique dans l'historique de la branche",
-          "Il crée une nouvelle branche à partir du contenu du stash le plus récent conservé"
+          "Il crée une nouvelle branche à partir du contenu du stash le plus récent conservé, dans cette conception"
         ]
       }
     }
@@ -681,7 +681,7 @@ export default {
         "a": "Chaque changement est développé sur sa propre branche et fusionné via une relecture",
         "x": "Cela garde main livrable et les changements isolés.",
         "wrong": [
-          "Tout committer directement sur main, sans aucune branche ni relecture par l'équipe",
+          "Tout committer directement sur main, sans aucune branche ni relecture par l'équipe, en règle générale",
           "Une branche par personne pour toujours, chacun travaillant seul sur sa longue branche",
           "Aucune branche du tout : tout le monde modifie les mêmes fichiers en même temps"
         ]
@@ -728,7 +728,7 @@ export default {
       },
       "9d68bd45-fca1-4c50-94ad-c5fcea97816e": {
         "q": "À quoi sert une étiquette (tag) Git ?",
-        "a": "À marquer un commit précis, typiquement une version publiée comme v1.2.0 du projet",
+        "a": "À marquer un commit précis, typiquement une version publiée comme v1.2.0 du projet, dans ce système",
         "x": "Les étiquettes annotées stockent un message et un auteur.",
         "wrong": [
           "C'est une branche légère qui suit automatiquement les nouvelles versions du projet",
@@ -743,7 +743,7 @@ export default {
         "wrong": [
           "Supprimer un dépôt de la plateforme d'hébergement, code et historique compris ensuite en pratique",
           "Créer une branche locale de longue durée pour travailler seul sur une fonctionnalité",
-          "Un conflit de fusion qui survient quand deux forks modifient les mêmes lignes du code"
+          "Un conflit de fusion qui survient quand deux forks modifient les mêmes lignes du code, comme prévu"
         ]
       },
       "46c8fff7-b473-4454-9162-764e7f01358f": {
@@ -752,13 +752,13 @@ export default {
         "x": "Le tronc convient à la livraison continue.",
         "wrong": [
           "GitFlow : petites fusions fréquentes vers main derrière des drapeaux ; tronc : branches longues",
-          "Les deux évitent complètement les branches et travaillent directement sur main toujours",
+          "Les deux évitent complètement les branches et travaillent directement sur main toujours, avec cette approche",
           "GitFlow n'a aucune branche : tout se fait sur main avec des étiquettes de version"
         ]
       },
       "b23bd3b1-a025-424f-8e0d-aab5d3b0c6af": {
         "q": "Pourquoi garder les demandes de tirage petites ?",
-        "a": "Elles sont plus rapides à relire, moins risquées et plus faciles à annuler ensuite",
+        "a": "Elles sont plus rapides à relire, moins risquées et plus faciles à annuler ensuite, en usage normal",
         "x": "Les grosses PR cachent des bogues et bloquent la relecture.",
         "wrong": [
           "Pour éviter la CI, qui ne se lance que sur les demandes de tirage volumineuses",
@@ -772,7 +772,7 @@ export default {
         "x": "Un garde-fou contre les régressions.",
         "wrong": [
           "Elle déploie en production, en envoyant la branche de la PR directement aux clients en pratique",
-          "Elle écrase les commits de la branche en un seul avant la fusion vers main ensuite",
+          "Elle écrase les commits de la branche en un seul avant la fusion vers main ensuite, dans ce modèle",
           "Elle supprime la branche une fois la demande de tirage fermée par les relecteurs"
         ]
       }
@@ -784,7 +784,7 @@ export default {
     "cards": {
       "9b40e432-ae12-40c3-80d1-c5e060b07dbc": {
         "q": "Qu'est-ce qui identifie un commit Git ?",
-        "a": "Une empreinte cryptographique (SHA-1, en transition vers SHA-256) de son contenu exact",
+        "a": "Une empreinte cryptographique (SHA-1, en transition vers SHA-256) de son contenu exact, pour ce service",
         "x": "Changez quoi que ce soit et l'empreinte change : falsification visible.",
         "wrong": [
           "Un numéro séquentiel attribué à la création du commit, qui augmente de un à chaque fois",
@@ -804,7 +804,7 @@ export default {
       },
       "53591451-66e2-40f0-aa0c-14f73d6037c4": {
         "q": "Quelle structure de données est l'historique Git ?",
-        "a": "Un graphe orienté acyclique (DAG) de commits reliés à leurs parents dans l'historique",
+        "a": "Un graphe orienté acyclique (DAG) de commits reliés à leurs parents dans l'historique, dans l'ensemble",
         "x": "Branches et fusions sont de simples nœuds et arêtes.",
         "wrong": [
           "Une liste chaînée seulement, chaque commit pointant vers exactement un parent unique",
@@ -834,7 +834,7 @@ export default {
       },
       "65d160ab-a3b2-46bb-b86c-1603054418d2": {
         "q": "À quoi servent les commits et étiquettes signés ?",
-        "a": "À prouver cryptographiquement qui les a écrits, avec des signatures GPG ou SSH valides",
+        "a": "À prouver cryptographiquement qui les a écrits, avec des signatures GPG ou SSH valides, dans ce service",
         "x": "Cela protège contre l'usurpation dans l'historique.",
         "wrong": [
           "À la compression, en réduisant le commit et ses objets pour économiser l'espace disque",
@@ -848,7 +848,7 @@ export default {
         "x": "Cela garde le dépôt petit et les clones rapides.",
         "wrong": [
           "À chiffrer le dépôt, en brouillant les fichiers pour les seuls détenteurs de la clé",
-          "À vérifier les commits avec un linter avant qu'ils n'entrent dans l'historique partagé",
+          "À vérifier les commits avec un linter avant qu'ils n'entrent dans l'historique partagé, en exploitation courante",
           "C'est un modèle de branches pour les gros projets avec beaucoup de contributeurs actifs en pratique"
         ]
       },
@@ -867,7 +867,7 @@ export default {
         "a": "Lancer des vérifications (lint, tests, scans de secrets/marqueurs) avant l'enregistrement",
         "x": "Cela attrape les problèmes au point le plus tôt.",
         "wrong": [
-          "Déployer le code dès que le commit est enregistré dans l'historique de la branche locale",
+          "Déployer le code dès que le commit est enregistré dans l'historique de la branche locale, brièvement",
           "Pousser automatiquement vers le dépôt distant après chaque commit effectué localement",
           "Fusionner les branches automatiquement quand les vérifications passent sans aucune erreur en pratique"
         ]

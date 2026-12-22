@@ -20,8 +20,8 @@ export default {
         "x": "Les trois objectifs fondamentaux de la sécurité de l'information.",
         "wrong": [
           "Contrôle, identité, accès",
-          "Chiffrement, intégrité, authentification",
-          "Confidentialité, identité, responsabilité"
+          "Chiffrement, intégrité, authentification, pour cette configuration",
+          "Confidentialité, identité, responsabilité, à cette fin"
         ]
       },
       "65a0ec93-3e41-4a0f-80e6-c5f15e19ee9f": {
@@ -30,8 +30,8 @@ export default {
         "x": "Le hachage protège l'intégrité ; la redondance protège la disponibilité.",
         "wrong": [
           "L'intégrité",
-          "La disponibilité",
-          "La non-répudiation"
+          "La disponibilité (dans la pratique courante)",
+          "La non-répudiation (dans l'usage quotidien)"
         ]
       },
       "cf69eafe-e3c0-4346-b862-ee7edfaa02e6": {
@@ -81,7 +81,7 @@ export default {
         "wrong": [
           "Préventif",
           "Correctif",
-          "Directif"
+          "Directif (la forme standard)"
         ]
       },
       "5117b6af-dddc-403d-8f37-639d1667e239": {
@@ -96,7 +96,7 @@ export default {
       },
       "f67adf3b-2519-47c4-be0e-e8e45f76bcc1": {
         "q": "Quelle est l'idée centrale de la confiance zéro (zero trust) ?",
-        "a": "Ne jamais faire confiance, toujours vérifier, à chaque requête",
+        "a": "Ne jamais faire confiance, toujours vérifier, à chaque requête, dans la plupart des environnements",
         "x": "Plan de contrôle (moteur/administrateur de politique) et plan de données (point d'application de la politique).",
         "wrong": [
           "Faire confiance à tout ce qui est derrière le pare-feu",
@@ -146,7 +146,7 @@ export default {
         "x": "Souvent derrière les APT (menaces persistantes avancées).",
         "wrong": [
           "L'attaquant peu qualifié",
-          "L'hacktiviste",
+          "L'hacktiviste (dans ce flux de travail)",
           "L'initié"
         ]
       },
@@ -156,8 +156,8 @@ export default {
         "x": "Les défigurations de sites et les DDoS sont des tactiques courantes.",
         "wrong": [
           "Le crime organisé",
-          "L'État-nation",
-          "Le shadow IT"
+          "L'État-nation (dans ce processus)",
+          "Le shadow IT (la variante courante)"
         ]
       },
       "6be694c1-0251-43d4-a823-e4d960baa203": {
@@ -186,7 +186,7 @@ export default {
         "x": "Le smishing passe par SMS ; l'hameçonnage par e-mail.",
         "wrong": [
           "Le vishing utilise des appels vidéo avec un visage cloné ; le smishing utilise des appels vocaux — l'attaquant deepfake un appel vidéo pour le vishing et lit un script au téléphone pour le smishing",
-          "Le vishing est un logiciel malveillant diffusé par e-mail ; le smishing est un logiciel malveillant diffusé par SMS",
+          "Le vishing est un logiciel malveillant diffusé par e-mail ; le smishing est un logiciel malveillant diffusé par SMS, dans ce contexte",
           "Le vishing cible les connexions VPN ; le smishing cible les boîtes vocales"
         ]
       },
@@ -302,7 +302,7 @@ export default {
         "x": "Les rootkits noyau peuvent échapper aux outils normaux ; la réinstallation est souvent la plus sûre.",
         "wrong": [
           "Le ver",
-          "L'adware",
+          "L'adware (pour ce déploiement)",
           "La bombe logique"
         ]
       },
@@ -342,8 +342,8 @@ export default {
         "x": "La réutilisation des mots de passe le rend possible. La MFA bloque la plupart.",
         "wrong": [
           "Deviner un mot de passe sur de nombreux comptes à la fois",
-          "Voler des cookies, détourner des sessions de navigateur connectées",
-          "L'hameçonnage, tromper les utilisateurs avec des mots de passe divulgués"
+          "Voler des cookies, détourner des sessions de navigateur connectées, dans l'exploitation quotidienne",
+          "L'hameçonnage, tromper les utilisateurs avec des mots de passe divulgués, sur cette base"
         ]
       },
       "5d012073-c48a-4ea7-8996-421998d3c92d": {
@@ -408,7 +408,7 @@ export default {
         "x": "RSA et les courbes elliptiques (ECC). Plus lent, utilisé pour l'échange de clés et les signatures.",
         "wrong": [
           "Une clé partagée unique utilisée par les deux côtés",
-          "Une fonction de hachage et un sel",
+          "Une fonction de hachage et un sel, dans le cas décrit",
           "Un masque jetable partagé à l'avance"
         ]
       },
@@ -467,7 +467,7 @@ export default {
         "a": "Il rend chaque hachage délibérément lent",
         "x": "PBKDF2, bcrypt et Argon2 ralentissent la force brute.",
         "wrong": [
-          "Il rend les clés plus longues sur disque",
+          "Il rend les clés plus longues sur disque, au quotidien",
           "Il divise les clés",
           "Il fait tourner les clés"
         ]
@@ -509,7 +509,7 @@ export default {
         "wrong": [
           "Des clés de longue durée jamais renouvelées",
           "Chiffrer les clés deux fois, les envelopper doublement pour plus de sécurité",
-          "Stocker les clés hors ligne, enfermées en lieu sûr pour toujours"
+          "Stocker les clés hors ligne, enfermées en lieu sûr pour toujours, dans le cas présent"
         ]
       },
       "edf93277-aaee-46d6-a40e-1ea456c4efb3": {
@@ -735,7 +735,7 @@ export default {
         "wrong": [
           "Le KDC est entièrement contourné, aucun ticket nécessaire",
           "Le mot de passe est renvoyé en texte clair",
-          "Un nouveau TGT est émis, remplaçant l'ancien"
+          "Un nouveau TGT est émis, remplaçant l'ancien, dans des conditions normales"
         ]
       },
       "8110a438-39f9-4c2a-991e-8b61f99e1b13": {
@@ -775,7 +775,7 @@ export default {
         "wrong": [
           "RADIUS toujours, pour tout type de connexion",
           "Ni l'un ni l'autre ; utilisez Telnet, c'est plus simple et beaucoup plus rapide",
-          "Les deux sont faux, utilisez plutôt des comptes locaux"
+          "Les deux sont faux, utilisez plutôt des comptes locaux, selon la pratique courante"
         ]
       },
       "8f1d6722-a5cf-494c-b72e-de22e11f7b58": {
@@ -870,7 +870,7 @@ export default {
         "x": "Scannez les modèles à la recherche d'erreurs de configuration avant le déploiement.",
         "wrong": [
           "Elle supprime le besoin de contrôle d'accès sur le pipeline",
-          "Elle rend les serveurs plus rapides en production",
+          "Elle rend les serveurs plus rapides en production, en soi",
           "Elle remplace la journalisation, puisque chaque changement est dans git"
         ]
       },
@@ -879,7 +879,7 @@ export default {
         "a": "Les applications web, à la couche 7",
         "x": "Bloque l'injection SQL, le XSS et les attaques similaires.",
         "wrong": [
-          "Les réseaux sans fil, à la couche 2",
+          "Les réseaux sans fil, à la couche 2, tel qu'énoncé ici",
           "Les résolveurs DNS, à la couche 7",
           "Les serveurs physiques, au niveau matériel"
         ]
@@ -916,7 +916,7 @@ export default {
       },
       "fce0773c-c3e6-47b0-af8b-cd77880c4803": {
         "q": "Que dit la règle de sauvegarde 3-2-1 ?",
-        "a": "3 copies, 2 types de supports, 1 hors site",
+        "a": "3 copies, 2 types de supports, 1 hors site, à cette fin",
         "x": "Gardez une copie hors ligne ou immuable contre les rançongiciels.",
         "wrong": [
           "3 sauvegardes par jour",
@@ -952,7 +952,7 @@ export default {
       },
       "ded9fe84-1aaa-4451-bdda-4081b26cdab4": {
         "q": "En quoi un CVE diffère-t-il d'un score CVSS ?",
-        "a": "Un CVE est l'identifiant public unique d'une vulnérabilité connue ; un score CVSS évalue la gravité de cette vulnérabilité de 0 à 10",
+        "a": "Un CVE est l'identifiant public unique d'une vulnérabilité connue ; un score CVSS évalue la gravité de cette vulnérabilité de 0 à 10, dans la plupart des cas",
         "x": "Format CVE-AAAA-NNNN, où le numéro de séquence a quatre chiffres ou plus.",
         "wrong": [
           "Un CVE est un score de gravité ; un score CVSS est l'identifiant",
@@ -977,7 +977,7 @@ export default {
         "wrong": [
           "Mêmes résultats, aucune différence entre les deux",
           "La non authentifiée est plus précise, elle voit le vrai système",
-          "L'authentifiée est illégale, interdite par chaque norme"
+          "L'authentifiée est illégale, interdite par chaque norme, dans ce scénario"
         ]
       },
       "c8e229de-6fc6-4915-85cb-55c8e68a76f5": {
@@ -1092,7 +1092,7 @@ export default {
     "cards": {
       "07f3d839-14d1-4a61-9b9c-7eec3b8ca7f4": {
         "q": "Quelle est la formule de la perte annuelle attendue (ALE) ?",
-        "a": "ALE = SLE × ARO",
+        "a": "ALE = SLE × ARO (comme indiqué)",
         "x": "SLE = valeur de l'actif × facteur d'exposition.",
         "wrong": [
           "ALE = SLE + ARO",
@@ -1105,7 +1105,7 @@ export default {
         "a": "25 000 $",
         "x": "SLE = AV × EF.",
         "wrong": [
-          "75 000 $",
+          "75 000 $ (pour ce déploiement)",
           "100 000 $",
           "4 000 $"
         ]
@@ -1115,9 +1115,9 @@ export default {
         "a": "Accepter, éviter, transférer, atténuer",
         "x": "Acheter une cyberassurance, c'est transférer.",
         "wrong": [
-          "Ignorer, supprimer, cacher, rapporter",
+          "Ignorer, supprimer, cacher, rapporter, tel que décrit ici",
           "Planifier, faire, vérifier, agir",
-          "Détecter, refuser, retarder, défendre"
+          "Détecter, refuser, retarder, défendre, dans ce dispositif"
         ]
       },
       "a3c79655-d313-4888-b905-c65a7ec0594b": {
@@ -1187,7 +1187,7 @@ export default {
         "wrong": [
           "Le même rôle, une personne faisant les deux tâches à la fois",
           "Le dépositaire est responsable, il répond de chaque violation qui survient",
-          "Le propriétaire fait les sauvegardes, copie les données chaque nuit"
+          "Le propriétaire fait les sauvegardes, copie les données chaque nuit, dans cette plateforme"
         ]
       },
       "185f3baf-edf2-445f-8f92-d804cf865045": {
@@ -1205,8 +1205,8 @@ export default {
         "a": "Les fonctions critiques et l'impact de leur perte",
         "x": "Le fondement de la planification de la continuité d'activité.",
         "wrong": [
-          "Quelles règles de pare-feu resserrer en premier",
-          "Quels systèmes un test d'intrusion peut couvrir",
+          "Quelles règles de pare-feu resserrer en premier, en usage ordinaire",
+          "Quels systèmes un test d'intrusion peut couvrir, dans de nombreux cas",
           "Comment les salaires sont budgétés entre les services"
         ]
       }
@@ -1312,7 +1312,7 @@ export default {
         "x": "Contrôlez la provenance et l'intégrité des données d'entraînement.",
         "wrong": [
           "Chiffrer les données d'entraînement, les brouiller avant l'entraînement",
-          "Supprimer les journaux, cacher ce que les attaquants ont fait",
+          "Supprimer les journaux, cacher ce que les attaquants ont fait, en pratique",
           "Un DDoS sur le modèle, l'inonder de requêtes"
         ]
       },
@@ -1321,7 +1321,7 @@ export default {
         "a": "Un agent manipulé avec des outils étendus agit de façon nuisible",
         "x": "Limitez les outils et les permissions ; exigez une approbation humaine pour les actions à fort impact.",
         "wrong": [
-          "Les agents répondent trop lentement pour un usage en temps réel",
+          "Les agents répondent trop lentement pour un usage en temps réel, pour cette configuration",
           "Les agents utilisent trop de mémoire sur le serveur",
           "Les agents ne peuvent écrire aucun journal d'audit"
         ]

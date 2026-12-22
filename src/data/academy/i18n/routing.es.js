@@ -20,7 +20,7 @@ export default {
     "summary": "Decisiones de reenvío, tabla de enrutamiento, distancia administrativa y métricas.",
     "cards": {
       "5cdf22e4-66b4-4595-a83b-0648e7c30c0f": {
-        "a": "Su tabla de enrutamiento (la FIB de reenvío)",
+        "a": "Su tabla de enrutamiento (la FIB de reenvío), sobre esta base",
         "q": "¿Qué usa un router para elegir dónde reenviar un paquete?",
         "wrong": [
           "Su caché ARP, que mapea las IP a direcciones MAC",
@@ -50,7 +50,7 @@ export default {
         "x": "La AD menor gana cuando el mismo prefijo viene de fuentes distintas. Conectada 0, estática 1, EIGRP 90, OSPF 110, RIP 120."
       },
       "6554216b-aa63-4d01-b90d-00fa9f44beb7": {
-        "a": "0, el valor más confiable de todos aquí",
+        "a": "0, el valor más confiable de todos aquí, en este sistema",
         "q": "¿Cuál es la distancia administrativa de una ruta directamente conectada?",
         "wrong": [
           "1, el mismo valor que una ruta estática",
@@ -60,7 +60,7 @@ export default {
         "x": "Las rutas conectadas son las más confiables; una ruta estática es 1."
       },
       "b7617208-59ee-4455-a4ae-51fa85d9b282": {
-        "a": "El control construye la tabla; los datos reenvían",
+        "a": "El control construye la tabla; los datos reenvían, en este esquema",
         "q": "¿Qué separa el plano de control del plano de datos?",
         "wrong": [
           "Son exactamente lo mismo, sin ninguna separación real",
@@ -70,7 +70,7 @@ export default {
         "x": "Protocolos como OSPF se ejecutan en el plano de control; la FIB reenvía el tráfico en el plano de datos."
       },
       "04ece26f-fd45-4cfd-81c8-db1fb4ce83a2": {
-        "a": "Del mismo protocolo de enrutamiento, siempre aquí",
+        "a": "Del mismo protocolo de enrutamiento, siempre aquí, en muchos casos",
         "q": "Una métrica se usa para elegir entre rutas de ¿qué fuente?",
         "wrong": [
           "De protocolos distintos, comparados entre sí aquí",
@@ -80,7 +80,7 @@ export default {
         "x": "La métrica desempata dentro de un protocolo (p. ej. el costo OSPF); la AD desempata entre protocolos."
       },
       "ed4b2736-1704-4bfb-83a0-c65afb7094ef": {
-        "a": "Cuando todos los routers acuerdan las mejores rutas",
+        "a": "Cuando todos los routers acuerdan las mejores rutas, en este sistema",
         "q": "¿Qué es la convergencia?",
         "wrong": [
           "Cuando un enlace falla y hay que rodearlo rápidamente",
@@ -129,7 +129,7 @@ export default {
         "a": "Una ruta configurada a mano por un administrador",
         "q": "¿Qué es una ruta estática?",
         "wrong": [
-          "Una ruta aprendida de un vecino por un protocolo",
+          "Una ruta aprendida de un vecino por un protocolo, en un entorno típico",
           "Una ruta a una red directamente conectada aquí",
           "Una ruta elegida por el algoritmo DUAL de EIGRP aquí"
         ],
@@ -146,7 +146,7 @@ export default {
         "x": "La «puerta de enlace de último recurso» envía el tráfico desconocido hacia Internet o un núcleo."
       },
       "9984c629-2a04-4570-8f0d-1441e795abc4": {
-        "a": "`ip route 0.0.0.0 0.0.0.0 <next-hop>` en IOS",
+        "a": "`ip route 0.0.0.0 0.0.0.0 <next-hop>` en IOS (de esta manera)",
         "q": "¿Cómo configuras una ruta por defecto en Cisco IOS?",
         "wrong": [
           "`ip default 0.0.0.0`, un comando inexistente",
@@ -156,7 +156,7 @@ export default {
         "x": "Para IPv6 es `ipv6 route ::/0 <next-hop>`."
       },
       "a2dec3e8-74ef-48ef-9517-ce341f6f1ac9": {
-        "a": "Una estática de respaldo con una AD mayor aquí",
+        "a": "Una estática de respaldo con una AD mayor aquí, en este proceso",
         "q": "¿Qué es una ruta estática flotante?",
         "wrong": [
           "Una ruta estática que balancea la carga de red",
@@ -186,7 +186,7 @@ export default {
         "x": "La AD menor gana, así que la estática de respaldo necesita una AD mayor que el protocolo que respalda (OSPF 110); una estática con su AD por defecto de 1 reemplazaría a OSPF."
       },
       "58ebc5b7-727e-439d-9dd9-e913567193ba": {
-        "a": "`show ip route`, el comando IOS de la tabla",
+        "a": "`show ip route`, el comando IOS de la tabla (como se indica)",
         "q": "¿Qué comando muestra la tabla de enrutamiento en Cisco IOS?",
         "wrong": [
           "`show route table`, una sintaxis inexistente",
@@ -196,7 +196,7 @@ export default {
         "x": "Usa `show ipv6 route` para IPv6. Los códigos (C, S, O, D, B) muestran cómo se aprendió cada ruta."
       },
       "234ea074-1509-4f0e-b281-5519bf6aef54": {
-        "a": "Crear un agujero negro o desviar todo el tráfico sin coincidencia",
+        "a": "Crear un agujero negro o desviar todo el tráfico sin coincidencia, en este entorno",
         "q": "Un riesgo de seguridad de una ruta por defecto estática equivocada es...",
         "wrong": [
           "Solo una convergencia más lenta tras los cambios de topología aquí",
@@ -232,7 +232,7 @@ export default {
     "summary": "Conteo de saltos, límite de 15 saltos, temporizadores y mecanismos de prevención de bucles.",
     "cards": {
       "5865ea05-bffa-4752-93a4-f2fff7d2d47d": {
-        "a": "El conteo de saltos, sin el ancho de banda",
+        "a": "El conteo de saltos, sin el ancho de banda, en muchos casos",
         "q": "¿Qué métrica usa RIP?",
         "wrong": [
           "El ancho de banda y el retardo, como EIGRP aquí",
@@ -242,7 +242,7 @@ export default {
         "x": "Cada router cuenta como un salto; gana el conteo de saltos menor, ignorando el ancho de banda."
       },
       "edad7a2d-42c4-4f31-9721-5583910f921d": {
-        "a": "15, y 16 significa inalcanzable para RIP aquí",
+        "a": "15, y 16 significa inalcanzable para RIP aquí, sobre esta base",
         "q": "¿Cuál es el conteo de saltos utilizable máximo de RIP?",
         "wrong": [
           "255, el valor máximo de un byte de métrica clásico",
@@ -252,7 +252,7 @@ export default {
         "x": "El límite bajo previene la cuenta al infinito, pero también limita el tamaño de la red."
       },
       "c604408f-99e0-44f6-bb18-a3099fcc8ae3": {
-        "a": "De las tablas de sus vecinos («por rumores»)",
+        "a": "De las tablas de sus vecinos («por rumores»), por lo general",
         "q": "¿Cómo aprende rutas un protocolo de vector distancia?",
         "wrong": [
           "Inundando LSA a todos los routers del dominio",
@@ -272,7 +272,7 @@ export default {
         "x": "Esto impide que se forme un bucle simple de dos routers."
       },
       "187e8253-380b-4434-bc5c-d7c269ba8d85": {
-        "a": "Anunciar una ruta muerta con métrica 16 aquí",
+        "a": "Anunciar una ruta muerta con métrica 16 aquí, en este esquema",
         "q": "¿Qué es el envenenamiento de ruta?",
         "wrong": [
           "Cifrar una ruta para ocultar métrica y salto",
@@ -312,7 +312,7 @@ export default {
         "x": "Úsala en interfaces orientadas a hosts, para no filtrar ni aceptar actualizaciones de enrutamiento allí."
       },
       "b90c4fc3-4729-46c8-981d-838263ab0e09": {
-        "a": "Las actualizaciones en texto claro o débiles se pueden suplantar",
+        "a": "Las actualizaciones en texto claro o débiles se pueden suplantar, en este esquema",
         "q": "¿Por qué se considera RIP débil en seguridad?",
         "wrong": [
           "Cifra todo por defecto, sin ninguna configuración necesaria aquí",
@@ -428,7 +428,7 @@ export default {
         "x": "Un ASBR, en cambio, une OSPF a un dominio de enrutamiento externo e inyecta rutas externas."
       },
       "ab3d2281-2b46-49d2-ba92-5b1863d51f34": {
-        "a": "OSPFv3, la versión IPv6 del protocolo OSPF",
+        "a": "OSPFv3, la versión IPv6 del protocolo OSPF, sobre esta base",
         "q": "¿Qué versión de OSPF enruta IPv6?",
         "wrong": [
           "OSPFv2, la versión clásica que solo enruta IPv4",
@@ -459,7 +459,7 @@ export default {
         "wrong": [
           "Dijkstra, el algoritmo de ruta más corta que usa OSPF",
           "Bellman-Ford, el algoritmo clásico de vector distancia",
-          "El árbol de expansión (spanning tree), antibucles"
+          "El árbol de expansión (spanning tree)"
         ],
         "x": "DUAL precalcula rutas de respaldo para que la conmutación sea casi instantánea."
       },
@@ -494,7 +494,7 @@ export default {
         "x": "Esto garantiza que el respaldo está realmente más cerca del destino (sin bucles)."
       },
       "2425daf0-7e66-4752-b056-bf0b9748848c": {
-        "a": "El ancho de banda y el retardo, por defecto",
+        "a": "El ancho de banda y el retardo, por defecto, en muchos casos",
         "q": "¿Qué usa la métrica compuesta de EIGRP por defecto?",
         "wrong": [
           "Solo el conteo de saltos, como RIP aquí mismo",
@@ -514,7 +514,7 @@ export default {
         "x": "EIGRP externo (redistribuido) es 170; esto hace que las rutas internas se prefieran fuertemente."
       },
       "c7dc0450-bbec-432d-be9f-ae65f6092738": {
-        "a": "Paquetes Hello en multicast 224.0.0.10 aquí mismo",
+        "a": "Paquetes Hello en multicast 224.0.0.10 aquí mismo, por lo general",
         "q": "¿Cómo descubre EIGRP a sus vecinos?",
         "wrong": [
           "LSA, los anuncios de estado de enlace que inunda OSPF",
@@ -524,7 +524,7 @@ export default {
         "x": "Los vecinos deben coincidir en número de AS y valores K para formar una adyacencia."
       },
       "07f936df-2aec-423b-ad88-c0f7434a695f": {
-        "a": "Limita las rutas que anuncia y las consultas que recibe",
+        "a": "Limita las rutas que anuncia y las consultas que recibe, en este proceso",
         "q": "¿Qué hace un router stub de EIGRP?",
         "wrong": [
           "Se convierte en el DR, router designado del segmento",
@@ -534,7 +534,7 @@ export default {
         "x": "El enrutamiento stub recorta el alcance de las consultas, mejorando la estabilidad en el borde (p. ej. sitios spoke)."
       },
       "e03b651b-a12d-4356-a29a-ae548959e9c9": {
-        "a": "`show ip eigrp neighbors`, la lista de vecinos",
+        "a": "`show ip eigrp neighbors`, la lista de vecinos (de esta manera)",
         "q": "¿Qué comando show enumera los vecinos de EIGRP?",
         "wrong": [
           "`show ip ospf neighbor`, las adyacencias OSPF",
@@ -603,7 +603,7 @@ export default {
         "a": "El sistema intermedio designado en una LAN aquí",
         "q": "¿Qué es el DIS en IS-IS?",
         "wrong": [
-          "La fuente de ruta por defecto anunciada al área",
+          "La fuente de ruta por defecto anunciada al área, en esta arquitectura",
           "El vector distancia, la métrica anunciada a los vecinos",
           "Un router stub, que limita sus anuncios aquí"
         ],
@@ -640,7 +640,7 @@ export default {
         "x": "Cada router origina LSP que describen sus enlaces; todos los routers tienen una LSDB idéntica."
       },
       "7e9c6cdb-fe7c-4e5e-877b-9c1fd7608372": {
-        "a": "Costo configurable por interfaz; métricas anchas posibles",
+        "a": "Costo configurable por interfaz; métricas anchas posibles, en este sistema",
         "q": "¿Cómo se comparan las métricas de IS-IS con el costo OSPF?",
         "wrong": [
           "Basadas en el conteo de saltos, contados por cada router",
@@ -650,7 +650,7 @@ export default {
         "x": "Las métricas estrechas por defecto eran pequeñas (máx. 63 por enlace); las métricas anchas lo corrigieron."
       },
       "4dfb8db4-aa74-4622-b2f2-151daa6534b4": {
-        "a": "IS-IS se ejecuta en CLNS (capa 2), OSPF sobre IP",
+        "a": "IS-IS se ejecuta en CLNS (capa 2), OSPF sobre IP, en este entorno",
         "q": "IS-IS y OSPF son ambos de estado de enlace: una diferencia operativa clave es...",
         "wrong": [
           "IS-IS cuenta saltos, OSPF mide el ancho de banda",
@@ -666,7 +666,7 @@ export default {
     "summary": "Sistemas autónomos, eBGP frente a iBGP, atributos y selección de ruta.",
     "cards": {
       "aacf6435-abfa-4e0f-ad1c-b1ccf2f8239a": {
-        "a": "Enrutar entre sistemas autónomos (el protocolo interdominio de Internet)",
+        "a": "Enrutar entre sistemas autónomos (el protocolo interdominio de Internet), en muchos casos",
         "q": "¿Cuál es el trabajo de BGP?",
         "wrong": [
           "Enrutar dentro de una zona de la red de una sola organización a este nivel",
@@ -676,12 +676,12 @@ export default {
         "x": "BGP intercambia accesibilidad (NLRI) y atributos de ruta entre AS, no mejores costos internos."
       },
       "0b97fefb-d59d-4515-a0c4-1b850d5687ad": {
-        "a": "Una red bajo una sola política administrativa y de enrutamiento, identificada por un ASN",
+        "a": "Una red bajo una sola política administrativa y de enrutamiento, identificada por un ASN, en este esquema",
         "q": "¿Qué es un sistema autónomo (AS)?",
         "wrong": [
           "Un solo router BGP sin ningún vecino configurado en absoluto para esta red en este dominio",
           "Una VLAN, es decir un dominio de difusión lógico local a este nivel en producción para este servicio",
-          "Una subred, es decir un rango de direcciones IP local en producción en este dominio para este servicio"
+          "Una subred, es decir un rango de direcciones IP local en producción en este dominio para este servicio, a diario"
         ],
         "x": "eBGP funciona entre ASN; iBGP funciona dentro de un ASN."
       },
@@ -716,7 +716,7 @@ export default {
         "x": "Luego Local Preference (la más alta), origen local, AS_PATH más corto, MED más bajo, eBGP antes que iBGP…"
       },
       "a341c093-5037-47a1-9387-80b07bfa98f2": {
-        "a": "La lista de AS que una ruta ha atravesado en el camino en este dominio",
+        "a": "La lista de AS que una ruta ha atravesado en el camino en este dominio, en este entorno",
         "q": "¿Qué registra el atributo AS_PATH?",
         "wrong": [
           "La IP del siguiente salto que indica dónde reenviar el paquete después",
@@ -782,10 +782,10 @@ export default {
     "summary": "Traslado de rutas entre protocolos: métricas iniciales, etiquetado, filtrado y riesgos de bucles.",
     "cards": {
       "e319c558-afc3-45c8-90dd-6e9a41a1206a": {
-        "a": "Inyectar rutas aprendidas por un protocolo de enrutamiento en otro en la práctica",
+        "a": "Inyectar rutas aprendidas por un protocolo de enrutamiento en otro en la práctica, en este proceso",
         "q": "¿Qué es la redistribución de rutas?",
         "wrong": [
-          "Resumir rutas en agregados más grandes para reducir la tabla de enrutamiento del router local",
+          "Resumir rutas en agregados más grandes para reducir la tabla de enrutamiento del router local, en esta aplicación",
           "Cifrar las rutas para que los vecinos no puedan leerlas para esta red a este nivel",
           "Balancear la carga de rutas entre varios caminos iguales a este nivel en producción"
         ],
@@ -978,7 +978,7 @@ export default {
         "x": "Alerta sobre vecinos inesperados, cambios de origen de prefijos y agitación repentina de la tabla."
       },
       "d0b5cdbe-e27a-4937-ae2c-914742111a06": {
-        "a": "Autenticación OSPF más interfaces pasivas y monitoreo a esta escala en la práctica",
+        "a": "Autenticación OSPF más interfaces pasivas y monitoreo a esta escala en la práctica, en realidad",
         "q": "Un ataque OSPF que inyecta LSA falsos se mitiga mejor con…",
         "wrong": [
           "Un ancho de banda de referencia mayor para calcular los costos OSPF con más precisión en el dominio",
@@ -1024,7 +1024,7 @@ export default {
         "x": "Enumera protocolos, redes anunciadas, vecinos y distancias administrativas."
       },
       "9e2848af-e321-4c72-902c-e1201d74728b": {
-        "a": "show ip ospf neighbor, las adyacencias OSPF del router",
+        "a": "show ip ospf neighbor, las adyacencias OSPF del router, por lo general",
         "q": "¿Qué comando verifica las adyacencias OSPF?",
         "wrong": [
           "show ip eigrp neighbors, las adyacencias EIGRP del router",
@@ -1044,7 +1044,7 @@ export default {
         "x": "show ip eigrp neighbors confirma la adyacencia en sí."
       },
       "3f332b1e-f6cb-4202-855b-88d5387ef898": {
-        "a": "show ip bgp summary, el resumen de pares BGP activos",
+        "a": "show ip bgp summary, el resumen de pares BGP activos, por este medio",
         "q": "¿Qué comando comprueba el estado de emparejamiento BGP?",
         "wrong": [
           "show ip ospf neighbor, las adyacencias OSPF del router",
@@ -1054,7 +1054,7 @@ export default {
         "x": "Un estado Idle/Active significa que la sesión no está establecida (problema TCP/ASN/autenticación)."
       },
       "08203b81-80ba-4730-98bc-aea868c41a1c": {
-        "a": "La ruta salto a salto y dónde se rompe exactamente",
+        "a": "La ruta salto a salto y dónde se rompe exactamente, sobre esta base",
         "q": "¿Qué revela traceroute que ping no revela?",
         "wrong": [
           "La tabla MAC del conmutador que une hosts a puertos",

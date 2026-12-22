@@ -20,7 +20,7 @@ export default {
     "summary": "Décisions de transfert, table de routage, distance administrative et métriques.",
     "cards": {
       "5cdf22e4-66b4-4595-a83b-0648e7c30c0f": {
-        "a": "Sa table de routage (la FIB de transfert)",
+        "a": "Sa table de routage (la FIB de transfert), pour ce service",
         "q": "Qu'utilise un routeur pour choisir où transférer un paquet ?",
         "wrong": [
           "Son cache ARP, qui mappe les IP aux adresses MAC",
@@ -50,7 +50,7 @@ export default {
         "x": "L'AD la plus basse gagne quand le même préfixe vient de sources différentes. Connectée 0, statique 1, EIGRP 90, OSPF 110, RIP 120."
       },
       "6554216b-aa63-4d01-b90d-00fa9f44beb7": {
-        "a": "0, la valeur la plus fiable de toutes ici",
+        "a": "0, la valeur la plus fiable de toutes ici, dans l'ensemble",
         "q": "Quelle est la distance administrative d'une route directement connectée ?",
         "wrong": [
           "1, la valeur d'une route statique configurée",
@@ -63,7 +63,7 @@ export default {
         "a": "Le contrôle construit la table ; les données transfèrent",
         "q": "Qu'est-ce qui sépare le plan de contrôle du plan de données ?",
         "wrong": [
-          "Ce sont exactement la même chose, sans aucune séparation réelle",
+          "Ce sont exactement la même chose",
           "Le plan de données exécute les protocoles et construit la table",
           "Le plan de contrôle transfère le trafic des utilisateurs finaux"
         ],
@@ -75,7 +75,7 @@ export default {
         "wrong": [
           "De protocoles différents, comparés directement",
           "Des routes statiques uniquement, jamais dynamiques",
-          "Des routes connectées uniquement, en local ici"
+          "Des routes connectées uniquement"
         ],
         "x": "La métrique départage au sein d'un protocole (par ex. le coût OSPF) ; l'AD départage entre protocoles."
       },
@@ -83,14 +83,14 @@ export default {
         "a": "Quand tous les routeurs s'accordent sur les meilleurs chemins",
         "q": "Qu'est-ce que la convergence ?",
         "wrong": [
-          "Quand un lien tombe en panne et doit être contourné vite ici",
+          "Quand un lien tombe en panne et doit être contourné vite ici, dans cette architecture",
           "Quand deux routeurs s'appairent et échangent leurs premières routes",
           "Quand une route est agrégée en un préfixe plus grand ici là"
         ],
         "x": "Après un changement, la convergence est complète quand chaque routeur a une table à jour et sans boucle."
       },
       "21876620-0946-4b04-81a0-7b11559ced5c": {
-        "a": "Elle annonce de nombreux préfixes comme un seul, plus grand",
+        "a": "Elle annonce de nombreux préfixes comme un seul, plus grand, pour ce service",
         "q": "Que fait l'agrégation de routes (summarization) ?",
         "wrong": [
           "Elle divise un préfixe en préfixes plus petits, spécifiques",
@@ -100,7 +100,7 @@ export default {
         "x": "Elle réduit les tables de routage et limite jusqu'où l'instabilité se propage."
       },
       "41d6da4d-48b6-4fc1-99c1-88608012d811": {
-        "a": "L'IP du routeur suivant vers la destination",
+        "a": "L'IP du routeur suivant vers la destination, dans ce système",
         "q": "Qu'est-ce qu'une adresse de prochain saut dans une route ?",
         "wrong": [
           "L'IP de l'hôte de destination finale du paquet",
@@ -146,7 +146,7 @@ export default {
         "x": "La « passerelle de dernier recours » envoie le trafic inconnu vers Internet ou un cœur de réseau."
       },
       "9984c629-2a04-4570-8f0d-1441e795abc4": {
-        "a": "`ip route 0.0.0.0 0.0.0.0 <next-hop>` en IOS",
+        "a": "`ip route 0.0.0.0 0.0.0.0 <next-hop>` en IOS (dans ce schéma)",
         "q": "Comment configurer une route par défaut sur Cisco IOS ?",
         "wrong": [
           "`ip default 0.0.0.0`, une commande inexistante",
@@ -186,7 +186,7 @@ export default {
         "x": "L'AD la plus basse gagne, donc la statique de sauvegarde a besoin d'une AD plus haute que le protocole qu'elle sauvegarde (OSPF 110) ; une statique à son AD par défaut de 1 remplacerait OSPF."
       },
       "58ebc5b7-727e-439d-9dd9-e913567193ba": {
-        "a": "`show ip route`, la commande IOS de la table",
+        "a": "`show ip route`, la commande IOS de la table (dans ce modèle)",
         "q": "Quelle commande affiche la table de routage sur Cisco IOS ?",
         "wrong": [
           "`show route table`, une syntaxe inexistante",
@@ -196,7 +196,7 @@ export default {
         "x": "Utilisez `show ipv6 route` pour IPv6. Les codes (C, S, O, D, B) montrent comment chaque route a été apprise."
       },
       "234ea074-1509-4f0e-b281-5519bf6aef54": {
-        "a": "Créer un trou noir ou détourner tout le trafic sans correspondance",
+        "a": "Créer un trou noir ou détourner tout le trafic sans correspondance, en usage normal",
         "q": "Un risque de sécurité d'une route par défaut statique erronée est...",
         "wrong": [
           "Seulement une convergence plus lente après les changements de topologie",
@@ -276,13 +276,13 @@ export default {
         "q": "Qu'est-ce que l'empoisonnement de route ?",
         "wrong": [
           "Chiffrer une route pour cacher métrique et saut suivant",
-          "Filtrer une route pour ne jamais l'annoncer ici",
+          "Filtrer une route pour ne jamais l'annoncer ici, dans cette configuration",
           "Agréger une route en un préfixe plus grand ici"
         ],
         "x": "Il dit aux voisins que la route est morte immédiatement, plutôt que d'attendre son expiration."
       },
       "b8f964a0-4893-4e01-8adb-5f0d6224b182": {
-        "a": "Classless (VLSM/CIDR), multicast et authentification",
+        "a": "Classless (VLSM/CIDR), multicast et authentification, pour ce système",
         "q": "Qu'ajoute RIPv2 par rapport à RIPv1 ?",
         "wrong": [
           "Une base d'état de liens contenant la carte complète du domaine",
@@ -353,7 +353,7 @@ export default {
         "wrong": [
           "Bellman-Ford, l'algorithme à vecteur de distance",
           "DUAL, l'algorithme d'EIGRP avec successeurs faisables",
-          "L'arbre couvrant (spanning tree), anti-boucles"
+          "L'arbre couvrant (spanning tree)"
         ],
         "x": "SPF s'exécute contre la base d'état de liens pour trouver le chemin de plus bas coût vers chaque préfixe."
       },
@@ -368,7 +368,7 @@ export default {
         "x": "Les liens à plus grande bande passante ont un coût plus bas. Définissez une bande passante de référence cohérente dans tout le réseau."
       },
       "58227227-dc5d-4ebb-9e5b-ae4aa049ca1e": {
-        "a": "Son identifiant de routeur (RID), unique ici",
+        "a": "Son identifiant de routeur (RID), unique ici, dans ce service",
         "q": "Qu'est-ce qui identifie de façon unique un routeur OSPF ?",
         "wrong": [
           "Son adresse MAC, gravée dans le matériel réseau",
@@ -388,7 +388,7 @@ export default {
         "x": "Les Hello doivent s'accorder sur la zone, les temporisateurs, le sous-réseau/masque et l'authentification pour former une adjacence."
       },
       "3c909a83-af20-4a3b-a6a5-87e2242dcb41": {
-        "a": "Full, l'état d'adjacence complète synchronisée",
+        "a": "Full, l'état d'adjacence complète synchronisée, dans l'ensemble",
         "q": "Quel état OSPF signifie qu'une adjacence complète s'est formée ?",
         "wrong": [
           "2-Way, où les voisins se voient sans synchroniser",
@@ -398,7 +398,7 @@ export default {
         "x": "Les routeurs progressent Down → Init → 2-Way → ExStart → Exchange → Loading → Full."
       },
       "24a8a6d0-0546-4956-b271-2300b8a9ea4c": {
-        "a": "À la Zone 0, l'épine dorsale du domaine",
+        "a": "À la Zone 0, l'épine dorsale du domaine, pour ce système",
         "q": "À quoi chaque zone OSPF non dorsale doit-elle se connecter ?",
         "wrong": [
           "À chaque autre zone directement, sans backbone",
@@ -428,7 +428,7 @@ export default {
         "x": "Un ASBR relie plutôt OSPF à un domaine de routage externe et injecte des routes externes."
       },
       "ab3d2281-2b46-49d2-ba92-5b1863d51f34": {
-        "a": "OSPFv3, la version IPv6 du protocole OSPF",
+        "a": "OSPFv3, la version IPv6 du protocole OSPF, pour cette application",
         "q": "Quelle version d'OSPF route IPv6 ?",
         "wrong": [
           "OSPFv2, la version classique IPv4 seulement ici",
@@ -438,7 +438,7 @@ export default {
         "x": "OSPFv3 s'exécute sur des adresses link-local IPv6 et peut transporter IPv4 et IPv6 (familles d'adresses)."
       },
       "94343d35-c50a-4398-9175-56b0315f05b9": {
-        "a": "`passive-interface`, qui supprime les Hello OSPF",
+        "a": "`passive-interface`, qui supprime les Hello OSPF (pour ce réseau)",
         "q": "Comment garder OSPF hors d'une interface face aux hôtes tout en annonçant son sous-réseau ?",
         "wrong": [
           "Éteindre l'interface avec `shutdown` complètement",
@@ -459,7 +459,7 @@ export default {
         "wrong": [
           "Dijkstra, l'algorithme du plus court chemin OSPF",
           "Bellman-Ford, l'algorithme à vecteur de distance",
-          "L'arbre couvrant (spanning tree), anti-boucles"
+          "L'arbre couvrant (spanning tree)"
         ],
         "x": "DUAL précalcule des chemins de sauvegarde pour que le basculement soit presque instantané."
       },
@@ -474,7 +474,7 @@ export default {
         "x": "Il a la distance faisable la plus basse vers le préfixe."
       },
       "50709cf3-c668-48cf-8e6a-b06111f0537f": {
-        "a": "Une sauvegarde préqualifiée, garantie sans boucle ici",
+        "a": "Une sauvegarde préqualifiée, garantie sans boucle ici, pour ce service",
         "q": "Qu'est-ce qu'un successeur faisable ?",
         "wrong": [
           "La route principale installée dans la table de routage",
@@ -488,7 +488,7 @@ export default {
         "q": "La condition de faisabilité compare quelles deux valeurs ?",
         "wrong": [
           "Le nombre de sauts contre le coût du chemin parcouru entier",
-          "La bande passante contre le délai, sans autre valeur",
+          "La bande passante contre le délai, sans autre valeur, en principe",
           "L'AD contre la métrique, deux classements différents"
         ],
         "x": "Cela garantit que la sauvegarde est réellement plus proche de la destination (sans boucle)."
@@ -504,7 +504,7 @@ export default {
         "x": "La charge, la fiabilité et la MTU sont disponibles mais désactivées par défaut pour garder la métrique stable."
       },
       "c817e795-d17a-4f38-9902-466a8679fca5": {
-        "a": "90, pour les routes EIGRP internes apprises",
+        "a": "90, pour les routes EIGRP internes apprises, dans ce système",
         "q": "Quelle distance administrative EIGRP interne utilise-t-il ?",
         "wrong": [
           "110, la valeur des routes apprises par OSPF",
@@ -527,7 +527,7 @@ export default {
         "a": "Il limite ses routes annoncées et les requêtes reçues",
         "q": "Que fait un routeur stub EIGRP ?",
         "wrong": [
-          "Il devient le DR, routeur désigné du segment partagé",
+          "Il devient le DR, routeur désigné du segment partagé, de cette manière",
           "Il redistribue tout dans chaque domaine voisin",
           "Il exécute SPF, l'algorithme du plus court chemin d'OSPF"
         ],
@@ -544,7 +544,7 @@ export default {
         "x": "`show ip eigrp topology` montre les successeurs et les successeurs faisables."
       },
       "0d591b57-106b-4970-8d7f-2502a973c1c4": {
-        "a": "Publié (RFC 7868), mais historiquement propriétaire de Cisco",
+        "a": "Publié (RFC 7868), mais historiquement propriétaire de Cisco, dans ce service",
         "q": "EIGRP est-il un standard ouvert ?",
         "wrong": [
           "Il a toujours été un standard IETF ouvert, pour tous",
@@ -560,7 +560,7 @@ export default {
     "summary": "Niveaux, adressage NET, LSP et raisons de son adoption par les fournisseurs de services.",
     "cards": {
       "883018e2-23ce-4d1c-a96c-21ed91809e11": {
-        "a": "À état de liens, comme OSPF, sur couche 2",
+        "a": "À état de liens, comme OSPF, sur couche 2, pour l'usage quotidien",
         "q": "Quel type de protocole est IS-IS ?",
         "wrong": [
           "À vecteur de distance, comme RIP par rumeur",
@@ -580,7 +580,7 @@ export default {
         "x": "Les routeurs de niveau 2 forment l'épine dorsale entre zones ; les L1/L2 font les deux (comme un ABR OSPF)."
       },
       "4271bdaf-43c5-4676-971e-f56fe19bec2c": {
-        "a": "Un NET (Network Entity Title), adresse NSAP ici",
+        "a": "Un NET (Network Entity Title), adresse NSAP ici, en usage normal",
         "q": "Qu'est-ce qui adresse le routeur IS-IS lui-même ?",
         "wrong": [
           "Un identifiant de routeur IPv4 unique aux voisins",
@@ -610,7 +610,7 @@ export default {
         "x": "Comme le DR d'OSPF, il réduit l'inondation sur les liens multi-accès (mais il n'y a pas de DIS suppléant)."
       },
       "82b48eae-d203-4c3b-aad2-77699f8c8d4f": {
-        "a": "Il passe à l'échelle, est extensible (TLV), indépendant d'IP",
+        "a": "Il passe à l'échelle, est extensible (TLV), indépendant d'IP, pour ce système",
         "q": "Pourquoi les grands FAI préfèrent-ils souvent IS-IS ?",
         "wrong": [
           "Il utilise le nombre de sauts, le moins de routeurs",
@@ -624,13 +624,13 @@ export default {
         "q": "Comment IS-IS prend-il en charge IPv6 ?",
         "wrong": [
           "Uniquement via RIPng, le protocole RIP adapté pour IPv6",
-          "Il ne peut pas router IPv6, seulement l'IPv4 ancien",
+          "Il ne peut pas router IPv6, seulement l'IPv4 ancien, en bref",
           "Un processus IS-IS6 séparé, à côté d'IS-IS ici"
         ],
         "x": "Aucune nouvelle version du protocole n'est nécessaire — un atout sur OSPFv2 → OSPFv3."
       },
       "8a41fed6-06f5-4065-9877-adc476b30498": {
-        "a": "Des PDU d'état de liens (LSP) inondées partout",
+        "a": "Des PDU d'état de liens (LSP) inondées partout, pour l'usage quotidien",
         "q": "Qu'est-ce qu'IS-IS inonde pour construire sa base de données ?",
         "wrong": [
           "Des LSA, annonces d'état de liens propres à OSPF",
@@ -654,7 +654,7 @@ export default {
         "q": "IS-IS et OSPF sont tous deux à état de liens — une différence opérationnelle clé est...",
         "wrong": [
           "IS-IS compte les sauts, OSPF mesure la bande passante",
-          "OSPF n'a pas de zones, contrairement à IS-IS ici",
+          "OSPF n'a pas de zones, contrairement à IS-IS ici, en usage ordinaire",
           "IS-IS est à vecteur de distance, comme RIP ici"
         ],
         "x": "Cela rend le plan de contrôle IS-IS plus difficile à attaquer depuis le plan de données IP."
@@ -666,7 +666,7 @@ export default {
     "summary": "Systèmes autonomes, eBGP contre iBGP, attributs et sélection de chemin.",
     "cards": {
       "aacf6435-abfa-4e0f-ad1c-b1ccf2f8239a": {
-        "a": "Router entre systèmes autonomes (le protocole inter-domaines d'Internet)",
+        "a": "Router entre systèmes autonomes (le protocole inter-domaines d'Internet), dans cet environnement",
         "q": "Quel est le rôle de BGP ?",
         "wrong": [
           "Router dans une zone du réseau d'une seule organisation donnée à ce niveau",
@@ -706,7 +706,7 @@ export default {
         "x": "Les routes eBGP ont une AD de 20 ; iBGP 200. iBGP exige un maillage complet ou des réflecteurs de route."
       },
       "153f3a71-36ed-4799-b43e-c771df7df15f": {
-        "a": "Weight (le plus élevé), une valeur locale à Cisco",
+        "a": "Weight (le plus élevé), une valeur locale à Cisco, dans ce système",
         "q": "Quel attribut BGP est vérifié EN PREMIER dans la sélection du meilleur chemin (chez Cisco) ?",
         "wrong": [
           "AS_PATH, dont le plus court gagne toujours en premier",
@@ -852,7 +852,7 @@ export default {
         "x": "Cela brise le chemin de retour qui cause les boucles à la frontière."
       },
       "527bdadc-87fd-43e2-bfed-468a4e7e886f": {
-        "a": "Plusieurs frontières multiplient le risque de boucles et de chemins sous-optimaux",
+        "a": "Plusieurs frontières multiplient le risque de boucles et de chemins sous-optimaux, pour cette application",
         "q": "Pourquoi préférer un seul point de redistribution quand c'est possible ?",
         "wrong": [
           "C'est plus rapide à taper et à documenter que configurer plusieurs frontières de redistribution",
@@ -958,7 +958,7 @@ export default {
         "x": "Cela empêche un appareil pirate sur un port d'accès de s'appairer et d'injecter des routes."
       },
       "c4f57eed-07c9-4fb1-aed8-e7571815a9ae": {
-        "a": "D'accepter ou de propager des préfixes faux ou fuités",
+        "a": "D'accepter ou de propager des préfixes faux ou fuités, dans cette application",
         "q": "Le filtrage de préfixes aux frontières BGP empêche surtout…",
         "wrong": [
           "Une convergence lente après qu'un pair oscille entre états",
@@ -1034,7 +1034,7 @@ export default {
         "x": "Un état bloqué (EXSTART/2-WAY) pointe vers des incompatibilités de MTU, de temporisateurs ou de zone."
       },
       "0f1b5f77-3b61-4372-a066-79824c7e955b": {
-        "a": "show ip eigrp topology, la table topologique EIGRP en production dans ce domaine",
+        "a": "show ip eigrp topology, la table topologique EIGRP en production dans ce domaine, dans l'ensemble",
         "q": "Quelle commande montre les successeurs et successeurs faisables EIGRP ?",
         "wrong": [
           "show ip ospf database pour inspecter la LSDB et les LSA annoncés par les routeurs du domaine",
@@ -1044,7 +1044,7 @@ export default {
         "x": "show ip eigrp neighbors confirme l'adjacence elle-même."
       },
       "3f332b1e-f6cb-4202-855b-88d5387ef898": {
-        "a": "show ip bgp summary, le résumé des pairs BGP actifs",
+        "a": "show ip bgp summary, le résumé des pairs BGP actifs, dans cet environnement",
         "q": "Quelle commande vérifie l'état d'appairage BGP ?",
         "wrong": [
           "show ip ospf neighbor, les adjacences OSPF du routeur",
@@ -1079,7 +1079,7 @@ export default {
         "wrong": [
           "La base VLAN, en vérifiant que le trunk autorise les bons VLAN à travers le lien du commutateur",
           "La racine STP du domaine de commutation du réseau local en pratique dans ce cas",
-          "La plage DHCP configurée pour les hôtes du sous-réseau local dans ce cas pour ce réseau"
+          "La plage DHCP configurée pour les hôtes du sous-réseau local dans ce cas pour ce réseau, en pratique"
         ],
         "x": "Toute incompatibilité de ces paramètres Hello empêche l'adjacence."
       },

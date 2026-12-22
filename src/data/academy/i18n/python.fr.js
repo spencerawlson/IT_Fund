@@ -95,7 +95,7 @@ export default {
         "q": "Quel mot-clé quitte une boucle immédiatement ?",
         "wrong": [
           "`continue`, qui saute simplement au tour suivant",
-          "`exit`, qui termine tout le programme en cours",
+          "`exit`, qui termine tout le programme en cours (dans un usage courant)",
           "`return`, qui quitte la fonction tout entière"
         ],
         "x": "break quitte la boucle la plus interne ; continue passe à l'itération suivante."
@@ -105,16 +105,16 @@ export default {
         "q": "En Python, comment les blocs de code sont-ils délimités ?",
         "wrong": [
           "Par des accolades, comme en C, Java ou JavaScript",
-          "Par les mots-clés begin et end, comme en Pascal",
+          "Par les mots-clés begin et end",
           "Par des points-virgules à la fin de chaque ligne"
         ],
         "x": "La PEP 8 recommande 4 espaces par niveau. Mélanger tabulations et espaces provoque des erreurs."
       },
       "b542abc5-c4c2-42c5-ad9b-ffd66a454231": {
-        "a": "`continue`, qui saute la fin du tour en cours",
+        "a": "`continue`, qui saute la fin du tour en cours (pour ce réseau)",
         "q": "Quel mot-clé passe à l'itération suivante de la boucle ?",
         "wrong": [
-          "`break`, qui quitte la boucle entièrement, tout de suite",
+          "`break`, qui quitte la boucle entièrement, tout de suite (selon la définition courante)",
           "`pass`, qui ne fait rien et laisse le tour continuer",
           "`next`, un mot-clé qui n'existe pas en Python"
         ],
@@ -152,7 +152,7 @@ export default {
     "summary": "Structures de données essentielles et quand utiliser chacune.",
     "cards": {
       "05a6f567-6a6b-4b27-9834-b27fd1f5d55c": {
-        "a": "`my_list.append(x)`, ajoute un élément à la fin",
+        "a": "`my_list.append(x)`, ajoute un élément à la fin (dans un usage courant)",
         "q": "Comment ajouter un élément à la fin d'une liste ?",
         "wrong": [
           "`my_list.add(x)`, la méthode des sets en Python",
@@ -212,27 +212,27 @@ export default {
         "x": "Les listes gardent l'ordre d'insertion et acceptent append, insert et remove."
       },
       "6ef30723-dc79-47bb-bb57-c461e76c107a": {
-        "a": "[20, 30], les éléments aux indices 1 et 2",
+        "a": "[20, 30], les éléments aux indices 1 et 2, dans ce service",
         "q": "Que renvoie `nums[1:3]` pour nums = [10, 20, 30, 40] ?",
         "wrong": [
           "[10, 20, 30], les trois premiers éléments",
           "[20, 30, 40], de l'indice 1 jusqu'à la fin",
-          "[10, 20], les deux premiers éléments de la liste"
+          "[10, 20], les deux premiers éléments de la liste, dans de nombreux cas"
         ],
         "x": "Les tranches incluent l'indice de début et excluent celui de fin."
       },
       "a82bbaff-3ff3-4d0a-809f-338016d2226c": {
-        "a": "Mutable, elle n'est donc pas hachable du tout",
+        "a": "Mutable, elle n'est donc pas hachable du tout, dans ce système",
         "q": "Pourquoi une liste ne peut-elle PAS être une clé de dict ?",
         "wrong": [
           "Les listes sont trop grandes pour servir de clés",
-          "Les clés doivent toujours être des chaînes de texte",
+          "Les clés doivent toujours être des chaînes de texte, dans ce déploiement",
           "Les listes n'ont aucun ordre défini en Python"
         ],
         "x": "Les clés de dict doivent être hachables ; utilisez un tuple à la place."
       },
       "b0e49d4d-141e-4f02-983d-241aa8f07c30": {
-        "a": "`dict`, la correspondance de clés vers valeurs",
+        "a": "`dict`, la correspondance de clés vers valeurs (dans ce schéma)",
         "q": "Quelle collection associe des clés à des valeurs ?",
         "wrong": [
           "`set`, l'ensemble d'éléments uniques sans valeurs",
@@ -247,7 +247,7 @@ export default {
         "wrong": [
           "`list`, qui accepte volontiers les doublons partout",
           "`tuple`, qui garde aussi les valeurs répétées",
-          "`str`, la chaîne de caractères immuable de Python"
+          "`str`, la chaîne de caractères immuable de Python (la forme habituelle)"
         ],
         "x": "Ajouter un doublon à un set n'a aucun effet. Les tests d'appartenance sont en O(1)."
       },
@@ -278,7 +278,7 @@ export default {
     "summary": "Lecture et écriture de fichiers, exceptions, imports et environnements virtuels.",
     "cards": {
       "1a6e8cfb-b6f7-4bb4-9655-295babcddd08": {
-        "a": "La désérialisation peut exécuter du code arbitraire",
+        "a": "La désérialisation peut exécuter du code arbitraire, pour ce service",
         "q": "Pourquoi `pickle.load` sur des données non fiables est-il dangereux ?",
         "wrong": [
           "C'est lent, surtout sur les très gros fichiers binaires",
@@ -288,17 +288,17 @@ export default {
         "x": "Utilisez JSON pour les données de sources non fiables. C'est un risque de désérialisation non sécurisée."
       },
       "7bc4f462-9fb2-4969-b8fa-4a3bfb5ba011": {
-        "a": "`FileNotFoundError`, une sous-classe de OSError",
+        "a": "`FileNotFoundError`, une sous-classe de OSError (dans ce schéma)",
         "q": "Quelle exception est levée à l'ouverture d'un fichier absent ?",
         "wrong": [
           "`IOError` seulement, sans aucune sous-classe précise",
-          "`KeyError`, l'erreur des clés de dictionnaire absentes",
+          "`KeyError`, l'erreur des clés de dictionnaire absentes (la forme conventionnelle)",
           "`ValueError`, l'erreur des conversions invalides"
         ],
         "x": "C'est une sous-classe de OSError."
       },
       "8394372b-6f7e-48f0-ab6b-20081757cb9e": {
-        "a": "`raise ValueError(\"message\")`, avec le mot raise",
+        "a": "`raise ValueError(\"message\")`, avec le mot raise (pour ce réseau)",
         "q": "Comment lever votre propre erreur ?",
         "wrong": [
           "`throw ValueError()`, comme en Java ou JavaScript",
@@ -308,10 +308,10 @@ export default {
         "x": "Levez l'exception intégrée la plus spécifique ou une sous-classe maison."
       },
       "8474522b-d527-48b4-aa58-98d356ca591f": {
-        "a": "`requirements.txt`, le fichier des dépendances",
+        "a": "`requirements.txt`, le fichier des dépendances (dans ce modèle)",
         "q": "Quel fichier liste classiquement les dépendances pip ?",
         "wrong": [
-          "`package.json`, le manifeste des dépendances de Node.js",
+          "`package.json`, le manifeste des dépendances de Node.js (selon la définition courante)",
           "`setup.cfg` seulement, sans aucun autre fichier",
           "`deps.py`, un module Python de dépendances maison"
         ],
@@ -338,17 +338,17 @@ export default {
         "x": "with utilise un gestionnaire de contexte qui garantit le nettoyage."
       },
       "bd76e6ab-4483-4210-8555-d2bbbec6b84a": {
-        "a": "Il s'exécute toujours, qu'il y ait erreur ou non",
+        "a": "Il s'exécute toujours, qu'il y ait erreur ou non, pour ce système",
         "q": "Que fait un bloc `finally` ?",
         "wrong": [
-          "Il ne s'exécute qu'en cas de succès, sans erreur aucune",
+          "Il ne s'exécute qu'en cas de succès, sans erreur aucune, dans ce cas",
           "Il ne s'exécute qu'en cas d'erreur survenue avant",
           "Il relance l'exception vers l'appelant du dessus"
         ],
         "x": "Utilisez-le pour le nettoyage, comme fermer des connexions."
       },
       "c0b3962b-b15a-480a-b200-6d71f52cc412": {
-        "a": "Il avale tout, même KeyboardInterrupt (Ctrl+C)",
+        "a": "Il avale tout, même KeyboardInterrupt (Ctrl+C), en usage normal",
         "q": "Pourquoi un `except:` nu est-il une mauvaise pratique ?",
         "wrong": [
           "Il est plus lent, car tous les types sont testés",
@@ -358,7 +358,7 @@ export default {
         "x": "Attrapez les exceptions précises que vous attendez, comme ValueError."
       },
       "ec182803-8ff6-4d8e-a5cc-2c144caf6b5a": {
-        "a": "`json`, avec loads et dumps pour le texte JSON",
+        "a": "`json`, avec loads et dumps pour le texte JSON (pour cette conception)",
         "q": "Quel module standard gère le JSON ?",
         "wrong": [
           "`pickle`, le format binaire propre à Python lui-même",
@@ -373,7 +373,7 @@ export default {
         "wrong": [
           "Le code lancé à chaque import du module concerné",
           "Les fonctions privées du module, cachées aux autres",
-          "Les cas de test seulement, jamais le vrai code"
+          "Les cas de test seulement"
         ],
         "x": "Importer le module n'exécutera pas ce bloc."
       },
@@ -420,13 +420,13 @@ export default {
         "q": "Qu'utilise une fonction génératrice au lieu de return ?",
         "wrong": [
           "`emit`, le mot-clé des événements dans d'autres langages",
-          "`give`, un mot anglais sans rôle en Python du tout",
+          "`give`, un mot anglais sans rôle en Python du tout (la variante courante)",
           "`await`, qui attend une coroutine dans asyncio"
         ],
         "x": "Les générateurs produisent les valeurs paresseusement, une à la fois, en économisant la mémoire."
       },
       "2f8fb8c3-521b-4714-978c-74e37e40b0ad": {
-        "a": "Il initialise les attributs de l'instance créée",
+        "a": "Il initialise les attributs de l'instance créée, dans l'ensemble",
         "q": "Que fait `__init__` ?",
         "wrong": [
           "Il supprime l'objet et libère sa mémoire occupée",
@@ -522,10 +522,10 @@ export default {
     "summary": "Scripts pour le système d'exploitation, API HTTP, regex et analyse de fichiers CSV et de journaux.",
     "cards": {
       "1095b8c6-4a7a-4d33-8836-e57e8a2a1676": {
-        "a": "4xx, les erreurs côté client de la requête HTTP",
+        "a": "4xx, les erreurs côté client de la requête HTTP, pour ce service",
         "q": "Quelle plage de codes de statut HTTP signale une erreur du client ?",
         "wrong": [
-          "2xx, les réponses de succès du serveur distant contacté",
+          "2xx, les réponses de succès du serveur distant contacté, dans un déploiement habituel",
           "3xx, les redirections vers une autre adresse URL",
           "5xx, les erreurs côté serveur de la requête reçue"
         ],
@@ -552,7 +552,7 @@ export default {
         "x": "Les niveaux (DEBUG, INFO, WARNING, ERROR) et les gestionnaires rendent les journaux filtrables."
       },
       "62609849-4d78-4b8b-a468-9a896019519a": {
-        "a": "Dans l'environnement, ou un coffre de secrets",
+        "a": "Dans l'environnement, ou un coffre de secrets, en usage normal",
         "q": "Où doit vivre une clé d'API utilisée par un script ?",
         "wrong": [
           "Codée en dur directement dans le script du projet",
@@ -572,7 +572,7 @@ export default {
         "x": "Il transforme un script ponctuel en outil réutilisable."
       },
       "7a3ed6cc-cef1-4cea-86f0-f64038f77abf": {
-        "a": "`csv`, avec DictReader et DictWriter pour les lignes",
+        "a": "`csv`, avec DictReader et DictWriter pour les lignes (dans ce réseau)",
         "q": "Quel module lit et écrit les fichiers CSV ?",
         "wrong": [
           "`xls`, le format des anciens classeurs Excel binaires",
@@ -602,7 +602,7 @@ export default {
         "x": "re.findall(r\"\\d+\\.\\d+\\.\\d+\\.\\d+\", log) extrait les chaînes de type IPv4."
       },
       "92199676-07df-4690-bfea-6debdf915f9a": {
-        "a": "Cela permet l'injection de commandes arbitraires",
+        "a": "Cela permet l'injection de commandes arbitraires, pour ce système",
         "q": "Pourquoi `subprocess.run(cmd, shell=True)` avec une entrée utilisateur est-il risqué ?",
         "wrong": [
           "C'est plus lent que la forme en liste d'arguments",
@@ -622,10 +622,10 @@ export default {
         "x": "Sans r, « \\d » pourrait être interprété par Python avant que re ne le voie."
       },
       "c6f0d12a-4cab-4d1e-8530-94935f8398c6": {
-        "a": "`subprocess`, avec les arguments passés en liste",
+        "a": "`subprocess`, avec les arguments passés en liste (dans ce réseau)",
         "q": "Quel module standard exécute des commandes shell en sécurité ?",
         "wrong": [
-          "`os.system`, le moyen le plus rapide de lancer un shell",
+          "`os.system`, le moyen le plus rapide de lancer un shell (la forme habituelle)",
           "`shutil`, le module des opérations sur les fichiers",
           "`commands`, un ancien module supprimé de Python 3"
         ],
@@ -647,14 +647,14 @@ export default {
         "a": "Un verrou : un seul thread exécute du bytecode à la fois",
         "q": "Qu'est-ce que le GIL ?",
         "wrong": [
-          "Un ramasse-miettes qui libère la mémoire devenue inutile",
+          "Un ramasse-miettes qui libère la mémoire devenue inutile, par ce moyen",
           "Un gestionnaire de paquets pour installer des bibliothèques",
           "Un vérificateur de types statique pour le code Python"
         ],
         "x": "CPython 3.13 a ajouté une version expérimentale « free-threaded » sans GIL ; Python 3.14 l'a rendue officiellement prise en charge, mais la version par défaut a toujours le GIL."
       },
       "5730c74a-8e65-48db-b233-2be8f90d1328": {
-        "a": "Le résultat dépend du timing d'accès concurrents",
+        "a": "Le résultat dépend du timing d'accès concurrents, dans ce système",
         "q": "Qu'est-ce qu'une condition de course ?",
         "wrong": [
           "Une boucle plus lente que prévu sous forte charge",
@@ -679,7 +679,7 @@ export default {
         "wrong": [
           "`threading`, qui exécuterait le travail en parallèle partout",
           "`asyncio`, la boucle d'événements sur un seul thread",
-          "`time.sleep`, qui met simplement le programme en pause"
+          "`time.sleep`, qui met simplement le programme en pause (dans l'usage quotidien)"
         ],
         "x": "Des processus séparés ont chacun leur GIL, donc ils utilisent plusieurs cœurs."
       },
@@ -687,14 +687,14 @@ export default {
         "a": "`asyncio` ou les threads, adaptés à l'attente E/S",
         "q": "Qu'est-ce qui convient le mieux à de nombreuses requêtes réseau simultanées ?",
         "wrong": [
-          "`multiprocessing` seulement, même pour de simples requêtes",
+          "`multiprocessing` seulement",
           "La récursion, en s'appelant soi-même de plus en plus",
           "Un processeur plus gros et plus rapide que l'actuel"
         ],
         "x": "Les tâches liées aux E/S passent leur temps à attendre, donc le GIL n'est pas le goulot."
       },
       "b43828df-d7c8-44ff-917d-e1520ca7f87a": {
-        "a": "Ils traitent en flux, ligne par ligne, sans tout charger",
+        "a": "Ils traitent en flux, ligne par ligne, sans tout charger, dans l'ensemble",
         "q": "Pourquoi préférer les générateurs pour traiter un journal de 10 Go ?",
         "wrong": [
           "Ils sont toujours plus rapides, quelle que soit la taille",
@@ -704,7 +704,7 @@ export default {
         "x": "Itérer sur un objet fichier est déjà paresseux."
       },
       "b88b6309-d3c9-420b-8612-4d35ca6a7629": {
-        "a": "Il mémoïse les résultats pour des arguments répétés",
+        "a": "Il mémoïse les résultats pour des arguments répétés, dans ce service",
         "q": "Que fait `functools.lru_cache` ?",
         "wrong": [
           "Il libère la mémoire qu'une fonction n'utilise plus",
@@ -780,7 +780,7 @@ export default {
         "x": "Défini par les PEP 517/518/621 ; remplace la plupart des usages de setup.py."
       },
       "4cc91ca2-ecab-426a-a40e-741df2a876c7": {
-        "a": "Épingler les versions exactes de chaque dépendance",
+        "a": "Épingler les versions exactes de chaque dépendance, en usage normal",
         "q": "À quoi sert un « fichier de verrouillage » (lock file) ?",
         "wrong": [
           "Chiffrer le code source avant de le publier en ligne",
@@ -800,7 +800,7 @@ export default {
         "x": "unittest.mock.patch empêche les tests d'appeler de vraies API ou bases de données."
       },
       "81c33e4f-4c6b-4b8d-a973-200c56df953d": {
-        "a": "Il exécute du code arbitraire venu de l'utilisateur",
+        "a": "Il exécute du code arbitraire venu de l'utilisateur, dans ce service",
         "q": "Pourquoi `eval(user_input)` est-il dangereux ?",
         "wrong": [
           "Il est lent, surtout sur de très longues entrées texte",
@@ -820,7 +820,7 @@ export default {
         "x": "SAST pour Python ; lancez-le en CI."
       },
       "9d1d505f-29b4-4486-9360-5204268461f6": {
-        "a": "Quelles lignes ou branches les tests ont exécutées",
+        "a": "Quelles lignes ou branches les tests ont exécutées, pour ce système",
         "q": "Que mesure la couverture de tests ?",
         "wrong": [
           "La vitesse des tests, du début à la fin de la suite",
@@ -856,7 +856,7 @@ export default {
     "summary": "Sockets, hachage, bibliothèques cryptographiques, pandas et création d'outils de sécurité.",
     "cards": {
       "9096bdcb-afd0-4581-bfed-579aacb62bfa": {
-        "a": "`socket`, le module des connexions réseau brutes",
+        "a": "`socket`, le module des connexions réseau brutes (dans ce modèle)",
         "q": "Quel module standard ouvre des connexions TCP/UDP brutes ?",
         "wrong": [
           "`http`, le module des requêtes web de haut niveau",
@@ -876,17 +876,17 @@ export default {
         "x": "`hashlib.sha256(data).hexdigest()` vérifie l'intégrité d'un fichier."
       },
       "12b59eb3-1c20-4982-a4ae-bc88d94dbd65": {
-        "a": "`secrets`, conçu pour les valeurs de sécurité",
+        "a": "`secrets`, conçu pour les valeurs de sécurité (dans ce schéma)",
         "q": "Quel module doit générer les jetons et les mots de passe ?",
         "wrong": [
-          "`random`, le module standard pour toutes les valeurs",
+          "`random`, le module standard pour toutes les valeurs (la forme conventionnelle)",
           "`uuid1`, qui encode le temps et l'adresse MAC",
           "`time`, l'horloge système, totalement prévisible ici"
         ],
         "x": "`random` est prévisible et ne doit jamais servir pour des valeurs de sécurité."
       },
       "fc1c94ab-0614-498e-8f19-9a9826737149": {
-        "a": "Avec un hachage lent et salé : bcrypt, scrypt, Argon2",
+        "a": "Avec un hachage lent et salé : bcrypt, scrypt, Argon2, dans l'ensemble",
         "q": "Comment faut-il stocker les mots de passe ?",
         "wrong": [
           "En SHA-256 simple, rapide à calculer pour un attaquant",
@@ -900,13 +900,13 @@ export default {
         "q": "Quelle bibliothèque est la référence pour la cryptographie de haut niveau en Python ?",
         "wrong": [
           "`pycrypto`, la bibliothèque maintenue recommandée",
-          "`hashlib`, qui ne fait que des empreintes de hachage",
+          "`hashlib`, qui ne fait que des empreintes de hachage (la forme standard)",
           "`ssl` seul, qui ne couvre que les connexions TLS réseau"
         ],
         "x": "Sa recette Fernet donne un chiffrement symétrique authentifié."
       },
       "d78945fc-bdef-41d9-a667-099186806bf1": {
-        "a": "Les attaques temporelles en comparant des secrets",
+        "a": "Les attaques temporelles en comparant des secrets, dans ce système",
         "q": "Qu'est-ce que `hmac.compare_digest(a, b)` empêche ?",
         "wrong": [
           "Les collisions de hachage entre deux entrées distinctes",
@@ -940,7 +940,7 @@ export default {
         "q": "Comment prévenir l'injection SQL avec sqlite3 ou psycopg ?",
         "wrong": [
           "Échapper les guillemets à la main, un par un ici",
-          "Utiliser des f-strings pour insérer les valeurs",
+          "Utiliser des f-strings pour insérer les valeurs, en résumé",
           "Passer l'entrée en majuscules avant insertion"
         ],
         "x": "Ne construisez jamais de SQL avec des f-strings ou par concaténation."

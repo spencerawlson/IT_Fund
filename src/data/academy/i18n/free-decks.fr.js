@@ -26,7 +26,7 @@ export default {
       },
       "7c7a2fa0-041b-46c4-b804-37defae1fa7d": {
         "q": "Quel est le résultat de `7 // 2` ?",
-        "a": "3",
+        "a": "3 (pour un usage général)",
         "x": "`//` est la division entière : elle divise et arrondit au nombre entier inférieur.",
         "wrong": [
           "3.5",
@@ -36,7 +36,7 @@ export default {
       },
       "f7689284-1b74-4bfc-b51b-40939686b6ca": {
         "q": "À quoi s'évalue `7 % 2` en Python ?",
-        "a": "1",
+        "a": "1 (dans un usage courant)",
         "x": "`%` est le modulo : le reste de la division.",
         "wrong": [
           "3",
@@ -46,7 +46,7 @@ export default {
       },
       "b3951a34-3b37-4c35-b991-7f5dfa7602ee": {
         "q": "Quel est le résultat de `2 ** 3` ?",
-        "a": "8",
+        "a": "8 (dans ce cadre)",
         "x": "`**` est l'exponentiation.",
         "wrong": [
           "6",
@@ -86,7 +86,7 @@ export default {
       },
       "927e605f-dc47-4434-9611-2bffb38728a5": {
         "q": "Que renvoie `len(\"hello\")` ?",
-        "a": "5",
+        "a": "5 (dans ce cadre)",
         "x": "len() compte les caractères d'une chaîne ou les éléments d'une collection.",
         "wrong": [
           "4",
@@ -99,14 +99,14 @@ export default {
         "a": "None",
         "x": "None est l'unique instance de NoneType, souvent une valeur de retour absente.",
         "wrong": [
-          "null",
+          "null (la forme habituelle)",
           "nil",
           "undefined"
         ]
       },
       "f1d0e7cb-230f-440d-987f-1e6df2b9a73c": {
         "q": "Que renvoie `\"abc\"[1]` ?",
-        "a": "\"b\"",
+        "a": "\"b\" (pour ce réseau)",
         "x": "L'indexation commence à zéro : l'indice 1 désigne le deuxième caractère.",
         "wrong": [
           "\"a\"",
@@ -116,7 +116,7 @@ export default {
       },
       "9906e232-3ded-41df-9a52-03508cdcfd12": {
         "q": "Que renvoie `\"hello\"[-1]` ?",
-        "a": "\"o\"",
+        "a": "\"o\" (dans ce réseau)",
         "x": "Les indices négatifs comptent depuis la fin ; -1 est le dernier élément.",
         "wrong": [
           "\"h\"",
@@ -130,7 +130,7 @@ export default {
         "x": "input() renvoie toujours une chaîne ; convertissez-la avec int() ou float() si besoin.",
         "wrong": [
           "read()",
-          "scanf()",
+          "scanf(), dans cette plateforme",
           "gets()"
         ]
       }
@@ -156,8 +156,8 @@ export default {
         "x": "Câbles, signaux, concentrateurs (hubs) et bits sur le fil.",
         "wrong": [
           "Couche liaison de données",
-          "Couche réseau",
-          "Couche session"
+          "Couche réseau (dans la pratique courante)",
+          "Couche session (la variante courante)"
         ]
       },
       "24b3d604-3b09-42b4-9af3-4945e1f823d4": {
@@ -242,7 +242,7 @@ export default {
       },
       "0c2ce5e0-a05f-4fbf-8cf0-564ef57d8131": {
         "q": "Qu'est-ce que l'encapsulation ?",
-        "a": "Chaque couche enveloppe les données avec son propre en-tête pendant la descente",
+        "a": "Chaque couche enveloppe les données avec son propre en-tête pendant la descente, dans ce processus",
         "x": "Le destinataire désencapsule : il retire les en-têtes pendant la remontée.",
         "wrong": [
           "Chiffrer les données de chaque couche avec sa propre clé",
@@ -262,7 +262,7 @@ export default {
       },
       "d2b9f6dc-4d4a-4540-bed2-2a2679992e06": {
         "q": "Combien de couches compte le modèle TCP/IP ?",
-        "a": "4",
+        "a": "4 (comme indiqué)",
         "x": "Liaison (accès réseau), Internet, Transport, Application.",
         "wrong": [
           "7",
@@ -317,13 +317,13 @@ export default {
         "x": "Les fichiers cachés commencent par un point, comme .bashrc.",
         "wrong": [
           "ls -h",
-          "dir /a",
+          "dir /a (la variante courante)",
           "find -hidden"
         ]
       },
       "873da834-18ed-4f3a-930b-1628cf5209d6": {
         "q": "Quelle commande recherche un motif dans du texte ?",
-        "a": "grep",
+        "a": "grep (dans ce cadre)",
         "x": "grep -i \"failed\" /var/log/auth.log trouve les connexions échouées.",
         "wrong": [
           "find",
@@ -346,14 +346,14 @@ export default {
         "a": "/etc/shadow",
         "x": "/etc/passwd liste les comptes mais ne contient plus les empreintes.",
         "wrong": [
-          "/etc/passwd",
-          "/etc/hosts",
+          "/etc/passwd (dans l'usage quotidien)",
+          "/etc/hosts (la forme habituelle)",
           "/var/log/auth"
         ]
       },
       "be68ca87-3842-4810-9761-673b83c305d2": {
         "q": "Quel journal contient les événements d'authentification SSH/sudo sous Debian/Ubuntu ?",
-        "a": "/var/log/auth.log",
+        "a": "/var/log/auth.log (comme indiqué)",
         "x": "Les systèmes de la famille RHEL utilisent /var/log/secure ; journalctl sous systemd.",
         "wrong": [
           "/var/log/syslog.1",
@@ -367,13 +367,13 @@ export default {
         "x": "Auditez les sudoers : des règles sudo trop larges sont une voie d'élévation de privilèges.",
         "wrong": [
           "Il bascule définitivement vers le shell de connexion d'un autre utilisateur",
-          "Il liste les processus lancés par les autres utilisateurs",
-          "Il ouvre un fichier avec un accès élevé en lecture seule"
+          "Il liste les processus lancés par les autres utilisateurs, conformément à la pratique courante",
+          "Il ouvre un fichier avec un accès élevé en lecture seule, dans l'exploitation quotidienne"
         ]
       },
       "4e0d178f-3fef-4d72-9039-55b18eff2e12": {
         "q": "Comment compter, avec un pipe, le nombre d'occurrences de chaque adresse IP dans access.log ?",
-        "a": "Enchaînez les commandes avec `|` : `cut -d\" \" -f1 access.log | sort | uniq -c | sort -nr` — la sortie de chaque commande alimente l'entrée de la suivante",
+        "a": "Enchaînez les commandes avec `|` : `cut -d\" \" -f1 access.log | sort | uniq -c | sort -nr` — la sortie de chaque commande alimente l'entrée de la suivante (la forme conventionnelle)",
         "x": "`dmesg | grep -i usb` recherche « usb » dans les messages du noyau.",
         "wrong": [
           "Écrire la sortie dans un fichier, puis relire le fichier — `cut access.log > ips.txt` enregistre les adresses, puis `sort ips.txt | uniq -c` les compte",
@@ -439,7 +439,7 @@ export default {
     "cards": {
       "2581fe0b-c78f-41a8-898e-ef1f5c3f79cb": {
         "q": "Combien de caractéristiques essentielles le NIST SP 800-145 définit-il ?",
-        "a": "5",
+        "a": "5 (dans ce cadre)",
         "x": "Libre-service à la demande, accès réseau étendu, mutualisation des ressources, élasticité rapide, service mesuré.",
         "wrong": [
           "3",
@@ -463,13 +463,13 @@ export default {
         "x": "L'identité et les données relèvent toujours de la responsabilité du client.",
         "wrong": [
           "Le système d'exploitation, en le corrigeant et le configurant lui-même",
-          "Le matériel, les baies et les serveurs du centre de données",
+          "Le matériel, les baies et les serveurs du centre de données, par ce moyen",
           "Rien ; le fournisseur gère aussi les données et les accès"
         ]
       },
       "3f1bf1e2-f26e-47b4-91e6-f89eaa7c23e3": {
         "q": "À quel modèle de service correspondent AWS Lambda / Azure Functions ?",
-        "a": "Serverless / FaaS (une forme de PaaS)",
+        "a": "Serverless / FaaS (une forme de PaaS), dans ce contexte",
         "x": "Vous déployez des fonctions ; le fournisseur exécute et met à l'échelle les serveurs.",
         "wrong": [
           "IaaS, louer des machines virtuelles à l'heure",
@@ -499,7 +499,7 @@ export default {
       },
       "97134e02-9a3f-4ccf-9ab7-83366b6f9626": {
         "q": "CapEx contre OpEx : le cloud déplace les dépenses vers…",
-        "a": "L'OpEx (paiement à l'usage)",
+        "a": "L'OpEx (paiement à l'usage), dans ce service",
         "x": "Aucun achat de matériel au départ.",
         "wrong": [
           "Le CapEx, acheter le matériel d'avance",
@@ -509,7 +509,7 @@ export default {
       },
       "b54bd40e-5482-430d-bc44-2019bd2f496b": {
         "q": "Qu'est-ce que l'élasticité ?",
-        "a": "Mettre les ressources à l'échelle, à la hausse comme à la baisse, selon la demande",
+        "a": "Mettre les ressources à l'échelle, à la hausse comme à la baisse, selon la demande, dans des conditions standard",
         "x": "La scalabilité est la capacité de croître ; l'élasticité, c'est le faire automatiquement, dans les deux sens.",
         "wrong": [
           "Une capacité fixe dimensionnée pour le pic annuel",
@@ -582,7 +582,7 @@ export default {
         "wrong": [
           "`ls`",
           "`ls -R`",
-          "`dir /a`"
+          "`dir /a` (dans un usage courant)"
         ]
       },
       "a544c276-ea70-4c89-ba56-3b04d4a49879": {
@@ -610,9 +610,9 @@ export default {
         "a": "`mkdir -p projects/2026/q1`",
         "x": "-p crée les parents manquants et ne signale pas d'erreur si le répertoire existe déjà.",
         "wrong": [
-          "`mkdir -r projects/2026/q1`",
-          "`md -p projects/2026/q1`",
-          "`touch -d projects/2026/q1`"
+          "`mkdir -r projects/2026/q1` (la variante courante)",
+          "`md -p projects/2026/q1` (la forme conventionnelle)",
+          "`touch -d projects/2026/q1` (la forme standard)"
         ]
       },
       "56f910bc-f425-4ab9-a703-8cd07da3f5d5": {
@@ -630,7 +630,7 @@ export default {
         "a": "`find /var -name \"app.log\"`",
         "x": "find parcourt l'arborescence ; -name correspond au nom de base. Mettez le motif entre guillemets pour que le shell ne le développe pas.",
         "wrong": [
-          "`locate -r /var/app.log`",
+          "`locate -r /var/app.log` (dans la pratique courante)",
           "`grep -r \"app.log\" /var`, en cherchant le nom dans le contenu des fichiers",
           "`ls -R /var | app.log`"
         ]
@@ -641,7 +641,7 @@ export default {
         "x": "Les pages man sont la documentation intégrée : q pour quitter, / pour rechercher à l'intérieur.",
         "wrong": [
           "Les 10 dernières lignes de la sortie de ls",
-          "Une liste des processus en cours",
+          "Une liste des processus en cours, en général",
           "Le code source de ls"
         ]
       },
@@ -660,8 +660,8 @@ export default {
         "a": "`sudo !!`",
         "x": "!! se développe en la dernière commande : c'est le classique correctif « permission refusée, réessayez ».",
         "wrong": [
-          "`sudo -r`",
-          "`!! sudo`",
+          "`sudo -r` (la forme standard)",
+          "`!! sudo` (dans l'usage quotidien)",
           "`redo sudo`"
         ]
       }

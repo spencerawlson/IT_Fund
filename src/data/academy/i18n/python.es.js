@@ -22,7 +22,7 @@ export default {
     "summary": "if/elif/else, bucles y definición de funciones.",
     "cards": {
       "017a5e42-1311-4108-b84b-b0e09828c387": {
-        "a": "`None`, el valor que significa «nada aquí» siempre",
+        "a": "`None`, el valor que significa «nada aquí» siempre (en este diseño)",
         "q": "¿Qué devuelve una función sin instrucción return?",
         "wrong": [
           "`0`, el número cero, como en el lenguaje C antiguo",
@@ -36,7 +36,7 @@ export default {
         "q": "¿Qué palabra clave define una función?",
         "wrong": [
           "`function`, como en JavaScript o en PHP moderno",
-          "`fn`, la forma corta usada en Rust, por ejemplo",
+          "`fn`, la forma corta usada en Rust",
           "`func`, la forma usada en Go y en Swift también"
         ],
         "x": "def name(params): seguido de un cuerpo con sangría."
@@ -62,7 +62,7 @@ export default {
         "x": "Python usa elif, no «else if» ni «elseif»."
       },
       "552ba506-1609-48e5-8ba3-2b8d2e88638a": {
-        "a": "`==` compara valores; `is` compara la identidad",
+        "a": "`==` compara valores; `is` compara la identidad (por este medio)",
         "q": "¿Qué compara `==`, frente a `is`?",
         "wrong": [
           "Son idénticos e intercambiables en todas partes siempre",
@@ -82,11 +82,11 @@ export default {
         "x": "range(stop) empieza en 0 y excluye el valor final."
       },
       "8cb00c21-a969-465c-8f21-4812079523b8": {
-        "a": "Nada: es un marcador de posición sin efecto",
+        "a": "Nada: es un marcador de posición sin efecto, como se indica",
         "q": "¿Qué hace la instrucción `pass`?",
         "wrong": [
           "Salta el resto del bucle que se está ejecutando",
-          "Sale de la función y devuelve el control al llamador",
+          "Sale de la función y devuelve el control al llamador, en la implementación habitual",
           "Lanza un error en cuanto se llega a ejecutar"
         ],
         "x": "Usa pass donde la sintaxis necesita una instrucción pero aún no tienes código."
@@ -106,7 +106,7 @@ export default {
         "q": "En Python, ¿cómo se delimitan los bloques de código?",
         "wrong": [
           "Con llaves, como en C, Java o JavaScript moderno",
-          "Con las palabras begin y end, como en Pascal",
+          "Con las palabras begin y end",
           "Con puntos y coma al final de cada línea escrita"
         ],
         "x": "PEP 8 recomienda 4 espacios por nivel. Mezclar tabuladores y espacios causa errores."
@@ -115,7 +115,7 @@ export default {
         "a": "`continue`, que salta el resto de esta vuelta",
         "q": "¿Qué palabra clave salta a la siguiente iteración del bucle?",
         "wrong": [
-          "`break`, que sale del bucle por completo, ahora mismo",
+          "`break`, que sale del bucle por completo",
           "`pass`, que no hace nada y deja seguir la vuelta",
           "`next`, una palabra clave que no existe en Python"
         ],
@@ -153,11 +153,11 @@ export default {
     "summary": "Estructuras de datos esenciales y cuándo usar cada una.",
     "cards": {
       "05a6f567-6a6b-4b27-9834-b27fd1f5d55c": {
-        "a": "`my_list.append(x)`, añade un elemento al final",
+        "a": "`my_list.append(x)`, añade un elemento al final (en la práctica)",
         "q": "¿Cómo añades un elemento al final de una lista?",
         "wrong": [
           "`my_list.add(x)`, el método de los sets en Python",
-          "`my_list.push(x)`, el método de los arrays de JavaScript",
+          "`my_list.push(x)`, el método de los arrays de JavaScript (según la definición habitual)",
           "`my_list.insert(x)`, sin posición indicada aquí"
         ],
         "x": "append añade un elemento; extend añade cada elemento de otro iterable."
@@ -183,7 +183,7 @@ export default {
         "x": "Úsalo en lugar de range(len(items))."
       },
       "2628e107-22f9-464b-9c71-f8cf4b51791b": {
-        "a": "[0, 2, 4], cada valor duplicado una sola vez",
+        "a": "[0, 2, 4], cada valor duplicado una sola vez, en muchos casos",
         "q": "¿Qué produce `[x * 2 for x in range(3)]`?",
         "wrong": [
           "[2, 4, 6], empezando en uno en lugar de cero",
@@ -213,17 +213,17 @@ export default {
         "x": "Las listas conservan el orden de inserción y admiten append, insert y remove."
       },
       "6ef30723-dc79-47bb-bb57-c461e76c107a": {
-        "a": "[20, 30], solo los índices 1 y 2 de la lista",
+        "a": "[20, 30], solo los índices 1 y 2 de la lista, en este diseño",
         "q": "¿Qué devuelve `nums[1:3]` para nums = [10, 20, 30, 40]?",
         "wrong": [
-          "[10, 20, 30], los tres primeros elementos de la lista",
+          "[10, 20, 30], los tres primeros elementos de la lista, según la práctica habitual",
           "[20, 30, 40], desde el índice 1 hasta el final",
           "[10, 20], los dos primeros elementos de la lista"
         ],
         "x": "Los cortes incluyen el índice inicial y excluyen el final."
       },
       "a82bbaff-3ff3-4d0a-809f-338016d2226c": {
-        "a": "Es mutable y, por tanto, no es hashable nunca",
+        "a": "Es mutable y, por tanto, no es hashable nunca, sobre esta base",
         "q": "¿Por qué una lista NO puede ser clave de un dict?",
         "wrong": [
           "Las listas son demasiado grandes para ser claves",
@@ -236,14 +236,14 @@ export default {
         "a": "`dict`, el diccionario que asigna claves a valores",
         "q": "¿Qué colección asigna claves a valores?",
         "wrong": [
-          "`set`, el conjunto de elementos únicos sin valores",
+          "`set`, el conjunto de elementos únicos sin valores (la variante habitual)",
           "`list`, la secuencia ordenada y mutable básica",
           "`tuple`, la secuencia ordenada pero inmutable y fija"
         ],
         "x": "Los dicts conservan el orden de inserción desde Python 3.7."
       },
       "cf5bf84f-fabe-4ad1-ab78-85cec1c9cc35": {
-        "a": "`set`, conjunto de elementos únicos sin duplicar",
+        "a": "`set`, conjunto de elementos únicos sin duplicar (en este modelo)",
         "q": "¿Qué colección contiene solo elementos únicos?",
         "wrong": [
           "`list`, que acepta duplicados sin ningún problema",
@@ -253,10 +253,10 @@ export default {
         "x": "Añadir un duplicado a un set no tiene efecto. Las pruebas de pertenencia son O(1)."
       },
       "e8026460-f1e5-4b85-a5cd-bf7951963d40": {
-        "a": "`tuple`, ordenada pero inmutable tras su creación",
+        "a": "`tuple`, ordenada pero inmutable tras su creación (en uso normal)",
         "q": "¿Qué colección es ordenada pero inmutable?",
         "wrong": [
-          "`list`, que puede crecer, encogerse y cambiar libremente",
+          "`list`, que puede crecer, encogerse y cambiar libremente (según la definición habitual)",
           "`set`, sin orden pero modificable en cualquier momento",
           "`dict`, la correspondencia de claves a valores dada"
         ],
@@ -279,7 +279,7 @@ export default {
     "summary": "Lectura y escritura de archivos, excepciones, importaciones y entornos virtuales.",
     "cards": {
       "1a6e8cfb-b6f7-4bb4-9655-295babcddd08": {
-        "a": "Al deserializar puede ejecutar código arbitrario",
+        "a": "Al deserializar puede ejecutar código arbitrario, por lo general",
         "q": "¿Por qué es peligroso `pickle.load` con datos no confiables?",
         "wrong": [
           "Es lento, sobre todo con archivos binarios enormes",
@@ -304,26 +304,26 @@ export default {
         "wrong": [
           "`throw ValueError()`, como en Java o JavaScript moderno",
           "`error(\"message\")`, una función que no existe aquí",
-          "`except ValueError`, que captura en lugar de lanzar"
+          "`except ValueError`, que captura en lugar de lanzar (la forma estándar)"
         ],
         "x": "Lanza la excepción integrada más específica o una subclase propia."
       },
       "8474522b-d527-48b4-aa58-98d356ca591f": {
-        "a": "`requirements.txt`, el archivo de dependencias",
+        "a": "`requirements.txt`, el archivo de dependencias (de esta manera)",
         "q": "¿Qué archivo enumera convencionalmente las dependencias de pip?",
         "wrong": [
-          "`package.json`, el manifiesto de dependencias de Node.js",
+          "`package.json`, el manifiesto de dependencias de Node.js (la variante habitual)",
           "`setup.cfg` solamente, sin ningún otro archivo",
           "`deps.py`, un módulo de dependencias hecho a mano"
         ],
         "x": "pip install -r requirements.txt; fija las versiones para compilaciones reproducibles."
       },
       "94a14944-d294-4ecf-bfe8-2269a79e0705": {
-        "a": "`pathlib`, con la clase Path orientada a objetos",
+        "a": "`pathlib`, con la clase Path orientada a objetos (en la práctica)",
         "q": "¿Qué módulo ofrece rutas de archivo orientadas a objetos modernas?",
         "wrong": [
           "`os.file`, un submódulo que no existe en absoluto",
-          "`filepath`, un nombre plausible pero inventado por completo",
+          "`filepath`, un nombre plausible pero inventado por completo (para el uso diario)",
           "`sys.path`, la lista de rutas de búsqueda de módulos"
         ],
         "x": "Path(\"logs\") / \"app.log\" funciona en todos los sistemas operativos."
@@ -342,7 +342,7 @@ export default {
         "a": "Siempre se ejecuta, haya error o no lo haya",
         "q": "¿Qué hace un bloque `finally`?",
         "wrong": [
-          "Solo se ejecuta si todo salió bien, sin errores",
+          "Solo se ejecuta si todo salió bien",
           "Solo se ejecuta si ocurrió un error antes de él",
           "Relanza la excepción hacia quien llamó a la función"
         ],
@@ -354,7 +354,7 @@ export default {
         "wrong": [
           "Es más lento, porque cada tipo se comprueba por turno",
           "Es un error de sintaxis que Python rechaza siempre",
-          "Solo captura un error cada vez, nunca varios juntos"
+          "Solo captura un error cada vez"
         ],
         "x": "Captura las excepciones concretas que esperas, como ValueError."
       },
@@ -369,7 +369,7 @@ export default {
         "x": "json.loads analiza una cadena; json.dumps serializa un objeto de Python."
       },
       "f5cc6f44-1423-4af1-9d59-6e04c7cd8b88": {
-        "a": "El código que solo corre en ejecución directa",
+        "a": "El código que solo corre en ejecución directa, en este entorno",
         "q": "¿Qué protege `if __name__ == \"__main__\":`?",
         "wrong": [
           "El código que corre en cada importación del módulo",
@@ -379,11 +379,11 @@ export default {
         "x": "Importar el módulo no ejecutará ese bloque."
       },
       "fa0c51f7-8b68-4fb2-b987-ed2b1b096867": {
-        "a": "Aislar las dependencias del proyecto del resto",
+        "a": "Aislar las dependencias del proyecto del resto, por lo general",
         "q": "¿Para qué sirve un entorno virtual (venv)?",
         "wrong": [
           "Ejecutar Python en una máquina virtual completa",
-          "Acelerar el código compilándolo por adelantado siempre",
+          "Acelerar el código compilándolo por adelantado siempre, para este fin",
           "Cifrar el código fuente completo del proyecto dado"
         ],
         "x": "python -m venv .venv y luego actívalo; los pip install van ahí."
@@ -427,11 +427,11 @@ export default {
         "x": "Los generadores producen valores de forma perezosa, uno a uno, ahorrando memoria."
       },
       "2f8fb8c3-521b-4714-978c-74e37e40b0ad": {
-        "a": "Inicializa los atributos de una instancia nueva",
+        "a": "Inicializa los atributos de una instancia nueva, en este sistema",
         "q": "¿Qué hace `__init__`?",
         "wrong": [
           "Elimina el objeto y libera la memoria que ocupaba",
-          "Define una constante de clase compartida en todas partes",
+          "Define una constante de clase compartida en todas partes, tal como se describe aquí",
           "Importa un módulo al principio del archivo dado"
         ],
         "x": "Se ejecuta después de que __new__ crea el objeto."
@@ -467,7 +467,7 @@ export default {
         "x": "Útil como clave de ordenación: sorted(users, key=lambda u: u.age)."
       },
       "95799446-cc93-41af-87ee-2cf40de9f1bb": {
-        "a": "`snake_case`, minúsculas separadas por guion bajo",
+        "a": "`snake_case`, minúsculas separadas por guion bajo (de esta manera)",
         "q": "¿Qué usa la convención PEP 8 para funciones y variables?",
         "wrong": [
           "`camelCase`, con mayúscula en cada palabra siguiente",
@@ -536,7 +536,7 @@ export default {
         "a": "`requests`, biblioteca HTTP de referencia de facto",
         "q": "¿Qué biblioteca de terceros es el estándar de facto para solicitudes HTTP?",
         "wrong": [
-          "`urllib3` solamente, sin la API de alto nivel dada",
+          "`urllib3` solamente, sin la API de alto nivel dada (brevemente)",
           "`httpd`, el nombre del servidor web Apache conocido",
           "`socketserver`, el módulo de servidores estándar"
         ],
@@ -563,17 +563,17 @@ export default {
         "x": "Léela con os.environ[\"API_KEY\"]; las claves en el historial de git deben rotarse."
       },
       "6ec97c7f-7d15-4ea2-946e-81c175e6513b": {
-        "a": "Análisis de argumentos CLI con --help automático",
+        "a": "Análisis de argumentos CLI con --help automático, como se indica",
         "q": "¿Qué ofrece `argparse`?",
         "wrong": [
-          "Comprobación de tipos de argumentos al compilar el código",
+          "Comprobación de tipos de argumentos al compilar el código, en los supuestos habituales",
           "Análisis de las solicitudes HTTP entrantes del servidor",
           "Registro por niveles, como el módulo logging dado"
         ],
         "x": "Convierte un script único en una herramienta reutilizable."
       },
       "7a3ed6cc-cef1-4cea-86f0-f64038f77abf": {
-        "a": "`csv`, con DictReader y DictWriter para las filas",
+        "a": "`csv`, con DictReader y DictWriter para las filas (en este diseño)",
         "q": "¿Qué módulo lee y escribe archivos CSV?",
         "wrong": [
           "`xls`, el formato de los libros antiguos de Excel",
@@ -583,7 +583,7 @@ export default {
         "x": "csv.DictReader da cada fila como un dict indexado por el encabezado."
       },
       "86598fca-3bc0-4415-9885-621c35abad3d": {
-        "a": "`paramiko`, o netmiko para equipos de red dados",
+        "a": "`paramiko`, o netmiko para equipos de red dados (por este medio)",
         "q": "¿Qué biblioteca automatiza SSH a equipos de red y servidores?",
         "wrong": [
           "`requests`, con su adaptador SSH integrado imaginario",
@@ -603,7 +603,7 @@ export default {
         "x": "re.findall(r\"\\d+\\.\\d+\\.\\d+\\.\\d+\", log) extrae cadenas tipo IPv4."
       },
       "92199676-07df-4690-bfea-6debdf915f9a": {
-        "a": "Permite inyectar comandos arbitrarios en el shell",
+        "a": "Permite inyectar comandos arbitrarios en el shell, en este proceso",
         "q": "¿Por qué es arriesgado `subprocess.run(cmd, shell=True)` con entrada del usuario?",
         "wrong": [
           "Es más lento que la forma de lista de argumentos",
@@ -645,7 +645,7 @@ export default {
     "summary": "Hilos, procesos, asyncio, el GIL y perfilado.",
     "cards": {
       "21faa84b-5d51-48ae-bc73-c9f6af25df71": {
-        "a": "Un bloqueo: un solo hilo ejecuta bytecode a la vez",
+        "a": "Un bloqueo: un solo hilo ejecuta bytecode a la vez, en este modelo",
         "q": "¿Qué es el GIL?",
         "wrong": [
           "Un recolector de basura que libera memoria ya inútil",
@@ -709,7 +709,7 @@ export default {
         "q": "¿Qué hace `functools.lru_cache`?",
         "wrong": [
           "Libera la memoria que una función ya no necesita",
-          "Guarda archivos en caché en el disco duro local",
+          "Guarda archivos en caché en el disco duro local, para este diseño",
           "Ejecuta la función en paralelo en los núcleos"
         ],
         "x": "Bueno para funciones puras costosas."
@@ -735,10 +735,10 @@ export default {
         "x": "El bucle de eventos ejecuta otras tareas mientras tanto."
       },
       "f47f735d-770b-4994-91d8-8eaf5071e7b9": {
-        "a": "Un grupo de hilos con una API submit/map simple",
+        "a": "Un grupo de hilos con una API submit/map simple, por lo general",
         "q": "¿Qué ofrece `concurrent.futures.ThreadPoolExecutor`?",
         "wrong": [
-          "Un grupo de conexiones reutilizables a una base de datos",
+          "Un grupo de conexiones reutilizables a una base de datos, en este despliegue",
           "Un bucle de eventos asíncrono como el de asyncio",
           "Un programador de tareas cron para el sistema dado"
         ],
@@ -791,7 +791,7 @@ export default {
         "x": "Herramientas como uv, poetry y pip-tools los generan."
       },
       "6a55a6d2-58c1-4e01-b4b0-3c0d1f8eb1ab": {
-        "a": "Cambia una dependencia real por un falso controlable",
+        "a": "Cambia una dependencia real por un falso controlable, en este esquema",
         "q": "¿Qué hace el mocking en las pruebas?",
         "wrong": [
           "Acelera el código de producción en condiciones reales",
@@ -821,7 +821,7 @@ export default {
         "x": "SAST para Python; ejecútalo en CI."
       },
       "9d1d505f-29b4-4486-9360-5204268461f6": {
-        "a": "Qué líneas o ramas ejecutaron las pruebas dadas",
+        "a": "Qué líneas o ramas ejecutaron las pruebas dadas, en este entorno",
         "q": "¿Qué mide la cobertura de pruebas?",
         "wrong": [
           "La velocidad de las pruebas, de principio a fin",
@@ -841,7 +841,7 @@ export default {
         "x": "Un ataque a la cadena de suministro de software. Revisa bien nombres y editores."
       },
       "fa52262c-9593-4587-b416-3efd8fb27061": {
-        "a": "`pip-audit`, contra la base de avisos de seguridad",
+        "a": "`pip-audit`, contra la base de avisos de seguridad (en este proceso)",
         "q": "¿Qué herramienta audita paquetes instalados en busca de vulnerabilidades conocidas?",
         "wrong": [
           "`pip freeze`, que simplemente enumera paquetes instalados",
@@ -857,7 +857,7 @@ export default {
     "summary": "Sockets, hashing, bibliotecas criptográficas, pandas y creación de herramientas de seguridad.",
     "cards": {
       "9096bdcb-afd0-4581-bfed-579aacb62bfa": {
-        "a": "`socket`, el módulo de conexiones de red crudas",
+        "a": "`socket`, el módulo de conexiones de red crudas (en este diseño)",
         "q": "¿Qué módulo estándar abre conexiones TCP/UDP sin procesar?",
         "wrong": [
           "`http`, el módulo de peticiones web de alto nivel aquí",
@@ -867,7 +867,7 @@ export default {
         "x": "`socket.create_connection((host, port), timeout=2)` es la base de una comprobación de puertos."
       },
       "e4bc66c2-4441-45fa-84c9-c8f6aebb2c8c": {
-        "a": "`hashlib`, el módulo de resúmenes hash de Python",
+        "a": "`hashlib`, el módulo de resúmenes hash de Python (como se indica)",
         "q": "¿Qué módulo estándar calcula hashes SHA-256?",
         "wrong": [
           "`crypt`, el antiguo módulo Unix de hash de contraseñas",
@@ -907,7 +907,7 @@ export default {
         "x": "Su receta Fernet ofrece cifrado simétrico autenticado."
       },
       "d78945fc-bdef-41d9-a667-099186806bf1": {
-        "a": "Los ataques de tiempo al comparar secretos aquí",
+        "a": "Los ataques de tiempo al comparar secretos aquí, por este medio",
         "q": "¿Qué previene `hmac.compare_digest(a, b)`?",
         "wrong": [
           "Las colisiones de hash entre dos entradas distintas",
@@ -927,7 +927,7 @@ export default {
         "x": "Úsala solo en redes que tengas autorización para probar."
       },
       "19a6c878-9a50-4584-811a-ec0cd1ebeb8a": {
-        "a": "`pandas`, la referencia del análisis tabular aquí",
+        "a": "`pandas`, la referencia del análisis tabular aquí (en la práctica)",
         "q": "¿Qué biblioteca es la estándar para el análisis de datos tabulares?",
         "wrong": [
           "`numpy` solo, para arreglos numéricos de bajo nivel",

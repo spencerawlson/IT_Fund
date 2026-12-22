@@ -33,7 +33,7 @@ export default {
         "x": "La responsabilité opérationnelle peut se déléguer ; la redevabilité, non.",
         "wrong": [
           "Le RSSI (CISO) seul",
-          "L'équipe informatique",
+          "L'équipe informatique (pour un usage général)",
           "Chaque utilisateur à égalité"
         ]
       },
@@ -49,12 +49,12 @@ export default {
       },
       "a49d1cd0-2736-4679-b76c-210ee70c71b9": {
         "q": "Que faut-il faire avant de choisir une mesure de sécurité ?",
-        "a": "D'abord comprendre le risque et les exigences de l'entreprise",
+        "a": "D'abord comprendre le risque et les exigences de l'entreprise, en principe",
         "x": "Évaluer, puis traiter. La technologie est rarement la première réponse.",
         "wrong": [
           "Acheter un outil avant d'évaluer le risque",
           "Écrire du code pour construire une correction sur mesure",
-          "Bloquer tout le trafic jusqu'à ce que quelqu'un se plaigne"
+          "Bloquer tout le trafic jusqu'à ce que quelqu'un se plaigne, tel qu'énoncé ici"
         ]
       },
       "157d1736-b264-48c8-9eec-103f9a8668a5": {
@@ -149,13 +149,13 @@ export default {
         "q": "Avant de déplacer le traitement dans un autre pays, que faut-il trancher ?",
         "a": "Base de transfert, souveraineté et sous-traitants",
         "x": "Le flux transfrontalier exige base légale et contrôle.",
-        "wrong": ["Loyer de bureau, personnel et jours fériés", "Bande passante, latence et heures de support, avec la décision consignée pour revue", "Image de marque, langue et plans marketing"]
+        "wrong": ["Loyer de bureau, personnel et jours fériés", "Bande passante, latence et heures de support", "Image de marque, langue et plans marketing"]
       },
       "4c80ca4c-85c2-454b-8662-338f4ff63027": {
         "q": "Quelles lois nomment les devoirs de vie privée dans le référentiel ISC2 ?",
         "a": "RGPD, CCPA, PIPL et POPIA ensemble",
         "x": "Le référentiel nomme ces quatre comme exemples.",
-        "wrong": ["HIPAA, SOX, GLBA et FERPA ensemble, avec la décision consignée pour revue", "PCI DSS, COBIT, SABSA et FedRAMP", "ISO, NIST, COBIT et SABSA ensemble"]
+        "wrong": ["HIPAA, SOX, GLBA et FERPA ensemble", "PCI DSS, COBIT, SABSA et FedRAMP", "ISO, NIST, COBIT et SABSA ensemble"]
       },
       "3bcd67e8-e9f6-42b2-baf8-e05585e70cf5": {
         "q": "FedRAMP autorise les services cloud pour quels utilisateurs ?",
@@ -191,7 +191,7 @@ export default {
       },
       "9299287f-0630-42a6-8575-9ca6d2721ac5": {
         "q": "Qu'est-ce que le risque résiduel ?",
-        "a": "Le risque qui subsiste après l'application des mesures",
+        "a": "Le risque qui subsiste après l'application des mesures, en exploitation courante",
         "x": "Risque total − mesures = résiduel ; la direction doit l'accepter.",
         "wrong": [
           "Le risque avant toute application de mesures",
@@ -216,7 +216,7 @@ export default {
         "wrong": [
           "Le temps de réparation moyen sur tous les incidents",
           "La limite de perte de données, mesurée en heures",
-          "La fenêtre de sauvegarde nocturne pour copier les données sur bande"
+          "La fenêtre de sauvegarde nocturne pour copier les données sur bande, tel que décrit ici"
         ]
       },
       "19aced01-6ba5-42e9-948e-efd97cef2c69": {
@@ -251,7 +251,7 @@ export default {
       },
       "543bf690-7a2f-41b9-a4ae-d626ab0fb891": {
         "q": "Qu'est-ce qu'une mesure de gestion des risques de la chaîne d'approvisionnement (SCRM) ?",
-        "a": "Évaluer et surveiller les fournisseurs, y compris leurs propres fournisseurs, en continu",
+        "a": "Évaluer et surveiller les fournisseurs, y compris leurs propres fournisseurs, en continu, dans cette architecture",
         "x": "Comprend les SBOM, les exigences contractuelles et les clauses de droit d'audit.",
         "wrong": [
           "Bloquer définitivement tout accès réseau des fournisseurs",
@@ -261,7 +261,7 @@ export default {
       },
       "17bdafb0-527f-499a-a524-2b9eb02df19c": {
         "q": "Que spécifie la norme ISO/IEC 27001 ?",
-        "a": "Les exigences relatives au système de management de la sécurité de l'information (ISMS) d'une organisation",
+        "a": "Les exigences relatives au système de management de la sécurité de l'information (ISMS) d'une organisation, dans cette plateforme",
         "x": "L'ISO 27002 fournit les recommandations sur les mesures.",
         "wrong": [
           "Les algorithmes de chiffrement et les mathématiques qui les sous-tendent",
@@ -318,13 +318,13 @@ export default {
         "q": "Pourquoi les classements punitifs de cliqueurs se retournent-ils ?",
         "a": "Ils suppriment les signalements et enseignent la dissimulation",
         "x": "La peur empêche de signaler les vrais messages.",
-        "wrong": ["Ils rendent les simulations trop faciles à réussir", "Ils coûtent plus cher que les programmes d’accompagnement, avec la décision consignée pour revue", "Ils ralentissent la livraison des e-mails"]
+        "wrong": ["Ils rendent les simulations trop faciles à réussir", "Ils coûtent plus cher que les programmes d’accompagnement", "Ils ralentissent la livraison des e-mails"]
       },
       "32544c17-2daf-4555-be8e-01fce1b59d86": {
         "q": "Qu’est-ce qui mesure le mieux l’efficacité du programme de sensibilisation ?",
         "a": "Taux, qualité et délai des signalements en pratique",
         "x": "Les mesures de comportement battent les présences.",
-        "wrong": ["Feuilles de présence et badges de complétion", "Nombre d’affiches et taux d’ouverture des e-mails, avec la décision consignée pour revue", "Budget dépensé et taille du contrat fournisseur"]
+        "wrong": ["Feuilles de présence et badges de complétion", "Nombre d’affiches et taux d’ouverture des e-mails", "Budget dépensé et taille du contrat fournisseur"]
       },
       "ca0cdd7d-246a-44b5-95e6-4c2abc3082a0": {
         "q": "Quelle enquête exige une preuve hors de tout doute raisonnable ?",
@@ -336,7 +336,7 @@ export default {
         "q": "Une enquête RH sur des frais est quel type d’enquête ?",
         "a": "Administrative, sous politique d’emploi en pratique",
         "x": "La politique interne gouverne les enquêtes administratives.",
-        "wrong": ["Pénale, sous pouvoirs des forces de l’ordre", "Civile, sous règles de litige contractuel", "Réglementaire, sous contrainte légale du régulateur, avec la décision consignée pour revue"]
+        "wrong": ["Pénale, sous pouvoirs des forces de l’ordre", "Civile, sous règles de litige contractuel", "Réglementaire, sous contrainte légale du régulateur"]
       },
       "54a13d68-73cc-4504-8ece-7e1bf5536e3c": {
         "q": "Un émetteur nie avoir approuvé un paiement. Quelle mesure répond le mieux ?",
@@ -348,7 +348,7 @@ export default {
         "q": "Quelle paire complète les cinq piliers à côté de CIA ?",
         "a": "Authenticité et non-répudiation ensemble",
         "x": "L’authenticité prouve l’origine ; la non-répudiation empêche le déni.",
-        "wrong": ["Disponibilité et redevabilité ensemble", "Chiffrement et hachage utilisés ensemble, avec la décision consignée pour revue", "Audit et surveillance utilisés ensemble"]
+        "wrong": ["Disponibilité et redevabilité ensemble", "Chiffrement et hachage utilisés ensemble", "Audit et surveillance utilisés ensemble"]
       },
       "4487b48f-c9b0-431f-86af-e2f90a99700e": {
         "q": "BCP ou DRP ?",
@@ -382,7 +382,7 @@ export default {
       },
       "0d7244cd-62c1-41d4-afd0-9abdeb0fc6c6": {
         "q": "Qu'identifie une analyse d'impact sur l'activité (BIA) ?",
-        "a": "Fonctions critiques, dépendances, MTD, RTO/RPO et impacts financiers et opérationnels",
+        "a": "Fonctions critiques, dépendances, MTD, RTO/RPO et impacts financiers et opérationnels, dans un environnement typique",
         "x": "La BIA pilote les priorités du BCP comme du DRP.",
         "wrong": [
           "Les fournisseurs de pare-feu et la marque à acheter",
@@ -426,7 +426,7 @@ export default {
         "x": "Proche du réel, mais exige une capacité en double.",
         "wrong": [
           "Faire fonctionner deux pare-feu côte à côte à la place",
-          "Un test de charge qui martèle durement les serveurs de production",
+          "Un test de charge qui martèle durement les serveurs de production, en règle générale",
           "Une restauration de sauvegarde seulement, sans systèmes en service"
         ]
       },
@@ -495,7 +495,7 @@ export default {
         "a": "Elle réduit les occasions de fraude et les silos de connaissances",
         "x": "Elle va de pair avec la séparation des tâches et les congés obligatoires.",
         "wrong": [
-          "Des promotions plus rapides, en faisant monter les gens plus tôt",
+          "Des promotions plus rapides, en faisant monter les gens plus tôt, dans ce schéma",
           "Des coûts de formation plus bas, en dépensant moins en cours",
           "Des semaines de travail plus courtes à salaire égal"
         ]
@@ -508,7 +508,7 @@ export default {
     "cards": {
       "315b3710-d56d-4658-b178-5909d9e79555": {
         "q": "Quelle est la première étape de la sécurité des actifs ?",
-        "a": "Identifier et inventorier les actifs",
+        "a": "Identifier et inventorier les actifs, brièvement",
         "x": "Vous ne pouvez pas protéger ce que vous ignorez posséder.",
         "wrong": [
           "Tout chiffrer avant toute autre chose",
@@ -533,7 +533,7 @@ export default {
         "wrong": [
           "Secret, Top Secret, Confidential, dans cet ordre",
           "Restricted, Private, Public, du plus élevé au plus bas",
-          "High, Medium, Low, les évaluations de risque habituelles"
+          "High, Medium, Low, les évaluations de risque habituelles, dans ce contexte"
         ]
       },
       "ed5c3fc4-7cda-46b2-b056-a5ac5300fa68": {
@@ -632,7 +632,7 @@ export default {
         "q": "En quoi la fin de support diffère-t-elle de la fin de vie ?",
         "a": "Correctifs et aide fournisseur cessent à la fin du support",
         "x": "Les actifs non supportés deviennent des vulnérabilités permanentes.",
-        "wrong": ["Les ventes cessent pendant que les correctifs continuent, avec la décision consignée pour revue", "Le développement cesse pendant que le support s’étend", "Les licences expirent pendant que le matériel s’améliore"]
+        "wrong": ["Les ventes cessent pendant que les correctifs continuent", "Le développement cesse pendant que le support s’étend", "Les licences expirent pendant que le matériel s’améliore"]
       },
       "2f1ab5e8-0aa0-49ff-a340-af20275e3db3": {
         "q": "Quelles sont les phases du cycle de vie des données ?",
@@ -676,7 +676,7 @@ export default {
       },
       "fc470915-fe5c-45e6-84f9-dc19bbbecebc": {
         "q": "Qu'est-ce qu'une obligation de conservation légale (legal hold) ?",
-        "a": "Suspendre la destruction pour préserver les données pertinentes",
+        "a": "Suspendre la destruction pour préserver les données pertinentes, dans ce scénario",
         "x": "Détruire des données sous obligation de conservation peut être jugé comme une spoliation de preuves.",
         "wrong": [
           "Une ordonnance du tribunal de tout chiffrer d'un coup",
@@ -821,12 +821,12 @@ export default {
         "wrong": [
           "L'administrateur de base de données, qui gère la base au quotidien",
           "Le RSSI, responsable du programme de sécurité global",
-          "L'équipe du centre d'assistance, qui traite les demandes d'accès de l'entreprise"
+          "L'équipe du centre d'assistance, qui traite les demandes d'accès de l'entreprise, dans de nombreux cas"
         ]
       },
       "d9ee78f3-1fea-4f66-b5f3-ef539db65c2c": {
         "q": "Une entreprise stocke les données personnelles de ses clients de l'UE dans un CRM cloud. Le fournisseur du CRM est victime d'une violation. Au titre du RGPD, qui reste responsable des finalités et de la base légale de ce traitement ?",
-        "a": "L'entreprise, parce qu'elle est le responsable du traitement",
+        "a": "L'entreprise, parce qu'elle est le responsable du traitement, à cette fin",
         "x": "Le responsable du traitement décide pourquoi et comment les données personnelles sont traitées et reste responsable devant les régulateurs. Le sous-traitant a ses propres obligations, comme avertir le responsable sans retard indu, mais un contrat ne peut pas transférer la responsabilité du responsable du traitement.",
         "wrong": [
           "Le fournisseur du CRM, parce que c'est lui qui détient physiquement les données",
@@ -997,9 +997,9 @@ export default {
         "a": "Matériel, micrologiciel et logiciels qui appliquent la politique",
         "x": "Le moniteur de référence contrôle tout accès et doit être inviolable.",
         "wrong": [
-          "Un serveur de sauvegarde qui détient des copies pour la reprise",
+          "Un serveur de sauvegarde qui détient des copies pour la reprise, dans ce système",
           "Un fournisseur de confiance qui livre l'équipement",
-          "Une chaîne de certificats qui prouve l'identité étape par étape"
+          "Une chaîne de certificats qui prouve l'identité étape par étape, dans ce scénario"
         ]
       },
       "b4480308-245a-4659-aea2-d1207ba4eb78": {
@@ -1048,7 +1048,7 @@ export default {
         "x": "Aussi : réglages sûrs par défaut, moindre privilège, confiance zéro, vie privée dès la conception.",
         "wrong": [
           "Échouer vite, planter dès la première erreur",
-          "Échouer ouvert, laisser tout le monde passer directement la porte",
+          "Échouer ouvert, laisser tout le monde passer directement la porte, dans cette configuration",
           "Ne jamais échouer, fonctionner parfaitement pour toujours sans faute"
         ]
       },
@@ -1057,7 +1057,7 @@ export default {
         "a": "ECC offre une robustesse égale avec des clés beaucoup plus courtes",
         "x": "ECC 256 bits ≈ RSA 3072 bits.",
         "wrong": [
-          "RSA est toujours plus robuste, quelle que soit la taille de clé",
+          "RSA est toujours plus robuste, quelle que soit la taille de clé, pour cette conception",
           "Mêmes tailles de clé pour exactement la même robustesse",
           "ECC exige des clés plus longues que RSA pour l'égaler"
         ]
@@ -1203,7 +1203,7 @@ export default {
         "q": "Produit Critères communs EAL4 contre produit EAL2 : que prouve réellement un EAL plus élevé ?",
         "wrong": [
           "EAL4 chiffre quatre fois plus fort",
-          "EAL4 est automatiquement approuvé pour tous les gouvernements",
+          "EAL4 est automatiquement approuvé pour tous les gouvernements, dans ce réseau",
           "Les produits EAL2 sont toujours non sécurisés"
         ],
         "x": "L'EAL mesure la profondeur d'assurance de l'évaluation, pas la solidité des fonctions."
@@ -1223,7 +1223,7 @@ export default {
         "q": "Les propriétés du moniteur de référence sont : inviolable, toujours invoqué, et…",
         "wrong": [
           "Assez rapide pour le trafic en temps réel",
-          "Écrit dans un langage sûr en mémoire",
+          "Écrit dans un langage sûr en mémoire, en pratique",
           "Sauvegardé chaque nuit sur bande"
         ],
         "x": "Les trois propriétés classiques ; un moniteur énorme ne peut pas être fiable."
@@ -1253,7 +1253,7 @@ export default {
         "q": "Une charge de travail cloud a besoin de clés auxquelles le fournisseur ne peut pas accéder. Quelle option convient le mieux ?",
         "wrong": [
           "Clés gérées par le fournisseur avec un mot de passe solide",
-          "Chiffrer les clés avec d'autres clés du fournisseur",
+          "Chiffrer les clés avec d'autres clés du fournisseur, dans ce modèle",
           "Stocker les clés dans le stockage d'objets"
         ],
         "x": "HYOK garde la garde hors du fournisseur ; BYOK seul peut encore laisser le fournisseur utiliser les clés."
@@ -1494,7 +1494,7 @@ export default {
         "wrong": [
           "Faire tourner la clé partagée chaque mois et l'envoyer par courriel à tout le personnel actuel",
           "Cacher le SSID pour que les anciens employés ne trouvent pas le réseau",
-          "Filtrer par adresse MAC, qu'un employé partant ne peut ni copier ni usurper"
+          "Filtrer par adresse MAC, qu'un employé partant ne peut ni copier ni usurper, pour ce service"
         ],
         "x": "Une clé partagée fait de chaque départ une rotation à l'échelle du réseau qui a rarement lieu. Des identifiants par utilisateur transforment le départ en une seule révocation."
       },
@@ -1553,7 +1553,7 @@ export default {
         "q": "Le trafic applicatif fait passer TLS dans un tunnel IPsec site à site, et l'IDS entre les passerelles ne voit que du texte chiffré. Quel est le problème de conception ?",
         "wrong": [
           "Le double chiffrement double toujours la sécurité, donc un IDS aveugle ne compte pas",
-          "Retirer TLS pour que le tunnel seul protège les données de bout en bout",
+          "Retirer TLS pour que le tunnel seul protège les données de bout en bout, dans ce déploiement",
           "Déplacer l'IDS hors du périmètre, là où le trafic Internet est visible"
         ],
         "x": "Les protocoles multicouches cachent le trafic interne aux mesures externes. Le chiffrement fait son travail ; l'architecture doit placer l'inspection sur un terminal ou un point où le protocole interne est légitimement visible."
@@ -1663,7 +1663,7 @@ export default {
         "q": "Des attaquants ont trouvé l'adresse du serveur d'origine derrière un CDN et l'attaquent désormais directement, en contournant le WAF. Qu'est-ce qui ferme la faille ?",
         "wrong": [
           "Déplacer l'origine vers une nouvelle adresse et garder cette adresse complètement secrète",
-          "Ajouter un second CDN devant le premier pour absorber les attaques directes",
+          "Ajouter un second CDN devant le premier pour absorber les attaques directes, dans ce processus",
           "Limiter le débit de l'origine pour ralentir les attaques directes"
         ],
         "x": "Un CDN ne protège que le trafic qui passe réellement par lui. L'origine doit refuser tous les autres."
@@ -1741,7 +1741,7 @@ export default {
         "a": "Des droits élevés uniquement quand c'est nécessaire, brièvement",
         "x": "Il élimine les privilèges permanents.",
         "wrong": [
-          "Des connexions plus rapides, en sautant l'étape du mot de passe",
+          "Des connexions plus rapides, en sautant l'étape du mot de passe, dans les faits",
           "Des droits d'administrateur permanents, accordés le premier jour",
           "La création automatique de comptes pour chaque nouvel employé"
         ]
@@ -1882,7 +1882,7 @@ export default {
         "x": "Désactiver les 40 comptes ne corrige que le constat d'aujourd'hui. Lier le cycle de vie des comptes à une source faisant autorité pour les dates de fin de contrat, avec recertification des accès par les managers, empêche la récidive.",
         "wrong": [
           "Désactiver les 40 comptes à la main et fermer le constat d'audit",
-          "Raccourcir la période d'expiration des mots de passe pour tous les comptes prestataires",
+          "Raccourcir la période d'expiration des mots de passe pour tous les comptes prestataires, dans cette application",
           "Exiger l'authentification multifacteur sur chaque compte prestataire"
         ]
       },
@@ -1921,7 +1921,7 @@ export default {
         "a": "Délais d'expiration de session plus réauthentification pour les virements",
         "x": "Des délais courts limitent le temps pendant lequel une session abandonnée peut être réutilisée, et la réauthentification protège les actions qui comptent le plus même dans une session active.",
         "wrong": [
-          "Des mots de passe plus longs et plus complexes exigés pour chaque client",
+          "Des mots de passe plus longs et plus complexes exigés pour chaque client, pour ce déploiement",
           "Un défi CAPTCHA affiché sur la page de connexion de la banque",
           "Chiffrer le cookie de session avec un algorithme plus fort"
         ]
@@ -1968,7 +1968,7 @@ export default {
         "wrong": [
           "Supprimer immédiatement le compte et sa boîte aux lettres",
           "Changer le mot de passe et le donner à son manager",
-          "Le retirer de tous les groupes mais le laisser activé"
+          "Le retirer de tous les groupes mais le laisser activé, dans ce cas"
         ],
         "x": "Désactiver arrête les nouvelles connexions et révoquer les sessions tue les existantes. Supprimer d'abord peut détruire les preuves d'audit et peut être irréversible."
       },
@@ -1978,7 +1978,7 @@ export default {
         "wrong": [
           "Le centre d'assistance informatique, puisqu'il provisionne les comptes",
           "Le collègue le plus proche de l'utilisateur en finance",
-          "Le RSSI personnellement, pour chaque demande"
+          "Le RSSI personnellement, pour chaque demande, comme indiqué"
         ],
         "x": "Les propriétaires autorisent l'accès à leurs actifs ; l'informatique met en œuvre la décision. L'approbation du manager soutient la demande mais ne remplace pas l'autorisation du propriétaire."
       },
@@ -2013,7 +2013,7 @@ export default {
         "x": "Les étiquettes et habilitations centrales l'emportent sur la discrétion du propriétaire en MAC. Cette rigidité est le but là où la classification gouverne."
       },
       "b0b0e2f6-472d-41ab-b5c5-d1b1095bbef2": {
-        "a": "Séparation des tâches ; refuser la combinaison toxique au moment du provisionnement",
+        "a": "Séparation des tâches ; refuser la combinaison toxique au moment du provisionnement, dans des circonstances ordinaires",
         "q": "La même personne peut créer un fournisseur et approuver les paiements à ce fournisseur. Quel principe est violé, et où doit-il être appliqué ?",
         "wrong": [
           "Moindre privilège ; l'appliquer dans l'audit annuel",
@@ -2043,7 +2043,7 @@ export default {
         "x": "Les attaquants prennent le chemin le plus facile. La vérification de récupération et de réinitialisation doit être au moins aussi forte que l'inscription et la connexion."
       },
       "52bdcc65-9fc0-43bf-9b77-2122bd3a08ca": {
-        "a": "Correspondance de numéro / affichage du contexte dans la demande, plus signalement par l'utilisateur des demandes inattendues",
+        "a": "Correspondance de numéro / affichage du contexte dans la demande, plus signalement par l'utilisateur des demandes inattendues, dans cette conception",
         "q": "Les utilisateurs continuent d'approuver des demandes MFA push qu'ils n'ont pas initiées, tard le soir. Quelle correction s'attaque à l'attaque réelle ?",
         "wrong": [
           "Des mots de passe plus courts et des sessions plus longues pour que les connexions nocturnes semblent plus rapides et que les demandes apparaissent moins souvent",
@@ -2053,7 +2053,7 @@ export default {
         "x": "C'est la fatigue MFA. Exiger que l'utilisateur saisisse un numéro affiché sur l'écran de connexion brise l'approbation aveugle."
       },
       "dace576d-6fb3-4d1c-a5a9-da6756678a93": {
-        "a": "La réponse est liée à l'origine du vrai site, si bien qu'une page sosie ne reçoit rien de rejouable",
+        "a": "La réponse est liée à l'origine du vrai site, si bien qu'une page sosie ne reçoit rien de rejouable, avec cette approche",
         "q": "Pourquoi les clés de sécurité FIDO2 et les clés d'accès résistent-elles mieux à l'hameçonnage que les codes à usage unique ?",
         "wrong": [
           "Elles génèrent des codes à usage unique beaucoup plus longs que les SMS, si bien que deviner ou relayer un code prend trop longtemps",
@@ -2103,7 +2103,7 @@ export default {
         "x": "Le stuffing parie que les mots de passe sont réutilisés. Filtrer les nouveaux mots de passe contre les listes de compromissions et exiger la MFA retirent le gain."
       },
       "3aeaab04-0057-4993-a14d-185228110867": {
-        "a": "L'hameçonnage avec adversaire au milieu a volé le cookie de session après la MFA",
+        "a": "L'hameçonnage avec adversaire au milieu a volé le cookie de session après la MFA, tel que décrit ici",
         "q": "Une utilisatrice complète la MFA sur un site sosie convaincant et l'attaquant agit immédiatement dans sa vraie session. Que s'est-il passé ?",
         "wrong": [
           "La graine MFA a été forcée par force brute",
@@ -2155,7 +2155,7 @@ export default {
         "wrong": [
           "L'évaluation et le test d'intrusion sont le même exercice",
           "Le test d'intrusion est passif, il ne fait que lire et rapporter",
-          "Les évaluations exploitent chaque faiblesse qu'elles trouvent"
+          "Les évaluations exploitent chaque faiblesse qu'elles trouvent, en résumé"
         ]
       },
       "9ff5df06-d447-4194-a087-29e4cc2a1f1d": {
@@ -2240,7 +2240,7 @@ export default {
       },
       "121a3c79-2b04-4c48-994c-ad0a265a32b3": {
         "q": "Pourquoi les journaux d'audit doivent-ils être protégés ?",
-        "a": "Les attaquants les modifient ou les suppriment pour cacher leur activité",
+        "a": "Les attaquants les modifient ou les suppriment pour cacher leur activité, conformément à la pratique courante",
         "x": "Centralisez, restreignez l'accès et utilisez l'écriture unique ou des contrôles d'intégrité.",
         "wrong": [
           "Ils prennent de la place sur les disques, gaspillant le stockage",
@@ -2303,7 +2303,7 @@ export default {
         "a": "Un rapport SOC 2 Type II",
         "x": "Le Type I rapporte sur la conception des mesures à un moment donné ; le Type II teste l'efficacité opérationnelle sur une période, habituellement six à douze mois. SOC 1 couvre les contrôles de reporting financier.",
         "wrong": [
-          "Un rapport SOC 2 Type I",
+          "Un rapport SOC 2 Type I (dans un usage courant)",
           "Un rapport SOC 1 Type I",
           "Un sceau SOC 3 à usage général"
         ]
@@ -2320,7 +2320,7 @@ export default {
       },
       "2c42859a-7784-439a-a951-6b473f1919ab": {
         "q": "La direction veut savoir si la formation de sensibilisation à la sécurité réduit réellement le risque d'hameçonnage. Quelle métrique répond le MIEUX à cela ?",
-        "a": "La tendance des taux de clic et de signalement des simulations d'hameçonnage dans le temps",
+        "a": "La tendance des taux de clic et de signalement des simulations d'hameçonnage dans le temps, dans une configuration typique",
         "x": "L'achèvement du cours mesure l'activité, pas le résultat. Un taux de clic en baisse et un taux de signalement en hausse dans des simulations réalistes montrent si le comportement a changé.",
         "wrong": [
           "Le pourcentage du personnel qui a terminé le cours de formation annuel",
@@ -2335,7 +2335,7 @@ export default {
         "wrong": [
           "Le test en boîte noire, sans connaissance préalable de l'application",
           "Une analyse de vulnérabilités seulement, lancée une fois au début de la semaine",
-          "Le test en équipe rouge, centré sur éviter la détection par les défenseurs"
+          "Le test en équipe rouge, centré sur éviter la détection par les défenseurs, en réalité"
         ]
       },
       "9408a63f-68cc-4650-8765-60e3473c869b": {
@@ -2405,7 +2405,7 @@ export default {
         "wrong": [
           "La politique écrite de départ approuvée par la direction générale",
           "Une liste de comptes désactivés choisie et fournie par l'informatique",
-          "Des entretiens avec le personnel informatique sur le fonctionnement des départs"
+          "Des entretiens avec le personnel informatique sur le fonctionnement des départs, sur cette base"
         ]
       }
     }
@@ -2425,7 +2425,7 @@ export default {
         "x": "L'évaluation sépare la conception du fonctionnement. Une mesure bien conçue que personne n'a exercée, échantillonnée ou observée a pu échouer silencieusement dès le premier jour."
       },
       "2888ee33-bb30-4691-9da5-624fa125144f": {
-        "a": "Échantillonner de vraies transactions sur la période et retracer chacune jusqu'à la preuve",
+        "a": "Échantillonner de vraies transactions sur la période et retracer chacune jusqu'à la preuve, dans ce flux de travail",
         "q": "Quelle méthode d'évaluation donne la preuve la plus forte qu'une mesure a fonctionné sur une période ?",
         "wrong": [
           "Interroger le propriétaire de la mesure et son équipe sur la façon dont la mesure fonctionne habituellement en pratique",
@@ -2545,7 +2545,7 @@ export default {
         "x": "Un statut de ticket est une affirmation. Le retest ou la réanalyse ciblée convertit l'affirmation en preuve et attrape les corrections qui ont introduit de nouvelles failles."
       },
       "39da3125-dce9-4e6e-b338-5bcf23aac80b": {
-        "a": "Exception limitée dans le temps, mesures compensatoires, propriétaire et date de réexamen",
+        "a": "Exception limitée dans le temps, mesures compensatoires, propriétaire et date de réexamen, dans ce flux de travail",
         "q": "Un constat critique ne peut pas être corrigé pendant 90 jours. Qu'est-ce qui rend la position intérimaire défendable ?",
         "wrong": [
           "Retirer l'actif de la portée de l'analyse de vulnérabilités jusqu'à ce que le correctif du fournisseur soit disponible",
@@ -2647,7 +2647,7 @@ export default {
         "wrong": [
           "Les preuves physiques, objets trouvés sur la scène",
           "Le témoignage direct, ce qu'un témoin a vu de ses propres yeux",
-          "Les images forensiques, copies exactes des disques saisis"
+          "Les images forensiques, copies exactes des disques saisis, en soi"
         ]
       },
       "867857ed-83b6-4e63-8df8-c5a4f05fce01": {
@@ -2655,7 +2655,7 @@ export default {
         "a": "Administrative, pénale, civile, réglementaire",
         "x": "Le pénal exige « hors de tout doute raisonnable » ; le civil, la « prépondérance de la preuve ».",
         "wrong": [
-          "Uniquement les enquêtes internes et externes",
+          "Uniquement les enquêtes internes et externes, dans cette plateforme",
           "Rouge et bleue",
           "Uniquement technique et juridique"
         ]
@@ -2696,7 +2696,7 @@ export default {
         "x": "Les pots de miel sont un appât s'ils sont bien utilisés.",
         "wrong": [
           "La provocation et l'appât sont la même infraction",
-          "La provocation est légale, la police peut la pratiquer librement",
+          "La provocation est légale, la police peut la pratiquer librement, pour ce réseau",
           "L'appât est illégal ; la provocation est légale"
         ]
       },
@@ -2715,9 +2715,9 @@ export default {
         "a": "Elle relie des événements liés en une alerte significative",
         "x": "Par ex. des échecs de connexion suivis d'un succès depuis un nouveau pays.",
         "wrong": [
-          "Elle bloque immédiatement le trafic en bordure du pare-feu",
+          "Elle bloque immédiatement le trafic en bordure du pare-feu, dans ce dispositif",
           "Elle chiffre les journaux pour que seuls les auditeurs puissent les lire",
-          "Elle supprime les doublons pour économiser l'espace disque"
+          "Elle supprime les doublons pour économiser l'espace disque, dans ce flux de travail"
         ]
       },
       "0501fd0d-0dbd-4ce1-b598-31da794eae27": {
@@ -2726,7 +2726,7 @@ export default {
         "x": "Les portes se déverrouillent en cas de défaillance (fail safe) pour la sécurité des vies.",
         "wrong": [
           "Sauver les serveurs d'abord, les gens peuvent attendre",
-          "Verrouiller toutes les portes pour que personne ne sorte",
+          "Verrouiller toutes les portes pour que personne ne sorte, en usage normal",
           "Rester à son bureau et continuer à travailler calmement comme d'habitude"
         ]
       },
@@ -2879,7 +2879,7 @@ export default {
         "wrong": [
           "Un IDS réseau regardant chaque jour passer le trafic chiffré en transit",
           "Mettre en bac à sable les pièces jointes avant leur ouverture par les gens",
-          "Mettre sur liste de blocage les pays n'ayant jamais envoyé de clients"
+          "Mettre sur liste de blocage les pays n'ayant jamais envoyé de clients, par ce moyen"
         ]
       },
       "a0f75651-da7e-4b56-9c3a-d9af2c7e7753": {
@@ -2899,7 +2899,7 @@ export default {
         "wrong": [
           "Sauter entièrement la maîtrise des changements parce qu'il est tard",
           "Attendre une semaine le comité pendant que la panne se poursuit encore",
-          "Laisser l'ingénieur déployer et ne le dire à personne avant le matin"
+          "Laisser l'ingénieur déployer et ne le dire à personne avant le matin, pour l'usage quotidien"
         ]
       },
       "a0bb46fb-9781-4af5-b9bd-cf4881ad3650": {
@@ -2938,7 +2938,7 @@ export default {
         "x": "Objectif 7.12 : les tests du plan de reprise montent en réalisme et en perturbation — relecture (liste de contrôle), revue sur table, simulation, parallèle, et seulement rarement l'interruption complète, où la production bascule réellement.",
         "wrong": [
           "Interruption complète d'abord, puis revue sur table si des problèmes surgissent",
-          "Test en parallèle d'abord, puis lire le plan s'il reste du temps ensuite",
+          "Test en parallèle d'abord, puis lire le plan s'il reste du temps ensuite, dans cette architecture",
           "Simulation seulement, répétée jusqu'à ce que l'équipe mémorise le plan"
         ]
       },
@@ -3000,7 +3000,7 @@ export default {
       },
       "a2f4c608-cbc0-491d-ac06-4f1d2b6143db": {
         "q": "Quel est le niveau de maturité CMMI pour « optimisation » ?",
-        "a": "Niveau 5",
+        "a": "Niveau 5 (comme indiqué)",
         "x": "1 Initial, 2 Géré, 3 Défini, 4 Géré quantitativement, 5 En optimisation.",
         "wrong": [
           "Niveau 3",
@@ -3010,7 +3010,7 @@ export default {
       },
       "334fe4b8-f092-4038-ae1a-929e680fd7be": {
         "q": "Qu'est-ce que DevSecOps ?",
-        "a": "Intégrer une sécurité automatisée dans les pipelines DevOps",
+        "a": "Intégrer une sécurité automatisée dans les pipelines DevOps, au quotidien",
         "x": "SAST, SCA, DAST, analyse IaC et analyse des secrets en CI/CD.",
         "wrong": [
           "Une équipe de sécurité séparée travaillant en isolement",
@@ -3054,8 +3054,8 @@ export default {
         "x": "Il protège les acheteurs de logiciels commerciaux critiques.",
         "wrong": [
           "Chiffrer le code source au repos dans le dépôt",
-          "La signature de code, qui prouve qui a construit le fichier binaire",
-          "Mettre le code en open source pour que quiconque l'utilise librement"
+          "La signature de code, qui prouve qui a construit le fichier binaire, dans la plupart des cas",
+          "Mettre le code en open source pour que quiconque l'utilise librement, dans cette conception"
         ]
       },
       "61b793a8-c195-4723-893b-b7bac47a3719": {
@@ -3065,7 +3065,7 @@ export default {
         "wrong": [
           "Disponibilité, confidentialité, intégrité, durabilité",
           "Accès, contrôle, identité, données",
-          "Audit, conformité, intégrité, suppression"
+          "Audit, conformité, intégrité, suppression, en principe"
         ]
       },
       "2ddec9f1-2f14-4f01-9034-d9dc3aeee747": {
@@ -3095,7 +3095,7 @@ export default {
         "wrong": [
           "Uniquement le prix, le coût annuel de la licence",
           "Uniquement les fonctionnalités, ce que l'outil peut faire pour nous",
-          "Rien s'il est populaire — tout le monde l'utilise déjà, donc il doit être sûr"
+          "Rien s'il est populaire — tout le monde l'utilise déjà, donc il doit être sûr, à cette fin"
         ]
       },
       "09e7903d-26c3-4366-8f76-9d3c48ae0ba6": {
@@ -3165,7 +3165,7 @@ export default {
         "wrong": [
           "Le SAST et le DAST sont le même test",
           "Le SAST teste les réseaux pour les ports et services ouverts",
-          "Le DAST lit le code source ; le SAST teste l'application en cours d'exécution"
+          "Le DAST lit le code source ; le SAST teste l'application en cours d'exécution, dans le cas présent"
         ]
       },
       "2968ba4b-c272-4d59-9bc7-2858e0723dfa": {
@@ -3174,7 +3174,7 @@ export default {
         "x": "Dans les deux cas, la sécurité est continue, pas une phase finale.",
         "wrong": [
           "Uniquement en cascade, jamais dans un projet agile",
-          "Uniquement en agile, jamais dans un projet en cascade",
+          "Uniquement en agile, jamais dans un projet en cascade, dans le cas décrit",
           "La sécurité ne s'insère dans aucun, elle vient toujours après la livraison"
         ]
       },
@@ -3195,7 +3195,7 @@ export default {
         "wrong": [
           "Le RSSI, le dirigeant responsable de la sécurité globale",
           "Un testeur d'intrusion, qui attaque les systèmes pour trouver leurs failles",
-          "Un administrateur de pare-feu qui examine les changements de règles"
+          "Un administrateur de pare-feu qui examine les changements de règles, pour cette application"
         ]
       }
     },
@@ -3224,7 +3224,7 @@ export default {
         "wrong": [
           "Ajouter un test d'intrusion plus long juste avant chaque date de publication prévue",
           "Embaucher plus de testeurs pour vérifier plus durement le produit fini",
-          "Geler toutes les fonctionnalités plus tôt pour donner plus de temps aux tests"
+          "Geler toutes les fonctionnalités plus tôt pour donner plus de temps aux tests, pour ce système"
         ]
       },
       "4bbc28c8-6a7a-4d10-9c09-65f42dd718ac": {
@@ -3253,7 +3253,7 @@ export default {
         "x": "Une copie de test détenant de vrais dossiers clients est une violation de production derrière des mesures plus faibles. Le masquage ou les données synthétiques donnent du réalisme sans exposer les données de production.",
         "wrong": [
           "L'autoriser, puisque les développeurs ont déjà accès à la production",
-          "Chiffrer la copie et envoyer la clé par courriel au chef d'équipe",
+          "Chiffrer la copie et envoyer la clé par courriel au chef d'équipe, en exploitation courante",
           "Ne copier que le vendredi et tout supprimer chaque lundi matin ensuite"
         ]
       },
@@ -3284,7 +3284,7 @@ export default {
         "wrong": [
           "Les outils SAST sont inutiles et devraient être entièrement retirés partout",
           "Les testeurs d'intrusion ne devraient retester que ce que l'analyseur signale",
-          "Des analyses propres signifient que la publication n'exige plus de tests"
+          "Des analyses propres signifient que la publication n'exige plus de tests, avec cette approche"
         ]
       },
       "148336bc-7e98-47fe-9849-b86df5b36e26": {
@@ -3294,7 +3294,7 @@ export default {
         "wrong": [
           "Partager un mot de passe plus fort entre les seuls développeurs seniors",
           "Autoriser les déploiements de portable le vendredi, trafic plus faible",
-          "Consigner les déploiements dans un tableur mis à jour chaque semaine"
+          "Consigner les déploiements dans un tableur mis à jour chaque semaine, dans ce cadre"
         ]
       },
       "40072425-05d4-4679-9140-495ffb35d326": {
@@ -3324,7 +3324,7 @@ export default {
         "wrong": [
           "Chiffrer le trafic de test pour que les attaquants ne lisent pas les charges",
           "Vérifier que chaque fonction a un cas de test unitaire correspondant",
-          "Mesurer le temps de réponse sous une lourde charge d'utilisateurs simulée"
+          "Mesurer le temps de réponse sous une lourde charge d'utilisateurs simulée, de cette manière"
         ]
       },
       "bafa2c07-a272-4c11-b1bd-c98d46093921": {
@@ -3374,7 +3374,7 @@ export default {
         "wrong": [
           "Lui faire confiance, car le modèle s'est entraîné sur des millions d'exemples",
           "Fusionner plus vite et ne corriger que si les utilisateurs se plaignent",
-          "Interdire tout outillage et revenir à écrire le code uniquement à la main"
+          "Interdire tout outillage et revenir à écrire le code uniquement à la main, dans l'ensemble"
         ]
       },
       "de8ab2ae-b814-4421-9f86-bbe876572db6": {
@@ -3384,7 +3384,7 @@ export default {
         "wrong": [
           "Bloquer le mot SELECT dans chaque champ de saisie utilisateur, toujours",
           "Cacher les erreurs de base de données derrière une page d'erreur générique",
-          "Renommer les tables pour que les attaquants ne devinent pas leurs noms"
+          "Renommer les tables pour que les attaquants ne devinent pas leurs noms, en général"
         ]
       },
       "161f0222-fa40-4a37-bc50-9209b77ea123": {
@@ -3494,7 +3494,7 @@ export default {
         "a": "Suspendre la conservation et la destruction pour les données concernées",
         "x": "Une obligation de conservation légale prime sur le calendrier de conservation. Détruire des données sous obligation est une spoliation, avec de graves conséquences juridiques.",
         "wrong": [
-          "Supprimer les vieilles boîtes aux lettres pour libérer vite de l'espace",
+          "Supprimer les vieilles boîtes aux lettres pour libérer vite de l'espace, en usage ordinaire",
           "Archiver tout sur bande hors ligne pour conservation hors site",
           "Envoyer à tout le personnel les détails du procès par e-mail"
         ]
@@ -3531,7 +3531,7 @@ export default {
         "x": "Quiconque compromet le compte obtient la serrure et la clé. Les clés et les données doivent avoir des chemins d'accès différents.",
         "wrong": [
           "Rien — c'est pratique et bon marché, donc laissez-le",
-          "Les clés appartiennent plutôt au code source de l'application, codées en dur en clair",
+          "Les clés appartiennent plutôt au code source de l'application, codées en dur en clair, dans cet environnement",
           "Rien, tant que le compte a le MFA activé"
         ]
       }
@@ -3582,7 +3582,7 @@ export default {
         "a": "La fédération SAML (ou OIDC) contre le fournisseur d'identité d'entreprise",
         "x": "La fédération délègue l'authentification à l'IdP ; l'application ne voit jamais de mot de passe. SAML pour le SSO d'entreprise, OIDC pour les applications web modernes.",
         "wrong": [
-          "Stocker les mots de passe d'entreprise dans l'application SaaS elle-même",
+          "Stocker les mots de passe d'entreprise dans l'application SaaS elle-même, comme prévu",
           "Délivrer un seul compte de service partagé à tout le personnel",
           "Envoyer des mots de passe temporaires directement aux nouveaux utilisateurs par e-mail"
         ]
@@ -3640,7 +3640,7 @@ export default {
         "wrong": [
           "Prendre l'affirmation au pied de la lettre, en faisant entièrement confiance au fournisseur",
           "Demander un rabais plus important plutôt que des preuves",
-          "Exiger aussi ISO 27001 sans l'avoir vue, aveuglément"
+          "Exiger aussi ISO 27001 sans l'avoir vue"
         ]
       }
     }
@@ -3701,8 +3701,8 @@ export default {
         "x": "Le secret commité est compromis dès qu'il est poussé. Révoquez d'abord, puis corrigez le processus pour qu'il ne puisse pas se reproduire.",
         "wrong": [
           "Supprimer les clés du dernier commit et continuer",
-          "Restreindre l'accès au dépôt et continuer à utiliser les clés quand même",
-          "Envoyer un e-mail à l'équipe lui demandant de ne pas utiliser les clés"
+          "Restreindre l'accès au dépôt et continuer à utiliser les clés quand même, dans ce service",
+          "Envoyer un e-mail à l'équipe lui demandant de ne pas utiliser les clés, pour cette configuration"
         ]
       },
       "b4c87d0d-dd26-4496-8eef-738286432e7b": {

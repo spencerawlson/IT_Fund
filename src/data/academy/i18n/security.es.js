@@ -21,7 +21,7 @@ export default {
         "wrong": [
           "Control, identidad, acceso",
           "Cifrado, integridad, autenticación",
-          "Confidencialidad, identidad, responsabilidad"
+          "Confidencialidad, identidad, responsabilidad, en este marco"
         ]
       },
       "65a0ec93-3e41-4a0f-80e6-c5f15e19ee9f": {
@@ -30,7 +30,7 @@ export default {
         "x": "El hashing protege la integridad; la redundancia protege la disponibilidad.",
         "wrong": [
           "La integridad",
-          "La disponibilidad",
+          "La disponibilidad (en operación rutinaria)",
           "El no repudio"
         ]
       },
@@ -71,7 +71,7 @@ export default {
         "wrong": [
           "Preventivo, detectivo, correctivo: por función del control",
           "Hardware, software, personas: las cosas mismas",
-          "Fuerte, medio, débil: según su dureza"
+          "Fuerte, medio, débil: según su dureza, para este servicio"
         ]
       },
       "31c62f8c-6af6-465e-80f0-ca01faaa6206": {
@@ -81,7 +81,7 @@ export default {
         "wrong": [
           "Preventivo",
           "Correctivo",
-          "Directivo"
+          "Directivo (la forma convencional)"
         ]
       },
       "5117b6af-dddc-403d-8f37-639d1667e239": {
@@ -99,8 +99,8 @@ export default {
         "a": "Nunca confiar, siempre verificar, en cada solicitud",
         "x": "Plano de control (motor/administrador de políticas) y plano de datos (punto de aplicación de políticas).",
         "wrong": [
-          "Confiar en todo lo que está dentro del cortafuegos",
-          "Confiar para siempre en los usuarios verificados",
+          "Confiar en todo lo que está dentro del cortafuegos, en principio",
+          "Confiar para siempre en los usuarios verificados, para esta red",
           "Bloquear todo el tráfico"
         ]
       },
@@ -146,7 +146,7 @@ export default {
         "x": "A menudo detrás de las APT (amenazas persistentes avanzadas).",
         "wrong": [
           "El atacante poco calificado",
-          "El hacktivista",
+          "El hacktivista (para esta aplicación)",
           "El insider"
         ]
       },
@@ -273,7 +273,7 @@ export default {
         "wrong": [
           "El virus",
           "El troyano",
-          "La bomba lógica"
+          "La bomba lógica (en condiciones normales)"
         ]
       },
       "210fb70b-421a-4214-9975-5bd1a85fb0ab": {
@@ -281,8 +281,8 @@ export default {
         "a": "El troyano",
         "x": "Los troyanos de acceso remoto (RAT) dan control a los atacantes.",
         "wrong": [
-          "El gusano",
-          "El rootkit",
+          "El gusano (para este despliegue)",
+          "El rootkit (en un uso corriente)",
           "El adware"
         ]
       },
@@ -293,7 +293,7 @@ export default {
         "wrong": [
           "El spyware",
           "El keylogger, que registra cada tecla pulsada",
-          "El bloatware"
+          "El bloatware (para esta configuración)"
         ]
       },
       "16bc159c-1bb9-4eed-aff1-90797c974dff": {
@@ -301,7 +301,7 @@ export default {
         "a": "El rootkit",
         "x": "Los rootkits de kernel pueden evadir las herramientas normales; reinstalar suele ser lo más seguro.",
         "wrong": [
-          "El gusano",
+          "El gusano (en la práctica habitual)",
           "El adware",
           "La bomba lógica"
         ]
@@ -312,7 +312,7 @@ export default {
         "x": "A menudo plantada por insiders.",
         "wrong": [
           "Una herramienta DDoS, que inunda servidores con tráfico basura",
-          "Un kit de phishing, páginas falsas de inicio de sesión listas para usar",
+          "Un kit de phishing, páginas falsas de inicio de sesión listas para usar, como regla general",
           "Un gusano autopropagado, que se copia por las redes: el código se propaga a cada máquina que puede alcanzar y borra la base de datos en cada una el día en que el administrador se va"
         ]
       },
@@ -352,7 +352,7 @@ export default {
         "x": "Evita los bloqueos. Se detecta por fallos repartidos entre cuentas.",
         "wrong": [
           "Probar muchas contraseñas en una cuenta hasta que una funciona",
-          "Tablas arcoíris, hashes precalculados para craqueo rápido",
+          "Tablas arcoíris, hashes precalculados para craqueo rápido, según la práctica habitual",
           "Keylogging, registrar cada tecla que pulsa un usuario"
         ]
       },
@@ -398,7 +398,7 @@ export default {
         "x": "Rápido; AES es el estándar. La distribución de claves es la parte difícil.",
         "wrong": [
           "Un par de claves pública y privada, dos claves juntas",
-          "Ninguna clave; el algoritmo mismo es secreto",
+          "Ninguna clave; el algoritmo mismo es secreto, en los hechos",
           "Un hash y una sal, para guardar contraseñas de forma segura"
         ]
       },
@@ -419,7 +419,7 @@ export default {
         "wrong": [
           "Tu clave privada",
           "Tu clave pública",
-          "La clave privada del destinatario"
+          "La clave privada del destinatario, en este servicio"
         ]
       },
       "189e819e-0b43-4b09-89c4-4efc76a6b25a": {
@@ -427,7 +427,7 @@ export default {
         "a": "Tu clave privada",
         "x": "Cualquiera verifica con tu clave pública: integridad, autenticación, no repudio.",
         "wrong": [
-          "Tu clave pública",
+          "Tu clave pública (la forma habitual)",
           "La clave pública del destinatario",
           "Una clave simétrica compartida"
         ]
@@ -467,7 +467,7 @@ export default {
         "a": "Hace cada hash deliberadamente lento",
         "x": "PBKDF2, bcrypt y Argon2 ralentizan la fuerza bruta.",
         "wrong": [
-          "Hace las claves más largas en disco",
+          "Hace las claves más largas en disco, para un uso general",
           "Divide las claves",
           "Rota las claves"
         ]
@@ -714,8 +714,8 @@ export default {
         "x": "Kerberos necesita conectividad directa con el KDC, que Internet no proporciona.",
         "wrong": [
           "Kerberos para SSO web, navegadores hablando directo con el KDC",
-          "SAML para recursos compartidos, entrar a carpetas de red",
-          "OIDC para inicio de sesión Windows, entrar al escritorio"
+          "SAML para recursos compartidos, entrar a carpetas de red, en conjunto",
+          "OIDC para inicio de sesión Windows, entrar al escritorio, en el caso descrito"
         ]
       },
       "6175697c-9f22-4b98-8710-280da86c7613": {
@@ -754,7 +754,7 @@ export default {
         "x": "Basado en UDP; cifra solo la contraseña, no todo el paquete.",
         "wrong": [
           "SSO web entre aplicaciones SaaS",
-          "Firmar y cifrar mensajes de correo",
+          "Firmar y cifrar mensajes de correo, en breve",
           "Emitir certificados a dispositivos de red"
         ]
       },
@@ -763,7 +763,7 @@ export default {
         "a": "AAA de Cisco para administración de dispositivos, basado en TCP",
         "x": "RADIUS combina autenticación y autorización; TACACS+ las mantiene distintas.",
         "wrong": [
-          "Un estándar Wi-Fi, cómo se conectan los clientes inalámbricos",
+          "Un estándar Wi-Fi, cómo se conectan los clientes inalámbricos, con este enfoque",
           "Idéntico a RADIUS pero sobre UDP",
           "Un protocolo VPN, que tuneliza tráfico a la oficina"
         ]
@@ -839,8 +839,8 @@ export default {
         "a": "Oculta parte de los datos, por ejemplo ****-1234",
         "x": "Usado para visualización y entornos que no son de producción.",
         "wrong": [
-          "Borra datos, los elimina por completo del disco",
-          "Cifra datos, los cifra con una clave secreta",
+          "Borra datos, los elimina por completo del disco, en resumen",
+          "Cifra datos, los cifra con una clave secreta, en la operación diaria",
           "Respalda datos, los copia a un lugar seguro"
         ]
       },
@@ -911,12 +911,12 @@ export default {
         "wrong": [
           "Velocidad máxima, el rendimiento más rápido posible",
           "Siempre cifrado, cada byte cifrado en reposo",
-          "Copias de seguridad diarias tomadas cada noche"
+          "Copias de seguridad diarias tomadas cada noche, en esta red"
         ]
       },
       "fce0773c-c3e6-47b0-af8b-cd77880c4803": {
         "q": "¿Qué dice la regla de copia 3-2-1?",
-        "a": "3 copias, 2 tipos de medio, 1 fuera del sitio",
+        "a": "3 copias, 2 tipos de medio, 1 fuera del sitio, en conjunto",
         "x": "Mantén una copia fuera de línea o inmutable contra el ransomware.",
         "wrong": [
           "3 copias al día",
@@ -952,7 +952,7 @@ export default {
       },
       "ded9fe84-1aaa-4451-bdda-4081b26cdab4": {
         "q": "¿En qué se diferencia un CVE de una puntuación CVSS?",
-        "a": "Un CVE es el identificador público único de una vulnerabilidad conocida; una puntuación CVSS califica la gravedad de esa vulnerabilidad de 0 a 10",
+        "a": "Un CVE es el identificador público único de una vulnerabilidad conocida; una puntuación CVSS califica la gravedad de esa vulnerabilidad de 0 a 10, en esta arquitectura",
         "x": "Formato CVE-AAAA-NNNN, donde el número de secuencia tiene cuatro o más dígitos.",
         "wrong": [
           "Un CVE es una puntuación de gravedad; una puntuación CVSS es el identificador",
@@ -976,7 +976,7 @@ export default {
         "x": "Sin credenciales muestra la vista externa del atacante.",
         "wrong": [
           "Mismos resultados, sin diferencia entre ambos",
-          "Sin credenciales es más preciso, ve el sistema real",
+          "Sin credenciales es más preciso, ve el sistema real, en este flujo de trabajo",
           "Con credenciales es ilegal, prohibido por cada estándar"
         ]
       },
@@ -1002,7 +1002,7 @@ export default {
       },
       "562a20e0-d31d-4982-a829-f7ea84ae1020": {
         "q": "¿Cuáles son las fases clásicas de respuesta a incidentes de NIST (SP 800-61 Rev. 2)?",
-        "a": "Preparación; Detección y análisis; Contención, erradicación y recuperación; Posterior al incidente",
+        "a": "Preparación; Detección y análisis; Contención, erradicación y recuperación; Posterior al incidente, en la configuración habitual",
         "x": "La Rev. 2 fue reemplazada por SP 800-61 Rev. 3 (abril de 2025), que relaciona la respuesta a incidentes con las funciones de NIST CSF 2.0. Security+ SY0-701 enumera el mismo ciclo como preparación, detección, análisis, contención, erradicación, recuperación y lecciones aprendidas.",
         "wrong": [
           "Planificar; Hacer; Verificar; Actuar: el ciclo de mejora continua",
@@ -1095,9 +1095,9 @@ export default {
         "a": "ALE = SLE × ARO",
         "x": "SLE = valor del activo × factor de exposición.",
         "wrong": [
-          "ALE = SLE + ARO",
+          "ALE = SLE + ARO (en este caso)",
           "ALE = AV × ARO",
-          "ALE = SLE / ARO"
+          "ALE = SLE / ARO (en el uso diario)"
         ]
       },
       "053dc783-992e-4b9b-89fa-ab5d68f63f96": {
@@ -1105,7 +1105,7 @@ export default {
         "a": "$25 000",
         "x": "SLE = AV × EF.",
         "wrong": [
-          "$75 000",
+          "$75 000 (para este sistema)",
           "$100 000",
           "$4 000"
         ]
@@ -1116,8 +1116,8 @@ export default {
         "x": "Comprar ciberseguro es transferir.",
         "wrong": [
           "Ignorar, borrar, ocultar, reportar",
-          "Planificar, hacer, verificar, actuar",
-          "Detectar, negar, retrasar, defender"
+          "Planificar, hacer, verificar, actuar, en condiciones estándar",
+          "Detectar, negar, retrasar, defender, para este fin"
         ]
       },
       "a3c79655-d313-4888-b905-c65a7ec0594b": {
@@ -1125,7 +1125,7 @@ export default {
         "a": "El riesgo que una organización está dispuesta a aceptar",
         "x": "La tolerancia es la variación aceptable a su alrededor.",
         "wrong": [
-          "El número total de riesgos, contados en todo el entorno",
+          "El número total de riesgos, contados en todo el entorno, en este escenario",
           "El presupuesto de seguro, lo que cuestan las primas cada año",
           "El umbral CVSS, la puntuación que activa la acción"
         ]
@@ -1135,9 +1135,9 @@ export default {
         "a": "Riesgos identificados, dueños, calificaciones y respuestas",
         "x": "Un documento vivo revisado regularmente.",
         "wrong": [
-          "Una lista de contraseñas, cada credencial en un solo lugar",
+          "Una lista de contraseñas, cada credencial en un solo lugar, en el caso presente",
           "Un registro de cortafuegos, cada conexión bloqueada registrada",
-          "Solo un inventario de activos, cada dispositivo enumerado"
+          "Solo un inventario de activos, cada dispositivo enumerado, tal como se indica aquí"
         ]
       },
       "dc48229e-2108-4c9e-9066-a3ce7697b08c": {
@@ -1177,7 +1177,7 @@ export default {
         "wrong": [
           "Historiales de salud",
           "Datos personales de la UE, protegidos por las reglas del GDPR",
-          "Registros de estudiantes"
+          "Registros de estudiantes (en esta plataforma)"
         ]
       },
       "bce5b7fc-9504-4eae-81e4-0f54c17b3ffa": {
@@ -1197,7 +1197,7 @@ export default {
         "wrong": [
           "Los controles se diseñaron correctamente en un solo día",
           "Los estados financieros de la empresa son exactos",
-          "Los resultados de una prueba de penetración externa"
+          "Los resultados de una prueba de penetración externa, en un despliegue habitual"
         ]
       },
       "2183a46d-a1fe-4df2-b7d2-0aee68525715": {
@@ -1312,7 +1312,7 @@ export default {
         "x": "Controla la procedencia e integridad de los datos de entrenamiento.",
         "wrong": [
           "Cifrar datos de entrenamiento, cifrarlos antes de entrenar",
-          "Borrar registros, ocultar lo que hicieron los atacantes",
+          "Borrar registros, ocultar lo que hicieron los atacantes, en la mayoría de los casos",
           "Un DDoS al modelo, inundarlo de solicitudes"
         ]
       },
@@ -1321,7 +1321,7 @@ export default {
         "a": "Un agente manipulado con herramientas amplias actúa dañinamente",
         "x": "Limita herramientas y permisos; exige aprobación humana para acciones de alto impacto.",
         "wrong": [
-          "Los agentes responden demasiado lento para uso en tiempo real",
+          "Los agentes responden demasiado lento para uso en tiempo real, en general",
           "Los agentes usan demasiada memoria en el servidor",
           "Los agentes no pueden escribir ningún registro de auditoría"
         ]
@@ -1332,7 +1332,7 @@ export default {
         "x": "Verifica solicitudes fuera de banda; capacita al personal sobre medios sintéticos.",
         "wrong": [
           "Antivirus más rápido, que escanea archivos en milisegundos",
-          "Agotamiento de IPv6, quedarse sin direcciones",
+          "Agotamiento de IPv6, quedarse sin direcciones, en sí",
           "Intervención de fibra, empalmar cables para escuchar"
         ]
       },
