@@ -14,6 +14,7 @@ import cysaEn from '@/data/catalog/lessons/cysa';
 import awsSecurityEn from '@/data/catalog/lessons/aws-security';
 import aiEn from '@/data/catalog/lessons/ai';
 import terraformEn from '@/data/catalog/lessons/terraform';
+import cppEn from '@/data/catalog/lessons/cpp';
 import { LESSON_CONTENT_I18N, LESSON_I18N_QUEUE } from '@/data/catalog/lessonContentI18n';
 import { freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public';
 import { getLessonContent, getFreeLessonContentSync, clearContentCache } from '@/lib/content';
@@ -33,8 +34,9 @@ import { getLessonExcerpt } from '@/data/academy';
 // 2026-12-22), AWS Security – Specialty complete (10/10,
 // awss-threat-detect … awss-governance, 2026-12-22), AI
 // Engineering complete (9/9, ai-ml-basics … ai-governance,
-// 2026-12-22) and Terraform first 2 (2/9, tf-iac-basics,
-// tf-core-workflow, 2026-12-22), fr-FR + es — 172 lessons per
+// 2026-12-22), Terraform complete (9/9, tf-iac-basics …
+// tf-prod-security, 2026-12-22) and C++ first 1 (1/9,
+// cpp-basics, 2026-12-22), fr-FR + es — 180 lessons per
 // language.
 // LESSON_I18N_QUEUE is empty.
 const CYBER37 = Object.keys(cyberEn);
@@ -44,11 +46,12 @@ const SAA11 = Object.keys(awsSaaEn);
 const CYSA8 = Object.keys(cysaEn);
 const AWSS10 = Object.keys(awsSecurityEn);
 const AI9 = Object.keys(aiEn);
-const TF2 = Object.keys(terraformEn).slice(0, 2);
+const TF9 = Object.keys(terraformEn);
+const CPP1 = Object.keys(cppEn).slice(0, 1);
 const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn),
   ...Object.keys(introItEn), ...Object.keys(networkEn), ...Object.keys(linuxEn),
   ...CYBER37, ...Object.keys(gitEn),
-  ...Object.keys(pythonEn), ...ROUTING10, ...CLOUD9, ...SAA11, ...CYSA8, ...AWSS10, ...AI9, ...TF2];
+  ...Object.keys(pythonEn), ...ROUTING10, ...CLOUD9, ...SAA11, ...CYSA8, ...AWSS10, ...AI9, ...TF9, ...CPP1];
 const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn,
   ...cyberEn, ...gitEn,
   ...pythonEn, ...routingEn,
@@ -57,7 +60,8 @@ const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn,
   ...Object.fromEntries(CYSA8.map((id) => [id, cysaEn[id]])),
   ...Object.fromEntries(AWSS10.map((id) => [id, awsSecurityEn[id]])),
   ...Object.fromEntries(AI9.map((id) => [id, aiEn[id]])),
-  ...Object.fromEntries(TF2.map((id) => [id, terraformEn[id]])) };
+  ...Object.fromEntries(TF9.map((id) => [id, terraformEn[id]])),
+  ...Object.fromEntries(CPP1.map((id) => [id, cppEn[id]])) };
 
 function shape(lesson) {
   return {
@@ -71,8 +75,8 @@ function shape(lesson) {
   };
 }
 
-describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber 37 + Git + Python + Routing 10 + Cloud 9 + AWS SAA 11 + CySA+ 8 + AWS Security 10 + AI 9 + Terraform 2, fr/es)', () => {
-  it('translates all Security+, CISSP, Intro IT, Networking, Linux, all 37 Cyber, all Git, all Python, all Routing, all Cloud, all AWS SAA, all CySA+, all AWS Security, all AI and the first 2 Terraform lessons in fr and es', () => {
+describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber 37 + Git + Python + Routing 10 + Cloud 9 + AWS SAA 11 + CySA+ 8 + AWS Security 10 + AI 9 + Terraform 9 + C++ 1, fr/es)', () => {
+  it('translates all Security+, CISSP, Intro IT, Networking, Linux, all 37 Cyber, all Git, all Python, all Routing, all Cloud, all AWS SAA, all CySA+, all AWS Security, all AI, all Terraform and the first C++ lesson in fr and es', () => {
     for (const lang of ['fr', 'es']) {
       expect(Object.keys(LESSON_CONTENT_I18N[lang]).sort()).toEqual([...TRANSLATED].sort());
     }
@@ -221,8 +225,12 @@ describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber
     expect(getLessonExcerpt('tf-iac-basics', 'fr')).toContain('Terraform transforme');
     expect(getLessonExcerpt('tf-iac-basics', 'es')).toContain('Terraform convierte');
     expect(getLessonExcerpt('tf-core-workflow', 'fr')).not.toBe(getLessonExcerpt('tf-core-workflow', 'en'));
-    // tf-resources is not translated yet: French falls back to English.
-    expect(getLessonExcerpt('tf-resources', 'fr')).toBe(getLessonExcerpt('tf-resources', 'en'));
+    expect(getLessonExcerpt('tf-resources', 'fr')).toContain('Les ressources sont les noms de Terraform');
+    expect(getLessonExcerpt('tf-prod-security', 'es')).not.toBe(getLessonExcerpt('tf-prod-security', 'en'));
+    expect(getLessonExcerpt('cpp-basics', 'fr')).toContain('C++ est un langage compilé');
+    expect(getLessonExcerpt('cpp-basics', 'es')).toContain('C++ es un lenguaje compilado');
+    // cpp-types is not translated yet: French falls back to English.
+    expect(getLessonExcerpt('cpp-types', 'fr')).toBe(getLessonExcerpt('cpp-types', 'en'));
     expect(getLessonExcerpt('no-such-lesson', 'fr')).toBe('');
     expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual([]);
     // Deep dives serve translated excerpts in both languages.

@@ -1082,3 +1082,44 @@ lessons).
   serving English and reporting it.
   Deploy: FedServ pull + restart `itfund-backend` for premium
   lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
+
+## Phase 2 — Terraform finisher + C++ first 1 (2026-12-22)
+
+Next batch of 8 lessons, chosen by learner-path order: Terraform &
+Infrastructure as Code's last 7 lessons finish that course (9/9),
+then the next track in the remaining queue is C++ Programming
+(`cpp-basics`; C++ 1/9 lessons).
+
+- **Lesson bodies 8** (`tf-resources`, `tf-variables`,
+  `tf-expressions`, `tf-state-backends`, `tf-modules`,
+  `tf-meta-lifecycle`, `tf-prod-security`, `cpp-basics`), authored
+  in `src/data/catalog/lessons/i18n/terraform.<lang>.js`
+  (appended) and `src/data/catalog/lessons/i18n/cpp.<lang>.js`
+  (new), structure strictly parallel to the English sources
+  (parity pinned by `src/i18n/lessonI18n.test.js`). Census:
+  180/228 translated lessons per language.
+- **Cards 81/81, puzzles 3** (the same 8 decks:
+  10/11/10/10/10/10/10 for the 7 Terraform decks plus the
+  `tf-prod-security` order puzzle, 10 for `cpp-basics` plus its
+  order and numeric puzzles), authored in
+  `src/data/academy/i18n/terraform.<lang>.js` (appended) and
+  `src/data/academy/i18n/cpp.<lang>.js` (new), keyed by the
+  shared card/puzzle UUIDs (progress/rev untouched), deck
+  titles/summaries reused from the catalogue tranche.
+  Correct-answer length ranks are near-uniform in this tranche
+  (fr 22/19/20/20, es 21/19/20/21, longest→shortest; Terraform
+  18/18/18/17), so every overlay pool stays inside the
+  exporter's 20–30% per-rank guard (audit B-001/B-011/B-012).
+  Census: `translatedCards` 2,514/3,375,
+  `translatedDecks` 152/228, puzzles 39 per language.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind
+  the entitled content API; only excerpts and deck titles join the
+  public bundle (canary-pinned in `scripts/export-content.test.js`).
+- Remaining: 48/228 lesson bodies and 861/3,375 cards per
+  language (C++'s last 8 lessons `cpp-types` … `cpp-safety` are
+  the nearest finishers; then Go, Rust, SQL, Docker and
+  Kubernetes). Untranslated content keeps serving English and
+  reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium
+  lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
