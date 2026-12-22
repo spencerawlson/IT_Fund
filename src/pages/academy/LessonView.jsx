@@ -454,6 +454,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-billing-support-verbatim-16x9.mp4',
     poster: '/cl-billing-support-video-poster.jpg',
   },
+  // Dec 22 Python batch: Lessons py-basics/py-flow/py-collections, EN/fr-FR/es together.
+  'py-basics': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-basics-verbatim-16x9.mp4',
+    poster: '/py-basics-video-poster.jpg',
+  },
+  'py-flow': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-flow-verbatim-16x9.mp4',
+    poster: '/py-flow-video-poster.jpg',
+  },
+  'py-collections': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-collections-verbatim-16x9.mp4',
+    poster: '/py-collections-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -842,6 +855,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cl-billing-support': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-billing-support-fr-verbatim-16x9.mp4', poster: '/cl-billing-support-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-billing-support-es-verbatim-16x9.mp4', poster: '/cl-billing-support-es-video-poster.jpg' },
+  },
+  // Dec 22 Python batch: Lessons py-basics/py-flow/py-collections FR/ES.
+  'py-basics': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-basics-fr-verbatim-16x9.mp4', poster: '/py-basics-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-basics-es-verbatim-16x9.mp4', poster: '/py-basics-es-video-poster.jpg' },
+  },
+  'py-flow': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-flow-fr-verbatim-16x9.mp4', poster: '/py-flow-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-flow-es-verbatim-16x9.mp4', poster: '/py-flow-es-video-poster.jpg' },
+  },
+  'py-collections': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-collections-fr-verbatim-16x9.mp4', poster: '/py-collections-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-collections-es-verbatim-16x9.mp4', poster: '/py-collections-es-video-poster.jpg' },
   },
 };
 
