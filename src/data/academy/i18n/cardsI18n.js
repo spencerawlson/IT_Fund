@@ -105,7 +105,12 @@
 // 31 puzzles. Correct-answer length ranks in this tranche are
 // near-uniform per language (fr 50/46/48/47, es 46/48/49/48,
 // longest→shortest), keeping every overlay pool inside the
-// exporter's 20–30% per-rank guard.
+// exporter's 20–30% per-rank guard. Thirteenth tranche
+// (2026-12-22): AWS SAA saa-iam … saa-databases (144/144 cards, no
+// puzzles — AWS SAA 8/11 lessons), with their lesson bodies; census
+// 1,899 cards / 112 decks / 31 puzzles. Correct-answer length ranks
+// in this tranche are uniform per language (36/36/36/36,
+// longest→shortest).
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
@@ -127,12 +132,14 @@ import routingFr from './routing.fr.js';
 import routingEs from './routing.es.js';
 import cloudFr from './cloud.fr.js';
 import cloudEs from './cloud.es.js';
+import awsSaaFr from './aws-saa.fr.js';
+import awsSaaEs from './aws-saa.es.js';
 import catalogueTitlesFr from './catalogue-titles.fr.js';
 import catalogueTitlesEs from './catalogue-titles.es.js';
 
 export const CARDS_I18N = {
   // Catalogue title/summary overlays first: card-complete deck overlays
   // spread after them replace their title-only entries whole.
-  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr },
-  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs },
+  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr },
+  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs },
 };

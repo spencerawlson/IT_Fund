@@ -9,6 +9,7 @@ import cyberEn from '@/data/catalog/lessons/cyber';
 import gitEn from '@/data/catalog/lessons/git';
 import pythonEn from '@/data/catalog/lessons/python';
 import cloudEn from '@/data/catalog/lessons/cloud';
+import awsSaaEn from '@/data/catalog/lessons/aws-saa';
 import { LESSON_CONTENT_I18N, LESSON_I18N_QUEUE } from '@/data/catalog/lessonContentI18n';
 import { freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public';
 import { getLessonContent, getFreeLessonContentSync, clearContentCache } from '@/lib/content';
@@ -22,20 +23,23 @@ import { getLessonExcerpt } from '@/data/academy';
 // (37/37, cy-linux..secplus-thirdparty-scenarios in lesson order,
 // final 8 added 2026-12-22) and Git complete
 // (8/8) and Python complete (9/9) and Routing complete (10/10) and
-// Cloud complete (9/9),
-// fr-FR + es — 132 lessons per language.
+// Cloud complete (9/9) and AWS Solutions Architect – Associate
+// first 8 (8/11, saa-iam … saa-databases, 2026-12-22),
+// fr-FR + es — 140 lessons per language.
 // LESSON_I18N_QUEUE is empty.
 const CYBER37 = Object.keys(cyberEn);
 const ROUTING10 = Object.keys(routingEn);
 const CLOUD9 = Object.keys(cloudEn);
+const SAA8 = Object.keys(awsSaaEn).slice(0, 8);
 const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn),
   ...Object.keys(introItEn), ...Object.keys(networkEn), ...Object.keys(linuxEn),
   ...CYBER37, ...Object.keys(gitEn),
-  ...Object.keys(pythonEn), ...ROUTING10, ...CLOUD9];
+  ...Object.keys(pythonEn), ...ROUTING10, ...CLOUD9, ...SAA8];
 const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn,
   ...cyberEn, ...gitEn,
   ...pythonEn, ...routingEn,
-  ...Object.fromEntries(CLOUD9.map((id) => [id, cloudEn[id]])) };
+  ...Object.fromEntries(CLOUD9.map((id) => [id, cloudEn[id]])),
+  ...Object.fromEntries(SAA8.map((id) => [id, awsSaaEn[id]])) };
 
 function shape(lesson) {
   return {
@@ -49,8 +53,8 @@ function shape(lesson) {
   };
 }
 
-describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber 37 + Git + Python + Routing 10 + Cloud 9, fr/es)', () => {
-  it('translates all Security+, CISSP, Intro IT, Networking, Linux, all 37 Cyber, all Git, all Python, all Routing and all Cloud lessons in fr and es', () => {
+describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber 37 + Git + Python + Routing 10 + Cloud 9 + AWS SAA 8, fr/es)', () => {
+  it('translates all Security+, CISSP, Intro IT, Networking, Linux, all 37 Cyber, all Git, all Python, all Routing, all Cloud and the first 8 AWS SAA lessons in fr and es', () => {
     for (const lang of ['fr', 'es']) {
       expect(Object.keys(LESSON_CONTENT_I18N[lang]).sort()).toEqual([...TRANSLATED].sort());
     }
@@ -173,8 +177,11 @@ describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber
     expect(getLessonExcerpt('secplus-cloud-scenarios', 'es')).toContain('La seguridad en la nube es la disciplina');
     expect(getLessonExcerpt('secplus-netarch-scenarios', 'fr')).toContain("L'architecture réseau est la discipline");
     expect(getLessonExcerpt('secplus-thirdparty-scenarios', 'es')).toContain('Tu seguridad ahora depende de otras empresas');
-    // saa-iam is not translated yet: French falls back to English.
-    expect(getLessonExcerpt('saa-iam', 'fr')).toBe(getLessonExcerpt('saa-iam', 'en'));
+    expect(getLessonExcerpt('saa-iam', 'fr')).toContain("Toute architecture AWS repose sur l'identité");
+    expect(getLessonExcerpt('saa-iam', 'es')).toContain('Toda arquitectura de AWS se apoya en la identidad');
+    expect(getLessonExcerpt('saa-databases', 'fr')).not.toBe(getLessonExcerpt('saa-databases', 'en'));
+    // saa-caching-cdn is not translated yet: French falls back to English.
+    expect(getLessonExcerpt('saa-caching-cdn', 'fr')).toBe(getLessonExcerpt('saa-caching-cdn', 'en'));
     expect(getLessonExcerpt('no-such-lesson', 'fr')).toBe('');
     expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual([]);
     // Deep dives serve translated excerpts in both languages.
