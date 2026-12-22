@@ -137,8 +137,13 @@ const ALIASES = {
 
 // Every renderable subject id -> how to render it. Superset of the gallery, so deep-links survive
 // curation. Flow subjects are data-driven via FlowDiagram.
+function SwitchRenderer() {
+  const tr = useVizT();
+  return <><SwitchFoundations /><details className="mt-5"><summary className="cursor-pointer p-3 font-semibold">{tr('Advanced switching')}</summary><SwitchSimulator /></details></>;
+}
+
 export const RENDERERS = {
-  motherboard: Motherboard3D, switch: () => <><SwitchFoundations /><details className="mt-5"><summary className="cursor-pointer p-3 font-semibold">Advanced switching</summary><SwitchSimulator /></details></>, 'server-rack': () => <ServerRackSimulator />,
+  motherboard: Motherboard3D, switch: SwitchRenderer, 'server-rack': () => <ServerRackSimulator />,
   'rack-server': () => <RackServerSimulator />, ups: () => <UpsSimulator />,
   router: () => <><RouterFoundations /><RouterSimulator /></>, 'access-point': () => <><AccessPointFoundations /><AccessPointSimulator /></>,
   cloud: () => <CloudSimulator />, 'firewall-3d': () => <><FirewallFoundations /><NgfwSimulator /></>, nas: () => <NasSimulator />, 'patch-panel': () => <PatchPanelSimulator />,
@@ -194,13 +199,23 @@ const BUILD_IN_LAB = {
 const isWorkbench = (id) => id === 'motherboard' || id === 'server-rack' || id === 'switch' || id === 'rack-server' || id === 'cloud' || id === 'load-balancer' || id === 'git-workflow' || id === 'vpc';
 const is3D = (id) => (SUBJECT_BY_ID[id]?.kind || '') === '3d';
 
-export function stageVisibility(id, view = 'inspect') {
-  const hasExercise = Boolean(!EQUIPMENT_BY_SUBJECT[id] && VISUAL_EXERCISES[id]);
-  const activeView = hasExercise && view === 'practice' ? 'practice' : 'inspect';
+export function stageVisibility(id, view) {
+  const isEquipment = Boolean(EQUIPMENT_BY_SUBJECT[id]);
+  const hasExercise = Boolean(VISUAL_EXERCISES[id]);
+  // Equipment subjects open on the showcase Preview (get acquainted with the
+  // equipment first); Inspect reconnects the subject's existing simulator /
+  // workbench renderer, Practice its exercise. Other subjects open on Inspect.
+  const fallback = isEquipment ? 'preview' : 'inspect';
+  const valid = isEquipment
+    ? ['preview', 'inspect', ...(hasExercise ? ['practice'] : [])]
+    : ['inspect', ...(hasExercise ? ['practice'] : [])];
+  const activeView = valid.includes(view) ? view : fallback;
   return {
+    isEquipment,
     hasExercise,
-    showViewTabs: hasExercise,
+    showViewTabs: isEquipment || hasExercise,
     view: activeView,
+    showShowcase: activeView === 'preview',
     showVisualization: activeView === 'inspect',
     showExercise: hasExercise && activeView === 'practice',
   };
@@ -224,14 +239,11 @@ export function Stage({ id }) {
   const refs = getModulesForLab(id);
   const Renderer = RENDERERS[id];
   const exercise = VISUAL_EXERCISES[id];
-  // Visualization first: Inspect is the default, Practice is secondary.
-  const [view, setView] = useState('inspect');
-  const shell = stageVisibility(id, view);
-
   const device = EQUIPMENT_BY_SUBJECT[id];
-  if (device) {
-    return <EquipmentShowcase key={id} device={device} title={tr(displayLabel(meta, lang === 'en' ? undefined : tOr))} />;
-  }
+  // Equipment opens on the showcase Preview; everything else on Inspect.
+  // Practice is always secondary.
+  const [view, setView] = useState(device ? 'preview' : 'inspect');
+  const shell = stageVisibility(id, view);
 
   return (
     <div>
@@ -255,9 +267,13 @@ export function Stage({ id }) {
       </div>
 
       {shell.showViewTabs && <div className="mb-3 flex gap-2" role="group" aria-label={tr('Lab view')}>
+        {device && <button type="button" className="glass-btn min-h-[44px] flex-1 rounded-control px-4 py-2 text-sm aria-pressed:ring-2 sm:flex-none" aria-pressed={shell.view === 'preview'} onClick={() => setView('preview')}>{tr('Preview')}</button>}
         <button type="button" className="glass-btn min-h-[44px] flex-1 rounded-control px-4 py-2 text-sm aria-pressed:ring-2 sm:flex-none" aria-pressed={shell.view === 'inspect'} onClick={() => setView('inspect')}>{tr('Inspect')}</button>
-        <button type="button" className="glass-btn min-h-[44px] flex-1 rounded-control px-4 py-2 text-sm aria-pressed:ring-2 sm:flex-none" aria-pressed={shell.view === 'practice'} onClick={() => setView('practice')}>{tr('Practice')}</button>
+        {shell.hasExercise && <button type="button" className="glass-btn min-h-[44px] flex-1 rounded-control px-4 py-2 text-sm aria-pressed:ring-2 sm:flex-none" aria-pressed={shell.view === 'practice'} onClick={() => setView('practice')}>{tr('Practice')}</button>}
       </div>}
+      {shell.showShowcase && device && (
+        <EquipmentShowcase key={id} device={device} embedded />
+      )}
       {/* The exercise stays mounted (hidden in Inspect) so an in-progress
           attempt survives a trip to the visualization and back. */}
       {id === 'osi' && !shell.showVisualization && <Osi3D />}
@@ -268,7 +284,7 @@ export function Stage({ id }) {
       {shell.showVisualization && <div className="rounded-2xl border border-black/10 bg-white p-3 text-ink-1 shadow-[0_18px_50px_-18px_rgba(76,29,149,0.35)] sm:p-6">
         <ErrorBoundary key={id} label={t('visual.vizLabel')}>
           {is3D(id) ? (
-            <div className={isWorkbench(id) ? 'w-full' : 'h-[440px] w-full sm:h-[560px]'}>
+            <div className={isWorkbench(id) || device ? 'w-full' : 'h-[440px] w-full sm:h-[560px]'}>
               <React.Suspense fallback={(
                 <div className="flex h-full flex-col items-center justify-center gap-3 text-ink-3" role="status" aria-label={t('visual.loading3d')}>
                   <div className="h-8 w-8 animate-spin rounded-full border-2 border-ink-3 border-t-ink-1" />
