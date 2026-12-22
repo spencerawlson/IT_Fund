@@ -480,6 +480,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-automation-verbatim-16x9.mp4',
     poster: '/py-automation-video-poster.jpg',
   },
+  // Dec 22 Python batch 3: Lessons py-concurrency/py-testing-packaging/py-security-tools, EN/fr-FR/es together.
+  'py-concurrency': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-concurrency-verbatim-16x9.mp4',
+    poster: '/py-concurrency-video-poster.jpg',
+  },
+  'py-testing-packaging': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-testing-packaging-verbatim-16x9.mp4',
+    poster: '/py-testing-packaging-video-poster.jpg',
+  },
+  'py-security-tools': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-security-tools-verbatim-16x9.mp4',
+    poster: '/py-security-tools-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -894,6 +907,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'py-automation': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-automation-fr-verbatim-16x9.mp4', poster: '/py-automation-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-automation-es-verbatim-16x9.mp4', poster: '/py-automation-es-video-poster.jpg' },
+  },
+  // Dec 22 Python batch 3: Lessons py-concurrency/py-testing-packaging/py-security-tools FR/ES.
+  'py-concurrency': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-concurrency-fr-verbatim-16x9.mp4', poster: '/py-concurrency-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-concurrency-es-verbatim-16x9.mp4', poster: '/py-concurrency-es-video-poster.jpg' },
+  },
+  'py-testing-packaging': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-testing-packaging-fr-verbatim-16x9.mp4', poster: '/py-testing-packaging-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-testing-packaging-es-verbatim-16x9.mp4', poster: '/py-testing-packaging-es-video-poster.jpg' },
+  },
+  'py-security-tools': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-security-tools-fr-verbatim-16x9.mp4', poster: '/py-security-tools-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-security-tools-es-verbatim-16x9.mp4', poster: '/py-security-tools-es-video-poster.jpg' },
   },
 };
 
