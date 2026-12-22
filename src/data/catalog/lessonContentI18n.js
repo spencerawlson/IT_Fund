@@ -43,14 +43,16 @@ import awsSecurityFr from './lessons/i18n/aws-security.fr.js';
 import awsSecurityEs from './lessons/i18n/aws-security.es.js';
 import aiFr from './lessons/i18n/ai.fr.js';
 import aiEs from './lessons/i18n/ai.es.js';
+import terraformFr from './lessons/i18n/terraform.fr.js';
+import terraformEs from './lessons/i18n/terraform.es.js';
 
 /** Languages with lesson-body translations (English is the source). */
 export const LESSON_I18N_LANGS = ['fr', 'es'];
 
 /** @type {Record<string, Record<string, import('./schema').LessonContent>>} */
 export const LESSON_CONTENT_I18N = {
-  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr, ...gitFr, ...pythonFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr },
-  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs, ...gitEs, ...pythonEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs },
+  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr, ...gitFr, ...pythonFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr },
+  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs, ...gitEs, ...pythonEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs },
 };
 
 // Translation queue: empty — Security+ (9/9), CISSP (25/25, incl. all
@@ -67,9 +69,10 @@ export const LESSON_CONTENT_I18N = {
 // saa-storage-cost, 2026-12-22), CySA+ complete (8/8,
 // cysa-soc-foundations … cysa-reporting, 2026-12-22), AWS
 // Security – Specialty complete (10/10, awss-threat-detect …
-// awss-governance, 2026-12-22) and AI Engineering first 3 (3/9,
-// ai-ml-basics … ai-llm-basics, 2026-12-22) —
-// 164 lessons per language. Kept as the manifest a future track fills
+// awss-governance, 2026-12-22), AI Engineering complete (9/9,
+// ai-ml-basics … ai-governance, 2026-12-22) and Terraform first 2
+// (2/9, tf-iac-basics, tf-core-workflow, 2026-12-22) —
+// 172 lessons per language. Kept as the manifest a future track fills
 // in: lessons not yet translated, in lesson order, with exact
 // English-source counts (verified by lessonI18n.test.js).
 // Counts are per lesson, per language: fr and es each need this much work.

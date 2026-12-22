@@ -1039,3 +1039,46 @@ Engineering (`ai-ml-basics` … `ai-llm-basics`; AI 3/9 lessons).
   English and reporting it.
   Deploy: FedServ pull + restart `itfund-backend` for premium
   lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
+
+## Phase 2 — AI finisher + Terraform first 2 (2026-12-22)
+
+Next batch of 8 lessons, chosen by learner-path order: AI
+Engineering's last 6 lessons finish that course (9/9), then the
+next track in the remaining queue is Terraform & Infrastructure
+as Code (`tf-iac-basics`, `tf-core-workflow`; Terraform 2/9
+lessons).
+
+- **Lesson bodies 8** (`ai-rag`, `ai-apis-tools`,
+  `ai-finetune-eval`, `ai-agents`, `ai-security`,
+  `ai-governance`, `tf-iac-basics`, `tf-core-workflow`), authored
+  in `src/data/catalog/lessons/i18n/ai.<lang>.js` (appended) and
+  `src/data/catalog/lessons/i18n/terraform.<lang>.js` (new),
+  structure strictly parallel to the English sources (parity
+  pinned by `src/i18n/lessonI18n.test.js`, including the
+  `ai-rag` architecture diagram). Census: 172/228 translated
+  lessons per language.
+- **Cards 86/86, puzzles 3** (the same 8 decks: 11/11/10/11/11/10
+  for the 6 AI decks plus the `ai-rag` order puzzle, 11/11 for
+  the 2 Terraform decks plus the `tf-core-workflow` order and
+  numeric puzzles), authored in
+  `src/data/academy/i18n/ai.<lang>.js` (appended) and
+  `src/data/academy/i18n/terraform.<lang>.js` (new), keyed by the
+  shared card/puzzle UUIDs (progress/rev untouched), deck
+  titles/summaries reused from the catalogue tranche.
+  Correct-answer length ranks are near-uniform in this tranche
+  (22/21/22/21 per language, longest→shortest; AI 16/16/16/16,
+  Terraform 6/5/6/5), so every overlay pool stays inside the
+  exporter's 20–30% per-rank guard (audit B-001/B-011/B-012).
+  Census: `translatedCards` 2,433/3,375,
+  `translatedDecks` 144/228, puzzles 36 per language.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind
+  the entitled content API; only excerpts and deck titles join the
+  public bundle (canary-pinned in `scripts/export-content.test.js`).
+- Remaining: 56/228 lesson bodies and 942/3,375 cards per
+  language (Terraform's last 7 lessons `tf-resources` …
+  `tf-prod-security` are the nearest finishers; then C++, Go,
+  Rust, SQL, Docker and Kubernetes). Untranslated content keeps
+  serving English and reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium
+  lesson/card bodies; frontend (excerpts, deck titles) via Vercel.

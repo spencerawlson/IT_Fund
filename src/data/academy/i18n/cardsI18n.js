@@ -140,7 +140,14 @@
 // the AWS Security pool complete, the AWS Security exam now serves
 // fr/es under the all-or-nothing pool rule (pinned in
 // backend/test_content.py); the AI pool is not an exam pool and its
-// remaining decks still report English.
+// remaining decks still report English. Seventeenth tranche
+// (2026-12-22): AI Engineering finisher ai-rag … ai-governance
+// (64/64 cards, 1 puzzle — AI complete 9/9 lessons) plus Terraform
+// tf-iac-basics, tf-core-workflow (22/22 cards, 2 puzzles —
+// Terraform 2/9 lessons), with their lesson bodies; census 2,433
+// cards / 144 decks / 36 puzzles. Correct-answer length ranks in
+// this tranche are near-uniform per language (22/21/22/21,
+// longest→shortest; AI 16/16/16/16, Terraform 6/5/6/5).
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
@@ -170,12 +177,14 @@ import awsSecurityFr from './aws-security.fr.js';
 import awsSecurityEs from './aws-security.es.js';
 import aiFr from './ai.fr.js';
 import aiEs from './ai.es.js';
+import terraformFr from './terraform.fr.js';
+import terraformEs from './terraform.es.js';
 import catalogueTitlesFr from './catalogue-titles.fr.js';
 import catalogueTitlesEs from './catalogue-titles.es.js';
 
 export const CARDS_I18N = {
   // Catalogue title/summary overlays first: card-complete deck overlays
   // spread after them replace their title-only entries whole.
-  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr },
-  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs },
+  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr },
+  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs },
 };
