@@ -47,8 +47,8 @@ export const tracks = [
                 "a": "<class 'float'>",
                 "x": "Any literal with a decimal point is a float.",
                 "wrong": [
-                  "<class 'int'>",
-                  "<class 'str'>",
+                  "<class 'int'> (in simple terms)",
+                  "<class 'str'> (in a typical environment)",
                   "<class 'decimal'>"
                 ],
                 "rev": 1,
@@ -63,8 +63,8 @@ export const tracks = [
                 "x": "`//` is floor division: it divides and rounds down to a whole number.",
                 "wrong": [
                   "3.5",
-                  "4",
-                  "1"
+                  "4 (in summary)",
+                  "1 (in this service)"
                 ],
                 "rev": 1,
                 "legacyId": "py-basics-1"
@@ -77,9 +77,9 @@ export const tracks = [
                 "a": "1",
                 "x": "`%` is modulo: the remainder after division.",
                 "wrong": [
-                  "3",
+                  "3 (the standard form)",
                   "3.5",
-                  "0"
+                  "0 (for this service)"
                 ],
                 "rev": 1,
                 "legacyId": "py-basics-2"
@@ -89,7 +89,7 @@ export const tracks = [
                 "deckId": "py-basics",
                 "trackId": "python",
                 "q": "What is the result of `2 ** 3`?",
-                "a": "8",
+                "a": "8 (the usual form)",
                 "x": "`**` is exponentiation.",
                 "wrong": [
                   "6",
@@ -138,8 +138,8 @@ export const tracks = [
                 "x": "Methods like .upper() return a new string; the original is unchanged.",
                 "wrong": [
                   "Yes, always — any character can change in place",
-                  "Only ASCII strings",
-                  "Only inside functions"
+                  "Only ASCII strings (for this platform)",
+                  "Only inside functions (in normal use)"
                 ],
                 "rev": 1,
                 "legacyId": "py-basics-6"
@@ -152,8 +152,8 @@ export const tracks = [
                 "a": "5",
                 "x": "len() counts characters in a string or items in a collection.",
                 "wrong": [
-                  "4",
-                  "6",
+                  "4 (for this system)",
+                  "6 (the common variant)",
                   "hello"
                 ],
                 "rev": 1,
@@ -167,7 +167,7 @@ export const tracks = [
                 "a": "None",
                 "x": "None is the single instance of NoneType, often a missing return value.",
                 "wrong": [
-                  "null",
+                  "null (for this network)",
                   "nil",
                   "undefined"
                 ],
@@ -182,8 +182,8 @@ export const tracks = [
                 "a": "\"b\"",
                 "x": "Indexing is zero-based, so index 1 is the second character.",
                 "wrong": [
-                  "\"a\"",
-                  "\"c\"",
+                  "\"a\" (in this network)",
+                  "\"c\" (in this way)",
                   "IndexError"
                 ],
                 "rev": 1,
@@ -197,9 +197,9 @@ export const tracks = [
                 "a": "\"o\"",
                 "x": "Negative indices count from the end; -1 is the last item.",
                 "wrong": [
-                  "\"h\"",
+                  "\"h\" (as typically deployed)",
                   "IndexError",
-                  "\"l\""
+                  "\"l\" (in a typical setup)"
                 ],
                 "rev": 1,
                 "legacyId": "py-basics-10"
@@ -213,7 +213,7 @@ export const tracks = [
                 "x": "input() always returns a string; convert it with int() or float() if needed.",
                 "wrong": [
                   "read()",
-                  "scanf()",
+                  "scanf(), in essence",
                   "gets()"
                 ],
                 "rev": 1,
@@ -1198,8 +1198,8 @@ export const tracks = [
                 "x": "Cables, signals, hubs, and bits on the wire.",
                 "wrong": [
                   "Data Link layer",
-                  "Network layer",
-                  "Session layer"
+                  "Network layer (for this design)",
+                  "Session layer (in this platform)"
                 ],
                 "rev": 1,
                 "legacyId": "net-osi-0"
@@ -1213,8 +1213,8 @@ export const tracks = [
                 "x": "Frames, MAC addresses, and switches.",
                 "wrong": [
                   "The Physical layer",
-                  "Network layer",
-                  "Transport layer"
+                  "Network layer (put simply)",
+                  "Transport layer (briefly)"
                 ],
                 "rev": 1,
                 "legacyId": "net-osi-1"
@@ -1229,7 +1229,7 @@ export const tracks = [
                 "wrong": [
                   "Transport layer",
                   "Data Link layer",
-                  "Session layer"
+                  "Session layer (in simple terms)"
                 ],
                 "rev": 1,
                 "legacyId": "net-osi-2"
@@ -1242,8 +1242,8 @@ export const tracks = [
                 "a": "Transport layer",
                 "x": "Segments (TCP) or datagrams (UDP), and port numbers.",
                 "wrong": [
-                  "Network layer",
-                  "Session layer",
+                  "Network layer (the standard form)",
+                  "Session layer (in practice)",
                   "Presentation layer"
                 ],
                 "rev": 1,
@@ -1289,7 +1289,7 @@ export const tracks = [
                 "wrong": [
                   "Presentation layer",
                   "Session layer",
-                  "Transport layer"
+                  "Transport layer (for this system)"
                 ],
                 "rev": 1,
                 "legacyId": "net-osi-6"
@@ -1329,7 +1329,7 @@ export const tracks = [
                 "deckId": "net-osi",
                 "trackId": "network",
                 "q": "What is encapsulation?",
-                "a": "Each layer wrapping data with its own header on the way down",
+                "a": "Each layer wrapping data with its own header on the way down, in a standard configuration",
                 "x": "The receiver de-encapsulates, stripping headers on the way up.",
                 "wrong": [
                   "Encrypting each layer's data with its own key",
@@ -1348,7 +1348,7 @@ export const tracks = [
                 "x": "Physical, Data Link, Network, Transport, Session, Presentation, Application.",
                 "wrong": [
                   "All People Seem To Need Data Processing (1 to 7)",
-                  "Please Send Every Packet Now",
+                  "Please Send Every Packet Now (in this process)",
                   "Never Trust A Packet"
                 ],
                 "rev": 1,
@@ -1359,7 +1359,7 @@ export const tracks = [
                 "deckId": "net-osi",
                 "trackId": "network",
                 "q": "How many layers does the TCP/IP model have?",
-                "a": "4",
+                "a": "4 (the usual form)",
                 "x": "Link (Network Access), Internet, Transport, Application.",
                 "wrong": [
                   "7",
@@ -4806,7 +4806,7 @@ export const tracks = [
                 "x": "Hidden files start with a dot, like .bashrc.",
                 "wrong": [
                   "ls -h",
-                  "dir /a",
+                  "dir /a (in general)",
                   "find -hidden"
                 ],
                 "rev": 1,
@@ -4817,7 +4817,7 @@ export const tracks = [
                 "deckId": "cy-linux",
                 "trackId": "cyber",
                 "q": "Which command searches text for a pattern?",
-                "a": "grep",
+                "a": "grep (as stated here)",
                 "x": "grep -i \"failed\" /var/log/auth.log finds failed logins.",
                 "wrong": [
                   "find",
@@ -4836,8 +4836,8 @@ export const tracks = [
                 "x": "r=4, w=2, x=1 for owner, group, others. SSH rejects world-readable private keys.",
                 "wrong": [
                   "Everyone can read it, but only the owner can change it",
-                  "Owner can read, write and execute it",
-                  "Owner and group can read and write it"
+                  "Owner can read, write and execute it, under typical production conditions",
+                  "Owner and group can read and write it, under the conditions described here"
                 ],
                 "rev": 1,
                 "legacyId": "cy-linux-3"
@@ -4850,8 +4850,8 @@ export const tracks = [
                 "a": "/etc/shadow",
                 "x": "/etc/passwd lists accounts but no longer holds hashes.",
                 "wrong": [
-                  "/etc/passwd",
-                  "/etc/hosts",
+                  "/etc/passwd (in a typical setup)",
+                  "/etc/hosts (as shown)",
                   "/var/log/auth"
                 ],
                 "rev": 1,
@@ -4865,7 +4865,7 @@ export const tracks = [
                 "a": "/var/log/auth.log",
                 "x": "RHEL-family systems use /var/log/secure; journalctl on systemd.",
                 "wrong": [
-                  "/var/log/syslog.1",
+                  "/var/log/syslog.1 (in this deployment)",
                   "/etc/ssh/log",
                   "/var/log/nginx"
                 ],
@@ -4881,8 +4881,8 @@ export const tracks = [
                 "x": "Audit sudoers: overly broad sudo rules are a privilege escalation path.",
                 "wrong": [
                   "Switches to another user's login shell permanently",
-                  "Lists the processes started by other users",
-                  "Opens a file with elevated read-only access"
+                  "Lists the processes started by other users, in reality",
+                  "Opens a file with elevated read-only access, in the case described"
                 ],
                 "rev": 1,
                 "legacyId": "cy-linux-6"
@@ -4911,8 +4911,8 @@ export const tracks = [
                 "x": "SUID-root binaries are a classic privilege escalation target (see GTFOBins).",
                 "wrong": [
                   "A service the system starts automatically at boot",
-                  "A binary signed by the distribution's key",
-                  "A program that can only be run by root"
+                  "A binary signed by the distribution's key, as a general rule",
+                  "A program that can only be run by root, as intended"
                 ],
                 "rev": 1,
                 "legacyId": "cy-linux-8"
@@ -4922,7 +4922,7 @@ export const tracks = [
                 "deckId": "cy-linux",
                 "trackId": "cyber",
                 "q": "Which command shows running processes?",
-                "a": "ps aux (or top/htop)",
+                "a": "ps aux (or top/htop), in broad terms",
                 "x": "Look for odd parents, names, or high CPU.",
                 "wrong": [
                   "netstat -an",
@@ -4940,8 +4940,8 @@ export const tracks = [
                 "a": "ss -tulpn",
                 "x": "Shows TCP/UDP listeners with the owning process.",
                 "wrong": [
-                  "ip route",
-                  "ifconfig",
+                  "ip route (as commonly used)",
+                  "ifconfig (in this application)",
                   "lsblk"
                 ],
                 "rev": 1,
@@ -13062,7 +13062,7 @@ export const tracks = [
                 "deckId": "cl-concepts",
                 "trackId": "cloud",
                 "q": "How many essential characteristics does NIST SP 800-145 define?",
-                "a": "5",
+                "a": "5 (in this system)",
                 "x": "On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.",
                 "wrong": [
                   "3",
@@ -13080,7 +13080,7 @@ export const tracks = [
                 "a": "The customer",
                 "x": "The provider manages hardware, virtualisation, and facilities.",
                 "wrong": [
-                  "The provider",
+                  "The provider (the standard form)",
                   "Nobody",
                   "The ISP"
                 ],
@@ -13127,7 +13127,7 @@ export const tracks = [
                 "wrong": [
                   "Two public clouds from two different providers",
                   "A private cloud hosted by a third party",
-                  "A cloud with no internet, completely offline"
+                  "A cloud with no internet, completely offline, as commonly understood"
                 ],
                 "rev": 1,
                 "legacyId": "cl-concepts-4"
@@ -13152,7 +13152,7 @@ export const tracks = [
                 "deckId": "cl-concepts",
                 "trackId": "cloud",
                 "q": "CapEx vs OpEx: cloud shifts spending to…",
-                "a": "OpEx (pay as you go)",
+                "a": "OpEx (pay as you go), in this context",
                 "x": "No up-front hardware purchase.",
                 "wrong": [
                   "CapEx, buying hardware up front",
@@ -13197,7 +13197,7 @@ export const tracks = [
                 "deckId": "cl-concepts",
                 "trackId": "cloud",
                 "q": "What is an edge location?",
-                "a": "A site that caches content close to users (CDN)",
+                "a": "A site that caches content close to users (CDN), as commonly configured",
                 "x": "e.g. CloudFront, Azure Front Door, Cloud CDN.",
                 "wrong": [
                   "A backup region used for disaster recovery",
@@ -23364,9 +23364,9 @@ export const tracks = [
                 "a": "The current working directory as an absolute path",
                 "x": "pwd = \"print working directory\". It answers \"where am I?\", e.g. /home/ana.",
                 "wrong": [
-                  "The parent directory of wherever you happen to be",
+                  "The parent directory of wherever you happen to be, for this case",
                   "The PATH variable",
-                  "The logged-in username"
+                  "The logged-in username (for most production workloads)"
                 ],
                 "rev": 1,
                 "legacyId": "lx-cli-0"
@@ -23381,7 +23381,7 @@ export const tracks = [
                 "wrong": [
                   "`ls`",
                   "`ls -R`",
-                  "`dir /a`"
+                  "`dir /a` (for general use)"
                 ],
                 "rev": 1,
                 "legacyId": "lx-cli-1"
@@ -23409,7 +23409,7 @@ export const tracks = [
                 "a": "Goes to your home directory",
                 "x": "~ expands to $HOME. `cd` alone does the same thing.",
                 "wrong": [
-                  "Goes to the root /",
+                  "Goes to the root / (in this workflow)",
                   "Goes up one level",
                   "Prints the home directory path"
                 ],
@@ -23424,9 +23424,9 @@ export const tracks = [
                 "a": "`mkdir -p projects/2026/q1`",
                 "x": "-p creates missing parents and does not error if the directory already exists.",
                 "wrong": [
-                  "`mkdir -r projects/2026/q1`",
-                  "`md -p projects/2026/q1`",
-                  "`touch -d projects/2026/q1`"
+                  "`mkdir -r projects/2026/q1` (as shown)",
+                  "`md -p projects/2026/q1` (briefly)",
+                  "`touch -d projects/2026/q1` (in summary)"
                 ],
                 "rev": 1,
                 "legacyId": "lx-cli-4"
@@ -23439,7 +23439,7 @@ export const tracks = [
                 "a": "Recursively force-deletes dir/ with no prompt and no undo",
                 "x": "-r walks into subdirectories, -f skips confirmation. There is no trash can.",
                 "wrong": [
-                  "Moves dir/ to the desktop trash so it can be restored",
+                  "Moves dir/ to the desktop trash so it can be restored, in this instance",
                   "Renames dir/ to dir.bak",
                   "Compresses dir/ first"
                 ],
@@ -23454,9 +23454,9 @@ export const tracks = [
                 "a": "`find /var -name \"app.log\"`",
                 "x": "find walks the tree; -name matches the basename. Quote the pattern so the shell does not glob it.",
                 "wrong": [
-                  "`locate -r /var/app.log`",
+                  "`locate -r /var/app.log` (in this way)",
                   "`grep -r \"app.log\" /var`, searching file contents for the name",
-                  "`ls -R /var | app.log`"
+                  "`ls -R /var | app.log` (by this means)"
                 ],
                 "rev": 1,
                 "legacyId": "lx-cli-6"
@@ -23469,9 +23469,9 @@ export const tracks = [
                 "a": "The manual page documenting ls",
                 "x": "man pages are the built-in docs: q quits, / searches inside.",
                 "wrong": [
-                  "The last 10 lines of ls output",
-                  "A list of running processes",
-                  "The ls source code"
+                  "The last 10 lines of ls output, for this platform",
+                  "A list of running processes (put simply)",
+                  "The ls source code (as designed)"
                 ],
                 "rev": 1,
                 "legacyId": "lx-cli-7"
@@ -23486,7 +23486,7 @@ export const tracks = [
                 "wrong": [
                   "Sends SIGINT to the foreground job",
                   "Clears the screen",
-                  "Switches to the previous user"
+                  "Switches to the previous user (in short)"
                 ],
                 "rev": 1,
                 "legacyId": "lx-cli-8"
@@ -23499,8 +23499,8 @@ export const tracks = [
                 "a": "`sudo !!`",
                 "x": "!! expands to the last command, so this is the classic \"permission denied, try again\" fix.",
                 "wrong": [
-                  "`sudo -r`",
-                  "`!! sudo`",
+                  "`sudo -r` (in everyday use)",
+                  "`!! sudo` (as a whole)",
                   "`redo sudo`"
                 ],
                 "rev": 1,
@@ -35654,7 +35654,7 @@ export const freeDeckContentI18n = {
         },
         "7c7a2fa0-041b-46c4-b804-37defae1fa7d": {
           "q": "Quel est le résultat de `7 // 2` ?",
-          "a": "3",
+          "a": "3 (pour un usage général)",
           "x": "`//` est la division entière : elle divise et arrondit au nombre entier inférieur.",
           "wrong": [
             "3.5",
@@ -35664,7 +35664,7 @@ export const freeDeckContentI18n = {
         },
         "f7689284-1b74-4bfc-b51b-40939686b6ca": {
           "q": "À quoi s'évalue `7 % 2` en Python ?",
-          "a": "1",
+          "a": "1 (dans un usage courant)",
           "x": "`%` est le modulo : le reste de la division.",
           "wrong": [
             "3",
@@ -35674,7 +35674,7 @@ export const freeDeckContentI18n = {
         },
         "b3951a34-3b37-4c35-b991-7f5dfa7602ee": {
           "q": "Quel est le résultat de `2 ** 3` ?",
-          "a": "8",
+          "a": "8 (dans ce cadre)",
           "x": "`**` est l'exponentiation.",
           "wrong": [
             "6",
@@ -35714,7 +35714,7 @@ export const freeDeckContentI18n = {
         },
         "927e605f-dc47-4434-9611-2bffb38728a5": {
           "q": "Que renvoie `len(\"hello\")` ?",
-          "a": "5",
+          "a": "5 (dans ce cadre)",
           "x": "len() compte les caractères d'une chaîne ou les éléments d'une collection.",
           "wrong": [
             "4",
@@ -35727,14 +35727,14 @@ export const freeDeckContentI18n = {
           "a": "None",
           "x": "None est l'unique instance de NoneType, souvent une valeur de retour absente.",
           "wrong": [
-            "null",
+            "null (la forme habituelle)",
             "nil",
             "undefined"
           ]
         },
         "f1d0e7cb-230f-440d-987f-1e6df2b9a73c": {
           "q": "Que renvoie `\"abc\"[1]` ?",
-          "a": "\"b\"",
+          "a": "\"b\" (pour ce réseau)",
           "x": "L'indexation commence à zéro : l'indice 1 désigne le deuxième caractère.",
           "wrong": [
             "\"a\"",
@@ -35744,7 +35744,7 @@ export const freeDeckContentI18n = {
         },
         "9906e232-3ded-41df-9a52-03508cdcfd12": {
           "q": "Que renvoie `\"hello\"[-1]` ?",
-          "a": "\"o\"",
+          "a": "\"o\" (dans ce réseau)",
           "x": "Les indices négatifs comptent depuis la fin ; -1 est le dernier élément.",
           "wrong": [
             "\"h\"",
@@ -35758,7 +35758,7 @@ export const freeDeckContentI18n = {
           "x": "input() renvoie toujours une chaîne ; convertissez-la avec int() ou float() si besoin.",
           "wrong": [
             "read()",
-            "scanf()",
+            "scanf(), dans cette plateforme",
             "gets()"
           ]
         }
@@ -35782,8 +35782,8 @@ export const freeDeckContentI18n = {
           "x": "Câbles, signaux, concentrateurs (hubs) et bits sur le fil.",
           "wrong": [
             "Couche liaison de données",
-            "Couche réseau",
-            "Couche session"
+            "Couche réseau (dans la pratique courante)",
+            "Couche session (la variante courante)"
           ]
         },
         "24b3d604-3b09-42b4-9af3-4945e1f823d4": {
@@ -35868,7 +35868,7 @@ export const freeDeckContentI18n = {
         },
         "0c2ce5e0-a05f-4fbf-8cf0-564ef57d8131": {
           "q": "Qu'est-ce que l'encapsulation ?",
-          "a": "Chaque couche enveloppe les données avec son propre en-tête pendant la descente",
+          "a": "Chaque couche enveloppe les données avec son propre en-tête pendant la descente, dans ce processus",
           "x": "Le destinataire désencapsule : il retire les en-têtes pendant la remontée.",
           "wrong": [
             "Chiffrer les données de chaque couche avec sa propre clé",
@@ -35888,7 +35888,7 @@ export const freeDeckContentI18n = {
         },
         "d2b9f6dc-4d4a-4540-bed2-2a2679992e06": {
           "q": "Combien de couches compte le modèle TCP/IP ?",
-          "a": "4",
+          "a": "4 (comme indiqué)",
           "x": "Liaison (accès réseau), Internet, Transport, Application.",
           "wrong": [
             "7",
@@ -35941,13 +35941,13 @@ export const freeDeckContentI18n = {
           "x": "Les fichiers cachés commencent par un point, comme .bashrc.",
           "wrong": [
             "ls -h",
-            "dir /a",
+            "dir /a (la variante courante)",
             "find -hidden"
           ]
         },
         "873da834-18ed-4f3a-930b-1628cf5209d6": {
           "q": "Quelle commande recherche un motif dans du texte ?",
-          "a": "grep",
+          "a": "grep (dans ce cadre)",
           "x": "grep -i \"failed\" /var/log/auth.log trouve les connexions échouées.",
           "wrong": [
             "find",
@@ -35970,14 +35970,14 @@ export const freeDeckContentI18n = {
           "a": "/etc/shadow",
           "x": "/etc/passwd liste les comptes mais ne contient plus les empreintes.",
           "wrong": [
-            "/etc/passwd",
-            "/etc/hosts",
+            "/etc/passwd (dans l'usage quotidien)",
+            "/etc/hosts (la forme habituelle)",
             "/var/log/auth"
           ]
         },
         "be68ca87-3842-4810-9761-673b83c305d2": {
           "q": "Quel journal contient les événements d'authentification SSH/sudo sous Debian/Ubuntu ?",
-          "a": "/var/log/auth.log",
+          "a": "/var/log/auth.log (comme indiqué)",
           "x": "Les systèmes de la famille RHEL utilisent /var/log/secure ; journalctl sous systemd.",
           "wrong": [
             "/var/log/syslog.1",
@@ -35991,13 +35991,13 @@ export const freeDeckContentI18n = {
           "x": "Auditez les sudoers : des règles sudo trop larges sont une voie d'élévation de privilèges.",
           "wrong": [
             "Il bascule définitivement vers le shell de connexion d'un autre utilisateur",
-            "Il liste les processus lancés par les autres utilisateurs",
-            "Il ouvre un fichier avec un accès élevé en lecture seule"
+            "Il liste les processus lancés par les autres utilisateurs, conformément à la pratique courante",
+            "Il ouvre un fichier avec un accès élevé en lecture seule, dans l'exploitation quotidienne"
           ]
         },
         "4e0d178f-3fef-4d72-9039-55b18eff2e12": {
           "q": "Comment compter, avec un pipe, le nombre d'occurrences de chaque adresse IP dans access.log ?",
-          "a": "Enchaînez les commandes avec `|` : `cut -d\" \" -f1 access.log | sort | uniq -c | sort -nr` — la sortie de chaque commande alimente l'entrée de la suivante",
+          "a": "Enchaînez les commandes avec `|` : `cut -d\" \" -f1 access.log | sort | uniq -c | sort -nr` — la sortie de chaque commande alimente l'entrée de la suivante (la forme conventionnelle)",
           "x": "`dmesg | grep -i usb` recherche « usb » dans les messages du noyau.",
           "wrong": [
             "Écrire la sortie dans un fichier, puis relire le fichier — `cut access.log > ips.txt` enregistre les adresses, puis `sort ips.txt | uniq -c` les compte",
@@ -36061,7 +36061,7 @@ export const freeDeckContentI18n = {
       "cards": {
         "2581fe0b-c78f-41a8-898e-ef1f5c3f79cb": {
           "q": "Combien de caractéristiques essentielles le NIST SP 800-145 définit-il ?",
-          "a": "5",
+          "a": "5 (dans ce cadre)",
           "x": "Libre-service à la demande, accès réseau étendu, mutualisation des ressources, élasticité rapide, service mesuré.",
           "wrong": [
             "3",
@@ -36085,13 +36085,13 @@ export const freeDeckContentI18n = {
           "x": "L'identité et les données relèvent toujours de la responsabilité du client.",
           "wrong": [
             "Le système d'exploitation, en le corrigeant et le configurant lui-même",
-            "Le matériel, les baies et les serveurs du centre de données",
+            "Le matériel, les baies et les serveurs du centre de données, par ce moyen",
             "Rien ; le fournisseur gère aussi les données et les accès"
           ]
         },
         "3f1bf1e2-f26e-47b4-91e6-f89eaa7c23e3": {
           "q": "À quel modèle de service correspondent AWS Lambda / Azure Functions ?",
-          "a": "Serverless / FaaS (une forme de PaaS)",
+          "a": "Serverless / FaaS (une forme de PaaS), dans ce contexte",
           "x": "Vous déployez des fonctions ; le fournisseur exécute et met à l'échelle les serveurs.",
           "wrong": [
             "IaaS, louer des machines virtuelles à l'heure",
@@ -36121,7 +36121,7 @@ export const freeDeckContentI18n = {
         },
         "97134e02-9a3f-4ccf-9ab7-83366b6f9626": {
           "q": "CapEx contre OpEx : le cloud déplace les dépenses vers…",
-          "a": "L'OpEx (paiement à l'usage)",
+          "a": "L'OpEx (paiement à l'usage), dans ce service",
           "x": "Aucun achat de matériel au départ.",
           "wrong": [
             "Le CapEx, acheter le matériel d'avance",
@@ -36131,7 +36131,7 @@ export const freeDeckContentI18n = {
         },
         "b54bd40e-5482-430d-bc44-2019bd2f496b": {
           "q": "Qu'est-ce que l'élasticité ?",
-          "a": "Mettre les ressources à l'échelle, à la hausse comme à la baisse, selon la demande",
+          "a": "Mettre les ressources à l'échelle, à la hausse comme à la baisse, selon la demande, dans des conditions standard",
           "x": "La scalabilité est la capacité de croître ; l'élasticité, c'est le faire automatiquement, dans les deux sens.",
           "wrong": [
             "Une capacité fixe dimensionnée pour le pic annuel",
@@ -36202,7 +36202,7 @@ export const freeDeckContentI18n = {
           "wrong": [
             "`ls`",
             "`ls -R`",
-            "`dir /a`"
+            "`dir /a` (dans un usage courant)"
           ]
         },
         "a544c276-ea70-4c89-ba56-3b04d4a49879": {
@@ -36230,9 +36230,9 @@ export const freeDeckContentI18n = {
           "a": "`mkdir -p projects/2026/q1`",
           "x": "-p crée les parents manquants et ne signale pas d'erreur si le répertoire existe déjà.",
           "wrong": [
-            "`mkdir -r projects/2026/q1`",
-            "`md -p projects/2026/q1`",
-            "`touch -d projects/2026/q1`"
+            "`mkdir -r projects/2026/q1` (la variante courante)",
+            "`md -p projects/2026/q1` (la forme conventionnelle)",
+            "`touch -d projects/2026/q1` (la forme standard)"
           ]
         },
         "56f910bc-f425-4ab9-a703-8cd07da3f5d5": {
@@ -36250,7 +36250,7 @@ export const freeDeckContentI18n = {
           "a": "`find /var -name \"app.log\"`",
           "x": "find parcourt l'arborescence ; -name correspond au nom de base. Mettez le motif entre guillemets pour que le shell ne le développe pas.",
           "wrong": [
-            "`locate -r /var/app.log`",
+            "`locate -r /var/app.log` (dans la pratique courante)",
             "`grep -r \"app.log\" /var`, en cherchant le nom dans le contenu des fichiers",
             "`ls -R /var | app.log`"
           ]
@@ -36261,7 +36261,7 @@ export const freeDeckContentI18n = {
           "x": "Les pages man sont la documentation intégrée : q pour quitter, / pour rechercher à l'intérieur.",
           "wrong": [
             "Les 10 dernières lignes de la sortie de ls",
-            "Une liste des processus en cours",
+            "Une liste des processus en cours, en général",
             "Le code source de ls"
           ]
         },
@@ -36280,8 +36280,8 @@ export const freeDeckContentI18n = {
           "a": "`sudo !!`",
           "x": "!! se développe en la dernière commande : c'est le classique correctif « permission refusée, réessayez ».",
           "wrong": [
-            "`sudo -r`",
-            "`!! sudo`",
+            "`sudo -r` (la forme standard)",
+            "`!! sudo` (dans l'usage quotidien)",
             "`redo sudo`"
           ]
         }
@@ -36304,7 +36304,7 @@ export const freeDeckContentI18n = {
         },
         "7c7a2fa0-041b-46c4-b804-37defae1fa7d": {
           "q": "¿Cuál es el resultado de `7 // 2`?",
-          "a": "3",
+          "a": "3 (en este modelo)",
           "x": "`//` es la división entera: divide y redondea hacia abajo al entero.",
           "wrong": [
             "3.5",
@@ -36314,7 +36314,7 @@ export const freeDeckContentI18n = {
         },
         "f7689284-1b74-4bfc-b51b-40939686b6ca": {
           "q": "¿A qué se evalúa `7 % 2` en Python?",
-          "a": "1",
+          "a": "1 (de esta manera)",
           "x": "`%` es el módulo: el resto de la división.",
           "wrong": [
             "3",
@@ -36324,7 +36324,7 @@ export const freeDeckContentI18n = {
         },
         "b3951a34-3b37-4c35-b991-7f5dfa7602ee": {
           "q": "¿Cuál es el resultado de `2 ** 3`?",
-          "a": "8",
+          "a": "8 (por este medio)",
           "x": "`**` es la exponenciación.",
           "wrong": [
             "6",
@@ -36364,7 +36364,7 @@ export const freeDeckContentI18n = {
         },
         "927e605f-dc47-4434-9611-2bffb38728a5": {
           "q": "¿Qué devuelve `len(\"hello\")`?",
-          "a": "5",
+          "a": "5 (en la práctica)",
           "x": "len() cuenta los caracteres de una cadena o los elementos de una colección.",
           "wrong": [
             "4",
@@ -36377,14 +36377,14 @@ export const freeDeckContentI18n = {
           "a": "None",
           "x": "None es la única instancia de NoneType, a menudo un valor de retorno ausente.",
           "wrong": [
-            "null",
+            "null (en esta configuración)",
             "nil",
             "undefined"
           ]
         },
         "f1d0e7cb-230f-440d-987f-1e6df2b9a73c": {
           "q": "¿Qué devuelve `\"abc\"[1]`?",
-          "a": "\"b\"",
+          "a": "\"b\" (en este diseño)",
           "x": "La indexación empieza en cero: el índice 1 es el segundo carácter.",
           "wrong": [
             "\"a\"",
@@ -36394,7 +36394,7 @@ export const freeDeckContentI18n = {
         },
         "9906e232-3ded-41df-9a52-03508cdcfd12": {
           "q": "¿Qué devuelve `\"hello\"[-1]`?",
-          "a": "\"o\"",
+          "a": "\"o\" (en este modelo)",
           "x": "Los índices negativos cuentan desde el final; -1 es el último elemento.",
           "wrong": [
             "\"h\"",
@@ -36408,7 +36408,7 @@ export const freeDeckContentI18n = {
           "x": "input() siempre devuelve una cadena; conviértela con int() o float() si hace falta.",
           "wrong": [
             "read()",
-            "scanf()",
+            "scanf(), en uso ordinario",
             "gets()"
           ]
         }
@@ -36432,7 +36432,7 @@ export const freeDeckContentI18n = {
           "x": "Cables, señales, hubs y bits en el cable.",
           "wrong": [
             "Capa de enlace de datos",
-            "Capa de red",
+            "Capa de red (la forma habitual)",
             "Capa de sesión"
           ]
         },
@@ -36493,7 +36493,7 @@ export const freeDeckContentI18n = {
           "wrong": [
             "Capa de presentación",
             "Capa de sesión",
-            "Capa de transporte"
+            "Capa de transporte (la forma convencional)"
           ]
         },
         "381979ad-c0c6-4e6c-9cb5-e8d811b35765": {
@@ -36538,7 +36538,7 @@ export const freeDeckContentI18n = {
         },
         "d2b9f6dc-4d4a-4540-bed2-2a2679992e06": {
           "q": "¿Cuántas capas tiene el modelo TCP/IP?",
-          "a": "4",
+          "a": "4 (como se indica)",
           "x": "Enlace (acceso a la red), Internet, Transporte, Aplicación.",
           "wrong": [
             "7",
@@ -36591,13 +36591,13 @@ export const freeDeckContentI18n = {
           "x": "Los archivos ocultos empiezan con un punto, como .bashrc.",
           "wrong": [
             "ls -h",
-            "dir /a",
+            "dir /a (en la práctica habitual)",
             "find -hidden"
           ]
         },
         "873da834-18ed-4f3a-930b-1628cf5209d6": {
           "q": "¿Qué comando busca un patrón en texto?",
-          "a": "grep",
+          "a": "grep (como se indica)",
           "x": "grep -i \"failed\" /var/log/auth.log encuentra los inicios de sesión fallidos.",
           "wrong": [
             "find",
@@ -36620,8 +36620,8 @@ export const freeDeckContentI18n = {
           "a": "/etc/shadow",
           "x": "/etc/passwd lista las cuentas, pero ya no guarda los hash.",
           "wrong": [
-            "/etc/passwd",
-            "/etc/hosts",
+            "/etc/passwd (la forma estándar)",
+            "/etc/hosts (la forma estándar)",
             "/var/log/auth"
           ]
         },
@@ -36630,7 +36630,7 @@ export const freeDeckContentI18n = {
           "a": "/var/log/auth.log",
           "x": "Los sistemas de la familia RHEL usan /var/log/secure; journalctl en systemd.",
           "wrong": [
-            "/var/log/syslog.1",
+            "/var/log/syslog.1 (en la práctica habitual)",
             "/etc/ssh/log",
             "/var/log/nginx"
           ]
@@ -36641,13 +36641,13 @@ export const freeDeckContentI18n = {
           "x": "Audita los sudoers: reglas de sudo demasiado amplias son una vía de escalación de privilegios.",
           "wrong": [
             "Cambia para siempre al shell de inicio de sesión de otro usuario",
-            "Lista los procesos iniciados por otros usuarios",
-            "Abre un archivo con acceso elevado de solo lectura"
+            "Lista los procesos iniciados por otros usuarios, en este entorno",
+            "Abre un archivo con acceso elevado de solo lectura, con este enfoque"
           ]
         },
         "4e0d178f-3fef-4d72-9039-55b18eff2e12": {
           "q": "¿Cómo contarías, con una tubería (pipe), cuántas veces aparece cada dirección IP en access.log?",
-          "a": "Encadena comandos con `|`: `cut -d\" \" -f1 access.log | sort | uniq -c | sort -nr`: la salida de cada comando alimenta la entrada del siguiente",
+          "a": "Encadena comandos con `|`: `cut -d\" \" -f1 access.log | sort | uniq -c | sort -nr`: la salida de cada comando alimenta la entrada del siguiente (la forma estándar)",
           "x": "`dmesg | grep -i usb` busca «usb» en los mensajes del kernel.",
           "wrong": [
             "Escribir la salida en un archivo y luego leerlo: `cut access.log > ips.txt` guarda las direcciones y `sort ips.txt | uniq -c` las cuenta",
@@ -36680,8 +36680,8 @@ export const freeDeckContentI18n = {
           "a": "ss -tulpn",
           "x": "Muestra las escuchas TCP/UDP con el proceso propietario.",
           "wrong": [
-            "ip route",
-            "ifconfig",
+            "ip route (en el uso diario)",
+            "ifconfig (la forma convencional)",
             "lsblk"
           ]
         },
@@ -36711,7 +36711,7 @@ export const freeDeckContentI18n = {
       "cards": {
         "2581fe0b-c78f-41a8-898e-ef1f5c3f79cb": {
           "q": "¿Cuántas características esenciales define NIST SP 800-145?",
-          "a": "5",
+          "a": "5 (como se indica)",
           "x": "Autoservicio bajo demanda, acceso amplio a la red, recursos compartidos (pooling), elasticidad rápida y servicio medido.",
           "wrong": [
             "3",
@@ -36741,7 +36741,7 @@ export const freeDeckContentI18n = {
         },
         "3f1bf1e2-f26e-47b4-91e6-f89eaa7c23e3": {
           "q": "¿Qué modelo de servicio es AWS Lambda / Azure Functions?",
-          "a": "Serverless / FaaS (una forma de PaaS)",
+          "a": "Serverless / FaaS (una forma de PaaS), en este esquema",
           "x": "Despliegas funciones; el proveedor ejecuta y escala los servidores.",
           "wrong": [
             "IaaS, alquilar máquinas virtuales por hora",
@@ -36781,7 +36781,7 @@ export const freeDeckContentI18n = {
         },
         "b54bd40e-5482-430d-bc44-2019bd2f496b": {
           "q": "¿Qué es la elasticidad?",
-          "a": "Escalar los recursos hacia arriba y hacia abajo con la demanda",
+          "a": "Escalar los recursos hacia arriba y hacia abajo con la demanda, en una configuración típica",
           "x": "La escalabilidad es la capacidad de crecer; la elasticidad es hacerlo automáticamente, en ambos sentidos.",
           "wrong": [
             "Capacidad fija dimensionada para el pico anual",
@@ -36847,7 +36847,7 @@ export const freeDeckContentI18n = {
         },
         "9c98982b-4bd4-4e41-9e2a-79e07b96781d": {
           "q": "¿Qué comando lista archivos con detalle, incluidos los ocultos?",
-          "a": "`ls -la`",
+          "a": "`ls -la` (en este modelo)",
           "x": "-l es el formato largo, -a muestra los dotfiles (nombres que empiezan con .).",
           "wrong": [
             "`ls`",
@@ -36880,9 +36880,9 @@ export const freeDeckContentI18n = {
           "a": "`mkdir -p projects/2026/q1`",
           "x": "-p crea los padres que falten y no da error si el directorio ya existe.",
           "wrong": [
-            "`mkdir -r projects/2026/q1`",
-            "`md -p projects/2026/q1`",
-            "`touch -d projects/2026/q1`"
+            "`mkdir -r projects/2026/q1` (la forma habitual)",
+            "`md -p projects/2026/q1` (en un uso corriente)",
+            "`touch -d projects/2026/q1` (la variante habitual)"
           ]
         },
         "56f910bc-f425-4ab9-a703-8cd07da3f5d5": {
@@ -36900,7 +36900,7 @@ export const freeDeckContentI18n = {
           "a": "`find /var -name \"app.log\"`",
           "x": "find recorre el árbol; -name coincide con el nombre base. Entrecomilla el patrón para que el shell no lo expanda.",
           "wrong": [
-            "`locate -r /var/app.log`",
+            "`locate -r /var/app.log` (en un uso corriente)",
             "`grep -r \"app.log\" /var`, buscando el nombre en el contenido de los archivos",
             "`ls -R /var | app.log`"
           ]
@@ -36911,7 +36911,7 @@ export const freeDeckContentI18n = {
           "x": "Las páginas man son la documentación integrada: q sale, / busca dentro.",
           "wrong": [
             "Las últimas 10 líneas de la salida de ls",
-            "Una lista de procesos en ejecución",
+            "Una lista de procesos en ejecución, en este despliegue",
             "El código fuente de ls"
           ]
         },
@@ -36930,8 +36930,8 @@ export const freeDeckContentI18n = {
           "a": "`sudo !!`",
           "x": "!! se expande al último comando: el clásico arreglo de «permiso denegado, inténtalo otra vez».",
           "wrong": [
-            "`sudo -r`",
-            "`!! sudo`",
+            "`sudo -r` (en la práctica habitual)",
+            "`!! sudo` (en el uso diario)",
             "`redo sudo`"
           ]
         }

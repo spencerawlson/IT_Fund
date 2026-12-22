@@ -37,7 +37,7 @@ export default {
       },
       "7746e4f7-cb4d-4653-9324-2330945e7e19": {
         "q": "Quelle tactique ATT&CK couvre l'obtention d'un premier point d'appui ?",
-        "a": "Initial Access",
+        "a": "Initial Access (comme indiqué)",
         "x": "Par exemple l'hameçonnage (phishing), l'exploitation d'applications exposées sur Internet, des comptes valides.",
         "wrong": [
           "Execution",
@@ -61,8 +61,8 @@ export default {
         "x": "Par exemple RDP, SMB et ses partages d'administration, pass-the-hash.",
         "wrong": [
           "Privilege Escalation",
-          "Initial Access",
-          "Reconnaissance"
+          "Initial Access (dans l'usage quotidien)",
+          "Reconnaissance (dans la pratique courante)"
         ]
       },
       "3e53af6e-810e-431b-a447-0619929c6485": {
@@ -80,7 +80,7 @@ export default {
         "a": "Gouverner, identifier, protéger, détecter, répondre, rétablir",
         "x": "Le CSF 2.0 (2024) a ajouté la fonction Gouverner.",
         "wrong": [
-          "Planifier, faire, vérifier, agir",
+          "Planifier, faire, vérifier, agir, dans la plupart des environnements, dans ce processus",
           "Identifier, protéger, détecter, répondre, rétablir, sans aucune nouvelle fonction ajoutée",
           "Prévenir, détecter, corriger"
         ]
@@ -90,9 +90,9 @@ export default {
         "a": "L'adversaire, la capacité, l'infrastructure, la victime",
         "x": "Utilisé dans l'analyse du renseignement sur les menaces.",
         "wrong": [
-          "Les personnes, les processus et la technologie",
+          "Les personnes, les processus et la technologie, dans une configuration typique",
           "L'acteur de la menace, la vulnérabilité, l'impact et la probabilité",
-          "La menace, la vulnérabilité et l'impact"
+          "La menace, la vulnérabilité et l'impact, dans l'exploitation quotidienne"
         ]
       },
       "4f17a3e6-d4ee-4c16-ab46-75e1031d6379": {
@@ -110,7 +110,7 @@ export default {
         "a": "Un format et un transport pour partager le renseignement sur les menaces",
         "x": "Ils permettent aux outils d'échanger des IoC automatiquement.",
         "wrong": [
-          "Un langage de requête pour rechercher dans les données d'un SIEM",
+          "Un langage de requête pour rechercher dans les données d'un SIEM, dans un déploiement habituel",
           "Une paire de flux de menaces open source",
           "Un protocole pour pousser des règles de blocage d'un SIEM vers les pare-feu"
         ]
@@ -121,7 +121,7 @@ export default {
         "x": "Attaquer, observer la détection, ajuster, recommencer.",
         "wrong": [
           "Une équipe interne qui audite les règles de détection au regard de la politique écrite",
-          "Une équipe rouge externe engagée une fois par an",
+          "Une équipe rouge externe engagée une fois par an, dans la plupart des déploiements réels, comme indiqué",
           "L'équipe de communication pendant une brèche"
         ]
       },
@@ -131,8 +131,8 @@ export default {
         "x": "Moteurs de recherche, réseaux sociaux, DNS, journaux de transparence des certificats.",
         "wrong": [
           "Le renseignement recueilli auprès de sources classifiées",
-          "Le renseignement acheté sur les marchés du dark web",
-          "Le renseignement provenant d'initiés chez la cible"
+          "Le renseignement acheté sur les marchés du dark web, selon la pratique courante",
+          "Le renseignement provenant d'initiés chez la cible, dans des conditions standard"
         ]
       }
     },
@@ -192,7 +192,7 @@ export default {
         "x": "Une seule clé générique compromise touche tous les sous-domaines — délimitez le risque.",
         "wrong": [
           "Plusieurs noms de domaine sans rapport qui doivent partager un même certificat",
-          "La sécurisation de services joints par adresse IP",
+          "La sécurisation de services joints par adresse IP, pour la plupart des charges de production",
           "La signature de versions logicielles"
         ]
       },
@@ -202,7 +202,7 @@ export default {
         "x": "Le SAN liste chaque nom explicitement ; un certificat générique ne couvre que les sous-domaines d'un seul domaine.",
         "wrong": [
           "Quand vous devez couvrir tous les sous-domaines d'un seul nom de domaine",
-          "Quand vous devez chiffrer des e-mails",
+          "Quand vous devez chiffrer des e-mails, dans les hypothèses habituelles",
           "Quand vous devez chiffrer un disque"
         ]
       },
@@ -211,7 +211,7 @@ export default {
         "a": "Aucun tiers de confiance ne s'en porte garant",
         "x": "Très bien pour les tests ; la production exige une chaîne d'AC de confiance.",
         "wrong": [
-          "Il ne peut pas chiffrer le trafic",
+          "Il ne peut pas chiffrer le trafic, dans un environnement typique",
           "Il expire en 24 heures",
           "Il ne peut pas utiliser de clés de plus de 1024 bits"
         ]
@@ -241,8 +241,8 @@ export default {
         "a": "Les chiffrements par bloc chiffrent des morceaux de taille fixe ; les chiffrements par flux chiffrent bit par bit",
         "x": "AES est un chiffrement par bloc ; RC4 (déprécié) était un chiffrement par flux.",
         "wrong": [
-          "Les chiffrements par bloc chiffrent bit par bit ; les chiffrements par flux utilisent des morceaux de taille fixe",
-          "Les chiffrements par bloc n'ont pas besoin d'IV ; les chiffrements par flux en ont toujours besoin",
+          "Les chiffrements par bloc chiffrent bit par bit ; les chiffrements par flux utilisent des morceaux de taille fixe, en général",
+          "Les chiffrements par bloc n'ont pas besoin d'IV ; les chiffrements par flux en ont toujours besoin, dans la plupart des environnements",
           "Les chiffrements par flux sont toujours plus robustes que les chiffrements par bloc"
         ]
       },
@@ -252,7 +252,7 @@ export default {
         "x": "CBC seul a besoin d'un HMAC séparé pour détecter une altération.",
         "wrong": [
           "GCM utilise une clé plus longue que CBC",
-          "CBC est plus rapide et tout aussi sûr",
+          "CBC est plus rapide et tout aussi sûr, dans cette architecture",
           "CBC détecte déjà les altérations grâce à son remplissage"
         ]
       },
@@ -263,7 +263,7 @@ export default {
         "wrong": [
           "Le hachage utilise une clé publique pour signer ; le chiffrement utilise une clé privée pour masquer",
           "Les deux sont réversibles avec la bonne clé",
-          "Le chiffrement est à sens unique ; le hachage est réversible"
+          "Le chiffrement est à sens unique ; le hachage est réversible, conformément à la pratique courante, par ce moyen"
         ]
       },
       "3b6ce132-71ff-40d6-bd7b-da4f6a622000": {
@@ -272,13 +272,13 @@ export default {
         "x": "Pour RSA, on décrit souvent cela comme le chiffrement de l'empreinte. La vérification utilise la clé publique de l'expéditeur, rehache le message et compare.",
         "wrong": [
           "Chiffrer le message avec la clé publique du destinataire, puis hacher le texte chiffré",
-          "Hacher le message deux fois avec des algorithmes différents",
+          "Hacher le message deux fois avec des algorithmes différents, dans la plupart des déploiements réels",
           "Signer l'empreinte avec la clé publique de l'expéditeur"
         ]
       },
       "96df2fd9-b6f4-43f6-be1d-3f197ac8c567": {
         "q": "Un navigateur fait confiance au certificat d'un site web. Qu'a-t-il réellement vérifié ?",
-        "a": "La chaîne complète : la feuille signée par l'intermédiaire, l'intermédiaire par une racine de confiance",
+        "a": "La chaîne complète : la feuille signée par l'intermédiaire, l'intermédiaire par une racine de confiance, dans un déploiement habituel",
         "x": "Toute rupture — certificat expiré, nom incorrect, racine non fiable — déclenche un avertissement.",
         "wrong": [
           "Que le site utilise la dernière version de TLS",
@@ -328,12 +328,12 @@ export default {
       },
       "98d424e5-5461-40ea-bdb2-b7326c7d7e92": {
         "q": "RSA-2048 contre ECC P-256 : lequel est le plus robuste par bit ?",
-        "a": "ECC : une courbe de 256 bits rivalise avec RSA-3072 avec beaucoup moins de calcul",
+        "a": "ECC : une courbe de 256 bits rivalise avec RSA-3072 avec beaucoup moins de calcul, dans ce scénario",
         "x": "ECC convient aux mobiles et aux appareils contraints.",
         "wrong": [
           "RSA : les clés fondées sur la factorisation sont plus robustes, bit pour bit, que n'importe quelle courbe",
           "Ils sont équivalents à longueur de bits égale",
-          "La longueur en bits n'influe pas sur la robustesse"
+          "La longueur en bits n'influe pas sur la robustesse, dans la plupart des environnements, dans ce déploiement"
         ]
       },
       "9b9da1d8-e3ad-4eb7-8932-f060f711879d": {
@@ -381,7 +381,7 @@ export default {
         "a": "Générer plusieurs clés de travail à partir d'un seul secret maître",
         "x": "TLS dérive des clés de chiffrement et de MAC distinctes par sens, à partir du secret de la poignée de main.",
         "wrong": [
-          "Copier une clé vers un HSM de sauvegarde",
+          "Copier une clé vers un HSM de sauvegarde, dans des circonstances ordinaires",
           "Remplacer une clé compromise",
           "Publier une clé publique dans un annuaire pour que d'autres puissent la dériver"
         ]
@@ -403,7 +403,7 @@ export default {
         "wrong": [
           "La clé est trop courte : les clés AES des applications mobiles doivent faire au moins 4096 bits",
           "AES est cassé et ne devrait pas être utilisé",
-          "Les applications mobiles n'ont pas le droit de chiffrer des données"
+          "Les applications mobiles n'ont pas le droit de chiffrer des données, dans les déploiements typiques"
         ]
       }
     }
@@ -417,7 +417,7 @@ export default {
         "a": "La disponibilité d'abord, puis la confidentialité si des données sont aussi volées",
         "x": "La double extorsion ajoute une atteinte à la confidentialité à la perte de disponibilité.",
         "wrong": [
-          "L'intégrité seulement, parce que les fichiers sont modifiés",
+          "L'intégrité seulement, parce que les fichiers sont modifiés, pour la plupart des charges de travail",
           "Aucun, parce qu'aucune donnée ne quitte le réseau",
           "La confidentialité seulement, parce que les fichiers chiffrés ne peuvent plus être lus"
         ]
@@ -427,9 +427,9 @@ export default {
         "a": "L'intégrité : les données sont présentes et accessibles, mais indignes de confiance",
         "x": "Les sauvegardes restaurent la disponibilité ; seules des copies propres et vérifiées restaurent l'intégrité.",
         "wrong": [
-          "La confidentialité : tenir l'information à l'écart des regards non autorisés",
-          "L'authentification : la base de données n'a jamais vérifié qui a modifié les soldes",
-          "L'imputabilité : personne n'a journalisé qui a modifié les soldes"
+          "La confidentialité : tenir l'information à l'écart des regards non autorisés, dans des conditions normales",
+          "L'authentification : la base de données n'a jamais vérifié qui a modifié les soldes, en résumé",
+          "L'imputabilité : personne n'a journalisé qui a modifié les soldes, pour la plupart des charges de travail"
         ]
       },
       "d11ec4d3-c93f-4484-9bb7-6655ae313291": {
@@ -444,7 +444,7 @@ export default {
       },
       "494ee832-35b7-4cd2-81b2-9ea55a4de8cb": {
         "q": "Un attaquant écoute des connexions HTTP non chiffrées dans un café. Quel objectif ?",
-        "a": "La confidentialité",
+        "a": "La confidentialité (la variante courante)",
         "x": "HTTPS partout est la solution ; HSTS l'impose.",
         "wrong": [
           "La disponibilité",
@@ -477,9 +477,9 @@ export default {
         "a": "Prouver l'identité, accorder les autorisations, journaliser les actions",
         "x": "Vous vous authentifiez au VPN, vous êtes autorisé sur le partage finance, et la journalisation enregistre l'accès.",
         "wrong": [
-          "Accorder les autorisations, prouver l'identité, journaliser les actions",
-          "Prouver l'identité, journaliser les actions, accorder les autorisations",
-          "Journaliser les actions, prouver l'identité, accorder les autorisations"
+          "Accorder les autorisations, prouver l'identité, journaliser les actions, dans ce schéma",
+          "Prouver l'identité, journaliser les actions, accorder les autorisations, dans les faits",
+          "Journaliser les actions, prouver l'identité, accorder les autorisations, dans ce scénario"
         ]
       },
       "28930d6f-50d0-426e-8afe-14fa575424a4": {
@@ -488,7 +488,7 @@ export default {
         "x": "Sans journalisation, vous ne pouvez pas prouver qui a fait quoi.",
         "wrong": [
           "Des connexions plus rapides, parce que les sessions peuvent être mises en cache et rejouées en sécurité",
-          "Une application plus stricte des mots de passe",
+          "Une application plus stricte des mots de passe, dans des conditions normales d'exploitation",
           "Le chiffrement du trafic entre utilisateurs"
         ]
       },
@@ -507,7 +507,7 @@ export default {
         "a": "Aucune confiance implicite selon l'emplacement sur le réseau ; vérifier chaque demande en continu",
         "x": "Un portable compromis à l'intérieur du LAN ne bénéficie d'aucun passe-droit.",
         "wrong": [
-          "Faire confiance aux appareils du LAN ; vérifier ceux à distance",
+          "Faire confiance aux appareils du LAN ; vérifier ceux à distance, dans la plupart des environnements, au quotidien",
           "La confiance repose sur le seul emplacement sur le réseau",
           "La confiance zéro conserve le périmètre, mais le déplace du centre de données vers la périphérie du cloud"
         ]
@@ -519,7 +519,7 @@ export default {
         "wrong": [
           "Placer les invités sur un VLAN séparé",
           "Faire transiter le trafic plus vite par le cœur en supprimant les pare-feu internes",
-          "Fusionner les sous-réseaux pour simplifier la politique"
+          "Fusionner les sous-réseaux pour simplifier la politique, dans la plupart des environnements, par ce moyen"
         ]
       },
       "6455c1c3-d032-4660-a1ec-347e0d583891": {
@@ -529,7 +529,7 @@ export default {
         "wrong": [
           "Authentifier une fois à la connexion, puis faire confiance à la session jusqu'à son expiration",
           "Réauthentifier les utilisateurs une fois par an",
-          "Vérifier l'état de l'appareil seulement à l'inscription"
+          "Vérifier l'état de l'appareil seulement à l'inscription, dans la plupart des environnements, comme indiqué"
         ]
       },
       "ab3bf7a0-bcc2-408e-9993-90d20709ad64": {
@@ -568,8 +568,8 @@ export default {
         "x": "Classées selon des normes d'impact ; elles font partie de la sécurité physique du périmètre.",
         "wrong": [
           "Des jardinières",
-          "Des ralentisseurs qui freinent les véhicules à l'entrée",
-          "Des mâts de drapeau"
+          "Des ralentisseurs qui freinent les véhicules à l'entrée, au quotidien",
+          "Des mâts de drapeau, dans le cadre de l'exploitation quotidienne, pour ce service"
         ]
       },
       "5eeabf9a-94ab-47e2-82a0-a7f48ecd3384": {
@@ -597,8 +597,8 @@ export default {
         "a": "Le vol opportuniste de l'appareil lui-même",
         "x": "Il n'arrête pas un voleur déterminé muni d'une pince coupante — combinez-le avec le chiffrement.",
         "wrong": [
-          "Les attaques réseau à distance",
-          "L'infection par un logiciel malveillant",
+          "Les attaques réseau à distance, dans la configuration habituelle",
+          "L'infection par un logiciel malveillant, dans le cas présent",
           "Le talonnage par quelqu'un qui suit le personnel dans le bureau"
         ]
       },
@@ -617,7 +617,7 @@ export default {
         "a": "L'imputabilité des non-employés présents dans les zones sécurisées",
         "x": "Savoir qui était où, et quand — et ne jamais laisser un visiteur sans accompagnement près des zones sensibles.",
         "wrong": [
-          "Un enregistrement des visiteurs plus rapide",
+          "Un enregistrement des visiteurs plus rapide, dans une configuration de production classique",
           "L'accès au Wi-Fi invité",
           "Les limites d'occupation du bâtiment fixées par la réglementation incendie"
         ]
@@ -627,7 +627,7 @@ export default {
         "a": "Des facteurs d'authentification biométriques (quelque chose que vous êtes)",
         "x": "Ils authentifient l'identité ; ils ne remplacent pas l'autorisation.",
         "wrong": [
-          "Des facteurs de connaissance (quelque chose que vous savez)",
+          "Des facteurs de connaissance (quelque chose que vous savez), dans la mise en œuvre habituelle",
           "Des facteurs de possession (quelque chose que vous avez), stockés sur l'appareil",
           "Des facteurs de lieu (un endroit où vous êtes)"
         ]
@@ -649,7 +649,7 @@ export default {
         "wrong": [
           "Le point où le FAR est le plus bas",
           "Le taux auquel l'inscription échoue",
-          "La moyenne du FAR et du FRR"
+          "La moyenne du FAR et du FRR (la forme conventionnelle)"
         ]
       },
       "756e94fa-9f4b-4de8-a461-121a3897e41e": {
@@ -668,8 +668,8 @@ export default {
         "x": "Combinez-les avec un code PIN (connaissance) pour un vrai multifacteur.",
         "wrong": [
           "La connaissance : quelque chose que vous savez",
-          "L'inhérence : quelque chose que vous êtes",
-          "Le lieu : un endroit où vous êtes"
+          "L'inhérence : quelque chose que vous êtes, dans ce flux de travail",
+          "Le lieu : un endroit où vous êtes, dans ce dispositif"
         ]
       },
       "139970a6-8180-4c57-aa9b-e2ce7e83a722": {
@@ -688,7 +688,7 @@ export default {
         "x": "La personne qui approuve les paiements ne peut pas aussi les émettre.",
         "wrong": [
           "Faire tourner le personnel sur les tâches critiques",
-          "Un seul administrateur de confiance pour tous les systèmes",
+          "Un seul administrateur de confiance pour tous les systèmes, dans la plupart des déploiements réels, dans les faits",
           "Partager un compte administrateur entre deux personnes pour qu'elles se surveillent mutuellement"
         ]
       },
@@ -729,7 +729,7 @@ export default {
         "wrong": [
           "Deux mots de passe requis pour un seul compte, tapés par la même personne",
           "Deux pare-feu en série",
-          "Deux copies de sauvegarde des données"
+          "Deux copies de sauvegarde des données, dans la plupart des déploiements réels, pour ce service"
         ]
       },
       "2025e4d5-295f-40dd-91eb-f63589e64ab8": {
@@ -747,8 +747,8 @@ export default {
         "a": "Une mesure technique préventive contre l'accès sans surveillance",
         "x": "Elle empêche quelqu'un d'utiliser une session laissée sans surveillance ; badges, règles du bureau propre et chiffrement de disque ajoutent d'autres couches.",
         "wrong": [
-          "Une mesure détective qui enregistre les sessions inactives",
-          "Une mesure physique appliquée par le personnel des installations",
+          "Une mesure détective qui enregistre les sessions inactives, comme prévu",
+          "Une mesure physique appliquée par le personnel des installations, pour un usage général",
           "Une mesure corrective qui restaure les sessions après leur verrouillage"
         ]
       }
@@ -775,7 +775,7 @@ export default {
         "wrong": [
           "Une ouverture de session réussie",
           "Un nouveau service a été installé",
-          "Un compte a été verrouillé"
+          "Un compte a été verrouillé (selon la définition courante)"
         ]
       },
       "4f64c37b-a6c0-4d14-9ac8-e9ead5f6a7c1": {
@@ -783,8 +783,8 @@ export default {
         "a": "Une ouverture de session réussie",
         "x": "Le type d'ouverture de session 10 est RemoteInteractive (RDP).",
         "wrong": [
-          "Un échec d'ouverture de session",
-          "Un compte a été verrouillé",
+          "Un échec d'ouverture de session, dans cette plateforme",
+          "Un compte a été verrouillé (la forme standard)",
           "Un compte d'utilisateur a été créé"
         ]
       },
@@ -793,8 +793,8 @@ export default {
         "a": "Le journal d'audit de sécurité a été effacé",
         "x": "Un indicateur fort d'anti-forensique.",
         "wrong": [
-          "Un utilisateur a fermé sa session",
-          "Un service a été démarré",
+          "Un utilisateur a fermé sa session, dans un environnement typique",
+          "Un service a été démarré (la forme habituelle)",
           "La stratégie d'audit a été modifiée pour ne plus journaliser les échecs"
         ]
       },
@@ -810,7 +810,7 @@ export default {
       },
       "f0418122-e8a2-4ea1-9c4e-7195b61b3abd": {
         "q": "Quel champ d'en-tête d'e-mail montre le chemin parcouru par un message ?",
-        "a": "Received",
+        "a": "Received (dans ce cadre)",
         "x": "Lisez les en-têtes Received de bas en haut.",
         "wrong": [
           "Subject",
@@ -825,7 +825,7 @@ export default {
         "wrong": [
           "Ils chiffrent les e-mails entre serveurs de messagerie pour qu'ils ne puissent pas être lus en transit",
           "Ils filtrent le spam en notant les mots-clés",
-          "Ils analysent les pièces jointes à la recherche de logiciels malveillants connus"
+          "Ils analysent les pièces jointes à la recherche de logiciels malveillants connus, en bref"
         ]
       },
       "246c5edc-3c10-43a2-9dd7-7fd7be703eef": {
@@ -854,7 +854,7 @@ export default {
         "x": "Observez le comportement : fichiers déposés, clés de registre, appels réseau.",
         "wrong": [
           "Un partage réseau où les analystes conservent des copies d'échantillons pour les examiner plus tard",
-          "Une copie des données de production pour les tests",
+          "Une copie des données de production pour les tests, conformément à la pratique courante",
           "Un système leurre qui attire les attaquants"
         ]
       },
@@ -875,7 +875,7 @@ export default {
         "wrong": [
           "L'alerte s'est déclenchée, mais l'enquête a montré que l'activité était bénigne",
           "Une vraie attaque a eu lieu et aucune alerte ne s'est déclenchée",
-          "Une alerte de test générée pendant un exercice"
+          "Une alerte de test générée pendant un exercice, dans cette configuration"
         ]
       },
       "309193ef-a5ae-4491-9e40-8119a8f85ade": {
@@ -883,8 +883,8 @@ export default {
         "a": "Désactiver les services inutiles et fermer les ports inutilisés",
         "x": "Réduisez la surface d'attaque avant d'appliquer les correctifs : si rien n'écoute, rien ne peut être exploité.",
         "wrong": [
-          "Placer un nouveau pare-feu devant le serveur",
-          "Changer le mot de passe de chaque compte du serveur",
+          "Placer un nouveau pare-feu devant le serveur, dans un environnement de production typique",
+          "Changer le mot de passe de chaque compte du serveur, dans la plupart des environnements",
           "Activer la journalisation détaillée sur le serveur et laisser les services tourner"
         ]
       },
@@ -903,14 +903,14 @@ export default {
         "a": "Le chiffrement intégral du disque pour Windows, macOS et Linux",
         "x": "Protège les données au repos si l'appareil est perdu ou volé.",
         "wrong": [
-          "Des pare-feu hôtes pour chaque système d'exploitation",
-          "Des clients VPN intégrés à chaque système d'exploitation",
+          "Des pare-feu hôtes pour chaque système d'exploitation, pour ce réseau",
+          "Des clients VPN intégrés à chaque système d'exploitation, dans de nombreux cas",
           "Des analyseurs de logiciels malveillants intégrés à Windows, macOS et Linux"
         ]
       },
       "ec892784-1891-4c09-a06c-c3c0d3bfc8e5": {
         "q": "EDR contre antivirus traditionnel : quelle est la différence clé ?",
-        "a": "L'EDR enregistre le comportement et permet la réponse ; l'antivirus correspond surtout à des signatures",
+        "a": "L'EDR enregistre le comportement et permet la réponse ; l'antivirus correspond surtout à des signatures, dans des conditions standard",
         "x": "L'antivirus demande « est-ce connu comme mauvais ? » ; l'EDR demande « que vient de faire ce processus ? »",
         "wrong": [
           "L'antivirus enregistre le comportement et répond ; l'EDR correspond à des signatures",
@@ -933,14 +933,14 @@ export default {
         "a": "Il contrôle le trafic sur cette seule machine, même hors du réseau d'entreprise",
         "x": "Windows Defender Firewall with Advanced Security est l'exemple courant.",
         "wrong": [
-          "Il remplace l'antivirus sur le point de terminaison",
+          "Il remplace l'antivirus sur le point de terminaison, conformément à la pratique courante, dans ce modèle",
           "Il chiffre tout le trafic sortant de la machine, même sur les réseaux non fiables",
           "Il filtre le trafic de tout le sous-réseau"
         ]
       },
       "28902ff5-80b4-48b0-a6c0-d3e0ccaa2d14": {
         "q": "Un PC kiosque doit démarrer sur la même image propre à chaque redémarrage. Quelle mesure ?",
-        "a": "Une image de référence restaurée au redémarrage ou protégée en écriture",
+        "a": "Une image de référence restaurée au redémarrage ou protégée en écriture, dans les déploiements typiques",
         "x": "Empêche la persistance de tout changement, malveillant ou accidentel.",
         "wrong": [
           "Des mots de passe d'administrateur local plus forts sur le kiosque",
@@ -965,7 +965,7 @@ export default {
         "wrong": [
           "La configuration d'usine par défaut du fournisseur",
           "La version la plus récente du système d'exploitation avec les paramètres par défaut",
-          "Une sauvegarde chiffrée d'un système connu comme sain"
+          "Une sauvegarde chiffrée d'un système connu comme sain, dans la plupart des environnements, dans ce modèle"
         ]
       },
       "4877e970-4f4c-4e5f-92bd-f8266c0811ed": {
@@ -973,14 +973,14 @@ export default {
         "a": "Les logiciels malveillants sur USB s'exécuteraient sinon dès l'insertion",
         "x": "Un vecteur d'accès initial classique ; désactivez-le via GPO.",
         "wrong": [
-          "Cela ralentit les temps de démarrage et d'ouverture de session",
+          "Cela ralentit les temps de démarrage et d'ouverture de session, en usage ordinaire",
           "Cela consomme trop de mémoire sur les anciens hôtes et ralentit les ouvertures de session",
-          "Cela entre en conflit avec les pilotes d'imprimante"
+          "Cela entre en conflit avec les pilotes d'imprimante, dans des conditions ordinaires d'exploitation"
         ]
       },
       "2406bf5d-a1f0-484f-b2c2-996a192bbf29": {
         "q": "À quoi sert une CMDB dans les opérations de sécurité ?",
-        "a": "Un inventaire unique des actifs, de leurs propriétaires et de leurs configurations",
+        "a": "Un inventaire unique des actifs, de leurs propriétaires et de leurs configurations, selon la pratique courante",
         "x": "Vous ne pouvez ni protéger ni corriger ce dont vous ignorez l'existence.",
         "wrong": [
           "Un coffre pour stocker et faire tourner les mots de passe des comptes de service",
@@ -994,7 +994,7 @@ export default {
         "x": "L'étiquetage pilote la classification des données et les règles de manipulation.",
         "wrong": [
           "Pour suivre des biens physiques comme les bureaux et les chaises pour l'équipe des installations",
-          "Pour documenter les actifs en vue des demandes d'assurance",
+          "Pour documenter les actifs en vue des demandes d'assurance, pour la plupart des charges de production, dans ce système",
           "Pour ralentir les attaquants qui scannent le réseau"
         ]
       },
@@ -1013,8 +1013,8 @@ export default {
         "a": "Assaini (purgé ou détruit) selon NIST SP 800-88",
         "x": "Clear, Purge ou Destroy selon le support et sa sensibilité ; une suppression ou un formatage rapide ne suffit pas pour des PII.",
         "wrong": [
-          "Formaté rapidement une fois, puis revendu",
-          "Supprimé fichier par fichier, puis donné",
+          "Formaté rapidement une fois, puis revendu, dans une configuration typique",
+          "Supprimé fichier par fichier, puis donné, dans ce réseau",
           "Conservé indéfiniment dans une armoire verrouillée au cas où on en aurait besoin"
         ]
       },
@@ -1065,7 +1065,7 @@ export default {
         "wrong": [
           "Les agents sont toujours meilleurs, car ils n'ont jamais besoin de mise à jour une fois installés",
           "Le sans-agent fonctionne sans aucune connexion réseau",
-          "Le sans-agent voit plus de détails qu'un agent installé"
+          "Le sans-agent voit plus de détails qu'un agent installé, conformément à la pratique courante, en règle générale"
         ]
       },
       "b5271dbd-63fe-45ef-825a-ec7adec9a7bc": {
@@ -1073,8 +1073,8 @@ export default {
         "a": "Vérifier avant l'accès contre surveiller en continu après l'octroi de l'accès",
         "x": "La post-admission repère un appareil sain qui devient ensuite compromis.",
         "wrong": [
-          "La pré-admission ne vérifie que les invités ; le personnel y échappe",
-          "La post-admission n'a besoin ni d'agent ni de surveillance",
+          "La pré-admission ne vérifie que les invités ; le personnel y échappe, brièvement",
+          "La post-admission n'a besoin ni d'agent ni de surveillance, dans le cadre de l'exploitation quotidienne",
           "Les vérifications de post-admission ont lieu en premier, avant l'octroi de l'accès"
         ]
       },
@@ -1084,7 +1084,7 @@ export default {
         "x": "Le DLP cloud (CASB) couvre le SaaS. Superposez-les.",
         "wrong": [
           "Le DLP sur le point de terminaison est moins cher, donc le DLP réseau devient inutile une fois déployé",
-          "Le DLP réseau est plus rapide, donc le DLP sur le point de terminaison est inutile",
+          "Le DLP réseau est plus rapide, donc le DLP sur le point de terminaison est inutile, dans des conditions normales",
           "Ils entrent en conflit et ne peuvent pas fonctionner ensemble"
         ]
       },
@@ -1093,8 +1093,8 @@ export default {
         "a": "Un DLP avec des motifs PII sur les e-mails sortants",
         "x": "Ajustez les motifs pour ne pas bloquer le travail légitime.",
         "wrong": [
-          "L'antivirus du serveur de messagerie",
-          "Le système d'archivage des e-mails",
+          "L'antivirus du serveur de messagerie, dans la plupart des déploiements réels",
+          "Le système d'archivage des e-mails, dans ce processus",
           "Le chiffrement intégral du disque du portable de l'ingénieur"
         ]
       },
@@ -1145,7 +1145,7 @@ export default {
         "wrong": [
           "Le lundi matin, quand l'informatique est de retour",
           "Après 30 jours, une fois la passation et le transfert de connaissances terminés",
-          "Jamais ; gardez-le ouvert pour l'analyse forensique"
+          "Jamais ; gardez-le ouvert pour l'analyse forensique, dans la plupart des environnements, au quotidien"
         ]
       },
       "71cbcecb-74ec-475d-bb68-8fefa795e21f": {
@@ -1153,9 +1153,9 @@ export default {
         "a": "Clé matérielle > application d'authentification > SMS",
         "x": "Le SMS tombe face à l'échange de SIM ; le push seul souffre de la fatigue MFA.",
         "wrong": [
-          "SMS > application d'authentification > clé matérielle",
-          "Les trois résistent également au hameçonnage",
-          "Application d'authentification > clé matérielle > SMS"
+          "SMS > application d'authentification > clé matérielle (la variante courante)",
+          "Les trois résistent également au hameçonnage, dans la mise en œuvre habituelle",
+          "Application d'authentification > clé matérielle > SMS (la forme habituelle)"
         ]
       },
       "230dbd4a-58b2-4634-aa1d-49ca33af5dee": {
@@ -1163,8 +1163,8 @@ export default {
         "a": "Un seul endroit pour imposer le MFA, la politique de connexion et le déprovisionnement",
         "x": "Mais il devient un point de défaillance unique — durcissez l'IdP.",
         "wrong": [
-          "Des connexions réseau plus rapides, car les sessions sont mises en cache en périphérie",
-          "Des coûts de licence réduits pour chaque application",
+          "Des connexions réseau plus rapides, car les sessions sont mises en cache en périphérie, en exploitation courante",
+          "Des coûts de licence réduits pour chaque application, dans la plupart des déploiements réels, dans ce dispositif",
           "Il supprime entièrement les mots de passe"
         ]
       },
@@ -1193,9 +1193,9 @@ export default {
         "a": "Pour retirer les permissions accumulées et inutiles",
         "x": "Les managers attestent que l'accès de leur équipe est toujours requis.",
         "wrong": [
-          "Pour annuler les licences logicielles inutilisées",
+          "Pour annuler les licences logicielles inutilisées, pour ce déploiement",
           "Pour satisfaire une exigence de connexion au Wi-Fi d'entreprise",
-          "Pour accélérer les connexions des utilisateurs"
+          "Pour accélérer les connexions des utilisateurs, en règle générale"
         ]
       },
       "0a435910-95f1-4bdb-a73c-1eaefbf5e50f": {
@@ -1213,9 +1213,9 @@ export default {
         "a": "Des droits élevés accordés pour une fenêtre limitée, puis révoqués automatiquement",
         "x": "Il supprime le privilège permanent sans ralentir le vrai travail.",
         "wrong": [
-          "Des droits d'administrateur permanents pour le personnel d'astreinte",
+          "Des droits d'administrateur permanents pour le personnel d'astreinte, dans le cas décrit",
           "Des droits d'administrateur accordés le week-end seulement",
-          "Un mot de passe d'administrateur partagé, emprunté par e-mail quand on en a besoin"
+          "Un mot de passe d'administrateur partagé, emprunté par e-mail quand on en a besoin, dans cette conception"
         ]
       },
       "6440539b-5b45-40ff-9092-84561647dc37": {
@@ -1236,7 +1236,7 @@ export default {
     "cards": {
       "2f35a56f-597e-4207-a1a4-623e7904c6c3": {
         "q": "APT contre attaquant opportuniste : quelle est la différence ?",
-        "a": "Les APT sont dotées de ressources, patientes et ciblées ; les acteurs opportunistes ratissent large",
+        "a": "Les APT sont dotées de ressources, patientes et ciblées ; les acteurs opportunistes ratissent large, dans les déploiements typiques",
         "x": "Les APT restent des mois à poursuivre des objectifs précis ; les acteurs opportunistes diffusent largement rançongiciels et hameçonnage.",
         "wrong": [
           "Les APT agissent le plus vite ; les acteurs opportunistes sont lents et patients",
@@ -1251,7 +1251,7 @@ export default {
         "wrong": [
           "Un profit financier rapide",
           "Se bâtir une réputation en ligne auprès des autres pirates",
-          "Tester des outils en vue d'une vente ultérieure"
+          "Tester des outils en vue d'une vente ultérieure, de cette manière"
         ]
       },
       "9690ce0c-11b3-480c-8a77-3b69d7aa2465": {
@@ -1269,8 +1269,8 @@ export default {
         "a": "Insiders malveillants, négligents et compromis",
         "x": "Les insiders négligents qui cliquent sur l'hameçonnage causent autant de dégâts que les malveillants.",
         "wrong": [
-          "Insiders administrateur, utilisateur et invité",
-          "Insiders rouge, bleu et violet",
+          "Insiders administrateur, utilisateur et invité, en soi",
+          "Insiders rouge, bleu et violet, selon la pratique courante",
           "Insiders internes, externes et partenaires, selon leur lieu de travail"
         ]
       },
@@ -1279,7 +1279,7 @@ export default {
         "a": "Le gain financier direct : rançongiciels, fraude, vol",
         "x": "Ils exploitent le rançongiciel en tant que service comme une entreprise.",
         "wrong": [
-          "La protestation politique",
+          "La protestation politique (dans une configuration de production classique)",
           "La curiosité de recherche et la découverte de nouvelles vulnérabilités",
           "La défense nationale"
         ]
@@ -1340,7 +1340,7 @@ export default {
         "x": "Les insiders comme les APT font ce travail.",
         "wrong": [
           "Voler du matériel de bureau physique",
-          "Recueillir des preuves pour un procès",
+          "Recueillir des preuves pour un procès, pour cette configuration",
           "Étudier les dépôts publics et rapports annuels des concurrents"
         ]
       },
@@ -1350,7 +1350,7 @@ export default {
         "x": "L'UEBA et le moindre privilège sont les contre-mesures.",
         "wrong": [
           "Les pare-feu périmétriques sont trop faibles pour arrêter qui que ce soit",
-          "Les insiders sont des attaquants externes déguisés",
+          "Les insiders sont des attaquants externes déguisés, dans ce modèle",
           "Les VPN permettent à n'importe qui de contourner le périmètre"
         ]
       },
@@ -1360,8 +1360,8 @@ export default {
         "x": "Le chiffrement intégral du disque et les scellés inviolables l'atténuent.",
         "wrong": [
           "Un e-mail d'hameçonnage se faisant passer pour le personnel d'un hôtel au sujet d'une réservation",
-          "Un insider malveillant dans l'équipe de ménage",
-          "Une attaque sur le Wi-Fi d'un hôtel depuis le hall"
+          "Un insider malveillant dans l'équipe de ménage, dans ce déploiement",
+          "Une attaque sur le Wi-Fi d'un hôtel depuis le hall, avec cette approche"
         ]
       },
       "da585db0-a1fd-4d25-8283-e97ab0056148": {
@@ -1369,7 +1369,7 @@ export default {
         "a": "Compromettre un fournisseur ou un canal de mise à jour pour atteindre ses clients",
         "x": "SolarWinds : une mise à jour empoisonnée, des milliers de victimes.",
         "wrong": [
-          "Le vol d'expéditions de matériel en transit",
+          "Le vol d'expéditions de matériel en transit, pour la plupart des charges de production, pour ce déploiement",
           "Un DDoS contre le site web d'un fournisseur",
           "Un e-mail d'hameçonnage envoyé au personnel d'un fournisseur pour voler leurs mots de passe"
         ]
@@ -1381,7 +1381,7 @@ export default {
         "wrong": [
           "Le whaling est de masse ; le spear phishing vise les dirigeants",
           "Le spear phishing est de masse ; le whaling vise les individus",
-          "Les trois sont de masse ; seul le leurre diffère"
+          "Les trois sont de masse ; seul le leurre diffère, tel qu'énoncé ici"
         ]
       },
       "4c04378f-4870-4fd0-8b90-d93b06e4388b": {
@@ -1400,7 +1400,7 @@ export default {
         "x": "Souvent de fausses alertes de livraison ou de banque avec des liens malveillants.",
         "wrong": [
           "L'hameçonnage par e-mail",
-          "L'hameçonnage par les réseaux sociaux",
+          "L'hameçonnage par les réseaux sociaux, dans les hypothèses habituelles",
           "L'hameçonnage livré par des applications de messagerie instantanée comme Slack"
         ]
       },
@@ -1421,7 +1421,7 @@ export default {
         "wrong": [
           "Un script que le personnel du centre d'assistance suit à chaque appel",
           "Tester un logiciel avant sa sortie",
-          "Ouvrir des tickets pour des demandes d'accès"
+          "Ouvrir des tickets pour des demandes d'accès, pour cette conception"
         ]
       },
       "d3a7b719-1f84-498b-82ef-57e33aa4c927": {
@@ -1429,7 +1429,7 @@ export default {
         "a": "Attirer les victimes avec quelque chose de tentant",
         "x": "La clé USB abandonnée sur le parking est le classique.",
         "wrong": [
-          "Inonder une boîte aux lettres de spam",
+          "Inonder une boîte aux lettres de spam, dans un déploiement habituel",
           "Suivre une personne autorisée à travers une porte sécurisée",
           "Appeler le personnel en se faisant passer pour l'informatique"
         ]
@@ -1440,7 +1440,7 @@ export default {
         "x": "Atténuez-le avec des sas, des tourniquets et une culture de l'interpellation.",
         "wrong": [
           "Inonder un réseau de paquets pour qu'un appareil échoue en s'ouvrant",
-          "Regarder quelqu'un taper un code PIN",
+          "Regarder quelqu'un taper un code PIN, dans des circonstances ordinaires",
           "Fouiller des documents jetés"
         ]
       },
@@ -1449,8 +1449,8 @@ export default {
         "a": "Compromettre les sites web que vos cibles fréquentent",
         "x": "Au lieu d'attaquer la cible, empoisonnez son approvisionnement en eau.",
         "wrong": [
-          "Inonder le réseau de la cible de trafic",
-          "Envoyer à la cible une pièce jointe malveillante",
+          "Inonder le réseau de la cible de trafic, dans des conditions standard",
+          "Envoyer à la cible une pièce jointe malveillante, sur cette base",
           "Enregistrer un domaine qui ressemble à celui de la cible"
         ]
       },
@@ -1460,7 +1460,7 @@ export default {
         "x": "Utilisé pour les pages d'hameçonnage et la récolte d'identifiants.",
         "wrong": [
           "Corriger les fautes de frappe dans les e-mails d'hameçonnage",
-          "Une fonction DNS qui corrige les noms mal tapés",
+          "Une fonction DNS qui corrige les noms mal tapés, dans le cas présent",
           "Enregistrer les frappes au clavier d'une victime pour capturer les URL tapées"
         ]
       },
@@ -1470,7 +1470,7 @@ export default {
         "x": "Les acteurs étatiques les mènent via de faux personas et des botnets.",
         "wrong": [
           "Une campagne marketing légitime",
-          "Un DDoS coordonné contre des sites d'actualité",
+          "Un DDoS coordonné contre des sites d'actualité, dans la plupart des environnements, sur cette base",
           "Une campagne coordonnée pour corriger les systèmes vulnérables d'un secteur"
         ]
       },
@@ -1480,7 +1480,7 @@ export default {
         "x": "Plus difficile à repérer, car le message d'origine était réel.",
         "wrong": [
           "Envoyer le même e-mail d'hameçonnage à beaucoup de gens à la fois",
-          "Copier la page de connexion d'un site web",
+          "Copier la page de connexion d'un site web, dans le cadre de l'exploitation quotidienne",
           "Cloner la carte SIM d'une victime"
         ]
       },
@@ -1491,12 +1491,12 @@ export default {
         "wrong": [
           "Miner de la cryptomonnaie sur les machines des victimes sans consentement",
           "L'hameçonnage par de faux sites de pharmacie",
-          "Récolter des adresses e-mail depuis des sites web"
+          "Récolter des adresses e-mail depuis des sites web, dans la configuration habituelle"
         ]
       },
       "85248eae-316f-4237-8d79-26be0e6f1ecc": {
         "q": "Qu'est-ce qu'un scareware ?",
-        "a": "De faux avertissements de sécurité qui poussent de fausses « corrections »",
+        "a": "De faux avertissements de sécurité qui poussent de fausses « corrections », dans la configuration habituelle",
         "x": "Le classique : « Votre PC est infecté ! Appelez ce numéro. »",
         "wrong": [
           "Un antivirus légitime qui affiche des alertes de mise à niveau agressives",
@@ -1520,8 +1520,8 @@ export default {
         "x": "Les politiques de déchiquetage existent à cause de cela.",
         "wrong": [
           "Retirer du matériel de la pile de ferraille d'un centre de données pour le revendre",
-          "Scanner un réseau à la recherche de ports ouverts",
-          "Récupérer des fichiers supprimés sur un disque"
+          "Scanner un réseau à la recherche de ports ouverts, dans l'exploitation quotidienne",
+          "Récupérer des fichiers supprimés sur un disque, conformément à la pratique courante"
         ]
       },
       "64cbf754-994c-423c-a965-64ecd0a8e6c3": {
@@ -1529,8 +1529,8 @@ export default {
         "a": "Regarder quelqu'un taper ses identifiants ou ses codes PIN",
         "x": "Les filtres de confidentialité sont la correction bon marché.",
         "wrong": [
-          "Un filtre de confidentialité sur un écran de portable",
-          "Une caméra cachée qui enregistre un guichet automatique",
+          "Un filtre de confidentialité sur un écran de portable, selon la pratique courante",
+          "Une caméra cachée qui enregistre un guichet automatique, au quotidien",
           "Lire les écrans à distance en captant leurs émissions électromagnétiques"
         ]
       },
@@ -1539,7 +1539,7 @@ export default {
         "a": "Offrir un avantage en échange d'un accès ou d'informations",
         "x": "« Support technique gratuit » contre vos identifiants de connexion.",
         "wrong": [
-          "Échanger des données volées contre de la cryptomonnaie",
+          "Échanger des données volées contre de la cryptomonnaie, dans les faits",
           "Un contrat qui oblige un fournisseur à partager des données avec un client",
           "Échanger des bandes de sauvegarde avec une autre entreprise"
         ]
@@ -1549,8 +1549,8 @@ export default {
         "a": "Vérifier le changement via un numéro de téléphone connu comme fiable",
         "x": "L'usurpation de fournisseur est une variante majeure du BEC.",
         "wrong": [
-          "La payer vite pour garder le fournisseur content",
-          "Répondre à l'e-mail pour confirmer le changement",
+          "La payer vite pour garder le fournisseur content, dans les déploiements typiques",
+          "Répondre à l'e-mail pour confirmer le changement, pour la plupart des charges de production",
           "Mettre à jour les coordonnées bancaires maintenant, puis vérifier auprès du fournisseur le mois prochain"
         ]
       },
@@ -1570,8 +1570,8 @@ export default {
         "x": "Les attaquants habiles ne demandent jamais directement les secrets.",
         "wrong": [
           "Un processus juridique formel pour obtenir des dossiers d'une entreprise",
-          "Une ordonnance du tribunal exigeant des informations",
-          "Supprimer des données pour couvrir ses traces"
+          "Une ordonnance du tribunal exigeant des informations, dans ce flux de travail",
+          "Supprimer des données pour couvrir ses traces, dans ce scénario"
         ]
       },
       "eb464c6e-6d4d-4497-a0ed-5b0acb34505e": {
@@ -1591,7 +1591,7 @@ export default {
         "wrong": [
           "Documenter les systèmes pour un audit",
           "Une vérification d'antécédents légale sur l'historique d'un candidat",
-          "Voler une base de données et la vendre"
+          "Voler une base de données et la vendre, dans la plupart des environnements, par ce moyen"
         ]
       }
     }
@@ -1606,7 +1606,7 @@ export default {
         "x": "Les souches modernes ajoutent la double extorsion : payez, ou nous divulguons.",
         "wrong": [
           "Un logiciel malveillant qui copie silencieusement les données et menace de les vendre plus tard",
-          "Un effaceur de disque qui supprime les fichiers sans récupération possible",
+          "Un effaceur de disque qui supprime les fichiers sans récupération possible, en réalité",
           "Un outil qui protège les dossiers par mot de passe"
         ]
       },
@@ -1616,8 +1616,8 @@ export default {
         "x": "Les sauvegardes seules ne le vainquent pas — l'exfiltration a déjà eu lieu.",
         "wrong": [
           "Chiffrer les fichiers deux fois avec deux clés différentes, pour qu'un seul déchiffreur ne suffise pas",
-          "Laisser deux demandes de rançon dans chaque dossier",
-          "Exiger deux paiements pour un seul déchiffreur"
+          "Laisser deux demandes de rançon dans chaque dossier, dans la plupart des environnements",
+          "Exiger deux paiements pour un seul déchiffreur, tel que décrit ici"
         ]
       },
       "d350f196-9603-40b3-9939-34ae716d4501": {
@@ -1632,12 +1632,12 @@ export default {
       },
       "372d4648-6671-4301-9e22-a881038680f6": {
         "q": "Qu'est-ce qu'un RAT ?",
-        "a": "Remote Access Trojan : il donne le contrôle à distance complet de la machine",
+        "a": "Remote Access Trojan : il donne le contrôle à distance complet de la machine, en principe",
         "x": "Il remet à l'attaquant un clavier à l'intérieur de votre réseau.",
         "wrong": [
           "Remote Administration Tool : un produit d'assistance légitime pour soutenir les utilisateurs",
           "Un ver qui se propage par exploit à distance",
-          "Un agent de sauvegarde qui copie les fichiers à distance"
+          "Un agent de sauvegarde qui copie les fichiers à distance, dans des conditions normales d'exploitation"
         ]
       },
       "da785c97-d5f7-41d5-87b1-74be323eafbc": {
@@ -1656,8 +1656,8 @@ export default {
         "x": "PowerShell plus WMI plus registre : difficile pour l'antivirus, visible pour l'EDR et Sysmon.",
         "wrong": [
           "Un logiciel malveillant qui supprime son propre installateur mais laisse un binaire sur le disque pour la persistance",
-          "Un logiciel malveillant qui se stocke chiffré sur le disque",
-          "Une fuite de mémoire qui fait lentement planter un système"
+          "Un logiciel malveillant qui se stocke chiffré sur le disque, dans des circonstances ordinaires",
+          "Une fuite de mémoire qui fait lentement planter un système, dans cette architecture"
         ]
       },
       "3b6a9cca-5666-4fac-a442-29577d7bf7a5": {
@@ -1676,7 +1676,7 @@ export default {
         "x": "Il survit aux réinstallations de l'OS ; Secure Boot l'atténue.",
         "wrong": [
           "Un programme dans le dossier Démarrage qui s'exécute à chaque ouverture de session",
-          "Une mise à jour signée du chargeur de démarrage par le fournisseur",
+          "Une mise à jour signée du chargeur de démarrage par le fournisseur, dans ce dispositif",
           "Une extension de navigateur malveillante"
         ]
       },
@@ -1686,7 +1686,7 @@ export default {
         "x": "Matériel ou logiciel ; le MFA résistant à l'hameçonnage en réduit le gain.",
         "wrong": [
           "Un gestionnaire de mots de passe qui tape automatiquement les identifiants enregistrés dans les formulaires",
-          "Un pilote de clavier d'un fournisseur non fiable",
+          "Un pilote de clavier d'un fournisseur non fiable, dans le cas décrit",
           "Une macro qui rejoue du texte tapé"
         ]
       },
@@ -1696,8 +1696,8 @@ export default {
         "x": "Souvent livré avec des logiciels « gratuits ».",
         "wrong": [
           "Un enregistreur d'écran installé ouvertement pour la formation du personnel",
-          "Une extension de navigateur qui bloque les publicités",
-          "Une application de fitness qui suit la position"
+          "Une extension de navigateur qui bloque les publicités, dans cet environnement",
+          "Une application de fitness qui suit la position, dans les déploiements typiques"
         ]
       },
       "5e469ce9-5911-43f0-b369-939bebd461fa": {
@@ -1716,8 +1716,8 @@ export default {
         "x": "Plantée par des attaquants — ou laissée par des fournisseurs.",
         "wrong": [
           "Un port de pare-feu ouvert délibérément pour l'administration à distance par l'informatique",
-          "Une entrée de secours gardée pour la reprise après sinistre",
-          "Le VPN de support d'un fournisseur qui exige le MFA"
+          "Une entrée de secours gardée pour la reprise après sinistre, à cette fin",
+          "Le VPN de support d'un fournisseur qui exige le MFA, dans des conditions normales"
         ]
       },
       "51d9087c-7c40-4905-bcb7-f365d6f89e25": {
@@ -1727,7 +1727,7 @@ export default {
         "wrong": [
           "Un assistant d'installation légitime qui guide les utilisateurs dans la configuration",
           "Un lien de téléchargement de navigateur",
-          "Un gestionnaire de fichiers qui organise les téléchargements"
+          "Un gestionnaire de fichiers qui organise les téléchargements, dans un environnement de production typique"
         ]
       },
       "834c54f5-9b24-4715-9db4-ad82fca648d5": {
@@ -1735,9 +1735,9 @@ export default {
         "a": "Un downloader récupère la charge utile à distance ; un dropper la transporte intégrée",
         "x": "Les deux sont des logiciels malveillants de première étape.",
         "wrong": [
-          "Un dropper récupère la charge utile à distance ; un downloader la transporte intégrée",
-          "Les downloaders sont inoffensifs ; seuls les droppers sont des logiciels malveillants",
-          "Les droppers ont toujours besoin d'un accès Internet pour fonctionner"
+          "Un dropper récupère la charge utile à distance ; un downloader la transporte intégrée, dans de nombreux cas",
+          "Les downloaders sont inoffensifs ; seuls les droppers sont des logiciels malveillants, de cette manière",
+          "Les droppers ont toujours besoin d'un accès Internet pour fonctionner, pour l'usage quotidien"
         ]
       },
       "5de71d64-b4cd-49e5-8e53-965cf1fae32d": {
@@ -1746,8 +1746,8 @@ export default {
         "x": "Loué pour le DDoS, le spam et le minage de cryptomonnaie.",
         "wrong": [
           "Un cluster de pare-feu qui partagent une seule politique et basculent ensemble",
-          "Un pool de serveurs derrière un répartiteur de charge",
-          "Un réseau de partage de fichiers pair à pair"
+          "Un pool de serveurs derrière un répartiteur de charge, dans un déploiement habituel",
+          "Un réseau de partage de fichiers pair à pair, pour un usage général"
         ]
       },
       "e890529d-8f3c-4da3-be38-a91c651e1eda": {
@@ -1756,7 +1756,7 @@ export default {
         "x": "Cherchez des pics de CPU inexpliqués, surtout dans les navigateurs et le cloud.",
         "wrong": [
           "Un pool de minage partagé qui répartit équitablement les récompenses de bloc entre ses membres",
-          "Détourner les clés privées d'un portefeuille de cryptomonnaie",
+          "Détourner les clés privées d'un portefeuille de cryptomonnaie, pour ce déploiement",
           "Louer des machines infectées à l'heure"
         ]
       },
@@ -1767,7 +1767,7 @@ export default {
         "wrong": [
           "Un formateur de disque qui prépare un lecteur à la réutilisation",
           "Un outil de nettoyage qui supprime les fichiers temporaires",
-          "Un rançongiciel qui conserve une copie de la clé"
+          "Un rançongiciel qui conserve une copie de la clé, pour cette conception"
         ]
       },
       "883597f3-87d6-43ce-932d-7ac892547bea": {
@@ -1777,7 +1777,7 @@ export default {
         "wrong": [
           "C'est la même chose",
           "Le scareware chiffre les fichiers ; le rançongiciel ne fait que bluffer",
-          "Le rançongiciel bluffe ; le scareware vole les données"
+          "Le rançongiciel bluffe ; le scareware vole les données, dans cette conception"
         ]
       },
       "aedeef3f-07a9-4139-bc94-feee5632ed6f": {
@@ -1786,8 +1786,8 @@ export default {
         "x": "Il a abaissé le niveau de compétence requis pour les attaques par rançongiciel.",
         "wrong": [
           "Un logiciel sous licence qui teste les défenses contre les rançongiciels pour un tarif mensuel",
-          "Un service de sauvegarde cloud qui protège contre les rançongiciels",
-          "Un programme gouvernemental qui déchiffre les fichiers gratuitement"
+          "Un service de sauvegarde cloud qui protège contre les rançongiciels, pour cette configuration",
+          "Un programme gouvernemental qui déchiffre les fichiers gratuitement, dans ce schéma"
         ]
       },
       "f0463a1c-05b0-44ab-baeb-33cbdf554391": {
@@ -1795,7 +1795,7 @@ export default {
         "a": "Remplacer la mémoire d'un processus légitime par du code malveillant",
         "x": "svchost.exe qui exécute un rançongiciel : l'EDR repère l'anomalie.",
         "wrong": [
-          "Vider la corbeille pour détruire des preuves",
+          "Vider la corbeille pour détruire des preuves, dans des conditions ordinaires d'exploitation",
           "Créer un fichier leurre vide sur le disque",
           "Tuer un processus de sécurité pour qu'il ne puisse plus surveiller l'hôte"
         ]
@@ -1805,9 +1805,9 @@ export default {
         "a": "Forcer un processus en cours à charger une DLL malveillante",
         "x": "Elle permet au logiciel malveillant de se cacher dans des processus de confiance.",
         "wrong": [
-          "Installer un pilote signé du fournisseur de matériel",
+          "Installer un pilote signé du fournisseur de matériel, tel qu'énoncé ici",
           "Mettre à jour une bibliothèque partagée vers une nouvelle version",
-          "Charger une DLL depuis le propre dossier de l'application"
+          "Charger une DLL depuis le propre dossier de l'application, dans ce cas"
         ]
       },
       "fbb1e5c5-f9b8-4821-a315-2c76903afaf4": {
@@ -1825,9 +1825,9 @@ export default {
         "a": "Le polymorphe rechiffre chaque copie ; le métamorphe réécrit son propre code",
         "x": "Les deux déjouent la détection basée sur les empreintes.",
         "wrong": [
-          "Le métamorphe rechiffre chaque copie ; le polymorphe réécrit son propre code",
+          "Le métamorphe rechiffre chaque copie ; le polymorphe réécrit son propre code, dans ce processus",
           "Les deux sont des vers qui se propagent d'eux-mêmes",
-          "Aucun ne change ; ils ne diffèrent que par la charge utile"
+          "Aucun ne change ; ils ne diffèrent que par la charge utile, dans la plupart des cas"
         ]
       },
       "6c2fe1c3-8384-4d28-a625-2d6c8e518f2a": {
@@ -1837,7 +1837,7 @@ export default {
         "wrong": [
           "Une archive zip protégée par mot de passe qui contient les fichiers de la charge utile",
           "Un filigrane visible sur une image",
-          "Un dossier caché dont le nom commence par un point"
+          "Un dossier caché dont le nom commence par un point, pour cette application"
         ]
       },
       "b074eb83-e7cc-47c2-b5c4-444ad91b1142": {
@@ -1847,7 +1847,7 @@ export default {
         "wrong": [
           "Les macros sont signées par Microsoft, donc les utilisateurs et l'antivirus leur font confiance",
           "Office n'est plus largement utilisé",
-          "L'antivirus ne scanne jamais les documents Office"
+          "L'antivirus ne scanne jamais les documents Office, dans la plupart des environnements, dans ce cadre"
         ]
       },
       "6a3b5a8d-5f77-4ae9-96dc-1afb9b1d31ef": {
@@ -1867,7 +1867,7 @@ export default {
         "wrong": [
           "Les demandes d'appairage Bluetooth d'appareils à proximité",
           "Les terminaux de paiement NFC",
-          "Les appels vocaux de numéros inconnus"
+          "Les appels vocaux de numéros inconnus, dans l'exploitation quotidienne"
         ]
       },
       "0462d81d-1c7e-4c1f-9b24-b9cc023ef1d8": {
@@ -1901,8 +1901,8 @@ export default {
         "q": "Renseignement stratégique contre tactique sur les menaces ?",
         "wrong": [
           "Flux commerciaux payants contre flux open source gratuits d'IoC",
-          "Sources internes contre sources externes de renseignement brut",
-          "Ce sont exactement la même chose pour les équipes de défense"
+          "Sources internes contre sources externes de renseignement brut, dans cette conception",
+          "Ce sont exactement la même chose pour les équipes de défense, dans cette configuration"
         ],
         "x": "Le renseignement opérationnel couvre des campagnes précises."
       },
@@ -1911,8 +1911,8 @@ export default {
         "q": "Qu'est-ce que le cycle de vie du renseignement ?",
         "wrong": [
           "Planifier, attaquer, rapporter, puis répéter le cycle chaque trimestre",
-          "Détecter, contenir, récupérer les systèmes après un incident",
-          "Scanner, corriger, vérifier les vulnérabilités des systèmes"
+          "Détecter, contenir, récupérer les systèmes après un incident, dans cette architecture",
+          "Scanner, corriger, vérifier les vulnérabilités des systèmes, dans le cas décrit"
         ],
         "x": "Partez des besoins, pas des flux."
       },
@@ -1921,8 +1921,8 @@ export default {
         "q": "Pourquoi une hypothèse de chasse doit-elle être testable contre la télémétrie, plutôt qu'un soupçon vague ?",
         "wrong": [
           "Parce qu'une hypothèse est une signature de détection du fournisseur : sa règle dit déjà quoi chercher, la tester ne confirme que la règle du fournisseur dans la pratique",
-          "Parce qu'une hypothèse doit nommer une seule vulnérabilité d'hôte au quotidien dans ce contexte pour les équipes sur le terrain en environnement réel",
-          "Parce qu'une hypothèse est une alerte qui s'est déjà déclenchée dans ce contexte pour les équipes sur le terrain en environnement réel dans les faits"
+          "Parce qu'une hypothèse doit nommer une seule vulnérabilité d'hôte au quotidien dans ce contexte pour les équipes sur le terrain en environnement réel, dans la plupart des cas",
+          "Parce qu'une hypothèse est une alerte qui s'est déjà déclenchée dans ce contexte pour les équipes sur le terrain en environnement réel dans les faits, dans ce schéma"
         ],
         "x": "Par ex. « Les attaquants utilisent les tâches planifiées pour la persistance sur les serveurs. »"
       },
@@ -1931,8 +1931,8 @@ export default {
         "q": "À quoi sert le catalogue KEV de la CISA ?",
         "wrong": [
           "Lister chaque CVE publié avec son score CVSS et avis fournisseur",
-          "Noter la sévérité technique des vulnérabilités connues ici",
-          "Stocker des échantillons de malware pour analyse ultérieure"
+          "Noter la sévérité technique des vulnérabilités connues ici, dans ce réseau",
+          "Stocker des échantillons de malware pour analyse ultérieure, par ce moyen"
         ],
         "x": "Corrigez les éléments KEV d'abord. Les agences fédérales américaines ont des délais."
       },
@@ -1992,7 +1992,7 @@ export default {
         "wrong": [
           "Elle bloque chaque attaque avant les systèmes réels de prod dans la pratique",
           "Elle bloque chaque attaque avant les systèmes de production réels au quotidien",
-          "Elle n'exige aucune maintenance une fois déployée en production"
+          "Elle n'exige aucune maintenance une fois déployée en production, pour ce système"
         ],
         "x": "Les honeytokens comme de faux identifiants en mémoire attrapent le déplacement latéral."
       }
@@ -2008,7 +2008,7 @@ export default {
         "wrong": [
           "Un pic de 404 sur de nombreux chemins différents, une source, en peu de temps dans la pratique",
           "Une source touchant de nombreux ports en séquence rapide ici au quotidien dans ce contexte",
-          "Une seule connexion lente tenue ouverte pendant des minutes dans ce contexte"
+          "Une seule connexion lente tenue ouverte pendant des minutes dans ce contexte, pour un usage général"
         ],
         "x": "L'événement auth_failure_threshold_exceeded du lab marque où l'alerte se déclenche ; poursuivez toute rafale de 401 finissant en 200."
       },
@@ -2017,8 +2017,8 @@ export default {
         "q": "Quelle est la signature d'énumération / dir-busting (T1595) ?",
         "wrong": [
           "Une rafale de 401 sur un point de connexion, nombreux utilisateurs dans la pratique au quotidien",
-          "De gros corps POST entrants vers un formulaire d'envoi ici au quotidien dans ce contexte",
-          "Des connexions sortantes régulièrement espacées dans le temps dans ce contexte"
+          "De gros corps POST entrants vers un formulaire d'envoi ici au quotidien dans ce contexte, dans des conditions standard",
+          "Des connexions sortantes régulièrement espacées dans le temps dans ce contexte, en exploitation courante"
         ],
         "x": "Chassez le taux de 404 et le nombre d'URL distinctes par source ; les accès à /.git, /.env, /wp-admin sont un signal fort."
       },
@@ -2037,8 +2037,8 @@ export default {
         "q": "Un paramètre file= arrive en ..%2f..%2fetc/passwd. Quelle est la leçon de détection ?",
         "wrong": [
           "Bloquer seulement la chaîne littérale ../ et sa forme Windows à barre inverse, sans décoder l'entrée d'abord dans la règle",
-          "Faire confiance au navigateur pour normaliser le chemin reçu au quotidien dans ce contexte pour les équipes",
-          "Comparer les octets bruts sans décoder l'entrée au préalable dans ce contexte pour les équipes sur le terrain"
+          "Faire confiance au navigateur pour normaliser le chemin reçu au quotidien dans ce contexte pour les équipes, de cette manière",
+          "Comparer les octets bruts sans décoder l'entrée au préalable dans ce contexte pour les équipes sur le terrain, en général"
         ],
         "x": "Le path traversal (T1083) se cache sous des formes encodées et à barres mixtes ; canonicalisez, puis confinez à un répertoire de base."
       },
@@ -2047,8 +2047,8 @@ export default {
         "q": "Dans le lab DDoS, comment distinguer un flood volumétrique de slowloris ?",
         "wrong": [
           "Volumétrique : peu de connexions longues ; slowloris : requêtes par seconde très élevées sur connexions réutilisées en continu",
-          "Par le port source de chaque connexion ouverte vers la victime au quotidien dans ce contexte pour les équipes",
-          "Par la méthode HTTP utilisée dans les requêtes de l'attaque dans ce contexte pour les équipes sur le terrain"
+          "Par le port source de chaque connexion ouverte vers la victime au quotidien dans ce contexte pour les équipes, dans les faits",
+          "Par la méthode HTTP utilisée dans les requêtes de l'attaque dans ce contexte pour les équipes sur le terrain, en résumé"
         ],
         "x": "Le lab expose peak_rps contre peak_concurrent contre total_requests, donc la métrique révélatrice diffère par attaque."
       },
@@ -2057,8 +2057,8 @@ export default {
         "q": "Le vecteur rapidreset du lab DDoS modélise CVE-2023-44487. Quelle est sa signature ?",
         "wrong": [
           "Une saturation de bande passante constante, de nombreuses sources à la fois au quotidien",
-          "Des requêtes pour de nombreuses URL uniques sur le site visé au quotidien",
-          "Une connexion longue durée tenue ouverte pendant des heures dans ce contexte"
+          "Des requêtes pour de nombreuses URL uniques sur le site visé au quotidien, pour cette application",
+          "Une connexion longue durée tenue ouverte pendant des heures dans ce contexte, brièvement"
         ],
         "x": "La métrique aborted_connections du lab grimpe pendant que total_requests reste bas ; en vrai HTTP/2, vous voyez HEADERS puis RST_STREAM."
       },
@@ -2067,8 +2067,8 @@ export default {
         "q": "connflood contre volumétrique — qu'est-ce qui les distingue chez la victime ?",
         "wrong": [
           "Ils envoient un trafic identique à la victime dans tous les cas dans la pratique au quotidien",
-          "connflood utilise seulement des datagrammes UDP sans connexion au quotidien",
-          "Le trafic volumétrique ne termine jamais un handshake complet dans ce contexte"
+          "connflood utilise seulement des datagrammes UDP sans connexion au quotidien, avec cette approche",
+          "Le trafic volumétrique ne termine jamais un handshake complet dans ce contexte, comme prévu"
         ],
         "x": "Comparez total_connections à total_requests ; le renouvellement de connexions épuise la file d'acceptation et les ports éphémères."
       },
@@ -2118,7 +2118,7 @@ export default {
         "wrong": [
           "Event ID 4624 (connexion réussie) du compte ayant créé la tâche dans la pratique au quotidien",
           "Une requête DNS vers le domaine de la tâche planifiée créée au quotidien dans ce contexte",
-          "Une règle d'autorisation de pare-feu pour le trafic sortant dans ce contexte"
+          "Une règle d'autorisation de pare-feu pour le trafic sortant dans ce contexte, à cette fin"
         ],
         "x": "Une nouvelle tâche avec déclencheur de connexion/démarrage lançant un script est une persistance classique ; baselinez les tâches et différez."
       },
@@ -2153,7 +2153,7 @@ export default {
         "q": "Qu'est-ce qu'une vulnérabilité zero-day ?",
         "wrong": [
           "Une faille corrigée par le fournisseur mais que beaucoup d'organisations n'ont pas encore installée",
-          "Une faille connue en attente de son correctif planifié ici au quotidien dans ce contexte",
+          "Une faille connue en attente de son correctif planifié ici au quotidien dans ce contexte, en règle générale",
           "Une faille avec du code d'exploit public disponible en ligne dans ce contexte pour les équipes"
         ],
         "x": "Aucun correctif n'existe encore — atténuez par isolation et surveillance."
@@ -2163,7 +2163,7 @@ export default {
         "q": "Qu'est-ce que la divulgation responsable ?",
         "wrong": [
           "Vendre l'exploit à un courtier qui promet de le passer au fournisseur dans la pratique",
-          "Garder le silence complet sur la faille découverte par hasard au quotidien",
+          "Garder le silence complet sur la faille découverte par hasard au quotidien, dans ce contexte",
           "Publier la faille le jour même de sa découverte publique ici dans ce contexte"
         ],
         "x": "Contre la divulgation complète : publier immédiatement."
@@ -2194,7 +2194,7 @@ export default {
         "wrong": [
           "Deux paquets réseau arrivant dans le désordre et corrompant une session",
           "Un CPU trop lent pour finir une tâche dans les délais impartis",
-          "Deux utilisateurs éditant le même document en même temps ici"
+          "Deux utilisateurs éditant le même document en même temps ici, sur cette base"
         ],
         "x": "Time-of-check to time-of-use : le contrôle passe, puis le fichier est échangé."
       },
@@ -2203,8 +2203,8 @@ export default {
         "q": "Qu'est-ce que l'injection SQL ?",
         "wrong": [
           "Une instruction mal écrite qui ralentit la base pour chaque utilisateur",
-          "Une sauvegarde de base copiée hors site pour la reprise ici",
-          "Une procédure stockée qui tourne selon un horaire planifié"
+          "Une sauvegarde de base copiée hors site pour la reprise ici, dans cette configuration",
+          "Une procédure stockée qui tourne selon un horaire planifié, en soi"
         ],
         "x": "Corrigez avec des requêtes paramétrées — ne concaténez jamais de chaînes SQL."
       },
@@ -2214,7 +2214,7 @@ export default {
         "wrong": [
           "Une requête que la base exécute sans l'écrire au journal d'audit",
           "Injection SQL transportée dans des paramètres chiffrés ici même",
-          "Une requête planifiée pour tourner après minuit chaque nuit"
+          "Une requête planifiée pour tourner après minuit chaque nuit, par ce moyen"
         ],
         "x": "Plus lente que la SQLi classique mais tout aussi dangereuse."
       },
@@ -2223,8 +2223,8 @@ export default {
         "q": "Qu'est-ce que le cross-site scripting (XSS) ?",
         "wrong": [
           "Un plugin navigateur qui injecte des publicités dans chaque page visitée",
-          "Une faille côté serveur qui exécute des commandes OS ici même",
-          "Une faille qui forge des requêtes depuis une victime connectée"
+          "Une faille côté serveur qui exécute des commandes OS ici même, dans les hypothèses habituelles",
+          "Une faille qui forge des requêtes depuis une victime connectée, en général"
         ],
         "x": "Vole des sessions ; corrigez par encodage de sortie et Content Security Policy."
       },
@@ -2243,7 +2243,7 @@ export default {
         "q": "Qu'est-ce que le CSRF ?",
         "wrong": [
           "Voler un cookie de session via un script injecté et le réutiliser ailleurs au quotidien",
-          "Planter un jeton de session forgé dans le navigateur victime au quotidien",
+          "Planter un jeton de session forgé dans le navigateur victime au quotidien, avec cette approche",
           "Phisher le mot de passe de l'utilisateur via un faux formulaire dans ce contexte"
         ],
         "x": "Les jetons anti-CSRF et les cookies SameSite l'atténuent."
@@ -2273,8 +2273,8 @@ export default {
         "q": "Qu'est-ce que la fixation de session ?",
         "wrong": [
           "Un délai de session qui déconnecte les utilisateurs après trente minutes d'inactivité",
-          "Corriger un bug dans la gestion des sessions de l'application au quotidien",
-          "Une règle de pare-feu épinglée à une session précise ici même dans ce contexte"
+          "Corriger un bug dans la gestion des sessions de l'application au quotidien, comme prévu",
+          "Une règle de pare-feu épinglée à une session précise ici même dans ce contexte, dans ce modèle"
         ],
         "x": "Régénérez les ID de session à la connexion."
       },
@@ -2303,7 +2303,7 @@ export default {
         "q": "Qu'est-ce qu'un dépassement d'entier ?",
         "wrong": [
           "Une erreur d'arrondi qui perd une fraction de centime à chaque transaction au quotidien",
-          "Un fichier trop grand pour tenir sur le disque de stockage au quotidien",
+          "Un fichier trop grand pour tenir sur le disque de stockage au quotidien, dans ce réseau",
           "Un nombre trop grand pour s'afficher à l'écran de l'utilisateur dans ce contexte"
         ],
         "x": "Une primitive classique de corruption mémoire."
@@ -2323,8 +2323,8 @@ export default {
         "q": "Qu'est-ce que l'injection LDAP ?",
         "wrong": [
           "Un travail nocturne qui copie les utilisateurs RH dans l'annuaire sans validation",
-          "Exporter chaque utilisateur de l'annuaire vers un fichier plat au quotidien",
-          "Une recherche rapide contre le catalogue global de l'annuaire dans ce contexte"
+          "Exporter chaque utilisateur de l'annuaire vers un fichier plat au quotidien, brièvement",
+          "Une recherche rapide contre le catalogue global de l'annuaire dans ce contexte, en usage ordinaire"
         ],
         "x": "Même famille de correction que SQLi : requêtes paramétrées et échappées."
       },
@@ -2332,7 +2332,7 @@ export default {
         "a": "Injecter une syntaxe de template qui s'exécute sur le serveur en environnement réel",
         "q": "Qu'est-ce que l'injection de template côté serveur (SSTI) ?",
         "wrong": [
-          "Une mise en page HTML que le serveur remplit de contenu ici dans la pratique",
+          "Une mise en page HTML que le serveur remplit de contenu ici dans la pratique, pour ce réseau",
           "Un publipostage rempli depuis un tableur de contacts clients pour les équipes pour les équipes",
           "Injecter un script dans un template e-mail qui tourne chez le destinataire sur le terrain"
         ],
@@ -2344,7 +2344,7 @@ export default {
         "wrong": [
           "Empoisonner un cache partagé pour servir une réponse malveillante stockée",
           "Tunneliser HTTP dans des requêtes DNS vers l'extérieur ici au quotidien",
-          "Un proxy lent qui retarde les requêtes des utilisateurs ici"
+          "Un proxy lent qui retarde les requêtes des utilisateurs ici, dans cette plateforme"
         ],
         "x": "Désyncs CL.TE et TE.CL ; corrigez par un parsing strict."
       },
@@ -2353,7 +2353,7 @@ export default {
         "q": "Qu'est-ce que la prototype pollution ?",
         "wrong": [
           "Remplir un cache partagé d'entrées périmées servies au mauvais utilisateur dans la pratique",
-          "Injecter du SQL via un objet JavaScript de l'application web au quotidien",
+          "Injecter du SQL via un objet JavaScript de l'application web au quotidien, en bref",
           "Une fuite mémoire dans un moteur JavaScript du navigateur ici dans ce contexte"
         ],
         "x": "Gelez les prototypes et validez les clés de fusion."
@@ -2364,7 +2364,7 @@ export default {
         "wrong": [
           "Un raccourcisseur d'URL qui transforme les liens longs en minuscules",
           "Renvoyer les utilisateurs à la page d'où ils venaient après connexion",
-          "Une redirection de HTTP vers HTTPS pour la sécurité du site"
+          "Une redirection de HTTP vers HTTPS pour la sécurité du site, dans cette application"
         ],
         "x": "Carburant de phishing : liste d'autorisation des cibles de redirection."
       },
@@ -2374,7 +2374,7 @@ export default {
         "wrong": [
           "Une fenêtre pop-up qui s'ouvre sur la page quand l'utilisateur clique n'importe où au quotidien",
           "Un bouton que la page garde invisible jusqu'au survol souris au quotidien dans ce contexte",
-          "Un malware qui enregistre les clics de souris de l'utilisateur dans ce contexte"
+          "Un malware qui enregistre les clics de souris de l'utilisateur dans ce contexte, en résumé"
         ],
         "x": "X-Frame-Options et frame-ancestors l'atténuent."
       },
@@ -2383,8 +2383,8 @@ export default {
         "q": "Qu'est-ce que la prise de sous-domaine ?",
         "wrong": [
           "Un attaquant réécrivant des enregistrements DNS vivants vers son serveur",
-          "Un domaine acheté et parqué avec des publicités affichées ici",
-          "Enregistrer des noms de domaine sosies de marques connues ici"
+          "Un domaine acheté et parqué avec des publicités affichées ici, dans des conditions standard",
+          "Enregistrer des noms de domaine sosies de marques connues ici, dans ce déploiement"
         ],
         "x": "Auditez les enregistrements DNS contre les ressources réelles."
       },
@@ -2393,8 +2393,8 @@ export default {
         "q": "Qu'est-ce que l'empoisonnement de cache DNS ?",
         "wrong": [
           "Un vieil enregistrement DNS gardé passé son TTL par un résolveur mal configuré",
-          "Une entrée locale du fichier hosts sur un poste de travail au quotidien",
-          "Enregistrer un domaine similaire à celui de la victime visée dans ce contexte"
+          "Une entrée locale du fichier hosts sur un poste de travail au quotidien, en exploitation courante",
+          "Enregistrer un domaine similaire à celui de la victime visée dans ce contexte, en principe"
         ],
         "x": "DNSSEC et les ports sources randomisés l'atténuent."
       },
@@ -2404,7 +2404,7 @@ export default {
         "wrong": [
           "Une entrée ARP statique configurée à la main sur un commutateur pour épingler une passerelle",
           "Usurper une adresse MAC pour contourner la sécurité de port au quotidien dans ce contexte",
-          "Inonder la table MAC d'un commutateur du réseau local ici dans ce contexte"
+          "Inonder la table MAC d'un commutateur du réseau local ici dans ce contexte, en pratique"
         ],
         "x": "Dynamic ARP Inspection l'atténue."
       },
@@ -2413,7 +2413,7 @@ export default {
         "q": "Qu'est-ce qu'une attaque man-in-the-middle ?",
         "wrong": [
           "Un tap réseau qui copie le trafic entre deux parties pour surveillance légale",
-          "Un proxy direct par lequel le personnel navigue au bureau ici au quotidien",
+          "Un proxy direct par lequel le personnel navigue au bureau ici au quotidien, pour un usage général",
           "Rejouer des paquets capturés plus tard contre le système visé dans ce contexte"
         ],
         "x": "L'authentification mutuelle et l'épinglage de certificat l'atténuent."
@@ -2423,8 +2423,8 @@ export default {
         "q": "Validation d'entrée liste d'autorisation contre liste de refus ?",
         "wrong": [
           "La liste de refus gagne parce qu'elle bloque chaque chaîne d'attaque connue",
-          "Ce sont exactement la même approche de validation d'entrée ici",
-          "Aucune n'est utile ; seul l'encodage de sortie fonctionne ici"
+          "Ce sont exactement la même approche de validation d'entrée ici, pour cette application",
+          "Aucune n'est utile ; seul l'encodage de sortie fonctionne ici, dans la mise en œuvre habituelle"
         ],
         "x": "Les listes de refus manquent toujours le prochain contournement."
       },
@@ -2462,9 +2462,9 @@ export default {
         "a": "Des contrôles en couches pour qu'un échec ne soit jamais fatal",
         "q": "Qu'est-ce que la défense en profondeur ?",
         "wrong": [
-          "Un grand pare-feu périmétrique autour de tout le réseau ici",
+          "Un grand pare-feu périmétrique autour de tout le réseau ici, dans cette plateforme",
           "Un seul contrôle assez fort pour ne jamais échouer sous aucune attaque",
-          "Une porte verrouillée sur la salle des serveurs du bâtiment"
+          "Une porte verrouillée sur la salle des serveurs du bâtiment, pour l'usage quotidien"
         ],
         "x": "Pare-feu plus corrections plus EDR plus sauvegardes — pas une boîte magique."
       },
@@ -2473,7 +2473,7 @@ export default {
         "q": "Qu'est-ce que la réduction de surface d'attaque ?",
         "wrong": [
           "Ajouter plus de pare-feux devant chaque service pour bloquer les attaquants",
-          "Ajouter plus de capteurs de surveillance sur le réseau interne",
+          "Ajouter plus de capteurs de surveillance sur le réseau interne, conformément à la pratique courante",
           "Ajouter plus de logiciels de sécurité sur les hôtes du parc dans ce contexte"
         ],
         "x": "Vous ne pouvez pas exploiter ce qui n'est pas là."
@@ -2493,8 +2493,8 @@ export default {
         "q": "Cadence de correction contre correction d'urgence ?",
         "wrong": [
           "Tout corriger immédiatement à chaque sortie, sans aucun test préalable dans la pratique au quotidien",
-          "Corriger une fois par an selon un horaire fixe et rigide ici au quotidien dans ce contexte",
-          "Corriger seulement après une compromission confirmée du système dans ce contexte"
+          "Corriger une fois par an selon un horaire fixe et rigide ici au quotidien dans ce contexte, dans un environnement typique",
+          "Corriger seulement après une compromission confirmée du système dans ce contexte, dans la plupart des déploiements réels"
         ],
         "x": "La criticité et l'exploitation écrasent le calendrier."
       },
@@ -2520,13 +2520,13 @@ export default {
         "x": "Plus on monte dans la pile, moins on contrôle.",
         "wrong": [
           "IaaS : le fournisseur gère l'OS ; PaaS : vous gérez l'OS ; SaaS : vous gérez le code",
-          "SaaS : vous hébergez le logiciel sur vos propres serveurs",
-          "IaaS : uniquement les outils de messagerie et de collaboration"
+          "SaaS : vous hébergez le logiciel sur vos propres serveurs, dans une configuration typique",
+          "IaaS : uniquement les outils de messagerie et de collaboration, dans la configuration habituelle"
         ]
       },
       "92b4a3b6-299b-429d-ac59-396c0fa10205": {
         "q": "Responsabilité partagée en IaaS : qui sécurise quoi ?",
-        "a": "Le fournisseur sécurise le matériel et l'hyperviseur ; vous sécurisez l'OS, les applications, les données et les accès",
+        "a": "Le fournisseur sécurise le matériel et l'hyperviseur ; vous sécurisez l'OS, les applications, les données et les accès, par ce moyen",
         "x": "Mal configurer votre moitié cause la plupart des compromissions cloud.",
         "wrong": [
           "Le fournisseur sécurise tout, y compris votre OS et vos données",
@@ -2560,13 +2560,13 @@ export default {
         "x": "Rapide — mais elle emporte les faiblesses du sur-site.",
         "wrong": [
           "Réécrire chaque charge pour utiliser des services managés natifs du cloud avant de la déplacer",
-          "Ramener les charges du cloud vers le sur-site",
-          "Retirer les serveurs au lieu de les migrer"
+          "Ramener les charges du cloud vers le sur-site, dans le cas décrit",
+          "Retirer les serveurs au lieu de les migrer, dans un environnement de production typique"
         ]
       },
       "14a3a859-5c09-4d22-b532-9385301a5fd1": {
         "q": "Cloud contre sur-site : le compromis de sécurité ?",
-        "a": "Le cloud apporte l'échelle et des contrôles managés, mais un destin partagé et un risque de configuration",
+        "a": "Le cloud apporte l'échelle et des contrôles managés, mais un destin partagé et un risque de configuration, dans des circonstances ordinaires",
         "x": "Vous échangez le contrôle physique contre l'agilité.",
         "wrong": [
           "Le cloud est toujours plus sûr par défaut, car le fournisseur gère la sécurité",
@@ -2600,7 +2600,7 @@ export default {
         "x": "ESXi et Hyper-V contre VirtualBox et VMware Workstation.",
         "wrong": [
           "Le type 1 tourne sur un OS hôte ; le type 2 tourne sur le métal nu",
-          "Le type 2 surpasse toujours le type 1",
+          "Le type 2 surpasse toujours le type 1, en résumé",
           "Les hyperviseurs de type 2 ne font tourner que des conteneurs"
         ]
       },
@@ -2610,7 +2610,7 @@ export default {
         "x": "Des VM inconnues sont des VM non corrigées.",
         "wrong": [
           "Des VM qui grandissent jusqu'à consommer tout le disque et la mémoire de l'hôte",
-          "Des VM réglées pour une performance maximale",
+          "Des VM réglées pour une performance maximale, pour la plupart des charges de travail",
           "Prendre trop d'instantanés d'une seule VM"
         ]
       },
@@ -2620,8 +2620,8 @@ export default {
         "x": "Rare mais catastrophique : une faille compromet chaque locataire.",
         "wrong": [
           "Une VM qui migre à chaud vers un autre hôte pendant la maintenance",
-          "Éteindre une VM de façon inattendue",
-          "Redémarrer un invité pour dégager un service bloqué"
+          "Éteindre une VM de façon inattendue, dans un environnement typique",
+          "Redémarrer un invité pour dégager un service bloqué, pour ce déploiement"
         ]
       },
       "812f9376-c3d8-40ef-b29e-f276982639bf": {
@@ -2631,7 +2631,7 @@ export default {
         "wrong": [
           "Les conteneurs isolent via un hyperviseur ; les VM partagent le noyau de l'hôte",
           "Elles ont une isolation identique",
-          "Les VM partagent un noyau entre invités"
+          "Les VM partagent un noyau entre invités, dans un environnement de production typique, pour ce service"
         ]
       },
       "277c3982-5232-44e1-a8a2-810445656f6b": {
@@ -2639,9 +2639,9 @@ export default {
         "a": "Elles livrent des CVE connus dans des paquets inutilisés",
         "x": "Utilisez des images minimales ou distroless et analysez en CI.",
         "wrong": [
-          "Elles échouent à se construire au déploiement",
-          "La taille de l'image n'a aucun impact de sécurité",
-          "Elles n'augmentent que les coûts de stockage du registre"
+          "Elles échouent à se construire au déploiement, dans des conditions standard",
+          "La taille de l'image n'a aucun impact de sécurité, au quotidien",
+          "Elles n'augmentent que les coûts de stockage du registre, dans ce cas"
         ]
       },
       "de876a46-a71d-4ebd-9232-aa0fcedb9f25": {
@@ -2650,7 +2650,7 @@ export default {
         "x": "Associez à des systèmes de fichiers en lecture seule.",
         "wrong": [
           "Les conteneurs root sont isolés par défaut, donc cela ne compte pas",
-          "Il n'y a aucune raison de sécurité",
+          "Il n'y a aucune raison de sécurité, brièvement",
           "Les conteneurs non-root démarrent plus vite"
         ]
       },
@@ -2660,7 +2660,7 @@ export default {
         "x": "Pas de cluster-admin pour les robots CI.",
         "wrong": [
           "Limiter combien de pods chaque nœud peut exécuter pour qu'un locataire n'affame pas les autres",
-          "Chiffrer le trafic entre pods",
+          "Chiffrer le trafic entre pods (dans la pratique courante)",
           "Accélérer les déploiements"
         ]
       },
@@ -2669,8 +2669,8 @@ export default {
         "a": "mTLS et politique entre microservices, par ex. Istio ou Linkerd",
         "x": "Il chiffre le trafic est-ouest par défaut.",
         "wrong": [
-          "Une file de messages qui tamponne les tâches entre services",
-          "Une passerelle API pour le trafic entrant dans le cluster",
+          "Une file de messages qui tamponne les tâches entre services, dans le cas présent",
+          "Une passerelle API pour le trafic entrant dans le cluster, selon la pratique courante",
           "Un répartiteur de charge qui étale les requêtes également entre réplicas"
         ]
       },
@@ -2701,7 +2701,7 @@ export default {
         "wrong": [
           "Ce sont la même chose",
           "Une région est un rack de serveurs dans un seul bâtiment de centre de données",
-          "Une AZ est un sous-réseau dans une région"
+          "Une AZ est un sous-réseau dans une région, conformément à la pratique courante, au quotidien"
         ]
       },
       "49d18b21-da95-49f4-b0d1-a80fed029a9e": {
@@ -2720,13 +2720,13 @@ export default {
         "x": "Construisez une fois, analysez-la, déployez-la partout.",
         "wrong": [
           "Une VM en marche gelée en pleine tâche pour reprendre plus tard",
-          "L'image par défaut du marché du fournisseur",
-          "Une sauvegarde des données de production"
+          "L'image par défaut du marché du fournisseur, dans ce processus",
+          "Une sauvegarde des données de production, dans la mise en œuvre habituelle"
         ]
       },
       "fb7fe9f8-0cdc-4ed8-a9c9-cd93b7d539ac": {
         "q": "Qu'est-ce que l'infrastructure immuable ?",
-        "a": "Ne jamais corriger les systèmes en marche — les remplacer par de nouvelles images",
+        "a": "Ne jamais corriger les systèmes en marche — les remplacer par de nouvelles images, dans la plupart des environnements",
         "x": "Elle tue la dérive de configuration et la persistance des attaquants.",
         "wrong": [
           "Monter chaque disque en lecture seule pour que rien ne puisse s'écrire",
@@ -2741,7 +2741,7 @@ export default {
         "wrong": [
           "Les variables inutilisées dans les modèles",
           "Les fautes d'orthographe dans les noms et étiquettes de ressources avant l'application du plan",
-          "Les ports ouverts sur les serveurs en marche uniquement"
+          "Les ports ouverts sur les serveurs en marche uniquement, dans la plupart des environnements, pour ce réseau"
         ]
       },
       "6479c055-e610-4d68-91be-7dfaa931a359": {
@@ -2789,9 +2789,9 @@ export default {
         "a": "Le VPN fait confiance au réseau ; la confiance zéro vérifie chaque requête",
         "x": "ZTNA remplace l'accès VPN plat.",
         "wrong": [
-          "Un VPN vérifie chaque requête ; la confiance zéro fait confiance au réseau",
+          "Un VPN vérifie chaque requête ; la confiance zéro fait confiance au réseau, pour cette conception",
           "Un VPN est déjà de la confiance zéro",
-          "La confiance zéro exige un VPN pour chaque requête"
+          "La confiance zéro exige un VPN pour chaque requête, pour la plupart des charges de production"
         ]
       },
       "623250b1-a4f7-4c18-b075-f167a45d104b": {
@@ -2800,7 +2800,7 @@ export default {
         "x": "Un niveau web compromis ne peut pas joindre le niveau base de données.",
         "wrong": [
           "Diviser le VPC en quelques grands sous-réseaux pour web, app et base de données",
-          "Exécuter les charges sur de très petites instances",
+          "Exécuter les charges sur de très petites instances, dans des conditions ordinaires d'exploitation",
           "Exécuter un processus par VM"
         ]
       },
@@ -2826,13 +2826,13 @@ export default {
         "x": "Protégée par un pare-feu des deux côtés.",
         "wrong": [
           "Un tunnel chiffré qui laisse le personnel distant joindre le LAN",
-          "Un réseau Wi-Fi invité pour les visiteurs",
+          "Un réseau Wi-Fi invité pour les visiteurs, dans le cadre de l'exploitation quotidienne",
           "Le réseau interne derrière le pare-feu"
         ]
       },
       "9379c41b-9155-4a9d-808b-6734d1e81051": {
         "q": "Qu'est-ce qui appartient à une DMZ — et qu'est-ce qui n'y va jamais ?",
-        "a": "Serveurs web, relais de messagerie, concentrateurs VPN dedans ; bases de données jamais",
+        "a": "Serveurs web, relais de messagerie, concentrateurs VPN dedans ; bases de données jamais, dans le cas décrit",
         "x": "Si l'hôte DMZ tombe, la base de données reste à l'intérieur.",
         "wrong": [
           "Tout ce qui fait face à Internet, y compris les serveurs de bases de données",
@@ -2856,8 +2856,8 @@ export default {
         "x": "Un portable RH compromis ne devrait jamais joindre l'OT.",
         "wrong": [
           "Économiser les adresses IP pour que l'espace d'adressage dure plus longtemps",
-          "Cacher les serveurs de chaque scanner",
-          "Améliorer la bande passante entre bâtiments"
+          "Cacher les serveurs de chaque scanner, dans les faits",
+          "Améliorer la bande passante entre bâtiments, dans ce flux de travail"
         ]
       },
       "a554d7c7-69a0-4395-bba0-b56af52a6558": {
@@ -2885,9 +2885,9 @@ export default {
         "a": "Cela expose le plan de gestion à chaque portable compromis",
         "x": "Faites passer tout accès admin par le bastion.",
         "wrong": [
-          "C'est la façon normale dont les admins travaillent",
+          "C'est la façon normale dont les admins travaillent, dans des conditions normales",
           "RDP est chiffré de bout en bout, donc l'exposer aux VLAN utilisateurs est sûr",
-          "C'est trop lent sur les VLAN utilisateurs"
+          "C'est trop lent sur les VLAN utilisateurs, dans la configuration habituelle"
         ]
       },
       "5e73a41c-136d-44a6-9880-37e6ed114775": {
@@ -2906,7 +2906,7 @@ export default {
         "x": "Il fait perdre du temps aux attaquants et révèle leurs TTP.",
         "wrong": [
           "Un réseau de labo pour tester des changements de configuration",
-          "Un réseau de capteurs IDS autour du périmètre",
+          "Un réseau de capteurs IDS autour du périmètre, dans un déploiement habituel",
           "De l'espace d'adressage inutilisé surveillé pour les scans"
         ]
       },
@@ -2916,7 +2916,7 @@ export default {
         "x": "Une fausse clé AWS dans le code est un piège instantané.",
         "wrong": [
           "Un serveur leurre sur lequel les attaquants perdent du temps avant les vrais systèmes",
-          "Un vrai identifiant stocké dans un coffre",
+          "Un vrai identifiant stocké dans un coffre, conformément à la pratique courante, dans ce processus",
           "Un jeton de mot de passe à usage unique"
         ]
       },
@@ -2927,7 +2927,7 @@ export default {
         "wrong": [
           "Une politique de pare-feu qui bloque tout trafic entrant depuis Internet",
           "Une cage de Faraday qui bloque les signaux radio",
-          "Un VLAN séparé sans route Internet"
+          "Un VLAN séparé sans route Internet, comme indiqué"
         ]
       },
       "a02aee1a-4b5d-4021-a655-4c253f8f634a": {
@@ -2936,7 +2936,7 @@ export default {
         "x": "L'OT envoie la télémétrie dehors ; rien ne revient dedans.",
         "wrong": [
           "Un pare-feu configuré avec des règles à sens unique pour le trafic sortant seulement",
-          "Un tunnel VPN unidirectionnel",
+          "Un tunnel VPN unidirectionnel, pour la plupart des charges de travail, par ce moyen",
           "Une prise réseau (tap)"
         ]
       },
@@ -2956,7 +2956,7 @@ export default {
         "x": "Placez-y l'inspection — IDS, proxy.",
         "wrong": [
           "Le chemin de plus grande bande passante que le trafic préfère dans le cœur",
-          "Un lien congestionné qui ralentit le trafic",
+          "Un lien congestionné qui ralentit le trafic, dans des conditions normales d'exploitation",
           "Le plus grand commutateur de cœur"
         ]
       },
@@ -2966,7 +2966,7 @@ export default {
         "x": "MAC collantes plus fermeture en cas de violation.",
         "wrong": [
           "Scanner régulièrement les ports du commutateur pour voir lesquels répondent",
-          "Une armoire verrouillée autour du commutateur",
+          "Une armoire verrouillée autour du commutateur, dans la plupart des déploiements réels",
           "Désactiver les VLAN inutilisés"
         ]
       },
@@ -2985,7 +2985,7 @@ export default {
         "a": "Elle valide ARP contre la table de surveillance DHCP",
         "x": "Elle arrête l'usurpation ARP et l'homme du milieu sur le LAN.",
         "wrong": [
-          "Une règle de pare-feu pour les paquets ARP",
+          "Une règle de pare-feu pour les paquets ARP, dans cette configuration",
           "Une sauvegarde de la table ARP",
           "Un audit qui compare les configurations des commutateurs à une référence"
         ]
@@ -2995,7 +2995,7 @@ export default {
         "a": "Il isole les hôtes les uns des autres au sein du même VLAN",
         "x": "Pour les hôtes DMZ qui ne devraient jamais se parler.",
         "wrong": [
-          "Un réseau Wi-Fi qui cache son SSID",
+          "Un réseau Wi-Fi qui cache son SSID, dans une configuration de production classique",
           "Un VLAN sans route Internet",
           "Un VLAN invité dont les hôtes joignent Internet mais aucun système interne"
         ]
@@ -3035,9 +3035,9 @@ export default {
         "a": "L'IDS ne fait qu'alerter ; l'IPS bloque en ligne",
         "x": "L'IPS risque des pannes par faux positifs — réglez d'abord en mode IDS.",
         "wrong": [
-          "L'IPS ne fait qu'alerter ; l'IDS bloque en ligne",
-          "Les deux bloquent le trafic en ligne",
-          "L'IDS bloque les attaques ; l'IPS les journalise"
+          "L'IPS ne fait qu'alerter ; l'IDS bloque en ligne, dans ce cadre",
+          "Les deux bloquent le trafic en ligne, dans une configuration typique",
+          "L'IDS bloque les attaques ; l'IPS les journalise, de cette manière"
         ]
       },
       "2c3508ee-1043-4b75-a785-22bdefa2a88c": {
@@ -3056,8 +3056,8 @@ export default {
         "x": "CompTIA adore ce terme.",
         "wrong": [
           "Un VLAN où seules les adresses MAC approuvées peuvent se connecter",
-          "Un sous-réseau sans route Internet",
-          "Un seul hôte bastion"
+          "Un sous-réseau sans route Internet, dans la plupart des cas",
+          "Un seul hôte bastion (dans l'usage quotidien)"
         ]
       },
       "645e320e-0455-4783-a8a5-5d3990831643": {
@@ -3078,7 +3078,7 @@ export default {
     "cards": {
       "3728a3ad-e3a7-422e-99cc-1231c84a9f99": {
         "q": "TLS 1.2 contre 1.3 : pourquoi préférer 1.3 ?",
-        "a": "Poignées de main plus rapides, chiffrements faibles retirés, davantage de la poignée de main chiffré",
+        "a": "Poignées de main plus rapides, chiffrements faibles retirés, davantage de la poignée de main chiffré, dans l'exploitation quotidienne",
         "x": "Désactivez SSL et TLS 1.0/1.1 partout.",
         "wrong": [
           "TLS 1.3 garde les suites RC4 et CBC pour compatibilité mais ajoute une poignée de main plus rapide",
@@ -3092,8 +3092,8 @@ export default {
         "x": "Les certificats clients ajoutent l'authentification mutuelle.",
         "wrong": [
           "L'anonymat : il cache quels sites un utilisateur visite à tous sur le chemin",
-          "L'authentification du client dans chaque connexion",
-          "Seulement des chargements de pages plus rapides"
+          "L'authentification du client dans chaque connexion, dans de nombreux cas",
+          "Seulement des chargements de pages plus rapides, tel qu'énoncé ici"
         ]
       },
       "36c286b9-d838-41d6-9600-0e91576a8b34": {
@@ -3102,13 +3102,13 @@ export default {
         "x": "Votre navigateur livre un magasin d'autorités de confiance.",
         "wrong": [
           "Un serveur qui génère des paires de clés pour chaque utilisateur et en garde des copies",
-          "Un registraire de domaines qui vend des noms de sites web",
-          "Une agence gouvernementale qui émet chaque certificat"
+          "Un registraire de domaines qui vend des noms de sites web, à cette fin",
+          "Une agence gouvernementale qui émet chaque certificat, comme prévu"
         ]
       },
       "cf8a9aa4-ec21-40d9-8e43-b68f09fef1d9": {
         "q": "Certificat auto-signé : quel est le risque ?",
-        "a": "Aucune confiance tierce — les utilisateurs apprennent à cliquer à travers les avertissements",
+        "a": "Aucune confiance tierce — les utilisateurs apprennent à cliquer à travers les avertissements, dans la mise en œuvre habituelle",
         "x": "Très bien pour les labos ; jamais pour la production.",
         "wrong": [
           "Il expire après quelques jours et ne peut pas être renouvelé automatiquement",
@@ -3132,7 +3132,7 @@ export default {
         "x": "Il atténue les attaques par suppression de SSL.",
         "wrong": [
           "Une redirection côté serveur qui envoie les visiteurs HTTP vers HTTPS à chaque requête",
-          "Un drapeau de cookie qui n'envoie les cookies que sur HTTPS",
+          "Un drapeau de cookie qui n'envoie les cookies que sur HTTPS, dans les déploiements typiques",
           "Un en-tête qui bloque le contenu mixte"
         ]
       },
@@ -3142,8 +3142,8 @@ export default {
         "x": "Il protège le contenu des messages de bout en bout.",
         "wrong": [
           "Une passerelle qui note les courriers entrants pour spam et hameçonnage",
-          "TLS entre serveurs de messagerie",
-          "Une politique d'expéditeur publiée dans le DNS"
+          "TLS entre serveurs de messagerie, pour la plupart des charges de production",
+          "Une politique d'expéditeur publiée dans le DNS, dans cet environnement"
         ]
       },
       "e90174a6-bf38-4323-8a35-5ffac9043596": {
@@ -3152,8 +3152,8 @@ export default {
         "x": "Vulnérable à la suppression si non imposé.",
         "wrong": [
           "Un port dédié qui ne parle que SMTP chiffré dès le premier octet",
-          "Un relais qui transmet le courrier à sa destination",
-          "Une extension qui signe chaque message"
+          "Un relais qui transmet le courrier à sa destination, en usage ordinaire",
+          "Une extension qui signe chaque message, tel que décrit ici"
         ]
       },
       "457b9b68-3c71-4501-b1e0-1fa95812cf2c": {
@@ -3171,8 +3171,8 @@ export default {
         "a": "SFTP : sur SSH:22 ; FTPS : FTP sur TLS",
         "x": "Préférez SFTP ; les deux battent FTP en clair.",
         "wrong": [
-          "Ce sont le même protocole",
-          "FTPS tourne sur SSH au port 22",
+          "Ce sont le même protocole (dans un usage courant)",
+          "FTPS tourne sur SSH au port 22, dans ce dispositif",
           "SFTP est FTP simple avec un mot de passe ; FTPS ajoute TLS"
         ]
       },
@@ -3192,7 +3192,7 @@ export default {
         "x": "Il chiffre les requêtes d'annuaire.",
         "wrong": [
           "Une copie de sauvegarde de l'arbre d'annuaire LDAP pour la reprise après sinistre",
-          "Une seule requête de recherche LDAP",
+          "Une seule requête de recherche LDAP, avec cette approche",
           "LDAP avec signature seulement, au port 389"
         ]
       },
@@ -3203,7 +3203,7 @@ export default {
         "wrong": [
           "Chiffrer les requêtes DNS pour que personne sur le chemin ne puisse les lire",
           "Un pare-feu pour le trafic DNS",
-          "Un cache qui accélère les résolutions"
+          "Un cache qui accélère les résolutions, en exploitation courante"
         ]
       },
       "36f3d040-a578-4242-93ed-f45da8436a5c": {
@@ -3213,7 +3213,7 @@ export default {
         "wrong": [
           "Ce sont le même protocole sur des ports différents",
           "DoH utilise le port 853 ; DoT utilise 443",
-          "Les deux utilisent le port 443"
+          "Les deux utilisent le port 443, pour cette configuration"
         ]
       },
       "3010b47f-2959-4244-9a84-018cf1acde30": {
@@ -3221,8 +3221,8 @@ export default {
         "a": "Transport ne chiffre que la charge utile ; tunnel chiffre le paquet entier",
         "x": "Le mode tunnel sert aux VPN site à site.",
         "wrong": [
-          "Transport chiffre le paquet entier ; tunnel ne chiffre que la charge utile",
-          "Tunnel ne chiffre que les en-têtes, laissant la charge utile en clair",
+          "Transport chiffre le paquet entier ; tunnel ne chiffre que la charge utile, dans cette conception",
+          "Tunnel ne chiffre que les en-têtes, laissant la charge utile en clair, dans ce schéma",
           "Les deux chiffrent le paquet entier"
         ]
       },
@@ -3232,8 +3232,8 @@ export default {
         "x": "ESP est le choix moderne.",
         "wrong": [
           "AH chiffre la charge utile ; ESP n'authentifie que l'en-tête",
-          "Les deux chiffrent et authentifient",
-          "ESP n'authentifie que et ne chiffre jamais"
+          "Les deux chiffrent et authentifient, pour ce réseau",
+          "ESP n'authentifie que et ne chiffre jamais, dans ce déploiement"
         ]
       },
       "97f6c5a1-ae06-4277-9588-ced4d0704be3": {
@@ -3242,7 +3242,7 @@ export default {
         "x": "ZRTP ajoute l'accord de clés pour la VoIP.",
         "wrong": [
           "Un codec vocal qui compresse la parole pour que les appels utilisent moins de bande passante",
-          "Un protocole de signalisation qui établit les appels",
+          "Un protocole de signalisation qui établit les appels, conformément à la pratique courante",
           "Un protocole pour envoyer des e-mails"
         ]
       },
@@ -3253,7 +3253,7 @@ export default {
         "wrong": [
           "Divisé envoie tout le trafic dans le VPN ; complet n'envoie que le trafic d'entreprise",
           "Le tunnel divisé n'envoie rien dans le VPN",
-          "Ils ne diffèrent que par la force du chiffrement"
+          "Ils ne diffèrent que par la force du chiffrement, dans la plupart des environnements, par ce moyen"
         ]
       },
       "fcdb3b60-e8bc-4185-b7ea-bdac03ae12ed": {
@@ -3273,7 +3273,7 @@ export default {
         "wrong": [
           "Un VPN qui ne démarre que quand une application précise a besoin du réseau d'entreprise",
           "Un VPN toujours plus lent",
-          "Un VPN qui ne se déconnecte jamais une fois démarré manuellement"
+          "Un VPN qui ne se déconnecte jamais une fois démarré manuellement, dans ce contexte"
         ]
       },
       "5414a9d5-29f1-45e8-a45e-6fd8e7618eee": {
@@ -3312,7 +3312,7 @@ export default {
         "x": "L'IPS sans-fil et le NAC côté filaire les détectent.",
         "wrong": [
           "Un point d'accès légitime qui utilise encore un mot de passe par défaut faible",
-          "Un routeur qui redémarre sans cesse",
+          "Un routeur qui redémarre sans cesse, conformément à la pratique courante, au quotidien",
           "Un AP sur le mauvais canal"
         ]
       },
@@ -3321,9 +3321,9 @@ export default {
         "a": "Un faux AP clonant un SSID légitime pour récolter des identifiants",
         "x": "Vérifiez les certificats et méfiez-vous des « WiFi gratuit » ouverts.",
         "wrong": [
-          "Un SSID invité diffusé à côté de celui d'entreprise par le même AP",
+          "Un SSID invité diffusé à côté de celui d'entreprise par le même AP, en bref",
           "Un serveur en double avec la même IP",
-          "Un point d'accès de secours pour basculement"
+          "Un point d'accès de secours pour basculement, dans cette application"
         ]
       },
       "ce18a9fa-856b-4965-a35f-475ceb35e54a": {
@@ -3343,7 +3343,7 @@ export default {
         "wrong": [
           "Beaucoup de devinettes de mot de passe tirées sur le point d'accès en peu de temps",
           "Un utilisateur fermant sa session du réseau",
-          "Un compte verrouillé après des échecs de connexion"
+          "Un compte verrouillé après des échecs de connexion, dans la plupart des environnements"
         ]
       },
       "7ca31c66-adb1-4263-bde7-9b66adea6fba": {
@@ -3352,8 +3352,8 @@ export default {
         "x": "La tokénisation des paiements limite les dégâts.",
         "wrong": [
           "Aucun, parce que la portée n'est que de quelques centimètres",
-          "Cloner des cartes à des dizaines de mètres",
-          "Lire des cartes depuis l'autre côté de la rue"
+          "Cloner des cartes à des dizaines de mètres, en pratique",
+          "Lire des cartes depuis l'autre côté de la rue, en principe"
         ]
       },
       "56225012-ae57-4f03-a04b-1eb3ff801089": {
@@ -3361,9 +3361,9 @@ export default {
         "a": "Bluejacking, Bluesnarfing et interception d'appairage",
         "x": "Gardez le mode découvrable éteint et corrigez le micrologiciel.",
         "wrong": [
-          "Aucune une fois les appareils appairés",
+          "Aucune une fois les appareils appairés, pour la plupart des charges de travail",
           "Fuiter les mots de passe Wi-Fi sauvegardés de chaque appareil appairé à proximité",
-          "Seulement l'épuisement de batterie"
+          "Seulement l'épuisement de batterie, dans cette architecture"
         ]
       },
       "8c6551a0-2aa6-491a-9ae4-82e3feeaa7d2": {
@@ -3392,8 +3392,8 @@ export default {
         "x": "C'est une porte dérobée sur la plupart des routeurs grand public.",
         "wrong": [
           "Il ralentit le réseau sans-fil pour chaque client connecté",
-          "Il désactive le chiffrement WPA",
-          "Il ne peut pas être forcé"
+          "Il désactive le chiffrement WPA, dans ce modèle",
+          "Il ne peut pas être forcé (la forme conventionnelle)"
         ]
       },
       "ca9545f8-60a1-4cc1-815c-0856fe8613f5": {
@@ -3427,9 +3427,9 @@ export default {
         "a": "La qualitative utilise des notes ; la quantitative utilise des nombres",
         "x": "La qualitative est rapide et peu coûteuse ; la quantitative exige des données mais justifie les budgets.",
         "wrong": [
-          "La quantitative utilise des notes ; la qualitative utilise des nombres",
+          "La quantitative utilise des notes ; la qualitative utilise des nombres, en réalité",
           "La qualitative utilise des valeurs en dollars",
-          "La quantitative est de la devinette sans données"
+          "La quantitative est de la devinette sans données, dans l'exploitation quotidienne"
         ]
       },
       "fcdfff1b-7062-4dd0-ac9b-21c7aa9373a0": {
@@ -3438,7 +3438,7 @@ export default {
         "x": "Un risque « probabilité élevée × impact élevé » tombe dans le coin rouge exigeant une action.",
         "wrong": [
           "Le coût contre le temps de correction",
-          "Les menaces contre les actifs",
+          "Les menaces contre les actifs (la forme standard)",
           "Les contrôles contre les référentiels"
         ]
       },
@@ -3468,7 +3468,7 @@ export default {
         "x": "La sécurité conseille et mesure ; l'activité décide et possède.",
         "wrong": [
           "Le RSSI",
-          "L'auditeur externe",
+          "L'auditeur externe, dans le cadre de l'exploitation quotidienne, pour ce système",
           "Quiconque a trouvé le risque, parce qu'il le comprend le mieux"
         ]
       },
@@ -3528,13 +3528,13 @@ export default {
         "x": "Le transfert ne supprime jamais tout le risque : vous gardez la surveillance et la responsabilité résiduelle.",
         "wrong": [
           "Corriger et durcir",
-          "Pare-feu et segmentation",
+          "Pare-feu et segmentation, pour la plupart des charges de travail, dans de nombreux cas",
           "Formation de sensibilisation du personnel et règles de mots de passe plus fortes"
         ]
       },
       "d7769b4f-35e3-4fb3-9a53-2a7490e9d1e4": {
         "q": "Quand l'évitement du risque est-il le bon choix ?",
-        "a": "Quand le risque de l'activité dépasse sa valeur et que les contrôles ne peuvent pas le corriger",
+        "a": "Quand le risque de l'activité dépasse sa valeur et que les contrôles ne peuvent pas le corriger, conformément à la pratique courante",
         "x": "Exemple : décommissionner un système hérité non corrigeable au lieu de le protéger.",
         "wrong": [
           "Toujours",
@@ -3584,7 +3584,7 @@ export default {
       },
       "cb855287-0548-4a26-84ac-8ee3b5c06911": {
         "q": "BCP contre DRP : qui possède chacun ?",
-        "a": "BCP : direction d'affaires pour la continuité de toute l'organisation ; DRP : informatique pour la reprise des systèmes",
+        "a": "BCP : direction d'affaires pour la continuité de toute l'organisation ; DRP : informatique pour la reprise des systèmes, dans des conditions normales",
         "x": "Le DRP est un sous-ensemble du BCP.",
         "wrong": [
           "L'informatique possède les deux",
@@ -3598,8 +3598,8 @@ export default {
         "x": "Les incidents n'attendent pas que l'unique expert revienne de congé.",
         "wrong": [
           "Embaucher plus de personnel",
-          "Remplacer les dirigeants après un incident par des gens de l'extérieur",
-          "Une échelle de promotion pour le personnel"
+          "Remplacer les dirigeants après un incident par des gens de l'extérieur, en règle générale",
+          "Une échelle de promotion pour le personnel, dans la plupart des environnements, en usage normal"
         ]
       },
       "8d4cb2a9-b1a7-49ae-a959-b59190edcb19": {
@@ -3607,7 +3607,7 @@ export default {
         "a": "Complète : tout ; incrémentielle : changements depuis la dernière sauvegarde de tout type ; différentielle : changements depuis la dernière complète",
         "x": "L'incrémentielle est la plus rapide au quotidien mais la plus lente à restaurer ; la différentielle équilibre les deux.",
         "wrong": [
-          "Complète : tout ; différentielle : changements depuis la dernière sauvegarde de tout type ; incrémentielle : changements depuis la dernière complète",
+          "Complète : tout ; différentielle : changements depuis la dernière sauvegarde de tout type ; incrémentielle : changements depuis la dernière complète, dans ce scénario",
           "La complète est la plus rapide à exécuter chaque jour",
           "Les restaurations incrémentielles n'exigent aucune sauvegarde complète"
         ]
@@ -3628,7 +3628,7 @@ export default {
         "x": "Un RTO de secondes à minutes achète du chaud ; des jours de RTO tolèrent du froid.",
         "wrong": [
           "Toujours le site le moins cher (froid), puisque la reprise est rarement nécessaire",
-          "Toujours le site le plus proche",
+          "Toujours le site le plus proche, dans le cadre de l'exploitation quotidienne, comme indiqué",
           "Ce que l'assureur recommande"
         ]
       },
@@ -3638,8 +3638,8 @@ export default {
         "x": "Disponibilité ≈ MTBF / (MTBF + MTTR).",
         "wrong": [
           "MTBF mesure le temps de réparation ; MTTR mesure le temps de fonctionnement",
-          "Les deux mesurent le coût des défaillances",
-          "Les deux mesurent le temps de fonctionnement total"
+          "Les deux mesurent le coût des défaillances, dans les hypothèses habituelles",
+          "Les deux mesurent le temps de fonctionnement total, dans des circonstances ordinaires"
         ]
       },
       "4d4e8f39-55a6-495a-9c43-025677bd28e1": {
@@ -3647,9 +3647,9 @@ export default {
         "a": "Un composant dont la perte tue le service",
         "x": "Éliminez par redondance ou acceptez formellement.",
         "wrong": [
-          "Avoir deux serveurs au lieu d'un",
+          "Avoir deux serveurs au lieu d'un, sur cette base",
           "Une paire redondante de serveurs qui se partagent la charge",
-          "Un serveur de secours qui prend le relais"
+          "Un serveur de secours qui prend le relais, par ce moyen"
         ]
       },
       "5798b405-f8fe-4744-b8bf-9b05da847b24": {
@@ -3659,7 +3659,7 @@ export default {
         "wrong": [
           "Il coûte moins cher de faire tourner deux sites distants que deux sites proches",
           "Pour des raisons fiscales",
-          "Cela rend le basculement plus rapide"
+          "Cela rend le basculement plus rapide, dans ce réseau"
         ]
       },
       "239d0140-9dc8-4a16-b007-1e36d8002589": {
@@ -3669,7 +3669,7 @@ export default {
         "wrong": [
           "Les tests en charge usent les générateurs plus vite qu'ils ne les prouvent",
           "Un test annuel suffit",
-          "Les tests sont optionnels"
+          "Les tests sont optionnels, dans la plupart des déploiements réels, dans l'ensemble"
         ]
       },
       "1d8be35b-66ab-47a1-9e27-f11cfa5ae70a": {
@@ -3678,7 +3678,7 @@ export default {
         "x": "Incluez clients, familles du personnel, régulateurs et médias — avec des remplaçants pour chaque rôle.",
         "wrong": [
           "Seulement la liste de diffusion e-mail du personnel et l'adresse du site alternatif",
-          "Les adresses domiciliaires du personnel",
+          "Les adresses domiciliaires du personnel, dans la plupart des environnements, dans ce contexte",
           "Les mots de passe des réseaux sociaux"
         ]
       },
@@ -3687,9 +3687,9 @@ export default {
         "a": "Les gens changent de numéro et de rôle",
         "x": "Un arbre d'appels non testé échoue à 2 h du matin exactement quand on en a besoin.",
         "wrong": [
-          "Les exercices améliorent le moral",
+          "Les exercices améliorent le moral, en soi",
           "Publier l'arbre sur l'intranet suffit pour que le personnel le suive",
-          "Les coordonnées ne changent jamais"
+          "Les coordonnées ne changent jamais, pour cette conception"
         ]
       },
       "82c254c8-5332-4909-aee9-4c8effa616cc": {
@@ -3767,7 +3767,7 @@ export default {
         "a": "De petits risques acceptés se combinant en une exposition inacceptable",
         "x": "Dix risques « faibles » sur le même système joyau de la couronne égalent un gros problème.",
         "wrong": [
-          "Acheter une assurance pour plusieurs risques",
+          "Acheter une assurance pour plusieurs risques, conformément à la pratique courante, dans ce cadre",
           "Additionner les ALE de systèmes sans rapport pour produire un chiffre total",
           "Combiner les sauvegardes en un seul magasin"
         ]
@@ -3777,8 +3777,8 @@ export default {
         "a": "Les risques acceptés doivent être réévalués",
         "x": "Les acceptations permanentes deviennent des trous invisibles.",
         "wrong": [
-          "Pour garder la paperasse en ordre",
-          "Parce que les auditeurs l'exigent",
+          "Pour garder la paperasse en ordre, en général",
+          "Parce que les auditeurs l'exigent, dans ce scénario",
           "Pour limiter la responsabilité de l'assureur si le risque se réalise"
         ]
       },
@@ -3788,13 +3788,13 @@ export default {
         "x": "E-mail d'hameçonnage (vecteur) envoyé par un groupe criminel (acteur).",
         "wrong": [
           "Le vecteur est qui attaque ; l'acteur est comment elle arrive",
-          "Les vecteurs sont toujours des personnes",
-          "Les acteurs sont des outils logiciels"
+          "Les vecteurs sont toujours des personnes, dans de nombreux cas",
+          "Les acteurs sont des outils logiciels, dans le cadre de l'exploitation quotidienne"
         ]
       },
       "7d4f51d1-a12c-45a3-befc-d8c3d6673ccd": {
         "q": "Une nouvelle réglementation apparaît en milieu d'année. Quel est le processus de risque ?",
-        "a": "Évaluer l'applicabilité, analyser les écarts des contrôles actuels, planifier la remédiation, mettre à jour le registre",
+        "a": "Évaluer l'applicabilité, analyser les écarts des contrôles actuels, planifier la remédiation, mettre à jour le registre, dans les hypothèses habituelles",
         "x": "Le risque de conformité reste du risque.",
         "wrong": [
           "Demander au régulateur un délai d'un an pendant que l'équipe de sécurité étudie la règle",
@@ -3807,7 +3807,7 @@ export default {
         "a": "Corriger selon l'exploitabilité et la valeur de l'actif",
         "x": "Un moyen sur un joyau de la couronne bat un critique sur une imprimante de labo.",
         "wrong": [
-          "Tout corriger immédiatement",
+          "Tout corriger immédiatement (selon la définition courante)",
           "Ignorer complètement CVSS",
           "Corriger d'abord les constats les plus anciens, quelle que soit leur gravité"
         ]
@@ -3819,7 +3819,7 @@ export default {
         "wrong": [
           "Pour calculer les primes du personnel de l'équipe vulnérabilités",
           "C'est optionnel",
-          "Les auditeurs aiment les graphiques"
+          "Les auditeurs aiment les graphiques, dans la plupart des environnements, dans ce système"
         ]
       },
       "fb16cb82-8ddf-4b9d-9926-d7fd1f4f0161": {
@@ -3834,7 +3834,7 @@ export default {
       },
       "1baa4a60-e2d6-49af-9130-8173a7891ba1": {
         "q": "Qui approuve un plan de traitement des risques ?",
-        "a": "Les propriétaires des risques, avec la haute direction quand il engage un budget ou accepte un risque résiduel important",
+        "a": "Les propriétaires des risques, avec la haute direction quand il engage un budget ou accepte un risque résiduel important, pour un usage général",
         "x": "ISO/IEC 27001 (clause 6.1.3) exige que les propriétaires des risques approuvent le plan de traitement et acceptent le risque résiduel. La sécurité propose ; l'activité décide.",
         "wrong": [
           "L'analyste de sécurité qui a identifié le risque, parce qu'il le comprend le mieux",
@@ -3865,12 +3865,12 @@ export default {
         "wrong": [
           "Toute entreprise américaine qui stocke les détails d'assurance santé des employés, y compris les données de paie sur les avantages",
           "Seulement les hôpitaux ; assureurs et cliniques sont exemptés",
-          "Les données de cartes de paiement détenues par les fournisseurs de soins"
+          "Les données de cartes de paiement détenues par les fournisseurs de soins, dans ce déploiement"
         ]
       },
       "35144cf4-960a-40d2-9219-2fc8c74c6a89": {
         "q": "Notification de compromission HIPAA : quels sont les délais ?",
-        "a": "Les individus sans délai déraisonnable et sous 60 jours ; le HHS sous 60 jours pour 500 personnes et plus",
+        "a": "Les individus sans délai déraisonnable et sous 60 jours ; le HHS sous 60 jours pour 500 personnes et plus, dans le cas présent",
         "x": "Les compromissions touchant moins de 500 personnes sont rapportées au HHS chaque année ; les grandes exigent aussi un avis aux médias.",
         "wrong": [
           "Sous 72 heures au régulateur, et les individus seulement s'ils le demandent",
@@ -3884,7 +3884,7 @@ export default {
         "x": "Gestion des changements, contrôles d'accès et pistes d'audit sur les systèmes financiers.",
         "wrong": [
           "Le chiffrement de chaque e-mail mentionnant des résultats ou prévisions financiers",
-          "Une interdiction des appareils personnels pour le personnel des finances",
+          "Une interdiction des appareils personnels pour le personnel des finances, au quotidien",
           "Un test d'intrusion annuel des systèmes financiers"
         ]
       },
@@ -3893,8 +3893,8 @@ export default {
         "a": "Savoir, supprimer et refuser la vente/le partage de leurs données personnelles",
         "x": "S'applique au-dessus de seuils de revenu ou de volume de données ; amendes par violation.",
         "wrong": [
-          "Notification de compromission seulement, sans autres droits",
-          "Aucun droit sauf si l'entreprise a son siège en Californie et vend des données",
+          "Notification de compromission seulement, sans autres droits, dans des conditions normales d'exploitation",
+          "Aucun droit sauf si l'entreprise a son siège en Californie et vend des données, en pratique",
           "Exactement les mêmes droits que le RGPD"
         ]
       },
@@ -3955,7 +3955,7 @@ export default {
         "wrong": [
           "Aucun au-delà de la notification de compromission, seul droit que le RGPD donne aux individus",
           "Seulement le droit d'accès",
-          "Seulement le droit à l'effacement"
+          "Seulement le droit à l'effacement, pour la plupart des charges de travail, dans cet environnement"
         ]
       },
       "2b1e2504-b8f3-4783-8cca-a0e441690ee9": {
@@ -3973,7 +3973,7 @@ export default {
         "a": "Préparer, Catégoriser, Sélectionner, Mettre en œuvre, Évaluer, Autoriser, Surveiller",
         "x": "L'autorisation est une décision de risque du responsable autorisant.",
         "wrong": [
-          "Identifier, Protéger, Détecter, Répondre, Rétablir, Gouverner, Améliorer",
+          "Identifier, Protéger, Détecter, Répondre, Rétablir, Gouverner, Améliorer, tel que décrit ici",
           "Planifier, Faire, Vérifier, Agir, Revoir, Rapporter, Répéter",
           "Catégoriser, Sélectionner, Mettre en œuvre, Évaluer, Autoriser, Surveiller, puis Retirer le système"
         ]
@@ -3995,7 +3995,7 @@ export default {
         "wrong": [
           "Des contrôles de sécurité réseau pour pare-feu de périmètre, segmentation et prévention d'intrusion",
           "Un processus d'audit plus rapide pour 27001",
-          "Une documentation supplémentaire sans nouveaux contrôles"
+          "Une documentation supplémentaire sans nouveaux contrôles, pour la plupart des charges de travail, dans cette plateforme"
         ]
       },
       "e308d5fb-4570-43a3-ac5b-431e7e3d9f0e": {
@@ -4024,7 +4024,7 @@ export default {
         "x": "Utilisez-la pour évaluer la sécurité des fournisseurs cloud de façon cohérente.",
         "wrong": [
           "Un modèle de contrat standard que les fournisseurs cloud doivent signer avec chaque client",
-          "Un examen de certification pour auditeurs cloud",
+          "Un examen de certification pour auditeurs cloud, dans la plupart des environnements, en usage ordinaire",
           "Une liste de fournisseurs cloud approuvés"
         ]
       },
@@ -4040,7 +4040,7 @@ export default {
       },
       "2c965484-562f-472a-9b2a-7112ea55e13c": {
         "q": "Qu'a ajouté la nouvelle fonction Gouverner du CSF 2.0 du NIST ?",
-        "a": "Contexte organisationnel, stratégie de risque et surveillance de la chaîne d'approvisionnement comme fonction de haut niveau",
+        "a": "Contexte organisationnel, stratégie de risque et surveillance de la chaîne d'approvisionnement comme fonction de haut niveau, dans cette configuration",
         "x": "La gouvernance se situe maintenant au-dessus d'Identifier, Protéger, Détecter, Répondre, Rétablir.",
         "wrong": [
           "Rien de nouveau : elle a renommé la fonction Identifier et gardé les mêmes catégories en dessous",
@@ -4055,7 +4055,7 @@ export default {
         "wrong": [
           "Des règles européennes gouvernant quels services cloud les gouvernements des États membres peuvent acheter et utiliser",
           "Un service VPN pour le personnel fédéral",
-          "Un catalogue de logiciels fédéraux approuvés"
+          "Un catalogue de logiciels fédéraux approuvés, dans le cadre de l'exploitation quotidienne, dans ce modèle"
         ]
       },
       "0a9a39d7-b249-4341-a096-39f72338df4c": {
@@ -4090,11 +4090,11 @@ export default {
       },
       "626d2b0f-ac77-454e-a5dd-c57fc7e46a78": {
         "q": "Politique BYOD : quels sont les deux piliers techniques ?",
-        "a": "Enrôlement MDM et conteneurisation séparant données de travail et personnelles",
+        "a": "Enrôlement MDM et conteneurisation séparant données de travail et personnelles, en règle générale",
         "x": "Plus des droits d'effacement à distance que l'utilisateur accepte explicitement.",
         "wrong": [
           "Un téléphone payé par l'entreprise pour chaque membre du personnel, configuré et possédé par l'informatique",
-          "Aucun contrôle technique, juste une politique signée",
+          "Aucun contrôle technique, juste une politique signée, dans la plupart des environnements, dans ce réseau",
           "Un client VPN comme seul contrôle"
         ]
       },
@@ -4105,7 +4105,7 @@ export default {
         "wrong": [
           "Rien de plus : un VPN couvre chaque risque de télétravail, y compris l'appareil et le réseau domestique",
           "Un haut débit domestique plus rapide",
-          "De nouveaux portables pour tout le personnel distant"
+          "De nouveaux portables pour tout le personnel distant, dans le cadre de l'exploitation quotidienne, de cette manière"
         ]
       },
       "993cb5f9-1426-43f4-a971-e290641aa5f8": {
@@ -4133,7 +4133,7 @@ export default {
         "a": "Quelles données, quels algorithmes et longueurs de clés, et qui gère les clés",
         "x": "Imposez TLS 1.2+, AES-256 et des clés d'autorité soutenues par HSM quand le risque le justifie.",
         "wrong": [
-          "Une longueur de clé approuvée pour toutes les données",
+          "Une longueur de clé approuvée pour toutes les données, dans la plupart des environnements, au quotidien",
           "Le mot de passe Wi-Fi du bureau",
           "Quels fournisseurs peuvent vendre des produits de chiffrement à l'entreprise, et à quel prix"
         ]
@@ -4154,7 +4154,7 @@ export default {
         "x": "Les changements d'urgence suivent une voie rapide — toujours documentée.",
         "wrong": [
           "Un gel de tous les changements de production",
-          "Une approbation verbale de n'importe quel gestionnaire",
+          "Une approbation verbale de n'importe quel gestionnaire, conformément à la pratique courante, pour ce système",
           "Les changements peuvent se faire à tout moment, tant que l'ingénieur les documente après"
         ]
       },
@@ -4175,7 +4175,7 @@ export default {
         "wrong": [
           "Des buts larges laissés ouverts pour que les auditeurs suivent toute piste trouvée",
           "Aucune période, pour que tout l'historique soit dans le périmètre",
-          "Chaque système de l'organisation"
+          "Chaque système de l'organisation, dans le cas présent"
         ]
       },
       "1ee00426-30d5-46b5-ab7e-5fb208d63e32": {
@@ -4184,8 +4184,8 @@ export default {
         "x": "Un auditeur opine sur la conception et l'efficacité opérationnelle des contrôles.",
         "wrong": [
           "Une norme de chiffrement qui définit comment les preuves d'audit doivent être stockées",
-          "Une loi américaine sur la protection des données",
-          "Une méthodologie de test d'intrusion"
+          "Une loi américaine sur la protection des données, dans un déploiement habituel",
+          "Une méthodologie de test d'intrusion, en règle générale"
         ]
       },
       "f343f3d2-0cb9-4a4d-b178-0061e6d890e4": {
@@ -4200,7 +4200,7 @@ export default {
       },
       "755c7f8b-b3cf-4fb6-a8c9-1ed3563eb459": {
         "q": "Constatation d'audit contre observation contre recommandation ?",
-        "a": "Constatation : le contrôle a échoué ; observation : faiblesse notée ; recommandation : comment corriger",
+        "a": "Constatation : le contrôle a échoué ; observation : faiblesse notée ; recommandation : comment corriger, au quotidien",
         "x": "Les constatations exigent une réponse de la direction et des dates.",
         "wrong": [
           "Les observations sont des constatations sous un autre nom",
@@ -4224,7 +4224,7 @@ export default {
         "x": "Des tableaux de bord plutôt que des tableurs.",
         "wrong": [
           "Des auditeurs testant chaque contrôle à la main toute l'année au lieu d'échantillonner",
-          "Arrêter les audits une fois les contrôles automatisés",
+          "Arrêter les audits une fois les contrôles automatisés, dans la plupart des déploiements réels, dans ce service",
           "Tester les contrôles une fois par an"
         ]
       },
@@ -4263,9 +4263,9 @@ export default {
         "a": "Des données soumises aux lois du pays où elles résident",
         "x": "Elle pilote les exigences de résidence et les choix de région cloud.",
         "wrong": [
-          "Posséder les serveurs où les données sont stockées",
+          "Posséder les serveurs où les données sont stockées, comme indiqué",
           "Un document qui laisse les données franchir toute frontière sans autres vérifications",
-          "Le centre de données qu'un fournisseur utilise"
+          "Le centre de données qu'un fournisseur utilise, dans ce flux de travail"
         ]
       },
       "4febccda-f55a-4cd8-a262-5f6ff7d2f1b3": {
@@ -4285,7 +4285,7 @@ export default {
         "wrong": [
           "Opt-in : collecter d'abord et demander après ; opt-out : demander avant toute collecte",
           "L'opt-out protège mieux la vie privée",
-          "Le consentement est optionnel dans les deux cas"
+          "Le consentement est optionnel dans les deux cas, dans la plupart des environnements, pour ce système"
         ]
       },
       "50fa4c88-53d8-42c3-8d17-de5d2b945881": {
@@ -4295,7 +4295,7 @@ export default {
         "wrong": [
           "Ajouter les contrôles de vie privée après le lancement",
           "Ajouter les contrôles de vie privée après le lancement une fois l'usage réel connu",
-          "Un avis de vie privée sur le site web"
+          "Un avis de vie privée sur le site web, en usage ordinaire"
         ]
       },
       "8cb138a1-90df-4feb-b58a-b59a63ffa992": {
@@ -4313,8 +4313,8 @@ export default {
         "a": "Décisions d'adéquation, clauses contractuelles types ou règles d'entreprise contraignantes",
         "x": "Schrems II (2020) a invalidé Privacy Shield ; le cadre de protection des données UE-États-Unis (2023) donne maintenant l'adéquation pour les entreprises américaines certifiées. Les CCT exigent encore des analyses d'impact des transferts.",
         "wrong": [
-          "Le chiffrement seul, sans aucun mécanisme légal de transfert",
-          "Aucun mécanisme n'est nécessaire quand le transfert reste dans le même groupe d'entreprise",
+          "Le chiffrement seul, sans aucun mécanisme légal de transfert, dans la plupart des environnements, dans ce dispositif",
+          "Aucun mécanisme n'est nécessaire quand le transfert reste dans le même groupe d'entreprise, pour cette configuration",
           "Envoyer par e-mail avec le consentement du destinataire"
         ]
       },
@@ -4353,7 +4353,7 @@ export default {
         "a": "Le droit d'évaluer les contrôles du fournisseur vous-même ou via un tiers",
         "x": "Sans elle, vous dépendez entièrement de leur marketing.",
         "wrong": [
-          "Un remboursement si les contrôles échouent",
+          "Un remboursement si les contrôles échouent, conformément à la pratique courante, en usage normal",
           "Un rabais au renouvellement",
           "Des mises à niveau gratuites vers les nouvelles versions du produit pour la durée du contrat"
         ]
@@ -4441,7 +4441,7 @@ export default {
         "wrong": [
           "Supprimer entièrement la règle pour arrêter le bruit",
           "Baisser sa gravité à informationnel et continuer à la fermer en masse pendant les périodes calmes",
-          "La router vers une boîte partagée pour revue hebdomadaire"
+          "La router vers une boîte partagée pour revue hebdomadaire, pour la plupart des charges de production"
         ]
       },
       "c4b60347-b127-4398-8988-3f57bc3ee79e": {
@@ -4469,8 +4469,8 @@ export default {
         "a": "Le traiter comme un compte probablement compromis et le contenir",
         "x": "La corrélation est tout l'intérêt du SIEM : des signaux individuellement bruyants se composent en indicateur fort. Agissez sur le motif, pas sur l'alerte seule.",
         "wrong": [
-          "Fermer les deux alertes, puisque la connexion a réussi",
-          "Écrire à l'utilisateur pour demander s'il voyage",
+          "Fermer les deux alertes, puisque la connexion a réussi, dans un environnement typique",
+          "Écrire à l'utilisateur pour demander s'il voyage, tel qu'énoncé ici",
           "Désactiver l'accès VPN pour tous jusqu'à ce que l'utilisateur réponde pour confirmer le voyage"
         ]
       },
@@ -4510,7 +4510,7 @@ export default {
         "x": "47 invites puis une approbation, c'est du bombardement push, et l'accès anormal à la base confirme la compromission de session. La session doit mourir, et SMS/push seuls ne doivent pas être la voie de rentrée.",
         "wrong": [
           "Demander à l'utilisateur s'il a approuvé l'invite",
-          "Bloquer la base de données pour le service de l'utilisateur",
+          "Bloquer la base de données pour le service de l'utilisateur, conformément à la pratique courante, dans cette architecture",
           "Réinitialiser le mot de passe de l'utilisateur mais laisser les sessions existantes actives pour qu'il continue à travailler"
         ]
       },
@@ -4530,13 +4530,13 @@ export default {
         "x": "Le voyage impossible est de la physique, pas de la politique : aucune assurance d'un gestionnaire ne l'emporte sur un compte à deux endroits à la fois. Vérifiez après le confinement, jamais avant.",
         "wrong": [
           "Accepter l'explication du gestionnaire et mettre le contractuel sur liste d'autorisation",
-          "Demander au contractuel de confirmer par e-mail",
+          "Demander au contractuel de confirmer par e-mail, dans la plupart des environnements, dans ce service",
           "Relever le seuil d'alerte pour les contractuels"
         ]
       },
       "da3fb8e2-6af2-4fb2-9230-38a90eff725f": {
         "q": "Votre équipe de trois analystes traite 400 signalements d'hameçonnage par mois à la main. Le RSSI a approuvé un projet d'automatisation SOAR ce trimestre. Que devrait-il automatiser d'abord ?",
-        "a": "Extraction d'URL et de pièces jointes, détonation en bac à sable, recherche dans les boîtes et blocage d'IoC pour les hameçonnages signalés",
+        "a": "Extraction d'URL et de pièces jointes, détonation en bac à sable, recherche dans les boîtes et blocage d'IoC pour les hameçonnages signalés, dans les hypothèses habituelles",
         "x": "Automatisez d'abord le flux à plus haut volume et plus faible jugement : le triage d'hameçonnage est répétitif, urgent et éprouvé. Le commandement d'incident reste humain.",
         "wrong": [
           "Fermeture automatique des signalements d'hameçonnage à l'arrivée, avec un e-mail résumé hebdomadaire au RSSI sur ce qui a été fermé",
@@ -4559,7 +4559,7 @@ export default {
         "a": "L'ordre des événements entre sources est peu fiable jusqu'à correction de l'écart",
         "x": "La corrélation suppose des horloges synchronisées ; un écart de 47 minutes peut inverser cause et effet. NTP est un contrôle de sécurité, pas juste de l'hygiène.",
         "wrong": [
-          "Aucun ; les horodatages sont assez proches",
+          "Aucun ; les horodatages sont assez proches, pour la plupart des charges de production, pour ce service",
           "Jeter entièrement les journaux du poste",
           "Décaler chaque horodatage de pare-feu de 47 minutes et traiter la corrélation comme correcte"
         ]
@@ -4610,13 +4610,13 @@ export default {
         "x": "Le volume d'alertes mesure le bruit, pas la sécurité : une règle se déclenchant 10 000 fois avec 3 vrais positifs est pire qu'une se déclenchant 10 fois avec 9. Mesurez les résultats.",
         "wrong": [
           "Le volume total d'alertes",
-          "Le nombre de tableaux de bord construits",
+          "Le nombre de tableaux de bord construits, dans ce dispositif",
           "À quelle vitesse les analystes ferment les tickets après chaque nouvelle règle"
         ]
       },
       "eac09f82-d3c9-405a-b3b7-8b7a7a04c52e": {
         "q": "Après une mise à niveau du micrologiciel du pare-feu, le SIEM cesse d'analyser ses journaux : les événements arrivent mais les champs sont vides, et le tableau « principaux ports bloqués » devient blanc. Aucune alerte ne se déclenche. Quelle est la réponse la plus défendable ?",
-        "a": "Le traiter comme une panne de détection : corriger l'analyseur et retraiter les journaux bruts",
+        "a": "Le traiter comme une panne de détection : corriger l'analyseur et retraiter les journaux bruts, dans la configuration habituelle",
         "x": "Des journaux non analysés sont des journaux invisibles — tableaux et règles bâtis sur les champs deviennent silencieusement aveugles. La rétention brute rend la panne récupérable.",
         "wrong": [
           "Attendre que le fournisseur le corrige dans la prochaine version",
@@ -4683,7 +4683,7 @@ export default {
         "q": "Un audit trimestriel trouve 40 serveurs sur 200 ayant dérivé du référentiel CIS : surtout journalisation d'audit désactivée et comptes admin locaux en plus. L'équipe serveurs dit que c'était « nécessaire pour le dépannage ». Quelle correction systémique est la plus défendable ?",
         "wrong": [
           "Mettre à jour la référence pour refléter l'état actuel des serveurs, afin que les changements de dépannage deviennent la norme approuvée du prochain trimestre",
-          "Corriger les 40 serveurs à la main cette semaine et refaire l'audit le trimestre prochain",
+          "Corriger les 40 serveurs à la main cette semaine et refaire l'audit le trimestre prochain, dans un environnement de production typique",
           "Accorder à l'équipe serveurs des exceptions permanentes pour le dépannage"
         ],
         "x": "La dérive est l'ennemie du durcissement : une référence imposée en code et des exceptions surveillées transforment le « nécessaire pour dépanner » en état suivi, temporaire et approuvé."
@@ -4693,7 +4693,7 @@ export default {
         "q": "Votre équipe déploie 50 nouvelles VM par mois depuis une image dorée construite en 2021. Chaque nouvelle VM arrive avec les mêmes 40 correctifs manquants. Correction la plus défendable ?",
         "wrong": [
           "Corriger chaque VM après déploiement comme étape de la checklist de construction, et auditer un échantillon de nouvelles VM chaque mois",
-          "Garder l'image 2021 pour la cohérence, la corriger une fois par an",
+          "Garder l'image 2021 pour la cohérence, la corriger une fois par an, dans la plupart des déploiements réels, dans ce modèle",
           "Déployer moins de VM jusqu'à reconstruction de l'image"
         ],
         "x": "Chaque construction manuelle multiplie la même dette : un pipeline d'images fait du sécurisé le défaut, au lieu d'un exercice d'incendie mensuel."
@@ -4704,7 +4704,7 @@ export default {
         "wrong": [
           "Attendre le comité de vendredi et présenter les trois constats ensemble, avec un plan détaillé et chiffré pour chacun d'eux",
           "Corriger d'abord les 200 portables, population exposée la plus large, puis évoquer les serveurs vendredi",
-          "Corriger d'abord le serveur RH, car ses données sont les plus sensibles"
+          "Corriger d'abord le serveur RH, car ses données sont les plus sensibles, dans les déploiements typiques"
         ],
         "x": "L'exposition plus l'exploitabilité active priment sur le calendrier : une RCE exposée à Internet et exploitée publiquement ne peut pas attendre le comité. Le processus sert le risque, pas l'inverse."
       },
@@ -4763,8 +4763,8 @@ export default {
         "q": "Une exception pour une base de données non corrigée, approuvée « temporairement » il y a 18 mois, a été renouvelée deux fois sans revue. Elle contient des données personnelles clients et la mesure compensatoire (une règle WAF) a été retirée l'an dernier. Quelle action est la plus défendable ?",
         "wrong": [
           "Renouveler l'exception un an de plus, la base n'ayant pas été compromise et son propriétaire connaissant le risque encouru depuis le début",
-          "Faire accepter le risque verbalement par le propriétaire et le noter dans le ticket",
-          "Marquer le constat comme accepté dans le scanner pour qu'il disparaisse des rapports"
+          "Faire accepter le risque verbalement par le propriétaire et le noter dans le ticket, dans ce processus",
+          "Marquer le constat comme accepté dans le scanner pour qu'il disparaisse des rapports, dans cet environnement"
         ],
         "x": "Les exceptions sont des acceptations de risque limitées dans le temps, pas des grâces permanentes : quand la mesure compensatoire meurt ou que les revues expirent, l'exception meurt avec elles."
       },
@@ -4773,8 +4773,8 @@ export default {
         "q": "Une ligne de production fait tourner Windows XP qui pilote une presse à 2 M$. Le fournisseur a disparu ; aucun correctif n'existe. Le système doit rester relié à l'historien de l'usine. Quelle mesure compensatoire est la plus défendable ?",
         "wrong": [
           "Autoriser l'ancien outil d'accès distant du fournisseur disparu à travers le pare-feu pour garder un support possible, en journalisant chaque session ouverte",
-          "Remplacer la presse immédiatement, quel qu'en soit le coût, car XP ne peut pas être sécurisé",
-          "Accepter le risque de façon informelle, la presse tournant sans incident depuis des années"
+          "Remplacer la presse immédiatement, quel qu'en soit le coût, car XP ne peut pas être sécurisé, sur cette base",
+          "Accepter le risque de façon informelle, la presse tournant sans incident depuis des années, dans ce modèle"
         ],
         "x": "Quand corriger est impossible, réduisez l'exposition au minimum viable : segmentation, trafic en liste blanche et surveillance, documentés comme exception de risque avec revue."
       },
@@ -4793,7 +4793,7 @@ export default {
         "q": "Les services généraux ont installé 60 thermostats connectés sur le réseau d'entreprise, mots de passe admin par défaut, aucun mécanisme de mise à jour. Le fournisseur a fait faillite. Approche la plus défendable ?",
         "wrong": [
           "Les laisser sur le réseau d'entreprise, changer les mots de passe modifiables et inscrire les thermostats au prochain audit annuel de sécurité",
-          "Remplacer les 60 immédiatement par une marque supportée avant toute autre chose",
+          "Remplacer les 60 immédiatement par une marque supportée avant toute autre chose, pour la plupart des charges de travail, dans ce réseau",
           "Les déplacer sur le Wi-Fi invité, séparé du LAN d'entreprise"
         ],
         "x": "L'IoT non corrigeable reçoit le même traitement que le legacy : segmenter, restreindre, surveiller. Des identifiants par défaut sur un réseau plat sont une invitation."
@@ -4823,7 +4823,7 @@ export default {
         "q": "Un correctif critique zero-day sort pour vos concentrateurs VPN. Le fournisseur prévient : problèmes connus avec un client legacy des commerciaux. Exploitation active signalée. Décision la plus défendable ?",
         "wrong": [
           "Attendre la prochaine version du fournisseur corrigeant le client legacy, en surveillant le VPN de très près entre-temps et en journalisant toutes les connexions",
-          "Corriger la moitié des concentrateurs maintenant, le reste après correction du client",
+          "Corriger la moitié des concentrateurs maintenant, le reste après correction du client, dans la plupart des environnements",
           "Désactiver le VPN jusqu'à un correctif sans problème connu"
         ],
         "x": "Le calcul de risque : l'exploitation active certaine de votre bord d'accès distant prime sur une expérience dégradée pour un client legacy. Testez en parallèle, sans retarder."
@@ -4833,7 +4833,7 @@ export default {
         "q": "Le métier veut lancer un portail client dans deux semaines avec deux constats de gravité élevée non corrigés. Voie la plus défendable ?",
         "wrong": [
           "Lancer à la date prévue et corriger les constats au prochain sprint, en informant le métier des risques résiduels par un simple e-mail de suivi",
-          "Bloquer le lancement jusqu'à correction totale, quel que soit l'impact métier",
+          "Bloquer le lancement jusqu'à correction totale, quel que soit l'impact métier, dans des conditions normales d'exploitation, pour ce système",
           "Reclasser les constats en gravité moyenne pour lancer"
         ],
         "x": "« Le métier accepte le risque » n'est réel qu'écrit, signé, limité dans le temps et porté : l'acceptation verbale s'évapore au premier incident."
@@ -4843,7 +4843,7 @@ export default {
         "q": "La finance a adopté une application cloud de notes de frais sans revue IT. Elle contient les coordonnées bancaires des employés et s'intègre à la paie par API. Action immédiate la plus défendable ?",
         "wrong": [
           "Bloquer l'application au pare-feu immédiatement et dire à la finance de revenir à l'ancien processus jusqu'à l'achat et l'approbation d'un remplacement",
-          "Supprimer les données employés de l'application et résilier l'abonnement",
+          "Supprimer les données employés de l'application et résilier l'abonnement, pour la plupart des charges de production, dans ce réseau",
           "Laisser la finance la garder, déjà intégrée à la paie"
         ],
         "x": "Le shadow IT est un échec de gouvernance, pas qu'une violation de politique : les données y vivent déjà, la priorité est de les sécuriser et d'éviter la prochaine, pas de punir."
@@ -4883,7 +4883,7 @@ export default {
         "q": "Une analyse authentifiée du parc de serveurs ne renvoie presque rien, mais une analyse réseau sans agent du même parc trouve des centaines de correctifs manquants. Cause la plus probable ?",
         "wrong": [
           "Les serveurs sont entièrement corrigés ; l'analyse réseau produit des faux positifs en masse parce qu'elle ne connaît pas l'état réel des correctifs installés",
-          "Les modules du scanner réseau sont périmés",
+          "Les modules du scanner réseau sont périmés, pour la plupart des charges de travail",
           "Les analyses authentifiées ne signalent que les correctifs du système, pas des applications"
         ],
         "x": "Une analyse authentifiée suspectement propre signifie en général qu'elle ne s'est jamais vraiment authentifiée ; vérifiez l'analyse elle-même avant de célébrer."
@@ -4893,13 +4893,13 @@ export default {
         "q": "Vous héritez d'un réseau avec 200 appareils IoT non gérés (caméras, imprimantes, capteurs) sur le LAN d'entreprise plat. Aucun inventaire. Première étape la plus défendable ?",
         "wrong": [
           "Changer chaque mot de passe par défaut à la main aujourd'hui, en commençant par les caméras, puis vérifier quels appareils fonctionnent encore correctement",
-          "Déconnecter les 200 appareils immédiatement",
+          "Déconnecter les 200 appareils immédiatement, dans la plupart des déploiements réels, au quotidien",
           "Installer des agents sur chaque appareil"
         ],
         "x": "On ne durcit pas ce qu'on ne voit pas : inventaire d'abord, segmentation ensuite. Les réseaux plats font de chaque caméra un point de pivot."
       },
       "fe2d29eb-246f-41aa-b5fd-4e70c7f6d278": {
-        "a": "Restaurer la GPO selon la politique, exception documentée et expirante pour le VIP, alerte sur les futurs changements GPO de sécurité",
+        "a": "Restaurer la GPO selon la politique, exception documentée et expirante pour le VIP, alerte sur les futurs changements GPO de sécurité, par ce moyen",
         "q": "Un audit CIS des postes montre le stockage USB activé partout, alors que la politique l'exige désactivé. Le support l'a réactivé « pour un VIP » il y a des mois via GPO. Correction la plus défendable ?",
         "wrong": [
           "Laisser l'USB activé pour tous, le VIP en ayant toujours besoin, et ajouter à la charte d'usage une ligne demandant de ne pas copier de données sensibles",
@@ -4923,8 +4923,8 @@ export default {
         "q": "Une analyse trouve des identifiants par défaut sur 12 imprimantes réseau, 3 cartes de gestion d'onduleur et le contrôleur du système de badges. Ordre de remédiation le plus défendable ?",
         "wrong": [
           "Imprimantes d'abord, car ce sont les plus nombreuses et les plus faciles à corriger rapidement dans un seul passage de maintenance planifiée",
-          "Tout en un seul changement, sans ordre particulier",
-          "Contrôleur et onduleurs seulement ; les imprimantes ne comptent pas"
+          "Tout en un seul changement, sans ordre particulier, dans cette application",
+          "Contrôleur et onduleurs seulement ; les imprimantes ne comptent pas, dans cette plateforme"
         ],
         "x": "Priorisez par rayon d'impact : contrôle d'accès physique et alimentation priment sur les imprimantes. Puis éliminez la classe de problème par un runbook de changement d'identifiants."
       }
@@ -4935,11 +4935,11 @@ export default {
   "secplus-secops-tooling": {
     "cards": {
       "16c7e070-4803-42b7-afbc-276d192ec1ec": {
-        "a": "Le contrôle de santé NAC lit un cache de conformité périmé ou une mauvaise source de mise à jour",
+        "a": "Le contrôle de santé NAC lit un cache de conformité périmé ou une mauvaise source de mise à jour, dans ce processus",
         "q": "Le portable d'un nouveau prestataire est sans cesse mis en quarantaine par le NAC pour « correctifs manquants », alors que Windows Update le dit entièrement corrigé. Il ne peut pas travailler. Cause et correction les plus probables ?",
         "wrong": [
           "Donner au portable une exception NAC permanente pour qu'il puisse travailler, et revoir la liste d'exceptions à la fin du contrat du prestataire",
-          "Désactiver les contrôles de santé NAC pour tous les prestataires",
+          "Désactiver les contrôles de santé NAC pour tous les prestataires, dans la plupart des environnements, dans de nombreux cas",
           "Dire au prestataire de réinstaller Windows"
         ],
         "x": "Les boucles de quarantaine sont en général un décalage de télémétrie, pas un menteur : vérifiez la définition NAC de « corrigé » contre celle du poste avant de contourner le contrôle."
@@ -4959,7 +4959,7 @@ export default {
         "q": "Le DLP bloque le juridique qui envoie un contrat annoté contenant des numéros « type SSN » qui sont en fait des références de clauses. Le juridique est furieux et exige la désactivation du DLP pour lui. Réponse la plus défendable ?",
         "wrong": [
           "Exempter le juridique du DLP de façon permanente et sans condition, pour qu'il ne soit plus jamais bloqué dans l'envoi de ses contrats annotés",
-          "Dire au juridique d'arrêter les références de clauses numériques",
+          "Dire au juridique d'arrêter les références de clauses numériques, dans la plupart des environnements, dans ce scénario",
           "Désactiver le DLP globalement jusqu'à correction du motif"
         ],
         "x": "Bloquer le métier, c'est ainsi que le DLP se fait désactiver définitivement : réglez le détecteur et exceptez étroitement le flux légitime, avec validation, au lieu d'abandonner le contrôle."
@@ -4985,12 +4985,12 @@ export default {
         "x": "Les comptes dupliqués doublent surface d'attaque et charge de déprovisionnement : la fédération garde une identité, une politique MFA, un interrupteur d'arrêt."
       },
       "2a782543-4336-448c-9c18-697b55b63ccd": {
-        "a": "NAC sans agent avec profilage d'appareils, capteurs placés dans un segment restreint",
+        "a": "NAC sans agent avec profilage d'appareils, capteurs placés dans un segment restreint, dans le cas décrit",
         "q": "Les services généraux veulent 200 capteurs connectés sur le LAN d'entreprise. Pas d'agents possibles, identifiants par défaut partagés. Approche NAC la plus défendable ?",
         "wrong": [
           "Mettre les capteurs sur le LAN principal avec leurs identifiants par défaut, puisqu'ils ne peuvent pas exécuter d'agents et que le NAC les bloquerait",
           "Désactiver le NAC pour le VLAN des capteurs",
-          "Remplacer les capteurs par des portables avec agents"
+          "Remplacer les capteurs par des portables avec agents, pour la plupart des charges de travail, dans ce scénario"
         ],
         "x": "Les appareils sans agent se profilent, ne se font pas confiance : empreinte plus microsegmentation donnent aux appareils non gérables un domicile réseau gérable."
       },
@@ -5010,7 +5010,7 @@ export default {
         "wrong": [
           "Sauter l'enregistrement cette fois, la vitesse comptant à 2 h du matin et le DBA étant de confiance, puis noter l'exception dans le ticket",
           "Refuser l'accès jusqu'aux heures de bureau",
-          "Laisser le DBA utiliser un identifiant admin partagé"
+          "Laisser le DBA utiliser un identifiant admin partagé, dans la plupart des déploiements réels, dans cette conception"
         ],
         "x": "L'enregistrement de session est la moitié responsabilité de l'accès privilégié : une élévation JIT sans trace n'est qu'un privilège permanent avec des étapes en plus."
       },
@@ -5029,7 +5029,7 @@ export default {
         "q": "Un exercice d'équipe rouge montre que l'EDR a manqué une charge utile personnalisée en mémoire sur les serveurs, tout en attrapant le malware courant sur les postes. Conclusion la plus défendable ?",
         "wrong": [
           "Le produit EDR est inefficace et doit être remplacé par un autre, plus adapté aux charges de travail des serveurs de production critiques",
-          "Les serveurs n'ont pas besoin d'EDR si les postes sont couverts",
+          "Les serveurs n'ont pas besoin d'EDR si les postes sont couverts, dans la plupart des environnements, dans ce schéma",
           "Les méthodes de l'équipe rouge étaient irréalistes, ignorez-les"
         ],
         "x": "L'EDR n'est pas un contrôle mais une configuration par plateforme : les serveurs exigent leurs politiques, revue des exclusions et émulation — attraper le malware courant est le minimum."
@@ -5039,8 +5039,8 @@ export default {
         "q": "EDR signale : rundll32.exe se lance avec une DLL du dossier Téléchargements d'un utilisateur, puis ouvre une connexion sortante. L'utilisateur dit « installer un pilote d'imprimante ». Action la plus défendable ?",
         "wrong": [
           "L'autoriser, rundll32 étant un composant Windows signé et les pilotes d'imprimante l'utilisant souvent pour enregistrer leurs DLL système",
-          "Aider l'utilisateur à finir l'installation du pilote",
-          "Mettre rundll32 en liste blanche globale pour réduire les alertes"
+          "Aider l'utilisateur à finir l'installation du pilote, dans des conditions normales",
+          "Mettre rundll32 en liste blanche globale pour réduire les alertes, pour ce réseau"
         ],
         "x": "Les LOLBins abusent d'outils légitimes : la relation parent-enfant plus l'emplacement de la DLL plus la sortie racontent l'histoire, pas la signature. Les explications ne priment pas sur la télémétrie."
       },
@@ -5060,12 +5060,12 @@ export default {
         "wrong": [
           "Des fichiers de journaux locaux plus grands, pour conserver davantage d'historique sur chaque poste avant que les anciens événements ne soient écrasés",
           "Des mots de passe admin locaux plus forts",
-          "Désactiver le service de journal avant les attaquants"
+          "Désactiver le service de journal avant les attaquants, pour ce déploiement"
         ],
         "x": "Un attaquant admin possède le magasin de journaux local : la transmission en temps réel fait du SIEM la copie immuable, l'altération locale laissant un trou visible plutôt qu'une ardoise propre."
       },
       "a387171d-830f-4c2c-aa75-93bf1288a0bc": {
-        "a": "Imposer le blocage du stockage USB par GPO/MDM correctement liée, surveiller les violations, processus d'exception USB chiffrée approuvée",
+        "a": "Imposer le blocage du stockage USB par GPO/MDM correctement liée, surveiller les violations, processus d'exception USB chiffrée approuvée, dans l'ensemble",
         "q": "Un test d'intrusion exfiltre 2 Go par clé USB d'un poste malgré une politique « pas d'USB ». La GPO n'a jamais été liée. Correction la plus défendable ?",
         "wrong": [
           "Bloquer physiquement les ports USB de chaque poste",
@@ -5099,7 +5099,7 @@ export default {
         "q": "Un fichier est à la fois mis en quarantaine par l'EDR comme malware et signalé par le DLP comme contenant des données personnelles. IR et vie privée ouvrent chacun un ticket. Coordination la plus défendable ?",
         "wrong": [
           "Laisser IR et vie privée travailler indépendamment, chacun sur son ticket, avec ses propres priorités et son propre calendrier de traitement",
-          "Fermer le ticket DLP, le malware étant prioritaire",
+          "Fermer le ticket DLP, le malware étant prioritaire, dans la plupart des déploiements réels, avec cette approche",
           "Supprimer le fichier et fermer les deux tickets"
         ],
         "x": "Un incident, un commandant : confinement du malware et évaluation de violation sont des phases de la même réponse, pas des tickets concurrents."
@@ -5109,7 +5109,7 @@ export default {
         "q": "Le coffre PAM est en maintenance d'urgence et une base de production est en panne. Le DBA d'astreinte demande le mot de passe admin de domaine break-glass. Procédure la plus défendable ?",
         "wrong": [
           "Refuser : sans le coffre, aucun chemin d'accès approuvé, donc la production reste en panne jusqu'à la fin de la maintenance PAM en cours",
-          "Envoyer le mot de passe par e-mail au DBA et à l'équipe",
+          "Envoyer le mot de passe par e-mail au DBA et à l'équipe, dans la plupart des déploiements réels, pour cette application",
           "Donner au DBA l'admin de domaine permanent"
         ],
         "x": "Le break-glass existe exactement pour cela — mais c'est une exception contrôlée : chaque usage est attesté, journalisé et suivi d'une rotation, sinon il devient une porte dérobée."
@@ -5125,7 +5125,7 @@ export default {
         "x": "Les identifiants partagés détruisent responsabilité et rotation : des identités individuelles, en coffre et de courte durée rendent « qui a fait quoi » répondable."
       },
       "ca86bad6-c91e-4181-9ffb-859674c1b8ef": {
-        "a": "Retirer l'accès immédiatement et corriger le processus pour que les octrois temporaires expirent",
+        "a": "Retirer l'accès immédiatement et corriger le processus pour que les octrois temporaires expirent, pour cette conception",
         "q": "La revue d'accès trimestrielle montre que le stagiaire marketing a un accès en écriture à la base clients de production, accordé « temporairement » il y a huit mois. Correction la plus défendable ?",
         "wrong": [
           "Laisser l'accès en place, le stagiaire en ayant encore besoin pour son projet, et noter de le revoir au prochain trimestre de revue",
@@ -5149,7 +5149,7 @@ export default {
         "q": "Le support reçoit un appel : « Bonjour, c'est le directeur financier, je suis verrouillé, réinitialisez mon MFA. » L'identifiant d'appelant montre son numéro et la voix semble bonne. Le technicien est nouveau. Procédure la plus défendable ?",
         "wrong": [
           "Réinitialiser le MFA, car l'identifiant d'appelant correspond au mobile du directeur financier et la voix semble bonne au technicien de garde",
-          "Demander à l'appelant son mot de passe actuel en vérification",
+          "Demander à l'appelant son mot de passe actuel en vérification, conformément à la pratique courante, pour ce réseau",
           "Refuser toute réinitialisation MFA par politique"
         ],
         "x": "L'identifiant d'appelant s'usurpe et les voix se clonent : la vérification pour réinitialisations privilégiées doit passer par un canal que l'attaquant ne contrôle pas."
@@ -5170,7 +5170,7 @@ export default {
         "wrong": [
           "Envoyer un e-mail de rappel sur l'usage du VPN à tous les télétravailleurs, en expliquant les risques du Wi-Fi public sans protection active",
           "Accepter que le télétravail soit moins sûr",
-          "Interdire le Wi-Fi public dans la politique de télétravail"
+          "Interdire le Wi-Fi public dans la politique de télétravail, dans la plupart des environnements, dans les faits"
         ],
         "x": "La sécurité qui dépend de la diligence des utilisateurs échoue à l'échelle : rendez le chemin sûr le seul chemin, puis corrigez la plainte de performance qui a poussé au contournement."
       },
@@ -5195,7 +5195,7 @@ export default {
         "q": "Vous arrivez sur un serveur en marche suspecté d'héberger un rootkit. Un analyste junior propose de couper l'alimentation pour « tout geler ». Ordre d'acquisition le plus défendable ?",
         "wrong": [
           "Couper l'alimentation immédiatement, pour que le rootkit ne puisse rien cacher ni supprimer avant l'imagerie complète du disque dur",
-          "Imager le disque d'abord, puis capturer la mémoire",
+          "Imager le disque d'abord, puis capturer la mémoire, pour la plupart des charges de travail, en règle générale",
           "Redémarrer en mode sans échec et enquêter"
         ],
         "x": "Ordre de volatilité : registres, cache, RAM, état réseau, puis disque. Un rootkit vit en mémoire ; une machine éteinte est une impasse."
@@ -5216,7 +5216,7 @@ export default {
         "wrong": [
           "Finir l'enquête d'abord, pour que la notification contienne des faits complets et exacts qui n'auront pas besoin d'être corrigés ensuite",
           "Ne pas notifier, pour protéger le cours de l'action",
-          "Publier un avis sur les réseaux sociaux immédiatement"
+          "Publier un avis sur les réseaux sociaux immédiatement, pour la plupart des charges de production, dans ce dispositif"
         ],
         "x": "Complétude de l'enquête et devoir de notification avancent en parallèle : les régulateurs comptent depuis la découverte, et « on enquêtait encore » n'est pas une défense."
       },
@@ -5251,12 +5251,12 @@ export default {
         "x": "Le confinement cloud vise l'identité, pas les hôtes : tuer sessions et clés plus tout-refuser arrête l'hémorragie ; les instantanés préservent les preuves avant terminaison."
       },
       "572930f2-ebda-4b92-9f37-4922f1f1f45e": {
-        "a": "La chronologie défendable est perdue : scribe dédié et journalisation en temps réel",
+        "a": "La chronologie défendable est perdue : scribe dédié et journalisation en temps réel, dans ce cas",
         "q": "Pendant un incident rapide, le scribe arrête de prendre des notes « pour aider au vrai travail ». Qu'est-ce qui est perdu, correction la plus défendable ?",
         "wrong": [
           "Rien d'important : les notes ralentissent les intervenants, et la chronologie peut se reconstruire depuis les journaux une fois l'incident terminé",
           "Reconstruire la chronologie de mémoire après coup",
-          "Enregistrer l'audio de la conférence sans le dire à personne"
+          "Enregistrer l'audio de la conférence sans le dire à personne, dans une configuration de production classique"
         ],
         "x": "La chronologie se construit pendant l'incident ou jamais : c'est votre registre juridique, votre entrée d'enseignements et votre preuve de notification. Écrire EST le vrai travail."
       },
@@ -5296,7 +5296,7 @@ export default {
         "wrong": [
           "Laisser le directeur utiliser le portable pour la présentation, et l'imager dès que la réunion du conseil d'administration sera terminée",
           "Saisir le portable et annuler la présentation",
-          "Imager le portable la semaine prochaine, quand ce sera commode"
+          "Imager le portable la semaine prochaine, quand ce sera commode, pour la plupart des charges de travail, dans les faits"
         ],
         "x": "« Forensique contre métier » est un faux choix quand l'imagerie prend une heure : capturez d'abord, restaurez la fonction ensuite. Le plan devait précéder l'incident."
       },
@@ -5356,7 +5356,7 @@ export default {
         "wrong": [
           "Rien : le MTTR baisse chaque trimestre, ce qui prouve que le programme s'améliore et doit être rapporté à la direction de l'entreprise",
           "Arrêter de mesurer les temps de réponse",
-          "Ne mesurer que les temps de fermeture de tickets"
+          "Ne mesurer que les temps de fermeture de tickets, dans des conditions ordinaires d'exploitation"
         ],
         "x": "Les métriques pilotent les comportements : définir « résolu » au confinement optimise l'apparence de vitesse. Mesurez jusqu'à vraie reprise, surveillez le retour de la même cause."
       },
@@ -5426,7 +5426,7 @@ export default {
         "wrong": [
           "Nier jusqu'à ce que l'enquête confirme exactement ce qui s'est passé et quels clients ont été touchés par la violation de données",
           "Ignorer le journaliste",
-          "Confirmer chaque détail sur les réseaux sociaux"
+          "Confirmer chaque détail sur les réseaux sociaux, dans la plupart des environnements, dans ce schéma"
         ],
         "x": "Nier une affirmation non vérifiée crée la deuxième crise quand elle s'avère vraie : une déclaration d'attente factuelle achète du temps sans créer de responsabilité."
       },
@@ -5471,13 +5471,13 @@ export default {
         "q": "Un associé de cabinet d'avocats reçoit un appel : « Support IT, il nous faut votre code MFA pour corriger la panne e-mail. » Il n'y a pas de panne. Politique la plus défendable ?",
         "wrong": [
           "Partager le code seulement si l'appelant donne le numéro d'employé de l'associé et le numéro de ticket de support correspondant",
-          "Demander à l'appelant d'envoyer la demande par e-mail",
+          "Demander à l'appelant d'envoyer la demande par e-mail, pour l'usage quotidien",
           "Désactiver le MFA pour les associés"
         ],
         "x": "Le vishing fabrique l'urgence pour voler la seule chose qui défait l'hameçonnage. La règle doit être absolue : les codes ne se disent jamais à voix haute, le « support » n'appelle jamais pour les demander."
       },
       "1bff5c11-7920-4bed-aa17-afe43a957ac8": {
-        "a": "Révoquer les octrois de l'application, limiter tout OAuth tiers au minimum nécessaire, revue de sécurité avant tout octroi, auditer ce que l'application a touché",
+        "a": "Révoquer les octrois de l'application, limiter tout OAuth tiers au minimum nécessaire, revue de sécurité avant tout octroi, auditer ce que l'application a touché, pour cette conception",
         "q": "Une startup SaaS accorde à une application d'analytique tierce de larges portées OAuth « pour l'essayer ». Des mois plus tard, le fournisseur de l'application est violé et des sessions d'attaquant paraissent chez les clients. Correction la plus défendable ?",
         "wrong": [
           "Réaccorder l'application avec les mêmes portées après confirmation par le fournisseur que la violation est corrigée et terminée complètement, selon la procédure standard appliquée dans ce type de situation courante",
@@ -5542,7 +5542,7 @@ export default {
         "wrong": [
           "Attendre la prochaine version planifiée du fournisseur et corriger alors, le VPN n'ayant que deux versions de retard sur la dernière",
           "Acheter plus de flux de renseignement",
-          "Traiter le VPN comme assez interne pour attendre"
+          "Traiter le VPN comme assez interne pour attendre, conformément à la pratique courante, dans ce réseau"
         ],
         "x": "Quand le renseignement nomme votre configuration exacte comme cible, corriger devient un changement d'urgence, pas du travail de trimestre prochain. Et corrigez le trou avant de supposer que personne n'y est passé."
       },
@@ -5582,7 +5582,7 @@ export default {
         "wrong": [
           "Une APT étatique avec outillage zero-day ne laissant aucun malware derrière elle sur le poste de travail de l'ingénieur concerné",
           "Une force brute par botnet",
-          "Un e-mail d'hameçonnage que l'ingénieur cache"
+          "Un e-mail d'hameçonnage que l'ingénieur cache, dans ce cadre"
         ],
         "x": "Les menaces internes laissent des journaux d'accès plutôt que du malware : identifiants autorisés, heures bizarres, données sans projet. Testez le vecteur humain avant le technique."
       },
@@ -5621,7 +5621,7 @@ export default {
         "q": "La finance reçoit une facture d'un fournisseur de longue date, coordonnées bancaires changées. Le fil d'e-mail est authentique — l'attaquant a détourné la boîte du fournisseur en plein fil et glissé de nouvelles instructions de virement. Contrôle le plus défendable qui aurait arrêté cela ?",
         "wrong": [
           "Filtrage anti-spam renforcé avec protection anti-usurpation sur la boîte finance, réglé pour la fraude à la facture et aux virements",
-          "Répondre dans le même fil pour confirmer les nouvelles coordonnées",
+          "Répondre dans le même fil pour confirmer les nouvelles coordonnées, conformément à la pratique courante, dans ce schéma",
           "Exiger la signature du directeur financier sur chaque paiement"
         ],
         "x": "La compromission d'e-mail métier défait la vérification par e-mail car le canal lui-même est possédé. Des coordonnées changées exigent toujours un second canal indépendant."
@@ -5667,7 +5667,7 @@ export default {
         "x": "Un site bénin partagé infectant les visiteurs d'un secteur est un watering hole. Le site est le vecteur : blocage, balayage de tous les visiteurs, notification — les victimes ont choisi le site, les attaquants les victimes."
       },
       "beb78b35-0d6c-490f-b127-e3b40ae5f07a": {
-        "a": "Accès et rançongiciel sont souvent des métiers séparés : coupez l'accès initial pour affamer les deux",
+        "a": "Accès et rançongiciel sont souvent des métiers séparés : coupez l'accès initial pour affamer les deux, dans un environnement typique",
         "q": "Une annonce de courtier d'accès initial paraît sur un forum : « Industriel Fortune 500, admin de domaine, 15 k$ ». Trois semaines plus tard, rançongiciel chez cet industriel. Enseignement le plus défendable ?",
         "wrong": [
           "Le courtier d'accès est l'auteur du rançongiciel, donc retirer l'annonce du forum arrête l'attaque avant qu'elle ne se produise vraiment",
@@ -5717,7 +5717,7 @@ export default {
         "q": "Un déchiffreur pour la souche exacte est publié par des chercheurs (No More Ransom). Premier pas le plus défendable avant restauration ?",
         "wrong": [
           "Payer la rançon quand même, plus rapide que tester un outil gratuit sur chaque serveur de l'entreprise touché par l'attaque en cours",
-          "Supposer que les déchiffreurs publics sont des pièges",
+          "Supposer que les déchiffreurs publics sont des pièges, conformément à la pratique courante, pour un usage général",
           "Tout supprimer et reconstruire"
         ],
         "x": "Des déchiffreurs publics existent pour beaucoup de souches : vérifiez avant de payer ou reconstruire. Testez sur copies d'abord, le mauvais déchiffreur peut endommager les fichiers."
@@ -5737,7 +5737,7 @@ export default {
         "q": "Un terminal partagé d'entrepôt montre un nouveau processus enregistrant les frappes. Cinquante ouvriers le partagent ; il atteint le système d'inventaire. Périmètre de réponse le plus défendable ?",
         "wrong": [
           "Effacer et reconstruire le terminal, puis réinitialiser seulement le mot de passe admin utilisé dessus la semaine dernière par l'équipe",
-          "Réinitialiser seulement le compte de service de l'inventaire",
+          "Réinitialiser seulement le compte de service de l'inventaire, pour la plupart des charges de travail, au quotidien",
           "Arrêter les terminaux partagés pour le personnel d'entrepôt"
         ],
         "x": "Un keylogger sur terminal partagé brûle chaque identifiant tapé là. Le rayon d'impact, ce sont tous les comptes, pas seulement la machine."
@@ -5747,7 +5747,7 @@ export default {
         "q": "La note de rançon exige un paiement sans moyen d'identifier vos fichiers, sans discussion, sans preuve de déchiffrement — juste une adresse de portefeuille. Lecture la plus défendable ?",
         "wrong": [
           "Payer l'adresse de portefeuille et attendre que les attaquants prennent contact avec la clé de déchiffrement de vos fichiers chiffrés",
-          "Supposer un rançongiciel à mauvais service client",
+          "Supposer un rançongiciel à mauvais service client, dans les hypothèses habituelles",
           "Négocier par messages blockchain"
         ],
         "x": "Les vraies opérations de rançongiciel ont un service client ; un portefeuille sans identifiant ni communication est une destruction déguisée. Payer n'achète littéralement rien."
@@ -5768,7 +5768,7 @@ export default {
         "wrong": [
           "Demander au dirigeant de supprimer l'application et changer son mot de passe e-mail, puis fermer le ticket de support correspondant",
           "Effacer tout le téléphone personnel, photos incluses",
-          "Ne rien faire, les téléphones personnels n'étant pas le problème de l'IT"
+          "Ne rien faire, les téléphones personnels n'étant pas le problème de l'IT, pour la plupart des charges de travail, pour ce service"
         ],
         "x": "Le BYOD fait de l'appareil personnel une surface d'attaque d'entreprise. Les applications sideloadées à larges permissions obtiennent tout ; réponse : révocation plus MDM imposé."
       },
@@ -5798,7 +5798,7 @@ export default {
         "wrong": [
           "Un écran de veille inoffensif avec mise à jour automatique qui envoie des statistiques d'usage au fournisseur de l'application installée",
           "Acceptable, puisque le PDG l'a installée",
-          "Pas un vol de données, aucun fichier n'est parti"
+          "Pas un vol de données, aucun fichier n'est parti, dans la plupart des déploiements réels, pour ce réseau"
         ],
         "x": "La capture d'écran contourne chaque contrôle qui surveille fichiers et frappes : ce qui était visible est ce qui a été volé. Réponse de compromission visuelle complète."
       },
@@ -5813,7 +5813,7 @@ export default {
         "x": "Un comportement interactif — fenêtres qui bougent, fichiers parcourus — signifie un RAT avec opérateur vivant, pas un malware automatisé. Isolation plus forensique mémoire, identifiants brûlés."
       },
       "b56475d3-3a9f-4df0-b712-388a3e03b6c2": {
-        "a": "Isoler les caméras sur un VLAN IoT dédié sans Internet ni LAN au-delà du NVR, planifier le remplacement",
+        "a": "Isoler les caméras sur un VLAN IoT dédié sans Internet ni LAN au-delà du NVR, planifier le remplacement, tel qu'énoncé ici",
         "q": "Des dizaines de caméras IP de bureau commencent à scanner le réseau interne. Firmware ancien que le fournisseur ne corrige plus. Réponse la plus défendable ?",
         "wrong": [
           "Demander au fournisseur une mise à jour firmware et garder les caméras sur le réseau d'entreprise jusqu'à son arrivée éventuelle",
@@ -5857,7 +5857,7 @@ export default {
         "q": "Une nouvelle souche de malware change son code à chaque infection. Les signatures attrapent 10 % des échantillons. Stratégie de détection la plus défendable ?",
         "wrong": [
           "Écrire plus de signatures plus vite, et les partager avec la communauté du renseignement sur les menaces du secteur entier",
-          "Abandonner la détection et compter sur les sauvegardes",
+          "Abandonner la détection et compter sur les sauvegardes, dans un environnement de production typique",
           "Bloquer chaque exécutable sur chaque poste"
         ],
         "x": "Le polymorphisme existe pour battre les signatures : la défense passe au comportement — arbres de processus, motifs réseau, anomalies indifférentes aux octets."
@@ -5877,7 +5877,7 @@ export default {
         "q": "Un serveur infecté réapparaît après chaque nettoyage : processus cachés du Gestionnaire des tâches, antivirus désactivé au démarrage, analyse « propre » qui ne trouve rien. Conclusion la plus défendable ?",
         "wrong": [
           "Lancer une analyse antivirus hors ligne plus profonde depuis les propres outils du serveur infecté et mettre en quarantaine ses trouvailles",
-          "Déclarer le serveur propre après la dernière analyse",
+          "Déclarer le serveur propre après la dernière analyse, dans la plupart des déploiements réels, dans ce réseau",
           "Le redémarrer et surveiller"
         ],
         "x": "Les rootkits subvertissent l'OS lui-même : chaque outil lancé sur le système infecté peut vous mentir. La confiance doit venir de l'extérieur de l'environnement compromis."
@@ -5964,7 +5964,7 @@ export default {
         "wrong": [
           "Garder les messages serviables, les utilisateurs les trouvant utiles, et ajouter un CAPTCHA après trois tentatives sur le flux",
           "Ignorer ; l'énumération est inoffensive",
-          "Retirer le flux de nom d'utilisateur oublié"
+          "Retirer le flux de nom d'utilisateur oublié, dans la plupart des environnements, comme indiqué"
         ],
         "x": "Les messages d'erreur serviables sont de la reconnaissance : le motif sûr ne confirme rien tout en servant les utilisateurs légitimes par e-mail."
       },
@@ -5983,7 +5983,7 @@ export default {
         "q": "Votre directrice financière reçoit un e-mail ressemblant exactement à une notification du portail du conseil, avec son nom, la vraie date de réunion et un lien « voir les documents » vers un domaine sosie. Réponse la plus défendable ?",
         "wrong": [
           "Cliquer le lien, car la vraie date de réunion et son nom montrent qu'il vient du fournisseur du portail du conseil d'administration",
-          "Le transférer à tout le conseil en avertissement",
+          "Le transférer à tout le conseil en avertissement, conformément à la pratique courante, pour ce service",
           "Répondre pour demander s'il est légitime"
         ],
         "x": "L'hameçonnage ciblé arme le contexte réel : plus les détails sont exacts, plus le lien est suspect. La vérification doit passer par un canal que l'attaquant ne contrôle pas."
@@ -6023,7 +6023,7 @@ export default {
         "q": "Une application legacy concatène la saisie utilisateur en SQL : admin' OR '1'='1' -- connecte en admin. Correction permanente la plus défendable ?",
         "wrong": [
           "Échapper les guillemets de la saisie par filtre liste noire et mettre un WAF devant la page de connexion de l'application legacy",
-          "Accepter le risque car l'application est legacy",
+          "Accepter le risque car l'application est legacy, dans des conditions ordinaires d'exploitation, par ce moyen",
           "Interdire le mot OR dans les saisies"
         ],
         "x": "L'injection est un échec de frontière code/données : les paramètres imposent la frontière structurellement, listes noires et échappement sont contournables."
@@ -6039,7 +6039,7 @@ export default {
         "x": "Le prétexte assemble des faits publics en histoire convaincante. La vérification du support doit reposer sur des secrets ou une confirmation hors bande, jamais des faits googlables."
       },
       "4ea35d51-4ad5-4f34-881b-70fc98153385": {
-        "a": "Révoquer et faire tourner la clé immédiatement, auditer tout usage dans la fenêtre pour fraude, ajouter l'analyse de secrets en CI",
+        "a": "Révoquer et faire tourner la clé immédiatement, auditer tout usage dans la fenêtre pour fraude, ajouter l'analyse de secrets en CI, dans une configuration typique",
         "q": "Une clé API de votre processeur de paiement est trouvée dans un dépôt GitHub public, commitée il y a 8 mois. Réponse la plus défendable ?",
         "wrong": [
           "Supprimer le dépôt, ce qui retire la clé de GitHub et met fin à l'exposition de la clé API du processeur de paiement concerné, puis documenter la décision dans le ticket de suivi de l'équipe concernée",
@@ -6054,7 +6054,7 @@ export default {
         "wrong": [
           "La brancher sur un portable de réserve hors réseau, pour voir à qui elle appartient et la rendre à son propriétaire légitime ensuite",
           "La rendre aux RH sans l'ouvrir",
-          "L'ouvrir sur un Mac, qui n'est pas touché"
+          "L'ouvrir sur un Mac, qui n'est pas touché, conformément à la pratique courante, comme indiqué"
         ],
         "x": "L'appât transforme la curiosité en accès initial. Règle absolue : les supports trouvés ne touchent jamais une machine de production ; l'IT les inspecte en isolation."
       },
@@ -6063,8 +6063,8 @@ export default {
         "q": "Un lien de réinitialisation laisse quiconque définir une valeur de cookie de session avant connexion, gardant cette session après. Correction la plus défendable ?",
         "wrong": [
           "Raccourcir le délai de session à cinq minutes pour que toute session plantée expire rapidement avant de pouvoir être utilisée",
-          "Faire durer les sessions plus longtemps",
-          "Demander aux utilisateurs d'effacer leurs cookies"
+          "Faire durer les sessions plus longtemps, en principe",
+          "Demander aux utilisateurs d'effacer leurs cookies, pour ce service"
         ],
         "x": "La fixation de session plante la session avant authentification pour que l'attaquant la détienne déjà : correction par nouvel identifiant au moment de la connexion."
       },
@@ -6103,7 +6103,7 @@ export default {
         "q": "Votre boîte de recherche reflète la requête dans la page sans encodage, et un lien piégé fait surgir une alerte dans les navigateurs des victimes. Correction la plus défendable ?",
         "wrong": [
           "Ajouter un CAPTCHA à la boîte de recherche pour que les attaques automatisées ne puissent pas soumettre de requêtes piégées au site",
-          "Laisser ; cela ne montre qu'une alerte",
+          "Laisser ; cela ne montre qu'une alerte, conformément à la pratique courante, dans ce service",
           "Retirer la boîte de recherche"
         ],
         "x": "Le XSS reflété exige un clic de victime, mais les clics arrivent : encodez la sortie au puits et superposez CSP en défense en profondeur."
@@ -6114,7 +6114,7 @@ export default {
         "wrong": [
           "Passer à de longs identifiants de facture aléatoires pour que personne ne devine le numéro d'un autre client du système de facturation",
           "Cacher les identifiants de l'URL",
-          "Laisser ; les clients ne devineront pas les identifiants"
+          "Laisser ; les clients ne devineront pas les identifiants, dans ce cas"
         ],
         "x": "L'IDOR est une autorisation manquante, pas une authentification : l'utilisateur est connecté, il regarde les données d'autrui. Chaque récupération d'objet doit vérifier la propriété."
       },
@@ -6124,7 +6124,7 @@ export default {
         "wrong": [
           "Approuver, car l'appelant connaît les détails du compte et l'équipe fraude de la banque a habituellement raison sur ces alertes",
           "Demander d'abord le numéro d'employé de l'appelant",
-          "Rappeler au numéro donné par l'appelant"
+          "Rappeler au numéro donné par l'appelant, dans une configuration typique"
         ],
         "x": "Whaling plus vishing fabriquent autorité et urgence. La défense est toujours la même : terminer le contact et le rétablir par un canal de confiance."
       },
@@ -6143,7 +6143,7 @@ export default {
         "q": "Une action changeant l'état (changer l'e-mail) se fait par requête GET sans jeton. Un lien malveillant la déclenche pour les utilisateurs connectés. Correction la plus défendable ?",
         "wrong": [
           "Garder GET pour les petits changements mais journaliser chaque requête pour pouvoir inverser les changements si nécessaire ensuite",
-          "Compter sur les utilisateurs pour ne pas cliquer de liens inconnus",
+          "Compter sur les utilisateurs pour ne pas cliquer de liens inconnus, selon la pratique courante",
           "Déconnecter les utilisateurs plus vite"
         ],
         "x": "Le CSRF chevauche le navigateur authentifié de la victime : correction par jetons sur chaque mutation plus discipline de méthode HTTP rendant GET sûr."
@@ -6159,7 +6159,7 @@ export default {
         "x": "Le quishing cache l'URL malveillante derrière des pixels : on ne survole pas un code QR. Les demandes de paiement QR non sollicitées se vérifient par les canaux officiels, jamais par scan."
       },
       "ad57182c-9344-419e-a31f-c2b608b4a450": {
-        "a": "Renvoyer un « identifiants invalides » générique dans les deux cas, limitation de débit et détection d'anomalies sur le point de connexion",
+        "a": "Renvoyer un « identifiants invalides » générique dans les deux cas, limitation de débit et détection d'anomalies sur le point de connexion, dans la mise en œuvre habituelle",
         "q": "Votre formulaire de connexion renvoie différemment « utilisateur introuvable » et « mauvais mot de passe », et des attaquants énumèrent les comptes valides. Correction la plus défendable ?",
         "wrong": [
           "Garder les messages détaillés pour l'utilisabilité, et verrouiller les comptes après cinq tentatives échouées de connexion au service, selon la procédure standard appliquée dans ce type de situation courante",
@@ -6235,7 +6235,7 @@ export default {
         "x": "Une analyse perturbatrice se saute, et les actifs sautés restent vulnérables : correction par méthodes plus douces et meilleures fenêtres, pas des exemptions."
       },
       "3217bb72-347e-4fae-9014-0c2ac1ba35c2": {
-        "a": "Changer tous les défauts par gestion centralisée, analyser les restants, ajouter les contrôles d'identifiants par défaut au provisionnement",
+        "a": "Changer tous les défauts par gestion centralisée, analyser les restants, ajouter les contrôles d'identifiants par défaut au provisionnement, dans ce déploiement",
         "q": "Un test d'intrusion trouve des identifiants par défaut sur 200 imprimantes et caméras. Correction de programme la plus défendable ?",
         "wrong": [
           "Changer les identifiants des appareils utilisés par les testeurs, et leur demander de retester seulement ces appareils-là précisément, et en informer les parties prenantes lors de la prochaine réunion de suivi",
@@ -6280,7 +6280,7 @@ export default {
         "wrong": [
           "Dépenser les 80 k$ et prendre la panne de week-end, car un constat critique doit toujours être corrigé sans aucune exception",
           "Ignorer en silence jusqu'au décommissionnement",
-          "Traiter le décommissionnement en exemption automatique"
+          "Traiter le décommissionnement en exemption automatique, pour la plupart des charges de travail, dans l'ensemble"
         ],
         "x": "L'acceptation du risque est une décision avec paperasse et expiration, pas un haussement d'épaules. Le décommissionnement à date est la remédiation ; l'acceptation couvre l'écart."
       },
@@ -6349,7 +6349,7 @@ export default {
         "q": "Un chercheur signale que vos jetons de réinitialisation sont prévisibles : deux demandes révèlent le motif. Correction la plus défendable ?",
         "wrong": [
           "Garder le motif de jeton mais allonger chaque jeton, pour que la séquence prenne plus longtemps à déduire pour un attaquant",
-          "Ajouter une limitation de débit et fermer le rapport",
+          "Ajouter une limitation de débit et fermer le rapport, dans la plupart des déploiements réels, dans ce scénario",
           "Demander au chercheur d'arrêter de tester le flux"
         ],
         "x": "La prévisibilité des jetons est un défaut de conception, pas un bug : aléatoire plus usage unique plus expiration, générés là où l'attaquant ne peut pas observer l'algorithme."
@@ -6429,7 +6429,7 @@ export default {
         "q": "Une analyse d'image de conteneur rapporte 300 vulnérabilités dans la couche OS de base. Correction de construction la plus défendable ?",
         "wrong": [
           "Livrer : 300 constats d'image de base sont normaux, et l'isolation des conteneurs signifie qu'ils ne peuvent pas être exploités",
-          "Corriger chacun des 300 constats à la main",
+          "Corriger chacun des 300 constats à la main, dans le cadre de l'exploitation quotidienne, dans ce cadre",
           "Exempter les conteneurs de l'analyse"
         ],
         "x": "Les images de base grasses importent des centaines de vulnérabilités non pertinentes : bases minimales plus reconstructions automatisées réduisent l'analyse à ce qui compte."
@@ -6516,7 +6516,7 @@ export default {
         "wrong": [
           "Garder les données en région US mais les chiffrer, le chiffrement rendant leur emplacement physique sans importance pour les clients",
           "Expliquer que le cloud est global",
-          "Demander aux clients de ne pas s'inquiéter"
+          "Demander aux clients de ne pas s'inquiéter, pour la plupart des charges de production, au quotidien"
         ],
         "x": "La résidence des données est décidée par contrats et régulateurs, pas la latence. Quand le contrat dit UE, le choix de région est de la conformité, pas de la commodité."
       },
@@ -6526,7 +6526,7 @@ export default {
         "wrong": [
           "Garder la clé partagée mais la faire tourner chaque année et la limiter aux plages IP internes de l'organisation qui l'utilise",
           "Aucune clé pour les API internes",
-          "Garder une clé partagée pour la simplicité"
+          "Garder une clé partagée pour la simplicité, conformément à la pratique courante, dans cette conception"
         ],
         "x": "Une clé partagée signifie qu'une fuite révoque tout le monde ou personne : des clés par client rendent la compromission survivable."
       },
@@ -6535,8 +6535,8 @@ export default {
         "q": "Une application de production s'authentifie à AWS avec une clé d'accès statique cuite dans l'AMI, vieille de deux ans. Correction la plus défendable ?",
         "wrong": [
           "Faire tourner la clé statique chaque année et la stocker en variable d'environnement plutôt que dans l'AMI de l'instance concernée",
-          "Laisser, les AMI privées étant sûres",
-          "Déplacer la clé dans le fichier de configuration"
+          "Laisser, les AMI privées étant sûres, dans la mise en œuvre habituelle",
+          "Déplacer la clé dans le fichier de configuration, en bref"
         ],
         "x": "Les clés statiques sont des identifiants permanents qui n'expirent jamais seuls : les rôles de calcul donnent le même accès sans secret à voler, rotation automatique."
       },
@@ -6575,7 +6575,7 @@ export default {
         "q": "Un test d'intrusion montre l'application Web vulnérable au SSRF, et le service de métadonnées cloud tourne encore en mode IMDSv1. Correction la plus défendable ?",
         "wrong": [
           "Bloquer 169.254.169.254 dans le code applicatif seulement, et garder IMDSv1 pour compatibilité avec les anciens outils du parc",
-          "Garder IMDSv1 derrière le pare-feu",
+          "Garder IMDSv1 derrière le pare-feu, conformément à la pratique courante, dans ce déploiement",
           "Traiter le SSRF en gravité faible"
         ],
         "x": "Le SSRF vers 169.254.169.254 est le vol classique d'identifiants cloud : IMDSv2 casse le vol en une requête en exigeant d'abord un PUT pour le jeton."
@@ -6591,7 +6591,7 @@ export default {
         "x": "Le lift-and-shift transporte les anciennes faiblesses : la compatibilité avec une mauvaise conception n'est pas une raison de la garder. Segmentez dans les primitives du cloud."
       },
       "a4e46fa5-ce5a-4056-b411-e6ea414d5ec1": {
-        "a": "Reconstruire le pipeline : base minimale durcie, reconstructions mensuelles, analyse avant déploiement",
+        "a": "Reconstruire le pipeline : base minimale durcie, reconstructions mensuelles, analyse avant déploiement, dans ce contexte",
         "q": "Le pipeline d'image dorée est cassé depuis deux ans, chaque nouvelle VM part d'une base 2023 et se corrige au démarrage. Correction la plus défendable ?",
         "wrong": [
           "Continuer à corriger au démarrage, l'état final étant le même qu'une image fraîche et évitant le travail de pipeline à faire",
@@ -6605,7 +6605,7 @@ export default {
         "q": "L'entreprise tourne AWS, Azure et GCP, et personne ne peut lister tous les actifs de production en un endroit. Première étape la plus défendable ?",
         "wrong": [
           "Laisser chaque équipe cloud garder sa liste d'actifs, et fusionner les trois listes en tableur chaque trimestre de l'année en cours",
-          "Compter sur les factures cloud pour montrer les actifs",
+          "Compter sur les factures cloud pour montrer les actifs, dans la configuration habituelle",
           "Traiter la visibilité en agréable à avoir"
         ],
         "x": "Le multi-cloud sans vue d'actifs unique, ce sont trois angles morts. Normes d'étiquetage plus agrégation transforment l'étalement en inventaire."
@@ -6615,8 +6615,8 @@ export default {
         "q": "Les sauvegardes cloud vivent dans le même compte que la production, et un rançongiciel vient de chiffrer les deux. Refonte la plus défendable ?",
         "wrong": [
           "Sauvegarder chaque heure dans le même compte pour qu'une copie récente soit toujours disponible après une attaque de rançongiciel",
-          "Garder les sauvegardes même compte pour la simplicité",
-          "Chiffrer les sauvegardes avec une clé plus forte"
+          "Garder les sauvegardes même compte pour la simplicité, dans ce contexte",
+          "Chiffrer les sauvegardes avec une clé plus forte, dans des circonstances ordinaires"
         ],
         "x": "Une sauvegarde qu'un attaquant peut supprimer est une copie, pas un plan de reprise. Immuabilité plus compte séparé mettent la reprise hors du rayon d'impact."
       },
@@ -6626,7 +6626,7 @@ export default {
         "wrong": [
           "Garder un compte mais séparer les environnements par étiquettes et conditions IAM sur chaque ressource de l'organisation entière",
           "Garder un compte pour la simplicité",
-          "Accepter le risque pour une facturation plus simple"
+          "Accepter le risque pour une facturation plus simple, en réalité"
         ],
         "x": "Un compte signifie un domaine de défaillance : une erreur de développement peut supprimer la production, et on ne sait pas qui dépense quoi. Les comptes sont l'isolation la moins chère du cloud."
       },
@@ -6635,7 +6635,7 @@ export default {
         "q": "Une fonction serverless traite des paiements avec un rôle IAM AdministratorAccess « parce que l'exemple de la documentation le faisait ». Correction la plus défendable ?",
         "wrong": [
           "Garder l'admin, les fonctions serverless étant de courte durée et un attaquant ne pouvant pas y garder de point d'appui durable",
-          "Laisser ; les fonctions sont trop petites pour être attaquées",
+          "Laisser ; les fonctions sont trop petites pour être attaquées, dans la plupart des environnements, par ce moyen",
           "Ajouter plus de permissions par sécurité"
         ],
         "x": "Du code éphémère avec privilège admin permanent est le pire des deux mondes : petit rayon d'impact seulement si le rôle est petit. Limitez-le aux appels réels."
@@ -6705,7 +6705,7 @@ export default {
         "q": "Le déploiement de vendredi allait bien, mais le plan Terraform du lundi montre 40 ressources ayant dérivé du code après un hotfix de week-end. Réponse la plus défendable ?",
         "wrong": [
           "Ignorer la dérive, le hotfix fonctionnant et le prochain déploiement planifié l'écrasant de toute façon lors de son exécution",
-          "Supprimer les ressources et redéployer depuis le code",
+          "Supprimer les ressources et redéployer depuis le code, dans la plupart des environnements, au quotidien",
           "Désactiver les plans Terraform"
         ],
         "x": "La dérive est une dette avec minuteur : plus les hotfixes vivent hors code, plus le prochain déploiement surprend. Codifiez ou perdez la piste d'audit."

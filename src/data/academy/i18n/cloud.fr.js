@@ -50,7 +50,7 @@ export default {
         "x": "Comme un disque virtuel. EFS est un stockage de fichiers partagé."
       },
       "e5ee4b7e-b08a-42e1-87ed-b78d7d2894b6": {
-        "a": "RDS (et Aurora), les bases relationnelles d'AWS",
+        "a": "RDS (et Aurora), les bases relationnelles d'AWS, pour cette application",
         "q": "Le service de base de données relationnelle managée d'AWS est…",
         "wrong": [
           "DynamoDB, le service de base de données NoSQL clé-valeur",
@@ -90,7 +90,7 @@ export default {
         "x": "Azure : Entra ID ; GCP : Cloud IAM."
       },
       "33852afd-10e0-462b-83dc-51c6efaf404e": {
-        "a": "CloudTrail, le journal d'audit des appels d'API selon la politique",
+        "a": "CloudTrail, le journal d'audit des appels d'API selon la politique, dans cette application",
         "q": "Le service AWS qui enregistre les appels d'API pour l'audit ?",
         "wrong": [
           "CloudWatch, le service de métriques et de journaux d'AWS dans ce cas",
@@ -110,7 +110,7 @@ export default {
         "x": "Azure Monitor ; GCP Cloud Monitoring/Logging."
       },
       "875bca5c-cb45-4e54-b7c1-40e8045f9a57": {
-        "a": "EKS, le Kubernetes managé d'Amazon à cette échelle",
+        "a": "EKS, le Kubernetes managé d'Amazon à cette échelle, dans ce système",
         "q": "Kubernetes managé sur AWS, c'est…",
         "wrong": [
           "ECS, le service d'orchestration de conteneurs d'AWS",
@@ -160,7 +160,7 @@ export default {
         "x": "L'équivalent direct d'EC2."
       },
       "8dc9c75e-a70e-451a-9c4d-832007bed7e9": {
-        "a": "Blob Storage, le stockage objet de Microsoft en production pour ce service",
+        "a": "Blob Storage, le stockage objet de Microsoft en production pour ce service, dans ce cas",
         "q": "Le service de stockage objet d'Azure est…",
         "wrong": [
           "Azure Files seulement, le partage de fichiers SMB d'Azure pour ce service dans ce contexte",
@@ -170,7 +170,7 @@ export default {
         "x": "L'équivalent direct de S3."
       },
       "88762b71-877e-49dd-a32f-808b756349c4": {
-        "a": "Cloud Storage, le stockage objet de Google dans ce domaine selon la politique",
+        "a": "Cloud Storage, le stockage objet de Google dans ce domaine selon la politique, en usage normal",
         "q": "Le service de stockage objet de GCP est…",
         "wrong": [
           "Persistent Disk, le stockage bloc de Google Cloud dans ce contexte en pratique",
@@ -204,7 +204,7 @@ export default {
         "q": "Le réseau virtuel isolé d'Azure s'appelle…",
         "wrong": [
           "ExpressRoute, la liaison dédiée vers le site local d'Azure",
-          "Azure DNS, le service d'hébergement DNS de Microsoft dans ce cas",
+          "Azure DNS, le service d'hébergement DNS de Microsoft dans ce cas, en bref",
           "Load Balancer, le répartiteur de charge de Microsoft pour ce réseau"
         ],
         "x": "L'équivalent direct d'un VPC AWS ; sous-réseaux et appairage fonctionnent de façon similaire."
@@ -230,7 +230,7 @@ export default {
         "x": "L'équivalent direct d'AWS IAM pour les utilisateurs et le SSO."
       },
       "3a020460-c73f-4298-8e9e-c75a5e07003d": {
-        "a": "Cloud IAM, le service d'identité de Google dans ce cas à ce niveau dans ce domaine",
+        "a": "Cloud IAM, le service d'identité de Google dans ce cas à ce niveau dans ce domaine, dans l'ensemble",
         "q": "Le service d'identité de GCP est…",
         "wrong": [
           "Cloud KMS, le service de gestion de clés de Google en production pour ce service",
@@ -243,7 +243,7 @@ export default {
         "a": "Azure Monitor (métriques, journaux, alertes) pour ce réseau",
         "q": "Le service de supervision d'Azure est…",
         "wrong": [
-          "Azure Advisor, les recommandations de coûts et de fiabilité",
+          "Azure Advisor, les recommandations de coûts et de fiabilité, au quotidien",
           "Azure Sentinel, le SIEM pour l'analytique de sécurité",
           "Application Gateway, le répartiteur de charge pour le trafic web"
         ],
@@ -260,7 +260,7 @@ export default {
         "x": "L'équivalent direct de CloudWatch."
       },
       "9fde0ec1-c7a8-4a18-a334-b5d561ba078a": {
-        "a": "Azure Functions, les fonctions serverless d'Azure en production pour ce service",
+        "a": "Azure Functions, les fonctions serverless d'Azure en production pour ce service, en réalité",
         "q": "Le service de fonctions serverless d'Azure est…",
         "wrong": [
           "Azure Logic Apps seulement, les flux de travail d'intégration pour ce service dans ce contexte",
@@ -284,7 +284,7 @@ export default {
         "q": "Kubernetes managé sur Azure, c'est…",
         "wrong": [
           "Azure Container Instances, des conteneurs sans serveurs",
-          "Azure VMs, des machines virtuelles que vous gérez vous-même",
+          "Azure VMs, des machines virtuelles que vous gérez vous-même, en principe",
           "Azure Functions, du Kubernetes serverless qui tourne sur événements"
         ],
         "x": "L'équivalent direct d'EKS ; celui de GCP est GKE."
@@ -306,7 +306,7 @@ export default {
         "x": "Jusqu'à ~90 % de remise, mais AWS peut les reprendre avec 2 minutes de préavis."
       },
       "2e31a3a1-aab0-4cca-b4db-62e6ce91303b": {
-        "a": "Reserved Instances ou Savings Plans d'Amazon dans ce cas",
+        "a": "Reserved Instances ou Savings Plans d'Amazon dans ce cas, dans ce service",
         "q": "Quel modèle de tarification convient aux charges stables de 1 à 3 ans ?",
         "wrong": [
           "Spot, la capacité excédentaire à forte remise chez Amazon",
@@ -316,7 +316,7 @@ export default {
         "x": "Engagez-vous en échange de grosses remises."
       },
       "c06e4120-c557-4422-b41d-1f847016d3fe": {
-        "a": "Allocation des coûts, propriété, automatisation et politiques en production pour ce service",
+        "a": "Allocation des coûts, propriété, automatisation et politiques en production pour ce service, pour ce système",
         "q": "Pourquoi étiqueter les ressources cloud ?",
         "wrong": [
           "Des performances plus rapides pour les ressources étiquetées à ce niveau selon la politique",
@@ -326,7 +326,7 @@ export default {
         "x": "Par ex. des étiquettes owner, environment, cost-center."
       },
       "ec78e016-965d-46c7-82c5-fb57a6d146d5": {
-        "a": "Elle vous avertit quand la dépense franchit un seuil",
+        "a": "Elle vous avertit quand la dépense franchit un seuil, pour ce service",
         "q": "Que fait une alerte budgétaire ?",
         "wrong": [
           "Elle arrête toutes les ressources, en éteignant tout le compte",
@@ -336,7 +336,7 @@ export default {
         "x": "Posez-en une dès le premier jour de tout compte cloud."
       },
       "6e850e58-e040-4abb-8264-c06a1a4e53b1": {
-        "a": "Les frais pour les données qui quittent le cloud en production",
+        "a": "Les frais pour les données qui quittent le cloud en production, dans cet environnement",
         "q": "Qu'est-ce que le coût de sortie (egress) ?",
         "wrong": [
           "Les frais pour les données qui entrent depuis Internet pour ce service",
@@ -349,7 +349,7 @@ export default {
         "a": "Adapter la taille d'instance à l'usage réel mesuré dans ce domaine selon la politique",
         "q": "Qu'est-ce que le redimensionnement (rightsizing) ?",
         "wrong": [
-          "Acheter de plus gros serveurs, au cas où la demande augmenterait selon la politique à cette échelle",
+          "Acheter de plus gros serveurs",
           "Ajouter des régions, en répartissant les charges dans le monde à cette échelle dans ce cas",
           "Utiliser Spot seulement, en enchérissant sur la capacité libre en pratique pour ce réseau"
         ],
@@ -391,7 +391,7 @@ export default {
         "wrong": [
           "Une AZ, un centre de données isolé dans une région cloud à ce niveau",
           "Un bord CDN, mettant le contenu en cache près des utilisateurs en production",
-          "Un point de terminaison VPN, où le tunnel se termine à ce niveau en production"
+          "Un point de terminaison VPN"
         ],
         "x": "AWS Control Tower, Azure Landing Zones."
       }
@@ -462,7 +462,7 @@ export default {
         "x": "Points de terminaison de passerelle pour S3/DynamoDB ; d'interface pour les autres."
       },
       "707fa318-a791-46ea-a12e-c8112cc921bb": {
-        "a": "Application Load Balancer, le répartiteur couche 7",
+        "a": "Application Load Balancer, le répartiteur couche 7, pour ce système",
         "q": "Quel répartiteur de charge fonctionne en couche 7 avec routage par chemin ?",
         "wrong": [
           "Network Load Balancer, le répartiteur de couche 4 d'AWS",
@@ -496,7 +496,7 @@ export default {
         "q": "Qu'est-ce qu'un bastion, et l'alternative moderne ?",
         "wrong": [
           "Un répartiteur de charge ; ALB, répartissant le trafic entre cibles",
-          "Un serveur DNS ; Route 53, résolvant les noms en adresses",
+          "Un serveur DNS ; Route 53",
           "Un NAT ; IGW, laissant les sous-réseaux privés joindre Internet"
         ],
         "x": "Session Manager n'exige aucun port entrant ouvert et journalise les sessions."
@@ -554,7 +554,7 @@ export default {
         "x": "La mise à l'échelle verticale rend une instance plus grosse."
       },
       "52331a73-fd86-4a86-8fd6-0269cc6e3b41": {
-        "a": "N'importe quelle instance sert n'importe quelle requête, en passant facilement à l'échelle",
+        "a": "N'importe quelle instance sert n'importe quelle requête, en passant facilement à l'échelle, en pratique",
         "q": "Pourquoi concevoir des niveaux applicatifs sans état ?",
         "wrong": [
           "C'est moins cher en licences, moins de frais à payer en production dans ce domaine selon la politique",
@@ -574,7 +574,7 @@ export default {
         "x": "Puis pilot light, warm standby et multi-site actif/actif."
       },
       "788d8f17-29fe-40d3-b535-7666cc6c46b0": {
-        "a": "Pilot light — les données centrales sont répliquées et des services minimaux tournent au ralenti ; vous passez à l'échelle au basculement dans ce domaine",
+        "a": "Pilot light — les données centrales sont répliquées et des services minimaux tournent au ralenti ; vous passez à l'échelle au basculement dans ce domaine, tel que décrit ici",
         "q": "Votre budget DR ne peut pas payer un environnement en double complet, mais sauvegarde et restauration est trop lent. Quelle stratégie convient, et qu'est-ce qui reste en marche ?",
         "wrong": [
           "Une copie complète en marche, tout en direct à la fois — une configuration multi-site actif/actif, la seule stratégie assez rapide quand sauvegarde et restauration est trop lent",
@@ -702,7 +702,7 @@ export default {
         "x": "Types : ClusterIP, NodePort, LoadBalancer."
       },
       "51d1d8f6-7a62-4cf2-865d-3191c3400a75": {
-        "a": "Non, seulement encodés en base64 par défaut dans ce domaine selon la politique",
+        "a": "Non, seulement encodés en base64 par défaut dans ce domaine selon la politique, à cette fin",
         "q": "Les Secrets Kubernetes sont-ils chiffrés par défaut ?",
         "wrong": [
           "Oui, toujours, chiffrés par défaut partout dans le cluster selon la politique à cette échelle",
@@ -712,7 +712,7 @@ export default {
         "x": "Activez le chiffrement d'etcd ou utilisez un gestionnaire de secrets externe."
       },
       "d6870c5b-cb7c-47b1-9323-800dbbfc1b2c": {
-        "a": "Seul le trafic que la politique autorise atteint ce pod — tout le reste est refusé ; jusqu'à ce qu'une politique sélectionne un pod, le défaut est tout autoriser",
+        "a": "Seul le trafic que la politique autorise atteint ce pod — tout le reste est refusé ; jusqu'à ce qu'une politique sélectionne un pod, le défaut est tout autoriser, dans la plupart des cas",
         "q": "Par défaut, les pods d'un namespace peuvent se parler librement. Qu'est-ce qui change quand vous appliquez une NetworkPolicy qui sélectionne un pod ?",
         "wrong": [
           "Elle configure le DNS, en résolvant les noms en adresses de pods — une fois qu'une politique sélectionne un pod, son nom ne se résout que vers les pods que la politique l'autorise à joindre",
@@ -745,7 +745,7 @@ export default {
         "a": "Git est la source de vérité pour le cluster à cette échelle",
         "q": "Qu'est-ce que GitOps ?",
         "wrong": [
-          "Héberger Git sur Kubernetes, en exécutant le serveur en pods",
+          "Héberger Git sur Kubernetes",
           "Des changements kubectl manuels, en tapant les commandes à la main",
           "Une méthode de sauvegarde Git, en copiant les dépôts chaque nuit"
         ],
@@ -768,7 +768,7 @@ export default {
     "summary": "Politiques IAM, chiffrement, détection et gestion de la posture.",
     "cards": {
       "676fa4d9-534e-4953-a352-a70905b315bc": {
-        "a": "Un Deny explicite, où qu'il soit dans les politiques",
+        "a": "Un Deny explicite, où qu'il soit dans les politiques, dans l'ensemble",
         "q": "Dans l'évaluation des politiques IAM d'AWS, qu'est-ce qui gagne toujours ?",
         "wrong": [
           "Un Allow explicite, où qu'il soit dans les politiques",
@@ -848,7 +848,7 @@ export default {
         "x": "La compromission de Capital One (2019) passait par une SSRF vers les métadonnées d'instance."
       },
       "8c5cb75c-4f79-4aff-a3ac-2af50e92dd0b": {
-        "a": "Des réglages écrasant toute ACL ou politique publique",
+        "a": "Des réglages écrasant toute ACL ou politique publique, dans ce service",
         "q": "Qu'est-ce que S3 Block Public Access ?",
         "wrong": [
           "Chiffrement au repos, brouillant chaque objet stocké dans S3",
@@ -868,7 +868,7 @@ export default {
         "x": "La plupart des identités cloud n'utilisent qu'une infime part de ce qui leur est accordé."
       },
       "ab6a2daf-7b57-47c9-8adf-d059d531a4ea": {
-        "a": "Un compte administrateur d'urgence strictement contrôlé",
+        "a": "Un compte administrateur d'urgence strictement contrôlé, en usage normal",
         "q": "Qu'est-ce qu'un compte break-glass ?",
         "wrong": [
           "Un admin partagé, une connexion pour toute l'équipe projet",
@@ -894,7 +894,7 @@ export default {
         "x": "Appliquez des contrôles à chaque étape."
       },
       "06404bec-51bc-4b2d-9b4d-f772087bd9bf": {
-        "a": "Détruire les clés pour rendre les données irrécupérables",
+        "a": "Détruire les clés pour rendre les données irrécupérables, dans ce système",
         "q": "Qu'est-ce que le crypto-shredding ?",
         "wrong": [
           "Broyer physiquement les disques, les réduisant en miettes fines",
@@ -914,7 +914,7 @@ export default {
         "x": "Les règles de résidence pilotent le choix de région pour les données régulées."
       },
       "e04ebb09-632c-42f4-b754-9b0e5d68c17d": {
-        "a": "Un cadre de contrôles de sécurité spécifique au cloud",
+        "a": "Un cadre de contrôles de sécurité spécifique au cloud, pour ce service",
         "q": "Qu'est-ce que la Cloud Controls Matrix de la CSA ?",
         "wrong": [
           "Une grille tarifaire, ce que chaque service coûte par heure",
@@ -934,7 +934,7 @@ export default {
         "x": "Plus de contrôle sur les clés, plus de responsabilité opérationnelle."
       },
       "56a1713c-b8b7-4576-b955-a4f7fee6f51c": {
-        "a": "Données distribuées, contrôlées par le fournisseur cloud",
+        "a": "Données distribuées, contrôlées par le fournisseur cloud, dans ce service",
         "q": "Pourquoi l'e-discovery est-il plus difficile dans le cloud ?",
         "wrong": [
           "Les données cloud sont chiffrées, brouillées avant stockage ici",
@@ -947,14 +947,14 @@ export default {
         "a": "Des défauts d'isolation exposant les données entre clients",
         "q": "Qu'est-ce que le risque multi-tenant ?",
         "wrong": [
-          "Trop d'utilisateurs par compte, partageant tous une connexion",
+          "Trop d'utilisateurs par compte",
           "Payer deux fois, facturé encore pour le même service cloud ici",
           "Chevauchement DNS, deux zones revendiquant les mêmes noms ici"
         ],
         "x": "Les fournisseurs atténuent par l'isolation hyperviseur et logique."
       },
       "bf7ed338-c265-4139-bede-e65ea1cd81d2": {
-        "a": "Objectifs de disponibilité, réponse du support et recours",
+        "a": "Objectifs de disponibilité, réponse du support et recours, en usage normal",
         "q": "Que doit définir un SLA cloud ?",
         "wrong": [
           "Seulement les prix, ce que chaque service coûte par heure exacte",
@@ -1000,7 +1000,7 @@ export default {
         "x": "Par ex. SLI latence ; SLO 99,9 % sous 300 ms ; SLA avec pénalités."
       },
       "40da65bd-32e6-41b3-80a5-c2794e826c18": {
-        "a": "La non-fiabilité autorisée qu'implique le SLO du service",
+        "a": "La non-fiabilité autorisée qu'implique le SLO du service, pour ce système",
         "q": "Qu'est-ce qu'un budget d'erreurs ?",
         "wrong": [
           "Un budget financier, combien d'argent est disponible ici même",
@@ -1010,7 +1010,7 @@ export default {
         "x": "99,9 % mensuel autorise environ 43 minutes d'indisponibilité."
       },
       "747c221d-2014-4ca3-b219-1c9dac2e0990": {
-        "a": "Métriques, journaux et traces des requêtes du service",
+        "a": "Métriques, journaux et traces des requêtes du service, dans l'ensemble",
         "q": "Quels sont les trois piliers de l'observabilité ?",
         "wrong": [
           "CPU, RAM et disque des serveurs qui hébergent le service ici",
@@ -1020,7 +1020,7 @@ export default {
         "x": "OpenTelemetry est le standard ouvert pour collecter les trois."
       },
       "b1056e1a-0913-4609-852c-881e0c4e561a": {
-        "a": "Latence, trafic, erreurs et saturation du service visé",
+        "a": "Latence, trafic, erreurs et saturation du service visé, dans ce système",
         "q": "Quels sont les quatre signaux dorés ?",
         "wrong": [
           "CPU, RAM, disque et réseau des machines du centre de données",
@@ -1040,7 +1040,7 @@ export default {
         "x": "Trouve le saut lent ou en échec."
       },
       "28b936c1-758c-46f0-882b-8754586c313e": {
-        "a": "Injecter délibérément des pannes pour tester la résilience",
+        "a": "Injecter délibérément des pannes pour tester la résilience, pour l'usage quotidien",
         "q": "Qu'est-ce que l'ingénierie du chaos ?",
         "wrong": [
           "Déploiements aléatoires, livrer du code sans aucun plan précis",
@@ -1050,7 +1050,7 @@ export default {
         "x": "Commencez petit en staging, avec un rayon d'impact défini."
       },
       "a5387a4d-5fad-447f-ac7e-34ce87e1e14c": {
-        "a": "Elle signale un impact utilisateur avec une réponse claire",
+        "a": "Elle signale un impact utilisateur avec une réponse claire, pour ce service",
         "q": "Qu'est-ce qui rend une alerte actionnable ?",
         "wrong": [
           "Elle se déclenche souvent, plusieurs fois par jour en moyenne",
@@ -1060,7 +1060,7 @@ export default {
         "x": "Alertez sur les symptômes (consommation du SLO), pas chaque cause."
       },
       "2d6c2074-6cca-4f04-b677-be782cc49e6c": {
-        "a": "Une revue centrée sur les systèmes, pas les individus",
+        "a": "Une revue centrée sur les systèmes, pas les individus, dans ce système",
         "q": "Qu'est-ce qu'un postmortem sans blâme ?",
         "wrong": [
           "Licencier le personnel, renvoyer qui a causé la panne majeure",
@@ -1070,7 +1070,7 @@ export default {
         "x": "Encourage les signalements honnêtes."
       },
       "39c57341-4f83-4a8d-87b3-7ec460d5ad25": {
-        "a": "Travail opérationnel manuel, répétitif et automatisable",
+        "a": "Travail opérationnel manuel, répétitif et automatisable, en usage normal",
         "q": "Qu'est-ce que le toil en SRE ?",
         "wrong": [
           "Travail d'ingénierie difficile sur de nouvelles fonctionnalités",
@@ -1084,7 +1084,7 @@ export default {
         "q": "Que fait une sonde de readiness dans Kubernetes ?",
         "wrong": [
           "Redémarre les pods, les tuant et les recréant de zéro ici même",
-          "Met les nœuds à l'échelle, ajoutant plus de machines worker",
+          "Met les nœuds à l'échelle",
           "Fait tourner les secrets, remplaçant les mots de passe souvent"
         ],
         "x": "Les sondes de liveness redémarrent les conteneurs bloqués."

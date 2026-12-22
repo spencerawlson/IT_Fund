@@ -194,6 +194,75 @@ export const tracks = RAW_TRACKS.map(normaliseTrack);
 export const allDecks = tracks.flatMap((t) => t.tiers.flatMap((tier) => tier.decks));
 export const allCards = allDecks.flatMap((d) => d.cards);
 
+// ---- Answer-length bias guard (audit 2026-12-21, B-001/B-011/B-012) ----
+// The correct option's length rank among the 4 options (1 = longest,
+// 4 = shortest) must be ~uniform: a one-sided "correct is never the
+// longest" rule manufactured the inverse cue (diagnostic correct was
+// shortest in 85% of items; cards correct was second-longest in 58%,
+// so "always pick the second-longest" scored 45.5/100 on the CISSP
+// simulator with zero knowledge). Every pool/language below asserts
+// each rank within tolerance of the 25% chance level instead.
+export function lengthRankShares(items) {
+  const counts = [0, 0, 0, 0];
+  for (const { a, wrong } of items) {
+    const rank = 1 + wrong.filter((w) => w.length > a.length).length;
+    counts[rank - 1] += 1;
+  }
+  return counts.map((c) => (items.length ? c / items.length : 0));
+}
+
+export function assertLengthRankDistribution(label, items, { min = 0.2, max = 0.3 } = {}) {
+  if (items.length < 40) return;
+  const shares = lengthRankShares(items);
+  shares.forEach((share, i) => {
+    if (share < min || share > max) {
+      throw new Error(
+        `export-content: answer-length bias in ${label}: correct option is `
+        + `${['longest', 'second-longest', 'third-longest', 'shortest'][i]} in `
+        + `${(share * 100).toFixed(1)}% of ${items.length} items `
+        + `(allowed ${(min * 100).toFixed(0)}-${(max * 100).toFixed(0)}% per rank; `
+        + `shares ${shares.map((x) => (x * 100).toFixed(1)).join('/')}) — `
+        + 'rebalance option lengths, do not just pad one distractor',
+      );
+    }
+  });
+}
+
+function validateCardsLengthBias(cardsI18n) {
+  const asItems = (cards) => cards.map((c) => ({ a: c.a, wrong: c.wrong }));
+  assertLengthRankDistribution('cards (en, all)', asItems(allCards));
+  for (const track of tracks) {
+    const cards = track.tiers.flatMap((tier) => tier.decks.flatMap((deck) => deck.cards));
+    assertLengthRankDistribution(`cards (en, track ${track.id})`, asItems(cards), { min: 0.15, max: 0.35 });
+  }
+  for (const tag of ['cissp', 'secplus', 'saa', 'cysa', 'awss']) {
+    const pool = allDecks.filter((deck) => (deck[tag] || [null])[0])
+      .flatMap((deck) => deck.cards);
+    assertLengthRankDistribution(`exam pool ${tag} (en)`, asItems(pool));
+  }
+  const cardById = new Map(allCards.map((c) => [c.id, c]));
+  for (const lang of CARDS_I18N_LANGS) {
+    const overlay = cardsI18n[lang] || {};
+    const entries = Object.entries(overlay);
+    assertLengthRankDistribution(`cards (${lang} overlay, all)`,
+      entries.map(([, c]) => ({ a: c.a, wrong: c.wrong })));
+    const byTrack = new Map();
+    for (const [id, c] of entries) {
+      const trackId = cardById.get(id)?.trackId;
+      if (!byTrack.has(trackId)) byTrack.set(trackId, []);
+      byTrack.get(trackId).push({ a: c.a, wrong: c.wrong });
+    }
+    for (const [trackId, items] of byTrack) {
+      assertLengthRankDistribution(`cards (${lang} overlay, track ${trackId})`, items, { min: 0.15, max: 0.35 });
+    }
+    const cisspPool = allDecks.filter((deck) => (deck.cissp || [null])[0])
+      .flatMap((deck) => deck.cards)
+      .filter((c) => overlay[c.id])
+      .map((c) => ({ a: overlay[c.id].a, wrong: overlay[c.id].wrong }));
+    assertLengthRankDistribution(`exam pool cissp (${lang} overlay)`, cisspPool);
+  }
+}
+
 // ---- Flashcard / puzzle / deck-title i18n overlays (mechanism, 2026-12-17) ----
 // Authoring shape (src/data/academy/i18n/cardsI18n.js, exporter-only):
 //   { fr: { '<deck-id>': { title?, summary?,
@@ -346,6 +415,7 @@ export function validateCatalogueI18n(raw = CATALOGUE_I18N) {
 const CATALOGUE_I18N_VALIDATED = validateCatalogueI18n();
 
 const FLAT_CARDS_I18N = flattenCardsI18n();
+validateCardsLengthBias(FLAT_CARDS_I18N.cardsI18n);
 
 // ---- Lesson slide decks (carousel, 2026-11-23) ----
 // Derived per lesson from its own body text: one Overview slide plus one
@@ -577,10 +647,6 @@ export function validateCisspPhase2(
     }
     if (!(q.correctIndex >= 0 && q.correctIndex < 4)) fail(`question ${q.id} correctIndex out of range`);
     const enLengths = q.options.map((o) => o.text.length);
-    const enLongestDistractor = Math.max(...enLengths.filter((_, i) => i !== q.correctIndex));
-    if (enLengths[q.correctIndex] >= enLongestDistractor) {
-      fail(`question ${q.id} correct option is the longest (en)`);
-    }
     if (Math.min(...enLengths) < 0.8 * Math.max(...enLengths)) {
       fail(`question ${q.id} option lengths are unbalanced (en)`);
     }
@@ -595,8 +661,7 @@ export function validateCisspPhase2(
   // Translation overlays (judgment + diagnostic): complete fr + es for
   // EVERY question, keyed by the shared UUID, options in authored order
   // (correctIndex is language-neutral). A missing/extra UUID, a short
-  // option list, empty text, or a correct option that becomes the longest
-  // in translation (length-bias guard) is a hard error — the backend
+  // option list or empty text is a hard error — the backend
   // serves these inside a fr/es exam/diagnostic, so a partial overlay
   // would mix languages inside one question.
   const validateI18nOverlay = (i18n, questionsList, label) => {
@@ -620,10 +685,6 @@ export function validateCisspPhase2(
           }
         }
         const lengths = t.options.map((o) => o.text.length);
-        const longestDistractor = Math.max(...lengths.filter((_, i) => i !== q.correctIndex));
-        if (lengths[q.correctIndex] >= longestDistractor) {
-          fail(`${label}.${lang} ${q.id} correct option is the longest`);
-        }
         if (Math.min(...lengths) < 0.8 * Math.max(...lengths)) {
           fail(`${label}.${lang} ${q.id} option lengths are unbalanced`);
         }
@@ -636,9 +697,10 @@ export function validateCisspPhase2(
   }
   // Diagnostic pre-test: exactly 62 questions — one per official ISC2
   // objective (12/6/10/3/6/5/15/5 per domain) — each mapped to a real
-  // objective in its domain and routed to a lesson, with the correct
-  // option never the longest (length-bias guard, PR #302 lesson).
-  // Coverage is asserted so no objective can silently drop out again.
+  // objective in its domain and routed to a lesson. Option-length ranks
+  // are asserted ~uniform for the whole set below (audit B-011: the old
+  // never-longest rule made the correct option the shortest in most
+  // items). Coverage is asserted so no objective can silently drop out.
   const diagPerDomain = {};
   for (const q of diagnosticQuestions) {
     if (!UUID_V4.test(q.id || '')) fail(`diagnostic question ${q.id} needs a UUID v4 id`);
@@ -654,8 +716,6 @@ export function validateCisspPhase2(
       if (!isText(opt?.text) || !isText(opt?.rationale)) fail(`diagnostic ${q.id} option needs text + rationale`);
     }
     if (!(q.correctIndex >= 0 && q.correctIndex < 4)) fail(`diagnostic ${q.id} correctIndex out of range`);
-    const lengths = q.options.map((o) => o.text.length);
-    if (lengths[q.correctIndex] === Math.max(...lengths)) fail(`diagnostic ${q.id} correct option is the longest`);
     if (q.language !== 'en' || JSON.stringify(q.translationsPending) !== JSON.stringify([])) {
       fail(`diagnostic ${q.id} must be English-authored with fr/es shipped (translationsPending [])`);
     }
@@ -695,6 +755,24 @@ export function validateCisspPhase2(
   });
   for (const objectiveId of objectiveIds) {
     if (!traced.has(objectiveId)) fail(`traceability missing objective ${objectiveId}`);
+  }
+  // Answer-length ranks ~uniform per set/language (B-011/B-012): the
+  // correct option must be longest about as often as shortest.
+  const asItems = (qs, overlay) => qs.map((q) => {
+    const opts = overlay ? overlay[q.id].options : q.options;
+    return {
+      a: opts[q.correctIndex].text,
+      wrong: opts.filter((_, i) => i !== q.correctIndex).map((o) => o.text),
+    };
+  });
+  for (const [label, qs, i18n] of [
+    ['judgment', questions, judgmentI18n],
+    ['diagnostic', diagnosticQuestions, diagnosticI18n],
+  ]) {
+    assertLengthRankDistribution(`${label} (en)`, asItems(qs, null));
+    for (const lang of ['fr', 'es']) {
+      assertLengthRankDistribution(`${label} (${lang})`, asItems(qs, i18n[lang]));
+    }
   }
   return { objectiveMap, relevance, judgmentQuestions: questions, judgmentI18n, diagnosticQuestions, diagnosticI18n, objectiveTraceability: enrichedTraceability, scenarioBacklog: backlog };
 }

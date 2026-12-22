@@ -447,30 +447,80 @@ describe('content export', () => {
     expect(count).toBeGreaterThan(3000);
   });
 
-  it('quiz answers are not length-biased: the correct answer is the longest in at most 35% of questions', () => {
-    // 2026-11-16: the correct answer was the strictly longest option in
-    // 88.5% of questions (mean 10.0 words vs 3.3 for distractors), so a
-    // learner could pass by always picking the longest answer without
-    // knowing the concept. Quiz options are shuffled at runtime, so only
-    // length leaks — the rebalance targets ~25% (chance level for 4
-    // options); this guard fails the build if the bias creeps back.
+  it('answers are not length-biased: correct-option length rank is ~uniform per pool/language', () => {
+    // Audit 2026-12-21 B-001/B-011/B-012: the correct option was
+    // second-longest in 58% of cards ("always pick the second-longest"
+    // scored 45.5/100 on the CISSP simulator, 64-75% on other certs,
+    // zero knowledge), shortest in 85% of diagnostic items and 52% of
+    // judgment items. The old guard here only capped "correct is
+    // longest" — a one-sided rule that manufactured the inverse cue.
+    // Assert the full rank distribution instead: each rank (longest /
+    // second / third / shortest) within 20-30% (chance = 25%) for
+    // every pool and language, so any length-only strategy scores
+    // ~25%. The exporter asserts the same at export time
+    // (assertLengthRankDistribution); this pins it in CI per track too.
     const full = buildContentJson();
-    const words = (s) => s.trim().split(/\s+/).filter(Boolean).length;
-    let quiz = 0;
-    let longest = 0;
-    for (const track of full.tracks) {
-      for (const tier of track.tiers) {
-        for (const deck of tier.decks) {
-          for (const card of deck.cards) {
-            if (!Array.isArray(card.wrong) || card.wrong.length < 2 || typeof card.a !== 'string') continue;
-            quiz += 1;
-            if (words(card.a) > Math.max(...card.wrong.map(words))) longest += 1;
-          }
-        }
+    const shares = (items) => {
+      const counts = [0, 0, 0, 0];
+      for (const { a, wrong } of items) {
+        counts[wrong.filter((w) => w.length > a.length).length] += 1;
       }
+      return counts.map((c) => c / items.length);
+    };
+    const expectUniform = (label, items) => {
+      if (items.length < 40) return;
+      shares(items).forEach((share, i) => {
+        expect(share, `${label} rank ${i + 1} of ${items.length}`).toBeGreaterThanOrEqual(0.2);
+        expect(share, `${label} rank ${i + 1} of ${items.length}`).toBeLessThanOrEqual(0.3);
+      });
+    };
+    const decks = full.tracks.flatMap((t) => t.tiers.flatMap((tier) => tier.decks));
+    const cards = decks.flatMap((deck) => deck.cards);
+    expect(cards.length).toBeGreaterThan(3000);
+    expectUniform('cards en all', cards);
+    for (const track of full.tracks) {
+      const trackCards = track.tiers.flatMap((tier) => tier.decks.flatMap((deck) => deck.cards));
+      expectUniform(`cards en track ${track.id}`, trackCards);
     }
-    expect(quiz).toBeGreaterThan(3000);
-    expect(longest / quiz).toBeLessThanOrEqual(0.35);
+    for (const tag of ['cissp', 'secplus', 'saa', 'cysa', 'awss']) {
+      const pool = decks.filter((deck) => (deck[tag] || [null])[0]).flatMap((deck) => deck.cards);
+      expectUniform(`exam pool ${tag} en`, pool);
+    }
+    const cardById = new Map(cards.map((c) => [c.id, c]));
+    for (const lang of ['fr', 'es']) {
+      const overlay = full.cardsI18n[lang];
+      const entries = Object.entries(overlay);
+      expectUniform(`cards ${lang} overlay all`, entries.map(([, c]) => c));
+      const byTrack = new Map();
+      for (const [id, c] of entries) {
+        const trackId = cardById.get(id)?.trackId;
+        if (!byTrack.has(trackId)) byTrack.set(trackId, []);
+        byTrack.get(trackId).push(c);
+      }
+      for (const [trackId, items] of byTrack) {
+        expectUniform(`cards ${lang} overlay track ${trackId}`, items);
+      }
+      const cisspPool = decks.filter((deck) => (deck.cissp || [null])[0])
+        .flatMap((deck) => deck.cards)
+        .filter((c) => overlay[c.id])
+        .map((c) => overlay[c.id]);
+      expectUniform(`exam pool cissp ${lang} overlay`, cisspPool);
+    }
+    const phase2 = full.cisspPhase2;
+    for (const [label, qs, i18n] of [
+      ['judgment', phase2.judgmentQuestions, phase2.judgmentI18n],
+      ['diagnostic', phase2.diagnosticQuestions, phase2.diagnosticI18n],
+    ]) {
+      const asItems = (overlay) => qs.map((q) => {
+        const opts = overlay ? overlay[q.id].options : q.options;
+        return {
+          a: opts[q.correctIndex].text,
+          wrong: opts.filter((_, i) => i !== q.correctIndex).map((o) => o.text),
+        };
+      });
+      expectUniform(`${label} en`, asItems(null));
+      for (const lang of ['fr', 'es']) expectUniform(`${label} ${lang}`, asItems(i18n[lang]));
+    }
   });
 });
 
@@ -904,20 +954,17 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
     expect(new Set(judgmentQuestions.map((q) => q.id)).size).toBe(64);
   });
 
-  it('all judgment questions: correct option is never the longest (length-bias audit)', () => {
+  it('all judgment questions: option lengths balanced, no throwaway stub', () => {
     // Dec 19, 2026 audit of PR #301: the correct option was the longest in
-    // all 6 new questions (158 chars vs a 63-char longest distractor in one),
-    // so length alone scored 6/6. Distractors were rewritten to plausible,
-    // similar-length alternatives; this guards that batch against regressing.
+    // all 6 new questions, so length alone scored 6/6. The first fix
+    // ("correct is never the longest") manufactured the inverse cue —
+    // audit 2026-12-21 B-012: correct shortest in 52% of judgment items.
+    // Rank uniformity across the set is asserted in the length-bias
+    // distribution test above; here: similar length overall.
     const batch = buildContentJson().cisspPhase2.judgmentQuestions;
     expect(batch).toHaveLength(64);
     for (const q of batch) {
       const lengths = q.options.map((o) => o.text.length);
-      const longestDistractor = Math.max(
-        ...lengths.filter((_, i) => i !== q.correctIndex),
-      );
-      expect(lengths[q.correctIndex]).toBeLessThan(longestDistractor);
-      // Similar length overall: no option is a throwaway stub.
       expect(Math.min(...lengths)).toBeGreaterThanOrEqual(0.8 * Math.max(...lengths));
     }
   });
@@ -936,13 +983,9 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
         expect(t.takeaway).toBeTruthy();
         expect(t.options).toHaveLength(4);
         expect(t.options.every((o) => o.text && o.rationale)).toBe(true);
-        // Same length-bias guard as English: correct is never the longest
-        // (or tied-longest) and no option is a throwaway stub.
+        // No throwaway stub in translation either (rank uniformity is
+        // asserted in the length-bias distribution test above).
         const lengths = t.options.map((o) => o.text.length);
-        const longestDistractor = Math.max(
-          ...lengths.filter((_, i) => i !== q.correctIndex),
-        );
-        expect(lengths[q.correctIndex]).toBeLessThan(longestDistractor);
         expect(Math.min(...lengths)).toBeGreaterThanOrEqual(0.8 * Math.max(...lengths));
       }
     }
@@ -965,13 +1008,9 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
         expect(t.takeaway).toBeTruthy();
         expect(t.options).toHaveLength(4);
         expect(t.options.every((o) => o.text && o.rationale)).toBe(true);
-        // Length-bias guard in translation: correct is never the longest
-        // (or tied-longest) and no option is a throwaway stub.
+        // No throwaway stub in translation either (rank uniformity is
+        // asserted in the length-bias distribution test above).
         const lengths = t.options.map((o) => o.text.length);
-        const longestDistractor = Math.max(
-          ...lengths.filter((_, i) => i !== q.correctIndex),
-        );
-        expect(lengths[q.correctIndex]).toBeLessThan(longestDistractor);
         expect(Math.min(...lengths)).toBeGreaterThanOrEqual(0.8 * Math.max(...lengths));
       }
     }

@@ -10,13 +10,14 @@
 // misma pregunta, opciones en el mismo orden (correctIndex sin cambios),
 // nunca un UUID nuevo. Comandos, código y siglas de examen (MFA, DLP, SSD,
 // BIA, SIEM, SBOM…) quedan en inglés. Longitudes de opciones equilibradas:
-// la respuesta correcta nunca es la más larga y la más corta vale al menos
-// el 80 % de la más larga (lo controla el exportador).
+// el rango de longitud de la respuesta correcta es casi uniforme en el
+// conjunto y la más corta vale al menos el 80 % de la más larga
+// (lo controla el exportador, auditoría B-011).
 export default {
   "b2d4d0d6-cf03-46dc-bb42-097fc7493150": {
     "stem": "Una unidad de negocio quiere lanzar una aplicación para clientes que contradice la política de seguridad aprobada. ¿Quién debe decidir si se lanza?",
     "options": [
-      { "text": "El propietario responsable, mediante una excepción gobernada con riesgo aceptado por escrito", "rationale": "Correcto: una excepción a la política es una decisión de riesgo gobernada del propietario responsable, no un atajo silencioso." },
+      { "text": "El propietario responsable, mediante una excepción gobernada con riesgo aceptado por escrito, en uso ordinario", "rationale": "Correcto: una excepción a la política es una decisión de riesgo gobernada del propietario responsable, no un atajo silencioso." },
       { "text": "El equipo de seguridad, reescribiendo en silencio la política para adaptarla al lanzamiento previsto", "rationale": "Incorrecto: reescribir la política en silencio elimina el gobierno en lugar de aceptar el riesgo formalmente." },
       { "text": "Los desarrolladores, porque conocen la aplicación mejor que nadie dentro de la empresa entera", "rationale": "Incorrecto: la experiencia técnica no otorga la autoridad de aceptar un riesgo de negocio por la organización." },
       { "text": "Nadie: primero se lanza y después se revisa el conflicto con la política en una revisión posterior", "rationale": "Incorrecto: lanzar antes de decidir convierte la revisión en el registro de un riesgo ya asumido sin autorización." }
@@ -27,7 +28,7 @@ export default {
     "stem": "Un registro de riesgos califica una amenaza de alto impacto pero muy improbable, y un control costaría más que la pérdida esperada. ¿Cuál es la mejor respuesta de gestión?",
     "options": [
       { "text": "Comprar el control de todos modos, porque un alto impacto siempre justifica cualquier coste posible", "rationale": "Incorrecto: el impacto por sí solo no justifica un control más caro que la pérdida esperada; el tratamiento debe ser proporcionado." },
-      { "text": "Aceptar o vigilar el riesgo formalmente, con revisión prevista si cambia la probabilidad", "rationale": "Correcto: el tratamiento del riesgo es proporcionado —coste, probabilidad e impacto juntos— y queda registrado formalmente." },
+      { "text": "Aceptar o vigilar el riesgo formalmente, con revisión prevista si cambia la probabilidad, en este sistema", "rationale": "Correcto: el tratamiento del riesgo es proporcionado —coste, probabilidad e impacto juntos— y queda registrado formalmente." },
       { "text": "Transferir el riesgo con un seguro sin analizar la cobertura realmente obtenida para la empresa", "rationale": "Incorrecto: una transferencia sin análisis de cobertura puede dejar la exposición intacta con una falsa sensación de seguridad." },
       { "text": "Ignorar el riesgo, porque los riesgos improbables nunca exigen una decisión registrada formalmente", "rationale": "Incorrecto: ignorar sin decisión registrada no es aceptar el riesgo, es ausencia de gobierno." }
     ],
@@ -78,7 +79,7 @@ export default {
     "options": [
       { "text": "Los custodios de TI que gestionan las copias, ya que operan cada día los sistemas que la almacenan", "rationale": "Incorrecto: los custodios operan y protegen los sistemas, pero aplican las decisiones del propietario; no fijan la clasificación ni aprueban el uso." },
       { "text": "El administrador de datos que revisa las solicitudes de acceso, ya que allí se decide el manejo diario", "rationale": "Incorrecto: el administrador supervisa la calidad del manejo diario y el flujo de accesos, bajo la clasificación y aprobaciones del propietario." },
-      { "text": "El propietario de los datos responsable, que clasifica los datos y aprueba quién puede usarlos", "rationale": "Correcto: la clasificación y el uso autorizado son decisiones del propietario de los datos; la administración y la custodia las ejecutan." },
+      { "text": "El propietario de los datos responsable, que clasifica los datos y aprueba quién puede usarlos, en este sistema", "rationale": "Correcto: la clasificación y el uso autorizado son decisiones del propietario de los datos; la administración y la custodia las ejecutan." },
       { "text": "El personal que usa la base de datos con más frecuencia, ya que el uso diario lo convierte en dueño", "rationale": "Incorrecto: el uso frecuente no otorga propiedad; los usuarios trabajan dentro de la clasificación y el acceso aprobados por el propietario." }
     ],
     "takeaway": "Los propietarios deciden la clasificación y el uso; los administradores supervisan el manejo; los custodios operan los sistemas."
@@ -96,10 +97,10 @@ export default {
   "50388e88-6d2b-4f6d-a03a-05d0a43a967a": {
     "stem": "Legal impone una retención legal (legal hold) sobre mensajes que un trabajo de retención borra esta noche, copias de seguridad incluidas. ¿Qué debe ocurrir?",
     "options": [
-      { "text": "Borrar las copias según lo previsto, porque la retención solo cubre los sistemas activos vivos", "rationale": "Incorrecto: la obligación sigue a los datos hasta las copias de seguridad y los archivos que los contienen." },
+      { "text": "Borrar las copias según lo previsto, porque la retención solo cubre los sistemas activos vivos, en esta red", "rationale": "Incorrecto: la obligación sigue a los datos hasta las copias de seguridad y los archivos que los contienen." },
       { "text": "Restaurar todas las copias en un servidor nuevo antes de contar nada al departamento legal", "rationale": "Incorrecto: restaurar todo crea copias sensibles nuevas y actúa antes de confirmar el alcance con Legal." },
       { "text": "Cifrar las copias de seguridad y destruir las claves según el calendario de retención inicial", "rationale": "Incorrecto: destruir las claves destruye la prueba retenida tan seguro como borrar los datos." },
-      { "text": "Suspender el borrado de cada copia incluida y documentar la conservación realizada", "rationale": "Correcto: una retención legal sigue a los datos hasta las copias de seguridad y los archivos." }
+      { "text": "Suspender el borrado de cada copia incluida y documentar la conservación realizada, en este esquema", "rationale": "Correcto: una retención legal sigue a los datos hasta las copias de seguridad y los archivos." }
     ],
     "takeaway": "Una retención legal sigue a los datos hasta las copias de seguridad y los archivos."
   },
@@ -157,7 +158,7 @@ export default {
     "stem": "Una carga de trabajo en la nube es alcanzable desde Internet, con una red plana detrás. ¿Cuál es la mejor corrección de arquitectura?",
     "options": [
       { "text": "Añadir un segundo cortafuegos de otro proveedor delante del primero ya instalado en el perímetro", "rationale": "Incorrecto: apilar cortafuegos en el perímetro deja intacta la red plana detrás de ellos." },
-      { "text": "Mover la carga a una instancia mayor con mucha más capacidad de red disponible para el tráfico", "rationale": "Incorrecto: la capacidad no cambia la exposición ni el movimiento lateral en una red plana." },
+      { "text": "Mover la carga a una instancia mayor con mucha más capacidad de red disponible para el tráfico, a diario", "rationale": "Incorrecto: la capacidad no cambia la exposición ni el movimiento lateral en una red plana." },
       { "text": "Segmentar por zona de confianza, denegar por defecto y mediar el acceso entre niveles internos", "rationale": "Correcto: la segmentación contiene el compromiso; una red plana le da a dónde ir en todas partes." },
       { "text": "Renombrar los hosts para que los atacantes no adivinen qué sistemas importan más en la red", "rationale": "Incorrecto: la oscuridad de los nombres no es una frontera; los sistemas siguen alcanzables y planos." }
     ],
@@ -166,7 +167,7 @@ export default {
   "aa0b30d7-d97b-458a-bf5d-c0d677bf115f": {
     "stem": "Los usuarios de la red local de la oficina pueden alcanzar directamente las interfaces de gestión de los servidores. ¿Qué debe cambiar?",
     "options": [
-      { "text": "Plano de gestión en red restringida separada, accesible mediante host de salto", "rationale": "Correcto: separa el plano de gestión; la propia alcanzabilidad es la exposición." },
+      { "text": "Plano de gestión en red restringida separada, accesible mediante host de salto, en este modelo", "rationale": "Correcto: separa el plano de gestión; la propia alcanzabilidad es la exposición." },
       { "text": "Interfaces de gestión renombradas con nombres de host oscuros e imposibles de adivinar jamás", "rationale": "Incorrecto: renombrar no retira la alcanzabilidad; un escaneo de la red encuentra las interfaces." },
       { "text": "Contraseñas más fuertes en las mismas interfaces de gestión alcanzables por todo el mundo interno", "rationale": "Incorrecto: contraseñas más fuertes dejan la superficie alcanzable desde cada puesto de la oficina." },
       { "text": "Un aviso que pida a los usuarios no abrir las páginas de gestión de los servidores internos", "rationale": "Incorrecto: un aviso no controla nada; el acceso técnico sigue abierto a toda la red local." }
@@ -188,7 +189,7 @@ export default {
     "options": [
       { "text": "Certificados TLS en el servidor de correo y un nombre de dominio más largo y difícil de adivinar", "rationale": "Incorrecto: TLS protege el transporte entre servidores; no autentica el dominio remitente ante los destinatarios." },
       { "text": "Una regla de cortafuegos que bloquee el correo entrante procedente de países desconocidos aquí", "rationale": "Incorrecto: filtrar lo entrante no prueba nada a los destinatarios sobre la autenticidad de tus envíos." },
-      { "text": "SPF, firma DKIM y una política DMARC que los destinatarios puedan aplicar al recibir correo", "rationale": "Correcto: SPF, DKIM y DMARC juntos permiten a los destinatarios verificar tu correo." },
+      { "text": "SPF, firma DKIM y una política DMARC que los destinatarios puedan aplicar al recibir correo, en muchos casos", "rationale": "Correcto: SPF, DKIM y DMARC juntos permiten a los destinatarios verificar tu correo." },
       { "text": "Archivar todo el correo enviado para poder repudiar después los mensajes suplantados recibidos", "rationale": "Incorrecto: el archivo ayuda a posteriori, pero no impide que los destinatarios acepten la suplantación." }
     ],
     "takeaway": "SPF, DKIM y DMARC juntos permiten a los destinatarios verificar tu correo."
@@ -196,7 +197,7 @@ export default {
   "2f90a3e7-8b23-4b83-8a18-daa60fd2e944": {
     "stem": "Un empleado cambia de equipo y conserva las aprobaciones del equipo anterior más las del nuevo. ¿Qué es esto y cuál es la corrección?",
     "options": [
-      { "text": "Acumulación de privilegios; retirar el acceso anterior, aprobar el nuevo y recertificar", "rationale": "Correcto: un traslado es una baja más un alta, no una simple suma de derechos." },
+      { "text": "Acumulación de privilegios; retirar el acceso anterior, aprobar el nuevo y recertificar, en este proceso", "rationale": "Correcto: un traslado es una baja más un alta, no una simple suma de derechos." },
       { "text": "Una cuenta dormida; rotar la contraseña y revisar la situación el año que viene con calma total", "rationale": "Incorrecto: la cuenta está activa y sobreprivilegiada; esperar un año deja abierto el conflicto de aprobaciones." },
       { "text": "Una deriva de federación; reemitir las aserciones desde el proveedor de identidad central interno", "rationale": "Incorrecto: la federación no es la causa; lo son los derechos conservados tras el traslado." },
       { "text": "Separación de funciones; añadir un segundo aprobador a cada transacción que haga el empleado", "rationale": "Incorrecto: añadir un aprobador preserva la combinación tóxica en lugar de retirar el acceso anterior." }
@@ -208,7 +209,7 @@ export default {
     "options": [
       { "text": "Contraseñas más largas, para que las solicitudes aparezcan con menos frecuencia durante el día", "rationale": "Incorrecto: la longitud de la contraseña no cambia una aprobación MFA arrancada por cansancio." },
       { "text": "Coincidencia de número o MFA resistente al phishing, más limitación de las solicitudes enviadas", "rationale": "Correcto: la fatiga MFA es un defecto de diseño; vincula la aprobación al inicio de sesión real." },
-      { "text": "Más solicitudes push, para que los empleados practiquen aprobarlas rápidamente sin pensar mucho", "rationale": "Incorrecto: entrenar la aprobación refleja es exactamente la conducta que el ataque explota." },
+      { "text": "Más solicitudes push, para que los empleados practiquen aprobarlas rápidamente sin pensar mucho, a diario", "rationale": "Incorrecto: entrenar la aprobación refleja es exactamente la conducta que el ataque explota." },
       { "text": "Retirar el MFA por la noche, cuando los empleados están cansados y menos atentos a las solicitudes", "rationale": "Incorrecto: retirar el control en las horas vulnerables abre la ventana que el atacante espera." }
     ],
     "takeaway": "La fatiga MFA es un defecto de diseño; vincula la aprobación al inicio de sesión real."
@@ -218,7 +219,7 @@ export default {
     "options": [
       { "text": "Control de acceso basado en roles, concedido solo según la función dentro de la organización", "rationale": "Incorrecto: los roles por sí solos no tienen en cuenta el dispositivo, la ubicación ni el importe." },
       { "text": "Control de acceso discrecional, donde el propietario de los datos decide cada acceso concreto", "rationale": "Incorrecto: la discreción del propietario no describe una decisión basada en el contexto de la solicitud." },
-      { "text": "Control de acceso basado en atributos (ABAC), evaluando sujeto, recurso y contexto completo", "rationale": "Correcto: cuando decide el contexto, ABAC encaja; los roles solos son demasiado gruesos." },
+      { "text": "Control de acceso basado en atributos (ABAC), evaluando sujeto, recurso y contexto completo, en este diseño", "rationale": "Correcto: cuando decide el contexto, ABAC encaja; los roles solos son demasiado gruesos." },
       { "text": "Control de acceso obligatorio, donde las etiquetas y las habilitaciones deciden el acceso final", "rationale": "Incorrecto: etiquetas y habilitaciones no cubren el dispositivo, la ubicación ni el importe de la transacción." }
     ],
     "takeaway": "Cuando decide el contexto, ABAC encaja; los roles solos son demasiado gruesos."
@@ -238,7 +239,7 @@ export default {
     "options": [
       { "text": "La prueba debería ser de caja negra, para que los probadores no sepan nada de antemano aquí", "rationale": "Incorrecto: el conocimiento de los probadores no corrige un alcance que excluye el objetivo real." },
       { "text": "El alcance excluye el activo cuyo compromiso define el riesgo de todo el conjunto probado", "rationale": "Correcto: el alcance sigue al riesgo y a los flujos de datos, no a la comodidad." },
-      { "text": "La prueba necesita más probadores asignados al mismo nivel web ya cubierto por el equipo", "rationale": "Incorrecto: añadir probadores al nivel web sigue sin probar el camino hacia los datos de pago." },
+      { "text": "La prueba necesita más probadores asignados al mismo nivel web ya cubierto por el equipo, en sí", "rationale": "Incorrecto: añadir probadores al nivel web sigue sin probar el camino hacia los datos de pago." },
       { "text": "Los hallazgos deberían ordenarse por puntuación CVSS antes que por impacto en el negocio", "rationale": "Incorrecto: el orden de los hallazgos no repara un alcance que excluye el activo crítico." }
     ],
     "takeaway": "El alcance sigue al riesgo y a los flujos de datos, no a la comodidad."
@@ -248,7 +249,7 @@ export default {
     "options": [
       { "text": "Escanear a diario en lugar de mensualmente, solo desde fuera del cortafuegos perimetral actual", "rationale": "Incorrecto: escanear más a menudo desde el mismo punto externo sigue sin ver el estado local." },
       { "text": "Cambiar de proveedor de escáner y repetir las mismas comprobaciones externas de antes otra vez", "rationale": "Incorrecto: una herramienta nueva en el mismo sitio hereda el mismo punto ciego sobre parches locales." },
-      { "text": "Escaneos con credenciales que leen el software instalado y la configuración real del servidor", "rationale": "Correcto: las comprobaciones autenticadas ven la verdad local que una vista externa no puede ver." },
+      { "text": "Escaneos con credenciales que leen el software instalado y la configuración real del servidor, como se indica", "rationale": "Correcto: las comprobaciones autenticadas ven la verdad local que una vista externa no puede ver." },
       { "text": "Escanear solo durante las ventanas de mantenimiento para evitar falsos positivos molestos siempre", "rationale": "Incorrecto: el calendario de escaneo no cambia lo que un escaneo sin credenciales puede observar." }
     ],
     "takeaway": "Las comprobaciones autenticadas ven la verdad local que una vista externa no puede ver."
@@ -256,17 +257,17 @@ export default {
   "46eb6349-f427-41fc-9e55-17e19ed0b8ba": {
     "stem": "Los registros quedan en cada servidor, sobrescritos en siete días, y un incidente aparece el día diez. ¿Cuál es la mejor corrección?",
     "options": [
-      { "text": "Copias manuales semanales a una carpeta compartida, hechas por los administradores de servidores", "rationale": "Incorrecto: copias manuales de los mismos administradores a quienes los registros pueden incriminar no son prueba protegida." },
+      { "text": "Copias manuales semanales a una carpeta compartida, hechas por los administradores de servidores, en los hechos", "rationale": "Incorrecto: copias manuales de los mismos administradores a quienes los registros pueden incriminar no son prueba protegida." },
       { "text": "Reducir la verbosidad de los registros para que la rotación local se estire durante más tiempo", "rationale": "Incorrecto: registrar menos para guardar más tiempo cambia prueba por duración, y sigue siendo local." },
       { "text": "Discos más grandes en cada servidor para que los registros locales sobrevivan mucho más tiempo", "rationale": "Incorrecto: registros locales más largos siguen siendo modificables por quien controla el servidor comprometido." },
-      { "text": "Almacén central protegido de registros, hora sincronizada, retención según necesidad", "rationale": "Correcto: la prueba debe sobrevivir al incidente y a las personas a las que puede incriminar." }
+      { "text": "Almacén central protegido de registros, hora sincronizada, retención según necesidad, sobre esta base", "rationale": "Correcto: la prueba debe sobrevivir al incidente y a las personas a las que puede incriminar." }
     ],
     "takeaway": "La prueba debe sobrevivir al incidente y a las personas a las que puede incriminar."
   },
   "60c6a7b3-abd2-4c2d-a969-f08467f7cd9e": {
     "stem": "Un hallazgo crítico no puede parchearse durante 90 días. ¿Qué hace defendible la posición provisional?",
     "options": [
-      { "text": "Excepción limitada en el tiempo, controles compensatorios, propietario y revisión", "rationale": "Correcto: las excepciones son decisiones gobernadas, no un retraso silencioso." },
+      { "text": "Excepción limitada en el tiempo, controles compensatorios, propietario y revisión, para este fin", "rationale": "Correcto: las excepciones son decisiones gobernadas, no un retraso silencioso." },
       { "text": "Retirar el activo del alcance de escaneo hasta que llegue el parche del proveedor correspondiente", "rationale": "Incorrecto: retirar el activo del escaneo oculta la exposición en lugar de gobernarla." },
       { "text": "Marcarlo como falso positivo para que el panel de control siga en verde ante la dirección", "rationale": "Incorrecto: falsificar el estado destruye la confianza en todos los demás hallazgos del panel." },
       { "text": "Esperar en silencio, porque anunciar el hallazgo atraería la atención de atacantes externos", "rationale": "Incorrecto: el silencio interno no reduce la exposición e impide los controles compensatorios." }
@@ -277,7 +278,7 @@ export default {
     "stem": "Un proveedor ofrece un SOC 2 Tipo I cuando preguntaste si los controles funcionaron todo el año. ¿Qué falta?",
     "options": [
       { "text": "El SOC 2 nunca cubre controles de seguridad, solo la información financiera de las empresas", "rationale": "Incorrecto: el SOC 2 sí cubre controles de seguridad; el problema es el tipo de informe ofrecido." },
-      { "text": "El Tipo I mira el diseño en un instante; el Tipo II prueba funcionamiento en un periodo", "rationale": "Correcto: ajusta el tipo de informe a la pregunta de aseguramiento planteada." },
+      { "text": "El Tipo I mira el diseño en un instante; el Tipo II prueba funcionamiento en un periodo, en muchos casos", "rationale": "Correcto: ajusta el tipo de informe a la pregunta de aseguramiento planteada." },
       { "text": "El Tipo I es un borrador hasta que el auditor externo lo firma formalmente y lo publica todo", "rationale": "Incorrecto: un Tipo I firmado sigue siendo una foto del diseño, no una prueba de funcionamiento." },
       { "text": "El periodo es demasiado corto, porque el Tipo I solo cubre un trimestre de actividad completa", "rationale": "Incorrecto: el Tipo I no cubre ningún periodo de funcionamiento; mira un instante dado." }
     ],
@@ -316,7 +317,7 @@ export default {
   "6588ee01-de62-4b6f-b398-39f6b41ba3dd": {
     "stem": "Inicios de sesión fallidos, luego un éxito desde un país nuevo, luego descargas masivas. ¿Qué debe hacer el SIEM?",
     "options": [
-      { "text": "Archivar cada evento por separado para que los analistas los juzguen uno a uno, aisladamente", "rationale": "Incorrecto: juzgados aisladamente estos eventos parecen inocuos; su secuencia es la señal." },
+      { "text": "Archivar cada evento por separado para que los analistas los juzguen uno a uno", "rationale": "Incorrecto: juzgados aisladamente estos eventos parecen inocuos; su secuencia es la señal." },
       { "text": "Correlacionar la secuencia en un solo incidente prioritario para triaje por los analistas", "rationale": "Correcto: la correlación convierte eventos en un incidente sobre el que vale la pena actuar." },
       { "text": "Suprimir las alertas, porque el inicio de sesión acabó teniendo éxito tras los fallos previos", "rationale": "Incorrecto: el éxito tras fallos, desde un país nuevo, agrava la señal en lugar de borrarla." },
       { "text": "Escribir al usuario preguntándole si esa actividad era realmente suya, con total confianza", "rationale": "Incorrecto: pedir a la cuenta quizá comprometida que se valide a sí misma no es un triaje." }
@@ -327,8 +328,8 @@ export default {
     "stem": "Contener un servidor comprometido destruiría pruebas en memoria volátil. ¿Cuál es el mejor camino de decisión?",
     "options": [
       { "text": "Desenchufar siempre primero, sean cuales sean las pruebas perdidas en la memoria volátil viva", "rationale": "Incorrecto: desenchufar sistemáticamente sacrifica la prueba incluso cuando la propagación ya está contenida." },
-      { "text": "No contener nunca hasta terminar el análisis forense, sea cual sea el alcance de la propagación", "rationale": "Incorrecto: esperar sistemáticamente deja que el ataque se propague mientras se preservan pruebas." },
-      { "text": "Sopesar propagación frente a pérdida de pruebas, decidiendo el líder del incidente", "rationale": "Correcto: contención frente a preservación es un equilibrio dirigido y documentado." },
+      { "text": "No contener nunca hasta terminar el análisis forense, sea cual sea el alcance de la propagación, en resumen", "rationale": "Incorrecto: esperar sistemáticamente deja que el ataque se propague mientras se preservan pruebas." },
+      { "text": "Sopesar propagación frente a pérdida de pruebas, decidiendo el líder del incidente, en este proceso", "rationale": "Correcto: contención frente a preservación es un equilibrio dirigido y documentado." },
       { "text": "Pedir al propietario del servidor que decida solo, según el impacto en su propia actividad", "rationale": "Incorrecto: el propietario solo no sopesa ni la prueba ni la propagación más allá de su servidor." }
     ],
     "takeaway": "Contención frente a preservación es un equilibrio dirigido y documentado."
@@ -339,14 +340,14 @@ export default {
       { "text": "Una prueba de penetración final más larga antes de cada fecha de entrega mayor del producto", "rationale": "Incorrecto: probar más tiempo al final constata los defectos de diseño sin impedirlos." },
       { "text": "Más comentarios de código explicando dónde deberían ir los controles de seguridad necesarios", "rationale": "Incorrecto: los comentarios no sustituyen los requisitos de seguridad ni el modelado de amenazas." },
       { "text": "Un programa de recompensas tras el lanzamiento para encontrar lo que la revisión no vio", "rationale": "Incorrecto: las recompensas encuentran defectos tras la entrega, cuando cuestan más caros." },
-      { "text": "Modelado de amenazas y requisitos desde el diseño, probados en cada iteración", "rationale": "Correcto: desplaza a la izquierda: los defectos cuestan menos donde se introducen." }
+      { "text": "Modelado de amenazas y requisitos desde el diseño, probados en cada iteración, brevemente", "rationale": "Correcto: desplaza a la izquierda: los defectos cuestan menos donde se introducen." }
     ],
     "takeaway": "Desplaza a la izquierda: los defectos cuestan menos donde se introducen."
   },
   "b7a0b839-b9d9-4c45-b319-92acb3f238e0": {
     "stem": "Una API devuelve cualquier registro de cliente si se cambia el identificador en la URL. ¿Qué fallo es este?",
     "options": [
-      { "text": "Autorización a nivel de objeto rota: la propiedad nunca se comprueba por objeto", "rationale": "Correcto: autentica al llamante y luego autoriza cada objeto que toca." },
+      { "text": "Autorización a nivel de objeto rota: la propiedad nunca se comprueba por objeto, en este esquema", "rationale": "Correcto: autentica al llamante y luego autoriza cada objeto que toca." },
       { "text": "Inyección: la entrada del usuario se ejecuta como parte de una consulta a la base de datos", "rationale": "Incorrecto: aquí no se inyecta nada; la API sirve el objeto de otro cliente sin comprobar la propiedad." },
       { "text": "Script entre sitios (XSS): un script se ejecuta en el navegador de otro usuario distinto", "rationale": "Incorrecto: ningún script se ejecuta en otro usuario; lo que falta es la autorización por objeto." },
       { "text": "Configuración de seguridad incorrecta: quedaron activadas credenciales por defecto antiguas", "rationale": "Incorrecto: las credenciales por defecto no explican el acceso al registro de otro cliente autenticado." }
@@ -357,7 +358,7 @@ export default {
     "stem": "Las dependencias siguen saliendo con vulnerabilidades conocidas que nadie nota. ¿Qué control encaja?",
     "options": [
       { "text": "Análisis estático del código propio, solo en busca de fallos de inyección ya conocidos antes", "rationale": "Incorrecto: analizar el código propio no ve las vulnerabilidades de los componentes de terceros." },
-      { "text": "Análisis de composición de software (SCA), SBOM y política de actualización en CI", "rationale": "Correcto: sabe lo que entregas: SCA y SBOM hacen visible el riesgo de los componentes." },
+      { "text": "Análisis de composición de software (SCA), SBOM y política de actualización en CI, en este entorno", "rationale": "Correcto: sabe lo que entregas: SCA y SBOM hacen visible el riesgo de los componentes." },
       { "text": "Revisión manual de las notas de versión cuando los desarrolladores tienen tiempo libre aquí", "rationale": "Incorrecto: una revisión oportunista pierde justo las vulnerabilidades que nadie nota." },
       { "text": "Fijar cada dependencia para siempre, para que nada cambie nunca en la entrega del producto", "rationale": "Incorrecto: fijar para siempre conserva las vulnerabilidades conocidas en lugar de corregirlas." }
     ],
@@ -369,14 +370,14 @@ export default {
       { "text": "Prohibir el asistente y volver a un desarrollo totalmente manual para todo el equipo actual", "rationale": "Incorrecto: la prohibición total renuncia a la herramienta en lugar de gobernar el código que produce." },
       { "text": "Confiar en el código generado, porque el modelo se entrenó con código de calidad reconocida", "rationale": "Incorrecto: el entrenamiento no garantiza la corrección ni la seguridad del código producido aquí." },
       { "text": "Revisar solo el código que toca directamente la interfaz de usuario de la aplicación entregada", "rationale": "Incorrecto: los fallos más graves suelen vivir lejos de la interfaz, en la lógica y los datos." },
-      { "text": "Revisión humana más SAST y SCA sobre el código generado, igual que con código humano normal", "rationale": "Correcto: el código generado es entrada no confiable hasta revisarlo y probarlo." }
+      { "text": "Revisión humana más SAST y SCA sobre el código generado, igual que con código humano normal, en este sistema", "rationale": "Correcto: el código generado es entrada no confiable hasta revisarlo y probarlo." }
     ],
     "takeaway": "El código generado es entrada no confiable hasta revisarlo y probarlo."
   },
   "bfa9026b-d72b-49e0-a741-c9573c8ef7c9": {
     "stem": "Un gerente te pide ocultar a los reguladores una brecha relevante para la seguridad para proteger el trimestre. ¿Qué gobierna primero tu respuesta?",
     "options": [
-      { "text": "Proteger a la sociedad y actuar con honor, incluso bajo presión del empleador", "rationale": "Correcto: Los cánones éticos se aplican en orden: sociedad y honor antes que lealtad." },
+      { "text": "Proteger a la sociedad y actuar con honor, incluso bajo presión del empleador, en la práctica", "rationale": "Correcto: Los cánones éticos se aplican en orden: sociedad y honor antes que lealtad." },
       { "text": "Servir primero al empleador, porque la lealtad a los mandantes supera todo deber", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Hacer avanzar primero la profesión, publicando los detalles para revisión por pares", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Seguir primero la instrucción del gerente y registrar luego tu desacuerdo en privado", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." }
@@ -416,7 +417,7 @@ export default {
   "ddaff768-db96-40bb-a855-208329c5d330": {
     "stem": "Un equipo de diseño lista suplantación, alteración y elevación por flujo antes de construir. ¿Qué está haciendo?",
     "options": [
-      { "text": "Modela amenazas del diseño, eligiendo mitigaciones temprano, documentado para revisión", "rationale": "Correcto: El modelado halla amenazas de diseño cuando corregir cuesta poco." },
+      { "text": "Modela amenazas del diseño, eligiendo mitigaciones temprano, documentado para revisión, en la práctica", "rationale": "Correcto: El modelado halla amenazas de diseño cuando corregir cuesta poco." },
       { "text": "Prueba intrusión del diseño, probando exploits antes de escribir código alguno, con un responsable asignado", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Acepta el riesgo del diseño, con firma de responsables antes del código, seguido hasta el cierre", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Escanea vulnerabilidades del diseño, con niveles de parche conocidos antes, documentado para revisión", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." }
@@ -427,7 +428,7 @@ export default {
     "stem": "Un proveedor ofrece equipos de red baratos sin procedencia, sin SBOM ni derecho de auditoría. ¿Cuál es la respuesta SCRM?",
     "options": [
       { "text": "Aceptar si el precio es bajo, porque el riesgo de hardware termina al instalar, documentado para revisión", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
-      { "text": "Rechazar o condicionar: procedencia, SBOM y derechos de auditoría, documentado para revisión", "rationale": "Correcto: SCRM gestiona alteración, falsificaciones e implantes antes de que entren." },
+      { "text": "Rechazar o condicionar: procedencia, SBOM y derechos de auditoría, documentado para revisión, en este entorno", "rationale": "Correcto: SCRM gestiona alteración, falsificaciones e implantes antes de que entren." },
       { "text": "Aceptar tras un solo escaneo, porque las falsificaciones no ocultan firmware, seguido hasta el cierre", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Rechazar a todos los proveedores por igual, el riesgo de suministro es ingobernable, con un responsable asignado", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." }
     ],
@@ -438,7 +439,7 @@ export default {
     "options": [
       { "text": "Publicar un ranking con nombres para que la vergüenza reduzca los clics, seguido hasta el cierre", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Retirar bonos a quienes repiten clics para que clicar cueste en lo personal, documentado para revisión", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
-      { "text": "Recompensar reportes, acompañar en privado y medir calidad, documentado para revisión", "rationale": "Correcto: La concienciación funciona cuando reportar es seguro y se mide." },
+      { "text": "Recompensar reportes, acompañar en privado y medir calidad, documentado para revisión, en la práctica", "rationale": "Correcto: La concienciación funciona cuando reportar es seguro y se mide." },
       { "text": "Detener todas las simulaciones, todo clic significa fracaso de la formación, con un responsable asignado", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." }
     ],
     "takeaway": "La concienciación funciona cuando reportar es seguro y se mide."
@@ -449,7 +450,7 @@ export default {
       { "text": "Biba, creado para integridad prohibiendo escribir hacia arriba y leer hacia abajo", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Clark-Wilson, creado para transacciones comerciales y separación de funciones", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Brewer-Nash, creado para muros de conflicto de interés según historial de acceso", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
-      { "text": "Bell-LaPadula, creado para confidencialidad prohibiendo leer hacia arriba", "rationale": "Correcto: Nombra primero la propiedad: confidencialidad lleva a Bell-LaPadula." }
+      { "text": "Bell-LaPadula, creado para confidencialidad prohibiendo leer hacia arriba, en este sistema", "rationale": "Correcto: Nombra primero la propiedad: confidencialidad lleva a Bell-LaPadula." }
     ],
     "takeaway": "Nombra primero la propiedad: confidencialidad lleva a Bell-LaPadula."
   },
@@ -467,7 +468,7 @@ export default {
     "stem": "Un portátil debe probar que su cadena de arranque está intacta antes de liberar claves de disco. ¿Qué capacidad ayuda?",
     "options": [
       { "text": "Un disco mayor que cifra archivos más rápido tras cargar el sistema operativo, documentado para revisión", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
-      { "text": "Un TPM que mide el arranque y sella claves a valores esperados, documentado para revisión", "rationale": "Correcto: El arranque medido con TPM liga claves a un estado conocido." },
+      { "text": "Un TPM que mide el arranque y sella claves a valores esperados, documentado para revisión, en uso ordinario", "rationale": "Correcto: El arranque medido con TPM liga claves a un estado conocido." },
       { "text": "Un bloqueo de pantalla que oculta el escritorio durante un arranque sin verificar, con un responsable asignado", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Una imagen de respaldo que restaura el sistema tras alterar el arranque, con un responsable asignado", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." }
     ],
@@ -478,7 +479,7 @@ export default {
     "options": [
       { "text": "Criptoanálisis solo con cifrado, trabajando únicamente desde la salida interceptada", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Criptoanálisis de canal lateral, midiendo tiempo o potencia en funcionamiento", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
-      { "text": "Criptoanálisis de texto plano elegido, sondeando el cifrado con entradas", "rationale": "Correcto: Texto plano elegido: el atacante controla entradas y observa salidas." },
+      { "text": "Criptoanálisis de texto plano elegido, sondeando el cifrado con entradas, en este proceso", "rationale": "Correcto: Texto plano elegido: el atacante controla entradas y observa salidas." },
       { "text": "Criptoanálisis por inyección de fallos, perturbando hardware para filtrar claves", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." }
     ],
     "takeaway": "Texto plano elegido: el atacante controla entradas y observa salidas."
@@ -489,14 +490,14 @@ export default {
       { "text": "Controles de red: conmutación más rápida, ancho de banda y cableado limpio", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Controles de identidad: contraseñas más fuertes, MFA y sesiones cortas", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Controles de software: parches, revisión de código y escaneo de dependencias", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
-      { "text": "Controles de instalación: HVAC, energía, detección y supresión", "rationale": "Correcto: Los controles de sitio cubren HVAC, energía, fuego, agua y zonas restringidas." }
+      { "text": "Controles de instalación: HVAC, energía, detección y supresión, a diario", "rationale": "Correcto: Los controles de sitio cubren HVAC, energía, fuego, agua y zonas restringidas." }
     ],
     "takeaway": "Los controles de sitio cubren HVAC, energía, fuego, agua y zonas restringidas."
   },
   "6a6eacee-7711-4bde-b11d-a4bde87bfd4f": {
     "stem": "Un sistema se retira, pero quedan sus datos, licencias y reglas de red. ¿Qué etapa del ciclo falló?",
     "options": [
-      { "text": "Retiro y disposición, etapa final del ciclo de vida del sistema, documentado para revisión", "rationale": "Correcto: El ciclo SI va de necesidades de interesados a retiro y disposición." },
+      { "text": "Retiro y disposición, etapa final del ciclo de vida del sistema, documentado para revisión, en general", "rationale": "Correcto: El ciclo SI va de necesidades de interesados a retiro y disposición." },
       { "text": "Análisis de requisitos, primera etapa donde se fijan necesidades de interesados, documentado para revisión", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Diseño de arquitectura, donde se dibujan componentes y fronteras de confianza, seguido hasta el cierre", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Verificación y validación, donde el sistema construido se controla a especificación, con un responsable asignado", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." }
@@ -507,7 +508,7 @@ export default {
     "stem": "Una empresa socia debe dejar que su personal use tu portal sin que guardes sus contraseñas. ¿Qué encaja?",
     "options": [
       { "text": "Contraseñas compartidas, sincronizadas cada noche entre ambos directorios corporativos, con un responsable asignado", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
-      { "text": "Identidad federada, confiando en aserciones firmadas de su proveedor, documentado para revisión", "rationale": "Correcto: La federación confía en aserciones del socio, sin guardar contraseñas." },
+      { "text": "Identidad federada, confiando en aserciones firmadas de su proveedor, documentado para revisión, en los hechos", "rationale": "Correcto: La federación confía en aserciones del socio, sin guardar contraseñas." },
       { "text": "Una cuenta admin común, entregada al socio para sus necesidades de portal, revisado con las partes interesadas", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Reutilización de contraseñas por el personal, para sentir un solo inicio, seguido hasta el cierre", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." }
     ],
@@ -547,7 +548,7 @@ export default {
     "stem": "Cintas de respaldo con datos de clientes están sin etiqueta en un pasillo público. ¿Qué protección falta?",
     "options": [
       { "text": "Segmentación de red que separa tráfico de respaldo del de usuarios oficina", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
-      { "text": "Gestión y protección de medios según la clasificación de los datos", "rationale": "Correcto: La protección de recursos sigue a los medios dondequiera que vayan." },
+      { "text": "Gestión y protección de medios según la clasificación de los datos, en la práctica", "rationale": "Correcto: La protección de recursos sigue a los medios dondequiera que vayan." },
       { "text": "Identidad federada que deja a socios llegar a consolas sin demora alguna", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Firma de código que prueba que el software viene del editor aprobado", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." }
     ],
@@ -558,7 +559,7 @@ export default {
     "options": [
       { "text": "Una medida de recuperación, con respaldos, conmutación y sitios alternos", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Una medida de gobernanza, con política, normas e informes al consejo", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
-      { "text": "Una medida de detección preventiva, con IDS, WAF y antimalware", "rationale": "Correcto: Sandbox, honeypots, IDS/IPS y NGFW son capas de detección." },
+      { "text": "Una medida de detección preventiva, con IDS, WAF y antimalware, en sí", "rationale": "Correcto: Sandbox, honeypots, IDS/IPS y NGFW son capas de detección." },
       { "text": "Una medida de personal, con verificación, rotación y vacaciones obligatorias", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." }
     ],
     "takeaway": "Sandbox, honeypots, IDS/IPS y NGFW son capas de detección."
@@ -609,14 +610,14 @@ export default {
       { "text": "Control de acceso lógico: roles, atributos y puntos de decisión diarios", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Control criptográfico: custodia de claves, rotación y elección de algoritmo", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Control de software: análisis estático, dependencias y revisión de código", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
-      { "text": "Seguridad física: controles perimetrales e internos en capas", "rationale": "Correcto: Las capas físicas deben trabajar juntas: perímetro, interno, restringido." }
+      { "text": "Seguridad física: controles perimetrales e internos en capas, en general", "rationale": "Correcto: Las capas físicas deben trabajar juntas: perímetro, interno, restringido." }
     ],
     "takeaway": "Las capas físicas deben trabajar juntas: perímetro, interno, restringido."
   },
   "1914b48c-bb40-469a-b30d-0017c5b9c331": {
     "stem": "El personal viaja a una región de alto riesgo con datos de clientes en portátiles y sin plan de contacto. ¿Qué va primero?",
     "options": [
-      { "text": "Seguridad del personal: briefing de viaje y plan de emergencia", "rationale": "Correcto: Las personas primero: viaje, coacción y emergencia antes que equipos." },
+      { "text": "Seguridad del personal: briefing de viaje y plan de emergencia, a diario", "rationale": "Correcto: Las personas primero: viaje, coacción y emergencia antes que equipos." },
       { "text": "Valor de activos: asegurar portátiles por costo completo de reemplazo", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Velocidad de red: comprar datos roaming para trabajar desde cualquier lugar", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Riesgo de marca: preparar un comunicado si se pierde un portátil algún día", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." }
@@ -627,7 +628,7 @@ export default {
     "stem": "Un componente comprado llega a fin de soporte mientras tu producto aún lo entrega. ¿Cuál es la tarea de impacto de seguridad?",
     "options": [
       { "text": "Ignorarlo, el estado de soporte del proveedor nunca afecta tu producto", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
-      { "text": "Evaluar riesgo del software adquirido: reemplazar o aislar", "rationale": "Correcto: El software adquirido hereda el ciclo del proveedor, fin de soporte incluido." },
+      { "text": "Evaluar riesgo del software adquirido: reemplazar o aislar, en general", "rationale": "Correcto: El software adquirido hereda el ciclo del proveedor, fin de soporte incluido." },
       { "text": "Ocultarlo a clientes, divulgar crea más riesgo que el silencio mantenido", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." },
       { "text": "Hacer fork en silencio, mantener código desconocido no crea riesgo nuevo", "rationale": "Incorrecto: esto no responde al objetivo evaluado; consulta la lección indicada." }
     ],

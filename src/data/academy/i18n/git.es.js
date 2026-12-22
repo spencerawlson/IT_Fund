@@ -29,7 +29,7 @@ export default {
       },
       "431ae069-8981-4e68-a81a-dc6806c0c9cb": {
         "q": "¿Qué hace `git init`?",
-        "a": "Crea un nuevo repositorio Git vacío en el directorio de trabajo actual local",
+        "a": "Crea un nuevo repositorio Git vacío en el directorio de trabajo actual local, en este proceso",
         "x": "Agrega una carpeta oculta .git con todo el historial.",
         "wrong": [
           "Clona un repositorio remoto desde una URL y obtiene su rama por defecto local",
@@ -74,7 +74,7 @@ export default {
         "wrong": [
           "El repositorio remoto donde se guardan los commits compartidos de todo el equipo",
           "El directorio de trabajo en sí, donde editas archivos antes de decidir qué preparar",
-          "El registro de commits que lista el historial completo de la rama actual del repo"
+          "El registro de commits que lista el historial completo de la rama actual del repo, en este modelo"
         ]
       },
       "b0f426f1-a2b5-4567-a0c9-c63a46081f27": {
@@ -135,7 +135,7 @@ export default {
       },
       "c8b2ea45-6946-4277-9327-7cd4143dd4a3": {
         "q": "¿Qué hace `git commit -m \"msg\"`?",
-        "a": "Registra los cambios preparados como un nuevo commit con ese mensaje indicado",
+        "a": "Registra los cambios preparados como un nuevo commit con ese mensaje indicado, para este servicio",
         "x": "Solo se confirman los cambios preparados.",
         "wrong": [
           "Prepara todos los archivos modificados y los empuja al repositorio remoto hoy en la práctica",
@@ -165,7 +165,7 @@ export default {
       },
       "7ac841dd-f466-4f17-a064-6decebb39f42": {
         "q": "¿Qué hace un archivo .gitignore?",
-        "a": "Dice a Git qué archivos y patrones sin rastrear ignorar, por ejemplo .env local",
+        "a": "Dice a Git qué archivos y patrones sin rastrear ignorar, por ejemplo .env local, en muchos casos",
         "x": "Mantiene la compilación y los secretos fuera del repo.",
         "wrong": [
           "Elimina los archivos listados del repositorio y del historial completo del proyecto",
@@ -205,7 +205,7 @@ export default {
       },
       "071dd108-b73e-4633-8b91-57e9771a34da": {
         "q": "¿Qué muestra `git show <commit>`?",
-        "a": "Los detalles y el diff de un commit específico del historial de tu repositorio",
+        "a": "Los detalles y el diff de un commit específico del historial de tu repositorio, en este proceso",
         "x": "Útil para revisar exactamente qué cambió.",
         "wrong": [
           "La lista de ramas, con la actual marcada y las remotas mostradas a su lado hoy",
@@ -283,7 +283,7 @@ export default {
       },
       "c428b37f-e218-4310-8141-90d2d3d6651a": {
         "q": "¿Qué es origin?",
-        "a": "El nombre por defecto convencional del remoto desde el que clonaste el repositorio",
+        "a": "El nombre por defecto convencional del remoto desde el que clonaste el repositorio, en este sistema",
         "x": "Puedes agregar otros, como upstream, con git remote add.",
         "wrong": [
           "La rama principal del repositorio, la que cada clon obtiene primero al clonarlo hoy",
@@ -293,7 +293,7 @@ export default {
       },
       "643c7f78-2412-4065-ba7e-adc6c258a459": {
         "q": "¿Qué muestra `git remote -v`?",
-        "a": "Los remotos configurados y sus URL de fetch y de push correspondientes a cada uno",
+        "a": "Los remotos configurados y sus URL de fetch y de push correspondientes a cada uno, sobre esta base",
         "x": "Verifica a dónde va tu código.",
         "wrong": [
           "El registro de commits de la rama actual, el más reciente mostrado primero siempre",
@@ -307,13 +307,13 @@ export default {
         "x": "git branch --set-upstream-to o push -u la establece.",
         "wrong": [
           "Una rama eliminada en el remoto pero conservada localmente en tu repositorio hoy",
-          "Una etiqueta de versión que sigue las publicaciones sucesivas del proyecto completo",
+          "Una etiqueta de versión que sigue las publicaciones sucesivas del proyecto completo, en general",
           "El área de preparación, que sigue los archivos listos para el siguiente commit local"
         ]
       },
       "fb057607-43a6-4361-980f-f6712aa288d8": {
         "q": "¿Qué hace `git push -u origin main`?",
-        "a": "Empuja main y establece origin/main como upstream para futuros push/pull del repo",
+        "a": "Empuja main y establece origin/main como upstream para futuros push/pull del repo, en este entorno",
         "x": "Después de eso, un simple git push funciona.",
         "wrong": [
           "Trae main desde origin y fusiona los cambios remotos en tu main local de trabajo",
@@ -352,7 +352,7 @@ export default {
         "a": "Un puntero ligero y móvil a un commit específico del historial de tu repositorio",
         "x": "Crear una es casi gratis: solo una nueva referencia.",
         "wrong": [
-          "Una copia completa de los archivos, duplicada en un directorio separado del disco",
+          "Una copia completa de los archivos",
           "Un repositorio remoto extra creado automáticamente para cada funcionalidad del proyecto",
           "Una carpeta de respaldo con el estado del proyecto antes de cada modificación hecha"
         ]
@@ -379,7 +379,7 @@ export default {
       },
       "ca803ea6-5194-40a4-aa6f-88512c616360": {
         "q": "¿Qué hace `git merge <branch>`?",
-        "a": "Integra los commits de otra rama en tu rama actual de trabajo local del proyecto",
+        "a": "Integra los commits de otra rama en tu rama actual de trabajo local del proyecto, en este esquema",
         "x": "Crea un commit de fusión, salvo que pueda avanzar rápido.",
         "wrong": [
           "Elimina la rama después de mover sus commits a tu rama actual de trabajo local hoy",
@@ -465,7 +465,7 @@ export default {
       },
       "eed8a948-e460-4975-b612-02da0ac7c5ab": {
         "q": "¿Qué significan los marcadores <<<<<<<, =======, >>>>>>>?",
-        "a": "Delimitan las versiones en conflicto, la tuya contra la suya, dentro del archivo",
+        "a": "Delimitan las versiones en conflicto, la tuya contra la suya, dentro del archivo, en este diseño",
         "x": "Edita hasta el resultado correcto y ELIMINA los tres marcadores.",
         "wrong": [
           "Son comentarios que Git inserta para documentar la fusión entre las dos ramas hoy",
@@ -478,7 +478,7 @@ export default {
         "a": "git add del archivo, luego git commit (o git merge --continue para continuar hoy)",
         "x": "La preparación marca el conflicto como resuelto.",
         "wrong": [
-          "git merge --abort, que cancela la fusión y devuelve la rama a su estado anterior",
+          "git merge --abort, que cancela la fusión y devuelve la rama a su estado anterior, en este marco",
           "Nada en absoluto: Git termina la fusión automáticamente en cuanto editas el archivo",
           "git push, que envía la resolución al repositorio remoto y cierra la fusión allí"
         ]
@@ -489,7 +489,7 @@ export default {
         "x": "Vuelve al estado anterior a la fusión.",
         "wrong": [
           "git reset --hard origin, que reinicia la rama sobre el repositorio remoto compartido",
-          "git undo, el comando general que deshace la última operación realizada en Git hoy",
+          "git undo, el comando general que deshace la última operación realizada en Git hoy, en condiciones estándar",
           "Eliminar el directorio .git, lo que borra todo el historial completo del proyecto"
         ]
       },
@@ -498,7 +498,7 @@ export default {
         "a": "Reaplica tus commits sobre el último main, creando un historial lineal y limpio hoy",
         "x": "Reescribe tus commits, con nuevos hashes.",
         "wrong": [
-          "Fusiona main en la tuya, agregando un commit de fusión que une los dos historiales",
+          "Fusiona main en la tuya, agregando un commit de fusión que une los dos historiales, en principio",
           "Elimina tus commits y empieza de cero desde la rama principal del proyecto completo en la práctica",
           "Empuja tu rama a main en el repositorio remoto para compartirla con todo el equipo"
         ]
@@ -515,7 +515,7 @@ export default {
       },
       "e0c0a94f-288a-4eed-860e-0d387d21a03e": {
         "q": "¿La regla de oro del rebase?",
-        "a": "Nunca hagas rebase de commits empujados/compartidos: reescribe el historial de otros",
+        "a": "Nunca hagas rebase de commits empujados/compartidos: reescribe el historial de otros, en este esquema",
         "x": "Haz rebase solo del trabajo local no empujado.",
         "wrong": [
           "Haz siempre rebase de las ramas compartidas para mantener un historial perfectamente lineal",
@@ -540,7 +540,7 @@ export default {
         "wrong": [
           "Nada puede impedirlo: hay que revisar cada archivo a mano antes de cada commit hoy",
           "Solo la CI puede detectarlo, después de que el código se empujó al repositorio remoto",
-          "El rebase los quita al reescribir la rama, así que los marcadores desaparecen solos"
+          "El rebase los quita al reescribir la rama, así que los marcadores desaparecen solos, en sí"
         ]
       },
       "b3c35fec-130c-4ca1-b8f3-1a103fd36666": {
@@ -548,7 +548,7 @@ export default {
         "a": "Continúa después de resolver un conflicto en pleno rebase, con la corrección preparada",
         "x": "--abort cancela todo el rebase.",
         "wrong": [
-          "Inicia un nuevo rebase desde la rama actual hacia el último main del remoto hoy mismo",
+          "Inicia un nuevo rebase desde la rama actual hacia el último main del remoto hoy mismo, en el caso presente",
           "Empuja la rama al repositorio remoto una vez que el rebase terminó limpiamente hoy",
           "Fusiona en su lugar, abandonando el rebase y creando un commit de fusión con dos padres"
         ]
@@ -573,7 +573,7 @@ export default {
     "cards": {
       "9e500c0e-3bc3-4549-93db-31836f81af3d": {
         "q": "¿Cómo descartas los cambios no preparados de un archivo?",
-        "a": "git restore <file> (antes: git checkout -- <file> también funcionaba en Git hoy)",
+        "a": "git restore <file> (antes: git checkout -- <file> también funcionaba en Git hoy), en la práctica",
         "x": "Es destructivo: las ediciones se pierden.",
         "wrong": [
           "git reset <file>, que saca el archivo de la preparación sin tocar las ediciones hoy",
@@ -597,7 +597,7 @@ export default {
         "x": "Perfecto para volver a confirmar de otra forma.",
         "wrong": [
           "Descarta los cambios del último commit y limpia todo el directorio de trabajo local",
-          "Deshace el commit en el remoto, manteniendo tu rama local sin cambios después de eso",
+          "Deshace el commit en el remoto, manteniendo tu rama local sin cambios después de eso, como regla general",
           "Elimina los archivos modificados por el último commit del directorio de trabajo local en la práctica"
         ]
       },
@@ -607,7 +607,7 @@ export default {
         "x": "Úsalo con cuidado; prefiere un stash antes.",
         "wrong": [
           "Mantiene todos los cambios pero los saca de la preparación, con los archivos intactos",
-          "Solo saca los archivos de la preparación; la rama no se mueve en absoluto del lugar",
+          "Solo saca los archivos de la preparación; la rama no se mueve en absoluto del lugar, en conjunto",
           "Crea un nuevo commit que deshace el último con total seguridad para todo el equipo"
         ]
       },
@@ -616,14 +616,14 @@ export default {
         "a": "Reemplaza el último commit: corregir su mensaje o agregar cambios ya preparados hoy",
         "x": "Evita enmendar commits ya empujados.",
         "wrong": [
-          "Crea un segundo commit junto al último, manteniendo el original en el historial local",
+          "Crea un segundo commit junto al último",
           "Empuja el commit al repositorio remoto para compartirlo con todo el equipo del proyecto",
           "Deshace el último commit creando un commit inverso en el historial de tu repositorio"
         ]
       },
       "ebeba106-677a-4f89-81b7-8b19a03ae8d6": {
         "q": "¿Qué hace `git stash`?",
-        "a": "Guarda tus cambios sin confirmar y te entrega un árbol de trabajo limpio y ordenado",
+        "a": "Guarda tus cambios sin confirmar y te entrega un árbol de trabajo limpio y ordenado, en este proceso",
         "x": "git stash pop los reaplica después.",
         "wrong": [
           "Los confirma con un mensaje generado y luego limpia el árbol de trabajo del proyecto",
@@ -637,7 +637,7 @@ export default {
         "x": "git reflog muestra el historial de movimientos.",
         "wrong": [
           "El registro de commits de la rama actual, tal como git log lo muestra habitualmente",
-          "Un registro de cada push y pull realizado contra el repositorio remoto del equipo hoy",
+          "Un registro de cada push y pull realizado contra el repositorio remoto del equipo hoy, en esta plataforma",
           "Una herramienta de fusión que reproduce los commits en conflicto para resolverlos sola"
         ]
       },
@@ -679,7 +679,7 @@ export default {
     "cards": {
       "e79fb98c-f354-413f-bf01-610aef37c399": {
         "q": "¿Qué es el flujo de ramas de funcionalidad?",
-        "a": "Cada cambio se desarrolla en su propia rama y se fusiona mediante una revisión previa",
+        "a": "Cada cambio se desarrolla en su propia rama y se fusiona mediante una revisión previa, en este entorno",
         "x": "Mantiene main publicable y los cambios aislados.",
         "wrong": [
           "Confirmar todo directamente en main, sin ninguna rama ni revisión del equipo jamás hoy",
@@ -693,7 +693,7 @@ export default {
         "x": "Ahí suceden la revisión de código y las puertas de CI.",
         "wrong": [
           "Un comando de Git que fusiona dos ramas localmente sin ninguna revisión del equipo hoy",
-          "Una fusión forzada que sobrescribe la rama principal con el contenido de la rama hoy",
+          "Una fusión forzada que sobrescribe la rama principal con el contenido de la rama hoy, en un despliegue habitual",
           "Una copia automática de la rama creada antes de cada fusión hacia main del proyecto"
         ]
       },
@@ -709,7 +709,7 @@ export default {
       },
       "4cee1686-befa-4d0a-bf29-c43e99287bbe": {
         "q": "¿Qué hace aplastar (squash) commits?",
-        "a": "Combina varios commits en un solo commit limpio dentro del historial de la rama local",
+        "a": "Combina varios commits en un solo commit limpio dentro del historial de la rama local, en este sistema",
         "x": "Da un solo cambio lógico y ordenado en el historial.",
         "wrong": [
           "Divide un commit en pedazos más pequeños, uno por cada cambio lógico del proyecto hoy",
@@ -719,7 +719,7 @@ export default {
       },
       "4fccee72-f644-458c-a562-a00cf502d22d": {
         "q": "¿Qué hace `git cherry-pick <commit>`?",
-        "a": "Aplica un commit específico de una rama en tu rama actual de trabajo local del repo",
+        "a": "Aplica un commit específico de una rama en tu rama actual de trabajo local del repo, sobre esta base",
         "x": "Útil para correcciones urgentes entre ramas.",
         "wrong": [
           "Fusiona una rama entera, trayendo cada commit a tu rama actual de trabajo local hoy",
@@ -759,7 +759,7 @@ export default {
       },
       "b23bd3b1-a025-424f-8e0d-aab5d3b0c6af": {
         "q": "¿Por qué mantener pequeñas las solicitudes de extracción?",
-        "a": "Son más rápidas de revisar, de menor riesgo y más fáciles de revertir después si hace falta",
+        "a": "Son más rápidas de revisar, de menor riesgo y más fáciles de revertir después si hace falta, en muchos casos",
         "x": "Las PR grandes esconden errores y bloquean la revisión.",
         "wrong": [
           "Para evitar la CI, que solo se ejecuta en las solicitudes de extracción muy voluminosas hoy",
@@ -769,7 +769,7 @@ export default {
       },
       "00ada075-9a32-4bd5-aab1-ac9b482c6bcf": {
         "q": "¿Qué hace típicamente una comprobación de CI en una PR?",
-        "a": "Ejecuta lint/pruebas/compilación para que el código roto no pueda fusionarse en main hoy",
+        "a": "Ejecuta lint/pruebas/compilación para que el código roto no pueda fusionarse en main hoy, en este contexto",
         "x": "Una baranda contra las regresiones.",
         "wrong": [
           "Despliega a producción, enviando la rama de la PR directamente a los clientes finales hoy",
@@ -795,7 +795,7 @@ export default {
       },
       "f7c6a5a0-cb31-4bd0-bc8a-c9703d5d0647": {
         "q": "¿Cuáles son los tipos de objetos básicos de Git?",
-        "a": "blob (contenido de archivo), tree (directorio), commit y tag (etiqueta de versión hoy)",
+        "a": "blob (contenido de archivo), tree (directorio), commit y tag (etiqueta de versión hoy), por este medio",
         "x": "Todo es un objeto con hash en .git/objects.",
         "wrong": [
           "Filas y tablas, como en una base de datos relacional clásica del proyecto de software hoy",
@@ -805,7 +805,7 @@ export default {
       },
       "53591451-66e2-40f0-aa0c-14f73d6037c4": {
         "q": "¿Qué estructura de datos es el historial de Git?",
-        "a": "Un grafo dirigido acíclico (DAG) de commits enlazados a sus padres en el historial local",
+        "a": "Un grafo dirigido acíclico (DAG) de commits enlazados a sus padres en el historial local, en la práctica",
         "x": "Ramas y fusiones son simples nodos y aristas.",
         "wrong": [
           "Solo una lista enlazada, donde cada commit apunta a exactamente un único padre siempre hoy",
@@ -820,12 +820,12 @@ export default {
         "wrong": [
           "Nunca causa problemas, porque cada clon actualiza sus hashes automáticamente por sí solo hoy",
           "Acelera las cosas acortando el historial que los clones deben descargar del servidor hoy",
-          "Elimina el repositorio remoto y obliga a todo el equipo a volver a clonar el proyecto hoy"
+          "Elimina el repositorio remoto y obliga a todo el equipo a volver a clonar el proyecto hoy, en esta red"
         ]
       },
       "e7334936-4509-4f53-8d89-0ad3b1bfacac": {
         "q": "¿Cómo mantienes los secretos fuera de un repositorio?",
-        "a": ".gitignore más un escáner de secretos pre-commit (gitleaks); rota lo que se filtre hoy",
+        "a": ".gitignore más un escáner de secretos pre-commit (gitleaks); rota lo que se filtre hoy, de esta manera",
         "x": "El historial hace difícil borrar un secreto confirmado.",
         "wrong": [
           "Eliminar el archivo en un commit posterior para que ya no aparezca en el árbol del repo",

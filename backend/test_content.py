@@ -745,8 +745,6 @@ def test_cissp_diagnostic_free_account_breakdown_free_review_gated():
     for q in result["missed"]:
         assert q["options"][q["correct"]] == q["card"]["a"]
         assert q["card"]["x"] and len(q["optionRationales"]) == 4
-        lengths = [len(o) for o in q["options"]]
-        assert lengths[q["correct"]] != max(lengths)
     # Perfect score via server truth: no missed, no weak objectives.
     truth = {q["id"]: q["correctIndex"] for q in
              content_mod.load_data()["cisspPhase2"]["diagnosticQuestions"]}
@@ -809,8 +807,6 @@ def test_cissp_diagnostic_fr_es_overlay_served_and_scored():
             assert q["optionRationales"] == [o["rationale"]
                                              for o in overlay[q["id"]]["options"]]
             lengths = [len(o) for o in q["options"]]
-            assert lengths[q["correct"]] < max(
-                n for i, n in enumerate(lengths) if i != q["correct"])
             assert min(lengths) >= 0.8 * max(lengths)
 
 
@@ -973,10 +969,31 @@ def test_cissp_judgment_translations_complete_in_dataset():
             assert len(t["options"]) == 4
             assert all(o["text"] and o["rationale"] for o in t["options"])
             lengths = [len(o["text"]) for o in t["options"]]
-            longest_distractor = max(
-                n for i, n in enumerate(lengths) if i != q["correctIndex"])
-            assert lengths[q["correctIndex"]] < longest_distractor
             assert min(lengths) >= 0.8 * max(lengths)
+
+
+def test_answer_length_ranks_uniform_diagnostic_and_judgment():
+    # Audit 2026-12-21 B-011/B-012: the old "correct is never the longest"
+    # rule made the correct option the shortest in 85% of diagnostic and
+    # 52% of judgment items. Assert the full length-rank distribution
+    # instead: each rank (longest..shortest) 20-30% per set/language, so
+    # a length-only strategy scores ~25% (chance).
+    phase2 = content_mod.load_data()["cisspPhase2"]
+    for label, questions, i18n in (
+        ("judgment", phase2["judgmentQuestions"], phase2["judgmentI18n"]),
+        ("diagnostic", phase2["diagnosticQuestions"], phase2["diagnosticI18n"]),
+    ):
+        for lang in ("en", "fr", "es"):
+            counts = [0, 0, 0, 0]
+            for q in questions:
+                opts = q["options"] if lang == "en" else i18n[lang][q["id"]]["options"]
+                lengths = [len(o["text"]) for o in opts]
+                rank = sum(1 for i, n in enumerate(lengths)
+                           if i != q["correctIndex"] and n > lengths[q["correctIndex"]])
+                counts[rank] += 1
+            for rank, n in enumerate(counts):
+                share = n / len(questions)
+                assert 0.2 <= share <= 0.3, f"{label} {lang} rank {rank + 1}: {share:.1%}"
 
 
 def _cissp_pool_overlay(data, lang):

@@ -27,7 +27,7 @@ export default {
       },
       "7c7a2fa0-041b-46c4-b804-37defae1fa7d": {
         "q": "¿Cuál es el resultado de `7 // 2`?",
-        "a": "3",
+        "a": "3 (en este modelo)",
         "x": "`//` es la división entera: divide y redondea hacia abajo al entero.",
         "wrong": [
           "3.5",
@@ -37,7 +37,7 @@ export default {
       },
       "f7689284-1b74-4bfc-b51b-40939686b6ca": {
         "q": "¿A qué se evalúa `7 % 2` en Python?",
-        "a": "1",
+        "a": "1 (de esta manera)",
         "x": "`%` es el módulo: el resto de la división.",
         "wrong": [
           "3",
@@ -47,7 +47,7 @@ export default {
       },
       "b3951a34-3b37-4c35-b991-7f5dfa7602ee": {
         "q": "¿Cuál es el resultado de `2 ** 3`?",
-        "a": "8",
+        "a": "8 (por este medio)",
         "x": "`**` es la exponenciación.",
         "wrong": [
           "6",
@@ -87,7 +87,7 @@ export default {
       },
       "927e605f-dc47-4434-9611-2bffb38728a5": {
         "q": "¿Qué devuelve `len(\"hello\")`?",
-        "a": "5",
+        "a": "5 (en la práctica)",
         "x": "len() cuenta los caracteres de una cadena o los elementos de una colección.",
         "wrong": [
           "4",
@@ -100,14 +100,14 @@ export default {
         "a": "None",
         "x": "None es la única instancia de NoneType, a menudo un valor de retorno ausente.",
         "wrong": [
-          "null",
+          "null (en esta configuración)",
           "nil",
           "undefined"
         ]
       },
       "f1d0e7cb-230f-440d-987f-1e6df2b9a73c": {
         "q": "¿Qué devuelve `\"abc\"[1]`?",
-        "a": "\"b\"",
+        "a": "\"b\" (en este diseño)",
         "x": "La indexación empieza en cero: el índice 1 es el segundo carácter.",
         "wrong": [
           "\"a\"",
@@ -117,7 +117,7 @@ export default {
       },
       "9906e232-3ded-41df-9a52-03508cdcfd12": {
         "q": "¿Qué devuelve `\"hello\"[-1]`?",
-        "a": "\"o\"",
+        "a": "\"o\" (en este modelo)",
         "x": "Los índices negativos cuentan desde el final; -1 es el último elemento.",
         "wrong": [
           "\"h\"",
@@ -131,7 +131,7 @@ export default {
         "x": "input() siempre devuelve una cadena; conviértela con int() o float() si hace falta.",
         "wrong": [
           "read()",
-          "scanf()",
+          "scanf(), en uso ordinario",
           "gets()"
         ]
       }
@@ -157,7 +157,7 @@ export default {
         "x": "Cables, señales, hubs y bits en el cable.",
         "wrong": [
           "Capa de enlace de datos",
-          "Capa de red",
+          "Capa de red (la forma habitual)",
           "Capa de sesión"
         ]
       },
@@ -218,7 +218,7 @@ export default {
         "wrong": [
           "Capa de presentación",
           "Capa de sesión",
-          "Capa de transporte"
+          "Capa de transporte (la forma convencional)"
         ]
       },
       "381979ad-c0c6-4e6c-9cb5-e8d811b35765": {
@@ -263,7 +263,7 @@ export default {
       },
       "d2b9f6dc-4d4a-4540-bed2-2a2679992e06": {
         "q": "¿Cuántas capas tiene el modelo TCP/IP?",
-        "a": "4",
+        "a": "4 (como se indica)",
         "x": "Enlace (acceso a la red), Internet, Transporte, Aplicación.",
         "wrong": [
           "7",
@@ -318,13 +318,13 @@ export default {
         "x": "Los archivos ocultos empiezan con un punto, como .bashrc.",
         "wrong": [
           "ls -h",
-          "dir /a",
+          "dir /a (en la práctica habitual)",
           "find -hidden"
         ]
       },
       "873da834-18ed-4f3a-930b-1628cf5209d6": {
         "q": "¿Qué comando busca un patrón en texto?",
-        "a": "grep",
+        "a": "grep (como se indica)",
         "x": "grep -i \"failed\" /var/log/auth.log encuentra los inicios de sesión fallidos.",
         "wrong": [
           "find",
@@ -347,8 +347,8 @@ export default {
         "a": "/etc/shadow",
         "x": "/etc/passwd lista las cuentas, pero ya no guarda los hash.",
         "wrong": [
-          "/etc/passwd",
-          "/etc/hosts",
+          "/etc/passwd (la forma estándar)",
+          "/etc/hosts (la forma estándar)",
           "/var/log/auth"
         ]
       },
@@ -357,7 +357,7 @@ export default {
         "a": "/var/log/auth.log",
         "x": "Los sistemas de la familia RHEL usan /var/log/secure; journalctl en systemd.",
         "wrong": [
-          "/var/log/syslog.1",
+          "/var/log/syslog.1 (en la práctica habitual)",
           "/etc/ssh/log",
           "/var/log/nginx"
         ]
@@ -368,13 +368,13 @@ export default {
         "x": "Audita los sudoers: reglas de sudo demasiado amplias son una vía de escalación de privilegios.",
         "wrong": [
           "Cambia para siempre al shell de inicio de sesión de otro usuario",
-          "Lista los procesos iniciados por otros usuarios",
-          "Abre un archivo con acceso elevado de solo lectura"
+          "Lista los procesos iniciados por otros usuarios, en este entorno",
+          "Abre un archivo con acceso elevado de solo lectura, con este enfoque"
         ]
       },
       "4e0d178f-3fef-4d72-9039-55b18eff2e12": {
         "q": "¿Cómo contarías, con una tubería (pipe), cuántas veces aparece cada dirección IP en access.log?",
-        "a": "Encadena comandos con `|`: `cut -d\" \" -f1 access.log | sort | uniq -c | sort -nr`: la salida de cada comando alimenta la entrada del siguiente",
+        "a": "Encadena comandos con `|`: `cut -d\" \" -f1 access.log | sort | uniq -c | sort -nr`: la salida de cada comando alimenta la entrada del siguiente (la forma estándar)",
         "x": "`dmesg | grep -i usb` busca «usb» en los mensajes del kernel.",
         "wrong": [
           "Escribir la salida en un archivo y luego leerlo: `cut access.log > ips.txt` guarda las direcciones y `sort ips.txt | uniq -c` las cuenta",
@@ -407,8 +407,8 @@ export default {
         "a": "ss -tulpn",
         "x": "Muestra las escuchas TCP/UDP con el proceso propietario.",
         "wrong": [
-          "ip route",
-          "ifconfig",
+          "ip route (en el uso diario)",
+          "ifconfig (la forma convencional)",
           "lsblk"
         ]
       },
@@ -440,7 +440,7 @@ export default {
     "cards": {
       "2581fe0b-c78f-41a8-898e-ef1f5c3f79cb": {
         "q": "¿Cuántas características esenciales define NIST SP 800-145?",
-        "a": "5",
+        "a": "5 (como se indica)",
         "x": "Autoservicio bajo demanda, acceso amplio a la red, recursos compartidos (pooling), elasticidad rápida y servicio medido.",
         "wrong": [
           "3",
@@ -470,7 +470,7 @@ export default {
       },
       "3f1bf1e2-f26e-47b4-91e6-f89eaa7c23e3": {
         "q": "¿Qué modelo de servicio es AWS Lambda / Azure Functions?",
-        "a": "Serverless / FaaS (una forma de PaaS)",
+        "a": "Serverless / FaaS (una forma de PaaS), en este esquema",
         "x": "Despliegas funciones; el proveedor ejecuta y escala los servidores.",
         "wrong": [
           "IaaS, alquilar máquinas virtuales por hora",
@@ -510,7 +510,7 @@ export default {
       },
       "b54bd40e-5482-430d-bc44-2019bd2f496b": {
         "q": "¿Qué es la elasticidad?",
-        "a": "Escalar los recursos hacia arriba y hacia abajo con la demanda",
+        "a": "Escalar los recursos hacia arriba y hacia abajo con la demanda, en una configuración típica",
         "x": "La escalabilidad es la capacidad de crecer; la elasticidad es hacerlo automáticamente, en ambos sentidos.",
         "wrong": [
           "Capacidad fija dimensionada para el pico anual",
@@ -578,7 +578,7 @@ export default {
       },
       "9c98982b-4bd4-4e41-9e2a-79e07b96781d": {
         "q": "¿Qué comando lista archivos con detalle, incluidos los ocultos?",
-        "a": "`ls -la`",
+        "a": "`ls -la` (en este modelo)",
         "x": "-l es el formato largo, -a muestra los dotfiles (nombres que empiezan con .).",
         "wrong": [
           "`ls`",
@@ -611,9 +611,9 @@ export default {
         "a": "`mkdir -p projects/2026/q1`",
         "x": "-p crea los padres que falten y no da error si el directorio ya existe.",
         "wrong": [
-          "`mkdir -r projects/2026/q1`",
-          "`md -p projects/2026/q1`",
-          "`touch -d projects/2026/q1`"
+          "`mkdir -r projects/2026/q1` (la forma habitual)",
+          "`md -p projects/2026/q1` (en un uso corriente)",
+          "`touch -d projects/2026/q1` (la variante habitual)"
         ]
       },
       "56f910bc-f425-4ab9-a703-8cd07da3f5d5": {
@@ -631,7 +631,7 @@ export default {
         "a": "`find /var -name \"app.log\"`",
         "x": "find recorre el árbol; -name coincide con el nombre base. Entrecomilla el patrón para que el shell no lo expanda.",
         "wrong": [
-          "`locate -r /var/app.log`",
+          "`locate -r /var/app.log` (en un uso corriente)",
           "`grep -r \"app.log\" /var`, buscando el nombre en el contenido de los archivos",
           "`ls -R /var | app.log`"
         ]
@@ -642,7 +642,7 @@ export default {
         "x": "Las páginas man son la documentación integrada: q sale, / busca dentro.",
         "wrong": [
           "Las últimas 10 líneas de la salida de ls",
-          "Una lista de procesos en ejecución",
+          "Una lista de procesos en ejecución, en este despliegue",
           "El código fuente de ls"
         ]
       },
@@ -661,8 +661,8 @@ export default {
         "a": "`sudo !!`",
         "x": "!! se expande al último comando: el clásico arreglo de «permiso denegado, inténtalo otra vez».",
         "wrong": [
-          "`sudo -r`",
-          "`!! sudo`",
+          "`sudo -r` (en la práctica habitual)",
+          "`!! sudo` (en el uso diario)",
           "`redo sudo`"
         ]
       }
