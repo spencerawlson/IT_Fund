@@ -493,6 +493,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-security-tools-verbatim-16x9.mp4',
     poster: '/py-security-tools-video-poster.jpg',
   },
+  // Dec 22 Routing batch: Lessons rt-static/rt-rip/rt-eigrp, EN/fr-FR/es together.
+  'rt-static': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-static-verbatim-16x9.mp4',
+    poster: '/rt-static-video-poster.jpg',
+  },
+  'rt-rip': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-rip-verbatim-16x9.mp4',
+    poster: '/rt-rip-video-poster.jpg',
+  },
+  'rt-eigrp': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-eigrp-verbatim-16x9.mp4',
+    poster: '/rt-eigrp-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -920,6 +933,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'py-security-tools': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-security-tools-fr-verbatim-16x9.mp4', poster: '/py-security-tools-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-security-tools-es-verbatim-16x9.mp4', poster: '/py-security-tools-es-video-poster.jpg' },
+  },
+  // Dec 22 Routing batch: Lessons rt-static/rt-rip/rt-eigrp FR/ES.
+  'rt-static': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-static-fr-verbatim-16x9.mp4', poster: '/rt-static-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-static-es-verbatim-16x9.mp4', poster: '/rt-static-es-video-poster.jpg' },
+  },
+  'rt-rip': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-rip-fr-verbatim-16x9.mp4', poster: '/rt-rip-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-rip-es-verbatim-16x9.mp4', poster: '/rt-rip-es-video-poster.jpg' },
+  },
+  'rt-eigrp': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-eigrp-fr-verbatim-16x9.mp4', poster: '/rt-eigrp-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-eigrp-es-verbatim-16x9.mp4', poster: '/rt-eigrp-es-video-poster.jpg' },
   },
 };
 
