@@ -16,10 +16,10 @@ const ANON_AUTH = { user: null, isLoadingAuth: false, authChecked: true };
 // export pipeline produces it. Subscription is a mutable mock so each test
 // picks its own state. Written BEFORE the carousel wiring and observed
 // failing on pristine code (LessonView renders no carousel at all).
-const mockSubscription = { subscribed: true, loading: false, free: new Set(['py-files-errors', 'net-osi']) };
+const mockSubscription = { subscribed: true, loading: false, free: new Set(['tf-iac-basics', 'net-osi']) };
 
 const mockContent = {
-  'py-files-errors': {
+  'tf-iac-basics': {
     overview: ['OSI overview.'],
     learn: [{ heading: 'Layers', body: ['Each layer adds its own header.'] }],
     architecture: null,
@@ -30,10 +30,10 @@ const mockContent = {
       { title: 'Layers', caption: 'Each layer adds its own header.', diagram: { template: 'flow', labels: [] } },
     ],
   },
-  // Premium lesson with no walkthrough video (py-basics/py-flow/
-  // py-collections gained videos Dec 22, which suppresses Slides):
+  // Premium lesson with no walkthrough video (py-files-errors/py-oop/
+  // py-automation gained videos Dec 22, which suppresses Slides):
   // slides/paywall fixture.
-  'py-oop': {
+  'tf-core-workflow': {
     overview: ['Ports overview.'],
     learn: [{ heading: 'Well-known ports', body: ['Port 443 is HTTPS.'] }],
     architecture: null,
@@ -130,7 +130,7 @@ describe('LessonView slide carousel', () => {
 
   it('opens on Read: the full text, a Read/Slides switch, and no stacked deck', async () => {
     mockSubscription.subscribed = false; // free lesson: no subscription needed
-    const root = await renderLesson('py-files-errors');
+    const root = await renderLesson('tf-iac-basics');
     const out = JSON.stringify(root.toJSON());
     expect(out).toContain('How do you want to learn this?');
     expect(out).toContain('OSI overview.');
@@ -143,7 +143,7 @@ describe('LessonView slide carousel', () => {
 
   it('Slides swaps the text for the deck on a free lesson, and Read swaps back', async () => {
     mockSubscription.subscribed = false;
-    const root = await renderLesson('py-files-errors');
+    const root = await renderLesson('tf-iac-basics');
     chooseView(root, 'Slides');
     let out = JSON.stringify(root.toJSON());
     expect(out).toContain('Slide 1 of 2');
@@ -159,7 +159,7 @@ describe('LessonView slide carousel', () => {
 
   it('shows the deck on a premium lesson for a subscriber who picks Slides', async () => {
     mockSubscription.subscribed = true;
-    const root = await renderLesson('py-oop');
+    const root = await renderLesson('tf-core-workflow');
     chooseView(root, 'Slides');
     const out = JSON.stringify(root.toJSON());
     expect(out).toContain('Slide 1 of 2');
@@ -168,7 +168,7 @@ describe('LessonView slide carousel', () => {
 
   it('a non-subscriber on a premium lesson sees the paywall and NO slides', async () => {
     mockSubscription.subscribed = false;
-    const root = await renderLesson('py-oop');
+    const root = await renderLesson('tf-core-workflow');
     const out = JSON.stringify(root.toJSON());
     expect(out).toContain('Premium content');
     expect(out).not.toContain('Ports identify services.');
