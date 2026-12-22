@@ -1,14 +1,14 @@
-// Traducción al español (registro « tú ») de las lecciones de
-// CySA+ (5/8: cysa-soc-foundations … cysa-vuln-management en orden
-// de lecciones, añadidas el 2026-12-22; quedan
-// cysa-incident-response, cysa-attack-frameworks y cysa-reporting) —
-// fuente de autor únicamente, leída por scripts/export-content.mjs.
-// Nunca importar desde el código de la aplicación: los cuerpos
-// premium traducidos pasan por la API de contenido con derecho de
-// acceso, como el inglés. Estructura estrictamente paralela a
-// ../cysa.js; la prueba de paridad src/i18n/lessonI18n.test.js lo
-// verifica. Los comandos, el código y las siglas quedan en inglés;
-// los comentarios y etiquetas se traducen.
+// Traducción es (español neutro, registro « tú ») de las lecciones
+// CySA+ (8/8: cysa-soc-foundations … cysa-reporting en orden de
+// lecciones; las 3 últimas añadidas el 2026-12-22, curso completo)
+// — fuente de autoría únicamente, leída por
+// scripts/export-content.mjs. Nunca importar desde el código de la
+// aplicación: los cuerpos premium traducidos pasan por la API de
+// contenido con derecho de acceso, como el inglés. Estructura
+// estrictamente paralela a ../cysa.js — la prueba de paridad
+// src/i18n/lessonI18n.test.js lo verifica. Los comandos, el código
+// y las siglas quedan en inglés; los comentarios y etiquetas se
+// traducen.
 
 /** @type {Record<string, import('../../schema').LessonContent>} */
 export default {
@@ -753,6 +753,359 @@ export default {
     "overview": [
       "El escaneo encuentra vulnerabilidades; la gestión decide qué hacer con ellas. Un escáner informará alegremente de diez mil hallazgos, y la organización que intente corregirlos todos en orden CVSS pasará su año parcheando las cosas equivocadas mientras las explotadas esperan.",
       "Esta lección cubre la priorización basada en riesgo —EPSS, el catálogo KEV de CISA y la toma de decisiones informada por amenazas— además de los flujos de remediación, SLA y métricas que convierten hallazgos en problemas corregidos."
+    ]
+  },
+  "cysa-incident-response": {
+    "cheatSheet": [
+      [
+        "Fases del NIST SP 800-61",
+        "Preparación; Detección y análisis; Contención, erradicación y recuperación; Actividad posterior al incidente."
+      ],
+      [
+        "Preparación",
+        "Equipo de respuesta, herramientas, playbooks, planes de comunicación y contrato de respuesta: construidos antes del incidente."
+      ],
+      [
+        "Contención a corto vs. largo plazo",
+        "La de corto plazo aísla de inmediato; la de largo plazo mantiene el negocio funcionando durante la respuesta."
+      ],
+      [
+        "Erradicación",
+        "Eliminar toda presencia del atacante —malware, puertas traseras, persistencia, credenciales comprometidas— y verificarlo."
+      ],
+      [
+        "Recuperación",
+        "Restaurar desde copias conocidas y buenas tras confirmar la erradicación, en orden de prioridad."
+      ],
+      [
+        "Imagen forense",
+        "Una copia bit a bit del medio; el análisis ocurre en la copia, nunca en el original."
+      ],
+      [
+        "Cadena de custodia",
+        "Registro documentado de quién manipuló la evidencia, cuándo y cómo. Los huecos destruyen la admisibilidad."
+      ],
+      [
+        "Bloqueo de escritura",
+        "Impide cualquier escritura en el medio de evidencia durante la recopilación."
+      ],
+      [
+        "Incidente vs. brecha",
+        "Una brecha es la adquisición no autorizada confirmada de datos; las leyes de brechas se activan con brechas."
+      ],
+      [
+        "Regla de 72 horas del GDPR",
+        "Las autoridades de control deben notificarse dentro de las 72 horas de conocer una brecha."
+      ],
+      [
+        "Tabletop vs. simulación",
+        "Conversar un escenario vs. trabajarlo en un entorno controlado."
+      ],
+      [
+        "Retención legal",
+        "Preservar los datos relevantes cuando un litigio o regulación es posible; detener el borrado normal."
+      ],
+      [
+        "Liberación del aislamiento",
+        "Devolver los sistemas al servicio solo tras verificar la erradicación."
+      ],
+      [
+        "Análisis de causa raíz",
+        "Por qué ocurrió el incidente, no solo qué ocurrió."
+      ],
+      [
+        "Desarrollo de acciones correctivas",
+        "Convertir las lecciones aprendidas en cambios con responsables y plazos."
+      ],
+      [
+        "NIST SP 800-61 Rev. 3",
+        "Revisión de abril de 2025, organizada en torno a las funciones del NIST CSF 2.0."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "1. EDR: aislar de la red el equipo FIN-WS-14 (mantiene el canal EDR)\n2. Capturar memoria: winpmem.exe C:\\ir\\FIN-WS-14.raw\n3. Calcular su hash:  certutil -hashfile C:\\ir\\FIN-WS-14.raw SHA256\n4. Registrar custodia: quién, cuándo, hash, lugar de almacenamiento\n5. Luego imagen del disco, luego erradicar",
+        "explanation": "El aislamiento detiene la propagación manteniendo la máquina encendida, así la memoria volátil (procesos, claves, código inyectado) sobrevive para el análisis.",
+        "title": "Contener un equipo comprometido sin perder evidencia"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "NIST SP 800-61 Rev. 3 — Respuesta a incidentes",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      },
+      {
+        "title": "FIRST — Guías de respuesta a incidentes",
+        "url": "https://www.first.org/resources/guides/"
+      },
+      {
+        "title": "CISA — Ciberamenazas y avisos",
+        "url": "https://www.cisa.gov/topics/cyber-threats-and-advisories"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "El NIST SP 800-61 define cuatro fases: Preparación; Detección y análisis; Contención, erradicación y recuperación; y Actividad posterior al incidente. Las fases son un ciclo, no una línea: las lecciones aprendidas alimentan la preparación, y la preparación determina qué tan bien funciona cada otra fase. El NIST SP 800-61 Rev. 3 (abril de 2025) sustituyó a la Rev. 2 y reorganiza la respuesta a incidentes en torno a las funciones del NIST Cybersecurity Framework 2.0; el ciclo de cuatro fases anterior sigue siendo el modelo que siguen la mayoría de los planes de respuesta y el examen.",
+          "La preparación es todo lo que se construye antes del incidente: el equipo de respuesta con roles definidos, las herramientas y los accesos que necesitará, los playbooks para escenarios probables, y los planes de comunicación para las partes interesadas, el área legal y el público. También son relaciones: un contrato de respuesta a incidentes (IR retainer), una firma externa precontratada para apoyo de refuerzo, firmada antes de necesitarla, porque negociar contratos durante una brecha es como pierdes días que no tienes.",
+          "La detección y el análisis es el relevo del SOC al proceso de respuesta: confirmar que un evento es un incidente, determinar el alcance y entender qué hizo el atacante. La calidad del análisis determina la calidad de la respuesta: contiene demasiado pronto y alertas al atacante antes de entender su punto de apoyo; contiene demasiado tarde y el daño se propaga. Una sala de guerra (war room) —un espacio o canal de coordinación centralizado con roles definidos— mantiene el análisis y las decisiones en un solo lugar en vez de dispersos en hilos de chat."
+        ],
+        "heading": "El ciclo de vida del NIST SP 800-61"
+      },
+      {
+        "body": [
+          "Cuando se confirma ransomware en un equipo, la primera prioridad es la contención: aísla el equipo de la red de inmediato. Cada minuto de retraso es movimiento lateral. La contención a corto plazo aísla la amenaza rápidamente: desconectar el cable de red, deshabilitar el puerto del switch, revocar las sesiones y claves de acceso de la cuenta en la nube. La contención a largo plazo mantiene el negocio funcionando mientras se neutraliza la amenaza —VLAN segmentadas, controles temporales endurecidos— ganando tiempo para una respuesta exhaustiva.",
+          "La erradicación es eliminar toda presencia del atacante: el malware, las puertas traseras, los mecanismos de persistencia, las credenciales comprometidas. La erradicación parcial es como los incidentes se repiten: la tarea programada del atacante o su cuenta de servicio robada sobrevive, y el entorno «recuperado» se compromete de nuevo en días. La erradicación debe verificarse, no suponerse, y esa verificación es lo que separa una respuesta de una pausa.",
+          "La recuperación restaura los sistemas a la operación normal desde copias de seguridad conocidas y buenas e imágenes endurecidas: nunca desde el estado comprometido, y nunca antes de confirmar la erradicación. Los sistemas vuelven en orden de prioridad, con monitoreo reforzado vigilando la recurrencia. La tensión entre preservar la evidencia y la continuidad del negocio recorre todo esto: el análisis forense quiere los sistemas congelados, el negocio los quiere de vuelta. Esa tensión se resuelve en la preparación, decidiendo de antemano qué gana y cuándo, no discutiéndolo durante el incidente."
+        ],
+        "heading": "Contención, erradicación, recuperación"
+      },
+      {
+        "body": [
+          "El análisis forense digital es la recopilación y el análisis científicos de evidencia digital, y su primera regla es que la evidencia debe sobrevivir al escrutinio: de la gerencia, de los reguladores y potencialmente de un tribunal. Una imagen forense es una copia bit a bit del medio de almacenamiento usada para el análisis; el original se preserva intacto y todo el examen ocurre en la copia. El bloqueo de escritura (write-blocking) —hardware o software que impide cualquier escritura en el medio de evidencia— garantiza que el original no pueda alterarse durante la creación de la imagen.",
+          "La cadena de custodia es el registro documentado de quién manipuló la evidencia, cuándo y cómo, desde la recopilación hasta la presentación. Un hueco en la cadena es un argumento de que la evidencia fue alterada, y una cadena ininterrumpida es lo que hace admisible la evidencia digital. Los analistas que se saltan el papeleo no han ahorrado tiempo: han destruido el valor de la evidencia.",
+          "La recopilación sigue el orden de volatilidad, el análisis forense sigue la línea de tiempo, y ambos sirven al mismo objetivo: una reconstrucción defendible de lo que ocurrió. Conoce también lo que el análisis forense no es: los analistas generalmente deben evitar la atribución definitiva de un ataque. Concéntrate en las TTP —qué hizo el atacante y cómo— porque la atribución es un juicio político y de inteligencia que la mayoría de las organizaciones no están equipadas para hacer, y equivocarse en público es peor que no hacerla."
+        ],
+        "heading": "Forense: evidencia que se sostiene"
+      },
+      {
+        "body": [
+          "El papel del asesor legal en la respuesta a incidentes es proteger el privilegio, gestionar las obligaciones de notificación de brechas y guiar el manejo de la evidencia para que la investigación no cree responsabilidad. Cuando el área legal dirige la investigación, sus hallazgos pueden estar protegidos por el privilegio abogado-cliente: por eso involucrar a legal temprano es una decisión estratégica, no una cortesía.",
+          "Un incidente no es automáticamente una brecha. Una brecha es la adquisición no autorizada confirmada de datos: un umbral más alto con consecuencias regulatorias. La distinción importa porque las leyes de notificación de brechas se activan con brechas, no con incidentes: qué ocurrió, los tipos de datos afectados, los pasos tomados y qué deben hacer las personas afectadas. Bajo el GDPR, las autoridades de control deben notificarse dentro de las 72 horas de conocer una brecha que califique. El reloj empieza al conocerla, por eso la velocidad de detección y análisis es un asunto legal además de técnico.",
+          "La actividad posterior al incidente cierra el ciclo con la revisión de lecciones aprendidas: un análisis sin culpas de qué ocurrió, qué funcionó, qué falló y qué cambia, con acciones asignadas y responsables. Lo de sin culpas no es opcional: una revisión que castiga la honestidad garantiza que la próxima revisión no escuche nada. Documenta lo que salió bien junto a lo que no; refuerza los controles y decisiones que funcionaron y le dice al equipo que la revisión trata de mejorar, no de castigar."
+        ],
+        "heading": "La capa legal y de negocio"
+      },
+      {
+        "body": [
+          "Un plan que nadie ha practicado es una esperanza, no un plan. La capacitación toma dos formas: ejercicios de mesa (tabletop), donde el equipo conversa un escenario alrededor de una mesa y encuentra los huecos del plan, y simulaciones, donde el equipo trabaja realmente el incidente en un entorno controlado. Ambos prueban lo mismo —quién decide, quién comunica y si los playbooks se sostienen bajo presión— y ambos devuelven sus hallazgos a la preparación.",
+          "El manejo de evidencia tiene una adición que el equipo de respuesta no debe pasar por alto: una retención legal (legal hold). Cuando es posible un litigio o una acción regulatoria, los datos relevantes deben preservarse y no borrarse, rotarse ni sobrescribirse, incluidas copias de seguridad y registros que normalmente caducarían. La validación de integridad de datos —calcular el hash de la evidencia al recopilarla y volver a verificarlo después— prueba que nada cambió en el medio.",
+          "Cerrar un incidente tiene sus propios pasos. La liberación del aislamiento devuelve los sistemas a la operación normal solo tras verificar que la amenaza desapareció: un equipo liberado demasiado pronto es una reinfección esperando ocurrir. La restauración devuelve los servicios en orden de prioridad con monitoreo reforzado. El análisis de causa raíz (RCA) pregunta entonces por qué ocurrió el incidente, no solo qué ocurrió: el parche faltante, la fuente de registros sin monitorear, el proceso que falló. El desarrollo de acciones correctivas convierte la respuesta en cambios —nuevas detecciones, nuevos controles, playbooks actualizados— con responsables y plazos, para que el próximo incidente sea uno diferente."
+        ],
+        "heading": "Capacitación, evidencia y cierre (3.3)"
+      }
+    ],
+    "overview": [
+      "Toda organización tendrá incidentes. Las que los sobreviven bien no son las que tienen las mejores herramientas: son las que decidieron, antes de la crisis, quién hace qué, en qué orden y con qué autoridad. La respuesta a incidentes es esa decisión, escrita y ensayada.",
+      "Esta lección cubre el ciclo de respuesta del NIST SP 800-61, desde la contención hasta la recuperación, el análisis forense que preserva la evidencia en el camino, y las realidades legales y de negocio que dan forma a cada respuesta."
+    ]
+  },
+  "cysa-attack-frameworks": {
+    "cheatSheet": [
+      [
+        "MITRE ATT&CK",
+        "Base de conocimiento de tácticas, técnicas y procedimientos de adversarios organizada como matriz."
+      ],
+      [
+        "Táctica vs. técnica vs. procedimiento",
+        "La táctica es el objetivo del adversario; la técnica es el método; el procedimiento es la implementación específica."
+      ],
+      [
+        "Cyber kill chain",
+        "Reconocimiento, weaponization, entrega, explotación, instalación, C2, acciones sobre los objetivos. Rompe cualquier eslabón para derrotar el ataque."
+      ],
+      [
+        "Modelo diamante",
+        "Vincula adversario, capacidad, infraestructura y víctima en cada evento de intrusión; pivota a través de él para expandir investigaciones."
+      ],
+      [
+        "ATT&CK Navigator",
+        "Visualiza la cobertura de técnicas en las defensas como mapas de calor, revelando puntos ciegos."
+      ],
+      [
+        "Defensa informada por amenazas",
+        "Priorizar controles contra las TTP más relevantes para tu sector."
+      ],
+      [
+        "Detecciones TTP vs. IOC",
+        "Las detecciones basadas en TTP describen comportamiento y son duraderas; las basadas en IOC caducan con la rotación de infraestructura."
+      ],
+      [
+        "MITRE D3FEND",
+        "Base de conocimiento de técnicas defensivas vinculadas a ATT&CK."
+      ],
+      [
+        "Emulación de adversarios",
+        "Simular las TTP de un actor de amenaza específico para probar tus defensas."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Observado                                  Táctica             Técnica\n-----------------------------------------  ------------------  ----------------\nInicio VPN con contraseña robada           Acceso inicial      T1078 Valid Accounts\nDescarga PowerShell (download cradle)      Ejecución           T1059.001\nClave Run agregada                         Persistencia        T1547.001\nLectura de memoria LSASS                   Acceso credenciales T1003.001\nArchivar a C:\\temp\\out.7z                 Recopilación        T1074 Data Staged",
+        "explanation": "El mapeo convierte una narrativa en brechas: si no tenías alerta para T1003.001, esa es tu próxima detección a construir.",
+        "title": "Mapear un incidente a ATT&CK"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org/"
+      },
+      {
+        "title": "MITRE ATT&CK — Mitigaciones empresariales",
+        "url": "https://attack.mitre.org/mitigations/enterprise/"
+      },
+      {
+        "title": "Lockheed Martin — Cyber Kill Chain",
+        "url": "https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "MITRE ATT&CK es una base de conocimiento de tácticas, técnicas y procedimientos de adversarios, organizada como una matriz que se ha convertido en el lenguaje común de la industria. Una táctica es el objetivo del adversario —el «por qué», como acceso inicial, persistencia o exfiltración. Una técnica es cómo lo logra —el «cómo», como phishing o tareas programadas. Un procedimiento es la implementación específica: el malware, comando o secuencia real que usa un actor en particular. Táctica, técnica, procedimiento: objetivo, método, implementación.",
+          "La matriz recompensa el estudio porque convierte alertas vagas en afirmaciones precisas. El volcado de credenciales mediante acceso a LSASS es acceso a credenciales (Credential Access, T1003). Las tareas programadas usadas para persistencia son persistencia (T1053). Moverse por el entorno con WMI o PsExec es movimiento lateral; ofuscar cargas útiles para evitar la detección es evasión de defensas. Cuando un analista dice «tenemos una detección T1053 disparándose», todo defensor de la industria sabe exactamente qué comportamiento se quiere decir.",
+          "ATT&CK mejora los modelos antiguos al ser no lineal y granular. Las intrusiones reales no marchan por fases en orden: los atacantes retroceden, se saltan pasos y persiguen múltiples tácticas simultáneamente. ATT&CK describe esa realidad: un menú de comportamientos que pueden ocurrir en cualquier secuencia, cada uno vinculado a orientación de detección y mitigación. Es un mapa del territorio, no un guion del viaje."
+        ],
+        "heading": "MITRE ATT&CK: el playbook del adversario"
+      },
+      {
+        "body": [
+          "La cyber kill chain describe las siete fases de una intrusión en orden: reconocimiento, preparación del arma (weaponization), entrega, explotación, instalación, comando y control, y acciones sobre los objetivos. Su idea estratégica es que interrumpir cualquier fase única derrota el ataque: no necesitas detener todo, solo un eslabón. Su limitación es la linealidad: modela bien el compromiso inicial y mal todo lo que sigue.",
+          "El modelo diamante de análisis de intrusiones complementa a ambos vinculando cuatro elementos de cada evento de intrusión: el adversario, su capacidad, la infraestructura que usa y la víctima. Cada evento es un diamante que conecta quién, con qué, a través de qué infraestructura, contra quién. Pivotar a través del diamante —de una IP maliciosa a las otras víctimas que tocó, de una capacidad al adversario conocido por usarla— es como los analistas expanden un indicador único hasta una imagen completa de la intrusión.",
+          "Usa los marcos juntos. La kill chain te da la narrativa de campaña: ¿dónde estamos en la intrusión? ATT&CK te da el detalle conductual: ¿qué técnica exacta describe esta alerta? El modelo diamante te da los pivotes analíticos: ¿qué más se conecta con lo que acabamos de encontrar? Un analista fluido en los tres puede tomar una alerta y desplegarla en toda la operación."
+        ],
+        "heading": "La kill chain y el modelo diamante"
+      },
+      {
+        "body": [
+          "La defensa informada por amenazas es la disciplina de priorizar controles contra las TTP más relevantes para tu sector y tu panorama de amenazas, no contra cada técnica de la matriz por igual. Un hospital y un contratista de defensa enfrentan adversarios distintos; sus inversiones en detección deberían diferir en consecuencia. ATT&CK Navigator visualiza esto como mapas de calor: cobertura de técnicas en tus defensas, mostrando de un vistazo qué comportamientos adversarios puedes detectar y cuáles son puntos ciegos.",
+          "El argumento de durabilidad es central. Las detecciones basadas en TTP describen el comportamiento del atacante —patrones de inyección de procesos, secuencias de autenticación inusuales— y sobreviven a cambios de infraestructura porque el comportamiento cambia lentamente. Las detecciones basadas en IOC describen artefactos —un hash, un dominio— y caducan en el momento en que el atacante rota su infraestructura. Ambas tienen usos, pero un programa de detección construido sobre todo en IOC es un programa que necesita alimentación constante; uno construido en TTP se acumula con el tiempo.",
+          "MITRE D3FEND extiende la imagen al lado defensivo: una base de conocimiento de técnicas defensivas vinculadas a ATT&CK, para que cada técnica adversaria se conecte con las contramedidas que la derrotan. Y los ejercicios de emulación de adversarios cierran el ciclo: simular las TTP de un actor de amenaza específico contra tu propio entorno para probar si las defensas que afirmas tener realmente funcionan. Mapear incidentes a ATT&CK después de la respuesta estandariza los informes y revela brechas sistémicas de detección: si cada incidente involucra la misma técnica sin cubrir, la brecha es el hallazgo."
+        ],
+        "heading": "Defensa informada por amenazas"
+      }
+    ],
+    "overview": [
+      "Los defensores que piensan en alertas aisladas pierden contra atacantes que piensan en campañas. Marcos como MITRE ATT&CK, la cadena de ataque cibernético (cyber kill chain) y el modelo diamante dan a los analistas un lenguaje compartido para describir qué está haciendo un atacante: no solo qué alerta se disparó, sino qué paso de la intrusión representa.",
+      "Esta lección cubre los tres marcos, cómo se relacionan con la detección y la respuesta, y la disciplina de la defensa informada por amenazas: priorizar controles contra los comportamientos adversarios que realmente te amenazan."
+    ]
+  },
+  "cysa-reporting": {
+    "cheatSheet": [
+      [
+        "Métricas vs. KPI",
+        "Las métricas miden actividad; los KPI vinculan mediciones a objetivos de negocio."
+      ],
+      [
+        "Resumen ejecutivo de incidente",
+        "Impacto de negocio, alcance, acciones tomadas, próximos pasos: sin jerga técnica."
+      ],
+      [
+        "Informes de tendencia",
+        "MTTD, MTTR, volumen de alertas y tasa de verdaderos positivos graficados en el tiempo para mostrar la dirección del programa."
+      ],
+      [
+        "Envejecimiento de vulnerabilidades",
+        "Cuánto tiempo permanecen abiertas las vulnerabilidades más allá de sus SLA de remediación."
+      ],
+      [
+        "Cobertura de escaneo",
+        "El porcentaje de activos escaneados durante el período; los activos sin escanear son riesgo sin medir."
+      ],
+      [
+        "Matriz de comunicación",
+        "Define quién se entera de qué, cuándo y por quién durante un incidente."
+      ],
+      [
+        "Notificación de brecha",
+        "Qué ocurrió, tipos de datos afectados, pasos tomados, qué deben hacer las personas."
+      ],
+      [
+        "Regla de 72 horas del GDPR",
+        "Las autoridades de control deben notificarse dentro de las 72 horas de conocer una brecha."
+      ],
+      [
+        "Privilegio abogado-cliente",
+        "El asesor legal que dirige la investigación protege sus hallazgos."
+      ],
+      [
+        "Informe de lecciones aprendidas",
+        "Análisis posterior al incidente sin culpas con acciones asignadas; documenta también lo que salió bien."
+      ],
+      [
+        "Tablero de riesgo",
+        "Clasifica unidades de negocio o sistemas por exposición a vulnerabilidades."
+      ],
+      [
+        "Inhibidores de remediación",
+        "Contratos, gobernanza, interrupción de negocio, sistemas heredados o propietarios, disponibilidad de parches."
+      ],
+      [
+        "Declaración y escalación de incidente",
+        "El registro formal de que un incidente existe y quién es su responsable."
+      ],
+      [
+        "Informe interno de inteligencia de amenazas",
+        "Lo aprendido sobre el adversario, compartido para la próxima detección."
+      ],
+      [
+        "Tiempo medio de cierre",
+        "Cuánto tardan los incidentes desde la detección hasta el cierre."
+      ],
+      [
+        "Tasa de clics de campañas de phishing",
+        "Si la capa humana está mejorando."
+      ]
+    ],
+    "examples": [
+      {
+        "code": "Qué ocurrió:    el phishing llevó a un buzón de finanzas comprometido (12 de mayo).\nImpacto:        ningún pago hecho; 340 correos de clientes expuestos.\nAcciones:       cuenta deshabilitada en 20 min; reglas eliminadas; MFA aplicado.\nObligaciones:   legal evalúa la notificación GDPR (reloj de 72 h desde el 12 de mayo 10:00).\nPróximos pasos: MFA resistente al phishing para finanzas antes del 30 de junio (resp.: TI Ops).",
+        "explanation": "Cinco líneas en términos de negocio, con responsables y fechas. Los hashes, las IP y los extractos de registros pertenecen al informe técnico, no aquí.",
+        "title": "Un resumen ejecutivo de incidente"
+      }
+    ],
+    "further_reading": [
+      {
+        "title": "FIRST — CVSS",
+        "url": "https://www.first.org/cvss/"
+      },
+      {
+        "title": "NIST SP 800-53 Rev. 5 — Controles de seguridad y privacidad",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      },
+      {
+        "title": "Marco de Ciberseguridad del NIST",
+        "url": "https://www.nist.gov/cyberframework"
+      }
+    ],
+    "learn": [
+      {
+        "body": [
+          "Empieza con la distinción que prueba el examen: las métricas miden actividad; los KPI vinculan mediciones a objetivos de negocio. «Cerramos 400 tickets» es una métrica. «Redujimos el tiempo medio de remediación de vulnerabilidades críticas de 30 días a 9 días frente a nuestro SLA de 14 días» es un KPI: conecta el trabajo con un objetivo que el negocio eligió. Los ejecutivos financian KPI; ojean métricas.",
+          "MTTD y MTTR merecen su lugar en los informes como métricas de tendencia: no números únicos sino dirección en el tiempo, mostrando si la detección y la respuesta se están volviendo más rápidas o más lentas. Los informes de tendencia —volumen de alertas, tasa de verdaderos positivos y MTTR graficados por trimestres— convierten los datos operativos en una historia sobre la salud del programa. Los números de un solo trimestre son trivia; cuatro trimestres de movimiento son evidencia.",
+          "Los programas de vulnerabilidades tienen sus propias métricas esenciales: el envejecimiento de vulnerabilidades, cuánto tiempo permanecen abiertos los hallazgos más allá de sus SLA de remediación; y la cobertura de escaneo, el porcentaje de activos escaneados durante el período. Los activos sin escanear son riesgo sin medir, y el envejecimiento muestra si las excepciones y los retrasos se están acumulando. Junto con el tiempo medio de remediación por gravedad, responden la única pregunta que la dirección realmente hace sobre vulnerabilidades: ¿nos estamos volviendo más seguros o no?"
+        ],
+        "heading": "Métricas que significan algo"
+      },
+      {
+        "body": [
+          "Distintas partes interesadas necesitan informes distintos a partir de los mismos hechos. Un resumen ejecutivo de incidente contiene impacto de negocio, alcance, acciones tomadas y próximos pasos, sin jerga técnica. Los ejecutivos necesitan decisiones, no capturas de paquetes: qué le pasó al negocio, cuánto cuesta, qué se está haciendo y qué necesitan aprobar. Los volcados completos de registros y los hashes de archivos pertenecen al apéndice técnico, no al briefing.",
+          "Cuando la junta pregunta «¿estamos seguros?», la respuesta correcta es encuadrar el riesgo, nunca un sí. Ningún analista honesto afirma seguridad absoluta; la respuesta profesional describe el riesgo residual en términos de negocio: qué cubre el programa, dónde están las brechas, qué muestran las tendencias y qué cambiaría una inversión. «¿Estamos seguros?» en realidad es «¿estamos gestionando el riesgo aceptablemente?», y el trabajo del analista es hacer esa respuesta concreta.",
+          "Los hallazgos técnicos llegan a audiencias no técnicas empezando por el riesgo y el impacto de negocio, y apoyando luego con el detalle justo. Una matriz de comunicación a partes interesadas hace esto sistemático: un plan que define quién se entera de qué, cuándo y por quién durante un incidente —ejecutivos, legal, relaciones públicas, TI, RR. HH., clientes— para que la notificación sea un procedimiento, no una improvisación. Y la nota de entrega de turno del SOC mantiene la continuidad entre las personas que hacen el trabajo: investigaciones abiertas, acciones pendientes y elementos a vigilar, para que nada caiga entre turnos."
+        ],
+        "heading": "Comunicarse con las partes interesadas"
+      },
+      {
+        "body": [
+          "Varios marcos de cumplimiento requieren informes de gestión de vulnerabilidades como condición para hacer negocios: PCI DSS, HIPAA, SOC 2 y otros exigen cada uno evidencia de que las vulnerabilidades se encuentran, se siguen y se remedian en plazos definidos. Los informes de cumplimiento no son, por tanto, una carga sobre el programa de seguridad: para las organizaciones reguladas es uno de los productos principales del programa, y las métricas anteriores son su materia prima.",
+          "La notificación de brechas tiene sus propios requisitos formales. Una notificación debe cubrir qué ocurrió, los tipos de datos afectados, los pasos tomados y qué deben hacer las personas afectadas, y los plazos son ley, no cortesía. Bajo el GDPR, las autoridades de control deben notificarse dentro de las 72 horas de conocer una brecha que califique. El privilegio abogado-cliente protege la investigación misma cuando el asesor legal la dirige, por eso legal pertenece a la estructura de respuesta desde el inicio en vez de ser llamado después de que salen las notificaciones.",
+          "El informe de lecciones aprendidas es el producto final de informes de cada incidente: un análisis posterior al incidente sin culpas con acciones asignadas y responsables. Difiere de un informe forense, que documenta evidencia y hallazgos técnicos para posible uso legal: el informe de incidente cubre línea de tiempo e impacto de negocio, el informe forense cubre artefactos y análisis. Documenta lo que salió bien junto a lo que falló; refuerza los controles que funcionaron y mantiene honesta la revisión. Y la comunicación de divulgación responsable —declaraciones públicas coordinadas y fácticas hechas tras la remediación— es como la organización habla del incidente al mundo exterior sin crear nueva responsabilidad."
+        ],
+        "heading": "Cumplimiento, legal y el registro posterior al incidente"
+      },
+      {
+        "body": [
+          "Los informes de escaneo de vulnerabilidades son los documentos de trabajo del Dominio 2.0: hallazgos de cumplimiento frente al estándar auditado, tableros de riesgo que clasifican unidades de negocio o sistemas por su exposición, y planes de acción con responsables y fechas. El plan de acción nombra sus dependencias —el parche que necesita una ventana de mantenimiento, la corrección del proveedor que aún no existe— y sus inhibidores de remediación: acuerdos contractuales que limitan el cambio, gobernanza organizacional, interrupción de procesos de negocio, degradación de funcionalidad si se aplica la corrección, sistemas heredados o propietarios que nadie puede parchear, y la propia disponibilidad del parche. Nombrar el inhibidor convierte «no corregido» de excusa en riesgo gestionado.",
+          "Los informes de incidentes y operaciones de seguridad tienen sus propios productos. La declaración y escalación de incidente es el registro formal de que un incidente existe y quién es su responsable; el resumen ejecutivo lo lleva hacia arriba. El plan de comunicación nombra cada audiencia —identificación de partes interesadas, equipo legal, relaciones públicas, agencias de informes regulatorios, fuerzas del orden, clientes— y los canales que recibe cada una. La entrega de turno e incidente mantiene el trabajo continuo; el informe interno de inteligencia de amenazas convierte lo aprendido sobre el adversario en orientación para el próximo turno y la próxima detección.",
+          "Las métricas detrás de ambos informes son las mismas con las que vive el SOC: volumen de alertas, tasas de falsos positivos y verdaderos positivos, tiempo medio de cierre, tiempo medio de detección, tiempo medio de respuesta y tiempo medio de remediación, más la tasa de clics de campañas de phishing, que mide si la capa humana está mejorando. Los informes posteriores al incidente cierran el ciclo: el informe posterior a la acción, las lecciones aprendidas y el análisis de causa raíz, cada uno con sus responsables y fechas. Un informe sobre el que nadie actúa es un ejercicio de archivo; un informe que cambia una decisión es el trabajo."
+        ],
+        "heading": "Qué contienen los informes (4.1 / 4.2)"
+      }
+    ],
+    "overview": [
+      "El mejor análisis del mundo no vale nada si nunca cambia una decisión. Los informes son como el trabajo de seguridad se convierte en acción de negocio: cómo un incidente se convierte en financiamiento, una tendencia de vulnerabilidades se convierte en un cambio de política, y el trabajo diario de un SOC se convierte en una conversación de junta directiva sobre riesgo.",
+      "Esta lección cubre las métricas de seguridad y qué las hace significativas, cómo comunicarse con ejecutivos y otras partes interesadas, y las obligaciones de informes de cumplimiento y legales que dan forma a todo programa serio."
     ]
   }
 };

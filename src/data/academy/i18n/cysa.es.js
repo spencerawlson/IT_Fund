@@ -1,16 +1,17 @@
-// Traducción al español (registro « tú ») de los mazos de CySA+
-// cysa-soc-foundations … cysa-vuln-management (5 mazos, 130
-// tarjetas, sin rompecabezas) — tranche de tarjetas del 2026-12-22,
-// que acompaña las lecciones CySA+ traducidas (5/8). FUENTE DE AUTOR
-// ÚNICAMENTE: leída por scripts/export-content.mjs vía cardsI18n.js;
-// nunca importar desde el código de la aplicación (las respuestas
+// Traducción es (español neutro, registro « tú ») de los mazos
+// CySA+ cysa-soc-foundations … cysa-reporting (8 mazos, 199
+// tarjetas, sin rompecabezas; los 3 últimos mazos añadidos el
+// 2026-12-22, curso completo) — tramo de tarjetas que acompaña las
+// lecciones CySA+ traducidas (8/8). FUENTE DE AUTORÍA ÚNICAMENTE:
+// leída por scripts/export-content.mjs vía cardsI18n.js; nunca
+// importar desde el código de la aplicación (las respuestas
 // premium no deben entrar en el paquete público). Regla del UUID
-// compartido: cada traducción recubre el UUID inglés de la misma
+// compartido: cada traducción cubre el UUID inglés de la misma
 // tarjeta (el progreso se clavea por UUID), nunca un UUID nuevo ni
 // un rev aumentado. Comandos, código y siglas quedan en inglés.
-// Rangos de longitud de la respuesta correcta uniformes en esta
-// tranche, dentro de la guarda 20–30 % del exportador. Títulos y
-// resúmenes tomados de la tranche de catálogo.
+// Rangos de longitud de la respuesta correcta casi uniformes,
+// dentro de la guarda 20–30 % del exportador. Títulos y resúmenes
+// tomados del tramo catálogo.
 // Authoring source only — exporter-read; shared-UUID overlays, see cardsI18n.js.
 export default {
   "cysa-soc-foundations": {
@@ -1342,5 +1343,713 @@ export default {
     },
     "summary": "EPSS, KEV, priorización basada en riesgo y flujos de remediación. (Dominio 2.0)",
     "title": "Priorización y respuesta a vulnerabilidades"
+  },
+  "cysa-incident-response": {
+    "cards": {
+      "7ab6c1c8-3561-4d7d-b7c6-3cc8a0aae513": {
+        "a": "Preparación; Detección y análisis; Contención, erradicación y recuperación; Actividad posterior al incidente, en esta configuración",
+        "q": "¿Cuáles son las fases clásicas de respuesta a incidentes del NIST SP 800-61 Rev. 2?",
+        "wrong": [
+          "Identificar; Proteger; Detectar; Responder; Recuperar",
+          "Preparación; Identificación; Contención; Erradicación; Recuperación; Lecciones",
+          "Detección; Respuesta; Mitigación; Informes; Recuperación; Remediación; Lecciones"
+        ],
+        "x": "El ciclo de la Rev. 2 sigue siendo el modelo que siguen la mayoría de los planes de respuesta. El SP 800-61 Rev. 3 (abril de 2025) lo sustituyó y mapea la respuesta a incidentes a las funciones del NIST CSF 2.0."
+      },
+      "b89b0b75-d89a-4331-8fab-ffba822e6ff5": {
+        "a": "Construir el equipo de respuesta, herramientas, playbooks y planes de comunicación, en uso normal",
+        "q": "¿Qué ocurre durante la fase de preparación?",
+        "wrong": [
+          "Aislar el primer equipo comprometido y tomar una imagen de memoria antes que nada, siguiendo el proceso documentado para este tipo de alerta",
+          "Escribir el informe posterior al incidente",
+          "Notificar a los reguladores de la brecha, en condiciones operativas ordinarias, con este enfoque, en las condiciones operativas habituales del servicio"
+        ],
+        "x": "Los ejercicios de mesa validan la preparación antes de un incidente real."
+      },
+      "03295e1d-f7c2-487c-a6e5-18e65978ac14": {
+        "a": "Contenerlo: aislar el equipo de la red de inmediato",
+        "q": "¿Cuál es la primera prioridad cuando se confirma ransomware en un equipo?",
+        "wrong": [
+          "Restaurar el equipo desde la última copia buena conocida enseguida",
+          "Apagar el equipo para detener el cifrado, como se describe comúnmente",
+          "Ejecutar un escaneo antivirus completo en el equipo, en despliegues típicos"
+        ],
+        "x": "Detén la propagación lateral antes de empezar el análisis detallado."
+      },
+      "c9ddad72-24ee-4979-ab95-980c43306ca7": {
+        "a": "La contención a corto plazo aísla la amenaza ahora; la de largo plazo ofrece sistemas temporales limpios",
+        "q": "¿Cuál es la diferencia entre contención a corto y largo plazo?",
+        "wrong": [
+          "La de corto plazo restaura desde copia; la de largo plazo reconstruye la red, en la configuración descrita aquí",
+          "La de corto plazo es para malware; la de largo plazo para amenazas internas, según el procedimiento vigente en el equipo",
+          "La de corto plazo espera la evidencia; la de largo plazo aísla el equipo, en el marco del programa de seguridad vigente"
+        ],
+        "x": "Equilibra detener la propagación frente a la interrupción del negocio."
+      },
+      "aa51bdd0-6fac-4fc1-9ee6-8b984a843c00": {
+        "a": "Eliminar toda presencia del atacante: malware, puertas traseras y mecanismos de persistencia",
+        "q": "¿Qué es la erradicación en respuesta a incidentes?",
+        "wrong": [
+          "Aislar el equipo de la red, siguiendo el proceso documentado para este tipo de alerta, en el entorno de producción afectado por el incidente",
+          "Restaurar datos y sistemas desde copias buenas conocidas para que el negocio opere de nuevo, como prevé el plan de respuesta de la organización",
+          "Reiniciar el servidor para limpiar la memoria, en las condiciones operativas habituales del servicio"
+        ],
+        "x": "Verifica la erradicación con escaneos limpios antes de la recuperación."
+      },
+      "91d93a0c-819b-4240-bb39-88a425b6e7dd": {
+        "a": "Restaurar los sistemas a la operación normal desde copias o imágenes buenas conocidas",
+        "q": "¿Qué es la recuperación en respuesta a incidentes?",
+        "wrong": [
+          "Eliminar todo malware, puertas traseras y mecanismos de persistencia que dejó el atacante",
+          "Aislar los sistemas afectados",
+          "Revisar qué salió mal y por qué"
+        ],
+        "x": "Monitorea de cerca la reinfección después de la recuperación."
+      },
+      "804e6e5c-3dcf-4bc3-8ca2-2add1c571b7c": {
+        "a": "Análisis sin culpas de qué ocurrió y cómo mejorar personas, proceso y tecnología",
+        "q": "¿Cuál es el propósito de la revisión de lecciones aprendidas posterior al incidente?",
+        "wrong": [
+          "Identificar qué empleado causó el incidente",
+          "Decidir si notificar a los clientes",
+          "Calcular el costo del incidente para refacturarlo a la unidad de negocio responsable"
+        ],
+        "x": "Los hallazgos alimentan actualizaciones de playbooks y controles."
+      },
+      "7e162b04-cce9-4d46-845e-925ec25b99f6": {
+        "a": "La recopilación y el análisis científicos de evidencia digital",
+        "q": "¿Qué es el análisis forense digital?",
+        "wrong": [
+          "Restaurar sistemas comprometidos al servicio, en operación rutinaria",
+          "Buscar en la telemetría amenazas que evadieron la detección automatizada",
+          "Probar sistemas en busca de fallos explotables, en condiciones operativas ordinarias"
+        ],
+        "x": "La metodología preserva la admisibilidad de la evidencia."
+      },
+      "6fee8c08-7e54-4eaa-9afc-49c88cbbcb2d": {
+        "a": "La cadena de custodia: el registro documentado de quién manipuló la evidencia, cuándo y cómo; los huecos pueden hacer la evidencia inadmisible en tribunales",
+        "q": "La evidencia cambia de manos tres veces durante una investigación, pero nadie registra las transferencias. ¿Qué se rompe y cuál es la consecuencia?",
+        "wrong": [
+          "La ruta que el atacante tomó por la red",
+          "El orden en que debe recopilarse la evidencia: la RAM volátil primero y el disco al final, así que el registro de transferencia importa menos que el orden de recopilación",
+          "La lista de sistemas en el alcance de la investigación y quién es dueño de cada uno"
+        ],
+        "x": "Se requiere una cadena ininterrumpida para que la evidencia sea admisible."
+      },
+      "1b1e31d9-7c34-434d-b726-8b2b9d25a9e6": {
+        "a": "Una copia bit a bit del medio de almacenamiento usada para análisis",
+        "q": "¿Qué es una imagen forense?",
+        "wrong": [
+          "Una copia completa del sistema tomada por la herramienta de copia en su horario normal",
+          "Una copia lógica solo de los archivos del usuario, para este sistema",
+          "Una captura de pantalla del sistema en marcha, para esta aplicación"
+        ],
+        "x": "El medio original permanece intacto y con hash."
+      },
+      "6eea01da-c02e-4044-97f1-c211585d357d": {
+        "a": "Hardware o software que impide cualquier escritura en el medio de evidencia",
+        "q": "¿Qué hace el bloqueo de escritura en forense?",
+        "wrong": [
+          "Un ajuste que acelera la creación de imagen saltando el paso de verificación de hash",
+          "Cifra la copia de evidencia para transporte, como parte de la administración rutinaria",
+          "Borra el disco destino antes de la imagen, en condiciones normales"
+        ],
+        "x": "Preserva la integridad del hash de la evidencia original."
+      },
+      "195ebbdb-c9e4-4643-8c44-fd2310f19a53": {
+        "a": "Proteger el privilegio, gestionar obligaciones de notificación de brechas y servir de enlace con las fuerzas del orden",
+        "q": "¿Cuál es el papel del asesor legal en respuesta a incidentes?",
+        "wrong": [
+          "Escribir las reglas de cortafuegos que bloquean al atacante",
+          "Analizar la muestra de malware",
+          "Liderar la contención técnica"
+        ],
+        "x": "Involucra a legal temprano en incidentes significativos."
+      },
+      "9a6e4551-1b54-4251-aa62-d96c6da51b62": {
+        "a": "El análisis forense quiere sistemas congelados; el negocio los quiere restaurados rápidamente",
+        "q": "¿Cuál es la tensión entre preservar evidencia y continuidad del negocio?",
+        "wrong": [
+          "No hay ninguna una vez que existen copias de seguridad",
+          "El análisis forense siempre tiene prioridad sobre las operaciones, sin importar cuánto estén caídos los sistemas",
+          "El negocio siempre decide sin el plan de respuesta, en las condiciones descritas aquí, en este caso"
+        ],
+        "x": "Criterios predefinidos en el plan de respuesta resuelven el conflicto."
+      },
+      "5369d830-237c-4ae2-90e8-46a3081b414c": {
+        "a": "Revocar sesiones y claves de acceso, bloquear acceso API e instantánea de recursos para forense, como se despliega normalmente",
+        "q": "¿Cómo contienes una cuenta en la nube comprometida?",
+        "wrong": [
+          "Eliminar la cuenta y cada recurso en ella para que el atacante pierda acceso de inmediato",
+          "Restablecer solo la contraseña de consola",
+          "Esperar a que el proveedor detecte el abuso"
+        ],
+        "x": "La contención en la nube suele ser más rápida que en sitio."
+      },
+      "0bd897ee-6a1b-4da3-994e-d12f2e4a10f5": {
+        "a": "Una brecha es la adquisición no autorizada confirmada de datos",
+        "q": "¿Cuál es la diferencia entre un incidente y una brecha?",
+        "wrong": [
+          "Son el mismo término",
+          "Cualquier incidente con malware es una brecha, en esta red, en la configuración descrita aquí",
+          "Un incidente siempre requiere notificación; una brecha no, según el procedimiento vigente en el equipo"
+        ],
+        "x": "La determinación de brecha activa las leyes de notificación."
+      },
+      "dafd25a6-97b1-439c-bb91-d470743dfb0c": {
+        "a": "Generalmente evitar la atribución definitiva; concentrarse en TTP y remediación",
+        "q": "¿Deben los analistas hacer atribución de ataques?",
+        "wrong": [
+          "Siempre atribuir primero, porque quién es el atacante decide los pasos de contención",
+          "Siempre nombrar el país sospechado en el informe, para fines prácticos, en el entorno de producción afectado por el incidente",
+          "Solo las fuerzas del orden pueden mirar las TTP, conforme a las prácticas establecidas para este tipo de situación"
+        ],
+        "x": "La atribución es difícil y rara vez cambia la respuesta."
+      },
+      "81984ebc-0421-4f1f-a651-b7c105495bc4": {
+        "a": "Un espacio o canal de coordinación centralizado con roles definidos durante incidentes mayores, como se entiende comúnmente",
+        "q": "¿Qué es una sala de guerra (war room) en respuesta a incidentes?",
+        "wrong": [
+          "El piso normal de monitoreo diario del SOC donde los analistas de nivel 1 trabajan la cola",
+          "El centro de datos donde están los servidores afectados",
+          "Un sandbox para detonar muestras de malware"
+        ],
+        "x": "Mantiene las comunicaciones estructuradas bajo presión."
+      },
+      "a4729dba-b8c9-48e2-a6dc-74b24159de71": {
+        "a": "Una firma externa de respuesta a incidentes precontratada para apoyo de refuerzo",
+        "q": "¿Qué es un contrato de respuesta a incidentes (IR retainer)?",
+        "wrong": [
+          "Una tarifa anual pagada a asesoría legal externa, como se configura comúnmente en producción",
+          "Un deducible de seguro cibernético",
+          "Una suscripción a un feed comercial de inteligencia de amenazas para el SOC"
+        ],
+        "x": "Es mucho más rápido que procurar ayuda en plena crisis."
+      },
+      "6f6e647c-5458-46ba-a7b4-6c902e1fb21f": {
+        "a": "Tratar como posible BEC más compromiso: aislar el equipo, revisar reglas del buzón",
+        "q": "Escenario: el EDR pone en cuarentena malware en una estación de finanzas, y el usuario reporta instrucciones extrañas de transferencia. ¿Cuáles son los próximos pasos?",
+        "wrong": [
+          "Recrear la imagen de la estación, ya que el EDR puso el malware en cuarentena, y cerrar el ticket",
+          "Tratar la solicitud de transferencia como no relacionada",
+          "Aprobar la transferencia y monitorear la cuenta"
+        ],
+        "x": "Correlaciona telemetría de endpoint y correo antes de decidir el alcance."
+      },
+      "3f3cea2a-f9db-4d6e-9cd7-19958b3e05e0": {
+        "a": "Probable exfiltración en curso: contener el equipo y preservar el archivo como evidencia",
+        "q": "Escenario: los registros muestran datos preparados en un zip en un servidor con una gran transferencia saliente a las 2 a. m. ¿Cuál es la fase y la acción?",
+        "wrong": [
+          "Eliminar el zip para que los datos no puedan salir",
+          "Esperar al horario laboral para que TI confirme si la transferencia era una tarea de copia programada",
+          "Reiniciar el servidor para detener la transferencia"
+        ],
+        "x": "No elimines los datos preparados; son evidencia."
+      },
+      "6bd7827e-b37f-469b-ae1e-9671f4e4cf6c": {
+        "a": "Un ejercicio de mesa conversa un escenario alrededor de una mesa; una simulación hace que el equipo trabaje realmente el incidente en un entorno controlado",
+        "q": "¿Cómo difieren los ejercicios de mesa y las simulaciones?",
+        "wrong": [
+          "Un ejercicio de mesa es un incidente real; una simulación es un plan escrito",
+          "Las simulaciones son solo para ejecutivos; los de mesa solo para analistas",
+          "Son el mismo ejercicio con dos nombres"
+        ],
+        "x": "Ambos prueban quién decide, quién comunica y si los playbooks se sostienen."
+      },
+      "3bab63f9-76ae-43e1-bd2e-976c6816ab05": {
+        "a": "Preservar datos relevantes cuando un litigio o acción regulatoria es posible, deteniendo borrado, rotación o sobrescritura normales, en principio",
+        "q": "¿Qué es una retención legal (legal hold) en respuesta a incidentes?",
+        "wrong": [
+          "Una orden judicial que detiene el trabajo del equipo de respuesta",
+          "Un horario de copias que guarda datos 90 días, que preserva copias pero no detiene el borrado y rotación normales de la evidencia original",
+          "Una política que borra registros tras 30 días"
+        ],
+        "x": "La validación de integridad por hash prueba que nada cambió en el medio."
+      },
+      "b83b3f82-f184-4c68-a001-37ffa8c98b2d": {
+        "a": "Solo tras verificar que la amenaza desapareció",
+        "q": "¿Cuándo puede liberarse un sistema del aislamiento?",
+        "wrong": [
+          "En cuanto empieza la contención, para no interrumpir el negocio",
+          "Tras 24 horas, sin importar la verificación, en esencia",
+          "Solo tras publicarse el informe posterior al incidente"
+        ],
+        "x": "Un equipo liberado demasiado pronto es una reinfección esperando ocurrir."
+      },
+      "a0390064-4074-4e4e-aa8e-51a19a763052": {
+        "a": "Preguntar por qué ocurrió el incidente, no solo qué ocurrió",
+        "q": "¿Qué es el análisis de causa raíz (RCA) en respuesta a incidentes?",
+        "wrong": [
+          "Listar cada equipo que el atacante tocó, conforme a las prácticas establecidas para este tipo de situación",
+          "Calcular el costo del incidente",
+          "Escribir el comunicado de prensa sobre la brecha, en el entorno de producción afectado por el incidente"
+        ],
+        "x": "El desarrollo de acciones correctivas convierte la respuesta en cambios con responsables y plazos."
+      }
+    },
+    "summary": "Fases de respuesta a incidentes, contención y recuperación, forense digital y consideraciones legales. (Dominio 3.0)",
+    "title": "Respuesta a incidentes y forense"
+  },
+  "cysa-attack-frameworks": {
+    "cards": {
+      "7a3682e2-a67f-4c6e-827a-b152c155a1b9": {
+        "a": "Una base de conocimiento de tácticas, técnicas y procedimientos de adversarios",
+        "q": "¿Qué es MITRE ATT&CK?",
+        "wrong": [
+          "Un sistema de puntuación que califica la gravedad de vulnerabilidades de 0 a 10",
+          "Una lista de los riesgos de aplicaciones web más críticos, en una configuración de producción convencional, en principio",
+          "Un catálogo de contramedidas defensivas"
+        ],
+        "x": "Los analistas mapean detecciones e incidentes a sus ID de técnicas."
+      },
+      "4efb7109-dbdc-4380-a785-9042cf17107e": {
+        "a": "Táctica = objetivo del adversario; técnica = cómo se logra; procedimiento = implementación de un actor específico (la forma convencional)",
+        "q": "¿Cuál es la diferencia entre táctica, técnica y procedimiento en ATT&CK?",
+        "wrong": [
+          "Son sinónimos usados indistintamente",
+          "Una táctica es una herramienta; una técnica es un objetivo; un procedimiento es una política",
+          "Una táctica es un comando único; un procedimiento es toda una campaña"
+        ],
+        "x": "Ejemplo: Persistencia (táctica) vía claves Run del registro (técnica)."
+      },
+      "86c716eb-7e03-4978-acc6-33b02f25fc7e": {
+        "a": "Reconocimiento, weaponization, entrega, explotación, instalación, comando y control, y acciones sobre los objetivos, en el caso presente",
+        "q": "¿Cuáles son las fases de la cyber kill chain?",
+        "wrong": [
+          "Reconocimiento, acceso inicial, ejecución, persistencia, exfiltración",
+          "Identificar, proteger, detectar, responder, recuperar",
+          "Preparación, detección, contención, erradicación, recuperación"
+        ],
+        "x": "Romper cualquier eslabón detiene el ataque."
+      },
+      "dbe02f13-d6b2-4366-b544-0ff23b497f0e": {
+        "a": "Es no lineal y mucho más granular",
+        "q": "¿Cómo mejora ATT&CK la kill chain para los analistas?",
+        "wrong": [
+          "Es más simple, con menos etapas que aprender",
+          "Reemplaza todo otro modelo, incluida la kill chain",
+          "Cubre solo malware, no operadores humanos"
+        ],
+        "x": "La kill chain es un modelo útil pero demasiado rígido sola."
+      },
+      "1c2be9a5-c2c5-4f7f-ad8d-7f01dceede80": {
+        "a": "Un marco que vincula adversario, capacidad, infraestructura y víctima con pivoteo analítico",
+        "q": "¿Qué es el modelo diamante de análisis de intrusiones?",
+        "wrong": [
+          "Un modelo que descompone cada intrusión en tácticas, técnicas y procedimientos, con un ID para cada uno",
+          "Un modelo lineal de siete etapas de una intrusión",
+          "Un modelo de puntuación de confianza de inteligencia"
+        ],
+        "x": "Pivotar entre vértices enriquece las investigaciones."
+      },
+      "ec5e42e5-0415-447b-bc66-bf28b5306461": {
+        "a": "Acceso a credenciales (Credential Access)",
+        "q": "¿Qué táctica ATT&CK cubre el volcado de credenciales como el acceso a LSASS?",
+        "wrong": [
+          "Escalación de privilegios",
+          "Descubrimiento",
+          "Evasión de defensas (como se usa comúnmente)"
+        ],
+        "x": "La técnica T1003 cubre el volcado de credenciales del sistema operativo."
+      },
+      "db15b4a2-d4f2-44af-ae87-1ce84ea27882": {
+        "a": "Persistencia",
+        "q": "¿Qué táctica ATT&CK cubre las tareas programadas usadas para persistencia?",
+        "wrong": [
+          "Descubrimiento (la forma estándar)",
+          "Recopilación (la forma habitual)",
+          "Comando y control"
+        ],
+        "x": "La técnica T1053 (Scheduled Task/Job) aparece bajo Ejecución, Persistencia y Escalación de privilegios; usada para sobrevivir reinicios, es Persistencia."
+      },
+      "5168e634-2f79-40c2-8858-4b638e9c3d56": {
+        "a": "Técnicas que los adversarios usan para moverse por el entorno, como PsExec, RDP y WMI",
+        "q": "¿Qué es el movimiento lateral en ATT&CK?",
+        "wrong": [
+          "Técnicas para obtener el primer punto de apoyo",
+          "Técnicas para elevar privilegios en un solo equipo, como explotar un controlador vulnerable",
+          "Técnicas para mantener acceso tras un reinicio"
+        ],
+        "x": "Detéctalo vía uso anómalo de protocolos de administración."
+      },
+      "55d10221-8c6e-4cd1-a7dc-3923a2c8668c": {
+        "a": "Técnicas que los adversarios usan para evitar detección, como ofuscación y desactivar herramientas de seguridad",
+        "q": "¿Qué es la evasión de defensas en ATT&CK?",
+        "wrong": [
+          "Técnicas para mantener acceso entre reinicios",
+          "Técnicas para mapear el entorno",
+          "Técnicas para sacar datos recopilados de la red, como transferencia a almacenamiento en la nube"
+        ],
+        "x": "Los ataques sin archivos viven principalmente en esta táctica."
+      },
+      "b79f411c-5597-4d15-aafe-aef8f6d0600a": {
+        "a": "Técnicas para robar datos, como transferencia automatizada, exfiltración sobre C2",
+        "q": "¿Qué es la exfiltración en ATT&CK?",
+        "wrong": [
+          "Técnicas para reunir y preparar datos antes de moverlos, como archivar archivos, siguiendo el proceso documentado para este tipo de alerta",
+          "Técnicas para cifrar datos por rescate, conforme a las prácticas establecidas para este tipo de situación",
+          "Técnicas para moverse entre equipos internos, en el entorno de producción afectado por el incidente"
+        ],
+        "x": "DLP y monitoreo de salida la contrarrestan."
+      },
+      "4cfd06f9-6fe0-495d-9ce6-0fb1ef806eab": {
+        "a": "Las técnicas usadas para obtener el primer punto de apoyo, como phishing, exploits o cuentas válidas, en la práctica",
+        "q": "¿Qué es el acceso inicial en ATT&CK?",
+        "wrong": [
+          "La primera técnica observada en cualquier alerta",
+          "Técnicas para escanear y perfilar a la víctima desde fuera antes de cualquier compromiso, en este caso",
+          "Técnicas para mantener acceso tras el descubrimiento"
+        ],
+        "x": "Endurecer el correo y parchear sistemas expuestos a internet lo cortan."
+      },
+      "a2037aab-89a6-44c7-8462-d2cd488153d8": {
+        "a": "Técnicas para obtener permisos de nivel superior, como explotación o manipulación de tokens",
+        "q": "¿Qué es la escalación de privilegios en ATT&CK?",
+        "wrong": [
+          "Técnicas para moverse a otro equipo",
+          "Técnicas para evitar detección",
+          "Técnicas para leer credenciales guardadas, como volcar LSASS o almacenes de contraseñas del navegador, de esta forma"
+        ],
+        "x": "El privilegio mínimo limita el radio de impacto."
+      },
+      "3c0ce9e3-c4f1-44c4-8478-a436eb8390c9": {
+        "a": "Vincula cada detección a ID específicos de táctica y técnica",
+        "q": "¿Cómo mapeas un caso de uso SIEM a ATT&CK?",
+        "wrong": [
+          "Mapea solo por nombre de producto del proveedor, en la situación descrita",
+          "Mapea cada regla a un CVE en su lugar",
+          "El mapeo ocurre automáticamente en cada SIEM una vez habilitadas las detecciones"
+        ],
+        "x": "El mapeo revela brechas de cobertura en el programa de detección."
+      },
+      "80d4fcb5-f181-4500-b4dd-a051bc87af92": {
+        "a": "Visualizar cobertura de técnicas entre defensas como mapas de calor",
+        "q": "¿Para qué se usa ATT&CK Navigator?",
+        "wrong": [
+          "Buscar en el sitio de ATT&CK un ID de técnica y su descripción, siguiendo el proceso documentado para este tipo de alerta",
+          "Ejecutar simulaciones de ataque contra equipos, en este despliegue, en las condiciones operativas habituales del servicio",
+          "Generar reglas de detección automáticamente, en una configuración de producción convencional"
+        ],
+        "x": "Muestra madurez de detección por técnica."
+      },
+      "ddf6bf9f-d4ca-4d31-b059-4dab50da7f6f": {
+        "a": "Priorizar controles contra las TTP más relevantes para tu sector y panorama de amenazas",
+        "q": "¿Qué es la defensa informada por amenazas?",
+        "wrong": [
+          "Comprar una herramienta para cada técnica ATT&CK",
+          "Parchear cada CVE crítico primero",
+          "Seguir una lista de cumplimiento control por control, en el orden en que el marco los lista"
+        ],
+        "x": "Combina inteligencia de amenazas con mapeo ATT&CK."
+      },
+      "fce47c0e-849e-476d-bb02-c723c78b8361": {
+        "a": "Las TTP describen comportamiento del atacante, que cambia lentamente; los IOC son artefactos que los atacantes rotan rápido, como se implementa típicamente en la práctica",
+        "q": "¿Por qué las detecciones basadas en TTP son más duraderas que las basadas en IOC?",
+        "wrong": [
+          "Los IOC nunca cambian, así que son menos confiables",
+          "Los IOC describen comportamiento, que cambia lentamente; las TTP son artefactos que los atacantes rotan rápido",
+          "No hay diferencia en la práctica"
+        ],
+        "x": "Las detecciones conductuales envejecen mucho mejor que listas de bloqueo de hash o IP."
+      },
+      "6204abdc-81f6-4d77-804b-9ffd6b66a26b": {
+        "a": "Las cuentas válidas colapsan entrega y explotación; el movimiento WMI y la preparación pertenecen a acciones sobre los objetivos, como se implementa típicamente",
+        "q": "Escenario: un atacante usó credenciales VPN válidas, se movió vía WMI, luego preparó datos para robo. ¿Qué fases de kill chain aplican?",
+        "wrong": [
+          "Solo reconocimiento",
+          "Solo weaponization e instalación, porque el atacante trajo herramientas e instaló persistencia",
+          "Ninguna, porque credenciales válidas no son un ataque"
+        ],
+        "x": "La kill chain lineal encaja mal: las credenciales válidas saltan weaponization e instalación. ATT&CK lo describe más precisamente como Acceso inicial (T1078 Valid Accounts), Movimiento lateral y Recopilación (T1074 Data Staged)."
+      },
+      "4628102f-83dc-4694-8f05-3c6170496e2a": {
+        "a": "Una base de conocimiento de técnicas defensivas mapeadas contra TTP ofensivas",
+        "q": "¿Qué es MITRE D3FEND en relación con ATT&CK?",
+        "wrong": [
+          "Un conjunto ofensivo que ejecuta automáticamente técnicas ATT&CK contra una red de prueba",
+          "Un marco de cumplimiento para auditorías SOC",
+          "Un sistema de puntuación de cobertura de detección, como se configura comúnmente en producción, en esta red"
+        ],
+        "x": "Guía la selección de contramedidas para técnicas observadas."
+      },
+      "01deda82-5b82-4c99-8151-44960733ad49": {
+        "a": "Simular las TTP de un actor de amenaza específico para probar controles defensivos",
+        "q": "¿Qué es un ejercicio de emulación de adversarios?",
+        "wrong": [
+          "Un ataque real de un adversario desconocido, como parte de la práctica operativa estándar, en este contexto",
+          "Una auditoría anual de cumplimiento que comprueba si los controles están documentados",
+          "Una prueba de restauración de sistemas de copia"
+        ],
+        "x": "Una actividad de equipo morado que une equipos rojo y azul."
+      },
+      "b759d6fa-6ade-4d63-93d9-8f6a33c77e3a": {
+        "a": "Estandariza informes y revela brechas sistémicas de detección",
+        "q": "¿Por qué mapear incidentes a ATT&CK después de la respuesta?",
+        "wrong": [
+          "Es un requisito legal tras una brecha, por regla general",
+          "Reemplaza el informe escrito del incidente, como se configura comúnmente",
+          "Asigna responsabilidad al equipo cuya detección perdió el ataque"
+        ],
+        "x": "El mapeo alimenta mejoras de ingeniería de detección."
+      }
+    },
+    "summary": "MITRE ATT&CK, la cadena de destrucción cibernética y el modelo de diamante. (Dominio 3.0)",
+    "title": "Marcos de ataque y defensa informada por amenazas"
+  },
+  "cysa-reporting": {
+    "cards": {
+      "fd4bab56-6837-4ffe-a2f3-80cadb4ec2a9": {
+        "a": "Impacto de negocio, alcance, acciones tomadas y próximos pasos, sin jerga técnica",
+        "q": "¿Qué pertenece a un resumen ejecutivo de incidente?",
+        "wrong": [
+          "Extractos completos de registros y listas de indicadores",
+          "Hashes de archivos y el análisis de malware",
+          "El registro de turno del analista y la lista completa de indicadores de compromiso, con hashes, en términos simples"
+        ],
+        "x": "Los ejecutivos necesitan decisiones, no capturas de paquetes."
+      },
+      "23a44ce3-9fa5-4b4b-bb36-fa1ebe6e16d9": {
+        "a": "Como métricas de tendencia que muestran eficiencia de detección y respuesta en el tiempo",
+        "q": "¿Cómo se usan MTTD y MTTR en informes?",
+        "wrong": [
+          "Como instantáneas únicas en el informe anual, nunca con tendencia mes a mes",
+          "Solo en la auditoría anual",
+          "Como medidas de velocidad de copia"
+        ],
+        "x": "Tendencias que mejoran demuestran valor del programa a la dirección."
+      },
+      "5a82b637-e2dc-4c05-a0d6-6265cfe56336": {
+        "a": "Cuánto tiempo permanecen abiertas las vulnerabilidades más allá de su SLA de remediación, en términos simples",
+        "q": "¿Qué es una métrica de envejecimiento de vulnerabilidades?",
+        "wrong": [
+          "Qué edad tienen los complementos del escáner, en una configuración de producción convencional, bajo este modelo",
+          "Cuánto tiempo lleva cada activo en servicio desde su primer despliegue en producción",
+          "Cuánto desde el último escaneo completo"
+        ],
+        "x": "Muestra disciplina de remediación, no solo conteos de escaneo."
+      },
+      "dbc946f1-639b-41a2-a470-4d205f3e0c09": {
+        "a": "El porcentaje de activos escaneados durante el período",
+        "q": "¿Qué es la cobertura de escaneo como métrica?",
+        "wrong": [
+          "El número de hallazgos por activo escaneado, en la práctica",
+          "La proporción de hallazgos corregidos dentro del SLA, como se diseñó",
+          "La parte de escaneos programados completados sin errores ni tiempos de espera"
+        ],
+        "x": "Los activos sin escanear son puntos ciegos del programa."
+      },
+      "006b78fc-1532-4f35-8299-af3a8a41c4ca": {
+        "a": "Las métricas miden actividad; los KPI vinculan mediciones a objetivos de negocio, en términos generales",
+        "q": "¿Cómo difieren las métricas de los KPI?",
+        "wrong": [
+          "Son idénticos, ambos miden actividad",
+          "Los KPI miden actividad; las métricas la vinculan a objetivos de negocio",
+          "Las métricas son solo para ingenieros; los KPI solo para auditores"
+        ],
+        "x": "«Vulnerabilidades críticas remediadas dentro del SLA» es un KPI."
+      },
+      "54e21ce0-cb53-4ba8-8ed9-851e89b1a487": {
+        "a": "Ejecutivos, legal, relaciones públicas, TI, RR. HH., clientes y reguladores",
+        "q": "¿Quiénes son las partes interesadas en respuesta a incidentes?",
+        "wrong": [
+          "El SOC, operaciones TI y el proveedor de seguridad, conforme a las prácticas establecidas para este tipo de situación",
+          "Solo ejecutivos y la junta, en la configuración descrita aquí, según el procedimiento vigente en el equipo",
+          "Solo legal y el regulador, en el marco del programa de seguridad vigente, como prevé el plan de respuesta de la organización"
+        ],
+        "x": "Un plan de comunicaciones predefinido cubre cada audiencia."
+      },
+      "9b8a72cc-515e-4de6-b114-e149aff7c647": {
+        "a": "Un plan que define quién se entera de qué, cuándo y por quién durante un incidente",
+        "q": "¿Qué es una matriz de comunicación a partes interesadas?",
+        "wrong": [
+          "Un organigrama del equipo de seguridad",
+          "Una tabla RACI que muestra quién es responsable de cada paso del programa de vulnerabilidades",
+          "Una lista de contactos en el ISP del atacante"
+        ],
+        "x": "Evita filtraciones, rumores y mensajes confusos."
+      },
+      "5e746969-c56c-4974-9522-ad6e8f3497aa": {
+        "a": "Qué ocurrió, los tipos de datos afectados, pasos tomados e información de contacto",
+        "q": "¿Qué debe incluir una notificación de brecha?",
+        "wrong": [
+          "La identidad, ubicación y motivo sospechados del atacante, según determinó la investigación",
+          "Los registros técnicos completos de la intrusión",
+          "Los nombres de los analistas que respondieron"
+        ],
+        "x": "Plazos y requisitos de contenido varían según la regulación."
+      },
+      "9bb52791-c189-4178-ab9f-5b9e827ffc36": {
+        "a": "Las autoridades de control deben notificarse dentro de las 72 horas de conocer una brecha, en condiciones estándar",
+        "q": "¿Qué es la regla de 72 horas del GDPR?",
+        "wrong": [
+          "Las personas afectadas deben ser informadas dentro de 72 horas en cada caso",
+          "Las brechas deben resolverse por completo dentro de 72 horas",
+          "Los registros deben guardarse 72 horas tras una brecha"
+        ],
+        "x": "Las personas afectadas se notifican cuando hay alto riesgo para ellas."
+      },
+      "6a9f330d-08e5-4f32-b624-4daf5b2986c0": {
+        "a": "El asesor legal dirigiendo la investigación para que los hallazgos estén protegidos",
+        "q": "¿Qué es el privilegio abogado-cliente en respuesta a incidentes?",
+        "wrong": [
+          "Cifrar el informe del incidente",
+          "Un acuerdo de confidencialidad firmado por cada respondedor",
+          "Una política de RR. HH. sobre cómo los empleados deben manejar hallazgos confidenciales de investigación"
+        ],
+        "x": "Involucra al asesor temprano en incidentes significativos."
+      },
+      "da62f589-219e-4f17-9f0b-645cd8de4873": {
+        "a": "Un análisis posterior al incidente sin culpas con acciones asignadas",
+        "q": "¿Qué es un informe de lecciones aprendidas?",
+        "wrong": [
+          "Un registro de quién causó el incidente, en condiciones operativas ordinarias, en muchos casos",
+          "Un comunicado de prensa sobre el incidente",
+          "La factura e informe de tiempo de la firma externa de respuesta bajo contrato"
+        ],
+        "x": "Cada mejora recibe un responsable y un plazo."
+      },
+      "8bc2b34a-205a-411e-b970-ad70220b727c": {
+        "a": "Empezar por riesgo e impacto de negocio, usando analogías y visuales",
+        "q": "¿Cómo deben presentarse los hallazgos técnicos a audiencias no técnicas?",
+        "wrong": [
+          "Presentar los registros crudos para que nada se pierda, en las condiciones descritas aquí",
+          "Mostrar las capturas de paquetes y volcados hexadecimales",
+          "Usar términos técnicos precisos y detalle completo, para que nada en los hallazgos sea ambiguo"
+        ],
+        "x": "Evita la sopa de siglas; traduce el detalle técnico en decisiones."
+      },
+      "4f61e053-acee-4f1c-a911-aa9771b53665": {
+        "a": "Descripción, gravedad, responsable, plan de remediación y plazo",
+        "q": "¿Qué contiene una entrada de registro de riesgo para una vulnerabilidad?",
+        "wrong": [
+          "El nombre del escáner, fecha de escaneo y la salida cruda del complemento para el equipo",
+          "Solo el número CVE",
+          "La salida completa del escaneo para el equipo, en una configuración de producción convencional, para uso general"
+        ],
+        "x": "Crea responsabilidad por cada riesgo aceptado o abierto."
+      },
+      "7159bbe0-224d-4265-95f9-d05abfa9e6eb": {
+        "a": "PCI DSS, HIPAA, SOC 2 e ISO 27001",
+        "q": "¿Qué marcos de cumplimiento requieren informes de gestión de vulnerabilidades?",
+        "wrong": [
+          "Ninguno; los marcos dejan los informes a la organización",
+          "Solo regulaciones fiscales nacionales (la variante común)",
+          "Solo marcos para agencias gubernamentales"
+        ],
+        "x": "Requieren evidencia de un proceso continuo y documentado."
+      },
+      "fe1302c7-5ccc-43f8-a380-d93d3f89f336": {
+        "a": "Un informe de incidente cubre línea de tiempo e impacto de negocio; un informe forense detalla evidencia técnica",
+        "q": "¿Cómo difieren un informe de incidente y un informe forense?",
+        "wrong": [
+          "Son el mismo documento con títulos distintos",
+          "Un informe forense se escribe para la prensa",
+          "Un informe de incidente contiene solo evidencia técnica"
+        ],
+        "x": "Sirven a audiencias y propósitos distintos."
+      },
+      "1956b4e0-eca9-4895-930d-68954d54c2d2": {
+        "a": "Refuerza controles efectivos y reconoce buenas acciones del equipo",
+        "q": "¿Por qué documentar «lo que salió bien» en revisiones posteriores al incidente?",
+        "wrong": [
+          "No se necesita, porque solo debe revisarse lo que falló, en la configuración descrita aquí",
+          "Los auditores lo requieren para certificación, según el procedimiento vigente en el equipo",
+          "Reemplaza la lista de acciones"
+        ],
+        "x": "Revisiones equilibradas construyen una cultura de seguridad más fuerte."
+      },
+      "5f222cde-ed1a-4e4a-80f6-350316e27c8f": {
+        "a": "Mostrar volumen de alertas, tasa de verdaderos positivos y MTTR en el tiempo, en este entorno",
+        "q": "¿Qué son los informes de tendencia en métricas SOC?",
+        "wrong": [
+          "Un pronóstico de ataques del próximo trimestre, en una configuración de producción convencional, en este caso",
+          "El conteo de alertas de un solo mes",
+          "Una clasificación de analistas individuales por número de tickets cerrados este mes"
+        ],
+        "x": "Las tendencias justifican decisiones de personal, herramientas y presupuesto."
+      },
+      "e9bf471d-c5d1-4498-b523-a4c15236a920": {
+        "a": "Con encuadre de riesgo: principales riesgos, estado de mitigación y tendencias, nunca afirmaciones absolutas",
+        "q": "Escenario: la junta pregunta «¿estamos seguros?» ¿Cómo debe responder el analista?",
+        "wrong": [
+          "«Sí, cumplimos cada marco»",
+          "«No; nada puede asegurarse»",
+          "Mostrar a la junta el conteo de conexiones bloqueadas del cortafuegos como prueba de cuántos ataques se detienen"
+        ],
+        "x": "«Seguro» no es un estado; la gestión de riesgo es la respuesta honesta."
+      },
+      "ed9677ec-1478-4804-85e5-dda95cf454d7": {
+        "a": "Declaraciones públicas coordinadas y fácticas hechas tras la remediación, preparadas con relaciones públicas y legal",
+        "q": "¿Qué es la comunicación de divulgación responsable?",
+        "wrong": [
+          "Publicar detalles técnicos e indicadores en cuanto se encuentra el fallo, antes de la corrección",
+          "No decir nada públicamente para evitar responsabilidad",
+          "Declaraciones emitidas por el SOC sin relaciones públicas ni legal"
+        ],
+        "x": "Controla la narrativa en vez de dejar que se propaguen rumores."
+      },
+      "f24ae772-3b9c-4783-8aab-73dfc29945a0": {
+        "a": "Investigaciones abiertas, acciones pendientes y elementos a vigilar",
+        "q": "¿Qué debe incluir una nota de entrega de turno SOC?",
+        "wrong": [
+          "La opinión personal del analista sobre cada caso abierto, en el marco del programa de seguridad vigente",
+          "Un conteo de alertas cerradas en el turno, como prevé el plan de respuesta de la organización",
+          "El pedido de almuerzo del próximo turno, en las condiciones operativas habituales del servicio"
+        ],
+        "x": "Buenas entregas evitan incidentes abandonados entre turnos."
+      },
+      "e9d71f6b-aa85-4f78-8c80-297854751146": {
+        "a": "Una clasificación de unidades de negocio o sistemas por su exposición a vulnerabilidades",
+        "q": "¿Qué es un tablero de riesgo en informes de vulnerabilidades?",
+        "wrong": [
+          "Una lista de cada CVE jamás publicado, en el marco del programa de seguridad vigente, como prevé el plan de respuesta de la organización",
+          "Un certificado de que un sistema no tiene vulnerabilidades, conforme a las prácticas establecidas para este tipo de situación",
+          "Una puntuación de qué tan rápido corre el escáner, en la configuración descrita aquí, según el procedimiento vigente en el equipo"
+        ],
+        "x": "Los tableros convierten hallazgos crudos en una comparación sobre la que la dirección puede actuar."
+      },
+      "a2273dc9-73f3-4304-b182-424b07c7f5fa": {
+        "a": "Acuerdos contractuales, gobernanza organizacional, interrupción de procesos de negocio, degradación de funcionalidad, sistemas heredados o propietarios, y disponibilidad de parches, para la mayoría de cargas",
+        "q": "¿Qué son los inhibidores de remediación?",
+        "wrong": [
+          "Una falta de interés del equipo de seguridad, que deja hallazgos abiertos meses porque nadie quiere ser dueño del trabajo de parcheo ni perseguir a los dueños de sistemas por una fecha",
+          "Demasiados analistas en el programa de vulnerabilidades",
+          "Escáneres que corren demasiado seguido"
+        ],
+        "x": "Nombrar el inhibidor convierte «no corregido» de excusa en riesgo gestionado."
+      },
+      "ff0abab3-fff1-4a2a-8d73-db3968e370d2": {
+        "a": "Lo aprendido sobre el adversario, compartido para que el próximo turno y la próxima detección se beneficien",
+        "q": "¿Qué es un informe interno de inteligencia de amenazas?",
+        "wrong": [
+          "Un comunicado de prensa público sobre el incidente",
+          "Una factura del proveedor por el feed de amenazas",
+          "Una lista de cada empleado que hizo clic en un enlace de phishing"
+        ],
+        "x": "Convierte lecciones del incidente en orientación de detección."
+      },
+      "931cb893-cbc9-459f-82c1-58cb05226acb": {
+        "a": "Cuánto tardan los incidentes desde la detección hasta el cierre",
+        "q": "¿Qué es el tiempo medio de cierre (MTTC)?",
+        "wrong": [
+          "Cuánto tarda cerrar la oficina del SOC cada noche",
+          "Cuánto permanece una vulnerabilidad en la cola del escáner, en el marco del programa de seguridad vigente",
+          "Cuánto tardan las copias en completarse, para este fin, como prevé el plan de respuesta de la organización"
+        ],
+        "x": "Síguelo junto a MTTD, MTTR y tiempo medio de remediación."
+      },
+      "0c2ce9bf-0a8b-44c1-817b-18e70d2d2d1e": {
+        "a": "Si la capa humana está mejorando, como muestran menos clics en phishing simulado en el tiempo",
+        "q": "¿Qué mide la tasa de clics de campañas de phishing?",
+        "wrong": [
+          "Qué tan rápido la puerta de correo bloquea spam, en el entorno de producción afectado por el incidente",
+          "Cuántos correos de phishing recibe el SOC cada día, siguiendo el proceso documentado para este tipo de alerta",
+          "Cuánto tardan los analistas en clasificar informes de phishing, en las condiciones operativas habituales del servicio"
+        ],
+        "x": "Es una métrica de informe, no una puntuación de castigo."
+      }
+    },
+    "summary": "Métricas de seguridad, comunicación ejecutiva e informes de cumplimiento. (Dominio 4.0)",
+    "title": "Informes y comunicación con interesados"
   }
 };
