@@ -74,8 +74,8 @@ export const LESSON_CONTENT_I18N = {
 // awss-governance, 2026-12-22), AI Engineering complete (9/9,
 // ai-ml-basics … ai-governance, 2026-12-22), Terraform complete
 // (9/9, tf-iac-basics … tf-prod-security, 2026-12-22) and C++
-// first 1 (1/9, cpp-basics, 2026-12-22) —
-// 180 lessons per language. Kept as the manifest a future track fills
+// complete (9/9, cpp-basics … cpp-safety, 2026-12-22) —
+// 188 lessons per language. Kept as the manifest a future track fills
 // in: lessons not yet translated, in lesson order, with exact
 // English-source counts (verified by lessonI18n.test.js).
 // Counts are per lesson, per language: fr and es each need this much work.

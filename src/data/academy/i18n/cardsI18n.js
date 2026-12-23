@@ -154,7 +154,13 @@
 // 1/9 lessons), with their lesson bodies; census 2,514 cards /
 // 152 decks / 39 puzzles. Correct-answer length ranks in this
 // tranche are near-uniform per language (fr 22/19/20/20, es
-// 21/19/20/21, longest→shortest; Terraform 18/18/18/17).
+// 21/19/20/21, longest→shortest; Terraform 18/18/18/17). Nineteenth
+// tranche (2026-12-22): C++ finisher cpp-types … cpp-safety (80/80
+// cards, 1 puzzle — C++ complete 9/9 lessons), with their lesson
+// bodies; census 2,594 cards / 160 decks / 40 puzzles. Correct-
+// answer length ranks in this tranche are uniform per language
+// (20/20/20/20, longest→shortest). C++ is not an exam pool, so no
+// exam flips under the all-or-nothing pool rule.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];

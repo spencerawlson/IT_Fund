@@ -1123,3 +1123,37 @@ then the next track in the remaining queue is C++ Programming
   reporting it.
   Deploy: FedServ pull + restart `itfund-backend` for premium
   lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
+
+## Phase 2 — C++ finisher (2026-12-22)
+
+Next batch of 8 lessons, chosen by learner-path order: C++
+Programming's last 8 lessons finish that course (9/9).
+
+- **Lesson bodies 8** (`cpp-types`, `cpp-control-functions`,
+  `cpp-pointers`, `cpp-oop`, `cpp-stl`, `cpp-raii`,
+  `cpp-modern-templates`, `cpp-safety`), authored in
+  `src/data/catalog/lessons/i18n/cpp.<lang>.js` (appended),
+  structure strictly parallel to the English sources (parity pinned
+  by `src/i18n/lessonI18n.test.js`). Census: 188/228 translated
+  lessons per language.
+- **Cards 80/80, puzzles 1** (the same 8 decks: 10 each, plus the
+  `cpp-stl` numeric puzzle), authored in
+  `src/data/academy/i18n/cpp.<lang>.js` (appended), keyed by the
+  shared card/puzzle UUIDs (progress/rev untouched), deck
+  titles/summaries reused from the catalogue tranche.
+  Correct-answer length ranks are uniform in this tranche
+  (20/20/20/20 per language, longest→shortest), so every overlay
+  pool stays inside the exporter's 20–30% per-rank guard (audit
+  B-001/B-011/B-012). Census: `translatedCards` 2,594/3,375,
+  `translatedDecks` 160/228, puzzles 40 per language. C++ is not an
+  exam pool, so no exam flips under the all-or-nothing pool rule.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind
+  the entitled content API; only excerpts and deck titles join the
+  public bundle (canary-pinned in `scripts/export-content.test.js`).
+- Remaining: 40/228 lesson bodies and 781/3,375 cards per
+  language (Go's lessons `go-basics` … are the nearest finishers;
+  then Rust, SQL, Docker and Kubernetes). Untranslated content
+  keeps serving English and reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium
+  lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
