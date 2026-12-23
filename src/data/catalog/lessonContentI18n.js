@@ -47,14 +47,16 @@ import terraformFr from './lessons/i18n/terraform.fr.js';
 import terraformEs from './lessons/i18n/terraform.es.js';
 import cppFr from './lessons/i18n/cpp.fr.js';
 import cppEs from './lessons/i18n/cpp.es.js';
+import goFr from './lessons/i18n/go.fr.js';
+import goEs from './lessons/i18n/go.es.js';
 
 /** Languages with lesson-body translations (English is the source). */
 export const LESSON_I18N_LANGS = ['fr', 'es'];
 
 /** @type {Record<string, Record<string, import('./schema').LessonContent>>} */
 export const LESSON_CONTENT_I18N = {
-  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr, ...gitFr, ...pythonFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr },
-  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs, ...gitEs, ...pythonEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs },
+  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr, ...gitFr, ...pythonFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr, ...goFr },
+  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs, ...gitEs, ...pythonEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs, ...goEs },
 };
 
 // Translation queue: empty — Security+ (9/9), CISSP (25/25, incl. all
@@ -74,8 +76,9 @@ export const LESSON_CONTENT_I18N = {
 // awss-governance, 2026-12-22), AI Engineering complete (9/9,
 // ai-ml-basics … ai-governance, 2026-12-22), Terraform complete
 // (9/9, tf-iac-basics … tf-prod-security, 2026-12-22) and C++
-// complete (9/9, cpp-basics … cpp-safety, 2026-12-22) —
-// 188 lessons per language. Kept as the manifest a future track fills
+// complete (9/9, cpp-basics … cpp-safety, 2026-12-22) and Go
+// complete (8/8, go-basics … go-stdlib-testing, 2026-12-23) —
+// 196 lessons per language. Kept as the manifest a future track fills
 // in: lessons not yet translated, in lesson order, with exact
 // English-source counts (verified by lessonI18n.test.js).
 // Counts are per lesson, per language: fr and es each need this much work.

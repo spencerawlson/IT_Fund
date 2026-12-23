@@ -41,7 +41,10 @@ client = TestClient(main.app, base_url="https://testserver")
 
 MONTHLY = "com.road2cissp.app.premium.monthly"
 YEARLY = "com.road2cissp.app.premium.yearly"
-NOW = datetime.datetime(2026, 11, 23, 12, 0, 0, tzinfo=datetime.timezone.utc)
+# Anchored to the real clock (truncated to seconds): the status/seat
+# paths compare current_period_end against real now, so a fixed NOW
+# turns this suite red 30 days after it is written.
+NOW = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
 
 
 def setup_function():

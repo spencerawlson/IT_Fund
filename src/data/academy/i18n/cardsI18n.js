@@ -160,6 +160,12 @@
 // bodies; census 2,594 cards / 160 decks / 40 puzzles. Correct-
 // answer length ranks in this tranche are uniform per language
 // (20/20/20/20, longest→shortest). C++ is not an exam pool, so no
+// exam flips under the all-or-nothing pool rule. Twentieth
+// tranche (2026-12-23): Go go-basics … go-stdlib-testing (80/80
+// cards, 3 puzzles — Go complete 8/8 lessons), with their lesson
+// bodies; census 2,674 cards / 168 decks / 43 puzzles. Correct-
+// answer length ranks in this tranche are uniform per language
+// (20/20/20/20, longest→shortest). Go is not an exam pool, so no
 // exam flips under the all-or-nothing pool rule.
 
 /** Languages with card overlays (English is the source). */
@@ -194,12 +200,14 @@ import terraformFr from './terraform.fr.js';
 import terraformEs from './terraform.es.js';
 import cppFr from './cpp.fr.js';
 import cppEs from './cpp.es.js';
+import goFr from './go.fr.js';
+import goEs from './go.es.js';
 import catalogueTitlesFr from './catalogue-titles.fr.js';
 import catalogueTitlesEs from './catalogue-titles.es.js';
 
 export const CARDS_I18N = {
   // Catalogue title/summary overlays first: card-complete deck overlays
   // spread after them replace their title-only entries whole.
-  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr },
-  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs },
+  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr, ...goFr },
+  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs, ...goEs },
 };
