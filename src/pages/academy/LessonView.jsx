@@ -584,6 +584,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-security-verbatim-16x9.mp4',
     poster: '/cl-security-video-poster.jpg',
   },
+  // Dec 23 lesson-video batch 3: Lessons cl-ccsp/cl-sre/saa-iam, EN/fr-FR/es together.
+  'cl-ccsp': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-ccsp-verbatim-16x9.mp4',
+    poster: '/cl-ccsp-video-poster.jpg',
+  },
+  'cl-sre': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-sre-verbatim-16x9.mp4',
+    poster: '/cl-sre-video-poster.jpg',
+  },
+  'saa-iam': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-iam-verbatim-16x9.mp4',
+    poster: '/saa-iam-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -1102,6 +1115,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cl-security': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-security-fr-verbatim-16x9.mp4', poster: '/cl-security-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-security-es-verbatim-16x9.mp4', poster: '/cl-security-es-video-poster.jpg' },
+  },
+  // Dec 23 lesson-video batch 3: Lessons cl-ccsp/cl-sre/saa-iam FR/ES.
+  'cl-ccsp': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-ccsp-fr-verbatim-16x9.mp4', poster: '/cl-ccsp-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-ccsp-es-verbatim-16x9.mp4', poster: '/cl-ccsp-es-video-poster.jpg' },
+  },
+  'cl-sre': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-sre-fr-verbatim-16x9.mp4', poster: '/cl-sre-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-sre-es-verbatim-16x9.mp4', poster: '/cl-sre-es-video-poster.jpg' },
+  },
+  'saa-iam': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-iam-fr-verbatim-16x9.mp4', poster: '/saa-iam-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-iam-es-verbatim-16x9.mp4', poster: '/saa-iam-es-video-poster.jpg' },
   },
 };
 
