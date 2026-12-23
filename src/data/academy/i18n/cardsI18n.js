@@ -179,6 +179,13 @@
 // Correct-answer length ranks in this tranche are uniform per
 // language (20/20/20/20, longest→shortest). SQL is not an exam
 // pool, so no exam flips under the all-or-nothing pool rule.
+// Twenty-third tranche (2026-12-23): Docker docker-basics …
+// docker-ops (80/80 cards, 2 puzzles — Docker complete 8/8
+// lessons), with their lesson bodies; census 2,914 cards / 192
+// decks / 51 puzzles. Correct-answer length ranks in this tranche
+// are uniform per language (20/20/20/20, longest→shortest).
+// Docker is not an exam pool, so no exam flips under the
+// all-or-nothing pool rule.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
@@ -218,12 +225,14 @@ import rustFr from './rust.fr.js';
 import rustEs from './rust.es.js';
 import sqlFr from './sql.fr.js';
 import sqlEs from './sql.es.js';
+import dockerFr from './docker.fr.js';
+import dockerEs from './docker.es.js';
 import catalogueTitlesFr from './catalogue-titles.fr.js';
 import catalogueTitlesEs from './catalogue-titles.es.js';
 
 export const CARDS_I18N = {
   // Catalogue title/summary overlays first: card-complete deck overlays
   // spread after them replace their title-only entries whole.
-  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr, ...goFr, ...rustFr, ...sqlFr },
-  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs, ...goEs, ...rustEs, ...sqlEs },
+  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr, ...goFr, ...rustFr, ...sqlFr, ...dockerFr },
+  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs, ...goEs, ...rustEs, ...sqlEs, ...dockerEs },
 };

@@ -18,6 +18,7 @@ import cppEn from '@/data/catalog/lessons/cpp';
 import goEn from '@/data/catalog/lessons/go';
 import rustEn from '@/data/catalog/lessons/rust';
 import sqlEn from '@/data/catalog/lessons/sql';
+import dockerEn from '@/data/catalog/lessons/docker';
 import { LESSON_CONTENT_I18N, LESSON_I18N_QUEUE } from '@/data/catalog/lessonContentI18n';
 import { freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public';
 import { getLessonContent, getFreeLessonContentSync, clearContentCache } from '@/lib/content';
@@ -42,7 +43,8 @@ import { getLessonExcerpt } from '@/data/academy';
 // cpp-basics … cpp-safety, 2026-12-22) and Go complete (8/8,
 // go-basics … go-stdlib-testing, 2026-12-23) and Rust complete (8/8,
 // rust-basics … rust-concurrency, 2026-12-23) and SQL complete (8/8,
-// sql-basics … sql-transactions-security, 2026-12-23), fr-FR + es — 212 lessons per
+// sql-basics … sql-transactions-security, 2026-12-23) and Docker complete (8/8,
+// docker-basics … docker-ops, 2026-12-23), fr-FR + es — 220 lessons per
 // language.
 // LESSON_I18N_QUEUE is empty.
 const CYBER37 = Object.keys(cyberEn);
@@ -57,10 +59,11 @@ const CPP9 = Object.keys(cppEn);
 const GO8 = Object.keys(goEn);
 const RUST8 = Object.keys(rustEn);
 const SQL8 = Object.keys(sqlEn);
+const DOCKER8 = Object.keys(dockerEn);
 const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn),
   ...Object.keys(introItEn), ...Object.keys(networkEn), ...Object.keys(linuxEn),
   ...CYBER37, ...Object.keys(gitEn),
-  ...Object.keys(pythonEn), ...ROUTING10, ...CLOUD9, ...SAA11, ...CYSA8, ...AWSS10, ...AI9, ...TF9, ...CPP9, ...GO8, ...RUST8, ...SQL8];
+  ...Object.keys(pythonEn), ...ROUTING10, ...CLOUD9, ...SAA11, ...CYSA8, ...AWSS10, ...AI9, ...TF9, ...CPP9, ...GO8, ...RUST8, ...SQL8, ...DOCKER8];
 const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn,
   ...cyberEn, ...gitEn,
   ...pythonEn, ...routingEn,
@@ -73,7 +76,8 @@ const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn,
   ...Object.fromEntries(CPP9.map((id) => [id, cppEn[id]])),
   ...Object.fromEntries(GO8.map((id) => [id, goEn[id]])),
   ...Object.fromEntries(RUST8.map((id) => [id, rustEn[id]])),
-  ...Object.fromEntries(SQL8.map((id) => [id, sqlEn[id]])) };
+  ...Object.fromEntries(SQL8.map((id) => [id, sqlEn[id]])),
+  ...Object.fromEntries(DOCKER8.map((id) => [id, dockerEn[id]])) };
 
 function shape(lesson) {
   return {
@@ -87,8 +91,8 @@ function shape(lesson) {
   };
 }
 
-describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber 37 + Git + Python + Routing 10 + Cloud 9 + AWS SAA 11 + CySA+ 8 + AWS Security 10 + AI 9 + Terraform 9 + C++ 9 + Go 8 + Rust 8 + SQL 8, fr/es)', () => {
-  it('translates all Security+, CISSP, Intro IT, Networking, Linux, all 37 Cyber, all Git, all Python, all Routing, all Cloud, all AWS SAA, all CySA+, all AWS Security, all AI, all Terraform, all C++, all Go, all Rust and all SQL lessons in fr and es', () => {
+describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber 37 + Git + Python + Routing 10 + Cloud 9 + AWS SAA 11 + CySA+ 8 + AWS Security 10 + AI 9 + Terraform 9 + C++ 9 + Go 8 + Rust 8 + SQL 8 + Docker 8, fr/es)', () => {
+  it('translates all Security+, CISSP, Intro IT, Networking, Linux, all 37 Cyber, all Git, all Python, all Routing, all Cloud, all AWS SAA, all CySA+, all AWS Security, all AI, all Terraform, all C++, all Go, all Rust, all SQL and all Docker lessons in fr and es', () => {
     for (const lang of ['fr', 'es']) {
       expect(Object.keys(LESSON_CONTENT_I18N[lang]).sort()).toEqual([...TRANSLATED].sort());
     }
@@ -255,8 +259,12 @@ describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber
     expect(getLessonExcerpt('sql-basics', 'es')).toContain('Casi todas las aplicaciones');
     expect(getLessonExcerpt('sql-transactions-security', 'fr')).not.toBe(getLessonExcerpt('sql-transactions-security', 'en'));
     expect(getLessonExcerpt('sql-transactions-security', 'es')).not.toBe(getLessonExcerpt('sql-transactions-security', 'en'));
-    // docker-basics is not translated yet: French falls back to English.
-    expect(getLessonExcerpt('docker-basics', 'fr')).toBe(getLessonExcerpt('docker-basics', 'en'));
+    expect(getLessonExcerpt('docker-basics', 'fr')).toContain('Avant les conteneurs');
+    expect(getLessonExcerpt('docker-basics', 'es')).toContain('Antes de los contenedores');
+    expect(getLessonExcerpt('docker-ops', 'fr')).not.toBe(getLessonExcerpt('docker-ops', 'en'));
+    expect(getLessonExcerpt('docker-ops', 'es')).not.toBe(getLessonExcerpt('docker-ops', 'en'));
+    // k8s-basics is not translated yet: French falls back to English.
+    expect(getLessonExcerpt('k8s-basics', 'fr')).toBe(getLessonExcerpt('k8s-basics', 'en'));
     expect(getLessonExcerpt('no-such-lesson', 'fr')).toBe('');
     expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual([]);
     // Deep dives serve translated excerpts in both languages.
