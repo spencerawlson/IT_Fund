@@ -147,7 +147,14 @@
 // Terraform 2/9 lessons), with their lesson bodies; census 2,433
 // cards / 144 decks / 36 puzzles. Correct-answer length ranks in
 // this tranche are near-uniform per language (22/21/22/21,
-// longest→shortest; AI 16/16/16/16, Terraform 6/5/6/5).
+// longest→shortest; AI 16/16/16/16, Terraform 6/5/6/5). Eighteenth
+// tranche (2026-12-22): Terraform finisher tf-resources …
+// tf-prod-security (71/71 cards, 1 puzzle — Terraform complete
+// 9/9 lessons) plus C++ cpp-basics (10/10 cards, 2 puzzles — C++
+// 1/9 lessons), with their lesson bodies; census 2,514 cards /
+// 152 decks / 39 puzzles. Correct-answer length ranks in this
+// tranche are near-uniform per language (fr 22/19/20/20, es
+// 21/19/20/21, longest→shortest; Terraform 18/18/18/17).
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
@@ -179,12 +186,14 @@ import aiFr from './ai.fr.js';
 import aiEs from './ai.es.js';
 import terraformFr from './terraform.fr.js';
 import terraformEs from './terraform.es.js';
+import cppFr from './cpp.fr.js';
+import cppEs from './cpp.es.js';
 import catalogueTitlesFr from './catalogue-titles.fr.js';
 import catalogueTitlesEs from './catalogue-titles.es.js';
 
 export const CARDS_I18N = {
   // Catalogue title/summary overlays first: card-complete deck overlays
   // spread after them replace their title-only entries whole.
-  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr },
-  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs },
+  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr },
+  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs },
 };
