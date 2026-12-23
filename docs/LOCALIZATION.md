@@ -1260,3 +1260,39 @@ Databases' 8 lessons finish that course (8/8).
   English and reporting it.
   Deploy: FedServ pull + restart `itfund-backend` for premium
   lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
+
+## Phase 2 — Docker complete (2026-12-23)
+
+Next batch of 8 lessons, chosen by learner-path order: Docker's
+8 lessons finish that course (8/8).
+
+- **Lesson bodies 8** (`docker-basics`, `docker-images`,
+  `docker-run`, `docker-data-net`, `docker-compose`,
+  `docker-registry`, `docker-optimization-security`,
+  `docker-ops`), authored in
+  `src/data/catalog/lessons/i18n/docker.<lang>.js`, structure
+  strictly parallel to the English sources (parity pinned by
+  `src/i18n/lessonI18n.test.js`). Census: 220/228 translated
+  lessons per language.
+- **Cards 80/80, puzzles 2** (the same 8 decks: 10 each, plus the
+  `docker-images` and `docker-optimization-security` order
+  puzzles), authored in `src/data/academy/i18n/docker.<lang>.js`,
+  keyed by the shared card/puzzle UUIDs (progress/rev untouched),
+  deck titles/summaries reused from the catalogue tranche.
+  Correct-answer length ranks are uniform in this tranche
+  (20/20/20/20 per language, longest→shortest), so every overlay
+  pool stays inside the exporter's 20–30% per-rank guard (audit
+  B-001/B-011/B-012). Census: `translatedCards` 2,914/3,375,
+  `translatedDecks` 192/228, puzzles 51 per language. Docker is
+  not an exam pool, so no exam flips under the all-or-nothing
+  pool rule.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind
+  the entitled content API; only excerpts and deck titles join the
+  public bundle (canary-pinned in `scripts/export-content.test.js`).
+- Remaining: 8/228 lesson bodies and 461/3,375 cards per
+  language (Kubernetes' lessons `k8s-basics` … are the final
+  finishers). Untranslated content keeps serving English and
+  reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium
+  lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
