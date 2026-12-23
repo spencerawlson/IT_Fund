@@ -610,6 +610,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-ha-compute-verbatim-16x9.mp4',
     poster: '/saa-ha-compute-video-poster.jpg',
   },
+  // Dec 23 lesson-video batch 5: Lessons saa-decoupling/saa-backup-dr/saa-storage, EN/fr-FR/es together.
+  'saa-decoupling': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-decoupling-verbatim-16x9.mp4',
+    poster: '/saa-decoupling-video-poster.jpg',
+  },
+  'saa-backup-dr': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-backup-dr-verbatim-16x9.mp4',
+    poster: '/saa-backup-dr-video-poster.jpg',
+  },
+  'saa-storage': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-verbatim-16x9.mp4',
+    poster: '/saa-storage-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -1154,6 +1167,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'saa-ha-compute': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-ha-compute-fr-verbatim-16x9.mp4', poster: '/saa-ha-compute-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-ha-compute-es-verbatim-16x9.mp4', poster: '/saa-ha-compute-es-video-poster.jpg' },
+  },
+  // Dec 23 lesson-video batch 5: Lessons saa-decoupling/saa-backup-dr/saa-storage FR/ES.
+  'saa-decoupling': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-decoupling-fr-verbatim-16x9.mp4', poster: '/saa-decoupling-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-decoupling-es-verbatim-16x9.mp4', poster: '/saa-decoupling-es-video-poster.jpg' },
+  },
+  'saa-backup-dr': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-backup-dr-fr-verbatim-16x9.mp4', poster: '/saa-backup-dr-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-backup-dr-es-verbatim-16x9.mp4', poster: '/saa-backup-dr-es-video-poster.jpg' },
+  },
+  'saa-storage': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-fr-verbatim-16x9.mp4', poster: '/saa-storage-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-es-verbatim-16x9.mp4', poster: '/saa-storage-es-video-poster.jpg' },
   },
 };
 
