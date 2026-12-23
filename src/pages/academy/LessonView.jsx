@@ -571,6 +571,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-networking-verbatim-16x9.mp4',
     poster: '/cl-networking-video-poster.jpg',
   },
+  // Dec 23 lesson-video batch 2: Lessons cl-architecture/cl-containers-iac/cl-security, EN/fr-FR/es together.
+  'cl-architecture': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-architecture-verbatim-16x9.mp4',
+    poster: '/cl-architecture-video-poster.jpg',
+  },
+  'cl-containers-iac': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-containers-iac-verbatim-16x9.mp4',
+    poster: '/cl-containers-iac-video-poster.jpg',
+  },
+  'cl-security': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-security-verbatim-16x9.mp4',
+    poster: '/cl-security-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -1076,6 +1089,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cl-networking': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-networking-fr-verbatim-16x9.mp4', poster: '/cl-networking-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-networking-es-verbatim-16x9.mp4', poster: '/cl-networking-es-video-poster.jpg' },
+  },
+  // Dec 23 lesson-video batch 2: Lessons cl-architecture/cl-containers-iac/cl-security FR/ES.
+  'cl-architecture': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-architecture-fr-verbatim-16x9.mp4', poster: '/cl-architecture-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-architecture-es-verbatim-16x9.mp4', poster: '/cl-architecture-es-video-poster.jpg' },
+  },
+  'cl-containers-iac': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-containers-iac-fr-verbatim-16x9.mp4', poster: '/cl-containers-iac-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-containers-iac-es-verbatim-16x9.mp4', poster: '/cl-containers-iac-es-video-poster.jpg' },
+  },
+  'cl-security': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-security-fr-verbatim-16x9.mp4', poster: '/cl-security-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-security-es-verbatim-16x9.mp4', poster: '/cl-security-es-video-poster.jpg' },
   },
 };
 
