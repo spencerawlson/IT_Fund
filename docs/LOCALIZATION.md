@@ -1225,3 +1225,38 @@ Programming's 8 lessons finish that course (8/8).
   keeps serving English and reporting it.
   Deploy: FedServ pull + restart `itfund-backend` for premium
   lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
+
+## Phase 2 — SQL complete (2026-12-23)
+
+Next batch of 8 lessons, chosen by learner-path order: SQL
+Databases' 8 lessons finish that course (8/8).
+
+- **Lesson bodies 8** (`sql-basics`, `sql-select`,
+  `sql-aggregates`, `sql-joins`, `sql-ddl-dml`, `sql-subqueries`,
+  `sql-indexes-norm`, `sql-transactions-security`), authored in
+  `src/data/catalog/lessons/i18n/sql.<lang>.js`, structure strictly
+  parallel to the English sources (parity pinned by
+  `src/i18n/lessonI18n.test.js`). Census: 212/228 translated
+  lessons per language.
+- **Cards 80/80, puzzles 3** (the same 8 decks: 10 each, plus the
+  `sql-select` order/numeric puzzles and the
+  `sql-transactions-security` order puzzle), authored in
+  `src/data/academy/i18n/sql.<lang>.js`, keyed by the shared
+  card/puzzle UUIDs (progress/rev untouched), deck titles/summaries
+  reused from the catalogue tranche. Correct-answer length ranks
+  are uniform in this tranche (20/20/20/20 per language,
+  longest→shortest), so every overlay pool stays inside the
+  exporter's 20–30% per-rank guard (audit B-001/B-011/B-012).
+  Census: `translatedCards` 2,834/3,375, `translatedDecks`
+  184/228, puzzles 49 per language. SQL is not an exam pool, so no
+  exam flips under the all-or-nothing pool rule.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind
+  the entitled content API; only excerpts and deck titles join the
+  public bundle (canary-pinned in `scripts/export-content.test.js`).
+- Remaining: 16/228 lesson bodies and 541/3,375 cards per
+  language (Docker's lessons `docker-basics` … are the nearest
+  finishers; then Kubernetes). Untranslated content keeps serving
+  English and reporting it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium
+  lesson/card bodies; frontend (excerpts, deck titles) via Vercel.

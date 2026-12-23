@@ -172,7 +172,13 @@
 // bodies; census 2,754 cards / 176 decks / 46 puzzles. Correct-
 // answer length ranks in this tranche are uniform per language
 // (20/20/20/20, longest→shortest). Rust is not an exam pool, so no
-// exam flips under the all-or-nothing pool rule.
+// exam flips under the all-or-nothing pool rule. Twenty-second
+// tranche (2026-12-23): SQL sql-basics … sql-transactions-security
+// (80/80 cards, 3 puzzles — SQL complete 8/8 lessons), with their
+// lesson bodies; census 2,834 cards / 184 decks / 49 puzzles.
+// Correct-answer length ranks in this tranche are uniform per
+// language (20/20/20/20, longest→shortest). SQL is not an exam
+// pool, so no exam flips under the all-or-nothing pool rule.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
@@ -210,12 +216,14 @@ import goFr from './go.fr.js';
 import goEs from './go.es.js';
 import rustFr from './rust.fr.js';
 import rustEs from './rust.es.js';
+import sqlFr from './sql.fr.js';
+import sqlEs from './sql.es.js';
 import catalogueTitlesFr from './catalogue-titles.fr.js';
 import catalogueTitlesEs from './catalogue-titles.es.js';
 
 export const CARDS_I18N = {
   // Catalogue title/summary overlays first: card-complete deck overlays
   // spread after them replace their title-only entries whole.
-  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr, ...goFr, ...rustFr },
-  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs, ...goEs, ...rustEs },
+  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr, ...goFr, ...rustFr, ...sqlFr },
+  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs, ...goEs, ...rustEs, ...sqlEs },
 };
