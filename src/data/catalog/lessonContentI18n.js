@@ -55,14 +55,16 @@ import sqlFr from './lessons/i18n/sql.fr.js';
 import sqlEs from './lessons/i18n/sql.es.js';
 import dockerFr from './lessons/i18n/docker.fr.js';
 import dockerEs from './lessons/i18n/docker.es.js';
+import kubernetesFr from './lessons/i18n/kubernetes.fr.js';
+import kubernetesEs from './lessons/i18n/kubernetes.es.js';
 
 /** Languages with lesson-body translations (English is the source). */
 export const LESSON_I18N_LANGS = ['fr', 'es'];
 
 /** @type {Record<string, Record<string, import('./schema').LessonContent>>} */
 export const LESSON_CONTENT_I18N = {
-  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr, ...gitFr, ...pythonFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr, ...goFr, ...rustFr, ...sqlFr, ...dockerFr },
-  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs, ...gitEs, ...pythonEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs, ...goEs, ...rustEs, ...sqlEs, ...dockerEs },
+  fr: { ...securityFr, ...cisspFr, ...introItFr, ...networkFr, ...linuxFr, ...routingFr, ...cyberFr, ...gitFr, ...pythonFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr, ...goFr, ...rustFr, ...sqlFr, ...dockerFr, ...kubernetesFr },
+  es: { ...securityEs, ...cisspEs, ...introItEs, ...networkEs, ...linuxEs, ...routingEs, ...cyberEs, ...gitEs, ...pythonEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs, ...goEs, ...rustEs, ...sqlEs, ...dockerEs, ...kubernetesEs },
 };
 
 // Translation queue: empty — Security+ (9/9), CISSP (25/25, incl. all
@@ -87,7 +89,9 @@ export const LESSON_CONTENT_I18N = {
 // complete (8/8, rust-basics … rust-concurrency, 2026-12-23) and SQL
 // complete (8/8, sql-basics … sql-transactions-security,
 // 2026-12-23) and Docker complete (8/8, docker-basics …
-// docker-ops, 2026-12-23) — 220 lessons per language. Kept as the manifest a future track fills
+// docker-ops, 2026-12-23) and Kubernetes complete (8/8,
+// k8s-basics … k8s-security, 2026-12-23) — 228/228 lessons per
+// language, every lesson body translated. Kept as the manifest a future track fills
 // in: lessons not yet translated, in lesson order, with exact
 // English-source counts (verified by lessonI18n.test.js).
 // Counts are per lesson, per language: fr and es each need this much work.

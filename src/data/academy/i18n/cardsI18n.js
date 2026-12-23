@@ -185,7 +185,15 @@
 // decks / 51 puzzles. Correct-answer length ranks in this tranche
 // are uniform per language (20/20/20/20, longest→shortest).
 // Docker is not an exam pool, so no exam flips under the
-// all-or-nothing pool rule.
+// all-or-nothing pool rule. Twenty-fourth (final lesson) tranche
+// (2026-12-23): Kubernetes k8s-basics … k8s-security (80/80 cards,
+// 2 puzzles — Kubernetes complete 8/8 lessons, 228/228 lesson
+// bodies per language), with their lesson bodies; census 2,994
+// cards / 200 decks / 53 puzzles. Correct-answer length ranks in
+// this tranche are uniform per language (20/20/20/20,
+// longest→shortest). Kubernetes is not an exam pool (k8s-security
+// is CISSP D8-tagged supplementary material), so no exam flips
+// under the all-or-nothing pool rule.
 
 /** Languages with card overlays (English is the source). */
 export const CARDS_I18N_LANGS = ['fr', 'es'];
@@ -227,12 +235,14 @@ import sqlFr from './sql.fr.js';
 import sqlEs from './sql.es.js';
 import dockerFr from './docker.fr.js';
 import dockerEs from './docker.es.js';
+import kubernetesFr from './kubernetes.fr.js';
+import kubernetesEs from './kubernetes.es.js';
 import catalogueTitlesFr from './catalogue-titles.fr.js';
 import catalogueTitlesEs from './catalogue-titles.es.js';
 
 export const CARDS_I18N = {
   // Catalogue title/summary overlays first: card-complete deck overlays
   // spread after them replace their title-only entries whole.
-  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr, ...goFr, ...rustFr, ...sqlFr, ...dockerFr },
-  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs, ...goEs, ...rustEs, ...sqlEs, ...dockerEs },
+  fr: { ...catalogueTitlesFr, ...freeDecksFr, ...securityFr, ...cisspFr, ...cyberFr, ...gitFr, ...pythonFr, ...routingFr, ...cloudFr, ...awsSaaFr, ...cysaFr, ...awsSecurityFr, ...aiFr, ...terraformFr, ...cppFr, ...goFr, ...rustFr, ...sqlFr, ...dockerFr, ...kubernetesFr },
+  es: { ...catalogueTitlesEs, ...freeDecksEs, ...securityEs, ...cisspEs, ...cyberEs, ...gitEs, ...pythonEs, ...routingEs, ...cloudEs, ...awsSaaEs, ...cysaEs, ...awsSecurityEs, ...aiEs, ...terraformEs, ...cppEs, ...goEs, ...rustEs, ...sqlEs, ...dockerEs, ...kubernetesEs },
 };
