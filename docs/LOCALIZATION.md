@@ -1296,3 +1296,42 @@ Next batch of 8 lessons, chosen by learner-path order: Docker's
   reporting it.
   Deploy: FedServ pull + restart `itfund-backend` for premium
   lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
+
+## Phase 2 — Kubernetes complete, final lesson batch (2026-12-23)
+
+Final batch of 8 lessons, chosen by learner-path order:
+Kubernetes' 8 lessons finish that course (8/8) and complete the
+lesson-body catalogue.
+
+- **Lesson bodies 8** (`k8s-basics`, `k8s-workloads`,
+  `k8s-config`, `k8s-networking`, `k8s-storage`,
+  `k8s-deployments`, `k8s-operations`, `k8s-security`), authored
+  in `src/data/catalog/lessons/i18n/kubernetes.<lang>.js`,
+  structure strictly parallel to the English sources (parity
+  pinned by `src/i18n/lessonI18n.test.js`). Census: **228/228
+  translated lessons per language** — every lesson body now
+  serves fr-FR and es.
+- **Cards 80/80, puzzles 2** (the same 8 decks: 10 each, plus the
+  `k8s-workloads` and `k8s-networking` order puzzles), authored
+  in `src/data/academy/i18n/kubernetes.<lang>.js`, keyed by the
+  shared card/puzzle UUIDs (progress/rev untouched), deck
+  titles/summaries reused from the catalogue tranche.
+  Correct-answer length ranks are uniform in this tranche
+  (20/20/20/20 per language, longest→shortest), so every overlay
+  pool stays inside the exporter's 20–30% per-rank guard (audit
+  B-001/B-011/B-012). Census: `translatedCards` 2,994/3,375,
+  `translatedDecks` 200/228, puzzles 53 per language. Kubernetes
+  is not an exam pool (`k8s-security` is CISSP D8-tagged
+  supplementary material), so no exam flips under the
+  all-or-nothing pool rule.
+- Commands, code, paths and acronyms stay English; comments and
+  labels are translated. Premium bodies/card answers stay behind
+  the entitled content API; only excerpts and deck titles join the
+  public bundle (canary-pinned in `scripts/export-content.test.js`).
+- Remaining: 0/228 lesson bodies; 381/3,375 cards per language
+  sit in decks whose lesson bodies are translated but whose
+  cards are not yet (Intro IT / Networking / Linux non-free
+  decks). Untranslated cards keep serving English and reporting
+  it.
+  Deploy: FedServ pull + restart `itfund-backend` for premium
+  lesson/card bodies; frontend (excerpts, deck titles) via Vercel.
