@@ -15,6 +15,7 @@ import awsSecurityEn from '@/data/catalog/lessons/aws-security';
 import aiEn from '@/data/catalog/lessons/ai';
 import terraformEn from '@/data/catalog/lessons/terraform';
 import cppEn from '@/data/catalog/lessons/cpp';
+import goEn from '@/data/catalog/lessons/go';
 import { LESSON_CONTENT_I18N, LESSON_I18N_QUEUE } from '@/data/catalog/lessonContentI18n';
 import { freeLessonContentI18n, lessonExcerptsI18n } from '@/data/content-public';
 import { getLessonContent, getFreeLessonContentSync, clearContentCache } from '@/lib/content';
@@ -36,7 +37,8 @@ import { getLessonExcerpt } from '@/data/academy';
 // Engineering complete (9/9, ai-ml-basics … ai-governance,
 // 2026-12-22), Terraform complete (9/9, tf-iac-basics …
 // tf-prod-security, 2026-12-22) and C++ complete (9/9,
-// cpp-basics … cpp-safety, 2026-12-22), fr-FR + es — 188 lessons per
+// cpp-basics … cpp-safety, 2026-12-22) and Go complete (8/8,
+// go-basics … go-stdlib-testing, 2026-12-23), fr-FR + es — 196 lessons per
 // language.
 // LESSON_I18N_QUEUE is empty.
 const CYBER37 = Object.keys(cyberEn);
@@ -48,10 +50,11 @@ const AWSS10 = Object.keys(awsSecurityEn);
 const AI9 = Object.keys(aiEn);
 const TF9 = Object.keys(terraformEn);
 const CPP9 = Object.keys(cppEn);
+const GO8 = Object.keys(goEn);
 const TRANSLATED = [...Object.keys(securityEn), ...Object.keys(cisspEn),
   ...Object.keys(introItEn), ...Object.keys(networkEn), ...Object.keys(linuxEn),
   ...CYBER37, ...Object.keys(gitEn),
-  ...Object.keys(pythonEn), ...ROUTING10, ...CLOUD9, ...SAA11, ...CYSA8, ...AWSS10, ...AI9, ...TF9, ...CPP9];
+  ...Object.keys(pythonEn), ...ROUTING10, ...CLOUD9, ...SAA11, ...CYSA8, ...AWSS10, ...AI9, ...TF9, ...CPP9, ...GO8];
 const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn,
   ...cyberEn, ...gitEn,
   ...pythonEn, ...routingEn,
@@ -61,7 +64,8 @@ const EN = { ...securityEn, ...cisspEn, ...introItEn, ...networkEn, ...linuxEn,
   ...Object.fromEntries(AWSS10.map((id) => [id, awsSecurityEn[id]])),
   ...Object.fromEntries(AI9.map((id) => [id, aiEn[id]])),
   ...Object.fromEntries(TF9.map((id) => [id, terraformEn[id]])),
-  ...Object.fromEntries(CPP9.map((id) => [id, cppEn[id]])) };
+  ...Object.fromEntries(CPP9.map((id) => [id, cppEn[id]])),
+  ...Object.fromEntries(GO8.map((id) => [id, goEn[id]])) };
 
 function shape(lesson) {
   return {
@@ -75,8 +79,8 @@ function shape(lesson) {
   };
 }
 
-describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber 37 + Git + Python + Routing 10 + Cloud 9 + AWS SAA 11 + CySA+ 8 + AWS Security 10 + AI 9 + Terraform 9 + C++ 9, fr/es)', () => {
-  it('translates all Security+, CISSP, Intro IT, Networking, Linux, all 37 Cyber, all Git, all Python, all Routing, all Cloud, all AWS SAA, all CySA+, all AWS Security, all AI, all Terraform and all C++ lessons in fr and es', () => {
+describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber 37 + Git + Python + Routing 10 + Cloud 9 + AWS SAA 11 + CySA+ 8 + AWS Security 10 + AI 9 + Terraform 9 + C++ 9 + Go 8, fr/es)', () => {
+  it('translates all Security+, CISSP, Intro IT, Networking, Linux, all 37 Cyber, all Git, all Python, all Routing, all Cloud, all AWS SAA, all CySA+, all AWS Security, all AI, all Terraform, all C++ and all Go lessons in fr and es', () => {
     for (const lang of ['fr', 'es']) {
       expect(Object.keys(LESSON_CONTENT_I18N[lang]).sort()).toEqual([...TRANSLATED].sort());
     }
@@ -231,8 +235,12 @@ describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber
     expect(getLessonExcerpt('cpp-basics', 'es')).toContain('C++ es un lenguaje compilado');
     expect(getLessonExcerpt('cpp-types', 'fr')).toContain('C++ est typé statiquement');
     expect(getLessonExcerpt('cpp-safety', 'es')).not.toBe(getLessonExcerpt('cpp-safety', 'en'));
-    // go-basics is not translated yet: French falls back to English.
-    expect(getLessonExcerpt('go-basics', 'fr')).toBe(getLessonExcerpt('go-basics', 'en'));
+    expect(getLessonExcerpt('go-basics', 'fr')).toContain('Go est un langage compilé');
+    expect(getLessonExcerpt('go-basics', 'es')).toContain('Go es un lenguaje compilado');
+    expect(getLessonExcerpt('go-concurrency', 'fr')).not.toBe(getLessonExcerpt('go-concurrency', 'en'));
+    expect(getLessonExcerpt('go-stdlib-testing', 'es')).not.toBe(getLessonExcerpt('go-stdlib-testing', 'en'));
+    // rust-basics is not translated yet: French falls back to English.
+    expect(getLessonExcerpt('rust-basics', 'fr')).toBe(getLessonExcerpt('rust-basics', 'en'));
     expect(getLessonExcerpt('no-such-lesson', 'fr')).toBe('');
     expect(LESSON_I18N_QUEUE.map((q) => q.lessonId)).toEqual([]);
     // Deep dives serve translated excerpts in both languages.
