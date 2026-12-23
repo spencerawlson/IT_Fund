@@ -597,6 +597,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-iam-verbatim-16x9.mp4',
     poster: '/saa-iam-video-poster.jpg',
   },
+  // Dec 23 lesson-video batch 4: Lessons saa-network-security/saa-data-protection/saa-ha-compute, EN/fr-FR/es together.
+  'saa-network-security': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-network-security-verbatim-16x9.mp4',
+    poster: '/saa-network-security-video-poster.jpg',
+  },
+  'saa-data-protection': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-data-protection-verbatim-16x9.mp4',
+    poster: '/saa-data-protection-video-poster.jpg',
+  },
+  'saa-ha-compute': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-ha-compute-verbatim-16x9.mp4',
+    poster: '/saa-ha-compute-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -1128,6 +1141,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'saa-iam': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-iam-fr-verbatim-16x9.mp4', poster: '/saa-iam-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-iam-es-verbatim-16x9.mp4', poster: '/saa-iam-es-video-poster.jpg' },
+  },
+  // Dec 23 lesson-video batch 4: Lessons saa-network-security/saa-data-protection/saa-ha-compute FR/ES.
+  'saa-network-security': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-network-security-fr-verbatim-16x9.mp4', poster: '/saa-network-security-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-network-security-es-verbatim-16x9.mp4', poster: '/saa-network-security-es-video-poster.jpg' },
+  },
+  'saa-data-protection': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-data-protection-fr-verbatim-16x9.mp4', poster: '/saa-data-protection-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-data-protection-es-verbatim-16x9.mp4', poster: '/saa-data-protection-es-video-poster.jpg' },
+  },
+  'saa-ha-compute': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-ha-compute-fr-verbatim-16x9.mp4', poster: '/saa-ha-compute-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-ha-compute-es-verbatim-16x9.mp4', poster: '/saa-ha-compute-es-video-poster.jpg' },
   },
 };
 
