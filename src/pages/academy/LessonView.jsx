@@ -532,6 +532,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-troubleshooting-verbatim-16x9.mp4',
     poster: '/rt-routing-troubleshooting-video-poster.jpg',
   },
+  // Dec 22 Security+ scenarios batch: Lessons secplus-netarch-scenarios/secplus-dataprotect-scenarios/secplus-resilience-scenarios, EN/fr-FR/es together.
+  'secplus-netarch-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-netarch-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-netarch-scenarios-video-poster.jpg',
+  },
+  'secplus-dataprotect-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-dataprotect-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-dataprotect-scenarios-video-poster.jpg',
+  },
+  'secplus-resilience-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-resilience-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-resilience-scenarios-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -998,6 +1011,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'rt-routing-troubleshooting': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-troubleshooting-fr-verbatim-16x9.mp4', poster: '/rt-routing-troubleshooting-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-troubleshooting-es-verbatim-16x9.mp4', poster: '/rt-routing-troubleshooting-es-video-poster.jpg' },
+  },
+  // Dec 22 Security+ scenarios batch: Lessons secplus-netarch-scenarios/secplus-dataprotect-scenarios/secplus-resilience-scenarios FR/ES.
+  'secplus-netarch-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-netarch-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-netarch-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-netarch-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-netarch-scenarios-es-video-poster.jpg' },
+  },
+  'secplus-dataprotect-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-dataprotect-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-dataprotect-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-dataprotect-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-dataprotect-scenarios-es-video-poster.jpg' },
+  },
+  'secplus-resilience-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-resilience-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-resilience-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-resilience-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-resilience-scenarios-es-video-poster.jpg' },
   },
 };
 
