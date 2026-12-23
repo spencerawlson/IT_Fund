@@ -623,6 +623,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-verbatim-16x9.mp4',
     poster: '/saa-storage-video-poster.jpg',
   },
+  // Dec 23 lesson-video batch 6: Lessons saa-databases/saa-caching-cdn/saa-compute-cost, EN/fr-FR/es together.
+  'saa-databases': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-databases-verbatim-16x9.mp4',
+    poster: '/saa-databases-video-poster.jpg',
+  },
+  'saa-caching-cdn': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-caching-cdn-verbatim-16x9.mp4',
+    poster: '/saa-caching-cdn-video-poster.jpg',
+  },
+  'saa-compute-cost': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-compute-cost-verbatim-16x9.mp4',
+    poster: '/saa-compute-cost-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -1180,6 +1193,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'saa-storage': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-fr-verbatim-16x9.mp4', poster: '/saa-storage-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-es-verbatim-16x9.mp4', poster: '/saa-storage-es-video-poster.jpg' },
+  },
+  // Dec 23 lesson-video batch 6: Lessons saa-databases/saa-caching-cdn/saa-compute-cost FR/ES.
+  'saa-databases': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-databases-fr-verbatim-16x9.mp4', poster: '/saa-databases-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-databases-es-verbatim-16x9.mp4', poster: '/saa-databases-es-video-poster.jpg' },
+  },
+  'saa-caching-cdn': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-caching-cdn-fr-verbatim-16x9.mp4', poster: '/saa-caching-cdn-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-caching-cdn-es-verbatim-16x9.mp4', poster: '/saa-caching-cdn-es-video-poster.jpg' },
+  },
+  'saa-compute-cost': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-compute-cost-fr-verbatim-16x9.mp4', poster: '/saa-compute-cost-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-compute-cost-es-verbatim-16x9.mp4', poster: '/saa-compute-cost-es-video-poster.jpg' },
   },
 };
 
