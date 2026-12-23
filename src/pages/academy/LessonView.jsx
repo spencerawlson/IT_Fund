@@ -558,6 +558,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-risk-scenarios-verbatim-16x9.mp4',
     poster: '/secplus-risk-scenarios-video-poster.jpg',
   },
+  // Dec 23 lesson-video batch: Lessons secplus-governance-scenarios/secplus-thirdparty-scenarios/cl-networking, EN/fr-FR/es together.
+  'secplus-governance-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-governance-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-governance-scenarios-video-poster.jpg',
+  },
+  'secplus-thirdparty-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-thirdparty-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-thirdparty-scenarios-video-poster.jpg',
+  },
+  'cl-networking': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-networking-verbatim-16x9.mp4',
+    poster: '/cl-networking-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -1050,6 +1063,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'secplus-risk-scenarios': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-risk-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-risk-scenarios-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-risk-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-risk-scenarios-es-video-poster.jpg' },
+  },
+  // Dec 23 lesson-video batch: Lessons secplus-governance-scenarios/secplus-thirdparty-scenarios/cl-networking FR/ES.
+  'secplus-governance-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-governance-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-governance-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-governance-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-governance-scenarios-es-video-poster.jpg' },
+  },
+  'secplus-thirdparty-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-thirdparty-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-thirdparty-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-thirdparty-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-thirdparty-scenarios-es-video-poster.jpg' },
+  },
+  'cl-networking': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-networking-fr-verbatim-16x9.mp4', poster: '/cl-networking-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-networking-es-verbatim-16x9.mp4', poster: '/cl-networking-es-video-poster.jpg' },
   },
 };
 
