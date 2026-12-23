@@ -545,6 +545,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-resilience-scenarios-verbatim-16x9.mp4',
     poster: '/secplus-resilience-scenarios-video-poster.jpg',
   },
+  // Dec 22 Security+ scenarios batch: Lessons secplus-concepts-scenarios/secplus-crypto-scenarios/secplus-risk-scenarios, EN/fr-FR/es together.
+  'secplus-concepts-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-concepts-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-concepts-scenarios-video-poster.jpg',
+  },
+  'secplus-crypto-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-crypto-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-crypto-scenarios-video-poster.jpg',
+  },
+  'secplus-risk-scenarios': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-risk-scenarios-verbatim-16x9.mp4',
+    poster: '/secplus-risk-scenarios-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -1024,6 +1037,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'secplus-resilience-scenarios': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-resilience-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-resilience-scenarios-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-resilience-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-resilience-scenarios-es-video-poster.jpg' },
+  },
+  // Dec 22 Security+ scenarios batch: Lessons secplus-concepts-scenarios/secplus-crypto-scenarios/secplus-risk-scenarios FR/ES.
+  'secplus-concepts-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-concepts-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-concepts-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-concepts-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-concepts-scenarios-es-video-poster.jpg' },
+  },
+  'secplus-crypto-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-crypto-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-crypto-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-crypto-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-crypto-scenarios-es-video-poster.jpg' },
+  },
+  'secplus-risk-scenarios': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-risk-scenarios-fr-verbatim-16x9.mp4', poster: '/secplus-risk-scenarios-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-risk-scenarios-es-verbatim-16x9.mp4', poster: '/secplus-risk-scenarios-es-video-poster.jpg' },
   },
 };
 
