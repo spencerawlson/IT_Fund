@@ -636,6 +636,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-compute-cost-verbatim-16x9.mp4',
     poster: '/saa-compute-cost-video-poster.jpg',
   },
+  // Dec 24 lesson-video batch: Lessons saa-storage-cost/cysa-soc-foundations/cysa-vuln-basics, EN/fr-FR/es together.
+  'saa-storage-cost': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-cost-verbatim-16x9.mp4',
+    poster: '/saa-storage-cost-video-poster.jpg',
+  },
+  'cysa-soc-foundations': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-soc-foundations-verbatim-16x9.mp4',
+    poster: '/cysa-soc-foundations-video-poster.jpg',
+  },
+  'cysa-vuln-basics': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-basics-verbatim-16x9.mp4',
+    poster: '/cysa-vuln-basics-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -1206,6 +1219,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'saa-compute-cost': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-compute-cost-fr-verbatim-16x9.mp4', poster: '/saa-compute-cost-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-compute-cost-es-verbatim-16x9.mp4', poster: '/saa-compute-cost-es-video-poster.jpg' },
+  },
+  // Dec 24 lesson-video batch: Lessons saa-storage-cost/cysa-soc-foundations/cysa-vuln-basics FR/ES.
+  'saa-storage-cost': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-cost-fr-verbatim-16x9.mp4', poster: '/saa-storage-cost-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-cost-es-verbatim-16x9.mp4', poster: '/saa-storage-cost-es-video-poster.jpg' },
+  },
+  'cysa-soc-foundations': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-soc-foundations-fr-verbatim-16x9.mp4', poster: '/cysa-soc-foundations-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-soc-foundations-es-verbatim-16x9.mp4', poster: '/cysa-soc-foundations-es-video-poster.jpg' },
+  },
+  'cysa-vuln-basics': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-basics-fr-verbatim-16x9.mp4', poster: '/cysa-vuln-basics-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-basics-es-verbatim-16x9.mp4', poster: '/cysa-vuln-basics-es-video-poster.jpg' },
   },
 };
 
