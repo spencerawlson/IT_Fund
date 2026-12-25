@@ -12,6 +12,7 @@ import UpgradePrompt from '@/components/UpgradePrompt';
 import Seo from '@/components/Seo';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { isIapPlatform } from '@/lib/iap';
 
 // CISSP diagnostic pre-test: 62 questions (one per official ISC2
 // objective), no timer and no
@@ -288,6 +289,15 @@ function Report({ session, onRestart, starting }) {
             <UpgradePrompt what={t('diagnostic.reviewWhat')} />
           </div>
         </section>
+      )}
+      {!isIapPlatform() && (
+        <Card level={1} padding="lg" className="mt-10">
+          <h2 className="text-heading text-ink-1">{t('cramKit.diagCardTitle')}</h2>
+          <p className="mt-2 text-body text-ink-2">{t('cramKit.diagCardText', { price: '$9.99' })}</p>
+          <div className="mt-5">
+            <Button to="/cram-kit" variant="secondary">{t('cramKit.diagCardCta')}</Button>
+          </div>
+        </Card>
       )}
       {result.missed.length > 0 && (
         <section aria-labelledby="diag-missed-heading" className="mt-10">

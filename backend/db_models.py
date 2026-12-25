@@ -206,6 +206,32 @@ class ManualGrant(Base):
     revoked_note: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
 
+class CramKitPurchase(Base):
+    """One paid CISSP Exam Cram Kit purchase (one-time $9.99, see cram_kit.py).
+
+    Written ONLY by the Stripe webhook (checkout.session.completed with
+    metadata product="cram_kit") — client input is never trusted for the
+    download gate. One row per Checkout Session: `stripe_session_id` is
+    unique, so a redelivered webhook upserts instead of duplicating.
+    `status` is "paid" or "refunded"; a full refund (charge.refunded,
+    matched by `stripe_payment_intent_id`) flips it to "refunded" and
+    the download gate closes again. Partial refunds change nothing,
+    mirroring the subscription policy in billing.py. A refunded row is
+    never flipped back to "paid" by a redelivered checkout event.
+    """
+    __tablename__ = "cram_kit_purchases"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_uuid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    stripe_session_id: Mapped[str] = mapped_column(String(255), unique=True)
+    stripe_payment_intent_id: Mapped[str | None] = mapped_column(String(255), unique=True, nullable=True)
+    amount_total: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    currency: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    status: Mapped[str] = mapped_column(String(16), default="paid", index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
+
+
 class ProcessedWebhookEvent(Base):
     """One row per Stripe webhook event id actually applied (see billing.py).
 

@@ -17,6 +17,7 @@ export default function SiteFooter({ isAuthenticated = false }) {
           ) : (
             <Link to="/pricing" className="hover:text-ink-1">{t('nav.pricing')}</Link>
           )}
+          <Link to="/cram-kit" className="hover:text-ink-1">{t('cramKit.footerLink')}</Link>
           <Link to="/privacy" className="hover:text-ink-1">{t('footer.privacy')}</Link>
           <Link to="/terms" className="hover:text-ink-1">{t('footer.terms')}</Link>
           <Link to="/contact" className="hover:text-ink-1">{t('footer.contact')}</Link>

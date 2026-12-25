@@ -307,6 +307,13 @@ from billing import router as billing_router  # noqa: E402
 app.include_router(billing_router)
 app.include_router(billing_router, prefix="/api")
 
+# CISSP Exam Cram Kit store (one-time $9.99 PDF). Its routes live under
+# /billing/cram-kit*, so both prefixes like billing itself.
+from cram_kit import router as cram_kit_router  # noqa: E402
+
+app.include_router(cram_kit_router)
+app.include_router(cram_kit_router, prefix="/api")
+
 # Admin panel (Spencer-only, password-gated). Both prefixes like the other
 # routers, so /api/admin/* works behind the /api rewrite.
 from admin import router as admin_router  # noqa: E402

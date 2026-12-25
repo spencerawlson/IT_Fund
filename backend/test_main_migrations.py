@@ -83,9 +83,10 @@ def test_pr4_migration_is_chained_from_pr3_head():
     40c372bf6ca2 (no schema change), whose parents are the reviews branch
     and Apple IAP. PR #273's cancel-at-period-end migration
     (e8b41c7d2a90) sits on top of that merge. CISSP Phase 2's nullable
-    mission lab_session_id migration (c15sp2027ph2) sits on top of that —
-    so it is now the head, and both parent chains below the merge are
-    pinned below.
+    mission lab_session_id migration (c15sp2027ph2) sits on top of that.
+    The CISSP Exam Cram Kit purchases migration (ck2026122501) sits on top
+    of that — so it is now the head, and both parent chains below the merge
+    are pinned below.
     """
     from alembic.script import ScriptDirectory
 
@@ -96,10 +97,12 @@ def test_pr4_migration_is_chained_from_pr3_head():
     assert len(heads) == 1, f"expected exactly one head, got {heads}"
     head = heads[0]
     assert head != "5e1a7c3d9b20", "no migration exists on top of the PR 3 head"
-    # CISSP Phase 2 nullable lab_session_id sits on cancel-at-period-end,
-    # which sits on the merge migration; chains below are unchanged.
-    assert head == "c15sp2027ph2", f"expected cissp-phase2 as head, got {head}"
-    assert directory.get_revision(head).down_revision == "e8b41c7d2a90"
+    # Cram Kit purchases sits on CISSP Phase 2 nullable lab_session_id,
+    # which sits on cancel-at-period-end, which sits on the merge
+    # migration; chains below are unchanged.
+    assert head == "ck2026122501", f"expected cram-kit purchases as head, got {head}"
+    assert directory.get_revision(head).down_revision == "c15sp2027ph2"
+    assert directory.get_revision("c15sp2027ph2").down_revision == "e8b41c7d2a90"
     assert directory.get_revision("e8b41c7d2a90").down_revision == "40c372bf6ca2"
     assert set(directory.get_revision("40c372bf6ca2").down_revision) == {
         "6d7d1e532c16",
