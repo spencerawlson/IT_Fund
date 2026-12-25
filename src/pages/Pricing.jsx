@@ -354,6 +354,17 @@ export default function Pricing() {
               ))}
             </ul>
           </Card>
+
+          {!onIap && (
+            <Card level={1} padding="lg" className="mt-4 text-center">
+              <p className="mx-auto max-w-xl text-body text-ink-2">
+                {t('cramKit.pricingLink', { price: '$9.99' })}
+              </p>
+              <div className="mt-4">
+                <Button variant="secondary" to="/cram-kit">{t('cramKit.pricingLinkCta')}</Button>
+              </div>
+            </Card>
+          )}
         </section>
 
         {/* Features */}

@@ -30,6 +30,7 @@
         { "source": "/learning-path", "destination": "/index.html" },
         { "source": "/registry", "destination": "/index.html" },
         { "source": "/pricing", "destination": "/index.html" },
+        { "source": "/cram-kit", "destination": "/index.html" },
         { "source": "/privacy", "destination": "/index.html" },
         { "source": "/terms", "destination": "/index.html" },
         { "source": "/contact", "destination": "/index.html" },

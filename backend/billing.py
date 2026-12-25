@@ -10,6 +10,10 @@ Env vars (never hardcoded):
   STRIPE_PRICE_ID_ANNUAL — the $250 USD/yr recurring Price id (price_...).
   Until it is set, the annual plan shows on /pricing as coming soon and
   annual checkout refuses with a 503 — the monthly plan is unaffected.
+  STRIPE_PRICE_ID_CRAM_KIT — the $9.99 USD one-time CISSP Exam Cram Kit
+  Price id (price_...). Until it is set, the kit store (cram_kit.py)
+  shows as not configured and kit checkout refuses with a 503 —
+  subscriptions are unaffected.
   BILLING_APP_URL       — where to send users after checkout/cancel (default: https://www.road2cissp.com).
   BILLING_OWNER_EMAILS  — comma-separated emails with full access, never billed (the owner's accounts).
 
@@ -976,6 +980,14 @@ async def stripe_webhook(request: Request) -> dict:
         applied_sub_id: str | None = None
         if etype == "checkout.session.completed":
             session_obj = data_object
+            # Cram Kit one-time purchases (metadata product=cram_kit)
+            # are fulfilled by cram_kit.py; everything else is a
+            # subscription checkout. Lazy import: cram_kit imports this
+            # module, so a top-level import back would be circular.
+            import cram_kit
+
+            if cram_kit.record_checkout_completed(session_obj):
+                return {"received": True}
             user_id = (session_obj.get("metadata") or {}).get("user_id")
             sub_id = session_obj.get("subscription")
             if user_id and sub_id:
@@ -1005,10 +1017,16 @@ async def stripe_webhook(request: Request) -> dict:
                 # and leave the trace in the logs.
                 log.warning("subscription event for unknown customer %s", sub.get("customer"))
         elif etype == "charge.refunded":
-            # No subscription id on the event itself — the invoice lookup
-            # inside _revoke_for_refund finds it, and the status guard there
-            # keeps a stale refund from revoking a resubscription.
-            applied_sub_id = _revoke_for_refund(stripe, data_object)
+            # A Cram Kit charge (matched by payment intent) is revoked
+            # by cram_kit.py; anything else is a subscription charge.
+            # Lazy import, as above.
+            import cram_kit
+
+            if not cram_kit.handle_charge_refunded(data_object):
+                # No subscription id on the event itself — the invoice lookup
+                # inside _revoke_for_refund finds it, and the status guard there
+                # keeps a stale refund from revoking a resubscription.
+                applied_sub_id = _revoke_for_refund(stripe, data_object)
         # Other event types are acknowledged and ignored.
         if event_id and applied_sub_id:
             _record_processed_event(event_id, applied_sub_id, etype, event_created)

@@ -35,6 +35,7 @@ const CisspRoadmap = React.lazy(() => import('./pages/CisspRoadmap'));
 const CisspGlossary = React.lazy(() => import('./pages/academy/CisspGlossary'));
 const Practice = React.lazy(() => import('./pages/Practice'));
 const Pricing = React.lazy(() => import('./pages/Pricing'));
+const CramKit = React.lazy(() => import('./pages/CramKit'));
 const Privacy = React.lazy(() => import('./pages/Privacy'));
 const Terms = React.lazy(() => import('./pages/Terms'));
 const Contact = React.lazy(() => import('./pages/Contact'));
@@ -173,6 +174,7 @@ const AuthenticatedApp = () => {
       <Route path="/fr" element={<Landing />} />
       <Route path="/es" element={<Landing />} />
       <Route path="/pricing" element={<Pricing />} />
+      <Route path="/cram-kit" element={<CramKit />} />
       <Route path="/fr/pricing" element={<Pricing />} />
       <Route path="/es/pricing" element={<Pricing />} />
       <Route path="/privacy" element={<Privacy />} />
