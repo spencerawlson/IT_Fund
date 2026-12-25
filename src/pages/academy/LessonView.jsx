@@ -649,6 +649,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-basics-verbatim-16x9.mp4',
     poster: '/cysa-vuln-basics-video-poster.jpg',
   },
+  // Dec 25 lesson-video batch: Lessons cysa-siem-soar/cysa-threat-hunting/cysa-vuln-management, EN/fr-FR/es together.
+  'cysa-siem-soar': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-siem-soar-verbatim-16x9.mp4',
+    poster: '/cysa-siem-soar-video-poster.jpg',
+  },
+  'cysa-threat-hunting': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-threat-hunting-verbatim-16x9.mp4',
+    poster: '/cysa-threat-hunting-video-poster.jpg',
+  },
+  'cysa-vuln-management': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-management-verbatim-16x9.mp4',
+    poster: '/cysa-vuln-management-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -1232,6 +1245,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cysa-vuln-basics': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-basics-fr-verbatim-16x9.mp4', poster: '/cysa-vuln-basics-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-basics-es-verbatim-16x9.mp4', poster: '/cysa-vuln-basics-es-video-poster.jpg' },
+  },
+  // Dec 25 lesson-video batch: Lessons cysa-siem-soar/cysa-threat-hunting/cysa-vuln-management FR/ES.
+  'cysa-siem-soar': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-siem-soar-fr-verbatim-16x9.mp4', poster: '/cysa-siem-soar-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-siem-soar-es-verbatim-16x9.mp4', poster: '/cysa-siem-soar-es-video-poster.jpg' },
+  },
+  'cysa-threat-hunting': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-threat-hunting-fr-verbatim-16x9.mp4', poster: '/cysa-threat-hunting-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-threat-hunting-es-verbatim-16x9.mp4', poster: '/cysa-threat-hunting-es-video-poster.jpg' },
+  },
+  'cysa-vuln-management': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-management-fr-verbatim-16x9.mp4', poster: '/cysa-vuln-management-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-management-es-verbatim-16x9.mp4', poster: '/cysa-vuln-management-es-video-poster.jpg' },
   },
 };
 
