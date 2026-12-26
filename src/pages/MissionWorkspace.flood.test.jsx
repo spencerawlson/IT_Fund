@@ -259,7 +259,7 @@ describe('MissionWorkspace — Operation Packet Flood (terminal-only mission)', 
     await act(async () => { renderer.unmount(); });
   });
 
-  it('renders the terminal workspace: evidence, attestation list, flooder report, console — and no SOC room', async () => {
+  it('renders the terminal workspace: evidence, flooder report, console — objectives terminal-only, no SOC room', async () => {
     let renderer;
     await act(async () => {
       renderer = renderWorkspace();
@@ -276,8 +276,9 @@ describe('MissionWorkspace — Operation Packet Flood (terminal-only mission)', 
     expect(hasText(root, 'Your evidence')).toBe(true);
     expect(hasText(root, 'flood.pcap')).toBe(true);
     expect(hasText(root, 'Packet analysis')).toBe(true);
-    expect(hasText(root, 'Open the capture and list its packets')).toBe(true);
-    expect(hasText(root, 'I did this')).toBe(true);
+    // Objectives terminal-only (Spencer, 2026-12-26): no list, no attest buttons on page.
+    expect(hasText(root, 'Open the capture and list its packets')).toBe(false);
+    expect(hasText(root, 'I did this')).toBe(false);
     expect(hasText(root, 'Report the flooder')).toBe(true);
     expect(hasText(root, 'Flooding host (IP address)')).toBe(true);
     expect(hasText(root, 'Kind of flood')).toBe(true);

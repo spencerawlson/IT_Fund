@@ -90,51 +90,6 @@ export function formatObjectives(objectives = [], lang = 'en') {
   return `${translate(lang, 'mission.objectivesList', { count })}\n${lines.join('\n')}`;
 }
 
-/** Lab objectives with live pass/fail from the last validation, for
- *  terminal missions. Live-execution labs can't fabricate findings, so each
- *  open objective gets an "I did this" attestation button that records the
- *  finding and re-validates — the same contract as LabWorkspace's
- *  LabObjectives, trimmed to this page (no device tabs, no draft). */
-function MissionLabObjectives({ objectives, results, onAttest, busy = false }) {
-  const { t } = useLanguage();
-  const resultFor = (id) => (results || []).find((r) => r.objective_id === id);
-  return (
-    <ol className="space-y-2">
-      {objectives.map((o) => {
-        const r = resultFor(o.id);
-        const passed = r?.passed;
-        return (
-          <li key={o.id} className="flex gap-3">
-            <span
-              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
-                passed ? 'border-success/40 bg-success/15 text-success' : 'border-black/15 text-ink-2'
-              }`}
-            >
-              {passed ? <Check size={14} aria-hidden="true" /> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-body text-ink-1">{o.label}</span>
-              {r && !passed && <span className="block text-small text-ink-2">{r.message}</span>}
-              {!r && o.hints?.[0] && <span className="block text-small text-ink-2">{t('mission.hintFor', { hint: o.hints[0] })}</span>}
-            </span>
-            {!passed && (
-              <button
-                type="button"
-                onClick={() => onAttest(o)}
-                disabled={busy}
-                title={t('mission.attestTitle')}
-                className="shrink-0 self-start rounded-control border border-black/10 px-2 py-1 text-caption font-semibold text-ink-2 transition hover:border-black/25 hover:text-ink-1 disabled:opacity-50"
-              >
-                {t('mission.didThis')}
-              </button>
-            )}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 const readStored = (key, fallback) => {
   try {
     const v = localStorage.getItem(key);
@@ -461,6 +416,22 @@ export default function MissionWorkspace() {
       const body = hints.length ? hints.join('\n  ') : (open.message || t('mission.term.stepByStep'));
       return { output: `${t('mission.term.hintFor', { label: objectiveLabel(open, lang) })}\n  ${body}` };
     }
+    if (c === 'attest') {
+      // Live-execution objectives: attestation moved from the removed
+      // objectives panel into the terminal (Spencer, 2026-12-26).
+      const targets = (missionDef?.objectives || []).filter((o) => (LAB_OBJECTIVE_IDS_BY_LAB[labId] || []).includes(o.id));
+      let target = null;
+      if (args[0] !== undefined) {
+        const n = Number(args[0]);
+        if (!Number.isInteger(n) || n < 1 || n > targets.length) return { output: t('mission.term.attestUsage') };
+        target = targets[n - 1];
+      } else {
+        target = targets.find((o) => !objectives.find((x) => x.id === o.id)?.passed);
+        if (!target) return { output: t('mission.term.everyCompleteAttest') };
+      }
+      const ok = await attestLabObjective(target);
+      return { output: ok ? t('mission.term.recorded', { label: objectiveLabel(target, lang) }) : t('mission.term.recordFailed') };
+    }
     if (c === 'check') {
       try {
         const s = await labsApi.validate(session.id, lang);
@@ -469,15 +440,20 @@ export default function MissionWorkspace() {
         // terminal's `objectives` list only refresh from the attempt
         // endpoint, so without this the list stays stale after a validation.
         let missionCount = '';
+        let attemptViewObjectives = null;
         if (attempt) {
           try {
             const view = await missionsApi.getAttempt(attempt.id, lang);
             applyAttemptState(view);
-            const passed = (view.objectives || []).filter((o) => o.passed).length;
+            attemptViewObjectives = view.objectives || [];
+            const passed = attemptViewObjectives.filter((o) => o.passed).length;
             missionCount = t('mission.term.checkedMission', { passed, total: (view.objectives || []).length });
           } catch { /* keep the lab-only count */ }
         }
-        return { output: `${t('mission.term.checked', { labPassed: Object.values(s.progress || {}).filter(Boolean).length })}${missionCount}`, session: s };
+        const checkedObjectives = (attemptViewObjectives || objectives);
+        const lines = checkedObjectives.map((o) => `  [${o.passed ? 'x' : ' '}] ${objectiveLabel(o, lang)}`);
+        const remaining = checkedObjectives.filter((o) => !o.passed).length;
+        return { output: `${t('mission.term.checked', { labPassed: Object.values(s.progress || {}).filter(Boolean).length })}${missionCount}\n${lines.join('\n')}\n${t('mission.term.checkRemaining', { remaining })}`, session: s };
       } catch (e) { return { output: friendly(e, { fallback: t('mission.term.checkFailed') }), exit_code: 1 }; }
     }
     if (c === 'lab' && sub === 'reset') { reset(); return { output: t('mission.term.resetting') }; }
@@ -492,6 +468,7 @@ export default function MissionWorkspace() {
         `  objectives        ${t('mission.term.helpObjectives')}`,
         `  hint              ${t('mission.term.helpHint')}`,
         `  check             ${t('mission.term.helpCheck')}`,
+        `  attest [n]         ${t('mission.term.helpAttest')}`,
         `  progress          ${t('mission.term.helpProgress')}`,
         `  lab reset         ${t('mission.term.helpReset')}`,
         `  lab exit          ${t('mission.term.helpExit')}`,
@@ -504,7 +481,7 @@ export default function MissionWorkspace() {
       } catch { return { output: meta }; }
     }
     return labsApi.exec(session.id, raw, lang);
-  }, [session, objectives, attempt, applyAttemptState, reset, navigate, missionDef, t, lang]);
+  }, [session, objectives, attempt, applyAttemptState, reset, navigate, missionDef, attestLabObjective, labId, t, lang]);
 
   // Traffic test: ping the server from a host, then re-validate so the
   // blocked/allowed display comes from the latest validation state — never
@@ -704,7 +681,7 @@ export default function MissionWorkspace() {
   };
   // Lab objectives as the definition serves them (with hints) for the
   // terminal workspace's attestation list; pass/fail comes from the last
-  // lab validation (see MissionLabObjectives).
+  // lab validation (terminal `attest` command).
   const labDefObjectives = (missionDef?.objectives || []).filter((o) => labObjectiveIds.includes(o.id));
   const results = isDecisionMission
     ? objectives.map((o) => ({ objective_id: o.id, passed: o.passed }))
@@ -868,14 +845,8 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
             <Card level={2}>
               <h2 className="text-heading text-ink-1">{t('mission.packetAnalysis')}</h2>
               <p className="mt-1 text-small text-ink-2">{t('mission.packetBody')}</p>
-              <div className="mt-4">
-                <MissionLabObjectives
-                  objectives={labDefObjectives}
-                  results={results}
-                  onAttest={attestLabObjective}
-                  busy={busy}
-                />
-              </div>
+              {/* Objectives terminal-only (Spencer, 2026-12-26): no list
+                  on the page — `objectives` / `check` in the console. */}
             </Card>
           )}
         </section>

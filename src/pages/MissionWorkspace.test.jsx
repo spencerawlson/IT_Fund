@@ -230,7 +230,7 @@ describe('MissionWorkspace', () => {
     expect(src).toContain('isDecisionMission');
     expect(src).toContain('DecisionBoard');
     expect(src).toContain('FloodReportForm');
-    expect(src).toContain('MissionLabObjectives');
+    expect(src).not.toContain('MissionLabObjectives'); // objectives terminal-only (2026-12-26)
     expect(src).toContain('attestLabObjective');
     expect(src).toContain('report_flooder');
     expect(src).toContain("t('mission.evidenceTitle')");

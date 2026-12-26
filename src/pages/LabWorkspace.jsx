@@ -362,9 +362,14 @@ export default function LabWorkspace() {
       return { output: ok ? t('mission.term.recorded', { label: target.label }) : t('mission.term.recordFailed') };
     }
     if (c === 'check') {
+      // Validate server-side, then report per-objective pass/fail and
+      // what remains — terminal only, never faked from local state.
       try {
         const s = await labsApi.validate(session.id, lang);
-        return { output: t('mission.term.checkedLab', { passed: Object.values(s.progress).filter(Boolean).length, total: lab.objectives.length }), session: s };
+        const lines = (lab.objectives || []).map((o, i) => `  ${i + 1}. [${s.progress?.[o.id] ? 'x' : ' '}] ${o.label}`);
+        const passed = Object.values(s.progress || {}).filter(Boolean).length;
+        const remaining = (lab.objectives || []).length - passed;
+        return { output: `${t('mission.term.checkedLab', { passed, total: lab.objectives.length })}\n${lines.join('\n')}\n${t('mission.term.checkRemaining', { remaining })}`, session: s };
       } catch (e) { return { output: e.message, exit_code: 1 }; }
     }
     if (c === 'lab' && sub === 'reset') { reset(); return { output: t('mission.term.resetting') }; }
@@ -506,10 +511,12 @@ export default function LabWorkspace() {
               )}
             </Card>
           )}
-          {/* In mission mode the objectives live in the terminal only (run
-              `objectives` in the Mission Console) — no checklist, hints,
-              count or progress bar on the page. Plain labs keep the list. */}
-          {!gameMode && (
+          {/* Objectives live in the terminal only (Spencer, 2026-12-26):
+              run `objectives` / `check` there — no checklist, hints, count
+              or progress bar on the page for terminal labs, either mode.
+              Non-terminal (topology/config) labs have no command, so they
+              keep the list. */} 
+          {!usesTerminal && (
           <Card level={2}>
             <div className="mb-3 flex items-center justify-between gap-3">
               <h2 className="text-heading text-ink-1">{t('lab.objectives')}</h2>
