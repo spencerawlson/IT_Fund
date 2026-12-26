@@ -675,6 +675,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-reporting-benchmark-en.mp4',
     poster: '/cysa-reporting-video-poster.jpg',
   },
+  // Dec 26 benchmark lesson-video batch: Lessons awss-threat-detect/awss-logging/awss-iam-foundations, EN/fr-FR/es together.
+  'awss-threat-detect': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-threat-detect-benchmark-en.mp4',
+    poster: '/awss-threat-detect-video-poster.jpg',
+  },
+  'awss-logging': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-logging-benchmark-en.mp4',
+    poster: '/awss-logging-video-poster.jpg',
+  },
+  'awss-iam-foundations': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-foundations-benchmark-en.mp4',
+    poster: '/awss-iam-foundations-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -1284,6 +1297,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cysa-reporting': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-reporting-benchmark-fr.mp4', poster: '/cysa-reporting-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-reporting-benchmark-es.mp4', poster: '/cysa-reporting-es-video-poster.jpg' },
+  },
+  // Dec 26 benchmark lesson-video batch: Lessons awss-threat-detect/awss-logging/awss-iam-foundations FR/ES.
+  'awss-threat-detect': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-threat-detect-benchmark-fr.mp4', poster: '/awss-threat-detect-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-threat-detect-benchmark-es.mp4', poster: '/awss-threat-detect-es-video-poster.jpg' },
+  },
+  'awss-logging': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-logging-benchmark-fr.mp4', poster: '/awss-logging-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-logging-benchmark-es.mp4', poster: '/awss-logging-es-video-poster.jpg' },
+  },
+  'awss-iam-foundations': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-foundations-benchmark-fr.mp4', poster: '/awss-iam-foundations-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-foundations-benchmark-es.mp4', poster: '/awss-iam-foundations-es-video-poster.jpg' },
   },
 };
 
