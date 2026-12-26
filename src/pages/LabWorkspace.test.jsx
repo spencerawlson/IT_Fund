@@ -64,6 +64,12 @@ describe('LabWorkspace', () => {
     expect(SRC).toContain("t('mission.bannerRun')");
   });
 
+  it('every lab terminal opens with the objectives hint — plain labs append it to the shell banner (Spencer, 2026-12-26)', () => {
+    // Objectives live behind the `objectives` command; the opening banner
+    // must tell the student to type it first, in both modes.
+    expect(SRC).toContain(": [...labBanner, t('mission.bannerRun'), ''];");
+  });
+
   it('terminal objectives / progress / hint exist and are not mission-mode gated', () => {
     // The runner is shared by both modes, so these work in mission mode too.
     expect(SRC).toContain("if (c === 'objectives')");
