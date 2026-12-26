@@ -440,13 +440,17 @@ export default function LabWorkspace() {
   // In mission mode the banner is a short boot log; otherwise the lab's own banner.
   const target0 = lab.targets?.[0]?.hostname || 'target.lab';
   const mission = getMission(lab, lang);
+  // Every terminal opens with the objectives hint (Spencer, 2026-12-26):
+  // objectives live behind the `objectives` command, so the banner tells
+  // the student to type it first to know what to do — mission mode and
+  // plain labs alike (plain appends it to the shell's own banner).
   const banner = gameMode
     ? [t('lab.bannerTitle'), t('lab.bannerUplink'),
        t('lab.bannerRouting', { target: target0 }),
        t('mission.bannerObjectivesClearance', { total, difficulty: tOr(`common.level.${lab.difficulty}`, lab.difficulty) }),
        t('mission.bannerRun'),
        t('mission.bannerHelp'), '']
-    : labBanner;
+    : [...labBanner, t('mission.bannerRun'), ''];
   // Console tabs only for shells that support `connect <device>` (e.g. Cisco IOS labs).
   const devices = lab.terminal?.multi_device ? (lab.targets || []) : [];
 

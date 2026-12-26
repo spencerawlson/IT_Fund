@@ -834,8 +834,8 @@ tshark -r flood.pcap -T fields -e ip.src | sort | uniq -c | sort -n`}
                 sessionId={session.id}
                 runner={runner}
                 banner={isSocMission
-                  ? [t('mission.bannerTitle'), t('mission.bannerUplink'), t('mission.bannerRouting', { target: 'R1' }), t('mission.bannerObjectivesCallsign', { total, callsign }), t('mission.bannerHelp'), '']
-                  : [t('mission.bannerTitle'), t('mission.bannerWorkstation'), t('mission.bannerObjectivesCallsign', { total, callsign }), t('mission.bannerCapture'), t('mission.bannerHelp'), '']}
+                  ? [t('mission.bannerTitle'), t('mission.bannerUplink'), t('mission.bannerRouting', { target: 'R1' }), t('mission.bannerObjectivesCallsign', { total, callsign }), t('mission.bannerRun'), t('mission.bannerHelp'), '']
+                  : [t('mission.bannerTitle'), t('mission.bannerWorkstation'), t('mission.bannerObjectivesCallsign', { total, callsign }), t('mission.bannerCapture'), t('mission.bannerRun'), t('mission.bannerHelp'), '']}
                 prompt={isSocMission ? 'R1# ' : 'analyst@analyst-ws:~$ '}
                 disabled={session.status === 'EXPIRED'}
                 onSession={setSession}

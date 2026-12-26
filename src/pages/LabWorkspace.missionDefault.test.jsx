@@ -180,7 +180,7 @@ describe('mission labs open in Mission mode by default', () => {
     expect(text).toContain('Mission Console');
     expect(text).toContain('Exit mission mode');
     // The terminal instruction the banner carries.
-    expect(text).toContain('run `objectives` for the list');
+    expect(text).toContain('First, type `objectives` to see what to do');
     expect(text).toContain('`progress` for the count');
     expect(text).toContain('`hint` when stuck');
     // Nothing from the plain view leaks: no checklist, no hints, no count,

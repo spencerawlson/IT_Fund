@@ -163,6 +163,13 @@ describe('MissionWorkspace', () => {
     expect(src).not.toMatch(/^import .* from ['"]three['"]/m);
   });
 
+  it('both terminal mission banners open with the objectives hint (Spencer, 2026-12-26)', () => {
+    // Objectives live behind the `objectives` command; SOC and lab-terminal
+    // mission banners must both tell the student to type it first.
+    const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
+    expect(src.split("t('mission.bannerRun')").length - 1).toBe(2);
+  });
+
   it('offers Replay briefing — a resumed attempt bypasses the briefing, so the terminal must link back to it', () => {
     const src = readFileSync(join(ROOT, 'src/pages/MissionWorkspace.jsx'), 'utf8');
     expect(src).toContain("t('mission.replay')");
