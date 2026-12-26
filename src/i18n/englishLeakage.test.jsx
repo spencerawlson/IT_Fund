@@ -132,8 +132,8 @@ describe('exam/lab/academy chrome catalogue', () => {
 });
 
 describe('lesson video titles', () => {
-  it('all 140 videos have EN/FR/ES title and blurb, FR/ES differ from EN', () => {
-    expect(WALKTHROUGH_VIDEO_IDS).toHaveLength(140);
+  it('all 143 videos have EN/FR/ES title and blurb, FR/ES differ from EN', () => {
+    expect(WALKTHROUGH_VIDEO_IDS).toHaveLength(143);
     for (const id of WALKTHROUGH_VIDEO_IDS) {
       for (const part of ['title', 'blurb']) {
         const key = `video.${id}.${part}`;
