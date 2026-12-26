@@ -3,17 +3,34 @@ from fastapi.middleware.cors import CORSMiddleware
 
 import asyncio
 import logging
+import os
 
 log = logging.getLogger(__name__)
 #The AI Tutor
 import ai_tutor
 
-app = FastAPI(title="ITFund Auth API", version="0.1.0")
+# Interactive API docs (/docs, /redoc, /openapi.json) are OFF by default in
+# every environment: on 2026-12-26 they were public in production, exposing
+# the full 159-path API map to anyone. Local development can opt in with
+# ENABLE_API_DOCS=1; production refuses to boot with it set, same fail-fast
+# pattern as COOKIE_INSECURE / ALLOW_DEV_LOGIN below. Fail-closed on purpose:
+# docs stay off even if APP_ENV is ever missing from the production env file.
+_IS_PRODUCTION = os.environ.get("APP_ENV", "development").lower() == "production"
+if _IS_PRODUCTION and os.environ.get("ENABLE_API_DOCS") == "1":
+    raise RuntimeError("ENABLE_API_DOCS=1 is refused when APP_ENV=production.")
+_API_DOCS_ENABLED = os.environ.get("ENABLE_API_DOCS") == "1"
+
+app = FastAPI(
+    title="ITFund Auth API",
+    version="0.1.0",
+    docs_url="/docs" if _API_DOCS_ENABLED else None,
+    redoc_url="/redoc" if _API_DOCS_ENABLED else None,
+    openapi_url="/openapi.json" if _API_DOCS_ENABLED else None,
+)
 
 # Allowed browser origins come from APP_ORIGINS (comma-separated); defaults cover local dev.
 # In production the frontend is same-origin via the /api rewrite, so this mainly covers dev and any
 # explicitly trusted origins. Credentials require an explicit list, never "*".
-import os
 
 _origins = [o.strip() for o in os.environ.get("APP_ORIGINS", "http://localhost:5173,http://localhost:5188").split(",") if o.strip()]
 # The Capacitor iOS/Android apps serve the bundled frontend from these fixed origins and call the
@@ -107,7 +124,7 @@ app.add_middleware(
 # only a dev/test convenience and never runs against the production database.
 import db  # noqa: E402
 
-IS_PRODUCTION = os.environ.get("APP_ENV", "development").lower() == "production"
+IS_PRODUCTION = _IS_PRODUCTION
 
 if not IS_PRODUCTION:
     db.init_db()

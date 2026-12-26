@@ -19,7 +19,14 @@ client = TestClient(main.app)
 
 # ---- boot-time config guards (subprocess: a fresh interpreter, env scrubbed) ----
 
-_BOOT_ENV_KEYS = ("SESSION_SECRET", "ALLOW_DEV_SECRET", "ALLOW_DEV_LOGIN", "APP_ENV", "COOKIE_INSECURE")
+_BOOT_ENV_KEYS = (
+    "SESSION_SECRET",
+    "ALLOW_DEV_SECRET",
+    "ALLOW_DEV_LOGIN",
+    "APP_ENV",
+    "COOKIE_INSECURE",
+    "ENABLE_API_DOCS",
+)
 
 
 def _boot(**overrides):
@@ -83,6 +90,63 @@ def test_production_boots_with_secret_set():
     p = _boot(SESSION_SECRET="test-secret-x", APP_ENV="production")
     assert p.returncode == 0, p.stderr
     assert "booted" in p.stdout
+
+
+# ---- interactive API docs stay off (public /docs exposed all 159 paths) ----
+
+def _docs_statuses(**overrides):
+    """Boot main in a fresh interpreter and report /docs, /redoc, /openapi.json statuses."""
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if k not in _BOOT_ENV_KEYS and k != "DATABASE_URL"
+    }
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["PYTHONPATH"] = str(backend_dir)
+    env.update(overrides)
+    if env.get("APP_ENV") == "production":
+        env.setdefault("DATABASE_URL", "sqlite+pysqlite:///:memory:")
+    code = (
+        "import json, main; "
+        "from fastapi.testclient import TestClient; "
+        "c = TestClient(main.app); "
+        "print(json.dumps({p: c.get(p).status_code "
+        "for p in ('/docs', '/redoc', '/openapi.json')}))"
+    )
+    with tempfile.TemporaryDirectory() as td:
+        return subprocess.run(
+            [sys.executable, "-c", code],
+            cwd=td,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+
+
+def test_api_docs_are_404_in_production():
+    p = _docs_statuses(SESSION_SECRET="test-secret-x", APP_ENV="production")
+    assert _attrs_from_boot(p) == {"/docs": 404, "/redoc": 404, "/openapi.json": 404}
+
+
+def test_api_docs_are_404_by_default_without_opt_in():
+    # Fail-closed: even with APP_ENV unset (the development default), the docs
+    # surface does not exist until ENABLE_API_DOCS=1 is set explicitly.
+    p = _docs_statuses(SESSION_SECRET="test-secret-x")
+    assert _attrs_from_boot(p) == {"/docs": 404, "/redoc": 404, "/openapi.json": 404}
+
+
+def test_api_docs_opt_in_for_local_dev():
+    p = _docs_statuses(SESSION_SECRET="test-secret-x", ENABLE_API_DOCS="1")
+    assert _attrs_from_boot(p) == {"/docs": 200, "/redoc": 200, "/openapi.json": 200}
+
+
+def test_api_docs_opt_in_refused_in_production():
+    p = _boot(
+        SESSION_SECRET="test-secret-x", APP_ENV="production", ENABLE_API_DOCS="1"
+    )
+    assert p.returncode != 0
+    assert "ENABLE_API_DOCS" in p.stderr
 
 
 # ---- session cookie SameSite (Sign in with Apple needs None when Secure) ----
