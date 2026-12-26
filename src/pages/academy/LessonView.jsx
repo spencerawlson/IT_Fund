@@ -662,6 +662,19 @@ const WALKTHROUGH_VIDEO_FOR = {
     url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-management-verbatim-16x9.mp4',
     poster: '/cysa-vuln-management-video-poster.jpg',
   },
+  // Dec 26 benchmark lesson-video batch: Lessons cysa-incident-response/cysa-attack-frameworks/cysa-reporting, EN/fr-FR/es together.
+  'cysa-incident-response': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-incident-response-benchmark-en.mp4',
+    poster: '/cysa-incident-response-video-poster.jpg',
+  },
+  'cysa-attack-frameworks': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-attack-frameworks-benchmark-en.mp4',
+    poster: '/cysa-attack-frameworks-video-poster.jpg',
+  },
+  'cysa-reporting': {
+    url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-reporting-benchmark-en.mp4',
+    poster: '/cysa-reporting-video-poster.jpg',
+  },
 };
 
 // Native FR-FR / ES verbatim lesson videos (Spencer approved Dec 17 2026;
@@ -1258,6 +1271,19 @@ const WALKTHROUGH_VIDEO_I18N = {
   'cysa-vuln-management': {
     fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-management-fr-verbatim-16x9.mp4', poster: '/cysa-vuln-management-fr-video-poster.jpg' },
     es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-management-es-verbatim-16x9.mp4', poster: '/cysa-vuln-management-es-video-poster.jpg' },
+  },
+  // Dec 26 benchmark lesson-video batch: Lessons cysa-incident-response/cysa-attack-frameworks/cysa-reporting FR/ES.
+  'cysa-incident-response': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-incident-response-benchmark-fr.mp4', poster: '/cysa-incident-response-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-incident-response-benchmark-es.mp4', poster: '/cysa-incident-response-es-video-poster.jpg' },
+  },
+  'cysa-attack-frameworks': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-attack-frameworks-benchmark-fr.mp4', poster: '/cysa-attack-frameworks-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-attack-frameworks-benchmark-es.mp4', poster: '/cysa-attack-frameworks-es-video-poster.jpg' },
+  },
+  'cysa-reporting': {
+    fr: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-reporting-benchmark-fr.mp4', poster: '/cysa-reporting-fr-video-poster.jpg' },
+    es: { url: 'https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-reporting-benchmark-es.mp4', poster: '/cysa-reporting-es-video-poster.jpg' },
   },
 };
 
