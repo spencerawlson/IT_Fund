@@ -9,7 +9,7 @@ export default function SiteFooter({ isAuthenticated = false }) {
   return (
     <footer className="border-t border-black/10 py-6">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
-        <span className="text-caption text-ink-3">{t('footer.tagline')}</span>
+        <span className="text-caption text-ink-3">{t('footer.copyright', { year: new Date().getFullYear() })} {t('footer.tagline')}</span>
         <div className="flex gap-4 text-caption text-ink-3">
           <Link to="/faq" className="hover:text-ink-1">{t('footer.faq')}</Link>
           {isAuthenticated ? (

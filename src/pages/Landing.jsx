@@ -347,7 +347,7 @@ export default function Landing() {
           </div>
         </div>
         <div className="mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
-          <span className="text-caption text-slate-500">{t('footer.tagline')}</span>
+          <span className="text-caption text-slate-500">{t('footer.copyright', { year: new Date().getFullYear() })} {t('footer.tagline')}</span>
           <LanguageSwitcher />
         </div>
       </footer>
