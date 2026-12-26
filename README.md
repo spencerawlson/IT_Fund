@@ -61,3 +61,10 @@ no tokens ever touch `localStorage` or browser JS. A dev-only owner login exists
 ## Notes
 
 This project intentionally avoids cloud provider SDKs in the frontend. AWS/cloud behavior is implemented in `ha-agent-layer` and reached through `/api` routes if you need it.
+
+## License
+
+Copyright © 2026 Spencer Rawlson / Road to CISSP. All rights reserved.
+This project is proprietary: no use, copying, modification, or distribution
+without prior written permission. See [LICENSE](LICENSE). Third-party
+dependencies remain under their own licenses.
