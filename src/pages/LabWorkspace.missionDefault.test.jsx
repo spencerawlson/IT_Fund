@@ -192,14 +192,14 @@ describe('mission labs open in Mission mode by default', () => {
     await act(async () => { renderer.unmount(); });
   });
 
-  it('a plain lab still lands in plain mode: Objectives card, hints and description', async () => {
+  it('a plain lab still lands in plain mode: no Objectives card (terminal-only), description stays', async () => {
     const renderer = await renderLab('py-basics-001');
     const text = textOf(renderer.root);
     expect(text).toContain('Mission mode');
     expect(text).not.toContain('Exit mission mode');
-    expect(text).toContain('Objectives');
-    expect(text).toContain('Hint:');
-    expect(text).toContain('Print hello');
+    expect(text).not.toContain('Objectives');
+    expect(text).not.toContain('Hint:');
+    expect(text).not.toContain('Print hello');
     expect(text).toContain('Learn Python basics in a real shell.');
     await act(async () => { renderer.unmount(); });
   });
@@ -210,8 +210,8 @@ describe('mission labs open in Mission mode by default', () => {
     const text = textOf(renderer.root);
     expect(text).toContain('Mission mode');
     expect(text).not.toContain('Exit mission mode');
-    expect(text).toContain('Objectives');
-    expect(text).toContain('Hint:');
+    expect(text).not.toContain('Objectives');
+    expect(text).not.toContain('Hint:');
     await act(async () => { renderer.unmount(); });
   });
 
@@ -233,8 +233,8 @@ describe('mission labs open in Mission mode by default', () => {
     await act(async () => { toggleButton(renderer.root, 'Exit mission mode').props.onClick(); });
     let text = textOf(renderer.root);
     expect(text).toContain('Mission mode');
-    expect(text).toContain('Objectives');
-    expect(text).toContain('Hint:');
+    expect(text).not.toContain('Objectives');
+    expect(text).not.toContain('Hint:');
     expect(store.get('rtc-lab-gamemode')).toBe('0');
     // Back in: the brief returns and the checklist goes away.
     await act(async () => { toggleButton(renderer.root, 'Mission mode').props.onClick(); });

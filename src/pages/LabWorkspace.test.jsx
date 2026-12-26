@@ -47,13 +47,13 @@ describe('LabWorkspace', () => {
     expect(SRC).toContain("t('lab.freeNoPlanPeriod')");
   });
 
-  it('in mission mode the page shows no objectives checklist, hints, count or progress bar — the terminal is the only place to check', () => {
+  it('terminal labs show no objectives checklist in either mode — terminal is the only place to check (Spencer, 2026-12-26)', () => {
     // Same rule as Operation Broken Shield (MissionWorkspace): the student
     // checks where they stand with `objectives` / `progress` / `hint` in the
-    // Mission Console. The Objectives card must only render for plain labs.
+    // Mission Console. The Objectives card must only render for non-terminal labs.
     expect(SRC).not.toContain('Mission Objectives');
     expect(SRC).toContain("t('lab.objectives')");
-    expect(SRC).toMatch(/\{\!gameMode && \(\s*<Card level=\{2\}>[\s\S]*?t\('lab\.objectives'\)/);
+    expect(SRC).toMatch(/\{\!usesTerminal && \(\s*<Card level=\{2\}>[\s\S]*?t\('lab\.objectives'\)/);
     // No progress bar or count may leak onto the page in mission mode.
     expect(SRC).not.toMatch(/gameMode[\s\S]{0,200}ProgressBar/);
   });
@@ -73,6 +73,8 @@ describe('LabWorkspace', () => {
   it('terminal objectives / progress / hint exist and are not mission-mode gated', () => {
     // The runner is shared by both modes, so these work in mission mode too.
     expect(SRC).toContain("if (c === 'objectives')");
+    expect(SRC).toContain("if (c === 'check')");
+    expect(SRC).toContain('checkRemaining');
     expect(SRC).toContain("if (c === 'progress'");
     expect(SRC).toContain("if (c === 'hint')");
     // The objectives list is numbered so `attest [n]` can address a row.
