@@ -338,6 +338,12 @@ from admin import router as admin_router  # noqa: E402
 app.include_router(admin_router)
 app.include_router(admin_router, prefix="/api")
 
+# School classes: join links for students, class management for the admin.
+from school import router as school_router  # noqa: E402
+
+app.include_router(school_router)
+app.include_router(school_router, prefix="/api")
+
 # Public site stats (seats counter on the landing page). No auth: the count
 # and cap are public information. Both prefixes like the other routers, so
 # /api/public/seats works behind the /api rewrite.

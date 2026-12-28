@@ -35,7 +35,7 @@ import audit
 import db
 import enrollment
 from auth.deps import resolve_user_id
-from db_models import AdminMfa, AiTutorCall, AuthSession, LabCompletion, ManualGrant, Progress, Review, Subscription, User
+from db_models import AdminMfa, AiTutorCall, AuthSession, LabCompletion, ManualGrant, Progress, Review, SchoolMember, Subscription, User
 
 log = logging.getLogger("admin")
 
@@ -788,6 +788,7 @@ def admin_delete_account(user_id: str, request: Request) -> dict:
         if grant is not None and grant.revoked_at is None:
             grant.revoked_at = _now()
             grant.revoked_note = "Account deleted."
+        s.query(SchoolMember).filter(SchoolMember.user_id == user_id).delete()  # frees the school seat
         user.deleted_at = _now()
         s.commit()
     enrollment.sync_user_safely(user_id)  # a deleted account frees its place

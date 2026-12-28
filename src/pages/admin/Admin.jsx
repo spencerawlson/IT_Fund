@@ -10,6 +10,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Shield, LogOut, Search } from 'lucide-react';
 import { adminApi } from '@/api/admin';
 import AdminGate from './AdminGate';
+import { ClassesView } from './Classes';
 import { Button } from '@/components/ui-glass/Button';
 import { Card, CardHeader } from '@/components/ui-glass/Card';
 
@@ -725,6 +726,7 @@ export function ReportView({ data, onDownloadCsv }) {
 const TABS = [
   { id: 'overview', label: 'Overview' },
   { id: 'accounts', label: 'Accounts' },
+  { id: 'classes', label: 'Classes' },
   { id: 'subscriptions', label: 'Subscriptions' },
   { id: 'ai', label: 'AI costs' },
   { id: 'reviews', label: 'Reviews' },
@@ -739,6 +741,7 @@ export default function Admin() {
   const [accounts, setAccounts] = useState(null);
   const [accountsQ, setAccountsQ] = useState('');
   const [accountsPage, setAccountsPage] = useState(1);
+  const [classes, setClasses] = useState(null);
   const [subscriptions, setSubscriptions] = useState(null);
   const [aiCalls, setAiCalls] = useState(null);
   const [reviews, setReviews] = useState(null);
@@ -768,6 +771,7 @@ export default function Admin() {
       try {
         if (which === 'overview') setOverview(await adminApi.overview());
         if (which === 'accounts') setAccounts(await adminApi.accounts({ q: accountsQ, page: accountsPage }));
+        if (which === 'classes') setClasses(await adminApi.classes());
         if (which === 'subscriptions') setSubscriptions(await adminApi.subscriptions());
         if (which === 'ai') setAiCalls(await adminApi.aiCalls({ days: 30 }));
         if (which === 'reviews') setReviews(await adminApi.reviews());
@@ -793,6 +797,7 @@ export default function Admin() {
     refreshStatus();
     setOverview(null);
     setAccounts(null);
+    setClasses(null);
     setSubscriptions(null);
     setAiCalls(null);
     setReviews(null);
@@ -991,6 +996,13 @@ export default function Admin() {
               busyId={rowBusy}
             />
           </div>
+        )}
+        {tab === 'classes' && (
+          <ClassesView
+            data={classes}
+            onCreate={async (body) => { await adminApi.createClass(body); await load('classes'); }}
+            onUpdate={async (id, body) => { await adminApi.updateClass(id, body); await load('classes'); }}
+          />
         )}
         {tab === 'subscriptions' && <SubscriptionsView data={subscriptions} />}
         {tab === 'ai' && <AiCallsView data={aiCalls} />}

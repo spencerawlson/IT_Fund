@@ -206,6 +206,38 @@ class ManualGrant(Base):
     revoked_note: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
 
+class SchoolClass(Base):
+    """A class sold to a school: seats and an end date (see school.py).
+
+    Members have paid access while `ends_at` is in the future
+    (billing.active_school_classes), so moving `ends_at` extends or ends the
+    whole class at once. School seats are separate from the founding places in
+    enrollment.py: they use neither the paid nor the complimentary capacity.
+    """
+    __tablename__ = "school_classes"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_uuid)
+    school_name: Mapped[str] = mapped_column(String(120))
+    class_name: Mapped[str] = mapped_column(String(120))
+    seats: Mapped[int] = mapped_column(Integer)
+    ends_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    join_code: Mapped[str] = mapped_column(
+        String(32), unique=True, default=lambda: secrets.token_urlsafe(16))
+    # AI tutor and voices stay off until the school approves them.
+    ai_enabled: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class SchoolMember(Base):
+    """One student in one class. `joined_at` is also when they agreed that
+    their teacher can see their study progress. Leaving deletes the row."""
+    __tablename__ = "school_members"
+
+    class_id: Mapped[str] = mapped_column(ForeignKey("school_classes.id", ondelete="CASCADE"), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True, index=True)
+    joined_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
 class CramKitPurchase(Base):
     """One paid CISSP Exam Cram Kit purchase (one-time $9.99, see cram_kit.py).
 

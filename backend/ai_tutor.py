@@ -23,8 +23,8 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
-from auth.deps import require_user_id
-from billing import is_subscribed
+from auth.deps import require_user_id, resolve_user_id
+from billing import ai_blocked_by_school, is_subscribed
 
 log = logging.getLogger("ai_tutor")
 
@@ -559,8 +559,11 @@ def stream_answer(client, req: TutorReq, key: Optional[str], user_id: str) -> It
 # ---------- routes ----------
 
 @router.get("/ai/status")
-def ai_status():
-    return {"enabled": bool(os.getenv("OPENAI_API_KEY")), "model": MODEL}
+def ai_status(request: Request):
+    # Off for students whose school has not approved AI, so the UI hides it.
+    user_id = resolve_user_id(request)
+    blocked = user_id is not None and ai_blocked_by_school(user_id)
+    return {"enabled": bool(os.getenv("OPENAI_API_KEY")) and not blocked, "model": MODEL}
 
 
 @router.post("/ai/tutor")
@@ -578,6 +581,8 @@ def ai_tutor(body: TutorReq, user_id: str = Depends(require_user_id)):
             status_code=402,
             detail="AI tutor requires an active subscription.",
         )
+    if ai_blocked_by_school(user_id):
+        raise HTTPException(status_code=403, detail="Your school has not turned on the AI features for this class.")
     build_messages(body)  # validate the mode's required fields before rate limiting
     key = cache_key(body)
     # Spend control: sign-in required, and the per-user limit can't be dodged

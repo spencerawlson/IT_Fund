@@ -129,3 +129,8 @@ jobs:
         env:
           ENROLLMENT_PG_URL: postgresql+psycopg://ci:ci@localhost:5432/itfund
         run: python -m pytest -q test_enrollment.py -k simultaneous
+      - name: A school class never oversells its seats under simultaneous joins (Postgres row locks)
+        working-directory: backend
+        env:
+          SCHOOL_PG_URL: postgresql+psycopg://ci:ci@localhost:5432/itfund
+        run: python -m pytest -q test_school.py -k simultaneous

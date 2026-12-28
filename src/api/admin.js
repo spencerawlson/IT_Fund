@@ -81,6 +81,9 @@ export const adminApi = {
       method: 'POST',
       body: JSON.stringify({ note: note || '' }),
     }),
+  classes: () => req('/admin/classes'),
+  createClass: (body) => req('/admin/classes', { method: 'POST', body: JSON.stringify(body) }),
+  updateClass: (classId, body) => req(`/admin/classes/${encodeURIComponent(classId)}`, { method: 'PATCH', body: JSON.stringify(body) }),
   report: ({ days = 30 } = {}) => req(`/admin/report?days=${days}`),
   reportCsvUrl: ({ days = 30 } = {}) => `${API_BASE}/admin/report.csv?days=${days}`,
 };

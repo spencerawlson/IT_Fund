@@ -45,7 +45,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 import db
 from auth.deps import require_user_id
-from db_models import ManualGrant, ProcessedWebhookEvent, Subscription
+from db_models import ManualGrant, ProcessedWebhookEvent, SchoolClass, SchoolMember, Subscription
 
 log = logging.getLogger("billing")
 
@@ -258,8 +258,14 @@ def _row_is_subscribed(row: Subscription | None, now: datetime | None = None) ->
 
 def is_subscribed(user_id: str) -> bool:
     """True when the user has an active (or trialing) subscription whose
-    current period has not ended, or an active admin-granted manual
-    enrollment (in-person sign-up, see ManualGrant). Never raises."""
+    current period has not ended, an active admin-granted manual
+    enrollment (in-person sign-up, see ManualGrant), or a seat in a school
+    class that has not ended (see school.py). Never raises."""
+    return _has_own_access(user_id) or bool(active_school_classes(user_id))
+
+
+def _has_own_access(user_id: str) -> bool:
+    """Paid access that does not come from a school. Never raises."""
     if is_owner(user_id):
         return True
     if has_active_manual_grant(user_id):
@@ -283,6 +289,31 @@ def has_active_manual_grant(user_id: str) -> bool:
     except Exception:
         log.exception("manual grant check failed for user %s", user_id)
         return False
+
+
+def active_school_classes(user_id: str) -> list[tuple[SchoolClass, datetime]]:
+    """The user's (class, joined_at) pairs that have not ended, latest end
+    first. Never raises — a DB failure fails closed."""
+    try:
+        with db.SessionLocal() as s:
+            rows = (
+                s.query(SchoolClass, SchoolMember.joined_at)
+                .join(SchoolMember, SchoolMember.class_id == SchoolClass.id)
+                .filter(SchoolMember.user_id == user_id, SchoolClass.ends_at > datetime.now(timezone.utc))
+                .order_by(SchoolClass.ends_at.desc())
+                .all()
+            )
+            return [(c, joined_at) for c, joined_at in rows]
+    except Exception:
+        log.exception("school class check failed for user %s", user_id)
+        return []
+
+
+def ai_blocked_by_school(user_id: str) -> bool:
+    """True when access comes only from a school and any of the user's classes
+    has AI off. Someone who pays for their own access keeps the AI features."""
+    classes = active_school_classes(user_id)
+    return any(not c.ai_enabled for c, _ in classes) and not _has_own_access(user_id)
 
 
 def _get_or_create_customer(stripe, user_id: str, email: str | None) -> str:
@@ -671,6 +702,22 @@ def subscription_status(user_id: str = Depends(require_user_id)) -> dict:
         status = "manual"
         provider = "manual"
         plan = None
+    if not subscribed and (classes := active_school_classes(user_id)):
+        school_class = classes[0][0]
+        return {
+            "subscribed": True,
+            "status": "school",
+            "provider": "school",
+            "plan": None,
+            # SQLite (dev) returns naive datetimes; the browser needs the UTC offset.
+            "current_period_end": school_class.ends_at.replace(tzinfo=school_class.ends_at.tzinfo or timezone.utc).isoformat(),
+            "cancel_at_period_end": False,
+            "school": {
+                "school_name": school_class.school_name,
+                "class_name": school_class.class_name,
+                "join_code": school_class.join_code,
+            },
+        }
     return {
         "subscribed": subscribed,
         "status": status,

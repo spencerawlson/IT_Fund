@@ -60,6 +60,7 @@ from db_models import (
     MissionAttempt,
     NativeAuthCode,
     Progress,
+    SchoolMember,
     User,
     VoiceCall,
 )
@@ -130,6 +131,7 @@ async def delete_own_account(
             (AuthSession, AuthSession.user_id),
             (NativeAuthCode, NativeAuthCode.user_id),
             (Progress, Progress.user_id),
+            (SchoolMember, SchoolMember.user_id),
             (LabCompletion, LabCompletion.user_id),
             (LabUsageEvent, LabUsageEvent.user_id),
             (MissionAttempt, MissionAttempt.user_id),
