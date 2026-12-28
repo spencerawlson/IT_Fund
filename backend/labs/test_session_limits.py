@@ -27,6 +27,7 @@ run = asyncio.run
 def setup_function():
     client.cookies.clear()
     sessions_mod.service._sessions.clear()
+    labs_api._check_start_rate.clear()  # also resets the per-client guest limiter
     sessions_mod.service._providers["mock"]._envs.clear()
     # These tests exercise session bounds, not billing: act as a subscribed
     # user so entitlement never interferes.
@@ -46,8 +47,13 @@ def test_one_visitor_cannot_hoard_live_sessions_over_http():
         assert client.post("/api/labs/net-vlan-001/start").status_code == 200
     r = client.post("/api/labs/net-vlan-001/start")
     assert r.status_code == 400 and "Exit one first" in r.json()["detail"]
-    # Per visitor, not global: a different browser is unaffected.
-    assert TestClient(main.app).post("/api/labs/net-vlan-001/start").status_code == 200
+    # A different browser from the SAME client address is a rotated guest
+    # cookie, not a new budget: still capped (per-client guest cap).
+    assert TestClient(main.app).post("/api/labs/net-vlan-001/start").status_code == 400
+    # Per client, not global: a guest from a different address is unaffected.
+    other = TestClient(main.app)
+    assert other.post("/api/labs/net-vlan-001/start",
+                      headers={"X-Forwarded-For": "203.0.113.9"}).status_code == 200
 
 
 def test_global_docker_cap_survives_guest_cookie_rotation(monkeypatch):
@@ -59,14 +65,20 @@ def test_global_docker_cap_survives_guest_cookie_rotation(monkeypatch):
     monkeypatch so the test need not start 50 real sessions; the production
     value is MAX_LIVE_DOCKER_SESSIONS_GLOBAL.)"""
     monkeypatch.setattr(sessions_mod, "MAX_LIVE_DOCKER_SESSIONS_GLOBAL", 3)
-    for _ in range(3):
+    # Distinct client addresses, so the per-client guest cap (3 Docker) is
+    # not what bites here — the global cap is the backstop under test.
+    for i in range(3):
         browser = TestClient(main.app)  # fresh guest cookie each time
-        assert browser.post("/api/labs/py-basics-001/start").status_code == 200
+        assert browser.post("/api/labs/py-basics-001/start",
+                            headers={"X-Forwarded-For": f"203.0.113.{10 + i}"}).status_code == 200
     rotated = TestClient(main.app)
-    r = rotated.post("/api/labs/py-basics-001/start")
+    r = rotated.post("/api/labs/py-basics-001/start",
+                     headers={"X-Forwarded-For": "203.0.113.99"})
     assert r.status_code == 400 and "Too many live container labs" in r.json()["detail"]
     # Mock labs are unaffected by the Docker cap: a new guest can still start one.
-    assert TestClient(main.app).post("/api/labs/net-vlan-001/start").status_code == 200
+    assert TestClient(main.app).post(
+        "/api/labs/net-vlan-001/start",
+        headers={"X-Forwarded-For": "203.0.113.99"}).status_code == 200
 
 
 def test_exiting_a_lab_frees_a_slot():

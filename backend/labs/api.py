@@ -7,7 +7,9 @@ one student cannot touch another's session. Responses use the *_public_dict() vi
 environment ids and provider internals.
 
 Labs are **open to everyone for the free tier** (see FREE_LAB_IDS), signed in or not:
-an anonymous visitor gets a guest id (see `auth.deps`) that scopes their own sessions.
+an anonymous visitor gets a server-signed guest id (see `auth.deps`) that scopes their
+own sessions, and guest budgets (concurrent sessions, starts/hour) are enforced per
+guest id and per hashed client address, so dropping the guest cookie resets nothing.
 Every other lab requires an active subscription, enforced by `_check_lab_entitlement`
 below — guests can never satisfy it, so there is no trial counter to game.
 """
@@ -24,7 +26,7 @@ from fastapi import APIRouter, Body, Depends, HTTPException, Request, status
 from sqlalchemy import select
 
 import db
-from auth.deps import require_user_id, resolve_user_id, resolve_visitor_id
+from auth.deps import guest_client_key, is_guest, require_user_id, resolve_user_id, resolve_visitor_id
 from billing import is_subscribed
 from db_models import LabCompletion
 from labs import usage as lab_usage
@@ -60,6 +62,24 @@ def _rate_limiter(max_calls: int, window: int):
 
 _check_start_rate = _rate_limiter(30, 3600)   # lab starts per owner per hour
 _check_exec_rate = _rate_limiter(600, 3600)   # shell commands per owner per hour
+# Guest starts per CLIENT (hashed client address, auth.deps.guest_client_key)
+# per hour: the same 30, counted across every guest identity from that
+# address, so dropping/rotating the guest cookie cannot reset the budget.
+# Signed-in starts are not counted here.
+_check_guest_client_start_rate = _rate_limiter(30, 3600)
+
+# Tests reset start-rate state through _check_start_rate.clear(); make that
+# reset the per-client limiter too, so no suite leaks guest-client budget
+# into the next case.
+_reset_start_rates = _check_start_rate.clear
+
+
+def _clear_start_rates() -> None:
+    _reset_start_rates()
+    _check_guest_client_start_rate.clear()
+
+
+_check_start_rate.clear = _clear_start_rates
 
 #: Findings payload cap: a client dict merged into session state must stay small so one
 #: visitor can't grow per-session memory without bound.
@@ -234,14 +254,24 @@ def lab_history(user_id: str = Depends(require_user_id)) -> dict[str, Any]:
 
 
 @router.post("/{lab_id}/start")
-async def start_lab(lab_id: str, owner_id: str = Depends(resolve_visitor_id)) -> dict[str, Any]:
+async def start_lab(
+    lab_id: str, request: Request, owner_id: str = Depends(resolve_visitor_id)
+) -> dict[str, Any]:
     # lab_id is looked up server-side; the client cannot pass an image, target or provider.
     if get_lab(lab_id) is None:
         raise HTTPException(status_code=404, detail="Lab not found.")
     _check_lab_entitlement(owner_id, lab_id)
+    # Guests are budgeted per guest id AND per client address (hashed):
+    # the cookie is droppable, the address is not, so rotating guest ids
+    # resets neither the start rate nor the concurrent caps in
+    # sessions.start. Signed-in owners pass no client key and keep only
+    # their per-owner limits.
+    client_key = guest_client_key(request) if is_guest(owner_id) else None
+    if client_key is not None:
+        _check_guest_client_start_rate(client_key)
     _check_start_rate(owner_id)
     try:
-        session = await service.start(lab_id, owner_id)
+        session = await service.start(lab_id, owner_id, client_key=client_key)
     except LabError as err:
         raise _http(err)
     # Phase 0 lab-hours: write the ledger row at start (a no-op for guests,

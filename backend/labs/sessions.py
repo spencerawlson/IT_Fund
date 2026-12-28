@@ -39,12 +39,24 @@ MAX_LIVE_SESSIONS_PER_OWNER = 5
 MAX_LIVE_DOCKER_SESSIONS_PER_OWNER = 3
 
 #: GLOBAL cap on live Docker sessions across ALL owners (L-06). Guest ids are
-#: client-chosen cookies, so rotating the cookie defeats every per-owner cap;
-#: this backstop bounds total host exhaustion regardless of identity. 50 is a
-#: host-exhaustion ceiling, not a product limit — the per-owner caps above are
-#: the normal limit, and this only bites when identities are rotated to evade
-#: them. Lower it on a smaller host (50 x 512 MB is ~25 GB worst case).
+#: server-signed now, but dropping the cookie still mints a fresh guest, so
+#: this backstop bounds total host exhaustion regardless of identity (and of
+#: client-address rotation, which the per-client caps below cannot see).
+#: 50 is a host-exhaustion ceiling, not a product limit — the per-owner caps
+#: above are the normal limit. Lower it on a smaller host
+#: (50 x 512 MB is ~25 GB worst case).
 MAX_LIVE_DOCKER_SESSIONS_GLOBAL = 50
+
+#: Per-CLIENT guest caps: the same numbers as the per-owner caps, counted
+#: across every guest session started from one client address (hashed, see
+#: auth.deps.guest_client_key). A guest who drops/forges/rotates the
+#: rtc_guest cookie gets a new guest id but the same client budget, so
+#: rotation resets nothing. Signed-in sessions carry no client key and are
+#: never counted here — accounts keep only the per-owner caps above. The
+#: trade-off is shared-address networks (school/company NAT): guests behind
+#: one address share one budget; signing in lifts it.
+MAX_LIVE_SESSIONS_PER_GUEST_CLIENT = MAX_LIVE_SESSIONS_PER_OWNER
+MAX_LIVE_DOCKER_SESSIONS_PER_GUEST_CLIENT = MAX_LIVE_DOCKER_SESSIONS_PER_OWNER
 
 #: Top-level findings key a client may write freely (L-01). Everything else a
 #: validator reads (config, ports, hosts, _siem, portblast, flags, ...) is
@@ -191,6 +203,10 @@ class LabSession:
     # public_dict translates at serialization time, so progress and
     # stored results never fork by language.
     lang: str = "en"
+    # Hashed client-address budget key for guest sessions (see
+    # MAX_LIVE_SESSIONS_PER_GUEST_CLIENT); None for signed-in owners.
+    # Never serialized: public_dict below omits it.
+    client_key: str | None = None
 
     def public_dict(self, lang: str | None = None) -> dict[str, Any]:
         """View safe for the browser: no environment_id or provider internals.
@@ -275,7 +291,11 @@ class SessionService:
         if session.status not in (COMPLETED, EXPIRED, DESTROYED) and _now() >= session.expires_at:
             session.status = EXPIRED
 
-    async def start(self, lab_id: str, user_id: str) -> LabSession:
+    async def start(self, lab_id: str, user_id: str, client_key: str | None = None) -> LabSession:
+        """Start a session. `client_key` is the hashed client-address budget
+        key, passed by the API for guests only (None for signed-in owners):
+        guest caps are enforced per guest id AND per client, so dropping
+        the guest cookie cannot reset them."""
         lab = get_lab(lab_id)
         if lab is None:
             raise LabError("not_found", "Lab not found.")
@@ -283,10 +303,18 @@ class SessionService:
         # caps how many one owner may hold live. Without this, `_sessions` grows for as long as
         # anyone keeps calling start.
         await self.cleanup_expired()
+        live_statuses = (CREATING, READY, RUNNING, VALIDATING)
         live = sum(1 for s in self._sessions.values()
-                   if s.user_id == user_id and s.status in (CREATING, READY, RUNNING, VALIDATING))
+                   if s.user_id == user_id and s.status in live_statuses)
         if live >= MAX_LIVE_SESSIONS_PER_OWNER:
             raise LabError("invalid", f"You already have {MAX_LIVE_SESSIONS_PER_OWNER} labs open. Exit one first.")
+        if client_key is not None:
+            client_live = sum(1 for s in self._sessions.values()
+                              if s.client_key == client_key and s.status in live_statuses)
+            if client_live >= MAX_LIVE_SESSIONS_PER_GUEST_CLIENT:
+                raise LabError("invalid",
+                               f"You already have {MAX_LIVE_SESSIONS_PER_GUEST_CLIENT} labs open. "
+                               "Exit one first, or sign in for your own limit.")
         # Docker containers cost real host resources: cap those separately and tighter.
         if lab.environment.provider == "docker":
             def _is_live_docker(s, owner_id: str | None = None) -> bool:
@@ -301,10 +329,19 @@ class SessionService:
                 raise LabError("invalid",
                                f"You already have {MAX_LIVE_DOCKER_SESSIONS_PER_OWNER} live container labs open. "
                                "Exit one first.")
-            # L-06 global backstop: per-owner caps are keyed by a client-chosen
-            # guest cookie, so rotating the cookie defeats them. This cap counts
-            # live Docker sessions across ALL owners and refuses past the limit
-            # no matter how many identities the caller mints.
+            # Per-client guest cap: same count across every guest identity
+            # from this client address, so cookie rotation gains no extra
+            # containers. (Signed-in starts pass client_key=None.)
+            if client_key is not None and sum(
+                1 for s in self._sessions.values()
+                if s.client_key == client_key and _is_live_docker(s)
+            ) >= MAX_LIVE_DOCKER_SESSIONS_PER_GUEST_CLIENT:
+                raise LabError("invalid",
+                               f"You already have {MAX_LIVE_DOCKER_SESSIONS_PER_GUEST_CLIENT} live container labs open. "
+                               "Exit one first, or sign in for your own limit.")
+            # L-06 global backstop: counts live Docker sessions across ALL
+            # owners and refuses past the limit no matter how many guest
+            # identities or client addresses the caller rotates through.
             if sum(1 for s in self._sessions.values() if _is_live_docker(s)) >= MAX_LIVE_DOCKER_SESSIONS_GLOBAL:
                 raise LabError("invalid",
                                "Too many live container labs are running right now. "
@@ -323,6 +360,7 @@ class SessionService:
             expires_at=env.expires_at,
             progress={o.id: False for o in lab.objectives},
             validation_results=[],
+            client_key=client_key,
         )
         self._sessions[session.id] = session
         return session
