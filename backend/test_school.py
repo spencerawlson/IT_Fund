@@ -172,6 +172,7 @@ def test_deleting_the_account_frees_the_seat():
 @pytest.mark.skipif(not os.getenv("SCHOOL_PG_URL"), reason="needs Postgres row locks (CI migrations job)")
 def test_simultaneous_joins_never_oversell_a_class():
     db.configure(os.environ["SCHOOL_PG_URL"])
+    db.init_db()  # the enrollment race test before this one in CI drops every table
     users = [f"race-school-{i}" for i in range(8)]
     with db.SessionLocal() as s:
         s.add_all(User(id=u, display_name=u) for u in users)

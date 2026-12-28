@@ -36,7 +36,7 @@ const rewriteRes = frontendRewrites.map((r) => sourceToRegExp(r.source));
 // SEO Phase 1 (1.2): dynamic routes serve the generic shell, not the home
 // page — their rewrites point at /shell.html; every other rewrite still
 // points at /index.html.
-const DYNAMIC_SHELL_SOURCES = ['/academy/:path*', '/module/:path*', '/labs/:path*', '/missions/:path*'];
+const DYNAMIC_SHELL_SOURCES = ['/academy/:path*', '/module/:path*', '/labs/:path*', '/missions/:path*', '/join/:path*'];
 
 function isCovered(path) {
   return rewriteRes.some((re) => re.test(samplePath(path)));
