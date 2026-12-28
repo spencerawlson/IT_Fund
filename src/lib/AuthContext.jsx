@@ -75,12 +75,12 @@ export const AuthProvider = ({ children, initialAuth }) => {
     return () => document.removeEventListener('visibilitychange', onHide);
   }, []);
 
-  const signInWith = (provider) => {
+  const signInWith = (provider, next) => {
     if (isNative()) {
       nativeSignIn(provider);
       return;
     }
-    window.location.href = `${API_BASE}/auth/${provider}/login`;
+    window.location.href = `${API_BASE}/auth/${provider}/login${next ? `?next=${encodeURIComponent(next)}` : ''}`;
   };
 
   const signOut = async () => {

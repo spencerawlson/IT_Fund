@@ -7,7 +7,7 @@ const NETWORK_MESSAGE = 'The tutor couldn’t be reached. Check your connection 
 export async function fetchTutorStatus() {
   let res;
   try {
-    res = await fetch(`${API_BASE}/ai/status`);
+    res = await fetch(`${API_BASE}/ai/status`, { credentials: 'include' });
   } catch {
     // A fetch that never reaches the server (offline, refused connection,
     // WebKit CORS/pool failure on an intercepted call) is the same as "off"

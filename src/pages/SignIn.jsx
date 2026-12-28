@@ -27,7 +27,7 @@ const ANNUAL_FALLBACK = { display: '$250', interval: 'year', amount: '250.00', c
 // directly (the page itself adds AuthProvider/ThemeProvider/router).
 export function SubscriptionSection() {
   const { t, locale } = useLanguage();
-  const { subscribed, status, provider, currentPeriodEnd, cancelAtPeriodEnd, loading, refresh } = useSubscription();
+  const { subscribed, status, provider, school, currentPeriodEnd, cancelAtPeriodEnd, loading, refresh } = useSubscription();
   // Phase 0 lab-hours meter: renders only when metered (subscribers); a
   // failed fetch shows "Lab usage unavailable" and never blocks the page.
   const { usage: labUsage } = useLabUsage();
@@ -264,17 +264,21 @@ export function SubscriptionSection() {
         <>
           <p className="mt-3 text-body text-ink-1">
             <span className="font-semibold text-success">{t('auth.premiumActive')}</span>
-            {renewal && <span className="text-ink-2">{t(cancelAtPeriodEnd ? 'auth.accessUntil' : 'auth.renews', { date: renewal })}</span>}
+            {renewal && <span className="text-ink-2">{t(provider === 'school' ? 'auth.schoolUntil' : cancelAtPeriodEnd ? 'auth.accessUntil' : 'auth.renews', { date: renewal })}</span>}
           </p>
           <div className="mt-3">
             <LabUsageMeter usage={labUsage} />
           </div>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Button variant="secondary" onClick={manage} disabled={busy}>
-              {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
-              {t('auth.manageSubscription')}
-            </Button>
-            {provider !== 'apple' && provider !== 'manual' && (
+            {provider === 'school' ? (
+              <Button variant="secondary" to={`/join/${school.join_code}`}>{t('auth.viewClass')}</Button>
+            ) : (
+              <Button variant="secondary" onClick={manage} disabled={busy}>
+                {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
+                {t('auth.manageSubscription')}
+              </Button>
+            )}
+            {provider !== 'apple' && provider !== 'manual' && provider !== 'school' && (
               cancelAtPeriodEnd ? (
                 <Button variant="secondary" onClick={() => setCancelling(false)} disabled={busy}>
                   {t('auth.resumeSubscription')}
@@ -300,6 +304,8 @@ export function SubscriptionSection() {
               ? t('auth.manageApple')
               : provider === 'manual'
                 ? t('auth.manageManual')
+                : provider === 'school'
+                  ? t('auth.manageSchool', { school: school.school_name })
                 : t('auth.manageStripe')}
           </p>
         </>
@@ -366,6 +372,54 @@ export function SubscriptionSection() {
   );
 }
 
+// Which OAuth providers the server actually has configured, so we only show
+// buttons that work. null = not yet known -> show all (optimistic fallback,
+// so a slow/failed fetch never hides sign-in).
+export function useAuthProviders() {
+  const [providers, setProviders] = useState(null);
+  useEffect(() => {
+    let live = true;
+    fetch(`${API_BASE}/auth/providers`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (live && d && Array.isArray(d.providers)) setProviders(d.providers); })
+      .catch(() => { /* keep fallback: show all */ });
+    return () => { live = false; };
+  }, []);
+  return providers;
+}
+
+/** The sign-in buttons. `next`: the page to come back to (website only). */
+export function ProviderButtons({ providers, next }) {
+  const { t } = useLanguage();
+  const { signInWith } = useAuth();
+  const showProvider = (p) => providers === null || providers.includes(p);
+  return (
+    <div className="flex flex-col gap-3">
+      {showProvider('google') && (
+        <Button size="lg" icon={LogIn} onClick={() => signInWith('google', next)}>{t('auth.continueGoogle')}</Button>
+      )}
+      {showProvider('github') && (
+        <Button size="lg" variant="secondary" icon={LogIn} onClick={() => signInWith('github', next)}>{t('auth.continueGithub')}</Button>
+      )}
+      {showProvider('apple') && (
+        // Sign in with Apple (Guideline 4.8, 2026-11-23): black button with
+        // the Apple logo, per Apple's HIG — white on dark backgrounds, so
+        // the dark theme flips it. Hidden until the server reports Apple
+        // configured (GET /auth/providers), so an unconfigured Apple can
+        // never show a broken button.
+        <Button
+          size="lg"
+          icon={AppleLogo}
+          onClick={() => signInWith('apple', next)}
+          className="border-black bg-black text-white shadow-none hover:bg-black/85 dark:border-white dark:bg-white dark:text-black dark:hover:bg-white/85"
+        >
+          {t('auth.signInApple')}
+        </Button>
+      )}
+    </div>
+  );
+}
+
 // Sign-in is optional: it only adds cross-device sync. Anonymous learners keep working with progress
 // saved in this browser. When signed in, this page is the account view (profile + sign out).
 export default function SignIn() {
@@ -385,18 +439,7 @@ export default function SignIn() {
   // the platform hit the 10,000-seat cap (see backend/auth/identity.py).
   // No waitlist exists — the message says so plainly and nothing is offered.
   const seatsFull = params.get('error') === 'seats_full';
-  // Which OAuth providers the server actually has configured, so we only show
-  // buttons that work. null = not yet known -> show both (optimistic fallback,
-  // so a slow/failed fetch never hides sign-in).
-  const [providers, setProviders] = useState(null);
-  useEffect(() => {
-    let live = true;
-    fetch(`${API_BASE}/auth/providers`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (live && d && Array.isArray(d.providers)) setProviders(d.providers); })
-      .catch(() => { /* keep fallback: show both */ });
-    return () => { live = false; };
-  }, []);
+  const providers = useAuthProviders();
   const showProvider = (p) => providers === null || providers.includes(p);
 
   if (isLoadingAuth) {
@@ -485,27 +528,7 @@ export default function SignIn() {
           </p>
         )}
         <div className="flex flex-col gap-3">
-          {showProvider('google') && (
-            <Button size="lg" icon={LogIn} onClick={() => signInWith('google')}>{t('auth.continueGoogle')}</Button>
-          )}
-          {showProvider('github') && (
-            <Button size="lg" variant="secondary" icon={LogIn} onClick={() => signInWith('github')}>{t('auth.continueGithub')}</Button>
-          )}
-          {showProvider('apple') && (
-            // Sign in with Apple (Guideline 4.8, 2026-11-23): black button with
-            // the Apple logo, per Apple's HIG — white on dark backgrounds, so
-            // the dark theme flips it. Hidden until the server reports Apple
-            // configured (GET /auth/providers), so an unconfigured Apple can
-            // never show a broken button.
-            <Button
-              size="lg"
-              icon={AppleLogo}
-              onClick={() => signInWith('apple')}
-              className="border-black bg-black text-white shadow-none hover:bg-black/85 dark:border-white dark:bg-white dark:text-black dark:hover:bg-white/85"
-            >
-              {t('auth.signInApple')}
-            </Button>
-          )}
+          <ProviderButtons providers={providers} />
           {providers && providers.length === 0 && (
             <p className="text-small text-ink-2">{t('auth.providersSetup')}</p>
           )}

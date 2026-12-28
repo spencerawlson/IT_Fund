@@ -76,6 +76,7 @@ const HowLongCisspTakes = React.lazy(() => import('./pages/guides/HowLongCisspTa
 // in the hreflang cluster (src/seo/localizedSeo.js).
 const SecurityPlusStudyGuide = React.lazy(() => import('./pages/guides/SecurityPlusStudyGuide'));
 const CisspStudyGuide = React.lazy(() => import('./pages/guides/CisspStudyGuide'));
+const JoinClass = React.lazy(() => import('./pages/JoinClass'));
 const Reviews = React.lazy(() => import('./pages/Reviews'));
 
 // Dev-only design system preview; not bundled into production builds.
@@ -156,6 +157,7 @@ const AuthenticatedApp = () => {
         <Route path="/academy/badges" element={<Badges />} />
         <Route path="/academy/:trackId" element={<AcademyTrack />} />
         <Route path="/signin" element={<SignIn />} />
+        <Route path="/join/:code" element={<JoinClass />} />
         <Route path="/practice" element={<Practice />} />
         <Route path="/library" element={<Home />} />
         <Route path="/module/:moduleId" element={<Module />} />

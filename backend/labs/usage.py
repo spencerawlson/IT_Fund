@@ -139,9 +139,10 @@ def current_window(user_id: str, now: datetime | None = None) -> tuple[datetime,
     subscription start day). A legacy subscription row with no
     current_period_start falls back to a 31-day window ending at
     current_period_end. Manual grant: 30-day slices from the grant date.
+    School class: 30-day slices from the day the student joined.
     Free-tier signed-in users have no window — the meter is unmetered.
     """
-    from billing import _row_is_subscribed, has_active_manual_grant, is_owner, is_subscribed
+    from billing import _row_is_subscribed, active_school_classes, has_active_manual_grant, is_owner, is_subscribed
 
     now = _utc(now) if now is not None else _now()
     if not is_subscribed(user_id):
@@ -162,12 +163,17 @@ def current_window(user_id: str, now: datetime | None = None) -> tuple[datetime,
                 return monthly_slice(start, end, now)
         grant = s.get(ManualGrant, user_id)
         if grant is not None and grant.revoked_at is None and has_active_manual_grant(user_id):
-            granted = _utc(grant.granted_at)
-            k = 0
-            while granted + timedelta(days=30 * (k + 1)) <= now:
-                k += 1
-            return granted + timedelta(days=30 * k), granted + timedelta(days=30 * (k + 1))
+            return _thirty_day_slice(_utc(grant.granted_at), now)
+    classes = active_school_classes(user_id)
+    if classes:
+        return _thirty_day_slice(_utc(classes[0][1]), now)
     return None
+
+
+def _thirty_day_slice(start: datetime, now: datetime) -> tuple[datetime, datetime]:
+    """The 30-day window counted from `start` that contains `now`."""
+    k = max(0, (now - start) // timedelta(days=30))
+    return start + timedelta(days=30 * k), start + timedelta(days=30 * (k + 1))
 
 
 # ---------------------------------------------------------------------------

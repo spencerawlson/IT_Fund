@@ -56,7 +56,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from auth.deps import require_user_id
-from billing import is_subscribed
+from billing import ai_blocked_by_school, is_subscribed
 
 log = logging.getLogger("voice")
 
@@ -860,6 +860,8 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
     # owner) benefit, not a free signed-in benefit — same gate as the tutor.
     if not is_subscribed(user_id):
         raise HTTPException(status_code=402, detail="Character voices require an active subscription.")
+    if ai_blocked_by_school(user_id):
+        raise HTTPException(status_code=403, detail="Your school has not turned on the AI features for this class.")
 
     text = body.text.strip()
     # The single chokepoint: every spoken text is stripped to clean,

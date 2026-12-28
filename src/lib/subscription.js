@@ -52,6 +52,8 @@ async function fetchStatus() {
         plan: data.plan || null,
         currentPeriodEnd: data.current_period_end || null,
         cancelAtPeriodEnd: data.cancel_at_period_end === true,
+        // Only when a school class gives the access: { school_name, class_name, join_code }.
+        school: data.school || null,
       };
     } catch {
       return { subscribed: false, status: 'error', provider: null, plan: null, currentPeriodEnd: null, cancelAtPeriodEnd: false };
