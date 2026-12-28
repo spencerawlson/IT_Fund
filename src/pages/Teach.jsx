@@ -47,14 +47,20 @@ export function TeacherClass({ item, onRemove, busy }) {
             <table className="w-full text-left text-small text-ink-1">
               <thead>
                 <tr className="border-b border-black/10">
-                  {columns.map((c) => <th key={c} scope="col" className="whitespace-nowrap py-2 pr-4 font-semibold">{c}</th>)}
+                  {columns.map((c, i) => i !== 1 && <th key={c} scope="col" className="py-2 pr-4 align-bottom font-semibold">{c}</th>)}
                   <th scope="col"><span className="sr-only">{t('teach.remove')}</span></th>
                 </tr>
               </thead>
               <tbody>
                 {item.students.map((s) => (
                   <tr key={s.id} className="border-b border-black/5">
-                    {row(s).map((value, i) => <td key={columns[i]} className="py-2 pr-4">{value === '' ? '—' : value}</td>)}
+                    {/* The email sits under the name, so the table fits a laptop with Remove in view. */}
+                    {row(s).map((value, i, all) => i !== 1 && (
+                      <td key={columns[i]} className="py-2 pr-4">
+                        {value === '' ? '—' : value}
+                        {i === 0 && <span className="block break-all text-ink-2">{all[1]}</span>}
+                      </td>
+                    ))}
                     <td className="py-2">
                       <Button variant="ghost" size="sm" disabled={busy} aria-label={t('teach.removeName', { name: s.display_name || s.email || '' })} onClick={() => onRemove(item, s)}>
                         {t('teach.remove')}

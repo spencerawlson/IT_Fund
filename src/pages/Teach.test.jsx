@@ -38,7 +38,7 @@ describe('teacher page', () => {
 
   it('lists the students, and removes one only after confirmation', async () => {
     const page = await mount();
-    expect(text(page)).toContain('Security+: 84% best (2 attempts)');
+    expect(text(page)).toContain('Security+ 84% (2)');
     const remove = () => page.root.findByProps({ 'aria-label': 'Remove Ana from the class' }).props.onClick();
     confirm.mockReturnValueOnce(false);
     await act(async () => { await remove(); });
