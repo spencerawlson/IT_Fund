@@ -58,7 +58,7 @@ export function TeacherClass({ item, onRemove, busy }) {
                     {row(s).map((value, i, all) => i !== 1 && (
                       <td key={columns[i]} className="py-2 pr-4">
                         {value === '' ? '—' : value}
-                        {i === 0 && <span className="block break-all text-ink-2">{all[1]}</span>}
+                        {i === 0 && <span className="block text-ink-2">{all[1]}</span>}
                       </td>
                     ))}
                     <td className="py-2">
