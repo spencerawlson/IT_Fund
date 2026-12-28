@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import ipaddress
 import os
 import re
 import secrets
@@ -84,6 +85,93 @@ def verify_guest_token(value: str) -> str | None:
     if not hmac.compare_digest(sig, expected):
         return None
     return token
+
+
+#: Domain-separation label for the guest client-budget key (see
+#: `guest_client_key`), distinct from the guest-id signature domain above.
+_CLIENT_KEY_DOMAIN = "rtc-guest-client:"
+
+
+def _parse_ip(value: str | None) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
+    try:
+        return ipaddress.ip_address((value or "").strip())
+    except ValueError:
+        return None
+
+
+#: RFC1918 + IPv6 unique-local: a peer here is this host's LAN/proxy/tunnel.
+_TRUSTED_PROXY_NETWORKS = tuple(
+    ipaddress.ip_network(cidr)
+    for cidr in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7")
+)
+
+
+def _is_trusted_proxy(ip) -> bool:
+    """Whether the immediate peer may speak for the real client via
+    forwarding headers. Loopback/private/link-local peers are this host's
+    own reverse proxy or tunnel (e.g. cloudflared on FedServ) — a client
+    cannot reach the backend *from* such an address without already being
+    on the host/LAN. Operators fronting the backend with a proxy on a
+    public address can name it in TRUSTED_PROXY_IPS (comma-separated IPs
+    or CIDRs). A public peer not listed there is the client itself, and
+    its forwarding headers are ignored, so they cannot be spoofed to
+    rotate the guest budget."""
+    # Explicit ranges, not ip.is_private: that also covers documentation /
+    # reserved / CGNAT space, which must not be trusted to speak for others.
+    if ip.is_loopback or ip.is_link_local:
+        return True
+    if any(ip in net for net in _TRUSTED_PROXY_NETWORKS):
+        return True
+    for entry in os.environ.get("TRUSTED_PROXY_IPS", "").split(","):
+        entry = entry.strip()
+        if not entry:
+            continue
+        try:
+            if ip in ipaddress.ip_network(entry, strict=False):
+                return True
+        except ValueError:
+            continue
+    return False
+
+
+def guest_client_key(request: Request) -> str:
+    """Budget key for anonymous lab use, bound to the client network
+    address rather than the (droppable) guest cookie.
+
+    Server signing (above) stops a guest claiming *another* guest's id,
+    but dropping the cookie mints a fresh signed id, so per-guest caps
+    alone reset on rotation. This key is what the per-client guest caps
+    count against: rotating or forging cookies from the same client
+    address gains nothing.
+
+    Client address resolution, in order:
+      - peer is a trusted proxy (see `_is_trusted_proxy`): the
+        `CF-Connecting-IP` header when present and a valid IP, else the
+        LAST `X-Forwarded-For` entry — the address the nearest proxy
+        itself observed and appended; earlier entries are client-supplied
+        and spoofable, the last one is not.
+      - otherwise the peer address itself; forwarding headers from an
+        untrusted peer are ignored entirely.
+    The address is HMAC-hashed with the session secret before use, so
+    raw client IPs are never stored on sessions or in limiter state.
+    A peer that is not an IP at all (the test client's placeholder host)
+    falls back to that literal host string, still hashed."""
+    peer = request.client.host if request.client else ""
+    peer_ip = _parse_ip(peer)
+    client = peer
+    if peer_ip is None or _is_trusted_proxy(peer_ip):
+        forwarded = _parse_ip(request.headers.get("cf-connecting-ip"))
+        if forwarded is None:
+            xff = request.headers.get("x-forwarded-for", "")
+            if xff:
+                forwarded = _parse_ip(xff.rsplit(",", 1)[-1])
+        if forwarded is not None:
+            client = str(forwarded)
+    return hmac.new(
+        _guest_signing_secret(),
+        f"{_CLIENT_KEY_DOMAIN}{client}".encode(),
+        hashlib.sha256,
+    ).hexdigest()
 
 
 def bearer_token(request: Request) -> str | None:
