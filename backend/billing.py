@@ -42,7 +42,6 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
-from sqlalchemy import func
 
 import db
 from auth.deps import require_user_id
@@ -792,18 +791,41 @@ def _is_event_processed(stripe_event_id: str) -> bool:
         return False
 
 
-def _last_applied_event_created(stripe_subscription_id: str) -> datetime | None:
-    """Newest `event.created` among the events applied for this
-    subscription, or None when none was applied yet."""
+#: Event types after which a subscription id is terminal: Stripe never
+#: reactivates the same subscription id after `deleted` (a resubscribe
+#: mints a new id), and a full-refund revocation cancels the subscription
+#: in Stripe before revoking locally. Used by the ordering guard for the
+#: equal-timestamp case below.
+_TERMINAL_EVENT_TYPES = {"customer.subscription.deleted", "charge.refunded"}
+
+
+def _last_applied_event(
+    stripe_subscription_id: str,
+) -> tuple[datetime, str] | None:
+    """(event_created, event_type) of the newest event applied for this
+    subscription, or None when none was applied yet. Ties on
+    event_created (Stripe timestamps are whole seconds) break toward the
+    most recently applied event."""
     with db.SessionLocal() as s:
-        latest = (
-            s.query(func.max(ProcessedWebhookEvent.event_created))
-            .filter(ProcessedWebhookEvent.stripe_subscription_id == stripe_subscription_id)
-            .scalar()
+        row = (
+            s.query(ProcessedWebhookEvent)
+            .filter(
+                ProcessedWebhookEvent.stripe_subscription_id
+                == stripe_subscription_id,
+                ProcessedWebhookEvent.event_created.isnot(None),
+            )
+            .order_by(
+                ProcessedWebhookEvent.event_created.desc(),
+                ProcessedWebhookEvent.processed_at.desc(),
+            )
+            .first()
         )
-    if latest is not None and latest.tzinfo is None:  # SQLite returns naive datetimes
-        latest = latest.replace(tzinfo=timezone.utc)
-    return latest
+        if row is None:
+            return None
+        created, event_type = row.event_created, row.event_type
+    if created.tzinfo is None:  # SQLite returns naive datetimes
+        created = created.replace(tzinfo=timezone.utc)
+    return created, event_type
 
 
 def _record_processed_event(
@@ -919,8 +941,9 @@ async def stripe_webhook(request: Request) -> dict:
     or DB errors inside the dispatch — return 503 so Stripe redelivers
     with backoff instead of the payment silently never activating.
     Duplicate deliveries (same event id) and stale events (older than the
-    last-applied event for that subscription) are acknowledged with 200
-    without re-applying.
+    last-applied event for that subscription — or in the same second as a
+    terminal deleted/refund event for it, see the ordering guard) are
+    acknowledged with 200 without re-applying.
     """
     stripe = _stripe()
     webhook_secret = os.environ.get("STRIPE_WEBHOOK_SECRET")
@@ -951,6 +974,17 @@ async def stripe_webhook(request: Request) -> dict:
     # Ordering: ignore events older than the last-applied event for the
     # same subscription, so a delayed updated(active) cannot resurrect a
     # subscription that a newer deleted(canceled) already cancelled.
+    # Stripe `created` is whole seconds, so an updated(active) generated
+    # just before a deleted can carry the SAME timestamp as the deleted;
+    # `event_created < last_applied` alone would let it through and
+    # resurrect the row. A non-terminal event in the same second as an
+    # applied terminal event (deleted, or a full-refund revocation) for
+    # the same subscription id is therefore also stale: that id can
+    # never legitimately become active again (a resubscribe mints a new
+    # id, which this per-id guard does not block). Same-second
+    # non-terminal sequences (checkout.completed then updated) still
+    # apply in arrival order, and a strictly newer event always applies
+    # — it is Stripe's latest word on the subscription.
     data_object = (event.get("data") or {}).get("object") or {}
     sub_id_for_ordering = None
     if etype == "checkout.session.completed":
@@ -959,22 +993,31 @@ async def stripe_webhook(request: Request) -> dict:
         sub_id_for_ordering = data_object.get("id")
     if event_created is not None and sub_id_for_ordering:
         try:
-            last_applied = _last_applied_event_created(sub_id_for_ordering)
+            last_applied = _last_applied_event(sub_id_for_ordering)
         except Exception:
             log.exception("webhook ordering check failed for event %s", etype)
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 detail="Webhook handler failed; Stripe will retry.",
             )
-        if last_applied is not None and event_created < last_applied:
-            log.info(
-                "stale webhook event %s (%s) for subscription %s; last applied %s — skipping",
-                event_id,
-                etype,
-                sub_id_for_ordering,
-                last_applied,
+        if last_applied is not None:
+            last_created, last_type = last_applied
+            stale = event_created < last_created or (
+                event_created == last_created
+                and last_type in _TERMINAL_EVENT_TYPES
+                and etype not in _TERMINAL_EVENT_TYPES
             )
-            return {"received": True}
+            if stale:
+                log.info(
+                    "stale webhook event %s (%s) for subscription %s; "
+                    "last applied %s (%s) — skipping",
+                    event_id,
+                    etype,
+                    sub_id_for_ordering,
+                    last_created,
+                    last_type,
+                )
+                return {"received": True}
 
     try:
         applied_sub_id: str | None = None

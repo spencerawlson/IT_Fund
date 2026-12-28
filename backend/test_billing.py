@@ -858,6 +858,125 @@ def test_webhook_stale_updated_after_deleted_stays_canceled():
     assert billing.is_subscribed(uid) is False
 
 
+def _subscription_event(event_id, created, etype, status, uid, sub_id="sub_test_1"):
+    return {
+        "id": event_id,
+        "created": created,
+        "type": etype,
+        "data": {
+            "object": {
+                "id": sub_id,
+                "customer": "cus_test_1",
+                "status": status,
+                "current_period_end": 1893456000 if status == "active" else None,
+                "metadata": {"user_id": uid},
+            }
+        },
+    }
+
+
+def test_webhook_same_second_updated_after_deleted_stays_canceled():
+    # Stripe `created` is whole seconds: an updated(active) generated
+    # just before the deleted can carry the SAME timestamp. It must not
+    # resurrect the subscription the deleted already cancelled.
+    _, uid = _signed_in()
+    _set_sub(uid, "active")
+    r = _webhook_post(
+        _subscription_event(
+            "evt_del_same_sec", 2000000000,
+            "customer.subscription.deleted", "canceled", uid,
+        )
+    )
+    assert r.status_code == 200
+    r = _webhook_post(
+        _subscription_event(
+            "evt_upd_same_sec", 2000000000,
+            "customer.subscription.updated", "active", uid,
+        )
+    )
+    assert r.status_code == 200
+    with db.SessionLocal() as s:
+        assert s.get(Subscription, uid).status == "canceled"
+    assert billing.is_subscribed(uid) is False
+
+
+def test_webhook_same_second_updated_after_refund_stays_canceled():
+    # Same-second guard, refund flavour: a full refund revokes and
+    # cancels in Stripe; a same-second updated(active) snapshot must not
+    # resurrect access before the deleted event lands.
+    _, uid = _signed_in()
+    _set_sub(uid, "active")
+    event = _refund_event("evt_ref_same_sec")
+    event["created"] = 2000000000
+    r = _webhook_post(event)
+    assert r.status_code == 200
+    with db.SessionLocal() as s:
+        assert s.get(Subscription, uid).status == "canceled"
+    r = _webhook_post(
+        _subscription_event(
+            "evt_upd_after_refund", 2000000000,
+            "customer.subscription.updated", "active", uid,
+        )
+    )
+    assert r.status_code == 200
+    with db.SessionLocal() as s:
+        assert s.get(Subscription, uid).status == "canceled"
+    assert billing.is_subscribed(uid) is False
+
+
+def test_webhook_stale_event_cannot_downgrade_newer_state():
+    # A delayed updated(past_due) older than the applied updated(active)
+    # must not downgrade the row.
+    _, uid = _signed_in()
+    _set_sub(uid, "active")
+    r = _webhook_post(
+        _subscription_event(
+            "evt_active_newer", 2000000000,
+            "customer.subscription.updated", "active", uid,
+        )
+    )
+    assert r.status_code == 200
+    r = _webhook_post(
+        _subscription_event(
+            "evt_pastdue_stale", 1000000000,
+            "customer.subscription.updated", "past_due", uid,
+        )
+    )
+    assert r.status_code == 200
+    with db.SessionLocal() as s:
+        row = s.get(Subscription, uid)
+        assert row.status == "active"
+        assert row.past_due_since is None
+    assert billing.is_subscribed(uid) is True
+
+
+def test_webhook_same_second_non_terminal_sequence_still_applies():
+    # The equal-timestamp guard is terminal-only: checkout.completed and
+    # a subscription.updated in the same second (the normal signup
+    # burst) must both apply, in arrival order.
+    _, uid = _signed_in()
+    r = _webhook_post(
+        {
+            "id": "evt_checkout_same_sec",
+            "created": 2000000000,
+            "type": "checkout.session.completed",
+            "data": {"object": {"metadata": {"user_id": uid}, "subscription": "sub_test_1"}},
+        }
+    )
+    assert r.status_code == 200
+    event = _subscription_event(
+        "evt_upd_same_sec_ok", 2000000000,
+        "customer.subscription.updated", "active", uid,
+    )
+    event["data"]["object"]["cancel_at_period_end"] = True
+    r = _webhook_post(event)
+    assert r.status_code == 200
+    with db.SessionLocal() as s:
+        row = s.get(Subscription, uid)
+        assert row.status == "active"
+        assert row.cancel_at_period_end is True
+
+
 def test_webhook_duplicate_event_id_applied_once(monkeypatch):
     # F-06: the same event id delivered twice must apply once.
     _, uid = _signed_in()
