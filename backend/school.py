@@ -2,24 +2,48 @@
 
 The admin creates a class (seats, end date) and sends its join link to the
 teacher. A student signs in, agrees that their teacher can see their study
-progress, and takes a seat. Access itself is decided in billing.is_subscribed,
+progress, and takes a seat. The teacher (matched by verified email) sees the
+class at /teach until it ends. Access itself is decided in billing.is_subscribed,
 from the class end date on every request, so nothing has to run when it ends.
 """
 from __future__ import annotations
 
+import secrets
 from datetime import datetime, timezone
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field
 from sqlalchemy import func
 
 import audit
 import db
-from admin import require_admin
+from admin import _account_item, _account_maps, _valid_email, require_admin, score_pct
+from admin_auth import verified_emails
 from auth.deps import require_user_id, resolve_user_id
-from db_models import SchoolClass, SchoolMember
+from db_models import SchoolClass, SchoolMember, User
 
 router = APIRouter()
+
+#: Progress keys holding practice-exam attempts (src/lib/academy.js) -> exam name.
+EXAMS = {
+    "exams": "CISSP",
+    "secplusExams": "Security+",
+    "cysaExams": "CySA+",
+    "aws-saaExams": "AWS Solutions Architect",
+    "aws-securityExams": "AWS Security",
+}
+
+
+def _clean_email(value: str) -> str:
+    """Lower-cased; an empty string means "no teacher"."""
+    value = value.strip().lower()
+    if value and not _valid_email(value):
+        raise ValueError("Enter a valid teacher email.")
+    return value
+
+
+TeacherEmail = Annotated[str, Field(max_length=320), AfterValidator(_clean_email)]
 
 
 class NewClass(BaseModel):
@@ -30,12 +54,14 @@ class NewClass(BaseModel):
     seats: int = Field(ge=1, le=1000)
     ends_at: AwareDatetime
     ai_enabled: bool = False
+    teacher_email: TeacherEmail = ""
 
 
 class ClassChanges(BaseModel):
     seats: int | None = Field(default=None, ge=1, le=1000)
     ends_at: AwareDatetime | None = None
     ai_enabled: bool | None = None
+    teacher_email: TeacherEmail | None = None
 
 
 class JoinBody(BaseModel):
@@ -65,6 +91,7 @@ def _admin_item(c: SchoolClass, used: int) -> dict:
         "ends_at": _utc(c.ends_at).isoformat(),
         "ended": _ended(c),
         "ai_enabled": c.ai_enabled,
+        "teacher_email": c.teacher_email or "",
         "join_code": c.join_code,
     }
 
@@ -96,7 +123,7 @@ def create_class(body: NewClass, request: Request) -> dict:
 
 @router.patch("/admin/classes/{class_id}", dependencies=[Depends(require_admin)])
 def update_class(class_id: str, body: ClassChanges, request: Request) -> dict:
-    """Change seats, end date or AI. A past end date closes the class now."""
+    """Change seats, end date, teacher or AI. A past end date closes the class now."""
     changes = body.model_dump(exclude_none=True)
     if "ends_at" in changes:
         changes["ends_at"] = _utc(changes["ends_at"])
@@ -167,3 +194,78 @@ def leave_class(code: str, user_id: str = Depends(require_user_id)) -> dict:
         s.query(SchoolMember).filter_by(class_id=c.id, user_id=user_id).delete()
         s.commit()
     return {"joined": False}
+
+
+# ---------- teacher ----------
+
+
+def _exam_scores(state: dict | None) -> list[dict]:
+    """Best score and number of attempts per practice exam the student took."""
+    scores = []
+    for key, name in EXAMS.items():
+        attempts = state.get(key) if isinstance(state, dict) else None
+        attempts = [a for a in attempts if isinstance(a, dict)] if isinstance(attempts, list) else []
+        if attempts:
+            scores.append({"exam": name, "best": max(score_pct(a.get("pct")) for a in attempts), "attempts": len(attempts)})
+    return scores
+
+
+def _students(s, class_id: str) -> list[dict]:
+    """Exactly what the consent text on the join page lists, nothing more."""
+    users = (
+        s.query(User).join(SchoolMember, SchoolMember.user_id == User.id)
+        .filter(SchoolMember.class_id == class_id).order_by(User.display_name, User.id).all()
+    )
+    maps = _account_maps(s, [u.id for u in users])
+    students = []
+    for u in users:
+        progress = maps["progress"].get(u.id)
+        item = _account_item(u, None, progress, maps["last_seen"].get(u.id), maps["labs"].get(u.id, 0), None)
+        students.append({
+            **{k: item[k] for k in ("id", "display_name", "email", "last_active", "lessons_passed", "labs_completed")},
+            "exams": _exam_scores(progress.state if progress else None),
+        })
+    return students
+
+
+def _taught(s, user_id: str):
+    """Running classes this user teaches. It stops when the class ends: scores
+    are read live, so later access would show students' own study."""
+    return s.query(SchoolClass).filter(
+        SchoolClass.teacher_email.in_(verified_emails(s, user_id)),
+        SchoolClass.ends_at > datetime.now(timezone.utc),
+    )
+
+
+@router.get("/school/teaching")
+def teaching(user_id: str = Depends(require_user_id)) -> dict:
+    with db.SessionLocal() as s:
+        classes = _taught(s, user_id).order_by(SchoolClass.created_at.desc()).all()
+        return {"classes": [
+            {
+                "id": c.id,
+                "school_name": c.school_name,
+                "class_name": c.class_name,
+                "seats": c.seats,
+                "ends_at": _utc(c.ends_at).isoformat(),
+                "join_code": c.join_code,
+                "students": _students(s, c.id),
+            }
+            for c in classes
+        ]}
+
+
+@router.post("/school/teaching/{class_id}/remove/{student_id}")
+def remove_student(class_id: str, student_id: str, request: Request, user_id: str = Depends(require_user_id)) -> dict:
+    """Free the seat and change the join link, so the student can only come
+    back if someone gives them the new one."""
+    with db.SessionLocal() as s:
+        c = _taught(s, user_id).filter(SchoolClass.id == class_id).with_for_update().one_or_none()
+        if c is None:
+            raise HTTPException(status_code=404, detail="Class not found.")
+        if not s.query(SchoolMember).filter_by(class_id=class_id, user_id=student_id).delete():
+            raise HTTPException(status_code=404, detail="This student is not in the class.")
+        c.join_code = secrets.token_urlsafe(16)
+        s.commit()
+    audit.record("class.student.remove", actor=user_id, target_user_id=student_id, details={"class_id": class_id}, request=request)
+    return {"removed": True}

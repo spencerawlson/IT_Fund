@@ -20,6 +20,7 @@
         { "source": "/academy/:path*", "destination": "/shell.html" },
         { "source": "/signin", "destination": "/index.html" },
         { "source": "/join/:path*", "destination": "/shell.html" },
+        { "source": "/teach", "destination": "/index.html" },
         { "source": "/practice", "destination": "/index.html" },
         { "source": "/library", "destination": "/index.html" },
         { "source": "/module/:path*", "destination": "/shell.html" },

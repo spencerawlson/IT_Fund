@@ -35,6 +35,7 @@ export function ClassForm({ item, onSubmit, submitLabel }) {
         seats: Number(f.get('seats')),
         ends_at: endOfDay(f.get('ends_on')),
         ai_enabled: f.get('ai_enabled') === 'on',
+        teacher_email: f.get('teacher_email'),
       });
       if (!item) form.reset();
     } catch (err) {
@@ -51,6 +52,7 @@ export function ClassForm({ item, onSubmit, submitLabel }) {
         <Field label="Seats" name="seats" type="number" min={1} max={1000} defaultValue={item?.seats} />
         <Field label="Last day of access" name="ends_on" type="date" defaultValue={item && localDay(item.ends_at)} />
       </div>
+      <Field label="Teacher’s email (the one they sign in with; optional)" name="teacher_email" type="email" required={false} maxLength={320} defaultValue={item?.teacher_email} />
       <label className="flex items-center gap-2 text-small text-ink-1">
         <input type="checkbox" name="ai_enabled" defaultChecked={item?.ai_enabled} className="h-5 w-5" />
         AI tutor and voices on (only if the school approved it)
@@ -74,6 +76,11 @@ function ClassCard({ item, onUpdate }) {
         Join link
         <input readOnly value={link} onFocus={(e) => e.target.select()} className={INPUT} />
       </label>
+      <p className="mt-3 text-small text-ink-2">
+        {item.teacher_email
+          ? `Teacher: ${item.teacher_email}. They sign in with this email at ${window.location.origin}/teach to see their students.`
+          : 'No teacher yet. Add their email with Edit so they can see their students.'}
+      </p>
       <div className="mt-3 flex gap-2">
         <Button variant="secondary" size="sm" onClick={() => navigator.clipboard.writeText(link)}>Copy link</Button>
         <Button variant="ghost" size="sm" onClick={() => setEditing((v) => !v)}>{editing ? 'Close' : 'Edit'}</Button>

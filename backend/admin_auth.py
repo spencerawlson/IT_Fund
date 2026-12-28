@@ -82,6 +82,17 @@ def admin_emails() -> set[str]:
     return {e.strip().lower() for e in raw.split(",") if e.strip()}
 
 
+def verified_emails(s, user_id: str) -> set[str]:
+    """The lower-cased emails a sign-in provider has verified for this live account."""
+    user = s.get(User, user_id)
+    if user is None or user.deleted_at is not None:
+        return set()
+    rows = s.execute(
+        select(Identity.email).where(Identity.user_id == user_id, Identity.email_verified.is_(True))
+    ).scalars()
+    return {email.strip().lower() for email in rows if email}
+
+
 def eligible_email(s, user_id: str | None) -> str | None:
     """The allow-listed, provider-verified email of this account, or None."""
     if not user_id:
@@ -89,16 +100,7 @@ def eligible_email(s, user_id: str | None) -> str | None:
     allowed = admin_emails()
     if not allowed:
         return None
-    user = s.get(User, user_id)
-    if user is None or user.deleted_at is not None:
-        return None
-    rows = s.execute(
-        select(Identity.email).where(Identity.user_id == user_id, Identity.email_verified.is_(True))
-    ).scalars()
-    for email in rows:
-        if email and email.strip().lower() in allowed:
-            return email.strip().lower()
-    return None
+    return next((email for email in sorted(verified_emails(s, user_id)) if email in allowed), None)
 
 
 # ---------- TOTP (RFC 6238) ----------
