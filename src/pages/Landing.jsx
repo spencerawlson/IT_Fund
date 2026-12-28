@@ -91,7 +91,7 @@ const COURSE_CARDS = [
     detailKey: 'landing.course.awsSaa',
   },
   {
-    code: 'SCS-C02', name: 'AWS Security Specialty', badgeKey: null,
+    code: 'SCS-C03', name: 'AWS Security Specialty', badgeKey: null,
     exam: true, to: '/academy/courses/aws-security-specialty',
     detailKey: 'landing.course.awsSec',
   },

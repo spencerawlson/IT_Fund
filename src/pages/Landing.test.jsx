@@ -122,7 +122,7 @@ describe('Landing simple structure (skillsbuild-style)', () => {
     expect(html).toContain('One subscription covers the whole journey');
     expect(html).toContain('Security+ first, then');
     // All seven cert tracks get a card.
-    for (const code of ['SY0-701', 'N10-009', 'XK0-005', 'CS0-004', 'SAA-C03', 'SCS-C02', 'CISSP']) {
+    for (const code of ['SY0-701', 'N10-009', 'XK0-005', 'CS0-004', 'SAA-C03', 'SCS-C03', 'CISSP']) {
       expect(html).toContain(code);
     }
     expect(html.match(/Most popular/g)).toHaveLength(1);
