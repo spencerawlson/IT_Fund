@@ -1,0 +1,2169 @@
+{
+ "module-2": {
+  "concepts": {
+   "m2-1": "Hardware is anything you can physically touch: CPU, RAM, disks, keyboard, cables. Software is the coded instructions telling that hardware what to do, split into system software (the OS and drivers) and application software (browsers, games, office tools). Neither is useful alone.",
+   "m2-2": "Embedded systems run one job inside a device. Desktops and laptops serve one user. Servers serve many users at once. Mainframes handle huge transaction volumes for banks and airlines. Supercomputers chain thousands of processors for weather modelling and research. They differ in scale and purpose, not in basic principle.",
+   "m2-3": "Input devices feed data in (keyboard, mouse, scanner, sensors, network). The CPU and RAM process it. Output devices present results (monitor, printer, speakers). Storage keeps results after power off. Some devices do both: a touchscreen, a network card, and a disk drive are all input and output.",
+   "m2-4": "Ports are external connection points: USB, HDMI, Ethernet, audio jacks. Buses are internal data highways on the motherboard, such as PCIe for expansion cards and SATA or NVMe for drives. Bus width and speed often limit real-world performance more than raw CPU speed does.",
+   "m2-5": "A bit is a single 0 or 1. A byte is 8 bits. Units scale by 1024: 1 KB = 1024 bytes, 1 MB = 1024 KB, 1 GB = 1024 MB, 1 TB = 1024 GB, 1 PB = 1024 TB. Drive makers often advertise using 1000 instead of 1024, which is why a \"1 TB\" disk shows as roughly 931 GB in Windows.",
+   "m2-6": "From fastest and smallest to slowest and largest: CPU registers, L1/L2/L3 cache, RAM, SSD, HDD, then tape or cloud archive. Each step down is roughly an order of magnitude slower but far cheaper per gigabyte. Good performance comes from keeping hot data as high up this ladder as possible.",
+   "m2-7": "Cache comes in three levels: L1 (smallest, fastest, inside the core), L2 (medium), and L3 (largest, shared across cores). It stores frequently used data so the CPU does not have to wait for slower RAM. A cache hit is served in a few cycles; a miss costs hundreds.",
+   "m2-8": "Random Access Memory is volatile, so it loses its contents when power is off. It is far faster than disk and acts as the working area for the CPU. More RAM lets you run more programs at once before the system starts paging to disk and slowing down.",
+   "m2-9": "The CPU repeatedly fetches an instruction, decodes it, executes it, and writes back the result. Clock speed in GHz measures cycles per second. Real performance depends on clock speed, core count, cache size, and how efficiently the chip handles each instruction.",
+   "m2-10": "The Control Unit fetches and decodes instructions and directs the other parts. The Arithmetic Logic Unit performs maths and logical comparisons. Registers are tiny ultra-fast holding slots for the values being worked on right now. On-chip cache feeds all of them with data.",
+   "m2-11": "x86-64 (Intel, AMD) dominates desktops and servers and prioritises raw performance. ARM dominates phones, tablets, and Apple Silicon, prioritising performance per watt. Beyond that, chips are tiered by role: desktop, server, mobile, and embedded. Software compiled for one architecture will not run natively on the other.",
+   "m2-12": "A dual-core CPU has 2 cores, quad-core 4, octa-core 8. More cores allow genuinely parallel execution rather than time-slicing. Hyper-threading lets one physical core present as two logical ones, which helps only when a core would otherwise sit idle waiting for data.",
+   "m2-13": "A 32-bit processor can address about 4 GB of RAM at most. A 64-bit processor can theoretically address 16 exabytes, which is why systems with 8, 16, or 64 GB are normal. 64-bit also moves larger chunks of data per cycle. A 64-bit OS is required to use more than 4 GB.",
+   "m2-14": "True multiprocessing means two or more cores executing different instructions simultaneously. This is hardware parallelism. It only speeds up work that can actually be split; a single-threaded program gains nothing from extra cores.",
+   "m2-15": "On a single core the OS time-slices, giving each task a brief turn so quickly that it feels concurrent. On multi-core systems multitasking combines with multiprocessing for real concurrency. Excessive task switching wastes cycles on overhead rather than useful work.",
+   "m2-16": "The motherboard holds the CPU socket, RAM slots, storage connectors, PCIe expansion slots, and rear I/O ports, and carries the buses linking them. The chipset governs which CPUs, memory speeds, and expansion cards the board supports, so it sets the ceiling for future upgrades.",
+   "m2-17": "HDDs store data on spinning magnetic platters read by moving heads. They offer the most capacity per pound but are slower than SSDs because the head must physically move to the right spot. Rotation speed, typically 5400 or 7200 RPM, directly affects performance.",
+   "m2-18": "Platters are the magnetic discs, spun by a spindle motor. An actuator arm moves read/write heads across them. Each platter surface is divided into concentric tracks, each track into sectors (traditionally 512 bytes, now often 4 KB). The same track across all platters forms a cylinder. Because the head floats microns above the platter, a physical shock during operation can cause a head crash.",
+   "m2-19": "SSDs use NAND flash, so there is no seek time. They boot faster, survive drops, and use less power, at a higher cost per gigabyte. NAND cells wear out after a finite number of writes, so drives use wear levelling and the TRIM command to spread and manage that wear.",
+   "m2-20": "Partitioning splits one physical disk into logical volumes such as C: and D:. Formatting writes a file system (NTFS, ext4, FAT32) so the OS can store files. Both are covered in depth in the OS Boot & File Systems module. Formatting an in-use partition destroys the data on it, so confirm the target first."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Software is the coded instructions; the OS is system software. RAM, motherboards, and disks are hardware."
+   },
+   {
+    "correct": 2,
+    "explanation": "Supercomputers combine thousands of processors for tasks like weather modelling."
+   },
+   {
+    "correct": 2,
+    "explanation": "A touchscreen accepts touch input and displays output, so it is both."
+   },
+   {
+    "correct": 1,
+    "explanation": "1 KB = 1024 bytes. Storage units scale by powers of 1024."
+   },
+   {
+    "correct": 2,
+    "explanation": "RAM is volatile, losing data when powered off, but provides fast working memory."
+   },
+   {
+    "correct": 2,
+    "explanation": "L1 cache is the smallest, fastest, and closest to the CPU core."
+   },
+   {
+    "correct": 1,
+    "explanation": "The Arithmetic Logic Unit (ALU) performs arithmetic and logic operations."
+   },
+   {
+    "correct": 1,
+    "explanation": "ARM prioritises efficiency, making it standard in phones, tablets, and Apple Silicon."
+   },
+   {
+    "correct": 2,
+    "explanation": "32-bit addressing maxes out at about 4 GB (2^32 bytes)."
+   },
+   {
+    "correct": 2,
+    "explanation": "A cylinder is the set of identical tracks stacked across every platter surface."
+   },
+   {
+    "correct": 2,
+    "explanation": "The motherboard is the main circuit board providing pathways between all components."
+   },
+   {
+    "correct": 1,
+    "explanation": "Multiprocessing uses multiple cores or CPUs for true simultaneous execution."
+   }
+  ],
+  "sessions": {}
+ },
+ "module-3": {
+  "concepts": {
+   "m3-1": "The OS handles process scheduling, memory allocation, file systems, device drivers, and user accounts, and gives applications a consistent interface to hardware. Windows, macOS, Linux, Android, and iOS are all operating systems. Without one, every program would have to talk to hardware directly.",
+   "m3-2": "BIOS is legacy firmware: text based, 16-bit boot code, and MBR only. UEFI is the modern replacement, with a graphical interface, GPT support for disks over 2 TB, faster startup, and Secure Boot to block unsigned bootloaders. Secure Boot sometimes has to be disabled to boot older Linux media.",
+   "m3-3": "Steps: POST checks the hardware, firmware (BIOS or UEFI) locates the boot device, the bootloader loads the OS kernel, the kernel starts drivers and services, and finally the login or desktop appears. Knowing this order tells you where a failure sits: no POST beep is hardware, a bootloader error is disk or configuration.",
+   "m3-4": "NTLDR was used by Windows XP and earlier, BOOTMGR by Windows Vista onwards, and GRUB by most Linux distributions with multi-boot menus. The bootloader is the bridge between firmware and kernel. Damage it and the machine reports \"no operating system\" even though the files are intact.",
+   "m3-5": "The partition table sits at the start of the disk and tells the OS where each partition begins and ends. The three types you will meet are MBR (legacy), GPT (modern), and APM (older Macs). Corrupt this small structure and the whole disk appears blank even though the data is untouched.",
+   "m3-6": "The Master Boot Record supports disks up to 2 TB and at most 4 primary partitions, or 3 primary plus 1 extended. It holds both the partition table and the initial boot code in sector 0. Its size and partition limits are why GPT replaced it.",
+   "m3-7": "The GUID Partition Table handles disks well beyond 2 TB and up to 128 partitions, and keeps backup copies of the table plus CRC checks so corruption can be detected and repaired. UEFI systems require GPT for the boot disk.",
+   "m3-8": "MBR allows four primary partitions, and only a primary partition can be marked active and booted. To get more, one primary slot is converted into an extended partition, which is a container holding any number of logical partitions. So a disk might hold 3 primary partitions plus an extended one containing 5 logical drives. GPT removes the need for this entirely.",
+   "m3-9": "Formatting creates the structures a file system needs: the boot sector, the file table, and the allocation units (clusters) that files are stored in. A quick format only rewrites those structures. A full format also scans every sector for defects and zeroes the drive, which takes far longer. Formatting does not erase a partition table, but it does make existing files inaccessible.",
+   "m3-10": "New Technology File System supports per-file permissions, compression, encryption, very large files, and journaling that logs changes so the volume can recover after a crash. It is the standard for Windows system drives.",
+   "m3-11": "The fourth extended filesystem supports large volumes, journaling for crash recovery, and extents for efficient large-file storage, while staying backward compatible with ext2 and ext3. Windows cannot read ext4 without third-party drivers.",
+   "m3-12": "File Allocation Table 32 is readable by Windows, macOS, Linux, cameras, and consoles alike. Its 4 GB maximum file size and total lack of permissions rule it out for modern system drives, but it remains the safest choice for small USB sticks that must work everywhere.",
+   "m3-13": "Extended FAT keeps FAT32 compatibility across Windows and macOS while removing the 4 GB per-file cap, which makes it the right pick for large SD cards and external drives that move video files between systems.",
+   "m3-14": "In report.pdf the name is \"report\" and the extension is \"pdf\", which tells the OS which application should open it. Windows hides known extensions by default, which attackers exploit with names like invoice.pdf.exe. Windows names are case-insensitive; Linux names are case-sensitive, so Report.txt and report.txt are two different files.",
+   "m3-15": "An absolute path starts from the root and is complete on its own: C:\\Users\\Sam\\report.pdf on Windows, or /home/sam/report.pdf on Linux. A relative path starts from the current directory, so docs\\report.pdf depends on where you are. Windows uses backslashes and drive letters; Linux and macOS use forward slashes and one unified tree.",
+   "m3-16": "Over time files are split into fragments spread across a platter, forcing extra head movement. Defragmentation rewrites them contiguously. Only do this on HDDs. SSDs have no seek penalty and defragmenting them just consumes limited write cycles.",
+   "m3-17": "Logical bad sectors come from corrupted data and can often be repaired by tools such as chkdsk. Physical bad sectors are permanent surface damage and are simply marked so the OS avoids them. A growing bad-sector count is an early warning that the drive is failing, so back up immediately.",
+   "m3-18": "A buffer temporarily holds data while a slow device catches up with a fast one, which is why a video stream fills a buffer before playing. A cache keeps recently used data in faster memory so repeat requests skip the slow lookup. Both improve responsiveness, and both risk data loss on sudden power failure before a flush."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "The OS manages hardware, scheduling, memory, files, and user accounts."
+   },
+   {
+    "correct": 1,
+    "explanation": "UEFI is the modern firmware with a GUI, GPT support, and Secure Boot."
+   },
+   {
+    "correct": 1,
+    "explanation": "POST (Power-On Self-Test) runs first to verify hardware is working."
+   },
+   {
+    "correct": 2,
+    "explanation": "GRUB is the standard Linux bootloader and supports multi-boot menus."
+   },
+   {
+    "correct": 1,
+    "explanation": "GPT supports disks over 2 TB and up to 128 partitions."
+   },
+   {
+    "correct": 1,
+    "explanation": "MBR allows up to 4 primary partitions, or 3 primary plus 1 extended."
+   },
+   {
+    "correct": 1,
+    "explanation": "An extended partition is a container that holds logical partitions, working around the four-partition limit."
+   },
+   {
+    "correct": 1,
+    "explanation": "A full format also scans the surface for bad sectors, which is why it takes much longer."
+   },
+   {
+    "correct": 2,
+    "explanation": "NTFS is the Windows default, offering permissions, journaling, and large file support."
+   },
+   {
+    "correct": 1,
+    "explanation": "FAT32 has a 4 GB per-file limit, a key reason it is being replaced."
+   },
+   {
+    "correct": 2,
+    "explanation": "An absolute path starts at the root and is complete regardless of the current directory."
+   },
+   {
+    "correct": 1,
+    "explanation": "Linux file names are case-sensitive, so these are two distinct files."
+   },
+   {
+    "correct": 2,
+    "explanation": "Defragmentation reassembles scattered file fragments for faster HDD access."
+   },
+   {
+    "correct": 1,
+    "explanation": "Physical bad sectors are permanent damage and a warning sign of imminent drive failure."
+   }
+  ],
+  "sessions": {}
+ },
+ "module-6": {
+  "concepts": {
+   "m6-1": "The subnet mask decides where the split falls. In 192.168.1.10/24 the network ID is 192.168.1.0 and the host ID is .10. Devices sharing a network ID can talk directly; anything else must go through a gateway. This single idea underpins all subnetting.",
+   "m6-2": "A 32-bit mask such as 255.255.255.0 uses 1-bits to mark network bits and 0-bits to mark host bits. It tells a device which addresses are local and which need routing. Two devices with mismatched masks can fail to see each other even on the same physical cable.",
+   "m6-3": "Class A (1-126) uses a /8 mask for very large networks, Class B (128-191) a /16, Class C (192-223) a /24. Class D (224-239) is multicast and Class E (240-255) is reserved. 127.x.x.x is loopback, which always points back at the local machine.",
+   "m6-4": "Classless Inter-Domain Routing writes the network size as a slash prefix: /24 gives 256 addresses, /25 gives 128, /30 gives 4. This lets a network be sized to actual need instead of being forced into a Class A, B, or C block, which greatly reduced address waste.",
+   "m6-5": "The reserved private ranges are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. Any organisation can reuse them internally because routers on the public internet drop them. They reach the internet only after NAT rewrites them to a public address.",
+   "m6-6": "A public IP must be unique worldwide and is what the rest of the internet sees. Your ISP assigns one to your router, and every public website has one. IPv4 public addresses are a scarce, exhausted resource, which is exactly why NAT and IPv6 exist.",
+   "m6-7": "A bogon is traffic claiming to come from an unallocated or reserved range: private ranges, 127.0.0.0/8 loopback, 169.254.0.0/16 link-local, or blocks never assigned by IANA. Legitimate internet traffic never has these as its source, so seeing them usually means spoofing or a misconfigured device. Edge routers commonly filter them.",
+   "m6-8": "A host compares the destination against its own network ID. If it matches, it delivers directly. If not, it hands the packet to the default gateway, normally the LAN-facing address of the router, such as 192.168.1.1. A wrong or missing gateway is the classic cause of \"local network works, internet does not\".",
+   "m6-9": "Static addresses are configured by hand and never change, which suits servers, printers, and network gear that others must find reliably. Dynamic addresses are leased by DHCP and may change, which suits laptops and phones. Assigning a static IP inside the DHCP pool causes duplicate-address conflicts.",
+   "m6-10": "Dynamic Host Configuration Protocol leases an address, subnet mask, default gateway, and DNS servers to each client, removing manual setup. It follows the DORA exchange: the client Discovers, the server Offers, the client Requests, and the server Acknowledges. Leases expire and are renewed automatically.",
+   "m6-11": "Automatic Private IP Addressing gives the host a 169.254.x.x address when no DHCP server answers. Devices can still talk on the local segment but have no gateway and no internet. Seeing a 169.254 address is a direct signal to check the DHCP server, cabling, or VLAN.",
+   "m6-12": "Network Address Translation lets devices on a private LAN share a public IP. The NAT router rewrites source and destination addresses as packets cross the boundary. It conserves scarce IPv4 space and incidentally hides the internal layout from outside.",
+   "m6-13": "Port Address Translation, also called NAT Overload, maps many internal addresses onto a single public one by giving each conversation a unique source port. This is exactly how a home router lets a dozen devices browse at once through one ISP address.",
+   "m6-14": "The NAT table maps each inside-local private IP and port to the inside-global public IP and port. Outbound traffic creates an entry; return traffic is matched against it and sent to the right internal device. Entries time out after inactivity, which is why long-idle connections silently drop.",
+   "m6-15": "Common in cloud and high-availability designs, a floating IP is not tied to one machine. During failover or maintenance it is remapped to a healthy server in seconds, keeping the service reachable without waiting for DNS records to expire."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "The host ID identifies the individual device within the network segment."
+   },
+   {
+    "correct": 2,
+    "explanation": "/24 means 24 network bits, leaving 8 host bits (256 addresses, 254 usable)."
+   },
+   {
+    "correct": 2,
+    "explanation": "Class C (192-223) uses a /24 mask and supports small networks with up to 254 hosts."
+   },
+   {
+    "correct": 1,
+    "explanation": "192.168.0.0/16 is a private, non-internet-routable range."
+   },
+   {
+    "correct": 1,
+    "explanation": "Private ranges are never valid public sources, so this is a bogon and likely spoofed."
+   },
+   {
+    "correct": 2,
+    "explanation": "Non-local traffic is handed to the default gateway for routing."
+   },
+   {
+    "correct": 1,
+    "explanation": "Static IPs are set by hand and stay fixed, suiting servers and printers."
+   },
+   {
+    "correct": 1,
+    "explanation": "DHCP auto-assigns IP configuration via the DORA process."
+   },
+   {
+    "correct": 1,
+    "explanation": "DORA stands for Discover, Offer, Request, Acknowledge."
+   },
+   {
+    "correct": 2,
+    "explanation": "APIPA uses 169.254.x.x as a fallback when DHCP is unreachable."
+   },
+   {
+    "correct": 1,
+    "explanation": "NAT translates private internal IPs to a public IP for internet access."
+   },
+   {
+    "correct": 1,
+    "explanation": "PAT (NAT Overload) uses unique source ports to track each internal conversation."
+   }
+  ],
+  "sessions": {}
+ },
+ "module-31": {
+  "concepts": {
+   "m31-1": "A network links computers, servers, printers, and phones over cable or radio so they can share files, internet access, and services. Networks are classified by the area they cover, the layout they use, and the protocols they speak.",
+   "m31-2": "A Personal Area Network connects the devices on and around you: phone to headphones, watch to phone, keyboard to laptop. Bluetooth and USB are the usual technologies, with a practical range under about 10 metres.",
+   "m31-3": "A Local Area Network spans one room, building, or floor. It is privately owned, fast, and typically built on Ethernet and Wi-Fi. Your home network of router, laptops, and phones is a LAN.",
+   "m31-4": "A Campus Area Network links buildings belonging to a single organisation, such as a university, hospital, or business park. It is effectively several LANs joined by the owner, larger than a LAN but smaller than a MAN.",
+   "m31-5": "A Metropolitan Area Network covers a city or large district, bigger than a campus but smaller than a WAN. City governments and cable providers use MANs to link sites across an urban area.",
+   "m31-6": "A Wide Area Network covers cities, countries, or continents, using leased fibre, satellite, or carrier links. The internet is the largest WAN. Latency and cost are far higher than on a LAN, which shapes how applications are designed.",
+   "m31-7": "Ethernet carries data over twisted-pair copper or fibre at speeds from 10 Mbps to well beyond 10 Gbps. It is the reliable backbone of most wired LANs, and remains lower-latency and harder to intercept than wireless.",
+   "m31-8": "Wi-Fi carries data over radio in the 2.4, 5, and 6 GHz bands, through standards such as 802.11n, ac, and ax (Wi-Fi 6). It trades some speed, consistency, and security for mobility. Walls, distance, and competing networks all degrade it.",
+   "m31-9": "A Network Interface Card can be a wired Ethernet port or a wireless adapter. It handles the physical and data-link work of putting bits on the wire, and every NIC carries a unique MAC address from the factory.",
+   "m31-10": "A Media Access Control address is six bytes, written like 00:1A:2B:3C:4D:5E, with the first three identifying the manufacturer. It works at Layer 2 within one network segment and, unlike an IP address, normally never changes.",
+   "m31-11": "IPv4 uses 32-bit addresses such as 192.168.1.1, giving about 4.3 billion in total, which have effectively run out. IPv6 uses 128-bit addresses such as 2001:db8::1, giving an effectively unlimited supply plus simpler auto-configuration and built-in support for IPsec.",
+   "m31-12": "These are Protocol Data Units. At Layer 4 TCP produces a segment and UDP produces a datagram. At Layer 3 that is wrapped in a packet carrying IP addresses. At Layer 2 it becomes a frame carrying MAC addresses. At Layer 1 it is just bits. Using the right term tells a colleague exactly which layer you are discussing.",
+   "m31-13": "As data travels down the stack, every layer adds a header, and the receiving device strips them off in reverse order on the way up. This is why a small message becomes a larger frame on the wire, and why a fault at one layer leaves the others intact.",
+   "m31-14": "Unicast is one sender to one receiver. Broadcast is one sender to everyone on the segment. Multicast is one sender to a subscribed group, which suits video streaming. Anycast delivers to the nearest member of a group and is how DNS root servers and CDNs stay fast. Excessive broadcast traffic is a common cause of LAN slowdowns.",
+   "m31-15": "Simplex is one direction only, like a keyboard to a computer. Half-duplex allows both directions but only one at a time, like a walkie-talkie or an old shared-hub network. Full-duplex allows both at once, which is what modern switched Ethernet uses. A duplex mismatch between a switch port and a NIC causes collisions and severe slowdowns.",
+   "m31-16": "Bus uses a single shared cable, star centres everything on a switch, ring passes traffic around a loop, mesh links every device to every other, and tree and hybrid combine these. Each trades cost against performance and fault tolerance.",
+   "m31-17": "In a star, every device connects to one central switch, which is cheap and easy to manage but makes that switch a single point of failure. In a mesh, every device connects to every other, giving maximum redundancy at high cost and wiring complexity. Most real networks are stars at the edge and partial mesh in the core.",
+   "m31-18": "A workgroup is peer-to-peer: each machine keeps its own user list, which is fine for a handful of computers. A domain is client-server, with a central controller such as Active Directory holding accounts and policy. Domains scale to thousands of machines and allow one password and one policy set everywhere."
+  },
+  "quiz": [
+   {
+    "correct": 2,
+    "explanation": "A PAN (Personal Area Network) covers a few metres around a person."
+   },
+   {
+    "correct": 1,
+    "explanation": "A LAN covers a limited area such as a building or office."
+   },
+   {
+    "correct": 3,
+    "explanation": "A WAN spans large geographic distances; the internet is the largest example."
+   },
+   {
+    "correct": 1,
+    "explanation": "Wi-Fi is defined by IEEE 802.11; Ethernet is 802.3."
+   },
+   {
+    "correct": 1,
+    "explanation": "MAC addresses are 48-bit (6-byte) hardware identifiers."
+   },
+   {
+    "correct": 0,
+    "explanation": "IPv4 uses 32 bits, giving about 4.3 billion addresses."
+   },
+   {
+    "correct": 1,
+    "explanation": "Layer 2 (Data Link) frames carry MAC addresses; Layer 3 uses packets."
+   },
+   {
+    "correct": 2,
+    "explanation": "UDP produces datagrams, while TCP produces segments at Layer 4."
+   },
+   {
+    "correct": 2,
+    "explanation": "Broadcast sends from one sender to every device on the segment."
+   },
+   {
+    "correct": 1,
+    "explanation": "Half-duplex allows both directions but only one at a time."
+   },
+   {
+    "correct": 2,
+    "explanation": "Star topology routes all connections through a central switch or hub."
+   },
+   {
+    "correct": 1,
+    "explanation": "A domain uses a central controller such as Active Directory for auth and policy."
+   }
+  ],
+  "sessions": {}
+ },
+ "cloud-foundations": {
+  "concepts": {
+   "cf-1": "Cloud computing provides servers, storage, databases, networking, software, and analytics over the internet on a pay-as-you-go basis. You rent instead of buy, scaling resources up or down instantly without owning physical hardware.",
+   "cf-2": "IaaS provides raw infrastructure: virtual machines, storage, and networking. You manage the OS and apps; the provider manages the hardware. Examples: AWS EC2, Azure VMs, Google Compute Engine. Most flexible, most responsibility.",
+   "cf-3": "PaaS provides a managed platform (OS, runtime, middleware) so you focus only on application code. The provider handles patching, scaling, and infrastructure. Examples: Heroku, AWS Elastic Beanstalk, Azure App Service.",
+   "cf-4": "SaaS delivers complete, ready-to-use applications over the browser. The provider manages everything — infrastructure, OS, app, data. Examples: Gmail, Microsoft 365, Salesforce, Dropbox. No installation or maintenance for the user.",
+   "cf-5": "Public cloud (AWS, Azure, GCP) is owned and operated by a provider and shared by many tenants over the public internet. Low cost, no hardware to buy, instant scale. Resources are logically isolated per customer but physically shared.",
+   "cf-6": "A private cloud is used exclusively by one organization — either on-premises or hosted by a provider. Gives more control, security, and customization, but costs more and is harder to scale. Common for regulated industries (finance, healthcare).",
+   "cf-7": "Hybrid cloud combines public and private clouds with data and app portability between them. Lets you keep sensitive data private while scaling burst workloads to the public cloud. Enables flexibility, cost optimization, and compliance.",
+   "cf-8": "CapEx = buying hardware upfront (high initial cost, depreciates). OpEx = paying for what you use as you go (cloud model). Cloud shifts IT spending from CapEx to OpEx — lower upfront cost, pay-per-use, easier budgeting aligned to actual usage.",
+   "cf-9": "Elasticity means adding resources when load increases and removing them when it drops — automatically and quickly. You only pay for what you use. A core cloud advantage over fixed on-premises capacity that sits idle or overloads.",
+   "cf-10": "A Region is a geographic area (e.g. us-east-1). Each Region has multiple Availability Zones (AZs) — isolated data centers with independent power, cooling, and networking. Deploying across AZs protects against data-center-level failures for high availability."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "PaaS manages OS, runtime, and infrastructure — you only handle your app code."
+   },
+   {
+    "correct": 2,
+    "explanation": "SaaS delivers complete ready-to-use applications like email and office tools."
+   },
+   {
+    "correct": 1,
+    "explanation": "OpEx (operational expenditure) — pay for usage as you go, no upfront hardware purchase."
+   },
+   {
+    "correct": 2,
+    "explanation": "Hybrid cloud blends public and private with portability between them."
+   },
+   {
+    "correct": 0,
+    "explanation": "Elasticity scales resources up and down automatically to match demand."
+   },
+   {
+    "correct": 1,
+    "explanation": "An AZ is an isolated data center with independent power/cooling within a region."
+   },
+   {
+    "correct": 2,
+    "explanation": "IaaS gives raw infrastructure — you manage OS, apps, and data."
+   },
+   {
+    "correct": 2,
+    "explanation": "Private cloud offers greater control and security for regulated/compliance needs."
+   }
+  ],
+  "sessions": {}
+ },
+ "virtualization": {
+  "concepts": {
+   "v-1": "A hypervisor (VMM) sits between physical hardware and VMs, allocating CPU, RAM, and disk to each virtual machine. It isolates VMs from each other so one crash doesn't affect others. The foundation of all virtualization.",
+   "v-2": "Type 1 installs directly on physical hardware with no host OS — maximum performance and efficiency. Used in production data centers. Examples: VMware ESXi, Microsoft Hyper-V (bare-metal mode), Xen.",
+   "v-3": "Type 2 runs as an application on an existing host OS (Windows, macOS, Linux). Easier to set up, used for dev/testing. Examples: VirtualBox, VMware Workstation, Parallels.",
+   "v-4": "A VM is a software-defined computer running a full guest operating system. It's isolated from the host and other VMs. Heavyweight — each VM needs its own OS kernel, consuming GBs of RAM. Portable via image files.",
+   "v-5": "Containers bundle an app with its dependencies but share the host OS kernel — no guest OS needed. They start in seconds, use MBs of RAM, and pack densely. Isolation is at the process level, weaker than a VM but far more efficient.",
+   "v-6": "Docker packages apps into container images (a portable, immutable artifact). Docker Engine runs those images consistently on any machine — dev laptop, test server, or cloud. Eliminates \"works on my machine\" problems.",
+   "v-7": "Kubernetes (K8s) automates deploying, scaling, and operating containers across clusters of machines. It handles load balancing, self-healing (restarts failed containers), rolling updates, and scaling. The de facto standard for container orchestration.",
+   "v-8": "A Pod holds one or more tightly-coupled containers that share network and storage. Pods are ephemeral — they get created and destroyed, not patched. Kubernetes manages Pods, not individual containers directly.",
+   "v-9": "VMs: strong isolation, full guest OS, heavy (GBs), slow boot. Containers: process-level isolation, shared kernel, light (MBs), fast boot. Use VMs for strong security/isolation; containers for density and speed. They're often used together.",
+   "v-10": "An image is an immutable package containing the app code, libraries, and configuration. You build it once and run identical containers from it anywhere. Stored and versioned in a container registry (Docker Hub, ECR, ACR)."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Type 1 (bare-metal) runs directly on hardware with no host OS — e.g. ESXi."
+   },
+   {
+    "correct": 1,
+    "explanation": "VirtualBox is Type 2 — it runs on top of a host OS."
+   },
+   {
+    "correct": 1,
+    "explanation": "Containers share the host kernel — no guest OS, making them lightweight."
+   },
+   {
+    "correct": 1,
+    "explanation": "Kubernetes automates deployment, scaling, and management of containers."
+   },
+   {
+    "correct": 1,
+    "explanation": "A Pod holds one or more containers and is the smallest K8s deployable unit."
+   },
+   {
+    "correct": 2,
+    "explanation": "Containers share the kernel, so they use MBs not GBs and boot in seconds."
+   },
+   {
+    "correct": 1,
+    "explanation": "Docker packages apps into portable container images and runs them consistently."
+   },
+   {
+    "correct": 1,
+    "explanation": "Each VM runs a full guest OS, giving strong isolation but higher overhead."
+   }
+  ],
+  "sessions": {}
+ },
+ "cloud-networking": {
+  "concepts": {
+   "cn-1": "A Virtual Private Cloud is your own logically isolated network in the cloud. You choose IP ranges, subnets, route tables, and gateways. Resources launched in a VPC are private by default — not reachable from the internet unless you expose them.",
+   "cn-2": "Subnets divide a VPC into smaller IP ranges, usually spread across Availability Zones for HA. A public subnet has a route to the internet (via IGW); a private subnet has none. Databases go in private subnets, web servers in public ones.",
+   "cn-3": "Security groups act as stateful firewalls attached to resources (VMs, databases). You define inbound/outbound rules by port, protocol, and source. Default deny — only allowed traffic passes. Applied per instance, not per subnet.",
+   "cn-4": "A load balancer spreads requests across several servers for availability and scale. Layer 4 (TCP/UDP) balancers are fast; Layer 7 (HTTP) balancers can route by URL/path. Health checks remove unhealthy targets automatically.",
+   "cn-5": "A CDN stores copies of your content (images, videos, pages) in edge locations close to users worldwide. Requests are served from the nearest edge, cutting latency dramatically. Examples: CloudFront, Cloudflare, Akamai.",
+   "cn-6": "Cloud DNS (Route 53, Azure DNS) is a highly available, scalable DNS service managed by the provider. You register domains and route users to resources — with health checks and failover routing (e.g. send traffic to a healthy region).",
+   "cn-7": "VPC peering routes traffic between two VPCs using private IP addresses, as if they were one network. No internet, no VPN, no gateway — low latency, no single point of failure. Can peer VPCs across accounts and regions.",
+   "cn-8": "A NAT Gateway lets instances in a private subnet reach the internet (for updates, API calls) while staying unreachable from inbound connections. It's managed and scalable. Outbound only — the private resource remains hidden.",
+   "cn-9": "Direct Connect (AWS) / ExpressRoute (Azure) is a private, dedicated fiber link between your data center and the cloud — bypassing the public internet. Lower, consistent latency, higher bandwidth, and more security than a VPN.",
+   "cn-10": "A Transit Gateway is a cloud router that connects multiple VPCs, on-prem networks, and VPNs through a single hub — instead of complex point-to-point peering meshes. Simplifies topology and centralizes routing at scale."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "A VPC is your own isolated network where you control IP ranges, subnets, and routing."
+   },
+   {
+    "correct": 1,
+    "explanation": "Databases go in private subnets with no direct internet route."
+   },
+   {
+    "correct": 1,
+    "explanation": "Security groups are stateful virtual firewalls attached to individual resources."
+   },
+   {
+    "correct": 1,
+    "explanation": "L7 (HTTP) balancers can route based on URL, path, or headers — not just TCP."
+   },
+   {
+    "correct": 1,
+    "explanation": "CDNs cache content at edge locations worldwide so users fetch it from nearby."
+   },
+   {
+    "correct": 1,
+    "explanation": "NAT Gateway allows outbound internet egress while keeping resources private."
+   },
+   {
+    "correct": 1,
+    "explanation": "Peering routes traffic privately using private IPs — no internet or VPN."
+   },
+   {
+    "correct": 1,
+    "explanation": "Direct Connect is a private dedicated line bypassing the public internet."
+   }
+  ],
+  "sessions": {}
+ },
+ "cloud-storage": {
+  "concepts": {
+   "cs-1": "Object storage (S3, Azure Blob, GCS) stores files as objects in buckets, each with a unique key. Accessed via HTTP REST APIs — infinitely scalable, durable, and cheap. Ideal for images, backups, logs, and static websites. No file system hierarchy.",
+   "cs-2": "Block storage (EBS, Azure Disk) provides formatted disk volumes attached to one VM at a time — like a physical hard drive. Fast, low-latency, used for OS disks and databases. Persistent and detachable, but not shared across instances.",
+   "cs-3": "File storage (EFS, Azure Files) provides a managed NFS/SMB file share that many instances can access simultaneously. Good for shared configs, web content, and lift-and-shift apps expecting a file system. More expensive than object storage.",
+   "cs-3b": "NAS is a dedicated file server/appliance serving files over SMB/NFS/ AFP. It is simple, cheap, and works with any OS, but adds network overhead and a single or clustered filesystem bottleneck. SAN is a dedicated high-speed network/discrete storage pool presenting raw block LUNs to servers; servers format and manage the filesystem themselves. SAN delivers higher performance, lower latency, and flexible provisioning, but costs more and needs FC/HBA or iSCSI expertise. Choose NAS for simplicity and file sharing; choose SAN when you need raw-disk performance, clustering, or database workloads.",
+   "cs-3c": "RAID levels choose the trade-off: RAID 0 stripes data across disks for speed with no redundancy; RAID 1 mirrors disks for redundancy with half capacity; RAID 5 stripes with distributed parity, surviving one disk failure with good capacity; RAID 6 adds double parity, surviving two failures; RAID 10 combines mirroring and striping for high performance + redundancy. Hardware RAID offloads parity work to a dedicated card; software RAID uses the host CPU but is more flexible. SSDs and NVMe make RAID less critical for speed, but RAID remains central to storage resilience and capacity planning.",
+   "cs-4": "Managed DBs (RDS, Azure SQL) handle provisioning, backups, patching, replication, and failover automatically. You just use the database. Trade control for convenience — ideal when you want a relational DB without DBA overhead.",
+   "cs-5": "NoSQL databases (DynamoDB, Cosmos DB, MongoDB Atlas) store data as key-value, document, or graph — no fixed schema. They scale horizontally and handle massive throughput with single-digit-ms latency. Best for user profiles, IoT, catalogs.",
+   "cs-6": "A data lake holds vast amounts of raw, unstructured/semi-structured data (logs, JSON, Parquet) until needed. Built on object storage. Feeds analytics, ML, and reporting. Contrast with a data warehouse, which stores structured, processed data.",
+   "cs-7": "A snapshot captures a volume's state at a moment. Incremental — only changed blocks are saved after the first. Used for backups, disaster recovery, and cloning environments. Restore by creating a new volume from the snapshot.",
+   "cs-8": "Tiering moves data to cheaper storage as it ages. Hot = frequent access, higher cost. Cool/Infrequent = rare access, lower cost. Archive = almost never accessed, cheapest, slow retrieval. Lifecycle rules automate transitions to cut costs.",
+   "cs-9": "Replication duplicates data so it survives failures. Multi-AZ replication keeps copies in separate data centers (survives an AZ outage). Multi-region replication copies across regions (survives a region outage). More copies = more durability and cost.",
+   "cs-10": "Ephemeral (instance store) storage is tied to the host machine — data is lost when the instance stops or terminates. Very fast, often SSD. Used for caches, buffers, and scratch data — never for data you must keep."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Object storage (S3/Blob) stores objects accessed via HTTP REST — unlimited scale."
+   },
+   {
+    "correct": 1,
+    "explanation": "EBS is block storage — a disk attached to one VM."
+   },
+   {
+    "correct": 2,
+    "explanation": "File storage (EFS/Azure Files) provides a shared mountable file system."
+   },
+   {
+    "correct": 1,
+    "explanation": "The provider handles operational tasks like patching, backups, and replication."
+   },
+   {
+    "correct": 1,
+    "explanation": "NoSQL scales horizontally with flexible schemas — great for high-throughput workloads."
+   },
+   {
+    "correct": 1,
+    "explanation": "A data lake holds raw, unstructured/semi-structured data for later analytics/ML."
+   },
+   {
+    "correct": 1,
+    "explanation": "Archive is cheapest with slow retrieval — for data rarely or never accessed."
+   },
+   {
+    "correct": 1,
+    "explanation": "Ephemeral storage is tied to the instance host — gone when the instance stops/terminates."
+   }
+  ],
+  "sessions": {}
+ },
+ "cloud-security": {
+  "concepts": {
+   "sec-1": "IAM manages users, groups, roles, and permissions. You define who (principal) can do what (action) on which resource — via policies. Every API call is evaluated against IAM. The core of cloud security — misconfigured IAM is the #1 cause of breaches.",
+   "sec-2": "Least privilege means giving each identity the narrowest set of permissions required — nothing more. Reduces blast radius if credentials leak. Start with deny-all, add only what's needed. Audit and trim permissions regularly.",
+   "sec-3": "Zero Trust assumes the network is already compromised. Every request is authenticated, authorized, and encrypted regardless of source — no \"trusted internal zone.\" Identity and device posture matter, not network location. Replaces the old castle-and-moat model.",
+   "sec-4": "Encryption at rest protects data sitting in storage (databases, volumes, objects) using AES-256. If a disk is stolen or improperly disposed, the data is unreadable without the key. Usually managed via a KMS and enabled with a checkbox.",
+   "sec-5": "Encryption in transit protects data moving between client and server (or between services) using TLS. Prevents eavesdropping and tampering. Enforced via HTTPS and internal service-to-service TLS. Essential even inside a VPC.",
+   "sec-6": "A KMS creates, stores, rotates, and controls access to cryptographic keys. Services reference KMS keys to encrypt/decrypt data without ever exposing the raw key. Supports automatic key rotation and audit logging of every key use.",
+   "sec-7": "The provider secures the cloud (physical, host, network, virtualization); you secure what's in the cloud (data, OS, apps, access). For IaaS you handle most; for SaaS the provider handles most. Knowing your side prevents gaps — many breaches are the customer's fault, not the provider's.",
+   "sec-8": "MFA requires a second factor (app code, hardware key, biometric) in addition to a password. Even if a password is stolen, the attacker can't get in without the second factor. Mandatory for root/admin accounts and increasingly for all users.",
+   "sec-9": "SSO lets a user authenticate once and access multiple apps without re-entering credentials. Backed by federation (SAML, OIDC). Improves UX and centralizes access control — revoke one identity to cut off all apps. Often paired with MFA at the SSO gateway.",
+   "sec-10": "Compliance frameworks certify that security and privacy controls meet a standard. SOC 2 (security/availability), ISO 27001 (info security management), GDPR (EU privacy), HIPAA (US healthcare). Cloud providers are certified; you inherit their controls but must configure your side correctly to stay compliant."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Least privilege gives each identity the narrowest permissions required."
+   },
+   {
+    "correct": 1,
+    "explanation": "Zero Trust authenticates every request regardless of network location."
+   },
+   {
+    "correct": 1,
+    "explanation": "Encryption at rest makes stolen disks unreadable without the key."
+   },
+   {
+    "correct": 1,
+    "explanation": "TLS encrypts data moving over networks — encryption in transit."
+   },
+   {
+    "correct": 1,
+    "explanation": "The provider secures the cloud; you secure your data, OS, apps, and access."
+   },
+   {
+    "correct": 1,
+    "explanation": "MFA adds a second factor so a stolen password alone isn't enough."
+   },
+   {
+    "correct": 1,
+    "explanation": "Single Sign-On authenticates once, then grants access to multiple apps."
+   },
+   {
+    "correct": 1,
+    "explanation": "A Key Management Service creates, rotates, and controls encryption keys."
+   }
+  ],
+  "sessions": {}
+ },
+ "cloud-architecture": {
+  "concepts": {
+   "ca-1": "Microservices break a monolith into small services, each owning one business capability with its own data store. They deploy, scale, and fail independently. Enables agility and independent team velocity — at the cost of distributed complexity (networking, consistency, observability).",
+   "ca-2": "Serverless (FaaS — Lambda, Azure Functions) runs your function in response to events, with the provider fully managing servers, scaling, and capacity. You pay only for execution time (ms). Scales to zero when idle. Ideal for event-driven, bursty workloads — not for long-running stateful apps.",
+   "ca-3": "Auto-scaling adds or removes instances based on metrics (CPU, queue depth, requests). Scaling out (more instances) handles spikes; scaling in saves cost when idle. Combined with load balancers for seamless capacity. Policies define min/max/target thresholds.",
+   "ca-4": "HA eliminates single points of failure by running redundant components across Availability Zones. If one fails, traffic shifts to healthy ones automatically. Measured in \"nines\" (99.99% = ~52 min downtime/year). Achieved via redundancy, health checks, and failover.",
+   "ca-5": "RTO = maximum acceptable downtime before recovery (how fast you must be back). RPO = maximum acceptable data loss measured in time (how recent your last backup must be). Tighter objectives cost more. E.g. RTO 1h/RPO 15min means be back within an hour, losing at most 15 min of data.",
+   "ca-6": "Multi-region architecture runs the app in several regions simultaneously — surviving a full region outage and serving users from the nearest region (low latency globally). The most resilient (and most expensive) design. Requires global load balancing and cross-region data replication.",
+   "ca-7": "IaC (Terraform, CloudFormation, Pulumi) defines cloud resources as code that is versioned, reviewed, and reproducible. No manual console clicks — environments are created identically and repeatedly. Enables automation, drift detection, and safe infrastructure changes through pipelines.",
+   "ca-8": "CI (Continuous Integration) merges and tests code on every commit. CD (Continuous Delivery/Deployment) automatically releases tested changes to production. Together they deliver small, safe, frequent updates — faster releases, fewer bugs, rapid rollback. The backbone of modern DevOps.",
+   "ca-9": "Event-driven systems communicate via events on a bus/queue (EventBridge, Kafka, SQS). Producers emit events; consumers react asynchronously — loosely coupled, independently scalable. Great for serverless. Adds eventual consistency and debugging complexity vs. synchronous request/response.",
+   "ca-10": "FinOps brings financial accountability to cloud spending: visibility (tagging, reporting), optimization (right-sizing, reserved/savings plans, shutting off idle resources), and forecasting. Cloud cost can spiral without governance. Goal: cost-efficient scale, not just cheap. A culture + practice, not a tool."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Microservices decompose an app into independent services, each owning one capability."
+   },
+   {
+    "correct": 1,
+    "explanation": "FaaS scales per-invocation and to zero — ideal for event-driven, bursty workloads."
+   },
+   {
+    "correct": 1,
+    "explanation": "Scaling out adds more instances to handle load; scaling in removes them when idle."
+   },
+   {
+    "correct": 0,
+    "explanation": "99.99% (\"four nines\") ≈ 52.6 minutes of downtime per year."
+   },
+   {
+    "correct": 1,
+    "explanation": "RPO (Recovery Point Objective) = max acceptable data loss, measured in time."
+   },
+   {
+    "correct": 1,
+    "explanation": "Multi-region survives a full region outage and serves users globally with low latency."
+   },
+   {
+    "correct": 1,
+    "explanation": "Terraform defines cloud infrastructure declaratively as versioned, reproducible code."
+   },
+   {
+    "correct": 1,
+    "explanation": "FinOps brings financial accountability — visibility, optimization, and forecasting of cloud spend."
+   }
+  ],
+  "sessions": {}
+ },
+ "it-fundamentals-internals": {
+  "concepts": {
+   "f1-1": "A bit is one binary digit, the smallest unit of data. Computers use binary because a transistor has two reliable states, off and on. Eight bits make a byte. Text, images, audio, and programs are all stored as patterns of bits.",
+   "f1-2": "Decimal is base-10 using digits 0-9. Binary is base-2 using 0 and 1, which is how hardware actually works. Hexadecimal is base-16 using 0-9 then A-F, and exists because it is compact and converts cleanly to binary. The number 255 is 11111111 in binary and FF in hex.",
+   "f1-3": "Each binary place is a power of two, so 1101 is 8 + 4 + 0 + 1 = 13. To reach hexadecimal, split the binary into 4-bit groups and convert each: 1101 0010 becomes D2. This grouping is exactly why hex is used as shorthand for binary rather than decimal.",
+   "f1-4": "MAC addresses (00:1A:2B:3C:4D:5E), IPv6 addresses, HTML colours (#FF5733), memory addresses, and error codes such as 0x80004005 are all hexadecimal. Recognising the 0x prefix or A-F digits tells you immediately that you are reading hex, not decimal.",
+   "f1-5": "One byte is 8 bits, giving 256 possible values. ASCII maps values to English characters, while UTF-8 extends this to every writing system and is the web standard. Opening a file with the wrong encoding is what produces garbled characters on screen.",
+   "f1-6": "A computer accepts input from a keyboard or network, processes it using the CPU and RAM, produces output to a screen or file, and optionally persists it to storage. A calculator and a web server both follow this same loop.",
+   "f1-7": "BIOS is the legacy 16-bit firmware; UEFI is the modern replacement. Both initialise hardware and locate the boot device. UEFI adds Secure Boot, support for disks over 2 TB via GPT, faster startup, and a graphical interface.",
+   "f1-8": "Each process has its own isolated memory space. Threads live inside a process and share its memory, which makes them cheap to create but means one misbehaving thread can corrupt the others. A browser is one process per tab, each with many threads.",
+   "f1-9": "The kernel is the core of the OS with unrestricted access to CPU, memory, and devices. Applications run in user space with limited privileges and must request hardware access through system calls. This boundary is what stops one crashing app from taking down the whole machine.",
+   "f1-10": "When RAM fills, the OS moves inactive pages to a swap file on disk. This lets you run more than physical RAM would allow, at a large speed cost since disk is far slower. Constant swapping, known as thrashing, is why a low-RAM machine crawls.",
+   "f1-11": "Bash on Linux and macOS, and PowerShell or CMD on Windows, let you navigate and configure the OS by typing. The CLI is faster and far more automatable than clicking. Core commands are cd, ls or dir, mkdir, rm or del, cat or type, and grep or Select-String."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "1 byte = 8 bits, giving 256 possible values."
+   },
+   {
+    "correct": 2,
+    "explanation": "Hexadecimal is base-16, using 0-9 then A-F for the values 10-15."
+   },
+   {
+    "correct": 1,
+    "explanation": "Place values 8 + 4 + 0 + 1 add up to 13."
+   },
+   {
+    "correct": 0,
+    "explanation": "255 is the largest value in one byte, written FF in hex and 11111111 in binary."
+   },
+   {
+    "correct": 2,
+    "explanation": "One hex digit maps exactly to 4 bits, which is why hex is used as binary shorthand."
+   },
+   {
+    "correct": 2,
+    "explanation": "The 0x prefix indicates a hexadecimal value."
+   },
+   {
+    "correct": 0,
+    "explanation": "UEFI adds Secure Boot, large disk support, and faster boot versus legacy BIOS."
+   },
+   {
+    "correct": 1,
+    "explanation": "Threads share the memory of their process; processes are isolated from each other."
+   },
+   {
+    "correct": 1,
+    "explanation": "Apps run in user space and request hardware access via system calls."
+   },
+   {
+    "correct": 1,
+    "explanation": "Virtual memory pages inactive RAM data out to disk, trading speed for capacity."
+   },
+   {
+    "correct": 1,
+    "explanation": "Bash is the common Linux and macOS shell; PowerShell is Windows-focused."
+   }
+  ],
+  "sessions": {}
+ },
+ "osi-protocols": {
+  "concepts": {
+   "n1-1": "The OSI model splits networking into seven layers, Physical up to Application, each with one job and a defined relationship to the layers above and below. It is conceptual, and real TCP/IP protocols only map loosely onto it, but it is the standard shared language for isolating exactly where a fault sits.",
+   "n1-2": "The Physical layer defines voltages, frequencies, pin layouts, and cable standards, moving raw bits with no understanding of their meaning. Hubs, repeaters, and the cable itself live here. A surprising share of network faults are simply Layer 1: a bad cable, a dead port, or a loose connector.",
+   "n1-3": "The Data Link layer packages bits into frames and delivers them between devices on the same segment using MAC addresses. Switches operate here, learning which MAC sits on which port. It also handles error detection and, on Ethernet, VLAN tagging.",
+   "n1-4": "The Network layer moves packets across network boundaries using IP addresses, and routers operate here choosing the best path from their routing tables. IPv4 and IPv6 both live at this layer, as do ICMP diagnostics.",
+   "n1-5": "The Transport layer identifies the specific application with a port number. TCP is connection-oriented and reliable, using a handshake, sequence numbers, and retransmission. UDP is connectionless and fast, with no delivery guarantee, which suits voice, video, and DNS.",
+   "n1-6": "The Session layer opens, maintains, and closes conversations between applications. The Presentation layer handles translation, encryption, and compression so both sides agree on format, which is where TLS and character encoding conceptually sit. In practice TCP/IP folds both into the application.",
+   "n1-7": "The Application layer is the part users actually interact with: web browsing over HTTP, email over SMTP, name lookups over DNS, file transfer over FTP. Most modern features and most security controls are implemented here.",
+   "n1-8": "DNS is the phonebook of the internet. It resolves a name such as example.com to an IP address through a hierarchy of root, TLD, and authoritative servers. Record types matter in practice: A maps to IPv4, AAAA to IPv6, CNAME is an alias, and MX directs mail.",
+   "n1-9": "Each DNS record carries a Time To Live saying how long it may be cached. Browsers, the OS resolver, and your ISP all keep copies, so most lookups never reach an authoritative server. The catch is that a changed record is not seen until the old TTL expires, which is why DNS changes appear to propagate slowly. Clearing a stale entry locally is ipconfig /flushdns on Windows.",
+   "n1-10": "Address Resolution Protocol lets a device find the hardware address for an IP on the same LAN so it can build a frame. The sender broadcasts \"who has this IP\", the owner replies, and the answer is cached. Because there is no authentication, ARP is easy to spoof, which underpins man-in-the-middle attacks on a LAN.",
+   "n1-11": "ICMP carries control messages rather than user data: echo request and reply behind ping, \"destination unreachable\", \"time exceeded\" which makes traceroute work, and fragmentation notices. Many firewalls block ICMP, so a failed ping proves only that ICMP was blocked, not that the host is down.",
+   "n1-12": "Network Address Translation lets many devices using 192.168.x.x share a single public IP, which is what your home router does. It conserves scarce IPv4 addresses and hides internal addressing, though it also complicates inbound connections and peer-to-peer traffic.",
+   "n1-13": "HTTP serves web pages on port 80 in plain text; HTTPS adds TLS encryption on port 443 and is now the default. SSH gives an encrypted remote shell on port 22 and is the standard way to administer Linux servers. Knowing the port for a service is basic troubleshooting.",
+   "n1-14": "Simple Network Management Protocol lets a monitoring system poll routers, switches, printers, and servers for health data such as interface throughput, CPU, and errors, and lets devices send unsolicited alerts called traps. Versions 1 and 2c send community strings in clear text, so use SNMPv3 which adds authentication and encryption.",
+   "n1-15": "Server Message Block provides shared folders and printers, and underpins mapped network drives and UNC paths such as \\\\server\\share. It runs on port 445. SMBv1 is obsolete and dangerously insecure, having been the vector for WannaCry, so it should be disabled in favour of SMBv2 or v3.",
+   "n1-16": "Quality of Service prioritises some traffic over other traffic when a link is congested. Differentiated Services works by writing a DSCP value into the IP header, letting each router along the path place the packet into a priority queue. This is what keeps voice and video calls usable while a large download saturates the same link."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Layer 3 (Network) handles IP addresses and routing; routers operate here."
+   },
+   {
+    "correct": 0,
+    "explanation": "Cables, connectors, and raw signalling are Layer 1 (Physical)."
+   },
+   {
+    "correct": 1,
+    "explanation": "Layer 2 (Data Link) handles MAC addressing and frame delivery."
+   },
+   {
+    "correct": 2,
+    "explanation": "Layer 4 (Transport) uses TCP/UDP and ports to reach the right application."
+   },
+   {
+    "correct": 1,
+    "explanation": "DNS resolves domain names to IP addresses."
+   },
+   {
+    "correct": 2,
+    "explanation": "An A record maps to IPv4; AAAA maps to IPv6 and MX directs mail."
+   },
+   {
+    "correct": 1,
+    "explanation": "Resolvers cache records for the TTL duration, so old answers persist until it expires."
+   },
+   {
+    "correct": 0,
+    "explanation": "ARP resolves a local IP address to its MAC address at Layer 2."
+   },
+   {
+    "correct": 2,
+    "explanation": "ICMP carries echo requests, time-exceeded, and unreachable messages."
+   },
+   {
+    "correct": 1,
+    "explanation": "Many firewalls block ICMP, so no reply does not necessarily mean the host is down."
+   },
+   {
+    "correct": 2,
+    "explanation": "SSH gives encrypted remote terminal access on port 22."
+   },
+   {
+    "correct": 1,
+    "explanation": "SNMP polls devices for health metrics and receives traps."
+   },
+   {
+    "correct": 2,
+    "explanation": "SNMPv3 adds authentication and encryption; v1 and v2c send community strings in clear text."
+   },
+   {
+    "correct": 0,
+    "explanation": "SMB (Server Message Block) provides shared folders and printers on port 445."
+   },
+   {
+    "correct": 1,
+    "explanation": "DiffServ marks packets with a DSCP value so routers can queue them by priority."
+   }
+  ],
+  "sessions": {
+   "sp-1": "Layer 3 — Network",
+   "sp-2": "Domain names to IP addresses",
+   "sp-3": "Layer 4 — Transport"
+  }
+ },
+ "network-devices-tools": {
+  "concepts": {
+   "n2-1": "A router joins two or more networks, such as your LAN and the internet, and forwards packets at Layer 3 using its routing table to pick the best path. A home router usually also performs NAT, DHCP, and basic firewalling in the same box.",
+   "n2-2": "A Layer 2 switch forwards frames between devices on the same LAN using MAC addresses, learning which address sits on which port. A Layer 3 switch adds IP routing between subnets at hardware speed, which is how larger networks route between VLANs without a separate router.",
+   "n2-3": "A Virtual LAN groups ports into separate broadcast domains, so devices in VLAN 10 cannot reach VLAN 20 without routing, even on the same switch. This separates traffic for security and reduces broadcast noise. A typical use is putting voice, staff, and guest traffic on distinct VLANs.",
+   "n2-4": "Trunk links carry many VLANs, tagging each frame with its VLAN ID using 802.1Q. Frames on the native VLAN are sent without a tag, for compatibility with devices that do not understand tagging. A native VLAN mismatch between two switch ends merges two networks silently, so set it explicitly and never leave it as the default VLAN 1.",
+   "n2-5": "Because VLANs are isolated by design, traffic between them must pass through a router or Layer 3 switch. The two approaches are router-on-a-stick, where one physical router interface carries tagged sub-interfaces, and a Layer 3 switch using Switched Virtual Interfaces, which is faster and standard in modern networks.",
+   "n2-6": "A routing table lists known destination networks and the next hop toward each. The router picks the most specific matching prefix, and uses a metric to choose between equal candidates. A default route, written 0.0.0.0/0, is the catch-all used when nothing more specific matches. Static routes are set by hand; dynamic routes are learned automatically.",
+   "n2-7": "RIP is simple and hop-count based but limited to 15 hops. OSPF is a link-state protocol that builds a full map of the area and converges quickly, and is the common enterprise choice. EIGRP is a Cisco protocol balancing both approaches. BGP is the path-vector protocol that runs the internet itself, exchanging routes between providers.",
+   "n2-8": "A firewall inspects traffic and permits or blocks it by IP, port, and protocol. Stateful firewalls track whole connections rather than single packets, and next-generation firewalls add application awareness and intrusion prevention. Rules are evaluated in order, so a broad early rule can silently override a specific later one.",
+   "n2-9": "A load balancer spreads requests over a pool of servers for both scale and availability, health-checking each one and routing around failures. Layer 4 balancers work on TCP, while Layer 7 balancers can route on URL or header content.",
+   "n2-10": "ping sends ICMP echo requests and reports replies and latency. It is the first reachability test in almost any investigation. Pinging 127.0.0.1 tests the local stack, the gateway tests the LAN, and 8.8.8.8 tests internet routing. Remember that a blocked ICMP looks identical to a dead host.",
+   "n2-11": "ipconfig on Windows and ip addr or ifconfig on Linux display your IP address, subnet mask, and default gateway. ipconfig /all adds DNS servers, DHCP lease, and MAC address. ipconfig /release and /renew force a new DHCP lease, and ipconfig /flushdns clears cached name lookups.",
+   "n2-12": "nslookup example.com returns the IP a name resolves to, and you can aim it at a specific server with nslookup example.com 8.8.8.8 to compare answers. This is how you prove whether a fault is DNS or connectivity: if the name fails but the IP works, DNS is the problem.",
+   "n2-13": "tracert on Windows and traceroute on Linux increment the TTL to force each router on the path to reply, showing the route and the latency at each hop. Use it to find where a connection stops or slows. Stars in the output often mean a hop simply does not reply, not that traffic failed there.",
+   "n2-14": "netstat -an shows every listening port and established connection, and netstat -b on Windows names the owning program. It answers two common questions: is my service actually listening, and what is this machine connected to. On modern Linux ss is the faster replacement.",
+   "n2-15": "arp -a lists the IP-to-MAC mappings the machine has learned on its local segment. It is useful for spotting duplicate IPs and for detecting ARP spoofing, where one MAC suddenly claims several addresses. Clearing a stale entry with arp -d can resolve odd local connectivity faults after hardware swaps.",
+   "n2-16": "Wireshark records every packet crossing an interface and decodes the protocols so you can see exactly what was sent. It is the definitive tool once simpler checks are exhausted. Capture files can contain credentials and personal data, so handle and store them carefully."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "A router forwards packets between networks using IP addresses at Layer 3."
+   },
+   {
+    "correct": 1,
+    "explanation": "L2 switches forward frames by MAC address within a LAN."
+   },
+   {
+    "correct": 1,
+    "explanation": "A VLAN logically separates ports into isolated broadcast domains."
+   },
+   {
+    "correct": 1,
+    "explanation": "Native VLAN traffic crosses a trunk untagged, for compatibility with non-tagging devices."
+   },
+   {
+    "correct": 1,
+    "explanation": "VLANs are isolated by design, so inter-VLAN traffic must be routed."
+   },
+   {
+    "correct": 1,
+    "explanation": "0.0.0.0/0 is the catch-all default route used when nothing more specific matches."
+   },
+   {
+    "correct": 3,
+    "explanation": "BGP exchanges routes between providers and underpins internet routing."
+   },
+   {
+    "correct": 1,
+    "explanation": "OSPF is a link-state protocol that converges quickly and scales well internally."
+   },
+   {
+    "correct": 1,
+    "explanation": "ping sends ICMP echo requests to check reachability and latency."
+   },
+   {
+    "correct": 1,
+    "explanation": "ipconfig /flushdns clears cached DNS entries on Windows."
+   },
+   {
+    "correct": 1,
+    "explanation": "If the IP works but the name does not, name resolution is failing. Test it with nslookup."
+   },
+   {
+    "correct": 1,
+    "explanation": "tracert shows each router hop on the path by incrementing TTL."
+   },
+   {
+    "correct": 2,
+    "explanation": "netstat -an lists listening ports and established connections."
+   },
+   {
+    "correct": 0,
+    "explanation": "arp -a displays learned IP-to-MAC mappings on the local segment."
+   },
+   {
+    "correct": 1,
+    "explanation": "Firewalls permit or block traffic based on configured rules."
+   }
+  ],
+  "sessions": {}
+ },
+ "windows-active-directory": {
+  "concepts": {
+   "o1-1": "AD DS stores users, computers, and groups in a central directory. Users log in once with domain credentials and access any permitted resource — no per-machine accounts. The backbone of Windows enterprise networks.",
+   "o1-2": "A Domain Controller (DC) holds a copy of the AD database and processes login requests. When a user logs in, a DC verifies the credentials. Multiple DCs replicate the directory for redundancy and performance.",
+   "o1-3": "Group Policy Objects push settings to users and computers — password rules, software installs, desktop restrictions, security baselines. One change applies across thousands of machines. Huge for consistency and compliance.",
+   "o1-4": "NTFS permissions (Read, Write, Modify, Full Control) are stored in ACLs on every file/folder. You can assign them to users or groups, inherited by sub-items. The basis of Windows file security.",
+   "o1-5": "Windows Server runs AD, DNS, DHCP, file shares, Hyper-V, and IIS web hosting. It's role-based — you install the features you need. Domain-joined Windows clients are managed through it. Core of enterprise Windows environments.",
+   "o1-6": "OUs group users, computers, and other objects in a hierarchy. You link GPOs to OUs so policy applies to everything inside. OUs are an admin and policy boundary — not a security boundary (security groups are).",
+   "o1-7": "AD uses DNS heavily — clients find domain controllers via DNS. AD-integrated DNS zones live in the AD database and replicate automatically. If DNS is broken, AD logins fail. DNS health is critical in Windows domains.",
+   "o1-8": "Windows Event Viewer logs authentication, system changes, and app events. The Security log records logins and access attempts — essential for audits and incident response. Forward events to a SIEM for enterprise visibility."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "A DC holds the AD database and verifies user credentials at login."
+   },
+   {
+    "correct": 1,
+    "explanation": "GPOs push configuration and security settings across many machines."
+   },
+   {
+    "correct": 1,
+    "explanation": "NTFS permissions are ACLs on each file/folder (Read, Write, Modify, Full Control)."
+   },
+   {
+    "correct": 1,
+    "explanation": "AD relies on DNS — clients find DCs through DNS records."
+   },
+   {
+    "correct": 0,
+    "explanation": "OUs organize AD objects and are the target for linking GPOs."
+   },
+   {
+    "correct": 1,
+    "explanation": "The Security log records authentication and access events for audits."
+   }
+  ],
+  "sessions": {}
+ },
+ "linux-administration": {
+  "concepts": {
+   "o2-1": "Every Linux file has permissions for owner (u), group (g), and others (o): read (r), write (w), execute (x). Shown as drwxr-xr-x. This triad is the core of Linux file security — only the owner or root can change permissions.",
+   "o2-2": "chmod sets rwx permissions (e.g. chmod 755 = rwxr-xr-x). chown changes owner and group. Together they control who can read, modify, or run files. Critical for securing configs and scripts.",
+   "o2-3": "systemd is the init system on modern Linux. Use `systemctl start/stop/enable nginx` to manage services. `enable` starts a service on boot. journalctl reads service logs. Every server daemon runs under systemd.",
+   "o2-4": "Package managers install software from repositories and resolve dependencies. `apt install nginx` (Ubuntu) or `dnf install nginx` (Fedora/RHEL). They also update the whole system. Far safer than downloading random binaries.",
+   "o2-5": "A Bash script is a file of shell commands run in sequence — automate backups, deploys, config. Variables, loops, and conditionals make it powerful. The glue of Linux administration and the basis of early CI/CD.",
+   "o2-6": "useradd/usermod create and manage users; /etc/passwd lists them. sudo lets a normal user run commands as root (audited). Groups bundle permissions. Never work as root directly — use sudo for the specific command.",
+   "o2-7": "`ps` and `top` show running processes and resource use. `kill` stops a process. System and app logs live in /var/log (e.g. /var/log/auth.log, syslog). The first place to look when a service misbehaves.",
+   "o2-8": "SSH (`ssh user@host`) gives an encrypted remote shell. Use keys (not passwords) for security. Disable root login and password auth in /etc/ssh/sshd_config for hardening. The standard way to administer Linux servers remotely."
+  },
+  "quiz": [
+   {
+    "correct": 0,
+    "explanation": "The last trio r-x means others can read and execute, but not write."
+   },
+   {
+    "correct": 1,
+    "explanation": "chown changes ownership; chmod changes permissions."
+   },
+   {
+    "correct": 1,
+    "explanation": "enable starts the service at boot; start starts it for the current session."
+   },
+   {
+    "correct": 2,
+    "explanation": "Debian/Ubuntu uses apt; RHEL/Fedora uses yum/dnf."
+   },
+   {
+    "correct": 1,
+    "explanation": "Use SSH keys, disable root login and password auth for hardening."
+   },
+   {
+    "correct": 1,
+    "explanation": "System and app logs live under /var/log."
+   }
+  ],
+  "sessions": {}
+ },
+ "cybersecurity-fundamentals": {
+  "concepts": {
+   "s1-1": "Confidentiality = only authorized can read data. Integrity = data isn't altered tamper-free. Availability = systems stay accessible. Every control maps to one of these. A breach is a failure of one or more.",
+   "s1-2": "A virus attaches to files and spreads when run. A worm self-replicates across networks. A trojan masquerades as legitimate. Ransomware encrypts files and demands payment. Endpoint protection (EDR) and patching defend against all.",
+   "s1-3": "Phishing emails/sites impersonate trusted brands to steal logins or drop malware. The top initial-attack vector. Defense: user training, MFA, email filtering. Spear-phishing targets specific individuals; whaling targets executives.",
+   "s1-4": "A Distributed Denial-of-Service attack floods a target with traffic from many sources (often a botnet) until it can't respond. It targets Availability. Defenses: rate limiting, CDN/scrubbing, auto-scaling, DDoS protection services.",
+   "s1-5": "In a MITM attack, the attacker positions between two parties, reading or altering traffic. Defeated by TLS encryption and certificate validation. Public Wi-Fi is a classic MITM hunting ground — use a VPN.",
+   "s1-6": "Firewalls filter traffic by rules. IDS detects suspicious activity; IPS also blocks it. VPNs encrypt tunnels over untrusted networks. Together they form layered network defense — no single tool is enough.",
+   "s1-7": "OWASP's Top 10 lists common app flaws — injection, broken auth, XSS, misconfig. It's the baseline checklist for secure development. Input validation, parameterized queries, and auth fixes address most entries.",
+   "s1-8": "MFA adds a second factor so a stolen password alone fails. Least privilege grants each identity only the access it needs. Together they shrink the attack surface and blast radius — the cheapest, highest-impact security wins."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Integrity ensures data is not altered or tampered with."
+   },
+   {
+    "correct": 1,
+    "explanation": "Ransomware encrypts data and extorts payment for the key."
+   },
+   {
+    "correct": 2,
+    "explanation": "DDoS floods a service to make it unavailable — an Availability attack."
+   },
+   {
+    "correct": 1,
+    "explanation": "TLS encrypts and certifies the endpoint, blocking MITM interception."
+   },
+   {
+    "correct": 1,
+    "explanation": "Least privilege grants only what the role requires — reducing blast radius."
+   },
+   {
+    "correct": 1,
+    "explanation": "MFA adds a second verification factor so a stolen password alone fails."
+   }
+  ],
+  "sessions": {}
+ },
+ "cryptography-essentials": {
+  "concepts": {
+   "s2-1": "Symmetric encryption uses the same secret key for both encryption and decryption. It's fast and used for bulk data (AES). The challenge is safely sharing the one key. Used for disk, file, and database encryption.",
+   "s2-2": "Asymmetric uses a key pair: the public key encrypts, the private key decrypts (or signs). Solves the key-sharing problem. Slower than symmetric, so it's used to exchange a symmetric key for the actual data (how TLS works).",
+   "s2-3": "A hash function produces a fixed-size fingerprint of input data — irreversible and deterministic. Used for integrity (changed file → changed hash) and passwords (store hash, not password). bcrypt/argon2 add slowness to resist brute force.",
+   "s2-4": "TLS (formerly SSL) encrypts data in transit between client and server. During a TLS handshake the parties authenticate (via certificates) and agree on a session key. HTTPS = HTTP over TLS. What makes the padlock appear in your browser.",
+   "s2-5": "Public Key Infrastructure: a trusted Certificate Authority (CA) signs certificates that bind a public key to a domain/identity. Browsers trust CAs your OS trusts. Certs have validity periods and can be revoked. Let's Encrypt issues free certs.",
+   "s2-6": "A digital signature is data encrypted with the sender's private key. Anyone with the public key verifies it came from the sender and wasn't altered. Combines authentication + integrity — the backbone of code signing and secure documents.",
+   "s2-7": "Diffie-Hellman lets two parties derive a shared secret key over an insecure channel without ever transmitting it. An eavesdropper sees only public values and can't derive the secret. Used to set up the symmetric key in TLS.",
+   "s2-8": "Never store passwords in plaintext. Add a unique random salt per password and hash with a slow function (bcrypt, argon2). Salt defeats rainbow tables; slowness defeats brute force. On a breach, attackers get useless hashes, not passwords."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Symmetric uses a single shared key for both encrypt and decrypt (e.g. AES)."
+   },
+   {
+    "correct": 1,
+    "explanation": "Asymmetric (RSA) exchanges a symmetric session key — TLS does this."
+   },
+   {
+    "correct": 1,
+    "explanation": "Hashing is irreversible and deterministic — a one-way fingerprint."
+   },
+   {
+    "correct": 0,
+    "explanation": "HTTPS = HTTP over TLS, encrypting traffic in transit."
+   },
+   {
+    "correct": 1,
+    "explanation": "Signatures prove who sent it (auth) and that it wasn't altered (integrity)."
+   },
+   {
+    "correct": 1,
+    "explanation": "A unique salt per password defeats rainbow tables and reveals equal passwords."
+   }
+  ],
+  "sessions": {}
+ },
+ "devops-automation": {
+  "concepts": {
+   "d1-1": "Git records the history of a codebase. Developers work in branches and merge via pull requests. It enables team collaboration, rollback to any point, and parallel feature work. GitHub/GitLab host Git repos and add review/CI hooks.",
+   "d1-2": "CI merges code into a shared branch and runs an automated build + test suite on every push. Catches integration bugs within minutes, not weeks. A failing build blocks merging. The foundation of a healthy codebase.",
+   "d1-3": "CD takes CI artifacts and deploys them — Delivery means release-ready (one click); Deployment means auto-released. Small, frequent, safe releases with easy rollback. Removes the fear and toil of big-bang deploys.",
+   "d1-4": "A pipeline runs code through stages automatically. Each stage gates the next — a test failure stops promotion. Pipelines are defined as code (YAML) and version-controlled. The heart of DevOps automation.",
+   "d1-5": "IaC defines servers, networks, and databases as code — versioned, reviewed, reproducible. No manual console clicks. Enables consistent environments (dev=prod) and safe, repeatable changes through the same pipelines as app code.",
+   "d1-6": "Unit tests check individual functions; integration tests check components together; end-to-end tests check user flows. Tests run automatically in CI and block bad releases. Good test coverage is what makes frequent deploys safe.",
+   "d1-7": "Monitoring collects metrics, logs, and traces so you know what's happening in production. Alerts trigger on anomalies before users notice. Observability is the modern, broader goal — ask any question of your system from its outputs.",
+   "d1-8": "GitOps treats Git as the single source of truth for both app and infrastructure. A controller continuously reconciles the live system to the Git state. Changes are pull-requested and auditable — safe, automated, self-healing deployments."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "CI automatically builds and tests each commit to catch integration bugs early."
+   },
+   {
+    "correct": 1,
+    "explanation": "CD auto-releases CI artifacts to production (Delivery = release-ready with a click)."
+   },
+   {
+    "correct": 1,
+    "explanation": "IaC (Terraform) defines infra as code — consistent, reviewable, repeatable."
+   },
+   {
+    "correct": 1,
+    "explanation": "Each stage gates the next — a failing test stops promotion to protect production."
+   },
+   {
+    "correct": 1,
+    "explanation": "GitOps reconciles the live system to declarative state stored in Git."
+   },
+   {
+    "correct": 1,
+    "explanation": "Monitoring and alerts surface anomalies so you react before users notice."
+   }
+  ],
+  "sessions": {}
+ },
+ "advanced-cybersecurity-soc": {
+  "concepts": {
+   "s3-1": "A pentest is a sanctioned attack on your own systems to find vulnerabilities before real attackers do. It's scoped, time-boxed, and reported. Types: black-box (no inside info), white-box (full info), grey-box. The output is a fix-prioritized report.",
+   "s3-2": "Ethical hackers use the same techniques as adversaries — but with permission and to strengthen security. Requires staying current on exploits and tools. Bound by strict scope and rules of engagement. The offensive side of security.",
+   "s3-3": "Metasploit exploits known vulnerabilities with ready modules. Burp Suite intercepts and tests web app traffic — finding injection, auth, and logic flaws. Nmap scans for open ports/services. Tools that every offensive security practitioner learns.",
+   "s3-4": "A SOC continuously monitors alerts from SIEM, EDR, and network tools. Analysts triage, investigate, and escalate. Tiered: L1 triage, L2 investigation, L3 threat hunting and response. The defensive nerve center of an organization.",
+   "s3-5": "Threat hunting assumes the network is already compromised and actively looks for signs — not waiting for alerts. Uses hypotheses, threat intel, and behavioral analytics. Catches stealthy attackers that automated rules miss.",
+   "s3-6": "IR is how you handle a confirmed breach. Contain to stop the spread, eradicate the threat, recover systems, then document lessons learned. Speed and a pre-rehearsed playbook limit damage. An IR plan is insurance you hope to never use.",
+   "s3-7": "Red Team plays the attacker (persistent, realistic). Blue Team detects and responds. Purple Team shares findings to improve both. Exercises test real readiness — not just whether controls exist, but whether they work under real attack.",
+   "s3-8": "Zero Trust assumes breach. Every request is authenticated, authorized, and encrypted regardless of network location. Identity, device posture, and context drive access decisions. Replaces castle-and-moat — the modern security model for cloud and remote work."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Black-box mimics an external attacker with no inside knowledge of the system."
+   },
+   {
+    "correct": 1,
+    "explanation": "Burp intercepts web traffic to find injection, auth, and logic flaws."
+   },
+   {
+    "correct": 1,
+    "explanation": "A SOC continuously monitors alerts and responds to security incidents."
+   },
+   {
+    "correct": 1,
+    "explanation": "Threat hunting proactively assumes compromise and searches for stealthy threats."
+   },
+   {
+    "correct": 1,
+    "explanation": "IR: detect, contain, eradicate, recover, then learn lessons."
+   },
+   {
+    "correct": 1,
+    "explanation": "Zero Trust authenticates and authorizes every request regardless of source."
+   }
+  ],
+  "sessions": {}
+ },
+ "system-design-reliability": {
+  "concepts": {
+   "a1-1": "A distributed system runs across many nodes that communicate over a network. Benefits: scale, fault tolerance, geographic latency. Costs: complexity — partial failures, consistency, network partitions. Designing for failure is the core challenge.",
+   "a1-2": "Microservices decompose a monolith into services that deploy and scale independently, each with its own data store. Enables team velocity and selective scaling. Trade-off: distributed complexity — networking, consistency, observability overhead.",
+   "a1-3": "Producers emit events to a bus/queue (Kafka, EventBridge); consumers react asynchronously. Loose coupling, independent scaling, and resilience. Trade-off: eventual consistency and harder debugging. Natural fit for serverless.",
+   "a1-4": "A good API is the contract between systems. REST is ubiquitous; gRPC is fast for internal services. Version APIs to avoid breaking clients. Document with OpenAPI. Consistent naming, pagination, and error codes matter as much as endpoints.",
+   "a1-5": "Observability lets you ask any question of your system from its outputs. Logs = discrete events; metrics = numeric time series (CPU, latency); traces = request flow across services. The three pillars — needed to debug distributed systems.",
+   "a1-6": "SLI = the measurement (e.g. 99.9% of requests succeed). SLO = your internal target (99.9%). SLA = the external contract with penalties. Error budget = the gap between SLO and 100% — spend it on features, not recklessly.",
+   "a1-7": "Chaos engineering breaks things on purpose — kill a server, add latency, drop a dependency — in a controlled way to verify the system survives. Reveals hidden weaknesses before a real outage does. Originated with Netflix's Chaos Monkey.",
+   "a1-8": "Caching stores frequent results closer to users (Redis, CDN). Sharding splits a database across nodes by key. Queues absorb traffic bursts by decoupling producers from consumers. Each addresses a specific bottleneck — choose by the real constraint."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Distributed systems must handle partial failures, consistency, and network partitions."
+   },
+   {
+    "correct": 1,
+    "explanation": "Async events decouple producers/consumers, enabling independent scaling — at the cost of eventual consistency."
+   },
+   {
+    "correct": 0,
+    "explanation": "Logs, metrics, and traces together let you understand a running distributed system."
+   },
+   {
+    "correct": 1,
+    "explanation": "SLO = internal target; SLI = measurement; SLA = external contract."
+   },
+   {
+    "correct": 1,
+    "explanation": "Chaos engineering deliberately injects failures to find weaknesses before real outages."
+   },
+   {
+    "correct": 1,
+    "explanation": "Sharding horizontally partitions data by key across multiple nodes to scale throughput."
+   }
+  ],
+  "sessions": {}
+ },
+ "cloud-data-analytics": {
+  "concepts": {
+   "cda-1": "A warehouse stores structured, cleaned data for reporting and BI. You load data using ELT or batch ETL, model it into facts/dimensions, and query it with SQL. Examples: Snowflake, Redshift, BigQuery, Synapse. Choose this when the question is known in advance.",
+   "cda-2": "A lake holds raw files (CSV, JSON, Parquet) at low cost with no upfront schema. You filter and shape data at query time. Built on object storage (S3, ADLS, GCS). Good for ML, logs, IoT, and unknown future questions. Risk: becomes a swamp without governance.",
+   "cda-3": "A lakehouse adds structured tables, ACID transactions, and metadata management on object storage — combining warehouse query speed with lake flexibility. Delta Lake, Apache Iceberg, and Databricks lakehouse are common implementations. Teams want both speed and raw-data retention.",
+   "cda-4": "ETL transforms before loading — good for legacy warehouses with limited compute. ELT loads first then transforms inside the warehouse or Spark cluster — faster ingestion, more flexibility, the modern cloud default because storage/scale is cheap.",
+   "cda-5": "Batch processes accumulated data on a schedule (hourly, daily) — simpler, cheaper, used for historical reports. Streaming processes events as they arrive (Kafka, Kinesis, Flink) — higher cost, lower latency, used for fraud, metrics, real-time personalization.",
+   "cda-6": "Streaming analytics inspects flowing data with windowed aggregations, pattern detection, and enrichment. Tools: Amazon Kinesis Data Analytics, Apache Flink, Spark Structured Streaming. Used for anomaly detection, live dashboards, and event-driven decisions.",
+   "cda-7": "BI tools (QuickSight, Looker, Power BI, Tableau) let business users slice data via point-and-click dashboards. They connect to warehouses and lakes, cache queries, and support scheduled reports. Real value comes from governance + self-service access, not prettier charts.",
+   "cda-8": "A data mesh treats data as a product owned by domain teams, not a central pipeline bottleneck. Teams publish datasets with SLAs, schemas, and quality checks. Consumers discover via a catalog. Useful at scale; overkill for small teams.",
+   "cda-9": "Partitioning organizes data by column values like date or region. Queries filter at the partition level and skip irrelevant files — partition pruning. Combined with columnar formats (Parquet/ORC) and compression, this reduces the data scanned and cuts query cost/time.",
+   "cda-10": "Data ops observability tracks freshness (is data current?), volume (skewed row counts?), quality (null rates, duplicates?), and lineage (where did this field originate?). Tools: Great Expectations, Monte Carlo, dbt tests. Prevents bad data from poisoning dashboards and ML."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Warehouses store structured data for reporting and BI-style queries."
+   },
+   {
+    "correct": 1,
+    "explanation": "Lakes apply schema at query time rather than on ingestion."
+   },
+   {
+    "correct": 1,
+    "explanation": "ELT loads raw data first, then transforms using warehouse compute."
+   },
+   {
+    "correct": 1,
+    "explanation": "Batch is ideal for scheduled, bulk analytical workloads."
+   },
+   {
+    "correct": 1,
+    "explanation": "Partition pruning avoids scanning files outside the requested filter."
+   },
+   {
+    "correct": 1,
+    "explanation": "Data mesh delegates ownership to domain teams with product-style SLAs."
+   },
+   {
+    "correct": 1,
+    "explanation": "Freshness checks detect late or missing data before dashboards go stale."
+   }
+  ],
+  "sessions": {}
+ },
+ "cloud-monitoring-observability": {
+  "concepts": {
+   "cmo-1": "Monitoring tracks predefined metrics and thresholds (CPU, memory, error rate). Observability adds high-cardinality logs, traces, and metrics so you can investigate unforeseen failures without adding new instrumentation. Monitoring tells you something is wrong; observability helps you find why.",
+   "cmo-2": "Metrics are numbers over time: CPU utilization, request latency, error rate, queue depth. Exposed as time-series and graphed. Use RED method (Rate, Errors, Duration) for services and USE method (Utilization, Saturation, Errors) for resources. Keep cardinality under control or costs balloon.",
+   "cmo-3": "Logs capture discrete events: HTTP access, auth attempts, app errors, deployment events. Structured logging uses JSON with fields like `traceId` and `userId`. Centralize logs to a single store; otherwise debugging becomes a scavenger hunt across machines.",
+   "cmo-4": "Tracing assigns a trace ID to a request and records spans in each service it visits. You can see latency per hop and find the slowest dependency. Standards: OpenTelemetry, Jaeger, Zipkin. Essential once you move from monolith to microservices.",
+   "cmo-5": "Alerts should be actionable, few, and tied to a runbook. Paging routes critical alerts to on-call engineers; lower-severity alerts go to tickets/chat. Avoid alert storms by routing only when error budget or SLO burns too fast. Good alerts state impact and next step.",
+   "cmo-6": "An SLI measures behavior (success rate, latency). An SLO sets an internal target (99.9% success). An SLA is the external customer contract. The error budget is the gap between realistic SLO and perfection — spend it on experimental changes, not reckless ones.",
+   "cmo-7": "Synthetic probes run from multiple regions every minute and test endpoints, DNS, SSL, and content. Canaries are small real-traffic experiments that detect regressions before full rollout. Both catch silent failures before users report them.",
+   "cmo-8": "A runbook gives exact steps for common alerts: who to page, key dashboards to check, common fixes, and rollback commands. Incident response follows detect → triage → mitigate → resolve → postmortem. The goal isn't perfection; it's faster, safer recovery.",
+   "cmo-9": "CloudWatch, Azure Monitor, and Cloud Monitoring provide metrics, logs, dashboards, and alarms natively. They integrate with IAM, cost data, and resource APIs. They're easy to start with and often enough. Complement them with vendor-neutral OpenTelemetry if you want portability.",
+   "cmo-10": "OpenTelemetry standardizes how you emit logs, metrics, and traces. Instrument once, send to Prometheus, Datadog, Jaeger, or any backend. Includes automatic instrumentation for common frameworks and manual APIs for custom spans. The strategic bet for observability portability."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Observability lets you ask new questions of your system during unknown failures."
+   },
+   {
+    "correct": 1,
+    "explanation": "Tracing uses a trace ID to connect spans across services for one request."
+   },
+   {
+    "correct": 1,
+    "explanation": "RED = Rate, Errors, Duration — the service health trio."
+   },
+   {
+    "correct": 1,
+    "explanation": "Good alerts are rare, actionable, and include impact plus next step."
+   },
+   {
+    "correct": 1,
+    "explanation": "Canaries test a small real-traffic slice before full deployment."
+   },
+   {
+    "correct": 1,
+    "explanation": "Error budget = SLO target minus 100%; it frames safe change velocity."
+   },
+   {
+    "correct": 1,
+    "explanation": "OTel standardizes logs, metrics, and traces across backends."
+   }
+  ],
+  "sessions": {}
+ },
+ "cloud-governance-compliance": {
+  "concepts": {
+   "cgc-1": "Cloud governance defines policies for access, cost, data, and compliance — enforced automatically whenever possible. It spans accounts, regions, and teams. Without it, cloud freedom becomes cloud sprawl: uncontrolled costs, brittle architectures, and compliance gaps.",
+   "cgc-2": "Policy-as-Code stores rules in files and evaluates them in CI/CD or at runtime. Examples: AWS Config rules, Azure Policy, OPA/Gatekeeper. Policies also become testable, reviewable, and auditable —_versioned like real code instead of checklists.",
+   "cgc-3": "CSPM scans cloud accounts for misconfigurations: S3 public exposure, unencrypted volumes, overly permissive IAM, open security groups. It compares settings to benchmarks (CIS, NIST, PCI). Examples: AWS Security Hub, Prisma Cloud, Microsoft Defender for Cloud.",
+   "cgc-4": "SOC 2 focuses on security, availability, and confidentiality controls for SaaS providers. ISO 27001 is a global info-security management standard. Both require evidence, policy, and continuous monitoring. Cloud providers often provide these reports; you inherit infrastructure controls but must configure your side correctly.",
+   "cgc-5": "PCI DSS governs cardholder data handling; requirements include encrypted transmission, restricted access, and logging. HIPAA protects US health information with privacy and security rules. Both frameworks arc toward the same idea: control access, encrypt sensitive data, monitor behavior, and document everything.",
+   "cgc-6": "Tagging, budgets, anomaly detection, and policy guardrails keep cloud spend healthy. Budget alerts warn before overruns; anomaly detection catches unexpected spikes caused by bad config or abuse. FinOps is the cultural layer; governance is the automated enforcement.",
+   "cgc-7": "Audit logs record who did what, when, and from where. CloudTrail, Azure Activity Log, and GCP Audit Logs provide this. Store logs in an isolated, append-only account with restricted access. During incidents, audit trails are how you reconstruct what happened.",
+   "cgc-8": "Some regulations require data to remain in a specific country or region. Cloud providers support this via region restrictions, dedicated regions, and sovereign clouds. Map data flows in your architecture and define storage locations in policy. Compliance is impossible if you do not know where data flows.",
+   "cgc-9": "Permission boundaries set the maximum permissions an identity can attain — even if an attached policy grants more. Useful for delegated admin: let a team manage resources, but cap what they can do. Prevents privilege escalation chains while keeping operational agility.",
+   "cgc-10": "Employees change roles, move teams, and leave. Periodic access reviews remove unnecessary entitlements. Automate provisioning and deprovisioning where possible: new hire gets baseline access, terminated access is revoked immediately. Stale access is one of the most common breach causes."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Policy-as-Code is reviewed, versioned, and evaluated just like application code."
+   },
+   {
+    "correct": 1,
+    "explanation": "CSPM continuously checks cloud settings against security benchmarks."
+   },
+   {
+    "correct": 1,
+    "explanation": "SOC 2 provides audited evidence of security and availability controls."
+   },
+   {
+    "correct": 1,
+    "explanation": "Audit logs reconstruct who did what — critical for incidents and compliance."
+   },
+   {
+    "correct": 1,
+    "explanation": "Residency rules enforce where data may live for legal/regulatory reasons."
+   },
+   {
+    "correct": 1,
+    "explanation": "Boundaries constrain maximum privilege even if a policy says otherwise."
+   },
+   {
+    "correct": 1,
+    "explanation": "Reviews remove outdated permissions that accumulate across moves and terminations."
+   }
+  ],
+  "sessions": {}
+ },
+ "cloud-dns-cdn": {
+  "concepts": {
+   "cdn-1": "DNS resolves names in a hierarchy: root servers, TLD servers (.com, .io), then authoritative nameservers for the domain. Your resolver caches results. TTL controls cache lifetime. Understanding hierarchy helps debug propagation delays and misconfigurations.",
+   "cdn-2": "A maps domain to IPv4; AAAA to IPv6. CNAME aliases one name to another. MX routes email. TXT stores verification/SPF text. NS delegates zones. PTR does reverse lookup. Mixed records are normal; wrong records break services quietly.",
+   "cdn-3": "Cloud DNS providers (Route 53, Azure DNS, Cloud DNS) host your zones with global Anycast networks for low latency and high availability. They integrate health checks, private hosted zones, and IAM. Prefer them over self-hosted bind unless you need deep customization.",
+   "cdn-4": "Simple returns one answer. Weighted splits traffic by percentage. Latency routes to the closest healthy region. Geolocation routes by country. Failover swaps to a backup when health checks fail. These policies make DNS an active traffic-management layer, not just a phonebook.",
+   "cdn-5": "A CDN caches static and dynamic content at edge PoPs worldwide. Requests hit the nearest edge, reducing origin load and latency. Cache keys, TTLs, and invalidation control freshness. Modern CDNs also offload TLS termination, compression, and bot management.",
+   "cdn-6": "Edge compute runs functions or containers at PoPs — not just caching. Examples: Cloudflare Workers, Lambda@Edge, Cloud Run for Anthos. Used for A/B testing, auth checks, personalization, and latency-sensitive logic without hitting the origin.",
+   "cdn-7": "Responses can cache at multiple layers: browser cache, CDN, reverse proxy, and database/application cache. Each layer has different TTLs and invalidation rules. Misses fall through; hits stop at the nearest layer. Cache-control headers are the primary control plane.",
+   "cdn-8": "CDN edges absorb volumetric attacks and challenge suspicious clients. Web Application Firewalls inspect Layer 7 requests for SQLi, XSS, and bot patterns. Combined with rate limiting and Anycast capacity, they protect origin infrastructure from exfiltration and overload.",
+   "cdn-9": "DNSSEC signs zone records with public-key cryptography so resolvers can verify authenticity. It prevents cache poisoning and man-in-the-middle redirects without changing DNS behavior. Adoption is uneven; some providers enable it by default, others treat it as optional.",
+   "cdn-10": "In microservices, instances change IPs. Service discovery maintains a registry of healthy endpoints. Patterns: client-side discovery, server-side load balancing, and DNS-based discovery. Cloud-native options include cloud load balancers, service meshes, and managed registries."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "DNS starts at root servers, then TLD, then authoritative nameservers."
+   },
+   {
+    "correct": 1,
+    "explanation": "CNAME aliases one domain name to another target name."
+   },
+   {
+    "correct": 1,
+    "explanation": "Latency routing directs users to the fastest healthy region."
+   },
+   {
+    "correct": 1,
+    "explanation": "CDNs deliver cached assets from PoPs near the user, cutting latency and origin load."
+   },
+   {
+    "correct": 1,
+    "explanation": "DNSSEC cryptographically verifies DNS responses to prevent spoofing."
+   },
+   {
+    "correct": 1,
+    "explanation": "Edge compute executes functions at PoPs close to users for fast, localized decisions."
+   }
+  ],
+  "sessions": {}
+ },
+ "edge-networking-wan": {
+  "concepts": {
+   "enw-1": "A Wide Area Network links offices, data centers, and cloud regions over long distances using MPLS, broadband, 5G, or satellite. The internet is the largest WAN. Enterprise WAN design balances cost, latency, jitter, and reliability across sites.",
+   "enw-2": "MPLS forwards packets using short path labels instead of complex routing lookups. Providers guarantee bandwidth, low jitter, and prioritization for voice/video. Expensive but reliable. Many enterprises are replacing or augmenting MPLS with SD-WAN to reduce WAN cost.",
+   "enw-3": "SD-WAN abstracts multiple transport links — MPLS, broadband, 5G — into one logical fabric. It dynamically routes traffic across the best available path based on latency, jitter, and application policy. Reduces cost, simplifies branch rollout, and improves SaaS/cloud performance.",
+   "enw-4": "SASE converges WAN and security into one cloud service: SD-WAN, firewall, Zero Trust, CASB, and SWG delivered from the same edge PoPs. Identity becomes the connection point. SASE suits hybrid work and cloud apps better than backhauling traffic to a central data center.",
+   "enw-5": "A VPN creates an encrypted tunnel between sites or remote users and a network. IPsec operates at Layer 3 for site-to-site tunnels. SSL VPN operates at Layer 4/7 for remote user access. Always prefer modern cipher suites and certificate auth over pre-shared keys.",
+   "enw-6": "ZTNA removes implicit trust for internal users. Access is granted per application after identity, device posture, and context checks — no broad VPN full-network access. Better than VPN for remote work and contractors because the attack surface is limited to permitted apps.",
+   "enw-7": "WAN optimization uses deduplication, compression, TCP acceleration, and caching to make slow links feel faster. Historically hardware appliances; now often cloud-delivered. Useful for sites with limited bandwidth or high round-trip latency.",
+   "enw-8": "5G offers high bandwidth, low latency, and massive device density. Private LTE/5G gives enterprises dedicated spectrum and coverage inside campuses, factories, and mines. Complements Wi-Fi for IoT, AR/VR, and critical automation where Wi-Fi alone is unreliable.",
+   "enw-9": "Hub-and-spoke centralizes traffic through a data center — easy to secure but adds latency. Full-mesh connects sites directly — best latency, highest cost. Hybrid uses SD-WAN to blend both. Choose based on traffic patterns, compliance, and budget.",
+   "enw-10": "WAN observability uses NetFlow/IPFIX, synthetic probes, and path telemetry to monitor latency, packet loss, and jitter per link and application. Useful for proving SLA breaches, detecting congestion, and tuning SD-WAN policies."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "SD-WAN unifies MPLS, broadband, and cellular into one policy-driven fabric."
+   },
+   {
+    "correct": 1,
+    "explanation": "SASE merges SD-WAN with security services in a single cloud platform."
+   },
+   {
+    "correct": 1,
+    "explanation": "ZTNA limits access to specific apps after strong identity verification."
+   },
+   {
+    "correct": 1,
+    "explanation": "MPLS provides provider-managed private paths with bandwidth guarantees."
+   },
+   {
+    "correct": 1,
+    "explanation": "WAN optimization compresses and accelerates traffic over constrained links."
+   },
+   {
+    "correct": 1,
+    "explanation": "Site-to-site VPNs commonly use IPsec tunnels over the public internet."
+   }
+  ],
+  "sessions": {}
+ },
+ "it-project-data-analytics": {
+  "concepts": {
+   "f2-1": "IT projects move through initiation, planning, execution, monitoring/control, and closeout. Each phase has baselines, approvals, and quality gates. Skipping planning or closeout is the most common cause of cost overruns and undocumented systems.",
+   "f2-2": "Requirements define what the system must do. Functional requirements describe behavior; non-functional describe performance, security, and compliance. Techniques: interviews, workshops, user stories, and process mapping. Bad requirements create rework and conflict.",
+   "f2-3": "Agile delivers in short sprints with frequent feedback; good for changing requirements and product teams. Waterfall follows fixed phases; good for regulated or fully specified projects. Hybrid approaches are common when governance needs milestones but teams want iterative delivery.",
+   "f2-4": "Stakeholders include users, sponsors, compliance, ops, and vendors. A stakeholder matrix maps influence vs interest. Poor communication is the top project risk. Regular status summaries, decision logs, and escalation paths prevent surprise failures.",
+   "f2-5": "Risks are future problems with probability and impact; issues are current problems. Maintain a risk register with owner, mitigation, and trigger. Escalate issues with SLA and workaround. The project plan should assume risks will occur.",
+   "f2-6": "Data quality is measured by accuracy, completeness, consistency, uniqueness, and timeliness. Bad data cascades into bad reports, bad ML, and bad decisions. Validation rules, profiling, and ownership are the standard controls.",
+   "f2-7": "Descriptive answers what happened with dashboards. Diagnostic explains why with drilldowns. Predictive forecasts outcomes using models. Prescriptive recommends actions. Most organizations are descriptive/diagnostic; predictive/prescriptive requires clean data and ML maturity.",
+   "f2-8": "KPIs translate strategy into measurable targets. Good dashboards show leading and lagging indicators, trends, and exceptions — not raw tables. Use consistent time windows, thresholds, and ownership labels so the right action is obvious.",
+   "f2-9": "A/B tests randomize users into control and treatment groups to compare outcomes. Statistical significance, sample size, and bias control matter more than pretty charts. Keep experiments focused on one change; document learnings even when results are negative.",
+   "f2-10": "Data storytelling combines data, context, and narrative. Start with the conclusion, show evidence with visuals, and recommend action. Executive summaries, anomaly explanations, and trend narratives are higher value than raw extracts."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Planning defines scope, schedule, cost, quality, and risk responses."
+   },
+   {
+    "correct": 1,
+    "explanation": "Functional requirements define system behavior and capabilities."
+   },
+   {
+    "correct": 1,
+    "explanation": "Agile thrives when requirements evolve and feedback is frequent."
+   },
+   {
+    "correct": 1,
+    "explanation": "A risk is prospective with probability/impact; an issue is current and active."
+   },
+   {
+    "correct": 1,
+    "explanation": "Prescriptive analytics uses models to recommend actions and optimize outcomes."
+   },
+   {
+    "correct": 1,
+    "explanation": "Valid A/B tests compare control and treatment for one isolated change."
+   }
+  ],
+  "sessions": {}
+ },
+ "linux-unix-fundamentals": {
+  "concepts": {
+   "l1-1": "The shell reads your commands, interprets them, and asks the kernel to run programs. Bash, Zsh, and Fish are common. Shells support scripting, variables, loops, and pipes — they are the automation backbone of Linux operations.",
+   "l1-2": "/home holds user data, /etc stores configuration, /var holds variable state, /tmp is temporary, /bin and /sbin hold binaries, /proc is a virtual filesystem for process info, and /dev exposes devices. Knowing this lets you find anything quickly.",
+   "l1-3": "Every file has an owner, group, and permission triplet: rwx. chmod changes permissions, chown changes owner/group. 755 = owner full, others read/execute. 644 = owner read/write, others read. 700 = owner only.",
+   "l1-4": "Linux is multi-user by design. Users belong to groups. /etc/passwd, /etc/group, and /etc/shadow manage accounts. sudo grants limited privilege without sharing the root password. /etc/sudoers controls who can do what.",
+   "l1-5": "A process is a running program instance. ps, top, htop, and pgrep inspect them. kill sends signals: TERM asks nicely, KILL stops immediately, HUP reloads config. PID identifies the process; PPID is its parent.",
+   "l1-6": "Pipes pass stdout of one command as stdin to another: commandA | commandB. Redirection sends output to files with > append >> and input from files with <. Redirect stderr with 2>. This is how shell pipelines are built.",
+   "l1-7": "grep finds patterns, sed edits streams, awk transforms structured text, cut selects fields, sort/uniq deduplicate, xargs turns lines into arguments. Together they replace many GUI data tasks with one-liners.",
+   "l1-8": "Debian/Ubuntu use apt/dpkg; RHEL/CentOS use yum/dnf; Arch uses pacman; Alpine uses apk. Package managers resolve dependencies, verify integrity, and handle upgrades/rollbacks. Avoid installing software by hand when possible.",
+   "l1-9": "systemd starts services, tracks dependencies, and manages logs via journald. Use systemctl start/stop/restart/status/enable/disable. Units include .service, .socket, .timer, and .mount. Most modern distros use systemd.",
+   "l1-10": "SSH encrypts remote shell sessions. Password auth works; keys are better. Copy keys with ssh-copy-id. Use ssh-agent to cache passphrases. Disable root login and password auth in sshd_config for hardened access."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "The shell interprets commands and requests kernel execution."
+   },
+   {
+    "correct": 1,
+    "explanation": "755 = owner rwx, group rx, others rx."
+   },
+   {
+    "correct": 1,
+    "explanation": "ps shows current processes; top/htop show live updates."
+   },
+   {
+    "correct": 1,
+    "explanation": "A pipe connects stdout of the left command to stdin of the right command."
+   },
+   {
+    "correct": 1,
+    "explanation": "apt is the Debian/Ubuntu package manager."
+   },
+   {
+    "correct": 1,
+    "explanation": "kill sends SIGTERM by default, allowing graceful shutdown."
+   }
+  ],
+  "sessions": {}
+ },
+ "python-automation-programming": {
+  "concepts": {
+   "py-1": "Python uses indentation-based blocks. Built-in types include int, float, str, list, dict, set, tuple. Control flow: if/elif/else, for/while, match. Functions with def and return. List comprehensions and dict comprehensions are idiomatic for transformations.",
+   "py-2": "Scripting is quick automation: file cleanup, log parsing, API calls. Programs add structure: modules, classes, tests, entry points. Both use the same language; the difference is packaging and maintainability.",
+   "py-3": "Use open() with with for safe cleanup. Read text or binary. pathlib provides Path and cross-platform path logic. Avoid hardcoding C:\\ or /; use Path.home(), Path.cwd(), and Path.parent. CSV, JSON, and YAML are common interchange formats.",
+   "py-4": "requests handles GET/POST/PUT/PATCH/DELETE. Pass headers for bearer tokens, query params via params, and JSON body via json=. Handle status codes, timeouts, retries, and exceptions. Use sessions for connection reuse.",
+   "py-5": "json.loads/dumps parse JSON. re finds regex patterns. For HTML, BeautifulSoup parses tags and attributes. For CLI output, use subprocess.run with capture_output. Scrape ethically: respect robots.txt, rate limiting, and terms.",
+   "py-6": "subprocess runs shell commands/python replaces os.system. schedule/cron handle timing. watchdog watches filesystem changes. pyautogui automates GUI interactions when needed. Always prefer API/CLI automation over click-based scripts.",
+   "py-7": "Python lists and dicts are enough for small jobs. Pandas adds DataFrame for tabular data: read_csv, groupby, merge, pivot. Use type hints and dataclasses for larger pipelines. Keep pipelines small and testable.",
+   "py-8": "Use pytest for unit tests. Use logging instead of print. Catch exceptions with try/except; preserve tracebacks with except Exception as exc. Use debuggers like pdb or IDE breakpoints. Reproducible tests prevent automation regressions.",
+   "py-9": "uv venv or python -m venv isolates dependencies. pyproject.toml is the modern project config. pip install -e . enables editable installs. Lock files make installs repeatable. Never run pip globally on system Python.",
+   "py-10": "Never hardcode credentials. Use environment variables or secret managers. Validate external input. Beware shell=True, pickle, eval(), and request smuggling. Automations with broad access are high-blast-radius targets."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Indentation defines blocks in Python instead of braces."
+   },
+   {
+    "correct": 1,
+    "explanation": "pathlib provides path handling that works on Windows and Unix."
+   },
+   {
+    "correct": 1,
+    "explanation": "requests is the standard Python HTTP client for REST APIs."
+   },
+   {
+    "correct": 1,
+    "explanation": "venv/uv venv isolates installed packages per project."
+   },
+   {
+    "correct": 1,
+    "explanation": "subprocess.run avoids shell injection risks and supports timeouts."
+   },
+   {
+    "correct": 1,
+    "explanation": "Hardcoded secrets are easy to leak; env vars/secret managers are safer."
+   }
+  ],
+  "sessions": {}
+ },
+ "kubernetes-container-orchestration": {
+  "concepts": {
+   "k8-1": "Containers wrap code, runtime, system tools, and libraries into a single unit. They share the host kernel but isolate filesystem, network, and process namespaces. Faster and denser than VMs. Docker popularized the format; OCI standardizes it.",
+   "k8-2": "A pod is a schedulable unit. It gets one shared IP, localhost DNS, and shared volumes. Each pod has a unique UID and restarts with a new UID after failure. Pods should be immutable and short-lived.",
+   "k8-3": "A Deployment describes how many replicas should run, what container image to use, update strategy, and resource requests/limits. Kubernetes continuously reconciles actual state toward desired state. Use rollouts and rollbacks for releases.",
+   "k8-4": "Kubernetes Services provide stable IP/DNS names for pod sets that change. ClusterIP is internal-only. NodePort exposes on each node port. LoadBalancer asks the cloud for an external IP. Headless services skip the virtual IP.",
+   "k8-5": "Ingress controllers route traffic based on hostname/path, terminate TLS, and enforce rate limits or auth. Examples: NGINX Ingress, GKE/ALB ingress classes. Ingress is not a Service; it requires an installed controller.",
+   "k8-6": "ConfigMaps store non-sensitive config. Secrets store base64-encoded sensitive values. Both can mount as files or inject as env vars. Do not bake secrets into images; rotate them and audit access.",
+   "k8-7": "Liveness probes detect crashes; Kubernetes restarts failed containers. Readiness probes control traffic routing. Startup probes delay liveness/readiness until old-app boot completes. Use HTTP, TCP, or exec checks.",
+   "k8-8": "EmptyDir is ephemeral. PersistentVolumeClaim requests storage from a PersistentVolume. StorageClasses auto-provision volumes: SSD, HDD, network filesystems. CSI drivers integrate cloud block storage like EBS, Azure Disk, and PD.",
+   "k8-9": "Helm Charts package manifests, default values, and templates. They make deployments reusable across environments. Use values files per environment. Pin chart versions in version control.",
+   "k8-10": "Use kube-state-metrics, cAdvisor, and node_exporter for metrics. Collect logs at container stdout/stderr and node filesystem. Events describe scheduler and controller decisions. OpenTelemetry is increasingly used for traces inside clusters."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Pods wrap containers with shared network/storage and are the atomic unit in Kubernetes."
+   },
+   {
+    "correct": 1,
+    "explanation": "Deployments manage replica count, images, and rollout behavior."
+   },
+   {
+    "correct": 1,
+    "explanation": "Ingress routes external HTTP/S traffic to services by host/path."
+   },
+   {
+    "correct": 1,
+    "explanation": "Readiness gates decide when a pod receives requests."
+   },
+   {
+    "correct": 1,
+    "explanation": "Helm packages Kubernetes manifests as reusable charts."
+   },
+   {
+    "correct": 1,
+    "explanation": "ConfigMaps externalize config so images stay portable."
+   }
+  ],
+  "sessions": {}
+ },
+ "database-fundamentals": {
+  "concepts": {
+   "db-1": "SQL databases organize data into tables with typed columns and primary keys. Foreign keys relate tables. Normalization reduces redundancy; denormalization improves read performance. Examples: MySQL, PostgreSQL, SQL Server.",
+   "db-2": "SQL is declarative: you describe what you want. SELECT retrieves data. JOIN combines tables. WHERE filters. GROUP BY aggregates. Transactions provide ACID guarantees. Indexes speed up lookups but add write cost.",
+   "db-3": "Indexes are sorted lookup structures — usually B-trees or LSM-trees. They make WHERE and JOIN faster but slow writes. Read the query plan to see if indexes are used. Too many indexes hurt more than they help.",
+   "db-4": "A transaction is atomic: all-or-nothing. Consistency preserves rules. Isolation prevents concurrent corruption. Durability guarantees committed data survives crashes. Most OLTP databases enforce ACID strictly.",
+   "db-5": "NoSQL trades strict ACID for scale, schema flexibility, or specialized access patterns. Document stores like MongoDB use JSON-like objects. Key-value stores like Redis optimize simple lookups. Column stores like Cassandra optimize wide rows. Graph stores optimize relationships.",
+   "db-6": "During a network partition, you must choose between consistency and availability. Most distributed systems choose partition tolerance and trade consistency vs availability per operation. Real systems are often CP or AP with tunable knobs.",
+   "db-7": "Model data around how you query it, not just how it looks. Embed when you read together; reference when you update independently. Avoid over-embedding that causes large documents or hot partitions.",
+   "db-8": "Replication keeps copies on multiple nodes for read scaling and failover. Sharding splits data by key across nodes for write scale. Both add complexity: consistency, rebalancing, and cross-shard queries.",
+   "db-9": "Caching sits between app and database. Cache-aside loads on miss. Write-through writes to cache and store. Write-behind queues writes. TTL expires stale data. Invalidation is the hardest part.",
+   "db-10": "CDC reads transaction logs to emit change events to streams. It enables analytics, cache warming, and sync without application hooks. Tools: Debezium, AWS DMS. It is the backbone of event-driven architectures based on database state."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Primary keys uniquely identify rows within a table."
+   },
+   {
+    "correct": 1,
+    "explanation": "JOIN combines related rows from multiple tables."
+   },
+   {
+    "correct": 1,
+    "explanation": "ACID ensures transactions are reliable even during failures or concurrency."
+   },
+   {
+    "correct": 1,
+    "explanation": "During a partition you choose consistency or availability; you cannot have both."
+   },
+   {
+    "correct": 1,
+    "explanation": "Indexes speed reads but add overhead to writes."
+   },
+   {
+    "correct": 1,
+    "explanation": "Change Data Capture emits row-level change events from databases."
+   }
+  ],
+  "sessions": {}
+ },
+ "cicd-gitops": {
+  "concepts": {
+   "cicd-1": "CI automatically builds and tests every commit. Fast feedback catches integration bugs early. Use small branches, feature flags, and trunk-based development. The goal is to keep main releasable at all times.",
+   "cicd-2": "CD automates release steps after CI passes: build artifact, run security scans, stage deploy, smoke tests. Continuous Deployment goes further and pushes to production automatically. Continuous Delivery keeps it manual but low-friction.",
+   "cicd-3": "Pipelines codify the path from commit to production. Typical stages: lint, unit tests, integration tests, container build, vulnerability scan, deploy to staging, smoke tests, promote to prod. Gates block bad builds before they reach users.",
+   "cicd-4": "IaC tools — Terraform, CloudFormation, Pulumi, Bicep — describe infrastructure in files. Apply creates/updates; destroy removes. Plan before apply. Store state securely. IaC makes infrastructure reviewable, reusable, and auditable.",
+   "cicd-5": "GitOps stores desired infrastructure and app state in Git. An agent reconciles live state toward Git state automatically. Benefits: audit trail, rollback via git revert, policy-as-code review, and declarative ops across clusters.",
+   "cicd-6": "Blue/green swaps entire environments. Canary routes a small percentage of traffic to a new version. Rolling updates replace instances gradually. Feature flags separate deploy from release. Choose based on blast radius and observability.",
+   "cicd-7": "Never hardcode secrets in pipelines. Use short-lived OIDC tokens, vault integration, or provider-native secrets stores. Audit who accessed secrets and when. Rotate service account keys regularly.",
+   "cicd-8": "Use registries with immutable, tagged artifacts. Reject untagged or floating latest in production. Scan images for CVEs at build time. Keep manifests and charts in version control with semantic versions.",
+   "cicd-9": "Unit tests validate logic fast. Integration tests validate module interaction. Contract tests validate provider/consumer interfaces. E2E tests validate critical paths. Performance tests catch regressions under load. Not every test needs full coverage everywhere.",
+   "cicd-10": "Track deployment frequency, lead time, change failure rate, and MTTR — the DORA metrics. Monitor error rates, latency, and saturation after release. Automated rollback rules reduce MTTR when anomalies appear."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "CI automatically builds and tests every commit for fast feedback."
+   },
+   {
+    "correct": 1,
+    "explanation": "In GitOps, Git declares desired state and agents reconcile live state."
+   },
+   {
+    "correct": 1,
+    "explanation": "Blue/green swaps full environments; canary shifts traffic incrementally."
+   },
+   {
+    "correct": 1,
+    "explanation": "IaC stores infrastructure declaratively for review, reuse, and audit."
+   },
+   {
+    "correct": 1,
+    "explanation": "DORA measures deployment frequency, lead time, change failure rate, and MTTR."
+   },
+   {
+    "correct": 1,
+    "explanation": "Image scanning detects CVEs before artifacts reach production."
+   }
+  ],
+  "sessions": {}
+ },
+ "cybersecurity-basics": {
+  "concepts": {
+   "cybersecurity-basics-c1": "Confidentiality limits data to authorized eyes. Integrity ensures data is not altered without detection. Availability keeps services reachable when needed. Every control maps to one or more of these three.",
+   "cybersecurity-basics-c2": "Threats exploit vulnerabilities. Malware infects systems. Phishing tricks humans. Ransomware encrypts data for ransom. Social engineering exploits trust. Defense starts with recognizing the attacker pattern, not just patching systems.",
+   "cybersecurity-basics-c3": "Authentication proves who you are: passwords, MFA, certificates, biometrics. Authorization decides what you can do: roles, policies, scopes. Never skip MFA for privileged access. Use least privilege by default.",
+   "cybersecurity-basics-c4": "Encryption turns readable data into ciphertext. Symmetric uses shared keys; asymmetric uses key pairs. TLS protects transit. Encryption at rest protects storage and backup. Key management is the real challenge — losing keys loses data.",
+   "cybersecurity-basics-c5": "Zero Trust assumes breach and verifies every request — user, device, location, behavior. It replaces network perimeter trust with identity-based controls. Microsegmentation, MFA, and least privilege are core enablers.",
+   "cybersecurity-basics-c6": "Scan systems and dependencies for CVEs. Prioritize by exploitability, exposure, and asset criticality. Patch quickly but test for compatibility. Accept risk when patching causes more disruption than the threat.",
+   "cybersecurity-basics-c7": "Firewalls filter traffic by rule. Segmentation limits blast radius. IDS detects anomalies; IPS blocks them. Proxies inspect and forward traffic. Defense in depth combines multiple layers so no single failure grants full access.",
+   "cybersecurity-basics-c8": "Validate all input. Escape output. Avoid injection, buffer overflows, and insecure deserialization. Use parameterized queries, ORMs safely, and modern auth libraries. Security is a feature, not an afterthought.",
+   "cybersecurity-basics-c9": "Incident response follows a lifecycle: prepare, detect and analyze, contain, eradicate, recover, postmortem. Speed matters, but so does evidence preservation. Practice with tabletop exercises.",
+   "cybersecurity-basics-c10": "Policies define rules; standards define how to meet them. Frameworks like NIST CSF, MITRE ATT&CK, CIS Controls, and ISO 27001 provide tested baselines. Compliance proves control; maturity proves capability."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "CIA is the foundational security triad for confidentiality, integrity, and availability."
+   },
+   {
+    "correct": 1,
+    "explanation": "Phishing tricks humans into revealing credentials or downloading malware."
+   },
+   {
+    "correct": 1,
+    "explanation": "Multi-factor authentication adds a second proof factor beyond password."
+   },
+   {
+    "correct": 1,
+    "explanation": "Zero Trust verifies identity and context for every request."
+   },
+   {
+    "correct": 1,
+    "explanation": "Firewalls permit or deny traffic based on configured security rules."
+   },
+   {
+    "correct": 1,
+    "explanation": "Secure coding reduces vulnerabilities like injection and XSS."
+   }
+  ],
+  "sessions": {}
+ },
+ "troubleshooting-methodology": {
+  "concepts": {
+   "tr-1": "Good troubleshooters reproduce the issue, isolate variables, and test one change at a time. Avoid random fixes; build a mental model of the system before changing things. Document what you learn.",
+   "tr-2": "Identify the layer: physical, data link, network, transport, application. Use Ping, Traceroute, TCPDump, curl, logs, and metrics to localize the fault. Work from the edge inward or from the component outward.",
+   "tr-3": "The 5 Whys traces symptoms back to underlying causes by repeatedly asking why. Stop when you reach a cause you can fix. Avoid stopping at symptoms; “the server crashed” is not a root cause.",
+   "tr-4": "Error budgets express acceptable unreliability. Burning the budget fast means slow the change rate. Blameless postmortems focus on process and system fixes, not people, which produces better long-term reliability.",
+   "tr-5": "Metrics show trends and outliers. Logs show exact events and context. Traces show request paths across services. Use them together. Alerting on metrics detects; logs and traces explain.",
+   "tr-6": "Resource exhaustion: CPU, memory, disk, connections. Config errors: bad env vars, wrong secrets, stale config. Dependency failures: downstream timeouts, retry storms, cascading failures. Each has repeatable detection patterns.",
+   "tr-7": "Rollback to the last known good version rapidly. Mitigation buys time: throttling, circuit breakers, feature flags, or disabling a subsystem. Then investigate without user impact.",
+   "tr-8": "Runbooks provide exact commands, dashboards, and escalation contacts for common alerts. They reduce cognitive load during incidents. Keep them versioned, tested, and updated after every incident.",
+   "tr-9": "A minimal reproduction isolates whether the issue is data, config, code, or dependency. Reduce scope until the trigger is clear. Once reproducible, the fix becomes testable and reviewable.",
+   "tr-10": "Postmortems, fix commits, runbook updates, and training sessions spread knowledge. The organization should get smarter after every incident, not just restore service. Shared context prevents repeated failures."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "5 Whys repeatedly asks why to uncover underlying causes."
+   },
+   {
+    "correct": 1,
+    "explanation": "Rollbacks restore service quickly while you investigate the cause."
+   },
+   {
+    "correct": 1,
+    "explanation": "Error budgets define how much unreliability is acceptable for velocity."
+   },
+   {
+    "correct": 1,
+    "explanation": "Blameless culture improves systems by focusing on fixes, not fault."
+   },
+   {
+    "correct": 1,
+    "explanation": "Logs capture exact events with context; metrics aggregate trends."
+   },
+   {
+    "correct": 1,
+    "explanation": "A minimal reproduction makes the cause and fix clearly testable."
+   }
+  ],
+  "sessions": {}
+ },
+ "kubernetes-gitops": {
+  "concepts": {
+   "k2-1": "The control plane manages cluster state. API Server exposes the Kubernetes API and validates objects. Scheduler places pods onto nodes. Controllers reconcile desired state with actual state. etcd stores the cluster state persistently. If the control plane is compromised, the cluster is compromised.",
+   "k2-2": "CRDs let you define new object kinds beyond built-ins as Deployments and Services. Operators use CRDs plus controllers to automate domain-specific tasks: databases, proxies, compliance. Treat CRDs as APIs: version them, document them, and govern changes.",
+   "k2-3": "An Operator watches a custom resource and runs application-specific automation: bootstrap, backup, upgrade, failover, scaling. Examples: PostgreSQL Operator, Prometheus Operator, Istio Operator. They encode operational knowledge that used to live in runbooks.",
+   "k2-4": "Progressive delivery exposes new versions to increasing traffic: canary, blue/green, feature flags. It adds automated promotion or rollback based on SLOs. Combined with observability, it removes fear of deploying and shifts left from “deploy is risky” to “deploy is routine.”",
+   "k2-5": "GitOps tools continuously compare Git state with live state and reconcile differences automatically. Argo CD and Flux are the main implementations. Benefits: audit history, instant rollback with git revert, policy review on PRs, and self-healing from operator error or manual drift.",
+   "k2-6": "Policy engines evaluate requests against rules before they are persisted. OPA Gatekeeper or Kyverno can enforce naming, resource limits, required labels, prohibited privileged pods, and vulnerability policies. Governance shifts left from post-deploy audits to deploy-time enforcement.",
+   "k2-7": "Namespace isolation, resource quotas, RBAC, network policies, and node selectors combine to create tenant boundaries. Soft multi-tenancy uses namespaces; hard multi-tenancy uses separate nodes or clusters. Identity, quota, and network isolation are the three pillars.",
+   "k2-8": "etcd stores every cluster object and its state. It is strongly consistent and uses the Raft protocol. Backup etcd regularly; restore testing matters. etcd performance impacts every API operation and scheduler decision. Monitor compaction, latency, and member health.",
+   "k2-9": "A service mesh injects a sidecar proxy per pod to handle retries, timeouts, mTLS, metrics, and tracing without application code changes. Istio, Linkerd, and Consul Connect are common. Use when cross-cutting concerns outgrow what ingress and libraries can handle cleanly.",
+   "k2-10": "Cluster API treats clusters as CRDs and manages their lifecycle: create, upgrade, repair, delete. It abstracts infrastructure providers to provide AWS, Azure, GCP, or vSphere machine templates. GitOps works equally well on workload clusters and bootstrap clusters.",
+   "kg-8": "StatefulSets provide stable network IDs, ordered deployment, and persistent volume claims. Use for databases, brokers, and queues. Pair with StorageClasses and CSI for cloud-native provisioning.",
+   "kg-9": "Federation v2 or Crossplane can manage multiple clusters as one control plane. Spread workloads for resilience, region proximity, or compliance. Challenges include latency, split-brain, and consistent identity across clusters."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "API server validates and persists objects and serves the Kubernetes API."
+   },
+   {
+    "correct": 1,
+    "explanation": "Operators encode operational knowledge for stateful applications as controllers."
+   },
+   {
+    "correct": 1,
+    "explanation": "GitOps declares desired state in Git and reconciles live state automatically."
+   },
+   {
+    "correct": 1,
+    "explanation": "Admission control gates writes so only compliant objects land in etcd."
+   },
+   {
+    "correct": 1,
+    "explanation": "etcd is the strongly consistent datastore backing all Kubernetes state."
+   },
+   {
+    "correct": 1,
+    "explanation": "Canary exposes new versions to limited traffic before full promotion."
+   },
+   {
+    "correct": 1,
+    "explanation": "Namespaces, quotas, RBAC, and network policies create tenant boundaries."
+   },
+   {
+    "correct": 1,
+    "explanation": "Sidecars transparently manage traffic, security, and telemetry without app changes."
+   },
+   {
+    "correct": 1,
+    "explanation": "etcd is the distributed key-value store that holds Kubernetes state."
+   },
+   {
+    "correct": 1,
+    "explanation": "Operators encode operations like backup, upgrade, and failover as automated controllers."
+   },
+   {
+    "correct": 1,
+    "explanation": "GitOps reconciles live cluster state from Git-declared manifests."
+   },
+   {
+    "correct": 1,
+    "explanation": "A mesh injects infrastructure concerns like mTLS, retries, and telemetry transparently."
+   },
+   {
+    "correct": 1,
+    "explanation": "Gatekeeper is policy-as-code that validates or mutates resources configured in the cluster."
+   },
+   {
+    "correct": 1,
+    "explanation": "Custom Resource Definitions introduce new API objects and behaviors into Kubernetes."
+   },
+   {
+    "correct": 1,
+    "explanation": "StatefulSets provide stable IDs and persistent storage requirements for databases and brokers."
+   },
+   {
+    "correct": 2,
+    "explanation": "etcd is the consistent key-value store holding every cluster object."
+   },
+   {
+    "correct": 1,
+    "explanation": "Operators automate operational tasks such as backup, upgrade, and failover."
+   },
+   {
+    "correct": 1,
+    "explanation": "In GitOps, Git declares desired state and agents reconcile live state."
+   },
+   {
+    "correct": 2,
+    "explanation": "Progressive delivery exposes changes to small traffic slices before promotion."
+   },
+   {
+    "correct": 1,
+    "explanation": "Service meshes transparently handle cross-cutting networking concerns."
+   },
+   {
+    "correct": 1,
+    "explanation": "Admission control gates requests and prevents bad configurations from reaching etcd."
+   },
+   {
+    "correct": 1,
+    "explanation": "Multi-tenancy combines namespace isolation with RBAC, quotas, and network policies."
+   }
+  ],
+  "sessions": {}
+ },
+ "advanced-cloud-networking": {
+  "concepts": {
+   "an-1": "A transit gateway is a cloud router that connects multiple VPCs, VPNs, and direct-connect attachments through a single hub. Hub-and-spoke simplifies routing management, centralizes inspection, and reduces administrative overhead compared to full-mesh peering across many accounts.",
+   "an-2": "VPC peering is direct and non-transitive: if A peers with B and B peers with C, A cannot reach C through B. Overlapping CIDRs break peering entirely. Always plan IP ranges before peering; use Transit Gateway or PrivateLink when transitive routing is required.",
+   "an-3": "PrivateLink exposes or consumes services via private endpoints instead of public IPs or peering. The provider owns the infrastructure; consumer creates an ENI in their VPC. It enables SaaS delivery, secure cross-account access, and avoiding exposure to the public internet.",
+   "an-4": "Border Gateway Protocol propagates routes between routers. In cloud environments, BGP is used with VPNs, Direct Connect, and Transit Gateway to advertise prefixes dynamically. It replaces static routes for failover and scale, but requires ASN planning and understanding of local preference, MED, and communities.",
+   "an-5": "Egress controls limit data leaving a environment: per-subnet NAT, egress-only internet gateways, centralized egress VPCs, and proxy appliances with TLS inspection. At scale, NAT gateway throughput and port limits become bottlenecks; architecture must account for ephemeral port exhaustion and connection tracking.",
+   "an-6": "Segmentation uses route tables, security groups, network ACLs, microsegmentation, and service mesh policies to limit what can talk to what. Adopt zero-trust networking: explicit allow, identity-aware access, logging every connection. Defense in depth means multiple controls, not just one firewall.",
+   "an-7": "Hybrid routing combines VPN tunnels, Direct Connect, and cloud router attachments. Routing domains must be planned carefully: advertise exact prefixes, suppress unnecessary routes, and prefer private links over internet for stability. BFD can detect link failures fast for quick switchover.",
+   "an-8": "Network observability uses VPC flow logs, packet mirroring, synthetic TCP/HTTP probes, and DNS query telemetry. Flow logs show who talked to whom and on which port. Path analysis visualizes traversed hops, attachments, and firewalls. Network telemetry detects micro-outages before users complain.",
+   "an-9": "Layer 4 load balancers operate on TCP/UDP with low overhead and high throughput. Layer 7 load balancers understand HTTP and can route by path, header, or cookie. Modern cloud load balancers add WAF integration, mTLS termination, and autoscaling targets; proxy and pass-through modes have different latency and visibility trade-offs.",
+   "an-10": "Advanced DNS routing chooses answers based on client location, endpoint health, traffic weight, or IP prefix. It improves resilience and enables disaster- Recovery cutovers. Combine with low-TTL records during change windows and higher TTLs for stable endpoints to balance responsiveness and query cost.",
+   "acn-1": "Virtual Private Clouds segment cloud resources. Define CIDR ranges, subnets, route tables, and gateways. Use VPC peering, transit gateways, or private service connect for private cross-resource communication.",
+   "acn-2": "IP Address Management avoids overlap. Public subnets host public-facing resources. Private subnets host backend services. Reserved subnets for inter-VPC or future expansion. Use IPv6 alongside IPv4 where supported.",
+   "acn-3": "Security groups operate at the instance level and are stateful. Network ACLs operate at the subnet level and are stateless. Combine them for defense in depth: NACLs as the perimeter, security groups for host-level rules.",
+   "acn-4": "Network Load Balancers are Layer 4 for TCP/UDP with high throughput. Application Load Balancers are Layer 7 for HTTP/S with path/host routing, TLS termination, and WAF integration. Use the right LB for latency, cost, and feature needs.",
+   "acn-5": "Site-to-site VPNs encrypt traffic over the public internet. Dedicated links like Direct Connect bypass the internet for lower latency and consistent performance. Private Link exposes services privately without traversal through the VPC.",
+   "acn-6": "Hosted zones map domains to resources. Private hosted zones resolve inside VPCs only. Routing policies include weighted, latency, geo, and failover. Use DNS for active-active and disaster recovery traffic steering.",
+   "acn-7": "AWS Private Link, Azure Private Endpoint, and Google Private Service Connect let you reach provider services over private IP. This reduces exposure to the public internet and improves security posture.",
+   "acn-8": "Packet mirroring duplicates traffic to a collector appliance. Use it for IDS/IPS, DDoS forensics, and traffic analytics. Combine with NSM tools like Suricata or Zeek for deep inspection at cloud scale."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Transit Gateway simplifies multi-VPC topology with centralized routing."
+   },
+   {
+    "correct": 1,
+    "explanation": "Peering is non-transitive; it does not route traffic through the peered VPC to others."
+   },
+   {
+    "correct": 1,
+    "explanation": "PrivateLink provides private connectivity via provider-managed endpoints."
+   },
+   {
+    "correct": 1,
+    "explanation": "BGP exchanges route information between autonomous systems and cloud routers."
+   },
+   {
+    "correct": 1,
+    "explanation": "Segmentation isolates workloads so breaches cannot traverse freely."
+   },
+   {
+    "correct": 1,
+    "explanation": "Flow logs capture network connection metadata for traffic analysis and forensics."
+   },
+   {
+    "correct": 1,
+    "explanation": "Private links reduce exposure to internet jitter, throttling, and inspection points."
+   },
+   {
+    "correct": 1,
+    "explanation": "Layer 7 balancers route by host, path, headers, and can terminate TLS."
+   },
+   {
+    "correct": 1,
+    "explanation": "VPCs create logically isolated networks within a cloud provider for segmentation."
+   },
+   {
+    "correct": 1,
+    "explanation": "Security groups are stateful; return traffic is automatically allowed."
+   },
+   {
+    "correct": 1,
+    "explanation": "Dedicated private links reduce latency and variability compared to VPN over the internet."
+   },
+   {
+    "correct": 1,
+    "explanation": "PrivateLink exposes services privately inside your VPC without public routing."
+   },
+   {
+    "correct": 1,
+    "explanation": "Application Load Balancers operate at Layer 7 with HTTP-aware routing."
+   },
+   {
+    "correct": 1,
+    "explanation": "IP Address Management prevents IP conflicts when connecting networks together."
+   },
+   {
+    "correct": 1,
+    "explanation": "Latency routing directs users to the fastest responding region."
+   },
+   {
+    "correct": 1,
+    "explanation": "VPCs segment cloud resources and control routing and access."
+   },
+   {
+    "correct": 1,
+    "explanation": "Network ACLs are stateless filters applied at the subnet boundary."
+   },
+   {
+    "correct": 1,
+    "explanation": "Private endpoints reach services without traversing the public internet."
+   },
+   {
+    "correct": 1,
+    "explanation": "Mirrored traffic feeds security appliances and monitoring tooling."
+   },
+   {
+    "correct": 1,
+    "explanation": "Latency routing directs clients to the best-performing endpoint."
+   }
+  ],
+  "sessions": {}
+ },
+ "monitoring-observability-advanced": {
+  "concepts": {
+   "moa-1": "OpenTelemetry provides instrumentation libraries and a collector pipeline: applications emit OTel data, the collector batches/processes/exports, and backends store it. Instrument once, choose backends later. Auto-instrumentation covers major frameworks; manual spans add business context.",
+   "moa-2": "Service maps derive edges from trace or span metadata. They reveal hidden dependencies, latency outliers, error hotspots, and unknown callers. Topology updates as traffic changes. Use maps during incidents to discover blast radius quickly.",
+   "moa-3": "The four golden signals summarize service health. Latency = request duration distribution, not just average. Traffic = demand measure like QPS. Errors = rate of failed requests. Saturation = capacity headroom like CPU, memory, and thread pool. Alert on these before users notice.",
+   "moa-4": "APM traces requests through code to slow queries or external calls. Continuous profiling samples CPU and allocation stacks in production without restart. It catches regressions like memory leaks or inefficient serialization. Use APM for latency, profiling for CPU/memory hotspots.",
+   "moa-5": "Ship logs to a central store with JSON structure and consistent fields: timestamp, service, severity, traceId, userId. Index for fast search, build dashboards, and route to detectors for anomaly alerting. Retain logs long enough for compliance and incident forensics.",
+   "moa-6": "Burn rate measures how fast an SLO budget is consumed. Fast burn = alert loudly. Slow burn = warn quietly. Multi-window burn-rate alerts reduce noise while catching real regressions. They align alerting with business tolerance, not arbitrary thresholds.",
+   "moa-7": "Runbooks document investigation and mitigation steps for alerts. Automation handles safe repetitive actions: collect diagnostics, restart a known-idempotent job, switch traffic, page the right team. Humans retain judgment for unknown failure modes. Automation reduces MTTR without increasing risk.",
+   "moa-8": "Fault injection tests whether your dashboards, alerts, and runbooks actually fire: kill a node, add latency, saturate a queue. If your observability stack does not catch the injected fault in a test, it will not catch a real one. Game days validate SLOs, playbooks, and on-call readiness.",
+   "moa-9": "Telemetry cost grows with cardinality, sampling choices, and retention. Use sampling rules, tail-based sampling for errors, and tiered retention: hot for recent debugging, warm for weekly reviews, cold for compliance. High-cardinality tags should be justified by diagnostic value.",
+   "moa-10": "Root cause analysis during incidents correlates metrics spikes, log errors, trace slow spans, config changes, and deployment events. Correlation IDs and deployment markers connect artifacts across systems. Document findings in postmortems with exact evidence, not guesses.",
+   "mo-1": "Prometheus scrapes metrics on a pull model. Use counters, gauges, histograms, and summaries. Set recording rules for expensive queries and alerting rules for fast detection. Rate, increase, and histogram_quantile are essential functions.",
+   "mo-2": "JSON structured logs replace unstructured text for filtering. Include correlation IDs, severity, service name, and environment. Ship logs to centralized stores like Loki, Elasticsearch, or Splunk. Redact secrets before shipping.",
+   "mo-3": "Traces follow a request from gateway to downstream services. Spans represent work in each service. Use trace IDs to correlate latency and errors across services. Jaeger, Zipkin, and OpenTelemetry are common tooling.",
+   "mo-5": "SLIs are measurable indicators. SLOs are target reliability levels. Error budgets define acceptable unreliability. Alert on burn rate, not just absolute missed budgets. Use multi-window, multi-burn-rate alerts to reduce noise.",
+   "mo-6": "Dashboards should show service SLOs, latency distributions, error rates, saturation, and dependency graphs. Avoid dashboard spam: prefer concise, role-specific views. Use the RED method: Rate, Errors, Duration.",
+   "mo-8": "Synthetics simulate user behavior: HTTP checks, transactions, and browser scripts. They detect problems before users report them. Combine with passive telemetry for coverage from outside and inside the system.",
+   "mo-9": "Paging policies, handoff notes, runbooks, and incident roles separate detection from response. Use severity levels and escalation paths. Track MTTR and refine alerts after each incident to reduce noise and improve context.",
+   "monitoring-observability-advanced-c22": "Good alerts require human action now. Use severity tiers and routing. Reduce false positives with high thresholds, multi-window checks, and longer evaluation windows after deployments."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Golden signals capture service health: latency, traffic, errors, and saturation."
+   },
+   {
+    "correct": 1,
+    "explanation": "OTel provides portable telemetry collection across languages and backends."
+   },
+   {
+    "correct": 1,
+    "explanation": "Burn rate indicates how quickly error budget is consumed and drives noise-aware paging."
+   },
+   {
+    "correct": 1,
+    "explanation": "Continuous profiling samples production stacks to reveal hotspots and leaks."
+   },
+   {
+    "correct": 1,
+    "explanation": "Structured logs with consistent fields enable fast search and correlation."
+   },
+   {
+    "correct": 1,
+    "explanation": "Game days inject realistic failures to validate detection and response readiness."
+   },
+   {
+    "correct": 1,
+    "explanation": "Smart retention, sampling, and cardinality control keep telemetry affordable."
+   },
+   {
+    "correct": 1,
+    "explanation": "Correlation IDs and event metadata connect signals across services during incidents."
+   },
+   {
+    "correct": 1,
+    "explanation": "Prometheus periodically scrapes HTTP metrics endpoints from targets."
+   },
+   {
+    "correct": 1,
+    "explanation": "Structured logs enable fast search, parsing, and correlation across services."
+   },
+   {
+    "correct": 1,
+    "explanation": "Traces show request paths and ownership across microservices."
+   },
+   {
+    "correct": 1,
+    "explanation": "OpenTelemetry standardizes instrumentation for metrics, logs, and traces."
+   },
+   {
+    "correct": 1,
+    "explanation": "Error budgets quantify acceptable unreliability to guide planned change."
+   },
+   {
+    "correct": 1,
+    "explanation": "Synthetic probes simulate user paths to detect outages early."
+   },
+   {
+    "correct": 0,
+    "explanation": "RED focuses on Rate, Errors, and Duration for service dashboards."
+   },
+   {
+    "correct": 1,
+    "explanation": "Prometheus scrapes metric endpoints and stores observations as time series."
+   },
+   {
+    "correct": 1,
+    "explanation": "Trace IDs link spans across services into one end-to-end request view."
+   },
+   {
+    "correct": 1,
+    "explanation": "OpenTelemetry standardizes telemetry across languages and backends."
+   },
+   {
+    "correct": 1,
+    "explanation": "Burn-rate alerts quantify how quickly SLO budget is consumed."
+   },
+   {
+    "correct": 1,
+    "explanation": "Dashboards should show business-critical signals and error budgets."
+   },
+   {
+    "correct": 1,
+    "explanation": "Synthetics simulate users to detect problems before they reach customers."
+   }
+  ],
+  "sessions": {}
+ },
+ "site-reliability-engineering": {
+  "concepts": {
+   "sre-1": "SRE treats operations as software problems: automate toil, measure reliability, and use error budgets to balance velocity versus stability. SREs write code to replace manual work, enforce consistency, and scale systems without scaling headcount. The toil cap typically limits manual work to 50%.",
+   "sre-2": "An error budget equals 100% minus SLO. If your SLO is 99.9%, budget is 0.1%. Exhaust it early and the team freezes risky changes until reliability recovers. The budget converts reliability from moral argument to measurable trade-off aligned with product risk tolerance.",
+   "sre-3": "Toil is manual, repetitive, tactical work that scales linearly. SREs target automation: deployments, rotations, incident response, capacity tasks. Toil is measured, reported, and reduced over time. If a human repeats it more than twice, automate it.",
+   "sre-4": "Incidents require clear roles: incident commander, communications lead, operations lead. Detect with monitoring and paging. Respond with runbooks and checklists. Resolve by restoring service quickly, then investigate later. Postmortems must be blameless and produce action items.",
+   "sre-5": "Blameless postmortems separate human error from system design. They ask what conditions allowed the mistake instead of who caused it. Outputs are timeline, root cause, remediation steps, and follow-up tickets. An organization that blames learns nothing; one that fixes systems improves.",
+   "sre-6": "Capacity planning tracks growth trends, seasonality, marketing launches, and dependency constraints. Plan headroom based on peak-plus margin, not current average. Use budgets, quotas, and load testing to validate. Failure to plan causes throttling, throttling causes outages.",
+   "sre-7": "Changes are the top cause of incidents. Manage risk with canary releases, progressive rollouts, feature flags, and guarded rollbacks. Rate-limit changes during high-traffic periods. Deep change management correlates changes with anomalies to catch regressions fast.",
+   "sre-8": "Good alerting is low-noise, actionable, and tied to runbooks. Page only when human action is needed now. Use severity tiers: page, ticket, chatops. Track mean time to acknowledge and mean time to resolve. Protect on-call from alert storms with routing and maintenance windows.",
+   "sre-9": "Reliability means users can accomplish their goals. Use synthetic probes from real user locations, canary traffic, and client-side metrics to measure true availability. Backend health is not enough; frontend errors, API regressions, and CDN failures all reduce user-facing reliability.",
+   "sre-10": "SRE culture rewards production engagement without penalty for reasonable failure. Share on-call across developers and SREs. Measure production stories alongside feature work. Career ladders value coding, architecture, and operational rigor equally rather than rewarding heroics after outages.",
+   "site-reliability-engineering-c11": "SLIs are indicators; SLOs are internal reliability targets; SLAs are external contractual promises. Align SLOs to user expectations, not maximums. Missing an SLO triggers error budget decisions.",
+   "site-reliability-engineering-c14": "Test real failure modes with controlled experiments: shutdown AZs, saturate dependencies, inject latency. Game days rehearse responses. Regular testing prevents monotony and uncovers hidden technical debt before outages."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Error budget = target imperfect reliability permitted by the SLO."
+   },
+   {
+    "correct": 1,
+    "explanation": "Toil is manual, repeatable, and must be automated for scalable operations."
+   },
+   {
+    "correct": 1,
+    "explanation": "Blameless reviews improve systems rather than assigning personal blame."
+   },
+   {
+    "correct": 1,
+    "explanation": "Incident command coordinates response, sets priorities, and reduces chaos."
+   },
+   {
+    "correct": 1,
+    "explanation": "Actionable, low-noise alerting prevents alert fatigue and improves response."
+   },
+   {
+    "correct": 1,
+    "explanation": "Changes introduce the majority of incidents; guarding them is essential."
+   },
+   {
+    "correct": 1,
+    "explanation": "User-facing reliability measures outcomes from the actual user perspective."
+   },
+   {
+    "correct": 1,
+    "explanation": "Strong SRE culture rewards systemic improvement rather than burnout-driven heroics."
+   },
+   {
+    "correct": 1,
+    "explanation": "SLAs are external contractual commitments; SLOs are internal targets."
+   },
+   {
+    "correct": 1,
+    "explanation": "Error budgets express how much unreliability is acceptable before slowing change."
+   },
+   {
+    "correct": 1,
+    "explanation": "During an incident, restore service before detailed investigation begins."
+   },
+   {
+    "correct": 1,
+    "explanation": "Toil is manual, repetitive work that clouds engineering value and increases burnout."
+   },
+   {
+    "correct": 1,
+    "explanation": "Effective action items are concrete, owned, and followed up after incidents."
+   },
+   {
+    "correct": 1,
+    "explanation": "Change freezes lower change risk temporarily but can create a dangerous release backlog and pressure later."
+   },
+   {
+    "correct": 1,
+    "explanation": "Chaos experiments validate resilience against realistic failures."
+   },
+   {
+    "correct": 1,
+    "explanation": "SLAs are external contractual promises impacting reputation and finops."
+   },
+   {
+    "correct": 1,
+    "explanation": "Error budgets provide an evidence-based limit for planned risk."
+   },
+   {
+    "correct": 1,
+    "explanation": "Quick restore limits impact; root cause follows after response stabilizes."
+   },
+   {
+    "correct": 1,
+    "explanation": "Blameless reviews focus on systemic fixes instead of individuals."
+   },
+   {
+    "correct": 1,
+    "explanation": "Most production incidents are triggered by changes or configuration pushes."
+   },
+   {
+    "correct": 1,
+    "explanation": "Testing resilience prepares teams and systems for real failures."
+   }
+  ],
+  "sessions": {}
+ },
+ "infrastructure-as-code-deep-dive": {
+  "concepts": {
+   "iac-1": "Declarative IaC defines the final state of resources. The tool determines the create/update/delete steps needed. This reduces drift between implementation and intent. Terraform, CloudFormation, and Pulumi are all declarative. Command-line imperative scripts are not true IaC.",
+   "iac-2": "Terraform plan reads state and configuration, compares them, and outputs an execution plan showing creates, updates, replacements, and deletions. Humans review the plan. Terraform apply executes it. Never apply without review; changes can be destructive.",
+   "iac-3": "State maps configuration blocks to real resource IDs. It must be consistent, remote, versioned, and restricted. Remote backends like S3 with DynamoDB locking prevent corruption. Never edit state manually. Treat state leaks like credential leaks because state often contains sensitive data.",
+   "iac-4": "Drift occurs when manual console changes, automation, or bugs alter real resources outside IaC. Terraform plan detects drift on the next refresh-run. Automated drift detection jobs keep IaC authoritative. Accept planned drift with caution and update code to match reality explicitly.",
+   "iac-5": "Modules encapsulate patterns: networking baseline, web tier, database cluster. They expose variables for customization and keep organization-wide standards consistent. Use private registries to distribute approved modules. Version modules with semantic versions and pin in production.",
+   "iac-6": "Use separate state and configs for dev, staging, and production. Promote code, not state, through environments. Isolated environments prevent developer experiments from colliding with production. Auto-create ephemeral environments for branches when possible.",
+   "iac-7": "Static analysis tools check syntax, security, and naming conventions. Plan assertions verify that outputs and changes match expectations. Behavioral tests exercise real or ephemeral infrastructure and assert behavior end to end. Shift left on infrastructure defects.",
+   "iac-8": "Use dynamic secrets, cloud KMS, or secret backends injected at runtime. Never hardcode passwords, keys, or tokens. IaC state may persist secrets and should be encrypted at rest and in transit. Rotate any secrets that ever appeared in code or state immediately.",
+   "iac-9": "CloudFormation is AWS-native and manages rollback natively. Terraform is multi-cloud with a large provider ecosystem and local plan/apply workflow. Both are declarative. Choose by organizational context: if AWS-only and tightly-integrated, CloudFormation works; if multi-cloud or hybrid, Terraform usually wins.",
+   "iac-10": "Policy as code uses OPA, Sentinel, or CloudFormation hooks to enforce naming, tagging, size limits, and prohibited services before apply. Governance prevents expensive mistakes and keeps audit evidence. CI should block non-compliant IaC regardless of who authored it.",
+   "infrastructure-as-code-deep-dive-c15": "Replace instances rather than updating them. Build images with Packer or bake AMIs. Immutable systems reduce configuration drift and make rollbacks predictable. Blue/green deployments complement immutable infrastructure."
+  },
+  "quiz": [
+   {
+    "correct": 1,
+    "explanation": "Plan previews creates, updates, replacements, and deletions for review."
+   },
+   {
+    "correct": 1,
+    "explanation": "Remote state with locking prevents concurrent corruption and supports teamwork."
+   },
+   {
+    "correct": 1,
+    "explanation": "Drift happens when live resources diverge from code without IaC tracking."
+   },
+   {
+    "correct": 1,
+    "explanation": "Promote reviewed code, not state, through environments using isolated state."
+   },
+   {
+    "correct": 1,
+    "explanation": "Versioned modules provide reproducible infrastructure with known behavior."
+   },
+   {
+    "correct": 1,
+    "explanation": "Policy Gates enforce guardrails automatically in CI and apply pipelines."
+   },
+   {
+    "correct": 1,
+    "explanation": "Revert preserves public history by adding a compensating commit."
+   },
+   {
+    "correct": 1,
+    "explanation": "Tags mark important snapshots, usually releases."
+   },
+   {
+    "correct": 1,
+    "explanation": "State maps IaC declarations to live cloud resource IDs and metadata."
+   },
+   {
+    "correct": 1,
+    "explanation": "Drift is divergence between real infrastructure and IaC-defined state."
+   },
+   {
+    "correct": 1,
+    "explanation": "Policy-as-code prevents non-compliant resources from being created automatically."
+   },
+   {
+    "correct": 1,
+    "explanation": "Immutable infrastructure avoids in-place changes to reduce drift and surprise failures."
+   },
+   {
+    "correct": 1,
+    "explanation": "Remote state plus locking prevents simultaneous apply corruption across teams."
+   },
+   {
+    "correct": 1,
+    "explanation": "Modules package resources and parameters into reusable infrastructure components."
+   },
+   {
+    "correct": 1,
+    "explanation": "Policy engines evaluate IaC plans and block non-compliant changes before apply."
+   },
+   {
+    "correct": 1,
+    "explanation": "Declarative tools compute the minimal changes needed to reach desired state."
+   },
+   {
+    "correct": 1,
+    "explanation": "Drift is divergence between live infrastructure and IaC-defined state."
+   },
+   {
+    "correct": 1,
+    "explanation": "Modules package best-practice infrastructure into reusable versions."
+   },
+   {
+    "correct": 1,
+    "explanation": "Promote code through environments; keep state isolated and environment-specific."
+   },
+   {
+    "correct": 1,
+    "explanation": "Policy checks enforce governance automatically before changes land."
+   }
+  ],
+  "sessions": {}
+ }
+}
