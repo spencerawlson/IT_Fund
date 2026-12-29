@@ -17,8 +17,14 @@ alerting evidence; single point of failure."*
   only. It refuses the production `DATABASE_URL` and any target whose name
   does not contain `drill`/`restore`/`scratch`/`test`, verifies the sha256
   sidecar, and reports table/user counts and elapsed time.
-- `deploy/healthcheck.sh` — polls the readiness endpoint, exits non-zero on
-  failure, optionally POSTs `{"text": ...}` to `ALERT_WEBHOOK_URL`.
+- `deploy/healthcheck.sh` — polls readiness + backup freshness every
+  5 minutes, alerts once per state change (down/recovered, stale/recovered)
+  via `deploy/alert.sh` to `ALERT_WEBHOOK_URL`.
+- `deploy/backup_freshness.sh` — alerts if newest dump >26h old or missing.
+- `deploy/itfund-backup-failure.service` — OnFailure alert for backup unit.
+- `deploy/install_backup_monitoring.sh` — one-paste host install; detects
+  repo path (units ship `%h/IT_Fund` placeholder, FedServ is
+  `~/Projects/IT_Fund`) and rewrites ExecStart, enables timers, first backup.
 - `deploy/itfund-backup.{service,timer}` (nightly 03:30) and
   `deploy/itfund-healthcheck.{service,timer}` (every 5 minutes) — systemd
   **user** unit templates, matching `itfund-backend.service`.
@@ -37,21 +43,10 @@ exist. Merging this PR changes no host state.
 - **RTO 4 h** — restore drill must prove the app boots against a restored
   database well inside this; record the measured time below.
 
-## Host install (exact commands)
-
-Adjust `~/IT_Fund` if the repo lives elsewhere (the existing units assume
-`~/IT_Fund`; if it is `~/Projects/IT_Fund`, edit the `ExecStart` paths in the
-two new `.service` files after copying).
+## Host install (one paste)
 
 ```bash
-cd ~/Projects/IT_Fund && git pull
-mkdir -p ~/.config/systemd/user ~/backups/itfund
-cp deploy/itfund-backup.service deploy/itfund-backup.timer \
-   deploy/itfund-healthcheck.service deploy/itfund-healthcheck.timer \
-   ~/.config/systemd/user/
-systemctl --user daemon-reload
-systemctl --user enable --now itfund-backup.timer itfund-healthcheck.timer
-systemctl --user list-timers itfund-backup.timer itfund-healthcheck.timer
+cd ~/Projects/IT_Fund && git pull && deploy/install_backup_monitoring.sh
 ```
 
 Optional settings go in `~/.config/itfund/backend.env` (already the

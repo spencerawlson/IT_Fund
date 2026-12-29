@@ -1,0 +1,10 @@
+# Fired by itfund-backup.service OnFailure= — a failed backup must be loud.
+[Unit]
+Description=Alert on IT_Fund backup failure
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/itfund/backend.env
+ExecStart=%h/IT_Fund/deploy/alert.sh "IT_Fund nightly backup FAILED — check: journalctl --user -u itfund-backup -n 50"
+NoNewPrivileges=true
+PrivateTmp=true
