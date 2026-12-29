@@ -18,10 +18,10 @@ from sqlalchemy import func
 
 import audit
 import db
-from admin import _account_item, _account_maps, _valid_email, require_admin, score_pct
+from admin import _account_item, _account_maps, _lessons_passed, _valid_email, require_admin, score_pct
 from admin_auth import verified_emails
 from auth.deps import require_user_id, resolve_user_id
-from db_models import SchoolClass, SchoolMember, User
+from db_models import LabCompletion, SchoolClass, SchoolMember, User
 
 router = APIRouter()
 
@@ -199,31 +199,57 @@ def leave_class(code: str, user_id: str = Depends(require_user_id)) -> dict:
 # ---------- teacher ----------
 
 
-def _exam_scores(state: dict | None) -> list[dict]:
+def _exam_scores(state: dict) -> list[dict]:
     """Best score and number of attempts per practice exam the student took."""
     scores = []
     for key, name in EXAMS.items():
-        attempts = state.get(key) if isinstance(state, dict) else None
-        attempts = [a for a in attempts if isinstance(a, dict)] if isinstance(attempts, list) else []
+        attempts = state[key]
         if attempts:
             scores.append({"exam": name, "best": max(score_pct(a.get("pct")) for a in attempts), "attempts": len(attempts)})
     return scores
 
 
+def _since(state: dict | None, joined_at: datetime) -> dict:
+    """The lessons and practice exams dated after the student joined."""
+    start = _utc(joined_at).timestamp() * 1000  # the browser saves dates in milliseconds
+
+    def recent(item) -> bool:
+        at = item.get("at") if isinstance(item, dict) else None
+        return isinstance(at, (int, float)) and at >= start
+
+    state = state if isinstance(state, dict) else {}
+    # shortcut: a lesson redone after joining keeps its earlier best score (the
+    # join page says so); save a score per attempt if that ever matters.
+    lessons = state.get("lessons")
+    kept = {"lessons": {k: v for k, v in lessons.items() if recent(v)} if isinstance(lessons, dict) else {}}
+    for key in EXAMS:
+        attempts = state.get(key)
+        kept[key] = [a for a in attempts if recent(a)] if isinstance(attempts, list) else []
+    return kept
+
+
 def _students(s, class_id: str) -> list[dict]:
     """Exactly what the consent text on the join page lists, nothing more."""
-    users = (
-        s.query(User).join(SchoolMember, SchoolMember.user_id == User.id)
+    members = (
+        s.query(User, SchoolMember.joined_at).join(SchoolMember, SchoolMember.user_id == User.id)
         .filter(SchoolMember.class_id == class_id).order_by(User.display_name, User.id).all()
     )
-    maps = _account_maps(s, [u.id for u in users])
+    maps = _account_maps(s, [u.id for u, _ in members])
+    labs = dict(
+        s.query(LabCompletion.user_id, func.count()).join(SchoolMember, SchoolMember.user_id == LabCompletion.user_id)
+        .filter(SchoolMember.class_id == class_id, LabCompletion.completed_at >= SchoolMember.joined_at)
+        .group_by(LabCompletion.user_id).all()
+    )
     students = []
-    for u in users:
+    for u, joined_at in members:
         progress = maps["progress"].get(u.id)
-        item = _account_item(u, None, progress, maps["last_seen"].get(u.id), maps["labs"].get(u.id, 0), None)
+        item = _account_item(u, None, progress, maps["last_seen"].get(u.id), 0, None)
+        state = _since(progress.state if progress else None, joined_at)
         students.append({
-            **{k: item[k] for k in ("id", "display_name", "email", "last_active", "lessons_passed", "labs_completed")},
-            "exams": _exam_scores(progress.state if progress else None),
+            **{k: item[k] for k in ("id", "display_name", "email", "last_active")},
+            "lessons_passed": _lessons_passed(state),
+            "labs_completed": labs.get(u.id, 0),
+            "exams": _exam_scores(state),
         })
     return students
 

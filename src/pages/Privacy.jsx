@@ -36,6 +36,13 @@ export default function Privacy() {
         <p className="mt-4 text-body text-ink-2">{t('privacy.intro')}</p>
 
         <section className="mt-10">
+          <h2 className="text-heading font-semibold text-ink-1">{t('privacy.officerTitle')}</h2>
+          <p className="mt-2 text-body text-ink-2">
+            {t('privacy.officerBody')} <a href="mailto:support@road2cissp.com" className="font-semibold text-ink-1 underline">support@road2cissp.com</a>
+          </p>
+        </section>
+
+        <section className="mt-10">
           <h2 className="text-heading font-semibold text-ink-1">{t('privacy.signinTitle')}</h2>
           <p className="mt-2 text-body text-ink-2">
             {t('privacy.signinBody')}
@@ -46,6 +53,20 @@ export default function Privacy() {
           <h2 className="text-heading font-semibold text-ink-1">{t('privacy.studyTitle')}</h2>
           <p className="mt-2 text-body text-ink-2">
             {t('privacy.studyBody')}
+          </p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-heading font-semibold text-ink-1">{t('privacy.classTitle')}</h2>
+          <p className="mt-2 text-body text-ink-2">
+            {t('privacy.classBody')}
+          </p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-heading font-semibold text-ink-1">{t('privacy.aiTitle')}</h2>
+          <p className="mt-2 text-body text-ink-2">
+            {t('privacy.aiBody')}
           </p>
         </section>
 
@@ -67,7 +88,7 @@ export default function Privacy() {
                 {t('footer.cookieSettings')}
               </button>{' '}
               {t('privacy.analyticsWebB')}</>
-            )} {t('privacy.analyticsNoAds')}
+            )} {t('privacy.analyticsCampaign')} {t('privacy.analyticsNoAds')}
           </p>
         </section>
 
@@ -79,9 +100,44 @@ export default function Privacy() {
         </section>
 
         <section className="mt-10">
+          <h2 className="text-heading font-semibold text-ink-1">{t('privacy.placeTitle')}</h2>
+          <p className="mt-2 text-body text-ink-2">
+            {t('privacy.placeBody')}
+          </p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-heading font-semibold text-ink-1">{t('privacy.keepTitle')}</h2>
+          <p className="mt-2 text-body text-ink-2">
+            {t('privacy.keepBody')}
+          </p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-heading font-semibold text-ink-1">{t('privacy.secureTitle')}</h2>
+          <p className="mt-2 text-body text-ink-2">
+            {t('privacy.secureBody')}
+          </p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-heading font-semibold text-ink-1">{t('privacy.rightsTitle')}</h2>
+          <p className="mt-2 text-body text-ink-2">
+            {t('privacy.rightsBody')} <a href="mailto:support@road2cissp.com" className="font-semibold text-ink-1 underline">support@road2cissp.com</a>
+          </p>
+        </section>
+
+        <section className="mt-10">
           <h2 className="text-heading font-semibold text-ink-1">{t('privacy.deleteTitle')}</h2>
           <p className="mt-2 text-body text-ink-2">
             {t('privacy.deleteBody')}
+          </p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-heading font-semibold text-ink-1">{t('privacy.ageTitle')}</h2>
+          <p className="mt-2 text-body text-ink-2">
+            {t('privacy.ageBody')}
           </p>
         </section>
 

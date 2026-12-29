@@ -180,13 +180,19 @@ def _teach(email="prof@college.example", verified=True):
 def test_teacher_sees_exactly_what_the_student_agreed_to():
     c = _make_class(teacher_email=" Prof@College.example ")
     uid, _ = _join(c)
+    now = datetime.now(timezone.utc)
+    after, before = (int((now + timedelta(hours=h)).timestamp() * 1000) for h in (1, -1))
     with db.SessionLocal() as s:
         s.add(LabCompletion(user_id=uid, lab_id="net-vlan-001", session_id="x", duration_seconds=60))
+        s.add(LabCompletion(user_id=uid, lab_id="net-vlan-001", session_id="old", duration_seconds=60,
+                            completed_at=now - timedelta(hours=1)))
         s.add(Progress(user_id=uid, state={
-            "lessons": {"a": {"best": 90}, "b": {"best": 40}, "c": {"best": "bad"}},
-            "secplusExams": [{"pct": 61}, {"pct": 84.4}],
+            "lessons": {"a": {"best": 90, "at": after}, "b": {"best": 40, "at": after}, "c": {"best": "bad", "at": after},
+                        "old": {"best": 90, "at": before}, "undated": {"best": 90}, "odd": 3},
+            "secplusExams": [{"pct": 61, "at": after}, {"pct": 84.4, "at": after}, {"pct": 99, "at": before}],
             "exams": "bad",
-            "cysaExams": [{"pct": {"x": 1}}],
+            "cysaExams": [{"pct": {"x": 1}, "at": after}],
+            "aws-saaExams": [{"pct": 70, "at": before}, {"pct": 70, "at": "bad"}],
         }))
         s.commit()
     [seen] = _teach().json()["classes"]
@@ -197,6 +203,18 @@ def test_teacher_sees_exactly_what_the_student_agreed_to():
         "id": uid, "display_name": "Admin", "email": "s1@example.com", "lessons_passed": 1, "labs_completed": 1,
         "exams": [{"exam": "Security+", "best": 84, "attempts": 2}, {"exam": "CySA+", "best": 0, "attempts": 1}],
     }
+
+
+def test_a_student_with_their_own_access_still_finds_their_classes():
+    first, second = _make_class(), _make_class(class_name="AEC 2", ends_at=_in(60))
+    uid, _ = _join(first)
+    _join(second)
+    with db.SessionLocal() as s:
+        s.add(ManualGrant(user_id=uid, note=""))
+        s.commit()
+    status = student.get("/api/billing/status").json()
+    assert status["provider"] == "manual"
+    assert {x["join_code"] for x in status["classes"]} == {first["join_code"], second["join_code"]}
 
 
 def test_only_the_verified_teacher_of_a_running_class_sees_it():

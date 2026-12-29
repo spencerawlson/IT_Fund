@@ -27,7 +27,7 @@ const ANNUAL_FALLBACK = { display: '$250', interval: 'year', amount: '250.00', c
 // directly (the page itself adds AuthProvider/ThemeProvider/router).
 export function SubscriptionSection() {
   const { t, locale } = useLanguage();
-  const { subscribed, status, provider, school, currentPeriodEnd, cancelAtPeriodEnd, loading, refresh } = useSubscription();
+  const { subscribed, status, provider, school, classes = [], currentPeriodEnd, cancelAtPeriodEnd, loading, refresh } = useSubscription();
   // Phase 0 lab-hours meter: renders only when metered (subscribers); a
   // failed fetch shows "Lab usage unavailable" and never blocks the page.
   const { usage: labUsage } = useLabUsage();
@@ -270,9 +270,13 @@ export function SubscriptionSection() {
             <LabUsageMeter usage={labUsage} />
           </div>
           <div className="mt-4 flex flex-wrap gap-3">
-            {provider === 'school' ? (
-              <Button variant="secondary" to={`/join/${school.join_code}`}>{t('auth.viewClass')}</Button>
-            ) : (
+            {/* Always listed: the class page is where a student leaves the class. */}
+            {classes.map((c) => (
+              <Button key={c.join_code} variant="secondary" to={`/join/${c.join_code}`}>
+                {t('auth.viewClass')}{classes.length > 1 && ` (${c.class_name})`}
+              </Button>
+            ))}
+            {provider !== 'school' && (
               <Button variant="secondary" onClick={manage} disabled={busy}>
                 {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}
                 {t('auth.manageSubscription')}

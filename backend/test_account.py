@@ -65,6 +65,7 @@ from db_models import (
     MissionAttempt,
     NativeAuthCode,
     Progress,
+    Review,
     Subscription,
     User,
     VoiceCall,
@@ -128,6 +129,7 @@ def _seed_user_data(uid):
         s.add(AiTutorCall(user_id=uid, mode="hint", model="gpt-4o-mini"))
         s.add(VoiceCall(user_id=uid, character="cypher", model="eleven-v3", chars=42))
         s.add(CypherEvent(user_id=uid, event="mission_started", mission_id="op-broken-shield"))
+        s.add(Review(user_id=uid, rating=5, body="Great labs", display_name="U One", approved=True))
         s.add(LabSession(id="sess-1", lab_id="net-vlan-001", owner_id=uid, status="running",
                          environment_id="env-1", provider="mock", created_at=now,
                          expires_at=now + timedelta(minutes=85), progress={},
@@ -179,10 +181,13 @@ def test_delete_soft_deletes_scrubs_pii_and_purges_data():
         s.add(NativeAuthCode(code_hash="x" * 64, user_id=uid, code_challenge="c" * 43,
                              expires_at=datetime.now(timezone.utc) + timedelta(seconds=60)))
         s.commit()
+    audit.record("account.update", target_user_id=uid, details={"email": "u1@example.com"})
     assert client.get("/api/public/seats").json()["total_accounts"] == 1
 
     r = _delete(cookies)
     assert r.status_code == 200, r.text
+    assert client.get("/api/public/reviews").json() == {"reviews": []}
+    assert "u1@example.com" not in str(audit.recent())
     assert r.json() == {"ok": True, "deleted_user_id": uid}
 
     with db.SessionLocal() as s:

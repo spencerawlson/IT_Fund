@@ -682,6 +682,15 @@ async def create_checkout(request: Request,
 
 @router.get("/status")
 def subscription_status(user_id: str = Depends(require_user_id)) -> dict:
+    """The access state below, plus the user's running school classes. Those are
+    listed whatever gives the access, so every student can reach "Leave the class"."""
+    access = _access_status(user_id)
+    if classes := active_school_classes(user_id):
+        access["classes"] = [{"class_name": c.class_name, "join_code": c.join_code} for c, _ in classes]
+    return access
+
+
+def _access_status(user_id: str) -> dict:
     """Return the caller's subscription state for the frontend paywall.
     A local DB read only — it must not depend on Stripe being configured
     or reachable."""

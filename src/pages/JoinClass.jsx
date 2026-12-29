@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { Button, Card, PageContainer, PageHeader } from '@/components/ui-glass';
 import Seo from '@/components/Seo';
 import { useAuth } from '@/lib/AuthContext';
@@ -39,6 +39,9 @@ export function JoinClassView({ info, error, busy, signIn, onJoin, onLeave }) {
           <>
             <h2 className="mt-5 text-small font-semibold text-ink-1">{t('join.teacherSees')}</h2>
             <p className="mt-1 text-small text-ink-2">{t('join.teacherSeesBody')}</p>
+            <p className="mt-2 text-small text-ink-2">
+              <Link to="/privacy" className="font-semibold text-ink-1 underline">{t('privacy.title')}</Link>
+            </p>
           </>
         )}
         {info.joined && (
