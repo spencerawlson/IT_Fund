@@ -16,6 +16,7 @@ from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 import admin_testkit
+import audit
 import billing
 import db
 import enrollment
@@ -283,3 +284,46 @@ def test_simultaneous_joins_never_oversell_a_class():
     assert sorted(results) == [200] * 3 + [409] * 5
     with db.SessionLocal() as s:
         assert s.query(SchoolMember).filter_by(class_id=class_id).count() == 3
+
+
+def test_an_ended_class_cannot_be_reopened():
+    c = _make_class(teacher_email="prof@example.com")
+    _join(c)
+    url = f"/api/admin/classes/{c['id']}"
+    # A date far in the past closes the class now, so nothing is erased early.
+    closed = admin.patch(url, json={"ends_at": _in(-400)}).json()
+    assert closed["ended"] and datetime.fromisoformat(closed["ends_at"]) > datetime.now(timezone.utc) - timedelta(minutes=1)
+    assert school.erase_ended_classes() == 0
+
+    r = admin.patch(url, json={"ends_at": _in(30)})
+    assert r.status_code == 400 and "new class" in r.json()["detail"]
+    # The admin form always sends the date back; other changes still work.
+    kept = admin.patch(url, json={"ends_at": _in(-3), "teacher_email": ""}).json()
+    assert (kept["ends_at"], kept["teacher_email"], kept["seats_used"]) == (closed["ends_at"], "", 1)
+
+
+def test_students_and_teacher_are_erased_90_days_after_the_end():
+    old, recent, running = (_make_class(class_name=n, teacher_email="prof@example.com") for n in ("old", "recent", "running"))
+    for c in (old, recent, running):
+        uid, r = _join(c)
+        assert r.status_code == 200
+    with db.SessionLocal() as s:
+        s.get(SchoolClass, old["id"]).ends_at = datetime.now(timezone.utc) - timedelta(days=91)
+        s.get(SchoolClass, recent["id"]).ends_at = datetime.now(timezone.utc) - timedelta(days=89)
+        s.commit()
+
+    main._erase_ended_classes()
+
+    left = {i["class_name"]: (i["seats_used"], i["teacher_email"]) for i in admin.get("/api/admin/classes").json()["items"]}
+    assert left == {"old": (0, ""), "recent": (1, "prof@example.com"), "running": (1, "prof@example.com")}
+    with db.SessionLocal() as s:
+        assert s.get(User, uid).deleted_at is None  # the student's own account stays
+    assert school.erase_ended_classes() == 0
+
+
+def test_the_admin_log_never_holds_the_teachers_email():
+    c = _make_class()
+    admin.patch(f"/api/admin/classes/{c['id']}", json={"teacher_email": "prof@example.com"})
+    log = [e for e in audit.recent() if e["action"] == "class.update"]
+    assert log[0]["details"]["teacher_email"] == "set"
+    assert "prof@example.com" not in str(audit.recent())

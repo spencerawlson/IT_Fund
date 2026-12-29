@@ -5,11 +5,13 @@ teacher. A student signs in, agrees that their teacher can see their study
 progress, and takes a seat. The teacher (matched by verified email) sees the
 class at /teach until it ends. Access itself is decided in billing.is_subscribed,
 from the class end date on every request, so nothing has to run when it ends.
+Memberships and the teacher's email are erased KEEP_AFTER_END later (main.py's
+periodic loop).
 """
 from __future__ import annotations
 
 import secrets
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -24,6 +26,10 @@ from auth.deps import require_user_id, resolve_user_id
 from db_models import LabCompletion, SchoolClass, SchoolMember, User
 
 router = APIRouter()
+
+#: How long an ended class keeps its students and teacher email. The privacy
+#: page (privacy.keepBody) states this; change both together.
+KEEP_AFTER_END = timedelta(days=90)
 
 #: Progress keys holding practice-exam attempts (src/lib/academy.js) -> exam name.
 EXAMS = {
@@ -125,12 +131,19 @@ def create_class(body: NewClass, request: Request) -> dict:
 def update_class(class_id: str, body: ClassChanges, request: Request) -> dict:
     """Change seats, end date, teacher or AI. A past end date closes the class now."""
     changes = body.model_dump(exclude_none=True)
-    if "ends_at" in changes:
-        changes["ends_at"] = _utc(changes["ends_at"])
+    now = datetime.now(timezone.utc)
     with db.SessionLocal() as s:
         c = s.get(SchoolClass, class_id, with_for_update=True)
         if c is None:
             raise HTTPException(status_code=404, detail="Class not found.")
+        if "ends_at" in changes:
+            new_end = _utc(changes.pop("ends_at"))
+            if not _ended(c):
+                # Never earlier than now: KEEP_AFTER_END counts from the real end.
+                changes["ends_at"] = max(new_end, now)
+            elif new_end > now:
+                # Students agreed to share only until the class ended.
+                raise HTTPException(status_code=400, detail="This class has ended and can't be reopened. Create a new class so students can agree again.")
         used = _seats_used(s, class_id)
         if changes.get("seats", used) < used:
             raise HTTPException(status_code=400, detail=f"{used} students have already joined; seats can't go below that.")
@@ -138,8 +151,24 @@ def update_class(class_id: str, body: ClassChanges, request: Request) -> dict:
             setattr(c, key, value)
         s.commit()
         item = _admin_item(c, used)
-    audit.record("class.update", details={"class_id": class_id, **body.model_dump(mode="json", exclude_none=True)}, request=request)
+    details = body.model_dump(mode="json", exclude_none=True)
+    if "teacher_email" in details:
+        details["teacher_email"] = "set" if details["teacher_email"] else "cleared"  # the log outlives the email
+    audit.record("class.update", details={"class_id": class_id, **details}, request=request)
     return item
+
+
+def erase_ended_classes() -> int:
+    """Erase the memberships and teacher emails of classes that ended more than
+    KEEP_AFTER_END ago. The class itself stays, for sales records."""
+    old = SchoolClass.ends_at < datetime.now(timezone.utc) - KEEP_AFTER_END
+    with db.SessionLocal() as s:
+        erased = s.query(SchoolMember).filter(
+            SchoolMember.class_id.in_(s.query(SchoolClass.id).filter(old))).delete(synchronize_session=False)
+        erased += s.query(SchoolClass).filter(old, SchoolClass.teacher_email != "").update(
+            {"teacher_email": None}, synchronize_session=False)
+        s.commit()
+    return erased
 
 
 # ---------- students ----------
