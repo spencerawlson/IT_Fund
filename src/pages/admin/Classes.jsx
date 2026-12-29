@@ -89,7 +89,12 @@ function ClassCard({ item, onUpdate }) {
         <ClassForm
           item={item}
           submitLabel="Save"
-          onSubmit={async (changes) => { await onUpdate(item.id, changes); setEditing(false); }}
+          onSubmit={async (changes) => {
+            if (!item.ended && new Date(changes.ends_at) <= new Date()
+              && !window.confirm('This date has passed, so the class will close now and can’t be reopened. Close it?')) return;
+            await onUpdate(item.id, changes);
+            setEditing(false);
+          }}
         />
       )}
     </Card>

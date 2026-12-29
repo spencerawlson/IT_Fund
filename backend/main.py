@@ -222,6 +222,18 @@ async def _reap_lab_containers_once() -> int:
     return reaped
 
 
+def _erase_ended_classes() -> None:
+    """Privacy retention for school classes (school.KEEP_AFTER_END)."""
+    try:
+        import school
+
+        erased = school.erase_ended_classes()
+        if erased:
+            log.info("erased %d memberships and teacher emails of ended classes", erased)
+    except Exception:
+        log.exception("ended class erasure failed")
+
+
 async def _lab_reaper_loop(interval_seconds: float = LAB_REAPER_INTERVAL_SECONDS) -> None:
     """Run the lab reaper forever, until the lifespan cancels it.
 
@@ -235,6 +247,7 @@ async def _lab_reaper_loop(interval_seconds: float = LAB_REAPER_INTERVAL_SECONDS
     while True:
         await asyncio.sleep(interval_seconds)
         await _reap_lab_containers_once()
+        _erase_ended_classes()
 
 
 @asynccontextmanager
