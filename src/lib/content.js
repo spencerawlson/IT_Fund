@@ -234,6 +234,35 @@ export async function getModuleNote(key, fallbackDetail) {
 }
 
 /**
+ * Verbatim lesson-video URL (+ music-free twin + poster) for one lesson.
+ * The URL map lives server-side (backend/data/lesson_videos.json): free
+ * lessons are open, premium lessons 401 (anonymous) / 402 (signed-in
+ * non-subscriber) — the 438 public R2 URLs are no longer enumerable from
+ * the bundle. `lang` fr/es serves that language's video when one exists;
+ * the response `lang` names what was served. Not cached across sessions
+ * beyond the in-memory map (URLs may be presigned with a short TTL).
+ */
+export function getLessonVideo(lessonId, lang = 'en') {
+  return cached(`video:${lessonId}:${lang}`, async () => {
+    const query = lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : '';
+    return fetchJson(`/content/lesson/${lessonId}/video${query}`);
+  });
+}
+
+/**
+ * Legacy-library premium payload for one module: concept detail bodies,
+ * quiz correct/explanation, session answers. The bundled modules.js
+ * carries only the public catalogue (titles/terms/summaries/questions);
+ * this is subscriber-only server-side (401/402 otherwise).
+ * Returns { moduleId, concepts: {id: detail}, quiz: [{correct,
+ * explanation}], sessions: {id: answer} }.
+ */
+export function getLibraryModule(moduleId) {
+  return cached(`library-module:${moduleId}`, async () =>
+    fetchJson(`/content/library-module/${encodeURIComponent(moduleId)}`));
+}
+
+/**
  * A freshly built timed exam for one cert (server-side pools), in `lang`
  * when the cert's whole pool is translated — exams are all-or-nothing
  * server-side, so an incomplete pool serves the full English exam and

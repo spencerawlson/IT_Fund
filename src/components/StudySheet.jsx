@@ -5,6 +5,7 @@ import RichText from './academy/RichText';
 import TutorAssist from './academy/tutor/TutorAssist';
 import StudyMascot from './StudyMascot';
 import { getModuleNote } from '@/lib/content';
+import UpgradePrompt from '@/components/UpgradePrompt';
 
 /** Full study notes for one concept, with prev/next through the module. */
 export default function StudySheet({ concepts, index, moduleId, moduleTitle, color, onClose, onNavigate }) {
@@ -14,13 +15,16 @@ export default function StudySheet({ concepts, index, moduleId, moduleTitle, col
   // whole map). Until the note lands, show the concept's short detail — the
   // same fallback the old getNote() used — so the sheet opens instantly and
   // upgrades in place. Any failure keeps the fallback.
-  const [note, setNote] = useState(() => ({ body: concept.detail }));
+  const [note, setNote] = useState(() => ({ body: concept.detail || '' }));
   useEffect(() => {
     let live = true;
-    setNote({ body: concept.detail });
+    setNote({ body: concept.detail || '' });
+    // No detail = locked library payload (non-subscriber): the summary
+    // above stays public, the body is replaced by the upgrade prompt.
+    if (!concept.detail) return () => { live = false; };
     getModuleNote(concept.id, concept.detail).then((full) => { if (live) setNote(full); });
     return () => { live = false; };
-  }, [concept.id, concept.term]);
+  }, [concept.id, concept.term, concept.detail]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -63,6 +67,11 @@ export default function StudySheet({ concepts, index, moduleId, moduleTitle, col
 
         <div key={concept.id} className="animate-rise flex-1 overflow-y-auto px-5 py-5 sm:px-7">
           <p className="text-base font-semibold leading-relaxed text-ink-1">{concept.summary}</p>
+          {!concept.detail && (
+            <div className="mt-4">
+              <UpgradePrompt what={concept.term} />
+            </div>
+          )}
           <div className="mt-4 space-y-3 text-body leading-relaxed text-ink-2">
             {note.body.split(/\n\s*\n/).map((para, i) => (
               <p key={i}>
@@ -99,7 +108,7 @@ export default function StudySheet({ concepts, index, moduleId, moduleTitle, col
           <TutorAssist
             key={concept.id}
             actions={[{ mode: 'simplify', label: 'Explain simply' }, { mode: 'example', label: 'Another example' }]}
-            context={{ track: moduleTitle, topic: concept.term, question: concept.term, answer: concept.summary, explanation: note.body.slice(0, 780) }}
+            context={{ track: moduleTitle, topic: concept.term, question: concept.term, answer: concept.summary, explanation: (note.body || '').slice(0, 780) }}
             className="mt-5"
           />
         </div>

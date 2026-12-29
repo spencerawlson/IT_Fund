@@ -505,7 +505,10 @@ export default function LabWorkspace() {
                 {isLabFree(labId) && <Badge>{t('common.free')}</Badge>}
                 {lab.environment?.deny_internet_egress && <Badge icon={ShieldCheck}>{t('common.isolated')}</Badge>}
               </div>
-              <p className="mt-3 text-small text-ink-2">{lab.description}</p>
+              {/* Description is stripped server-side for premium labs
+                  when the caller is not subscribed (catalogue view);
+                  subscribers/free labs get the full text. */}
+              {lab.description && <p className="mt-3 text-small text-ink-2">{lab.description}</p>}
               {isLabFree(labId) && (
                 <p className="mt-2 text-small font-semibold text-ink-1">{t('lab.freeNoPlanPeriod')}</p>
               )}
