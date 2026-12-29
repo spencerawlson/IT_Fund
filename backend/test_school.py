@@ -21,11 +21,12 @@ import db
 import enrollment
 import main
 import school
-from db_models import ManualGrant, SchoolClass, SchoolMember, User
+from db_models import LabCompletion, ManualGrant, Progress, SchoolClass, SchoolMember, User
 from labs import usage
 
 admin = TestClient(main.app)
 student = TestClient(main.app)
+teacher = TestClient(main.app)
 
 
 def setup_function():
@@ -36,6 +37,7 @@ def setup_function():
 def teardown_function():
     admin_testkit.clear(admin)
     student.cookies.clear()
+    teacher.cookies.clear()
 
 
 def _in(days):
@@ -43,7 +45,8 @@ def _in(days):
 
 
 def _make_class(**kw):
-    admin_testkit.admin_login(admin)
+    if "X-CSRF-Token" not in admin.headers:
+        admin_testkit.admin_login(admin)
     body = {"school_name": "Collège Test", "class_name": "AEC 1", "seats": 2, "ends_at": _in(30), **kw}
     r = admin.post("/api/admin/classes", json=body)
     assert r.status_code == 201, r.text
@@ -167,6 +170,71 @@ def test_deleting_the_account_frees_the_seat():
     uid2, _ = _join(c, "s2@example.com")
     assert admin.delete(f"/api/admin/accounts/{uid2}").status_code == 200
     assert admin.get("/api/admin/classes").json()["items"][0]["seats_used"] == 0
+
+
+def _teach(email="prof@college.example", verified=True):
+    admin_testkit.site_sign_in(teacher, email, verified=verified, name="Prof")
+    return teacher.get("/api/school/teaching")
+
+
+def test_teacher_sees_exactly_what_the_student_agreed_to():
+    c = _make_class(teacher_email=" Prof@College.example ")
+    uid, _ = _join(c)
+    with db.SessionLocal() as s:
+        s.add(LabCompletion(user_id=uid, lab_id="net-vlan-001", session_id="x", duration_seconds=60))
+        s.add(Progress(user_id=uid, state={
+            "lessons": {"a": {"best": 90}, "b": {"best": 40}, "c": {"best": "bad"}},
+            "secplusExams": [{"pct": 61}, {"pct": 84.4}],
+            "exams": "bad",
+            "cysaExams": [{"pct": {"x": 1}}],
+        }))
+        s.commit()
+    [seen] = _teach().json()["classes"]
+    assert (seen["class_name"], seen["seats"], seen["join_code"]) == ("AEC 1", 2, c["join_code"])
+    [row] = seen["students"]
+    assert row.pop("last_active")
+    assert row == {
+        "id": uid, "display_name": "Admin", "email": "s1@example.com", "lessons_passed": 1, "labs_completed": 1,
+        "exams": [{"exam": "Security+", "best": 84, "attempts": 2}, {"exam": "CySA+", "best": 0, "attempts": 1}],
+    }
+
+
+def test_only_the_verified_teacher_of_a_running_class_sees_it():
+    c = _make_class(teacher_email="prof@college.example")
+    other = _make_class(class_name="AEC 2", teacher_email="other@college.example")
+    unassigned = _make_class(class_name="AEC 3")
+    uid, _ = _join(other)
+    assert teacher.get("/api/school/teaching").status_code == 401
+    assert _teach("prof@college.example", verified=False).json() == {"classes": []}
+    assert [x["class_name"] for x in _teach().json()["classes"]] == ["AEC 1"]
+    for class_id in (other["id"], unassigned["id"]):
+        assert teacher.post(f"/api/school/teaching/{class_id}/remove/{uid}").status_code == 404
+    assert billing.is_subscribed(uid)
+
+    admin.patch(f"/api/admin/classes/{c['id']}", json={"ends_at": _in(-1)})
+    assert _teach().json() == {"classes": []}
+
+
+def test_changing_or_clearing_the_teacher_takes_effect_at_once():
+    c = _make_class(teacher_email="prof@college.example")
+    assert _teach().json()["classes"]
+    assert admin.patch(f"/api/admin/classes/{c['id']}", json={"seats": 3}).json()["teacher_email"] == "prof@college.example"
+    assert admin.patch(f"/api/admin/classes/{c['id']}", json={"teacher_email": ""}).json()["teacher_email"] == ""
+    assert _teach().json() == {"classes": []}
+    assert admin.patch(f"/api/admin/classes/{c['id']}", json={"teacher_email": "nope"}).status_code == 422
+
+
+def test_removing_a_student_ends_access_and_retires_the_old_link():
+    c = _make_class(seats=1, teacher_email="prof@college.example")
+    uid, _ = _join(c)
+    _teach()
+    assert teacher.post(f"/api/school/teaching/{c['id']}/remove/{uid}").json() == {"removed": True}
+    assert not billing.is_subscribed(uid)
+    assert _join(c)[1].status_code == 404
+    [seen] = _teach().json()["classes"]
+    assert seen["students"] == []
+    assert _join(seen, "s2@example.com")[1].status_code == 200
+    assert teacher.post(f"/api/school/teaching/{c['id']}/remove/{uid}").status_code == 404
 
 
 @pytest.mark.skipif(not os.getenv("SCHOOL_PG_URL"), reason="needs Postgres row locks (CI migrations job)")

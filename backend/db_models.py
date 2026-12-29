@@ -223,6 +223,8 @@ class SchoolClass(Base):
     ends_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     join_code: Mapped[str] = mapped_column(
         String(32), unique=True, default=lambda: secrets.token_urlsafe(16))
+    # Who may open the teacher page: the account with this provider-verified email.
+    teacher_email: Mapped[str | None] = mapped_column(String(320), nullable=True)
     # AI tutor and voices stay off until the school approves them.
     ai_enabled: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

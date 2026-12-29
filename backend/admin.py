@@ -248,7 +248,14 @@ def _lessons_passed(state: dict | None) -> int:
     lessons = state.get("lessons") or {}
     if not isinstance(lessons, dict):
         return 0
-    return sum(1 for v in lessons.values() if isinstance(v, dict) and (v.get("best") or 0) >= PASS_PCT)
+    return sum(1 for v in lessons.values() if isinstance(v, dict) and score_pct(v.get("best")) >= PASS_PCT)
+
+
+def score_pct(value) -> int:
+    """A 0-100 score from learner-saved progress, which can hold anything; 0 when it is not a number."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 100:
+        return 0
+    return round(value)
 
 
 def _iso(dt: datetime | None) -> str | None:
