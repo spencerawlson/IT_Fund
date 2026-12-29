@@ -4,7 +4,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { StaticRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { AuthProvider } from '@/lib/AuthContext';
-import LessonView, { walkthroughVideoFor, musiclessVideoUrl, readMusicPref, MUSIC_PREF_KEY } from './LessonView';
+import LessonView, { hasWalkthroughVideo, walkthroughPosterFor, WALKTHROUGH_VIDEO_IDS, musiclessVideoUrl, readMusicPref, MUSIC_PREF_KEY } from './LessonView';
 
 // react-test-renderer needs the act environment flag in a DOM-less run.
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -84,6 +84,11 @@ vi.mock('@/lib/content', () => ({
   // the stub bodies (the real bundle content would break the stub
   // assertions), as before.
   getFreeLessonContentSync: () => null,
+  // Entitled video endpoint stub: URL arrives from the server, never bundled.
+  getLessonVideo: async (id, lang) => ({
+    lessonId: id, lang, url: `https://videos.example/${id}-${lang}.mp4`,
+    nomusicUrl: `https://videos.example/${id}-${lang}-nomusic.mp4`, poster: `/${id}-video-poster.jpg`,
+  }),
 }));
 vi.mock('@/hooks/useDocumentTitle', () => ({ default: () => {} }));
 vi.mock('@/components/academy/tutor/CypherLessonPanel', () => ({ default: () => null }));
@@ -190,26 +195,17 @@ describe('LessonView slide carousel', () => {
   });
 });
 
-describe('walkthroughVideoFor language selection', () => {
-  it('picks native FR/ES videos with posters, EN fallback where one exists', () => {
-    expect(walkthroughVideoFor('sec-malware', 'fr').url).toContain('sec-malware-fr-verbatim-16x9.mp4');
-    expect(walkthroughVideoFor('sec-malware', 'es').poster).toBe('/sec-malware-es-video-poster.jpg');
-    expect(walkthroughVideoFor('sec-concepts', 'fr').url).toContain('sec-concepts-fr-');
-    expect(walkthroughVideoFor('sec-malware', 'en').url).toContain('sec-malware-verbatim-16x9-faststart.mp4');
-    expect(walkthroughVideoFor('net-osi', 'fr').url).toContain('net-osi-fr-verbatim-16x9.mp4');
-    expect(walkthroughVideoFor('net-osi', 'fr').poster).toBe('/net-osi-fr-video-poster.jpg');
-    expect(walkthroughVideoFor('net-osi', 'en').url).toContain('net-osi-verbatim-16x9-faststart.mp4');
-    expect(walkthroughVideoFor('lx-cli', 'es').url).toContain('lx-cli-es-verbatim-16x9.mp4');
-    expect(walkthroughVideoFor('lx-cli', 'es').poster).toBe('/lx-cli-es-video-poster.jpg');
-    expect(walkthroughVideoFor('it-hardware', 'fr').url).toContain('it-hardware-fr-verbatim-16x9.mp4');
-    expect(walkthroughVideoFor('it-what-is-it', 'es').url).toContain('it-what-is-it-es-verbatim-16x9.mp4');
-    expect(walkthroughVideoFor('lx-cli', 'en').url).toContain('lx-cli-verbatim-16x9.mp4');
-    expect(walkthroughVideoFor('lx-cli', 'en').poster).toBe('/lx-cli-video-poster.jpg');
-    expect(walkthroughVideoFor('rt-routing-security', 'fr').url).toContain('rt-routing-security-fr-verbatim-16x9.mp4');
-    expect(walkthroughVideoFor('rt-routing-security', 'fr').poster).toBe('/rt-routing-security-fr-video-poster.jpg');
-    expect(walkthroughVideoFor('rt-routing-security', 'es').url).toContain('rt-routing-security-es-verbatim-16x9.mp4');
-    expect(walkthroughVideoFor('rt-routing-security', 'es').poster).toBe('/rt-routing-security-es-video-poster.jpg');
-    expect(walkthroughVideoFor('rt-routing-security', 'en').url).toContain('rt-routing-security-verbatim-16x9.mp4');
+describe('walkthrough video metadata (URLs are server-side now)', () => {
+  it('knows which lessons/languages have videos, with public posters, and no URLs', () => {
+    expect(WALKTHROUGH_VIDEO_IDS).toHaveLength(146);
+    for (const id of ['sec-malware', 'sec-concepts', 'net-osi', 'lx-cli', 'it-hardware', 'rt-routing-security']) {
+      for (const lang of ['en', 'fr', 'es']) expect(hasWalkthroughVideo(id, lang)).toBe(true);
+    }
+    expect(hasWalkthroughVideo('no-such-lesson', 'en')).toBe(false);
+    expect(walkthroughPosterFor('sec-malware', 'es')).toBe('/sec-malware-es-video-poster.jpg');
+    expect(walkthroughPosterFor('net-osi', 'fr')).toBe('/net-osi-fr-video-poster.jpg');
+    expect(walkthroughPosterFor('lx-cli', 'en')).toBe('/lx-cli-video-poster.jpg');
+    expect(walkthroughPosterFor('rt-routing-security', 'fr')).toBe('/rt-routing-security-fr-video-poster.jpg');
   });
 });
 

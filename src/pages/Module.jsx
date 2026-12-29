@@ -13,6 +13,9 @@ import LevelBadge from '@/components/LevelBadge';
 import ModuleSources from '@/components/ui/ModuleSources';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { useSubscription } from '@/lib/subscription';
+import { getLibraryModule } from '@/lib/content';
+import UpgradePrompt from '@/components/UpgradePrompt';
 
 const icons = { Cpu, HardDrive, Network, Share2, Cloud, Boxes, Database, ShieldCheck, Workflow, Terminal, Lock, GitBranch, Trophy };
 
@@ -37,6 +40,30 @@ export default function Module() {
     return i >= 0 ? i : null;
   });
   const [progress, setProgress] = useState(() => getProgress(moduleId));
+  // Premium library payload (concept details + quiz/session answers),
+  // served entitled by the backend; the bundled module is catalogue-only.
+  // Browse/flashcards (terms + summaries) stay public; the study sheet
+  // detail and the quiz answers unlock with a subscription.
+  const { subscribed, loading: subLoading } = useSubscription();
+  const [library, setLibrary] = useState(null);
+  const [libraryLocked, setLibraryLocked] = useState(false);
+  useEffect(() => {
+    setLibrary(null);
+    setLibraryLocked(false);
+    if (!module || subLoading) return;
+    if (!subscribed) { setLibraryLocked(true); return; }
+    let live = true;
+    getLibraryModule(moduleId)
+      .then((data) => { if (live) setLibrary(data); })
+      .catch(() => { if (live) setLibraryLocked(true); });
+    return () => { live = false; };
+  }, [moduleId, subscribed, subLoading]);
+  const fullModule = module && {
+    ...module,
+    concepts: module.concepts.map((c) => ({ ...c, detail: library?.concepts?.[c.id] })),
+    quiz: (module.quiz || []).map((q, i) => ({ ...q, ...(library?.quiz?.[i] || {}) })),
+    sessions: (module.sessions || []).map((sess) => ({ ...sess, a: library?.sessions?.[sess.id] })).filter((sess) => sess.a),
+  };
 
   useEffect(() => {
     setProgress(getProgress(moduleId));
@@ -170,14 +197,14 @@ export default function Module() {
         <div className="mt-8">
           {tab === 'browse' && (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {module.concepts.map((c, i) => (
+              {fullModule.concepts.map((c, i) => (
                 <ConceptCard key={c.id} concept={c} onOpen={() => setReading(i)} />
               ))}
             </div>
           )}
           {reading !== null && (
             <StudySheet
-              concepts={module.concepts}
+              concepts={fullModule.concepts}
               index={reading}
               moduleId={module.id}
               moduleTitle={module.title}
@@ -187,9 +214,15 @@ export default function Module() {
             />
           )}
           {tab === 'flashcards' && (
-            <FlashcardSession module={module} onComplete={handleFlashcardComplete} />
+            <FlashcardSession module={fullModule} onComplete={handleFlashcardComplete} />
           )}
-          {tab === 'quiz' && <QuizSession module={module} onComplete={handleQuizComplete} />}
+          {tab === 'quiz' && (library ? (
+            <QuizSession module={fullModule} onComplete={handleQuizComplete} />
+          ) : libraryLocked ? (
+            <UpgradePrompt what={module.title} />
+          ) : (
+            <p className="py-10 text-center text-sm text-ink-2">{t('lesson.loading')}</p>
+          ))}
         </div>
       </div>
     </div>

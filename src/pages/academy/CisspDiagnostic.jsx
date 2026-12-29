@@ -20,7 +20,9 @@ import { isIapPlatform } from '@/lib/iap';
 // learner to the lesson that teaches each missed objective. Free with a
 // signed-in account (Spencer, 2026-12-19): questions are built server-side
 // with answers withheld, scoring is server-side, the breakdown + study
-// plan are free, and the missed-question review is subscriber-only.
+// plan are free at DOMAIN level (per-objective breakdown + missed-question
+// review are subscriber-only — the objective-level free response was an
+// answer-key oracle).
 // Questions are served in the UI language (EN/fr-FR/ES overlays,
 // server-side); domain and objective titles localize via locale keys.
 export default function CisspDiagnostic() {
@@ -249,18 +251,22 @@ function Report({ session, onRestart, starting }) {
           <p className="mt-1 text-small text-ink-2">{t('diagnostic.studyPlanDesc')}</p>
           <ol className="mt-4 space-y-3">
             {result.studyPlan.map((step, i) => (
-              <li key={step.lessonId}>
+              <li key={`${step.domain}-${step.lessonId}`}>
                 <Card level={1} padding="md" className="flex items-center justify-between gap-4">
                   <div className="min-w-0">
                     <p className="text-body font-semibold text-ink-1">
-                      {i + 1}. {t('diagnostic.objectivesList', { list: step.objectives.join(', ') })}
+                      {i + 1}. {step.objectives.length > 0
+                        ? t('diagnostic.objectivesList', { list: step.objectives.join(', ') })
+                        : t('exam.domainLabel', { id: step.domain, title: tOr(`exam.domain.cissp.${step.domain}`, domainById[step.domain]?.title || '') })}
                     </p>
+                    {step.objectives.length > 0 && (
                     <p className="text-small text-ink-2">
                       {result.weakObjectives
                         .filter((o) => step.objectives.includes(o.objectiveId))
                         .map((o) => tOr(`diagnostic.objectiveTitle.${o.objectiveId}`, o.title))
                         .join(' · ')}
                     </p>
+                    )}
                   </div>
                   <Link
                     to={`/academy/lessons/${step.lessonId}`}

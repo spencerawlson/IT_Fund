@@ -81,6 +81,10 @@ vi.mock('@/lib/content', () => ({
   // No sync seeding in the stubbed world (isLessonFree is false here): the
   // async mock above provides the stub bodies, as before.
   getFreeLessonContentSync: () => null,
+  getLessonVideo: async (id, lang) => ({
+    lessonId: id, lang, url: `https://videos.example/${id}-${lang}.mp4`,
+    nomusicUrl: `https://videos.example/${id}-${lang}-nomusic.mp4`, poster: `/${id}-video-poster.jpg`,
+  }),
 }));
 vi.mock('@/hooks/useDocumentTitle', () => ({ default: () => {} }));
 vi.mock('@/components/academy/tutor/CypherLessonPanel', () => ({ default: () => null }));
@@ -260,7 +264,7 @@ describe('LessonView net-troubleshoot labs + Watch', () => {
     const json = JSON.stringify(root.toJSON());
     const videos = root.root.findAllByType('video');
     expect(videos).toHaveLength(1);
-    expect(videos[0].props.src).toContain('net-troubleshoot-verbatim-16x9.mp4');
+    expect(videos[0].props.src).toContain('net-troubleshoot-en.mp4'); // entitled endpoint stub URL
     expect(videos[0].props.poster).toBe('/net-troubleshoot-video-poster.jpg');
     // Bare player: no visible title/blurb/coming-soon card text. The
     // localized title lives only in accessible naming (aria-label/title).
@@ -274,14 +278,13 @@ describe('LessonView net-troubleshoot labs + Watch', () => {
     const json = JSON.stringify(root.toJSON());
     const videos = root.root.findAllByType('video');
     expect(videos).toHaveLength(1);
-    // Faststart remux (moov first, 48 kHz AAC) — the original moov-at-end
-    // / 96 kHz file was a black, unplayable box on iOS Safari.
-    expect(videos[0].props.src).toContain('sec-malware-verbatim-16x9-faststart.mp4');
+    // URL comes from the entitled video endpoint (stubbed), never bundled.
+    expect(videos[0].props.src).toContain('sec-malware-en.mp4');
     expect(videos[0].props.poster).toBe('/sec-malware-video-poster.jpg');
     expect(videos[0].props.className).toContain('aspect-video');
     expect(json).not.toContain('word for word');
     expect(videos[0].props.title).toBe('Watch: Malware & Attack Indicators — full lesson video');
-    expect(json.indexOf('sec-malware-verbatim-16x9-faststart.mp4')).toBeLessThan(json.indexOf('Launch Lab'));
+    expect(json.indexOf('sec-malware-en.mp4')).toBeLessThan(json.indexOf('Launch Lab'));
     // Explicit tap-to-play overlay (iOS needs play() in the gesture);
     // native controls only appear once playback has started.
     const playButton = root.root.findAllByType('button').find((b) => b.props['aria-label'] === 'Play lesson video: Watch: Malware & Attack Indicators — full lesson video');
