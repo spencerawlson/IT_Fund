@@ -37,7 +37,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
 export async function fetchVoiceStatus() {
   try {
-    const res = await fetch(`${API_BASE}/voice/status`);
+    const res = await fetch(`${API_BASE}/voice/status`, { credentials: 'include' }); // a school can keep voices off
     const type = res.headers.get('content-type') || '';
     if (!res.ok || !type.includes('application/json')) {
       return { configured: false, characters: {} };

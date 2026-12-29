@@ -52,11 +52,11 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeou
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from auth.deps import require_user_id
-from billing import ai_blocked_by_school, is_subscribed
+from auth.deps import require_user_id, resolve_user_id
+from billing import is_subscribed, voice_blocked_by_school
 
 log = logging.getLogger("voice")
 
@@ -712,9 +712,13 @@ class SpeakReq(BaseModel):
 
 
 @router.get("/voice/status")
-def voice_status():
+def voice_status(request: Request):
     """Which characters have a voice configured. Booleans only — no key
-    material and no voice IDs ever leave the backend."""
+    material and no voice IDs ever leave the backend. `text_only`: the
+    student's school keeps voices off, so the UI shows the tutor's text."""
+    user_id = resolve_user_id(request)
+    if user_id is not None and voice_blocked_by_school(user_id):
+        return {"configured": False, "model": MODEL, "characters": {c: False for c in CHARACTER_VOICE_ENV}, "text_only": True}
     return {
         "configured": bool(os.getenv("ELEVENLABS_API_KEY") or os.getenv("OPENAI_API_KEY")),
         "model": MODEL,
@@ -860,8 +864,8 @@ def speak(body: SpeakReq, user_id: str = Depends(require_user_id)):
     # owner) benefit, not a free signed-in benefit — same gate as the tutor.
     if not is_subscribed(user_id):
         raise HTTPException(status_code=402, detail="Character voices require an active subscription.")
-    if ai_blocked_by_school(user_id):
-        raise HTTPException(status_code=403, detail="Your school has not turned on the AI features for this class.")
+    if voice_blocked_by_school(user_id):
+        raise HTTPException(status_code=403, detail="Your school has not turned on the voices for this class.")
 
     text = body.text.strip()
     # The single chokepoint: every spoken text is stripped to clean,

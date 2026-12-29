@@ -9,7 +9,7 @@ from __future__ import annotations
 import secrets
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Index, Integer, JSON, String, Text, UniqueConstraint, text
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Index, Integer, JSON, String, Text, UniqueConstraint, false, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from db import Base
@@ -225,8 +225,9 @@ class SchoolClass(Base):
         String(32), unique=True, default=lambda: secrets.token_urlsafe(16))
     # Who may open the teacher page: the account with this provider-verified email.
     teacher_email: Mapped[str | None] = mapped_column(String(320), nullable=True)
-    # AI tutor and voices stay off until the school approves them.
+    # The AI tutor and the voices each stay off until the school approves them.
     ai_enabled: Mapped[bool] = mapped_column(Boolean, default=False)
+    voice_enabled: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 

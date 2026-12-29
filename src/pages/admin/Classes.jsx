@@ -35,6 +35,7 @@ export function ClassForm({ item, onSubmit, submitLabel }) {
         seats: Number(f.get('seats')),
         ends_at: endOfDay(f.get('ends_on')),
         ai_enabled: f.get('ai_enabled') === 'on',
+        voice_enabled: f.get('voice_enabled') === 'on',
         teacher_email: f.get('teacher_email'),
       });
       if (!item) form.reset();
@@ -55,7 +56,11 @@ export function ClassForm({ item, onSubmit, submitLabel }) {
       <Field label="Teacher’s email (the one they sign in with; optional)" name="teacher_email" type="email" required={false} maxLength={320} defaultValue={item?.teacher_email} />
       <label className="flex items-center gap-2 text-small text-ink-1">
         <input type="checkbox" name="ai_enabled" defaultChecked={item?.ai_enabled} className="h-5 w-5" />
-        AI tutor and voices on (only if the school approved it)
+        AI tutor on (OpenAI; only if the school approved it)
+      </label>
+      <label className="flex items-center gap-2 text-small text-ink-1">
+        <input type="checkbox" name="voice_enabled" defaultChecked={item?.voice_enabled} className="h-5 w-5" />
+        Voices on (ElevenLabs and OpenAI; only if the school approved them)
       </label>
       {error && <p role="alert" className="text-small font-semibold text-red-700">{error}</p>}
       <Button type="submit" size="sm" loading={busy}>{submitLabel}</Button>
@@ -70,7 +75,7 @@ function ClassCard({ item, onUpdate }) {
     <Card level={1}>
       <CardHeader
         title={`${item.school_name} · ${item.class_name}`}
-        description={`${item.seats_used} of ${item.seats} seats used · ${item.ended ? 'Ended' : 'Access until'} ${localDay(item.ends_at)} · AI ${item.ai_enabled ? 'on' : 'off'}`}
+        description={`${item.seats_used} of ${item.seats} seats used · ${item.ended ? 'Ended' : 'Access until'} ${localDay(item.ends_at)} · AI tutor ${item.ai_enabled ? 'on' : 'off'} · Voices ${item.voice_enabled ? 'on' : 'off'}`}
       />
       <label className="mt-3 block text-small font-semibold text-ink-1">
         Join link
