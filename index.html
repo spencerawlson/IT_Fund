@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Never pass a page's path on as the referrer: a class link holds the join code. -->
+    <meta name="referrer" content="strict-origin" />
     <!-- Theme before first paint: apply the stored choice (or the OS
          preference when nothing is stored) before the stylesheet loads, so
          dark-mode visitors never flash the light theme. Mirrors the logic in

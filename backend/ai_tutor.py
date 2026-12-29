@@ -582,7 +582,7 @@ def ai_tutor(body: TutorReq, user_id: str = Depends(require_user_id)):
             detail="AI tutor requires an active subscription.",
         )
     if ai_blocked_by_school(user_id):
-        raise HTTPException(status_code=403, detail="Your school has not turned on the AI features for this class.")
+        raise HTTPException(status_code=403, detail="Your school has not turned on the AI tutor for this class.")
     build_messages(body)  # validate the mode's required fields before rate limiting
     key = cache_key(body)
     # Spend control: sign-in required, and the per-user limit can't be dodged

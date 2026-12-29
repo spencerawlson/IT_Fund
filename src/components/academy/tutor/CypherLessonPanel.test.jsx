@@ -646,6 +646,15 @@ describe('CypherLessonPanel listen-only play experience (mounted)', () => {
     expect(treeText()).not.toContain('CYPHER ANSWERS');
   });
 
+  it('when the school keeps voices off, the answer shows as text and no voice is requested', async () => {
+    voiceStatusResponse = { configured: false, characters: { cypher: false }, text_only: true };
+    mountPanel();
+    await flush();
+    await askPreset();
+    expect(treeText()).toContain(answerFor('explain'));
+    expect(globalThis.fetch.mock.calls.some(([url]) => String(url).includes('/voice/speak'))).toBe(false);
+  });
+
   it('when the voice comes back with no audio, the note says why — still no answer text, no player', async () => {
     speakEnvelope = fallbackEnvelope;
     mountPanel();

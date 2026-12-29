@@ -311,9 +311,17 @@ def active_school_classes(user_id: str) -> list[tuple[SchoolClass, datetime]]:
 
 def ai_blocked_by_school(user_id: str) -> bool:
     """True when access comes only from a school and any of the user's classes
-    has AI off. Someone who pays for their own access keeps the AI features."""
-    classes = active_school_classes(user_id)
-    return any(not c.ai_enabled for c, _ in classes) and not _has_own_access(user_id)
+    has the AI tutor off. Someone who pays for their own access keeps it."""
+    return _school_only(user_id, lambda c: not c.ai_enabled)
+
+
+def voice_blocked_by_school(user_id: str) -> bool:
+    """The same rule for the character voices."""
+    return _school_only(user_id, lambda c: not c.voice_enabled)
+
+
+def _school_only(user_id: str, off) -> bool:
+    return any(off(c) for c, _ in active_school_classes(user_id)) and not _has_own_access(user_id)
 
 
 def _get_or_create_customer(stripe, user_id: str, email: str | None) -> str:

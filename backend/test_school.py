@@ -135,18 +135,29 @@ def test_ai_is_off_until_the_school_approves_it(monkeypatch):
     speak = {"character": "cypher", "text": "Hello"}
     assert student.post("/api/voice/speak", json=speak).status_code == 403
 
+    # Each switch opens only its own feature.
     admin.patch(f"/api/admin/classes/{c['id']}", json={"ai_enabled": True})
     assert student.get("/api/ai/status").json()["enabled"] is True
     assert not billing.ai_blocked_by_school(uid)
+    status = student.get("/api/voice/status").json()
+    assert (status["configured"], status["text_only"]) == (False, True)
+    assert student.post("/api/voice/speak", json=speak).status_code == 403
+
+    changed = admin.patch(f"/api/admin/classes/{c['id']}", json={"ai_enabled": False, "voice_enabled": True}).json()
+    assert (changed["ai_enabled"], changed["voice_enabled"]) == (False, True)
+    assert student.get("/api/ai/status").json()["enabled"] is False
+    assert "text_only" not in student.get("/api/voice/status").json()
+    assert not billing.voice_blocked_by_school(uid)
 
 
 def test_a_student_with_their_own_access_keeps_ai():
     uid, _ = _join(_make_class())
-    assert billing.ai_blocked_by_school(uid)
+    assert billing.ai_blocked_by_school(uid) and billing.voice_blocked_by_school(uid)
     with db.SessionLocal() as s:
         s.add(ManualGrant(user_id=uid))
         s.commit()
     assert not billing.ai_blocked_by_school(uid)
+    assert not billing.voice_blocked_by_school(uid)
 
 
 def test_school_seats_use_no_founding_place():

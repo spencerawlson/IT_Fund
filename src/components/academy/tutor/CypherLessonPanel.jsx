@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Lightbulb, MessageCircle, Sparkles, Square, X, Zap } from 'lucide-react';
 import CypherFace from '@/components/academy/tutor/CypherFace';
 import VoiceWaveform from '@/components/academy/tutor/VoiceWaveform';
-import { useTutor, useTutorEnabled } from '@/components/academy/tutor/TutorAssist';
+import { TutorText, useTutor, useTutorEnabled } from '@/components/academy/tutor/TutorAssist';
 import { useTutorPanel } from '@/components/shell/TutorContext';
 import { useOptionalAuth } from '@/lib/AuthContext';
 import { useCypherVoice, fetchVoiceStatus, warmVoice } from '@/api/voice';
@@ -75,7 +75,8 @@ const WARM_UP_MODES = ['explain', 'example', 'simplify'];
 // button (Spencer, 2026-11-16 — Stop only; tapping Stop ends playback
 // and hides the player, and a preset tap replays from the beginning).
 //
-// Listen-only, as before: answers are spoken, never shown as text. If
+// Listen-only, as before: answers are spoken, never shown as text — except
+// for a student whose school keeps voices off (textOnly), who reads them. If
 // voice is unavailable or muted the presets are disabled and a note
 // under them says why. Asking needs a signed-in learner (the tutor spends
 // money and the backend answers 401 otherwise), so signed-out visitors
@@ -97,6 +98,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
   // Only a definitive "not configured" (with the tutor up) disables the
   // panel — a failed status fetch leaves it unknown, not unavailable.
   const [voiceConfigured, setVoiceConfigured] = useState(null);
+  const [textOnly, setTextOnly] = useState(false);
   const autoPlayedRef = useRef(''); // answer text already spoken by auto-play
   const warmUpKeyRef = useRef(''); // lesson|level already warmed (or warming)
   const warmUpAbortRef = useRef(null); // AbortController of the warm-up in flight
@@ -155,11 +157,14 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
   // Listen-first: when an answer finishes arriving, Cypher speaks it —
   // no click needed. The spoken words are never shown as text.
   useEffect(() => {
-    if (!text || tutorLoading || tutorError) return;
+    if (!text || tutorLoading || tutorError || textOnly) return;
     if (autoPlayedRef.current === text) return;
     autoPlayedRef.current = text;
     voice.play(text, 'cypher', 'lesson', lang);
-  }, [text, tutorLoading, tutorError, voice.play, lang]);
+  }, [text, tutorLoading, tutorError, textOnly, voice.play, lang]);
+
+  // A written answer belongs to the lesson it was asked on.
+  useEffect(() => { if (textOnly) resetTutor(); }, [lesson.id, textOnly, resetTutor]);
 
   // Is Cypher's voice actually set up on this server? Asked once on
   // mount; a "no" disables the play button and the presets with the
@@ -167,7 +172,9 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
   useEffect(() => {
     let live = true;
     fetchVoiceStatus().then((s) => {
-      if (live) setVoiceConfigured(Boolean(s.configured && s.characters?.cypher));
+      if (!live) return;
+      setVoiceConfigured(Boolean(s.configured && s.characters?.cypher));
+      setTextOnly(Boolean(s.text_only));
     });
     return () => { live = false; };
   }, []);
@@ -263,7 +270,7 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
   // button on the left of the waveform. Stop ends playback and hides
   // the player; a preset tap replays from the beginning.
   const showPlayer = generating || isPlaying;
-  const presetDisabled = voiceConfigured === false || voice.muted || tutorLoading;
+  const presetDisabled = tutorLoading || (!textOnly && (voiceConfigured === false || voice.muted));
 
   const status = generating ? 'thinking' : isPlaying ? 'speaking' : 'ready';
 
@@ -274,6 +281,8 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
   let statusAction = null;
   if (tutorError) {
     statusNote = tutorError;
+  } else if (textOnly) {
+    // Nothing to explain: the answer shows as text.
   } else if (voice.error) {
     statusNote = voice.error;
   } else if (voice.fallback) {
@@ -504,7 +513,12 @@ export default function CypherLessonPanel({ lesson, missionId, lessonText, furth
                   button on the left of the waveform. No progress bar, no
                   time, no Pause, no Play button. Stop ends playback and
                   hides the player; a preset tap replays from the start.
-                  No answer text. */}
+                  No answer text, unless the school keeps voices off. */}
+              {textOnly && text && (
+                <div data-testid="cypher-answer-text" aria-live="polite" className="mt-5 text-small leading-relaxed text-ink-1">
+                  <TutorText text={text} />
+                </div>
+              )}
               {showPlayer && (
               <div data-testid="cypher-player-card" className="mt-5 rounded-2xl border border-black/10 bg-slate-50 px-4 py-4">
                 {isPlaying ? (

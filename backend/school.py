@@ -60,6 +60,7 @@ class NewClass(BaseModel):
     seats: int = Field(ge=1, le=1000)
     ends_at: AwareDatetime
     ai_enabled: bool = False
+    voice_enabled: bool = False
     teacher_email: TeacherEmail = ""
 
 
@@ -67,6 +68,7 @@ class ClassChanges(BaseModel):
     seats: int | None = Field(default=None, ge=1, le=1000)
     ends_at: AwareDatetime | None = None
     ai_enabled: bool | None = None
+    voice_enabled: bool | None = None
     teacher_email: TeacherEmail | None = None
 
 
@@ -97,6 +99,7 @@ def _admin_item(c: SchoolClass, used: int) -> dict:
         "ends_at": _utc(c.ends_at).isoformat(),
         "ended": _ended(c),
         "ai_enabled": c.ai_enabled,
+        "voice_enabled": c.voice_enabled,
         "teacher_email": c.teacher_email or "",
         "join_code": c.join_code,
     }
@@ -129,7 +132,7 @@ def create_class(body: NewClass, request: Request) -> dict:
 
 @router.patch("/admin/classes/{class_id}", dependencies=[Depends(require_admin)])
 def update_class(class_id: str, body: ClassChanges, request: Request) -> dict:
-    """Change seats, end date, teacher or AI. A past end date closes the class now."""
+    """Change seats, end date, teacher, AI tutor or voices. A past end date closes the class now."""
     changes = body.model_dump(exclude_none=True)
     now = datetime.now(timezone.utc)
     with db.SessionLocal() as s:

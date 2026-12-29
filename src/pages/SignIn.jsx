@@ -270,9 +270,10 @@ export function SubscriptionSection() {
             <LabUsageMeter usage={labUsage} />
           </div>
           <div className="mt-4 flex flex-wrap gap-3">
-            {/* Always listed: the class page is where a student leaves the class. */}
+            {/* Always listed: the class page is where a student leaves the class.
+                Full page load, so analytics never sees the join code (lib/analytics.js). */}
             {classes.map((c) => (
-              <Button key={c.join_code} variant="secondary" to={`/join/${c.join_code}`}>
+              <Button key={c.join_code} variant="secondary" to={`/join/${c.join_code}`} reloadDocument>
                 {t('auth.viewClass')}{classes.length > 1 && ` (${c.class_name})`}
               </Button>
             ))}

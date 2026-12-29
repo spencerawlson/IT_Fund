@@ -960,6 +960,8 @@ describe('SignIn cancel/resume (mounted)', () => {
     expect(text).toContain('View my class (AEC 1)');
     expect(text).toContain('View my class (AEC 2)');
     expect(renderer.root.findAll((n) => n.type === 'a').map((a) => a.props.href)).toEqual(['/join/aaa', '/join/bbb']);
+    // Full page loads, so analytics never sees the join code.
+    expect(renderer.root.findAll((n) => n.props.reloadDocument && n.props.to).length).toBeGreaterThanOrEqual(2);
     TestRenderer.act(() => { renderer.unmount(); });
   });
 });
