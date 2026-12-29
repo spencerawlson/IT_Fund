@@ -34,8 +34,10 @@ import admin_auth
 import audit
 import db
 import enrollment
+from account import erase_personal_data
 from auth.deps import resolve_user_id
-from db_models import AdminMfa, AiTutorCall, AuthSession, LabCompletion, ManualGrant, Progress, Review, SchoolMember, Subscription, User
+from db_models import AdminMfa, AiTutorCall, AuthSession, LabCompletion, ManualGrant, Progress, Review, Subscription, User
+from labs import sessions as lab_sessions
 
 log = logging.getLogger("admin")
 
@@ -773,30 +775,24 @@ DELETE_BLOCKED_STATUSES = {"active", "trialing", "past_due"}
 
 
 @router.delete("/accounts/{user_id}", dependencies=[Depends(require_admin)])
-def admin_delete_account(user_id: str, request: Request) -> dict:
-    """Delete an account (soft delete — the codebase's existing pattern).
-    Sets deleted_at, so the account leaves the board list, the total_users
-    count, the public seats counter, and the seat-cap count, and its email
-    can be re-created later — the row itself stays, so manual grants,
-    progress, and subscription records are never orphaned. An active manual
-    grant is revoked at the same time (revoked_at stamped, reason recorded),
-    so a deleted account keeps no paid access. Refused (409) while the
+async def admin_delete_account(user_id: str, request: Request) -> dict:
+    """Delete an account and erase its personal data, exactly like the
+    self-service delete (account.erase_personal_data): the row stays with
+    deleted_at set, so grant and subscription records are never orphaned,
+    and the account leaves every list and count. Refused (409) while the
     account holds a live Stripe subscription — cancel it in Stripe first,
     then delete from the board."""
     with db.SessionLocal() as s:
-        user = _require_account(s, user_id)
+        _require_account(s, user_id)
         sub = s.get(Subscription, user_id)
         if sub is not None and sub.status in DELETE_BLOCKED_STATUSES:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail="This account has an active Stripe subscription. Cancel it in Stripe first, then delete the account.",
             )
-        grant = s.get(ManualGrant, user_id)
-        if grant is not None and grant.revoked_at is None:
-            grant.revoked_at = _now()
-            grant.revoked_note = "Account deleted."
-        s.query(SchoolMember).filter(SchoolMember.user_id == user_id).delete()  # frees the school seat
-        user.deleted_at = _now()
+    await lab_sessions.service.destroy_for_owner(user_id)
+    with db.SessionLocal() as s:
+        erase_personal_data(s, _require_account(s, user_id))
         s.commit()
     enrollment.sync_user_safely(user_id)  # a deleted account frees its place
     audit.record("account.delete", target_user_id=user_id, request=request)

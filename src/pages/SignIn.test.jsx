@@ -946,4 +946,20 @@ describe('SignIn cancel/resume (mounted)', () => {
       TestRenderer.act(() => { renderer.unmount(); });
     }
   });
+
+  it('a student with their own access can still open each class (to leave it)', async () => {
+    subscriptionMocks.subscription = {
+      ...BASE, provider: 'manual', classes: [{ class_name: 'AEC 1', join_code: 'aaa' }, { class_name: 'AEC 2', join_code: 'bbb' }],
+    };
+    stubCancelFetch([]);
+    let renderer;
+    await TestRenderer.act(async () => {
+      renderer = TestRenderer.create(<StaticRouter location="/signin"><SubscriptionSection /></StaticRouter>);
+    });
+    const text = textOf(renderer.toJSON());
+    expect(text).toContain('View my class (AEC 1)');
+    expect(text).toContain('View my class (AEC 2)');
+    expect(renderer.root.findAll((n) => n.type === 'a').map((a) => a.props.href)).toEqual(['/join/aaa', '/join/bbb']);
+    TestRenderer.act(() => { renderer.unmount(); });
+  });
 });

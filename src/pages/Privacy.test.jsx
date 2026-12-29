@@ -62,8 +62,17 @@ describe('Privacy page (audit F-06)', () => {
     expect(html).not.toContain('no self-serve way to delete your account');
   });
 
-  it('invents no support email or contact channel', () => {
-    expect(html).not.toMatch(/support@|hello@|contact@/);
+  it('covers what Quebec’s Law 25 asks a site to publish', () => {
+    expect(html).toContain('person in charge of the protection of personal information');
+    for (const text of ['OpenAI', 'ElevenLabs', 'Vercel', 'Cloudflare', 'Outside Quebec', 'within 14 days',
+      'within 30 days', 'withdraw your consent', 'Commission d’accès à l’information', 'under 14']) {
+      expect(html).toContain(text);
+    }
+  });
+
+  it('publishes the real support address and no other', () => {
+    const addresses = html.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [];
+    expect(new Set(addresses)).toEqual(new Set(['support@road2cissp.com']));
   });
 });
 

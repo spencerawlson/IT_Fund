@@ -519,13 +519,16 @@ def test_edit_account_validates_input():
 
 
 def test_delete_account_soft_deletes_revokes_grant_and_frees_seat():
-    """Soft delete: the row stays (deleted_at set) so grants, progress, and
-    subscription records are never orphaned — but the account leaves the
+    """Soft delete: the row stays (deleted_at set) so grant and subscription
+    records are never orphaned — but its personal data is erased, the account leaves the
     board list, the totals, and the seats counter, its grant is revoked,
     and the seat frees."""
     _admin_login()
     dummy = _add_dummy()
     uid = dummy["id"]
+    with db.SessionLocal() as s:
+        s.add(Progress(user_id=uid, state={"xp": 10}))
+        s.commit()
     # Counts include the signed-in admin's own account (1).
     assert client.get("/api/public/seats").json()["total_accounts"] == 2
     r = client.delete(f"/api/admin/accounts/{uid}")
@@ -542,6 +545,8 @@ def test_delete_account_soft_deletes_revokes_grant_and_frees_seat():
         assert grant is not None  # the grant row stays too
         assert grant.revoked_at is not None
         assert grant.revoked_note == "Account deleted."
+        assert (user.display_name, user.email) == ("", None)  # personal data is erased
+        assert s.get(Progress, uid) is None
     assert billing.is_subscribed(uid) is False
     # A deleted account is gone for the board: editing or deleting it again
     # is a 404, not a second delete.
