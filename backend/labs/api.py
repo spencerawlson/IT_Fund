@@ -133,27 +133,59 @@ def _http(err: LabError) -> HTTPException:
     return HTTPException(status_code=_STATUS.get(err.code, 400), detail=err.message)
 
 
+def _strip_locked_lab(view: dict[str, Any]) -> dict[str, Any]:
+    """Catalogue-only view of a premium lab for a non-subscriber.
+
+    Keeps what marketing/launcher rendering needs (id, slug, title,
+    category, difficulty, estimated_minutes, workbench, environment
+    timing, objective ids+labels, `free: False`) and drops everything
+    that teaches or answers: the description (it enumerates the attack
+    chain on several labs), objective descriptions/hints/validator
+    names, targets, and the terminal banner (it names the target).
+    The terminal prompt/multi_device flag stay: catalogue rendering and
+    console-tab layout key off them and they teach nothing. Stripping happens
+    AFTER the i18n overlay so a translated description cannot ride back
+    in. Subscribers and free-tier labs always get the full view."""
+    view = {**view, "description": "", "targets": [], "free": False}
+    if view.get("terminal"):
+        view["terminal"] = {**view["terminal"], "banner": []}
+    view["objectives"] = [
+        {"id": o.get("id"), "label": o.get("label")} for o in view.get("objectives") or []
+    ]
+    return view
+
+
 @router.get("/definitions")
-def get_definitions(lang: str = "en") -> dict[str, Any]:
-    # Public catalogue view: no images or provider internals. Terminal labs also advertise their
+def get_definitions(request: Request, lang: str = "en") -> dict[str, Any]:
+    # Catalogue view: no images or provider internals. Terminal labs also advertise their
     # shell's initial prompt + welcome banner so the client can seed the terminal.
     # ?lang=fr|es overlays translated catalogue text per lab, all-or-nothing
     # (labs/i18n.py): an untranslated or partial lab serves English whole.
     # The response names the requested language only when it is a known
     # content language, and each lab carries `translated` so the launcher
-    # can badge untranslated labs instead of mixing silently. Entitlement
-    # is unaffected — definitions are public in every language; starting
-    # a lab is what is gated.
+    # can badge untranslated labs instead of mixing silently.
+    # Entitlement DOES shape the payload (paywall leak fix): starting a
+    # premium lab was always gated, but its hints/descriptions/validator
+    # names were served anonymously. Now a non-subscriber (anonymous,
+    # guest, or signed-in free) gets the stripped catalogue view for
+    # premium labs; free-tier labs and subscribers get the full view.
+    # The session cookie rides along on the client's definitions fetch
+    # (credentials: include), so subscribers are recognised here.
     served_request = lang if lang in LAB_LANGS else "en"
+    user_id = resolve_user_id(request)
+    entitled = bool(user_id) and is_subscribed(user_id)
     labs = []
     for lab in list_labs():
         view, served_lang = overlay_lab(lab.public_dict(), served_request)
         # True when this lab is actually served in the requested language
         # (always true for English, the source).
         view["translated"] = served_lang == served_request
+        view["free"] = lab.id in FREE_LAB_IDS
         terminal = shell_meta(lab)
         if terminal:
             view["terminal"] = terminal
+        if not entitled and not view["free"]:
+            view = _strip_locked_lab(view)
         labs.append(view)
     return {"labs": labs, "lang": served_request}
 

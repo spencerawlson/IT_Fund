@@ -736,7 +736,10 @@ def test_cissp_diagnostic_free_account_breakdown_free_review_gated():
     assert len(result["rankedDomains"]) == 8
     assert sum(d["total"] for d in result["rankedDomains"]) == 62
     assert result["missed"] == [] and result["missedCount"] == 62 - result["correct"]
-    assert result["weakObjectives"] and result["studyPlan"]
+    # Free breakdown is domain-level only (paywall oracle fix): no
+    # per-objective pass/fail, study plan carries no objective ids.
+    assert result["weakObjectives"] == [] and result["breakdownLevel"] == "domain"
+    assert result["studyPlan"] and all(step["objectives"] == [] for step in result["studyPlan"])
     # Subscriber: same questions, review included with answers/explanations.
     cookies, _ = _subscriber()
     r = client.get("/api/content/cissp-diagnostic", cookies=cookies)
@@ -745,6 +748,7 @@ def test_cissp_diagnostic_free_account_breakdown_free_review_gated():
     assert r.status_code == 200
     result = r.json()
     assert result["reviewEntitled"] is True
+    assert result["breakdownLevel"] == "objective" and result["weakObjectives"]
     assert len(result["missed"]) == result["missedCount"] > 0
     for q in result["missed"]:
         assert q["options"][q["correct"]] == q["card"]["a"]

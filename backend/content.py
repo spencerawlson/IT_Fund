@@ -20,6 +20,16 @@ Endpoints (mounted on both /content/* and /api/content/*, like the other routers
                                   when one exists, else English — the
                                   response `lang` names what was served
   GET /content/note/{key}         one module study note
+  GET /content/lesson/{id}/video  verbatim lesson-video URL (+ music-free
+                                  twin + poster); free lessons open,
+                                  premium 401/402. URLs live server-side
+                                  (backend/data/lesson_videos.json) so the
+                                  public bundle cannot enumerate them
+  GET /content/library-module/{id}
+                                  legacy-library concept details + quiz
+                                  answers (backend/data/library_modules.json);
+                                  premium 401/402, titles/summaries stay
+                                  bundled/public
   GET /content/cissp-diagnostic   free-account diagnostic (answers withheld);
                                   POST .../score returns breakdown, review gated;
                                   ?lang=fr|es serves the translated overlay
@@ -54,6 +64,8 @@ not to ration study. Env overrides: CONTENT_RATE_LIMIT / CONTENT_RATE_WINDOW.
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
 import logging
 import math
@@ -61,6 +73,8 @@ import os
 import random
 import time
 from collections import deque
+from datetime import datetime, timezone
+from urllib.parse import quote, urlparse
 from pathlib import Path
 from typing import Optional
 
@@ -341,7 +355,7 @@ def content_deck(deck_id: str, request: Request, lang: str = "en"):
             "translatedPuzzles": translated_puzzles,
             "puzzleCount": len(deck.get("puzzles", [])),
         },
-        cache="private, max-age=60",
+        cache="no-store",
     )
 
 
@@ -368,7 +382,7 @@ def content_lesson(lesson_id: str, request: Request, lang: str = "en"):
             # docs/LOCALIZATION.md); the English note rides along.
             "cipherNote": data["cipherNotes"].get(lesson_id),
         },
-        cache="private, max-age=60",
+        cache="no-store",
     )
 
 
@@ -383,8 +397,154 @@ def content_note(key: str, request: Request):
     user_id = _require_entitled(request, False)  # notes are premium content
     _check_rate(_rate_key(request, user_id))
     return _json({"key": key, "body": note["body"], "example": note.get("example"), "tip": note.get("tip")},
-                 cache="private, max-age=60")
+                 cache="no-store")
 
+
+
+# ---------- lesson videos + legacy library (server-side URL/answer maps) ----------
+
+_VIDEOS_PATH = Path(__file__).with_name("data") / "lesson_videos.json"
+_LIBRARY_PATH = Path(__file__).with_name("data") / "library_modules.json"
+_videos: dict | None = None
+_library: dict | None = None
+
+
+def _load_json_map(path: Path, what: str) -> dict:
+    if not path.exists():
+        raise RuntimeError(
+            f"{path.name} is missing — it ships with the backend "
+            f"(extracted {what}); redeploy the backend tree."
+        )
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def load_videos() -> dict:
+    """{lesson_id: {lang: {url, poster}}} — extracted from the old bundled
+    LessonView map. Loaded once, cached (static per deploy)."""
+    global _videos
+    if _videos is None:
+        _videos = _load_json_map(_VIDEOS_PATH, "lesson-video URLs")
+    return _videos
+
+
+def load_library() -> dict:
+    """{module_id: {concepts: {id: detail}, quiz: [{correct, explanation}],
+    sessions: {id: answer}}} — the legacy-library bodies/answers that used
+    to ship in src/data/modules.js."""
+    global _library
+    if _library is None:
+        _library = _load_json_map(_LIBRARY_PATH, "legacy-library details/answers")
+    return _library
+
+
+def _nomusic_url(url: str) -> str:
+    """Music-free twin: `-nomusic` inserted before the extension (same
+    derivation the player used when URLs were bundled)."""
+    for ext in (".mp4", ".webm", ".mov"):
+        if url.lower().endswith(ext):
+            return url[: -len(ext)] + "-nomusic" + url[-len(ext):]
+    return url
+
+
+def _maybe_sign_r2(url: str) -> str:
+    """Presign the stored object URL when R2 S3 credentials are configured.
+
+    Env-ready for the private-bucket follow-up: with R2_ACCOUNT_ID,
+    R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and R2_BUCKET set (and the
+    bucket made private), entitled responses carry short-lived SigV4
+    presigned URLs (R2_SIGNED_URL_TTL seconds, default 3600) instead of
+    the public r2.dev URL. Without the full set the stored URL is returned
+    unchanged — the bucket is still public, but its URLs are no longer
+    enumerable from the JS bundle. No credentials are invented here; they
+    come only from the host environment."""
+    account = os.getenv("R2_ACCOUNT_ID")
+    access_key = os.getenv("R2_ACCESS_KEY_ID")
+    secret = os.getenv("R2_SECRET_ACCESS_KEY")
+    bucket = os.getenv("R2_BUCKET")
+    if not (account and access_key and secret and bucket):
+        return url
+    key = urlparse(url).path.lstrip("/")
+    if not key:
+        return url
+    host = os.getenv("R2_ENDPOINT_HOST") or f"{bucket}.{account}.r2.cloudflarestorage.com"
+    now = datetime.now(timezone.utc)
+    amz_date = now.strftime("%Y%m%dT%H%M%SZ")
+    date_stamp = now.strftime("%Y%m%d")
+    region, service = "auto", "s3"
+    scope = f"{date_stamp}/{region}/{service}/aws4_request"
+    ttl = os.getenv("R2_SIGNED_URL_TTL", "3600")
+    params = {
+        "X-Amz-Algorithm": "AWS4-HMAC-SHA256",
+        "X-Amz-Credential": f"{access_key}/{scope}",
+        "X-Amz-Date": amz_date,
+        "X-Amz-Expires": ttl,
+        "X-Amz-SignedHeaders": "host",
+    }
+    canonical_uri = "/" + quote(key, safe="/~")
+    canonical_qs = "&".join(
+        f"{quote(k, safe='~')}={quote(v, safe='~')}" for k, v in sorted(params.items())
+    )
+    canonical_request = "\n".join([
+        "GET", canonical_uri, canonical_qs, f"host:{host}\n", "host", "UNSIGNED-PAYLOAD",
+    ])
+    string_to_sign = "\n".join([
+        "AWS4-HMAC-SHA256", amz_date, scope,
+        hashlib.sha256(canonical_request.encode()).hexdigest(),
+    ])
+
+    def _sign(key_bytes: bytes, msg: str) -> bytes:
+        return hmac.new(key_bytes, msg.encode(), hashlib.sha256).digest()
+
+    signing_key = _sign(
+        _sign(_sign(_sign(f"AWS4{secret}".encode(), date_stamp), region), service),
+        "aws4_request",
+    )
+    signature = hmac.new(signing_key, string_to_sign.encode(), hashlib.sha256).hexdigest()
+    return f"https://{host}{canonical_uri}?{canonical_qs}&X-Amz-Signature={signature}"
+
+
+@router.get("/lesson/{lesson_id}/video")
+def content_lesson_video(lesson_id: str, request: Request, lang: str = "en"):
+    """Verbatim lesson-video URL for one lesson, entitled like its body:
+    free lessons open to anyone, premium anonymous -> 401, signed-in
+    non-subscriber -> 402. `lang` fr/es serves that language's video when
+    one exists, else English; the response `lang` names what was served."""
+    data = load_data()
+    entry = load_videos().get(lesson_id)
+    if entry is None:
+        raise HTTPException(status_code=404, detail="No video for this lesson.")
+    user_id = _require_entitled(request, lesson_id in data["freeLessons"])
+    _check_rate(_rate_key(request, user_id))
+    served_lang = lang if lang in CONTENT_LANGS and lang in entry else "en"
+    video = entry.get(served_lang) or entry.get("en")
+    if video is None:  # defensive: map entry with no usable language
+        raise HTTPException(status_code=404, detail="No video for this lesson.")
+    return _json(
+        {
+            "lessonId": lesson_id,
+            "lang": served_lang if served_lang in entry else "en",
+            "url": _maybe_sign_r2(video["url"]),
+            "nomusicUrl": _maybe_sign_r2(_nomusic_url(video["url"])),
+            "poster": video.get("poster"),
+        },
+        cache="no-store",
+    )
+
+
+@router.get("/library-module/{module_id}")
+def content_library_module(module_id: str, request: Request):
+    """Legacy-library detail bodies + quiz/session answers for one module.
+
+    The bundled src/data/modules.js now carries only public catalogue data
+    (titles, terms, summaries, quiz questions/options); everything that
+    teaches or answers is premium, consistent with module notes."""
+    entry = load_library().get(module_id)
+    if entry is None:
+        raise HTTPException(status_code=404, detail="Unknown module.")
+    user_id = _require_entitled(request, False)
+    _check_rate(_rate_key(request, user_id))
+    return _json({"moduleId": module_id, **entry}, cache="no-store")
 
 # ---------- exams (built server-side; the client never sees the pools) ----------
 
@@ -809,7 +969,7 @@ def content_cissp_phase2(request: Request):
             "judgmentQuestionCount": len(phase2.get("judgmentQuestions") or []),
             "diagnosticQuestionCount": len(phase2.get("diagnosticQuestions") or []),
         },
-        cache="private, max-age=60",
+        cache="no-store",
     )
 
 
@@ -859,9 +1019,13 @@ def build_diagnostic(data: dict, rng: random.Random | None = None, lang: str = "
 
 
 def score_diagnostic(data: dict, answers: dict, include_review: bool, lang: str = "en") -> dict:
-    """Score a finished diagnostic server-side. Breakdown (score, ranked
-    domains, weak objectives, routed study plan) is free for any signed-in
-    account; `missed` carries correct answers + explanations only when
+    """Score a finished diagnostic server-side. The free breakdown is
+    DOMAIN-level only (score, ranked domains, missedCount, domain study
+    plan): per-objective pass/fail (`weakObjectives`, objective-routed
+    study plan) is subscriber-only, because one question per objective
+    made the free response an answer-key oracle — flip one answer, watch
+    one objective appear/disappear, recover all 62 keys in ~186 requests.
+    `missed` carries correct answers + explanations only when
     include_review (subscriber/owner), else it is empty and
     reviewEntitled is False. `lang` fr/es serves the missed review from
     the translated overlay; scoring itself is language-neutral
@@ -909,14 +1073,36 @@ def score_diagnostic(data: dict, answers: dict, include_review: bool, lang: str 
     total = len(questions)
     served_lang = _diagnostic_served_lang(data, lang)
     overlays = (phase2.get("diagnosticI18n") or {}).get(served_lang) or {}
+    if include_review:
+        return {
+            "lang": served_lang,
+            "total": total, "correct": correct,
+            "pct": round(correct / total * 100) if total else 0,
+            "rankedDomains": ranked, "weakObjectives": weak, "studyPlan": study_plan,
+            "breakdownLevel": "objective",
+            "missed": [_judgment_question_view(q, served_lang, overlays.get(q["id"]))
+                       for q in missed],
+            "missedCount": len(missed), "reviewEntitled": True,
+        }
+    # Free account: domain-level only. The study plan aggregates weak
+    # objectives by domain (weakest domain first, one routed lesson per
+    # domain) and carries NO objective ids, so the response cannot say
+    # which objective — let alone which answer — was wrong.
+    domain_plan, seen_domains = [], set()
+    for po in weak:
+        if po["domain"] in seen_domains or not po["lessonId"]:
+            continue
+        seen_domains.add(po["domain"])
+        domain_plan.append({"domain": po["domain"], "lessonId": po["lessonId"],
+                            "objectives": []})
     return {
         "lang": served_lang,
         "total": total, "correct": correct,
         "pct": round(correct / total * 100) if total else 0,
-        "rankedDomains": ranked, "weakObjectives": weak, "studyPlan": study_plan,
-        "missed": [_judgment_question_view(q, served_lang, overlays.get(q["id"]))
-                   for q in missed] if include_review else [],
-        "missedCount": len(missed), "reviewEntitled": include_review,
+        "rankedDomains": ranked, "weakObjectives": [], "studyPlan": domain_plan,
+        "breakdownLevel": "domain",
+        "missed": [],
+        "missedCount": len(missed), "reviewEntitled": False,
     }
 
 
@@ -931,12 +1117,38 @@ def content_cissp_diagnostic(request: Request, lang: str = "en"):
                   **build_diagnostic(data, lang=lang)}, cache="no-store")
 
 
+#: Scored diagnostic attempts per account per day. Generous for legit
+#: retakes; together with the domain-level free breakdown it closes the
+#: answer-key oracle (domain counts alone would still leak one bit per
+#: flipped answer, so volume has to be capped too). In-memory like the
+#: other rate limits — a backend restart resets the day, which is fine:
+#: the cap is a speed bump on bulk extraction, not a billing control.
+DIAGNOSTIC_SCORE_DAILY_LIMIT = int(os.getenv("DIAGNOSTIC_SCORE_DAILY_LIMIT", "10"))
+_diagnostic_score_hits: dict[str, deque] = {}
+
+
+def _check_diagnostic_score_cap(user_id: str, now: Optional[float] = None) -> None:
+    now = now or time.time()
+    q = _diagnostic_score_hits.setdefault(user_id, deque())
+    while q and q[0] <= now - 86400:
+        q.popleft()
+    if len(q) >= DIAGNOSTIC_SCORE_DAILY_LIMIT:
+        retry = int(q[0] + 86400 - now) + 1
+        raise HTTPException(
+            status_code=429,
+            detail="Diagnostic attempt limit reached for today. Try again tomorrow.",
+            headers={"Retry-After": str(retry)},
+        )
+    q.append(now)
+
 @router.post("/cissp-diagnostic/score")
 async def content_cissp_diagnostic_score(request: Request, lang: str = "en"):
-    """Score server-side: breakdown free, missed-question review subscriber-only."""
+    """Score server-side: domain breakdown free, per-objective breakdown +
+    missed-question review subscriber-only, scored attempts capped/day."""
     data = load_data()
     user_id = _require_signed_in(request)
     _check_rate(_rate_key(request, user_id))
+    _check_diagnostic_score_cap(user_id)
     try:
         body = await request.json()
     except Exception:
@@ -981,5 +1193,5 @@ def content_exam_lang(cert_id: str, request: Request, lang: str = "en"):
     return _json(
         {"cert": cert_id, "requestedLang": lang,
          "lang": _exam_served_lang(data, cert_id, lang)},
-        cache="private, max-age=60",
+        cache="no-store",
     )

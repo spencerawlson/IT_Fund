@@ -138,7 +138,12 @@ def test_definitions_expose_terminal_seed_for_shell_labs():
     labs = {l["id"]: l for l in r.json()["labs"]}
     for lab_id in ("cyber-nmap-001", "net-vlan-001", "net-static-routing-001", "net-dns-connectivity-001"):
         assert "terminal" in labs[lab_id]
-        assert labs[lab_id]["terminal"]["prompt"] and labs[lab_id]["terminal"]["banner"]
+        assert labs[lab_id]["terminal"]["prompt"]
+    # Paywall: the banner names the target, so anonymous callers get it
+    # only for free-tier labs (net-vlan-001); premium banners are stripped
+    # until a subscriber fetches definitions (test_paywall_leaks.py).
+    assert labs["net-vlan-001"]["terminal"]["banner"]
+    assert labs["cyber-nmap-001"]["terminal"]["banner"] == []
     # No provider internals leak.
     assert "cisco_ios" not in r.text and "_ios" not in r.text
 
