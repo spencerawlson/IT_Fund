@@ -96,11 +96,15 @@ def test_restore_drill_refuses_production_and_non_scratch(tmp_path):
 def test_healthcheck_success_and_failure_exit_codes(tmp_path):
     ok_file = tmp_path / "ok.txt"
     ok_file.write_text("ok")
-    r = _run("healthcheck.sh", {"HEALTH_URL": ok_file.as_uri()})
+    r = _run("healthcheck.sh", {"HEALTH_URL": ok_file.as_uri(),
+                                "HEALTH_SKIP_BACKUP_FRESHNESS": "1",
+                                "HEALTH_STATE": str(tmp_path / "h.state")})
     assert r.returncode == 0, r.stderr
     r = _run("healthcheck.sh",
              {"HEALTH_URL": "http://127.0.0.1:1/health/ready",
-              "HEALTH_TIMEOUT_SECONDS": "2"})
+              "HEALTH_TIMEOUT_SECONDS": "2",
+              "HEALTH_SKIP_BACKUP_FRESHNESS": "1",
+              "HEALTH_STATE": str(tmp_path / "h2.state")})
     assert r.returncode == 1
     assert "FAILED" in r.stderr
 
@@ -110,3 +114,45 @@ def test_runbook_does_not_claim_production_backup_exists():
     assert "UNVERIFIED" in text
     assert "restore_drill.sh" in text
     assert "health/ready" in text
+
+
+def test_new_ops_scripts_exist_executable_and_parse():
+    for name in ("alert.sh", "backup_freshness.sh",
+                 "install_backup_monitoring.sh"):
+        path = DEPLOY / name
+        assert path.exists(), name
+        assert os.access(path, os.X_OK), f"{name} not executable"
+        r = subprocess.run(["bash", "-n", str(path)],
+                           capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+    assert (DEPLOY / "itfund-backup-failure.service").exists()
+    assert "OnFailure=itfund-backup-failure.service" in (
+        DEPLOY / "itfund-backup.service").read_text()
+
+
+def test_backup_freshness_missing_stale_fresh(tmp_path):
+    env = {"BACKUP_DIR": str(tmp_path),
+           "BACKUP_FRESHNESS_STATE": str(tmp_path / "state")}
+    r = _run("backup_freshness.sh", env)
+    assert r.returncode == 1 and "MISSING" in r.stderr
+    dump = tmp_path / "itfund-20260101T000000Z.dump"
+    dump.write_bytes(b"x")
+    old = dump.stat().st_mtime - 48 * 3600
+    os.utime(dump, (old, old))
+    r = _run("backup_freshness.sh", env)
+    assert r.returncode == 1 and "STALE" in r.stderr
+    dump.touch()
+    r = _run("backup_freshness.sh", env)
+    assert r.returncode == 0 and "OK" in r.stdout
+
+
+def test_healthcheck_dedupes_alerts(tmp_path):
+    env = {"HEALTH_URL": "http://127.0.0.1:1/health/ready",
+           "HEALTH_TIMEOUT_SECONDS": "2",
+           "HEALTH_STATE": str(tmp_path / "h.state"),
+           "HEALTH_SKIP_BACKUP_FRESHNESS": "1"}
+    r1 = _run("healthcheck.sh", env)
+    r2 = _run("healthcheck.sh", env)
+    assert r1.returncode == r2.returncode == 1
+    assert "alert:" in r1.stderr  # first failure alerts
+    assert "alert:" not in r2.stderr  # repeat failure does not spam

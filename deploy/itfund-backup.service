@@ -3,6 +3,7 @@
 [Unit]
 Description=IT_Fund database backup (pg_dump + sha256 + retention)
 After=network-online.target
+OnFailure=itfund-backup-failure.service
 
 [Service]
 Type=oneshot
