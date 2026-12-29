@@ -78,6 +78,24 @@ class DeleteAccountBody(BaseModel):
     confirm: bool = False
 
 
+#: Rows deleted with the account, by the column that names its owner.
+PERSONAL_ROWS = (
+    Identity.user_id,
+    AuthSession.user_id,
+    NativeAuthCode.user_id,
+    Progress.user_id,
+    SchoolMember.user_id,
+    LabCompletion.user_id,
+    LabUsageEvent.user_id,
+    MissionAttempt.user_id,
+    AiTutorCall.user_id,
+    VoiceCall.user_id,
+    CypherEvent.user_id,
+    Review.user_id,
+    LabSession.owner_id,
+)
+
+
 def erase_personal_data(s, user: User) -> None:
     """Soft-delete one account and erase its personal data. The caller commits.
     Shared by self-service deletion and the admin's (see admin.py)."""
@@ -86,7 +104,7 @@ def erase_personal_data(s, user: User) -> None:
     # Soft-delete + scrub personal data (the row stays for billing
     # history and foreign keys; the email is gone, so the address can
     # sign up again as a fresh account).
-    user.deleted_at = now
+    user.deleted_at = user.deleted_at or now  # the clean-up script passes accounts deleted earlier
     user.display_name = ""
     user.email = None
     user.avatar_url = None
@@ -97,22 +115,8 @@ def erase_personal_data(s, user: User) -> None:
         grant.revoked_at = now
         grant.revoked_note = "Account deleted."
     # Purge learning + session data.
-    for model, column in (
-        (Identity, Identity.user_id),
-        (AuthSession, AuthSession.user_id),
-        (NativeAuthCode, NativeAuthCode.user_id),
-        (Progress, Progress.user_id),
-        (SchoolMember, SchoolMember.user_id),
-        (LabCompletion, LabCompletion.user_id),
-        (LabUsageEvent, LabUsageEvent.user_id),
-        (MissionAttempt, MissionAttempt.user_id),
-        (AiTutorCall, AiTutorCall.user_id),
-        (VoiceCall, VoiceCall.user_id),
-        (CypherEvent, CypherEvent.user_id),
-        (Review, Review.user_id),
-    ):
-        s.execute(sa_delete(model).where(column == user_id))
-    s.execute(sa_delete(LabSession).where(LabSession.owner_id == user_id))
+    for column in PERSONAL_ROWS:
+        s.execute(sa_delete(column.class_).where(column == user_id))
     # The admin log keeps what was done and when, not the names and emails typed.
     s.execute(sa_update(AdminAuditLog).where(AdminAuditLog.target_user_id == user_id).values(details=None))
 
