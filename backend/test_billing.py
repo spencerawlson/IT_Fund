@@ -1513,3 +1513,193 @@ def test_manual_grantee_can_still_check_out():
     r = client.post("/api/billing/checkout", cookies=cookies)
     assert r.status_code == 200
     assert r.json()["checkout_url"].startswith("https://checkout.stripe.test/")
+
+
+# ---------- refund.* + charge.dispute.* (2026-12-30) ----------
+
+class _FakeCharge:
+    charge = {}
+
+    @staticmethod
+    def retrieve(charge_id):
+        _calls["charge_retrieve"] = charge_id
+        return dict(_FakeCharge.charge)
+
+
+fake_stripe.Charge = _FakeCharge
+
+
+def _refund_obj_event(event_id, etype="refund.created", status="succeeded",
+                      created=1893456000, **refund):
+    base = {"id": "re_test_1", "charge": "ch_test_1",
+            "payment_intent": "pi_test_1", "amount": 1900, "status": status}
+    base.update(refund)
+    return {"id": event_id, "created": created, "type": etype,
+            "data": {"object": base}}
+
+
+def _set_fake_charge(**charge):
+    base = {"id": "ch_test_1", "amount": 1900, "amount_refunded": 1900,
+            "invoice": "in_test_1", "customer": "cus_test_1",
+            "payment_intent": "pi_test_1"}
+    base.update(charge)
+    _FakeCharge.charge = base
+
+
+def test_webhook_refund_created_succeeded_full_revokes():
+    _, uid = _signed_in()
+    _set_sub(uid, "active")
+    _set_fake_charge()
+    r = _webhook_post(_refund_obj_event("evt_re_1"))
+    assert r.status_code == 200
+    assert _FakeSubscription.cancel_calls == ["sub_test_1"]
+    with db.SessionLocal() as s:
+        assert s.get(Subscription, uid).status == "canceled"
+    assert billing.is_subscribed(uid) is False
+
+
+def test_webhook_refund_updated_succeeded_partial_changes_nothing():
+    _, uid = _signed_in()
+    _set_sub(uid, "active")
+    _set_fake_charge(amount_refunded=1000)
+    r = _webhook_post(_refund_obj_event("evt_re_2", etype="refund.updated",
+                                        amount=1000))
+    assert r.status_code == 200
+    assert _FakeSubscription.cancel_calls == []
+    with db.SessionLocal() as s:
+        assert s.get(Subscription, uid).status == "active"
+
+
+def test_webhook_refund_pending_and_failed_change_nothing():
+    _, uid = _signed_in()
+    _set_sub(uid, "active")
+    _set_fake_charge()
+    r = _webhook_post(_refund_obj_event("evt_re_3", status="pending"))
+    assert r.status_code == 200
+    r = _webhook_post(_refund_obj_event("evt_re_4", etype="refund.failed",
+                                        status="failed"))
+    assert r.status_code == 200
+    assert _FakeSubscription.cancel_calls == []
+    with db.SessionLocal() as s:
+        assert s.get(Subscription, uid).status == "active"
+    assert billing.is_subscribed(uid) is True
+
+
+def _dispute_event(event_id, etype="charge.dispute.created",
+                   status="needs_response", created=1893456000, **dispute):
+    base = {"id": "dp_test_1", "charge": "ch_test_1",
+            "payment_intent": "pi_test_1", "amount": 1900,
+            "status": status, "reason": "fraudulent"}
+    base.update(dispute)
+    return {"id": event_id, "created": created, "type": etype,
+            "data": {"object": base}}
+
+
+def _row_status(uid):
+    with db.SessionLocal() as s:
+        return s.get(Subscription, uid).status
+
+
+def test_webhook_dispute_created_suspends_and_updated_active_does_not_resurrect():
+    _, uid = _signed_in()
+    _set_sub(uid, "active")
+    _set_fake_charge(amount_refunded=0)
+    event = _dispute_event("evt_dp_1")
+    r = _webhook_post(event)
+    assert r.status_code == 200
+    assert _row_status(uid) == "disputed"
+    assert billing.is_subscribed(uid) is False
+    assert _FakeSubscription.cancel_calls == []  # not cancelled while open
+    # Redelivery idempotent.
+    r = _webhook_post(event)
+    assert r.status_code == 200
+    assert _row_status(uid) == "disputed"
+    # Routine subscription.updated(active) must not resurrect.
+    r = _webhook_post(_past_due_event(uid, "evt_dp_upd", 1893456100,
+                                      status="active"))
+    assert r.status_code == 200
+    assert _row_status(uid) == "disputed"
+    assert billing.is_subscribed(uid) is False
+
+
+def test_webhook_dispute_closed_won_restores():
+    _, uid = _signed_in()
+    _set_sub(uid, "active")
+    _set_fake_charge(amount_refunded=0)
+    _webhook_post(_dispute_event("evt_dp_2a"))
+    assert _row_status(uid) == "disputed"
+    r = _webhook_post(_dispute_event("evt_dp_2b", etype="charge.dispute.closed",
+                                     status="won", created=1893457000))
+    assert r.status_code == 200
+    assert _row_status(uid) == "active"
+    assert billing.is_subscribed(uid) is True
+    # Out-of-order dispute.created (earlier) must not re-suspend.
+    r = _webhook_post(_dispute_event("evt_dp_2c", created=1893456000))
+    assert r.status_code == 200
+    assert _row_status(uid) == "active"
+
+
+def test_webhook_dispute_closed_lost_revokes_and_cancels():
+    _, uid = _signed_in()
+    _set_sub(uid, "active")
+    _set_fake_charge(amount_refunded=0)
+    _webhook_post(_dispute_event("evt_dp_3a"))
+    r = _webhook_post(_dispute_event("evt_dp_3b", etype="charge.dispute.closed",
+                                     status="lost", created=1893457000))
+    assert r.status_code == 200
+    assert _FakeSubscription.cancel_calls == ["sub_test_1"]
+    assert _row_status(uid) == "canceled"
+    assert billing.is_subscribed(uid) is False
+    # A later won (should not happen) does not resurrect a canceled row.
+    r = _webhook_post(_dispute_event("evt_dp_3c", etype="charge.dispute.closed",
+                                     status="won", created=1893458000))
+    assert r.status_code == 200
+    assert _row_status(uid) == "canceled"
+
+
+def test_webhook_dispute_funds_events_change_nothing():
+    _, uid = _signed_in()
+    _set_sub(uid, "active")
+    _set_fake_charge(amount_refunded=0)
+    for i, etype in enumerate(("charge.dispute.funds_withdrawn",
+                               "charge.dispute.funds_reinstated")):
+        r = _webhook_post(_dispute_event(f"evt_dp_f{i}", etype=etype))
+        assert r.status_code == 200
+    assert _row_status(uid) == "active"
+    assert billing.is_subscribed(uid) is True
+
+
+def test_webhook_dispute_cram_kit_suspend_restore_lost():
+    import cram_kit
+    from db_models import CramKitPurchase
+
+    _, uid = _signed_in()
+    with db.SessionLocal() as s:
+        s.add(CramKitPurchase(user_id=uid, stripe_session_id="cs_kit_1",
+                              stripe_payment_intent_id="pi_kit_1",
+                              amount_total=999, currency="usd",
+                              status="paid"))
+        s.commit()
+    assert cram_kit.owns_kit(uid) is True
+    _set_fake_charge(invoice=None, payment_intent="pi_kit_1",
+                     amount=999, amount_refunded=0,
+                     metadata={"product": "cram_kit", "user_id": uid})
+    r = _webhook_post(_dispute_event("evt_dp_k1", payment_intent="pi_kit_1",
+                                     amount=999))
+    assert r.status_code == 200
+    assert cram_kit.owns_kit(uid) is False
+    r = _webhook_post(_dispute_event("evt_dp_k2", etype="charge.dispute.closed",
+                                     status="won", created=1893457000,
+                                     payment_intent="pi_kit_1", amount=999))
+    assert r.status_code == 200
+    assert cram_kit.owns_kit(uid) is True
+    _webhook_post(_dispute_event("evt_dp_k3", created=1893458000,
+                                 payment_intent="pi_kit_1", amount=999))
+    r = _webhook_post(_dispute_event("evt_dp_k4", etype="charge.dispute.closed",
+                                     status="lost", created=1893459000,
+                                     payment_intent="pi_kit_1", amount=999))
+    assert r.status_code == 200
+    assert cram_kit.owns_kit(uid) is False
+    with db.SessionLocal() as s:
+        row = s.query(CramKitPurchase).first()
+        assert row.status == "refunded"
