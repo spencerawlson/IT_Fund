@@ -8682,5 +8682,1013 @@ export default {
     },
     "summary": "Évaluation des fournisseurs, contrats et stratégies de sortie efficaces.",
     "title": "Gouvernance des tiers et continuité : scénarios"
+  },
+  "cy-web": {
+    "title": "Attaques contre les applications web",
+    "summary": "OWASP Top 10 et laboratoires de style PortSwigger.",
+    "cards": {
+      "633f08d0-6d4f-4c10-bd2a-deed4f679cef": {
+        "q": "Quel est le risque n° 1 de l’OWASP Top 10 (2021) ?",
+        "a": "Contrôle d’accès défaillant (Broken Access Control)",
+        "x": "Par exemple, remplacer /account?id=123 par 124 (IDOR). Ce risque reste n° 1 dans l’OWASP Top 10:2025, qui y intègre le SSRF.",
+        "wrong": [
+          "Injection",
+          "Défaillances cryptographiques (Cryptographic Failures)",
+          "Mauvaise configuration de sécurité (Security Misconfiguration)"
+        ]
+      },
+      "e17a6cb1-2a58-4bd1-8fb3-f3a941a1097f": {
+        "q": "Qu’est-ce qu’une faille IDOR ?",
+        "a": "Accéder aux objets d’autrui en modifiant un identifiant",
+        "x": "Insecure Direct Object Reference : vérifiez l’autorisation côté serveur à chaque requête.",
+        "wrong": [
+          "Injecter du SQL dans l’identifiant d’un objet de la requête",
+          "Un bug du navigateur dans la mise en cache des objets",
+          "Une attaque DNS contre le stockage d’objets"
+        ]
+      },
+      "f79b93f0-edb1-459e-bf94-e53e509f4e78": {
+        "q": "Qu’est-ce qu’une attaque SSRF ?",
+        "a": "Faire envoyer par le serveur des requêtes vers des cibles internes ou non prévues",
+        "x": "Dans le cloud, une SSRF peut atteindre le service de métadonnées (169.254.169.254). Utilisez IMDSv2.",
+        "wrong": [
+          "Exécuter un script dans le navigateur d’autres utilisateurs au moyen d’une charge stockée",
+          "Voler des cookies de session grâce à une faille XSS dans une page",
+          "Attaquer un formulaire de connexion par force brute"
+        ]
+      },
+      "ed1b4279-9334-4781-98f6-c6eacd7325d8": {
+        "q": "Qu’est-ce que la traversée de répertoires (path traversal) ?",
+        "a": "Utiliser des séquences ../ pour lire des fichiers hors du dossier prévu",
+        "x": "Normalisez les chemins et utilisez des listes d’autorisation.",
+        "wrong": [
+          "Modifier l’URL pour envoyer le navigateur vers un autre site web",
+          "Une boucle de routage entre deux serveurs web",
+          "Un DNS rebinding pour atteindre des hôtes internes"
+        ]
+      },
+      "7be2238e-1543-409e-afc8-13556c0486e2": {
+        "q": "Qu’est-ce qu’une attaque XSS stockée ?",
+        "a": "Un script malveillant enregistré sur le serveur et servi à chaque visiteur",
+        "x": "Le XSS réfléchi rebondit sur une seule requête ; le XSS DOM se trouve dans le JavaScript côté client.",
+        "wrong": [
+          "Un script renvoyé par une seule requête, qui touche uniquement la personne qui clique",
+          "Une procédure stockée SQL qui renvoie un script à l’administrateur",
+          "Une image en cache qui contient un script"
+        ]
+      },
+      "9adac1d4-e78e-4487-a8dd-650f74384c42": {
+        "q": "Quel attribut de cookie empêche JavaScript de lire le cookie ?",
+        "a": "HttpOnly",
+        "x": "Secure = HTTPS uniquement ; SameSite limite l’envoi entre sites.",
+        "wrong": [
+          "Secure",
+          "SameSite",
+          "Domain"
+        ]
+      },
+      "8619ea4e-e1ea-49c0-bb6a-bcf9a9909757": {
+        "q": "Quelle faiblesse des JWT faut-il tester ?",
+        "a": "L’acceptation de alg \"none\" ou d’une clé de signature faible",
+        "x": "Vérifiez toujours la signature avec un algorithme attendu et fixé à l’avance.",
+        "wrong": [
+          "Un JWT est toujours chiffré, donc ses données sont illisibles",
+          "Un JWT ne peut pas contenir de date d’expiration",
+          "Un JWT interroge directement la base de données"
+        ]
+      },
+      "f66a7f12-4b9e-4ad1-a726-707cd8dfff7a": {
+        "q": "Quel outil est le proxy d’interception de référence pour tester des applications web ?",
+        "a": "Burp Suite (l’édition Community est gratuite)",
+        "x": "OWASP ZAP est une alternative entièrement gratuite.",
+        "wrong": [
+          "Wireshark",
+          "Nikto",
+          "Metasploit, avec ses modules auxiliaires HTTP"
+        ]
+      },
+      "bb805422-d7b7-4fc8-a617-7cf5bb7f3eb8": {
+        "q": "Qu’est-ce que l’injection de commandes ?",
+        "a": "Faire exécuter des commandes du système par le serveur au moyen d’une saisie",
+        "x": "Par exemple, un formulaire de ping qui accepte \"8.8.8.8; cat /etc/passwd\".",
+        "wrong": [
+          "Faire exécuter du SQL injecté par la base de données",
+          "Injecter du CSS pour changer l’apparence d’une page",
+          "Remplacer la méthode HTTP GET par POST pour contourner les filtres du serveur"
+        ]
+      },
+      "a187e1a9-1912-41d2-8eb4-1d65019cade8": {
+        "q": "Que désigne « Security Misconfiguration » ?",
+        "a": "Des réglages par défaut non sûrs, des erreurs trop bavardes, du stockage ouvert, des fonctions inutiles",
+        "x": "Durcissez avec des configurations de référence et des analyses automatisées.",
+        "wrong": [
+          "Une vulnérabilité zero-day non corrigée dans le framework web lui-même, inconnue de son éditeur",
+          "Uniquement des mots de passe faibles",
+          "Un seul correctif manquant"
+        ]
+      },
+      "2cbbab14-addf-476a-977f-4f2042c222ed": {
+        "q": "Qu’est-ce que la désérialisation non sécurisée ?",
+        "a": "Convertir en objets des données sérialisées non fiables, ce qui permet d’exécuter du code",
+        "x": "Classée en 2021 dans Software and Data Integrity Failures.",
+        "wrong": [
+          "Chiffrer du JSON avant de l’envoyer",
+          "Compresser le corps des requêtes",
+          "Analyser dans le navigateur le HTML renvoyé par le serveur"
+        ]
+      },
+      "d9180d74-136f-43a2-af04-ab27023fc50c": {
+        "q": "Que fait une Content Security Policy ?",
+        "a": "Elle limite les sources depuis lesquelles une page peut charger des scripts et du contenu",
+        "x": "Une mesure de défense en profondeur efficace contre le XSS.",
+        "wrong": [
+          "Elle chiffre le contenu de la page pendant son transport entre le serveur et le navigateur",
+          "Elle bloque les injections SQL dans les champs de formulaire",
+          "Elle active les attributs HttpOnly et Secure sur tous les cookies de la page"
+        ]
+      }
+    }
+  },
+  "cy-detection": {
+    "title": "Ingénierie de la détection",
+    "summary": "Écriture et réglage des détections : Sigma, YARA et requêtes.",
+    "cards": {
+      "9700d4e1-751b-4d61-9cfc-3c11df6485ca": {
+        "q": "Qu’est-ce que Sigma ?",
+        "a": "Un format générique de règles de détection sur les journaux, indépendant du SIEM",
+        "x": "Une seule règle Sigma se convertit en requêtes Splunk, Elastic ou Sentinel.",
+        "wrong": [
+          "Une famille de logiciels malveillants",
+          "Un format de capture de paquets pour stocker le trafic réseau d’une entreprise",
+          "Un scanner de vulnérabilités"
+        ]
+      },
+      "08cee011-79d3-42df-98e6-943f3b319680": {
+        "q": "Qu’est-ce que YARA ?",
+        "a": "Des règles de recherche de motifs pour identifier les fichiers malveillants",
+        "x": "Des chaînes et des conditions, utilisées par les scanners et les bacs à sable.",
+        "wrong": [
+          "Un format de journal utilisé par les agents des postes pour les événements de processus",
+          "Une liste d’empreintes de fichiers malveillants connus",
+          "Un flux de renseignement sur les menaces"
+        ]
+      },
+      "c9ec0404-b5a3-4f7e-b851-4fe33efb085b": {
+        "q": "Que sont Snort et Suricata ?",
+        "a": "Des moteurs IDS/IPS réseau open source",
+        "x": "Des règles de signature comparées au trafic réseau.",
+        "wrong": [
+          "Des agents qui transmettent les événements à un SIEM",
+          "Des outils pour casser des mots de passe",
+          "Des agents EDR installés sur les postes"
+        ]
+      },
+      "97aae528-e60e-436e-a071-1812283a2a86": {
+        "q": "Détection par signature ou par anomalie : quelle différence ?",
+        "a": "La signature reconnaît des motifs malveillants connus ; l’anomalie signale un écart par rapport à la normale",
+        "x": "Les signatures ratent les attaques nouvelles ; les anomalies produisent plus de bruit.",
+        "wrong": [
+          "L’anomalie reconnaît des motifs malveillants connus ; la signature signale un écart par rapport à la normale",
+          "La détection par anomalie compare des empreintes de fichiers",
+          "La détection par signature repose uniquement sur l’apprentissage automatique"
+        ]
+      },
+      "a2657d7c-52b8-44e0-b86a-e44fd80f3f39": {
+        "q": "Pourquoi relier les détections aux techniques ATT&CK ?",
+        "a": "Pour mesurer la couverture et trouver les lacunes",
+        "x": "Une carte de chaleur montre vos angles morts.",
+        "wrong": [
+          "Parce que la loi l’exige",
+          "Pour accélérer les recherches dans le SIEM",
+          "Pour ne plus avoir à tester les détections en laboratoire"
+        ]
+      },
+      "30e6115b-c78f-4e7e-8af0-edf0cdc40fdc": {
+        "q": "Qu’est-ce que la « detection as code » ?",
+        "a": "Des règles stockées dans git, testées, relues et déployées par CI",
+        "x": "Elle apporte la rigueur du génie logiciel au contenu du SOC.",
+        "wrong": [
+          "L’affichage des règles de détection sous forme de graphiques en direct dans le SIEM",
+          "L’écriture d’exploits pour tester le SOC",
+          "Le masquage de la logique de détection aux attaquants"
+        ]
+      },
+      "2b2473c3-4e61-4881-91a0-fd9f3e18956a": {
+        "q": "Quel est un indicateur courant d’abus de PowerShell ?",
+        "a": "Des commandes encodées (-enc) et des téléchargements exécutés en mémoire",
+        "x": "Activez Script Block Logging (Event ID 4104).",
+        "wrong": [
+          "L’exécution de Get-Help dans une session interactive d’administrateur",
+          "L’utilisation de PowerShell par un utilisateur ordinaire",
+          "L’exécution de scripts signés par l’entreprise"
+        ]
+      },
+      "f2fdf2a2-cd83-4cd5-9d16-ba9e6c1542ed": {
+        "q": "Qu’est-ce que le beaconing ?",
+        "a": "Des appels réguliers et périodiques d’un logiciel malveillant vers son C2",
+        "x": "Repérez-le par des intervalles et des tailles constants dans les données réseau.",
+        "wrong": [
+          "Des points d’accès Wi-Fi qui annoncent régulièrement leur SSID aux appareils",
+          "Le vidage d’un cache DNS",
+          "Le trafic normal des mises à jour"
+        ]
+      },
+      "c9fd3cb9-b567-4b82-8343-16e61042f90f": {
+        "q": "Qu’est-ce que le tunneling DNS ?",
+        "a": "Cacher des données ou du C2 dans des requêtes et réponses DNS",
+        "x": "Cherchez des sous-domaines longs et très aléatoires, et un grand volume de requêtes.",
+        "wrong": [
+          "Garder les réponses DNS en cache pour accélérer les recherches répétées",
+          "Signer les réponses DNS avec DNSSEC",
+          "Utiliser un DNS différent pour les noms internes"
+        ]
+      },
+      "863055c2-16a1-49cf-8b29-c64cda1fcd40": {
+        "q": "Que signifie « living off the land » (LOLBins) ?",
+        "a": "Détourner des outils intégrés au système, comme certutil ou rundll32",
+        "x": "Difficile à bloquer ; repérez les processus parents/enfants et les arguments inhabituels.",
+        "wrong": [
+          "Installer un nouveau logiciel malveillant sur mesure, jamais vu auparavant",
+          "Utiliser des services cloud pour le C2",
+          "Entrer physiquement dans les locaux"
+        ]
+      },
+      "8bdf908f-f3b7-42e4-88b1-1cfe2dc6c076": {
+        "q": "Comment vérifier qu’une détection fonctionne ?",
+        "a": "Reproduire la technique sans danger et confirmer que l’alerte se déclenche",
+        "x": "Testez d’abord en laboratoire ou dans un environnement contrôlé.",
+        "wrong": [
+          "Attendre une vraie attaque en production et voir si l’alerte se déclenche",
+          "Relire deux fois la logique de la règle",
+          "Demander au fournisseur de confirmer qu’elle fonctionne"
+        ]
+      },
+      "14cfd162-e478-4b10-9d67-cfc1a081721c": {
+        "q": "Scan de vulnérabilités avec ou sans identifiants : quelle différence ?",
+        "a": "Avec identifiants, il se connecte et trouve en profondeur ; sans, il ne voit que ce qui est exposé au réseau",
+        "x": "Le scan avec identifiants trouve les correctifs manquants et les mauvais réglages, mais exige des comptes protégés et des fenêtres de maintenance.",
+        "wrong": [
+          "Avec identifiants, il est plus rapide mais superficiel ; sans identifiants, il est plus lent mais va plus en profondeur",
+          "Sans identifiants, le scan voit plus de détails",
+          "Les deux donnent des résultats identiques"
+        ]
+      },
+      "97831102-52bd-4271-9752-75fab69bd932": {
+        "q": "CVSS 9.8 ou CVSS 4.2 : que vous dit ce chiffre ?",
+        "a": "La gravité : 9.8 est critique, 4.2 est moyen",
+        "x": "Plages : aucune 0, faible 0.1–3.9, moyenne 4.0–6.9, élevée 7.0–8.9, critique 9.0–10.",
+        "wrong": [
+          "Seulement la facilité d’exploitation de la faille",
+          "Si un correctif est disponible",
+          "Combien de systèmes sont touchés"
+        ]
+      },
+      "28f33076-eba3-4d28-abd3-53c929456c22": {
+        "q": "Un vecteur CVSS indique AV:N/AC:L/PR:N/UI:N/S:U. Que décrit-il ?",
+        "a": "Exploitable à distance, peu complexe, sans privilèges ni action de l’utilisateur",
+        "x": "Le pire cas d’exploitabilité : traitez ces failles en premier.",
+        "wrong": [
+          "Une attaque locale qui exige un accès physique à la machine visée",
+          "Une faille exploitable uniquement par hameçonnage",
+          "Une faille de déni de service uniquement"
+        ]
+      },
+      "004c83ed-20ff-4110-bba2-3629e6933b8f": {
+        "q": "Pourquoi le score de base CVSS ne suffit-il pas pour fixer les priorités ?",
+        "a": "Il ignore votre environnement : valeur de l’actif, exposition, exploitation en cours",
+        "x": "Combinez CVSS avec EPSS, KEV et la criticité des actifs.",
+        "wrong": [
+          "Les scores CVSS sont généralement faux",
+          "Les scores ne changent jamais après publication, donc ils deviennent vite périmés",
+          "CVSS ne concerne que Linux"
+        ]
+      },
+      "54dd6387-8e1b-4775-a77e-9650534d227e": {
+        "q": "Une vulnérabilité critique n’a pas encore de correctif. Que faire en attendant ?",
+        "a": "Réduire l’exposition par un autre moyen",
+        "x": "C’est une mesure compensatoire. Documentez-la comme une acceptation du risque ou une exception avec une date de fin.",
+        "wrong": [
+          "Publier la faille pour que tout le monde la connaisse",
+          "Déconnecter toutes les machines jusqu’au correctif",
+          "Ne rien faire avant le correctif de l’éditeur"
+        ]
+      },
+      "a7f7f845-b29c-41e2-ae2e-a40f3b2842cb": {
+        "q": "Qu’est-ce qu’une exception de vulnérabilité, et quel est son danger ?",
+        "a": "Une acceptation formelle du risque, limitée dans le temps",
+        "x": "Revoyez les exceptions à la date prévue, sinon elles deviennent des failles permanentes.",
+        "wrong": [
+          "Un système qui a déjà reçu son correctif",
+          "Un résultat confirmé comme faux positif",
+          "Un scan ignoré parce qu’il échoue à chaque exécution"
+        ]
+      },
+      "9560c405-6e51-470a-84be-2ecd688ad1d9": {
+        "q": "Analyse de vulnérabilités par agent ou par le réseau : quelle différence ?",
+        "a": "L’agent rend compte en continu, même hors du réseau ; le scan réseau exige une machine joignable",
+        "x": "Les agents conviennent aux portables et au cloud ; les scans réseau aux infrastructures fixes.",
+        "wrong": [
+          "L’agent trouve toujours moins de failles qu’un scan réseau, car il ne voit que les logiciels de sa propre machine",
+          "Le scan réseau exige des agents installés",
+          "Les deux voient exactement les mêmes machines"
+        ]
+      },
+      "7499cfdf-b498-42d6-8f63-e73c98179759": {
+        "q": "Scan de découverte ou scan de vulnérabilités : quelle différence ?",
+        "a": "La découverte trouve les machines et ports actifs ; l’autre y cherche des faiblesses",
+        "x": "Lancez d’abord la découverte pour que rien n’échappe au scan de vulnérabilités.",
+        "wrong": [
+          "Le scan de vulnérabilités corrige les machines testées ; la découverte ne fait que les lister",
+          "Le scan de découverte corrige les failles trouvées",
+          "C’est le scan de vulnérabilités qui trouve les machines actives"
+        ]
+      },
+      "464c700a-8cdd-4815-b2ff-9fa2d466e589": {
+        "q": "À quelle fréquence lancer les scans de vulnérabilités ?",
+        "a": "En continu ou régulièrement, et après tout changement important",
+        "x": "Prévoyez aussi un rythme de scans authentifiés pour une couverture en profondeur.",
+        "wrong": [
+          "Une fois par an, avant l’audit",
+          "Seulement après chaque correctif, pour confirmer que la correction a fonctionné",
+          "Jamais sur les systèmes de production"
+        ]
+      },
+      "d409b683-5620-4507-87d9-a2ae895a091d": {
+        "q": "Un scan signale 10 000 résultats. Que faites-vous EN PREMIER ?",
+        "a": "Trier selon l’exploitabilité et la criticité des actifs",
+        "x": "KEV, exposition à Internet et actifs vitaux valent mieux qu’un tableau géant.",
+        "wrong": [
+          "Corriger d’abord les résultats les plus anciens",
+          "Relancer le scan avant toute autre action",
+          "Jeter le rapport et lancer un scan plus limité le trimestre prochain"
+        ]
+      },
+      "6a890ed5-0786-44fc-baa8-a6fad5746860": {
+        "q": "Dans la gestion des vulnérabilités, qu’est-ce qu’un faux positif ?",
+        "a": "Un problème signalé qui n’est pas exploitable",
+        "x": "Vérifiez avant de confier le travail aux ingénieurs, sinon ils perdent du temps.",
+        "wrong": [
+          "Une vraie vulnérabilité que le scan n’a pas signalée",
+          "Une vraie faille correctement signalée",
+          "La même faille signalée deux fois"
+        ]
+      },
+      "b92d50af-ed76-4c65-b69e-24554de1fbb7": {
+        "q": "Gestion des correctifs : pourquoi prévoir des fenêtres de maintenance ?",
+        "a": "Pour appliquer les correctifs à des moments convenus qui gênent peu l’activité",
+        "x": "Pour un problème critique, un correctif d’urgence peut sortir de la fenêtre.",
+        "wrong": [
+          "Parce que les correctifs sont facultatifs en dehors de la fenêtre",
+          "Parce que la fenêtre est réservée à la maintenance du matériel, pas aux correctifs",
+          "Pour éviter de tester les correctifs"
+        ]
+      },
+      "c39840f2-fbf5-4a30-825e-61f662ffb9fa": {
+        "q": "Dans une chaîne SIEM, que fait le collecteur (forwarder) ?",
+        "a": "Il recueille les journaux à la source et les envoie au SIEM",
+        "x": "Splunk Universal Forwarder, Winlogbeat, syslog-ng.",
+        "wrong": [
+          "Il analyse les logiciels malveillants trouvés dans les journaux avant l’envoi",
+          "Il bloque les attaquants à la source des journaux",
+          "Il chiffre les disques de la machine source"
+        ]
+      },
+      "c517b216-e597-40e8-b61b-a6fa2ecf4ab2": {
+        "q": "Qu’est-ce que la normalisation des journaux (parsing) ?",
+        "a": "Convertir divers formats de journaux en un seul schéma commun",
+        "x": "Une seule requête peut alors chercher dans les journaux du pare-feu, de Windows et du proxy.",
+        "wrong": [
+          "Supprimer les anciens journaux pour accélérer les recherches récentes",
+          "Compresser les journaux pour gagner de la place",
+          "Chiffrer les journaux pour les stocker"
+        ]
+      },
+      "a73820b4-328e-44d8-baab-b1d9520dcb75": {
+        "q": "Règle de corrélation ou alerte simple : quelle différence ?",
+        "a": "La corrélation relie des événements : des échecs de connexion PUIS un succès depuis un nouveau pays",
+        "x": "Les alertes sur un seul événement font plus de bruit ; la corrélation ajoute du contexte.",
+        "wrong": [
+          "L’alerte simple relie plusieurs événements ; la règle de corrélation se déclenche sur un seul événement isolé",
+          "Les règles de corrélation sont toujours plus lentes",
+          "Les alertes n’ont besoin d’aucune règle pour se déclencher"
+        ]
+      },
+      "d511a95a-767e-4eef-8aec-6450309e7282": {
+        "q": "Un analyste crée un tableau de bord des domaines les plus bloqués. À quoi sert un tableau de bord ?",
+        "a": "À voir la situation d’un coup d’œil, avec des données mises à jour en continu",
+        "x": "Un rapport est figé à une date et se distribue ; un tableau de bord est en direct.",
+        "wrong": [
+          "À conserver des preuves pour un tribunal",
+          "À bloquer les domaines affichés dès qu’ils apparaissent sur le graphique",
+          "À appliquer les correctifs aux systèmes touchés"
+        ]
+      },
+      "b4ff64e4-a4cf-473b-b058-01ed43b0edf3": {
+        "q": "Stockage de journaux chaud, tiède ou froid : quelle différence ?",
+        "a": "Chaud : rapide et récent ; tiède : plus lent, sur des mois ; froid : archive bon marché",
+        "x": "Adaptez les niveaux de conservation aux enquêtes et aux obligations légales.",
+        "wrong": [
+          "Des niveaux nommés selon la température mesurée dans la salle des serveurs",
+          "Des niveaux selon la charge du processeur",
+          "Des niveaux selon la vitesse du réseau"
+        ]
+      },
+      "a16ed15b-250b-4ef4-8eb4-025ff87041e7": {
+        "q": "Que signifie EPS, et pourquoi le SOC s’y intéresse-t-il ?",
+        "a": "Événements par seconde : le débit d’ingestion prévu par la licence du SIEM",
+        "x": "Au-delà de cette limite, des journaux sont perdus : réglez les sources trop bavardes.",
+        "wrong": [
+          "E-mails par seconde : le débit de la passerelle de messagerie",
+          "Erreurs par scan : les vérifications échouées dans un rapport de vulnérabilités",
+          "Équipements par sous-réseau"
+        ]
+      },
+      "b322d269-729c-4af3-9ebd-02a30f8a663a": {
+        "q": "Une règle SIEM se déclenche 5 000 fois par jour, avec 2 vrais positifs. Quel est le problème ?",
+        "a": "La règle manque de filtres : beaucoup de bruit, peu de fiabilité",
+        "x": "Ajoutez des listes d’autorisation, des seuils ou une corrélation avant de la désactiver.",
+        "wrong": [
+          "Le SIEM est en panne et doit être remplacé par un meilleur produit",
+          "Des attaquants sont actifs partout dans le réseau",
+          "Des journaux manquent à la source"
+        ]
+      },
+      "413a3433-8044-46da-88cc-f79a3a767696": {
+        "q": "Pourquoi examiner les journaux même sans alerte ?",
+        "a": "La recherche de menaces et les audits trouvent ce que les détections ont manqué",
+        "x": "L’examen planifié des journaux est une mesure détective.",
+        "wrong": [
+          "Tous les cadres de conformité l’exigent chaque jour",
+          "Les alertes ne manquent jamais rien",
+          "La conformité interdit d’examiner les journaux sans qu’une alerte se soit déclenchée"
+        ]
+      },
+      "f6f8095e-1fa0-442d-b029-b86cb4b1315f": {
+        "q": "Playbook ou runbook : quelle différence ?",
+        "a": "Playbook : le plan de réponse global pour un type d’incident, souvent automatisé dans un SOAR ; runbook : la procédure détaillée, étape par étape",
+        "x": "Les définitions varient selon les fournisseurs ; dans les SOC, le playbook orchestre souvent la réponse et appelle des runbooks pour chaque tâche.",
+        "wrong": [
+          "C’est le même document",
+          "Le playbook est une liste imprimée ; le runbook est du code exécutable",
+          "Runbook : le plan de réponse global pour un type d’incident, souvent automatisé dans un SOAR ; playbook : une seule étape manuelle à l’intérieur de ce plan"
+        ]
+      },
+      "0b7c250a-a714-430f-a6b0-80a311c8fe16": {
+        "q": "Un e-mail d’hameçonnage arrive. Quel est le playbook SOAR idéal ?",
+        "a": "Extraire liens et pièces jointes, tester en bac à sable, chercher dans les boîtes, mettre en quarantaine, bloquer les IoC",
+        "x": "Quelques minutes au lieu de plusieurs heures, de la même façon à chaque fois.",
+        "wrong": [
+          "Supprimer l’e-mail de toutes les boîtes et fermer le ticket",
+          "Appeler le destinataire pour savoir s’il a cliqué",
+          "Répondre à l’expéditeur pour confirmer que le lien est sûr"
+        ]
+      },
+      "64489567-b79a-4ce0-8fe2-52fd304eb3e7": {
+        "q": "Que faut-il automatiser EN PREMIER avec un SOAR ?",
+        "a": "Les tâches fréquentes et simples : enrichissement, tickets, blocage d’IoC",
+        "x": "Gardez les humains pour les décisions nouvelles et ambiguës.",
+        "wrong": [
+          "Les décisions de commandement pendant un incident",
+          "Les notifications légales et réglementaires, car leurs délais sont stricts",
+          "Le remplacement complet des analystes"
+        ]
+      },
+      "036ec8b5-d0ba-4779-b5f6-51cb99e09be2": {
+        "q": "Quel est le risque d’une correction entièrement automatique, sans contrôle humain ?",
+        "a": "Un faux positif peut causer une panne, par exemple isoler le portable de la direction",
+        "x": "Commencez avec une validation humaine, puis automatisez peu à peu.",
+        "wrong": [
+          "Elle agit trop vite pour que les analystes comprennent ce qu’elle a fait et pourquoi",
+          "Elle coûte plus cher qu’un contrôle manuel",
+          "Il n’y a aucun risque une fois les règles testées"
+        ]
+      },
+      "e22b6209-0d9e-4f07-951d-a638946b156d": {
+        "q": "SOAR : « orchestration » ou « automatisation », quelle différence ?",
+        "a": "L’orchestration relie les outils en un seul processus ; l’automatisation exécute les étapes",
+        "x": "L’orchestration est le chef d’orchestre, l’automatisation les musiciens.",
+        "wrong": [
+          "L’automatisation relie les outils en un seul processus ; l’orchestration exécute les étapes",
+          "L’orchestration est faite à la main par les analystes",
+          "L’automatisation n’a besoin d’aucun outil connecté"
+        ]
+      },
+      "e6869347-6e64-48db-80de-1d89274216e9": {
+        "q": "Capture complète de paquets ou NetFlow : quand utiliser chacun ?",
+        "a": "PCAP pour analyser le contenu en détail ; NetFlow pour savoir qui a parlé à qui, à grande échelle",
+        "x": "PCAP est lourd ; NetFlow est fait de métadonnées, peu coûteuses à garder longtemps.",
+        "wrong": [
+          "PCAP est toujours préférable, donc NetFlow est inutile dans un réseau d’entreprise moderne",
+          "NetFlow contient les données échangées, donc PCAP est redondant",
+          "Aucun des deux n’aide une enquête"
+        ]
+      },
+      "5b4cd3b4-91b3-49ff-89cf-efaa80b985aa": {
+        "q": "Qu’enregistre NetFlow/IPFIX ?",
+        "a": "Les métadonnées des flux : adresses IP et ports, protocole, octets, horodatage",
+        "x": "Pas de contenu, mais assez pour repérer le beaconing et l’exfiltration.",
+        "wrong": [
+          "Le contenu des e-mails",
+          "Les mots de passe saisis à la connexion et les adresses web visitées par chaque utilisateur",
+          "Des captures d’écran des postes"
+        ]
+      },
+      "a38d1cf9-b93e-49b9-81c7-e17f13b2f1d5": {
+        "q": "Syslog : « facility » ou « severity », quelle différence ?",
+        "a": "Facility nomme le sous-système ; severity note l’urgence de 0 à 7",
+        "x": "Exemples de facility : auth, kern, mail. Severity : 0 Emergency … 7 Debug. authpriv avec des échecs de connexion est un classique de la recherche de menaces.",
+        "wrong": [
+          "Severity nomme le sous-système ; facility note l’urgence de 0 à 7",
+          "Facility est le port réseau utilisé par syslog",
+          "Severity est l’adresse IP de l’émetteur"
+        ]
+      },
+      "d7e42de3-149f-40c1-a751-ed76f6800486": {
+        "q": "Que sont CEF et LEEF ?",
+        "a": "Des formats de journaux structurés qui facilitent l’analyse",
+        "x": "Des journaux structurés valent mieux que des regex sur du texte brut.",
+        "wrong": [
+          "Des algorithmes qui chiffrent les journaux pendant leur transport",
+          "Des marques de pare-feu",
+          "Des familles de logiciels malveillants"
+        ]
+      },
+      "b667a07e-5f53-43b0-851f-8621d54ccf91": {
+        "q": "Capturer le trafic avec un TAP réseau ou un port SPAN : quelle différence ?",
+        "a": "TAP : copie passive, sans perte ; SPAN : miroir du commutateur, avec pertes possibles sous charge",
+        "x": "Utilisez des TAP pour les liens critiques et l’analyse forensique.",
+        "wrong": [
+          "SPAN : copie passive, sans perte ; TAP : miroir du commutateur, avec pertes possibles sous forte charge",
+          "Un TAP exige des agents installés sur les machines",
+          "Les deux sont aussi fiables l’un que l’autre"
+        ]
+      },
+      "684b663d-9155-48fb-ab1e-87565506ce91": {
+        "q": "Pourquoi conserver les journaux DHCP pour la réponse aux incidents ?",
+        "a": "Ils relient une adresse IP à un nom ou une adresse MAC à un moment donné",
+        "x": "Sans eux, impossible de répondre à « quel portable était 10.4.2.88 ? ».",
+        "wrong": [
+          "Ils contiennent les mots de passe des utilisateurs",
+          "Ils bloquent les logiciels malveillants en refusant une adresse aux appareils inconnus",
+          "Ils améliorent les performances du Wi-Fi"
+        ]
+      },
+      "b0371cc4-093e-4608-bca0-6b95770265c9": {
+        "q": "À quoi servent les métadonnées quand le contenu est chiffré ?",
+        "a": "TLS cache le contenu, mais pas les extrémités, les horaires, les tailles ni les certificats",
+        "x": "Les empreintes JA3 et la taille des flux trahissent encore le C2.",
+        "wrong": [
+          "À rien : le trafic chiffré ne laisse aucune trace utile pour une enquête de sécurité",
+          "À déchiffrer le contenu",
+          "À remplacer un mandat judiciaire"
+        ]
+      },
+      "935645ac-9425-4d75-8990-1fab10652fd7": {
+        "q": "Qu’apportent les résultats d’un scan de vulnérabilités au SOC ?",
+        "a": "Les faiblesses connues de chaque actif, pour situer les alertes",
+        "x": "Une alerte sur une machine qui a la CVE critique correspondante passe en tête de file.",
+        "wrong": [
+          "La détection en temps réel des attaques en cours sur chaque actif",
+          "Les mots de passe des utilisateurs",
+          "Le contenu des e-mails"
+        ]
+      },
+      "1826259e-bc56-4dd9-b512-5034b7c09df2": {
+        "q": "Un analyste a besoin des octets exacts d’un téléchargement suspect. Quelle source utiliser ?",
+        "a": "La capture complète de paquets, si elle a été conservée",
+        "x": "Sinon, utilisez les journaux du proxy et la télémétrie du poste.",
+        "wrong": [
+          "Les enregistrements NetFlow",
+          "Le syslog du proxy web, qui note chaque téléchargement",
+          "Les journaux de requêtes DNS"
+        ]
+      },
+      "9a45c0fd-58fd-4d86-9155-5ccfa2b89af9": {
+        "q": "sFlow ou NetFlow : quelle différence ?",
+        "a": "sFlow échantillonne les paquets ; NetFlow enregistre en principe chaque flux",
+        "x": "sFlow est plus léger sur les liens rapides ; NetFlow sans échantillonnage est plus complet (NetFlow échantillonné existe aussi).",
+        "wrong": [
+          "sFlow est chiffré, alors que NetFlow ne l’est pas",
+          "NetFlow échantillonne les paquets ; sFlow enregistre en principe chaque flux",
+          "C’est le même protocole"
+        ]
+      }
+    }
+  },
+  "cy-ir-forensics": {
+    "title": "Réponse aux incidents et analyse forensique",
+    "summary": "Gestion d'un incident, préservation des preuves et reprise.",
+    "cards": {
+      "ac077dff-8885-488a-89da-af753026d957": {
+        "q": "Pourquoi faire une image de la mémoire avant d’éteindre la machine ?",
+        "a": "La RAM contient les processus, les connexions, les clés et les malwares sans fichier",
+        "x": "Outils : WinPmem, LiME ; analysez avec Volatility.",
+        "wrong": [
+          "La RAM est copiée automatiquement sur le disque lors d’un arrêt normal du système",
+          "Les disques perdent leurs données sans courant",
+          "Le système exige une image de la mémoire avant l’arrêt"
+        ]
+      },
+      "24a54996-34f3-4e2f-9409-c3a5fffdc3a6": {
+        "q": "Qu’est-ce qu’une image forensique, par rapport à une simple copie ?",
+        "a": "Une copie bit à bit, avec l’espace supprimé et non alloué",
+        "x": "Vérifiez avec une empreinte avant et après.",
+        "wrong": [
+          "Une sauvegarde compressée des fichiers de l’utilisateur",
+          "Une copie du système de fichiers seulement, sans l’espace supprimé",
+          "Une capture d’écran du système en marche"
+        ]
+      },
+      "c4de7452-c671-404a-842d-9298a9098dd9": {
+        "q": "À quoi sert un bloqueur d’écriture (write blocker) ?",
+        "a": "À empêcher toute modification du support de preuve pendant l’acquisition",
+        "x": "Il préserve l’intégrité de la preuve et sa recevabilité.",
+        "wrong": [
+          "À chiffrer le disque de preuve",
+          "À bloquer tout le trafic réseau vers la machine suspecte pendant l’acquisition",
+          "À effacer le disque de destination"
+        ]
+      },
+      "c904a8e3-d8be-47c2-be78-0b1ce7401212": {
+        "q": "Qu’est-ce qu’une obligation de conservation légale (legal hold) ?",
+        "a": "L’ordre de ne pas supprimer des données pertinentes",
+        "x": "Elle passe avant les calendriers de conservation habituels.",
+        "wrong": [
+          "La retenue d’un suspect sur place en attendant la police",
+          "Le chiffrement des preuves pour leur stockage",
+          "Le blocage de l’adresse IP de l’attaquant"
+        ]
+      },
+      "8687d305-bce9-4595-9fdb-1799b4038c58": {
+        "q": "Qu’est-ce que l’analyse chronologique (timeline analysis) ?",
+        "a": "Classer les traces par heure pour reconstituer les actions de l’attaquant",
+        "x": "Des outils comme Plaso créent des super-chronologies.",
+        "wrong": [
+          "Planifier les sauvegardes sur plusieurs fuseaux horaires",
+          "Estimer l’objectif de temps de reprise",
+          "Fixer les dates et les heures du prochain test d’intrusion contre le réseau"
+        ]
+      },
+      "d7ff7bc4-7372-4881-a782-8c7d0cd02a7e": {
+        "q": "Confinement ou éradication : quelle différence ?",
+        "a": "Le confinement arrête la propagation ; l’éradication supprime la cause",
+        "x": "Ensuite, rétablissez les systèmes et surveillez une réinfection.",
+        "wrong": [
+          "C’est la même étape",
+          "L’éradication vient toujours avant le confinement dans le cycle du NIST",
+          "Le confinement supprime le logiciel malveillant"
+        ]
+      },
+      "460c4973-2719-4b2a-8a7b-0476c43ee060": {
+        "q": "Qu’est-ce qu’un bilan des leçons apprises (lessons learned) ?",
+        "a": "Un bilan après l’incident, sans chercher de coupable, pour améliorer les mesures",
+        "x": "Mettez ensuite à jour les playbooks et les détections.",
+        "wrong": [
+          "Un bilan pour décider qui doit être licencié",
+          "Une procédure judiciaire contre l’attaquant",
+          "Une réunion pour trouver quel membre du personnel a causé l’incident et le sanctionner"
+        ]
+      },
+      "7945a1c6-6901-4246-aaba-606ee6e3de48": {
+        "q": "Pourquoi communiquer hors bande pendant un incident majeur ?",
+        "a": "L’attaquant surveille peut-être les e-mails et le chat habituels",
+        "x": "Utilisez un canal séparé, prévu à l’avance.",
+        "wrong": [
+          "L’e-mail est trop lent pendant un incident",
+          "La réglementation impose le téléphone plutôt que l’e-mail pendant un incident",
+          "Le SOC surveille les e-mails du personnel"
+        ]
+      },
+      "4d6209fa-c4f0-4b95-ba50-952c234bbb86": {
+        "q": "Qu’est-ce qu’un playbook de réponse aux incidents ?",
+        "a": "Une procédure prévue à l’avance, étape par étape, pour un type d’incident",
+        "x": "Par exemple : hameçonnage, rançongiciel, compte compromis.",
+        "wrong": [
+          "Une liste des groupes d’attaquants connus et des secteurs qu’ils visent",
+          "Un rapport de test d’intrusion",
+          "Un inventaire des actifs touchés"
+        ]
+      },
+      "7fe5aa22-bac9-4274-b798-b4148e620845": {
+        "q": "Qui décide d’avertir ou non les autorités et les clients ?",
+        "a": "La direction avec le service juridique, selon les lois et les contrats",
+        "x": "Les délais varient : RGPD 72 heures ; SEC 4 jours ouvrés pour un incident important.",
+        "wrong": [
+          "L’analyste SOC qui a découvert l’incident, puisqu’il le connaît le mieux",
+          "L’équipe des relations publiques, sans avis juridique",
+          "L’administrateur du système touché"
+        ]
+      },
+      "b9cb6b13-eb1c-4e2d-ad4b-199f3625eabf": {
+        "q": "Quelle trace clé montre l’exécution de programmes sous Windows ?",
+        "a": "Les fichiers Prefetch (ainsi que Amcache et ShimCache)",
+        "x": "Ils montrent ce qui a été exécuté, et quand.",
+        "wrong": [
+          "Le fichier hosts",
+          "Le fichier d’échange, qui enregistre tous les programmes exécutés",
+          "Les fichiers desktop.ini"
+        ]
+      },
+      "28540a25-d4a1-4d7b-a976-28708dd09599": {
+        "q": "Quelles sont, dans l’ordre, les quatre phases du cycle classique de réponse aux incidents du NIST SP 800-61 (Rev. 2) ?",
+        "a": "Préparation ; détection et analyse ; confinement, éradication et rétablissement ; activité post-incident",
+        "x": "C’est dans la préparation que tout se joue. SP 800-61 Rev. 3 (2025) relie maintenant la réponse aux fonctions du NIST CSF 2.0, mais ce cycle reste le modèle courant.",
+        "wrong": [
+          "Identifier ; protéger ; détecter ; répondre",
+          "Détection ; confinement ; rétablissement ; leçons apprises",
+          "Préparation ; identification ; éradication ; rapport"
+        ]
+      },
+      "41d295a5-d45d-458b-b40f-cea0b95200e9": {
+        "q": "Que comprend la phase de préparation ?",
+        "a": "Playbooks, outils, sauvegardes, listes de contacts, formation, exercices sur table",
+        "x": "On n’invente pas une procédure au milieu d’un incident.",
+        "wrong": [
+          "L’achat d’une cyberassurance",
+          "Le recrutement d’un avocat externe",
+          "Rien avant une attaque, afin que les plans correspondent à l’incident réel"
+        ]
+      },
+      "a147fa52-30d5-41b7-bb18-a9ae607f644b": {
+        "q": "Détection et analyse : pourquoi forment-elles une seule phase ?",
+        "a": "Une alerte n’est pas un incident tant que l’analyse n’a pas confirmé sa portée et son impact",
+        "x": "Triez d’abord : validez, puis déclarez.",
+        "wrong": [
+          "Ce sont deux phases séparées dans le modèle du NIST",
+          "L’analyse attend la fin du confinement",
+          "Une alerte seule suffit pour déclarer un incident et commencer aussitôt le confinement"
+        ]
+      },
+      "d34898ad-120e-4e0e-a79f-d3b339efaa7a": {
+        "q": "Confinement à court terme ou à long terme : quelle différence ?",
+        "a": "Court terme : isoler tout de suite ; long terme : des correctifs solides sans arrêter l’activité",
+        "x": "Débranchez d’abord le câble réseau ; reconstruisez proprement ensuite.",
+        "wrong": [
+          "Court terme : corriger tous les systèmes ; long terme : isoler les machines du reste du réseau",
+          "Long terme : attendre que l’attaque s’arrête",
+          "Court terme : supprimer les preuves"
+        ]
+      },
+      "62013fee-a1dd-4900-a884-6a52d3bd640b": {
+        "q": "Un rançongiciel se propage. Quelle stratégie de confinement choisir ?",
+        "a": "Isoler tout de suite les machines touchées, SANS les éteindre",
+        "x": "L’arrêt efface les preuves en mémoire et peut déclencher une charge destructrice.",
+        "wrong": [
+          "Éteindre immédiatement toutes les machines",
+          "Le laisser s’exécuter pendant que vous observez",
+          "Contacter l’attaquant pour gagner du temps pendant la vérification des sauvegardes"
+        ]
+      },
+      "f630c6bb-9434-47c9-84de-f215598c5091": {
+        "q": "Quand vaut-il mieux effacer et reconstruire que nettoyer un logiciel malveillant ?",
+        "a": "Quand la persistance est incertaine : reconstruisez depuis un support sain",
+        "x": "Un nettoyage ne prouve pas qu’un rootkit a disparu.",
+        "wrong": [
+          "Dès que reconstruire est plus rapide que nettoyer, quel que soit le risque",
+          "Jamais ; il faut toujours nettoyer",
+          "Seulement pour les serveurs, jamais pour les portables"
+        ]
+      },
+      "48914d12-fe3c-4a9a-8df1-9dc21524fd0c": {
+        "q": "Que faut-il faire AVANT le rétablissement (remise en service) ?",
+        "a": "Vérifier l’éradication et confirmer un moyen de restauration sain",
+        "x": "Rétablir avec la même vulnérabilité, c’est se faire réinfecter.",
+        "wrong": [
+          "Restaurer d’abord la sauvegarde, puis vérifier si le malware a disparu",
+          "Avertir les clients avant toute autre chose",
+          "Payer la rançon pour obtenir la clé"
+        ]
+      },
+      "7b3d7c12-c647-4537-af89-618b298b76c3": {
+        "q": "Quels sont les deux résultats de l’activité post-incident ?",
+        "a": "Un bilan des leçons apprises et des améliorations concrètes des mesures",
+        "x": "Réinjectez les constats dans les détections et les playbooks.",
+        "wrong": [
+          "Des sanctions contre le personnel dont les erreurs ont causé l’incident",
+          "Une demande de budget plus élevé",
+          "Un communiqué de presse"
+        ]
+      },
+      "b13f054d-2984-4a82-9cc9-7d9bd1a9d540": {
+        "q": "Qu’est-ce qu’un exercice sur table (tabletop exercise) ?",
+        "a": "Une discussion guidée d’un scénario d’incident avec les parties prenantes",
+        "x": "Il teste le plan et les personnes sans toucher à la production.",
+        "wrong": [
+          "Une attaque réelle contre les systèmes de production avec la red team",
+          "Une simulation d’attaque automatisée en laboratoire",
+          "Une relecture des rapports d’incident de l’an dernier"
+        ]
+      },
+      "7285f717-fed0-4d85-9ab7-85a49e5aa0cd": {
+        "q": "Qui doit participer à la cellule de crise d’un incident ?",
+        "a": "Le responsable de la réponse, l’exploitation IT, la communication, le juridique et les métiers touchés",
+        "x": "Des rôles définis à l’avance valent mieux qu’une foule improvisée.",
+        "wrong": [
+          "Seulement la direction générale et le RSSI",
+          "Tout le service informatique, avec tous les fournisseurs, pour que personne ne manque une mise à jour",
+          "Uniquement l’équipe du SOC"
+        ]
+      },
+      "606d2036-807c-4ce9-9fc4-23893e264013": {
+        "q": "Quel est l’ordre de volatilité (RFC 3227) ?",
+        "a": "Du plus volatil au moins volatil : registres et cache du processeur, puis mémoire, avant le disque",
+        "x": "RFC 3227 : registres et cache ; tables de routage, ARP et processus, et mémoire ; fichiers temporaires ; disque ; journaux distants ; configuration physique ; supports d’archives.",
+        "wrong": [
+          "Le disque d’abord, car il contient le plus de données",
+          "Les journaux d’abord, car ils montrent la chronologie",
+          "Les sauvegardes d’abord, car ce sont les plus sûres"
+        ]
+      },
+      "44aeae8d-4503-40f3-b2a0-c1202efb99b5": {
+        "q": "Qu’est-ce que la chaîne de possession (chain of custody) ?",
+        "a": "Un suivi écrit et continu de qui a manipulé la preuve, quand et pourquoi",
+        "x": "Une interruption peut rendre la preuve irrecevable au tribunal.",
+        "wrong": [
+          "Un verrou qui protège les sacs de preuves dans une armoire fermée du SOC",
+          "Une suite de règles de pare-feu",
+          "Une note de passation entre équipes"
+        ]
+      },
+      "4dbc0c16-b116-4252-bca0-70089cc77f2b": {
+        "q": "Pourquoi calculer l’empreinte d’une preuve lors de l’acquisition ?",
+        "a": "Pour prouver plus tard que la copie est identique à l’original",
+        "x": "SHA-256 avant et après ; une différence indique une preuve altérée.",
+        "wrong": [
+          "Pour compresser la preuve afin qu’elle tienne sur un disque plus petit",
+          "Pour la chiffrer",
+          "Pour lui donner un nom de fichier"
+        ]
+      },
+      "be37e03c-113b-4dd5-87fe-870998837bd9": {
+        "q": "Un analyste trouve une clé USB dans le parking. Pourquoi ne pas la brancher ?",
+        "a": "Cela modifie les métadonnées et risque d’introduire un malware",
+        "x": "La curiosité est souvent le début d’un incident.",
+        "wrong": [
+          "Cela annule la garantie de l’ordinateur",
+          "Les clés trouvées ont des connecteurs dépassés",
+          "Les clés USB ne sont plus prises en charge par les systèmes actuels"
+        ]
+      },
+      "d510d2a0-2814-4c7b-855f-4dc9d0c897d3": {
+        "q": "Analyse forensique « dead-box » ou « live » : quelle différence ?",
+        "a": "Dead-box : image du disque d’une machine éteinte ; live : capture de la RAM d’un système en marche",
+        "x": "Commencez en live pour les données volatiles, puis passez en dead-box.",
+        "wrong": [
+          "Live : image prise après l’arrêt",
+          "Dead-box : toujours plus rapide, et elle recueille plus de données volatiles que l’analyse d’un système en marche",
+          "L’analyse live est illégale"
+        ]
+      },
+      "b4f390ea-b2a8-40f2-a2c9-7d40582a87f6": {
+        "q": "Après une panne, l’entreprise peut perdre au plus 1 heure de données, mais doit être de nouveau en ligne en 4 heures. Quelle valeur est le RPO ?",
+        "a": "La limite de 1 heure de perte de données est le RPO ; le délai de 4 heures est le RTO",
+        "x": "Le RPO fixe la fréquence des sauvegardes ; le RTO fixe la vitesse de reprise.",
+        "wrong": [
+          "Le délai de 4 heures est le RPO ; la limite de 1 heure est le RTO, car elle mesure la vitesse de reprise",
+          "Les deux valeurs sont des RPO ; le RTO mesure tout autre chose",
+          "La limite de 1 heure est le MTD ; le délai de 4 heures est le RPO"
+        ]
+      },
+      "205a598c-7e27-49d9-afcb-e2ae18dd1f02": {
+        "q": "Qu’est-ce que la règle de sauvegarde 3-2-1 ?",
+        "a": "3 copies, 2 supports différents, 1 hors site ou hors ligne",
+        "x": "La copie hors ligne ou isolée du réseau met en échec le rançongiciel.",
+        "wrong": [
+          "3 administrateurs, 2 clés, 1 coffre",
+          "3 sites, 2 fournisseurs cloud et 1 bandothèque, tous synchronisés",
+          "3 sauvegardes par jour"
+        ]
+      },
+      "42453706-cfa3-4e6b-9f11-8e460da9816e": {
+        "q": "Pourquoi faut-il tester les sauvegardes, et pas seulement les faire ?",
+        "a": "Une restauration jamais testée échoue au moment où vous en avez le plus besoin",
+        "x": "Les groupes de rançongiciels visent d’abord les sauvegardes.",
+        "wrong": [
+          "Les tests prennent trop de temps",
+          "Les sauvegardes n’échouent jamais",
+          "La plupart des auditeurs interdisent de tester une restauration sur la production"
+        ]
+      },
+      "229111c6-eb33-497d-8c93-75080b440d95": {
+        "q": "Continuité d’activité ou reprise après sinistre : quelle différence ?",
+        "a": "La continuité maintient l’activité pendant la perturbation ; la reprise rétablit ensuite l’informatique",
+        "x": "BC est le plan de l’entreprise, DR la reprise technique.",
+        "wrong": [
+          "La reprise maintient l’activité pendant la perturbation ; la continuité rétablit ensuite l’informatique",
+          "La continuité concerne seulement les inondations",
+          "La reprise après sinistre remplace la continuité"
+        ]
+      },
+      "623e2c90-4e7b-484c-a59d-b1f142b5bb05": {
+        "q": "Site chaud (hot site) ou site froid (cold site) : quelle différence ?",
+        "a": "Chaud : une réplique prête à fonctionner ; froid : un local vide à équiper",
+        "x": "Le site tiède est entre les deux. Votre RTO décide lequel vous payez.",
+        "wrong": [
+          "Ce sont des zones climatiques pour les centres de données",
+          "Le site chaud fonctionne en été et le site froid en hiver, selon le contrat",
+          "Le site froid prend le relais instantanément"
+        ]
+      },
+      "f0418a75-2a2e-43b8-b69e-077ad111b0e2": {
+        "q": "Quel est le rôle de la segmentation du réseau dans le confinement ?",
+        "a": "Des segments déjà prêts permettent d’isoler un VLAN sans arrêter l’entreprise",
+        "x": "La microsegmentation limite par défaut les mouvements latéraux.",
+        "wrong": [
+          "Elle accélère le trafic",
+          "Elle détecte automatiquement les logiciels malveillants sur chaque segment du réseau",
+          "Elle ne joue aucun rôle dans le confinement"
+        ]
+      },
+      "3df2fd7b-ce03-4bd1-b7f7-ea21fb1ab43b": {
+        "q": "Pourquoi changer tous les identifiants potentiellement exposés pendant l’éradication ?",
+        "a": "Les attaquants volent des identifiants ; un mot de passe réutilisé rouvre la porte",
+        "x": "Changez aussi les comptes de service et les clés d’API, pas seulement les mots de passe.",
+        "wrong": [
+          "Cela montre à la direction que l’équipe travaille",
+          "Seule la conformité l’exige",
+          "Un mot de passe ne peut pas fuiter pendant un incident, donc le changer est facultatif"
+        ]
+      },
+      "e50974e8-e01d-4d76-ab7b-def1145b382c": {
+        "q": "Un membre de la direction veut « payer la rançon discrètement ». Quelle est la bonne réponse ?",
+        "a": "Faire remonter la question à la direction et au service juridique",
+        "x": "Payer finance le crime et ne garantit pas de récupérer les données ; payer un groupe sous sanctions peut aussi être illégal (voir les consignes de l’OFAC américain). La décision est commerciale et juridique, jamais celle de l’analyste seul.",
+        "wrong": [
+          "Payer discrètement et n’en parler à personne",
+          "Supprimer les sauvegardes avant de payer la rançon",
+          "Cacher l’incident au service juridique jusqu’à la fin du paiement"
+        ]
+      },
+      "c7c89a0c-4809-4fdd-b63b-9a6c043e5221": {
+        "q": "Que faire pendant la première heure d’un incident majeur ?",
+        "a": "Déclarer l’incident, réunir l’équipe, ouvrir un canal de communication, évaluer l’étendue",
+        "x": "Évaluez avant d’agir ; une correction trop rapide détruit des preuves.",
+        "wrong": [
+          "Reconstruire les serveurs touchés",
+          "Envoyer un e-mail à tous les clients",
+          "Attendre d’autres alertes avant de déclarer quoi que ce soit ou d’appeler quelqu’un d’autre"
+        ]
+      },
+      "29854d1c-ee73-4fc5-b379-f7b77685a605": {
+        "q": "Pourquoi tenir un journal des communications pendant un incident ?",
+        "a": "Pour savoir qui savait quoi, et quand, lors d’un examen juridique",
+        "x": "La mémoire est peu fiable sous stress ; les autorités peuvent aussi demander ces informations.",
+        "wrong": [
+          "Pour former les nouveaux membres du personnel",
+          "Pour alimenter les réseaux sociaux de l’entreprise au sujet de l’incident",
+          "Pour facturer les heures"
+        ]
+      },
+      "892b4344-f841-4336-9b1c-27a04c6dd7e6": {
+        "q": "Qu’est-ce que l’analyse de la cause racine en réponse aux incidents ?",
+        "a": "Trouver la défaillance de fond qui a permis l’incident",
+        "x": "Corrigez la cause (un VPN sans correctif), pas seulement le symptôme (le rançongiciel).",
+        "wrong": [
+          "Trouver quelle personne a cliqué sur le lien",
+          "Lister les événements de l’incident dans l’ordre où ils se sont produits",
+          "Choisir un nouveau produit de sécurité"
+        ]
+      },
+      "c605351c-31d5-4bda-920a-c39a7892c109": {
+        "q": "La même attaque réussit de nouveau trois mois plus tard. Qu’est-ce qui a échoué ?",
+        "a": "Les corrections prévues après l’incident n’ont jamais été faites ou vérifiées",
+        "x": "Suivez les actions jusqu’à leur fin, avec des responsables et des dates.",
+        "wrong": [
+          "Les attaquants ont eu de la chance",
+          "Les outils de sécurité ne peuvent pas arrêter une attaque dont le chemin est déjà connu",
+          "Le cycle des correctifs était trop lent"
+        ]
+      },
+      "3dace4df-830b-4a65-b42a-824537351e0c": {
+        "q": "Quelle est la tension entre « conserver les preuves » et « reprendre l’activité » ?",
+        "a": "L’analyse forensique veut figer les systèmes ; l’entreprise veut les remettre en ligne",
+        "x": "Réglez la question à l’avance dans le plan, avec l’accord de la direction.",
+        "wrong": [
+          "Il n’y a aucune tension",
+          "Il faut toujours reprendre l’activité d’abord",
+          "Il faut toujours figer les systèmes pour l’analyse, même si l’entreprise reste longtemps à l’arrêt"
+        ]
+      },
+      "ce29d613-65da-4fd7-9077-829dab089996": {
+        "q": "Pourquoi impliquer tôt le service juridique en cas de violation présumée ?",
+        "a": "Le secret professionnel, les notifications et les preuves ont des conséquences juridiques",
+        "x": "Un faux pas peut engager la responsabilité de l’entreprise.",
+        "wrong": [
+          "Les avocats suppriment le malware et rétablissent les systèmes plus vite que l’informatique",
+          "C’est la tradition",
+          "Pour ralentir la réponse"
+        ]
+      },
+      "d7a173be-25ce-40e8-b71e-3c96bf80c037": {
+        "q": "Quelle mesure montre que la réponse aux incidents s’améliore avec le temps ?",
+        "a": "Le temps moyen de détection et de réponse baisse, et les causes répétées diminuent",
+        "x": "Mesurez, ne devinez pas.",
+        "wrong": [
+          "Le nombre d’alertes par jour, qui doit augmenter à mesure que la réponse s’améliore",
+          "Le budget dépensé en outils",
+          "Le nombre d’analystes"
+        ]
+      }
+    }
   }
 };

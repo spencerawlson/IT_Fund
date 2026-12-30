@@ -850,8 +850,7 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
     quotas / relevance tiers are unchanged.
 
     `tasks` opens a Security+ exam with hands-on tasks, each taking the place
-    of one question in its domain. They are translated on their own, so they
-    come in `lang` even while the question pool still serves English."""
+    of one question in its domain, in the language asked for."""
     if cert_id not in CERTS:
         raise KeyError(f"unknown cert exam: {cert_id}")
     served_lang = _exam_served_lang(data, cert_id, lang)

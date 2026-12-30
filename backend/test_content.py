@@ -589,10 +589,10 @@ def test_deck_complete_overlay_reports_served_lang(monkeypatch):
 
 def test_exam_lang_fallback_until_pool_complete(monkeypatch):
     cookies, _ = _subscriber()
-    # Pool not fully translated yet: full English exam, reported.
+    # The real pool is complete: a French exam.
     r = client.get("/api/content/exam/secplus?count=5&lang=fr", cookies=cookies)
     assert r.status_code == 200
-    assert r.json()["lang"] == "en"
+    assert r.json()["lang"] == "fr"
     assert len(r.json()["questions"]) == 5
     # Unknown language: English, never an error.
     r = client.get("/api/content/exam/secplus?count=5&lang=de", cookies=cookies)
@@ -622,12 +622,9 @@ def test_exam_lang_endpoint_reports_served_lang_without_building_exam(monkeypatc
             # CISSP's core-only pool is fully translated fr/es (B-013),
             # the AWS SAA pool completed 2026-12-22 (11/11 decks), the
             # CySA+ pool completed 2026-12-22 (8/8 decks) and the AWS
-            # Security pool completed 2026-12-22 (10/10 decks), so
-            # those exams now serve fr/es; the other certs' pools are
-            # not complete, so they report honest "en" and the
-            # start-screen English notice stays up for them.
-            expected = lang if cert in ("cissp", "aws-saa", "cysa", "aws-security") else "en"
-            assert body == {"cert": cert, "requestedLang": lang, "lang": expected}
+            # Security pool completed 2026-12-22 (10/10 decks). Security+
+            # completed 2026-12-30, so every exam now serves fr/es.
+            assert body == {"cert": cert, "requestedLang": lang, "lang": lang}
     assert client.get(
         "/api/content/exam/nope/lang?lang=fr", cookies=cookies).status_code == 404
     # A complete pool flips the reported lang (same all-or-nothing rule).

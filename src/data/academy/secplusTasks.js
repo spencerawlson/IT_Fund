@@ -120,8 +120,8 @@ export default [
         "Un formulaire de connexion reçoit : ' OR 1=1 --",
         'Un commentaire enregistré exécute un script dans le navigateur de chaque visiteur',
       ],
-      choices: ['Injection SQL', 'Force brute', 'Traversée de répertoires', 'Script intersites stocké (XSS)', 'Pulvérisation de mots de passe (password spraying)', 'Attaque de l’intercepteur (on-path)', 'Bourrage d’identifiants (credential stuffing)'],
-      x: 'La pulvérisation essaie peu de mots de passe sur beaucoup de comptes pour éviter le verrouillage ; la force brute en essaie beaucoup sur un seul compte. Le bourrage d’identifiants réutilise des paires volées. L’injection SQL modifie une requête de base de données, alors que le XSS stocké s’exécute dans le navigateur des visiteurs.',
+      choices: ['Injection SQL', 'Force brute', 'Traversée de répertoires', 'Script intersites stocké (XSS)', 'Pulvérisation de mots de passe (password spraying)', 'Attaque de l’intercepteur (on-path)', 'Credential stuffing'],
+      x: 'La pulvérisation essaie peu de mots de passe sur beaucoup de comptes pour éviter le verrouillage ; la force brute en essaie beaucoup sur un seul compte. Le credential stuffing réutilise des paires volées. L’injection SQL modifie une requête de base de données, alors que le XSS stocké s’exécute dans le navigateur des visiteurs.',
     },
     es: {
       prompt: 'Tu equipo observa estas señales. Nombra cada ataque.',
@@ -132,8 +132,8 @@ export default [
         "Un formulario de inicio de sesión recibe: ' OR 1=1 --",
         'Un comentario guardado ejecuta un script en el navegador de cada visitante',
       ],
-      choices: ['Inyección SQL', 'Fuerza bruta', 'Salto de directorio', 'Secuencias de comandos entre sitios almacenadas (XSS)', 'Rociado de contraseñas (password spraying)', 'Ataque de intermediario (on-path)', 'Relleno de credenciales (credential stuffing)'],
-      x: 'El rociado prueba pocas contraseñas en muchas cuentas para evitar bloqueos; la fuerza bruta prueba muchas en una sola cuenta. El relleno de credenciales reutiliza pares robados. La inyección SQL cambia una consulta de base de datos, mientras que el XSS almacenado se ejecuta en el navegador de los visitantes.',
+      choices: ['Inyección SQL', 'Fuerza bruta', 'Salto de directorio', 'Secuencias de comandos entre sitios almacenadas (XSS)', 'Pulverización de contraseñas (password spraying)', 'Ataque de intermediario (on-path)', 'Credential stuffing'],
+      x: 'La pulverización prueba pocas contraseñas en muchas cuentas para evitar bloqueos; la fuerza bruta prueba muchas en una sola cuenta. El credential stuffing reutiliza pares robados. La inyección SQL cambia una consulta de base de datos, mientras que el XSS almacenado se ejecuta en el navegador de los visitantes.',
     },
   },
   {
@@ -153,7 +153,7 @@ export default [
       x: 'The domain uses a zero in place of the letter “o”. The 30-minute limit creates urgency. Replies follow the Reply-To address, not the From address. Reporting lets the security team block the message for everyone.',
     },
     fr: {
-      prompt: 'Une personne employée par Harbor Bank (harbor-bank.example) a reçu ce courriel. Analysez-le.',
+      prompt: 'Une personne employée par Harbor Bank (harbor-bank.example) a reçu cet e-mail. Analysez-le.',
       exhibit: 'From:      "Support TI" <support@harb0r-bank.example>\nReply-To:  helpdesk@mail-reset.example\nSubject:   Votre mot de passe expire dans 30 minutes\n\nGardez votre accès : https://portal.harbor-bank.example\n(lien réel : https://harb0r-bank.example/login)',
       rows: ['Ruse utilisée dans le domaine de l’expéditeur', 'Pression exercée sur la personne qui lit', 'Adresse qui recevrait une réponse', 'Ce que cette personne doit faire'],
       choices: [
@@ -324,10 +324,10 @@ export default [
       choices: [
         ['amorin', 'bchen', 'dlopez', 'efaure'],
         ['10.0.4.18', '198.51.100.23', '09:14:08', 'payroll.xlsx'],
-        ['Fuerza bruta sobre una cuenta', 'Inyección SQL', 'Rociado de contraseñas (password spraying)', 'Denegación de servicio'],
+        ['Fuerza bruta sobre una cuenta', 'Inyección SQL', 'Pulverización de contraseñas (password spraying)', 'Denegación de servicio'],
         ['Desactivar la cuenta y cerrar sus sesiones', 'Borrar el registro', 'Restaurar el archivo de nómina desde una copia', 'Esperar la revisión mensual'],
       ],
-      x: 'Una misma dirección falla una vez en cuatro cuentas y luego entra en una quinta: es un rociado de contraseñas. El inicio de sesión correcto, la MFA desactivada y la descarga señalan a efaure. Cortar el acceso de la cuenta detiene el daño; el registro debe conservarse como prueba.',
+      x: 'Una misma dirección falla una vez en cuatro cuentas y luego entra en una quinta: es una pulverización de contraseñas. El inicio de sesión correcto, la MFA desactivada y la descarga señalan a efaure. Cortar el acceso de la cuenta detiene el daño; el registro debe conservarse como prueba.',
     },
   },
   {
@@ -355,7 +355,7 @@ export default [
         'Restaurer les fichiers depuis une sauvegarde saine et remettre le portable en service',
         'Tenir une réunion de bilan et mettre à jour la procédure',
       ],
-      choices: ['Rétablissement', 'Éradication', 'Préparation', 'Analyse', 'Retour d’expérience', 'Confinement'],
+      choices: ['Rétablissement', 'Éradication', 'Préparation', 'Analyse', 'Leçons apprises', 'Confinement'],
       x: 'Analysez d’abord, puis confinez pour empêcher la propagation. Supprimez la cause avant de restaurer, sinon l’attaque revient. Le bilan améliore la préparation au prochain incident.',
     },
     es: {
