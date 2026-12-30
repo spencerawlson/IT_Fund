@@ -1198,8 +1198,8 @@ export const tracks = [
                 "x": "Cables, signals, hubs, and bits on the wire.",
                 "wrong": [
                   "Data Link layer",
-                  "Network layer (for this design)",
-                  "Session layer (in this platform)"
+                  "Presentation layer",
+                  "Session layer"
                 ],
                 "rev": 1,
                 "legacyId": "net-osi-0"
@@ -1213,8 +1213,8 @@ export const tracks = [
                 "x": "Frames, MAC addresses, and switches.",
                 "wrong": [
                   "The Physical layer",
-                  "Network layer (put simply)",
-                  "Transport layer (briefly)"
+                  "Network layer",
+                  "Presentation layer"
                 ],
                 "rev": 1,
                 "legacyId": "net-osi-1"
@@ -1229,7 +1229,7 @@ export const tracks = [
                 "wrong": [
                   "Transport layer",
                   "Data Link layer",
-                  "Session layer (in simple terms)"
+                  "Session layer"
                 ],
                 "rev": 1,
                 "legacyId": "net-osi-2"
@@ -1242,8 +1242,8 @@ export const tracks = [
                 "a": "Transport layer",
                 "x": "Segments (TCP) or datagrams (UDP), and port numbers.",
                 "wrong": [
-                  "Network layer (the standard form)",
-                  "Session layer (in practice)",
+                  "Application layer",
+                  "Session layer",
                   "Presentation layer"
                 ],
                 "rev": 1,
@@ -1289,7 +1289,7 @@ export const tracks = [
                 "wrong": [
                   "Presentation layer",
                   "Session layer",
-                  "Transport layer (for this system)"
+                  "Network access layer"
                 ],
                 "rev": 1,
                 "legacyId": "net-osi-6"
@@ -1329,7 +1329,7 @@ export const tracks = [
                 "deckId": "net-osi",
                 "trackId": "network",
                 "q": "What is encapsulation?",
-                "a": "Each layer wrapping data with its own header on the way down, in a standard configuration",
+                "a": "Each layer wrapping data with its own header on the way down",
                 "x": "The receiver de-encapsulates, stripping headers on the way up.",
                 "wrong": [
                   "Encrypting each layer's data with its own key",
@@ -1348,7 +1348,7 @@ export const tracks = [
                 "x": "Physical, Data Link, Network, Transport, Session, Presentation, Application.",
                 "wrong": [
                   "All People Seem To Need Data Processing (1 to 7)",
-                  "Please Send Every Packet Now (in this process)",
+                  "Please Send Every Packet Now",
                   "Never Trust A Packet"
                 ],
                 "rev": 1,
@@ -1359,7 +1359,7 @@ export const tracks = [
                 "deckId": "net-osi",
                 "trackId": "network",
                 "q": "How many layers does the TCP/IP model have?",
-                "a": "4 (the usual form)",
+                "a": "4",
                 "x": "Link (Network Access), Internet, Transport, Application.",
                 "wrong": [
                   "7",
@@ -5468,8 +5468,8 @@ export const tracks = [
                 "a": "pwd",
                 "x": "cd changes directory; ls lists it.",
                 "wrong": [
-                  "cd",
-                  "ls",
+                  "chdir",
+                  "ls -d",
                   "whoami"
                 ],
                 "rev": 1,
@@ -5483,8 +5483,8 @@ export const tracks = [
                 "a": "ls -la",
                 "x": "Hidden files start with a dot, like .bashrc.",
                 "wrong": [
-                  "ls -h",
-                  "dir /a (in general)",
+                  "ls -h -l",
+                  "dir /a:h",
                   "find -hidden"
                 ],
                 "rev": 1,
@@ -5495,12 +5495,12 @@ export const tracks = [
                 "deckId": "cy-linux",
                 "trackId": "cyber",
                 "q": "Which command searches text for a pattern?",
-                "a": "grep (as stated here)",
+                "a": "grep",
                 "x": "grep -i \"failed\" /var/log/auth.log finds failed logins.",
                 "wrong": [
-                  "find",
-                  "sed",
-                  "cat"
+                  "locate",
+                  "strings",
+                  "cat -n"
                 ],
                 "rev": 1,
                 "legacyId": "cy-linux-2"
@@ -5514,8 +5514,8 @@ export const tracks = [
                 "x": "r=4, w=2, x=1 for owner, group, others. SSH rejects world-readable private keys.",
                 "wrong": [
                   "Everyone can read it, but only the owner can change it",
-                  "Owner can read, write and execute it, under typical production conditions",
-                  "Owner and group can read and write it, under the conditions described here"
+                  "Owner can read, write and execute it; the group can read it",
+                  "Owner and group can read and write it; others can only read"
                 ],
                 "rev": 1,
                 "legacyId": "cy-linux-3"
@@ -5528,8 +5528,8 @@ export const tracks = [
                 "a": "/etc/shadow",
                 "x": "/etc/passwd lists accounts but no longer holds hashes.",
                 "wrong": [
-                  "/etc/passwd (in a typical setup)",
-                  "/etc/hosts (as shown)",
+                  "/etc/passwd, readable by all users",
+                  "/etc/login.defs",
                   "/var/log/auth"
                 ],
                 "rev": 1,
@@ -5543,9 +5543,9 @@ export const tracks = [
                 "a": "/var/log/auth.log",
                 "x": "RHEL-family systems use /var/log/secure; journalctl on systemd.",
                 "wrong": [
-                  "/var/log/syslog.1 (in this deployment)",
-                  "/etc/ssh/log",
-                  "/var/log/nginx"
+                  "/var/log/syslog.1.gz",
+                  "/etc/ssh/sshd_config.log",
+                  "/var/log/nginx/access.log"
                 ],
                 "rev": 1,
                 "legacyId": "cy-linux-5"
@@ -5559,8 +5559,8 @@ export const tracks = [
                 "x": "Audit sudoers: overly broad sudo rules are a privilege escalation path.",
                 "wrong": [
                   "Switches to another user's login shell permanently",
-                  "Lists the processes started by other users, in reality",
-                  "Opens a file with elevated read-only access, in the case described"
+                  "Lists all the processes that other users have started",
+                  "Opens a file in read-only mode with elevated rights"
                 ],
                 "rev": 1,
                 "legacyId": "cy-linux-6"
@@ -5589,8 +5589,8 @@ export const tracks = [
                 "x": "SUID-root binaries are a classic privilege escalation target (see GTFOBins).",
                 "wrong": [
                   "A service the system starts automatically at boot",
-                  "A binary signed by the distribution's key, as a general rule",
-                  "A program that can only be run by root, as intended"
+                  "A binary signed with the private key of the distribution",
+                  "A program that only the root user is allowed to start"
                 ],
                 "rev": 1,
                 "legacyId": "cy-linux-8"
@@ -5600,7 +5600,7 @@ export const tracks = [
                 "deckId": "cy-linux",
                 "trackId": "cyber",
                 "q": "Which command shows running processes?",
-                "a": "ps aux (or top/htop), in broad terms",
+                "a": "ps aux (or top/htop)",
                 "x": "Look for odd parents, names, or high CPU.",
                 "wrong": [
                   "netstat -an",
@@ -5618,9 +5618,9 @@ export const tracks = [
                 "a": "ss -tulpn",
                 "x": "Shows TCP/UDP listeners with the owning process.",
                 "wrong": [
-                  "ip route (as commonly used)",
-                  "ifconfig (in this application)",
-                  "lsblk"
+                  "ip route show",
+                  "ifconfig -a",
+                  "lsblk --all"
                 ],
                 "rev": 1,
                 "legacyId": "cy-linux-10"
@@ -13740,7 +13740,7 @@ export const tracks = [
                 "deckId": "cl-concepts",
                 "trackId": "cloud",
                 "q": "How many essential characteristics does NIST SP 800-145 define?",
-                "a": "5 (in this system)",
+                "a": "5",
                 "x": "On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.",
                 "wrong": [
                   "3",
@@ -13758,7 +13758,7 @@ export const tracks = [
                 "a": "The customer",
                 "x": "The provider manages hardware, virtualisation, and facilities.",
                 "wrong": [
-                  "The provider (the standard form)",
+                  "The provider",
                   "Nobody",
                   "The ISP"
                 ],
@@ -13805,7 +13805,7 @@ export const tracks = [
                 "wrong": [
                   "Two public clouds from two different providers",
                   "A private cloud hosted by a third party",
-                  "A cloud with no internet, completely offline, as commonly understood"
+                  "A cloud that runs without any internet connection"
                 ],
                 "rev": 1,
                 "legacyId": "cl-concepts-4"
@@ -13830,7 +13830,7 @@ export const tracks = [
                 "deckId": "cl-concepts",
                 "trackId": "cloud",
                 "q": "CapEx vs OpEx: cloud shifts spending to…",
-                "a": "OpEx (pay as you go), in this context",
+                "a": "OpEx (pay as you go)",
                 "x": "No up-front hardware purchase.",
                 "wrong": [
                   "CapEx, buying hardware up front",
@@ -13875,7 +13875,7 @@ export const tracks = [
                 "deckId": "cl-concepts",
                 "trackId": "cloud",
                 "q": "What is an edge location?",
-                "a": "A site that caches content close to users (CDN), as commonly configured",
+                "a": "A site that caches content close to users (CDN)",
                 "x": "e.g. CloudFront, Azure Front Door, Cloud CDN.",
                 "wrong": [
                   "A backup region used for disaster recovery",
