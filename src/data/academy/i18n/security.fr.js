@@ -259,6 +259,26 @@ export default {
           "Une règle de pare-feu, qui bloque un point d'entrée à la fois",
           "Uniquement une cible DDoS, inondée jusqu'à ne plus répondre"
         ]
+      },
+      "333bbf85-e65e-4fae-a8e5-b4e864cfe6d9": {
+        "q": "Le compte de chat piraté d'un fournisseur envoie un lien à votre acheteuse dans un fil de messagerie instantanée déjà utilisé. Pourquoi est-ce plus efficace qu'un e-mail ?",
+        "a": "Le fil inspire confiance, et les liens du chat sont souvent peu filtrés",
+        "x": "Traitez la messagerie instantanée comme un vecteur de menace : analysez-y les liens et vérifiez les demandes inhabituelles.",
+        "wrong": [
+          "Un message de chat ne peut jamais être supprimé : le lien y reste des années",
+          "Les applications de chat ont toujours les droits d'administrateur sur l'ordinateur",
+          "La messagerie instantanée est chiffrée : ses liens sont donc sans danger"
+        ]
+      },
+      "2af5d946-42b1-4735-842e-25f838a63394": {
+        "q": "Un e-mail ne contient ni texte ni lien, seulement l'image d'un QR code « pour renouveler votre mot de passe ». Pourquoi est-il construit ainsi ?",
+        "a": "Pour échapper aux filtres qui lisent le texte et les liens",
+        "x": "Un message fondé sur une image cache son adresse à beaucoup d'analyseurs, et la victime l'ouvre sur un téléphone.",
+        "wrong": [
+          "Pour que l'e-mail s'ouvre plus vite sur un vieil ordinateur",
+          "Pour prouver que l'expéditeur possède le domaine de l'entreprise",
+          "Pour permettre la lecture vocale aux personnes aveugles"
+        ]
       }
     }
   },
@@ -933,6 +953,36 @@ export default {
           "Un type de VLAN, qui sépare le trafic par port de commutateur",
           "Un produit SIEM, qui collecte les journaux de partout"
         ]
+      },
+      "664aba63-9d60-4917-b8e7-247243cb359d": {
+        "q": "Votre principal fournisseur cloud subit une panne mondiale, et votre portail client doit rester en ligne. Quelle conception couvre ce cas ?",
+        "a": "Une conception multicloud, testée par des bascules régulières",
+        "x": "D'autres régions du même fournisseur n'aident pas quand c'est lui qui tombe. Le prix : plus de complexité et de compétences.",
+        "wrong": [
+          "Une machine virtuelle plus grande dans la même région",
+          "Un contrat d'assistance plus long avec le même fournisseur",
+          "Une seconde copie du portail dans le même centre de données que la première"
+        ]
+      },
+      "f28e5df2-f450-4560-9d3e-1f0082ca9562": {
+        "q": "Le contrat d'un client européen exige que ses données restent dans l'UE. Votre sauvegarde de nuit part vers un compartiment sur un autre continent. Quel est le problème ?",
+        "a": "La sauvegarde rompt l'engagement de localisation des données",
+        "x": "La souveraineté et la résidence des données visent chaque copie : sauvegardes, journaux et accès du support compris.",
+        "wrong": [
+          "Aucun, car les sauvegardes ne comptent pas comme des données",
+          "La sauvegarde a lieu la nuit et non pendant la journée",
+          "Le compartiment ne devrait contenir qu'une seule sauvegarde à la fois"
+        ]
+      },
+      "2c7e54eb-3100-4947-9c54-d46a14d09b02": {
+        "q": "Tout votre personnel travaille dans un seul pays, mais des connexions au VPN arrivent de quarante pays. Quel contrôle réduit vite ce bruit ?",
+        "a": "Des restrictions géographiques sur le VPN",
+        "x": "Elles réduisent les tentatives, mais n'arrêtent pas un attaquant qui utilise une adresse locale. Gardez la MFA.",
+        "wrong": [
+          "Une durée de session VPN plus longue",
+          "Le masquage des données dans la fenêtre du client VPN",
+          "Une seconde ligne internet pour le bureau"
+        ]
       }
     }
   },
@@ -1058,6 +1108,56 @@ export default {
           "Un exercice sur table est un basculement réel vers le site de reprise",
           "Un exercice sur table est une attaque d'équipe rouge, des adversaires testant les défenses en réel — l'équipe attaque le site de reprise pendant que tout le monde regarde, pour voir si le plan de basculement tient",
           "Un exercice sur table est une revue de code, lire chaque ligne à l'œil"
+        ]
+      },
+      "b573456a-7321-45c1-bc2b-1aa93f5b8504": {
+        "q": "Quel enregistrement DNS liste les serveurs autorisés à envoyer des e-mails pour votre domaine ?",
+        "a": "SPF",
+        "x": "Les destinataires comparent l'adresse du serveur d'envoi à cette liste. Ajoutez chaque service qui envoie en votre nom.",
+        "wrong": [
+          "DKIM",
+          "DMARC",
+          "CNAME"
+        ]
+      },
+      "79313383-27d6-4bb8-9747-2780db81c951": {
+        "q": "Que prouve une signature DKIM valide sur un e-mail ?",
+        "a": "Le domaine signataire en répond, et les parties signées n'ont pas été modifiées",
+        "x": "DKIM signe des en-têtes et le corps avec une clé privée ; la clé publique est dans le DNS. Cela ne prouve pas que le contenu est honnête.",
+        "wrong": [
+          "Le message a été chiffré depuis l'appareil de l'expéditeur jusqu'à celui du lecteur",
+          "L'expéditeur est une personne réelle dont les papiers d'identité ont été vérifiés par une autorité de certification",
+          "Le message ne contient ni logiciel malveillant ni lien dangereux"
+        ]
+      },
+      "0f7e1c5d-4840-4248-a903-023f75831c7f": {
+        "q": "Votre politique DMARC est à p=none depuis un an, et de fausses factures arrivent encore chez les clients depuis votre domaine exact. Quelle est l'étape suivante ?",
+        "a": "Corriger les vrais expéditeurs en échec, puis passer à quarantine et à reject",
+        "x": "Avec p=none, les destinataires se contentent de signaler. Rien n'est bloqué tant que la politique n'est pas appliquée.",
+        "wrong": [
+          "Supprimer l'enregistrement SPF pour que DMARC fonctionne sans lui",
+          "Attendre encore un an, car p=none bloque de plus en plus de messages avec le temps",
+          "Envoyer aux clients une nouvelle présentation de facture plus difficile à copier"
+        ]
+      },
+      "667f638a-35b9-4b04-97f4-3a8f866efab0": {
+        "q": "Qu'ajoute un programme de bug bounty à une politique de divulgation responsable ?",
+        "a": "Une prime pour les rapports valides, dans un périmètre défini",
+        "x": "Les deux exigent des règles claires et un moyen sûr de signaler. Le programme demande aussi un budget et des personnes pour vérifier.",
+        "wrong": [
+          "L'autorisation d'attaquer n'importe quel système sur internet",
+          "La promesse qu'aucune faille ne sera jamais trouvée",
+          "Un audit annuel mené par une agence gouvernementale"
+        ]
+      },
+      "0fe6bd40-148b-48bf-b779-ef1e25a7a09d": {
+        "q": "Le service juridique annonce un procès lundi. Un script supprime les anciennes boîtes aux lettres chaque vendredi. Que doit faire l'équipe de sécurité en premier ?",
+        "a": "Suspendre le script pour les personnes et les données concernées",
+        "x": "C'est un gel juridique (legal hold). Supprimer des preuves après l'annonce d'une affaire peut entraîner des sanctions.",
+        "wrong": [
+          "Lancer le script aujourd'hui pour réduire le volume à examiner",
+          "Imprimer chaque boîte aux lettres, puis laisser le script tourner",
+          "Demander aux utilisateurs de transférer les e-mails importants au service juridique"
         ]
       }
     },
@@ -1208,6 +1308,16 @@ export default {
           "Quelles règles de pare-feu resserrer en premier, en usage ordinaire",
           "Quels systèmes un test d'intrusion peut couvrir, dans de nombreux cas",
           "Comment les salaires sont budgétés entre les services"
+        ]
+      },
+      "41157aee-8583-471a-bcea-af27fe93170b": {
+        "q": "Une cliente invoque le droit à l'oubli, mais la loi fiscale impose de garder les factures pendant des années. Que faire ?",
+        "a": "Effacer ce qui peut l'être et ne garder que les factures exigées par la loi",
+        "x": "Ce droit a des limites. Dites à la cliente ce que vous gardez, pourquoi et pendant combien de temps.",
+        "wrong": [
+          "Refuser toute la demande, car un document doit être conservé",
+          "Tout effacer aussitôt, car la vie privée l'emporte toujours sur la loi fiscale",
+          "Transférer toutes les données de la cliente vers un compte à un autre nom"
         ]
       }
     },
@@ -1887,6 +1997,16 @@ export default {
           "Un certificat qui a été renouvelé à deux heures précises",
           "Un utilisateur qui a saisi plusieurs fois un mauvais mot de passe"
         ]
+      },
+      "aaab272a-f0a0-4c86-bbc7-0e4f49bcc090": {
+        "q": "On trouve un petit ordinateur inconnu derrière l'écran d'une salle de réunion, branché au réseau du bureau. Que faire en premier ?",
+        "a": "Isoler son port réseau et préserver l'appareil",
+        "x": "C'est un appareil non autorisé. Isoler le port préserve les preuves ; un contrôle d'accès réseau l'aurait refusé dès le départ.",
+        "wrong": [
+          "Le brancher à l'ordinateur d'un responsable pour voir son contenu",
+          "Le laisser là jusqu'à l'inventaire annuel du matériel",
+          "Le réinitialiser et le donner à l'assistance comme matériel de réserve"
+        ]
       }
     }
   },
@@ -2182,6 +2302,56 @@ export default {
           "L'accumulation de privilèges",
           "La fatigue liée aux alertes de sécurité",
           "Le géorepérage"
+        ]
+      },
+      "13360009-9715-43ff-9fcd-3e85241a0a95": {
+        "q": "Que fait un portail captif sur un réseau d'invités ?",
+        "a": "Il affiche une page de conditions ou de connexion avant de donner l'accès",
+        "x": "Il ne chiffre pas le trafic, et un attaquant peut copier la page. Gardez les invités sur un réseau séparé.",
+        "wrong": [
+          "Il chiffre tout le trafic entre chaque invité et internet",
+          "Il piège les logiciels malveillants dans une zone sûre pour que les analystes les étudient",
+          "Il bloque chaque appareil d'invité dépourvu de licence antivirus"
+        ]
+      },
+      "40aa238f-901e-4569-bd6a-3607e308ca0d": {
+        "q": "Vous ne savez pas encore quels produits pourraient résoudre votre problème. Quel document envoyez-vous d'abord aux fournisseurs ?",
+        "a": "Une demande d'informations (RFI)",
+        "x": "La RFI explore le marché. L'appel d'offres (RFP) vient ensuite et demande une offre selon vos besoins écrits.",
+        "wrong": [
+          "Un appel d'offres (RFP)",
+          "Un accord de niveau de service (SLA)",
+          "Un énoncé des travaux (SOW) signé, avec un prix fixe"
+        ]
+      },
+      "7e3af2c3-dd57-43f1-bbdc-d850479e4a1f": {
+        "q": "Dans la Cyber Kill Chain, quelle étape vient juste après la livraison ?",
+        "a": "L'exploitation",
+        "x": "L'ordre est : reconnaissance, armement, livraison, exploitation, installation, commande et contrôle, actions sur les objectifs.",
+        "wrong": [
+          "La reconnaissance",
+          "L'installation",
+          "La commande et le contrôle"
+        ]
+      },
+      "7a9e0555-b2cf-4c50-b9b4-19d7aca73cc8": {
+        "q": "Une connexion utilise le bon mot de passe, mais vient d'un nouveau pays, d'un nouvel appareil et à 4 h du matin. Que fait le score de risque comportemental ?",
+        "a": "Il augmente la note et exige une preuve plus forte, ou bloque",
+        "x": "Il pèse plusieurs signaux ensemble : un seul fait inhabituel ne bloque donc pas forcément un vrai utilisateur.",
+        "wrong": [
+          "Il accepte, car seul le mot de passe décide",
+          "Il supprime le compte pour que personne ne puisse plus l'utiliser",
+          "Il ajoute le nouveau pays à la liste des congés de l'utilisateur"
+        ]
+      },
+      "509e8d60-a004-4eeb-8e18-2a466734ac3e": {
+        "q": "Quel problème une stratégie multicloud rend-elle plus difficile ?",
+        "a": "Garder partout des règles d'accès et des journaux cohérents",
+        "x": "Chaque fournisseur a ses noms, ses rôles et ses journaux. Utilisez un seul fournisseur d'identité et centralisez les journaux.",
+        "wrong": [
+          "Survivre à la panne d'un seul fournisseur",
+          "Négocier le prix avec chaque fournisseur",
+          "Éviter la dépendance envers un seul fournisseur"
         ]
       }
     }

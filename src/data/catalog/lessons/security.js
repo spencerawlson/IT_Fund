@@ -739,7 +739,7 @@ export default {
         body: [
           "Messages now arrive by many paths. RCS (Rich Communication Services) is the newer form of SMS and carries links, files and brand-style cards. Collaboration tools let an outside account pose as \"IT Support\". Quishing hides a phishing link in a QR code, which moves the victim to a phone with fewer protections. A fake CAPTCHA can ask the user to paste a command, so the user starts the malware.",
           "The browser is a target of its own. An extension can read every page and can change owner overnight, so allow only approved ones. A stolen session token lets an attacker skip both the password and MFA, because sign-in has already happened. A saved password list is valuable to malware on the device. Keep using a password manager, but protect the device and the main password.",
-          "Hardware and partners count too. Virtual Network Computing (VNC) gives control of a screen and should never face the internet. Printers and cameras are often unpatched. Bluetooth, radio and near-field communication (NFC) attacks work from close by. A delivery company that holds a door code is part of your supply chain.",
+          "Hardware and partners count too. Virtual Network Computing (VNC) gives control of a screen and should never face the internet. Printers and cameras are often unpatched. Bluetooth, radio and near-field communication (NFC) attacks work from close by. A rogue device, such as a small computer hidden behind a screen, gives an attacker a place inside the network, so isolate its port and keep it as evidence. A delivery company that holds a door code is part of your supply chain.",
         ],
       },
       {
@@ -778,6 +778,7 @@ export default {
       ["Adversary-in-the-middle", "Relays login; passkeys stop it"],
       ["Living off the land", "Built-in tools misused; watch behaviour"],
       ["TOC/TOU", "File changes between check and use"],
+      ["Rogue device", "Unknown hardware; isolate the port"],
     ],
     further_reading: [
       { title: 'MITRE ATT&CK', url: 'https://attack.mitre.org/' },
@@ -794,7 +795,7 @@ export default {
       {
         heading: "Architecture and data",
         body: [
-          "Security Service Edge (SSE) delivers web filtering, cloud application control and private access from the cloud. Add SD-WAN networking and it becomes SASE. Out-of-band management is a separate path to your equipment, so you can still repair a firewall that has cut off its own network. Autoscaling adds servers when demand grows; set a maximum to control cost. A redundant power supply (RPS) covers the failure of one power unit inside a server.",
+          "Security Service Edge (SSE) delivers web filtering, cloud application control and private access from the cloud. Add SD-WAN networking and it becomes SASE. Out-of-band management is a separate path to your equipment, so you can still repair a firewall that has cut off its own network. Autoscaling adds servers when demand grows; set a maximum to control cost. A multicloud design uses more than one provider: it survives the failure of one, but access rules and logs are harder to keep consistent. A redundant power supply (RPS) covers the failure of one power unit inside a server.",
           "Geofencing allows access only from a chosen area. De-identification removes names and numbers, but people can sometimes be identified again by combining data sets. Data sovereignty means that the law of the country where data is held applies to it. A subprocessor is a company that your supplier uses to handle your data, so your contract should list them.",
         ],
       },
@@ -803,7 +804,7 @@ export default {
         body: [
           "SPF lists the servers that may send for a domain, DKIM signs each message, and DMARC says what to do when a check fails. BIMI comes last: it shows the brand's verified logo, and only when DMARC is set to quarantine or reject.",
           "A group Managed Service Account (gMSA) lets Windows create and change a service password that nobody knows. Backup codes help a user who has lost a phone. A break-glass account is for the day the identity system fails: seal it, test it, and raise an alert on each use. Behaviour risk scoring gives each sign-in a score, from the place, device and habits, and asks for more proof when the score is high.",
-          "A canary account is a trap: nobody should use it, so any sign-in is an alarm. IP address management (IPAM) shows which addresses are in use and helps you find unknown devices. Cloud security posture management (CSPM) looks for dangerous cloud settings. Secrets scanning blocks keys before they enter the code. A responsible disclosure policy tells outsiders how to report a flaw.",
+          "A canary account is a trap: nobody should use it, so any sign-in is an alarm. IP address management (IPAM) shows which addresses are in use and helps you find unknown devices. Cloud security posture management (CSPM) looks for dangerous cloud settings. Secrets scanning blocks keys before they enter the code. A captive portal shows guests a page before they get Wi-Fi access; it does not encrypt their traffic. A responsible disclosure policy tells outsiders how to report a flaw. A bug bounty adds payment for valid reports.",
         ],
       },
       {
@@ -834,6 +835,9 @@ export default {
       ["Backup code", "One-time sign-in without the phone"],
       ["Break-glass account", "Emergency access, sealed and monitored"],
       ["Subprocessor", "Your supplier's supplier for data"],
+      ["Captive portal", "Page before guest access; no encryption"],
+      ["RFI / RFP", "Ask what exists / ask for an offer"],
+      ["Legal hold", "Stop deleting data needed for a case"],
       ["Bit-level copy", "Whole disk, including deleted space"],
       ["IPFIX", "Who, when, how much; not the content"],
       ["Diamond Model", "Adversary, capability, infrastructure, victim"],

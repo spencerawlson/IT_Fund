@@ -361,3 +361,8 @@ does this (`target point lab` FR, `target punto lab` ES).
 | legal hold | gel juridique (legal hold) | retención legal (legal hold) | |
 | vendor lock-in | dépendance au fournisseur | dependencia del proveedor | |
 | Diamond Model | modèle en diamant | modelo de diamante | Kill Chain stays |
+| captive portal | portail captif | portal cautivo | |
+| rogue device | appareil non autorisé (rogue device) | dispositivo no autorizado (rogue device) | |
+| multicloud | multicloud | multinube (multicloud) | |
+| bug bounty | bug bounty | programa de recompensas (bug bounty) | |
+| request for information / proposal | demande d'informations / appel d'offres | solicitud de información / de propuesta | RFI/RFP stay |

@@ -27,7 +27,7 @@ export const COUNTS = {
     },
     "security": {
       "decks": 12,
-      "cards": 206,
+      "cards": 223,
       "decksPlus": "10+",
       "cardsPlus": "200+"
     },
@@ -134,7 +134,7 @@ export const COUNTS = {
       "cardsPlus": "70+"
     }
   },
-  "totalCards": 3457,
+  "totalCards": 3474,
   "totalCardsPlus": "3,000+",
   "totalDecks": 231,
   "totalDecksPlus": "200+",

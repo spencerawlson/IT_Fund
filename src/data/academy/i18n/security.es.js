@@ -259,6 +259,26 @@ export default {
           "Una regla de cortafuegos, que bloquea un punto de entrada a la vez",
           "Solo un objetivo DDoS, inundado hasta que deja de responder"
         ]
+      },
+      "333bbf85-e65e-4fae-a8e5-b4e864cfe6d9": {
+        "q": "La cuenta de chat pirateada de un proveedor envía un enlace a tu compradora en una conversación que ya usan. ¿Por qué funciona mejor que un correo?",
+        "a": "La conversación inspira confianza, y los enlaces del chat se filtran poco",
+        "x": "Trata la mensajería instantánea como un vector de amenaza: analiza sus enlaces y verifica las solicitudes inusuales.",
+        "wrong": [
+          "Un mensaje de chat nunca se puede borrar, así que el enlace sigue ahí durante años",
+          "Las aplicaciones de chat siempre se ejecutan con permisos de administrador",
+          "La mensajería instantánea va cifrada, así que sus enlaces no son peligrosos"
+        ]
+      },
+      "2af5d946-42b1-4735-842e-25f838a63394": {
+        "q": "Un correo no tiene texto ni enlaces, solo la imagen de un código QR «para renovar tu contraseña». ¿Por qué lo hicieron así?",
+        "a": "Para evitar los filtros que leen texto y enlaces",
+        "x": "Un mensaje basado en una imagen oculta su dirección a muchos analizadores, y la víctima lo abre en el teléfono.",
+        "wrong": [
+          "Para que el correo se abra más rápido en equipos viejos",
+          "Para demostrar que el remitente es dueño del dominio de la empresa",
+          "Para que las personas ciegas puedan escuchar el mensaje"
+        ]
       }
     }
   },
@@ -933,6 +953,36 @@ export default {
           "Un tipo de VLAN, que separa tráfico por puerto de switch",
           "Un producto SIEM, que recopila registros de todas partes"
         ]
+      },
+      "664aba63-9d60-4917-b8e7-247243cb359d": {
+        "q": "Tu principal proveedor de nube sufre una caída mundial y tu portal de clientes debe seguir en línea. ¿Qué diseño cubre este caso?",
+        "a": "Un diseño multinube, probado con conmutaciones periódicas",
+        "x": "Otras regiones del mismo proveedor no ayudan cuando falla el proveedor. El costo es más complejidad y más conocimientos.",
+        "wrong": [
+          "Una máquina virtual más grande en la misma región",
+          "Un contrato de soporte más largo con el mismo proveedor",
+          "Una segunda copia del portal en el mismo centro de datos que la primera"
+        ]
+      },
+      "f28e5df2-f450-4560-9d3e-1f0082ca9562": {
+        "q": "El contrato de un cliente europeo exige que sus datos permanezcan en la UE. Tu copia nocturna va a un bucket en otro continente. ¿Qué está mal?",
+        "a": "La copia incumple el compromiso sobre la ubicación de los datos",
+        "x": "La soberanía y la residencia de los datos abarcan cada copia: respaldos, registros y acceso de soporte incluidos.",
+        "wrong": [
+          "Nada, porque las copias de seguridad no cuentan como datos",
+          "La copia se hace de noche y no durante el día",
+          "El bucket debería guardar una sola copia de seguridad a la vez"
+        ]
+      },
+      "2c7e54eb-3100-4947-9c54-d46a14d09b02": {
+        "q": "Todo tu personal trabaja en un solo país, pero llegan inicios de sesión a la VPN desde cuarenta. ¿Qué control reduce rápido ese ruido?",
+        "a": "Restricciones geográficas en la VPN",
+        "x": "Reducen los intentos, pero no detienen a un atacante que usa una dirección local. Mantén la MFA.",
+        "wrong": [
+          "Una sesión de VPN más larga",
+          "Enmascaramiento de datos en la ventana del cliente VPN",
+          "Una segunda línea de internet para la oficina"
+        ]
       }
     }
   },
@@ -1058,6 +1108,56 @@ export default {
           "Un ejercicio de mesa es una conmutación real al sitio de recuperación",
           "Un ejercicio de mesa es un ataque de equipo rojo, adversarios probando defensas en vivo: el equipo ataca el sitio de recuperación mientras todos miran, para ver si el plan de conmutación se sostiene",
           "Un ejercicio de mesa es una revisión de código, leer cada línea a ojo"
+        ]
+      },
+      "b573456a-7321-45c1-bc2b-1aa93f5b8504": {
+        "q": "¿Qué registro DNS enumera los servidores autorizados para enviar correo por tu dominio?",
+        "a": "SPF",
+        "x": "Los receptores comparan la dirección del servidor que envía con esta lista. Añade cada servicio que envíe en tu nombre.",
+        "wrong": [
+          "DKIM",
+          "DMARC",
+          "CNAME"
+        ]
+      },
+      "79313383-27d6-4bb8-9747-2780db81c951": {
+        "q": "¿Qué demuestra una firma DKIM válida en un correo?",
+        "a": "El dominio firmante responde por él, y las partes firmadas no cambiaron",
+        "x": "DKIM firma encabezados y cuerpo con una clave privada; la clave pública está en el DNS. No demuestra que el contenido sea honesto.",
+        "wrong": [
+          "El mensaje se cifró desde el dispositivo del remitente hasta el del lector",
+          "El remitente es una persona real cuyos documentos de identidad revisó una autoridad de certificación",
+          "El mensaje no contiene malware ni enlaces dañinos"
+        ]
+      },
+      "0f7e1c5d-4840-4248-a903-023f75831c7f": {
+        "q": "Tu política DMARC lleva un año en p=none y todavía llegan a los clientes facturas falsas desde tu dominio exacto. ¿Cuál es el siguiente paso?",
+        "a": "Corregir los remitentes reales que fallan y pasar a quarantine y a reject",
+        "x": "Con p=none, los receptores solo informan. No se bloquea nada hasta que aplicas la política.",
+        "wrong": [
+          "Borrar el registro SPF para que DMARC pueda funcionar sin él",
+          "Esperar otro año, porque p=none bloquea más correos con el tiempo",
+          "Enviar a los clientes un nuevo diseño de factura que sea más difícil de copiar"
+        ]
+      },
+      "667f638a-35b9-4b04-97f4-3a8f866efab0": {
+        "q": "¿Qué añade un programa de recompensas (bug bounty) a una política de divulgación responsable?",
+        "a": "Un pago por los informes válidos, dentro de un alcance definido",
+        "x": "Ambos necesitan reglas claras y una forma segura de reportar. El programa también necesita presupuesto y personas que revisen.",
+        "wrong": [
+          "Permiso para atacar cualquier sistema de internet",
+          "La promesa de que nunca se encontrará ninguna falla",
+          "Una auditoría anual realizada por una agencia del gobierno"
+        ]
+      },
+      "0fe6bd40-148b-48bf-b779-ef1e25a7a09d": {
+        "q": "El área legal anuncia una demanda el lunes. Un script borra los buzones antiguos cada viernes. ¿Qué debe hacer primero el equipo de seguridad?",
+        "a": "Detener el script para las personas y los datos implicados",
+        "x": "Es una retención legal (legal hold). Borrar evidencia después de conocer el caso puede traer sanciones.",
+        "wrong": [
+          "Ejecutar el script hoy para tener menos datos que revisar",
+          "Imprimir todos los buzones y dejar que el script siga",
+          "Pedir a los usuarios que reenvíen los correos importantes al área legal"
         ]
       }
     },
@@ -1208,6 +1308,16 @@ export default {
           "Qué reglas de cortafuegos ajustar primero",
           "Qué sistemas puede cubrir una prueba de penetración",
           "Cómo se presupuestan los salarios entre departamentos"
+        ]
+      },
+      "41157aee-8583-471a-bcea-af27fe93170b": {
+        "q": "Una clienta ejerce el derecho al olvido, pero la ley fiscal obliga a guardar las facturas durante años. ¿Qué debes hacer?",
+        "a": "Borrar lo que se pueda y guardar solo las facturas que exige la ley",
+        "x": "El derecho tiene límites. Dile a la clienta qué conservas, por qué y durante cuánto tiempo.",
+        "wrong": [
+          "Rechazar toda la solicitud, porque hay que guardar un documento",
+          "Borrarlo todo de inmediato, porque la privacidad siempre está por encima de la ley fiscal",
+          "Mover todos los datos de la clienta a otra cuenta con otro nombre"
         ]
       }
     },
@@ -1887,6 +1997,16 @@ export default {
           "Un certificado que se renovó exactamente a las dos en punto",
           "Un usuario que escribió varias veces una contraseña incorrecta"
         ]
+      },
+      "aaab272a-f0a0-4c86-bbc7-0e4f49bcc090": {
+        "q": "Aparece una pequeña computadora desconocida detrás de la pantalla de una sala de reuniones, conectada a la red. ¿Qué hay que hacer primero?",
+        "a": "Aislar su puerto de red y preservar el equipo",
+        "x": "Es un dispositivo no autorizado. Aislar el puerto conserva la evidencia; un control de acceso a la red lo habría rechazado desde el inicio.",
+        "wrong": [
+          "Conectarla a la portátil de un gerente para ver qué contiene",
+          "Dejarla ahí hasta la revisión anual de equipos",
+          "Restablecerla y dársela a la mesa de ayuda como repuesto"
+        ]
       }
     }
   },
@@ -2182,6 +2302,56 @@ export default {
           "Acumulación de privilegios",
           "Fatiga por exceso de alertas",
           "Geocercado"
+        ]
+      },
+      "13360009-9715-43ff-9fcd-3e85241a0a95": {
+        "q": "¿Qué hace un portal cautivo en una red de invitados?",
+        "a": "Muestra una página para aceptar condiciones o iniciar sesión antes de dar acceso",
+        "x": "No cifra el tráfico, y un atacante puede copiar la página. Mantén a los invitados en una red separada.",
+        "wrong": [
+          "Cifra todo el tráfico entre cada invitado e internet",
+          "Atrapa el malware en una zona segura para que los analistas lo estudien",
+          "Bloquea todo equipo de invitado que no tenga licencia de antivirus"
+        ]
+      },
+      "40aa238f-901e-4569-bd6a-3607e308ca0d": {
+        "q": "Todavía no sabes qué productos podrían resolver tu problema. ¿Qué documento envías primero a los proveedores?",
+        "a": "Una solicitud de información (RFI)",
+        "x": "La RFI explora el mercado. La RFP viene después y pide una oferta según tus necesidades escritas.",
+        "wrong": [
+          "Una solicitud de propuesta (RFP)",
+          "Un acuerdo de nivel de servicio (SLA)",
+          "Una declaración de trabajo (SOW) firmada con precio fijo"
+        ]
+      },
+      "7e3af2c3-dd57-43f1-bbdc-d850479e4a1f": {
+        "q": "En la Cyber Kill Chain, ¿qué etapa va justo después de la entrega?",
+        "a": "La explotación",
+        "x": "El orden es: reconocimiento, preparación del arma, entrega, explotación, instalación, mando y control, acciones sobre los objetivos.",
+        "wrong": [
+          "El reconocimiento",
+          "La instalación",
+          "El mando y control"
+        ]
+      },
+      "7a9e0555-b2cf-4c50-b9b4-19d7aca73cc8": {
+        "q": "Un inicio de sesión usa la contraseña correcta, pero viene de otro país, de un equipo nuevo y a las 4 a. m. ¿Qué hace la puntuación de riesgo por comportamiento?",
+        "a": "Sube la puntuación y pide una prueba más fuerte o bloquea",
+        "x": "Pondera varias señales juntas, así que un solo dato inusual no deja fuera a un usuario real.",
+        "wrong": [
+          "Lo acepta, porque solo decide la contraseña",
+          "Elimina la cuenta para que nadie pueda volver a usarla",
+          "Añade el nuevo país a la lista de vacaciones del usuario"
+        ]
+      },
+      "509e8d60-a004-4eeb-8e18-2a466734ac3e": {
+        "q": "¿Qué problema se vuelve más difícil con una estrategia multinube?",
+        "a": "Mantener iguales en todas partes las reglas de acceso y los registros",
+        "x": "Cada proveedor tiene sus nombres, roles y registros. Usa un solo proveedor de identidad y centraliza los registros.",
+        "wrong": [
+          "Sobrevivir a la falla de un solo proveedor",
+          "Negociar el precio con cada proveedor",
+          "Evitar depender de un solo proveedor"
         ]
       }
     }
