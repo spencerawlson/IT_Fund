@@ -802,8 +802,37 @@ def _load_seen_question_ids(user_id: str | None, cert_id: str) -> set:
         return set()
 
 
+#: Hands-on tasks at the start of a Security+ exam, each from a different domain.
+EXAM_TASKS = 4
+
+
+def _task_question(task: dict, lang: str, rng: random.Random) -> dict:
+    """One hands-on task as an exam question. `correct` is a list: the right
+    option for each row. `options` stays empty so an older app that syncs
+    this exam can still open it."""
+    text = task[lang if lang in CONTENT_LANGS else "en"]
+    choices = text["choices"]
+    shared = isinstance(choices[0], str)
+    order = rng.sample(range(len(choices)), len(choices)) if shared else None
+    rows, correct = [], []
+    for i, label in enumerate(text["rows"]):
+        row = choices if shared else choices[i]
+        row_order = order or rng.sample(range(len(row)), len(row))
+        rows.append({"label": label, "options": [row[j] for j in row_order]})
+        correct.append(row_order.index(task["answers"][i]))
+    return {
+        "id": task["id"],
+        "domain": task["domain"],
+        "card": {"id": task["id"], "deckId": "secplus-tasks", "trackId": "security",
+                 "q": text["prompt"], "a": "", "x": text["x"]},
+        "task": {"exhibit": text.get("exhibit"), "rows": rows},
+        "options": [],
+        "correct": correct,
+    }
+
+
 def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.Random | None = None,
-               lang: str = "en", seen_ids: set | None = None) -> dict:
+               lang: str = "en", seen_ids: set | None = None, tasks: bool = False) -> dict:
     """Build one timed exam: domain-weighted sampling without replacement, option
     order and question order shuffled. Returns { questions, quotas, shortfalls,
     lang } where each question is { id, domain, card, options, correct }. The
@@ -818,7 +847,10 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
     `seen_ids` (cards/questions from the learner's prior exams) are
     deprioritised within every pool — unseen first, seen only as filler —
     so repeat exams recycle less. They are never excluded, and domain
-    quotas / relevance tiers are unchanged."""
+    quotas / relevance tiers are unchanged.
+
+    `tasks` opens a Security+ exam with hands-on tasks, each taking the place
+    of one question in its domain, in the language asked for."""
     if cert_id not in CERTS:
         raise KeyError(f"unknown cert exam: {cert_id}")
     served_lang = _exam_served_lang(data, cert_id, lang)
@@ -860,11 +892,17 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
         for q in phase2.get("judgmentQuestions") or []:
             judgment_by_domain.setdefault(q["domain"], []).append(q)
 
+    picked_tasks: dict[int, dict] = {}
+    if tasks and cert_id == "secplus":
+        for task in _deprioritise_seen(data.get("secplusTasks") or [], seen_ids, rng):
+            if len(picked_tasks) < EXAM_TASKS and quotas[task["domain"]]:
+                picked_tasks.setdefault(task["domain"], task)
+
     picked: list[tuple[dict, int]] = []
     picked_judgment: list[dict] = []
     shortfalls: list[int] = []
     for d in domains:
-        quota = quotas[d["id"]]
+        quota = quotas[d["id"]] - (d["id"] in picked_tasks)
         pool = list(by_domain.get(d["id"], []))
         if cert_id == "cissp":
             judgment = _deprioritise_seen(judgment_by_domain.get(d["id"], []), seen_ids, rng)
@@ -893,7 +931,7 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
         # cards (or core cards from the wrong domain, which would falsify
         # the per-domain report).
         seen = {c["id"] for c, _ in picked}
-        missing = total - len(picked) - len(picked_judgment)
+        missing = total - len(picked) - len(picked_judgment) - len(picked_tasks)
         rest = _deprioritise_seen([c for c in cards if c["id"] not in seen], seen_ids, rng)
         for card in rest[:missing]:
             picked.append((card, deck_domain.get(card["deckId"]) or shortfalls[0]))
@@ -931,6 +969,7 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
         for q in picked_judgment
     )
     rng.shuffle(questions)
+    questions = [_task_question(t, lang, rng) for t in picked_tasks.values()] + questions
     result = {"questions": questions, "quotas": quotas, "shortfalls": shortfalls, "lang": served_lang}
     if cert_id == "cissp":
         # Composition, reported so the 100%-core guarantee is checkable
@@ -1162,7 +1201,8 @@ async def content_cissp_diagnostic_score(request: Request, lang: str = "en"):
 
 
 @router.get("/exam/{cert_id}")
-def content_exam(cert_id: str, request: Request, count: int | None = None, lang: str = "en"):
+def content_exam(cert_id: str, request: Request, count: int | None = None, lang: str = "en",
+                 tasks: bool = False):
     data = load_data()
     if cert_id not in CERTS:
         raise HTTPException(status_code=404, detail="Unknown exam.")
@@ -1173,7 +1213,7 @@ def content_exam(cert_id: str, request: Request, count: int | None = None, lang:
         count = max(1, min(count, default_count))
     # Deprioritise cards/questions from this learner's prior exams (read
     # from their existing progress JSON; degrades to none on any failure).
-    exam = build_exam(data, cert_id, count, lang=lang,
+    exam = build_exam(data, cert_id, count, lang=lang, tasks=tasks,
                       seen_ids=_load_seen_question_ids(user_id, cert_id))
     return _json({"cert": cert_id, **exam}, cache="no-store")
 

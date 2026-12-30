@@ -589,10 +589,10 @@ def test_deck_complete_overlay_reports_served_lang(monkeypatch):
 
 def test_exam_lang_fallback_until_pool_complete(monkeypatch):
     cookies, _ = _subscriber()
-    # Pool not fully translated yet: full English exam, reported.
+    # The real pool is complete: a French exam.
     r = client.get("/api/content/exam/secplus?count=5&lang=fr", cookies=cookies)
     assert r.status_code == 200
-    assert r.json()["lang"] == "en"
+    assert r.json()["lang"] == "fr"
     assert len(r.json()["questions"]) == 5
     # Unknown language: English, never an error.
     r = client.get("/api/content/exam/secplus?count=5&lang=de", cookies=cookies)
@@ -622,12 +622,9 @@ def test_exam_lang_endpoint_reports_served_lang_without_building_exam(monkeypatc
             # CISSP's core-only pool is fully translated fr/es (B-013),
             # the AWS SAA pool completed 2026-12-22 (11/11 decks), the
             # CySA+ pool completed 2026-12-22 (8/8 decks) and the AWS
-            # Security pool completed 2026-12-22 (10/10 decks), so
-            # those exams now serve fr/es; the other certs' pools are
-            # not complete, so they report honest "en" and the
-            # start-screen English notice stays up for them.
-            expected = lang if cert in ("cissp", "aws-saa", "cysa", "aws-security") else "en"
-            assert body == {"cert": cert, "requestedLang": lang, "lang": expected}
+            # Security pool completed 2026-12-22 (10/10 decks). Security+
+            # completed 2026-12-30, so every exam now serves fr/es.
+            assert body == {"cert": cert, "requestedLang": lang, "lang": lang}
     assert client.get(
         "/api/content/exam/nope/lang?lang=fr", cookies=cookies).status_code == 404
     # A complete pool flips the reported lang (same all-or-nothing rule).
@@ -1136,3 +1133,45 @@ def test_exam_endpoint_deprioritises_prior_exam_from_progress():
     repeated = seen & {q["id"] for q in second["questions"]}
     assert repeated == set()
     assert len(repeated) == 0
+
+
+# ---------- Security+ hands-on tasks ----------
+
+
+def test_exam_tasks_only_for_pages_that_ask():
+    cookies, _ = _subscriber()
+    r = client.get("/api/content/exam/secplus", cookies=cookies)
+    assert not any("task" in q for q in r.json()["questions"])
+    r = client.get("/api/content/exam/cissp?tasks=1", cookies=cookies)
+    assert not any("task" in q for q in r.json()["questions"])
+
+
+def test_exam_tasks_open_the_exam_and_keep_the_domain_weights():
+    data = content_mod.load_data()
+    by_id = {t["id"]: t for t in data["secplusTasks"]}
+    cookies, _ = _subscriber()
+    for lang in ("en", "fr", "es"):
+        body = client.get(f"/api/content/exam/secplus?tasks=1&lang={lang}", cookies=cookies).json()
+        questions = body["questions"]
+        assert len(questions) == 90 and body["shortfalls"] == []
+        for d, quota in body["quotas"].items():
+            assert sum(q["domain"] == int(d) for q in questions) == quota
+        tasks = questions[:content_mod.EXAM_TASKS]
+        assert all("task" in q for q in tasks) and not any("task" in q for q in questions[content_mod.EXAM_TASKS:])
+        assert len({q["domain"] for q in tasks}) == len(tasks)
+        for q in tasks:
+            source = by_id[q["id"]]
+            text = source[lang]
+            assert q["card"]["q"] == text["prompt"]
+            # Shuffled options still point at the authored answer.
+            for i, row in enumerate(q["task"]["rows"]):
+                choices = text["choices"] if isinstance(text["choices"][0], str) else text["choices"][i]
+                assert sorted(row["options"]) == sorted(choices)
+                assert row["options"][q["correct"][i]] == choices[source["answers"][i]]
+
+
+def test_exam_prefers_unseen_tasks():
+    data = content_mod.load_data()
+    seen = {t["id"] for t in data["secplusTasks"][:4]}
+    exam = content_mod.build_exam(data, "secplus", tasks=True, seen_ids=seen)
+    assert not seen & {q["id"] for q in exam["questions"]}

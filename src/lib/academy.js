@@ -500,7 +500,12 @@ export const SECPLUS_EXAM_DURATION_MIN = 90;
 export const SECPLUS_EXAM_PASS_PCT = 83;
 export const SECPLUS_EXAM_HISTORY_LIMIT = 20;
 
-/** Score a finished Security+ exam. answers: { [questionId]: chosenOptionIndex }. */
+/** Whether a question is fully answered. A hands-on task needs a choice in every row. */
+export function isExamAnswered(q, answer) {
+  return q.task ? q.correct.every((_, i) => answer?.[i] != null) : answer !== undefined;
+}
+
+/** Score a finished Security+ exam. answers: { [questionId]: chosenOptionIndex }, or one index per row for a hands-on task (all must be right). */
 export function scoreSecplusExam(questions, answers) {
   const perDomain = {};
   for (const d of SECURITY_PLUS_DOMAINS) perDomain[d.id] = { total: 0, correct: 0, pct: 0, passed: false };
@@ -509,7 +514,8 @@ export function scoreSecplusExam(questions, answers) {
   for (const q of questions) {
     const pd = perDomain[q.domain] ?? (perDomain[q.domain] = { total: 0, correct: 0, pct: 0, passed: false });
     pd.total += 1;
-    if (answers[q.id] === q.correct) {
+    const answer = answers[q.id];
+    if (q.task ? q.correct.every((c, i) => answer?.[i] === c) : answer === q.correct) {
       correct += 1;
       pd.correct += 1;
     } else {
@@ -529,7 +535,7 @@ export function scoreSecplusExam(questions, answers) {
 
 /** Start a new Security+ exam. Stored as state.secplusExam so both exams can coexist. */
 export async function startSecplusPracticeExam(lang = 'en') {
-  const { questions, quotas, lang: servedLang } = await fetchExam('secplus', lang);
+  const { questions, quotas, lang: servedLang } = await fetchExam('secplus', lang, true);
   const now = Date.now(); // one timestamp: deadline - startedAt is then exactly the duration
   const exam = {
     id: `secplus-exam-${now}`,

@@ -14,6 +14,7 @@ import {
   deriveLessonExcerpt,
   flattenCardsI18n,
   validateCisspPhase2,
+  validateSecplusTasks,
   normaliseTrack,
   FREE_LESSON_IDS as LIB_FREE_LESSONS,
   FREE_DECK_IDS as LIB_FREE_DECKS,
@@ -167,11 +168,11 @@ describe('content export', () => {
     const SQL_DECKS = ['sql-basics', 'sql-select', 'sql-aggregates', 'sql-joins', 'sql-ddl-dml', 'sql-subqueries', 'sql-indexes-norm', 'sql-transactions-security'];
     const DOCKER_DECKS = ['docker-basics', 'docker-images', 'docker-run', 'docker-data-net', 'docker-compose', 'docker-registry', 'docker-optimization-security', 'docker-ops'];
     const K8S_DECKS = ['k8s-basics', 'k8s-workloads', 'k8s-config', 'k8s-networking', 'k8s-storage', 'k8s-deployments', 'k8s-operations', 'k8s-security'];
-    const TRANSLATED_DECKS = [...LIB_FREE_DECKS, ...SECURITY_DECKS, ...CISSP_DECKS, ...CYBER_BEGINNER_DECKS, ...GIT_DECKS, ...PYTHON_DECKS, ...ROUTING_DECKS, ...CLOUD_DECKS, ...CYBER_NEXT_DECKS, ...AWS_SAA_DECKS, ...CYSA_DECKS, ...AWS_SECURITY_DECKS, ...AI_DECKS, ...TERRAFORM_DECKS, ...CPP_DECKS, ...GO_DECKS, ...RUST_DECKS, ...SQL_DECKS, ...DOCKER_DECKS, ...K8S_DECKS];
-    it('exports free + Security+ + CISSP + Cyber beginner/next + Git + Python + Routing 10 + Cloud 8 + AWS SAA 11 + CySA+ 8 + AWS Security 10 + AI 9 + Terraform 9 + C++ 9 + Go 8 + Rust 8 + SQL 8 + Docker 8 + Kubernetes 8 decks fr/es, census 3093/203, all 231 deck titles', () => {
+    const TRANSLATED_DECKS = ['cy-web', 'cy-detection', 'cy-ir-forensics', ...LIB_FREE_DECKS, ...SECURITY_DECKS, ...CISSP_DECKS, ...CYBER_BEGINNER_DECKS, ...GIT_DECKS, ...PYTHON_DECKS, ...ROUTING_DECKS, ...CLOUD_DECKS, ...CYBER_NEXT_DECKS, ...AWS_SAA_DECKS, ...CYSA_DECKS, ...AWS_SECURITY_DECKS, ...AI_DECKS, ...TERRAFORM_DECKS, ...CPP_DECKS, ...GO_DECKS, ...RUST_DECKS, ...SQL_DECKS, ...DOCKER_DECKS, ...K8S_DECKS];
+    it('exports free + Security+ + CISSP + Cyber beginner/next + Git + Python + Routing 10 + Cloud 8 + AWS SAA 11 + CySA+ 8 + AWS Security 10 + AI 9 + Terraform 9 + C++ 9 + Go 8 + Rust 8 + SQL 8 + Docker 8 + Kubernetes 8 decks fr/es, census 3192/206, all 231 deck titles', () => {
       const full = buildContentJson();
       for (const lang of ['fr', 'es']) {
-        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(3093);
+        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(3192);
         expect(Object.keys(full.puzzlesI18n[lang])).toHaveLength(53);
         expect(Object.keys(full.deckI18n[lang]).sort()).toEqual(allDecks.map((d) => d.id).sort());
       }
@@ -180,7 +181,7 @@ describe('content export', () => {
       const translatedCardIds = new Set(
         allDecks.filter((d) => TRANSLATED_DECKS.includes(d.id)).flatMap((d) => d.cards.map((c) => c.id)),
       );
-      expect(translatedCardIds.size).toBe(3093);
+      expect(translatedCardIds.size).toBe(3192);
       for (const lang of ['fr', 'es']) {
         expect(new Set(Object.keys(full.cardsI18n[lang]))).toEqual(translatedCardIds);
       }
@@ -193,8 +194,8 @@ describe('content export', () => {
           expect(fresh.deckTitlesI18n[lang][d.id].summary, `${lang} ${d.id} summary`).toBeTruthy();
         }
       }
-      expect(census().translatedCards).toEqual({ fr: 3093, es: 3093 });
-      expect(census().translatedDecks).toEqual({ fr: 203, es: 203 });
+      expect(census().translatedCards).toEqual({ fr: 3192, es: 3192 });
+      expect(census().translatedDecks).toEqual({ fr: 206, es: 206 });
       expect(census().translatedDeckTitles).toEqual({ fr: 231, es: 231 });
       expect(census().translatedCatalogue).toEqual({
         fr: { paths: 13, courses: 21, tracks: 21 },
@@ -1185,5 +1186,21 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
       full.scenarioBacklog, full.diagnosticQuestions, full.judgmentI18n,
       diagMissing,
     )).toThrow(/diagnosticI18n\.es missing/);
+  });
+});
+
+describe('Security+ hands-on tasks', () => {
+  const { secplusTasks } = buildContentJson();
+  it('covers all five domains', () => {
+    expect(new Set(secplusTasks.map((t) => t.domain))).toEqual(new Set([1, 2, 3, 4, 5]));
+  });
+  it('never reaches the public bundle', () => {
+    const source = readFileSync(join(ROOT, 'src', 'data', 'content-public.js'), 'utf8');
+    for (const task of secplusTasks) for (const lang of ['en', 'fr', 'es']) expect(source).not.toContain(task[lang].prompt);
+  });
+  it('refuses an answer without a choice and a missing translation row', () => {
+    const [task] = secplusTasks;
+    expect(() => validateSecplusTasks([{ ...task, answers: [99, ...task.answers.slice(1)] }])).toThrow(/bad answer/);
+    expect(() => validateSecplusTasks([{ ...task, fr: { ...task.fr, rows: task.fr.rows.slice(1) } }])).toThrow(/one row per answer/);
   });
 });

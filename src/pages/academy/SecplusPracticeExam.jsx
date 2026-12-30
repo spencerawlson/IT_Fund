@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft, Award, Check, ChevronLeft, ChevronRight, Clock, Flag,
-  Home, ListChecks, Play, RotateCcw, TriangleAlert, X,
+  Home, ListChecks, MousePointerClick, Play, RotateCcw, TriangleAlert, X,
 } from 'lucide-react';
 import { Button, Card, ProgressBar, EmptyState } from '@/components/ui-glass';
 import { SECURITY_PLUS_DOMAINS } from '@/data/academy/meta';
 import {
-  useAcademy, startSecplusPracticeExam, answerSecplusExamQuestion, toggleSecplusExamFlag,
+  useAcademy, isExamAnswered, startSecplusPracticeExam, answerSecplusExamQuestion, toggleSecplusExamFlag,
   setSecplusExamIndex, finishSecplusPracticeExam, clearSecplusPracticeExam, secplusExamHistory,
   SECPLUS_EXAM_QUESTION_COUNT, SECPLUS_EXAM_DURATION_MIN, SECPLUS_EXAM_PASS_PCT,
 } from '@/lib/academy';
@@ -17,6 +17,7 @@ import Seo from '@/components/Seo';
 import useDocumentTitle from '@/hooks/useDocumentTitle';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { ExamEnglishNotice, ExamStartEnglishNotice } from '@/components/academy/EnglishContentNotice';
+import { ExamTask, ExamTaskReview } from '@/components/academy/ExamTask';
 
 const domainById = Object.fromEntries(SECURITY_PLUS_DOMAINS.map((d) => [d.id, d]));
 
@@ -95,6 +96,7 @@ function StartScreen({ history, onStart, starting, startError }) {
       <Card level={2} padding="lg" className="mt-6">
         <ul className="space-y-3 text-body text-ink-1">
           <li className="flex gap-3"><ListChecks size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{t('exam.questionsSecplus', { count: SECPLUS_EXAM_QUESTION_COUNT })}</li>
+          <li className="flex gap-3"><MousePointerClick size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{t('exam.tasksIntro')}</li>
           <li className="flex gap-3"><Clock size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{t('exam.minutesClock', { minutes: SECPLUS_EXAM_DURATION_MIN })}</li>
           <li className="flex gap-3"><Award size={18} className="mt-1 shrink-0 text-action" aria-hidden="true" />{t('exam.passGeneric', { pct: SECPLUS_EXAM_PASS_PCT })}</li>
         </ul>
@@ -150,7 +152,7 @@ function RunningExam({ exam }) {
 
   const remaining = exam.deadline - now;
   const q = exam.questions[exam.index];
-  const answeredCount = Object.keys(exam.answers).length;
+  const answeredCount = exam.questions.filter((qq) => isExamAnswered(qq, exam.answers[qq.id])).length;
   const flagged = exam.flagged.includes(q.id);
 
   useEffect(() => {
@@ -233,36 +235,42 @@ function RunningExam({ exam }) {
         <p className="text-caption font-semibold uppercase tracking-wider" style={{ color: domainById[q.domain].color }}>
           {t('exam.domainLabel', { id: q.domain, title: tOr('exam.domain.security-plus.' + q.domain, domainById[q.domain].title) })}
         </p>
-        <h2 className="mt-2 text-heading text-ink-1">{q.card.q}</h2>
+        {q.task ? (
+          <ExamTask question={q} answer={exam.answers[q.id]} onAnswer={(rows) => answerSecplusExamQuestion(q.id, rows)} />
+        ) : (
+          <>
+            <h2 className="mt-2 text-heading text-ink-1">{q.card.q}</h2>
 
-        <fieldset className="mt-5">
-          <legend className="sr-only">{t('exam.answerChoices', { n: exam.index + 1 })}</legend>
-          <div className="space-y-2">
-            {q.options.map((opt, i) => {
-              const selected = exam.answers[q.id] === i;
-              return (
-                <label
-                  key={i}
-                  className={cn(
-                    'flex cursor-pointer items-start gap-3 rounded-control border px-4 py-3 text-body transition-colors',
-                    selected
-                      ? 'border-action/60 bg-action/10 text-ink-1'
-                      : 'glass-2 border-black/10 text-ink-1 hover:border-black/30',
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name={`secplus-exam-q-${q.id}`}
-                    checked={selected}
-                    onChange={() => answerSecplusExamQuestion(q.id, i)}
-                    className="mt-1 h-4 w-4 shrink-0 accent-[#7C3AED]"
-                  />
-                  <span>{opt}</span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
+            <fieldset className="mt-5">
+              <legend className="sr-only">{t('exam.answerChoices', { n: exam.index + 1 })}</legend>
+              <div className="space-y-2">
+                {q.options.map((opt, i) => {
+                  const selected = exam.answers[q.id] === i;
+                  return (
+                    <label
+                      key={i}
+                      className={cn(
+                        'flex cursor-pointer items-start gap-3 rounded-control border px-4 py-3 text-body transition-colors',
+                        selected
+                          ? 'border-action/60 bg-action/10 text-ink-1'
+                          : 'glass-2 border-black/10 text-ink-1 hover:border-black/30',
+                      )}
+                    >
+                      <input
+                        type="radio"
+                        name={`secplus-exam-q-${q.id}`}
+                        checked={selected}
+                        onChange={() => answerSecplusExamQuestion(q.id, i)}
+                        className="mt-1 h-4 w-4 shrink-0 accent-[#7C3AED]"
+                      />
+                      <span>{opt}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+          </>
+        )}
       </Card>
 
       {/* Prev / next */}
@@ -282,7 +290,7 @@ function RunningExam({ exam }) {
         </summary>
         <div className="mt-3 grid grid-cols-10 gap-1.5 sm:grid-cols-20" role="group" aria-label={t('exam.jumpQuestion')}>
           {exam.questions.map((qq, i) => {
-            const answered = exam.answers[qq.id] !== undefined;
+            const answered = isExamAnswered(qq, exam.answers[qq.id]);
             const isFlagged = exam.flagged.includes(qq.id);
             return (
               <button
@@ -381,12 +389,16 @@ function ReportScreen({ exam, onStart, starting, startError }) {
                       {t('exam.domainLabel', { id: mq.domain, title: tOr('exam.domain.security-plus.' + mq.domain, domainById[mq.domain].title) })}
                     </p>
                     <p className="mt-1 text-body font-semibold text-ink-1">{mq.card.q}</p>
-                    <p className="mt-2 text-small text-ink-2">
-                      {t('exam.yourAnswer')} <span className="text-danger">{chosen === undefined ? t('exam.notAnswered') : mq.options[chosen]}</span>
-                    </p>
-                    <p className="mt-1 text-small text-ink-2">
-                      {t('exam.correctAnswer')} <span className="font-semibold text-success">{mq.options[mq.correct]}</span>
-                    </p>
+                    {mq.task ? <ExamTaskReview question={mq} answer={chosen} /> : (
+                      <>
+                        <p className="mt-2 text-small text-ink-2">
+                          {t('exam.yourAnswer')} <span className="text-danger">{chosen === undefined ? t('exam.notAnswered') : mq.options[chosen]}</span>
+                        </p>
+                        <p className="mt-1 text-small text-ink-2">
+                          {t('exam.correctAnswer')} <span className="font-semibold text-success">{mq.options[mq.correct]}</span>
+                        </p>
+                      </>
+                    )}
                     {mq.card.x && <p className="mt-2 text-small leading-relaxed text-ink-1">{mq.card.x}</p>}
                   </Card>
                 </li>

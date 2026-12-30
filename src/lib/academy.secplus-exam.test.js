@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   setProgressAdapter,
   scoreSecplusExam,
+  isExamAnswered,
   startSecplusPracticeExam,
   answerSecplusExamQuestion,
   toggleSecplusExamFlag,
@@ -91,6 +92,24 @@ describe('scoreSecplusExam', () => {
     expect(secplus.passed).toBe(false);
     const cissp = scoreExam(questions, answers);
     expect(cissp.passed).toBe(true);
+  });
+});
+
+describe('hands-on tasks', () => {
+  const task = { id: 't-1', domain: 4, card: { id: 't-1', q: 'Read the log' }, options: [], correct: [2, 0], task: { rows: [{ label: 'A', options: ['x', 'y', 'z'] }, { label: 'B', options: ['x', 'y'] }] } };
+  it('earns the point only when every row is right', () => {
+    const correct = (answer) => scoreSecplusExam([task], { 't-1': answer }).correct;
+    expect(correct([2, 0])).toBe(1);
+    for (const answer of [[2, 1], [2, null], [], undefined]) expect(correct(answer)).toBe(0);
+  });
+  it('counts as answered only when every row has a choice', () => {
+    expect(isExamAnswered(task, [1, 0])).toBe(true);
+    for (const answer of [[1, null], [], undefined]) expect(isExamAnswered(task, answer)).toBe(false);
+  });
+  it('tells the server that this page can show tasks', async () => {
+    mockFetchExam([task]);
+    await startSecplusPracticeExam('fr');
+    expect(fetch.mock.calls[0][0]).toContain('/content/exam/secplus?lang=fr&tasks=1');
   });
 });
 
