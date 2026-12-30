@@ -15,7 +15,7 @@ const PAGE_DESCRIPTION =
 const FAQS = [
   {
     q: 'Do I need to install anything to use the labs?',
-    a: 'No. The labs run in your browser in real terminals — nothing to install, no virtual machine to set up, and nothing to break on your own computer.',
+    a: 'No. The labs run in a terminal in your browser — nothing to install, no virtual machine to set up, and nothing to break on your own computer.',
   },
   {
     q: 'How many labs are free?',
@@ -80,7 +80,7 @@ export default function HandsOnLabsCissp() {
         <section className="mt-10">
           <h2 className="text-heading font-semibold text-ink-1">What Road to CISSP labs actually are</h2>
           <p className="mt-2 text-body text-ink-2">
-            Road to CISSP has {COUNTS.labs} hands-on labs: 31 simulated labs that walk you through a scenario step by step, and 30 labs that run in real Docker containers — one hardened container per session, with a real terminal to work in. The terminals are the point: Cisco IOS, Linux triage, Python automation, and cloud sandboxes, not screenshots of terminals. Two labs are free with no plan and no account needed; the rest need a Pro subscription ($29/month or $250/year). You can browse them all from the{' '}
+            Road to CISSP has {COUNTS.labs} hands-on labs: 31 simulated labs that walk you through a scenario step by step, and 30 labs built for real Docker containers — one hardened container per session. Every networking lab, including Cisco IOS, is simulated; most Linux triage and Python automation labs use real containers. Two labs are free with no plan and no account needed; the rest need a Pro subscription ($29/month or $250/year). You can browse them all from the{' '}
             <Link to="/labs" className="font-semibold text-ink-1 underline decoration-black/30 underline-offset-4 hover:text-ink-1">labs page</Link>
             {' '}and see the full price on the{' '}
             <Link to="/pricing" className="font-semibold text-ink-1 underline decoration-black/30 underline-offset-4 hover:text-ink-1">pricing page</Link>.

@@ -97,7 +97,7 @@ export default function HowLongCisspTakes() {
             <li><strong>Months 1–2 — foundations.</strong> Work through the{' '}
               <Link to="/academy/roadmap" className="font-semibold text-ink-1 underline decoration-black/30 underline-offset-4 hover:text-ink-1">roadmap</Link>
               {' '}from networking and security fundamentals upward. One lesson a day, flashcards every day — short sessions beat long ones at this stage.</li>
-            <li><strong>Months 3–4 — the domains, with doing.</strong> One domain at a time, each paired with its labs: configure, triage, script, and audit in a real terminal, so the concept becomes a decision you have actually made. One lab a week is a sustainable pace.</li>
+            <li><strong>Months 3–4 — the domains, with doing.</strong> One domain at a time, each paired with its labs: configure, triage, script, and audit in a terminal, so the concept becomes a decision you have actually made. One lab a week is a sustainable pace.</li>
             <li><strong>Months 5–6 — prove it.</strong> Timed{' '}
               <Link to="/academy/exam" className="font-semibold text-ink-1 underline decoration-black/30 underline-offset-4 hover:text-ink-1">practice exams</Link>
               {' '}under exam conditions, the missions for multi-step incident work, and flashcards targeted at whatever the simulator says is weak. Study time shifts from learning new material to closing gaps.</li>

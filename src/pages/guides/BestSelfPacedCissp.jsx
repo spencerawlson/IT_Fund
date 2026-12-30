@@ -18,7 +18,7 @@ const PROVIDERS = [
     name: 'Road to CISSP',
     price: '$29/month or $250/year',
     format: 'Self-paced, learn by doing',
-    labs: `Yes — ${COUNTS.labs} hands-on labs in real terminals`,
+    labs: `Yes — ${COUNTS.labs} hands-on labs, real and simulated`,
     free: 'Free tier: 5 lessons / 5 decks, no account; 2 labs free',
     bestFor: 'Hands-on self-paced learners on a budget',
     source: 'https://www.road2cissp.com/pricing',
@@ -91,7 +91,7 @@ const FAQS = [
   },
   {
     q: 'Is Road to CISSP good for CISSP prep?',
-    a: 'Road to CISSP is built for self-paced, hands-on learners: 222 lessons, 61 hands-on labs in real terminals, timed Security+ and CISSP exam simulators, and a free tier with no account needed. It is not the right pick if you want live instruction or a classroom — a boot camp fits that better.',
+    a: 'Road to CISSP is built for self-paced, hands-on learners: 222 lessons, 61 hands-on labs, real and simulated, timed Security+ and CISSP exam simulators, and a free tier with no account needed. It is not the right pick if you want live instruction or a classroom — a boot camp fits that better.',
   },
 ];
 
@@ -185,7 +185,7 @@ export default function BestSelfPacedCissp() {
           <Card level={1} padding="lg">
             <h3 className="text-heading font-semibold text-ink-1">Road to CISSP — $29/month or $250/year</h3>
             <p className="mt-2 text-body text-ink-2">
-              The only option here built around doing rather than watching: {COUNTS.labs} hands-on labs in real terminals
+              The only option here built around doing rather than watching: {COUNTS.labs} hands-on labs, real and simulated
               (31 simulated, 30 in real Docker containers), {COUNTS.totalDecks} lessons, {COUNTS.totalCardsPlus} flashcards,
               and timed Security+ and CISSP exam simulators. The lowest subscription price of the group, and the only one
               with a free tier you can start with no account. Wins for hands-on, self-paced learners on a budget.
@@ -259,7 +259,7 @@ export default function BestSelfPacedCissp() {
         <h2 id="fit" className="mt-12 text-title font-bold tracking-tight text-ink-1">Where Road to CISSP fits</h2>
         <p className="mt-3 text-body text-ink-2">
           Road to CISSP is the pick if you are self-paced, learn by doing, and want the lowest-priced subscription with
-          real labs: $29/month or $250/year, with a free tier that needs no account. It is not the pick if you want live
+          hands-on labs: $29/month or $250/year, with a free tier that needs no account. It is not the pick if you want live
           instruction, a classroom, or 1-on-1 mentoring — a boot camp or Destination Certification fits that better.
           Start free and see which kind of learner you are before you pay anyone, including us:{' '}
           <Link to="/pricing" className="font-semibold text-ink-1 underline decoration-black/30 underline-offset-2 hover:decoration-black/60">see pricing</Link>

@@ -1,6 +1,6 @@
 # Road to CISSP
 
-> Learn IT by doing it — networking, security, Python, cloud, and cybersecurity training from IT foundations to the CISSP. 3,000+ objective-mapped flashcards, hands-on labs in real terminals, an AI tutor, and timed exam simulators. Start free, no credit card; Pro is $29/month, cancel anytime.
+> Learn IT by doing it — networking, security, Python, cloud, and cybersecurity training from IT foundations to the CISSP. 3,000+ objective-mapped flashcards, real and simulated hands-on labs, an AI tutor, and timed exam simulators. Start free, no credit card; Pro is $29/month, cancel anytime.
 
 ## Key pages
 
@@ -22,7 +22,7 @@
 - [CISSP practice exam](https://www.road2cissp.com/academy/exam): Test-day simulator — 100 questions sampled from every track, weighted by the official CISSP domain weights, with a 3-hour timer.
 - [Library](https://www.road2cissp.com/library): Every module and concept, with study notes, flashcards and quizzes.
 - [Visual Lab](https://www.road2cissp.com/lab): Interactive 3D models, animated protocols, and hands-on tools — OSI, switches, routers, VPCs, and routing protocols.
-- [Interactive labs](https://www.road2cissp.com/labs): Hands-on labs in real terminals — networking, Linux, Python, and cloud.
+- [Interactive labs](https://www.road2cissp.com/labs): Hands-on labs, real and simulated — networking, Linux, Python, and cloud.
 - [Practice](https://www.road2cissp.com/practice): Hands-on labs, timed challenges, and flashcards to use alongside your lessons.
 - [Tracks](https://www.road2cissp.com/tracks): Learning tracks that chain modules and visual labs into practical routes.
 - [Roadmap](https://www.road2cissp.com/roadmap): A guided route through every layer of the IT, networking, cloud, and security curriculum.

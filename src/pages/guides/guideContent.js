@@ -293,7 +293,7 @@ export const GUIDES = {
           ],
           bullets: [
             'Months 1–2 — foundations and the mindset. If networking or Security+ concepts are shaky, shore them up first; the domains assume them.',
-            'Months 3–4 — one domain at a time, each paired with labs. Configure, triage and audit in a real terminal so concepts become decisions you have actually made.',
+            'Months 3–4 — one domain at a time, each paired with labs. Configure, triage and audit in a terminal so concepts become decisions you have actually made.',
             'Months 5–6 — prove it. Timed simulators under exam conditions, capstone scenarios, and flashcards targeted at whatever the simulator says is weak.',
           ],
         },
@@ -370,7 +370,7 @@ export const GUIDES = {
           ],
           bullets: [
             'Mois 1 et 2 — les fondations et l’état d’esprit. Si les réseaux ou les concepts Security+ sont fragiles, consolidez-les d’abord : les domaines les supposent acquis.',
-            'Mois 3 et 4 — un domaine à la fois, chacun associé à des laboratoires. Configurez, triez et auditez dans un vrai terminal, pour que les concepts deviennent des décisions que vous avez réellement prises.',
+            'Mois 3 et 4 — un domaine à la fois, chacun associé à des laboratoires. Configurez, triez et auditez dans un terminal, pour que les concepts deviennent des décisions que vous avez réellement prises.',
             'Mois 5 et 6 — faites vos preuves. Simulateurs chronométrés en conditions d’examen, scénarios de synthèse, et cartes mémoire ciblées sur vos points faibles.',
           ],
         },
@@ -447,7 +447,7 @@ export const GUIDES = {
           ],
           bullets: [
             'Meses 1 y 2 — los fundamentos y la mentalidad. Si las redes o los conceptos de Security+ flaquean, refuérzalos primero: los dominios los dan por sabidos.',
-            'Meses 3 y 4 — un dominio cada vez, cada uno con laboratorios. Configura, clasifica y audita en un terminal real, para que los conceptos se conviertan en decisiones que realmente has tomado.',
+            'Meses 3 y 4 — un dominio cada vez, cada uno con laboratorios. Configura, clasifica y audita en un terminal, para que los conceptos se conviertan en decisiones que realmente has tomado.',
             'Meses 5 y 6 — demuéstralo. Simuladores cronometrados en condiciones de examen, escenarios de síntesis y tarjetas centradas en tus puntos débiles.',
           ],
         },
