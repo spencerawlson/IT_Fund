@@ -364,3 +364,51 @@ def handle_charge_refunded(charge: dict) -> bool:
             "the checkout event is recorded" % payment_intent
         )
     return False
+
+
+def handle_dispute(etype: str, dispute: dict, charge: dict) -> bool:
+    """Suspend / restore / revoke kit access for a charge dispute.
+
+    Returns True when the charge belongs to a kit purchase, False when
+    it is not a kit charge (caller runs the subscription path). Open
+    dispute -> "disputed" (download gate closes, owns_kit needs "paid");
+    won / warning_closed -> back to "paid"; lost / charge_refunded ->
+    "refunded". A dispute whose metadata says cram_kit but whose
+    purchase row is missing raises on created, so the webhook 503s and
+    Stripe redelivers after the checkout event lands."""
+    payment_intent = charge.get("payment_intent") or dispute.get("payment_intent")
+    if isinstance(payment_intent, dict):
+        payment_intent = payment_intent.get("id")
+    dstatus = dispute.get("status")
+    if payment_intent:
+        with db.SessionLocal() as s:
+            row = (
+                s.query(CramKitPurchase)
+                .filter(CramKitPurchase.stripe_payment_intent_id == payment_intent)
+                .first()
+            )
+            if row is not None:
+                if dstatus in ("needs_response", "under_review",
+                               "warning_needs_response", "warning_under_review"):
+                    if row.status == "paid":
+                        row.status = "disputed"
+                        s.commit()
+                        log.info("cram kit purchase %s disputed; download suspended", row.id)
+                elif dstatus in ("won", "warning_closed"):
+                    if row.status == "disputed":
+                        row.status = "paid"
+                        s.commit()
+                        log.info("cram kit purchase %s dispute won; download restored", row.id)
+                elif dstatus in ("lost", "charge_refunded"):
+                    if row.status != "refunded":
+                        row.status = "refunded"
+                        s.commit()
+                        log.info("cram kit purchase %s dispute lost; download revoked", row.id)
+                return True
+    if etype == "charge.dispute.created" and \
+            (charge.get("metadata") or {}).get("product") == PRODUCT:
+        raise RuntimeError(
+            "cram kit dispute for unknown payment intent %s; retry after "
+            "the checkout event is recorded" % payment_intent
+        )
+    return False

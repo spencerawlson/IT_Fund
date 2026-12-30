@@ -29,9 +29,15 @@ Refund / failed-payment policy (published on Pricing and in Terms):
   - 14-day money-back on a FIRST subscription; after that, refunds are
     case-by-case — a human decides, the code does not. The code enforces the
     consequence of a refund, not the decision: a fully-refunded subscription
-    charge (charge.refunded) revokes access and cancels the Stripe
-    subscription, so nobody keeps paying after a refund. Partial refunds
-    change nothing automatically.
+    charge (charge.refunded, or refund.created/updated once the refund
+    has succeeded and the charge is fully refunded) revokes access and
+    cancels the Stripe subscription, so nobody keeps paying after a
+    refund. Partial refunds change nothing automatically. A chargeback
+    (charge.dispute.created) suspends access (status "disputed") without
+    cancelling the Stripe subscription; dispute closed won restores the
+    subscription's real Stripe status, lost/charge_refunded revokes and
+    cancels. funds_withdrawn/funds_reinstated and refund.failed are
+    logged only.
   - past_due gets a 7-day grace before access is revoked (PAST_DUE_GRACE).
 """
 from __future__ import annotations
@@ -174,7 +180,7 @@ def revoke_subscription(user_id: str) -> None:
     """
     with db.SessionLocal() as s:
         row = s.get(Subscription, user_id)
-        if row is None or row.status not in ("active", "past_due", "trialing"):
+        if row is None or row.status not in ("active", "past_due", "trialing", "disputed"):
             return
         sub_id = row.stripe_subscription_id
         if not sub_id:
@@ -348,7 +354,8 @@ def _get_or_create_customer(stripe, user_id: str, email: str | None) -> str:
         return customer.id
 
 
-def _sync_from_subscription(user_id: str, sub, event_created: datetime | None = None) -> None:
+def _sync_from_subscription(user_id: str, sub, event_created: datetime | None = None,
+                            force_status: bool = False) -> None:
     """Upsert the subscriptions row from a Stripe Subscription object (webhook source of truth).
 
     `event_created` is the webhook event's own timestamp: when the new status
@@ -358,6 +365,10 @@ def _sync_from_subscription(user_id: str, sub, event_created: datetime | None = 
     or the grace would never expire. Leaving past_due clears it.
     """
     sub = _plain(sub)
+    # Dispute suspension guard: while a chargeback is open the local row
+    # is "disputed" and a routine subscription.updated(active) (renewal,
+    # portal edit) must not resurrect access — only dispute.closed won
+    # restores, via force_status. A NEW subscription id is unaffected.
     period_end = _period_end(sub)
     period_start = _period_start(sub)
     with db.SessionLocal() as s:
@@ -366,9 +377,14 @@ def _sync_from_subscription(user_id: str, sub, event_created: datetime | None = 
             row = Subscription(user_id=user_id, stripe_customer_id=sub["customer"])
             s.add(row)
         was_past_due = row.status == "past_due"
+        suspended = (
+            not force_status
+            and row.status == "disputed"
+            and row.stripe_subscription_id == sub["id"]
+        )
         row.stripe_customer_id = sub["customer"]
         row.stripe_subscription_id = sub["id"]
-        row.status = sub["status"]
+        row.status = "disputed" if suspended else sub["status"]
         # Cancelled-but-paid-up: status stays "active" until the period
         # ends; this flag is what the account page reads to say "access
         # until <date>" (and offer Resume) instead of "renews <date>".
@@ -387,11 +403,12 @@ def _sync_from_subscription(user_id: str, sub, event_created: datetime | None = 
         row.current_period_end = (
             datetime.fromtimestamp(period_end, tz=timezone.utc) if period_end else None
         )
-        if sub["status"] == "past_due":
+        if row.status == "past_due":
             if not was_past_due or row.past_due_since is None:
                 row.past_due_since = event_created or datetime.now(timezone.utc)
-        else:
+        elif row.status != "disputed":
             row.past_due_since = None
+        # disputed: preserve any past_due anchor for a possible restore.
         # Phase 3: copy the campaign tag from the Subscription metadata
         # into the account record — first-touch only. The subscription
         # object carries the tag (subscription_data at Checkout
@@ -612,6 +629,13 @@ async def create_checkout(request: Request,
     # checkout, and the webhook then becomes the source of truth.
     with db.SessionLocal() as s:
         _stripe_row = s.get(Subscription, user_id)
+    if _stripe_row is not None and _stripe_row.status == "disputed":
+        # The Stripe subscription is still live (suspended locally only);
+        # a second checkout would double-charge once the dispute closes.
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A payment dispute is open on your subscription. Contact support.",
+        )
     if is_owner(user_id) or _row_is_subscribed(_stripe_row):
         # Already paying: never open a second Checkout Session (a second
         # live subscription would double-charge while the single
@@ -802,7 +826,7 @@ def _set_cancel_at_period_end(user_id: str, cancel: bool) -> dict:
             status_code=status.HTTP_409_CONFLICT,
             detail="This subscription is billed through the App Store — cancel or resume it in iOS Settings.",
         )
-    if not sub_id or row_status not in ("active", "trialing", "past_due"):
+    if not sub_id or row_status not in ("active", "trialing", "past_due", "disputed"):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="No active subscription to cancel or resume.",
@@ -956,7 +980,7 @@ def _revoke_for_refund(stripe, charge: dict) -> str | None:
             .filter(Subscription.stripe_subscription_id == sub_id)
             .first()
         )
-        if row is None or row.status not in ("active", "trialing", "past_due"):
+        if row is None or row.status not in ("active", "trialing", "past_due", "disputed"):
             log.info(
                 "refunded charge %s: subscription %s not active (row=%s); nothing to revoke",
                 charge_id, sub_id, row.status if row else None,
@@ -981,7 +1005,7 @@ def _revoke_for_refund(stripe, charge: dict) -> str | None:
             .first()
         )
         refunded_user = None
-        if row is not None and row.status in ("active", "trialing", "past_due"):
+        if row is not None and row.status in ("active", "trialing", "past_due", "disputed"):
             row.status = "canceled"
             row.current_period_end = datetime.now(timezone.utc)
             row.past_due_since = None
@@ -992,6 +1016,185 @@ def _revoke_for_refund(stripe, charge: dict) -> str | None:
 
         enrollment.sync_user_safely(refunded_user)  # a full refund ends access: free the place
     log.info("subscription %s revoked after full refund of charge %s", sub_id, charge_id)
+    return sub_id
+
+
+
+def _id_of(value) -> str | None:
+    """A Stripe id field that may arrive expanded as an object."""
+    if isinstance(value, dict):
+        return value.get("id")
+    return value
+
+
+def _subscription_id_for_charge(stripe, charge: dict) -> str | None:
+    """The subscription a charge paid for, via its invoice. None for a
+    one-off charge (Cram Kit) — customer/metadata alone are NOT used, so
+    an old charge can never revoke a newer resubscription."""
+    invoice_id = _id_of(charge.get("invoice"))
+    if not invoice_id:
+        return None
+    invoice = _plain(stripe.Invoice.retrieve(invoice_id))
+    # API versions from 2025-03-31 moved invoice.subscription under
+    # invoice.parent.subscription_details.subscription.
+    return invoice.get("subscription") or (
+        ((invoice.get("parent") or {}).get("subscription_details") or {}).get("subscription")
+    )
+
+
+def _retrieve_charge(stripe, charge_ref) -> dict | None:
+    if isinstance(charge_ref, dict) and charge_ref.get("id"):
+        return charge_ref
+    if not charge_ref:
+        return None
+    return _plain(stripe.Charge.retrieve(charge_ref))
+
+
+def _handle_refund_event(stripe, refund: dict) -> str | None:
+    """refund.created / refund.updated: once a refund has SUCCEEDED,
+    re-run the charge.refunded logic against the charge's cumulative
+    amount_refunded — full revokes, partial changes nothing. Pending /
+    failed / canceled refunds change nothing (refund.failed is logged
+    by the caller). Returns the subscription id revoked, if any."""
+    if refund.get("status") != "succeeded":
+        log.info("refund %s status=%s; access unchanged",
+                 refund.get("id"), refund.get("status"))
+        return None
+    charge = _retrieve_charge(stripe, refund.get("charge"))
+    if charge is None:
+        log.warning("succeeded refund %s has no charge; access unchanged",
+                    refund.get("id"))
+        return None
+    import cram_kit
+
+    if cram_kit.handle_charge_refunded(charge):
+        return None
+    return _revoke_for_refund(stripe, charge)
+
+
+#: Dispute statuses that mean the chargeback is still open.
+_DISPUTE_OPEN = {"needs_response", "under_review",
+                 "warning_needs_response", "warning_under_review"}
+#: Dispute closed in our favour (warning_closed: inquiry closed, no
+#: chargeback ever taken) — access is restored.
+_DISPUTE_WON = {"won", "warning_closed"}
+#: Dispute closed against us — money is gone, access stays revoked.
+_DISPUTE_LOST = {"lost", "charge_refunded"}
+
+
+def _has_newer_dispute_close(sub_id: str, event_created) -> bool:
+    """True when a dispute.closed for this subscription was already
+    applied at/after `event_created` — an out-of-order dispute.created
+    delivered after the close must not re-suspend a restored row."""
+    if event_created is None:
+        return False
+    with db.SessionLocal() as s:
+        rows = (
+            s.query(ProcessedWebhookEvent)
+            .filter(
+                ProcessedWebhookEvent.stripe_subscription_id == sub_id,
+                ProcessedWebhookEvent.event_type == "charge.dispute.closed",
+                ProcessedWebhookEvent.event_created.isnot(None),
+            )
+            .all()
+        )
+    for row in rows:
+        created = row.event_created
+        if created.tzinfo is None:
+            created = created.replace(tzinfo=timezone.utc)
+        if created >= event_created:
+            return True
+    return False
+
+
+def _handle_dispute_event(stripe, etype: str, dispute: dict,
+                          event_created) -> str | None:
+    """charge.dispute.* — suspend on open, restore on won, revoke on lost.
+
+    The Stripe subscription is NOT cancelled while the dispute is open
+    (a won dispute must be able to restore it); it IS cancelled when the
+    dispute is lost, so the learner is not billed again for access they
+    no longer have. funds_withdrawn / funds_reinstated are logged only
+    (the caller logs them; they never reach here). Returns the
+    subscription id affected, or None for a Cram Kit / unknown charge."""
+    charge = _retrieve_charge(stripe, dispute.get("charge"))
+    if charge is None:
+        log.warning("dispute %s has no charge; access unchanged", dispute.get("id"))
+        return None
+    import cram_kit
+
+    if cram_kit.handle_dispute(etype, dispute, charge):
+        return None
+    sub_id = _subscription_id_for_charge(stripe, charge)
+    if not sub_id:
+        log.info("dispute %s charge %s has no subscription invoice; access unchanged",
+                 dispute.get("id"), charge.get("id"))
+        return None
+    dstatus = dispute.get("status")
+    log.info("dispute %s %s status=%s reason=%s amount=%s subscription=%s",
+             dispute.get("id"), etype, dstatus, dispute.get("reason"),
+             dispute.get("amount"), sub_id)
+
+    if dstatus in _DISPUTE_OPEN:
+        if _has_newer_dispute_close(sub_id, event_created):
+            log.info("dispute %s open event predates applied close for %s; skipping",
+                     dispute.get("id"), sub_id)
+            return sub_id
+        suspended_user = None
+        with db.SessionLocal() as s:
+            row = (s.query(Subscription)
+                   .filter(Subscription.stripe_subscription_id == sub_id).first())
+            if row is not None and row.status in ("active", "trialing", "past_due"):
+                row.status = "disputed"
+                suspended_user = row.user_id
+                s.commit()
+            elif row is not None and row.status == "disputed":
+                suspended_user = row.user_id  # redelivery / updated: already suspended
+        if suspended_user:
+            import enrollment
+
+            enrollment.sync_user_safely(suspended_user)
+        return sub_id
+
+    if dstatus in _DISPUTE_WON:
+        with db.SessionLocal() as s:
+            row = (s.query(Subscription)
+                   .filter(Subscription.stripe_subscription_id == sub_id).first())
+            user_id = row.user_id if row is not None and row.status == "disputed" else None
+        if user_id is None:
+            # Already canceled (e.g. refunded meanwhile) or never
+            # suspended: a won dispute does not resurrect access.
+            log.info("dispute %s won but subscription %s not suspended; nothing to restore",
+                     dispute.get("id"), sub_id)
+            return sub_id
+        # Restore the subscription's real Stripe state (active, past_due,
+        # or canceled if it ended during the dispute).
+        sub = stripe.Subscription.retrieve(sub_id)
+        _sync_from_subscription(user_id, sub, event_created, force_status=True)
+        return sub_id
+
+    if dstatus in _DISPUTE_LOST:
+        # Cancel in Stripe BEFORE revoking locally (same ordering as
+        # _revoke_for_refund): failure 503s, Stripe redelivers.
+        cancel_subscription(stripe, sub_id)
+        revoked_user = None
+        with db.SessionLocal() as s:
+            row = (s.query(Subscription)
+                   .filter(Subscription.stripe_subscription_id == sub_id).first())
+            if row is not None and row.status in ("active", "trialing", "past_due", "disputed"):
+                row.status = "canceled"
+                row.current_period_end = datetime.now(timezone.utc)
+                row.past_due_since = None
+                revoked_user = row.user_id
+                s.commit()
+        if revoked_user:
+            import enrollment
+
+            enrollment.sync_user_safely(revoked_user)
+        return sub_id
+
+    log.info("dispute %s unhandled status=%s; access unchanged",
+             dispute.get("id"), dstatus)
     return sub_id
 
 
@@ -1134,6 +1337,20 @@ async def stripe_webhook(request: Request) -> dict:
                 # inside _revoke_for_refund finds it, and the status guard there
                 # keeps a stale refund from revoking a resubscription.
                 applied_sub_id = _revoke_for_refund(stripe, data_object)
+        elif etype in ("refund.created", "refund.updated"):
+            applied_sub_id = _handle_refund_event(stripe, data_object)
+        elif etype == "refund.failed":
+            log.warning("refund %s failed (charge=%s amount=%s); access unchanged",
+                        data_object.get("id"), _id_of(data_object.get("charge")),
+                        data_object.get("amount"))
+        elif etype in ("charge.dispute.funds_withdrawn",
+                       "charge.dispute.funds_reinstated"):
+            log.info("dispute %s %s amount=%s; access unchanged",
+                     data_object.get("id"), etype, data_object.get("amount"))
+        elif etype in ("charge.dispute.created", "charge.dispute.updated",
+                       "charge.dispute.closed"):
+            applied_sub_id = _handle_dispute_event(
+                stripe, etype, data_object, event_created)
         # Other event types are acknowledged and ignored.
         if event_id and applied_sub_id:
             _record_processed_event(event_id, applied_sub_id, etype, event_created)
