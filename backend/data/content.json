@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-30T14:19:30.300Z",
+  "generatedAt": "2026-12-30T14:55:42.288Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -6527,6 +6527,34 @@
                   ],
                   "rev": 1,
                   "legacyId": "sec-threats-11"
+                },
+                {
+                  "id": "333bbf85-e65e-4fae-a8e5-b4e864cfe6d9",
+                  "deckId": "sec-threats",
+                  "trackId": "security",
+                  "q": "A supplier's hacked chat account sends your buyer a link in an instant message thread they already use. Why does this work better than email?",
+                  "a": "The thread is trusted, and chat links are often not filtered",
+                  "x": "Treat instant messages as a message-based threat vector: scan links there and verify unusual requests.",
+                  "wrong": [
+                    "Chat messages can never be deleted, so the link stays there for years",
+                    "Chat applications always run with administrator rights on the computer",
+                    "Instant messages are encrypted, so links in them cannot be harmful"
+                  ],
+                  "rev": 1
+                },
+                {
+                  "id": "2af5d946-42b1-4735-842e-25f838a63394",
+                  "deckId": "sec-threats",
+                  "trackId": "security",
+                  "q": "An email holds no text and no link, only a picture of a QR code \"to renew your password\". Why was it built this way?",
+                  "a": "To get past filters that read text and links",
+                  "x": "An image-based message hides its address from many scanners, and the victim opens it on a phone.",
+                  "wrong": [
+                    "To make the email open faster on old computers",
+                    "To prove that the sender owns the company's domain",
+                    "To let blind users have the message read aloud"
+                  ],
+                  "rev": 1
                 }
               ],
               "trackId": "security",
@@ -7655,6 +7683,48 @@
                   ],
                   "rev": 1,
                   "legacyId": "sec-architecture-11"
+                },
+                {
+                  "id": "664aba63-9d60-4917-b8e7-247243cb359d",
+                  "deckId": "sec-architecture",
+                  "trackId": "security",
+                  "q": "Your main cloud provider has a worldwide outage, and your customer portal must stay online. Which design covers this?",
+                  "a": "A multicloud design, tested with regular failovers",
+                  "x": "Extra regions of one provider do not help when the provider itself fails. The cost is more complexity and more skills.",
+                  "wrong": [
+                    "A larger virtual machine in the same region",
+                    "A longer support contract with the same provider",
+                    "A second copy of the portal in the same data centre"
+                  ],
+                  "rev": 1
+                },
+                {
+                  "id": "f28e5df2-f450-4560-9d3e-1f0082ca9562",
+                  "deckId": "sec-architecture",
+                  "trackId": "security",
+                  "q": "A European client's contract says that its data must stay in the EU. Your nightly backup goes to a bucket in another continent. What is wrong?",
+                  "a": "The backup breaks the data location promise",
+                  "x": "Data sovereignty and residency cover every copy: backups, logs and support access included.",
+                  "wrong": [
+                    "Nothing, because backups do not count as data",
+                    "The backup runs at night instead of in the daytime",
+                    "The bucket should hold only one backup at a time"
+                  ],
+                  "rev": 1
+                },
+                {
+                  "id": "2c7e54eb-3100-4947-9c54-d46a14d09b02",
+                  "deckId": "sec-architecture",
+                  "trackId": "security",
+                  "q": "All your staff work in one country, but logins to the VPN arrive from forty. Which control cuts the noise quickly?",
+                  "a": "Geographic restrictions on the VPN",
+                  "x": "It reduces attempts but does not stop an attacker who uses a local address. Keep MFA in place.",
+                  "wrong": [
+                    "A longer VPN session timeout",
+                    "Data masking in the VPN client's window",
+                    "A second internet line for the office"
+                  ],
+                  "rev": 1
                 }
               ],
               "trackId": "security",
@@ -7876,6 +7946,76 @@
                   ],
                   "rev": 1,
                   "legacyId": "sec-ops-11"
+                },
+                {
+                  "id": "b573456a-7321-45c1-bc2b-1aa93f5b8504",
+                  "deckId": "sec-ops",
+                  "trackId": "security",
+                  "q": "Which DNS record lists the servers that are allowed to send email for your domain?",
+                  "a": "SPF",
+                  "x": "Receivers compare the sending server's address with this list. Add every service that sends for you.",
+                  "wrong": [
+                    "DKIM",
+                    "DMARC",
+                    "CNAME"
+                  ],
+                  "rev": 1
+                },
+                {
+                  "id": "79313383-27d6-4bb8-9747-2780db81c951",
+                  "deckId": "sec-ops",
+                  "trackId": "security",
+                  "q": "What does a valid DKIM signature prove about an email?",
+                  "a": "The signing domain vouches for it, and the signed parts were not changed",
+                  "x": "DKIM signs headers and body with a private key; the public key is in DNS. It does not prove that the content is honest.",
+                  "wrong": [
+                    "The message was encrypted from the sender's device to the reader's device",
+                    "The sender is a real person whose identity documents were checked by a certificate authority",
+                    "The message contains no malware and no harmful links"
+                  ],
+                  "rev": 1
+                },
+                {
+                  "id": "0f7e1c5d-4840-4248-a903-023f75831c7f",
+                  "deckId": "sec-ops",
+                  "trackId": "security",
+                  "q": "Your DMARC policy has been p=none for a year, and fake invoices still reach customers from your exact domain. What is the next step?",
+                  "a": "Fix the real senders that fail, then move to quarantine and reject",
+                  "x": "With p=none, receivers only report. Nothing is blocked until you enforce the policy.",
+                  "wrong": [
+                    "Delete the SPF record so that DMARC can work without it",
+                    "Wait another year, because p=none blocks more mail over time",
+                    "Send customers a new invoice layout that is harder to copy"
+                  ],
+                  "rev": 1
+                },
+                {
+                  "id": "667f638a-35b9-4b04-97f4-3a8f866efab0",
+                  "deckId": "sec-ops",
+                  "trackId": "security",
+                  "q": "What does a bug bounty program add to a responsible disclosure policy?",
+                  "a": "Payment for valid reports, within a defined scope",
+                  "x": "Both need clear rules and a safe way to report. A bounty also needs budget and people to check the reports.",
+                  "wrong": [
+                    "Permission to attack any system on the internet",
+                    "A promise that no flaw will ever be found",
+                    "A yearly audit carried out by a government agency"
+                  ],
+                  "rev": 1
+                },
+                {
+                  "id": "0fe6bd40-148b-48bf-b779-ef1e25a7a09d",
+                  "deckId": "sec-ops",
+                  "trackId": "security",
+                  "q": "Counsel announces a lawsuit on Monday. A script deletes old mailboxes every Friday. What must the security team do first?",
+                  "a": "Stop the script for the people and data concerned",
+                  "x": "This is a legal hold. Deleting evidence after notice of a case can bring penalties.",
+                  "wrong": [
+                    "Run the script today so that less data must be reviewed",
+                    "Print every mailbox and then let the script run as usual",
+                    "Ask the users to forward the important emails to counsel"
+                  ],
+                  "rev": 1
                 }
               ],
               "trackId": "security",
@@ -8128,6 +8268,20 @@
                   ],
                   "rev": 1,
                   "legacyId": "sec-governance-11"
+                },
+                {
+                  "id": "41157aee-8583-471a-bcea-af27fe93170b",
+                  "deckId": "sec-governance",
+                  "trackId": "security",
+                  "q": "A customer uses the right to be forgotten, but tax law says that invoices must be kept for years. What should you do?",
+                  "a": "Erase what you can and keep only the invoices the law requires",
+                  "x": "The right has limits. Tell the customer what you kept, why, and for how long.",
+                  "wrong": [
+                    "Refuse the whole request, because one record must be kept",
+                    "Erase everything at once, because privacy always wins over tax law",
+                    "Move all of the customer's data to a new account under another name"
+                  ],
+                  "rev": 1
                 }
               ],
               "trackId": "security",
@@ -9175,6 +9329,20 @@
                     "A user who typed the wrong password several times"
                   ],
                   "rev": 1
+                },
+                {
+                  "id": "aaab272a-f0a0-4c86-bbc7-0e4f49bcc090",
+                  "deckId": "sec-801-attacks",
+                  "trackId": "security",
+                  "q": "A small unknown computer is found behind a meeting room screen, plugged into the office network. What should happen first?",
+                  "a": "Isolate its network port and preserve the device",
+                  "x": "It is a rogue device. Isolating the port keeps the evidence; network access control would have refused it at the start.",
+                  "wrong": [
+                    "Plug it into a manager's laptop to see what is on it",
+                    "Leave it there until the yearly equipment check",
+                    "Reset it and give it to the help desk as a spare"
+                  ],
+                  "rev": 1
                 }
               ],
               "trackId": "security",
@@ -9605,6 +9773,76 @@
                     "Privilege creep",
                     "Alert fatigue",
                     "Geofencing"
+                  ],
+                  "rev": 1
+                },
+                {
+                  "id": "13360009-9715-43ff-9fcd-3e85241a0a95",
+                  "deckId": "sec-801-defence",
+                  "trackId": "security",
+                  "q": "What does a captive portal do on a guest network?",
+                  "a": "Shows a page to accept terms or sign in before access is given",
+                  "x": "It does not encrypt the traffic, and attackers can copy the page. Keep guests on a separate network.",
+                  "wrong": [
+                    "Encrypts all the traffic between each guest and the internet",
+                    "Traps malware in a safe area so that analysts can study it",
+                    "Blocks every guest device that has no antivirus licence"
+                  ],
+                  "rev": 1
+                },
+                {
+                  "id": "40aa238f-901e-4569-bd6a-3607e308ca0d",
+                  "deckId": "sec-801-defence",
+                  "trackId": "security",
+                  "q": "You do not yet know which products could solve your problem. Which document do you send to suppliers first?",
+                  "a": "A request for information (RFI)",
+                  "x": "An RFI explores the market. An RFP comes later and asks for an offer against your written needs.",
+                  "wrong": [
+                    "A request for proposal (RFP)",
+                    "A service-level agreement (SLA)",
+                    "A signed statement of work (SOW) with a fixed price"
+                  ],
+                  "rev": 1
+                },
+                {
+                  "id": "7e3af2c3-dd57-43f1-bbdc-d850479e4a1f",
+                  "deckId": "sec-801-defence",
+                  "trackId": "security",
+                  "q": "In the Cyber Kill Chain, which stage comes right after delivery?",
+                  "a": "Exploitation",
+                  "x": "The order is reconnaissance, weaponization, delivery, exploitation, installation, command and control, actions on objectives.",
+                  "wrong": [
+                    "Reconnaissance",
+                    "Installation",
+                    "Command and control"
+                  ],
+                  "rev": 1
+                },
+                {
+                  "id": "7a9e0555-b2cf-4c50-b9b4-19d7aca73cc8",
+                  "deckId": "sec-801-defence",
+                  "trackId": "security",
+                  "q": "A sign-in uses the right password but comes from a new country, a new device and at 4 a.m. What does behaviour risk scoring do?",
+                  "a": "Raises the score and asks for stronger proof or blocks",
+                  "x": "It weighs several signals together, so one unusual fact alone need not lock out a real user.",
+                  "wrong": [
+                    "Accepts it, because only the password decides",
+                    "Deletes the account so that nobody can use it again",
+                    "Adds the new country to the user's list of holidays"
+                  ],
+                  "rev": 1
+                },
+                {
+                  "id": "509e8d60-a004-4eeb-8e18-2a466734ac3e",
+                  "deckId": "sec-801-defence",
+                  "trackId": "security",
+                  "q": "Which problem does a multicloud strategy make harder?",
+                  "a": "Keeping access rules and logs consistent everywhere",
+                  "x": "Each provider has its own names, roles and logs. Use one identity provider and send all logs to one place.",
+                  "wrong": [
+                    "Surviving the failure of a single provider",
+                    "Negotiating the price with each provider",
+                    "Avoiding dependence on one provider"
                   ],
                   "rev": 1
                 }
@@ -68218,7 +68456,7 @@
           "body": [
             "Messages now arrive by many paths. RCS (Rich Communication Services) is the newer form of SMS and carries links, files and brand-style cards. Collaboration tools let an outside account pose as \"IT Support\". Quishing hides a phishing link in a QR code, which moves the victim to a phone with fewer protections. A fake CAPTCHA can ask the user to paste a command, so the user starts the malware.",
             "The browser is a target of its own. An extension can read every page and can change owner overnight, so allow only approved ones. A stolen session token lets an attacker skip both the password and MFA, because sign-in has already happened. A saved password list is valuable to malware on the device. Keep using a password manager, but protect the device and the main password.",
-            "Hardware and partners count too. Virtual Network Computing (VNC) gives control of a screen and should never face the internet. Printers and cameras are often unpatched. Bluetooth, radio and near-field communication (NFC) attacks work from close by. A delivery company that holds a door code is part of your supply chain."
+            "Hardware and partners count too. Virtual Network Computing (VNC) gives control of a screen and should never face the internet. Printers and cameras are often unpatched. Bluetooth, radio and near-field communication (NFC) attacks work from close by. A rogue device, such as a small computer hidden behind a screen, gives an attacker a place inside the network, so isolate its port and keep it as evidence. A delivery company that holds a door code is part of your supply chain."
           ]
         },
         {
@@ -68292,6 +68530,10 @@
         [
           "TOC/TOU",
           "File changes between check and use"
+        ],
+        [
+          "Rogue device",
+          "Unknown hardware; isolate the port"
         ]
       ],
       "further_reading": [
@@ -68396,7 +68638,7 @@
         {
           "heading": "Architecture and data",
           "body": [
-            "Security Service Edge (SSE) delivers web filtering, cloud application control and private access from the cloud. Add SD-WAN networking and it becomes SASE. Out-of-band management is a separate path to your equipment, so you can still repair a firewall that has cut off its own network. Autoscaling adds servers when demand grows; set a maximum to control cost. A redundant power supply (RPS) covers the failure of one power unit inside a server.",
+            "Security Service Edge (SSE) delivers web filtering, cloud application control and private access from the cloud. Add SD-WAN networking and it becomes SASE. Out-of-band management is a separate path to your equipment, so you can still repair a firewall that has cut off its own network. Autoscaling adds servers when demand grows; set a maximum to control cost. A multicloud design uses more than one provider: it survives the failure of one, but access rules and logs are harder to keep consistent. A redundant power supply (RPS) covers the failure of one power unit inside a server.",
             "Geofencing allows access only from a chosen area. De-identification removes names and numbers, but people can sometimes be identified again by combining data sets. Data sovereignty means that the law of the country where data is held applies to it. A subprocessor is a company that your supplier uses to handle your data, so your contract should list them."
           ]
         },
@@ -68405,7 +68647,7 @@
           "body": [
             "SPF lists the servers that may send for a domain, DKIM signs each message, and DMARC says what to do when a check fails. BIMI comes last: it shows the brand's verified logo, and only when DMARC is set to quarantine or reject.",
             "A group Managed Service Account (gMSA) lets Windows create and change a service password that nobody knows. Backup codes help a user who has lost a phone. A break-glass account is for the day the identity system fails: seal it, test it, and raise an alert on each use. Behaviour risk scoring gives each sign-in a score, from the place, device and habits, and asks for more proof when the score is high.",
-            "A canary account is a trap: nobody should use it, so any sign-in is an alarm. IP address management (IPAM) shows which addresses are in use and helps you find unknown devices. Cloud security posture management (CSPM) looks for dangerous cloud settings. Secrets scanning blocks keys before they enter the code. A responsible disclosure policy tells outsiders how to report a flaw."
+            "A canary account is a trap: nobody should use it, so any sign-in is an alarm. IP address management (IPAM) shows which addresses are in use and helps you find unknown devices. Cloud security posture management (CSPM) looks for dangerous cloud settings. Secrets scanning blocks keys before they enter the code. A captive portal shows guests a page before they get Wi-Fi access; it does not encrypt their traffic. A responsible disclosure policy tells outsiders how to report a flaw. A bug bounty adds payment for valid reports."
           ]
         },
         {
@@ -68470,6 +68712,18 @@
           "Your supplier's supplier for data"
         ],
         [
+          "Captive portal",
+          "Page before guest access; no encryption"
+        ],
+        [
+          "RFI / RFP",
+          "Ask what exists / ask for an offer"
+        ],
+        [
+          "Legal hold",
+          "Stop deleting data needed for a case"
+        ],
+        [
           "Bit-level copy",
           "Whole disk, including deleted space"
         ],
@@ -68507,7 +68761,7 @@
         },
         {
           "title": "Architecture and data",
-          "caption": "Security Service Edge (SSE) delivers web filtering, cloud application control and private access from the cloud. Add SD-WAN networking and it becomes SASE. Out-of-band management is a separate path to your equipment, so you can still repair a firewall that has cut off its own network. Autoscaling adds servers when demand grows; set a maximum to control cost. A redundant power supply (RPS) covers the failure of one power unit inside a server.",
+          "caption": "Security Service Edge (SSE) delivers web filtering, cloud application control and private access from the cloud. Add SD-WAN networking and it becomes SASE. Out-of-band management is a separate path to your equipment, so you can still repair a firewall that has cut off its own network. Autoscaling adds servers when demand grows; set a maximum to control cost. A multicloud design uses more than one provider: it survives the failure of one, but access rules and logs are harder to keep consistent. A redundant power supply (RPS) covers the failure of one power unit inside a server.",
           "diagram": {
             "template": "terms",
             "labels": [
@@ -68563,22 +68817,22 @@
           "diagram": {
             "template": "terms",
             "labels": [
-              "Bit-level copy",
-              "IPFIX",
-              "Diamond Model"
+              "RFI / RFP",
+              "Legal hold",
+              "Bit-level copy"
             ],
             "items": [
               {
+                "term": "RFI / RFP",
+                "def": "Ask what exists / ask for an offer"
+              },
+              {
+                "term": "Legal hold",
+                "def": "Stop deleting data needed for a case"
+              },
+              {
                 "term": "Bit-level copy",
                 "def": "Whole disk, including deleted space"
-              },
-              {
-                "term": "IPFIX",
-                "def": "Who, when, how much; not the content"
-              },
-              {
-                "term": "Diamond Model",
-                "def": "Adversary, capability, infrastructure, victim"
               }
             ]
           }
@@ -105291,7 +105545,7 @@
             "body": [
               "Les messages arrivent maintenant par de nombreux chemins. RCS (Rich Communication Services) est la nouvelle forme du SMS et transporte des liens, des fichiers et des cartes à l'allure de marques. Les outils de collaboration permettent à un compte externe de se faire passer pour le « Support informatique ». Le quishing cache un lien d'hameçonnage (phishing) dans un QR code, ce qui amène la victime sur un téléphone moins protégé. Un faux CAPTCHA peut demander de coller une commande : c'est alors l'utilisateur qui lance le logiciel malveillant.",
               "Le navigateur est une cible à part entière. Une extension peut lire chaque page et changer de propriétaire du jour au lendemain : n'autorisez que celles qui sont approuvées. Un jeton (token) de session volé permet d'éviter à la fois le mot de passe et la MFA, car la connexion a déjà eu lieu. Une liste de mots de passe enregistrés a de la valeur pour un logiciel malveillant présent sur l'appareil. Continuez d'utiliser un gestionnaire de mots de passe, mais protégez l'appareil et le mot de passe principal.",
-              "Le matériel et les partenaires comptent aussi. Virtual Network Computing (VNC) donne le contrôle d'un écran et ne doit jamais être exposé à internet. Les imprimantes et les caméras sont souvent sans correctifs. Les attaques par Bluetooth, par radio et par communication en champ proche (NFC) se font à courte distance. Une société de livraison qui détient un code de porte fait partie de votre chaîne d'approvisionnement."
+              "Le matériel et les partenaires comptent aussi. Virtual Network Computing (VNC) donne le contrôle d'un écran et ne doit jamais être exposé à internet. Les imprimantes et les caméras sont souvent sans correctifs. Les attaques par Bluetooth, par radio et par communication en champ proche (NFC) se font à courte distance. Un appareil non autorisé (rogue device), comme un petit ordinateur caché derrière un écran, donne à l'attaquant une place dans le réseau : isolez son port et gardez-le comme preuve. Une société de livraison qui détient un code de porte fait partie de votre chaîne d'approvisionnement."
             ]
           },
           {
@@ -105365,6 +105619,10 @@
           [
             "TOC/TOU",
             "Le fichier change entre la vérification et l'utilisation"
+          ],
+          [
+            "Appareil non autorisé",
+            "Matériel inconnu ; isoler le port"
           ]
         ],
         "further_reading": [
@@ -105469,7 +105727,7 @@
           {
             "heading": "Architecture et données",
             "body": [
-              "Security Service Edge (SSE) fournit depuis le cloud le filtrage web, le contrôle des applications cloud et l'accès privé. Ajoutez le réseau SD-WAN et l'ensemble devient du SASE. L'administration hors bande (out-of-band) est un chemin séparé vers vos équipements : vous pouvez encore réparer un pare-feu (firewall) qui a coupé son propre réseau. La mise à l'échelle automatique (autoscaling) ajoute des serveurs quand la demande augmente ; fixez un maximum pour maîtriser le coût. Une alimentation redondante (RPS) couvre la panne d'un bloc d'alimentation dans un serveur.",
+              "Security Service Edge (SSE) fournit depuis le cloud le filtrage web, le contrôle des applications cloud et l'accès privé. Ajoutez le réseau SD-WAN et l'ensemble devient du SASE. L'administration hors bande (out-of-band) est un chemin séparé vers vos équipements : vous pouvez encore réparer un pare-feu (firewall) qui a coupé son propre réseau. La mise à l'échelle automatique (autoscaling) ajoute des serveurs quand la demande augmente ; fixez un maximum pour maîtriser le coût. Une conception multicloud utilise plusieurs fournisseurs : elle survit à la panne de l'un d'eux, mais il est plus difficile de garder des règles d'accès et des journaux cohérents. Une alimentation redondante (RPS) couvre la panne d'un bloc d'alimentation dans un serveur.",
               "Le géorepérage (geofencing) n'autorise l'accès que depuis une zone choisie. La désidentification retire les noms et les numéros, mais on peut parfois réidentifier des personnes en croisant des jeux de données. La souveraineté des données signifie que la loi du pays où elles sont conservées s'y applique. Un sous-traitant ultérieur (subprocessor) est une société à laquelle votre fournisseur confie vos données : votre contrat doit en donner la liste."
             ]
           },
@@ -105478,7 +105736,7 @@
             "body": [
               "SPF liste les serveurs autorisés à envoyer pour un domaine, DKIM signe chaque message, et DMARC indique quoi faire quand une vérification échoue. BIMI vient en dernier : il affiche le logo vérifié de la marque, et seulement si DMARC est réglé sur « quarantine » ou « reject ».",
               "Un compte de service administré de groupe (gMSA) laisse Windows créer et changer un mot de passe de service que personne ne connaît. Les codes de secours aident un utilisateur qui a perdu son téléphone. Un compte d'accès d'urgence (break-glass) sert le jour où le système d'identité tombe en panne : scellez-le, testez-le et déclenchez une alerte à chaque usage. Le score de risque comportemental note chaque connexion selon le lieu, l'appareil et les habitudes, et demande une preuve de plus quand la note est élevée.",
-              "Un compte canari est un piège : personne ne doit l'utiliser, donc toute connexion est une alarme. La gestion des adresses IP (IPAM) montre quelles adresses sont utilisées et aide à trouver les appareils inconnus. La gestion de la posture de sécurité cloud (CSPM) cherche les réglages cloud dangereux. L'analyse des secrets (secrets scanning) bloque les clés avant leur entrée dans le code. Une politique de divulgation responsable explique aux personnes extérieures comment signaler une faille."
+              "Un compte canari est un piège : personne ne doit l'utiliser, donc toute connexion est une alarme. La gestion des adresses IP (IPAM) montre quelles adresses sont utilisées et aide à trouver les appareils inconnus. La gestion de la posture de sécurité cloud (CSPM) cherche les réglages cloud dangereux. L'analyse des secrets (secrets scanning) bloque les clés avant leur entrée dans le code. Un portail captif (captive portal) montre une page aux invités avant l'accès au Wi-Fi ; il ne chiffre pas leur trafic. Une politique de divulgation responsable explique aux personnes extérieures comment signaler une faille. Un programme de bug bounty ajoute une prime pour les rapports valides."
             ]
           },
           {
@@ -105543,6 +105801,18 @@
             "Le fournisseur de votre fournisseur, pour les données"
           ],
           [
+            "Portail captif",
+            "Page avant l'accès invité ; pas de chiffrement"
+          ],
+          [
+            "RFI / RFP",
+            "Demander ce qui existe / demander une offre"
+          ],
+          [
+            "Gel juridique (legal hold)",
+            "Ne plus supprimer les données utiles à une affaire"
+          ],
+          [
             "Copie bit à bit",
             "Disque entier, espace supprimé compris"
           ],
@@ -105580,7 +105850,7 @@
           },
           {
             "title": "Architecture et données",
-            "caption": "Security Service Edge (SSE) fournit depuis le cloud le filtrage web, le contrôle des applications cloud et l'accès privé. Ajoutez le réseau SD-WAN et l'ensemble devient du SASE. L'administration hors bande (out-of-band) est un chemin séparé vers vos équipements : vous pouvez encore réparer un pare-feu (firewall) qui a coupé son propre réseau. La mise à l'échelle automatique (autoscaling) ajoute des serveurs quand la demande augmente ; fixez un maximum pour maîtriser le coût. Une alimentation redondante (RPS) couvre la panne d'un bloc d'alimentation dans un serveur.",
+            "caption": "Security Service Edge (SSE) fournit depuis le cloud le filtrage web, le contrôle des applications cloud et l'accès privé. Ajoutez le réseau SD-WAN et l'ensemble devient du SASE. L'administration hors bande (out-of-band) est un chemin séparé vers vos équipements : vous pouvez encore réparer un pare-feu (firewall) qui a coupé son propre réseau. La mise à l'échelle automatique (autoscaling) ajoute des serveurs quand la demande augmente ; fixez un maximum pour maîtriser le coût. Une conception multicloud utilise plusieurs fournisseurs : elle survit à la panne de l'un d'eux, mais il est plus difficile de garder des règles d'accès et des journaux cohérents. Une alimentation redondante (RPS) couvre la panne d'un bloc d'alimentation dans un serveur.",
             "diagram": {
               "template": "terms",
               "labels": [
@@ -105636,22 +105906,22 @@
             "diagram": {
               "template": "terms",
               "labels": [
-                "Copie bit à bit",
-                "IPFIX",
-                "Modèle en diamant"
+                "RFI / RFP",
+                "Gel juridique (legal hold)",
+                "Copie bit à bit"
               ],
               "items": [
                 {
+                  "term": "RFI / RFP",
+                  "def": "Demander ce qui existe / demander une offre"
+                },
+                {
+                  "term": "Gel juridique (legal hold)",
+                  "def": "Ne plus supprimer les données utiles à une affaire"
+                },
+                {
                   "term": "Copie bit à bit",
                   "def": "Disque entier, espace supprimé compris"
-                },
-                {
-                  "term": "IPFIX",
-                  "def": "Qui, quand, combien ; pas le contenu"
-                },
-                {
-                  "term": "Modèle en diamant",
-                  "def": "Adversaire, capacité, infrastructure, victime"
                 }
               ]
             }
@@ -148054,7 +148324,7 @@
             "body": [
               "Los mensajes llegan ahora por muchos caminos. RCS (Rich Communication Services) es la forma nueva del SMS y lleva enlaces, archivos y tarjetas con aspecto de marca. Las herramientas de colaboración permiten que una cuenta externa se haga pasar por «Soporte de TI». El quishing esconde un enlace de phishing en un código QR, lo que lleva a la víctima a un teléfono con menos protección. Un CAPTCHA falso puede pedir que se pegue un comando, y así es el usuario quien inicia el malware.",
               "El navegador es un objetivo en sí mismo. Una extensión puede leer todas las páginas y cambiar de dueño de un día para otro, así que permite solo las aprobadas. Un token de sesión robado evita la contraseña y la MFA, porque el inicio de sesión ya ocurrió. Una lista de contraseñas guardadas es valiosa para un malware que esté en el equipo. Sigue usando un gestor de contraseñas, pero protege el equipo y la contraseña maestra.",
-              "El hardware y los socios también cuentan. Virtual Network Computing (VNC) da el control de una pantalla y nunca debe estar expuesto a internet. Las impresoras y las cámaras suelen estar sin parches. Los ataques por Bluetooth, radio y comunicación de campo cercano (NFC) se hacen a corta distancia. Una empresa de reparto que tiene el código de una puerta es parte de tu cadena de suministro."
+              "El hardware y los socios también cuentan. Virtual Network Computing (VNC) da el control de una pantalla y nunca debe estar expuesto a internet. Las impresoras y las cámaras suelen estar sin parches. Los ataques por Bluetooth, radio y comunicación de campo cercano (NFC) se hacen a corta distancia. Un dispositivo no autorizado (rogue device), como una pequeña computadora oculta detrás de una pantalla, le da al atacante un lugar dentro de la red: aísla su puerto y consérvalo como evidencia. Una empresa de reparto que tiene el código de una puerta es parte de tu cadena de suministro."
             ]
           },
           {
@@ -148128,6 +148398,10 @@
           [
             "TOC/TOU",
             "El archivo cambia entre la comprobación y el uso"
+          ],
+          [
+            "Dispositivo no autorizado",
+            "Hardware desconocido; aísla el puerto"
           ]
         ],
         "further_reading": [
@@ -148232,7 +148506,7 @@
           {
             "heading": "Arquitectura y datos",
             "body": [
-              "Security Service Edge (SSE) ofrece desde la nube el filtrado web, el control de aplicaciones en la nube y el acceso privado. Añade la red SD-WAN y se convierte en SASE. La administración fuera de banda (out-of-band) es una ruta separada hacia tus equipos: así puedes reparar un cortafuegos (firewall) que cortó su propia red. El autoescalado (autoscaling) añade servidores cuando crece la demanda; fija un máximo para controlar el costo. Una fuente de alimentación redundante (RPS) cubre la falla de una fuente dentro de un servidor.",
+              "Security Service Edge (SSE) ofrece desde la nube el filtrado web, el control de aplicaciones en la nube y el acceso privado. Añade la red SD-WAN y se convierte en SASE. La administración fuera de banda (out-of-band) es una ruta separada hacia tus equipos: así puedes reparar un cortafuegos (firewall) que cortó su propia red. El autoescalado (autoscaling) añade servidores cuando crece la demanda; fija un máximo para controlar el costo. Un diseño multinube (multicloud) usa más de un proveedor: sobrevive a la falla de uno, pero es más difícil mantener iguales las reglas de acceso y los registros. Una fuente de alimentación redundante (RPS) cubre la falla de una fuente dentro de un servidor.",
               "El geocercado (geofencing) permite el acceso solo desde una zona elegida. La desidentificación quita nombres y números, pero a veces se puede volver a identificar a las personas al combinar conjuntos de datos. La soberanía de los datos significa que se les aplica la ley del país donde se guardan. Un subencargado (subprocessor) es una empresa a la que tu proveedor confía tus datos, así que tu contrato debe listarlos."
             ]
           },
@@ -148241,7 +148515,7 @@
             "body": [
               "SPF lista los servidores que pueden enviar en nombre de un dominio, DKIM firma cada mensaje y DMARC dice qué hacer cuando falla una comprobación. BIMI va al final: muestra el logotipo verificado de la marca, y solo si DMARC está en «quarantine» o «reject».",
               "Una cuenta de servicio administrada de grupo (gMSA) permite que Windows cree y cambie una contraseña de servicio que nadie conoce. Los códigos de respaldo ayudan a quien perdió su teléfono. Una cuenta de acceso de emergencia (break-glass) es para el día en que falle el sistema de identidad: séllala, pruébala y genera una alerta en cada uso. La puntuación de riesgo por comportamiento califica cada inicio de sesión según el lugar, el equipo y los hábitos, y pide otra prueba cuando la puntuación es alta.",
-              "Una cuenta canario es una trampa: nadie debe usarla, así que cualquier inicio de sesión es una alarma. La gestión de direcciones IP (IPAM) muestra qué direcciones están en uso y ayuda a encontrar equipos desconocidos. La gestión de la postura de seguridad en la nube (CSPM) busca ajustes peligrosos en la nube. El escaneo de secretos (secrets scanning) bloquea las claves antes de que entren en el código. Una política de divulgación responsable explica a personas externas cómo reportar una falla."
+              "Una cuenta canario es una trampa: nadie debe usarla, así que cualquier inicio de sesión es una alarma. La gestión de direcciones IP (IPAM) muestra qué direcciones están en uso y ayuda a encontrar equipos desconocidos. La gestión de la postura de seguridad en la nube (CSPM) busca ajustes peligrosos en la nube. El escaneo de secretos (secrets scanning) bloquea las claves antes de que entren en el código. Un portal cautivo (captive portal) muestra una página a los invitados antes de darles Wi-Fi; no cifra su tráfico. Una política de divulgación responsable explica a personas externas cómo reportar una falla. Un programa de recompensas (bug bounty) añade un pago por los informes válidos."
             ]
           },
           {
@@ -148306,6 +148580,18 @@
             "El proveedor de tu proveedor, para los datos"
           ],
           [
+            "Portal cautivo",
+            "Página antes del acceso de invitados; sin cifrado"
+          ],
+          [
+            "RFI / RFP",
+            "Preguntar qué existe / pedir una oferta"
+          ],
+          [
+            "Retención legal (legal hold)",
+            "Dejar de borrar datos necesarios para un caso"
+          ],
+          [
             "Copia bit a bit",
             "Disco entero, incluido el espacio borrado"
           ],
@@ -148343,7 +148629,7 @@
           },
           {
             "title": "Arquitectura y datos",
-            "caption": "Security Service Edge (SSE) ofrece desde la nube el filtrado web, el control de aplicaciones en la nube y el acceso privado. Añade la red SD-WAN y se convierte en SASE. La administración fuera de banda (out-of-band) es una ruta separada hacia tus equipos: así puedes reparar un cortafuegos (firewall) que cortó su propia red. El autoescalado (autoscaling) añade servidores cuando crece la demanda; fija un máximo para controlar el costo. Una fuente de alimentación redundante (RPS) cubre la falla de una fuente dentro de un servidor.",
+            "caption": "Security Service Edge (SSE) ofrece desde la nube el filtrado web, el control de aplicaciones en la nube y el acceso privado. Añade la red SD-WAN y se convierte en SASE. La administración fuera de banda (out-of-band) es una ruta separada hacia tus equipos: así puedes reparar un cortafuegos (firewall) que cortó su propia red. El autoescalado (autoscaling) añade servidores cuando crece la demanda; fija un máximo para controlar el costo. Un diseño multinube (multicloud) usa más de un proveedor: sobrevive a la falla de uno, pero es más difícil mantener iguales las reglas de acceso y los registros. Una fuente de alimentación redundante (RPS) cubre la falla de una fuente dentro de un servidor.",
             "diagram": {
               "template": "terms",
               "labels": [
@@ -148399,22 +148685,22 @@
             "diagram": {
               "template": "terms",
               "labels": [
-                "Copia bit a bit",
-                "IPFIX",
-                "Modelo de diamante"
+                "RFI / RFP",
+                "Retención legal (legal hold)",
+                "Copia bit a bit"
               ],
               "items": [
                 {
+                  "term": "RFI / RFP",
+                  "def": "Preguntar qué existe / pedir una oferta"
+                },
+                {
+                  "term": "Retención legal (legal hold)",
+                  "def": "Dejar de borrar datos necesarios para un caso"
+                },
+                {
                   "term": "Copia bit a bit",
                   "def": "Disco entero, incluido el espacio borrado"
-                },
-                {
-                  "term": "IPFIX",
-                  "def": "Quién, cuándo, cuánto; no el contenido"
-                },
-                {
-                  "term": "Modelo de diamante",
-                  "def": "Adversario, capacidad, infraestructura, víctima"
                 }
               ]
             }
@@ -214408,6 +214694,26 @@
           "Uniquement une cible DDoS, inondée jusqu'à ne plus répondre"
         ]
       },
+      "333bbf85-e65e-4fae-a8e5-b4e864cfe6d9": {
+        "q": "Le compte de chat piraté d'un fournisseur envoie un lien à votre acheteuse dans un fil de messagerie instantanée déjà utilisé. Pourquoi est-ce plus efficace qu'un e-mail ?",
+        "a": "Le fil inspire confiance, et les liens du chat sont souvent peu filtrés",
+        "x": "Traitez la messagerie instantanée comme un vecteur de menace : analysez-y les liens et vérifiez les demandes inhabituelles.",
+        "wrong": [
+          "Un message de chat ne peut jamais être supprimé : le lien y reste des années",
+          "Les applications de chat ont toujours les droits d'administrateur sur l'ordinateur",
+          "La messagerie instantanée est chiffrée : ses liens sont donc sans danger"
+        ]
+      },
+      "2af5d946-42b1-4735-842e-25f838a63394": {
+        "q": "Un e-mail ne contient ni texte ni lien, seulement l'image d'un QR code « pour renouveler votre mot de passe ». Pourquoi est-il construit ainsi ?",
+        "a": "Pour échapper aux filtres qui lisent le texte et les liens",
+        "x": "Un message fondé sur une image cache son adresse à beaucoup d'analyseurs, et la victime l'ouvre sur un téléphone.",
+        "wrong": [
+          "Pour que l'e-mail s'ouvre plus vite sur un vieil ordinateur",
+          "Pour prouver que l'expéditeur possède le domaine de l'entreprise",
+          "Pour permettre la lecture vocale aux personnes aveugles"
+        ]
+      },
       "4db6b3c3-ab69-4767-a194-b44365c9405c": {
         "q": "Quel logiciel malveillant se réplique sur les réseaux sans action de l'utilisateur ?",
         "a": "Le ver (worm)",
@@ -215048,6 +215354,36 @@
           "Un produit SIEM, qui collecte les journaux de partout"
         ]
       },
+      "664aba63-9d60-4917-b8e7-247243cb359d": {
+        "q": "Votre principal fournisseur cloud subit une panne mondiale, et votre portail client doit rester en ligne. Quelle conception couvre ce cas ?",
+        "a": "Une conception multicloud, testée par des bascules régulières",
+        "x": "D'autres régions du même fournisseur n'aident pas quand c'est lui qui tombe. Le prix : plus de complexité et de compétences.",
+        "wrong": [
+          "Une machine virtuelle plus grande dans la même région",
+          "Un contrat d'assistance plus long avec le même fournisseur",
+          "Une seconde copie du portail dans le même centre de données que la première"
+        ]
+      },
+      "f28e5df2-f450-4560-9d3e-1f0082ca9562": {
+        "q": "Le contrat d'un client européen exige que ses données restent dans l'UE. Votre sauvegarde de nuit part vers un compartiment sur un autre continent. Quel est le problème ?",
+        "a": "La sauvegarde rompt l'engagement de localisation des données",
+        "x": "La souveraineté et la résidence des données visent chaque copie : sauvegardes, journaux et accès du support compris.",
+        "wrong": [
+          "Aucun, car les sauvegardes ne comptent pas comme des données",
+          "La sauvegarde a lieu la nuit et non pendant la journée",
+          "Le compartiment ne devrait contenir qu'une seule sauvegarde à la fois"
+        ]
+      },
+      "2c7e54eb-3100-4947-9c54-d46a14d09b02": {
+        "q": "Tout votre personnel travaille dans un seul pays, mais des connexions au VPN arrivent de quarante pays. Quel contrôle réduit vite ce bruit ?",
+        "a": "Des restrictions géographiques sur le VPN",
+        "x": "Elles réduisent les tentatives, mais n'arrêtent pas un attaquant qui utilise une adresse locale. Gardez la MFA.",
+        "wrong": [
+          "Une durée de session VPN plus longue",
+          "Le masquage des données dans la fenêtre du client VPN",
+          "Une seconde ligne internet pour le bureau"
+        ]
+      },
       "aa087b23-ebd1-4039-938a-2f35de6b1428": {
         "q": "Deux vulnérabilités ont toutes deux un score CVSS de 9,8, mais une seule est sur la liste Known Exploited de la CISA. Laquelle corrigez-vous en premier, et pourquoi ?",
         "a": "Celle sur la liste KEV — le CVSS mesure la gravité, pas si la faille est réellement exploitée",
@@ -215168,6 +215504,56 @@
           "Un exercice sur table est une revue de code, lire chaque ligne à l'œil"
         ]
       },
+      "b573456a-7321-45c1-bc2b-1aa93f5b8504": {
+        "q": "Quel enregistrement DNS liste les serveurs autorisés à envoyer des e-mails pour votre domaine ?",
+        "a": "SPF",
+        "x": "Les destinataires comparent l'adresse du serveur d'envoi à cette liste. Ajoutez chaque service qui envoie en votre nom.",
+        "wrong": [
+          "DKIM",
+          "DMARC",
+          "CNAME"
+        ]
+      },
+      "79313383-27d6-4bb8-9747-2780db81c951": {
+        "q": "Que prouve une signature DKIM valide sur un e-mail ?",
+        "a": "Le domaine signataire en répond, et les parties signées n'ont pas été modifiées",
+        "x": "DKIM signe des en-têtes et le corps avec une clé privée ; la clé publique est dans le DNS. Cela ne prouve pas que le contenu est honnête.",
+        "wrong": [
+          "Le message a été chiffré depuis l'appareil de l'expéditeur jusqu'à celui du lecteur",
+          "L'expéditeur est une personne réelle dont les papiers d'identité ont été vérifiés par une autorité de certification",
+          "Le message ne contient ni logiciel malveillant ni lien dangereux"
+        ]
+      },
+      "0f7e1c5d-4840-4248-a903-023f75831c7f": {
+        "q": "Votre politique DMARC est à p=none depuis un an, et de fausses factures arrivent encore chez les clients depuis votre domaine exact. Quelle est l'étape suivante ?",
+        "a": "Corriger les vrais expéditeurs en échec, puis passer à quarantine et à reject",
+        "x": "Avec p=none, les destinataires se contentent de signaler. Rien n'est bloqué tant que la politique n'est pas appliquée.",
+        "wrong": [
+          "Supprimer l'enregistrement SPF pour que DMARC fonctionne sans lui",
+          "Attendre encore un an, car p=none bloque de plus en plus de messages avec le temps",
+          "Envoyer aux clients une nouvelle présentation de facture plus difficile à copier"
+        ]
+      },
+      "667f638a-35b9-4b04-97f4-3a8f866efab0": {
+        "q": "Qu'ajoute un programme de bug bounty à une politique de divulgation responsable ?",
+        "a": "Une prime pour les rapports valides, dans un périmètre défini",
+        "x": "Les deux exigent des règles claires et un moyen sûr de signaler. Le programme demande aussi un budget et des personnes pour vérifier.",
+        "wrong": [
+          "L'autorisation d'attaquer n'importe quel système sur internet",
+          "La promesse qu'aucune faille ne sera jamais trouvée",
+          "Un audit annuel mené par une agence gouvernementale"
+        ]
+      },
+      "0fe6bd40-148b-48bf-b779-ef1e25a7a09d": {
+        "q": "Le service juridique annonce un procès lundi. Un script supprime les anciennes boîtes aux lettres chaque vendredi. Que doit faire l'équipe de sécurité en premier ?",
+        "a": "Suspendre le script pour les personnes et les données concernées",
+        "x": "C'est un gel juridique (legal hold). Supprimer des preuves après l'annonce d'une affaire peut entraîner des sanctions.",
+        "wrong": [
+          "Lancer le script aujourd'hui pour réduire le volume à examiner",
+          "Imprimer chaque boîte aux lettres, puis laisser le script tourner",
+          "Demander aux utilisateurs de transférer les e-mails importants au service juridique"
+        ]
+      },
       "07f3d839-14d1-4a61-9b9c-7eec3b8ca7f4": {
         "q": "Quelle est la formule de la perte annuelle attendue (ALE) ?",
         "a": "ALE = SLE × ARO (comme indiqué)",
@@ -215286,6 +215672,16 @@
           "Quelles règles de pare-feu resserrer en premier, en usage ordinaire",
           "Quels systèmes un test d'intrusion peut couvrir, dans de nombreux cas",
           "Comment les salaires sont budgétés entre les services"
+        ]
+      },
+      "41157aee-8583-471a-bcea-af27fe93170b": {
+        "q": "Une cliente invoque le droit à l'oubli, mais la loi fiscale impose de garder les factures pendant des années. Que faire ?",
+        "a": "Effacer ce qui peut l'être et ne garder que les factures exigées par la loi",
+        "x": "Ce droit a des limites. Dites à la cliente ce que vous gardez, pourquoi et pendant combien de temps.",
+        "wrong": [
+          "Refuser toute la demande, car un document doit être conservé",
+          "Tout effacer aussitôt, car la vie privée l'emporte toujours sur la loi fiscale",
+          "Transférer toutes les données de la cliente vers un compte à un autre nom"
         ]
       },
       "2e14b583-ac27-49e3-81c8-b04095f69a9b": {
@@ -215938,6 +216334,16 @@
           "Un utilisateur qui a saisi plusieurs fois un mauvais mot de passe"
         ]
       },
+      "aaab272a-f0a0-4c86-bbc7-0e4f49bcc090": {
+        "q": "On trouve un petit ordinateur inconnu derrière l'écran d'une salle de réunion, branché au réseau du bureau. Que faire en premier ?",
+        "a": "Isoler son port réseau et préserver l'appareil",
+        "x": "C'est un appareil non autorisé. Isoler le port préserve les preuves ; un contrôle d'accès réseau l'aurait refusé dès le départ.",
+        "wrong": [
+          "Le brancher à l'ordinateur d'un responsable pour voir son contenu",
+          "Le laisser là jusqu'à l'inventaire annuel du matériel",
+          "Le réinitialiser et le donner à l'assistance comme matériel de réserve"
+        ]
+      },
       "52b1f157-52ac-4185-925e-457905b407a5": {
         "q": "Que fournit un Security Service Edge (SSE) ?",
         "a": "La sécurité du web, du SaaS et des accès privés, livrée depuis le cloud en un service",
@@ -216226,6 +216632,56 @@
           "L'accumulation de privilèges",
           "La fatigue liée aux alertes de sécurité",
           "Le géorepérage"
+        ]
+      },
+      "13360009-9715-43ff-9fcd-3e85241a0a95": {
+        "q": "Que fait un portail captif sur un réseau d'invités ?",
+        "a": "Il affiche une page de conditions ou de connexion avant de donner l'accès",
+        "x": "Il ne chiffre pas le trafic, et un attaquant peut copier la page. Gardez les invités sur un réseau séparé.",
+        "wrong": [
+          "Il chiffre tout le trafic entre chaque invité et internet",
+          "Il piège les logiciels malveillants dans une zone sûre pour que les analystes les étudient",
+          "Il bloque chaque appareil d'invité dépourvu de licence antivirus"
+        ]
+      },
+      "40aa238f-901e-4569-bd6a-3607e308ca0d": {
+        "q": "Vous ne savez pas encore quels produits pourraient résoudre votre problème. Quel document envoyez-vous d'abord aux fournisseurs ?",
+        "a": "Une demande d'informations (RFI)",
+        "x": "La RFI explore le marché. L'appel d'offres (RFP) vient ensuite et demande une offre selon vos besoins écrits.",
+        "wrong": [
+          "Un appel d'offres (RFP)",
+          "Un accord de niveau de service (SLA)",
+          "Un énoncé des travaux (SOW) signé, avec un prix fixe"
+        ]
+      },
+      "7e3af2c3-dd57-43f1-bbdc-d850479e4a1f": {
+        "q": "Dans la Cyber Kill Chain, quelle étape vient juste après la livraison ?",
+        "a": "L'exploitation",
+        "x": "L'ordre est : reconnaissance, armement, livraison, exploitation, installation, commande et contrôle, actions sur les objectifs.",
+        "wrong": [
+          "La reconnaissance",
+          "L'installation",
+          "La commande et le contrôle"
+        ]
+      },
+      "7a9e0555-b2cf-4c50-b9b4-19d7aca73cc8": {
+        "q": "Une connexion utilise le bon mot de passe, mais vient d'un nouveau pays, d'un nouvel appareil et à 4 h du matin. Que fait le score de risque comportemental ?",
+        "a": "Il augmente la note et exige une preuve plus forte, ou bloque",
+        "x": "Il pèse plusieurs signaux ensemble : un seul fait inhabituel ne bloque donc pas forcément un vrai utilisateur.",
+        "wrong": [
+          "Il accepte, car seul le mot de passe décide",
+          "Il supprime le compte pour que personne ne puisse plus l'utiliser",
+          "Il ajoute le nouveau pays à la liste des congés de l'utilisateur"
+        ]
+      },
+      "509e8d60-a004-4eeb-8e18-2a466734ac3e": {
+        "q": "Quel problème une stratégie multicloud rend-elle plus difficile ?",
+        "a": "Garder partout des règles d'accès et des journaux cohérents",
+        "x": "Chaque fournisseur a ses noms, ses rôles et ses journaux. Utilisez un seul fournisseur d'identité et centralisez les journaux.",
+        "wrong": [
+          "Survivre à la panne d'un seul fournisseur",
+          "Négocier le prix avec chaque fournisseur",
+          "Éviter la dépendance envers un seul fournisseur"
         ]
       },
       "3678001d-d4f6-42c4-8816-cf904e04f429": {
@@ -245170,6 +245626,26 @@
           "Solo un objetivo DDoS, inundado hasta que deja de responder"
         ]
       },
+      "333bbf85-e65e-4fae-a8e5-b4e864cfe6d9": {
+        "q": "La cuenta de chat pirateada de un proveedor envía un enlace a tu compradora en una conversación que ya usan. ¿Por qué funciona mejor que un correo?",
+        "a": "La conversación inspira confianza, y los enlaces del chat se filtran poco",
+        "x": "Trata la mensajería instantánea como un vector de amenaza: analiza sus enlaces y verifica las solicitudes inusuales.",
+        "wrong": [
+          "Un mensaje de chat nunca se puede borrar, así que el enlace sigue ahí durante años",
+          "Las aplicaciones de chat siempre se ejecutan con permisos de administrador",
+          "La mensajería instantánea va cifrada, así que sus enlaces no son peligrosos"
+        ]
+      },
+      "2af5d946-42b1-4735-842e-25f838a63394": {
+        "q": "Un correo no tiene texto ni enlaces, solo la imagen de un código QR «para renovar tu contraseña». ¿Por qué lo hicieron así?",
+        "a": "Para evitar los filtros que leen texto y enlaces",
+        "x": "Un mensaje basado en una imagen oculta su dirección a muchos analizadores, y la víctima lo abre en el teléfono.",
+        "wrong": [
+          "Para que el correo se abra más rápido en equipos viejos",
+          "Para demostrar que el remitente es dueño del dominio de la empresa",
+          "Para que las personas ciegas puedan escuchar el mensaje"
+        ]
+      },
       "4db6b3c3-ab69-4767-a194-b44365c9405c": {
         "q": "¿Qué malware se autorreplica por las redes sin acción del usuario?",
         "a": "El gusano (worm)",
@@ -245810,6 +246286,36 @@
           "Un producto SIEM, que recopila registros de todas partes"
         ]
       },
+      "664aba63-9d60-4917-b8e7-247243cb359d": {
+        "q": "Tu principal proveedor de nube sufre una caída mundial y tu portal de clientes debe seguir en línea. ¿Qué diseño cubre este caso?",
+        "a": "Un diseño multinube, probado con conmutaciones periódicas",
+        "x": "Otras regiones del mismo proveedor no ayudan cuando falla el proveedor. El costo es más complejidad y más conocimientos.",
+        "wrong": [
+          "Una máquina virtual más grande en la misma región",
+          "Un contrato de soporte más largo con el mismo proveedor",
+          "Una segunda copia del portal en el mismo centro de datos que la primera"
+        ]
+      },
+      "f28e5df2-f450-4560-9d3e-1f0082ca9562": {
+        "q": "El contrato de un cliente europeo exige que sus datos permanezcan en la UE. Tu copia nocturna va a un bucket en otro continente. ¿Qué está mal?",
+        "a": "La copia incumple el compromiso sobre la ubicación de los datos",
+        "x": "La soberanía y la residencia de los datos abarcan cada copia: respaldos, registros y acceso de soporte incluidos.",
+        "wrong": [
+          "Nada, porque las copias de seguridad no cuentan como datos",
+          "La copia se hace de noche y no durante el día",
+          "El bucket debería guardar una sola copia de seguridad a la vez"
+        ]
+      },
+      "2c7e54eb-3100-4947-9c54-d46a14d09b02": {
+        "q": "Todo tu personal trabaja en un solo país, pero llegan inicios de sesión a la VPN desde cuarenta. ¿Qué control reduce rápido ese ruido?",
+        "a": "Restricciones geográficas en la VPN",
+        "x": "Reducen los intentos, pero no detienen a un atacante que usa una dirección local. Mantén la MFA.",
+        "wrong": [
+          "Una sesión de VPN más larga",
+          "Enmascaramiento de datos en la ventana del cliente VPN",
+          "Una segunda línea de internet para la oficina"
+        ]
+      },
       "aa087b23-ebd1-4039-938a-2f35de6b1428": {
         "q": "Dos vulnerabilidades puntúan CVSS 9,8, pero solo una está en la lista Known Exploited de CISA. ¿Cuál parcheas primero y por qué?",
         "a": "La de la lista KEV: CVSS mide gravedad, no si la falla realmente se está explotando",
@@ -245930,6 +246436,56 @@
           "Un ejercicio de mesa es una revisión de código, leer cada línea a ojo"
         ]
       },
+      "b573456a-7321-45c1-bc2b-1aa93f5b8504": {
+        "q": "¿Qué registro DNS enumera los servidores autorizados para enviar correo por tu dominio?",
+        "a": "SPF",
+        "x": "Los receptores comparan la dirección del servidor que envía con esta lista. Añade cada servicio que envíe en tu nombre.",
+        "wrong": [
+          "DKIM",
+          "DMARC",
+          "CNAME"
+        ]
+      },
+      "79313383-27d6-4bb8-9747-2780db81c951": {
+        "q": "¿Qué demuestra una firma DKIM válida en un correo?",
+        "a": "El dominio firmante responde por él, y las partes firmadas no cambiaron",
+        "x": "DKIM firma encabezados y cuerpo con una clave privada; la clave pública está en el DNS. No demuestra que el contenido sea honesto.",
+        "wrong": [
+          "El mensaje se cifró desde el dispositivo del remitente hasta el del lector",
+          "El remitente es una persona real cuyos documentos de identidad revisó una autoridad de certificación",
+          "El mensaje no contiene malware ni enlaces dañinos"
+        ]
+      },
+      "0f7e1c5d-4840-4248-a903-023f75831c7f": {
+        "q": "Tu política DMARC lleva un año en p=none y todavía llegan a los clientes facturas falsas desde tu dominio exacto. ¿Cuál es el siguiente paso?",
+        "a": "Corregir los remitentes reales que fallan y pasar a quarantine y a reject",
+        "x": "Con p=none, los receptores solo informan. No se bloquea nada hasta que aplicas la política.",
+        "wrong": [
+          "Borrar el registro SPF para que DMARC pueda funcionar sin él",
+          "Esperar otro año, porque p=none bloquea más correos con el tiempo",
+          "Enviar a los clientes un nuevo diseño de factura que sea más difícil de copiar"
+        ]
+      },
+      "667f638a-35b9-4b04-97f4-3a8f866efab0": {
+        "q": "¿Qué añade un programa de recompensas (bug bounty) a una política de divulgación responsable?",
+        "a": "Un pago por los informes válidos, dentro de un alcance definido",
+        "x": "Ambos necesitan reglas claras y una forma segura de reportar. El programa también necesita presupuesto y personas que revisen.",
+        "wrong": [
+          "Permiso para atacar cualquier sistema de internet",
+          "La promesa de que nunca se encontrará ninguna falla",
+          "Una auditoría anual realizada por una agencia del gobierno"
+        ]
+      },
+      "0fe6bd40-148b-48bf-b779-ef1e25a7a09d": {
+        "q": "El área legal anuncia una demanda el lunes. Un script borra los buzones antiguos cada viernes. ¿Qué debe hacer primero el equipo de seguridad?",
+        "a": "Detener el script para las personas y los datos implicados",
+        "x": "Es una retención legal (legal hold). Borrar evidencia después de conocer el caso puede traer sanciones.",
+        "wrong": [
+          "Ejecutar el script hoy para tener menos datos que revisar",
+          "Imprimir todos los buzones y dejar que el script siga",
+          "Pedir a los usuarios que reenvíen los correos importantes al área legal"
+        ]
+      },
       "07f3d839-14d1-4a61-9b9c-7eec3b8ca7f4": {
         "q": "¿Cuál es la fórmula de la expectativa de pérdida anualizada (ALE)?",
         "a": "ALE = SLE × ARO",
@@ -246048,6 +246604,16 @@
           "Qué reglas de cortafuegos ajustar primero",
           "Qué sistemas puede cubrir una prueba de penetración",
           "Cómo se presupuestan los salarios entre departamentos"
+        ]
+      },
+      "41157aee-8583-471a-bcea-af27fe93170b": {
+        "q": "Una clienta ejerce el derecho al olvido, pero la ley fiscal obliga a guardar las facturas durante años. ¿Qué debes hacer?",
+        "a": "Borrar lo que se pueda y guardar solo las facturas que exige la ley",
+        "x": "El derecho tiene límites. Dile a la clienta qué conservas, por qué y durante cuánto tiempo.",
+        "wrong": [
+          "Rechazar toda la solicitud, porque hay que guardar un documento",
+          "Borrarlo todo de inmediato, porque la privacidad siempre está por encima de la ley fiscal",
+          "Mover todos los datos de la clienta a otra cuenta con otro nombre"
         ]
       },
       "2e14b583-ac27-49e3-81c8-b04095f69a9b": {
@@ -246700,6 +247266,16 @@
           "Un usuario que escribió varias veces una contraseña incorrecta"
         ]
       },
+      "aaab272a-f0a0-4c86-bbc7-0e4f49bcc090": {
+        "q": "Aparece una pequeña computadora desconocida detrás de la pantalla de una sala de reuniones, conectada a la red. ¿Qué hay que hacer primero?",
+        "a": "Aislar su puerto de red y preservar el equipo",
+        "x": "Es un dispositivo no autorizado. Aislar el puerto conserva la evidencia; un control de acceso a la red lo habría rechazado desde el inicio.",
+        "wrong": [
+          "Conectarla a la portátil de un gerente para ver qué contiene",
+          "Dejarla ahí hasta la revisión anual de equipos",
+          "Restablecerla y dársela a la mesa de ayuda como repuesto"
+        ]
+      },
       "52b1f157-52ac-4185-925e-457905b407a5": {
         "q": "¿Qué ofrece un Security Service Edge (SSE)?",
         "a": "Seguridad web, de SaaS y de acceso privado, entregada desde la nube en un servicio",
@@ -246988,6 +247564,56 @@
           "Acumulación de privilegios",
           "Fatiga por exceso de alertas",
           "Geocercado"
+        ]
+      },
+      "13360009-9715-43ff-9fcd-3e85241a0a95": {
+        "q": "¿Qué hace un portal cautivo en una red de invitados?",
+        "a": "Muestra una página para aceptar condiciones o iniciar sesión antes de dar acceso",
+        "x": "No cifra el tráfico, y un atacante puede copiar la página. Mantén a los invitados en una red separada.",
+        "wrong": [
+          "Cifra todo el tráfico entre cada invitado e internet",
+          "Atrapa el malware en una zona segura para que los analistas lo estudien",
+          "Bloquea todo equipo de invitado que no tenga licencia de antivirus"
+        ]
+      },
+      "40aa238f-901e-4569-bd6a-3607e308ca0d": {
+        "q": "Todavía no sabes qué productos podrían resolver tu problema. ¿Qué documento envías primero a los proveedores?",
+        "a": "Una solicitud de información (RFI)",
+        "x": "La RFI explora el mercado. La RFP viene después y pide una oferta según tus necesidades escritas.",
+        "wrong": [
+          "Una solicitud de propuesta (RFP)",
+          "Un acuerdo de nivel de servicio (SLA)",
+          "Una declaración de trabajo (SOW) firmada con precio fijo"
+        ]
+      },
+      "7e3af2c3-dd57-43f1-bbdc-d850479e4a1f": {
+        "q": "En la Cyber Kill Chain, ¿qué etapa va justo después de la entrega?",
+        "a": "La explotación",
+        "x": "El orden es: reconocimiento, preparación del arma, entrega, explotación, instalación, mando y control, acciones sobre los objetivos.",
+        "wrong": [
+          "El reconocimiento",
+          "La instalación",
+          "El mando y control"
+        ]
+      },
+      "7a9e0555-b2cf-4c50-b9b4-19d7aca73cc8": {
+        "q": "Un inicio de sesión usa la contraseña correcta, pero viene de otro país, de un equipo nuevo y a las 4 a. m. ¿Qué hace la puntuación de riesgo por comportamiento?",
+        "a": "Sube la puntuación y pide una prueba más fuerte o bloquea",
+        "x": "Pondera varias señales juntas, así que un solo dato inusual no deja fuera a un usuario real.",
+        "wrong": [
+          "Lo acepta, porque solo decide la contraseña",
+          "Elimina la cuenta para que nadie pueda volver a usarla",
+          "Añade el nuevo país a la lista de vacaciones del usuario"
+        ]
+      },
+      "509e8d60-a004-4eeb-8e18-2a466734ac3e": {
+        "q": "¿Qué problema se vuelve más difícil con una estrategia multinube?",
+        "a": "Mantener iguales en todas partes las reglas de acceso y los registros",
+        "x": "Cada proveedor tiene sus nombres, roles y registros. Usa un solo proveedor de identidad y centraliza los registros.",
+        "wrong": [
+          "Sobrevivir a la falla de un solo proveedor",
+          "Negociar el precio con cada proveedor",
+          "Evitar depender de un solo proveedor"
         ]
       },
       "3678001d-d4f6-42c4-8816-cf904e04f429": {

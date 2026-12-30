@@ -682,7 +682,7 @@ export default {
         body: [
           "Los mensajes llegan ahora por muchos caminos. RCS (Rich Communication Services) es la forma nueva del SMS y lleva enlaces, archivos y tarjetas con aspecto de marca. Las herramientas de colaboración permiten que una cuenta externa se haga pasar por «Soporte de TI». El quishing esconde un enlace de phishing en un código QR, lo que lleva a la víctima a un teléfono con menos protección. Un CAPTCHA falso puede pedir que se pegue un comando, y así es el usuario quien inicia el malware.",
           "El navegador es un objetivo en sí mismo. Una extensión puede leer todas las páginas y cambiar de dueño de un día para otro, así que permite solo las aprobadas. Un token de sesión robado evita la contraseña y la MFA, porque el inicio de sesión ya ocurrió. Una lista de contraseñas guardadas es valiosa para un malware que esté en el equipo. Sigue usando un gestor de contraseñas, pero protege el equipo y la contraseña maestra.",
-          "El hardware y los socios también cuentan. Virtual Network Computing (VNC) da el control de una pantalla y nunca debe estar expuesto a internet. Las impresoras y las cámaras suelen estar sin parches. Los ataques por Bluetooth, radio y comunicación de campo cercano (NFC) se hacen a corta distancia. Una empresa de reparto que tiene el código de una puerta es parte de tu cadena de suministro.",
+          "El hardware y los socios también cuentan. Virtual Network Computing (VNC) da el control de una pantalla y nunca debe estar expuesto a internet. Las impresoras y las cámaras suelen estar sin parches. Los ataques por Bluetooth, radio y comunicación de campo cercano (NFC) se hacen a corta distancia. Un dispositivo no autorizado (rogue device), como una pequeña computadora oculta detrás de una pantalla, le da al atacante un lugar dentro de la red: aísla su puerto y consérvalo como evidencia. Una empresa de reparto que tiene el código de una puerta es parte de tu cadena de suministro.",
         ],
       },
       {
@@ -721,6 +721,7 @@ export default {
       ["Adversario en el medio (AiTM)", "Retransmite el inicio de sesión; las passkeys lo detienen"],
       ["Living off the land", "Abuso de herramientas integradas; vigila el comportamiento"],
       ["TOC/TOU", "El archivo cambia entre la comprobación y el uso"],
+      ["Dispositivo no autorizado", "Hardware desconocido; aísla el puerto"],
     ],
     further_reading: [
       { title: 'MITRE ATT&CK', url: 'https://attack.mitre.org/' },
@@ -737,7 +738,7 @@ export default {
       {
         heading: "Arquitectura y datos",
         body: [
-          "Security Service Edge (SSE) ofrece desde la nube el filtrado web, el control de aplicaciones en la nube y el acceso privado. Añade la red SD-WAN y se convierte en SASE. La administración fuera de banda (out-of-band) es una ruta separada hacia tus equipos: así puedes reparar un cortafuegos (firewall) que cortó su propia red. El autoescalado (autoscaling) añade servidores cuando crece la demanda; fija un máximo para controlar el costo. Una fuente de alimentación redundante (RPS) cubre la falla de una fuente dentro de un servidor.",
+          "Security Service Edge (SSE) ofrece desde la nube el filtrado web, el control de aplicaciones en la nube y el acceso privado. Añade la red SD-WAN y se convierte en SASE. La administración fuera de banda (out-of-band) es una ruta separada hacia tus equipos: así puedes reparar un cortafuegos (firewall) que cortó su propia red. El autoescalado (autoscaling) añade servidores cuando crece la demanda; fija un máximo para controlar el costo. Un diseño multinube (multicloud) usa más de un proveedor: sobrevive a la falla de uno, pero es más difícil mantener iguales las reglas de acceso y los registros. Una fuente de alimentación redundante (RPS) cubre la falla de una fuente dentro de un servidor.",
           "El geocercado (geofencing) permite el acceso solo desde una zona elegida. La desidentificación quita nombres y números, pero a veces se puede volver a identificar a las personas al combinar conjuntos de datos. La soberanía de los datos significa que se les aplica la ley del país donde se guardan. Un subencargado (subprocessor) es una empresa a la que tu proveedor confía tus datos, así que tu contrato debe listarlos.",
         ],
       },
@@ -746,7 +747,7 @@ export default {
         body: [
           "SPF lista los servidores que pueden enviar en nombre de un dominio, DKIM firma cada mensaje y DMARC dice qué hacer cuando falla una comprobación. BIMI va al final: muestra el logotipo verificado de la marca, y solo si DMARC está en «quarantine» o «reject».",
           "Una cuenta de servicio administrada de grupo (gMSA) permite que Windows cree y cambie una contraseña de servicio que nadie conoce. Los códigos de respaldo ayudan a quien perdió su teléfono. Una cuenta de acceso de emergencia (break-glass) es para el día en que falle el sistema de identidad: séllala, pruébala y genera una alerta en cada uso. La puntuación de riesgo por comportamiento califica cada inicio de sesión según el lugar, el equipo y los hábitos, y pide otra prueba cuando la puntuación es alta.",
-          "Una cuenta canario es una trampa: nadie debe usarla, así que cualquier inicio de sesión es una alarma. La gestión de direcciones IP (IPAM) muestra qué direcciones están en uso y ayuda a encontrar equipos desconocidos. La gestión de la postura de seguridad en la nube (CSPM) busca ajustes peligrosos en la nube. El escaneo de secretos (secrets scanning) bloquea las claves antes de que entren en el código. Una política de divulgación responsable explica a personas externas cómo reportar una falla.",
+          "Una cuenta canario es una trampa: nadie debe usarla, así que cualquier inicio de sesión es una alarma. La gestión de direcciones IP (IPAM) muestra qué direcciones están en uso y ayuda a encontrar equipos desconocidos. La gestión de la postura de seguridad en la nube (CSPM) busca ajustes peligrosos en la nube. El escaneo de secretos (secrets scanning) bloquea las claves antes de que entren en el código. Un portal cautivo (captive portal) muestra una página a los invitados antes de darles Wi-Fi; no cifra su tráfico. Una política de divulgación responsable explica a personas externas cómo reportar una falla. Un programa de recompensas (bug bounty) añade un pago por los informes válidos.",
         ],
       },
       {
@@ -777,6 +778,9 @@ export default {
       ["Código de respaldo", "Inicio de sesión único sin el teléfono"],
       ["Cuenta break-glass", "Acceso de emergencia, sellado y vigilado"],
       ["Subencargado", "El proveedor de tu proveedor, para los datos"],
+      ["Portal cautivo", "Página antes del acceso de invitados; sin cifrado"],
+      ["RFI / RFP", "Preguntar qué existe / pedir una oferta"],
+      ["Retención legal (legal hold)", "Dejar de borrar datos necesarios para un caso"],
       ["Copia bit a bit", "Disco entero, incluido el espacio borrado"],
       ["IPFIX", "Quién, cuándo, cuánto; no el contenido"],
       ["Modelo de diamante", "Adversario, capacidad, infraestructura, víctima"],

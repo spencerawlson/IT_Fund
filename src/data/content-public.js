@@ -3738,6 +3738,18 @@ export const tracks = [
                 "trackId": "security",
                 "rev": 1,
                 "legacyId": "sec-threats-11"
+              },
+              {
+                "id": "333bbf85-e65e-4fae-a8e5-b4e864cfe6d9",
+                "deckId": "sec-threats",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "2af5d946-42b1-4735-842e-25f838a63394",
+                "deckId": "sec-threats",
+                "trackId": "security",
+                "rev": 1
               }
             ],
             "trackId": "security",
@@ -4338,6 +4350,24 @@ export const tracks = [
                 "trackId": "security",
                 "rev": 1,
                 "legacyId": "sec-architecture-11"
+              },
+              {
+                "id": "664aba63-9d60-4917-b8e7-247243cb359d",
+                "deckId": "sec-architecture",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "f28e5df2-f450-4560-9d3e-1f0082ca9562",
+                "deckId": "sec-architecture",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "2c7e54eb-3100-4947-9c54-d46a14d09b02",
+                "deckId": "sec-architecture",
+                "trackId": "security",
+                "rev": 1
               }
             ],
             "trackId": "security",
@@ -4463,6 +4493,36 @@ export const tracks = [
                 "trackId": "security",
                 "rev": 1,
                 "legacyId": "sec-ops-11"
+              },
+              {
+                "id": "b573456a-7321-45c1-bc2b-1aa93f5b8504",
+                "deckId": "sec-ops",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "79313383-27d6-4bb8-9747-2780db81c951",
+                "deckId": "sec-ops",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "0f7e1c5d-4840-4248-a903-023f75831c7f",
+                "deckId": "sec-ops",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "667f638a-35b9-4b04-97f4-3a8f866efab0",
+                "deckId": "sec-ops",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "0fe6bd40-148b-48bf-b779-ef1e25a7a09d",
+                "deckId": "sec-ops",
+                "trackId": "security",
+                "rev": 1
               }
             ],
             "trackId": "security",
@@ -4597,6 +4657,12 @@ export const tracks = [
                 "trackId": "security",
                 "rev": 1,
                 "legacyId": "sec-governance-11"
+              },
+              {
+                "id": "41157aee-8583-471a-bcea-af27fe93170b",
+                "deckId": "sec-governance",
+                "trackId": "security",
+                "rev": 1
               }
             ],
             "trackId": "security",
@@ -5112,6 +5178,12 @@ export const tracks = [
                 "deckId": "sec-801-attacks",
                 "trackId": "security",
                 "rev": 1
+              },
+              {
+                "id": "aaab272a-f0a0-4c86-bbc7-0e4f49bcc090",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
               }
             ],
             "trackId": "security",
@@ -5309,6 +5381,36 @@ export const tracks = [
               },
               {
                 "id": "1c42129c-0100-4017-867e-dd4642b38997",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "13360009-9715-43ff-9fcd-3e85241a0a95",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "40aa238f-901e-4569-bd6a-3607e308ca0d",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "7e3af2c3-dd57-43f1-bbdc-d850479e4a1f",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "7a9e0555-b2cf-4c50-b9b4-19d7aca73cc8",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "509e8d60-a004-4eeb-8e18-2a466734ac3e",
                 "deckId": "sec-801-defence",
                 "trackId": "security",
                 "rev": 1

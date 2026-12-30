@@ -71,7 +71,7 @@ describe('content export', () => {
   // Flashcards/exams i18n (mechanism PR #263; first content 2026-12-17):
   // overlays keyed by card UUID (shared-UUID rule), premium translations
   // gated like lessons (premium-bundle rule). The five FREE decks (57
-  // cards, 7 puzzles) and the twelve Security+ decks (206 cards, 6 puzzles,
+  // cards, 7 puzzles) and the twelve Security+ decks (223 cards, 6 puzzles,
   // second tranche 2026-12-17) and the twenty-five CISSP decks (334
   // cards incl. all eight deep dives cissp-d1b..cissp-d8b 2026-12-19,
   // 5 puzzles) are fully translated fr+es; every
@@ -168,10 +168,10 @@ describe('content export', () => {
     const DOCKER_DECKS = ['docker-basics', 'docker-images', 'docker-run', 'docker-data-net', 'docker-compose', 'docker-registry', 'docker-optimization-security', 'docker-ops'];
     const K8S_DECKS = ['k8s-basics', 'k8s-workloads', 'k8s-config', 'k8s-networking', 'k8s-storage', 'k8s-deployments', 'k8s-operations', 'k8s-security'];
     const TRANSLATED_DECKS = [...LIB_FREE_DECKS, ...SECURITY_DECKS, ...CISSP_DECKS, ...CYBER_BEGINNER_DECKS, ...GIT_DECKS, ...PYTHON_DECKS, ...ROUTING_DECKS, ...CLOUD_DECKS, ...CYBER_NEXT_DECKS, ...AWS_SAA_DECKS, ...CYSA_DECKS, ...AWS_SECURITY_DECKS, ...AI_DECKS, ...TERRAFORM_DECKS, ...CPP_DECKS, ...GO_DECKS, ...RUST_DECKS, ...SQL_DECKS, ...DOCKER_DECKS, ...K8S_DECKS];
-    it('exports free + Security+ + CISSP + Cyber beginner/next + Git + Python + Routing 10 + Cloud 8 + AWS SAA 11 + CySA+ 8 + AWS Security 10 + AI 9 + Terraform 9 + C++ 9 + Go 8 + Rust 8 + SQL 8 + Docker 8 + Kubernetes 8 decks fr/es, census 3076/203, all 231 deck titles', () => {
+    it('exports free + Security+ + CISSP + Cyber beginner/next + Git + Python + Routing 10 + Cloud 8 + AWS SAA 11 + CySA+ 8 + AWS Security 10 + AI 9 + Terraform 9 + C++ 9 + Go 8 + Rust 8 + SQL 8 + Docker 8 + Kubernetes 8 decks fr/es, census 3093/203, all 231 deck titles', () => {
       const full = buildContentJson();
       for (const lang of ['fr', 'es']) {
-        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(3076);
+        expect(Object.keys(full.cardsI18n[lang])).toHaveLength(3093);
         expect(Object.keys(full.puzzlesI18n[lang])).toHaveLength(53);
         expect(Object.keys(full.deckI18n[lang]).sort()).toEqual(allDecks.map((d) => d.id).sort());
       }
@@ -180,7 +180,7 @@ describe('content export', () => {
       const translatedCardIds = new Set(
         allDecks.filter((d) => TRANSLATED_DECKS.includes(d.id)).flatMap((d) => d.cards.map((c) => c.id)),
       );
-      expect(translatedCardIds.size).toBe(3076);
+      expect(translatedCardIds.size).toBe(3093);
       for (const lang of ['fr', 'es']) {
         expect(new Set(Object.keys(full.cardsI18n[lang]))).toEqual(translatedCardIds);
       }
@@ -193,7 +193,7 @@ describe('content export', () => {
           expect(fresh.deckTitlesI18n[lang][d.id].summary, `${lang} ${d.id} summary`).toBeTruthy();
         }
       }
-      expect(census().translatedCards).toEqual({ fr: 3076, es: 3076 });
+      expect(census().translatedCards).toEqual({ fr: 3093, es: 3093 });
       expect(census().translatedDecks).toEqual({ fr: 203, es: 203 });
       expect(census().translatedDeckTitles).toEqual({ fr: 231, es: 231 });
       expect(census().translatedCatalogue).toEqual({
@@ -640,7 +640,7 @@ function allExportedPuzzles(content) {
 describe('PR 2: frozen legacy map (test areas #1, #2)', () => {
   it('scripts/legacy-card-ids.json exists with exactly 3,349 card + 76 puzzle entries', () => {
     const map = loadLegacyMap();
-    expect(map.cards).toHaveLength(3349); // closed map; 26 audit + 82 SY0-801 cards are post-migration
+    expect(map.cards).toHaveLength(3349); // closed map; 26 audit + 99 SY0-801 cards are post-migration
     expect(map.puzzles).toHaveLength(76);
   });
 
@@ -668,7 +668,7 @@ describe('PR 2: frozen legacy map (test areas #1, #2)', () => {
     const content = buildContentJson();
     const cards = allExportedCards(content);
     const puzzles = allExportedPuzzles(content);
-    expect(cards).toHaveLength(3457);
+    expect(cards).toHaveLength(3474);
     expect(puzzles).toHaveLength(76);
 
     const cardByUuid = new Map(cards.map((c) => [c.id, c]));

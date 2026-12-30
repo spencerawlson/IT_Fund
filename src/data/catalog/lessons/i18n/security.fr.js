@@ -682,7 +682,7 @@ export default {
         body: [
           "Les messages arrivent maintenant par de nombreux chemins. RCS (Rich Communication Services) est la nouvelle forme du SMS et transporte des liens, des fichiers et des cartes à l'allure de marques. Les outils de collaboration permettent à un compte externe de se faire passer pour le « Support informatique ». Le quishing cache un lien d'hameçonnage (phishing) dans un QR code, ce qui amène la victime sur un téléphone moins protégé. Un faux CAPTCHA peut demander de coller une commande : c'est alors l'utilisateur qui lance le logiciel malveillant.",
           "Le navigateur est une cible à part entière. Une extension peut lire chaque page et changer de propriétaire du jour au lendemain : n'autorisez que celles qui sont approuvées. Un jeton (token) de session volé permet d'éviter à la fois le mot de passe et la MFA, car la connexion a déjà eu lieu. Une liste de mots de passe enregistrés a de la valeur pour un logiciel malveillant présent sur l'appareil. Continuez d'utiliser un gestionnaire de mots de passe, mais protégez l'appareil et le mot de passe principal.",
-          "Le matériel et les partenaires comptent aussi. Virtual Network Computing (VNC) donne le contrôle d'un écran et ne doit jamais être exposé à internet. Les imprimantes et les caméras sont souvent sans correctifs. Les attaques par Bluetooth, par radio et par communication en champ proche (NFC) se font à courte distance. Une société de livraison qui détient un code de porte fait partie de votre chaîne d'approvisionnement.",
+          "Le matériel et les partenaires comptent aussi. Virtual Network Computing (VNC) donne le contrôle d'un écran et ne doit jamais être exposé à internet. Les imprimantes et les caméras sont souvent sans correctifs. Les attaques par Bluetooth, par radio et par communication en champ proche (NFC) se font à courte distance. Un appareil non autorisé (rogue device), comme un petit ordinateur caché derrière un écran, donne à l'attaquant une place dans le réseau : isolez son port et gardez-le comme preuve. Une société de livraison qui détient un code de porte fait partie de votre chaîne d'approvisionnement.",
         ],
       },
       {
@@ -721,6 +721,7 @@ export default {
       ["Adversaire au milieu (AiTM)", "Relaie la connexion ; les clés d'accès l'arrêtent"],
       ["Living off the land", "Outils intégrés détournés ; surveiller le comportement"],
       ["TOC/TOU", "Le fichier change entre la vérification et l'utilisation"],
+      ["Appareil non autorisé", "Matériel inconnu ; isoler le port"],
     ],
     further_reading: [
       { title: 'MITRE ATT&CK', url: 'https://attack.mitre.org/' },
@@ -737,7 +738,7 @@ export default {
       {
         heading: "Architecture et données",
         body: [
-          "Security Service Edge (SSE) fournit depuis le cloud le filtrage web, le contrôle des applications cloud et l'accès privé. Ajoutez le réseau SD-WAN et l'ensemble devient du SASE. L'administration hors bande (out-of-band) est un chemin séparé vers vos équipements : vous pouvez encore réparer un pare-feu (firewall) qui a coupé son propre réseau. La mise à l'échelle automatique (autoscaling) ajoute des serveurs quand la demande augmente ; fixez un maximum pour maîtriser le coût. Une alimentation redondante (RPS) couvre la panne d'un bloc d'alimentation dans un serveur.",
+          "Security Service Edge (SSE) fournit depuis le cloud le filtrage web, le contrôle des applications cloud et l'accès privé. Ajoutez le réseau SD-WAN et l'ensemble devient du SASE. L'administration hors bande (out-of-band) est un chemin séparé vers vos équipements : vous pouvez encore réparer un pare-feu (firewall) qui a coupé son propre réseau. La mise à l'échelle automatique (autoscaling) ajoute des serveurs quand la demande augmente ; fixez un maximum pour maîtriser le coût. Une conception multicloud utilise plusieurs fournisseurs : elle survit à la panne de l'un d'eux, mais il est plus difficile de garder des règles d'accès et des journaux cohérents. Une alimentation redondante (RPS) couvre la panne d'un bloc d'alimentation dans un serveur.",
           "Le géorepérage (geofencing) n'autorise l'accès que depuis une zone choisie. La désidentification retire les noms et les numéros, mais on peut parfois réidentifier des personnes en croisant des jeux de données. La souveraineté des données signifie que la loi du pays où elles sont conservées s'y applique. Un sous-traitant ultérieur (subprocessor) est une société à laquelle votre fournisseur confie vos données : votre contrat doit en donner la liste.",
         ],
       },
@@ -746,7 +747,7 @@ export default {
         body: [
           "SPF liste les serveurs autorisés à envoyer pour un domaine, DKIM signe chaque message, et DMARC indique quoi faire quand une vérification échoue. BIMI vient en dernier : il affiche le logo vérifié de la marque, et seulement si DMARC est réglé sur « quarantine » ou « reject ».",
           "Un compte de service administré de groupe (gMSA) laisse Windows créer et changer un mot de passe de service que personne ne connaît. Les codes de secours aident un utilisateur qui a perdu son téléphone. Un compte d'accès d'urgence (break-glass) sert le jour où le système d'identité tombe en panne : scellez-le, testez-le et déclenchez une alerte à chaque usage. Le score de risque comportemental note chaque connexion selon le lieu, l'appareil et les habitudes, et demande une preuve de plus quand la note est élevée.",
-          "Un compte canari est un piège : personne ne doit l'utiliser, donc toute connexion est une alarme. La gestion des adresses IP (IPAM) montre quelles adresses sont utilisées et aide à trouver les appareils inconnus. La gestion de la posture de sécurité cloud (CSPM) cherche les réglages cloud dangereux. L'analyse des secrets (secrets scanning) bloque les clés avant leur entrée dans le code. Une politique de divulgation responsable explique aux personnes extérieures comment signaler une faille.",
+          "Un compte canari est un piège : personne ne doit l'utiliser, donc toute connexion est une alarme. La gestion des adresses IP (IPAM) montre quelles adresses sont utilisées et aide à trouver les appareils inconnus. La gestion de la posture de sécurité cloud (CSPM) cherche les réglages cloud dangereux. L'analyse des secrets (secrets scanning) bloque les clés avant leur entrée dans le code. Un portail captif (captive portal) montre une page aux invités avant l'accès au Wi-Fi ; il ne chiffre pas leur trafic. Une politique de divulgation responsable explique aux personnes extérieures comment signaler une faille. Un programme de bug bounty ajoute une prime pour les rapports valides.",
         ],
       },
       {
@@ -777,6 +778,9 @@ export default {
       ["Code de secours", "Connexion unique sans le téléphone"],
       ["Compte break-glass", "Accès d'urgence, scellé et surveillé"],
       ["Sous-traitant ultérieur", "Le fournisseur de votre fournisseur, pour les données"],
+      ["Portail captif", "Page avant l'accès invité ; pas de chiffrement"],
+      ["RFI / RFP", "Demander ce qui existe / demander une offre"],
+      ["Gel juridique (legal hold)", "Ne plus supprimer les données utiles à une affaire"],
       ["Copie bit à bit", "Disque entier, espace supprimé compris"],
       ["IPFIX", "Qui, quand, combien ; pas le contenu"],
       ["Modèle en diamant", "Adversaire, capacité, infrastructure, victime"],
