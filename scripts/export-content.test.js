@@ -540,15 +540,15 @@ describe('content export', () => {
     expect(count).toBeGreaterThan(3000);
   });
 
-  it('Security+ options carry no padding phrases', () => {
+  it('Security+ and CISSP options carry no padding phrases', () => {
     // Balance option lengths with real content, never with empty endings
     // such as ", under the conditions described here".
     const padding = /[,(] ?(?:(?:as|in|under|for|on|with|by) [a-z -]*?\b(?:conditions|circumstances|assumptions|environments?|setups?|deployments?|production|workloads|practice|described(?: here)?|configured|deployed|implemented|understood|purposes?|normal use|general use|everyday use|operations?|a rule|general rule|of course|the whole|broad terms|simple terms|this case|many cases|general|principle|designed|intended|expected)|the (?:usual|common|standard|conventional) (?:form|variant)|(?:in|under|for|on|with|by) this [a-z]+|(?:in|for) (?:ordinary|day-to-day) use|as (?:shown|noted|such|a whole|stated here|commonly used|generally defined)|put simply|briefly|overall|in (?:short|effect|essence|summary|reality|the main))\)?$/;
     const decks = buildContentJson().tracks
       .flatMap((t) => t.tiers.flatMap((tier) => tier.decks))
-      .filter((deck) => deck.secplus?.[0] || deck.id.startsWith('sec-'));
+      .filter((deck) => deck.secplus?.[0] || deck.cissp?.[0] || deck.id.startsWith('sec-'));
     const padded = decks.flatMap((deck) => deck.cards)
-      .flatMap((c) => [c.a, ...c.wrong]).filter((o) => padding.test(o));
+      .flatMap((c) => [c.a, ...c.wrong]).filter((o) => padding.test(o) || o.endsWith('with the decision recorded for review'));
     expect(decks.length).toBeGreaterThan(40);
     expect(padded).toEqual([]);
   });
