@@ -90,7 +90,7 @@ export const LESSON_CONTENT_I18N = {
 // complete (8/8, sql-basics … sql-transactions-security,
 // 2026-12-23) and Docker complete (8/8, docker-basics …
 // docker-ops, 2026-12-23) and Kubernetes complete (8/8,
-// k8s-basics … k8s-security, 2026-12-23) — 228/228 lessons per
+// k8s-basics … k8s-security, 2026-12-23) — 231/231 lessons per
 // language, every lesson body translated. Kept as the manifest a future track fills
 // in: lessons not yet translated, in lesson order, with exact
 // English-source counts (verified by lessonI18n.test.js).

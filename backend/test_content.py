@@ -43,7 +43,7 @@ CANARIES = [
 SDLC_SECURITY_D8_DECKS = {
     "cissp-d8", "cissp-d8b", "cissp-cap-d8", "cy-web", "ai-security", "cpp-safety",
     "rust-ownership", "rust-concurrency", "docker-optimization-security",
-    "k8s-security", "sec-ai-apps",
+    "k8s-security", "sec-ai-apps", "sec-801-ai", "sec-801-attacks", "sec-801-defence",
     # Added by the 2026-11 educational audit, which retagged decks to their
     # CISSP domain: application attacks (XSS, SQLi) and database security
     # are D8 software development security.
@@ -96,12 +96,12 @@ def test_catalog_anonymous_has_no_premium_bodies():
     for canary in CANARIES:
         assert canary not in body
     data = r.json()
-    assert data["counts"] == {"decks": 228, "cards": 3375, "lessons": 228, "notes": 426}
+    assert data["counts"] == {"decks": 231, "cards": 3457, "lessons": 231, "notes": 426}
     assert data["freeDecks"] == ["net-osi", "cy-linux", "py-basics", "lx-cli", "cl-concepts"]
     assert data["freeLessons"] == ["net-osi", "sec-concepts", "py-basics", "lx-cli", "cl-concepts"]
     # Structure is complete (ids + counts) but premium decks carry stubs only.
     decks = [d for t in data["tracks"] for tier in t["tiers"] for d in tier["decks"]]
-    assert len(decks) == 228
+    assert len(decks) == 231
     premium = [d for d in decks if d["id"] not in data["freeDecks"]]
     assert all("q" not in c for d in premium for c in d["cards"])
     assert all(len(d["cards"]) > 0 for d in premium)  # ids + count still present
@@ -236,7 +236,7 @@ def test_premium_lesson_slides_are_gated():
 def test_catalog_counts_still_report_227_lessons():
     r = client.get("/api/content/catalog")
     assert r.status_code == 200
-    assert r.json()["counts"]["lessons"] == 228
+    assert r.json()["counts"]["lessons"] == 231
 
 
 # ---------- notes ----------
@@ -450,7 +450,7 @@ def test_unknown_language_falls_back_to_english_and_says_so():
 
 
 # ---------- flashcards/exams i18n (mechanism PR #263; first content) ----------
-# The five free decks (57 cards) and the nine Security+ decks (124 cards,
+# The five free decks (57 cards) and the twelve Security+ decks (206 cards,
 # second tranche 2026-12-17) ship fully translated fr+es; other premium
 # decks are still English. Injected-overlay tests prove the contract on premium
 # decks: per-card overlay with counts reported, exams all-or-nothing per

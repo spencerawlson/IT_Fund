@@ -47,7 +47,7 @@ import { getLessonExcerpt } from '@/data/academy';
 // sql-basics … sql-transactions-security, 2026-12-23) and Docker complete (8/8,
 // docker-basics … docker-ops, 2026-12-23) and Kubernetes complete
 // (8/8, k8s-basics … k8s-security, 2026-12-23), fr-FR + es —
-// 228/228 lessons per language, every lesson body translated.
+// 231/231 lessons per language, every lesson body translated.
 // LESSON_I18N_QUEUE is empty.
 const CYBER37 = Object.keys(cyberEn);
 const ROUTING10 = Object.keys(routingEn);
@@ -96,7 +96,7 @@ function shape(lesson) {
 }
 
 describe('lesson i18n (Security+ + CISSP + Intro IT + Networking + Linux + Cyber 37 + Git + Python + Routing 10 + Cloud 9 + AWS SAA 11 + CySA+ 8 + AWS Security 10 + AI 9 + Terraform 9 + C++ 9 + Go 8 + Rust 8 + SQL 8 + Docker 8 + Kubernetes 8, fr/es)', () => {
-  it('translates all Security+, CISSP, Intro IT, Networking, Linux, all 37 Cyber, all Git, all Python, all Routing, all Cloud, all AWS SAA, all CySA+, all AWS Security, all AI, all Terraform, all C++, all Go, all Rust, all SQL, all Docker and all Kubernetes lessons in fr and es (228/228)', () => {
+  it('translates all Security+, CISSP, Intro IT, Networking, Linux, all 37 Cyber, all Git, all Python, all Routing, all Cloud, all AWS SAA, all CySA+, all AWS Security, all AI, all Terraform, all C++, all Go, all Rust, all SQL, all Docker and all Kubernetes lessons in fr and es (231/231)', () => {
     for (const lang of ['fr', 'es']) {
       expect(Object.keys(LESSON_CONTENT_I18N[lang]).sort()).toEqual([...TRANSLATED].sort());
     }

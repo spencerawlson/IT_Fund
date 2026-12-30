@@ -4753,6 +4753,582 @@ export const tracks = [
               }
             ],
             "puzzles": []
+          },
+          {
+            "id": "sec-801-ai",
+            "title": "SY0-801: AI Risks and AI in Operations",
+            "summary": "Attacks on AI, AI risks, and using AI safely in a SOC (new in SY0-801).",
+            "sources": [
+              "owasp-llm",
+              "nist-ai-rmf",
+              "comptia-sec"
+            ],
+            "cards": [
+              {
+                "id": "b34e1350-6993-48e2-93d0-b5e3589cb152",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "b409bebe-e7f8-4263-b4c0-5144bd435171",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "dcc3df75-5b4e-4b25-a095-9ea0d30c4f38",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "3e00a999-5177-46bf-977b-dcc833c73242",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "5c649dc9-86df-44cb-937d-45d562f4a4f3",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "45841223-d69b-437f-9cf8-9718ba37fe62",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "2f803f94-b5fe-4198-97c0-9d3b7f7a42e4",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "f0d6f7e9-f8db-4a7e-98d8-128e4e019ef4",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "44bf2134-db24-4b94-9d9a-50d82c752763",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "83bbf873-3403-44db-b103-df18bfbf6f35",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "b7dc8848-6650-460f-bf3b-f95321289857",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "2f778e12-c642-41f4-a600-9aab0406fb41",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "0f490478-fd33-48a3-931b-8e7a4b14c186",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "f26e0633-1091-44a7-b2ce-becef71c7d86",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "2a1a8ec3-c54d-43e9-98bd-7cff4df08442",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "b54658d0-8585-41b3-a754-505dcff18080",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "e326b510-b57d-4297-9b37-87ce29bb3bb2",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "71a4f162-2d08-44dd-950d-efc425c5b873",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "93e8704e-72c9-41f9-93ea-366acb6e96ad",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "1624fe7d-2509-4747-9978-4fb8eff9b8e7",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "a6d9b0c1-bbb4-4220-9eda-3b7420b43f06",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "a1b4efa5-c0a1-4d43-a727-1f89d5e04fcf",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "c07a798e-d2db-401f-b8e3-699eca2a5b0c",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "6c19e0c4-fdf3-43b4-95b8-0f3b237cf5e4",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "2994b8cb-111a-4c3f-93b4-473cce96dc38",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "1f59db1f-da78-4dbc-8f03-20c16e0aa761",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "ddc79d10-fb17-4859-9e95-06227a316d9d",
+                "deckId": "sec-801-ai",
+                "trackId": "security",
+                "rev": 1
+              }
+            ],
+            "trackId": "security",
+            "tierId": "advanced",
+            "resources": [
+              {
+                "id": "owasp-llm",
+                "title": "OWASP Top 10 for LLM Applications",
+                "url": "https://genai.owasp.org/"
+              },
+              {
+                "id": "nist-ai-rmf",
+                "title": "NIST AI Risk Management Framework",
+                "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+              },
+              {
+                "id": "comptia-sec",
+                "title": "CompTIA Security+ exam objectives",
+                "url": "https://www.comptia.org/certifications/security"
+              }
+            ],
+            "puzzles": []
+          },
+          {
+            "id": "sec-801-attacks",
+            "title": "SY0-801: New Attack Routes",
+            "summary": "Chat, QR codes, browsers, stolen sessions, leaked secrets and warning signs (new in SY0-801).",
+            "sources": [
+              "mitre-attack",
+              "comptia-sec"
+            ],
+            "cards": [
+              {
+                "id": "0d078f7e-64c5-4d99-abda-f9fe39e32679",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "f909520a-d56f-43a1-adec-739c79419ca7",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "130a10f6-fdd5-4f3b-ac6c-b06d32a889be",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "d8deabae-031e-479f-82bf-9e13c37a4c9c",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "cc1c5e17-d3cd-480a-8f5c-5083074e6471",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "6b1edfdf-91b1-41cd-9728-b49369818248",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "00950321-1be0-4208-b0a6-4979a0fd7733",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "cbc686cc-1f50-459b-a63a-aeeb0cb02981",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "6b56140e-5065-4401-b59e-f577628384a4",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "b97230ed-3eab-4221-be93-9da0c0e87b4f",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "9a57ebaa-0d18-4656-9599-8b129f147077",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "9e3b2dba-335c-4a78-b1b5-53636ef83ca8",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "50f9401d-c5c9-4a8a-b5fb-ed8cf6aac10d",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "6619104a-1755-4b3f-8b3a-78263b3408b2",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "96923707-9cb5-402f-a245-ba29adf88a9b",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "836e5d33-1630-4b32-b8e6-67c35d79018f",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "05653f5e-c9c1-4b98-a971-e71b5a95e2fe",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "f85ab016-7e15-4508-ab3d-b680e5c054dd",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "70fadc5a-9c76-409d-aaf5-45ef976423a9",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "6d546adb-2b87-4c65-b383-4647efd432e0",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "b86eb095-a99f-479c-9500-100977705482",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "6e04bccd-8f5f-4e13-b17b-f425f9784830",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "7e0a701c-c111-4b60-a53e-4e268fe147f5",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "d0413fd5-aeb7-4a75-a516-832be3eb279d",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "4627184e-8d4a-4b5b-b47e-7930831b0494",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "b650086b-b75b-4afe-87fa-bd9d0f8da61e",
+                "deckId": "sec-801-attacks",
+                "trackId": "security",
+                "rev": 1
+              }
+            ],
+            "trackId": "security",
+            "tierId": "advanced",
+            "resources": [
+              {
+                "id": "mitre-attack",
+                "title": "MITRE ATT&CK",
+                "url": "https://attack.mitre.org/"
+              },
+              {
+                "id": "comptia-sec",
+                "title": "CompTIA Security+ exam objectives",
+                "url": "https://www.comptia.org/certifications/security"
+              }
+            ],
+            "puzzles": []
+          },
+          {
+            "id": "sec-801-defence",
+            "title": "SY0-801: New Defences and Response",
+            "summary": "Cloud access, email trust, canary accounts, evidence and incident steps (new in SY0-801).",
+            "sources": [
+              "nist-ir",
+              "comptia-sec"
+            ],
+            "cards": [
+              {
+                "id": "52b1f157-52ac-4185-925e-457905b407a5",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "b2a33f6e-e205-4114-8512-fda3b101456f",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "23e7e56f-53a6-4d34-ab06-dc1bc0254428",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "c44af0d9-6c26-4895-a350-d69dab5d7598",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "94035b25-1d31-42d8-9f50-6019a634e351",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "ae8513bb-02a4-4ae0-8761-1ab45f4ce173",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "e4e534ea-9a57-436e-b348-8a3c9d1cda2b",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "f6441ea4-c94b-4604-abdf-cca304a418e0",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "c8f1f6b5-f327-4e0d-8da8-e4e7f1b69bf8",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "d2aab51a-6264-40c7-8839-846a778b8be5",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "445351e5-4e7c-43eb-9b68-3b95a368072f",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "546a5a87-8354-4aa4-8852-0df88b4950d0",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "b1e5a00a-7d80-4ae7-b153-49e1bc01499b",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "c1bc105f-09b4-4f46-9df9-42cf5f14832f",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "ac39a80e-a06a-4d1d-a216-913d512d9d06",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "24935941-3659-4e77-92c0-9c018f463bff",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "cf297d6a-7592-4d84-aeee-5208686f4027",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "1827c81f-f1c8-46c3-9d34-d8a333ed38ac",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "99aa0603-d892-49e6-bc12-5b9ecb652eb9",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "f9d90957-9c53-4fcc-a138-f972a49c1765",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "39e0b7c5-5d8f-4301-87a0-de04abbad3f5",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "c82f9d32-a6c0-49f6-935d-b2d02757b7f8",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "92f53a00-b640-4c8c-bb98-a10b0347576e",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "9fe7d489-0438-4c72-9ae6-86e8659ad22d",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "78ba1db9-b0f9-4fd8-aaa4-681ef181bb72",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "feefef0c-ebc5-4ba1-9549-78d813455bdd",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "a143ab7a-adb6-4a66-b852-39ff01603ac6",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "076a3715-648b-42c8-b5f1-42ccb80fabef",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              },
+              {
+                "id": "1c42129c-0100-4017-867e-dd4642b38997",
+                "deckId": "sec-801-defence",
+                "trackId": "security",
+                "rev": 1
+              }
+            ],
+            "trackId": "security",
+            "tierId": "advanced",
+            "resources": [
+              {
+                "id": "nist-ir",
+                "title": "NIST SP 800-61 Incident Response",
+                "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+              },
+              {
+                "id": "comptia-sec",
+                "title": "CompTIA Security+ exam objectives",
+                "url": "https://www.comptia.org/certifications/security"
+              }
+            ],
+            "puzzles": []
           }
         ]
       }
@@ -32993,6 +33569,9 @@ export const lessonExcerpts = {
   "sec-ops": "Security operations is where controls meet reality: finding and prioritising vulnerabilities, watching for attacks, and responding when one succeeds. It is the largest Security+ domain, at 28% of the exam.",
   "sec-governance": "Governance, risk and compliance turn security from a technical hobby into a business function: deciding which risks matter, writing down the rules, meeting legal obligations and proving it to auditors.",
   "sec-ai-apps": "Applications are where attackers meet your data directly, and AI features add a new class of input that can talk back. Secure coding basics still stop most attacks, while AI systems need a few new habits of their own.",
+  "sec-801-ai": "SY0-801 treats artificial intelligence as part of the job. You must know how AI systems fail, how they are attacked, and how a security team can use them without losing control.",
+  "sec-801-attacks": "Attackers go where the filters are weak. Email is well guarded now, so they use chat tools, QR codes, phone messages, browser extensions and stolen sessions. SY0-801 names these routes one by one.",
+  "sec-801-defence": "New attacks bring new controls. SY0-801 adds tools for cloud access, email trust, service accounts and early warning, and it gives incident response a more detailed set of steps.",
   "cy-linux": "Most servers, security tools and attacker infrastructure run Linux. Analysts read its logs, testers live in its shell, and both need to spot a dangerous permission or a suspicious process at a glance.",
   "cy-frameworks": "Frameworks give defenders a shared map of how attacks unfold and what a security programme should cover. They let a SOC say \"we have no coverage for lateral movement\" instead of \"we feel exposed\".",
   "cy-soc": "A security operations centre turns a flood of alerts into a few confident decisions. Analysts who know the key log events, can read an email header and understand what a hash lookup does and does not prove are the ones who escalate the right things.",
@@ -35394,6 +35973,9 @@ export const lessonExcerptsI18n = {
     "sec-ops": "Les opérations de sécurité sont l'endroit où les contrôles rencontrent la réalité : trouver et hiérarchiser les vulnérabilités, surveiller les attaques, et répondre quand l'une d'elles réussit. C'est le plus grand domaine de Security+, avec 28 % de l'examen.",
     "sec-governance": "La gouvernance, le risque et la conformité transforment la sécurité d'un passe-temps technique en fonction d'entreprise : décider quels risques comptent, écrire les règles, respecter les obligations légales et le prouver aux auditeurs.",
     "sec-ai-apps": "Les applications sont l'endroit où les attaquants rencontrent directement vos données, et les fonctions d'IA ajoutent une nouvelle catégorie d'entrées capable de vous répondre. Les bases du code sécurisé arrêtent encore la plupart des attaques, tandis que les systèmes d'IA exigent quelques habitudes nouvelles qui leur sont propres.",
+    "sec-801-ai": "SY0-801 traite l'intelligence artificielle comme une partie du métier. Vous devez savoir comment les systèmes d'IA échouent, comment ils sont attaqués, et comment une équipe de sécurité peut s'en servir sans perdre le contrôle.",
+    "sec-801-attacks": "Les attaquants vont là où les filtres sont faibles. L'e-mail est désormais bien gardé : ils passent donc par les outils de chat, les QR codes, les messages sur téléphone, les extensions de navigateur et les sessions volées. SY0-801 nomme ces voies une par une.",
+    "sec-801-defence": "De nouvelles attaques appellent de nouveaux contrôles. SY0-801 ajoute des outils pour l'accès au cloud, la confiance dans l'e-mail, les comptes de service et l'alerte précoce, et détaille davantage les étapes de la réponse aux incidents.",
     "cissp-mindset": "Le CISSP n'est pas un examen technique déguisé en examen de management ; il vous demande réellement de penser comme un responsable de la sécurité qui conseille l'entreprise. Beaucoup de candidats aux solides compétences techniques échouent parce qu'ils choisissent la réponse d'un ingénieur, pas celle d'un conseiller en risques.",
     "cissp-d1": "Le domaine 1 est le plus important, avec 16 % de l'examen, et il encadre tout le reste : la façon dont les organisations gouvernent la sécurité, analysent et acceptent le risque, respectent leurs obligations légales, poursuivent leur activité malgré les perturbations et gèrent les personnes.",
     "cissp-d1b": "Cette plongée approfondie prolonge le domaine 1 dans les mécanismes de gouvernance que l'examen affectionne : ce que contiennent réellement les plans de continuité d'activité et de reprise après sinistre, comment la reprise est testée, comment les mesures de sécurité sont classées, comment les politiques s'articulent et comment les personnes elles-mêmes sont contrôlées.",
@@ -35624,6 +36206,9 @@ export const lessonExcerptsI18n = {
     "sec-ops": "Las operaciones de seguridad son donde los controles se encuentran con la realidad: encontrar y priorizar vulnerabilidades, vigilar los ataques y responder cuando uno tiene éxito. Es el dominio más grande de Security+, con el 28 % del examen.",
     "sec-governance": "La gobernanza, el riesgo y el cumplimiento convierten la seguridad de un pasatiempo técnico en una función del negocio: decidir qué riesgos importan, escribir las reglas, cumplir las obligaciones legales y demostrarlo a los auditores.",
     "sec-ai-apps": "Las aplicaciones son donde los atacantes se encuentran directamente con tus datos, y las funciones de IA añaden una nueva clase de entrada que puede responderte. Los fundamentos del código seguro siguen deteniendo la mayoría de los ataques, mientras que los sistemas de IA necesitan algunos hábitos nuevos propios.",
+    "sec-801-ai": "SY0-801 trata la inteligencia artificial como parte del trabajo. Debes saber cómo fallan los sistemas de IA, cómo se atacan y cómo puede usarlos un equipo de seguridad sin perder el control.",
+    "sec-801-attacks": "Los atacantes van adonde los filtros son débiles. El correo ya está bien protegido, así que usan herramientas de chat, códigos QR, mensajes al teléfono, extensiones del navegador y sesiones robadas. SY0-801 nombra estas vías una por una.",
+    "sec-801-defence": "Los nuevos ataques traen nuevos controles. SY0-801 añade herramientas para el acceso a la nube, la confianza en el correo, las cuentas de servicio y la alerta temprana, y detalla más los pasos de la respuesta a incidentes.",
     "cissp-mindset": "El CISSP no es un examen técnico disfrazado de examen de gestión; realmente te pide pensar como un líder de seguridad que asesora al negocio. Muchos candidatos con sólidas habilidades técnicas reprueban porque eligen la respuesta que daría un ingeniero, no la que daría un asesor de riesgos.",
     "cissp-d1": "El dominio 1 es el más grande, con el 16 % del examen, y enmarca todo lo demás: cómo las organizaciones gobiernan la seguridad, analizan y aceptan el riesgo, cumplen sus obligaciones legales, siguen operando durante una interrupción y gestionan a las personas.",
     "cissp-d1b": "Esta inmersión profunda lleva el dominio 1 más lejos en la maquinaria de gobernanza que tanto le gusta al examen: qué contienen realmente los planes de continuidad del negocio y de recuperación ante desastres, cómo se prueba la recuperación, cómo se clasifican los controles, cómo se estructuran las políticas y cómo se controla a las propias personas.",
@@ -37971,6 +38556,18 @@ export const deckTitlesI18n = {
       "title": "Sécurité des applications et de l'IA",
       "summary": "Codage sécurisé, attaques web et menaces IA (nouveau dans SY0-801)."
     },
+    "sec-801-ai": {
+      "title": "SY0-801 : risques de l'IA et IA dans les opérations",
+      "summary": "Attaques contre l'IA, risques de l'IA et usage sûr de l'IA dans un SOC (nouveau dans SY0-801)."
+    },
+    "sec-801-attacks": {
+      "title": "SY0-801 : nouvelles voies d'attaque",
+      "summary": "Chat, QR codes, navigateurs, sessions volées, secrets fuités et signes d'alerte (nouveau dans SY0-801)."
+    },
+    "sec-801-defence": {
+      "title": "SY0-801 : nouvelles défenses et réponse",
+      "summary": "Accès cloud, confiance dans l'e-mail, comptes canaris, preuves et étapes d'incident (nouveau dans SY0-801)."
+    },
     "cissp-mindset": {
       "title": "Penser comme un manager",
       "summary": "Comment les questions CISSP veulent que vous raisonniez."
@@ -38884,6 +39481,18 @@ export const deckTitlesI18n = {
     "sec-ai-apps": {
       "title": "Seguridad de aplicaciones e IA",
       "summary": "Codificación segura, ataques web y amenazas de IA (nuevo en SY0-801)."
+    },
+    "sec-801-ai": {
+      "title": "SY0-801: riesgos de la IA e IA en las operaciones",
+      "summary": "Ataques a la IA, riesgos de la IA y uso seguro de la IA en un SOC (nuevo en SY0-801)."
+    },
+    "sec-801-attacks": {
+      "title": "SY0-801: nuevas vías de ataque",
+      "summary": "Chat, códigos QR, navegadores, sesiones robadas, secretos filtrados y señales de alerta (nuevo en SY0-801)."
+    },
+    "sec-801-defence": {
+      "title": "SY0-801: nuevas defensas y respuesta",
+      "summary": "Acceso a la nube, confianza en el correo, cuentas canario, evidencia y pasos de incidentes (nuevo en SY0-801)."
     },
     "cissp-mindset": {
       "title": "Piensa como un gerente",
