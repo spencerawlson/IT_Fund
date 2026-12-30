@@ -53,6 +53,7 @@ import {
   CISSP_DOMAINS,
   CISSP_DOMAINS_2027,
   SECURITY_PLUS_DOMAINS,
+  SECURITY_PLUS_801_DOMAINS,
   SAA_DOMAINS,
   CYSA_DOMAINS,
   AWS_SECURITY_DOMAINS,
@@ -71,6 +72,7 @@ import {
 // Security+ hands-on exam tasks (premium): exported ONLY into
 // backend/data/content.json, never the public bundle.
 import SECPLUS_TASKS from '../src/data/academy/secplusTasks.js';
+import { SECPLUS_801 } from '../src/data/academy/secplus801.js';
 import { LESSON_CONTENT } from '../src/data/catalog/lessonContent.js';
 import { LESSON_CONTENT_I18N } from '../src/data/catalog/lessonContentI18n.js';
 import { CARDS_I18N, CARDS_I18N_LANGS } from '../src/data/academy/i18n/cardsI18n.js';
@@ -803,6 +805,24 @@ export function validateSecplusTasks(tasks = SECPLUS_TASKS) {
   return tasks;
 }
 
+/** Every id in the SY0-801 map must exist, with a real domain (or null to leave it out). */
+function validateSecplus801() {
+  const fail = (msg) => { throw new Error(`export-content: secplus801: ${msg}`); };
+  const deckIds = new Set(allDecks.map((d) => d.id));
+  const questionIds = new Set([...allCards, ...SECPLUS_TASKS].map((q) => q.id));
+  const domains = new Set(SECURITY_PLUS_801_DOMAINS.map((d) => d.id));
+  for (const [id, domain] of Object.entries(SECPLUS_801.decks)) {
+    if (!deckIds.has(id) || !domains.has(domain)) fail(`deck ${id}: ${domain}`);
+  }
+  for (const [id, domain] of Object.entries(SECPLUS_801.questions)) {
+    if (!questionIds.has(id) || !(domain === null || domains.has(domain))) fail(`question ${id}: ${domain}`);
+  }
+  const pool = allDecks.filter((d) => d.secplus?.[0] || SECPLUS_801.decks[d.id])
+    .flatMap((d) => d.cards).filter((c) => SECPLUS_801.questions[c.id] !== null);
+  assertLengthRankDistribution('exam pool secplus-801 (en)', pool.map((c) => ({ a: c.a, wrong: c.wrong })));
+  return SECPLUS_801;
+}
+
 /** Full dataset for the backend (backend/data/content.json). */
 export function buildContentJson() {
   return {
@@ -814,6 +834,7 @@ export function buildContentJson() {
     domains: {
       cissp: CISSP_DOMAINS,
       secplus: SECURITY_PLUS_DOMAINS,
+      secplus801: SECURITY_PLUS_801_DOMAINS,
       saa: SAA_DOMAINS,
       cysa: CYSA_DOMAINS,
       awss: AWS_SECURITY_DOMAINS,
@@ -852,6 +873,7 @@ export function buildContentJson() {
     // buildPublicData below.
     cisspPhase2: CISSP_PHASE2,
     secplusTasks: validateSecplusTasks(),
+    secplus801: validateSecplus801(),
   };
 }
 

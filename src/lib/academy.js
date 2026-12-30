@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import { GUEST_PROGRESS_KEY, localStorageAdapter } from './progress/storage';
 import { fetchExam } from './content';
-import { CISSP_DOMAINS, SECURITY_PLUS_DOMAINS, SAA_DOMAINS, CYSA_DOMAINS, AWS_SECURITY_DOMAINS } from '../data/academy/meta';
+import { CISSP_DOMAINS, SECURITY_PLUS_DOMAINS, SECURITY_PLUS_801_DOMAINS, EXAM_OUTLINES, SAA_DOMAINS, CYSA_DOMAINS, AWS_SECURITY_DOMAINS } from '../data/academy/meta';
 
 const ADAPTER_CHANGE = 'itfund-academy-adapter-change';
 const EVENT = 'itfund-academy-change';
@@ -488,7 +488,7 @@ export function examHistory(state) {
 }
 
 // -------------------------------------------------------------------------------------------------
-// Security+ practice exam: a timed, domain-weighted SY0-701 test-day simulator.
+// Security+ practice exam: a timed, domain-weighted test-day simulator for SY0-701 or SY0-801.
 //
 // Mirrors the CISSP exam engine above. Deck -> domain mapping reuses the curated
 // `secplus` tags on each deck (see src/data/academy/cyber.js). First tag is the
@@ -499,6 +499,17 @@ export const SECPLUS_EXAM_QUESTION_COUNT = 90;
 export const SECPLUS_EXAM_DURATION_MIN = 90;
 export const SECPLUS_EXAM_PASS_PCT = 83;
 export const SECPLUS_EXAM_HISTORY_LIMIT = 20;
+
+/** Exam code -> server cert id and domains. Exams saved before SY0-801 have no `version`: they are SY0-701. */
+export const SECPLUS_VERSIONS = {
+  'SY0-701': { certId: 'secplus', domains: SECURITY_PLUS_DOMAINS },
+  'SY0-801': { certId: 'secplus-801', domains: SECURITY_PLUS_801_DOMAINS },
+};
+
+/** The version offered first: SY0-801 once SY0-701 has retired. */
+export function currentSecplusVersion(now = new Date()) {
+  return now.toISOString().slice(0, 10) > EXAM_OUTLINES.secplus.validUntil ? 'SY0-801' : 'SY0-701';
+}
 
 /** Whether a question is fully answered. A hands-on task needs a choice in every row. */
 export function isExamAnswered(q, answer) {
@@ -534,11 +545,12 @@ export function scoreSecplusExam(questions, answers) {
 // ---------- Security+ exam session (persisted separately from the CISSP exam) ----------
 
 /** Start a new Security+ exam. Stored as state.secplusExam so both exams can coexist. */
-export async function startSecplusPracticeExam(lang = 'en') {
-  const { questions, quotas, lang: servedLang } = await fetchExam('secplus', lang, true);
+export async function startSecplusPracticeExam(lang = 'en', version = 'SY0-701') {
+  const { questions, quotas, lang: servedLang } = await fetchExam(SECPLUS_VERSIONS[version].certId, lang, true);
   const now = Date.now(); // one timestamp: deadline - startedAt is then exactly the duration
   const exam = {
     id: `secplus-exam-${now}`,
+    version,
     startedAt: now,
     deadline: now + SECPLUS_EXAM_DURATION_MIN * 60 * 1000,
     questions,
@@ -595,6 +607,7 @@ export function finishSecplusPracticeExam() {
     perDomain: Object.fromEntries(SECURITY_PLUS_DOMAINS.map((d) => [d.id, result.perDomain[d.id].pct])),
     questionIds: attemptQuestionIds(exam),
   };
+  if (exam.version) attempt.version = exam.version;
   const secplusExams = capSeenQuestionIds([attempt, ...(state.secplusExams || [])].slice(0, SECPLUS_EXAM_HISTORY_LIMIT));
   const finished = { ...exam, finishedAt: Date.now(), result };
   write(withBadges(withXp({ ...state, secplusExams, secplusExam: finished }, result.correct * XP.examPerCorrect)));

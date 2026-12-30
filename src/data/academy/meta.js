@@ -81,6 +81,15 @@ export const SECURITY_PLUS_DOMAINS = [
   { id: 5, title: 'Security Program Management & Oversight', weight: 20, color: '#F59E0B' },
 ];
 
+// CompTIA Security+ SY0-801 exam objectives, document version 2.0.
+export const SECURITY_PLUS_801_DOMAINS = [
+  { id: 1, title: 'General Security Concepts', weight: 16, color: '#3B82F6' },
+  { id: 2, title: 'Threats, Vulnerabilities & Attacks', weight: 24, color: '#F43F5E' },
+  { id: 3, title: 'Security Architecture', weight: 19, color: '#A855F7' },
+  { id: 4, title: 'Security Operations', weight: 27, color: '#EF4444' },
+  { id: 5, title: 'Security Program Management & Oversight', weight: 14, color: '#F59E0B' },
+];
+
 
 // AWS Certified Solutions Architect – Associate (SAA-C03) exam guide.
 export const SAA_DOMAINS = [

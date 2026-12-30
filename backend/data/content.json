@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-30T17:59:29.498Z",
+  "generatedAt": "2026-12-30T19:41:53.701Z",
   "source": "scripts/export-content.mjs",
   "freeDecks": [
     "net-osi",
@@ -96,6 +96,38 @@
         "id": 5,
         "title": "Security Program Management & Oversight",
         "weight": 20,
+        "color": "#F59E0B"
+      }
+    ],
+    "secplus801": [
+      {
+        "id": 1,
+        "title": "General Security Concepts",
+        "weight": 16,
+        "color": "#3B82F6"
+      },
+      {
+        "id": 2,
+        "title": "Threats, Vulnerabilities & Attacks",
+        "weight": 24,
+        "color": "#F43F5E"
+      },
+      {
+        "id": 3,
+        "title": "Security Architecture",
+        "weight": 19,
+        "color": "#A855F7"
+      },
+      {
+        "id": 4,
+        "title": "Security Operations",
+        "weight": 27,
+        "color": "#EF4444"
+      },
+      {
+        "id": 5,
+        "title": "Security Program Management & Oversight",
+        "weight": 14,
         "color": "#F59E0B"
       }
     ],
@@ -270926,5 +270958,86 @@
         "x": "Un SLA fija niveles de servicio medibles. Un NDA protege la información confidencial. Un MSA fija las condiciones generales y un SOW describe cada proyecto bajo ese marco. Un BPA establece cómo los socios comparten la propiedad, las ganancias y las tareas."
       }
     }
-  ]
+  ],
+  "secplus801": {
+    "decks": {
+      "sec-801-ai": 2,
+      "sec-801-attacks": 2,
+      "sec-801-defence": 4
+    },
+    "questions": {
+      "673351c5-c009-4e1e-ae94-e3e4a275c4a2": null,
+      "9cefb751-2676-4cff-adc5-132b0da49feb": null,
+      "99b4209f-ecc7-49bf-8d2d-8ec0b30cb3da": null,
+      "9b9da1d8-e3ad-4eb7-8932-f060f711879d": null,
+      "6c2fe1c3-8384-4d28-a625-2d6c8e518f2a": null,
+      "ced008b7-d1e8-4b61-999b-2ce5739f0e2d": null,
+      "cbe5fc36-2335-48dd-9d8a-410502a76767": null,
+      "8f37ac92-74fe-4c26-a4c7-803e344cc8ee": null,
+      "1b10f736-9621-43c4-81aa-ee82c0f6026c": null,
+      "97b35949-4daa-4d6f-a102-240dfdb1c16c": null,
+      "6eb6e58d-5e93-4cf3-94a4-b3ee9066c706": 1,
+      "e1dcf0a9-c5e2-4b1a-8136-fd966da610ef": 1,
+      "da34e00c-b40d-4594-9994-bdde6209210d": 1,
+      "aa087b23-ebd1-4039-938a-2f35de6b1428": 2,
+      "ded9fe84-1aaa-4451-bdda-4081b26cdab4": 2,
+      "97831102-52bd-4271-9752-75fab69bd932": 2,
+      "28f33076-eba3-4d28-abd3-53c929456c22": 2,
+      "004c83ed-20ff-4110-bba2-3629e6933b8f": 2,
+      "19af4188-ab0c-4b48-a8c7-2bb7d53b8d42": 3,
+      "b3bc0cbb-6cc0-416a-a7a9-8af5486340de": 3,
+      "5b32195c-534d-433d-a2ab-89d68af2f06e": 3,
+      "b4f390ea-b2a8-40f2-a2c9-7d40582a87f6": 3,
+      "bce5b7fc-9504-4eae-81e4-0f54c17b3ffa": 3,
+      "8cb138a1-90df-4feb-b58a-b59a63ffa992": 3,
+      "768958f7-bf15-4c03-9f4b-8563bd70e32d": 3,
+      "65cd5261-1fc4-4d61-8604-4a7ca8ab4a70": 3,
+      "52b1f157-52ac-4185-925e-457905b407a5": 3,
+      "b2a33f6e-e205-4114-8512-fda3b101456f": 3,
+      "23e7e56f-53a6-4d34-ab06-dc1bc0254428": 3,
+      "c44af0d9-6c26-4895-a350-d69dab5d7598": 3,
+      "94035b25-1d31-42d8-9f50-6019a634e351": 3,
+      "ae8513bb-02a4-4ae0-8761-1ab45f4ce173": 3,
+      "e4e534ea-9a57-436e-b348-8a3c9d1cda2b": 3,
+      "f6441ea4-c94b-4604-abdf-cca304a418e0": 3,
+      "c8f1f6b5-f327-4e0d-8da8-e4e7f1b69bf8": 3,
+      "d2aab51a-6264-40c7-8839-846a778b8be5": 3,
+      "445351e5-4e7c-43eb-9b68-3b95a368072f": 3,
+      "509e8d60-a004-4eeb-8e18-2a466734ac3e": 3,
+      "364ec301-abbc-4a55-bfc1-9ce165d97985": 4,
+      "5e73a41c-136d-44a6-9880-37e6ed114775": 4,
+      "c57c1fa1-b5d9-4c4b-ad2d-8603f2b09826": 4,
+      "ad97e41d-437a-4dac-94d2-bcdc328a539f": 4,
+      "791a5b12-9cb6-4a7d-9646-d2166d2fe0ae": 4,
+      "12dd6107-200a-48af-a844-0a710c8516c5": 4,
+      "b6aa26e9-c7cf-433c-8a4f-57983d364ad0": 4,
+      "a109d399-1d73-4750-bad4-392e5c3a241d": 4,
+      "05ced832-7789-4a99-aa1e-24bcaef7b718": 4,
+      "387dc1cd-55c9-4385-827a-ac918eedea28": 4,
+      "717476c1-c825-4c1e-8ae1-c5ddf2d17896": 4,
+      "c8c05002-960b-4e56-9d0b-053e4cc3ab46": 4,
+      "b9014636-134a-4c59-9f68-f7328c091870": 4,
+      "f11ae286-8aab-452a-96b8-4ba664b4f5ab": 4,
+      "71f89db2-ceef-4b74-9f53-6cc5d9b0fd01": 4,
+      "8c48fa5e-5ad5-4abb-a0b3-e168840ef941": 4,
+      "cc4105ee-5fd5-4658-ad67-49db292b3b28": 4,
+      "cf708257-4c14-46b1-8188-68f878e87fb3": 4,
+      "2eaa2e8d-623d-4a34-b1d4-103eba1561df": 4,
+      "4eb5c206-b315-4ff1-80cb-ee94f584c8cd": 4,
+      "a97f22a7-6f01-40e5-92d5-fc756ce2ec62": 4,
+      "706fc5d8-4eac-43c7-ab57-f16d7d4ae209": 4,
+      "93e8704e-72c9-41f9-93ea-366acb6e96ad": 4,
+      "1624fe7d-2509-4747-9978-4fb8eff9b8e7": 4,
+      "a6d9b0c1-bbb4-4220-9eda-3b7420b43f06": 4,
+      "a1b4efa5-c0a1-4d43-a727-1f89d5e04fcf": 4,
+      "6c19e0c4-fdf3-43b4-95b8-0f3b237cf5e4": 4,
+      "0b5b2c72-c47a-4198-aac8-6fb51839dcf3": 5,
+      "c904a8e3-d8be-47c2-be78-0b1ce7401212": 5,
+      "076a3715-648b-42c8-b5f1-42ccb80fabef": 5,
+      "1c42129c-0100-4017-867e-dd4642b38997": 5,
+      "40aa238f-901e-4569-bd6a-3607e308ca0d": 5,
+      "7e3af2c3-dd57-43f1-bbdc-d850479e4a1f": 5,
+      "7a9e0555-b2cf-4c50-b9b4-19d7aca73cc8": 5
+    }
+  }
 }

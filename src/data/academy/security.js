@@ -243,7 +243,7 @@ export default {
         id: 'sec-801-ai',
         title: "SY0-801: AI Risks and AI in Operations",
         summary: "Attacks on AI, AI risks, and using AI safely in a SOC (new in SY0-801).",
-        // No cissp/secplus tag: stays out of the practice exams until they move to SY0-801.
+        // No cissp/secplus tag: only the SY0-801 practice exam uses it (secplus801.js).
         sources: ['owasp-llm', 'nist-ai-rmf', 'comptia-sec'],
         cards: [
           ['b34e1350-6993-48e2-93d0-b5e3589cb152', "What is jailbreaking a large language model (LLM)?", "Crafting prompts that make it ignore its safety rules", "The code is not hacked; the model is talked out of its own rules. Test for it before release.", ["Removing the licence key from a copied model", "Rooting the phone that runs the chatbot app", "Copying a model's weights to another server"], 1],
@@ -279,7 +279,7 @@ export default {
         id: 'sec-801-attacks',
         title: "SY0-801: New Attack Routes",
         summary: "Chat, QR codes, browsers, stolen sessions, leaked secrets and warning signs (new in SY0-801).",
-        // No cissp/secplus tag: stays out of the practice exams until they move to SY0-801.
+        // No cissp/secplus tag: only the SY0-801 practice exam uses it (secplus801.js).
         sources: ['mitre-attack', 'comptia-sec'],
         cards: [
           ['0d078f7e-64c5-4d99-abda-f9fe39e32679', "Why does RCS messaging matter as a threat vector?", "It carries links, files and brand-style messages straight to a phone, like SMS with more features", "Email filters never see it. Treat an RCS message like any other unexpected message.", ["It can only be received by phones that have no SIM card", "It works only inside a company's own building", "It deletes the phone's contacts after each message"], 1],
@@ -315,7 +315,7 @@ export default {
         id: 'sec-801-defence',
         title: "SY0-801: New Defences and Response",
         summary: "Cloud access, email trust, canary accounts, evidence and incident steps (new in SY0-801).",
-        // No cissp/secplus tag: stays out of the practice exams until they move to SY0-801.
+        // No cissp/secplus tag: only the SY0-801 practice exam uses it (secplus801.js).
         sources: ['nist-ir', 'comptia-sec'],
         cards: [
           ['52b1f157-52ac-4185-925e-457905b407a5', "What does a Security Service Edge (SSE) provide?", "Cloud-delivered web, SaaS and private access security in one service", "It joins a secure web gateway, a CASB and zero trust access. SASE is SSE plus SD-WAN networking.", ["A locked cabinet for the network equipment of a small branch office", "A backup data centre that starts when the first one fails", "A new type of cable for connecting remote sites"], 1],
