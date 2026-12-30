@@ -335,3 +335,29 @@ does this (`target point lab` FR, `target punto lab` ES).
 | mantrap | sas | esclusa | physical access |
 | key risk indicator | indicateur clé de risque | indicador clave de riesgo | KRI stays |
 | fourth party / subprocessor | quatrième partie / sous-traitant ultérieur | cuarta parte / subencargado | MSA/SOW/SLA stay |
+
+## SY0-801 terminology (added with the three SY0-801 lessons, 2026-12-30)
+
+| English | Français (fr-FR) | Español (es) | Note |
+| --- | --- | --- | --- |
+| jailbreaking / quishing / passkey | jailbreaking / quishing / clé d'accès (passkey) | jailbreaking / quishing / passkey | |
+| evasion (AI) | évasion | evasión | |
+| hallucination | hallucination | alucinación | |
+| bias / explainability | biais / explicabilité | sesgo / explicabilidad | |
+| shadow AI | IA fantôme (shadow AI) | IA en la sombra (shadow AI) | |
+| agentic AI | IA agentique | IA agéntica | |
+| baseline | référence (baseline) | línea base (baseline) | |
+| MFA fatigue | fatigue MFA | fatiga de MFA | |
+| user enumeration | énumération d'utilisateurs | enumeración de usuarios | |
+| hardcoded secret | secret codé en dur | secreto incrustado en el código | |
+| secrets scanning | analyse des secrets | escaneo de secretos | |
+| geofencing | géorepérage (geofencing) | geocercado (geofencing) | |
+| autoscaling | mise à l'échelle automatique | autoescalado | |
+| out-of-band management | administration hors bande | administración fuera de banda | |
+| canary account | compte canari | cuenta canario | |
+| break-glass account | compte d'accès d'urgence (break-glass) | cuenta de acceso de emergencia (break-glass) | |
+| backup code | code de secours | código de respaldo | |
+| memory dump / bit-level copy | image de la mémoire / copie bit à bit | volcado de memoria / copia bit a bit | |
+| legal hold | gel juridique (legal hold) | retención legal (legal hold) | |
+| vendor lock-in | dépendance au fournisseur | dependencia del proveedor | |
+| Diamond Model | modèle en diamant | modelo de diamante | Kill Chain stays |
