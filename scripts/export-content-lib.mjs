@@ -68,6 +68,9 @@ import {
   CISSP_OBJECTIVE_TRACEABILITY,
   CISSP_SCENARIO_BACKLOG,
 } from '../src/data/academy/cisspPhase2.js';
+// Security+ hands-on exam tasks (premium): exported ONLY into
+// backend/data/content.json, never the public bundle.
+import SECPLUS_TASKS from '../src/data/academy/secplusTasks.js';
 import { LESSON_CONTENT } from '../src/data/catalog/lessonContent.js';
 import { LESSON_CONTENT_I18N } from '../src/data/catalog/lessonContentI18n.js';
 import { CARDS_I18N, CARDS_I18N_LANGS } from '../src/data/academy/i18n/cardsI18n.js';
@@ -778,6 +781,28 @@ export function validateCisspPhase2(
 }
 const CISSP_PHASE2 = validateCisspPhase2();
 
+/** Hands-on tasks: every language has the same rows and choices, and every answer points at a real choice. */
+export function validateSecplusTasks(tasks = SECPLUS_TASKS) {
+  const ids = new Set();
+  for (const task of tasks) {
+    const fail = (msg) => { throw new Error(`export-content: secplus task ${task.id}: ${msg}`); };
+    if (!UUID_V4.test(task.id || '') || ids.has(task.id)) fail('needs its own UUID v4 id');
+    ids.add(task.id);
+    if (!SECURITY_PLUS_DOMAINS.some((d) => d.id === task.domain)) fail(`unknown domain ${task.domain}`);
+    const lists = (l) => task.answers.map((_, i) => (Array.isArray(l.choices[0]) ? l.choices[i] : l.choices));
+    for (const lang of ['en', 'fr', 'es']) {
+      const text = task[lang];
+      if (!text?.prompt || !text.x || !text.exhibit !== !task.en.exhibit) fail(`${lang} text is incomplete`);
+      if (text.rows.length !== task.answers.length) fail(`${lang} needs one row per answer`);
+      lists(text).forEach((list, i) => {
+        if (!list?.[task.answers[i]] || new Set(list).size !== list.length) fail(`${lang} row ${i + 1} has a bad answer or a repeated choice`);
+        if (list.length !== lists(task.en)[i].length) fail(`${lang} row ${i + 1} differs from English`);
+      });
+    }
+  }
+  return tasks;
+}
+
 /** Full dataset for the backend (backend/data/content.json). */
 export function buildContentJson() {
   return {
@@ -826,6 +851,7 @@ export function buildContentJson() {
     // backlog. Deliberately absent from
     // buildPublicData below.
     cisspPhase2: CISSP_PHASE2,
+    secplusTasks: validateSecplusTasks(),
   };
 }
 

@@ -293,9 +293,10 @@ export async function submitDiagnostic(answers, lang = 'en') {
   return res.json();
 }
 
-export function fetchExam(certId, lang = 'en') {
-  const query = lang && lang !== 'en' ? `?lang=${encodeURIComponent(lang)}` : '';
-  return fetchJson(`/content/exam/${certId}${query}`);
+/** `tasks`: this page can show hands-on tasks (questions with a `task`), so the server may include them. */
+export function fetchExam(certId, lang = 'en', tasks = false) {
+  const query = new URLSearchParams({ ...(lang && lang !== 'en' && { lang }), ...(tasks && { tasks: '1' }) }).toString();
+  return fetchJson(`/content/exam/${certId}${query && `?${query}`}`);
 }
 
 /**

@@ -14,6 +14,7 @@ import {
   deriveLessonExcerpt,
   flattenCardsI18n,
   validateCisspPhase2,
+  validateSecplusTasks,
   normaliseTrack,
   FREE_LESSON_IDS as LIB_FREE_LESSONS,
   FREE_DECK_IDS as LIB_FREE_DECKS,
@@ -1185,5 +1186,21 @@ describe('CISSP Phase 2 first slice + queue-1 batch (exporter)', () => {
       full.scenarioBacklog, full.diagnosticQuestions, full.judgmentI18n,
       diagMissing,
     )).toThrow(/diagnosticI18n\.es missing/);
+  });
+});
+
+describe('Security+ hands-on tasks', () => {
+  const { secplusTasks } = buildContentJson();
+  it('covers all five domains', () => {
+    expect(new Set(secplusTasks.map((t) => t.domain))).toEqual(new Set([1, 2, 3, 4, 5]));
+  });
+  it('never reaches the public bundle', () => {
+    const source = readFileSync(join(ROOT, 'src', 'data', 'content-public.js'), 'utf8');
+    for (const task of secplusTasks) for (const lang of ['en', 'fr', 'es']) expect(source).not.toContain(task[lang].prompt);
+  });
+  it('refuses an answer without a choice and a missing translation row', () => {
+    const [task] = secplusTasks;
+    expect(() => validateSecplusTasks([{ ...task, answers: [99, ...task.answers.slice(1)] }])).toThrow(/bad answer/);
+    expect(() => validateSecplusTasks([{ ...task, fr: { ...task.fr, rows: task.fr.rows.slice(1) } }])).toThrow(/one row per answer/);
   });
 });
