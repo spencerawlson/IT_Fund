@@ -203,6 +203,22 @@ const WALKTHROUGH_VIDEO_META = {
   'awss-threat-detect': { langs: ['en', 'fr', 'es'], posters: { en: '/awss-threat-detect-video-poster.jpg', fr: '/awss-threat-detect-fr-video-poster.jpg', es: '/awss-threat-detect-es-video-poster.jpg' } },
   'awss-logging': { langs: ['en', 'fr', 'es'], posters: { en: '/awss-logging-video-poster.jpg', fr: '/awss-logging-fr-video-poster.jpg', es: '/awss-logging-es-video-poster.jpg' } },
   'awss-iam-foundations': { langs: ['en', 'fr', 'es'], posters: { en: '/awss-iam-foundations-video-poster.jpg', fr: '/awss-iam-foundations-fr-video-poster.jpg', es: '/awss-iam-foundations-es-video-poster.jpg' } },
+  // Dec 27 benchmark lesson-video batch: awss-incident-response/awss-monitor-analyze/awss-network-security, EN/fr-FR/es together.
+  'awss-incident-response': { langs: ['en', 'fr', 'es'], posters: { en: '/awss-incident-response-video-poster.jpg', fr: '/awss-incident-response-fr-video-poster.jpg', es: '/awss-incident-response-es-video-poster.jpg' } },
+  'awss-monitor-analyze': { langs: ['en', 'fr', 'es'], posters: { en: '/awss-monitor-analyze-video-poster.jpg', fr: '/awss-monitor-analyze-fr-video-poster.jpg', es: '/awss-monitor-analyze-es-video-poster.jpg' } },
+  'awss-network-security': { langs: ['en', 'fr', 'es'], posters: { en: '/awss-network-security-video-poster.jpg', fr: '/awss-network-security-fr-video-poster.jpg', es: '/awss-network-security-es-video-poster.jpg' } },
+  // Dec 28 benchmark lesson-video batch: awss-iam-advanced/awss-data-protection/awss-secure-compute, EN/fr-FR/es together.
+  'awss-iam-advanced': { langs: ['en', 'fr', 'es'], posters: { en: '/awss-iam-advanced-video-poster.jpg', fr: '/awss-iam-advanced-fr-video-poster.jpg', es: '/awss-iam-advanced-es-video-poster.jpg' } },
+  'awss-data-protection': { langs: ['en', 'fr', 'es'], posters: { en: '/awss-data-protection-video-poster.jpg', fr: '/awss-data-protection-fr-video-poster.jpg', es: '/awss-data-protection-es-video-poster.jpg' } },
+  'awss-secure-compute': { langs: ['en', 'fr', 'es'], posters: { en: '/awss-secure-compute-video-poster.jpg', fr: '/awss-secure-compute-fr-video-poster.jpg', es: '/awss-secure-compute-es-video-poster.jpg' } },
+  // Dec 29 benchmark lesson-video batch: awss-governance/ai-ml-basics/ai-dl-basics, EN/fr-FR/es together.
+  'awss-governance': { langs: ['en', 'fr', 'es'], posters: { en: '/awss-governance-video-poster.jpg', fr: '/awss-governance-fr-video-poster.jpg', es: '/awss-governance-es-video-poster.jpg' } },
+  'ai-ml-basics': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-ml-basics-video-poster.jpg', fr: '/ai-ml-basics-fr-video-poster.jpg', es: '/ai-ml-basics-es-video-poster.jpg' } },
+  'ai-dl-basics': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-dl-basics-video-poster.jpg', fr: '/ai-dl-basics-fr-video-poster.jpg', es: '/ai-dl-basics-es-video-poster.jpg' } },
+  // Dec 30 benchmark lesson-video batch: ai-llm-basics/ai-rag/ai-apis-tools, EN/fr-FR/es together.
+  'ai-llm-basics': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-llm-basics-video-poster.jpg', fr: '/ai-llm-basics-fr-video-poster.jpg', es: '/ai-llm-basics-es-video-poster.jpg' } },
+  'ai-rag': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-rag-video-poster.jpg', fr: '/ai-rag-fr-video-poster.jpg', es: '/ai-rag-es-video-poster.jpg' } },
+  'ai-apis-tools': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-apis-tools-video-poster.jpg', fr: '/ai-apis-tools-fr-video-poster.jpg', es: '/ai-apis-tools-es-video-poster.jpg' } },
 };
 
 export const WALKTHROUGH_VIDEO_IDS = Object.keys(WALKTHROUGH_VIDEO_META);

@@ -2042,5 +2042,173 @@
    "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-foundations-benchmark-es.mp4",
    "poster": "/awss-iam-foundations-es-video-poster.jpg"
   }
+ },
+ "awss-incident-response": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-incident-response-benchmark-en.mp4",
+   "poster": "/awss-incident-response-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-incident-response-benchmark-fr.mp4",
+   "poster": "/awss-incident-response-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-incident-response-benchmark-es.mp4",
+   "poster": "/awss-incident-response-es-video-poster.jpg"
+  }
+ },
+ "awss-monitor-analyze": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-monitor-analyze-benchmark-en.mp4",
+   "poster": "/awss-monitor-analyze-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-monitor-analyze-benchmark-fr.mp4",
+   "poster": "/awss-monitor-analyze-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-monitor-analyze-benchmark-es.mp4",
+   "poster": "/awss-monitor-analyze-es-video-poster.jpg"
+  }
+ },
+ "awss-network-security": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-network-security-benchmark-en.mp4",
+   "poster": "/awss-network-security-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-network-security-benchmark-fr.mp4",
+   "poster": "/awss-network-security-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-network-security-benchmark-es.mp4",
+   "poster": "/awss-network-security-es-video-poster.jpg"
+  }
+ },
+ "awss-iam-advanced": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-advanced-benchmark-en.mp4",
+   "poster": "/awss-iam-advanced-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-advanced-benchmark-fr.mp4",
+   "poster": "/awss-iam-advanced-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-advanced-benchmark-es.mp4",
+   "poster": "/awss-iam-advanced-es-video-poster.jpg"
+  }
+ },
+ "awss-data-protection": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-data-protection-benchmark-en.mp4",
+   "poster": "/awss-data-protection-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-data-protection-benchmark-fr.mp4",
+   "poster": "/awss-data-protection-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-data-protection-benchmark-es.mp4",
+   "poster": "/awss-data-protection-es-video-poster.jpg"
+  }
+ },
+ "awss-secure-compute": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-secure-compute-benchmark-en.mp4",
+   "poster": "/awss-secure-compute-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-secure-compute-benchmark-fr.mp4",
+   "poster": "/awss-secure-compute-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-secure-compute-benchmark-es.mp4",
+   "poster": "/awss-secure-compute-es-video-poster.jpg"
+  }
+ },
+ "awss-governance": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-governance-benchmark-en.mp4",
+   "poster": "/awss-governance-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-governance-benchmark-fr.mp4",
+   "poster": "/awss-governance-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-governance-benchmark-es.mp4",
+   "poster": "/awss-governance-es-video-poster.jpg"
+  }
+ },
+ "ai-ml-basics": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-ml-basics-benchmark-en.mp4",
+   "poster": "/ai-ml-basics-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-ml-basics-benchmark-fr.mp4",
+   "poster": "/ai-ml-basics-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-ml-basics-benchmark-es.mp4",
+   "poster": "/ai-ml-basics-es-video-poster.jpg"
+  }
+ },
+ "ai-dl-basics": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-dl-basics-benchmark-en.mp4",
+   "poster": "/ai-dl-basics-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-dl-basics-benchmark-fr.mp4",
+   "poster": "/ai-dl-basics-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-dl-basics-benchmark-es.mp4",
+   "poster": "/ai-dl-basics-es-video-poster.jpg"
+  }
+ },
+ "ai-llm-basics": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-llm-basics-benchmark-en.mp4",
+   "poster": "/ai-llm-basics-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-llm-basics-benchmark-fr.mp4",
+   "poster": "/ai-llm-basics-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-llm-basics-benchmark-es.mp4",
+   "poster": "/ai-llm-basics-es-video-poster.jpg"
+  }
+ },
+ "ai-rag": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-rag-benchmark-en.mp4",
+   "poster": "/ai-rag-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-rag-benchmark-fr.mp4",
+   "poster": "/ai-rag-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-rag-benchmark-es.mp4",
+   "poster": "/ai-rag-es-video-poster.jpg"
+  }
+ },
+ "ai-apis-tools": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-apis-tools-benchmark-en.mp4",
+   "poster": "/ai-apis-tools-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-apis-tools-benchmark-fr.mp4",
+   "poster": "/ai-apis-tools-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-apis-tools-benchmark-es.mp4",
+   "poster": "/ai-apis-tools-es-video-poster.jpg"
+  }
  }
 }
