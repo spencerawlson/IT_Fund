@@ -13,6 +13,12 @@
     "frontend": {
       "root": ".",
       "framework": "vite",
+      "redirects": [
+        { "source": "/teach:end([./]+)", "destination": "/teach", "permanent": false },
+        { "source": "/:lang(fr|es)/teach:end([./]*)", "destination": "/teach", "permanent": false },
+        { "source": "/join/:code([A-Za-z0-9_-]+):end([./]+)", "destination": "/join/:code", "permanent": false },
+        { "source": "/:lang(fr|es)/join/:code([A-Za-z0-9_-]+):end([./]*)", "destination": "/join/:code", "permanent": false }
+      ],
       "rewrites": [
         { "source": "/", "destination": "/index.html" },
         { "source": "/app", "destination": "/index.html" },

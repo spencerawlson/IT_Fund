@@ -91,4 +91,22 @@ describe('vercel frontend rewrites cover every client route (R-05)', () => {
     expect(html).toContain('noindex');
     expect(html).toContain('href="/"');
   });
+
+  // Email apps add a full stop or a slash to pasted links, and people add
+  // /fr. Teachers and students must still land on the right page.
+  it('sends near-miss teacher and class links to the real page', () => {
+    const follow = (path) => {
+      for (const { source, destination } of vercel.services.frontend.redirects) {
+        const names = [];
+        const re = source.replace(/:([a-z]+)(\([^)]*\))/g, (_, name, group) => { names.push(name); return group; });
+        const m = path.match(new RegExp(`^${re}$`));
+        if (m) return destination.replace(/:([a-z]+)/g, (_, name) => m[names.indexOf(name) + 1]);
+      }
+      return path;
+    };
+    for (const p of ['/teach/', '/teach.', '/teach./', '/fr/teach', '/es/teach/']) expect(follow(p), p).toBe('/teach');
+    for (const p of ['/join/aB_-9/', '/join/aB_-9.', '/fr/join/aB_-9', '/es/join/aB_-9.']) expect(follow(p), p).toBe('/join/aB_-9');
+    // The real pages must not redirect (that would loop), nor should others.
+    for (const p of ['/teach', '/join/aB_-9', '/teachers', '/fr', '/fr/pricing']) expect(follow(p), p).toBe(p);
+  });
 });
