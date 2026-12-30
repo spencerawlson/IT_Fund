@@ -42,7 +42,7 @@ const jsonLd = {
 
 const CHECKLIST = [
   'Self-paced or live — does the format fit your work hours and your self-discipline?',
-  'Hands-on labs in real terminals, or video only?',
+  'Hands-on labs, or video only?',
   'Timed exam simulators with per-domain scoring — not just a question bank?',
   'A free tier you can try before paying — lessons, labs, and the simulator format?',
   'Lessons mapped to all eight CISSP domains, against the current ISC2 outline?',
@@ -94,7 +94,7 @@ export default function HowToChooseCissp() {
             The CISSP is a judgment exam. Its questions describe a situation and ask for the best course of action, the first step, or the most appropriate control — and the wrong answers are usually plausible. Watching someone else make those calls does not build the judgment; making them yourself does. A course that is only videos leaves the most important skill unpractised.
           </p>
           <p className="mt-2 text-body text-ink-2">
-            Look for labs in real terminals — configuring, triaging, scripting — and for practice questions that explain why each wrong answer is wrong, not just which letter is right. Road to CISSP has {COUNTS.labs} hands-on labs and {COUNTS.totalCardsPlus} flashcards built around that idea; the{' '}
+            Look for hands-on labs — configuring, triaging, scripting — and for practice questions that explain why each wrong answer is wrong, not just which letter is right. Road to CISSP has {COUNTS.labs} hands-on labs and {COUNTS.totalCardsPlus} flashcards built around that idea; the{' '}
             <Link to="/guides/hands-on-labs-cissp" className="font-semibold text-ink-1 underline decoration-black/30 underline-offset-4 hover:text-ink-1">labs guide</Link>
             {' '}explains what the labs add and where their limits are. Whatever provider you choose, ask the same question: where do I get to do the work, not just watch it?
           </p>

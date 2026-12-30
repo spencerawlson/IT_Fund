@@ -18,7 +18,7 @@ export const EXAM_OUTLINES = {
   },
   secplus: {
     exam: 'Security+ SY0-701',
-    outline: 'SY0-701 exam objectives (V8 / SY0-801 launches 17 November 2026 with reweighted domains)',
+    outline: 'SY0-701 exam objectives (SY0-801 launched 17 November 2026 with reweighted domains)',
     validUntil: '2027-06-11',
     source: 'https://www.comptia.org/en-us/certifications/security/',
   },
@@ -135,7 +135,7 @@ export const ROADMAP = [
     step: 3,
     title: 'Security+',
     desc: 'The vocabulary of security: threats, controls, crypto, IAM, and governance.',
-    milestone: 'CompTIA Security+ (SY0-701; SY0-801 from Nov 2026)',
+    milestone: 'CompTIA Security+ (SY0-701, retires 11 June 2027)',
     tiers: [['security', 'beginner'], ['security', 'intermediate'], ['security', 'advanced']],
     months: '2-3',
   },

@@ -546,7 +546,8 @@ export const ACRONYMS = {
   'SCS-C03': ['AWS Certified Security - Specialty exam code', 'The current exam version of the AWS Security Specialty certification (replaced SCS-C02 in December 2025).'],
   'SCS-C02': ['AWS Certified Security - Specialty exam code', 'The previous AWS Security Specialty exam version, retired December 2025.'],
   'SAA-C03': ['AWS Certified Solutions Architect - Associate exam code', 'The current exam version of the AWS Solutions Architect Associate certification.'],
-  'SY0-701': ['CompTIA Security+ exam code', 'The current Security+ exam version.'],
+  'SY0-701': ['CompTIA Security+ exam code', 'The Security+ exam version this site covers; the English exam retires 11 June 2027.'],
+  'SY0-801': ['CompTIA Security+ exam code', 'The newest Security+ exam version, launched 17 November 2026.'],
   'CS0-004': ['CompTIA CySA+ exam code', 'The current CySA+ exam version (V4, launched June 2026).'],
   'CS0-003': ['CompTIA CySA+ exam code', 'The previous CySA+ exam version; the English exam retires 22 December 2026.'],
 

@@ -135,11 +135,16 @@ export const FAQ_GROUPS = [
       },
       {
         q: 'How do the labs work?',
-        a: 'Hands-on labs run in real terminals. Type labs to browse the tracks and lab start <#> to begin — this is how real lab environments work.',
+        a: 'You work in a terminal in your browser. Some labs run in real containers; others, including every networking lab, are simulated. Type labs to browse the tracks and lab start <#> to begin.',
       },
       {
         q: 'Which certifications does it cover?',
         a: 'Security+ (SY0-701), Network+ (N10-009), Linux+ and CySA+ (CS0-004) — all the way to the CISSP.',
+      },
+      {
+        q: 'Which version of the Security+ exam do you cover?',
+        a: 'SY0-701. CompTIA launched its replacement, SY0-801, on 17 November 2026, and the English SY0-701 exam retires on 11 June 2027. Our lessons and practice exam follow the SY0-701 objectives, so check which version you will sit before you start.',
+        sources: [{ label: 'CompTIA Security+ (SY0-801)', href: 'https://www.comptia.org/en-us/certifications/security/v8/' }],
       },
       {
         q: 'Do I need an account to use the library?',
@@ -230,7 +235,7 @@ export const FAQ_GROUPS = [
       },
       {
         q: 'How is the Visual Lab different from the Interactive Labs?',
-        a: 'Here you watch and explore: animations and 3D models that show how things work. In the Interactive Labs you do it yourself in a real terminal — several subjects link straight through with “Build this in the Interactive Lab”.',
+        a: 'Here you watch and explore: animations and 3D models that show how things work. In the Interactive Labs you do it yourself in a terminal — several subjects link straight through with “Build this in the Interactive Lab”.',
       },
       {
         q: 'Can I share a subject with someone?',
@@ -249,7 +254,7 @@ export const FAQ_GROUPS = [
       },
       {
         q: 'Do I need to install anything?',
-        a: 'No. The labs run in real terminals in your browser — networking, Linux, Python, and cloud. Nothing to download or configure. The Python labs follow the official Python Tutorial, and the networking labs use the same tools the Wireshark guide documents.',
+        a: 'No. The labs run in a terminal in your browser — networking, Linux, Python, and cloud. Nothing to download or configure. The Python labs follow the official Python Tutorial, and the networking labs use the same tools the Wireshark guide documents.',
         sources: [{ label: 'The Python Tutorial', href: 'https://docs.python.org/3/tutorial/' }, { label: 'Wireshark User’s Guide', href: 'https://www.wireshark.org/docs/wsug_html_chunked/' }],
       },
       {
