@@ -197,7 +197,7 @@ describe('LessonView slide carousel', () => {
 
 describe('walkthrough video metadata (URLs are server-side now)', () => {
   it('knows which lessons/languages have videos, with public posters, and no URLs', () => {
-    expect(WALKTHROUGH_VIDEO_IDS).toHaveLength(158);
+    expect(WALKTHROUGH_VIDEO_IDS).toHaveLength(164);
     for (const id of ['sec-malware', 'sec-concepts', 'net-osi', 'lx-cli', 'it-hardware', 'rt-routing-security']) {
       for (const lang of ['en', 'fr', 'es']) expect(hasWalkthroughVideo(id, lang)).toBe(true);
     }

@@ -219,6 +219,13 @@ const WALKTHROUGH_VIDEO_META = {
   'ai-llm-basics': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-llm-basics-video-poster.jpg', fr: '/ai-llm-basics-fr-video-poster.jpg', es: '/ai-llm-basics-es-video-poster.jpg' } },
   'ai-rag': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-rag-video-poster.jpg', fr: '/ai-rag-fr-video-poster.jpg', es: '/ai-rag-es-video-poster.jpg' } },
   'ai-apis-tools': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-apis-tools-video-poster.jpg', fr: '/ai-apis-tools-fr-video-poster.jpg', es: '/ai-apis-tools-es-video-poster.jpg' } },
+  // Dec 30 benchmark lesson-video batches: ai-finetune-eval/ai-agents/ai-security + sec-801 trio, EN/fr-FR/es together.
+  'ai-finetune-eval': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-finetune-eval-video-poster.jpg', fr: '/ai-finetune-eval-fr-video-poster.jpg', es: '/ai-finetune-eval-es-video-poster.jpg' } },
+  'ai-agents': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-agents-video-poster.jpg', fr: '/ai-agents-fr-video-poster.jpg', es: '/ai-agents-es-video-poster.jpg' } },
+  'ai-security': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-security-video-poster.jpg', fr: '/ai-security-fr-video-poster.jpg', es: '/ai-security-es-video-poster.jpg' } },
+  'sec-801-ai': { langs: ['en', 'fr', 'es'], posters: { en: '/sec-801-ai-video-poster.jpg', fr: '/sec-801-ai-fr-video-poster.jpg', es: '/sec-801-ai-es-video-poster.jpg' } },
+  'sec-801-attacks': { langs: ['en', 'fr', 'es'], posters: { en: '/sec-801-attacks-video-poster.jpg', fr: '/sec-801-attacks-fr-video-poster.jpg', es: '/sec-801-attacks-es-video-poster.jpg' } },
+  'sec-801-defence': { langs: ['en', 'fr', 'es'], posters: { en: '/sec-801-defence-video-poster.jpg', fr: '/sec-801-defence-fr-video-poster.jpg', es: '/sec-801-defence-es-video-poster.jpg' } },
 };
 
 export const WALKTHROUGH_VIDEO_IDS = Object.keys(WALKTHROUGH_VIDEO_META);
