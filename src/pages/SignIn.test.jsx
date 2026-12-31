@@ -120,12 +120,12 @@ describe('SignIn account page subscription card (2026-11-13)', () => {
 });
 
 describe('SignIn account page billing-period toggle (2026-11-23)', () => {
-  it('renders a monthly/annual toggle with the decided prices, monthly selected by default', () => {
+  it('renders monthly by default and hides annual until configured (2026-12-30)', () => {
     const html = renderAccount();
     // The label is one translated string now (i18n phase 2A), so SSR
     // renders it without React comment nodes between the parts.
     expect(html).toContain('Monthly — $29/mo');
-    expect(html).toContain('Annual — $250/yr');
+    expect(html).not.toContain('Annual — $250/yr');
     // The Subscribe button follows the selected plan (monthly by default).
     expect(html).toContain('Subscribe — $29/mo');
     // Monthly is the selected radio; annual is not.
@@ -133,19 +133,15 @@ describe('SignIn account page billing-period toggle (2026-11-23)', () => {
     expect(monthly).not.toBeNull();
     expect(monthly[0]).toContain('aria-checked="true"');
     expect(monthly[0]).not.toContain('disabled');
-    const annual = html.match(/<button[^>]*data-plan="annual"[^>]*>/);
-    expect(annual).not.toBeNull();
-    expect(annual[0]).toContain('aria-checked="false"');
+    expect(html.match(/<button[^>]*data-plan="annual"[^>]*>/)).toBeNull();
   });
 
-  it('disables the annual option while the annual price is unconfigured, so it can never break checkout', () => {
+  it('hides the annual option while unconfigured — no being-set-up note at the trust moment', () => {
     // SSR renders the fallback state: no live /billing/plans fetch ran, so
     // annual is unconfigured and its option must be disabled, not live.
     const html = renderAccount();
-    const annual = html.match(/<button[^>]*data-plan="annual"[^>]*>/);
-    expect(annual).not.toBeNull();
-    expect(annual[0]).toContain('disabled');
-    expect(html).toContain('The $250/yr price is being set up — monthly is available now.');
+    expect(html.match(/<button[^>]*data-plan="annual"[^>]*>/)).toBeNull();
+    expect(html).not.toContain('being set up');
   });
 });
 
@@ -305,14 +301,14 @@ describe('SignIn billing-period toggle (mounted, 2026-11-23)', () => {
     }
   });
 
-  it('annual option is disabled when annual is unconfigured, and Subscribe still buys monthly', async () => {
+  it('annual option is hidden when unconfigured, and Subscribe still buys monthly', async () => {
     const checkoutCalls = mockBillingFetch({ annualConfigured: false });
     stubWindow();
     const renderer = await renderSection();
     try {
-      expect(option(renderer, 'annual').props.disabled).toBe(true);
+      expect(() => option(renderer, 'annual')).toThrow();
       expect(option(renderer, 'monthly').props.disabled).toBe(false);
-      expect(textOf(renderer.toJSON())).toContain('The $250/yr price is being set up');
+      expect(textOf(renderer.toJSON())).not.toContain('being set up');
       await click(subscribeButton(renderer));
       expect(checkoutCalls).toHaveLength(1);
       expect(JSON.parse(checkoutCalls[0].body)).toEqual({ plan: 'monthly' });
@@ -328,8 +324,7 @@ describe('SignIn billing-period toggle (mounted, 2026-11-23)', () => {
     try {
       const text = textOf(renderer.toJSON());
       expect(text).toContain('Monthly — $29/mo');
-      expect(text).toContain('Annual — $250/yr');
-      expect(option(renderer, 'annual').props.disabled).toBe(true);
+      expect(text).not.toContain('Annual — $250/yr');
       await click(subscribeButton(renderer));
       expect(checkoutCalls).toHaveLength(1);
       expect(JSON.parse(checkoutCalls[0].body)).toEqual({ plan: 'monthly' });

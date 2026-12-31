@@ -123,14 +123,12 @@ export function SubscriptionSection() {
           : null)
       : (annual.configured
         ? t('pricing.annualPerLine', { eq: annualMonthlyEquivalent, saving: yearlySaving.toFixed(0) })
-        : t('auth.annualSetup', { price: annual.display })))
+        : null))
     : (onIap
       ? (!iap.available && !iap.loading
         ? t('pricing.iapSetup')
         : null)
-      : (!annual.configured
-        ? t('auth.annualSetup', { price: annual.display })
-        : null));
+      : null);
 
   const manage = async () => {
     setBusy(true);
@@ -336,6 +334,7 @@ export function SubscriptionSection() {
               >
                 {t('auth.monthlyPrice', { price: displayMonthly.display })}
               </button>
+              {(onIap ? iap.available : annual.configured) && (
               <button
                 type="button"
                 role="radio"
@@ -347,6 +346,7 @@ export function SubscriptionSection() {
               >
                 {t('auth.annualPrice', { price: displayAnnual.display })}
               </button>
+              )}
             </div>
             <p className="mt-2 text-small text-ink-2">
               {periodNote}
@@ -422,6 +422,51 @@ export function ProviderButtons({ providers, next }) {
         </Button>
       )}
     </div>
+  );
+}
+
+/** Email magic-link form. Rendered only when the server reports email
+    configured (/auth/providers includes "email"), so it never shows broken. */
+export function MagicLinkForm() {
+  const { t, lang } = useLanguage();
+  const [email, setEmail] = useState('');
+  const [state, setState] = useState('idle'); // idle | sending | sent | failed
+  const submit = async (e) => {
+    e.preventDefault();
+    setState('sending');
+    try {
+      const res = await fetch(`${API_BASE}/auth/magic-link`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), locale: lang }),
+      });
+      setState(res.ok ? 'sent' : 'failed');
+    } catch {
+      setState('failed');
+    }
+  };
+  return (
+    <form onSubmit={submit} className="mt-5 border-t border-black/[0.08] pt-5">
+      <label htmlFor="magic-email" className="text-small font-semibold text-ink-1">{t('auth.magicLabel')}</label>
+      <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+        <input
+          id="magic-email"
+          type="email"
+          required
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder={t('auth.magicPlaceholder')}
+          className="min-h-11 flex-1 rounded-xl border border-black/15 bg-white px-3 text-body text-ink-1"
+        />
+        <Button type="submit" size="lg" variant="secondary" disabled={state === 'sending'}>
+          {state === 'sending' ? t('auth.magicSending') : t('auth.magicSend')}
+        </Button>
+      </div>
+      {state === 'sent' && <p role="status" className="mt-2 text-small text-success">{t('auth.magicSent')}</p>}
+      {state === 'failed' && <p role="alert" className="mt-2 text-small text-danger">{t('auth.magicFailed')}</p>}
+    </form>
   );
 }
 
@@ -532,8 +577,16 @@ export default function SignIn() {
             {t('auth.seatsFull')}
           </p>
         )}
+        {params.get('error') === 'magic_link' && (
+          <p role="alert" className="mb-4 text-small text-danger">
+            {t('auth.magicLinkFailed')}
+          </p>
+        )}
+        <p className="text-heading font-bold text-ink-1">{t('auth.freeHeadline')}</p>
+        <p className="mb-5 mt-1 text-small text-ink-2">{t('auth.freeHeadlineText')}</p>
         <div className="flex flex-col gap-3">
           <ProviderButtons providers={providers} />
+          {providers?.includes('email') && <MagicLinkForm />}
           {providers && providers.length === 0 && (
             <p className="text-small text-ink-2">{t('auth.providersSetup')}</p>
           )}

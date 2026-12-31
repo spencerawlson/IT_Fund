@@ -86,7 +86,8 @@ def test_pr4_migration_is_chained_from_pr3_head():
     mission lab_session_id migration (c15sp2027ph2) sits on top of that.
     The CISSP Exam Cram Kit purchases migration (ck2026122501) sits on top
     of that, then school classes (5c1a55e52701), their teacher email
-    (7eac4e52701a) and voice switch (8d2f6b1c5270) — so that is now the head, and both parent chains below the merge are pinned below.
+    (7eac4e52701a) and voice switch (8d2f6b1c5270), then magic-link tokens
+    (ml2026123001) — so that is now the head, and both parent chains below the merge are pinned below.
     """
     from alembic.script import ScriptDirectory
 
@@ -100,8 +101,9 @@ def test_pr4_migration_is_chained_from_pr3_head():
     # Cram Kit purchases sits on CISSP Phase 2 nullable lab_session_id,
     # which sits on cancel-at-period-end, which sits on the merge
     # migration; chains below are unchanged.
-    assert head == "8d2f6b1c5270", f"expected school voice switch as head, got {head}"
-    assert directory.get_revision(head).down_revision == "7eac4e52701a"
+    assert head == "ml2026123001", f"expected magic-link tokens as head, got {head}"
+    assert directory.get_revision(head).down_revision == "8d2f6b1c5270"
+    assert directory.get_revision("8d2f6b1c5270").down_revision == "7eac4e52701a"
     assert directory.get_revision("7eac4e52701a").down_revision == "5c1a55e52701"
     assert directory.get_revision("5c1a55e52701").down_revision == "ck2026122501"
     assert directory.get_revision("ck2026122501").down_revision == "c15sp2027ph2"

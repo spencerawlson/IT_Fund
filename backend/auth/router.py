@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel
 
 import db
+from auth import magic as magic_mod
 from auth import native
 from auth import oauth as oauth_mod
 from auth.deps import bearer_token, require_user_id
@@ -65,7 +66,10 @@ def available_providers() -> dict:
     """Public: which OAuth providers are actually configured on this server, so the
     sign-in UI shows only buttons that work (an unconfigured provider 404s on login).
     Declared before /{provider}/login so "providers" isn't matched as a provider."""
-    return {"providers": sorted(p for p in PROVIDERS if oauth_mod.provider_configured(p))}
+    providers = sorted(p for p in PROVIDERS if oauth_mod.provider_configured(p))
+    if magic_mod.configured():
+        providers.append("email")
+    return {"providers": providers}
 
 
 #: Where a website sign-in may return to (`?next=`): a plain path on this
@@ -76,6 +80,61 @@ _SAFE_NEXT = re.compile(r"\A/(?!/)[A-Za-z0-9/_-]{0,100}\Z")
 
 def safe_next(value: str | None) -> str | None:
     return value if isinstance(value, str) and _SAFE_NEXT.match(value) else None
+
+
+class MagicLinkRequest(BaseModel):
+    email: str
+    locale: str = "en"
+    next: str | None = None
+
+
+@router.post("/magic-link")
+def request_magic_link(body: MagicLinkRequest, request: Request):
+    """Email a one-time sign-in link. Always answers the same generic ok for a
+    well-formed address (no account enumeration); 503 while SMTP is unconfigured
+    (the UI hides the form then), 429 when rate-limited."""
+    if not magic_mod.configured():
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Email sign-in is not configured.")
+    email = body.email.strip().lower()
+    if not magic_mod.valid_email(email):
+        raise HTTPException(status_code=422, detail="Enter a valid email address.")
+    ip = request.client.host if request.client else "unknown"
+    if magic_mod.rate_limited(email, ip):
+        raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail="Too many links requested. Try again later.")
+    if not email.endswith(magic_mod.RESERVED_SUFFIX):
+        with db.SessionLocal() as s:
+            raw = magic_mod.create_token(s, email, safe_next(body.next))
+            s.commit()
+        try:
+            magic_mod.send_link(email, f"{APP_ORIGIN}/api/auth/magic-link/callback?token={raw}", body.locale)
+        except Exception:
+            raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="Could not send the email. Try again.")
+    return {"status": "ok"}
+
+
+@router.get("/magic-link/callback")
+def magic_link_callback(token: str = ""):
+    """Redeem the emailed token: single-use, then a normal session cookie.
+    Redeeming proves inbox control, so the identity is email-verified and
+    auto-merges with an OAuth account on the same verified email."""
+    with db.SessionLocal() as s:
+        redeemed = magic_mod.redeem_token(s, token)
+        s.commit()
+    if redeemed is None:
+        return RedirectResponse(f"{FRONTEND_URL}/signin?error=magic_link", status_code=status.HTTP_302_FOUND)
+    email, next_path = redeemed
+    try:
+        with db.SessionLocal() as s:
+            user = upsert_identity(s, OAuthIdentity("email", email, email, True, ""))
+            raw = create_session(s, user.id)
+            s.commit()
+    except AccountDeletedError:
+        return RedirectResponse(f"{FRONTEND_URL}/signin?error=account_deleted", status_code=status.HTTP_302_FOUND)
+    except SeatsFullError:
+        return RedirectResponse(f"{FRONTEND_URL}/signin?error=seats_full", status_code=status.HTTP_302_FOUND)
+    resp = RedirectResponse(f"{FRONTEND_URL}{safe_next(next_path) or '/'}", status_code=status.HTTP_302_FOUND)
+    resp.set_cookie(COOKIE_NAME, raw, **cookie_kwargs())
+    return resp
 
 
 @router.get("/{provider}/login")

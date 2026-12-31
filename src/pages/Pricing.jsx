@@ -295,6 +295,7 @@ export default function Pricing() {
               busyLabel={busyLabel}
               subscribed={subscribed}
             />
+            {(onIap ? iap.available : annual.configured) && (
             <PlanCard
               label={t('pricing.annual')}
               badge={t('pricing.bestValue')}
@@ -310,6 +311,7 @@ export default function Pricing() {
               busyLabel={busyLabel}
               subscribed={subscribed}
             />
+            )}
           </div>
           {error && (
             <p className="mt-4 flex items-center justify-center gap-2 text-small text-danger">

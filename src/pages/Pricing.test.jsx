@@ -42,27 +42,21 @@ describe('Pricing', () => {
     expect(html).toContain('href="/terms"');
   });
 
-  it('shows both plans with the decided prices — monthly $29, annual $250 flat (Spencer, 2026-11-18)', () => {
+  it('shows monthly $29 and hides annual $250 until configured (2026-12-30)', () => {
     const html = renderPage();
     expect(html).toContain('Monthly');
-    expect(html).toContain('Annual');
     expect(html).toContain('$29');
     // SSR renders the interval as `/ <!-- -->month` (React comment node).
     expect(html).toMatch(/\/\s*<!-- -->\s*month/);
-    expect(html).toContain('$250');
-    expect(html).toMatch(/\/\s*<!-- -->\s*year/);
-    // $29 x 12 = $348; $348 - $250 = $98 saved, about $20.83 a month.
-    expect(html).toContain('save $98 a year');
-    expect(html).toContain('$20.83');
-    expect(html).toContain('Best value');
+    expect(html).not.toContain('Annual billing coming soon');
+    expect(html).not.toContain('being set up');
   });
 
-  it('disables annual checkout until the price is configured, so an unconfigured annual plan can never break checkout', () => {
+  it('hides annual checkout until the price is configured', () => {
     // SSR renders the fallback state: no live /billing/plans fetch ran, so
     // annual is unconfigured and its button must be disabled, not live.
     const html = renderPage();
-    expect(html).toContain('Annual billing coming soon');
-    expect(html).toContain('disabled');
+    expect(html).not.toContain('Annual billing coming soon');
   });
 });
 
@@ -110,9 +104,9 @@ describe('Pricing in the iOS shell (IAP)', () => {
       // resolves with none — under SSR the hook is still loading, so the
       // note is asserted in the mounted test below instead.
       expect(html).toContain('Subscribe with Apple — $29');
-      expect(html).toContain('Subscribe with Apple — $250');
+      expect(html).not.toContain('Subscribe with Apple — $250'); // annual hidden until App Store products load
       // The page stays informational: no purchase button is live.
-      expect(html.match(/<button[^>]*disabled[^>]*>/g)?.length).toBeGreaterThanOrEqual(2);
+      expect(html.match(/<button[^>]*disabled[^>]*>/g)?.length).toBeGreaterThanOrEqual(1);
     } finally {
       asWeb();
     }
