@@ -54,7 +54,7 @@ export const CISSP_EXAM_FAQS = [
 export const SECPLUS_EXAM_FAQS = [
   {
     q: 'How does the practice exam work?',
-    a: `${SECPLUS_EXAM_QUESTION_COUNT} questions sampled from every track, weighted by the official SY0-701 domain weights. You get ${SECPLUS_EXAM_DURATION_MIN} minutes on the clock, and ${SECPLUS_EXAM_PASS_PCT}% proficiency passes this simulator.`,
+    a: `${SECPLUS_EXAM_QUESTION_COUNT} questions sampled from every track, weighted by the official domain weights of the version you choose, SY0-701 or SY0-801. You get ${SECPLUS_EXAM_DURATION_MIN} minutes on the clock, and ${SECPLUS_EXAM_PASS_PCT}% proficiency passes this simulator.`,
     sources: [
       { label: 'CompTIA Security+', href: 'https://www.comptia.org/certifications/security' },
     ],
@@ -65,7 +65,7 @@ export const SECPLUS_EXAM_FAQS = [
   },
   {
     q: 'Is the real Security+ like this?',
-    a: 'Not exactly. The real SY0-701 is 90 questions in 90 minutes and includes performance-based questions — drag-and-drop, simulations, and other hands-on tasks — which this simulator does not include. This is fixed-length practice: a knowledge check with a per-domain breakdown, not a test-day prediction.',
+    a: 'Not exactly. The real exam has at most 90 questions in 90 minutes and includes performance-based questions. This simulator opens with four hands-on tasks, but they are simpler than the real simulations. This is fixed-length practice: a knowledge check with a per-domain breakdown, not a test-day prediction.',
     sources: [
       { label: 'CompTIA SY0-701 exam objectives', href: 'https://www.comptia.org/certifications/security' },
     ],
@@ -143,7 +143,7 @@ export const FAQ_GROUPS = [
       },
       {
         q: 'Which version of the Security+ exam do you cover?',
-        a: 'SY0-701. CompTIA launched its replacement, SY0-801, on 17 November 2026, and the English SY0-701 exam retires on 11 June 2027. Our lessons and practice exam follow the SY0-701 objectives, so check which version you will sit before you start.',
+        a: 'Both. CompTIA launched SY0-801 on 17 November 2026, and the English SY0-701 exam retires on 11 June 2027. Our lessons follow SY0-701, with three more lessons on what SY0-801 adds, and the practice exam lets you choose the version. Check which one you will sit before you start.',
         sources: [{ label: 'CompTIA Security+ (SY0-801)', href: 'https://www.comptia.org/en-us/certifications/security/v8/' }],
       },
       {

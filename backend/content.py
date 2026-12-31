@@ -553,6 +553,7 @@ def content_library_module(module_id: str, request: Request):
 CERTS = {
     "cissp": ("cissp", "cissp", 100),
     "secplus": ("secplus", "secplus", 90),
+    "secplus-801": ("secplus", "secplus801", 90),
     "aws-saa": ("saa", "saa", 65),
     "cysa": ("cysa", "cysa", 85),
     "aws-security": ("awss", "awss", 65),
@@ -605,6 +606,19 @@ def build_questions(cards: list[dict], pool: list[dict], count: int, rng: random
     return questions
 
 
+def _question_domains(data: dict, cert_id: str) -> dict[str, int | None]:
+    """Question id -> exam domain (None: not in this exam). A question has its
+    deck's domain; SY0-801 adds decks and moves or drops single questions
+    (src/data/academy/secplus801.js)."""
+    tag_key = CERTS[cert_id][0]
+    changes = data["secplus801"] if cert_id == "secplus-801" else {"decks": {}, "questions": {}}
+    out = {
+        c["id"]: changes["decks"].get(deck["id"]) or (deck.get(tag_key) or [None])[0]
+        for deck in _deck_index(data).values() for c in deck["cards"]
+    }
+    return {**out, **changes["questions"]}
+
+
 def _cert_pool_cards(data: dict, cert_id: str) -> list[dict]:
     """Every card that can be sampled for this cert: cards in decks tagged
     with one of the cert's domains (the by_domain pools in build_exam).
@@ -614,11 +628,10 @@ def _cert_pool_cards(data: dict, cert_id: str) -> list[dict]:
     Linux file modes, Terraform workspaces, ...) are foundation practice,
     not CISSP examination items, and must never fill a CISSP exam quota —
     nor decide its served language, nor supply fallback distractors."""
-    tag_key, _, _ = CERTS[cert_id]
-    decks = _deck_index(data)
+    domain_of = _question_domains(data, cert_id)
     return [
         c for c in _all_cards(data)
-        if (decks[c["deckId"]].get(tag_key) or [None])[0]
+        if domain_of[c["id"]]
         and (cert_id != "cissp" or c.get("trackId") == "cissp")
     ]
 
@@ -763,7 +776,7 @@ def _seen_question_ids(state: dict, cert_id: str) -> set:
         return set()
     if cert_id == "cissp":
         session, history = state.get("exam"), state.get("exams")
-    elif cert_id == "secplus":
+    elif cert_id in SECPLUS_CERTS:
         session, history = state.get("secplusExam"), state.get("secplusExams")
     else:
         cert_exams = state.get("certExams")
@@ -801,6 +814,13 @@ def _load_seen_question_ids(user_id: str | None, cert_id: str) -> set:
         log.warning("seen-question lookup failed; building exam without it", exc_info=True)
         return set()
 
+
+#: Both Security+ versions share one session and one history in the progress JSON.
+SECPLUS_CERTS = ("secplus", "secplus-801")
+
+#: Smallest share of each SY0-801 domain that covers what the new version added.
+#: Without it the much larger SY0-701 pool often leaves no AI question at all.
+NEW_801_SHARE = 0.25
 
 #: Hands-on tasks at the start of a Security+ exam, each from a different domain.
 EXAM_TASKS = 4
@@ -856,19 +876,18 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
     served_lang = _exam_served_lang(data, cert_id, lang)
     if served_lang != "en":
         data = _data_with_card_overlay(data, served_lang)
-    tag_key, domain_key, default_count = CERTS[cert_id]
+    _, domain_key, default_count = CERTS[cert_id]
     total = count or default_count
     domains = data["domains"][domain_key]
     rng = rng or random.Random()
     seen_ids = seen_ids or set()
     quotas = domain_quotas(domains, total)
 
-    decks = _deck_index(data)
-    deck_domain = {d["id"]: (d.get(tag_key) or [None])[0] for d in decks.values()}
+    domain_of = _question_domains(data, cert_id)
     cards = _all_cards(data)
     by_domain: dict[int, list[dict]] = {}
     for card in cards:
-        dom = deck_domain.get(card["deckId"])
+        dom = domain_of[card["id"]]
         if dom:
             by_domain.setdefault(dom, []).append(card)
 
@@ -893,8 +912,9 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
             judgment_by_domain.setdefault(q["domain"], []).append(q)
 
     picked_tasks: dict[int, dict] = {}
-    if tasks and cert_id == "secplus":
+    if tasks and cert_id in SECPLUS_CERTS:
         for task in _deprioritise_seen(data.get("secplusTasks") or [], seen_ids, rng):
+            task = {**task, "domain": domain_of.get(task["id"]) or task["domain"]}
             if len(picked_tasks) < EXAM_TASKS and quotas[task["domain"]]:
                 picked_tasks.setdefault(task["domain"], task)
 
@@ -920,6 +940,9 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
                 shortfalls.append(d["id"])
         else:
             pool = _deprioritise_seen(pool, seen_ids, rng)
+            if cert_id == "secplus-801":
+                new = [c for c in pool if c["deckId"] in data["secplus801"]["decks"]][: round(quota * NEW_801_SHARE)]
+                pool = new + [c for c in pool if c not in new]
             take = pool[:quota]
             picked.extend((c, d["id"]) for c in take)
             if len(take) < quota:
@@ -934,7 +957,7 @@ def build_exam(data: dict, cert_id: str, count: int | None = None, rng: random.R
         missing = total - len(picked) - len(picked_judgment) - len(picked_tasks)
         rest = _deprioritise_seen([c for c in cards if c["id"] not in seen], seen_ids, rng)
         for card in rest[:missing]:
-            picked.append((card, deck_domain.get(card["deckId"]) or shortfalls[0]))
+            picked.append((card, domain_of[card["id"]] or shortfalls[0]))
 
     # Fallback distractors (only used when a card lacks 3 own `wrong`
     # options) come from the CISSP core pool for CISSP — never another

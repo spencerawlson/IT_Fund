@@ -278,7 +278,7 @@ def test_exam_unknown_cert_404():
 def test_exam_shape_and_quotas_all_certs():
     cookies, _ = _subscriber()
     for cert_id, count in [
-        ("cissp", 100), ("secplus", 90), ("aws-saa", 65), ("cysa", 85), ("aws-security", 65),
+        ("cissp", 100), ("secplus", 90), ("secplus-801", 90), ("aws-saa", 65), ("cysa", 85), ("aws-security", 65),
     ]:
         for _ in range(3):  # three builds, like the JS pool-audit test
             r = client.get(f"/api/content/exam/{cert_id}", cookies=cookies)
@@ -614,7 +614,7 @@ def test_exam_lang_endpoint_reports_served_lang_without_building_exam(monkeypatc
     assert client.get(
         "/api/content/exam/cissp/lang?lang=fr", cookies=cookies).status_code == 402
     cookies, _ = _subscriber()
-    for cert in ("cissp", "secplus", "aws-saa", "cysa", "aws-security"):
+    for cert in ("cissp", "secplus", "secplus-801", "aws-saa", "cysa", "aws-security"):
         for lang in ("fr", "es"):
             r = client.get(f"/api/content/exam/{cert}/lang?lang={lang}", cookies=cookies)
             assert r.status_code == 200
@@ -1175,3 +1175,30 @@ def test_exam_prefers_unseen_tasks():
     seen = {t["id"] for t in data["secplusTasks"][:4]}
     exam = content_mod.build_exam(data, "secplus", tasks=True, seen_ids=seen)
     assert not seen & {q["id"] for q in exam["questions"]}
+
+
+# ---------- Security+ SY0-801 ----------
+
+
+def test_secplus_801_has_its_own_weights_topics_and_domains():
+    data = content_mod.load_data()
+    decks, moved = data["secplus801"]["decks"], data["secplus801"]["questions"]
+    new = {c["id"] for c in content_mod._all_cards(data) if c["deckId"] in decks}
+    old_pool = {c["id"] for c in content_mod._cert_pool_cards(data, "secplus")}
+    pool = {c["id"] for c in content_mod._cert_pool_cards(data, "secplus-801")}
+    dropped = {i for i, d in moved.items() if d is None}
+    assert dropped and new and pool == (old_pool | new) - dropped
+    assert not new & old_pool, "SY0-701 stays as it was"
+    cookies, _ = _subscriber()
+    for lang in ("en", "fr", "es"):
+        body = client.get(f"/api/content/exam/secplus-801?tasks=1&lang={lang}", cookies=cookies).json()
+        questions = body["questions"]
+        assert (body["lang"], len(questions), body["shortfalls"]) == (lang, 90, [])
+        assert body["quotas"] == {"1": 14, "2": 22, "3": 17, "4": 24, "5": 13}
+        assert sum("task" in q for q in questions) == content_mod.EXAM_TASKS
+        assert sum(q["id"] in new for q in questions) >= 18, "every exam covers the new topics"
+        for d, quota in body["quotas"].items():
+            assert sum(q["domain"] == int(d) for q in questions) == quota
+        for q in questions:
+            assert q["domain"] == moved.get(q["id"], q["domain"])
+    assert content_mod._seen_question_ids({"secplusExam": {"questions": [{"id": "s1"}]}}, "secplus-801") == {"s1"}

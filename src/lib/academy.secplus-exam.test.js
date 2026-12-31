@@ -10,6 +10,7 @@ import {
   finishSecplusPracticeExam,
   clearSecplusPracticeExam,
   secplusExamHistory,
+  currentSecplusVersion,
   SECPLUS_EXAM_QUESTION_COUNT,
   SECPLUS_EXAM_DURATION_MIN,
   SECPLUS_EXAM_PASS_PCT,
@@ -110,6 +111,20 @@ describe('hands-on tasks', () => {
     mockFetchExam([task]);
     await startSecplusPracticeExam('fr');
     expect(fetch.mock.calls[0][0]).toContain('/content/exam/secplus?lang=fr&tasks=1');
+  });
+});
+
+describe('exam versions', () => {
+  it('builds the chosen version and records it in the history', async () => {
+    mockFetchExam(fakeQuestions(5));
+    await startSecplusPracticeExam('en', 'SY0-801');
+    expect(fetch.mock.calls[0][0]).toContain('/content/exam/secplus-801?tasks=1');
+    finishSecplusPracticeExam();
+    expect(secplusExamHistory(store.load())[0].version).toBe('SY0-801');
+  });
+  it('offers SY0-801 first once SY0-701 has retired', () => {
+    expect(currentSecplusVersion(new Date('2027-06-11T12:00:00Z'))).toBe('SY0-701');
+    expect(currentSecplusVersion(new Date('2027-06-12T12:00:00Z'))).toBe('SY0-801');
   });
 });
 
