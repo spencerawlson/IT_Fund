@@ -1,2298 +1,2340 @@
 {
-  "sec-malware": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-malware-verbatim-16x9-faststart.mp4",
-      "poster": "/sec-malware-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-malware-fr-verbatim-16x9.mp4",
-      "poster": "/sec-malware-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-malware-es-verbatim-16x9.mp4",
-      "poster": "/sec-malware-es-video-poster.jpg"
-    }
-  },
-  "net-osi": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-osi-verbatim-16x9-faststart.mp4",
-      "poster": "/net-osi-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-osi-fr-verbatim-16x9.mp4",
-      "poster": "/net-osi-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-osi-es-verbatim-16x9.mp4",
-      "poster": "/net-osi-es-video-poster.jpg"
-    }
-  },
-  "net-ports": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ports-verbatim-16x9-faststart.mp4",
-      "poster": "/net-ports-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ports-fr-verbatim-16x9.mp4",
-      "poster": "/net-ports-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ports-es-verbatim-16x9.mp4",
-      "poster": "/net-ports-es-video-poster.jpg"
-    }
-  },
-  "net-devices-media": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-devices-media-verbatim-16x9-faststart.mp4",
-      "poster": "/net-devices-media-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-devices-media-fr-verbatim-16x9.mp4",
-      "poster": "/net-devices-media-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-devices-media-es-verbatim-16x9.mp4",
-      "poster": "/net-devices-media-es-video-poster.jpg"
-    }
-  },
-  "net-ip-subnet": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ip-subnet-verbatim-16x9-faststart.mp4",
-      "poster": "/net-ip-subnet-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ip-subnet-fr-verbatim-16x9.mp4",
-      "poster": "/net-ip-subnet-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ip-subnet-es-verbatim-16x9.mp4",
-      "poster": "/net-ip-subnet-es-video-poster.jpg"
-    }
-  },
-  "net-switch-route": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-switch-route-verbatim-16x9-faststart.mp4",
-      "poster": "/net-switch-route-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-switch-route-fr-verbatim-16x9.mp4",
-      "poster": "/net-switch-route-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-switch-route-es-verbatim-16x9.mp4",
-      "poster": "/net-switch-route-es-video-poster.jpg"
-    }
-  },
-  "net-services-wireless": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-services-wireless-verbatim-16x9-faststart.mp4",
-      "poster": "/net-services-wireless-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-services-wireless-fr-verbatim-16x9.mp4",
-      "poster": "/net-services-wireless-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-services-wireless-es-verbatim-16x9.mp4",
-      "poster": "/net-services-wireless-es-video-poster.jpg"
-    }
-  },
-  "net-troubleshoot": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-troubleshoot-verbatim-16x9.mp4",
-      "poster": "/net-troubleshoot-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-troubleshoot-fr-verbatim-16x9.mp4",
-      "poster": "/net-troubleshoot-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-troubleshoot-es-verbatim-16x9.mp4",
-      "poster": "/net-troubleshoot-es-video-poster.jpg"
-    }
-  },
-  "net-ops": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ops-verbatim-16x9.mp4",
-      "poster": "/net-ops-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ops-fr-verbatim-16x9.mp4",
-      "poster": "/net-ops-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ops-es-verbatim-16x9.mp4",
-      "poster": "/net-ops-es-video-poster.jpg"
-    }
-  },
-  "net-security": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-security-verbatim-16x9.mp4",
-      "poster": "/net-security-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-security-fr-verbatim-16x9.mp4",
-      "poster": "/net-security-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-security-es-verbatim-16x9.mp4",
-      "poster": "/net-security-es-video-poster.jpg"
-    }
-  },
-  "rt-routing-security": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-security-verbatim-16x9.mp4",
-      "poster": "/rt-routing-security-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-security-fr-verbatim-16x9.mp4",
-      "poster": "/rt-routing-security-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-security-es-verbatim-16x9.mp4",
-      "poster": "/rt-routing-security-es-video-poster.jpg"
-    }
-  },
-  "it-what-is-it": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-what-is-it-verbatim-16x9.mp4",
-      "poster": "/it-what-is-it-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-what-is-it-fr-verbatim-16x9.mp4",
-      "poster": "/it-what-is-it-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-what-is-it-es-verbatim-16x9.mp4",
-      "poster": "/it-what-is-it-es-video-poster.jpg"
-    }
-  },
-  "sec-ops": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ops-verbatim-16x9.mp4",
-      "poster": "/sec-ops-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ops-fr-verbatim-16x9.mp4",
-      "poster": "/sec-ops-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ops-es-verbatim-16x9.mp4",
-      "poster": "/sec-ops-es-video-poster.jpg"
-    }
-  },
-  "sec-governance": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-governance-verbatim-16x9.mp4",
-      "poster": "/sec-governance-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-governance-fr-verbatim-16x9.mp4",
-      "poster": "/sec-governance-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-governance-es-verbatim-16x9.mp4",
-      "poster": "/sec-governance-es-video-poster.jpg"
-    }
-  },
-  "sec-ai-apps": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-verbatim-16x9.mp4",
-      "poster": "/sec-ai-apps-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-fr-verbatim-16x9.mp4",
-      "poster": "/sec-ai-apps-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-es-verbatim-16x9.mp4",
-      "poster": "/sec-ai-apps-es-video-poster.jpg"
-    }
-  },
-  "it-hardware": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-hardware-verbatim-16x9.mp4",
-      "poster": "/it-hardware-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-hardware-fr-verbatim-16x9.mp4",
-      "poster": "/it-hardware-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-hardware-es-verbatim-16x9.mp4",
-      "poster": "/it-hardware-es-video-poster.jpg"
-    }
-  },
-  "it-binary-basics": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-binary-basics-verbatim-16x9.mp4",
-      "poster": "/it-binary-basics-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-binary-basics-fr-verbatim-16x9.mp4",
-      "poster": "/it-binary-basics-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-binary-basics-es-verbatim-16x9.mp4",
-      "poster": "/it-binary-basics-es-video-poster.jpg"
-    }
-  },
-  "it-os-boot": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-os-boot-verbatim-16x9.mp4",
-      "poster": "/it-os-boot-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-os-boot-fr-verbatim-16x9.mp4",
-      "poster": "/it-os-boot-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-os-boot-es-verbatim-16x9.mp4",
-      "poster": "/it-os-boot-es-video-poster.jpg"
-    }
-  },
-  "it-storage-memory": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-storage-memory-verbatim-16x9.mp4",
-      "poster": "/it-storage-memory-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-storage-memory-fr-verbatim-16x9.mp4",
-      "poster": "/it-storage-memory-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-storage-memory-es-verbatim-16x9.mp4",
-      "poster": "/it-storage-memory-es-video-poster.jpg"
-    }
-  },
-  "it-files-cli": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-files-cli-verbatim-16x9.mp4",
-      "poster": "/it-files-cli-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-files-cli-fr-verbatim-16x9.mp4",
-      "poster": "/it-files-cli-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-files-cli-es-verbatim-16x9.mp4",
-      "poster": "/it-files-cli-es-video-poster.jpg"
-    }
-  },
-  "lx-cli": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-cli-verbatim-16x9.mp4",
-      "poster": "/lx-cli-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-cli-fr-verbatim-16x9.mp4",
-      "poster": "/lx-cli-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-cli-es-verbatim-16x9.mp4",
-      "poster": "/lx-cli-es-video-poster.jpg"
-    }
-  },
-  "lx-perms": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-perms-verbatim-16x9.mp4",
-      "poster": "/lx-perms-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-perms-fr-verbatim-16x9.mp4",
-      "poster": "/lx-perms-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-perms-es-verbatim-16x9.mp4",
-      "poster": "/lx-perms-es-video-poster.jpg"
-    }
-  },
-  "lx-users": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-users-verbatim-16x9.mp4",
-      "poster": "/lx-users-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-users-fr-verbatim-16x9.mp4",
-      "poster": "/lx-users-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-users-es-verbatim-16x9.mp4",
-      "poster": "/lx-users-es-video-poster.jpg"
-    }
-  },
-  "lx-text": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-text-verbatim-16x9.mp4",
-      "poster": "/lx-text-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-text-fr-verbatim-16x9.mp4",
-      "poster": "/lx-text-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-text-es-verbatim-16x9.mp4",
-      "poster": "/lx-text-es-video-poster.jpg"
-    }
-  },
-  "lx-packages": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-packages-verbatim-16x9.mp4",
-      "poster": "/lx-packages-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-packages-fr-verbatim-16x9.mp4",
-      "poster": "/lx-packages-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-packages-es-verbatim-16x9.mp4",
-      "poster": "/lx-packages-es-video-poster.jpg"
-    }
-  },
-  "lx-systemd": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-systemd-verbatim-16x9.mp4",
-      "poster": "/lx-systemd-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-systemd-fr-verbatim-16x9.mp4",
-      "poster": "/lx-systemd-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-systemd-es-verbatim-16x9.mp4",
-      "poster": "/lx-systemd-es-video-poster.jpg"
-    }
-  },
-  "lx-network": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-network-verbatim-16x9.mp4",
-      "poster": "/lx-network-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-network-fr-verbatim-16x9.mp4",
-      "poster": "/lx-network-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-network-es-verbatim-16x9.mp4",
-      "poster": "/lx-network-es-video-poster.jpg"
-    }
-  },
-  "lx-bash": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-bash-verbatim-16x9.mp4",
-      "poster": "/lx-bash-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-bash-fr-verbatim-16x9.mp4",
-      "poster": "/lx-bash-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-bash-es-verbatim-16x9.mp4",
-      "poster": "/lx-bash-es-video-poster.jpg"
-    }
-  },
-  "lx-logs": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-logs-verbatim-16x9.mp4",
-      "poster": "/lx-logs-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-logs-fr-verbatim-16x9.mp4",
-      "poster": "/lx-logs-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-logs-es-verbatim-16x9.mp4",
-      "poster": "/lx-logs-es-video-poster.jpg"
-    }
-  },
-  "lx-secure": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-verbatim-16x9.mp4",
-      "poster": "/lx-secure-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-fr-verbatim-16x9.mp4",
-      "poster": "/lx-secure-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-es-verbatim-16x9.mp4",
-      "poster": "/lx-secure-es-video-poster.jpg"
-    }
-  },
-  "sec-concepts": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-concepts-verbatim-16x9.mp4",
-      "poster": "/sec-concepts-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-concepts-fr-verbatim-16x9.mp4",
-      "poster": "/sec-concepts-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-concepts-es-verbatim-16x9.mp4",
-      "poster": "/sec-concepts-es-video-poster.jpg"
-    }
-  },
-  "sec-threats": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-threats-verbatim-16x9.mp4",
-      "poster": "/sec-threats-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-threats-fr-verbatim-16x9.mp4",
-      "poster": "/sec-threats-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-threats-es-verbatim-16x9.mp4",
-      "poster": "/sec-threats-es-video-poster.jpg"
-    }
-  },
-  "sec-crypto": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-crypto-verbatim-16x9.mp4",
-      "poster": "/sec-crypto-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-crypto-fr-verbatim-16x9.mp4",
-      "poster": "/sec-crypto-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-crypto-es-verbatim-16x9.mp4",
-      "poster": "/sec-crypto-es-video-poster.jpg"
-    }
-  },
-  "sec-iam": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-iam-verbatim-16x9.mp4",
-      "poster": "/sec-iam-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-iam-fr-verbatim-16x9.mp4",
-      "poster": "/sec-iam-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-iam-es-verbatim-16x9.mp4",
-      "poster": "/sec-iam-es-video-poster.jpg"
-    }
-  },
-  "sec-architecture": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-architecture-verbatim-16x9.mp4",
-      "poster": "/sec-architecture-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-architecture-fr-verbatim-16x9.mp4",
-      "poster": "/sec-architecture-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-architecture-es-verbatim-16x9.mp4",
-      "poster": "/sec-architecture-es-video-poster.jpg"
-    }
-  },
-  "cy-linux": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-linux-verbatim-16x9.mp4",
-      "poster": "/cy-linux-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-linux-fr-verbatim-16x9.mp4",
-      "poster": "/cy-linux-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-linux-es-verbatim-16x9.mp4",
-      "poster": "/cy-linux-es-video-poster.jpg"
-    }
-  },
-  "cy-frameworks": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-frameworks-verbatim-16x9.mp4",
-      "poster": "/cy-frameworks-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-frameworks-fr-verbatim-16x9.mp4",
-      "poster": "/cy-frameworks-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-frameworks-es-verbatim-16x9.mp4",
-      "poster": "/cy-frameworks-es-video-poster.jpg"
-    }
-  },
-  "cy-soc": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-soc-verbatim-16x9.mp4",
-      "poster": "/cy-soc-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-soc-fr-verbatim-16x9.mp4",
-      "poster": "/cy-soc-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-soc-es-verbatim-16x9.mp4",
-      "poster": "/cy-soc-es-video-poster.jpg"
-    }
-  },
-  "cissp-mindset": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-mindset-verbatim-16x9.mp4",
-      "poster": "/cissp-mindset-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-mindset-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-mindset-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-mindset-es-verbatim-16x9.mp4",
-      "poster": "/cissp-mindset-es-video-poster.jpg"
-    }
-  },
-  "cissp-d1": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d1-verbatim-16x9.mp4",
-      "poster": "/cissp-d1-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d1-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d1-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d1-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d1-es-video-poster.jpg"
-    }
-  },
-  "cissp-d1b": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d1b-verbatim-16x9.mp4",
-      "poster": "/cissp-d1b-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d1b-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d1b-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d1b-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d1b-es-video-poster.jpg"
-    }
-  },
-  "cissp-d2": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d2-verbatim-16x9.mp4",
-      "poster": "/cissp-d2-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d2-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d2-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d2-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d2-es-video-poster.jpg"
-    }
-  },
-  "cissp-d2b": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d2b-verbatim-16x9.mp4",
-      "poster": "/cissp-d2b-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d2b-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d2b-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d2b-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d2b-es-video-poster.jpg"
-    }
-  },
-  "cissp-d3": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3-verbatim-16x9.mp4",
-      "poster": "/cissp-d3-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d3-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d3-es-video-poster.jpg"
-    }
-  },
-  "cissp-d3b": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3b-verbatim-16x9.mp4",
-      "poster": "/cissp-d3b-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3b-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d3b-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3b-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d3b-es-video-poster.jpg"
-    }
-  },
-  "cissp-d4": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4-verbatim-16x9.mp4",
-      "poster": "/cissp-d4-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d4-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d4-es-video-poster.jpg"
-    }
-  },
-  "cissp-d4b": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4b-verbatim-16x9.mp4",
-      "poster": "/cissp-d4b-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4b-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d4b-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4b-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d4b-es-video-poster.jpg"
-    }
-  },
-  "cissp-d5": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d5-verbatim-16x9.mp4",
-      "poster": "/cissp-d5-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d5-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d5-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d5-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d5-es-video-poster.jpg"
-    }
-  },
-  "cissp-d5b": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d5b-verbatim-16x9.mp4",
-      "poster": "/cissp-d5b-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d5b-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d5b-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d5b-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d5b-es-video-poster.jpg"
-    }
-  },
-  "cissp-d6": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d6-verbatim-16x9.mp4",
-      "poster": "/cissp-d6-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d6-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d6-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d6-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d6-es-video-poster.jpg"
-    }
-  },
-  "cissp-d6b": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d6b-verbatim-16x9.mp4",
-      "poster": "/cissp-d6b-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d6b-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d6b-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d6b-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d6b-es-video-poster.jpg"
-    }
-  },
-  "cissp-d7": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7-verbatim-16x9.mp4",
-      "poster": "/cissp-d7-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d7-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d7-es-video-poster.jpg"
-    }
-  },
-  "cissp-d7b": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7b-verbatim-16x9.mp4",
-      "poster": "/cissp-d7b-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7b-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d7b-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7b-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d7b-es-video-poster.jpg"
-    }
-  },
-  "cissp-d8": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8-verbatim-16x9.mp4",
-      "poster": "/cissp-d8-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d8-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d8-es-video-poster.jpg"
-    }
-  },
-  "cissp-d8b": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8b-verbatim-16x9.mp4",
-      "poster": "/cissp-d8b-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8b-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-d8b-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8b-es-verbatim-16x9.mp4",
-      "poster": "/cissp-d8b-es-video-poster.jpg"
-    }
-  },
-  "cissp-cap-d1": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d1-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d1-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d1-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d1-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d1-es-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d1-es-video-poster.jpg"
-    }
-  },
-  "cissp-cap-d2": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d2-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d2-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d2-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d2-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d2-es-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d2-es-video-poster.jpg"
-    }
-  },
-  "cissp-cap-d3": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d3-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d3-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d3-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d3-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d3-es-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d3-es-video-poster.jpg"
-    }
-  },
-  "cissp-cap-d4": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d4-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d4-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d4-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d4-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d4-es-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d4-es-video-poster.jpg"
-    }
-  },
-  "cissp-cap-d5": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d5-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d5-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d5-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d5-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d5-es-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d5-es-video-poster.jpg"
-    }
-  },
-  "cissp-cap-d6": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d6-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d6-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d6-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d6-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d6-es-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d6-es-video-poster.jpg"
-    }
-  },
-  "cissp-cap-d7": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d7-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d7-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d7-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d7-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d7-es-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d7-es-video-poster.jpg"
-    }
-  },
-  "cissp-cap-d8": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d8-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d8-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d8-fr-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d8-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d8-es-verbatim-16x9.mp4",
-      "poster": "/cissp-cap-d8-es-video-poster.jpg"
-    }
-  },
-  "cy-web": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-web-verbatim-16x9.mp4",
-      "poster": "/cy-web-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-web-fr-verbatim-16x9.mp4",
-      "poster": "/cy-web-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-web-es-verbatim-16x9.mp4",
-      "poster": "/cy-web-es-video-poster.jpg"
-    }
-  },
-  "cy-pentest": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-pentest-verbatim-16x9.mp4",
-      "poster": "/cy-pentest-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-pentest-fr-verbatim-16x9.mp4",
-      "poster": "/cy-pentest-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-pentest-es-verbatim-16x9.mp4",
-      "poster": "/cy-pentest-es-video-poster.jpg"
-    }
-  },
-  "cy-detection": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-verbatim-16x9.mp4",
-      "poster": "/cy-detection-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-fr-verbatim-16x9.mp4",
-      "poster": "/cy-detection-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-es-verbatim-16x9.mp4",
-      "poster": "/cy-detection-es-video-poster.jpg"
-    }
-  },
-  "cy-ir-forensics": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ir-forensics-verbatim-16x9.mp4",
-      "poster": "/cy-ir-forensics-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ir-forensics-fr-verbatim-16x9.mp4",
-      "poster": "/cy-ir-forensics-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ir-forensics-es-verbatim-16x9.mp4",
-      "poster": "/cy-ir-forensics-es-video-poster.jpg"
-    }
-  },
-  "cy-ad-cloud-attacks": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ad-cloud-attacks-verbatim-16x9.mp4",
-      "poster": "/cy-ad-cloud-attacks-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ad-cloud-attacks-fr-verbatim-16x9.mp4",
-      "poster": "/cy-ad-cloud-attacks-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ad-cloud-attacks-es-verbatim-16x9.mp4",
-      "poster": "/cy-ad-cloud-attacks-es-video-poster.jpg"
-    }
-  },
-  "cy-threat-intel": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-intel-verbatim-16x9.mp4",
-      "poster": "/cy-threat-intel-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-intel-fr-verbatim-16x9.mp4",
-      "poster": "/cy-threat-intel-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-intel-es-verbatim-16x9.mp4",
-      "poster": "/cy-threat-intel-es-video-poster.jpg"
-    }
-  },
-  "cy-detection-labs": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-labs-verbatim-16x9.mp4",
-      "poster": "/cy-detection-labs-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-labs-fr-verbatim-16x9.mp4",
-      "poster": "/cy-detection-labs-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-labs-es-verbatim-16x9.mp4",
-      "poster": "/cy-detection-labs-es-video-poster.jpg"
-    }
-  },
-  "cy-threat-actors": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-actors-verbatim-16x9.mp4",
-      "poster": "/cy-threat-actors-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-actors-fr-verbatim-16x9.mp4",
-      "poster": "/cy-threat-actors-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-actors-es-verbatim-16x9.mp4",
-      "poster": "/cy-threat-actors-es-video-poster.jpg"
-    }
-  },
-  "cy-malware": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-malware-verbatim-16x9.mp4",
-      "poster": "/cy-malware-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-malware-fr-verbatim-16x9.mp4",
-      "poster": "/cy-malware-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-malware-es-verbatim-16x9.mp4",
-      "poster": "/cy-malware-es-video-poster.jpg"
-    }
-  },
-  "cy-vulns": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-vulns-verbatim-16x9.mp4",
-      "poster": "/cy-vulns-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-vulns-fr-verbatim-16x9.mp4",
-      "poster": "/cy-vulns-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-vulns-es-verbatim-16x9.mp4",
-      "poster": "/cy-vulns-es-video-poster.jpg"
-    }
-  },
-  "cy-cloud-arch": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-cloud-arch-verbatim-16x9.mp4",
-      "poster": "/cy-cloud-arch-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-cloud-arch-fr-verbatim-16x9.mp4",
-      "poster": "/cy-cloud-arch-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-cloud-arch-es-verbatim-16x9.mp4",
-      "poster": "/cy-cloud-arch-es-video-poster.jpg"
-    }
-  },
-  "cy-net-arch": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-net-arch-verbatim-16x9.mp4",
-      "poster": "/cy-net-arch-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-net-arch-fr-verbatim-16x9.mp4",
-      "poster": "/cy-net-arch-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-net-arch-es-verbatim-16x9.mp4",
-      "poster": "/cy-net-arch-es-video-poster.jpg"
-    }
-  },
-  "cy-secure-proto": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-secure-proto-verbatim-16x9.mp4",
-      "poster": "/cy-secure-proto-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-secure-proto-fr-verbatim-16x9.mp4",
-      "poster": "/cy-secure-proto-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-secure-proto-es-verbatim-16x9.mp4",
-      "poster": "/cy-secure-proto-es-video-poster.jpg"
-    }
-  },
-  "cy-crypto": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-crypto-verbatim-16x9.mp4",
-      "poster": "/cy-crypto-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-crypto-fr-verbatim-16x9.mp4",
-      "poster": "/cy-crypto-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-crypto-es-verbatim-16x9.mp4",
-      "poster": "/cy-crypto-es-video-poster.jpg"
-    }
-  },
-  "cy-concepts": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-concepts-verbatim-16x9.mp4",
-      "poster": "/cy-concepts-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-concepts-fr-verbatim-16x9.mp4",
-      "poster": "/cy-concepts-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-concepts-es-verbatim-16x9.mp4",
-      "poster": "/cy-concepts-es-video-poster.jpg"
-    }
-  },
-  "cy-risk": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-risk-verbatim-16x9.mp4",
-      "poster": "/cy-risk-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-risk-fr-verbatim-16x9.mp4",
-      "poster": "/cy-risk-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-risk-es-verbatim-16x9.mp4",
-      "poster": "/cy-risk-es-video-poster.jpg"
-    }
-  },
-  "cy-governance": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-governance-verbatim-16x9.mp4",
-      "poster": "/cy-governance-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-governance-fr-verbatim-16x9.mp4",
-      "poster": "/cy-governance-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-governance-es-verbatim-16x9.mp4",
-      "poster": "/cy-governance-es-video-poster.jpg"
-    }
-  },
-  "secplus-soc-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-soc-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-soc-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-soc-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-soc-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-soc-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-soc-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-hardening-vuln": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-hardening-vuln-verbatim-16x9.mp4",
-      "poster": "/secplus-hardening-vuln-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-hardening-vuln-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-hardening-vuln-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-hardening-vuln-es-verbatim-16x9.mp4",
-      "poster": "/secplus-hardening-vuln-es-video-poster.jpg"
-    }
-  },
-  "secplus-secops-tooling": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-secops-tooling-verbatim-16x9.mp4",
-      "poster": "/secplus-secops-tooling-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-secops-tooling-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-secops-tooling-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-secops-tooling-es-verbatim-16x9.mp4",
-      "poster": "/secplus-secops-tooling-es-video-poster.jpg"
-    }
-  },
-  "secplus-ir-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-ir-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-ir-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-ir-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-ir-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-ir-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-ir-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-threat-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-threat-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-threat-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-threat-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-threat-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-threat-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-threat-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-malware-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-malware-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-malware-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-malware-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-malware-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-malware-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-malware-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-social-web-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-social-web-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-social-web-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-social-web-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-social-web-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-social-web-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-social-web-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-vuln-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-vuln-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-vuln-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-vuln-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-vuln-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-vuln-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-vuln-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-cloud-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-cloud-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-cloud-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-cloud-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-cloud-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-cloud-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-cloud-scenarios-es-video-poster.jpg"
-    }
-  },
-  "cl-concepts": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-concepts-verbatim-16x9.mp4",
-      "poster": "/cl-concepts-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-concepts-fr-verbatim-16x9.mp4",
-      "poster": "/cl-concepts-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-concepts-es-verbatim-16x9.mp4",
-      "poster": "/cl-concepts-es-video-poster.jpg"
-    }
-  },
-  "cl-core-services": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-core-services-verbatim-16x9.mp4",
-      "poster": "/cl-core-services-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-core-services-fr-verbatim-16x9.mp4",
-      "poster": "/cl-core-services-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-core-services-es-verbatim-16x9.mp4",
-      "poster": "/cl-core-services-es-video-poster.jpg"
-    }
-  },
-  "cl-billing-support": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-billing-support-verbatim-16x9.mp4",
-      "poster": "/cl-billing-support-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-billing-support-fr-verbatim-16x9.mp4",
-      "poster": "/cl-billing-support-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-billing-support-es-verbatim-16x9.mp4",
-      "poster": "/cl-billing-support-es-video-poster.jpg"
-    }
-  },
-  "py-basics": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-basics-verbatim-16x9.mp4",
-      "poster": "/py-basics-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-basics-fr-verbatim-16x9.mp4",
-      "poster": "/py-basics-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-basics-es-verbatim-16x9.mp4",
-      "poster": "/py-basics-es-video-poster.jpg"
-    }
-  },
-  "py-flow": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-flow-verbatim-16x9.mp4",
-      "poster": "/py-flow-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-flow-fr-verbatim-16x9.mp4",
-      "poster": "/py-flow-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-flow-es-verbatim-16x9.mp4",
-      "poster": "/py-flow-es-video-poster.jpg"
-    }
-  },
-  "py-collections": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-collections-verbatim-16x9.mp4",
-      "poster": "/py-collections-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-collections-fr-verbatim-16x9.mp4",
-      "poster": "/py-collections-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-collections-es-verbatim-16x9.mp4",
-      "poster": "/py-collections-es-video-poster.jpg"
-    }
-  },
-  "py-files-errors": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-files-errors-verbatim-16x9.mp4",
-      "poster": "/py-files-errors-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-files-errors-fr-verbatim-16x9.mp4",
-      "poster": "/py-files-errors-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-files-errors-es-verbatim-16x9.mp4",
-      "poster": "/py-files-errors-es-video-poster.jpg"
-    }
-  },
-  "py-oop": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-oop-verbatim-16x9.mp4",
-      "poster": "/py-oop-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-oop-fr-verbatim-16x9.mp4",
-      "poster": "/py-oop-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-oop-es-verbatim-16x9.mp4",
-      "poster": "/py-oop-es-video-poster.jpg"
-    }
-  },
-  "py-automation": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-automation-verbatim-16x9.mp4",
-      "poster": "/py-automation-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-automation-fr-verbatim-16x9.mp4",
-      "poster": "/py-automation-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-automation-es-verbatim-16x9.mp4",
-      "poster": "/py-automation-es-video-poster.jpg"
-    }
-  },
-  "py-concurrency": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-concurrency-verbatim-16x9.mp4",
-      "poster": "/py-concurrency-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-concurrency-fr-verbatim-16x9.mp4",
-      "poster": "/py-concurrency-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-concurrency-es-verbatim-16x9.mp4",
-      "poster": "/py-concurrency-es-video-poster.jpg"
-    }
-  },
-  "py-testing-packaging": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-testing-packaging-verbatim-16x9.mp4",
-      "poster": "/py-testing-packaging-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-testing-packaging-fr-verbatim-16x9.mp4",
-      "poster": "/py-testing-packaging-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-testing-packaging-es-verbatim-16x9.mp4",
-      "poster": "/py-testing-packaging-es-video-poster.jpg"
-    }
-  },
-  "py-security-tools": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-security-tools-verbatim-16x9.mp4",
-      "poster": "/py-security-tools-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-security-tools-fr-verbatim-16x9.mp4",
-      "poster": "/py-security-tools-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-security-tools-es-verbatim-16x9.mp4",
-      "poster": "/py-security-tools-es-video-poster.jpg"
-    }
-  },
-  "rt-static": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-static-verbatim-16x9.mp4",
-      "poster": "/rt-static-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-static-fr-verbatim-16x9.mp4",
-      "poster": "/rt-static-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-static-es-verbatim-16x9.mp4",
-      "poster": "/rt-static-es-video-poster.jpg"
-    }
-  },
-  "rt-rip": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-rip-verbatim-16x9.mp4",
-      "poster": "/rt-rip-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-rip-fr-verbatim-16x9.mp4",
-      "poster": "/rt-rip-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-rip-es-verbatim-16x9.mp4",
-      "poster": "/rt-rip-es-video-poster.jpg"
-    }
-  },
-  "rt-eigrp": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-eigrp-verbatim-16x9.mp4",
-      "poster": "/rt-eigrp-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-eigrp-fr-verbatim-16x9.mp4",
-      "poster": "/rt-eigrp-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-eigrp-es-verbatim-16x9.mp4",
-      "poster": "/rt-eigrp-es-video-poster.jpg"
-    }
-  },
-  "rt-fundamentals": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-fundamentals-verbatim-16x9.mp4",
-      "poster": "/rt-fundamentals-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-fundamentals-fr-verbatim-16x9.mp4",
-      "poster": "/rt-fundamentals-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-fundamentals-es-verbatim-16x9.mp4",
-      "poster": "/rt-fundamentals-es-video-poster.jpg"
-    }
-  },
-  "rt-ospf": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-ospf-verbatim-16x9.mp4",
-      "poster": "/rt-ospf-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-ospf-fr-verbatim-16x9.mp4",
-      "poster": "/rt-ospf-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-ospf-es-verbatim-16x9.mp4",
-      "poster": "/rt-ospf-es-video-poster.jpg"
-    }
-  },
-  "rt-isis": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-isis-verbatim-16x9.mp4",
-      "poster": "/rt-isis-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-isis-fr-verbatim-16x9.mp4",
-      "poster": "/rt-isis-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-isis-es-verbatim-16x9.mp4",
-      "poster": "/rt-isis-es-video-poster.jpg"
-    }
-  },
-  "rt-bgp": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-bgp-verbatim-16x9.mp4",
-      "poster": "/rt-bgp-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-bgp-fr-verbatim-16x9.mp4",
-      "poster": "/rt-bgp-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-bgp-es-verbatim-16x9.mp4",
-      "poster": "/rt-bgp-es-video-poster.jpg"
-    }
-  },
-  "rt-redistribution": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-redistribution-verbatim-16x9.mp4",
-      "poster": "/rt-redistribution-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-redistribution-fr-verbatim-16x9.mp4",
-      "poster": "/rt-redistribution-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-redistribution-es-verbatim-16x9.mp4",
-      "poster": "/rt-redistribution-es-video-poster.jpg"
-    }
-  },
-  "rt-routing-troubleshooting": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-troubleshooting-verbatim-16x9.mp4",
-      "poster": "/rt-routing-troubleshooting-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-troubleshooting-fr-verbatim-16x9.mp4",
-      "poster": "/rt-routing-troubleshooting-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-troubleshooting-es-verbatim-16x9.mp4",
-      "poster": "/rt-routing-troubleshooting-es-video-poster.jpg"
-    }
-  },
-  "secplus-netarch-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-netarch-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-netarch-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-netarch-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-netarch-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-netarch-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-netarch-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-dataprotect-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-dataprotect-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-dataprotect-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-dataprotect-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-dataprotect-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-dataprotect-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-dataprotect-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-resilience-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-resilience-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-resilience-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-resilience-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-resilience-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-resilience-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-resilience-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-concepts-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-concepts-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-concepts-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-concepts-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-concepts-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-concepts-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-concepts-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-crypto-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-crypto-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-crypto-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-crypto-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-crypto-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-crypto-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-crypto-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-risk-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-risk-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-risk-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-risk-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-risk-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-risk-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-risk-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-governance-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-governance-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-governance-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-governance-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-governance-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-governance-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-governance-scenarios-es-video-poster.jpg"
-    }
-  },
-  "secplus-thirdparty-scenarios": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-thirdparty-scenarios-verbatim-16x9.mp4",
-      "poster": "/secplus-thirdparty-scenarios-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-thirdparty-scenarios-fr-verbatim-16x9.mp4",
-      "poster": "/secplus-thirdparty-scenarios-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-thirdparty-scenarios-es-verbatim-16x9.mp4",
-      "poster": "/secplus-thirdparty-scenarios-es-video-poster.jpg"
-    }
-  },
-  "cl-networking": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-networking-verbatim-16x9.mp4",
-      "poster": "/cl-networking-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-networking-fr-verbatim-16x9.mp4",
-      "poster": "/cl-networking-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-networking-es-verbatim-16x9.mp4",
-      "poster": "/cl-networking-es-video-poster.jpg"
-    }
-  },
-  "cl-architecture": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-architecture-verbatim-16x9.mp4",
-      "poster": "/cl-architecture-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-architecture-fr-verbatim-16x9.mp4",
-      "poster": "/cl-architecture-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-architecture-es-verbatim-16x9.mp4",
-      "poster": "/cl-architecture-es-video-poster.jpg"
-    }
-  },
-  "cl-containers-iac": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-containers-iac-verbatim-16x9.mp4",
-      "poster": "/cl-containers-iac-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-containers-iac-fr-verbatim-16x9.mp4",
-      "poster": "/cl-containers-iac-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-containers-iac-es-verbatim-16x9.mp4",
-      "poster": "/cl-containers-iac-es-video-poster.jpg"
-    }
-  },
-  "cl-security": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-security-verbatim-16x9.mp4",
-      "poster": "/cl-security-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-security-fr-verbatim-16x9.mp4",
-      "poster": "/cl-security-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-security-es-verbatim-16x9.mp4",
-      "poster": "/cl-security-es-video-poster.jpg"
-    }
-  },
-  "cl-ccsp": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-ccsp-verbatim-16x9.mp4",
-      "poster": "/cl-ccsp-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-ccsp-fr-verbatim-16x9.mp4",
-      "poster": "/cl-ccsp-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-ccsp-es-verbatim-16x9.mp4",
-      "poster": "/cl-ccsp-es-video-poster.jpg"
-    }
-  },
-  "cl-sre": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-sre-verbatim-16x9.mp4",
-      "poster": "/cl-sre-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-sre-fr-verbatim-16x9.mp4",
-      "poster": "/cl-sre-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-sre-es-verbatim-16x9.mp4",
-      "poster": "/cl-sre-es-video-poster.jpg"
-    }
-  },
-  "saa-iam": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-iam-verbatim-16x9.mp4",
-      "poster": "/saa-iam-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-iam-fr-verbatim-16x9.mp4",
-      "poster": "/saa-iam-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-iam-es-verbatim-16x9.mp4",
-      "poster": "/saa-iam-es-video-poster.jpg"
-    }
-  },
-  "saa-network-security": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-network-security-verbatim-16x9.mp4",
-      "poster": "/saa-network-security-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-network-security-fr-verbatim-16x9.mp4",
-      "poster": "/saa-network-security-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-network-security-es-verbatim-16x9.mp4",
-      "poster": "/saa-network-security-es-video-poster.jpg"
-    }
-  },
-  "saa-data-protection": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-data-protection-verbatim-16x9.mp4",
-      "poster": "/saa-data-protection-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-data-protection-fr-verbatim-16x9.mp4",
-      "poster": "/saa-data-protection-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-data-protection-es-verbatim-16x9.mp4",
-      "poster": "/saa-data-protection-es-video-poster.jpg"
-    }
-  },
-  "saa-ha-compute": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-ha-compute-verbatim-16x9.mp4",
-      "poster": "/saa-ha-compute-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-ha-compute-fr-verbatim-16x9.mp4",
-      "poster": "/saa-ha-compute-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-ha-compute-es-verbatim-16x9.mp4",
-      "poster": "/saa-ha-compute-es-video-poster.jpg"
-    }
-  },
-  "saa-decoupling": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-decoupling-verbatim-16x9.mp4",
-      "poster": "/saa-decoupling-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-decoupling-fr-verbatim-16x9.mp4",
-      "poster": "/saa-decoupling-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-decoupling-es-verbatim-16x9.mp4",
-      "poster": "/saa-decoupling-es-video-poster.jpg"
-    }
-  },
-  "saa-backup-dr": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-backup-dr-verbatim-16x9.mp4",
-      "poster": "/saa-backup-dr-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-backup-dr-fr-verbatim-16x9.mp4",
-      "poster": "/saa-backup-dr-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-backup-dr-es-verbatim-16x9.mp4",
-      "poster": "/saa-backup-dr-es-video-poster.jpg"
-    }
-  },
-  "saa-storage": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-verbatim-16x9.mp4",
-      "poster": "/saa-storage-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-fr-verbatim-16x9.mp4",
-      "poster": "/saa-storage-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-es-verbatim-16x9.mp4",
-      "poster": "/saa-storage-es-video-poster.jpg"
-    }
-  },
-  "saa-databases": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-databases-verbatim-16x9.mp4",
-      "poster": "/saa-databases-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-databases-fr-verbatim-16x9.mp4",
-      "poster": "/saa-databases-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-databases-es-verbatim-16x9.mp4",
-      "poster": "/saa-databases-es-video-poster.jpg"
-    }
-  },
-  "saa-caching-cdn": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-caching-cdn-verbatim-16x9.mp4",
-      "poster": "/saa-caching-cdn-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-caching-cdn-fr-verbatim-16x9.mp4",
-      "poster": "/saa-caching-cdn-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-caching-cdn-es-verbatim-16x9.mp4",
-      "poster": "/saa-caching-cdn-es-video-poster.jpg"
-    }
-  },
-  "saa-compute-cost": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-compute-cost-verbatim-16x9.mp4",
-      "poster": "/saa-compute-cost-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-compute-cost-fr-verbatim-16x9.mp4",
-      "poster": "/saa-compute-cost-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-compute-cost-es-verbatim-16x9.mp4",
-      "poster": "/saa-compute-cost-es-video-poster.jpg"
-    }
-  },
-  "saa-storage-cost": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-cost-verbatim-16x9.mp4",
-      "poster": "/saa-storage-cost-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-cost-fr-verbatim-16x9.mp4",
-      "poster": "/saa-storage-cost-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-cost-es-verbatim-16x9.mp4",
-      "poster": "/saa-storage-cost-es-video-poster.jpg"
-    }
-  },
-  "cysa-soc-foundations": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-soc-foundations-verbatim-16x9.mp4",
-      "poster": "/cysa-soc-foundations-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-soc-foundations-fr-verbatim-16x9.mp4",
-      "poster": "/cysa-soc-foundations-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-soc-foundations-es-verbatim-16x9.mp4",
-      "poster": "/cysa-soc-foundations-es-video-poster.jpg"
-    }
-  },
-  "cysa-vuln-basics": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-basics-verbatim-16x9.mp4",
-      "poster": "/cysa-vuln-basics-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-basics-fr-verbatim-16x9.mp4",
-      "poster": "/cysa-vuln-basics-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-basics-es-verbatim-16x9.mp4",
-      "poster": "/cysa-vuln-basics-es-video-poster.jpg"
-    }
-  },
-  "cysa-siem-soar": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-siem-soar-verbatim-16x9.mp4",
-      "poster": "/cysa-siem-soar-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-siem-soar-fr-verbatim-16x9.mp4",
-      "poster": "/cysa-siem-soar-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-siem-soar-es-verbatim-16x9.mp4",
-      "poster": "/cysa-siem-soar-es-video-poster.jpg"
-    }
-  },
-  "cysa-threat-hunting": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-threat-hunting-verbatim-16x9.mp4",
-      "poster": "/cysa-threat-hunting-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-threat-hunting-fr-verbatim-16x9.mp4",
-      "poster": "/cysa-threat-hunting-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-threat-hunting-es-verbatim-16x9.mp4",
-      "poster": "/cysa-threat-hunting-es-video-poster.jpg"
-    }
-  },
-  "cysa-vuln-management": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-management-verbatim-16x9.mp4",
-      "poster": "/cysa-vuln-management-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-management-fr-verbatim-16x9.mp4",
-      "poster": "/cysa-vuln-management-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-management-es-verbatim-16x9.mp4",
-      "poster": "/cysa-vuln-management-es-video-poster.jpg"
-    }
-  },
-  "cysa-incident-response": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-incident-response-benchmark-en.mp4",
-      "poster": "/cysa-incident-response-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-incident-response-benchmark-fr.mp4",
-      "poster": "/cysa-incident-response-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-incident-response-benchmark-es.mp4",
-      "poster": "/cysa-incident-response-es-video-poster.jpg"
-    }
-  },
-  "cysa-attack-frameworks": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-attack-frameworks-benchmark-en.mp4",
-      "poster": "/cysa-attack-frameworks-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-attack-frameworks-benchmark-fr.mp4",
-      "poster": "/cysa-attack-frameworks-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-attack-frameworks-benchmark-es.mp4",
-      "poster": "/cysa-attack-frameworks-es-video-poster.jpg"
-    }
-  },
-  "cysa-reporting": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-reporting-benchmark-en.mp4",
-      "poster": "/cysa-reporting-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-reporting-benchmark-fr.mp4",
-      "poster": "/cysa-reporting-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-reporting-benchmark-es.mp4",
-      "poster": "/cysa-reporting-es-video-poster.jpg"
-    }
-  },
-  "awss-threat-detect": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-threat-detect-benchmark-en.mp4",
-      "poster": "/awss-threat-detect-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-threat-detect-benchmark-fr.mp4",
-      "poster": "/awss-threat-detect-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-threat-detect-benchmark-es.mp4",
-      "poster": "/awss-threat-detect-es-video-poster.jpg"
-    }
-  },
-  "awss-logging": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-logging-benchmark-en.mp4",
-      "poster": "/awss-logging-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-logging-benchmark-fr.mp4",
-      "poster": "/awss-logging-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-logging-benchmark-es.mp4",
-      "poster": "/awss-logging-es-video-poster.jpg"
-    }
-  },
-  "awss-iam-foundations": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-foundations-benchmark-en.mp4",
-      "poster": "/awss-iam-foundations-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-foundations-benchmark-fr.mp4",
-      "poster": "/awss-iam-foundations-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-foundations-benchmark-es.mp4",
-      "poster": "/awss-iam-foundations-es-video-poster.jpg"
-    }
-  },
-  "awss-incident-response": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-incident-response-benchmark-en.mp4",
-      "poster": "/awss-incident-response-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-incident-response-benchmark-fr.mp4",
-      "poster": "/awss-incident-response-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-incident-response-benchmark-es.mp4",
-      "poster": "/awss-incident-response-es-video-poster.jpg"
-    }
-  },
-  "awss-monitor-analyze": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-monitor-analyze-benchmark-en.mp4",
-      "poster": "/awss-monitor-analyze-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-monitor-analyze-benchmark-fr.mp4",
-      "poster": "/awss-monitor-analyze-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-monitor-analyze-benchmark-es.mp4",
-      "poster": "/awss-monitor-analyze-es-video-poster.jpg"
-    }
-  },
-  "awss-network-security": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-network-security-benchmark-en.mp4",
-      "poster": "/awss-network-security-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-network-security-benchmark-fr.mp4",
-      "poster": "/awss-network-security-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-network-security-benchmark-es.mp4",
-      "poster": "/awss-network-security-es-video-poster.jpg"
-    }
-  },
-  "awss-iam-advanced": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-advanced-benchmark-en.mp4",
-      "poster": "/awss-iam-advanced-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-advanced-benchmark-fr.mp4",
-      "poster": "/awss-iam-advanced-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-advanced-benchmark-es.mp4",
-      "poster": "/awss-iam-advanced-es-video-poster.jpg"
-    }
-  },
-  "awss-data-protection": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-data-protection-benchmark-en.mp4",
-      "poster": "/awss-data-protection-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-data-protection-benchmark-fr.mp4",
-      "poster": "/awss-data-protection-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-data-protection-benchmark-es.mp4",
-      "poster": "/awss-data-protection-es-video-poster.jpg"
-    }
-  },
-  "awss-secure-compute": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-secure-compute-benchmark-en.mp4",
-      "poster": "/awss-secure-compute-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-secure-compute-benchmark-fr.mp4",
-      "poster": "/awss-secure-compute-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-secure-compute-benchmark-es.mp4",
-      "poster": "/awss-secure-compute-es-video-poster.jpg"
-    }
-  },
-  "awss-governance": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-governance-benchmark-en.mp4",
-      "poster": "/awss-governance-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-governance-benchmark-fr.mp4",
-      "poster": "/awss-governance-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-governance-benchmark-es.mp4",
-      "poster": "/awss-governance-es-video-poster.jpg"
-    }
-  },
-  "ai-ml-basics": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-ml-basics-benchmark-en.mp4",
-      "poster": "/ai-ml-basics-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-ml-basics-benchmark-fr.mp4",
-      "poster": "/ai-ml-basics-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-ml-basics-benchmark-es.mp4",
-      "poster": "/ai-ml-basics-es-video-poster.jpg"
-    }
-  },
-  "ai-dl-basics": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-dl-basics-benchmark-en.mp4",
-      "poster": "/ai-dl-basics-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-dl-basics-benchmark-fr.mp4",
-      "poster": "/ai-dl-basics-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-dl-basics-benchmark-es.mp4",
-      "poster": "/ai-dl-basics-es-video-poster.jpg"
-    }
-  },
-  "ai-llm-basics": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-llm-basics-benchmark-en.mp4",
-      "poster": "/ai-llm-basics-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-llm-basics-benchmark-fr.mp4",
-      "poster": "/ai-llm-basics-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-llm-basics-benchmark-es.mp4",
-      "poster": "/ai-llm-basics-es-video-poster.jpg"
-    }
-  },
-  "ai-rag": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-rag-benchmark-en.mp4",
-      "poster": "/ai-rag-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-rag-benchmark-fr.mp4",
-      "poster": "/ai-rag-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-rag-benchmark-es.mp4",
-      "poster": "/ai-rag-es-video-poster.jpg"
-    }
-  },
-  "ai-apis-tools": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-apis-tools-benchmark-en.mp4",
-      "poster": "/ai-apis-tools-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-apis-tools-benchmark-fr.mp4",
-      "poster": "/ai-apis-tools-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-apis-tools-benchmark-es.mp4",
-      "poster": "/ai-apis-tools-es-video-poster.jpg"
-    }
-  },
-  "ai-finetune-eval": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-finetune-eval-benchmark-en.mp4",
-      "poster": "/ai-finetune-eval-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-finetune-eval-benchmark-fr.mp4",
-      "poster": "/ai-finetune-eval-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-finetune-eval-benchmark-es.mp4",
-      "poster": "/ai-finetune-eval-es-video-poster.jpg"
-    }
-  },
-  "ai-agents": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-agents-benchmark-en.mp4",
-      "poster": "/ai-agents-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-agents-benchmark-fr.mp4",
-      "poster": "/ai-agents-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-agents-benchmark-es.mp4",
-      "poster": "/ai-agents-es-video-poster.jpg"
-    }
-  },
-  "ai-security": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-security-benchmark-en.mp4",
-      "poster": "/ai-security-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-security-benchmark-fr.mp4",
-      "poster": "/ai-security-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-security-benchmark-es.mp4",
-      "poster": "/ai-security-es-video-poster.jpg"
-    }
-  },
-  "sec-801-ai": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-ai-benchmark-en.mp4",
-      "poster": "/sec-801-ai-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-ai-benchmark-fr.mp4",
-      "poster": "/sec-801-ai-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-ai-benchmark-es.mp4",
-      "poster": "/sec-801-ai-es-video-poster.jpg"
-    }
-  },
-  "sec-801-attacks": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-attacks-benchmark-en.mp4",
-      "poster": "/sec-801-attacks-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-attacks-benchmark-fr.mp4",
-      "poster": "/sec-801-attacks-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-attacks-benchmark-es.mp4",
-      "poster": "/sec-801-attacks-es-video-poster.jpg"
-    }
-  },
-  "sec-801-defence": {
-    "en": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-defence-benchmark-en.mp4",
-      "poster": "/sec-801-defence-video-poster.jpg"
-    },
-    "fr": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-defence-benchmark-fr.mp4",
-      "poster": "/sec-801-defence-fr-video-poster.jpg"
-    },
-    "es": {
-      "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-defence-benchmark-es.mp4",
-      "poster": "/sec-801-defence-es-video-poster.jpg"
-    }
+ "sec-malware": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-malware-verbatim-16x9-faststart.mp4",
+   "poster": "/sec-malware-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-malware-fr-verbatim-16x9.mp4",
+   "poster": "/sec-malware-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-malware-es-verbatim-16x9.mp4",
+   "poster": "/sec-malware-es-video-poster.jpg"
   }
+ },
+ "net-osi": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-osi-verbatim-16x9-faststart.mp4",
+   "poster": "/net-osi-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-osi-fr-verbatim-16x9.mp4",
+   "poster": "/net-osi-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-osi-es-verbatim-16x9.mp4",
+   "poster": "/net-osi-es-video-poster.jpg"
+  }
+ },
+ "net-ports": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ports-verbatim-16x9-faststart.mp4",
+   "poster": "/net-ports-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ports-fr-verbatim-16x9.mp4",
+   "poster": "/net-ports-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ports-es-verbatim-16x9.mp4",
+   "poster": "/net-ports-es-video-poster.jpg"
+  }
+ },
+ "net-devices-media": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-devices-media-verbatim-16x9-faststart.mp4",
+   "poster": "/net-devices-media-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-devices-media-fr-verbatim-16x9.mp4",
+   "poster": "/net-devices-media-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-devices-media-es-verbatim-16x9.mp4",
+   "poster": "/net-devices-media-es-video-poster.jpg"
+  }
+ },
+ "net-ip-subnet": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ip-subnet-verbatim-16x9-faststart.mp4",
+   "poster": "/net-ip-subnet-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ip-subnet-fr-verbatim-16x9.mp4",
+   "poster": "/net-ip-subnet-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ip-subnet-es-verbatim-16x9.mp4",
+   "poster": "/net-ip-subnet-es-video-poster.jpg"
+  }
+ },
+ "net-switch-route": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-switch-route-verbatim-16x9-faststart.mp4",
+   "poster": "/net-switch-route-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-switch-route-fr-verbatim-16x9.mp4",
+   "poster": "/net-switch-route-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-switch-route-es-verbatim-16x9.mp4",
+   "poster": "/net-switch-route-es-video-poster.jpg"
+  }
+ },
+ "net-services-wireless": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-services-wireless-verbatim-16x9-faststart.mp4",
+   "poster": "/net-services-wireless-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-services-wireless-fr-verbatim-16x9.mp4",
+   "poster": "/net-services-wireless-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-services-wireless-es-verbatim-16x9.mp4",
+   "poster": "/net-services-wireless-es-video-poster.jpg"
+  }
+ },
+ "net-troubleshoot": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-troubleshoot-verbatim-16x9.mp4",
+   "poster": "/net-troubleshoot-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-troubleshoot-fr-verbatim-16x9.mp4",
+   "poster": "/net-troubleshoot-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-troubleshoot-es-verbatim-16x9.mp4",
+   "poster": "/net-troubleshoot-es-video-poster.jpg"
+  }
+ },
+ "net-ops": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ops-verbatim-16x9.mp4",
+   "poster": "/net-ops-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ops-fr-verbatim-16x9.mp4",
+   "poster": "/net-ops-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-ops-es-verbatim-16x9.mp4",
+   "poster": "/net-ops-es-video-poster.jpg"
+  }
+ },
+ "net-security": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-security-verbatim-16x9.mp4",
+   "poster": "/net-security-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-security-fr-verbatim-16x9.mp4",
+   "poster": "/net-security-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/net-security-es-verbatim-16x9.mp4",
+   "poster": "/net-security-es-video-poster.jpg"
+  }
+ },
+ "rt-routing-security": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-security-verbatim-16x9.mp4",
+   "poster": "/rt-routing-security-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-security-fr-verbatim-16x9.mp4",
+   "poster": "/rt-routing-security-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-security-es-verbatim-16x9.mp4",
+   "poster": "/rt-routing-security-es-video-poster.jpg"
+  }
+ },
+ "it-what-is-it": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-what-is-it-verbatim-16x9.mp4",
+   "poster": "/it-what-is-it-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-what-is-it-fr-verbatim-16x9.mp4",
+   "poster": "/it-what-is-it-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-what-is-it-es-verbatim-16x9.mp4",
+   "poster": "/it-what-is-it-es-video-poster.jpg"
+  }
+ },
+ "sec-ops": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ops-verbatim-16x9.mp4",
+   "poster": "/sec-ops-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ops-fr-verbatim-16x9.mp4",
+   "poster": "/sec-ops-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ops-es-verbatim-16x9.mp4",
+   "poster": "/sec-ops-es-video-poster.jpg"
+  }
+ },
+ "sec-governance": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-governance-verbatim-16x9.mp4",
+   "poster": "/sec-governance-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-governance-fr-verbatim-16x9.mp4",
+   "poster": "/sec-governance-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-governance-es-verbatim-16x9.mp4",
+   "poster": "/sec-governance-es-video-poster.jpg"
+  }
+ },
+ "sec-ai-apps": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-verbatim-16x9.mp4",
+   "poster": "/sec-ai-apps-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-fr-verbatim-16x9.mp4",
+   "poster": "/sec-ai-apps-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-ai-apps-es-verbatim-16x9.mp4",
+   "poster": "/sec-ai-apps-es-video-poster.jpg"
+  }
+ },
+ "it-hardware": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-hardware-verbatim-16x9.mp4",
+   "poster": "/it-hardware-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-hardware-fr-verbatim-16x9.mp4",
+   "poster": "/it-hardware-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-hardware-es-verbatim-16x9.mp4",
+   "poster": "/it-hardware-es-video-poster.jpg"
+  }
+ },
+ "it-binary-basics": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-binary-basics-verbatim-16x9.mp4",
+   "poster": "/it-binary-basics-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-binary-basics-fr-verbatim-16x9.mp4",
+   "poster": "/it-binary-basics-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-binary-basics-es-verbatim-16x9.mp4",
+   "poster": "/it-binary-basics-es-video-poster.jpg"
+  }
+ },
+ "it-os-boot": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-os-boot-verbatim-16x9.mp4",
+   "poster": "/it-os-boot-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-os-boot-fr-verbatim-16x9.mp4",
+   "poster": "/it-os-boot-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-os-boot-es-verbatim-16x9.mp4",
+   "poster": "/it-os-boot-es-video-poster.jpg"
+  }
+ },
+ "it-storage-memory": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-storage-memory-verbatim-16x9.mp4",
+   "poster": "/it-storage-memory-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-storage-memory-fr-verbatim-16x9.mp4",
+   "poster": "/it-storage-memory-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-storage-memory-es-verbatim-16x9.mp4",
+   "poster": "/it-storage-memory-es-video-poster.jpg"
+  }
+ },
+ "it-files-cli": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-files-cli-verbatim-16x9.mp4",
+   "poster": "/it-files-cli-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-files-cli-fr-verbatim-16x9.mp4",
+   "poster": "/it-files-cli-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/it-files-cli-es-verbatim-16x9.mp4",
+   "poster": "/it-files-cli-es-video-poster.jpg"
+  }
+ },
+ "lx-cli": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-cli-verbatim-16x9.mp4",
+   "poster": "/lx-cli-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-cli-fr-verbatim-16x9.mp4",
+   "poster": "/lx-cli-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-cli-es-verbatim-16x9.mp4",
+   "poster": "/lx-cli-es-video-poster.jpg"
+  }
+ },
+ "lx-perms": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-perms-verbatim-16x9.mp4",
+   "poster": "/lx-perms-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-perms-fr-verbatim-16x9.mp4",
+   "poster": "/lx-perms-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-perms-es-verbatim-16x9.mp4",
+   "poster": "/lx-perms-es-video-poster.jpg"
+  }
+ },
+ "lx-users": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-users-verbatim-16x9.mp4",
+   "poster": "/lx-users-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-users-fr-verbatim-16x9.mp4",
+   "poster": "/lx-users-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-users-es-verbatim-16x9.mp4",
+   "poster": "/lx-users-es-video-poster.jpg"
+  }
+ },
+ "lx-text": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-text-verbatim-16x9.mp4",
+   "poster": "/lx-text-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-text-fr-verbatim-16x9.mp4",
+   "poster": "/lx-text-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-text-es-verbatim-16x9.mp4",
+   "poster": "/lx-text-es-video-poster.jpg"
+  }
+ },
+ "lx-packages": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-packages-verbatim-16x9.mp4",
+   "poster": "/lx-packages-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-packages-fr-verbatim-16x9.mp4",
+   "poster": "/lx-packages-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-packages-es-verbatim-16x9.mp4",
+   "poster": "/lx-packages-es-video-poster.jpg"
+  }
+ },
+ "lx-systemd": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-systemd-verbatim-16x9.mp4",
+   "poster": "/lx-systemd-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-systemd-fr-verbatim-16x9.mp4",
+   "poster": "/lx-systemd-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-systemd-es-verbatim-16x9.mp4",
+   "poster": "/lx-systemd-es-video-poster.jpg"
+  }
+ },
+ "lx-network": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-network-verbatim-16x9.mp4",
+   "poster": "/lx-network-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-network-fr-verbatim-16x9.mp4",
+   "poster": "/lx-network-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-network-es-verbatim-16x9.mp4",
+   "poster": "/lx-network-es-video-poster.jpg"
+  }
+ },
+ "lx-bash": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-bash-verbatim-16x9.mp4",
+   "poster": "/lx-bash-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-bash-fr-verbatim-16x9.mp4",
+   "poster": "/lx-bash-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-bash-es-verbatim-16x9.mp4",
+   "poster": "/lx-bash-es-video-poster.jpg"
+  }
+ },
+ "lx-logs": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-logs-verbatim-16x9.mp4",
+   "poster": "/lx-logs-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-logs-fr-verbatim-16x9.mp4",
+   "poster": "/lx-logs-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-logs-es-verbatim-16x9.mp4",
+   "poster": "/lx-logs-es-video-poster.jpg"
+  }
+ },
+ "lx-secure": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-verbatim-16x9.mp4",
+   "poster": "/lx-secure-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-fr-verbatim-16x9.mp4",
+   "poster": "/lx-secure-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/lx-secure-es-verbatim-16x9.mp4",
+   "poster": "/lx-secure-es-video-poster.jpg"
+  }
+ },
+ "sec-concepts": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-concepts-verbatim-16x9.mp4",
+   "poster": "/sec-concepts-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-concepts-fr-verbatim-16x9.mp4",
+   "poster": "/sec-concepts-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-concepts-es-verbatim-16x9.mp4",
+   "poster": "/sec-concepts-es-video-poster.jpg"
+  }
+ },
+ "sec-threats": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-threats-verbatim-16x9.mp4",
+   "poster": "/sec-threats-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-threats-fr-verbatim-16x9.mp4",
+   "poster": "/sec-threats-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-threats-es-verbatim-16x9.mp4",
+   "poster": "/sec-threats-es-video-poster.jpg"
+  }
+ },
+ "sec-crypto": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-crypto-verbatim-16x9.mp4",
+   "poster": "/sec-crypto-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-crypto-fr-verbatim-16x9.mp4",
+   "poster": "/sec-crypto-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-crypto-es-verbatim-16x9.mp4",
+   "poster": "/sec-crypto-es-video-poster.jpg"
+  }
+ },
+ "sec-iam": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-iam-verbatim-16x9.mp4",
+   "poster": "/sec-iam-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-iam-fr-verbatim-16x9.mp4",
+   "poster": "/sec-iam-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-iam-es-verbatim-16x9.mp4",
+   "poster": "/sec-iam-es-video-poster.jpg"
+  }
+ },
+ "sec-architecture": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-architecture-verbatim-16x9.mp4",
+   "poster": "/sec-architecture-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-architecture-fr-verbatim-16x9.mp4",
+   "poster": "/sec-architecture-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-architecture-es-verbatim-16x9.mp4",
+   "poster": "/sec-architecture-es-video-poster.jpg"
+  }
+ },
+ "cy-linux": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-linux-verbatim-16x9.mp4",
+   "poster": "/cy-linux-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-linux-fr-verbatim-16x9.mp4",
+   "poster": "/cy-linux-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-linux-es-verbatim-16x9.mp4",
+   "poster": "/cy-linux-es-video-poster.jpg"
+  }
+ },
+ "cy-frameworks": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-frameworks-verbatim-16x9.mp4",
+   "poster": "/cy-frameworks-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-frameworks-fr-verbatim-16x9.mp4",
+   "poster": "/cy-frameworks-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-frameworks-es-verbatim-16x9.mp4",
+   "poster": "/cy-frameworks-es-video-poster.jpg"
+  }
+ },
+ "cy-soc": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-soc-verbatim-16x9.mp4",
+   "poster": "/cy-soc-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-soc-fr-verbatim-16x9.mp4",
+   "poster": "/cy-soc-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-soc-es-verbatim-16x9.mp4",
+   "poster": "/cy-soc-es-video-poster.jpg"
+  }
+ },
+ "cissp-mindset": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-mindset-verbatim-16x9.mp4",
+   "poster": "/cissp-mindset-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-mindset-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-mindset-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-mindset-es-verbatim-16x9.mp4",
+   "poster": "/cissp-mindset-es-video-poster.jpg"
+  }
+ },
+ "cissp-d1": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d1-verbatim-16x9.mp4",
+   "poster": "/cissp-d1-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d1-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d1-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d1-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d1-es-video-poster.jpg"
+  }
+ },
+ "cissp-d1b": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d1b-verbatim-16x9.mp4",
+   "poster": "/cissp-d1b-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d1b-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d1b-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d1b-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d1b-es-video-poster.jpg"
+  }
+ },
+ "cissp-d2": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d2-verbatim-16x9.mp4",
+   "poster": "/cissp-d2-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d2-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d2-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d2-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d2-es-video-poster.jpg"
+  }
+ },
+ "cissp-d2b": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d2b-verbatim-16x9.mp4",
+   "poster": "/cissp-d2b-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d2b-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d2b-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d2b-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d2b-es-video-poster.jpg"
+  }
+ },
+ "cissp-d3": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3-verbatim-16x9.mp4",
+   "poster": "/cissp-d3-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d3-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d3-es-video-poster.jpg"
+  }
+ },
+ "cissp-d3b": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3b-verbatim-16x9.mp4",
+   "poster": "/cissp-d3b-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3b-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d3b-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d3b-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d3b-es-video-poster.jpg"
+  }
+ },
+ "cissp-d4": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4-verbatim-16x9.mp4",
+   "poster": "/cissp-d4-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d4-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d4-es-video-poster.jpg"
+  }
+ },
+ "cissp-d4b": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4b-verbatim-16x9.mp4",
+   "poster": "/cissp-d4b-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4b-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d4b-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d4b-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d4b-es-video-poster.jpg"
+  }
+ },
+ "cissp-d5": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d5-verbatim-16x9.mp4",
+   "poster": "/cissp-d5-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d5-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d5-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d5-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d5-es-video-poster.jpg"
+  }
+ },
+ "cissp-d5b": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d5b-verbatim-16x9.mp4",
+   "poster": "/cissp-d5b-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d5b-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d5b-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d5b-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d5b-es-video-poster.jpg"
+  }
+ },
+ "cissp-d6": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d6-verbatim-16x9.mp4",
+   "poster": "/cissp-d6-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d6-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d6-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d6-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d6-es-video-poster.jpg"
+  }
+ },
+ "cissp-d6b": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d6b-verbatim-16x9.mp4",
+   "poster": "/cissp-d6b-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d6b-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d6b-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d6b-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d6b-es-video-poster.jpg"
+  }
+ },
+ "cissp-d7": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7-verbatim-16x9.mp4",
+   "poster": "/cissp-d7-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d7-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d7-es-video-poster.jpg"
+  }
+ },
+ "cissp-d7b": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7b-verbatim-16x9.mp4",
+   "poster": "/cissp-d7b-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7b-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d7b-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d7b-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d7b-es-video-poster.jpg"
+  }
+ },
+ "cissp-d8": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8-verbatim-16x9.mp4",
+   "poster": "/cissp-d8-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d8-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d8-es-video-poster.jpg"
+  }
+ },
+ "cissp-d8b": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8b-verbatim-16x9.mp4",
+   "poster": "/cissp-d8b-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8b-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-d8b-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-d8b-es-verbatim-16x9.mp4",
+   "poster": "/cissp-d8b-es-video-poster.jpg"
+  }
+ },
+ "cissp-cap-d1": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d1-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d1-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d1-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d1-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d1-es-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d1-es-video-poster.jpg"
+  }
+ },
+ "cissp-cap-d2": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d2-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d2-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d2-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d2-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d2-es-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d2-es-video-poster.jpg"
+  }
+ },
+ "cissp-cap-d3": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d3-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d3-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d3-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d3-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d3-es-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d3-es-video-poster.jpg"
+  }
+ },
+ "cissp-cap-d4": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d4-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d4-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d4-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d4-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d4-es-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d4-es-video-poster.jpg"
+  }
+ },
+ "cissp-cap-d5": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d5-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d5-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d5-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d5-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d5-es-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d5-es-video-poster.jpg"
+  }
+ },
+ "cissp-cap-d6": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d6-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d6-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d6-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d6-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d6-es-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d6-es-video-poster.jpg"
+  }
+ },
+ "cissp-cap-d7": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d7-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d7-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d7-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d7-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d7-es-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d7-es-video-poster.jpg"
+  }
+ },
+ "cissp-cap-d8": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d8-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d8-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d8-fr-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d8-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cissp-cap-d8-es-verbatim-16x9.mp4",
+   "poster": "/cissp-cap-d8-es-video-poster.jpg"
+  }
+ },
+ "cy-web": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-web-verbatim-16x9.mp4",
+   "poster": "/cy-web-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-web-fr-verbatim-16x9.mp4",
+   "poster": "/cy-web-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-web-es-verbatim-16x9.mp4",
+   "poster": "/cy-web-es-video-poster.jpg"
+  }
+ },
+ "cy-pentest": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-pentest-verbatim-16x9.mp4",
+   "poster": "/cy-pentest-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-pentest-fr-verbatim-16x9.mp4",
+   "poster": "/cy-pentest-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-pentest-es-verbatim-16x9.mp4",
+   "poster": "/cy-pentest-es-video-poster.jpg"
+  }
+ },
+ "cy-detection": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-verbatim-16x9.mp4",
+   "poster": "/cy-detection-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-fr-verbatim-16x9.mp4",
+   "poster": "/cy-detection-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-es-verbatim-16x9.mp4",
+   "poster": "/cy-detection-es-video-poster.jpg"
+  }
+ },
+ "cy-ir-forensics": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ir-forensics-verbatim-16x9.mp4",
+   "poster": "/cy-ir-forensics-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ir-forensics-fr-verbatim-16x9.mp4",
+   "poster": "/cy-ir-forensics-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ir-forensics-es-verbatim-16x9.mp4",
+   "poster": "/cy-ir-forensics-es-video-poster.jpg"
+  }
+ },
+ "cy-ad-cloud-attacks": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ad-cloud-attacks-verbatim-16x9.mp4",
+   "poster": "/cy-ad-cloud-attacks-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ad-cloud-attacks-fr-verbatim-16x9.mp4",
+   "poster": "/cy-ad-cloud-attacks-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-ad-cloud-attacks-es-verbatim-16x9.mp4",
+   "poster": "/cy-ad-cloud-attacks-es-video-poster.jpg"
+  }
+ },
+ "cy-threat-intel": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-intel-verbatim-16x9.mp4",
+   "poster": "/cy-threat-intel-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-intel-fr-verbatim-16x9.mp4",
+   "poster": "/cy-threat-intel-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-intel-es-verbatim-16x9.mp4",
+   "poster": "/cy-threat-intel-es-video-poster.jpg"
+  }
+ },
+ "cy-detection-labs": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-labs-verbatim-16x9.mp4",
+   "poster": "/cy-detection-labs-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-labs-fr-verbatim-16x9.mp4",
+   "poster": "/cy-detection-labs-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-detection-labs-es-verbatim-16x9.mp4",
+   "poster": "/cy-detection-labs-es-video-poster.jpg"
+  }
+ },
+ "cy-threat-actors": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-actors-verbatim-16x9.mp4",
+   "poster": "/cy-threat-actors-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-actors-fr-verbatim-16x9.mp4",
+   "poster": "/cy-threat-actors-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-threat-actors-es-verbatim-16x9.mp4",
+   "poster": "/cy-threat-actors-es-video-poster.jpg"
+  }
+ },
+ "cy-malware": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-malware-verbatim-16x9.mp4",
+   "poster": "/cy-malware-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-malware-fr-verbatim-16x9.mp4",
+   "poster": "/cy-malware-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-malware-es-verbatim-16x9.mp4",
+   "poster": "/cy-malware-es-video-poster.jpg"
+  }
+ },
+ "cy-vulns": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-vulns-verbatim-16x9.mp4",
+   "poster": "/cy-vulns-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-vulns-fr-verbatim-16x9.mp4",
+   "poster": "/cy-vulns-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-vulns-es-verbatim-16x9.mp4",
+   "poster": "/cy-vulns-es-video-poster.jpg"
+  }
+ },
+ "cy-cloud-arch": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-cloud-arch-verbatim-16x9.mp4",
+   "poster": "/cy-cloud-arch-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-cloud-arch-fr-verbatim-16x9.mp4",
+   "poster": "/cy-cloud-arch-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-cloud-arch-es-verbatim-16x9.mp4",
+   "poster": "/cy-cloud-arch-es-video-poster.jpg"
+  }
+ },
+ "cy-net-arch": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-net-arch-verbatim-16x9.mp4",
+   "poster": "/cy-net-arch-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-net-arch-fr-verbatim-16x9.mp4",
+   "poster": "/cy-net-arch-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-net-arch-es-verbatim-16x9.mp4",
+   "poster": "/cy-net-arch-es-video-poster.jpg"
+  }
+ },
+ "cy-secure-proto": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-secure-proto-verbatim-16x9.mp4",
+   "poster": "/cy-secure-proto-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-secure-proto-fr-verbatim-16x9.mp4",
+   "poster": "/cy-secure-proto-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-secure-proto-es-verbatim-16x9.mp4",
+   "poster": "/cy-secure-proto-es-video-poster.jpg"
+  }
+ },
+ "cy-crypto": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-crypto-verbatim-16x9.mp4",
+   "poster": "/cy-crypto-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-crypto-fr-verbatim-16x9.mp4",
+   "poster": "/cy-crypto-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-crypto-es-verbatim-16x9.mp4",
+   "poster": "/cy-crypto-es-video-poster.jpg"
+  }
+ },
+ "cy-concepts": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-concepts-verbatim-16x9.mp4",
+   "poster": "/cy-concepts-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-concepts-fr-verbatim-16x9.mp4",
+   "poster": "/cy-concepts-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-concepts-es-verbatim-16x9.mp4",
+   "poster": "/cy-concepts-es-video-poster.jpg"
+  }
+ },
+ "cy-risk": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-risk-verbatim-16x9.mp4",
+   "poster": "/cy-risk-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-risk-fr-verbatim-16x9.mp4",
+   "poster": "/cy-risk-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-risk-es-verbatim-16x9.mp4",
+   "poster": "/cy-risk-es-video-poster.jpg"
+  }
+ },
+ "cy-governance": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-governance-verbatim-16x9.mp4",
+   "poster": "/cy-governance-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-governance-fr-verbatim-16x9.mp4",
+   "poster": "/cy-governance-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cy-governance-es-verbatim-16x9.mp4",
+   "poster": "/cy-governance-es-video-poster.jpg"
+  }
+ },
+ "secplus-soc-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-soc-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-soc-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-soc-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-soc-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-soc-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-soc-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-hardening-vuln": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-hardening-vuln-verbatim-16x9.mp4",
+   "poster": "/secplus-hardening-vuln-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-hardening-vuln-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-hardening-vuln-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-hardening-vuln-es-verbatim-16x9.mp4",
+   "poster": "/secplus-hardening-vuln-es-video-poster.jpg"
+  }
+ },
+ "secplus-secops-tooling": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-secops-tooling-verbatim-16x9.mp4",
+   "poster": "/secplus-secops-tooling-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-secops-tooling-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-secops-tooling-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-secops-tooling-es-verbatim-16x9.mp4",
+   "poster": "/secplus-secops-tooling-es-video-poster.jpg"
+  }
+ },
+ "secplus-ir-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-ir-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-ir-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-ir-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-ir-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-ir-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-ir-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-threat-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-threat-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-threat-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-threat-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-threat-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-threat-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-threat-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-malware-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-malware-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-malware-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-malware-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-malware-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-malware-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-malware-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-social-web-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-social-web-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-social-web-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-social-web-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-social-web-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-social-web-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-social-web-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-vuln-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-vuln-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-vuln-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-vuln-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-vuln-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-vuln-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-vuln-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-cloud-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-cloud-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-cloud-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-cloud-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-cloud-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-cloud-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-cloud-scenarios-es-video-poster.jpg"
+  }
+ },
+ "cl-concepts": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-concepts-verbatim-16x9.mp4",
+   "poster": "/cl-concepts-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-concepts-fr-verbatim-16x9.mp4",
+   "poster": "/cl-concepts-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-concepts-es-verbatim-16x9.mp4",
+   "poster": "/cl-concepts-es-video-poster.jpg"
+  }
+ },
+ "cl-core-services": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-core-services-verbatim-16x9.mp4",
+   "poster": "/cl-core-services-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-core-services-fr-verbatim-16x9.mp4",
+   "poster": "/cl-core-services-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-core-services-es-verbatim-16x9.mp4",
+   "poster": "/cl-core-services-es-video-poster.jpg"
+  }
+ },
+ "cl-billing-support": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-billing-support-verbatim-16x9.mp4",
+   "poster": "/cl-billing-support-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-billing-support-fr-verbatim-16x9.mp4",
+   "poster": "/cl-billing-support-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-billing-support-es-verbatim-16x9.mp4",
+   "poster": "/cl-billing-support-es-video-poster.jpg"
+  }
+ },
+ "py-basics": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-basics-verbatim-16x9.mp4",
+   "poster": "/py-basics-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-basics-fr-verbatim-16x9.mp4",
+   "poster": "/py-basics-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-basics-es-verbatim-16x9.mp4",
+   "poster": "/py-basics-es-video-poster.jpg"
+  }
+ },
+ "py-flow": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-flow-verbatim-16x9.mp4",
+   "poster": "/py-flow-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-flow-fr-verbatim-16x9.mp4",
+   "poster": "/py-flow-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-flow-es-verbatim-16x9.mp4",
+   "poster": "/py-flow-es-video-poster.jpg"
+  }
+ },
+ "py-collections": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-collections-verbatim-16x9.mp4",
+   "poster": "/py-collections-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-collections-fr-verbatim-16x9.mp4",
+   "poster": "/py-collections-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-collections-es-verbatim-16x9.mp4",
+   "poster": "/py-collections-es-video-poster.jpg"
+  }
+ },
+ "py-files-errors": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-files-errors-verbatim-16x9.mp4",
+   "poster": "/py-files-errors-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-files-errors-fr-verbatim-16x9.mp4",
+   "poster": "/py-files-errors-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-files-errors-es-verbatim-16x9.mp4",
+   "poster": "/py-files-errors-es-video-poster.jpg"
+  }
+ },
+ "py-oop": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-oop-verbatim-16x9.mp4",
+   "poster": "/py-oop-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-oop-fr-verbatim-16x9.mp4",
+   "poster": "/py-oop-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-oop-es-verbatim-16x9.mp4",
+   "poster": "/py-oop-es-video-poster.jpg"
+  }
+ },
+ "py-automation": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-automation-verbatim-16x9.mp4",
+   "poster": "/py-automation-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-automation-fr-verbatim-16x9.mp4",
+   "poster": "/py-automation-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-automation-es-verbatim-16x9.mp4",
+   "poster": "/py-automation-es-video-poster.jpg"
+  }
+ },
+ "py-concurrency": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-concurrency-verbatim-16x9.mp4",
+   "poster": "/py-concurrency-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-concurrency-fr-verbatim-16x9.mp4",
+   "poster": "/py-concurrency-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-concurrency-es-verbatim-16x9.mp4",
+   "poster": "/py-concurrency-es-video-poster.jpg"
+  }
+ },
+ "py-testing-packaging": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-testing-packaging-verbatim-16x9.mp4",
+   "poster": "/py-testing-packaging-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-testing-packaging-fr-verbatim-16x9.mp4",
+   "poster": "/py-testing-packaging-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-testing-packaging-es-verbatim-16x9.mp4",
+   "poster": "/py-testing-packaging-es-video-poster.jpg"
+  }
+ },
+ "py-security-tools": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-security-tools-verbatim-16x9.mp4",
+   "poster": "/py-security-tools-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-security-tools-fr-verbatim-16x9.mp4",
+   "poster": "/py-security-tools-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/py-security-tools-es-verbatim-16x9.mp4",
+   "poster": "/py-security-tools-es-video-poster.jpg"
+  }
+ },
+ "rt-static": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-static-verbatim-16x9.mp4",
+   "poster": "/rt-static-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-static-fr-verbatim-16x9.mp4",
+   "poster": "/rt-static-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-static-es-verbatim-16x9.mp4",
+   "poster": "/rt-static-es-video-poster.jpg"
+  }
+ },
+ "rt-rip": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-rip-verbatim-16x9.mp4",
+   "poster": "/rt-rip-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-rip-fr-verbatim-16x9.mp4",
+   "poster": "/rt-rip-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-rip-es-verbatim-16x9.mp4",
+   "poster": "/rt-rip-es-video-poster.jpg"
+  }
+ },
+ "rt-eigrp": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-eigrp-verbatim-16x9.mp4",
+   "poster": "/rt-eigrp-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-eigrp-fr-verbatim-16x9.mp4",
+   "poster": "/rt-eigrp-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-eigrp-es-verbatim-16x9.mp4",
+   "poster": "/rt-eigrp-es-video-poster.jpg"
+  }
+ },
+ "rt-fundamentals": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-fundamentals-verbatim-16x9.mp4",
+   "poster": "/rt-fundamentals-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-fundamentals-fr-verbatim-16x9.mp4",
+   "poster": "/rt-fundamentals-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-fundamentals-es-verbatim-16x9.mp4",
+   "poster": "/rt-fundamentals-es-video-poster.jpg"
+  }
+ },
+ "rt-ospf": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-ospf-verbatim-16x9.mp4",
+   "poster": "/rt-ospf-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-ospf-fr-verbatim-16x9.mp4",
+   "poster": "/rt-ospf-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-ospf-es-verbatim-16x9.mp4",
+   "poster": "/rt-ospf-es-video-poster.jpg"
+  }
+ },
+ "rt-isis": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-isis-verbatim-16x9.mp4",
+   "poster": "/rt-isis-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-isis-fr-verbatim-16x9.mp4",
+   "poster": "/rt-isis-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-isis-es-verbatim-16x9.mp4",
+   "poster": "/rt-isis-es-video-poster.jpg"
+  }
+ },
+ "rt-bgp": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-bgp-verbatim-16x9.mp4",
+   "poster": "/rt-bgp-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-bgp-fr-verbatim-16x9.mp4",
+   "poster": "/rt-bgp-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-bgp-es-verbatim-16x9.mp4",
+   "poster": "/rt-bgp-es-video-poster.jpg"
+  }
+ },
+ "rt-redistribution": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-redistribution-verbatim-16x9.mp4",
+   "poster": "/rt-redistribution-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-redistribution-fr-verbatim-16x9.mp4",
+   "poster": "/rt-redistribution-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-redistribution-es-verbatim-16x9.mp4",
+   "poster": "/rt-redistribution-es-video-poster.jpg"
+  }
+ },
+ "rt-routing-troubleshooting": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-troubleshooting-verbatim-16x9.mp4",
+   "poster": "/rt-routing-troubleshooting-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-troubleshooting-fr-verbatim-16x9.mp4",
+   "poster": "/rt-routing-troubleshooting-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/rt-routing-troubleshooting-es-verbatim-16x9.mp4",
+   "poster": "/rt-routing-troubleshooting-es-video-poster.jpg"
+  }
+ },
+ "secplus-netarch-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-netarch-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-netarch-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-netarch-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-netarch-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-netarch-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-netarch-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-dataprotect-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-dataprotect-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-dataprotect-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-dataprotect-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-dataprotect-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-dataprotect-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-dataprotect-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-resilience-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-resilience-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-resilience-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-resilience-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-resilience-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-resilience-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-resilience-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-concepts-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-concepts-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-concepts-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-concepts-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-concepts-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-concepts-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-concepts-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-crypto-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-crypto-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-crypto-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-crypto-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-crypto-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-crypto-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-crypto-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-risk-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-risk-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-risk-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-risk-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-risk-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-risk-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-risk-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-governance-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-governance-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-governance-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-governance-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-governance-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-governance-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-governance-scenarios-es-video-poster.jpg"
+  }
+ },
+ "secplus-thirdparty-scenarios": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-thirdparty-scenarios-verbatim-16x9.mp4",
+   "poster": "/secplus-thirdparty-scenarios-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-thirdparty-scenarios-fr-verbatim-16x9.mp4",
+   "poster": "/secplus-thirdparty-scenarios-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/secplus-thirdparty-scenarios-es-verbatim-16x9.mp4",
+   "poster": "/secplus-thirdparty-scenarios-es-video-poster.jpg"
+  }
+ },
+ "cl-networking": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-networking-verbatim-16x9.mp4",
+   "poster": "/cl-networking-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-networking-fr-verbatim-16x9.mp4",
+   "poster": "/cl-networking-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-networking-es-verbatim-16x9.mp4",
+   "poster": "/cl-networking-es-video-poster.jpg"
+  }
+ },
+ "cl-architecture": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-architecture-verbatim-16x9.mp4",
+   "poster": "/cl-architecture-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-architecture-fr-verbatim-16x9.mp4",
+   "poster": "/cl-architecture-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-architecture-es-verbatim-16x9.mp4",
+   "poster": "/cl-architecture-es-video-poster.jpg"
+  }
+ },
+ "cl-containers-iac": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-containers-iac-verbatim-16x9.mp4",
+   "poster": "/cl-containers-iac-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-containers-iac-fr-verbatim-16x9.mp4",
+   "poster": "/cl-containers-iac-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-containers-iac-es-verbatim-16x9.mp4",
+   "poster": "/cl-containers-iac-es-video-poster.jpg"
+  }
+ },
+ "cl-security": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-security-verbatim-16x9.mp4",
+   "poster": "/cl-security-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-security-fr-verbatim-16x9.mp4",
+   "poster": "/cl-security-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-security-es-verbatim-16x9.mp4",
+   "poster": "/cl-security-es-video-poster.jpg"
+  }
+ },
+ "cl-ccsp": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-ccsp-verbatim-16x9.mp4",
+   "poster": "/cl-ccsp-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-ccsp-fr-verbatim-16x9.mp4",
+   "poster": "/cl-ccsp-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-ccsp-es-verbatim-16x9.mp4",
+   "poster": "/cl-ccsp-es-video-poster.jpg"
+  }
+ },
+ "cl-sre": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-sre-verbatim-16x9.mp4",
+   "poster": "/cl-sre-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-sre-fr-verbatim-16x9.mp4",
+   "poster": "/cl-sre-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cl-sre-es-verbatim-16x9.mp4",
+   "poster": "/cl-sre-es-video-poster.jpg"
+  }
+ },
+ "saa-iam": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-iam-verbatim-16x9.mp4",
+   "poster": "/saa-iam-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-iam-fr-verbatim-16x9.mp4",
+   "poster": "/saa-iam-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-iam-es-verbatim-16x9.mp4",
+   "poster": "/saa-iam-es-video-poster.jpg"
+  }
+ },
+ "saa-network-security": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-network-security-verbatim-16x9.mp4",
+   "poster": "/saa-network-security-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-network-security-fr-verbatim-16x9.mp4",
+   "poster": "/saa-network-security-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-network-security-es-verbatim-16x9.mp4",
+   "poster": "/saa-network-security-es-video-poster.jpg"
+  }
+ },
+ "saa-data-protection": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-data-protection-verbatim-16x9.mp4",
+   "poster": "/saa-data-protection-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-data-protection-fr-verbatim-16x9.mp4",
+   "poster": "/saa-data-protection-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-data-protection-es-verbatim-16x9.mp4",
+   "poster": "/saa-data-protection-es-video-poster.jpg"
+  }
+ },
+ "saa-ha-compute": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-ha-compute-verbatim-16x9.mp4",
+   "poster": "/saa-ha-compute-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-ha-compute-fr-verbatim-16x9.mp4",
+   "poster": "/saa-ha-compute-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-ha-compute-es-verbatim-16x9.mp4",
+   "poster": "/saa-ha-compute-es-video-poster.jpg"
+  }
+ },
+ "saa-decoupling": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-decoupling-verbatim-16x9.mp4",
+   "poster": "/saa-decoupling-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-decoupling-fr-verbatim-16x9.mp4",
+   "poster": "/saa-decoupling-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-decoupling-es-verbatim-16x9.mp4",
+   "poster": "/saa-decoupling-es-video-poster.jpg"
+  }
+ },
+ "saa-backup-dr": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-backup-dr-verbatim-16x9.mp4",
+   "poster": "/saa-backup-dr-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-backup-dr-fr-verbatim-16x9.mp4",
+   "poster": "/saa-backup-dr-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-backup-dr-es-verbatim-16x9.mp4",
+   "poster": "/saa-backup-dr-es-video-poster.jpg"
+  }
+ },
+ "saa-storage": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-verbatim-16x9.mp4",
+   "poster": "/saa-storage-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-fr-verbatim-16x9.mp4",
+   "poster": "/saa-storage-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-es-verbatim-16x9.mp4",
+   "poster": "/saa-storage-es-video-poster.jpg"
+  }
+ },
+ "saa-databases": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-databases-verbatim-16x9.mp4",
+   "poster": "/saa-databases-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-databases-fr-verbatim-16x9.mp4",
+   "poster": "/saa-databases-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-databases-es-verbatim-16x9.mp4",
+   "poster": "/saa-databases-es-video-poster.jpg"
+  }
+ },
+ "saa-caching-cdn": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-caching-cdn-verbatim-16x9.mp4",
+   "poster": "/saa-caching-cdn-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-caching-cdn-fr-verbatim-16x9.mp4",
+   "poster": "/saa-caching-cdn-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-caching-cdn-es-verbatim-16x9.mp4",
+   "poster": "/saa-caching-cdn-es-video-poster.jpg"
+  }
+ },
+ "saa-compute-cost": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-compute-cost-verbatim-16x9.mp4",
+   "poster": "/saa-compute-cost-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-compute-cost-fr-verbatim-16x9.mp4",
+   "poster": "/saa-compute-cost-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-compute-cost-es-verbatim-16x9.mp4",
+   "poster": "/saa-compute-cost-es-video-poster.jpg"
+  }
+ },
+ "saa-storage-cost": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-cost-verbatim-16x9.mp4",
+   "poster": "/saa-storage-cost-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-cost-fr-verbatim-16x9.mp4",
+   "poster": "/saa-storage-cost-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/saa-storage-cost-es-verbatim-16x9.mp4",
+   "poster": "/saa-storage-cost-es-video-poster.jpg"
+  }
+ },
+ "cysa-soc-foundations": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-soc-foundations-verbatim-16x9.mp4",
+   "poster": "/cysa-soc-foundations-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-soc-foundations-fr-verbatim-16x9.mp4",
+   "poster": "/cysa-soc-foundations-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-soc-foundations-es-verbatim-16x9.mp4",
+   "poster": "/cysa-soc-foundations-es-video-poster.jpg"
+  }
+ },
+ "cysa-vuln-basics": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-basics-verbatim-16x9.mp4",
+   "poster": "/cysa-vuln-basics-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-basics-fr-verbatim-16x9.mp4",
+   "poster": "/cysa-vuln-basics-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-basics-es-verbatim-16x9.mp4",
+   "poster": "/cysa-vuln-basics-es-video-poster.jpg"
+  }
+ },
+ "cysa-siem-soar": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-siem-soar-verbatim-16x9.mp4",
+   "poster": "/cysa-siem-soar-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-siem-soar-fr-verbatim-16x9.mp4",
+   "poster": "/cysa-siem-soar-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-siem-soar-es-verbatim-16x9.mp4",
+   "poster": "/cysa-siem-soar-es-video-poster.jpg"
+  }
+ },
+ "cysa-threat-hunting": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-threat-hunting-verbatim-16x9.mp4",
+   "poster": "/cysa-threat-hunting-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-threat-hunting-fr-verbatim-16x9.mp4",
+   "poster": "/cysa-threat-hunting-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-threat-hunting-es-verbatim-16x9.mp4",
+   "poster": "/cysa-threat-hunting-es-video-poster.jpg"
+  }
+ },
+ "cysa-vuln-management": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-management-verbatim-16x9.mp4",
+   "poster": "/cysa-vuln-management-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-management-fr-verbatim-16x9.mp4",
+   "poster": "/cysa-vuln-management-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-vuln-management-es-verbatim-16x9.mp4",
+   "poster": "/cysa-vuln-management-es-video-poster.jpg"
+  }
+ },
+ "cysa-incident-response": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-incident-response-benchmark-en.mp4",
+   "poster": "/cysa-incident-response-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-incident-response-benchmark-fr.mp4",
+   "poster": "/cysa-incident-response-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-incident-response-benchmark-es.mp4",
+   "poster": "/cysa-incident-response-es-video-poster.jpg"
+  }
+ },
+ "cysa-attack-frameworks": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-attack-frameworks-benchmark-en.mp4",
+   "poster": "/cysa-attack-frameworks-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-attack-frameworks-benchmark-fr.mp4",
+   "poster": "/cysa-attack-frameworks-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-attack-frameworks-benchmark-es.mp4",
+   "poster": "/cysa-attack-frameworks-es-video-poster.jpg"
+  }
+ },
+ "cysa-reporting": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-reporting-benchmark-en.mp4",
+   "poster": "/cysa-reporting-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-reporting-benchmark-fr.mp4",
+   "poster": "/cysa-reporting-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/cysa-reporting-benchmark-es.mp4",
+   "poster": "/cysa-reporting-es-video-poster.jpg"
+  }
+ },
+ "awss-threat-detect": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-threat-detect-benchmark-en.mp4",
+   "poster": "/awss-threat-detect-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-threat-detect-benchmark-fr.mp4",
+   "poster": "/awss-threat-detect-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-threat-detect-benchmark-es.mp4",
+   "poster": "/awss-threat-detect-es-video-poster.jpg"
+  }
+ },
+ "awss-logging": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-logging-benchmark-en.mp4",
+   "poster": "/awss-logging-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-logging-benchmark-fr.mp4",
+   "poster": "/awss-logging-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-logging-benchmark-es.mp4",
+   "poster": "/awss-logging-es-video-poster.jpg"
+  }
+ },
+ "awss-iam-foundations": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-foundations-benchmark-en.mp4",
+   "poster": "/awss-iam-foundations-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-foundations-benchmark-fr.mp4",
+   "poster": "/awss-iam-foundations-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-foundations-benchmark-es.mp4",
+   "poster": "/awss-iam-foundations-es-video-poster.jpg"
+  }
+ },
+ "awss-incident-response": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-incident-response-benchmark-en.mp4",
+   "poster": "/awss-incident-response-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-incident-response-benchmark-fr.mp4",
+   "poster": "/awss-incident-response-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-incident-response-benchmark-es.mp4",
+   "poster": "/awss-incident-response-es-video-poster.jpg"
+  }
+ },
+ "awss-monitor-analyze": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-monitor-analyze-benchmark-en.mp4",
+   "poster": "/awss-monitor-analyze-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-monitor-analyze-benchmark-fr.mp4",
+   "poster": "/awss-monitor-analyze-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-monitor-analyze-benchmark-es.mp4",
+   "poster": "/awss-monitor-analyze-es-video-poster.jpg"
+  }
+ },
+ "awss-network-security": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-network-security-benchmark-en.mp4",
+   "poster": "/awss-network-security-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-network-security-benchmark-fr.mp4",
+   "poster": "/awss-network-security-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-network-security-benchmark-es.mp4",
+   "poster": "/awss-network-security-es-video-poster.jpg"
+  }
+ },
+ "awss-iam-advanced": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-advanced-benchmark-en.mp4",
+   "poster": "/awss-iam-advanced-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-advanced-benchmark-fr.mp4",
+   "poster": "/awss-iam-advanced-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-iam-advanced-benchmark-es.mp4",
+   "poster": "/awss-iam-advanced-es-video-poster.jpg"
+  }
+ },
+ "awss-data-protection": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-data-protection-benchmark-en.mp4",
+   "poster": "/awss-data-protection-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-data-protection-benchmark-fr.mp4",
+   "poster": "/awss-data-protection-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-data-protection-benchmark-es.mp4",
+   "poster": "/awss-data-protection-es-video-poster.jpg"
+  }
+ },
+ "awss-secure-compute": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-secure-compute-benchmark-en.mp4",
+   "poster": "/awss-secure-compute-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-secure-compute-benchmark-fr.mp4",
+   "poster": "/awss-secure-compute-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-secure-compute-benchmark-es.mp4",
+   "poster": "/awss-secure-compute-es-video-poster.jpg"
+  }
+ },
+ "awss-governance": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-governance-benchmark-en.mp4",
+   "poster": "/awss-governance-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-governance-benchmark-fr.mp4",
+   "poster": "/awss-governance-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/awss-governance-benchmark-es.mp4",
+   "poster": "/awss-governance-es-video-poster.jpg"
+  }
+ },
+ "ai-ml-basics": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-ml-basics-benchmark-en.mp4",
+   "poster": "/ai-ml-basics-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-ml-basics-benchmark-fr.mp4",
+   "poster": "/ai-ml-basics-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-ml-basics-benchmark-es.mp4",
+   "poster": "/ai-ml-basics-es-video-poster.jpg"
+  }
+ },
+ "ai-dl-basics": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-dl-basics-benchmark-en.mp4",
+   "poster": "/ai-dl-basics-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-dl-basics-benchmark-fr.mp4",
+   "poster": "/ai-dl-basics-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-dl-basics-benchmark-es.mp4",
+   "poster": "/ai-dl-basics-es-video-poster.jpg"
+  }
+ },
+ "ai-llm-basics": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-llm-basics-benchmark-en.mp4",
+   "poster": "/ai-llm-basics-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-llm-basics-benchmark-fr.mp4",
+   "poster": "/ai-llm-basics-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-llm-basics-benchmark-es.mp4",
+   "poster": "/ai-llm-basics-es-video-poster.jpg"
+  }
+ },
+ "ai-rag": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-rag-benchmark-en.mp4",
+   "poster": "/ai-rag-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-rag-benchmark-fr.mp4",
+   "poster": "/ai-rag-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-rag-benchmark-es.mp4",
+   "poster": "/ai-rag-es-video-poster.jpg"
+  }
+ },
+ "ai-apis-tools": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-apis-tools-benchmark-en.mp4",
+   "poster": "/ai-apis-tools-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-apis-tools-benchmark-fr.mp4",
+   "poster": "/ai-apis-tools-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-apis-tools-benchmark-es.mp4",
+   "poster": "/ai-apis-tools-es-video-poster.jpg"
+  }
+ },
+ "ai-finetune-eval": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-finetune-eval-benchmark-en.mp4",
+   "poster": "/ai-finetune-eval-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-finetune-eval-benchmark-fr.mp4",
+   "poster": "/ai-finetune-eval-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-finetune-eval-benchmark-es.mp4",
+   "poster": "/ai-finetune-eval-es-video-poster.jpg"
+  }
+ },
+ "ai-agents": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-agents-benchmark-en.mp4",
+   "poster": "/ai-agents-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-agents-benchmark-fr.mp4",
+   "poster": "/ai-agents-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-agents-benchmark-es.mp4",
+   "poster": "/ai-agents-es-video-poster.jpg"
+  }
+ },
+ "ai-security": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-security-benchmark-en.mp4",
+   "poster": "/ai-security-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-security-benchmark-fr.mp4",
+   "poster": "/ai-security-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-security-benchmark-es.mp4",
+   "poster": "/ai-security-es-video-poster.jpg"
+  }
+ },
+ "sec-801-ai": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-ai-benchmark-en.mp4",
+   "poster": "/sec-801-ai-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-ai-benchmark-fr.mp4",
+   "poster": "/sec-801-ai-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-ai-benchmark-es.mp4",
+   "poster": "/sec-801-ai-es-video-poster.jpg"
+  }
+ },
+ "sec-801-attacks": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-attacks-benchmark-en.mp4",
+   "poster": "/sec-801-attacks-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-attacks-benchmark-fr.mp4",
+   "poster": "/sec-801-attacks-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-attacks-benchmark-es.mp4",
+   "poster": "/sec-801-attacks-es-video-poster.jpg"
+  }
+ },
+ "sec-801-defence": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-defence-benchmark-en.mp4",
+   "poster": "/sec-801-defence-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-defence-benchmark-fr.mp4",
+   "poster": "/sec-801-defence-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/sec-801-defence-benchmark-es.mp4",
+   "poster": "/sec-801-defence-es-video-poster.jpg"
+  }
+ },
+ "ai-governance": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-governance-benchmark-en.mp4",
+   "poster": "/ai-governance-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-governance-benchmark-fr.mp4",
+   "poster": "/ai-governance-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/ai-governance-benchmark-es.mp4",
+   "poster": "/ai-governance-es-video-poster.jpg"
+  }
+ },
+ "tf-iac-basics": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-iac-basics-benchmark-en.mp4",
+   "poster": "/tf-iac-basics-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-iac-basics-benchmark-fr.mp4",
+   "poster": "/tf-iac-basics-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-iac-basics-benchmark-es.mp4",
+   "poster": "/tf-iac-basics-es-video-poster.jpg"
+  }
+ },
+ "tf-core-workflow": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-core-workflow-benchmark-en.mp4",
+   "poster": "/tf-core-workflow-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-core-workflow-benchmark-fr.mp4",
+   "poster": "/tf-core-workflow-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-core-workflow-benchmark-es.mp4",
+   "poster": "/tf-core-workflow-es-video-poster.jpg"
+  }
+ }
 }

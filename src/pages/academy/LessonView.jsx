@@ -226,6 +226,10 @@ const WALKTHROUGH_VIDEO_META = {
   'sec-801-ai': { langs: ['en', 'fr', 'es'], posters: { en: '/sec-801-ai-video-poster.jpg', fr: '/sec-801-ai-fr-video-poster.jpg', es: '/sec-801-ai-es-video-poster.jpg' } },
   'sec-801-attacks': { langs: ['en', 'fr', 'es'], posters: { en: '/sec-801-attacks-video-poster.jpg', fr: '/sec-801-attacks-fr-video-poster.jpg', es: '/sec-801-attacks-es-video-poster.jpg' } },
   'sec-801-defence': { langs: ['en', 'fr', 'es'], posters: { en: '/sec-801-defence-video-poster.jpg', fr: '/sec-801-defence-fr-video-poster.jpg', es: '/sec-801-defence-es-video-poster.jpg' } },
+  // Dec 31 benchmark lesson-video batch: ai-governance/tf-iac-basics/tf-core-workflow, EN/fr-FR/es together.
+  'ai-governance': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-governance-video-poster.jpg', fr: '/ai-governance-fr-video-poster.jpg', es: '/ai-governance-es-video-poster.jpg' } },
+  'tf-iac-basics': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-iac-basics-video-poster.jpg', fr: '/tf-iac-basics-fr-video-poster.jpg', es: '/tf-iac-basics-es-video-poster.jpg' } },
+  'tf-core-workflow': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-core-workflow-video-poster.jpg', fr: '/tf-core-workflow-fr-video-poster.jpg', es: '/tf-core-workflow-es-video-poster.jpg' } },
 };
 
 export const WALKTHROUGH_VIDEO_IDS = Object.keys(WALKTHROUGH_VIDEO_META);
