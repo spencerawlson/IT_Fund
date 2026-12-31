@@ -91,6 +91,18 @@ class NativeAuthCode(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class MagicLinkToken(Base):
+    """One-time email sign-in token (auth/magic.py): hash only, 15-min expiry,
+    deleted on any redemption attempt."""
+    __tablename__ = "magic_link_tokens"
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    email: Mapped[str] = mapped_column(String(320), index=True)
+    next_path: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class Progress(Base):
     __tablename__ = "progress"
 
