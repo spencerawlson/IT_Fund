@@ -400,6 +400,11 @@ from iap_routes import router as iap_router  # noqa: E402
 app.include_router(iap_router)
 app.include_router(iap_router, prefix="/api")
 
+from welcome import router as welcome_router  # noqa: E402
+
+app.include_router(welcome_router)
+app.include_router(welcome_router, prefix="/api")
+
 # ---- routes ----
 @app.get("/health")
 def health():
