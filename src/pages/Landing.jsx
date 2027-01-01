@@ -18,13 +18,13 @@ import { seoFor, localizeJsonLd, localizedPath } from '@/seo/localizedSeo';
 // Public front door: what Road to CISSP is, and a path to sign up / sign in.
 // Signed-in visitors go straight to the app.
 //
-// Style: the AWS Training and Certification page (per Spencer, 2026-12-07) —
-// white page, black text, generous whitespace, flat hairline rules, and
-// large soft-tinted role cards (pale peach) with a title, one line, and an
-// arrow link. No search, no category tabs, no photos. The landing page is
-// light-only: the slate classes below don't follow the dark theme (the rest
-// of the app still does). The one primary CTA is the hero's solid black
-// "Start learning free" (R-11); every other action is outline or text.
+// Style: frontend-design pilot approved by Spencer 2027-01-01 — highway-sign
+// green + road yellow on pale asphalt, a terminal hero (the chmod 777 lesson),
+// and the cert tracks as a road/waypoint spine (exam codes are the mile
+// markers; the sequence is real). Display type is Space Grotesk, body Inter,
+// terminal mono. The landing page stays light-only (the rest of the app
+// follows the dark theme). The one primary CTA is the hero's "Start
+// Security+ free" (R-11); every other action is outline or text.
 
 // The five official social profiles. Single source of truth for the footer
 // links below and the Organization sameAs in HOME_JSON_LD — one list, no drift.
@@ -154,7 +154,7 @@ export default function Landing() {
         jsonLd={localizeJsonLd(HOME_JSON_LD, lang, '/')}
       />
       {/* Nav: logo, plain links, Sign in / Create free account. The signup
-          action is outline, not solid — the hero's "Start learning free"
+          action is outline, not solid — the hero's "Start Security+ free"
           is the page's one solid black CTA (R-11). */}
       <header className="sticky top-0 z-10 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6">
@@ -178,37 +178,54 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* Hero: headline, price line, seats pill, two buttons. */}
       <main className="mx-auto max-w-6xl px-4 sm:px-6">
-        <section className="py-20 sm:py-28">
-          <h1 className="max-w-3xl text-[clamp(2.25rem,2rem+3vw,3.75rem)] font-bold leading-[1.1] tracking-tight text-slate-900">
-            {t('landing.hero')}
-          </h1>
-          <p className="mt-5 max-w-2xl text-body text-slate-600">
-            <Link to={localizedPath(lang, '/pricing')} className="font-semibold text-slate-900 underline underline-offset-2 hover:text-slate-600">
-              {t('landing.priceLine')}
-            </Link>
-          </p>
-          {/* Live seats pill — the counter's one home on the page.
-              Renders nothing until the fetch resolves. */}
-          <div className="mt-8 flex">
-            <SeatsPill seats={seats} />
-          </div>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Button size="lg" variant="navy" to="/signin" icon={ArrowRight} disabled={seatsFull}>
-              {t('landing.startFree')}
-            </Button>
-            <Button size="lg" variant="plain" to="/labs" icon={FlaskConical}>
-              {t('landing.tryLab')}
-            </Button>
-          </div>
-          {/* At the cap the pill above reads "10,000 of 10,000" and this
-              note explains sign-ups are closed. */}
-          {seatsFull && (
-            <p className="mt-2 text-small font-semibold text-slate-900" role="status">
-              {t('landing.seatsFull', { cap: fmt(seats.cap) })}
+        {/* Hero: headline + free-lessons pill + price line beside the
+            terminal artifact — doing it, above the fold. */}
+        <section className="grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full bg-[#176b4d] px-3 py-1 text-small font-semibold text-white">
+              <Check size={15} aria-hidden="true" /> {t('landing.freeLessons')}
             </p>
-          )}
+            <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.25rem,2rem+3vw,3.75rem)] font-bold leading-[1.05] tracking-tight text-[#14201c]">
+              {t('landing.hero')}
+            </h1>
+            <p className="mt-5 max-w-2xl text-body text-slate-600">
+              <Link to={localizedPath(lang, '/pricing')} className="font-semibold text-[#14201c] underline decoration-[#f2b705] decoration-2 underline-offset-4 hover:text-[#176b4d]">
+                {t('landing.priceLine')}
+              </Link>
+            </p>
+            <div className="mt-8 flex">
+              <SeatsPill seats={seats} />
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <Button size="lg" variant="navy" to="/signin" icon={ArrowRight} disabled={seatsFull}>
+                {t('landing.startFree')}
+              </Button>
+              <Button size="lg" variant="plain" to="/labs" icon={FlaskConical}>
+                {t('landing.tryLab')}
+              </Button>
+            </div>
+            {seatsFull && (
+              <p className="mt-2 text-small font-semibold text-slate-900" role="status">
+                {t('landing.seatsFull', { cap: fmt(seats.cap) })}
+              </p>
+            )}
+          </div>
+          {/* Terminal hero: commands stay English in every locale. */}
+          <div className="overflow-hidden rounded-xl border border-[#073642] bg-[#002b36] shadow-xl" aria-hidden="true">
+            <div className="flex items-center gap-2 border-b border-[#073642] px-4 py-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#dc322f]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#f2b705]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#859900]" />
+              <span className="ml-2 font-mono text-caption text-[#93a1a1]">lab — linux-permissions</span>
+            </div>
+            <pre className="whitespace-pre-wrap break-words px-5 py-5 font-mono text-[0.78rem] leading-6 sm:text-[0.85rem] sm:leading-7 text-[#93a1a1]">{`$ chmod 777 server.key
+`}<span className="text-[#ff7b72]">{`⚠ ${t('landing.terminalWarn')}`}</span>{`
+$ chmod 600 server.key
+$ ls -l server.key
+-rw------- 1 you you server.key
+`}<span className="text-[#859900]">{`✓ ${t('landing.terminalFix')}`}</span></pre>
+          </div>
         </section>
 
         {/* Stats: the real numbers, as a flat strip. */}
@@ -220,7 +237,7 @@ export default function Landing() {
             [String(examSimCount), t('landing.stat.exams')],
           ].map(([n, label]) => (
             <div key={label} className="bg-white px-6 py-8">
-              <p className="text-3xl font-bold tracking-tight text-slate-900">{n}</p>
+              <p className="font-display text-3xl font-bold tracking-tight text-[#176b4d]">{n}</p>
               <p className="mt-1 text-small text-slate-600">{label}</p>
             </div>
           ))}
@@ -232,35 +249,43 @@ export default function Landing() {
           <p className="text-caption font-semibold uppercase tracking-[0.2em] text-slate-500">
             {t('landing.coursesEyebrow')}
           </p>
-          <h2 className="mt-2 text-title font-bold text-slate-900">
+          <h2 className="mt-2 font-display text-title font-bold text-[#14201c]">
             {t('landing.coursesTitle')}
           </h2>
           <p className="mt-3 max-w-2xl text-body text-slate-600">
             {t('landing.coursesText')}
           </p>
-          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {COURSE_CARDS.map((c) => (
-              <li key={c.code} className="flex flex-col bg-[#fdf0e4] p-8">
-                {c.badgeKey && (
-                  <p className="text-caption font-bold uppercase tracking-[0.15em] text-slate-900">
-                    {t(c.badgeKey)}
-                  </p>
-                )}
-                <p className="mt-2 font-mono text-caption text-slate-500">{c.code}</p>
-                <h3 className="mt-1 text-heading font-bold text-slate-900">{c.name}</h3>
-                <p className="mt-2 text-small text-slate-600">{t(c.detailKey)}</p>
-                <Link to={c.to} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-small font-semibold text-slate-900 hover:text-slate-600">
-                  {t('landing.viewCourse')}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
+          <ol className="relative mt-10 space-y-4 before:absolute before:bottom-6 before:left-[1.35rem] before:top-6 before:border-l-4 before:border-dashed before:border-[#f2b705] sm:before:left-1/2">
+            {COURSE_CARDS.map((c, i) => {
+              const capstone = c.code === 'CISSP';
+              return (
+                <li key={c.code} className={`relative flex sm:w-[calc(50%-2.5rem)] ${i % 2 ? 'sm:ml-auto' : ''}`}>
+                  <span className={`absolute left-0 top-6 z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-4 border-white font-mono text-[0.6rem] font-bold text-white shadow ${capstone ? 'bg-[#14201c]' : 'bg-[#176b4d]'} ${i % 2 ? 'sm:-left-[3.65rem]' : 'sm:left-auto sm:-right-[3.65rem]'}`}>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div className={`ml-16 flex w-full flex-col rounded-xl border p-6 sm:ml-0 ${capstone ? 'border-[#14201c] bg-[#14201c] text-white' : 'border-[#d7e8df] bg-[#eef1ea]'}`}>
+                    {c.badgeKey && (
+                      <p className={`text-caption font-bold uppercase tracking-[0.15em] ${capstone ? 'text-[#f2b705]' : 'text-[#176b4d]'}`}>
+                        {t(c.badgeKey)}
+                      </p>
+                    )}
+                    <p className={`mt-2 font-mono text-caption ${capstone ? 'text-[#b9c8bf]' : 'text-slate-500'}`}>{c.code}</p>
+                    <h3 className="mt-1 font-display text-heading font-bold">{c.name}</h3>
+                    <p className={`mt-2 text-small ${capstone ? 'text-[#d7e8df]' : 'text-slate-600'}`}>{t(c.detailKey)}</p>
+                    <Link to={c.to} className={`mt-auto inline-flex items-center gap-1.5 pt-6 text-small font-semibold hover:underline ${capstone ? 'text-[#f2b705]' : 'text-[#176b4d]'}`}>
+                      {t('landing.viewCourse', { name: c.name })}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </section>
 
         {/* Features */}
         <section className="pb-16 sm:pb-20" aria-label={t('landing.features')}>
-          <h2 className="text-title font-bold text-slate-900">{t('landing.alsoIncluded')}</h2>
+          <h2 className="font-display text-title font-bold text-[#14201c]">{t('landing.alsoIncluded')}</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
               <div key={f.titleKey} className="border border-slate-200 bg-white p-6">
@@ -274,7 +299,7 @@ export default function Landing() {
 
         {/* How it works, condensed */}
         <section className="pb-16 sm:pb-20" aria-label={t('landing.how')}>
-          <h2 className="text-title font-bold text-slate-900">{t('landing.how')}</h2>
+          <h2 className="font-display text-title font-bold text-[#14201c]">{t('landing.how')}</h2>
           <div className="mt-8 grid gap-8 sm:grid-cols-3">
             {STEPS.map((s) => (
               <div key={s.titleKey} className="border-t-2 border-slate-900 pt-6">
@@ -288,9 +313,9 @@ export default function Landing() {
         {/* Final CTA */}
         <section className="pb-20 text-center" aria-label={t('landing.getStarted')}>
           <div className="border border-slate-200 bg-white px-6 py-12">
-            <h2 className="text-title font-bold text-slate-900">{t('landing.finalTitle')}</h2>
+            <h2 className="font-display text-title font-bold text-[#14201c]">{t('landing.finalTitle')}</h2>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              {/* R-11: the hero's "Start learning free" is the page's one
+              {/* R-11: the hero's "Start Security+ free" is the page's one
                   primary CTA; this closing action is secondary. Disabled
                   when seats are full — sign-ups are closed. */}
               <Button size="lg" variant="plain" to="/signin" icon={ArrowRight} disabled={seatsFull}>{t('landing.createFree')}</Button>

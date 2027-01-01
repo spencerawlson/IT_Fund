@@ -184,13 +184,15 @@ export default function Pricing() {
             url: 'https://www.road2cissp.com/pricing',
             availability: 'https://schema.org/InStock',
           },
-          {
+          // Annual is not sold until configured — no $250 Offer in
+          // structured data while it is coming soon (2027-01-01).
+          ...(annual.configured ? [{
             '@type': 'Offer',
             price: annual.amount,
             priceCurrency: annual.currency,
             url: 'https://www.road2cissp.com/pricing',
-            availability: annual.configured ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-          },
+            availability: 'https://schema.org/InStock',
+          }] : []),
         ],
       },
     ],
@@ -247,7 +249,7 @@ export default function Pricing() {
       <Seo
         {...seoFor(lang, '/pricing', {
           title: `Pricing — Road to CISSP membership, ${monthly.display}/${monthlyShort}`,
-          description: `One subscription unlocks every track, ${COUNTS.labs} hands-on labs, and Security+ & CISSP exam simulators. ${monthly.display}/${monthlyShort} or ${annual.display}/${annualShort}, cancel anytime. Free tier with no account needed.`,
+          description: `One subscription unlocks every track, ${COUNTS.labs} hands-on labs, and Security+ & CISSP exam simulators. ${monthly.display}/${monthlyShort}, cancel anytime. Start with 5 lessons free, no card.`,
         }, {
           labs: COUNTS.labs,
           monthly: monthly.display, monthlyShort,
@@ -270,7 +272,7 @@ export default function Pricing() {
           <div className="text-caption font-semibold uppercase tracking-[0.2em] text-ink-3">
             {t('pricing.eyebrow')}
           </div>
-          <h1 className="mx-auto mt-4 max-w-3xl text-[clamp(2.25rem,2rem+3vw,3.75rem)] font-bold leading-[1.1] tracking-tight text-ink-1">
+          <h1 className="mx-auto mt-4 max-w-3xl font-display text-[clamp(2.25rem,2rem+3vw,3.75rem)] font-bold leading-[1.05] tracking-tight text-ink-1">
             {t('pricing.hero')}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-body text-ink-2">
@@ -280,6 +282,13 @@ export default function Pricing() {
 
         {/* Plan cards */}
         <section className="mx-auto max-w-3xl pb-16">
+          <Card level={1} padding="lg" className="mb-4 flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left">
+            <div className="flex-1">
+              <h2 className="font-display text-heading font-bold text-ink-1">{t('pricing.freeTitle')}</h2>
+              <p className="mt-1 text-body text-ink-2">{t('pricing.freeText')}</p>
+            </div>
+            <Button size="lg" variant="secondary" to="/signin">{t('pricing.freeCta')}</Button>
+          </Card>
           <div className="grid gap-4 sm:grid-cols-2">
             <PlanCard
               label={t('pricing.monthly')}

@@ -84,7 +84,7 @@ describe('Landing seats pill (hero, directly above the CTAs)', () => {
     // One counter on the page: it appears before the CTA buttons in DOM
     // order, and the header carries no counter.
     const whole = textOf(renderer.root);
-    expect(whole.indexOf('5,002')).toBeLessThan(whole.indexOf('Start learning free'));
+    expect(whole.indexOf('5,002')).toBeLessThan(whole.indexOf('Start Security+ free'));
     expect(textOf(renderer.root.findByType('header'))).not.toContain('seats taken');
     // The old hero line under the CTAs is gone.
     expect(renderer.root.findAllByProps({ 'data-testid': 'seats-counter' })).toHaveLength(0);
@@ -98,8 +98,8 @@ describe('Landing seats pill (hero, directly above the CTAs)', () => {
     expect(p).not.toBeNull();
     expect(textOf(p)).toContain('10,000 of 10,000 seats taken');
     expect(textOf(renderer.root)).toContain('All 10,000 seats are taken \u2014 sign-ups are closed.');
-    expect(ctaByText(renderer, 'Start learning free').props['aria-disabled']).toBe(true);
-    expect(ctaByText(renderer, 'Try a lab').props['aria-disabled']).toBeFalsy();
+    expect(ctaByText(renderer, 'Start Security+ free').props['aria-disabled']).toBe(true);
+    expect(ctaByText(renderer, 'Try a hands-on lab').props['aria-disabled']).toBeFalsy();
   });
 
   it('renders nothing for the counter when the seats fetch fails', async () => {
@@ -107,6 +107,6 @@ describe('Landing seats pill (hero, directly above the CTAs)', () => {
     expect(pill(renderer)).toBeNull();
     expect(textOf(renderer.root)).not.toContain('seats taken');
     expect(renderer.root.findAllByProps({ 'data-testid': 'seats-counter' })).toHaveLength(0);
-    expect(ctaByText(renderer, 'Start learning free').props['aria-disabled']).toBeFalsy();
+    expect(ctaByText(renderer, 'Start Security+ free').props['aria-disabled']).toBeFalsy();
   });
 });
