@@ -72,12 +72,12 @@ const COPY = {
     fr: {
       title: 'Tarifs — Abonnement Road to CISSP, {monthly}/{monthlyShort}',
       description:
-        'Un seul abonnement débloque tous les parcours, {labs} laboratoires pratiques et les simulateurs Security+ et CISSP. {monthly}/{monthlyShort} ou {annual}/{annualShort}, annulable à tout moment. Niveau gratuit, sans compte.',
+        'Un seul abonnement débloque tous les parcours, {labs} laboratoires pratiques et les simulateurs Security+ et CISSP. {monthly}/{monthlyShort}, annulable à tout moment. 5 leçons gratuites, sans carte.',
     },
     es: {
       title: 'Precios — Suscripción a Road to CISSP, {monthly}/{monthlyShort}',
       description:
-        'Una sola suscripción desbloquea todas las rutas, {labs} laboratorios prácticos y los simuladores de Security+ y CISSP. {monthly}/{monthlyShort} o {annual}/{annualShort}, cancela cuando quieras. Nivel gratuito, sin cuenta.',
+        'Una sola suscripción desbloquea todas las rutas, {labs} laboratorios prácticos y los simuladores de Security+ y CISSP. {monthly}/{monthlyShort}, cancela cuando quieras. 5 lecciones gratis, sin tarjeta.',
     },
   },
   '/academy/courses': {

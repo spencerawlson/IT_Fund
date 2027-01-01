@@ -50,6 +50,8 @@ describe('Pricing', () => {
     expect(html).toMatch(/\/\s*<!-- -->\s*month/);
     expect(html).not.toContain('Annual billing coming soon');
     expect(html).not.toContain('being set up');
+    expect(html).not.toContain('monthly or yearly');
+    expect(html).toContain('5 lessons free, no card');
   });
 
   it('hides annual checkout until the price is configured', () => {

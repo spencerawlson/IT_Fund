@@ -33,7 +33,7 @@
     --radius: 0.75rem;
     --font-heading: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
     --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 0 0% 7%;
@@ -667,6 +667,13 @@ html[data-theme="dark"] .text-slate-600, html[data-theme="dark"] .text-slate-700
    on a dark surface. (The landing page itself is light-only; this keeps the
    token rule — every text-*-600+ class needs a dark remap — green.) */
 html[data-theme="dark"] .text-slate-900 { color: rgb(var(--ink-1-rgb)); }
+/* Landing road design (2027-01-01): arbitrary hex utilities need the same
+   dark remap — ink headings to primary ink, pale-asphalt waypoint cards to
+   a dark panel, highway green brightened for black. */
+html[data-theme="dark"] .text-\[\#14201c\] { color: rgb(var(--ink-1-rgb)); }
+html[data-theme="dark"] .bg-\[\#eef1ea\] { background-color: #16211b; }
+html[data-theme="dark"] .border-\[\#d7e8df\] { border-color: #2a3d33; }
+html[data-theme="dark"] .text-\[\#176b4d\] { color: #4ade80; }
 /* The lesson slide panel's light violet-to-white wash (LessonSlideCarousel). */
 html[data-theme="dark"] .from-violet-50\/80 {
   --tw-gradient-from: rgb(167 139 250 / 0.1) var(--tw-gradient-from-position);

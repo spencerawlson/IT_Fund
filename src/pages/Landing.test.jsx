@@ -31,21 +31,21 @@ describe('Landing primary CTA (R-11)', () => {
   const classTokens = (attrs) => ((attrs.match(/class="([^"]*)"/) || [])[1] || '').split(/\s+/);
   const anchorsOf = (html) => [...html.matchAll(/<a([^>]*)>([\s\S]*?)<\/a>/g)];
 
-  it('has exactly one primary CTA: the hero "Start learning free"', () => {
+  it('has exactly one primary CTA: the hero "Start Security+ free"', () => {
     const html = renderLanding();
     const primary = anchorsOf(html).filter(([, attrs]) =>
       classTokens(attrs).includes('bg-slate-900'),
     );
     expect(primary).toHaveLength(1);
     expect(primary[0][1]).toContain('href="/signin"');
-    expect(primary[0][2]).toContain('Start learning free');
+    expect(primary[0][2]).toContain('Start Security+ free');
     expect(classTokens(primary[0][1])).toContain('rounded-full');
   });
 
-  it('demotes the competing "Create free account" and "Try a lab" actions to secondary', () => {
+  it('demotes the competing "Create free account" and "Try a hands-on lab" actions to secondary', () => {
     const html = renderLanding();
     const competing = anchorsOf(html).filter(
-      ([, , inner]) => inner.includes('Create free account') || inner.includes('Try a lab'),
+      ([, , inner]) => inner.includes('Create free account') || inner.includes('Try a hands-on lab'),
     );
     expect(competing.length).toBeGreaterThanOrEqual(2);
     for (const [, attrs] of competing) {
@@ -80,8 +80,10 @@ describe('Landing simple structure (skillsbuild-style)', () => {
   it('keeps the hero H1 and both CTAs', () => {
     const html = renderLanding();
     expect(html).toContain('Learn IT by doing it — all the way to CISSP.');
-    expect(html).toContain('Start learning free');
-    expect(html).toContain('Try a lab');
+    expect(html).toContain('Start Security+ free');
+    expect(html).toContain('Try a hands-on lab');
+    expect(html).toContain('5 lessons free — no card');
+    expect(html).toContain('chmod 777');
     // Eyebrow and signup note removed (the closing band carries the sign-in copy).
     expect(html).not.toContain('IT fundamentals → cloud expert');
     expect(html).not.toContain('Sign up with Google or GitHub — no password needed.');
@@ -116,7 +118,7 @@ describe('Landing simple structure (skillsbuild-style)', () => {
     expect(html).toContain('timed exam simulators');
   });
 
-  it('shows the road as AWS-style role cards: one line each, no tabs, no numbers, no prices (2026-12-07)', () => {
+  it('shows the road as a waypoint spine: one line each, no tabs, no prices (2027-01-01)', () => {
     const html = renderLanding();
     expect(html).toContain('Get started by certification');
     expect(html).toContain('One subscription covers the whole journey');
@@ -154,10 +156,10 @@ describe('Landing simple structure (skillsbuild-style)', () => {
     expect(html).toContain('>Learn<');
     expect(html).toContain('>Do<');
     expect(html).toContain('>Pass<');
-    // No step numbers — just Learn / Do / Pass (2026-12-07).
-    expect(html).not.toContain('>01<');
-    expect(html).not.toContain('>02<');
-    expect(html).not.toContain('>03<');
+    // Mile-marker numbers belong to the road spine (2027-01-01), where the
+    // sequence is real; Learn / Do / Pass stay unnumbered words.
+    expect(html).toContain('>01<');
+    expect(html).toContain('>07<');
     // The steps describe the journey now, not the same three features.
     expect(html).toContain('Start with Security+');
     expect(html).toContain('follow the road in order');
@@ -193,14 +195,17 @@ describe('Landing restyle (ShipItAyiti style, 2026-12-05)', () => {
     expect(html).not.toContain('landing-glyphs');
   });
 
-  it('is a flat white page: no shadows, no rounded cards', () => {
+  it('is the approved road design: green spine, yellow centre-line, terminal hero (2027-01-01)', () => {
     const html = renderLanding();
     expect(html).toContain('min-h-screen bg-white');
     expect(html).not.toContain('shadow-sm');
     expect(html).not.toContain('rounded-3xl');
-    // The one solid black CTA (R-11) and the pale peach role-card tint.
+    // The one solid black CTA (R-11), highway green + road yellow, and the
+    // Solarized terminal hero.
     expect(html).toContain('bg-slate-900');
-    expect(html).toContain('bg-[#fdf0e4]');
+    expect(html).toContain('bg-[#176b4d]');
+    expect(html).toContain('border-[#f2b705]');
+    expect(html).toContain('bg-[#002b36]');
     // The glyph layer's inline blur was the only blur in the rendered HTML.
     expect(html).not.toContain('blur(');
   });
@@ -316,7 +321,7 @@ describe('Landing AWS-style: no search, no tabs (2026-12-07)', () => {
 
   it('shows all seven role cards', () => {
     const html = renderLanding();
-    expect(html.match(/View course/g)).toHaveLength(7);
+    expect(html.match(/Start (Security\+|Network\+|Linux\+|CySA\+|AWS|CISSP)/g)).toHaveLength(8); // hero CTA + 7 road waypoints
   });
 });
 
