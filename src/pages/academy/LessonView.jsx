@@ -230,6 +230,10 @@ const WALKTHROUGH_VIDEO_META = {
   'ai-governance': { langs: ['en', 'fr', 'es'], posters: { en: '/ai-governance-video-poster.jpg', fr: '/ai-governance-fr-video-poster.jpg', es: '/ai-governance-es-video-poster.jpg' } },
   'tf-iac-basics': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-iac-basics-video-poster.jpg', fr: '/tf-iac-basics-fr-video-poster.jpg', es: '/tf-iac-basics-es-video-poster.jpg' } },
   'tf-core-workflow': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-core-workflow-video-poster.jpg', fr: '/tf-core-workflow-fr-video-poster.jpg', es: '/tf-core-workflow-es-video-poster.jpg' } },
+  // Jan 1 benchmark lesson-video batch: tf-resources/tf-variables/tf-expressions, EN/fr-FR/es together.
+  'tf-resources': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-resources-video-poster.jpg', fr: '/tf-resources-fr-video-poster.jpg', es: '/tf-resources-es-video-poster.jpg' } },
+  'tf-variables': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-variables-video-poster.jpg', fr: '/tf-variables-fr-video-poster.jpg', es: '/tf-variables-es-video-poster.jpg' } },
+  'tf-expressions': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-expressions-video-poster.jpg', fr: '/tf-expressions-fr-video-poster.jpg', es: '/tf-expressions-es-video-poster.jpg' } },
 };
 
 export const WALKTHROUGH_VIDEO_IDS = Object.keys(WALKTHROUGH_VIDEO_META);
