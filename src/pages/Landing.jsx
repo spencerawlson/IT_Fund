@@ -347,6 +347,7 @@ $ ls -l server.key
             <h3 className="text-small font-semibold text-slate-900">{t('footer.company')}</h3>
             <ul className="mt-3 space-y-2 text-small text-slate-500">
               <li><Link to={localizedPath(lang, '/pricing')} className="hover:text-slate-900">{t('nav.pricing')}</Link></li>
+              <li><Link to={localizedPath(lang, '/schools')} className="hover:text-slate-900">{t('schools.footerLink')}</Link></li>
               <li><Link to="/faq" className="hover:text-slate-900">{t('footer.faq')}</Link></li>
               <li><Link to="/contact" className="hover:text-slate-900">{t('footer.contact')}</Link></li>
               <li><Link to="/signin" className="hover:text-slate-900">{t('nav.signIn')}</Link></li>
