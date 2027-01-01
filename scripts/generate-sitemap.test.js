@@ -27,7 +27,7 @@ describe('generate-sitemap (SEO Phase 2)', () => {
   const urls = collectSitemapUrls();
   const locs = urls.map((u) => u.loc);
 
-  it('lists 370 URLs: 39 static (incl. 12 localized) + 21 courses + 63 modules + 13 paths + 231 lessons', () => {
+  it('lists 370 URLs: 42 static (incl. 14 localized) + 21 courses + 63 modules + 13 paths + 231 lessons', () => {
     expect(urls).toHaveLength(370);
     expect(locs.filter((l) => !isDynamic(l))).toHaveLength(42);
     expect(locs.filter(isCourse)).toHaveLength(21);
