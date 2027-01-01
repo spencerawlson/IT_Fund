@@ -78,6 +78,7 @@ const SecurityPlusStudyGuide = React.lazy(() => import('./pages/guides/SecurityP
 const CisspStudyGuide = React.lazy(() => import('./pages/guides/CisspStudyGuide'));
 const JoinClass = React.lazy(() => import('./pages/JoinClass'));
 const Teach = React.lazy(() => import('./pages/Teach'));
+const Schools = React.lazy(() => import('./pages/Schools'));
 const Reviews = React.lazy(() => import('./pages/Reviews'));
 
 // Dev-only design system preview; not bundled into production builds.
@@ -181,6 +182,9 @@ const AuthenticatedApp = () => {
       <Route path="/cram-kit" element={<CramKit />} />
       <Route path="/fr/pricing" element={<Pricing />} />
       <Route path="/es/pricing" element={<Pricing />} />
+      <Route path="/schools" element={<Schools />} />
+      <Route path="/fr/schools" element={<Schools />} />
+      <Route path="/es/schools" element={<Schools />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/contact" element={<Contact />} />

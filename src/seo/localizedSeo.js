@@ -3,6 +3,7 @@
 //
 //   /                       /fr                       /es
 //   /pricing                /fr/pricing               /es/pricing
+//   /schools                /fr/schools               /es/schools
 //   /academy/courses        /fr/academy/courses       /es/academy/courses
 //   /academy/paths          /fr/academy/paths         /es/academy/paths
 //   /guides/security-plus-study-guide  (+ /fr, /es prefixes)
@@ -42,13 +43,13 @@ export const SEO_LANGS = Object.keys(SEO_LOCALES);
 
 // Base (English) paths that have fr/es alternates.
 export const LOCALIZED_BASE_PATHS = [
-  '/', '/pricing', '/academy/courses', '/academy/paths',
+  '/', '/pricing', '/schools', '/academy/courses', '/academy/paths',
   '/guides/security-plus-study-guide', '/guides/cissp-study-guide',
 ];
 
 // Last content change for the localized cluster; the sitemap generator
 // stamps the fr/es entries with it. Bump when the copy below changes.
-export const LOCALIZED_LASTMOD = '2026-12-17';
+export const LOCALIZED_LASTMOD = '2027-01-01';
 
 // fr/es title + description per base path. `{var}` placeholders are filled
 // from the same live values the English page uses (card/lab counts, Stripe
@@ -78,6 +79,18 @@ const COPY = {
       title: 'Precios — Suscripción a Road to CISSP, {monthly}/{monthlyShort}',
       description:
         'Una sola suscripción desbloquea todas las rutas, {labs} laboratorios prácticos y los simuladores de Security+ y CISSP. {monthly}/{monthlyShort}, cancela cuando quieras. 5 lecciones gratis, sin tarjeta.',
+    },
+  },
+  '/schools': {
+    fr: {
+      title: 'Security+ en français pour les écoles et les enseignants · Road to CISSP',
+      description:
+        'Donnez à vos étudiants des leçons, des labos et des examens d’entraînement au même endroit, et suivez leur progression sur votre page enseignant.',
+    },
+    es: {
+      title: 'Security+ en español para centros educativos y profesores · Road to CISSP',
+      description:
+        'Ofrece a tus estudiantes lecciones, laboratorios y exámenes de práctica en un solo lugar, y sigue su progreso en tu página de profesor.',
     },
   },
   '/academy/courses': {

@@ -8,7 +8,7 @@
 import { chromium, webkit, devices } from 'playwright-core';
 
 const BASE = process.env.BASE_URL || 'http://localhost:4319';
-const PAGES = ['/', '/app', '/academy/courses', '/academy/lessons/py-basics', '/practice', '/library', '/academy/roadmap', '/signin', '/pricing'];
+const PAGES = ['/', '/app', '/academy/courses', '/academy/lessons/py-basics', '/practice', '/library', '/academy/roadmap', '/signin', '/pricing', '/schools'];
 const PHONES = { chromium: [chromium, devices['Pixel 7']], webkit: [webkit, devices['iPhone 13']] };
 
 const failures = [];

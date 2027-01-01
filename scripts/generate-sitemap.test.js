@@ -27,9 +27,9 @@ describe('generate-sitemap (SEO Phase 2)', () => {
   const urls = collectSitemapUrls();
   const locs = urls.map((u) => u.loc);
 
-  it('lists 367 URLs: 39 static (incl. 12 localized) + 21 courses + 63 modules + 13 paths + 231 lessons', () => {
-    expect(urls).toHaveLength(367);
-    expect(locs.filter((l) => !isDynamic(l))).toHaveLength(39);
+  it('lists 370 URLs: 39 static (incl. 12 localized) + 21 courses + 63 modules + 13 paths + 231 lessons', () => {
+    expect(urls).toHaveLength(370);
+    expect(locs.filter((l) => !isDynamic(l))).toHaveLength(42);
     expect(locs.filter(isCourse)).toHaveLength(21);
     expect(locs.filter(isModule)).toHaveLength(63);
     expect(locs.filter(isPath)).toHaveLength(13);
@@ -80,7 +80,7 @@ describe('generate-sitemap (SEO Phase 2)', () => {
 
   it('carries reciprocal hreflang alternates on the whole localized cluster', () => {
     const byLoc = new Map(urls.map((u) => [u.loc, u]));
-    for (const base of ['', '/pricing', '/academy/courses', '/academy/paths',
+    for (const base of ['', '/pricing', '/schools', '/academy/courses', '/academy/paths',
       '/guides/security-plus-study-guide', '/guides/cissp-study-guide']) {
       const cluster = [`${SITE}${base || '/'}`, `${SITE}/fr${base}`, `${SITE}/es${base}`];
       for (const loc of cluster) {
@@ -93,14 +93,14 @@ describe('generate-sitemap (SEO Phase 2)', () => {
     // Nothing outside the cluster claims alternates.
     for (const u of urls) {
       const path = new URL(u.loc).pathname;
-      const inCluster = /^\/((fr|es)(\/(pricing|academy\/(courses|paths)|guides\/(security-plus|cissp)-study-guide))?|(pricing|academy\/(courses|paths)|guides\/(security-plus|cissp)-study-guide))?$/.test(path);
+      const inCluster = /^\/((fr|es)(\/(pricing|schools|academy\/(courses|paths)|guides\/(security-plus|cissp)-study-guide))?|(pricing|schools|academy\/(courses|paths)|guides\/(security-plus|cissp)-study-guide))?$/.test(path);
       expect(Boolean(u.alternates), u.loc).toBe(inCluster);
     }
     // The committed XML carries the same alternates (xhtml:link).
     const xml = readFileSync(join(ROOT, 'public', 'sitemap.xml'), 'utf8');
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
-    expect((xml.match(/hreflang="fr-FR"/g) || [])).toHaveLength(18);
-    expect((xml.match(/<loc>/g) || [])).toHaveLength(367);
+    expect((xml.match(/hreflang="fr-FR"/g) || [])).toHaveLength(21);
+    expect((xml.match(/<loc>/g) || [])).toHaveLength(370);
   });
 
   it('is deterministic: two collections are identical', () => {
