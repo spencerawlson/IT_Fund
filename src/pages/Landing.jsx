@@ -26,17 +26,17 @@ import { seoFor, localizeJsonLd, localizedPath } from '@/seo/localizedSeo';
 // follows the dark theme). The one primary CTA is the hero's "Start
 // Security+ free" (R-11); every other action is outline or text.
 
-// The five official social profiles. Single source of truth for the footer
+// The four official social profiles. No Instagram — @road2cissp does not
+// exist there (Spencer, 2027-01-01); do not re-add a placeholder link. Single source of truth for the footer
 // links below and the Organization sameAs in HOME_JSON_LD — one list, no drift.
 const SOCIAL_LINKS = [
   { label: 'YouTube', href: 'https://www.youtube.com/@road2cissp' },
   { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596190452892' },
   { label: 'X', href: 'https://x.com/road2cissp' },
-  { label: 'Instagram', href: 'https://www.instagram.com/road2cissp/' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/road2cissp' },
 ];
 
-// Homepage JSON-LD: WebSite + Organization (sameAs = the five social
+// Homepage JSON-LD: WebSite + Organization (sameAs = the four social
 // profiles). The prerender script splits @graph nodes into
 // separate ld+json blocks in the static HTML (same pattern as Pricing).
 const HOME_JSON_LD = {
