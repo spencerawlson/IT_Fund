@@ -2336,5 +2336,47 @@
    "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-core-workflow-benchmark-es.mp4",
    "poster": "/tf-core-workflow-es-video-poster.jpg"
   }
+ },
+ "tf-resources": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-resources-benchmark-en.mp4",
+   "poster": "/tf-resources-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-resources-benchmark-fr.mp4",
+   "poster": "/tf-resources-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-resources-benchmark-es.mp4",
+   "poster": "/tf-resources-es-video-poster.jpg"
+  }
+ },
+ "tf-variables": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-variables-benchmark-en.mp4",
+   "poster": "/tf-variables-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-variables-benchmark-fr.mp4",
+   "poster": "/tf-variables-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-variables-benchmark-es.mp4",
+   "poster": "/tf-variables-es-video-poster.jpg"
+  }
+ },
+ "tf-expressions": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-expressions-benchmark-en.mp4",
+   "poster": "/tf-expressions-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-expressions-benchmark-fr.mp4",
+   "poster": "/tf-expressions-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-expressions-benchmark-es.mp4",
+   "poster": "/tf-expressions-es-video-poster.jpg"
+  }
  }
 }
