@@ -69,7 +69,8 @@ def available_providers() -> dict:
     providers = sorted(p for p in PROVIDERS if oauth_mod.provider_configured(p))
     if magic_mod.configured():
         providers.append("email")
-    return {"providers": providers}
+    import welcome as welcome_mod
+    return {"providers": providers, "marketing_email": welcome_mod.configured()}
 
 
 #: Where a website sign-in may return to (`?next=`): a plain path on this
@@ -86,6 +87,7 @@ class MagicLinkRequest(BaseModel):
     email: str
     locale: str = "en"
     next: str | None = None
+    marketing_consent: bool = False
 
 
 @router.post("/magic-link")
@@ -104,6 +106,10 @@ def request_magic_link(body: MagicLinkRequest, request: Request):
     if not email.endswith(magic_mod.RESERVED_SUFFIX):
         with db.SessionLocal() as s:
             raw = magic_mod.create_token(s, email, safe_next(body.next))
+            if body.marketing_consent:
+                import welcome as welcome_mod
+                if welcome_mod.configured():
+                    welcome_mod.record_consent(s, email, body.locale, "signup-checkbox", ip)
             s.commit()
         try:
             magic_mod.send_link(email, f"{APP_ORIGIN}/api/auth/magic-link/callback?token={raw}", body.locale)
@@ -126,6 +132,11 @@ def magic_link_callback(token: str = ""):
     try:
         with db.SessionLocal() as s:
             user = upsert_identity(s, OAuthIdentity("email", email, email, True, ""))
+            import welcome as welcome_mod
+            from db_models import EmailConsent
+            if welcome_mod.configured() and s.get(EmailConsent, email) and not s.get(EmailConsent, email).withdrawn_at:
+                welcome_mod.record_consent(s, email, s.get(EmailConsent, email).locale, "signup-checkbox", "", user.id)
+                welcome_mod.enroll(s, email, user.id)
             raw = create_session(s, user.id)
             s.commit()
     except AccountDeletedError:

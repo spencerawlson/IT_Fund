@@ -386,7 +386,7 @@ export function useAuthProviders() {
     let live = true;
     fetch(`${API_BASE}/auth/providers`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (live && d && Array.isArray(d.providers)) setProviders(d.providers); })
+      .then((d) => { if (live && d && Array.isArray(d.providers)) { const arr=[...d.providers]; arr.marketingEmail=!!d.marketing_email; setProviders(arr); } })
       .catch(() => { /* keep fallback: show all */ });
     return () => { live = false; };
   }, []);
@@ -427,7 +427,7 @@ export function ProviderButtons({ providers, next }) {
 
 /** Email magic-link form. Rendered only when the server reports email
     configured (/auth/providers includes "email"), so it never shows broken. */
-export function MagicLinkForm() {
+export function MagicLinkForm({ marketingConsent = false }) {
   const { t, lang } = useLanguage();
   const [email, setEmail] = useState('');
   const [state, setState] = useState('idle'); // idle | sending | sent | failed
@@ -439,7 +439,7 @@ export function MagicLinkForm() {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), locale: lang }),
+        body: JSON.stringify({ email: email.trim(), locale: lang, marketing_consent: marketingConsent }),
       });
       setState(res.ok ? 'sent' : 'failed');
     } catch {
@@ -490,6 +490,8 @@ export default function SignIn() {
   // No waitlist exists — the message says so plainly and nothing is offered.
   const seatsFull = params.get('error') === 'seats_full';
   const providers = useAuthProviders();
+  const [marketingConsent, setMarketingConsent] = useState(false);
+  const { lang } = useLanguage();
   const showProvider = (p) => providers === null || providers.includes(p);
 
   if (isLoadingAuth) {
@@ -585,8 +587,17 @@ export default function SignIn() {
         <p className="text-heading font-bold text-ink-1">{t('auth.freeHeadline')}</p>
         <p className="mb-5 mt-1 text-small text-ink-2">{t('auth.freeHeadlineText')}</p>
         <div className="flex flex-col gap-3">
+          {providers?.marketingEmail && (
+            <label className="flex items-start gap-2 text-small text-ink-2">
+              <input type="checkbox" checked={marketingConsent}
+                onChange={(e) => { setMarketingConsent(e.target.checked);
+                  try { e.target.checked ? localStorage.setItem('r2c_marketing_consent', lang) : localStorage.removeItem('r2c_marketing_consent'); } catch {} }}
+                className="mt-0.5" />
+              {t('auth.marketingConsent')}
+            </label>
+          )}
           <ProviderButtons providers={providers} />
-          {providers?.includes('email') && <MagicLinkForm />}
+          {providers?.includes('email') && <MagicLinkForm marketingConsent={marketingConsent} />}
           {providers && providers.length === 0 && (
             <p className="text-small text-ink-2">{t('auth.providersSetup')}</p>
           )}

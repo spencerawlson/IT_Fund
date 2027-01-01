@@ -265,13 +265,13 @@ def test_labs_work_with_session_cookie(monkeypatch):
 
 def test_providers_endpoint_empty_by_default():
     r = client.get("/api/auth/providers")
-    assert r.status_code == 200 and r.json() == {"providers": []}
+    assert r.status_code == 200 and r.json() == {"providers": [], "marketing_email": False}
 
 
 def test_providers_endpoint_reflects_configuration(monkeypatch):
     monkeypatch.setattr(oauth_mod, "provider_configured", lambda p: p == "google")
     r = client.get("/api/auth/providers")
-    assert r.status_code == 200 and r.json() == {"providers": ["google"]}
+    assert r.status_code == 200 and r.json() == {"providers": ["google"], "marketing_email": False}
 
 
 def test_providers_endpoint_is_public_no_auth():

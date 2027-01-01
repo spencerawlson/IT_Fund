@@ -155,11 +155,11 @@ def test_apple_login_404s_when_unconfigured():
 
 
 def test_providers_excludes_apple_when_unconfigured():
-    assert client.get("/api/auth/providers").json() == {"providers": []}
+    assert client.get("/api/auth/providers").json() == {"providers": [], "marketing_email": False}
 
 
 def test_providers_includes_apple_when_configured(apple_env):
-    assert client.get("/api/auth/providers").json() == {"providers": ["apple"]}
+    assert client.get("/api/auth/providers").json() == {"providers": ["apple"], "marketing_email": False}
 
 
 # ---- client_secret JWT ----

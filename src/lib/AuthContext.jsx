@@ -32,7 +32,17 @@ export const AuthProvider = ({ children, initialAuth }) => {
         headers: { Accept: 'application/json' },
         credentials: 'include',
       });
-      setUser(res.ok ? await res.json() : null);
+      const me = res.ok ? await res.json() : null;
+      setUser(me);
+      try {
+        const loc = localStorage.getItem('r2c_marketing_consent');
+        if (me && loc) {
+          localStorage.removeItem('r2c_marketing_consent');
+          fetch(`${API_BASE}/welcome/consent`, { method: 'POST', credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ consent: true, locale: loc }) }).catch(() => {});
+        }
+      } catch {}
     } catch {
       setUser(null); // network error: treat as anonymous, don't block the app
     } finally {
