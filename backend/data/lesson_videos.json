@@ -2378,5 +2378,47 @@
    "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-expressions-benchmark-es.mp4",
    "poster": "/tf-expressions-es-video-poster.jpg"
   }
+ },
+ "tf-state-backends": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-state-backends-benchmark-en.mp4",
+   "poster": "/tf-state-backends-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-state-backends-benchmark-fr.mp4",
+   "poster": "/tf-state-backends-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-state-backends-benchmark-es.mp4",
+   "poster": "/tf-state-backends-es-video-poster.jpg"
+  }
+ },
+ "tf-modules": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-modules-benchmark-en.mp4",
+   "poster": "/tf-modules-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-modules-benchmark-fr.mp4",
+   "poster": "/tf-modules-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-modules-benchmark-es.mp4",
+   "poster": "/tf-modules-es-video-poster.jpg"
+  }
+ },
+ "tf-meta-lifecycle": {
+  "en": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-meta-lifecycle-benchmark-en.mp4",
+   "poster": "/tf-meta-lifecycle-video-poster.jpg"
+  },
+  "fr": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-meta-lifecycle-benchmark-fr.mp4",
+   "poster": "/tf-meta-lifecycle-fr-video-poster.jpg"
+  },
+  "es": {
+   "url": "https://pub-158246b559524a03a770edcbeae62676.r2.dev/tf-meta-lifecycle-benchmark-es.mp4",
+   "poster": "/tf-meta-lifecycle-es-video-poster.jpg"
+  }
  }
 }
