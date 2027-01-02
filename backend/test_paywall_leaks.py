@@ -65,10 +65,10 @@ def _subscriber():
 
 # ---------- lesson videos ----------
 
-def test_video_map_covers_170_lessons_x3_languages():
+def test_video_map_covers_173_lessons_x3_languages():
     videos = content_mod.load_videos()
-    assert len(videos) == 170
-    assert sum(len(v) for v in videos.values()) == 510
+    assert len(videos) == 173
+    assert sum(len(v) for v in videos.values()) == 519
     assert all(set(v) == {"en", "fr", "es"} for v in videos.values())
 
 

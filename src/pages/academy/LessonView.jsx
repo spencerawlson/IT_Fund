@@ -234,6 +234,10 @@ const WALKTHROUGH_VIDEO_META = {
   'tf-resources': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-resources-video-poster.jpg', fr: '/tf-resources-fr-video-poster.jpg', es: '/tf-resources-es-video-poster.jpg' } },
   'tf-variables': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-variables-video-poster.jpg', fr: '/tf-variables-fr-video-poster.jpg', es: '/tf-variables-es-video-poster.jpg' } },
   'tf-expressions': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-expressions-video-poster.jpg', fr: '/tf-expressions-fr-video-poster.jpg', es: '/tf-expressions-es-video-poster.jpg' } },
+  // Jan 2 benchmark lesson-video batch: tf-state-backends/tf-modules/tf-meta-lifecycle, EN/fr-FR/es together.
+  'tf-state-backends': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-state-backends-video-poster.jpg', fr: '/tf-state-backends-fr-video-poster.jpg', es: '/tf-state-backends-es-video-poster.jpg' } },
+  'tf-modules': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-modules-video-poster.jpg', fr: '/tf-modules-fr-video-poster.jpg', es: '/tf-modules-es-video-poster.jpg' } },
+  'tf-meta-lifecycle': { langs: ['en', 'fr', 'es'], posters: { en: '/tf-meta-lifecycle-video-poster.jpg', fr: '/tf-meta-lifecycle-fr-video-poster.jpg', es: '/tf-meta-lifecycle-es-video-poster.jpg' } },
 };
 
 export const WALKTHROUGH_VIDEO_IDS = Object.keys(WALKTHROUGH_VIDEO_META);
